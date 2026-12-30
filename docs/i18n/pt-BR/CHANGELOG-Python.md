@@ -4,6 +4,19 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.1] – 2026-12-30
+
+### Corrigido – As opções de inicialização ficam inteiras, as senhas escondidas e nenhum DLC falta
+- **As senhas ficam no PC:** “Opções de inicialização” agora também as esconde do celular quando estão entre aspas simples, depois de um ponto e vírgula ou dentro de um endereço da web.
+- **Só entra o que falta:** um modelo com `-novid -nojoy` não escreve mais `-novid` duas vezes. Variáveis como `PROTON_LOG=1` ficam bem na frente, senão o jogo não teria iniciado.
+- **Nada é apagado sem querer:** se você editar vários jogos com opções diferentes e apertar OK na linha vazia, tudo fica como está. Tirar algo não mexe mais em jogos que nunca o tiveram.
+- **Pronto na hora:** as opções de inicialização abrem também antes de a biblioteca carregar. O que você muda no próprio Steam é notado mesmo com outra mudança ainda esperando.
+- **“DLCs dos seus jogos” em um servidor:** sem janela, a página sempre dizia que não havia conexão com o Steam. Agora seus DLCs aparecem lá também.
+- **Cada DLC conta:** jogos com mais de 500 DLCs eram cortados, o Train Simulator tem quase 900. E com milhares de promoções a janela não fica mais parada por segundos.
+- **Sem alarme falso:** se você trocar o país da loja, nem todo DLC é mais avisado como promoção nova. Uma opção mudada durante uma consulta não é mais esquecida.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

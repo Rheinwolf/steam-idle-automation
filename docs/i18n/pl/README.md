@@ -546,6 +546,7 @@ steam-idle serve playtime
 | 3.4.8 | Idling zawsze wraca po pobieraniu, a „Zatrzymaj wszystko” dociera do każdego pytania do Steam | ✅ |
 | 3.4.9 | Zobacz, których DLC brakuje twoim grom i ile kosztują | ✅ |
 | 3.5.0 | Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier | ✅ |
+| 3.5.1 | Opcje uruchamiania pozostają całe, hasła ukryte, a żadnego DLC nie brakuje | ✅ |
 
 ## Społeczność
 

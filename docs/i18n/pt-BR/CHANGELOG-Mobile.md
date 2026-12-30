@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.5.1] – 2026-12-30
+
+### Corrigido – Senhas mais bem escondidas em “Opções de inicialização”
+- **Nada a fazer no celular:** os erros estavam no PC. Com o novo aplicativo de desktop, “Opções de inicialização” esconde mais tipos de senha no celular, e “DLCs dos seus jogos” está completo, mesmo com um servidor sem janela (Android e iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

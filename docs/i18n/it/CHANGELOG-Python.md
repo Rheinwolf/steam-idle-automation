@@ -4,6 +4,19 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.1] – 2026-12-30
+
+### Corretto – Le opzioni di avvio restano intatte, le password nascoste e non manca più nessun DLC
+- **Le password restano sul PC:** «Opzioni di avvio» ora le nasconde per il telefono anche tra virgolette singole, dopo un punto e virgola o dentro un indirizzo web.
+- **Si aggiunge solo ciò che manca:** un modello con `-novid -nojoy` non scrive più `-novid` due volte. Le variabili come `PROTON_LOG=1` restano in testa, altrimenti il gioco non sarebbe partito.
+- **Niente si cancella per sbaglio:** se modifichi più giochi con opzioni diverse e premi OK sulla riga vuota, tutto resta com'è. Togliere qualcosa non tocca più i giochi che non l'hanno mai avuto.
+- **Pronto subito:** le opzioni di avvio si aprono anche prima che la libreria sia caricata. Ciò che cambi in Steam viene notato anche mentre un'altra modifica è in attesa.
+- **«DLC dei tuoi giochi» su un server:** senza finestra la pagina diceva sempre che mancava la connessione a Steam. Ora i tuoi DLC compaiono anche lì.
+- **Ogni DLC conta:** i giochi con più di 500 DLC venivano tagliati, Train Simulator ne ha quasi 900. E con migliaia di offerte la finestra non resta più ferma per secondi.
+- **Nessun falso allarme:** se cambi il paese del negozio, non ogni DLC viene più segnalato come nuova offerta. Un'opzione cambiata durante un controllo non va più persa.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

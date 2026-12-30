@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.5.1] – 2026-12-30
+
+### Corrigé – Mots de passe mieux cachés dans « Options de lancement »
+- **Rien à faire sur le téléphone :** les erreurs étaient sur le PC. Avec la nouvelle application de bureau, « Options de lancement » masque davantage de mots de passe sur le téléphone, et « DLC de tes jeux » est complet, même avec un serveur sans fenêtre (Android et iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -4,6 +4,19 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.1] – 2026-12-30
+
+### Opgelost – Opstartopties blijven heel, wachtwoorden verborgen en er ontbreekt geen DLC meer
+- **Wachtwoorden blijven op de pc:** ‘Opstartopties’ verbergt ze voor de telefoon nu ook als ze tussen enkele aanhalingstekens, na een puntkomma of in een webadres staan.
+- **Alleen wat ontbreekt komt erbij:** een sjabloon met `-novid -nojoy` schrijft `-novid` niet meer dubbel. Variabelen zoals `PROTON_LOG=1` blijven helemaal vooraan, anders was de game niet gestart.
+- **Niets wordt per ongeluk gewist:** bewerk je meerdere games met verschillende opties en druk je op OK bij de lege regel, dan blijft alles zoals het is. Iets weghalen raakt geen games meer die het nooit hadden.
+- **Meteen klaar:** de opstartopties openen ook voordat je bibliotheek geladen is. Wat je in Steam zelf wijzigt, valt ook op terwijl een andere wijziging nog wacht.
+- **‘DLC's van je games’ op een server:** zonder venster stond er altijd dat er geen verbinding met Steam was. Nu verschijnen je DLC's daar ook.
+- **Elke DLC telt:** games met meer dan 500 DLC's werden afgekapt, Train Simulator heeft er bijna 900. En bij duizenden aanbiedingen staat het venster niet meer secondenlang stil.
+- **Geen vals alarm:** wissel je het land van de winkel, dan wordt niet meer elke DLC als nieuwe aanbieding gemeld. Een optie die je tijdens een controle wijzigt, raakt niet meer kwijt.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

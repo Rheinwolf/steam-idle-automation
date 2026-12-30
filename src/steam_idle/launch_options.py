@@ -226,6 +226,7 @@ def _back_up(raw: bytes, folder: Path, account: str, keep: int, now: float) -> N
     while target.exists():
         n += 1
         target = folder / f"{stem}-{n}.vdf"
+    target.touch(mode=0o600)                # there may be a password in it
     with open(target, "wb") as fh:
         fh.write(raw)
         fh.flush()
@@ -240,9 +241,13 @@ def _back_up(raw: bytes, folder: Path, account: str, keep: int, now: float) -> N
 _WORD = re.compile(r'(?:"[^"]*"|[^\s"]|"[^"]*$)+')
 _LINUX = re.compile(r"(?i)(?:^|[\s/])(?:gamemoderun|mangohud|gamescope|prime-run|obs-gamecapture|PROTON_\w+=|DXVK_\w+=|WINE\w*=|MANGOHUD=|LD_PRELOAD=|__GL\w*=|RADV_\w+=|SDL_VIDEODRIVER=)")
 _ASSIGN = re.compile(r"^[A-Za-z_]\w*=")
-_SECRET = re.compile(r"""(?ix) ((?<!\S)["']? [\w.+-]* (?: passw | pwd | token | secret | api_?key | authkey | setsteamaccount ) [\w.-]* | (?<!\S)[+-](?:pass|pw|key) )
-                         ( ["']? (?: \s*[=:]\s* | \s+ ) ) ( "[^"]*"? | (?![+-]\w|%command%)\S+ )""")
-_LOGIN = re.compile(r'(?i)((?<!\S)[+-]login\s+)("[^"]*"|\S+)(\s+)("[^"]*"|(?![+-]\w|%command%)\S+)')
+# a value goes on until the space behind it, also through quotes; an open quotation mark reaches to the end
+_VALUE = r"""(?: "(?:\\.|[^"\\])*(?:"|$) | '[^']*(?:'|$) | [^\s"'] )+"""
+_SECRET = re.compile(rf"""(?ix) ( (?<![\w.+-]) [\w.+-]* (?: passw | passphrase | pwd | token | secret | credential | api_?key | auth_?(?:key|code|ticket) | cd_?key | (?:access|license|private|product|serial)_?key
+                          | setsteamaccount ) [\w.-]* | (?<!\S)["']?[+-]{{1,2}}(?:pass|pw|key|auth|serial) )
+                         (?: ( ["']? \s*[=:]\s* ) {_VALUE} | ( ["']? \s+ ) (?![+-]\w|%command%) {_VALUE} )""")
+_LOGIN = re.compile(rf'(?ix) ( (?<!\S)[+-]{{1,2}}login\s+ ) {_VALUE} (\s+) (?![+-]\w|%command%) {_VALUE}')
+_ADDRESS = re.compile(r"(?i)(\b[a-z][\w+.-]*://[^\s/:@]*:)[^\s/@]+(?=@)")          # https://name:password@example.org
 
 
 def words(text: str) -> list[str]:
@@ -256,9 +261,11 @@ def hints(text: str, platform: str) -> tuple[str, ...]:
     out, parts = [], words(text)
     if text.replace('\\"', "").count('"') % 2:
         out.append(QUOTE)
-    dashes = [w.casefold() for w in parts if w.startswith("-") and len(w) > 1]
-    if len(dashes) != len(set(dashes)):
-        out.append(TWICE)
+    for side in text.split(COMMAND):                    # what belongs to a helper in front of the game may stand behind it as well
+        dashes = [w.casefold() for w in words(side) if w.startswith("-") and w.strip("-")]
+        if len(dashes) != len(set(dashes)):
+            out.append(TWICE)
+            break
     if COMMAND not in text and (re.search(r"(?i)%?\bcommand%|%command\b", text) or parts and _ASSIGN.match(parts[0]) or _LINUX.search(text)):
         out.append(LONELY)
     if platform == "win32" and _LINUX.search(text):
@@ -268,12 +275,37 @@ def hints(text: str, platform: str) -> tuple[str, ...]:
 
 def mask(text: str) -> str:
     """Without passwords and keys: what a phone and the log may see."""
-    return _SECRET.sub(lambda m: m[1] + m[2] + "••••", _LOGIN.sub(r"\1••••\3••••", text))
+    return _ADDRESS.sub(r"\1••••", _SECRET.sub(lambda m: m[1] + (m[2] or m[3]) + "••••", _LOGIN.sub(r"\1••••\2••••", text)))
 
 
 def _find(parts: list[str], wanted: list[str]) -> int:
     low, find = [p.casefold() for p in parts], [w.casefold() for w in wanted]
     return next((i for i in range(len(low) - len(find) + 1) if low[i:i + len(find)] == find), -1) if find else -1
+
+
+def _groups(parts: list[str]) -> list[list[str]]:
+    """Every option with what belongs to it: ``-w 1280 -novid`` are two."""
+    out: list[list[str]] = []
+    for word in parts:
+        if out and not re.match(r"[-+](?!\d)", word):
+            out[-1].append(word)
+        else:
+            out.append([word])
+    return out
+
+
+def _more(old: list[str], new: list[str]) -> list[str]:
+    """What of the new options is not there yet."""
+    return [word for group in _groups(new) if _find(old, group) < 0 for word in group]
+
+
+def _front(old: list[str], new: list[str]) -> list[str]:
+    """In front of the game stand first the variables, then the helpers: ``gamemoderun PROTON_LOG=1 %command%`` starts nothing."""
+    def split(parts: list[str]) -> tuple[list[str], list[str]]:
+        n = next((i for i, word in enumerate(parts) if not _ASSIGN.match(word)), len(parts))
+        return parts[:n], parts[n:]
+    (has, first), (wants, front) = split(old), split(new)
+    return [*has, *(w for w in wants if w not in has), *(front if _find(first, front) < 0 else ()), *first]
 
 
 def change(old: str, how: str, text: str) -> str:
@@ -283,19 +315,18 @@ def change(old: str, how: str, text: str) -> str:
         return text if how == SET else old
     if how == REMOVE:
         parts = words(old)
-        for gone in map(words, text.split(COMMAND)):        # what stands in front of the game, and what behind it
+        front, _command, behind = text.rpartition(COMMAND)
+        for gone in [words(front), *([words(behind)] if _find(parts, words(behind)) >= 0 else _groups(words(behind)))]:
             while (at := _find(parts, gone)) >= 0:
                 del parts[at:at + len(gone)]
+        if parts == words(old):
+            return old
         return " ".join(parts[1:] if parts[:1] == [COMMAND] else parts)
     if COMMAND not in text:
-        return old if _find(words(old), words(text)) >= 0 else tidy(f"{old} {text}")
-    front, behind = (x.strip() for x in text.split(COMMAND, 1))       # it wants to stand around the game
-    first, rest = (x.strip() for x in old.split(COMMAND, 1)) if COMMAND in old else ("", old)
-    if front and _find(words(first), words(front)) >= 0:
-        front = ""
-    if behind and _find(words(rest), words(behind)) >= 0:
-        behind = ""
-    return tidy(" ".join(filter(None, (front, first, COMMAND, rest, behind))))
+        return tidy(" ".join(filter(None, (old, " ".join(_more(words(old), words(text)))))))
+    front, behind = text.split(COMMAND, 1)                  # it wants to stand around the game
+    first, rest = old.split(COMMAND, 1) if COMMAND in old else ("", old)
+    return tidy(" ".join(filter(None, (*_front(words(first), words(front)), COMMAND, rest.strip(), *_more(words(rest), words(behind))))))
 
 
 # -- the notes -----------------------------------------------------------------------------------------

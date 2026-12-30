@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.5.1] – 2026-12-30
+
+### Fixed – Better hidden passwords in “Launch options”
+- **Nothing to do on the phone:** the errors were on the PC. With the new desktop app, “Launch options” hides more kinds of passwords on the phone, and “DLCs of your games” is complete, even with a server without a window (Android and iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

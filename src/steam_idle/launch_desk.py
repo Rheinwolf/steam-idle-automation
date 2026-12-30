@@ -87,12 +87,11 @@ class LaunchDesk:
         o, wall = self.options, self._clock()
         if self._thread is not None or self._resting(wall):
             return
-        if self._book.planned and o["lo_auto"]:
-            if now >= self._ask:
-                self._ask = now + STEAM_SECONDS
-                self._start(WRITE, quiet=True)
-        elif o["lo_on"] and not 0 <= wall - self.view.looked < o["lo_minutes"] * 60:
-            self._start(READ)
+        if o["lo_on"] and not 0 <= wall - self.view.looked < o["lo_minutes"] * 60:
+            self._start(READ)                       # also while a change waits: Steam can run for days (v3.5.1)
+        elif self._book.planned and o["lo_auto"] and now >= self._ask:
+            self._ask = now + STEAM_SECONDS
+            self._start(WRITE, quiet=True)
 
     def options_changed(self) -> None:
         """Also called when something else in the settings was changed."""
@@ -211,7 +210,7 @@ class LaunchDesk:
             self._say_lost(lost, o)
 
     def _names(self, appids: Iterable[int]) -> str:
-        gone, games = hidden_games.gone(self.engine.settings, hidden_games.TOOLS), {g.appid: g.name for g in self.engine.games}
+        gone, games = hidden_games.gone(self.engine.settings, hidden_games.TOOLS), {g.appid: g.name for g in self.engine.games or ()}
         names = [games.get(a, f"App {a}") for a in appids if a not in gone]
         return ", ".join(names[:NAMES]) + (" …" if len(names) > NAMES else "")
 

@@ -4,6 +4,19 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.1] – 2026-12-30
+
+### Düzeltildi – Başlatma seçenekleri bozulmuyor, parolalar gizli kalıyor ve hiçbir DLC eksik değil
+- **Parolalar bilgisayarda kalır:** “Başlatma seçenekleri” artık onları tek tırnak içinde, noktalı virgülden sonra veya bir web adresinin içinde de telefondan gizler.
+- **Yalnızca eksik olan eklenir:** `-novid -nojoy` içeren bir şablon artık `-novid` ifadesini iki kez yazmaz. `PROTON_LOG=1` gibi değişkenler en başta kalır, yoksa oyun başlamazdı.
+- **Yanlışlıkla hiçbir şey silinmez:** farklı seçenekleri olan birkaç oyunu düzenleyip boş satırda OK'a basarsan her şey olduğu gibi kalır. Bir şeyi çıkarmak, onu hiç içermeyen oyunlara artık dokunmaz.
+- **Hemen hazır:** başlatma seçenekleri kütüphanen yüklenmeden de açılır. Steam'de yaptığın değişiklik, başka bir değişiklik hâlâ beklerken de fark edilir.
+- **Sunucuda “Oyunlarının DLC'leri”:** penceresiz çalışırken sayfa hep Steam bağlantısı olmadığını söylüyordu. Artık DLC'lerin orada da görünür.
+- **Her DLC sayılır:** 500'den fazla DLC'si olan oyunlar kesiliyordu, Train Simulator'da neredeyse 900 tane var. Binlerce indirimde de pencere artık saniyelerce donmaz.
+- **Yanlış alarm yok:** mağaza ülkesini değiştirirsen artık her DLC yeni indirim diye bildirilmez. Kontrol sırasında değiştirdiğin bir seçenek artık unutulmaz.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

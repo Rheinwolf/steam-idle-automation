@@ -132,7 +132,7 @@ class LaunchDialog(ToolDialog):
         t, desk, key, words = self.t, self.desk, self.show_key, self.search.text().casefold().split()
         self.rows = rows = desk.rows(hidden_games.TOOLS)
         view, gone = desk.view, hidden_games.gone(self.s, hidden_games.TOOLS)
-        self.names = {**{g.appid: g.name for g in self.win.live.engine.games}, **{r.appid: r.name for r in rows}}
+        self.names = {**{g.appid: g.name for g in self.win.live.engine.games or ()}, **{r.appid: r.name for r in rows}}
         log = [c for c in reversed(view.history) if c.appid not in gone]
         for i, (name, text) in enumerate(LISTS.items()):
             self.shown.setItemText(i, f"{t(text)} ({len(log) if name == HISTORY else sum(fits(r, name) for r in rows)})")
@@ -208,7 +208,8 @@ class LaunchDialog(ToolDialog):
     def edit(self, rows: list[lo.Row]) -> None:
         same = {r.shown for r in rows}
         question = OptionsQuestion(self.win, self.t("lo_title"), self._whom(rows), same.pop() if len(same) == 1 else "", self.desk.options["lo_templates"], self.desk.platform)
-        if question.exec():
+        many = len({r.shown for r in rows}) > 1
+        if question.exec() and (question.box.text().strip() or not many):       # different ones show an empty line, which is no wish to delete them all
             self.change([r.appid for r in rows], lo.SET, question.box.text())
 
     def ask_part(self, rows: list[lo.Row], how: str, title: str) -> None:

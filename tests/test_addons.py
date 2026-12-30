@@ -7,9 +7,10 @@ import time
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
-from steam_idle import addon_desk as desk_, addons as ad, config as cfg, folder_merge, hidden_games, remote_addons
+from steam_idle import addon_desk as desk_, addons as ad, config as cfg, folder_merge, free_dlc, hidden_games, remote_addons
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
 from steam_idle.i18n_addons import TEXTS
 from steam_idle.library import KIND_APP, KIND_FAMILY, Game
@@ -211,6 +212,14 @@ class BookTest(unittest.TestCase):
 
     def test_names(self):
         self.assertEqual([ad.bare(n, "Portal") for n in ("Portal - Extra Maps", "Portal: OST", "Portal", "Portal 2", "Other")], ["Extra Maps", "OST", "Portal", "Portal 2", "Other"])
+        self.assertEqual([ad.bare(n, "Rust") for n in ("Rustic Pack", "Rust Voice Props", "RUST: Sunburn", "Rust2 Extra")], ["Rustic Pack", "Voice Props", "Sunburn", "Rust2 Extra"])     # v3.5.1
+
+    def test_a_list_that_was_cut_off_grows_without_news(self):
+        """v3.5.1: Train Simulator has 897 DLCs, and only 500 were asked for."""
+        self.assertGreater(free_dlc.DLC_PER_GAME, 2000)
+        book = book_of({1: range(100, 600), 2: range(1000, 1499)})
+        self.assertEqual(len(book.learn_lists([1, 2], {1: range(100, 997), 2: range(1000, 1500)}, NOW + 1)), 1)
+        self.assertEqual((len(book.lists[1][1]), len(book.learn_lists([1], {1: range(100, 998)}, NOW + 2))), (897, 1))
 
 
 class DeskTest(unittest.TestCase):
@@ -303,6 +312,53 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.notes[1][2].splitlines(), [EN("addon_say_new", game="Beta", name="Four", price="7.00 €"), EN("addon_say_sale", game="Alpha", name="One", price="0.80 € (−80 %)")])
         self.assertEqual(self.notes[1][3], EN("addon_plain", n=2))
         self.assertNotIn("Alpha", self.notes[1][3])
+
+    def test_a_big_sale(self):
+        """v3.5.1: every line built the whole list anew, and the window stood still for seconds."""
+        self.games = [Game(i, f"G{i}") for i in range(1, 61)]
+        self.dlcs = {i: [i + 100] for i in range(1, 61)}
+        self.shop = {i + 100: paid(500) for i in range(1, 61)}
+        self.s.addon_tell = "both"
+        self.look()
+        self.shop, self.now = {a: paid(100, 500, 80) for a in self.shop}, self.now + 25 * HOUR
+        self.dlcs[1] = [101, 999]
+        self.shop[999] = paid(100, 500, 80, name="Fresh")   # new and cheap: named once
+        built, real = [], ad.shelf
+        with mock.patch.object(ad, "shelf", lambda *a: (built.append(1), real(*a))[1]):
+            self.look()
+        self.assertLess(len(built), 6)
+        lines = self.notes[1][2].splitlines()
+        self.assertEqual((len(lines), lines[0], lines[-1], self.notes[1][3]),
+                         (desk_.LINES + 1, EN("addon_say_new", game="G1", name="Fresh", price="1.00 € (−80 %)"), EN("trophy_more", n=61 - desk_.LINES), EN("addon_plain", n=61)))
+
+    def test_another_country_is_no_sale(self):
+        """v3.5.1: prices of another country are new to the program, not on sale since today."""
+        self.s.addon_tell = "both"
+        self.look()
+        self.s.wishlist_country, self.shop[11] = "US", paid(100, 400, 75, name="Alpha: One")
+        self.desk.options_changed()
+        self.look(False)
+        self.assertEqual((self.asked[-1], self.notes), (("prices", "US", (11, 12, 21)), []))
+        self.shop[11], self.now = paid(50, 400, 87, name="Alpha: One"), self.now + 25 * HOUR
+        self.look(False)
+        self.assertEqual(len(self.notes), 3)
+
+    def test_an_option_changed_during_a_look(self):
+        """v3.5.1: the look on its way knows nothing of it, so another one follows at once and not only tomorrow."""
+        real = self.desk._offers
+
+        def change(*a):
+            self.s.wishlist_country = "US"
+            self.desk.options_changed()
+            return real(*a)
+        self.desk.tick(0.0)
+        self.desk._offers = change
+        self.look()
+        self.desk._offers = real
+        for clock in (300.0, 600.0, 900.0):
+            self.desk.tick(clock)
+            self.run_jobs()
+        self.assertEqual([a[1] for a in self.asked if a[0] == "prices"], ["DE", "US"])
 
     def test_a_message_names_nothing_hidden_or_perhaps_owned(self):
         self.s.addon_tell, self.s.hidden_games = "sale", [10]
@@ -406,6 +462,34 @@ class DeskTest(unittest.TestCase):
         self.assertNotIn(ME, json.dumps(got))
         self.assertEqual([self.desk.action(a)["ok"] for a in ("addon_stop", "addon_x", "addon_look")], [True, False, True])
         self.run_jobs()
+
+
+class ServerTest(unittest.TestCase):
+    def test_the_server_without_a_window(self):
+        """v3.5.1: it has no Free Packages, and every look ended as "no connection"."""
+        from steam_idle import headless
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(cfg.set_data_dir, cfg.DATA_DIR)
+        cfg.set_data_dir(Path(tmp.name) / "data")
+        engine = headless.Engine(echo=lambda *_a: None, probe=lambda *_a: "ready")
+        engine.games = [Game(10, "Alpha", 600)]
+        self.assertFalse(hasattr(engine, "free"))
+        with mock.patch.object(headless, "find_steam_folder", lambda _p: None):
+            self.assertIsNone(engine._on_account())
+        with mock.patch.object(headless, "find_steam_folder", lambda _p: Path(tmp.name)), \
+                mock.patch.object(headless, "owned_packages", lambda _p: (frozenset({10, 11}), frozenset({5}))):
+            self.assertEqual(engine._on_account(), {10, 11})
+            jobs, desk = [], engine.addons
+            desk.post, desk._owner = jobs.append, lambda _s: ME
+            desk._lists, desk._offers = lambda _a, _c: {10: [11, 12]}, lambda a, _c, _l: {x: paid(100, name=f"No {x}") for x in a}
+            engine.settings.addon_pause = 0.5
+            self.assertTrue(desk.start())
+            end = time.monotonic() + 20
+            while not jobs and time.monotonic() < end:
+                time.sleep(0.002)
+            jobs.pop()()
+        self.assertEqual((desk.view.error, [r.appid for r in desk.shelf(hidden_games.TOOLS).rows]), ("", [12]))
 
 
 class TextTest(unittest.TestCase):

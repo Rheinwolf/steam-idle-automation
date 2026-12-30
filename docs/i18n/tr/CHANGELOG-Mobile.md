@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.5.1] – 2026-12-30
+
+### Düzeltildi – “Başlatma seçenekleri” içinde daha iyi gizlenen parolalar
+- **Telefonda yapılacak bir şey yok:** hatalar bilgisayardaydı. Yeni masaüstü uygulamasıyla “Başlatma seçenekleri” telefonda daha çok parola türünü gizler, “Oyunlarının DLC'leri” ise penceresiz bir sunucuda bile eksiksizdir (Android ve iPhone).
+
 ## [3.5.0] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

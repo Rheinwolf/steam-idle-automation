@@ -4,6 +4,19 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.1] – 2026-12-30
+
+### Corregido – Los parámetros de lanzamiento quedan intactos, las contraseñas ocultas y no falta ningún DLC
+- **Las contraseñas se quedan en el PC:** «Parámetros de lanzamiento» ahora también las oculta para el móvil cuando están entre comillas simples, tras un punto y coma o dentro de una dirección web.
+- **Solo se añade lo que falta:** una plantilla con `-novid -nojoy` ya no escribe `-novid` dos veces. Las variables como `PROTON_LOG=1` se quedan al principio, si no el juego no habría arrancado.
+- **Nada se borra por error:** si editas varios juegos con parámetros distintos y pulsas OK en la línea vacía, todo queda como está. Quitar algo ya no toca los juegos que nunca lo tuvieron.
+- **Listo al momento:** los parámetros de lanzamiento se abren también antes de cargar tu biblioteca. Lo que cambias en Steam se nota aunque otro cambio siga esperando.
+- **«DLC de tus juegos» en un servidor:** sin ventana, la página siempre decía que no había conexión con Steam. Ahora también muestra allí tus DLC.
+- **Cada DLC cuenta:** los juegos con más de 500 DLC se cortaban, Train Simulator tiene casi 900. Y con miles de ofertas la ventana ya no se queda parada varios segundos.
+- **Sin falsas alarmas:** si cambias el país de la tienda, ya no se avisa de cada DLC como oferta nueva. Una opción que cambias durante una consulta ya no se olvida.
+
+- **Tests:** +13 (`tests/test_addons.py`, `tests/test_gone.py`, `tests/test_launch.py`, `tests/test_qt_launch.py`)
+
 ## [3.5.0] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

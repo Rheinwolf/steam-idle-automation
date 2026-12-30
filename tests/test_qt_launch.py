@@ -138,6 +138,19 @@ class QtLaunchTest(unittest.TestCase):
             d.edit(d.table.model.rows()[:1])
         self.assertEqual(dict(self.desk.view.planned), {10: "-new"})
 
+    def test_an_empty_answer_for_several_games_changes_nothing(self):
+        """v3.5.1: the line is empty because the games have different launch options; OK removed them all."""
+        from steam_idle.qt_ui import launch_dialog as qd
+        d = self.dialog()
+        with mock.patch.object(qd.OptionsQuestion, "exec", lambda _q: 1):
+            d.edit(d.table.model.rows())
+        self.assertEqual(dict(self.desk.view.planned), {})
+
+    def test_before_the_library_is_there(self):
+        """v3.5.1: the window did not open at all then."""
+        self.win.live.engine.games = None
+        self.assertEqual([r[1] for r in self.rows(self.dialog().table)], ["-novid", "-a -A"])
+
     def test_lost_ones_and_the_table(self):
         d = self.dialog()
         self.path.write_text(EMPTY, encoding="utf-8")
