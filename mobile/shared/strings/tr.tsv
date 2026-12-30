@@ -1725,6 +1725,29 @@ jo_failed	Bilgisayar bunu kaydetmedi. Metnin hâlâ burada: notu yeniden açmada
 jo_demo_1	İki muhafızlı köprüde kaldım. Sırada: bodrumdaki anahtarı bulmak.
 jo_demo_2	Boss'tan önce kaydet. Ciddiyim.
 jo_demo_3	Bitti. Sonu saçma ama keçiler harikaydı.
+os_title	Diğer mağazalardaki oyunlar
+os_hint	Epic, GOG, Amazon ve diğerlerinde sahip olduklarını ve bunlardan hangilerinin Steam'de de olduğunu ya da hâlâ istek listende durduğunu gösterir. Yalnızca bu bilgisayardaki başlatıcıların dosyaları okunur: oturum yok, internet yok, orada hiçbir şey değişmez.
+os_look	Şimdi yeniden oku
+os_reading	Başlatıcıların dosyaları okunuyor …
+os_at	Durum: %1$s.
+os_never	Henüz bir şey okunmadı.
+os_failed	Okuma başarısız. Eski liste kalıyor.
+os_empty	Burada henüz bir şey yok.
+os_sum	Diğer mağazalardan %1$s oyun, %2$s tanesi Steam'de de var, %3$s tanesi Steam istek listende.
+os_library	kitaplığında
+os_wish	istek listende
+os_maybe	muhtemelen %1$s
+os_here	Kurulu
+os_show_all	Tümü
+os_show_steam	Steam'de de var
+os_show_wish	Steam istek listesinde
+os_show_only	Yalnızca diğer mağazalarda
+os_show_twice	Birden fazla başka mağazada
+os_show_here	Kurulu
+os_state_ok	%1$s oyun
+os_state_missing	bu bilgisayarda bulunamadı
+os_state_broken	şu an okunamıyor, geçen seferden %1$s oyun
+os_phone	Bilgisayarın dosyaları okur ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

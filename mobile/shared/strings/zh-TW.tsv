@@ -1725,6 +1725,29 @@ jo_failed	電腦沒有儲存。你的文字還在這裡：重新開啟筆記前�
 jo_demo_1	停在有兩個守衛的橋邊。 接下來：找地下室的鑰匙。
 jo_demo_2	打頭目前先存檔。真的。
 jo_demo_3	破關了。結局莫名其妙，山羊很棒。
+os_title	其他商店的遊戲
+os_hint	顯示你在 Epic、GOG、Amazon 等商店擁有的遊戲，以及其中哪些在 Steam 上也有，或還在願望清單裡。只讀取本電腦上各啟動器的檔案：無需登入，無需連網，也不會更動任何內容。
+os_look	立即重新讀取
+os_reading	正在讀取各啟動器的檔案…
+os_at	資料時間：%1$s。
+os_never	尚未讀取任何內容。
+os_failed	讀取失敗，保留原來的清單。
+os_empty	這裡還沒有內容。
+os_sum	其他商店的遊戲共 %1$s 款，其中 %2$s 款 Steam 上也有，%3$s 款在你的 Steam 願望清單裡。
+os_library	在你的收藏庫中
+os_wish	在你的願望清單中
+os_maybe	可能%1$s
+os_here	已安裝
+os_show_all	全部
+os_show_steam	Steam 上也有
+os_show_wish	在 Steam 願望清單裡
+os_show_only	僅在其他商店
+os_show_twice	在多家其他商店
+os_show_here	已安裝
+os_state_ok	%1$s 款遊戲
+os_state_missing	本電腦上未找到
+os_state_broken	暫時無法讀取，沿用上次的 %1$s 款遊戲
+os_phone	電腦讀取檔案並傳來清單。這支手機不會儲存。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

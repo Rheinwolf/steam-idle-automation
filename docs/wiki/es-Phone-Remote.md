@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Tus juegos de otras tiendas, comparados con Steam (3.5.6)
+
+- **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Nunca se envían carpetas, los juegos ocultos quedan fuera y tú decides qué móviles la ven.
+- El móvil recibe los nombres, las tiendas, si un juego está instalado, tus horas y la coincidencia con Steam. Nunca una carpeta. Los juegos ocultos quedan fuera.
+
 ## Tus propias notas, valoraciones y estados para cada juego (3.5.5)
 
 - **En Android y iPhone:** leer, escribir, valorar y fijar desde el sofá, también en la demo. Si la nota se cambió mientras tanto en el PC, no se sobrescribe nada y se te avisa. El móvil no guarda ninguna copia y tú decides qué móviles ven las notas.

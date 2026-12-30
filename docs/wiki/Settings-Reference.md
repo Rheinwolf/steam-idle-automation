@@ -808,6 +808,21 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `jot_never` | `[]` | Game notes – Never remind about these games (AppIDs with commas in between) (3.5.5) |
 | `jot_desktop` | on | Game notes – Message on this PC (3.5.5) |
 | `jot_phone` | off | Game notes – Message on the phone. The message names the game and says that there is a note. What you wrote is not in it. (3.5.5) |
+| `shops_on` | off | Games from other stores – Read the lists by itself. Only needed for messages. Without it, the files are read when you open the page. (3.5.6) |
+| `shops_hours` | 24 | Games from other stores – Look every … hours [1–336] (3.5.6) |
+| `shops_tell` | `none` | Games from other stores – Send a message: `none` = Never / `double` = When I own a game twice / `wish` = When I already own a wish elsewhere / `both` = Both (3.5.6) |
+| `shops_order` | `name` | Games from other stores – Order of the list: `name` = By name / `shop` = By store / `hours` = Most played first (3.5.6) |
+| `shops_epic` | on | Games from other stores – Epic Games Launcher. Knows your installed games, and usually the rest of your Epic library as well. (3.5.6) |
+| `shops_galaxy` | on | Games from other stores – GOG Galaxy (3.5.6) |
+| `shops_linked` | on | Games from other stores – Also what is linked to GOG Galaxy. If you have linked Epic, Xbox, Ubisoft or others in Galaxy, their games are listed too. Steam is left out. (3.5.6) |
+| `shops_heroic` | on | Games from other stores – Heroic Games Launcher. Knows Epic, GOG and Amazon, also on Linux and Mac. (3.5.6) |
+| `shops_amazon` | on | Games from other stores – Amazon Games (3.5.6) |
+| `shops_loose` | on | Games from other stores – Ignore the edition when comparing. "Ultimate Edition" or "GOTY" behind a name does not count. Such matches are marked with "probably". Remasters stay games of their own. (3.5.6) |
+| `shops_family` | off | Games from other stores – Count games borrowed from the Steam family (3.5.6) |
+| `shops_wishes` | on | Games from other stores – Compare with my Steam wishlist. Uses the wishlist as this program read it last, so Steam is not asked for this. (3.5.6) |
+| `shops_apart` | `[]` | Games from other stores – Never compare these games. Names with commas in between, for games that only happen to share a name. A right click in the list does the same. (3.5.6) |
+| `shops_desktop` | on | Games from other stores – Message on this PC (3.5.6) |
+| `shops_phone` | on | Games from other stores – Message on the phone (3.5.6) |
 | `dl_on` | on | Steam downloads – Keep an eye on Steam's downloads. Reads what Steam writes on this PC anyway, and keeps a list of what was finished. Nothing is asked at Steam online for it. (3.4.6) |
 | `dl_yield` | off | Steam downloads – Idling makes way for downloads. Only when Steam holds a download back because something is idled. Playtime, achievements and trading cards pause until everything is loaded, then go on by themselves. If you allow downloads while playing in Steam, this is not needed. (3.4.6) |
 | `dl_power` | `wait` | Steam downloads – Downloads and PC sleep: `off` = Have nothing to do with each other / `wait` = The PC stays awake until everything is loaded (recommended) / `alone` = … and downloads alone can switch it off afterwards. What happens at the end is up to you under “PC sleep”; as long as nothing is chosen there, the PC only stays awake. Downloads that you paused or that Steam has planned for later do not count. (3.4.6) |
@@ -1033,6 +1048,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_players` (3.5.2) | `all` | Player numbers on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names of your games, how many people are playing them and your own hours. Hidden games stay out. |
 | `remote_cloud` (3.5.3) | `all` | Steam Cloud on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Phones see the games with the number and size of their files, never file names or contents. The copies always go to the PC. Hidden games stay out. |
 | `remote_jotter` (3.5.5) | `control` | Game notes on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets everything you wrote, your ratings, the states and your hours, always encrypted. It keeps none of it. Phones that may control can also write. Hidden games stay out. |
+| `remote_shops` (3.5.6) | `all` | Games from other stores on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names, the stores, whether a game is installed, your hours and the match with Steam. It never gets a folder. Hidden games stay out. |
 | `remote_downloads` (3.4.6) | `all` | Who sees Steam's downloads: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names and sizes of what Steam loads and has loaded, the speed, and whether idling makes way. No folders. A phone that may control can let idling make way or go on. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |

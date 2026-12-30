@@ -315,6 +315,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone:** leer, escribir, valorar y fijar desde el sofá, también en la demo. Si la nota se cambió mientras tanto en el PC, no se sobrescribe nada y se te avisa. El móvil no guarda ninguna copia y tú decides qué móviles ven las notas.
 - Lo abres con el botón «Notas de juegos» en la página «Estadísticas» o con «Nota y puntuación» en el menú de un juego. Para los recordatorios hay que saber qué juego está en marcha; donde Steam no lo dice, las notas funcionan igual.
 
+## 🛍️ Tus juegos de otras tiendas, comparados con Steam (3.5.6)
+
+- **¿Qué tengo y dónde?** «Juegos de otras tiendas» muestra lo que tienes en Epic, GOG y Amazon, leído de Epic Games Launcher, GOG Galaxy, Heroic y Amazon Games. Si has vinculado Xbox, Ubisoft u otras cuentas en GOG Galaxy, sus juegos también están. Con búsqueda, filtros, tus horas y como tabla CSV.
+- **No comprar dos veces:** la lista marca lo que también tienes en Steam y lo que está en tu lista de deseados de Steam aunque ya lo tengas en otra tienda.
+- **Sincero con los nombres:** se compara por el nombre. Si solo cambia la edición, como «Ultimate Edition», pone «probablemente», y las remasterizaciones siguen siendo juegos propios. Si dos juegos solo comparten nombre por casualidad, un clic derecho termina la comparación.
+- **Un aviso si quieres:** cuando tienes un juego por duplicado o cuando ya tienes un deseado en otra tienda. Desactivado de fábrica.
+- **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Nunca se envían carpetas, los juegos ocultos quedan fuera y tú decides qué móviles la ven.
+- Se abre con el botón «Juegos de otras tiendas» de la página «Estadísticas». Solo se leen archivos que los lanzadores guardan en este PC: sin iniciar sesión, sin internet y sin cambiar nada allí. Un lanzador que no está instalado simplemente se omite.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

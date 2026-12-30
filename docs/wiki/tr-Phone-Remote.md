@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış (3.5.6)
+
+- **Android ve iPhone'da:** aynı liste, arama ve süzgeçlerle, demoda da var. Klasörler asla gönderilmez, gizli oyunlar dışarıda kalır ve hangi telefonların göreceğine sen karar verirsin.
+- Telefon adları, mağazaları, oyunun kurulu olup olmadığını, saatlerini ve Steam eşleşmesini alır. Asla klasör almaz. Gizli oyunlar dışarıda kalır.
+
 ## Her oyun için kendi notların, puanların ve durumun (3.5.5)
 
 - **Android ve iPhone'da:** kanepeden okumak, yazmak, puanlamak ve sabitlemek, demoda da. Not bu arada bilgisayarda değiştirildiyse hiçbir şeyin üzerine yazılmaz, sana haber verilir. Telefon kopya saklamaz ve notları hangi telefonların göreceğine sen karar verirsin.

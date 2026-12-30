@@ -1725,6 +1725,29 @@ jo_failed	PC가 저장하지 않았습니다. 쓴 글은 아직 여기 있습니
 jo_demo_1	경비병 둘이 있는 다리에서 멈춤. 다음: 지하실에서 열쇠 찾기.
 jo_demo_2	보스 전에 저장. 진심으로.
 jo_demo_3	클리어. 결말은 말이 안 되지만 염소는 최고.
+os_title	다른 상점의 게임
+os_hint	Epic, GOG, Amazon 등에서 가진 게임과, 그중 Steam에도 있거나 아직 Steam에서 사려는 게임을 보여 줍니다. 이 PC에 있는 런처의 파일만 읽습니다. 로그인도 인터넷도 필요 없고, 아무것도 바꾸지 않습니다.
+os_look	지금 다시 읽기
+os_reading	런처 파일을 읽는 중…
+os_at	기준: %1$s.
+os_never	아직 읽은 것이 없습니다.
+os_failed	읽지 못했습니다. 이전 목록을 유지합니다.
+os_empty	아직 아무것도 없습니다.
+os_sum	다른 상점의 게임 %1$s개, 그중 Steam에도 있는 게임 %2$s개, Steam 찜 목록에 있는 게임 %3$s개.
+os_library	라이브러리에 있음
+os_wish	찜 목록에 있음
+os_maybe	아마 %1$s
+os_here	설치됨
+os_show_all	전체
+os_show_steam	Steam에도 있음
+os_show_wish	Steam 찜 목록에 있음
+os_show_only	다른 상점에만 있음
+os_show_twice	여러 다른 상점에 있음
+os_show_here	설치됨
+os_state_ok	게임 %1$s개
+os_state_missing	이 PC에 없음
+os_state_broken	지금은 읽을 수 없음, 지난번의 게임 %1$s개
+os_phone	PC가 파일을 읽고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

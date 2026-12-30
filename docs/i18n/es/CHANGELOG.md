@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.5.6] – 2026-12-30
+
+### Nuevo – Tus juegos de otras tiendas, comparados con Steam
+- **¿Qué tengo y dónde?** «Juegos de otras tiendas» muestra lo que tienes en Epic, GOG y Amazon, leído de Epic Games Launcher, GOG Galaxy, Heroic y Amazon Games. Si has vinculado Xbox, Ubisoft u otras cuentas en GOG Galaxy, sus juegos también están. Con búsqueda, filtros, tus horas y como tabla CSV.
+- **No comprar dos veces:** la lista marca lo que también tienes en Steam y lo que está en tu lista de deseados de Steam aunque ya lo tengas en otra tienda.
+- **Sincero con los nombres:** se compara por el nombre. Si solo cambia la edición, como «Ultimate Edition», pone «probablemente», y las remasterizaciones siguen siendo juegos propios. Si dos juegos solo comparten nombre por casualidad, un clic derecho termina la comparación.
+- **Un aviso si quieres:** cuando tienes un juego por duplicado o cuando ya tienes un deseado en otra tienda. Desactivado de fábrica.
+- **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Nunca se envían carpetas, los juegos ocultos quedan fuera y tú decides qué móviles la ven.
+- Se abre con el botón «Juegos de otras tiendas» de la página «Estadísticas». Solo se leen archivos que los lanzadores guardan en este PC: sin iniciar sesión, sin internet y sin cambiar nada allí. Un lanzador que no está instalado simplemente se omite.
+
 ## [3.5.5] – 2026-12-30
 
 ### Nuevo – Tus propias notas, valoraciones y estados para cada juego

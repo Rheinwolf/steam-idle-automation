@@ -1725,6 +1725,29 @@ jo_failed	Komputer tego nie zapisał. Twój tekst nadal tu jest: skopiuj go, zan
 jo_demo_1	Skończyłem przy moście z dwoma strażnikami. Dalej: znaleźć klucz w piwnicy.
 jo_demo_2	Zapisać grę przed bossem. Serio.
 jo_demo_3	Ukończone. Zakończenie bez sensu, kozy świetne.
+os_title	Gry z innych sklepów
+os_hint	Pokazuje, co masz w Epic, GOG, Amazon i innych, oraz co z tego masz też na Steam albo wciąż chcesz tam kupić. Czyta tylko pliki launcherów na tym komputerze: bez logowania, bez internetu i niczego tam nie zmienia.
+os_look	Odczytaj ponownie
+os_reading	Odczytywanie plików launcherów …
+os_at	Stan na %1$s.
+os_never	Nic jeszcze nie odczytano.
+os_failed	Odczyt się nie udał. Stara lista zostaje.
+os_empty	Nic tu jeszcze nie ma.
+os_sum	Gry z innych sklepów: %1$s, z tego też na Steam: %2$s, na liście życzeń Steam: %3$s.
+os_library	w twojej bibliotece
+os_wish	na twojej liście życzeń
+os_maybe	prawdopodobnie %1$s
+os_here	Zainstalowana
+os_show_all	Wszystkie
+os_show_steam	Też na Steam
+os_show_wish	Na liście życzeń Steam
+os_show_only	Tylko w innych sklepach
+os_show_twice	W kilku innych sklepach
+os_show_here	Zainstalowane
+os_state_ok	gry: %1$s
+os_state_missing	nie znaleziono na tym komputerze
+os_state_broken	teraz nie da się odczytać, gry z poprzedniego razu: %1$s
+os_phone	Twój PC czyta pliki i wysyła listę. Ten telefon nic z tego nie zapisuje.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

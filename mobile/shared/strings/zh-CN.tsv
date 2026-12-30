@@ -1725,6 +1725,29 @@ jo_failed	电脑没有保存。你的文字还在这里：重新打开笔记前�
 jo_demo_1	停在有两个守卫的桥边。 接下来：找地下室的钥匙。
 jo_demo_2	打首领前先存档。真的。
 jo_demo_3	通关了。结局莫名其妙，山羊很棒。
+os_title	其他商店的游戏
+os_hint	显示你在 Epic、GOG、Amazon 等商店拥有的游戏，以及其中哪些在 Steam 上也有，或还在愿望单里。只读取本电脑上各启动器的文件：无需登录，无需联网，也不会改动任何内容。
+os_look	立即重新读取
+os_reading	正在读取各启动器的文件…
+os_at	数据时间：%1$s。
+os_never	尚未读取任何内容。
+os_failed	读取失败，保留原来的列表。
+os_empty	这里还没有内容。
+os_sum	其他商店的游戏共 %1$s 个，其中 %2$s 个 Steam 上也有，%3$s 个在你的 Steam 愿望单里。
+os_library	在你的库中
+os_wish	在你的愿望单中
+os_maybe	可能%1$s
+os_here	已安装
+os_show_all	全部
+os_show_steam	Steam 上也有
+os_show_wish	在 Steam 愿望单里
+os_show_only	仅在其他商店
+os_show_twice	在多家其他商店
+os_show_here	已安装
+os_state_ok	%1$s 个游戏
+os_state_missing	本电脑上未找到
+os_state_broken	暂时无法读取，沿用上次的 %1$s 个游戏
+os_phone	电脑读取文件并发来列表。这部手机不会保存。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

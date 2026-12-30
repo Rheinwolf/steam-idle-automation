@@ -1725,6 +1725,29 @@ jo_failed	PC が保存できませんでした。入力した文はまだ残っ�
 jo_demo_1	衛兵が2人いる橋で中断。 次は地下室の鍵を探す。
 jo_demo_2	ボスの前にセーブ。絶対に。
 jo_demo_3	クリア。結末は意味不明、ヤギは最高。
+os_title	ほかのストアのゲーム
+os_hint	Epic、GOG、Amazon などで持っているゲームと、そのうち Steam にもあるもの、Steam でまだ買おうとしているものを表示します。この PC にあるランチャーのファイルを読むだけです。ログインもネット接続も不要で、何も変更しません。
+os_look	今すぐ読み直す
+os_reading	ランチャーのファイルを読んでいます…
+os_at	%1$s 時点。
+os_never	まだ何も読み込んでいません。
+os_failed	読み込みに失敗しました。前のリストのままです。
+os_empty	まだ何もありません。
+os_sum	ほかのストアのゲーム %1$s 本。Steam にもあるもの %2$s 本、Steam のウィッシュリストにあるもの %3$s 本。
+os_library	ライブラリにあり
+os_wish	ウィッシュリスト
+os_maybe	おそらく%1$s
+os_here	インストール済み
+os_show_all	すべて
+os_show_steam	Steam にもある
+os_show_wish	Steam のウィッシュリストにある
+os_show_only	ほかのストアだけにある
+os_show_twice	複数のほかのストアにある
+os_show_here	インストール済み
+os_state_ok	%1$s 本
+os_state_missing	この PC にはありません
+os_state_broken	今は読めません。前回の %1$s 本を表示
+os_phone	PC がファイルを読み取って一覧を送ります。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

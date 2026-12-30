@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Your games from other stores, compared with Steam (3.5.6)
+
+- **On Android and iPhone:** the same list with search and filters, also in the demo. Folders are never sent, hidden games stay out, and you decide which phones may see it.
+- The phone gets the names, the stores, whether a game is installed, your hours and the match with Steam. It never gets a folder. Hidden games stay out.
+
 ## Your own notes, ratings and states for every game (3.5.5)
 
 - **On Android and iPhone:** read, write, rate and pin on the couch, also in the demo. If the note was changed on the PC in the meantime, nothing is overwritten; you are told instead. The phone keeps no copy, and you decide which phones may see the notes.

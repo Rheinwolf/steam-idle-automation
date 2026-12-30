@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Deine Spiele aus anderen Läden, verglichen mit Steam (3.5.6)
+
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Ordner werden nie geschickt, ausgeblendete Spiele bleiben draußen, und du bestimmst, welche Handys sie sehen.
+- Das Handy bekommt die Namen, die Läden, ob ein Spiel installiert ist, deine Stunden und den Treffer bei Steam. Ordner bekommt es nie. Ausgeblendete Spiele bleiben draußen.
+
 ## Eigene Notizen, Noten und Stand für jedes Spiel (3.5.5)
 
 - **Auf Android und iPhone:** lesen, schreiben, benoten und anheften vom Sofa aus, auch in der Demo. Wurde die Notiz inzwischen am PC geändert, wird nichts überschrieben, sondern du erfährst es. Das Handy behält keine Kopie, und du bestimmst, welche Handys die Notizen sehen.

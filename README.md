@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.5.3 | See the savegames in your Steam Cloud and copy them to your PC | ✅ |
 | 3.5.4 | The Steam Cloud is really copied, and player numbers know what is usual | ✅ |
 | 3.5.5 | Your own notes, ratings and states for every game | ✅ |
+| 3.5.6 | Your games from other stores, compared with Steam | ✅ |
 
 ## For developers
 

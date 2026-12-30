@@ -1725,6 +1725,29 @@ jo_failed	De pc heeft dit niet opgeslagen. Je tekst staat er nog: kopieer hem vo
 jo_demo_1	Gestopt bij de brug met de twee wachters. Hierna: de sleutel in de kelder zoeken.
 jo_demo_2	Opslaan vóór de eindbaas. Echt.
 jo_demo_3	Uitgespeeld. Het einde slaat nergens op, de geiten waren geweldig.
+os_title	Games uit andere winkels
+os_hint	Toont wat je bezit bij Epic, GOG, Amazon en andere, en wat je daarvan ook op Steam hebt of daar nog wilt kopen. Alleen de bestanden van de launchers op deze pc worden gelezen: geen login, geen internet, en er verandert daar niets.
+os_look	Nu opnieuw lezen
+os_reading	De bestanden van de launchers worden gelezen …
+os_at	Stand van %1$s.
+os_never	Er is nog niets gelezen.
+os_failed	Lezen is mislukt. De oude lijst blijft staan.
+os_empty	Hier staat nog niets.
+os_sum	%1$s games uit andere winkels, %2$s daarvan ook op Steam, %3$s op je Steam-verlanglijst.
+os_library	in je bibliotheek
+os_wish	op je verlanglijst
+os_maybe	waarschijnlijk %1$s
+os_here	Geïnstalleerd
+os_show_all	Alle
+os_show_steam	Ook op Steam
+os_show_wish	Op de Steam-verlanglijst
+os_show_only	Alleen in andere winkels
+os_show_twice	In meerdere andere winkels
+os_show_here	Geïnstalleerd
+os_state_ok	%1$s games
+os_state_missing	niet gevonden op deze pc
+os_state_broken	nu niet leesbaar, %1$s games van de vorige keer
+os_phone	Je pc leest de bestanden en stuurt de lijst. Deze telefoon slaat er niets van op.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

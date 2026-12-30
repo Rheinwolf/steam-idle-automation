@@ -808,6 +808,21 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `jot_never` | `[]` | Notas dos jogos – Nunca lembrar destes jogos (AppIDs separados por vírgulas) (3.5.5) |
 | `jot_desktop` | sim | Notas dos jogos – Mensagem neste PC (3.5.5) |
 | `jot_phone` | não | Notas dos jogos – Mensagem no celular. O aviso traz o nome do jogo e diz que há uma nota. O que você escreveu não aparece. (3.5.5) |
+| `shops_on` | não | Jogos de outras lojas – Ler as listas automaticamente. Só é preciso para as mensagens. Sem isso, os arquivos são lidos quando você abre a página. (3.5.6) |
+| `shops_hours` | 24 | Jogos de outras lojas – Verificar a cada … horas [1–336] (3.5.6) |
+| `shops_tell` | `none` | Jogos de outras lojas – Enviar uma mensagem: `none` = Nunca / `double` = Quando tenho um jogo repetido / `wish` = Quando já tenho um desejado em outra loja / `both` = Ambos (3.5.6) |
+| `shops_order` | `name` | Jogos de outras lojas – Ordem da lista: `name` = Por nome / `shop` = Por loja / `hours` = Primeiro os mais jogados (3.5.6) |
+| `shops_epic` | sim | Jogos de outras lojas – Epic Games Launcher. Conhece seus jogos instalados e geralmente também o resto da sua biblioteca da Epic. (3.5.6) |
+| `shops_galaxy` | sim | Jogos de outras lojas – GOG Galaxy (3.5.6) |
+| `shops_linked` | sim | Jogos de outras lojas – Também o que está vinculado ao GOG Galaxy. Se você vinculou Epic, Xbox, Ubisoft ou outras no Galaxy, os jogos delas também aparecem. A Steam fica de fora. (3.5.6) |
+| `shops_heroic` | sim | Jogos de outras lojas – Heroic Games Launcher. Conhece Epic, GOG e Amazon, também no Linux e no Mac. (3.5.6) |
+| `shops_amazon` | sim | Jogos de outras lojas – Amazon Games (3.5.6) |
+| `shops_loose` | sim | Jogos de outras lojas – Ignorar a edição ao comparar. "Ultimate Edition" ou "GOTY" depois do nome não conta. Essas coincidências levam "provavelmente". Remasters continuam sendo jogos à parte. (3.5.6) |
+| `shops_family` | não | Jogos de outras lojas – Contar jogos emprestados da família Steam (3.5.6) |
+| `shops_wishes` | sim | Jogos de outras lojas – Comparar com minha lista de desejos da Steam. Usa a lista de desejos como este programa a leu por último; a Steam não é consultada para isso. (3.5.6) |
+| `shops_apart` | `[]` | Jogos de outras lojas – Nunca comparar estes jogos. Nomes separados por vírgulas, para jogos que só por acaso têm o mesmo nome. Um clique direito na lista faz o mesmo. (3.5.6) |
+| `shops_desktop` | sim | Jogos de outras lojas – Mensagem neste PC (3.5.6) |
+| `shops_phone` | sim | Jogos de outras lojas – Mensagem no celular (3.5.6) |
 | `dl_on` | sim | Downloads do Steam – Ficar de olho nos downloads do Steam. Lê o que o Steam já grava neste PC e mantém uma lista do que terminou. Nada é perguntado on-line ao Steam. (3.4.6) |
 | `dl_yield` | não | Downloads do Steam – O idle dá lugar aos downloads. Só quando o Steam segura um download por causa do idle. Tempo de jogo, conquistas e cartas pausam até tudo ser baixado e depois continuam sozinhos. Se você permite downloads durante o jogo no Steam, isso não é necessário. (3.4.6) |
 | `dl_power` | `wait` | Downloads do Steam – Downloads e suspensão do PC: `off` = Não têm nada a ver um com o outro / `wait` = O PC fica acordado até tudo ser baixado (recomendado) / `alone` = … e só os downloads também podem desligá-lo depois. O que acontece no fim você decide em “Suspensão do PC”; enquanto nada for escolhido lá, o PC só fica acordado. Downloads que você pausou ou que o Steam planejou para depois não contam. (3.4.6) |
@@ -1033,6 +1048,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_players` (3.5.2) | `all` | Número de jogadores nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes dos seus jogos, quantas pessoas jogam e suas horas. Jogos ocultos ficam de fora. |
 | `remote_cloud` (3.5.3) | `all` | Nuvem Steam nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. Os celulares veem os jogos com a quantidade e o tamanho dos arquivos, nunca nomes ou conteúdo. As cópias vão sempre para o PC. Jogos ocultos ficam de fora. |
 | `remote_jotter` (3.5.5) | `control` | Notas dos jogos nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe tudo o que você escreveu, suas avaliações, os estados e suas horas, sempre criptografados. Ele não guarda nada. Celulares que podem controlar também podem escrever. Jogos ocultos ficam de fora. |
+| `remote_shops` (3.5.6) | `all` | Jogos de outras lojas nos celulares: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe os nomes, as lojas, se um jogo está instalado, suas horas e a coincidência com a Steam. Nunca uma pasta. Jogos ocultos ficam de fora. |
 | `remote_downloads` (3.4.6) | `all` | Quem vê os downloads do Steam: `all` = Todos os celulares pareados / `control` = Só celulares com “Controlar” ou “Admin” / `admin` = Só celulares admin / `off` = Nenhum celular, só este PC. O celular recebe o nome e o tamanho do que o Steam baixa e baixou, a velocidade e se o idle dá lugar. Nenhuma pasta. Um celular com permissão de controle pode fazer o idle dar lugar ou continuar. |
 | `remote_read_log` | sim | Celulares com “Só ver” podem ver o registro |
 | `remote_phone_note` | sim | Mensagem neste PC quando um celular é pareado |

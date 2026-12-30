@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.5.6] – 2026-12-30
+
+### Neu – Deine Spiele aus anderen Läden, verglichen mit Steam
+- **Was gehört mir wo?** „Spiele aus anderen Läden“ listet auf, was du bei Epic, GOG und Amazon besitzt, gelesen aus Epic Games Launcher, GOG Galaxy, Heroic und Amazon Games. Hast du in GOG Galaxy Xbox, Ubisoft oder andere Konten verknüpft, sind deren Spiele auch dabei. Mit Suche, Filtern, deinen Stunden und als CSV-Tabelle.
+- **Nicht doppelt kaufen:** Die Liste zeigt, was du auch auf Steam hast und was auf deiner Steam-Wunschliste steht, obwohl es dir woanders schon gehört.
+- **Ehrlich bei Namen:** Verglichen wird nach Namen. Unterscheidet sich nur die Ausgabe, etwa „Ultimate Edition“, steht „wohl“ dabei, und Remaster bleiben eigene Spiele. Heißen zwei Spiele nur zufällig gleich, beendet ein Rechtsklick den Vergleich.
+- **Auf Wunsch eine Meldung:** wenn du ein Spiel doppelt hast oder dir ein Wunsch woanders schon gehört. Ab Werk aus.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Ordner werden nie geschickt, ausgeblendete Spiele bleiben draußen, und du bestimmst, welche Handys sie sehen.
+- Du öffnest es mit dem Knopf „Spiele aus anderen Läden“ auf der Seite „Statistik“. Gelesen werden nur Dateien, die die Launcher auf diesem PC ablegen: keine Anmeldung, kein Internet, und dort wird nichts verändert. Ein Launcher, der nicht installiert ist, wird einfach übersprungen.
+
 ## [3.5.5] – 2026-12-30
 
 ### Neu – Eigene Notizen, Noten und Stand für jedes Spiel

@@ -315,6 +315,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone:** lesen, schreiben, benoten und anheften vom Sofa aus, auch in der Demo. Wurde die Notiz inzwischen am PC geändert, wird nichts überschrieben, sondern du erfährst es. Das Handy behält keine Kopie, und du bestimmst, welche Handys die Notizen sehen.
 - Du öffnest ihn mit dem Knopf „Merkzettel“ auf der Seite „Statistik“ oder mit „Notiz und Note“ im Menü eines Spiels. Für Erinnerungen muss bekannt sein, welches Spiel läuft; wo Steam das nicht verrät, gehen die Notizen trotzdem.
 
+## 🛍️ Deine Spiele aus anderen Läden, verglichen mit Steam (3.5.6)
+
+- **Was gehört mir wo?** „Spiele aus anderen Läden“ listet auf, was du bei Epic, GOG und Amazon besitzt, gelesen aus Epic Games Launcher, GOG Galaxy, Heroic und Amazon Games. Hast du in GOG Galaxy Xbox, Ubisoft oder andere Konten verknüpft, sind deren Spiele auch dabei. Mit Suche, Filtern, deinen Stunden und als CSV-Tabelle.
+- **Nicht doppelt kaufen:** Die Liste zeigt, was du auch auf Steam hast und was auf deiner Steam-Wunschliste steht, obwohl es dir woanders schon gehört.
+- **Ehrlich bei Namen:** Verglichen wird nach Namen. Unterscheidet sich nur die Ausgabe, etwa „Ultimate Edition“, steht „wohl“ dabei, und Remaster bleiben eigene Spiele. Heißen zwei Spiele nur zufällig gleich, beendet ein Rechtsklick den Vergleich.
+- **Auf Wunsch eine Meldung:** wenn du ein Spiel doppelt hast oder dir ein Wunsch woanders schon gehört. Ab Werk aus.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Ordner werden nie geschickt, ausgeblendete Spiele bleiben draußen, und du bestimmst, welche Handys sie sehen.
+- Du öffnest es mit dem Knopf „Spiele aus anderen Läden“ auf der Seite „Statistik“. Gelesen werden nur Dateien, die die Launcher auf diesem PC ablegen: keine Anmeldung, kein Internet, und dort wird nichts verändert. Ein Launcher, der nicht installiert ist, wird einfach übersprungen.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

@@ -1725,6 +1725,29 @@ jo_failed	Der PC hat das nicht gespeichert. Dein Text steht noch hier: Kopiere i
 jo_demo_1	Aufgehört an der Brücke mit den zwei Wachen. Als Nächstes: den Schlüssel im Keller suchen.
 jo_demo_2	Vor dem Boss speichern. Wirklich.
 jo_demo_3	Durchgespielt. Das Ende ergibt keinen Sinn, die Ziegen waren toll.
+os_title	Spiele aus anderen Läden
+os_hint	Zeigt, was du bei Epic, GOG, Amazon und anderen besitzt, und was davon du auch auf Steam hast oder dort noch kaufen willst. Gelesen werden nur die Dateien der Launcher auf diesem PC: keine Anmeldung, kein Internet, und dort wird nichts verändert.
+os_look	Jetzt neu einlesen
+os_reading	Die Dateien der Launcher werden gelesen …
+os_at	Stand: %1$s.
+os_never	Es wurde noch nichts eingelesen.
+os_failed	Das Einlesen ist fehlgeschlagen. Die alte Liste bleibt.
+os_empty	Hier steht noch nichts.
+os_sum	%1$s Spiele aus anderen Läden, %2$s davon auch auf Steam, %3$s auf deiner Steam-Wunschliste.
+os_library	in deiner Bibliothek
+os_wish	auf deiner Wunschliste
+os_maybe	wohl %1$s
+os_here	Installiert
+os_show_all	Alle
+os_show_steam	Auch auf Steam
+os_show_wish	Auf der Steam-Wunschliste
+os_show_only	Nur in anderen Läden
+os_show_twice	In mehreren anderen Läden
+os_show_here	Installiert
+os_state_ok	%1$s Spiele
+os_state_missing	auf diesem PC nicht gefunden
+os_state_broken	gerade nicht lesbar, %1$s Spiele vom letzten Mal
+os_phone	Dein PC liest die Dateien und schickt die Liste. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "cloud", "action:cloud_look", "action:cloud_save", "action:cloud_stop", "jotter", "action:jot_set", "shops", "action:shops_look", "action:shops_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -96,6 +96,7 @@ final class Demo: @unchecked Sendable {
         case "players": return players(q)
         case "cloud": return cloud(q)
         case "jotter": return jotter(q)
+        case "shops": return otherShops(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -227,7 +228,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -1178,6 +1179,36 @@ final class Demo: @unchecked Sendable {
         cloudAt = Date().addingTimeInterval(-2); cloudCopy = Date()
     }
 
+    // games from other shops (v3.5.6): three of them are the games of this demo, the rest is invented
+    private var shopsAt: Date?
+    private lazy var elsewhere: [OtherRow] = {
+        let steam = rows.filter { !$0.hidden }, epic = "Epic Games", gog = "GOG", amazon = "Amazon Games"
+        let list = [OtherRow("Airship Tax Return", [epic]), OtherRow("Free Every Thursday", [epic, gog]), OtherRow("Good Old Goat", [gog], here: true, minutes: 1260),
+                    OtherRow(steam[0].name, [epic], here: true, minutes: 45, appid: steam[0].appid), OtherRow(steam[2].name + " Ultimate Edition", [gog], appid: steam[2].appid, sure: false),
+                    OtherRow(steam[4].name, [epic, amazon], appid: steam[4].appid), OtherRow("Prime Example", [amazon]), OtherRow("Wishful Thinking Deluxe", [gog], wish: 900000306)]
+        return list.sorted { $0.name.lowercased() < $1.name.lowercased() }
+    }()
+
+    private func otherShops(_ q: (String) -> String) -> JSON {
+        let hidden = Set(rows.filter(\.hidden).map(\.appid)), all = elsewhere.filter { !hidden.contains($0.appid) }
+        let lists: [String: [OtherRow]] = [OtherAsk.all: all, OtherAsk.steam: all.filter { $0.appid > 0 }, OtherAsk.wish: all.filter { $0.wish > 0 }, OtherAsk.only: all.filter { $0.appid == 0 },
+                                           OtherAsk.twice: all.filter { $0.shops.count > 1 }, OtherAsk.here: all.filter(\.here)]
+        let show = OtherAsk.shows.contains(q("show")) ? q("show") : OtherAsk.all, word = q("q")
+        var shown = lists[show] ?? []
+        if !word.isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(word) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), since = shopsAt.map { Date().timeIntervalSince($0) } ?? 99
+        var out: JSON = ["ok": true, "at": max(began - 3600, Int(shopsAt?.timeIntervalSince1970 ?? 0)), "now": Int(Date().timeIntervalSince1970), "running": since < 1.5, "error": "", "show": show]
+        out["launchers"] = [("Epic Games Launcher", "Epic Games"), ("GOG Galaxy", "GOG"), ("Heroic Games Launcher", ""), ("Amazon Games", "Amazon Games")].map { name, shop -> JSON in
+            let n = all.filter { $0.shops.contains(shop) }.count
+            return ["name": name, "state": n > 0 ? "ok" : "missing", "games": n]
+        }
+        out["counts"] = lists.mapValues(\.count) as JSON; out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { g -> JSON in
+            ["name": g.name, "shops": g.shops, "here": g.here, "minutes": g.minutes, "appid": g.appid, "wish": g.wish, "sure": g.sure]
+        }
+        return out
+    }
+
     // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
     private struct Won { var game: Int, n: Int, percent: Double; var points: Double { 100 / percent } }
     private static let trophyNames = ["Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall"]
@@ -1535,6 +1566,8 @@ final class Demo: @unchecked Sendable {
         case "launch_look": launchAt = Date()
         case "players_look": playersAt = Date()
         case "jot_set": try jot(body)
+        case "shops_look": shopsAt = Date()
+        case "shops_stop": shopsAt = nil
         case "players_stop": playersAt = nil
         case "cloud_look": cloudAt = Date()
         case "cloud_save": cloudSave(J.i(body["appid"]))
