@@ -96,11 +96,11 @@ def head(path: Path) -> dict[str, Any]:
         f.seek(max(0, path.stat().st_size - 64))
         if not f.read().rstrip().endswith(b"}"):
             raise ValueError("the end of the file is missing")
-    text = top.decode("utf-8-sig", "ignore")
-    found = re.match(r'\s*\{\s*"about"\s*:\s*', text)
-    if found:
+    text = top.decode("utf-8-sig", "ignore").lstrip()
+    first, colon, rest = text[1:].partition(":")
+    if text.startswith("{") and colon and first.strip() == '"about"':
         try:
-            about = json.JSONDecoder().raw_decode(text, found.end())[0]
+            about = json.JSONDecoder().raw_decode(rest.lstrip())[0]
             if isinstance(about, dict):
                 return about
         except ValueError:
