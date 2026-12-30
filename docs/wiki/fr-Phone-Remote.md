@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Voir lesquels de vos jeux ne sont plus en vente (3.4.7)
+
+- **Aussi sur Android et iPhone :** la page « Plus en vente » dans la bibliothèque montre la même liste. Le téléphone n'en garde rien.
+- Le téléphone reçoit les noms de ces jeux, la date de leur disparition et tes heures de jeu, sur demande aussi ceux de ta liste de souhaits. Les jeux masqués restent exclus.
+
 ## Les téléchargements de Steam en un coup d'œil (3.4.6)
 
 - **Aussi sur Android et iPhone :** la page « Téléchargements Steam » dans la bibliothèque montre la même chose. Un téléphone autorisé à piloter peut faire céder la place à l'idle ou le faire reprendre. Le téléphone n'en garde rien.

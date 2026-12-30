@@ -11,6 +11,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -138,6 +140,7 @@ class PcTest {
         refuses<Refused> { a.trophies(TrophyAsk()) }; assertFalse(a.status().me?.trophies == true)
         refuses<Refused> { a.pile(PileAsk()) }; assertFalse(a.status().me?.pile == true)
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
+        refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -242,6 +245,17 @@ class PcTest {
         val p = until { it.loaded && it.open.isNotEmpty() }; assertEquals(LoadItem.HELD, p.open[0].state); assertTrue(p.open.any { it.state == LoadItem.PAUSED }); assertEquals(p.open.size, p.games); assertTrue(p.waits && !p.way && p.allGames > 3 && p.bigSize > 0 && p.limit > 0)
         a.action("down_way", mapOf("on" to true)); assertTrue(until { it.way }.until > 0); a.action("down_way", mapOf("on" to false)); assertFalse(until { !it.way }.way); a.action("down_look")
         refuses<Refused> { a.action("down_way", mapOf("on" to "yes")) }; refuses<Refused> { a.action("down_burn") }; assertEquals(1, a.downloads(p.items[0].name).total); assertEquals(p.items[1], a.downloads("", 1, 1).items.single())
+        a.manage("leave")
+    }
+
+    /** v3.4.7: what can no longer be bought, from a made-up shop. */
+    @Test fun whatIsNoLongerForSale() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("gone") && a.status().me?.gone == true)
+        suspend fun rest(ask: GoneAsk = GoneAsk(), opened: Boolean = false): GonePage { var p = a.gone(ask, opened = opened); repeat(50) { if (p.running) { delay(200); p = a.gone(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.asked > all.total && all.error.isEmpty()); assertEquals(all.total, GoneAsk.STATES.sumOf(all::count))
+        for (show in GoneAsk.SHOWS) { val p = rest(GoneAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
+        a.action("gone_look"); a.action("gone_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("gone_buy") }
         a.manage("leave")
     }
 

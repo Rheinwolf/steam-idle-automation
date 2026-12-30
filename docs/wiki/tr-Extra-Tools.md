@@ -261,6 +261,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da da:** kütüphanedeki “Steam indirmeleri” sayfası aynısını gösterir. Kontrol yetkisi olan bir telefon idle'ın yol vermesini ya da devam etmesini sağlayabilir. Telefon bunların hiçbirini saklamaz.
 - “İstatistikler” sayfasındaki “Steam indirmeleri” düğmesiyle açılır. Steam'in dosyaları yalnızca okunur, ayarları asla değiştirilmez ve bunun için internette Steam'e hiçbir şey sorulmaz. Ne kadar yakından izlediği, Steam'in bu dosyaları ne sıklıkla yazdığına bağlıdır.
 
+## 🪦 Hangi oyunlarının artık satın alınamadığını gör (3.4.7)
+
+- **Mağazadan ne kayboldu:** “Artık satılmıyor”, kütüphanendeki Steam'in artık satmadığı oyunları üç grupta listeler: Satıştan kalktı, Mağaza sayfası yok, Ülkende yok. Oyunlar sende kalır ve oynamaya devam edebilirsin.
+- **Ne zamandan beri:** Steam bir oyunun ne zaman kaybolduğunu söylemez. Bu yüzden program günde bir kez kendiliğinden bakar ve günü not eder. İlk bakıştan önce kaybolmuş her şey için listede o günden “önce” yazar.
+- **Yanlış alarm yok:** bir oyun ancak 12 saat sonraki ikinci bakışta hâlâ yoksa sayılır. Mağaza oyunlarının çoğunun bir anda kaybolduğunu söylerse hiçbir şey not edilmez.
+- **Mesajlar yalnızca istersen:** bir oyun kaybolduğunda ya da biri geri geldiğinde de. İstek listen de izlenebilir, çünkü oradan kaybolan bir şey artık Steam'den satın alınamaz. İkisi de sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kütüphanedeki “Artık satılmıyor” sayfası aynı listeyi gösterir. Telefon bunların hiçbirini kaydetmez.
+- “İstatistikler” sayfasındaki “Artık satılmıyor” düğmesiyle açılır. Her 200 oyun için Steam'e bir soru gerekir, anahtar ve giriş olmadan. Demolar, test sürümleri ve araçlar sen görmek istemedikçe dışarıda kalır. Liste CSV tablosu olarak kaydedilebilir.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

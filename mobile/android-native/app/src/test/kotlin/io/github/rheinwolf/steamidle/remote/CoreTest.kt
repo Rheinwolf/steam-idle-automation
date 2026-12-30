@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -710,6 +712,17 @@ class CoreTest {
         assertEquals(listOf(5, 2, 30, 30, 30), listOf(p, none, LoadPage(JSONObject("{}")), LoadPage(JSONObject("""{"on":true,"error":"odd"}""")), LoadPage(JSONObject("""{"on":true,"loaded":true,"open":[{"state":"paused"}]}"""))).map { it.soon })
         assertEquals("failed", LoadPage(JSONObject("""{"error":"odd"}""")).error); assertEquals("nosteam", LoadPage(JSONObject("""{"error":"nosteam"}""")).error)
         assertTrue(speedText(12_500_000, true).endsWith("100 Mbit/s")); assertTrue(speedText(5 * 1024 * 1024, false).endsWith("MB/s")); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).downloads)
+    }
+
+    /** v3.4.7: games that can no longer be bought. A day nobody knows stays unknown. */
+    @Test fun whatIsNoLongerForSale() {
+        assertEquals(mapOf("show" to "news", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), GoneAsk(GoneAsk.NEWS, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), GoneAsk().query(0, 50).keys)
+        val p = GonePage(JSONObject("""{"at":5,"running":true,"done":3,"todo":9,"error":"changed","asked":80,"waiting":2,"counts":{"all":3,"unsold":1,"page":1,"region":1,"news":4},"total":3,
+            "items":[{"appid":7,"name":"X","state":"page","since":0,"seen":5,"minutes":90,"wish":true},{"appid":7,"name":"X","state":"back","since":9},{"appid":8,"name":"Y","state":"evaporated"}]}"""))
+        assertTrue(p.running); assertEquals("changed", p.error); assertEquals(listOf(3, 9, 80, 2), listOf(p.done, p.todo, p.asked, p.waiting)); assertEquals(listOf(3, 1, 1, 1, 4), GoneAsk.SHOWS.map(p::count))
+        assertEquals(listOf("page", "back", "unsold"), p.items.map { it.state }); assertTrue(p.items[0].wish && p.items[0].since == 0L); assertEquals(3, p.items.map { it.id }.distinct().size)
+        val none = GonePage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("net", GonePage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).gone)
     }
 
     /** v3.4.4: the pile of shame. What the PC does not know is not zero, and a state from a newer PC still waits. */

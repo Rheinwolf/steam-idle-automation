@@ -39,6 +39,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door alle versie
 | `play_diary.json` (3.4.1) | Welke games je zelf hebt gespeeld, van wanneer tot wanneer. Het blijft op deze pc; gekoppelde telefoons kunnen het bekijken, tenzij je dat uitzet. |
 | `trophies.json` (3.4.3) | Je ontgrendelde prestaties met naam en zeldzaamheid, één lijst per Steam-account. Hij blijft op deze pc; gekoppelde telefoons kunnen hem bekijken zolang je dat niet uitzet. |
 | `shame_pile.json` (3.4.4) | De staten die je zelf hebt ingesteld en hoe hoog de stapel elke dag was, per Steam-account. Het blijft op deze pc; gekoppelde telefoons kunnen de stapel bekijken tenzij je dat uitzet. |
+| `gone_games.json` (3.4.7) | Wat de winkel van Steam het laatst over elk van je games zei, sinds wanneer een game weg is en de laatste wijzigingen, per Steam-account. Het blijft op deze pc; gekoppelde telefoons kunnen de lijst bekijken tenzij je dat uitzet. |
 | `downloads.json` (3.4.6) | Welke games Steam heeft gedownload, met grootte, duur en snelheid, een jaar lang tenzij je iets anders kiest. Het blijft op deze pc; gekoppelde telefoons kunnen het bekijken tenzij je dat uitzet. |
 | `friend_status.json` (3.2.9) | Je Steam-status van vóór de sessie, per Steam-account, zodat die ook na een crash terugkomt. Dit blijft op deze pc. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Je badges, de kaarten daarin en wat de ontbrekende op de markt kosten. |

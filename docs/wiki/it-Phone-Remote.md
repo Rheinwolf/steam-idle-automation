@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Vedere quali dei tuoi giochi non si possono più comprare (3.4.7)
+
+- **Anche su Android e iPhone:** la pagina «Non più in vendita» nella libreria mostra lo stesso elenco. Il telefono non ne salva nulla.
+- Il telefono riceve i nomi di questi giochi, da quando sono spariti e le tue ore di gioco, su richiesta anche quelli della lista dei desideri. I giochi nascosti restano fuori.
+
 ## I download di Steam a colpo d'occhio (3.4.6)
 
 - **Anche su Android e iPhone:** la pagina «Download di Steam» nella libreria mostra le stesse cose. Un telefono che può controllare può far spostare l'idle o farlo riprendere. Il telefono non ne salva nulla.

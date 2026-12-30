@@ -261,6 +261,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Aussi sur Android et iPhone :** la page « Téléchargements Steam » dans la bibliothèque montre la même chose. Un téléphone autorisé à piloter peut faire céder la place à l'idle ou le faire reprendre. Le téléphone n'en garde rien.
 - Vous l'ouvrez avec le bouton « Téléchargements Steam » sur la page « Statistiques ». Les fichiers de Steam sont seulement lus, ses réglages jamais modifiés, et rien n'est demandé en ligne à Steam. La précision dépend de la fréquence à laquelle Steam écrit ces fichiers.
 
+## 🪦 Voir lesquels de vos jeux ne sont plus en vente (3.4.7)
+
+- **Ce qui a disparu du magasin :** « Plus en vente » liste les jeux de votre bibliothèque que Steam ne vend plus, en trois groupes : Plus vendu, Page disparue, Pas dans ton pays. Vous les gardez et pouvez continuer à y jouer.
+- **Depuis quand :** Steam ne dit pas quand un jeu a disparu. Le programme regarde donc de lui-même une fois par jour et note le jour. Pour ce qui avait disparu avant le premier passage, la liste indique « avant » ce jour.
+- **Pas de fausse alerte :** un jeu ne compte que s'il manque encore lors d'un second passage, 12 heures plus tard. Si le magasin prétend que la plupart de vos jeux ont disparu d'un coup, rien n'est noté.
+- **Des messages seulement si vous le voulez :** quand un jeu disparaît, ou aussi quand un jeu revient. Votre liste de souhaits peut être surveillée aussi, car ce qui en disparaît ne peut plus être acheté sur Steam. Les deux sont désactivés tant que vous ne les activez pas.
+- **Aussi sur Android et iPhone :** la page « Plus en vente » dans la bibliothèque montre la même liste. Le téléphone n'en garde rien.
+- Vous l'ouvrez avec le bouton « Plus en vente » sur la page « Statistiques ». Il faut une question à Steam pour 200 jeux, sans clé ni connexion. Démos, versions de test et outils sont laissés de côté sauf si vous voulez les voir. La liste s'enregistre en tableau CSV.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

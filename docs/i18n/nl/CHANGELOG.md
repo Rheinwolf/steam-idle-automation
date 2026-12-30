@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.7] – 2026-12-30
+
+### Nieuw – Zien welke van je games niet meer te koop zijn
+- **Wat uit de winkel is verdwenen:** ‘Niet meer te koop’ toont de games uit je bibliotheek die Steam niet meer verkoopt, in drie groepen: Niet meer verkocht, Winkelpagina weg, Niet in jouw land. Je houdt ze en kunt blijven spelen.
+- **Sinds wanneer:** Steam zegt niet wanneer een game verdween. Daarom kijkt het programma één keer per dag vanzelf en noteert het de dag. Bij alles wat al voor de eerste keer kijken weg was, staat ‘voor’ die dag.
+- **Geen vals alarm:** een game telt pas als hij 12 uur later bij een tweede keer kijken nog steeds ontbreekt. Beweert de winkel dat ineens de meeste van je games weg zijn, dan wordt er niets genoteerd.
+- **Meldingen alleen als je wilt:** als een game verdwijnt, of ook als er een terugkomt. Je verlanglijst kan ook in de gaten worden gehouden, want wat daar verdwijnt, kun je niet meer bij Steam kopen. Beide staan uit tot je ze aanzet.
+- **Ook op Android en iPhone:** de pagina ‘Niet meer te koop’ in de bibliotheek toont dezelfde lijst. De telefoon bewaart er niets van.
+- Je opent hem met de knop ‘Niet meer te koop’ op de pagina ‘Statistieken’. Het kost één vraag aan Steam per 200 games, zonder sleutel en zonder aanmelding. Demo's, testversies en hulpprogramma's blijven weg, tenzij je ze wilt zien. De lijst is op te slaan als CSV-tabel.
+
 ## [3.4.6] – 2026-12-30
 
 ### Nieuw – De downloads van Steam in één oogopslag

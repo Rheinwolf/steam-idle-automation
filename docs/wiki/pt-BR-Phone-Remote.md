@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Ver quais dos seus jogos não dá mais para comprar (3.4.7)
+
+- **Também no Android e no iPhone:** a página “Fora de venda” na biblioteca mostra a mesma lista. O celular não guarda nada disso.
+- O celular recebe os nomes desses jogos, desde quando sumiram e suas horas neles; se quiser, também os da lista de desejos. Jogos ocultos ficam de fora.
+
 ## Os downloads do Steam num relance (3.4.6)
 
 - **No Android e no iPhone também:** a página “Downloads do Steam” na biblioteca mostra o mesmo. Um celular que pode controlar pode fazer o idle dar lugar ou continuar. O celular não guarda nada disso.

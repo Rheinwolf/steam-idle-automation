@@ -1586,6 +1586,30 @@ dn_planned	Prévu par Steam pour %1$s
 dn_install	Nouveau
 dn_update	Mise à jour
 dn_phone	Ton PC envoie les noms et les tailles de ce que Steam télécharge et a téléchargé. Ce téléphone n'en enregistre rien.
+go_title	Plus en vente
+go_hint	Tes jeux qui ont disparu de la boutique Steam. Tu les gardes et peux continuer à y jouer, mais plus personne ne peut les y acheter. Steam ne dit pas quand c'est arrivé : la date est donc le jour où ce programme l'a remarqué.
+go_look	Demander à Steam maintenant
+go_reading	Steam est interrogé …
+go_progress	Steam est interrogé : %1$s jeux sur %2$s
+go_at	État au %1$s.
+go_never	Steam n'a pas encore été interrogé.
+go_empty	Rien ici pour l'instant.
+go_sum	Plus en vente : %1$s jeux sur %2$s.
+go_waiting	Absents en ce moment, une deuxième vérification décidera : %1$s.
+go_since	Depuis
+go_before	avant le %1$s
+go_wish	dans ta liste de souhaits
+go_show_all	Tous
+go_show_news	Remarqués récemment
+go_state_unsold	Plus vendu
+go_state_page	Page disparue
+go_state_region	Pas dans ton pays
+go_state_back	De nouveau en vente
+go_err_nogames	La bibliothèque n'est pas encore chargée.
+go_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
+go_err_limit	Steam a reçu assez de demandes pour l'instant. Reprise possible dans 15 minutes.
+go_err_changed	La boutique Steam ne dit presque rien de tes jeux en ce moment, ou que la plupart ont disparu. C'est très probablement un raté, donc rien n'a été noté.
+go_phone	Ton PC interroge Steam et envoie la liste. Ce téléphone n'enregistre rien.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

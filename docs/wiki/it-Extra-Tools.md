@@ -261,6 +261,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Anche su Android e iPhone:** la pagina «Download di Steam» nella libreria mostra le stesse cose. Un telefono che può controllare può far spostare l'idle o farlo riprendere. Il telefono non ne salva nulla.
 - Si apre con il pulsante «Download di Steam» nella pagina «Statistiche». I file di Steam vengono solo letti, le sue impostazioni mai cambiate, e online non si chiede nulla a Steam. Quanto segue da vicino dipende da quanto spesso Steam scrive quei file.
 
+## 🪦 Vedere quali dei tuoi giochi non si possono più comprare (3.4.7)
+
+- **Che cosa è sparito dal negozio:** «Non più in vendita» elenca i giochi della tua libreria che Steam non vende più, in tre gruppi: Non più venduto, Pagina sparita, Non nel tuo Paese. Restano tuoi e puoi continuare a giocarci.
+- **Da quando:** Steam non dice quando un gioco è sparito. Perciò il programma guarda da solo una volta al giorno e annota il giorno. Per ciò che mancava già prima del primo controllo, l'elenco dice «prima» di quel giorno.
+- **Nessun falso allarme:** un gioco conta solo se manca ancora a un secondo controllo 12 ore dopo. Se il negozio sostiene che la maggior parte dei tuoi giochi è sparita di colpo, non viene annotato nulla.
+- **Messaggi solo se vuoi:** quando un gioco sparisce, o anche quando uno torna. Si può tenere d'occhio anche la lista dei desideri, perché ciò che sparisce da lì non si può più comprare su Steam. Entrambe le cose sono spente finché non le attivi.
+- **Anche su Android e iPhone:** la pagina «Non più in vendita» nella libreria mostra lo stesso elenco. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Non più in vendita» nella pagina «Statistiche». Serve una domanda a Steam ogni 200 giochi, senza chiave e senza accesso. Demo, versioni di prova e strumenti restano fuori, a meno che tu non voglia vederli. L'elenco si può salvare come tabella CSV.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

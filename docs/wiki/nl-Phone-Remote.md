@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Zien welke van je games niet meer te koop zijn (3.4.7)
+
+- **Ook op Android en iPhone:** de pagina ‘Niet meer te koop’ in de bibliotheek toont dezelfde lijst. De telefoon bewaart er niets van.
+- De telefoon krijgt de namen van deze games, sinds wanneer ze weg zijn en jouw uren erin, desgewenst ook die van je verlanglijst. Verborgen games blijven buiten beeld.
+
 ## De downloads van Steam in één oogopslag (3.4.6)
 
 - **Ook op Android en iPhone:** de pagina ‘Steam-downloads’ in de bibliotheek toont hetzelfde. Een telefoon die mag bedienen kan het idlen plaats laten maken of verder laten gaan. De telefoon slaat er niets van op.

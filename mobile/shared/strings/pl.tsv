@@ -1586,6 +1586,30 @@ dn_planned	Zaplanowane przez Steam na %1$s
 dn_install	Nowe
 dn_update	Aktualizacja
 dn_phone	Twój PC wysyła nazwy i rozmiary tego, co Steam pobiera i pobrał. Ten telefon nic z tego nie zapisuje.
+go_title	Już nie do kupienia
+go_hint	Twoje gry, które zniknęły ze sklepu Steam. Zostają u ciebie i możesz grać dalej, ale nikt inny już ich tam nie kupi. Steam nie podaje, kiedy to się stało, więc data to dzień, w którym zauważył to ten program.
+go_look	Zapytaj Steam teraz
+go_reading	Trwa pytanie do Steam …
+go_progress	Pytanie do Steam: %1$s z %2$s gier
+go_at	Stan na %1$s.
+go_never	Steam nie został jeszcze zapytany.
+go_empty	Nic tu jeszcze nie ma.
+go_sum	Już nie do kupienia: %1$s z %2$s gier.
+go_waiting	Teraz ich brak, zdecyduje drugie sprawdzenie: %1$s.
+go_since	Od
+go_before	przed %1$s
+go_wish	na twojej liście życzeń
+go_show_all	Wszystkie
+go_show_news	Ostatnio zauważone
+go_state_unsold	Wycofana ze sprzedaży
+go_state_page	Strona zniknęła
+go_state_region	Nie w twoim kraju
+go_state_back	Znowu w sprzedaży
+go_err_nogames	Biblioteka nie jest jeszcze wczytana.
+go_err_net	Steam nie odpowiedział. Program spróbuje później.
+go_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
+go_err_changed	Sklep Steam nie mówi teraz prawie nic o twoich grach albo podaje, że większość zniknęła. To najpewniej chwilowa usterka, więc nic nie zapisano.
+go_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -452,7 +452,7 @@ class Probe:
 
 API, SHOP, COMMUNITY = "api", "store", "community"
 PROBES: tuple[Probe, ...] = (
-    Probe("price", PUBLIC, API, ("wish_title", "catalog_title", "sc_u_price"), _price),
+    Probe("price", PUBLIC, API, ("wish_title", "catalog_title", "gone_title", "sc_u_price"), _price),
     Probe("details", PUBLIC, SHOP, ("sc_u_free",), _details),
     Probe("page", PUBLIC, SHOP, ("sc_u_counts",), _page),
     Probe("search", PUBLIC, SHOP, ("sc_u_free",), _search),

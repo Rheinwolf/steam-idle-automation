@@ -29,6 +29,7 @@ from .diary_dialog import open_diary
 from .trophies_dialog import open_trophies
 from .pile_dialog import open_pile
 from .downloads_dialog import open_downloads
+from .gone_dialog import open_gone
 from .friends_dialog import open_friends
 from .news_dialog import open_news
 from .rank_view import RankCard
@@ -178,6 +179,9 @@ class StatsPage(ScrollArea):
         self.downloads_btn = PushButton(FIF.DOWNLOAD, mnemonic_safe(plain(t("dl_title"))), body)
         self.downloads_btn.clicked.connect(lambda: open_downloads(self.win))
         top.addWidget(self.downloads_btn)
+        self.gone_btn = PushButton(FIF.SHOPPING_CART, mnemonic_safe(plain(t("gone_title"))), body)
+        self.gone_btn.clicked.connect(lambda: open_gone(self.win))
+        top.addWidget(self.gone_btn)
         self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
         self.friends_btn.clicked.connect(lambda: open_friends(self.win))
         top.addWidget(self.friends_btn)

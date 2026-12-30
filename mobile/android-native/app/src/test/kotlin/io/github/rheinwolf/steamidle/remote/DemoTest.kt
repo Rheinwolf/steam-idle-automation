@@ -23,6 +23,8 @@ import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
+import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -215,6 +217,17 @@ class DemoTest {
         way(false); val r = page(); at += 9_000; assertEquals(r.have, page().have); way(true)
         repeat(3) { at += 60_000; page() }
         val end = page(); assertFalse(end.way); assertEquals(listOf(LoadItem.PAUSED), end.open.map { it.state }); assertEquals(p.total + 2, end.total); assertEquals("", paused()); assertEquals(listOf("Goat Accountant"), page("GOAT").items.map { it.name })
+    }
+
+    /** v3.4.7: invented games that can no longer be bought; every list says the same. */
+    @Test fun whatIsNoLongerForSaleInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.gone); assertTrue(api.ping().has("gone") && api.ping().can("gone_look") && api.ping().can("gone_stop")); assertTrue(api.gone(GoneAsk()).items.isNotEmpty())
+        suspend fun page(ask: GoneAsk = GoneAsk()) = GonePage(own.answer("GET", "gone", ask.query(0, 200)))
+        for (show in GoneAsk.SHOWS) { val p = page(GoneAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.items.all { if (show in GoneAsk.STATES) it.state == show else show == GoneAsk.NEWS || it.state != GoneAsk.BACK }) }
+        val all = page(); assertEquals(all.total, GoneAsk.STATES.sumOf(all::count)); assertTrue(all.asked > all.total && all.items.any { it.since == 0L && it.seen > 0 } && all.items.any { it.wish }); assertEquals(all.items.map { it.since }.sortedDescending(), all.items.map { it.since })
+        assertTrue(page(GoneAsk(GoneAsk.NEWS)).items.let { news -> news.any { it.state == GoneAsk.BACK } && news.all { it.since > 0 } }); assertEquals(listOf("Cancelled Pinball"), page(GoneAsk(words = "PINBALL")).items.map { it.name })
+        assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"gone_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"gone_stop"}""")); assertFalse(page().running)
     }
 
     /** v3.4.4: the demo says the same in every list, and a mark can be taken back. */

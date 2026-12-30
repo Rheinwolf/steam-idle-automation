@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.4.7] – 2026-12-30
+
+### Nouveau – Voir lesquels de vos jeux ne sont plus en vente
+- **Ce qui a disparu du magasin :** « Plus en vente » liste les jeux de votre bibliothèque que Steam ne vend plus, en trois groupes : Plus vendu, Page disparue, Pas dans ton pays. Vous les gardez et pouvez continuer à y jouer.
+- **Depuis quand :** Steam ne dit pas quand un jeu a disparu. Le programme regarde donc de lui-même une fois par jour et note le jour. Pour ce qui avait disparu avant le premier passage, la liste indique « avant » ce jour.
+- **Pas de fausse alerte :** un jeu ne compte que s'il manque encore lors d'un second passage, 12 heures plus tard. Si le magasin prétend que la plupart de vos jeux ont disparu d'un coup, rien n'est noté.
+- **Des messages seulement si vous le voulez :** quand un jeu disparaît, ou aussi quand un jeu revient. Votre liste de souhaits peut être surveillée aussi, car ce qui en disparaît ne peut plus être acheté sur Steam. Les deux sont désactivés tant que vous ne les activez pas.
+- **Aussi sur Android et iPhone :** la page « Plus en vente » dans la bibliothèque montre la même liste. Le téléphone n'en garde rien.
+- Vous l'ouvrez avec le bouton « Plus en vente » sur la page « Statistiques ». Il faut une question à Steam pour 200 jeux, sans clé ni connexion. Démos, versions de test et outils sont laissés de côté sauf si vous voulez les voir. La liste s'enregistre en tableau CSV.
+
 ## [3.4.6] – 2026-12-30
 
 ### Nouveau – Les téléchargements de Steam en un coup d'œil

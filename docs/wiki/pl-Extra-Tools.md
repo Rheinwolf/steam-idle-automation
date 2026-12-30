@@ -261,6 +261,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Także na Androidzie i iPhonie:** strona „Pobieranie w Steam” w bibliotece pokazuje to samo. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca albo ruszyć dalej. Telefon niczego z tego nie zapisuje.
 - Otworzysz to przyciskiem „Pobieranie w Steam” na stronie „Statystyki”. Pliki Steam są tylko czytane, jego ustawienia nigdy nie są zmieniane i o nic nie pyta się Steam przez internet. To, jak dokładnie nadąża, zależy od tego, jak często Steam zapisuje te pliki.
 
+## 🪦 Zobaczyć, których twoich gier nie można już kupić (3.4.7)
+
+- **Co zniknęło ze sklepu:** „Już nie do kupienia” pokazuje gry z twojej biblioteki, których Steam już nie sprzedaje, w trzech grupach: Wycofana ze sprzedaży, Strona zniknęła, Nie w twoim kraju. Zostają twoje i nadal można w nie grać.
+- **Od kiedy:** Steam nie mówi, kiedy gra zniknęła. Dlatego program sam zagląda raz dziennie i zapisuje dzień. Przy wszystkim, czego brakowało już przed pierwszym sprawdzeniem, lista podaje „przed” tym dniem.
+- **Bez fałszywego alarmu:** gra liczy się dopiero, gdy 12 godzin później przy drugim sprawdzeniu nadal jej brakuje. Jeśli sklep twierdzi, że nagle zniknęła większość twoich gier, nic nie jest zapisywane.
+- **Powiadomienia tylko na życzenie:** gdy gra znika, albo także gdy któraś wraca. Można też obserwować listę życzeń, bo tego, co z niej zniknie, nie da się już kupić na Steamie. Jedno i drugie jest wyłączone, dopóki tego nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Już nie do kupienia” w bibliotece pokazuje tę samą listę. Telefon niczego z tego nie zapisuje.
+- Otwiera się przyciskiem „Już nie do kupienia” na stronie „Statystyki”. Kosztuje to jedno pytanie do Steama na 200 gier, bez klucza i bez logowania. Dema, wersje testowe i narzędzia są pomijane, chyba że chcesz je widzieć. Listę można zapisać jako tabelę CSV.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

@@ -39,6 +39,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – tüm sürüm
 | `play_diary.json` (3.4.1) | Hangi oyunları ne zamandan ne zamana kadar kendin oynadığın. Bu bilgisayarda kalır; kapatmadığın sürece eşleşmiş telefonlar bakabilir. |
 | `trophies.json` (3.4.3) | Açılmış başarımların, adları ve nadirlikleriyle; her Steam hesabı için bir liste. Bu bilgisayarda kalır; eşleştirilmiş telefonlar, sen kapatmadıkça buna bakabilir. |
 | `shame_pile.json` (3.4.4) | Elle ayarladığın durumlar ve yığının her günkü yüksekliği, her Steam hesabı için ayrı. Bu PC'de kalır; eşleştirilmiş telefonlar, sen kapatmadıkça yığına bakabilir. |
+| `gone_games.json` (3.4.7) | Steam mağazasının her oyunun hakkında en son ne dediği, bir oyunun ne zamandan beri olmadığı ve son değişiklikler, Steam hesabı başına. Bu bilgisayarda kalır; kapatmadığın sürece eşleşmiş telefonlar listeye bakabilir. |
 | `downloads.json` (3.4.6) | Steam'in hangi oyunları indirdiği, boyutu, süresi ve hızıyla; başka bir şey seçmezsen bir yıl boyunca. Bu PC'de kalır; kapatmadığın sürece eşleşmiş telefonlar bakabilir. |
 | `friend_status.json` (3.2.9) | Her Steam hesabı için oturumdan önceki Steam durumun; çökme sonrasında bile geri gelebilsin diye. Bu PC'de kalır. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Rozetleriniz, içindeki kartlar ve eksiklerin pazardaki fiyatı. |

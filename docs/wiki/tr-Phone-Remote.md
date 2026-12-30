@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Hangi oyunlarının artık satın alınamadığını gör (3.4.7)
+
+- **Android ve iPhone'da da:** kütüphanedeki “Artık satılmıyor” sayfası aynı listeyi gösterir. Telefon bunların hiçbirini kaydetmez.
+- Telefon bu oyunların adlarını, ne zamandan beri olmadıklarını ve senin saatlerini alır; istersen istek listendekileri de. Gizli oyunlar gönderilmez.
+
 ## Steam'in indirmeleri bir bakışta (3.4.6)
 
 - **Android ve iPhone'da da:** kütüphanedeki “Steam indirmeleri” sayfası aynısını gösterir. Kontrol yetkisi olan bir telefon idle'ın yol vermesini ya da devam etmesini sağlayabilir. Telefon bunların hiçbirini saklamaz.

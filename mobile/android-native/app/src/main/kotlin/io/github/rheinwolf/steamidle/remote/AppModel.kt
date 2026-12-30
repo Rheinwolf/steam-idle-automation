@@ -85,6 +85,7 @@ import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
+import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -620,6 +621,10 @@ class AppModel(
     /** Steam's downloads, for the phones the PC allows it (v3.4.6). */
     val downloadsOn get() = has("downloads") && status?.me?.downloads == true
     suspend fun downloads(words: String, offset: Int = 0, limit: Int = 50) = ask { it.downloads(words, offset, limit) }
+
+    /** The games that can no longer be bought, for the phones the PC allows it (v3.4.7). */
+    val goneOn get() = has("gone") && status?.me?.gone == true
+    suspend fun gone(ask: GoneAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.gone(ask, offset, limit, opened) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

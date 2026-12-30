@@ -83,7 +83,7 @@ class QtCheckTest(unittest.TestCase):
         self.assertEqual(len(self.asked[0]), 26)
         self.assertEqual(d.head.text(), "2 of 4 answers are as expected · different: 1 · without a usable answer: 1 · not asked: 23")
         got = self.cells(d)
-        self.assertEqual(got["price"][:3], ["Prices in the shop", "As expected", Translator("en")("wish_title") + ", " + Translator("en")("catalog_title") + ", Price goal"])
+        self.assertEqual(got["price"][:3], ["Prices in the shop", "As expected", Translator("en")("wish_title") + ", " + Translator("en")("catalog_title") + ", " + Translator("en")("gone_title") + ", Price goal"])
         self.assertEqual(got["page"][1], "As expected (slow)")
         self.assertEqual((got["market"][1], got["market"][3]), ("Steam answers differently", ""))
         self.assertEqual(got["servers"][1], "Switched off")

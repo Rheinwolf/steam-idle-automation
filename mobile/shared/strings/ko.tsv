@@ -1586,6 +1586,30 @@ dn_planned	Steam 예정: %1$s
 dn_install	신규
 dn_update	업데이트
 dn_phone	PC는 Steam이 다운로드 중이거나 다운로드한 항목의 이름과 크기를 보냅니다. 이 휴대폰은 저장하지 않습니다.
+go_title	더 이상 판매되지 않음
+go_hint	Steam 상점에서 사라진 내 게임입니다. 게임은 그대로 남아 계속 할 수 있지만, 다른 사람은 더 이상 그곳에서 살 수 없습니다. Steam은 언제 사라졌는지 알려 주지 않으므로 날짜는 이 프로그램이 알아챈 날입니다.
+go_look	지금 Steam에 묻기
+go_reading	Steam에 묻는 중 …
+go_progress	Steam에 묻는 중: 게임 %2$s개 중 %1$s개
+go_at	기준: %1$s.
+go_never	아직 Steam에 묻지 않았습니다.
+go_empty	아직 아무것도 없습니다.
+go_sum	더 이상 판매되지 않음: 게임 %2$s개 중 %1$s개.
+go_waiting	지금 보이지 않아 다시 확인할 게임: %1$s개.
+go_since	언제부터
+go_before	%1$s 이전
+go_wish	찜 목록에 있음
+go_show_all	전체
+go_show_news	최근 변화
+go_state_unsold	판매 종료
+go_state_page	상점 페이지 없음
+go_state_region	내 나라에서는 안 팖
+go_state_back	다시 판매 중
+go_err_nogames	라이브러리를 아직 불러오지 않았습니다.
+go_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.
+go_err_limit	지금은 Steam에 너무 많이 물었습니다. 15분 뒤에 계속할 수 있습니다.
+go_err_changed	Steam 상점이 지금 내 게임에 대해 거의 답하지 않거나 대부분 사라졌다고 합니다. 일시적인 오류일 가능성이 커서 아무것도 기록하지 않았습니다.
+go_phone	PC가 Steam에 물어보고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

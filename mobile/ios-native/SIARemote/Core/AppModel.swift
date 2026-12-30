@@ -991,6 +991,17 @@ final class AppModel {
     func lookAtDownloads() async -> Bool { await roomAction("down_look", [:]) }
     func makeWay(_ on: Bool) async -> Bool { await roomAction("down_way", ["on": on]) }
 
+    /// The games that can no longer be bought, for the phones the PC allows it (v3.4.7).
+    var goneOn: Bool { ping?.canGone == true && status?.me?.gone == true }
+
+    func gone(_ ask: GoneAsk, offset: Int, limit: Int, opened: Bool) async -> GonePage? {
+        guard let pc = current, goneOn, let p = try? await api(pc).gone(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `gone_look` or `gone_stop`; the page itself shows what happens.
+    func goneDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

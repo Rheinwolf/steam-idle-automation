@@ -1586,6 +1586,30 @@ dn_planned	Von Steam geplant für %1$s
 dn_install	Neu
 dn_update	Update
 dn_phone	Dein PC schickt die Namen und Größen von dem, was Steam lädt und geladen hat. Dieses Handy speichert nichts davon.
+go_title	Nicht mehr zu kaufen
+go_hint	Spiele von dir, die aus Steams Shop verschwunden sind. Du behältst sie und kannst weiterspielen, aber sonst kann sie dort niemand mehr kaufen. Steam sagt nicht, wann das war. Das Datum ist deshalb der Tag, an dem es diesem Programm aufgefallen ist.
+go_look	Jetzt bei Steam nachsehen
+go_reading	Steam wird gefragt …
+go_progress	Steam wird gefragt: %1$s von %2$s Spielen
+go_at	Stand: %1$s.
+go_never	Steam wurde noch nicht gefragt.
+go_empty	Hier steht noch nichts.
+go_sum	Nicht mehr zu kaufen: %1$s von %2$s Spielen.
+go_waiting	Fehlen gerade, ein zweiter Blick entscheidet: %1$s.
+go_since	Seit
+go_before	vor dem %1$s
+go_wish	auf deiner Wunschliste
+go_show_all	Alle
+go_show_news	Zuletzt bemerkt
+go_state_unsold	Nicht mehr im Verkauf
+go_state_page	Shopseite weg
+go_state_region	Nicht in deinem Land
+go_state_back	Wieder zu kaufen
+go_err_nogames	Die Bibliothek ist noch nicht geladen.
+go_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
+go_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weiter.
+go_err_changed	Steams Shop sagt gerade fast nichts zu deinen Spielen oder dass die meisten weg sind. Das ist sehr wahrscheinlich ein Aussetzer, deshalb wurde nichts vermerkt.
+go_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

@@ -1586,6 +1586,30 @@ dn_planned	Planejado pelo Steam para %1$s
 dn_install	Novo
 dn_update	Atualização
 dn_phone	Seu PC envia os nomes e tamanhos do que a Steam baixa e já baixou. Este celular não guarda nada disso.
+go_title	Fora de venda
+go_hint	Jogos seus que sumiram da loja da Steam. Você fica com eles e pode continuar jogando, mas ninguém mais pode comprá-los lá. A Steam não diz quando isso aconteceu, então a data é o dia em que este programa percebeu.
+go_look	Perguntar à Steam agora
+go_reading	Perguntando à Steam …
+go_progress	Perguntando à Steam: %1$s de %2$s jogos
+go_at	Dados de %1$s.
+go_never	A Steam ainda não foi consultada.
+go_empty	Ainda não há nada aqui.
+go_sum	Fora de venda: %1$s de %2$s jogos.
+go_waiting	Faltam agora, uma segunda verificação decide: %1$s.
+go_since	Desde
+go_before	antes de %1$s
+go_wish	na sua lista de desejos
+go_show_all	Todos
+go_show_news	Percebidos há pouco
+go_state_unsold	Não é mais vendido
+go_state_page	Página sumiu
+go_state_region	Não no seu país
+go_state_back	À venda de novo
+go_err_nogames	A biblioteca ainda não foi carregada.
+go_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
+go_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continuar em 15 minutos.
+go_err_changed	A loja da Steam quase não diz nada sobre seus jogos agora, ou diz que a maioria sumiu. Muito provavelmente é uma falha passageira, então nada foi anotado.
+go_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

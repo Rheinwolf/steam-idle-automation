@@ -552,6 +552,7 @@ steam-idle serve playtime
 | 3.4.4 | Work off your pile of shame | ✅ |
 | 3.4.5 | “Trophy cabinet” fills without the achievements mode, and “Pile of shame” knows your real pace | ✅ |
 | 3.4.6 | Steam's downloads at a glance | ✅ |
+| 3.4.7 | See which of your games can no longer be bought | ✅ |
 
 ## For developers
 

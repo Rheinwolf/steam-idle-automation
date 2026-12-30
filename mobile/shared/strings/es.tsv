@@ -1586,6 +1586,30 @@ dn_planned	Programada por Steam para %1$s
 dn_install	Nuevo
 dn_update	Actualización
 dn_phone	Tu PC envía los nombres y tamaños de lo que Steam descarga y ha descargado. Este móvil no guarda nada.
+go_title	Ya no se vende
+go_hint	Juegos tuyos que han desaparecido de la tienda de Steam. Los conservas y puedes seguir jugando, pero nadie más puede comprarlos allí. Steam no dice cuándo ocurrió, así que la fecha es el día en que este programa lo notó.
+go_look	Preguntar a Steam ahora
+go_reading	Preguntando a Steam …
+go_progress	Preguntando a Steam: %1$s de %2$s juegos
+go_at	Datos del %1$s.
+go_never	Aún no se ha preguntado a Steam.
+go_empty	Aquí aún no hay nada.
+go_sum	Ya no se venden: %1$s de %2$s juegos.
+go_waiting	Faltan ahora, decide una segunda mirada: %1$s.
+go_since	Desde
+go_before	antes del %1$s
+go_wish	en tu lista de deseados
+go_show_all	Todos
+go_show_news	Notado últimamente
+go_state_unsold	Ya no se vende
+go_state_page	Página desaparecida
+go_state_region	No en tu país
+go_state_back	De nuevo a la venta
+go_err_nogames	La biblioteca aún no está cargada.
+go_err_net	Steam no respondió. El programa lo intentará más tarde.
+go_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
+go_err_changed	La tienda de Steam no dice casi nada de tus juegos ahora mismo, o dice que la mayoría ha desaparecido. Seguramente es un fallo pasajero, así que no se anotó nada.
+go_phone	Tu PC pregunta a Steam y envía la lista. Este móvil no guarda nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

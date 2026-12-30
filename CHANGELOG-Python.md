@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.7] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +27 (`tests/test_gone.py`, `tests/test_qt_gone.py`)
+
 ## [3.4.6] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

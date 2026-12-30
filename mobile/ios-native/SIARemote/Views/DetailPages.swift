@@ -40,6 +40,7 @@ struct RoutePage: View {
         case .trophies: TrophiesView()
         case .pile: PileView()
         case .downloads: DownloadsView()
+        case .gone: GoneView()
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -360,6 +361,7 @@ private struct LibraryPage: View {
         if model.trophiesOn { PageLink(route: .trophies, title: t("tr_title"), icon: "medal.fill") }
         if model.pileOn { PageLink(route: .pile, title: t("pl_title"), icon: "books.vertical.fill") }
         if model.downloadsOn { PageLink(route: .downloads, title: t("dn_title"), icon: "arrow.down.circle.fill") }
+        if model.goneOn { PageLink(route: .gone, title: t("go_title"), icon: "cart.badge.minus") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }

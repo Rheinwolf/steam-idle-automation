@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.4.7] – 2026-12-30
+
+### Novità – Vedere quali dei tuoi giochi non si possono più comprare
+- **Che cosa è sparito dal negozio:** «Non più in vendita» elenca i giochi della tua libreria che Steam non vende più, in tre gruppi: Non più venduto, Pagina sparita, Non nel tuo Paese. Restano tuoi e puoi continuare a giocarci.
+- **Da quando:** Steam non dice quando un gioco è sparito. Perciò il programma guarda da solo una volta al giorno e annota il giorno. Per ciò che mancava già prima del primo controllo, l'elenco dice «prima» di quel giorno.
+- **Nessun falso allarme:** un gioco conta solo se manca ancora a un secondo controllo 12 ore dopo. Se il negozio sostiene che la maggior parte dei tuoi giochi è sparita di colpo, non viene annotato nulla.
+- **Messaggi solo se vuoi:** quando un gioco sparisce, o anche quando uno torna. Si può tenere d'occhio anche la lista dei desideri, perché ciò che sparisce da lì non si può più comprare su Steam. Entrambe le cose sono spente finché non le attivi.
+- **Anche su Android e iPhone:** la pagina «Non più in vendita» nella libreria mostra lo stesso elenco. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Non più in vendita» nella pagina «Statistiche». Serve una domanda a Steam ogni 200 giochi, senza chiave e senza accesso. Demo, versioni di prova e strumenti restano fuori, a meno che tu non voglia vederli. L'elenco si può salvare come tabella CSV.
+
 ## [3.4.6] – 2026-12-30
 
 ### Novità – I download di Steam a colpo d'occhio

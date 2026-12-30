@@ -157,6 +157,8 @@ struct Ping {
     var canPile: Bool { capabilities.contains("pile") }
     /// What Steam loads and has loaded (PC v3.4.6+).
     var canDownloads: Bool { capabilities.contains("downloads") }
+    /// What can no longer be bought (PC v3.4.7+).
+    var canGone: Bool { capabilities.contains("gone") }
     /// The screenshots and copies of them (PC v3.3.8+).
     var canShots: Bool { capabilities.contains("shots") }
     /// The Steam level (PC v3.3.5+).
@@ -228,10 +230,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false, downloads = false
+    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false, shots = false, room = false, diary = false, trophies = false, pile = false, downloads = false, gone = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"]); downloads = J.b(j["downloads"])
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"]); shots = J.b(j["shots"]); room = J.b(j["room"]); diary = J.b(j["diary"]); trophies = J.b(j["trophies"]); pile = J.b(j["pile"]); downloads = J.b(j["downloads"]); gone = J.b(j["gone"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }

@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.7] – 2026-12-30
+
+### Yeni – Hangi oyunlarının artık satın alınamadığını gör
+- **Mağazadan ne kayboldu:** “Artık satılmıyor”, kütüphanendeki Steam'in artık satmadığı oyunları üç grupta listeler: Satıştan kalktı, Mağaza sayfası yok, Ülkende yok. Oyunlar sende kalır ve oynamaya devam edebilirsin.
+- **Ne zamandan beri:** Steam bir oyunun ne zaman kaybolduğunu söylemez. Bu yüzden program günde bir kez kendiliğinden bakar ve günü not eder. İlk bakıştan önce kaybolmuş her şey için listede o günden “önce” yazar.
+- **Yanlış alarm yok:** bir oyun ancak 12 saat sonraki ikinci bakışta hâlâ yoksa sayılır. Mağaza oyunlarının çoğunun bir anda kaybolduğunu söylerse hiçbir şey not edilmez.
+- **Mesajlar yalnızca istersen:** bir oyun kaybolduğunda ya da biri geri geldiğinde de. İstek listen de izlenebilir, çünkü oradan kaybolan bir şey artık Steam'den satın alınamaz. İkisi de sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kütüphanedeki “Artık satılmıyor” sayfası aynı listeyi gösterir. Telefon bunların hiçbirini kaydetmez.
+- “İstatistikler” sayfasındaki “Artık satılmıyor” düğmesiyle açılır. Her 200 oyun için Steam'e bir soru gerekir, anahtar ve giriş olmadan. Demolar, test sürümleri ve araçlar sen görmek istemedikçe dışarıda kalır. Liste CSV tablosu olarak kaydedilebilir.
+
 ## [3.4.6] – 2026-12-30
 
 ### Yeni – Steam'in indirmeleri bir bakışta
