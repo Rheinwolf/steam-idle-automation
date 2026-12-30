@@ -1521,6 +1521,42 @@ tr_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15
 tr_err_changed	Steam responde, pero ya no dice lo raros que son los logros.
 tr_err_private	Steam no muestra logros. Pon «Detalles de los juegos» en público en la privacidad de Steam.
 tr_phone	Tu PC pregunta a Steam y envía la lista. Este móvil no guarda nada.
+pl_title	Pila de la vergüenza
+pl_look	Calcular de nuevo
+pl_reading	Contando la pila …
+pl_failed	Las horas de tu biblioteca aún no están. Carga la lista de juegos en el PC y vuelve a mirar.
+pl_empty	La pila está vacía. O has terminado, o no estás contando con sinceridad.
+pl_sum	Juegos en la pila: %1$s, tiempo restante: %2$s
+pl_unknown	sin duración conocida: %1$s
+pl_pace	con %1$s h por semana tardas %2$s
+pl_never	a tu ritmo actual: nunca
+pl_trend	desde el %1$s: %2$s juegos
+pl_share	Completado: %1$s %%
+pl_no_times	Aún no se conoce ninguna duración. Escribe una clave gratuita de IGDB en los ajustes de la biblioteca, o haz clic derecho en un juego para poner su duración.
+pl_order	Orden: %1$s. Se puede cambiar en los ajustes.
+pl_own	Horas propias
+pl_need	Duración
+pl_left	Tiempo restante
+pl_played	Jugado de verdad por última vez
+pl_mark	Poner estado …
+pl_date_lately	en las últimas 2 semanas
+pl_date_idled	desconocido, en idle desde entonces
+pl_date_none	nunca, que se sepa
+pl_order_near	Primero el más avanzado
+pl_order_short	Primero el que antes se acaba
+pl_order_old	Primero el que más espera
+pl_order_long	Primero el más largo
+pl_show_next	Qué acabar a continuación
+pl_show_all	Todos los juegos
+pl_state_new	Sin tocar
+pl_state_going	Jugando
+pl_state_stalled	A medias
+pl_state_done	Acabado
+pl_state_full	Dominado
+pl_state_dropped	Abandonado
+pl_state_endless	Sin final
+pl_state_auto	Decidir automáticamente
+pl_phone	Tu PC envía qué juegos nunca has tocado o acabado y cuánto durarían. Este móvil no guarda nada.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

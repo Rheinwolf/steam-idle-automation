@@ -539,6 +539,7 @@ steam-idle serve playtime
 | 3.4.1 | Un diario de lo que jugaste de verdad | ✅ |
 | 3.4.2 | «Hacer sitio» y «Diario de juego» dicen lo mismo, y nada se va sin preguntar | ✅ |
 | 3.4.3 | Una vitrina con tus logros más raros | ✅ |
+| 3.4.4 | Acabar con la pila de la vergüenza | ✅ |
 
 ## Comunidad
 

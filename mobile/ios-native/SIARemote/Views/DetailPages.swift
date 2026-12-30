@@ -38,6 +38,7 @@ struct RoutePage: View {
         case .room: RoomView()
         case .diary: DiaryView()
         case .trophies: TrophiesView()
+        case .pile: PileView()
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -356,6 +357,7 @@ private struct LibraryPage: View {
         if model.ping?.canReview == true { PageLink(route: .review(.cover), title: t("rv_button"), icon: "folder.fill") }
         if model.diaryOn { PageLink(route: .diary, title: t("dy_title"), icon: "book.closed.fill") }
         if model.trophiesOn { PageLink(route: .trophies, title: t("tr_title"), icon: "medal.fill") }
+        if model.pileOn { PageLink(route: .pile, title: t("pl_title"), icon: "books.vertical.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }

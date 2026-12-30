@@ -539,6 +539,7 @@ steam-idle serve playtime
 | 3.4.1 | Un diario di ciò che hai giocato davvero | ✅ |
 | 3.4.2 | «Fare spazio» e «Diario di gioco» dicono la stessa cosa, e niente se ne va senza chiedere | ✅ |
 | 3.4.3 | Una bacheca con i tuoi achievement più rari | ✅ |
+| 3.4.4 | Smaltire la pila della vergogna | ✅ |
 
 ## Comunità
 

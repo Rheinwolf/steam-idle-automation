@@ -1521,6 +1521,42 @@ tr_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continu
 tr_err_changed	A Steam responde, mas não diz mais quão raras são as conquistas.
 tr_err_private	A Steam não mostra conquistas. Deixe "Detalhes dos jogos" como público na privacidade da Steam.
 tr_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
+pl_title	Pilha da vergonha
+pl_look	Calcular de novo
+pl_reading	A pilha está sendo contada …
+pl_failed	As horas da sua biblioteca ainda não chegaram. Carregue a lista de jogos no PC e olhe de novo.
+pl_empty	A pilha está vazia. Ou você terminou tudo, ou não está contando com honestidade.
+pl_sum	Jogos na pilha: %1$s, tempo restante: %2$s
+pl_unknown	sem duração conhecida: %1$s
+pl_pace	com %1$s h por semana leva %2$s
+pl_never	no seu ritmo atual: nunca
+pl_trend	desde %1$s: %2$s jogos
+pl_share	Concluído: %1$s %%
+pl_no_times	Ainda não há durações conhecidas. Digite uma chave gratuita do IGDB nas configurações da biblioteca, ou clique com o botão direito em um jogo para digitar a duração.
+pl_order	Ordem: %1$s. Ela pode ser mudada nas configurações.
+pl_own	Horas próprias
+pl_need	Duração
+pl_left	Tempo restante
+pl_played	Realmente jogado por último
+pl_mark	Definir estado …
+pl_date_lately	nas últimas 2 semanas
+pl_date_idled	desconhecido, em idle desde então
+pl_date_none	nunca, até onde se sabe
+pl_order_near	Primeiro o mais avançado
+pl_order_short	Primeiro o que termina mais rápido
+pl_order_old	Primeiro o que espera há mais tempo
+pl_order_long	Primeiro o mais longo
+pl_show_next	O que terminar em seguida
+pl_show_all	Todos os jogos
+pl_state_new	Nunca tocado
+pl_state_going	Jogando
+pl_state_stalled	Largado
+pl_state_done	Terminado
+pl_state_full	Dominado
+pl_state_dropped	Abandonado
+pl_state_endless	Sem fim
+pl_state_auto	Decidir automaticamente
+pl_phone	Seu PC envia quais jogos você nunca tocou ou terminou e quanto tempo levariam. Este celular não guarda nada disso.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

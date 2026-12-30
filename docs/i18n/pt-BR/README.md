@@ -539,6 +539,7 @@ steam-idle serve playtime
 | 3.4.1 | Um diário do que você jogou de verdade | ✅ |
 | 3.4.2 | “Liberar espaço” e “Diário de jogo” dizem o mesmo, e nada sai sem perguntar | ✅ |
 | 3.4.3 | Uma estante com as suas conquistas mais raras | ✅ |
+| 3.4.4 | Dar conta da pilha da vergonha | ✅ |
 
 ## Comunidade
 

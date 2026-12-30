@@ -8,6 +8,17 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.4] – 2026-12-30
+
+### Yeni – Utanç yığınını eritmek
+- **Hâlâ bekleyenler:** “Utanç yığını” tüm kütüphaneni şu gruplara ayırır: Hiç dokunulmamış, Oynuyorum, Yarım kalmış, Bitmiş, Ustalaşılmış, Vazgeçilmiş, Sonu yok.
+- **Yalnızca gerçekten oynadığın sayılır:** idle süresi düşülür ve bu programın açtığı başarımlar sayılmaz. Kimsenin oynamadığı %100'lük bir oyun yığında kalır.
+- **Sırada ne bitirilmeli:** oyunlar seçtiğin sırada, her biri kalan süresiyle. Tüm yığının kaç saat istediğini ve senin temponla ne zaman biteceğini de görürsün.
+- **Senin sözün geçer:** bir oyunun durumunu ve bitirme süresini elle ayarlayabilir, tek tek oyunları dışarıda bırakabilir ve listeleri CSV tablosu olarak kaydedebilirsin.
+- **Mesajlar yalnızca istersen:** bir oyunu bitirdiğinde ve haftada ya da ayda bir yığının durumu için. İkisi de sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kütüphanedeki “Utanç yığını” sayfası aynı listeleri gösterir. Kontrol yetkisi olan bir telefon bir oyunun durumunu da ayarlayabilir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Utanç yığını” düğmesiyle açılır. Bunun için Steam'e hiçbir şey sorulmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da senden gelir; onlar olmadan da hiç dokunmadıklarını görürsün.
+
 ## [3.4.3] – 2026-12-30
 
 ### Yeni – En nadir başarımların için bir kupa dolabı

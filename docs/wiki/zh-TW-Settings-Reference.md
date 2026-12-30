@@ -696,6 +696,27 @@
 | `trophy_pause` | 1 | 獎盃櫃 – 兩次查詢的間隔（秒） [0.5–30] (3.4.3) |
 | `trophy_desktop` | 開 | 獎盃櫃 – 在這台電腦上顯示訊息 (3.4.3) |
 | `trophy_phone` | 開 | 獎盃櫃 – 在手機上顯示訊息 (3.4.3) |
+| `pile_on` | 開 | 積灰遊戲堆 – 關注這堆遊戲. 每天查看幾次，並每天記錄一次堆有多高，供圖表和訊息使用。不會為此向 Steam 查詢。 (3.4.4) |
+| `pile_touch` | 15 | 積灰遊戲堆 – 真正玩過不到 … 分鐘 = 從沒碰過 [0–600] (3.4.4) |
+| `pile_rest` | 60 | 積灰遊戲堆 – … 天沒玩就算擱置 [1–3650] (3.4.4) |
+| `pile_time` | `main` | 積灰遊戲堆 – 採用哪種破關時數: `main` = 主線（建議） / `extra` = 主線加支線 / `full` = 全部（100 %）. 如果沒有，就用最接近的另一種。你自己填寫的時數一律優先。 (3.4.4) |
+| `pile_done` | 100 | 積灰遊戲堆 – 達到破關時數的 … % 即算破關 [10–500]. Steam 不會說明你是否看過片尾名單，所以只能看時數。如果某款遊戲不對，請在清單中手動設定。 (3.4.4) |
+| `pile_full` | 開 | 積灰遊戲堆 – 全部成就 = 精通. 僅限你自己解鎖的。由本程式解鎖過成就的遊戲不算，從沒玩過的遊戲也不算。 (3.4.4) |
+| `pile_guess` | 0 | 積灰遊戲堆 – 沒有已知時數的遊戲：以 … 小時計（0 = 保持未知） [0–1000]. 用於剩餘時間和「已破關」。這類時數帶有 ~。 (3.4.4) |
+| `pile_igdb` | 開 | 積灰遊戲堆 – 向 IGDB 查詢缺少的時數. 僅在你有自己的免費 IGDB 金鑰時，與遊戲庫破關時數用的是同一個。沒有時只用已儲存的和你自己的時數。 (3.4.4) |
+| `pile_going` | 開 | 積灰遊戲堆 – 我正在玩的遊戲也算在堆裡 (3.4.4) |
+| `pile_free` | 關 | 積灰遊戲堆 – 計入免費遊戲 (3.4.4) |
+| `pile_family` | 關 | 積灰遊戲堆 – 計入從 Steam 家庭借來的遊戲 (3.4.4) |
+| `pile_never` | `[]` | 積灰遊戲堆 – 不放進堆裡. AppID，以逗號分隔：例如跑分軟體和工具。 (3.4.4) |
+| `pile_order` | `near` | 積灰遊戲堆 – 接下來破關什麼: `near` = 進度最高的優先 / `short` = 最快能破關的優先 / `old` = 等得最久的優先 / `long` = 剩餘最長的優先 (3.4.4) |
+| `pile_next_max` | 0 | 積灰遊戲堆 – 只推薦剩餘不超過 … 小時的遊戲（0 = 不限） [0–10000] (3.4.4) |
+| `pile_pace` | 0 | 積灰遊戲堆 – 我每週玩 … 小時（0 = 自動計算） [0–168]. 根據你的遊戲日記計算；日記還不夠久時，用 Steam 最近兩週的資料。掛機不算玩。 (3.4.4) |
+| `pile_pace_days` | 30 | 積灰遊戲堆 – 根據最近 … 天計算 [7–365] (3.4.4) |
+| `pile_cheer` | 關 | 積灰遊戲堆 – 我破關時通知我 (3.4.4) |
+| `pile_report` | `none` | 積灰遊戲堆 – 傳送總結: `none` = 從不 / `week` = 每週一 / `month` = 每月一號 (3.4.4) |
+| `pile_hour` | 9 | 積灰遊戲堆 – 總結不早於 … 點 [0–23] (3.4.4) |
+| `pile_desktop` | 開 | 積灰遊戲堆 – 在這台電腦上顯示訊息 (3.4.4) |
+| `pile_phone` | 開 | 積灰遊戲堆 – 在手機上顯示訊息 (3.4.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
@@ -896,6 +917,7 @@
 | `remote_room` (3.4.0) | `all` | 誰能看到硬碟和已安裝的遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到每個硬碟的簡稱和剩餘空間，以及每款遊戲的名稱、大小、自己的小時數、上次遊玩和存檔備份時間。不含資料夾。手機無法解除安裝任何內容。 |
 | `remote_diary` (3.4.1) | `all` | 誰能看到遊戲日記: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你何時玩了哪款遊戲、玩了多久，以及遊戲庫的真實時數。無法從手機變更或刪除任何內容。 |
 | `remote_trophies` (3.4.3) | `all` | 手機上的獎盃櫃: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你最稀有成就的名稱及其遊戲、分數和總數。隱藏的遊戲不會包含在內。 |
+| `remote_pile` (3.4.4) | `all` | 誰能看到積灰遊戲堆: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你的遊戲名稱及其狀態、你自己的時數、破關時數和你上次真正遊玩的時間。它也可以設定遊戲的狀態。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -939,7 +961,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

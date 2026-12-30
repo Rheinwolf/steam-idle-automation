@@ -109,6 +109,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "room" -> room(query)
             "diary" -> diary(query)
             "trophies" -> trophies(query)
+            "pile" -> pile(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -124,9 +125,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -159,7 +160,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -410,6 +411,39 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         val id = body.optInt("appid") - 900000200
         if (id !in 1..9 && id !in 12..14 || body.opt("on") !is Boolean) throw Refused(400, "unknown game")
         if (body.optBoolean("on")) never += id else never -= id
+    }
+
+    // the pile of shame (v3.4.4): the invented games with invented playthrough times; the idling of the demo does not count here either
+    private var pileAt = 0L
+    private val pileMarks = mutableMapOf<Int, String>()
+    private val pileOwn = rows.mapIndexed { i, r -> (r.hours * 60).toInt().let { if (i % 3 == 0) it else it * (45 - i % 10 * 3) / 100 } }
+    private fun pile(ask: Map<String, String>): JSONObject {
+        class Waits(val row: Row, val i: Int) {
+            val own = pileOwn[i]; val need = listOf(14, 22, 6, 30, 12, 0, 25, 9, 8, 5, 40, 18)[i % 12] * 60; val hand = pileMarks[row.appid]
+            val last = if (own < 15) 0L else if (i % 2 == 0) began - 86_400L * (1 + i) else began - 86_400L * (90 + 31 * i)
+            val state = hand ?: if (own < 15) "new" else if (need in 1..own) PileAsk.DONE else if (i % 2 == 0) "going" else PileAsk.STALLED
+            val left = if (state !in PileAsk.OPEN) 0 else if (need == 0) -1 else maxOf(0, need - own)
+            val share = if (left > 0) own * 100 / (own + left) else if (left == 0) 100 else -1
+            val json get() = j("appid" to row.appid, "name" to row.name, "state" to state, "hand" to (hand != null), "own" to own, "need" to need, "guess" to false, "left" to left, "share" to share, "last" to last, "lately" to (last > began - 14 * 86_400L), "hidden" to false, "have" to row.ach, "ach" to maxOf(0, row.total))
+        }
+        val all = rows.mapIndexed { i, r -> Waits(r, i) }.filter { !it.row.hidden }.sortedBy { it.row.name.lowercase() }
+        val next = all.filter { it.state in PileAsk.OPEN }.sortedWith(compareBy<Waits> { it.left < 0 }.thenByDescending { it.share }.thenBy { it.left })
+        val lists = mapOf(PileAsk.NEXT to next, PileAsk.ALL to all) + PileAsk.STATES.associateWith { state -> all.filter { it.state == state } }
+        val left = next.sumOf { maxOf(0, it.left) }; val done = all.count { it.state == PileAsk.DONE || it.state == "full" }
+        val show = ask["show"]?.takeIf { it in lists } ?: PileAsk.NEXT; val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        val shown = lists.getValue(show).filter { it.row.name.contains(ask["q"].orEmpty(), true) }
+        return j(
+            "ok" to true, "loaded" to true, "running" to (clock() - pileAt < 3000), "failed" to false, "now" to now, "looked" to began, "beat" to "", "show" to show, "order" to "near",
+            "counts" to JSONObject().apply { lists.forEach { (key, games) -> put(key, games.size) } }, "share" to (if (next.size + done == 0) 0 else done * 100 / (next.size + done)),
+            "pile" to j("games" to next.size, "left" to left, "unknown" to next.count { it.left < 0 }, "pace" to 390, "source" to "diary", "until" to left * 604_800L / 390),
+            "trend" to j("since" to SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date((began - 30 * 86_400L) * 1000)), "games" to next.size - 15),
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)).map { it.json },
+        )
+    }
+    private fun markPile(body: JSONObject) {
+        val appid = body.optInt("appid"); val state = body.opt("state")
+        if (rows.none { it.appid == appid && !it.hidden } || state !is String || state.isNotEmpty() && state !in PileAsk.MARKS) throw Refused(400, "unknown game")
+        if (state.isEmpty()) pileMarks -= appid else pileMarks[appid] = state
     }
 
     // the play diary (v3.4.1): five invented games, one of them runs right now
@@ -694,6 +728,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "diary_look" -> diaryAt = clock()
             "trophy_look" -> trophyAt = clock()
             "trophy_stop" -> trophyAt = 0
+            "pile_look" -> pileAt = clock()
+            "pile_mark" -> markPile(body)
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0

@@ -696,6 +696,27 @@
 | `trophy_pause` | 1 | トロフィー棚 – 問い合わせの間隔（秒） [0.5–30] (3.4.3) |
 | `trophy_desktop` | オン | トロフィー棚 – この PC に通知 (3.4.3) |
 | `trophy_phone` | オン | トロフィー棚 – スマホに通知 (3.4.3) |
+| `pile_on` | オン | 積みゲーの山 – 山を見張る. 1 日に数回確認し、グラフとお知らせのために 1 日 1 回、山の高さを記録します。Steam には何も問い合わせません。 (3.4.4) |
+| `pile_touch` | 15 | 積みゲーの山 – 本当に遊んだ時間が … 分未満 = 未プレイ [0–600] (3.4.4) |
+| `pile_rest` | 60 | 積みゲーの山 – … 日遊ばないと放置中とみなす [1–3650] (3.4.4) |
+| `pile_time` | `main` | 積みゲーの山 – 基準にするクリア時間: `main` = ストーリー（推奨） / `extra` = ストーリー＋寄り道 / `full` = すべて（100 %）. ない場合は一番近い別の時間を使います。自分で入力した時間が常に優先されます。 (3.4.4) |
+| `pile_done` | 100 | 積みゲーの山 – クリア時間の … % からクリア済み [10–500]. エンドロールを見たかどうかは Steam ではわからないため、時間で判断します。違うゲームは一覧で手動で設定してください。 (3.4.4) |
+| `pile_full` | オン | 積みゲーの山 – 全実績 = 極めた. 自分で解除した場合だけです。このプログラムが実績を解除したゲームと、一度も遊んでいないゲームは数えません。 (3.4.4) |
+| `pile_guess` | 0 | 積みゲーの山 – 時間がわからないゲームは … 時間とみなす（0 = 不明のまま） [0–1000]. 残り時間と「クリア済み」の判定に使います。この時間には ~ が付きます。 (3.4.4) |
+| `pile_igdb` | オン | 積みゲーの山 – 足りない時間を IGDB に問い合わせる. 自分の無料 IGDB キーがある場合だけです（ライブラリのクリア時間と同じキー）。ない場合は、保存済みの時間と自分の時間だけを使います。 (3.4.4) |
+| `pile_going` | オン | 積みゲーの山 – 今遊んでいるゲームも山に含める (3.4.4) |
+| `pile_free` | オフ | 積みゲーの山 – 無料ゲームも数える (3.4.4) |
+| `pile_family` | オフ | 積みゲーの山 – Steam ファミリーから借りたゲームも数える (3.4.4) |
+| `pile_never` | `[]` | 積みゲーの山 – 山に入れないゲーム. コンマ区切りの AppID。例：ベンチマークやツール。 (3.4.4) |
+| `pile_order` | `near` | 積みゲーの山 – 次にクリアするもの: `near` = 一番進んでいるものから / `short` = 早く終わるものから / `old` = 一番長く待っているものから / `long` = 残りが長いものから (3.4.4) |
+| `pile_next_max` | 0 | 積みゲーの山 – 残り … 時間以下のゲームだけを提案する（0 = すべて） [0–10000] (3.4.4) |
+| `pile_pace` | 0 | 積みゲーの山 – 週に … 時間遊ぶ（0 = 計算する） [0–168]. プレイ日記から計算します。日記がまだ新しいうちは、Steam の直近 2 週間を使います。放置は遊びではありません。 (3.4.4) |
+| `pile_pace_days` | 30 | 積みゲーの山 – 直近 … 日間から計算する [7–365] (3.4.4) |
+| `pile_cheer` | オフ | 積みゲーの山 – ゲームをクリアしたら知らせる (3.4.4) |
+| `pile_report` | `none` | 積みゲーの山 – まとめを送る: `none` = しない / `week` = 毎週月曜日 / `month` = 毎月 1 日 (3.4.4) |
+| `pile_hour` | 9 | 積みゲーの山 – まとめは … 時以降 [0–23] (3.4.4) |
+| `pile_desktop` | オン | 積みゲーの山 – この PC に通知 (3.4.4) |
+| `pile_phone` | オン | 積みゲーの山 – スマホに通知 (3.4.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
@@ -896,6 +917,7 @@
 | `remote_room` (3.4.0) | `all` | ドライブとインストール済みゲームを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホに送られるのは、各ドライブの短い名前と空き容量、ゲームごとの名前・サイズ・自分のプレイ時間・最後のプレイ・セーブのバックアップの日付です。フォルダーは送られません。スマホからアンインストールはできません。 |
 | `remote_diary` (3.4.1) | `all` | プレイ日記を見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、どのゲームをいつどれだけ遊んだかと、ライブラリの実際の時間が届きます。スマホからは変更も削除もできません。 |
 | `remote_trophies` (3.4.3) | `all` | スマホでのトロフィー棚: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、最も珍しい実績の名前とゲーム、ポイント、合計が届きます。非表示のゲームは含まれません。 |
+| `remote_pile` (3.4.4) | `all` | 積みゲーの山を見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、ゲーム名と状態、自分のプレイ時間、クリア時間、最後に本当に遊んだ日が届きます。ゲームの状態を設定することもできます。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -939,7 +961,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

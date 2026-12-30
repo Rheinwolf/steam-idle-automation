@@ -1521,6 +1521,42 @@ tr_err_limit	Steam heeft even genoeg vragen gehad. Over 15 minuten kan het verde
 tr_err_changed	Steam antwoordt, maar zegt niet meer hoe zeldzaam de prestaties zijn.
 tr_err_private	Steam toont geen prestaties. Zet "Gamedetails" op openbaar in je Steam-privacyinstellingen.
 tr_phone	Je pc vraagt het aan Steam en stuurt de lijst. Deze telefoon slaat er niets van op.
+pl_title	Stapel der schaamte
+pl_look	Opnieuw uitrekenen
+pl_reading	De stapel wordt geteld …
+pl_failed	De uren van je bibliotheek zijn er nog niet. Laad de gamelijst op de pc en kijk dan opnieuw.
+pl_empty	De stapel is leeg. Je bent klaar, of je telt niet eerlijk.
+pl_sum	Games op de stapel: %1$s, resterende tijd: %2$s
+pl_unknown	zonder bekende tijd: %1$s
+pl_pace	met %1$s u per week duurt dat %2$s
+pl_never	in je huidige tempo: nooit
+pl_trend	sinds %1$s: %2$s games
+pl_share	Voltooid: %1$s %%
+pl_no_times	Er is nog geen speelduur bekend. Voer in de instellingen van de bibliotheek een gratis IGDB-sleutel in, of klik met rechts op een game om de tijd zelf in te typen.
+pl_order	Volgorde: %1$s. Je kunt die in de instellingen wijzigen.
+pl_own	Eigen uren
+pl_need	Speelduur
+pl_left	Resterende tijd
+pl_played	Laatst echt gespeeld
+pl_mark	Status instellen …
+pl_date_lately	in de laatste 2 weken
+pl_date_idled	onbekend, sindsdien geïdled
+pl_date_none	nooit, voor zover bekend
+pl_order_near	Het verst gespeeld eerst
+pl_order_short	Het snelst klaar eerst
+pl_order_old	Het langst wachtend eerst
+pl_order_long	De langste eerst
+pl_show_next	Wat nu uitspelen
+pl_show_all	Alle games
+pl_state_new	Nooit aangeraakt
+pl_state_going	Speel ik nu
+pl_state_stalled	Blijven liggen
+pl_state_done	Uitgespeeld
+pl_state_full	Volledig beheerst
+pl_state_dropped	Opgegeven
+pl_state_endless	Eindigt nooit
+pl_state_auto	Automatisch bepalen
+pl_phone	Je pc stuurt welke games je nooit hebt aangeraakt of uitgespeeld en hoelang ze zouden duren. Deze telefoon slaat er niets van op.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

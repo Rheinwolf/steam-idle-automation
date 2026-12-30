@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Rozprawić się z kupką wstydu (3.4.4)
+
+- **Także na Androidzie i iPhonie:** strona „Kupka wstydu” w bibliotece pokazuje te same listy. Telefon, który może sterować, może też ustawić stan gry. Telefon niczego z tego nie zapisuje.
+- Telefon dostaje nazwy twoich gier z ich stanem, twoje własne godziny, czas przejścia i datę ostatniego prawdziwego grania. Może też ustawić stan gry.
+
 ## Gablota z najrzadszymi osiągnięciami (3.4.3)
 
 - **Także na Androidzie i iPhonie:** strona „Gablota z trofeami” w bibliotece pokazuje te same listy i przełącznik. Telefon niczego z tego nie zapisuje.

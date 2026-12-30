@@ -65,6 +65,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/room?show=…&drive=…&q=…&offset=…&limit=…` (3.4.0) | ✔ | how full the drives are and which installed games could go (see below) |
 | GET | `/api/v1/diary?show=…&period=…&q=…&offset=…&limit=…` (3.4.1) | ✔ | what was really played, without the idling (see below) |
 | GET | `/api/v1/trophies?show=…&own=…&game=…&q=…&offset=…&limit=…&open=…` (3.4.3) | ✔ | the rarest unlocked achievements of the whole library (see below) |
+| GET | `/api/v1/pile?show=…&q=…&offset=…&limit=…` (3.4.4) | ✔ | the pile of shame: which games still wait, and how long that takes (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -159,7 +160,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -280,6 +281,31 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/pile` (3.4.4)
+
+Announced as `pile` in `capabilities`. Only over an encrypted line and only while `me.pile` in the status is `true` (`remote_pile` = `all`, `control`, `admin` or `off`; `all` unless the person chose
+otherwise), else `403`; the two actions follow the same rule. `show` = `next` (what to finish next, unless given), one of the states or `all`. `q` searches the names. Hidden games are not in it. All times
+are in minutes and without the idling. While `running` is `true`, or `loaded` and `failed` are both `false`, ask again soon.
+
+```jsonc
+{"loaded": true, "running": false, "failed": false, "now": 1798700160,
+ "looked": 1798700100,                               // when the pile was worked out
+ "beat": "",                                         // why playthrough times could not be fetched, "" = nothing to say
+ "show": "next", "order": "near",                    // near, short, old or long, set on the PC
+ "counts": {"next": 41, "new": 30, "going": 3, "stalled": 12, "done": 55, "full": 9, "dropped": 4, "endless": 6, "all": 119},
+ "share": 58,                                        // finished, in percent
+ "pile": {"games": 45, "left": 31200, "unknown": 7,  // left: of the games whose time is known
+          "pace": 420, "source": "diary",            // minutes a week; own, diary or steam
+          "until": 44928000},                        // seconds until it is gone at that pace, -1 = never
+ "trend": {"since": "2026-11-29", "games": -2},      // null = nothing to compare with yet
+ "total": 41, "offset": 0,
+ "items": [{"appid": 1245620, "name": "ELDEN RING", "state": "going", "hand": false, "own": 2400, "need": 3480, "guess": false, "left": 1080, "share": 68,
+            "last": 1798600000, "lately": true, "hidden": false, "have": 20, "ach": 42}]}
+```
+
+`need` 0 and `left` or `share` -1 = nobody knows. `guess`: the options at the PC assume the time. `hand`: the person set the state. `last` = when it was really played, 0 = unknown; `lately`: played in the last
+weeks, the day is not known; `hidden`: only the idling is known, which hides the day.
 
 ### `GET /api/v1/trophies` (3.4.3)
 
@@ -897,6 +923,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `room_keep` (3.4.0) | `appid`, `on` | `on` = `true`: never suggest this game, `false`: do it again. A game can only be uninstalled at the PC |
 | `diary_look` (3.4.1) | – | the PC works out the real hours of the library again; watch `running`. Sessions can only be deleted at the PC |
 | `trophy_look`, `trophy_stop` (3.4.3) | – | the PC asks Steam for the unlocked achievements now, or stops after the question that is on its way; watch `running` |
+| `pile_look` (3.4.4) | – | the PC works the pile out anew; watch `running` |
+| `pile_mark` (3.4.4) | `appid`, `state` | what the person says about a game: `done`, `full`, `dropped`, `endless`, `stalled` or `new`; `""` = the PC decides again |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1257,7 +1285,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

@@ -27,6 +27,7 @@ from .extras_view import UnlockHistory, open_quickest
 from .friend_ach_dialog import open_friend_achievements
 from .diary_dialog import open_diary
 from .trophies_dialog import open_trophies
+from .pile_dialog import open_pile
 from .friends_dialog import open_friends
 from .news_dialog import open_news
 from .rank_view import RankCard
@@ -170,6 +171,9 @@ class StatsPage(ScrollArea):
         self.trophy_btn = PushButton(FIF.CERTIFICATE, mnemonic_safe(plain(t("trophy_title"))), body)
         self.trophy_btn.clicked.connect(lambda: open_trophies(self.win))
         top.addWidget(self.trophy_btn)
+        self.pile_btn = PushButton(FIF.LIBRARY, mnemonic_safe(plain(t("pile_title"))), body)
+        self.pile_btn.clicked.connect(lambda: open_pile(self.win))
+        top.addWidget(self.pile_btn)
         self.friends_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("fc_title"))), body)
         self.friends_btn.clicked.connect(lambda: open_friends(self.win))
         top.addWidget(self.friends_btn)

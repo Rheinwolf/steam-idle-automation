@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Den Stapel der Schande abarbeiten (3.4.4)
+
+- **Auch auf Android und iPhone:** Die Seite „Stapel der Schande“ in der Bibliothek zeigt dieselben Listen. Ein Handy, das steuern darf, kann auch den Zustand eines Spiels setzen. Das Handy speichert nichts davon.
+- Das Handy bekommt die Namen deiner Spiele mit ihrem Stand, deine eigenen Stunden, die Durchspielzeit und wann du zuletzt wirklich gespielt hast. Es kann auch den Stand eines Spiels setzen.
+
 ## Ein Trophäenschrank mit deinen seltensten Achievements (3.4.3)
 
 - **Auch auf Android und iPhone:** Die Seite „Trophäenschrank“ in der Bibliothek zeigt dieselben Listen und den Schalter. Das Handy speichert nichts davon.

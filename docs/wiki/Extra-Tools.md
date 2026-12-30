@@ -242,6 +242,16 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone, too:** the page “Trophy cabinet” in the library shows the same lists and the switch. The phone saves none of it.
 - You open it with the button “Trophy cabinet” on the page “Statistics”. It needs your Web API key, and “Game details” must be public on Steam. A big library is asked about bit by bit with pauses; later only games with new achievements are. Single games and those with thousands of achievements can be left out.
 
+## 📚 Work off your pile of shame (3.4.4)
+
+- **What is still waiting:** “Pile of shame” sorts your whole library into these groups: Never touched, Playing, Left lying, Finished, Mastered, Given up, Never ends.
+- **Only what you really played counts:** idling is taken off, and achievements unlocked by this program do not count. A game with 100 % that nobody ever played stays on the pile.
+- **What to finish next:** the games in the order you choose, each with the time left. You also see how many hours the whole pile takes and when it is gone at your own pace.
+- **Your word counts:** you can set the state and the playthrough time of a game by hand, leave out single games and save the lists as a CSV table.
+- **Messages only if you like:** when you have finished a game, and once a week or month how the pile is doing. Both are off until you turn them on.
+- **On Android and iPhone, too:** the page “Pile of shame” in the library shows the same lists. A phone that may control can also set the state of a game. The phone saves none of it.
+- You open it with the button “Pile of shame” on the page “Statistics”. Nothing is asked at Steam for it. The playthrough times come from IGDB with your own free key, or from you; without them it still shows what you never touched.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

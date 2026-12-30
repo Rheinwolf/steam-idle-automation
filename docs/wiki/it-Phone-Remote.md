@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Smaltire la pila della vergogna (3.4.4)
+
+- **Anche su Android e iPhone:** la pagina «Pila della vergogna» nella libreria mostra gli stessi elenchi. Un telefono che può comandare può anche impostare lo stato di un gioco. Il telefono non ne salva nulla.
+- Il telefono riceve i nomi dei tuoi giochi con il loro stato, le tue ore, la durata e quando hai giocato davvero l'ultima volta. Può anche impostare lo stato di un gioco.
+
 ## Una bacheca con i tuoi achievement più rari (3.4.3)
 
 - **Anche su Android e iPhone:** la pagina «Bacheca dei trofei» nella libreria mostra gli stessi elenchi e l'interruttore. Il telefono non salva nulla.

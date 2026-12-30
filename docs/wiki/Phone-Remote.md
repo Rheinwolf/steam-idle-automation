@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Work off your pile of shame (3.4.4)
+
+- **On Android and iPhone, too:** the page “Pile of shame” in the library shows the same lists. A phone that may control can also set the state of a game. The phone saves none of it.
+- The phone gets the names of your games with their state, your own hours, the playthrough time and when you last really played. It can also set the state of a game.
+
 ## A trophy cabinet with your rarest achievements (3.4.3)
 
 - **On Android and iPhone, too:** the page “Trophy cabinet” in the library shows the same lists and the switch. The phone saves none of it.

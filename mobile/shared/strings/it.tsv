@@ -1521,6 +1521,42 @@ tr_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra
 tr_err_changed	Steam risponde, ma non dice più quanto sono rari gli achievement.
 tr_err_private	Steam non mostra achievement. Imposta «Dettagli di gioco» su pubblico nella privacy di Steam.
 tr_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
+pl_title	Pila della vergogna
+pl_look	Ricalcola
+pl_reading	La pila viene contata …
+pl_failed	Le ore della tua libreria non ci sono ancora. Carica l'elenco dei giochi sul PC, poi guarda di nuovo.
+pl_empty	La pila è vuota. O hai finito, o non conti onestamente.
+pl_sum	Giochi nella pila: %1$s, tempo restante: %2$s
+pl_unknown	senza durata nota: %1$s
+pl_pace	con %1$s h a settimana ci vogliono %2$s
+pl_never	al ritmo attuale: mai
+pl_trend	dal %1$s: %2$s giochi
+pl_share	Completato: %1$s %%
+pl_no_times	Non si conosce ancora nessuna durata. Inserisci una chiave IGDB gratuita nelle impostazioni della libreria, oppure fai clic destro su un gioco per scriverne la durata.
+pl_order	Ordine: %1$s. Si cambia nelle impostazioni.
+pl_own	Ore proprie
+pl_need	Durata
+pl_left	Tempo restante
+pl_played	Davvero giocato l'ultima volta
+pl_mark	Imposta stato …
+pl_date_lately	nelle ultime 2 settimane
+pl_date_idled	sconosciuto, poi in idle
+pl_date_none	mai, per quanto noto
+pl_order_near	Prima il più avanzato
+pl_order_short	Prima quello che finisce prima
+pl_order_old	Prima quello che aspetta da più tempo
+pl_order_long	Prima il più lungo
+pl_show_next	Cosa finire dopo
+pl_show_all	Tutti i giochi
+pl_state_new	Mai toccato
+pl_state_going	In corso
+pl_state_stalled	Lasciato a metà
+pl_state_done	Finito
+pl_state_full	Padroneggiato
+pl_state_dropped	Abbandonato
+pl_state_endless	Senza fine
+pl_state_auto	Decidi automaticamente
+pl_phone	Il tuo PC invia quali giochi non hai mai toccato o finito e quanto durerebbero. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

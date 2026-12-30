@@ -242,6 +242,16 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da da:** kütüphanedeki “Kupa dolabı” sayfası aynı listeleri ve anahtarı gösterir. Telefon bunların hiçbirini saklamaz.
 - “İstatistikler” sayfasındaki “Kupa dolabı” düğmesiyle açılır. Web API anahtarın gerekir ve Steam'de “Oyun ayrıntıları” herkese açık olmalıdır. Büyük bir kütüphane aralarla parça parça sorulur, sonra yalnızca yeni başarımı olan oyunlar sorulur. Tek tek oyunları ve binlerce başarımı olanları dışarıda bırakabilirsin.
 
+## 📚 Utanç yığınını eritmek (3.4.4)
+
+- **Hâlâ bekleyenler:** “Utanç yığını” tüm kütüphaneni şu gruplara ayırır: Hiç dokunulmamış, Oynuyorum, Yarım kalmış, Bitmiş, Ustalaşılmış, Vazgeçilmiş, Sonu yok.
+- **Yalnızca gerçekten oynadığın sayılır:** idle süresi düşülür ve bu programın açtığı başarımlar sayılmaz. Kimsenin oynamadığı %100'lük bir oyun yığında kalır.
+- **Sırada ne bitirilmeli:** oyunlar seçtiğin sırada, her biri kalan süresiyle. Tüm yığının kaç saat istediğini ve senin temponla ne zaman biteceğini de görürsün.
+- **Senin sözün geçer:** bir oyunun durumunu ve bitirme süresini elle ayarlayabilir, tek tek oyunları dışarıda bırakabilir ve listeleri CSV tablosu olarak kaydedebilirsin.
+- **Mesajlar yalnızca istersen:** bir oyunu bitirdiğinde ve haftada ya da ayda bir yığının durumu için. İkisi de sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kütüphanedeki “Utanç yığını” sayfası aynı listeleri gösterir. Kontrol yetkisi olan bir telefon bir oyunun durumunu da ayarlayabilir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Utanç yığını” düğmesiyle açılır. Bunun için Steam'e hiçbir şey sorulmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da senden gelir; onlar olmadan da hiç dokunmadıklarını görürsün.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

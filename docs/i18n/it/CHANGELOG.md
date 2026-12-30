@@ -8,6 +8,17 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Novità – Smaltire la pila della vergogna
+- **Che cosa aspetta ancora:** «Pila della vergogna» divide tutta la libreria in questi gruppi: Mai toccato, In corso, Lasciato a metà, Finito, Padroneggiato, Abbandonato, Senza fine.
+- **Conta solo ciò che hai giocato davvero:** l'idling viene tolto e gli achievement sbloccati da questo programma non contano. Un gioco al 100 % che nessuno ha mai giocato resta nella pila.
+- **Che cosa finire dopo:** i giochi nell'ordine che scegli, ognuno con il tempo che manca. Vedi anche quante ore richiede tutta la pila e quando sparisce al tuo ritmo.
+- **La tua parola conta:** puoi impostare a mano lo stato e la durata di un gioco, escludere singoli giochi e salvare gli elenchi come tabella CSV.
+- **Messaggi solo se vuoi:** quando hai finito un gioco, e una volta alla settimana o al mese come va la pila. Entrambi sono spenti finché non li attivi.
+- **Anche su Android e iPhone:** la pagina «Pila della vergogna» nella libreria mostra gli stessi elenchi. Un telefono che può comandare può anche impostare lo stato di un gioco. Il telefono non ne salva nulla.
+- Si apre con il pulsante «Pila della vergogna» nella pagina «Statistiche». A Steam non viene chiesto nulla. Le durate arrivano da IGDB con la tua chiave gratuita, oppure da te; anche senza vedi che cosa non hai mai toccato.
+
 ## [3.4.3] – 2026-12-30
 
 ### Novità – Una bacheca con i tuoi achievement più rari

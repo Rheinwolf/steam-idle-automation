@@ -7,6 +7,8 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.PileAsk
+import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -132,6 +134,7 @@ class PcTest {
         refuses<Refused> { a.room(RoomAsk()) }; assertFalse(a.status().me?.room == true)
         refuses<Refused> { a.diary(DiaryAsk()) }; assertFalse(a.status().me?.diary == true)
         refuses<Refused> { a.trophies(TrophyAsk()) }; assertFalse(a.status().me?.trophies == true)
+        refuses<Refused> { a.pile(PileAsk()) }; assertFalse(a.status().me?.pile == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -225,6 +228,19 @@ class PcTest {
         val game = rest(TrophyAsk(TrophyAsk.GAMES)).items[0]; assertTrue(rest(TrophyAsk(game = game.appid)).items.all { it.appid == game.appid })
         assertTrue(rest(TrophyAsk(own = true)).leftOut > 0); assertFalse(rest(TrophyAsk()).own)
         a.action("trophy_look"); a.action("trophy_stop"); assertEquals(all.unlocked, rest(TrophyAsk()).unlocked)
+        a.manage("leave")
+    }
+
+    /** v3.4.4: the pile of shame, worked out by the program of the PC from made-up games. */
+    @Test fun thePileOfShame() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("pile") && a.status().me?.pile == true)
+        suspend fun rest(ask: PileAsk = PileAsk()): PilePage { var p = a.pile(ask); repeat(50) { if (p.busy) { delay(200); p = a.pile(ask) } }; return p }
+        for (show in PileAsk.SHOWS) { val p = rest(PileAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.loaded) }
+        val p = rest(); assertTrue(p.games > 3 && p.left > 0 && p.until > 0 && p.since.isNotEmpty()); val first = p.items[0]
+        a.action("pile_mark", mapOf("appid" to first.appid, "state" to "endless")); assertTrue(rest(PileAsk("endless")).items.single { it.appid == first.appid }.hand); assertEquals(p.games - 1, rest().games)
+        a.action("pile_mark", mapOf("appid" to first.appid, "state" to "")); assertEquals(p.items, rest().items)
+        a.action("pile_look"); assertEquals(p.total, rest().total); refuses<Refused> { a.action("pile_mark", mapOf("appid" to 5, "state" to "done")) }; refuses<Refused> { a.action("pile_burn") }
         a.manage("leave")
     }
 

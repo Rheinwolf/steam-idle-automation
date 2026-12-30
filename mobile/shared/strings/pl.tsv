@@ -1521,6 +1521,42 @@ tr_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
 tr_err_changed	Steam odpowiada, ale nie podaje już rzadkości osiągnięć.
 tr_err_private	Steam nie pokazuje osiągnięć. Ustaw "Szczegóły gier" jako publiczne w ustawieniach prywatności Steam.
 tr_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
+pl_title	Kupka wstydu
+pl_look	Oblicz od nowa
+pl_reading	Kupka jest liczona …
+pl_failed	Godzin twojej biblioteki jeszcze nie ma. Wczytaj listę gier na PC i sprawdź ponownie.
+pl_empty	Kupka jest pusta. Albo skończyłeś, albo nie liczysz uczciwie.
+pl_sum	Gry na kupce: %1$s, pozostały czas: %2$s
+pl_unknown	bez znanego czasu: %1$s
+pl_pace	przy %1$s h tygodniowo zajmie to %2$s
+pl_never	w obecnym tempie: nigdy
+pl_trend	od %1$s: gry %2$s
+pl_share	Ukończono: %1$s %%
+pl_no_times	Nie są jeszcze znane żadne czasy przejścia. Wpisz darmowy klucz IGDB w ustawieniach biblioteki albo kliknij grę prawym przyciskiem i wpisz jej czas.
+pl_order	Kolejność: %1$s. Możesz ją zmienić w ustawieniach.
+pl_own	Własne godziny
+pl_need	Czas przejścia
+pl_left	Pozostały czas
+pl_played	Naprawdę ostatnio grana
+pl_mark	Ustaw stan …
+pl_date_lately	w ostatnich 2 tygodniach
+pl_date_idled	nieznane, potem idling
+pl_date_none	nigdy, o ile wiadomo
+pl_order_near	Najpierw najbardziej zaawansowana
+pl_order_short	Najpierw najszybsza do ukończenia
+pl_order_old	Najpierw najdłużej czekająca
+pl_order_long	Najpierw najdłuższa
+pl_show_next	Co ukończyć następne
+pl_show_all	Wszystkie gry
+pl_state_new	Nieruszona
+pl_state_going	Gram teraz
+pl_state_stalled	Odłożona
+pl_state_done	Ukończona
+pl_state_full	Opanowana
+pl_state_dropped	Porzucona
+pl_state_endless	Bez końca
+pl_state_auto	Określ automatycznie
+pl_phone	Twój PC wysyła, których gier nigdy nie ruszyłeś lub nie ukończyłeś i ile by zajęły. Ten telefon nic z tego nie zapisuje.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

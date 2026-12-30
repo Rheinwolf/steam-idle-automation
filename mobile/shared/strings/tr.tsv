@@ -1521,6 +1521,42 @@ tr_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebil
 tr_err_changed	Steam yanıt veriyor ama başarımların ne kadar nadir olduğunu artık söylemiyor.
 tr_err_private	Steam başarım göstermiyor. Steam gizlilik ayarlarında "Oyun ayrıntıları"nı herkese açık yap.
 tr_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
+pl_title	Utanç yığını
+pl_look	Yeniden hesapla
+pl_reading	Yığın sayılıyor …
+pl_failed	Kütüphanenin saatleri henüz yok. Bilgisayarda oyun listesini yükle, sonra tekrar bak.
+pl_empty	Yığın boş. Ya her şeyi bitirdin ya da dürüst saymıyorsun.
+pl_sum	Yığındaki oyunlar: %1$s, kalan süre: %2$s
+pl_unknown	süresi bilinmeyen: %1$s
+pl_pace	haftada %1$s saatle %2$s sürer
+pl_never	şu anki hızınla: asla
+pl_trend	%1$s tarihinden beri: %2$s oyun
+pl_share	Tamamlanan: %% %1$s
+pl_no_times	Henüz bilinen bitirme süresi yok. Kütüphane ayarlarına ücretsiz bir IGDB anahtarı gir ya da bir oyuna sağ tıklayıp süresini yaz.
+pl_order	Sıra: %1$s. Ayarlardan değiştirilebilir.
+pl_own	Kendi saatiniz
+pl_need	Bitirme süresi
+pl_left	Kalan süre
+pl_played	Gerçekten son oynanma
+pl_mark	Durumu ayarla …
+pl_date_lately	son 2 haftada
+pl_date_idled	bilinmiyor, sonrasında idle
+pl_date_none	bilindiği kadarıyla hiç
+pl_order_near	Önce en çok ilerlenen
+pl_order_short	Önce en çabuk biten
+pl_order_old	Önce en uzun süredir bekleyen
+pl_order_long	Önce en uzun olan
+pl_show_next	Sırada ne bitirilsin
+pl_show_all	Tüm oyunlar
+pl_state_new	Hiç dokunulmamış
+pl_state_going	Oynuyorum
+pl_state_stalled	Yarım kalmış
+pl_state_done	Bitmiş
+pl_state_full	Ustalaşılmış
+pl_state_dropped	Vazgeçilmiş
+pl_state_endless	Sonu yok
+pl_state_auto	Otomatik belirle
+pl_phone	Bilgisayarın hangi oyunlara hiç dokunmadığını ya da bitirmediğini ve ne kadar süreceklerini gönderir. Bu telefon hiçbirini saklamaz.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

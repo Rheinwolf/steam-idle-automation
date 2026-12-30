@@ -242,6 +242,16 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Także na Androidzie i iPhonie:** strona „Gablota z trofeami” w bibliotece pokazuje te same listy i przełącznik. Telefon niczego z tego nie zapisuje.
 - Otwierasz ją przyciskiem „Gablota z trofeami” na stronie „Statystyki”. Potrzebuje klucza Web API, a „szczegóły gier” muszą być publiczne na Steam. Duża biblioteka jest odpytywana po kawałku, z przerwami, a później tylko gry z nowymi osiągnięciami. Można pominąć pojedyncze gry i te z tysiącami osiągnięć.
 
+## 📚 Rozprawić się z kupką wstydu (3.4.4)
+
+- **Co jeszcze czeka:** „Kupka wstydu” dzieli całą bibliotekę na te grupy: Nieruszona, Gram teraz, Odłożona, Ukończona, Opanowana, Porzucona, Bez końca.
+- **Liczy się tylko to, w co naprawdę grano:** idling jest odejmowany, a osiągnięcia odblokowane przez ten program się nie liczą. Gra ze 100 %, w którą nikt nigdy nie grał, zostaje na kupce.
+- **Co ukończyć teraz:** gry w wybranej kolejności, każda z pozostałym czasem. Widać też, ile godzin zajmie cała kupka i kiedy zniknie w twoim tempie.
+- **Twoje słowo się liczy:** stan i czas przejścia gry można ustawić ręcznie, pominąć pojedyncze gry i zapisać listy jako tabelę CSV.
+- **Powiadomienia tylko na życzenie:** po ukończeniu gry oraz raz w tygodniu lub miesiącu o stanie kupki. Oba są wyłączone, dopóki ich nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Kupka wstydu” w bibliotece pokazuje te same listy. Telefon, który może sterować, może też ustawić stan gry. Telefon niczego z tego nie zapisuje.
+- Otwiera się przyciskiem „Kupka wstydu” na stronie „Statystyki”. Steam nie jest o nic pytany. Czasy przejścia pochodzą z IGDB z twoim własnym darmowym kluczem albo od ciebie; bez nich też widać, czego nigdy nie ruszono.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

@@ -230,6 +230,7 @@ class AccountsMixin:
         self.room.other_account()
         self.diary.other_account()
         self.trophies.other_account()
+        self.pile.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.releases.options_changed()

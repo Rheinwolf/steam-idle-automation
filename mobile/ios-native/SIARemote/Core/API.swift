@@ -230,6 +230,8 @@ final class API: @unchecked Sendable {
     func trophies(_ ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> TrophyPage {
         TrophyPage(try await call("GET", "trophies?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+    /// What still waits to be played (PC v3.4.4+).
+    func pile(_ ask: PileAsk, offset: Int = 0, limit: Int = 50) async throws -> PilePage { PilePage(try await call("GET", "pile?" + ask.query(offset: offset, limit: limit))) }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

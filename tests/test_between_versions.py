@@ -170,6 +170,7 @@ class Switch(accounts.Base):
         e.room.other_account = mock.Mock()
         e.diary.other_account = mock.Mock()
         e.trophies.other_account = mock.Mock()
+        e.pile.other_account = mock.Mock()
         e.switch_account(accounts.B, lists_only=True)
         for _ in range(5):
             e.step()

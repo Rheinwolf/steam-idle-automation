@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Acabar con la pila de la vergüenza (3.4.4)
+
+- **También en Android y iPhone:** la página «Pila de la vergüenza» de la biblioteca muestra las mismas listas. Un móvil que puede controlar también puede fijar el estado de un juego. El móvil no guarda nada de eso.
+- El móvil recibe los nombres de tus juegos con su estado, tus propias horas, la duración y cuándo jugaste de verdad por última vez. También puede cambiar el estado de un juego.
+
 ## Una vitrina con tus logros más raros (3.4.3)
 
 - **También en Android y iPhone:** la página «Vitrina de trofeos» de la biblioteca muestra las mismas listas y el interruptor. El móvil no guarda nada.

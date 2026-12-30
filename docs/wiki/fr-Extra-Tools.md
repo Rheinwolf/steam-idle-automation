@@ -242,6 +242,16 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Aussi sur Android et iPhone :** la page « Vitrine à trophées » de la bibliothèque montre les mêmes listes et l'option. Le téléphone n'en garde rien.
 - Elle s'ouvre avec le bouton « Vitrine à trophées » de la page « Statistiques ». Il faut votre clé Web API, et les « détails de jeu » doivent être publics sur Steam. Une grande bibliothèque est interrogée petit à petit, avec des pauses ; ensuite seulement les jeux avec de nouveaux succès. Vous pouvez écarter certains jeux et ceux qui ont des milliers de succès.
 
+## 📚 Venir à bout de la pile de la honte (3.4.4)
+
+- **Ce qui attend encore :** « Pile de la honte » range toute votre bibliothèque dans ces groupes : Jamais touché, En cours, Laissé de côté, Fini, Maîtrisé, Abandonné, Sans fin.
+- **Seul compte ce que vous avez vraiment joué :** l'idling est déduit, et les succès débloqués par ce programme ne comptent pas. Un jeu à 100 % que personne n'a jamais joué reste sur la pile.
+- **Quoi finir ensuite :** les jeux dans l'ordre de votre choix, chacun avec le temps restant. Vous voyez aussi combien d'heures demande toute la pile et quand elle aura disparu à votre rythme.
+- **Votre parole compte :** vous pouvez fixer vous-même l'état et la durée d'un jeu, laisser des jeux de côté et enregistrer les listes en tableau CSV.
+- **Des messages seulement si vous le voulez :** quand vous avez fini un jeu, et une fois par semaine ou par mois où en est la pile. Les deux sont désactivés tant que vous ne les activez pas.
+- **Aussi sur Android et iPhone :** la page « Pile de la honte » dans la bibliothèque montre les mêmes listes. Un téléphone autorisé à piloter peut aussi fixer l'état d'un jeu. Le téléphone n'en garde rien.
+- Vous l'ouvrez avec le bouton « Pile de la honte » sur la page « Statistiques ». Rien n'est demandé à Steam pour cela. Les durées viennent d'IGDB avec votre propre clé gratuite, ou de vous ; sans elles, vous voyez quand même ce que vous n'avez jamais touché.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

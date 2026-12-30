@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Dar conta da pilha da vergonha (3.4.4)
+
+- **Também no Android e no iPhone:** a página “Pilha da vergonha” na biblioteca mostra as mesmas listas. Um celular que pode controlar também pode definir o estado de um jogo. O celular não guarda nada disso.
+- O celular recebe os nomes dos seus jogos com o estado, suas próprias horas, a duração e quando você realmente jogou pela última vez. Ele também pode definir o estado de um jogo.
+
 ## Uma estante com as suas conquistas mais raras (3.4.3)
 
 - **Também no Android e no iPhone:** a página “Estante de troféus” na biblioteca mostra as mesmas listas e a opção. O celular não guarda nada disso.

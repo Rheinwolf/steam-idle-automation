@@ -696,6 +696,27 @@
 | `trophy_pause` | 1 | 奖杯柜 – 两次查询的间隔（秒） [0.5–30] (3.4.3) |
 | `trophy_desktop` | 开 | 奖杯柜 – 在这台电脑上显示消息 (3.4.3) |
 | `trophy_phone` | 开 | 奖杯柜 – 在手机上显示消息 (3.4.3) |
+| `pile_on` | 开 | 吃灰游戏堆 – 关注这堆游戏. 每天查看几次，并每天记录一次堆有多高，供图表和消息使用。不会为此向 Steam 查询。 (3.4.4) |
+| `pile_touch` | 15 | 吃灰游戏堆 – 真正玩过不到 … 分钟 = 从没碰过 [0–600] (3.4.4) |
+| `pile_rest` | 60 | 吃灰游戏堆 – … 天没玩就算搁置 [1–3650] (3.4.4) |
+| `pile_time` | `main` | 吃灰游戏堆 – 采用哪种通关时长: `main` = 主线（推荐） / `extra` = 主线加支线 / `full` = 全部（100 %）. 如果没有，就用最接近的另一种。你自己填写的时长始终优先。 (3.4.4) |
+| `pile_done` | 100 | 吃灰游戏堆 – 达到通关时长的 … % 即算通关 [10–500]. Steam 不会说明你是否看过片尾字幕，所以只能看时长。如果某个游戏不对，请在列表中手动设置。 (3.4.4) |
+| `pile_full` | 开 | 吃灰游戏堆 – 全部成就 = 精通. 仅限你自己解锁的。由本程序解锁过成就的游戏不算，从没玩过的游戏也不算。 (3.4.4) |
+| `pile_guess` | 0 | 吃灰游戏堆 – 没有已知时长的游戏：按 … 小时计（0 = 保持未知） [0–1000]. 用于剩余时间和“已通关”。这类时长带有 ~。 (3.4.4) |
+| `pile_igdb` | 开 | 吃灰游戏堆 – 向 IGDB 查询缺少的时长. 仅在你有自己的免费 IGDB 密钥时，与游戏库通关时长用的是同一个。没有时只用已保存的和你自己的时长。 (3.4.4) |
+| `pile_going` | 开 | 吃灰游戏堆 – 我正在玩的游戏也算在堆里 (3.4.4) |
+| `pile_free` | 关 | 吃灰游戏堆 – 计入免费游戏 (3.4.4) |
+| `pile_family` | 关 | 吃灰游戏堆 – 计入从 Steam 家庭借来的游戏 (3.4.4) |
+| `pile_never` | `[]` | 吃灰游戏堆 – 不放进堆里. AppID，用逗号分隔：例如跑分软件和工具。 (3.4.4) |
+| `pile_order` | `near` | 吃灰游戏堆 – 接下来通关什么: `near` = 进度最高的优先 / `short` = 最快能通关的优先 / `old` = 等得最久的优先 / `long` = 剩余最长的优先 (3.4.4) |
+| `pile_next_max` | 0 | 吃灰游戏堆 – 只推荐剩余不超过 … 小时的游戏（0 = 不限） [0–10000] (3.4.4) |
+| `pile_pace` | 0 | 吃灰游戏堆 – 我每周玩 … 小时（0 = 自动计算） [0–168]. 根据你的游戏日记计算；日记还不够久时，用 Steam 最近两周的数据。挂机不算玩。 (3.4.4) |
+| `pile_pace_days` | 30 | 吃灰游戏堆 – 根据最近 … 天计算 [7–365] (3.4.4) |
+| `pile_cheer` | 关 | 吃灰游戏堆 – 我通关游戏时通知我 (3.4.4) |
+| `pile_report` | `none` | 吃灰游戏堆 – 发送总结: `none` = 从不 / `week` = 每周一 / `month` = 每月一号 (3.4.4) |
+| `pile_hour` | 9 | 吃灰游戏堆 – 总结不早于 … 点 [0–23] (3.4.4) |
+| `pile_desktop` | 开 | 吃灰游戏堆 – 在这台电脑上显示消息 (3.4.4) |
+| `pile_phone` | 开 | 吃灰游戏堆 – 在手机上显示消息 (3.4.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (2.5.5) |
@@ -896,6 +917,7 @@
 | `remote_room` (3.4.0) | `all` | 谁能看到硬盘和已安装的游戏: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到每个硬盘的简称和剩余空间，以及每个游戏的名称、大小、自己的小时数、上次游玩和存档备份时间。不含文件夹。手机无法卸载任何内容。 |
 | `remote_diary` (3.4.1) | `all` | 谁能看到游戏日记: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你何时玩了哪个游戏、玩了多久，以及游戏库的真实时长。无法从手机更改或删除任何内容。 |
 | `remote_trophies` (3.4.3) | `all` | 手机上的奖杯柜: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你最稀有成就的名称及其游戏、分数和总数。隐藏的游戏不会包含在内。 |
+| `remote_pile` (3.4.4) | `all` | 谁能看到吃灰游戏堆: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你的游戏名称及其状态、你自己的时长、通关时长和你上次真正游玩的时间。它也可以设置游戏的状态。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
@@ -939,7 +961,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1), `trophy` = 奖杯柜 (3.4.3), `pile` = 吃灰游戏堆 (3.4.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

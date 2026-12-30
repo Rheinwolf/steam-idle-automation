@@ -8,6 +8,17 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.4.4] – 2026-12-30
+
+### Nuevo – Acabar con la pila de la vergüenza
+- **Lo que aún espera:** «Pila de la vergüenza» ordena toda tu biblioteca en estos grupos: Sin tocar, Jugando, A medias, Acabado, Dominado, Abandonado, Sin final.
+- **Solo cuenta lo que has jugado de verdad:** el idling se descuenta y los logros desbloqueados por este programa no cuentan. Un juego al 100 % que nadie ha jugado sigue en la pila.
+- **Qué acabar después:** los juegos en el orden que elijas, cada uno con el tiempo que le queda. También ves cuántas horas pide toda la pila y cuándo desaparece a tu ritmo.
+- **Tu palabra cuenta:** puedes fijar a mano el estado y la duración de un juego, dejar fuera juegos sueltos y guardar las listas como tabla CSV.
+- **Mensajes solo si quieres:** cuando hayas acabado un juego, y una vez por semana o por mes cómo va la pila. Ambos están desactivados hasta que los actives.
+- **También en Android y iPhone:** la página «Pila de la vergüenza» de la biblioteca muestra las mismas listas. Un móvil que puede controlar también puede fijar el estado de un juego. El móvil no guarda nada de eso.
+- Se abre con el botón «Pila de la vergüenza» de la página «Estadísticas». No se pregunta nada a Steam. Las duraciones vienen de IGDB con tu propia clave gratuita, o de ti; sin ellas también ves lo que nunca has tocado.
+
 ## [3.4.3] – 2026-12-30
 
 ### Nuevo – Una vitrina con tus logros más raros

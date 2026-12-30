@@ -242,6 +242,16 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Também no Android e no iPhone:** a página “Estante de troféus” na biblioteca mostra as mesmas listas e a opção. O celular não guarda nada disso.
 - Ela abre com o botão “Estante de troféus” na página “Estatísticas”. Precisa da sua chave Web API, e os “detalhes dos jogos” devem estar públicos na Steam. Uma biblioteca grande é consultada aos poucos, com pausas; depois só os jogos com conquistas novas. Dá para deixar de fora jogos avulsos e os que têm milhares de conquistas.
 
+## 📚 Dar conta da pilha da vergonha (3.4.4)
+
+- **O que ainda espera:** “Pilha da vergonha” separa toda a sua biblioteca nestes grupos: Nunca tocado, Jogando, Largado, Terminado, Dominado, Abandonado, Sem fim.
+- **Só conta o que você jogou de verdade:** o idling é descontado, e conquistas desbloqueadas por este programa não contam. Um jogo com 100 % que ninguém nunca jogou continua na pilha.
+- **O que terminar em seguida:** os jogos na ordem que você escolher, cada um com o tempo que falta. Você também vê quantas horas a pilha inteira pede e quando ela some no seu ritmo.
+- **A sua palavra vale:** você pode definir à mão o estado e a duração de um jogo, deixar jogos de fora e salvar as listas como tabela CSV.
+- **Mensagens só se você quiser:** quando terminar um jogo, e uma vez por semana ou mês como vai a pilha. As duas ficam desligadas até você ligar.
+- **Também no Android e no iPhone:** a página “Pilha da vergonha” na biblioteca mostra as mesmas listas. Um celular que pode controlar também pode definir o estado de um jogo. O celular não guarda nada disso.
+- Você abre com o botão “Pilha da vergonha” na página “Estatísticas”. Nada é perguntado ao Steam. As durações vêm do IGDB com a sua própria chave gratuita, ou de você; sem elas você ainda vê o que nunca tocou.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

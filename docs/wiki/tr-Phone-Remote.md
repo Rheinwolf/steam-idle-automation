@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Utanç yığınını eritmek (3.4.4)
+
+- **Android ve iPhone'da da:** kütüphanedeki “Utanç yığını” sayfası aynı listeleri gösterir. Kontrol yetkisi olan bir telefon bir oyunun durumunu da ayarlayabilir. Telefon bunların hiçbirini saklamaz.
+- Telefon oyunlarının adlarını durumlarıyla, kendi saatlerini, bitirme süresini ve en son ne zaman gerçekten oynadığını alır. Bir oyunun durumunu da ayarlayabilir.
+
 ## En nadir başarımların için bir kupa dolabı (3.4.3)
 
 - **Android ve iPhone'da da:** kütüphanedeki “Kupa dolabı” sayfası aynı listeleri ve anahtarı gösterir. Telefon bunların hiçbirini saklamaz.

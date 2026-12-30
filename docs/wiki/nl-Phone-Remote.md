@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## De stapel der schaamte wegwerken (3.4.4)
+
+- **Ook op Android en iPhone:** de pagina ‘Stapel der schaamte’ in de bibliotheek toont dezelfde lijsten. Een telefoon die mag bedienen, kan ook de staat van een game instellen. De telefoon bewaart er niets van.
+- De telefoon krijgt de namen van je games met hun status, je eigen uren, de speelduur en wanneer je voor het laatst echt speelde. Hij kan ook de status van een game instellen.
+
 ## Een prijzenkast met je zeldzaamste prestaties (3.4.3)
 
 - **Ook op Android en iPhone:** de pagina ‘Prijzenkast’ in de bibliotheek toont dezelfde lijsten en de schakelaar. De telefoon slaat er niets van op.

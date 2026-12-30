@@ -696,6 +696,27 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `trophy_pause` | 1 | Trophy cabinet – Pause between two questions, seconds [0.5–30] (3.4.3) |
 | `trophy_desktop` | on | Trophy cabinet – Message on this PC (3.4.3) |
 | `trophy_phone` | on | Trophy cabinet – Message on the phone (3.4.3) |
+| `pile_on` | on | Pile of shame – Keep an eye on the pile. Looks a few times a day and notes once a day how high the pile is, for the chart and the messages. Nothing is asked at Steam for it. (3.4.4) |
+| `pile_touch` | 15 | Pile of shame – Really played for less than … minutes = never touched [0–600] (3.4.4) |
+| `pile_rest` | 60 | Pile of shame – Left lying after … days without playing [1–3650] (3.4.4) |
+| `pile_time` | `main` | Pile of shame – Which playthrough time counts: `main` = Story (recommended) / `extra` = Story with extras / `full` = Everything (100 %). If it is missing, the closest other one is used. Your own times always win. (3.4.4) |
+| `pile_done` | 100 | Pile of shame – Finished from … % of the playthrough time [10–500]. Steam does not say whether you saw the credits, so the hours have to do. If a game is wrong, set it by hand in the list. (3.4.4) |
+| `pile_full` | on | Pile of shame – All achievements = mastered. Only if you unlocked them yourself. Games in which this program unlocked achievements do not count, and neither do games you never played. (3.4.4) |
+| `pile_guess` | 0 | Pile of shame – Games without a known time: assume … hours (0 = leave open) [0–1000]. Used for the time left and for "finished". Such times are marked with ~. (3.4.4) |
+| `pile_igdb` | on | Pile of shame – Ask IGDB for missing times. Only with your own free IGDB key, the same one as for the playthrough times in the library. Without it only stored and own times count. (3.4.4) |
+| `pile_going` | on | Pile of shame – Games I am playing right now are on the pile too (3.4.4) |
+| `pile_free` | off | Pile of shame – Count free games (3.4.4) |
+| `pile_family` | off | Pile of shame – Count games borrowed from the Steam family (3.4.4) |
+| `pile_never` | `[]` | Pile of shame – Not on the pile. AppIDs, separated by commas: benchmarks and tools, for example. (3.4.4) |
+| `pile_order` | `near` | Pile of shame – What to finish next: `near` = Furthest on first / `short` = Least time left first / `old` = Waiting the longest first / `long` = Most time left first (3.4.4) |
+| `pile_next_max` | 0 | Pile of shame – Suggest only games with at most … hours left (0 = any) [0–10000] (3.4.4) |
+| `pile_pace` | 0 | Pile of shame – I play … hours a week (0 = work it out) [0–168]. Worked out from your play diary, or from the last two weeks at Steam while the diary is young. Idling is not playing. (3.4.4) |
+| `pile_pace_days` | 30 | Pile of shame – Work it out from the last … days [7–365] (3.4.4) |
+| `pile_cheer` | off | Pile of shame – Tell me when I have finished a game (3.4.4) |
+| `pile_report` | `none` | Pile of shame – Sum up: `none` = Never / `week` = Every week, on Monday / `month` = Every month, on the first (3.4.4) |
+| `pile_hour` | 9 | Pile of shame – Summary not before … o'clock [0–23] (3.4.4) |
+| `pile_desktop` | on | Pile of shame – Message on this PC (3.4.4) |
+| `pile_phone` | on | Pile of shame – Message on the phone (3.4.4) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
@@ -896,6 +917,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_room` (3.4.0) | `all` | Who sees the drives and the installed games: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the short name of each drive, its free space, and the name, size, own hours, last play and age of the savegame backup of each game. No folders. Nothing can be uninstalled from the phone. |
 | `remote_diary` (3.4.1) | `all` | Who sees the play diary: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets when you played which game and for how long, and the real hours of your library. Nothing can be changed or deleted from the phone. |
 | `remote_trophies` (3.4.3) | `all` | Trophy cabinet on phones: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names of your rarest achievements with their games, the points and the sums. Hidden games stay out. |
+| `remote_pile` (3.4.4) | `all` | Who sees the pile of shame: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the names of your games with their state, your own hours, the playthrough time and when you last really played. It can also set the state of a game. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -939,7 +961,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8), `room` = Make room on full drives (3.4.0), `diary` = Play diary (3.4.1), `trophy` = Trophy cabinet (3.4.3) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8), `room` = Make room on full drives (3.4.0), `diary` = Play diary (3.4.1), `trophy` = Trophy cabinet (3.4.3), `pile` = Pile of shame (3.4.4) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

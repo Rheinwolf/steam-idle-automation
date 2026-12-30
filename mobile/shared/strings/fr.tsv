@@ -1521,6 +1521,42 @@ tr_err_limit	Steam a reçu assez de demandes pour l'instant. Reprise possible da
 tr_err_changed	Steam répond, mais n'indique plus la rareté des succès.
 tr_err_private	Steam n'affiche aucun succès. Rends les « Détails du jeu » publics dans tes paramètres de confidentialité Steam.
 tr_phone	Ton PC interroge Steam et envoie la liste. Ce téléphone n'enregistre rien.
+pl_title	Pile de la honte
+pl_look	Recalculer
+pl_reading	La pile est en cours de comptage …
+pl_failed	Les heures de ta bibliothèque ne sont pas encore là. Charge la liste des jeux sur le PC, puis regarde à nouveau.
+pl_empty	La pile est vide. Soit tu as tout fini, soit tu ne comptes pas honnêtement.
+pl_sum	Jeux sur la pile : %1$s, temps restant : %2$s
+pl_unknown	sans durée connue : %1$s
+pl_pace	à %1$s h par semaine, il faut %2$s
+pl_never	à ton rythme actuel : jamais
+pl_trend	depuis le %1$s : %2$s jeux
+pl_share	Terminé : %1$s %%
+pl_no_times	Aucune durée de jeu n'est encore connue. Saisis une clé IGDB gratuite dans les paramètres de la bibliothèque, ou fais un clic droit sur un jeu pour entrer sa durée.
+pl_order	Ordre : %1$s. Il se change dans les paramètres.
+pl_own	Heures jouées
+pl_need	Durée de jeu
+pl_left	Temps restant
+pl_played	Vraiment joué en dernier
+pl_mark	Définir l'état …
+pl_date_lately	ces 2 dernières semaines
+pl_date_idled	inconnu, en idle depuis
+pl_date_none	jamais, à notre connaissance
+pl_order_near	Le plus avancé d'abord
+pl_order_short	Le plus vite fini d'abord
+pl_order_old	Le plus longtemps en attente d'abord
+pl_order_long	Le plus long d'abord
+pl_show_next	Quoi finir ensuite
+pl_show_all	Tous les jeux
+pl_state_new	Jamais touché
+pl_state_going	En cours
+pl_state_stalled	Laissé de côté
+pl_state_done	Fini
+pl_state_full	Maîtrisé
+pl_state_dropped	Abandonné
+pl_state_endless	Sans fin
+pl_state_auto	Décider automatiquement
+pl_phone	Ton PC envoie les jeux que tu n'as jamais touchés ou jamais finis, et le temps qu'ils prendraient. Ce téléphone n'en enregistre rien.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)
