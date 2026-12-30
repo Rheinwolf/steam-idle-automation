@@ -36,6 +36,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `steam_check.json` (3.3.7) | What became of each question to Steam, how long the answer took, when it was last fine and for which Steam account. Never what the answers say. It stays on this PC. |
 | `shot_guard.json` (3.3.8) | Which screenshots were copied, under which names, and the folder of each game. No pictures. It stays on this PC. |
 | `room_guard.json` (3.4.0) | Which drives were reported as nearly full, and when. It stays on this PC. |
+| `play_diary.json` (3.4.1) | Which games you played yourself, from when to when. It stays on this PC; paired phones can look at it unless you turn that off. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |
 | `game_news` / `steam_cache.db` (3.2.4) | titles and first words of the latest posts about your games. Emptied, it fills itself again; read marks and stars stay. |

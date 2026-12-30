@@ -213,6 +213,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** a página das cartas mostra quando o PC olhou, quando vai olhar de novo e o que está esperando. Todas as configurações também estão lá.
 
+## Um diário do que você jogou de verdade (3.4.1)
+
+- **Também no Android e no iPhone:** a página “Diário de jogo” na biblioteca mostra as mesmas listas. O celular não guarda nada disso e não pode excluir nada.
+- O celular recebe quando e por quanto tempo você jogou cada jogo, e as horas reais da sua biblioteca. Nada pode ser alterado ou excluído pelo celular.
+
 ## Quais jogos podem sair quando um disco está cheio (3.4.0)
 
 - **Também no Android e no iPhone:** a página “Liberar espaço” na biblioteca mostra cada disco e a mesma lista. Celulares que podem controlar o PC podem proteger um jogo. Nada pode ser desinstalado pelo celular.

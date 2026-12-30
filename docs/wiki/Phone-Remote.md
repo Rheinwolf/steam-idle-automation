@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## A diary of what you really played (3.4.1)
+
+- **On Android and iPhone, too:** the page “Play diary” in the library shows the same lists. The phone keeps nothing of it and cannot delete anything.
+- The phone gets when you played which game and for how long, and the real hours of your library. Nothing can be changed or deleted from the phone.
+
 ## Which games can go when a drive is full (3.4.0)
 
 - **On Android and iPhone, too:** the page “Make room” in the library shows every drive and the same list. Phones that may control the PC can protect a game. Nothing can be uninstalled from the phone.

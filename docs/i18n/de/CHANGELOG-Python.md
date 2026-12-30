@@ -4,6 +4,12 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.1] – 2026-12-30
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_diary.py`, `tests/test_qt_diary.py`)
+
 ## [3.4.0] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

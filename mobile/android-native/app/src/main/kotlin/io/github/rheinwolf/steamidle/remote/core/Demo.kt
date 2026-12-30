@@ -5,6 +5,8 @@ import io.github.rheinwolf.steamidle.remote.BuildConfig
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.GregorianCalendar
 import java.util.Locale
 import kotlin.math.ceil
@@ -105,6 +107,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "saves" -> saves(query)
             "shots" -> shots(query)
             "room" -> room(query)
+            "diary" -> diary(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -120,9 +123,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -155,7 +158,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -408,6 +411,38 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         if (body.optBoolean("on")) never += id else never -= id
     }
 
+    // the play diary (v3.4.1): five invented games, one of them runs right now
+    private var diaryAt = 0L
+    private fun diary(ask: Map<String, String>): JSONObject {
+        class Session(val game: Int, val start: Long, val end: Long) { val seconds get() = end - start }
+        val iso = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT); val since = began - 96 * 86_400L
+        val played = List(139) { n -> (began - 1500 - n * 59_400L).let { Session((n * 7 + 3) % 5, it, if (n == 0) now else it + 1200 + n * n * 137 % 97 * 90L) } }
+        fun midnight(back: Int) = GregorianCalendar().run { timeInMillis = clock(); set(GregorianCalendar.HOUR_OF_DAY, 0); set(GregorianCalendar.MINUTE, 0); set(GregorianCalendar.SECOND, 0); add(GregorianCalendar.DAY_OF_MONTH, -back); timeInMillis / 1000 }
+        val show = ask["show"]?.takeIf { it in DiaryAsk.SHOWS } ?: DiaryAsk.GAMES; val period = ask["period"]?.takeIf { it in DiaryAsk.PERIODS } ?: DiaryAsk.WEEK
+        val days = mapOf(DiaryAsk.TODAY to 1, DiaryAsk.WEEK to 7, DiaryAsk.MONTH to 30, DiaryAsk.YEAR to 365)[period]
+        val begin = days?.let { midnight(it - 1) } ?: 0; val earlier = days?.let { midnight(it * 2 - 1) } ?: 0
+        val found = played.filter { it.start >= begin }; val byDay = found.groupBy { iso.format(Date(it.start * 1000)) }
+        fun total(i: Int) = (rows[i].hours * 60).toInt()
+        fun idled(i: Int) = if (i % 3 == 0) 0 else total(i) * (55 + i * 3) / 100
+        val owned = rows.indices.filter { rows[it].hours > 0 }.sortedByDescending { total(it) - idled(it) }
+        val lists = mapOf(
+            DiaryAsk.GAMES to found.groupBy { it.game }.toList().sortedByDescending { (_, own) -> own.sumOf { it.seconds } }.map { (i, own) ->
+                j("appid" to rows[i].appid, "name" to rows[i].name, "seconds" to own.sumOf { it.seconds }, "sessions" to own.size, "longest" to own.maxOf { it.seconds }, "end" to own.maxOf { it.end }, "own" to total(i) - idled(i))
+            },
+            DiaryAsk.DAYS to byDay.map { (day, own) -> j("day" to day, "name" to own.map { rows[it.game].name }.distinct().joinToString(), "seconds" to own.sumOf { it.seconds }) },
+            DiaryAsk.SESSIONS to found.map { j("appid" to rows[it.game].appid, "name" to rows[it.game].name, "start" to it.start, "end" to it.end, "seconds" to it.seconds) },
+            DiaryAsk.LIBRARY to owned.map { j("appid" to rows[it].appid, "name" to rows[it].name, "total_min" to total(it), "idled" to idled(it), "own" to total(it) - idled(it)) },
+        )
+        val shown = lists.getValue(show).filter { it.text("name").contains(ask["q"].orEmpty(), true) }; val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        return j(
+            "ok" to true, "on" to true, "watch" to true, "loaded" to true, "running" to (clock() - diaryAt < 3000), "failed" to false, "now" to now, "since" to since, "idle_since" to since, "show" to show, "period" to period,
+            "playing" to listOf(j("appid" to rows[played[0].game].appid, "name" to rows[played[0].game].name, "start" to played[0].start)),
+            "sum" to j("seconds" to found.sumOf { it.seconds }, "sessions" to found.size, "days" to byDay.size, "longest" to (found.maxOfOrNull { it.seconds } ?: 0L), "before" to (if (days == null || earlier < since) -1L else played.filter { it.start in earlier until begin }.sumOf { it.seconds })),
+            "counts" to JSONObject().apply { lists.forEach { (key, all) -> put(key, all.size) } }, "library" to j("total" to owned.sumOf(::total), "idled" to owned.sumOf(::idled)),
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
     private fun friendAch(ask: Map<String, String>): JSONObject {
         fun q(name: String) = ask[name].orEmpty()
         val by = q("by").takeIf { it == "perfect" || it == "average" } ?: "unlocked"; val both = q("played") == "1"; val at = now - 1500
@@ -626,6 +661,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "shots_save" -> copyShots()
             "room_look" -> roomAt = clock()
             "room_keep" -> keepRoom(body)
+            "diary_look" -> diaryAt = clock()
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0

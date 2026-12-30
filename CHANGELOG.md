@@ -8,6 +8,17 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.4.1] – 2026-12-30
+
+### Added – A diary of what you really played
+- **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.
+- **Your real hours, from the first day:** the list “Real hours of the library” takes the idling this program knows of off Steam's hours, for every game and for your whole library.
+- **Four lists and a chart:** games, days, sessions and real hours, for today, 7 days, 30 days, a year or everything, next to the same time before. You can search them and save them as a CSV table.
+- **Your rules:** sessions that are too short, or so long that you forgot to close the game, do not count; short breaks belong to the session; a night of playing can belong to the evening before; single games stay out. You can delete sessions, or have old ones forgotten.
+- **Messages, if you like:** a reminder of a break, a word when your limit for the day is reached, and a summary every week or month. They are off until you turn them on.
+- **On Android and iPhone, too:** the page “Play diary” in the library shows the same lists. The phone keeps nothing of it and cannot delete anything.
+- You open it with the button “Play diary” on the page “Statistics”; the options are under “Play diary” in the settings. Sessions are noted on Windows and Linux while the program runs. On a Mac Steam does not say which game is running, so only the real hours work there. Idling from before the program kept notes is not known and counts as played.
+
 ## [3.4.0] – 2026-12-30
 
 ### Added – Which games can go when a drive is full

@@ -1459,6 +1459,37 @@ rm_on	Seu PC vigia os discos dele.
 rm_off	Seu PC não vigia os discos dele. Dá para ligar isso nas configurações dele.
 rm_err_failed	Não foi possível ler os discos. O registro do PC diz por quê.
 rm_phone	Seu PC envia os nomes dos discos, o espaço livre e, por jogo, nome, tamanho, horas próprias, última partida e backup dos saves. Nenhuma pasta, e este celular não guarda nada disso. Os jogos só são desinstalados no PC, pelo Steam.
+dy_title	Diário de jogo
+dy_look	Recalcular as horas reais
+dy_reading	Calculando as horas reais …
+dy_off	O diário está desligado, nada é anotado.
+dy_watch	Neste sistema o Steam não diz qual jogo está aberto, então não dá para anotar sessões. As horas reais da biblioteca funcionam mesmo assim.
+dy_now	Aberto agora: %1$s, desde %2$s (%3$s)
+dy_since	O diário começou em %1$s.
+dy_empty	Nada jogado por você neste período.
+dy_sum	Jogado por você: %1$s
+dy_days	dias com jogo: %1$s
+dy_most	sessão mais longa: %1$s
+dy_before	no período anterior: %1$s
+dy_library	Toda a sua biblioteca: o Steam diz %1$s h, das quais %2$s h em idle, sobram %3$s h jogadas de verdade.
+dy_unknown	O idle antes de %1$s não é conhecido e conta como jogado.
+dy_sessions	Sessões
+dy_longest	Mais longa
+dy_last	Última vez
+dy_own	Horas reais no total
+dy_idled	Disso, idle
+dy_steam	Horas no Steam
+dy_played	Jogado
+dy_period_today	Hoje
+dy_period_week	7 dias
+dy_period_month	30 dias
+dy_period_year	Um ano
+dy_period_all	Tudo
+dy_show_games	Jogos
+dy_show_days	Dias
+dy_show_sessions	Sessões
+dy_show_library	Horas reais da biblioteca
+dy_phone	Seu PC envia quando e por quanto tempo você jogou cada jogo, e as horas da sua biblioteca. Este celular não guarda nada disso. As sessões só podem ser excluídas no PC.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

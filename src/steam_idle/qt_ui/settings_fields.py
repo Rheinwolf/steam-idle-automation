@@ -13,7 +13,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
-from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
+from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
@@ -278,6 +278,10 @@ def _room_gb(s: Settings) -> bool:
 
 def _room_percent(s: Settings) -> bool:
     return s.room_mode == room_guard.PERCENT
+
+
+def _diary_tells(s: Settings) -> bool:
+    return s.diary_on and bool(s.diary_break or s.diary_limit or s.diary_report != play_diary.NONE)
 
 
 def _after(s: Settings) -> bool:
@@ -915,6 +919,28 @@ GROUPS: tuple[Group, ...] = (
             switch("room_phone", "ev_phone", needs=on("room_on")),
         ), advanced=True),
     )),
+    # v3.4.1
+    Group("diary", "diary_title", "HISTORY", (
+        Section(items=(
+            switch("diary_on"),
+            number("diary_min", *play_diary.LIMITS["diary_min"][1:]),
+            number("diary_gap", *play_diary.LIMITS["diary_gap"][1:], 5, hint="diary_gap_hint"),
+            number("diary_break", *play_diary.LIMITS["diary_break"][1:], 15, needs=on("diary_on")),
+            number("diary_limit", *play_diary.LIMITS["diary_limit"][1:], 30, needs=on("diary_on")),
+            choice("diary_report", _pairs("diary_report_", play_diary.REPORTS), needs=on("diary_on")),
+            Part("diary", ("diary_show", "diary_look")),
+        ), hint="diary_hint"),
+        Section(items=(
+            number("diary_max", *play_diary.LIMITS["diary_max"][1:], hint="diary_max_hint"),
+            number("diary_day", *play_diary.LIMITS["diary_day"][1:], hint="diary_day_hint"),
+            Field("diary_never", IDS, hint="diary_never_hint", clean=play_detect.parse_ignore_list),
+            number("diary_keep", *play_diary.LIMITS["diary_keep"][1:], 30, hint="diary_keep_hint"),
+            number("diary_break_again", *play_diary.LIMITS["diary_break_again"][1:], 5, needs=lambda s: s.diary_on and s.diary_break > 0),
+            number("diary_hour", *play_diary.LIMITS["diary_hour"][1:], needs=lambda s: s.diary_on and s.diary_report != play_diary.NONE),
+            switch("diary_desktop", "ev_desktop", needs=_diary_tells),
+            switch("diary_phone", "ev_phone", needs=_diary_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1524,6 +1550,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_shots", _pairs("ph_friends_", phones.FRIENDS), "ph_shots", "ph_shots_hint"),
             choice("remote_shot_pics", _pairs("ph_friends_", phones.FRIENDS), "ph_shot_pics", "ph_shot_pics_hint", needs=lambda s: s.remote_shots != "off"),
             choice("remote_room", _pairs("ph_friends_", phones.FRIENDS), "ph_room", "ph_room_hint"),
+            choice("remote_diary", _pairs("ph_friends_", phones.FRIENDS), "ph_diary", "ph_diary_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2012,7 +2039,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

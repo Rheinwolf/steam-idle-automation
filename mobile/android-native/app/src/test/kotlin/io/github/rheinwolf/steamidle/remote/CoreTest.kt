@@ -10,6 +10,8 @@ import io.github.rheinwolf.steamidle.remote.core.Addresses
 import io.github.rheinwolf.steamidle.remote.core.Me
 import io.github.rheinwolf.steamidle.remote.core.NetBook
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
+import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
+import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -676,6 +678,17 @@ class CoreTest {
         assertEquals(5_000_000_000L, p.items[0].size); assertEquals(0L, p.items[0].backup); assertEquals(-1, p.items[1].minutes); assertEquals(-1L, p.items[1].backup); assertTrue(p.items[1].never && !p.items[0].never)
         val none = RoomPage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on); assertEquals(0, none.count("all")); assertFalse(RoomPage(JSONObject("""{"error":"nosteam"}""")).busy)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).room)
+    }
+
+    /** v3.4.1: the play diary. What the PC does not know is not zero. */
+    @Test fun thePlayDiary() {
+        assertEquals(mapOf("show" to "days", "q" to "a b", "offset" to "50", "limit" to "9", "period" to "year"), DiaryAsk(DiaryAsk.DAYS, DiaryAsk.YEAR, " a b ").query(50, 9))
+        val p = DiaryPage(JSONObject("""{"on":true,"watch":false,"loaded":true,"since":5,"playing":[{"appid":7,"name":"X","start":9}],"sum":{"seconds":7200,"sessions":2,"days":1,"longest":3600,"before":0},
+            "counts":{"games":1,"days":2,"sessions":3,"library":4},"library":{"total":600,"idled":90},"total":2,"items":[{"appid":7,"name":"X","seconds":7200,"own":0},{"day":"2026-12-29","name":"X, Y","seconds":60}]}"""))
+        assertTrue(p.on && !p.watch && !p.busy); assertEquals(listOf(1, 2, 3, 4), DiaryAsk.SHOWS.map(p::count)); assertEquals(0L, p.before); assertEquals(9L, p.playing[0].start); assertEquals(600 to 90, p.libraryTotal to p.libraryIdled)
+        assertEquals(0, p.items[0].own); assertEquals(-1, p.items[1].own); assertEquals(2, p.items.map { it.id }.distinct().size)
+        val none = DiaryPage(JSONObject("{}")); assertTrue(none.busy && none.watch && !none.on && none.items.isEmpty()); assertEquals(-1L, none.before); assertFalse(DiaryPage(JSONObject("""{"failed":true}""")).busy)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).diary)
     }
 
     /** v3.3.8: the screenshots of the PC. The number of a game that is not from Steam does not fit into a number of the phone. */

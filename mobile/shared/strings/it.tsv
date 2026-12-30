@@ -1459,6 +1459,37 @@ rm_on	Il tuo PC controlla i suoi dischi.
 rm_off	Il tuo PC non controlla i suoi dischi. Puoi attivarlo nelle sue impostazioni.
 rm_err_failed	Impossibile leggere i dischi. Il registro del PC dice perché.
 rm_phone	Il tuo PC invia i nomi dei suoi dischi, lo spazio libero e, per gioco, nome, dimensione, ore proprie, ultima partita e backup dei salvataggi. Nessuna cartella, e questo telefono non salva nulla. I giochi si disinstallano solo sul PC, con Steam.
+dy_title	Diario di gioco
+dy_look	Ricalcola le ore reali
+dy_reading	Calcolo delle ore reali …
+dy_off	Il diario è disattivato, non viene annotato nulla.
+dy_watch	Su questo sistema Steam non dice quale gioco è in esecuzione, quindi non si possono annotare sessioni. Le ore reali della libreria funzionano comunque.
+dy_now	In corso: %1$s, dalle %2$s (%3$s)
+dy_since	Il diario è iniziato il %1$s.
+dy_empty	In questo periodo non hai giocato di persona.
+dy_sum	Giocato di persona: %1$s
+dy_days	giorni con gioco: %1$s
+dy_most	sessione più lunga: %1$s
+dy_before	nel periodo precedente: %1$s
+dy_library	Tutta la tua libreria: Steam dice %1$s h, di cui %2$s h in idle, restano %3$s h davvero giocate.
+dy_unknown	L'idle prima del %1$s non è noto e conta come giocato.
+dy_sessions	Sessioni
+dy_longest	Più lunga
+dy_last	Ultima partita
+dy_own	Ore reali in totale
+dy_idled	Di cui idle
+dy_steam	Ore su Steam
+dy_played	Giocato
+dy_period_today	Oggi
+dy_period_week	7 giorni
+dy_period_month	30 giorni
+dy_period_year	Un anno
+dy_period_all	Tutto
+dy_show_games	Giochi
+dy_show_days	Giorni
+dy_show_sessions	Sessioni
+dy_show_library	Ore reali della libreria
+dy_phone	Il tuo PC invia quando e quanto hai giocato a ogni gioco, e le ore della tua libreria. Questo telefono non salva nulla. Le sessioni si eliminano solo sul PC.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

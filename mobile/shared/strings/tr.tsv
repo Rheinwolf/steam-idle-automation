@@ -1459,6 +1459,37 @@ rm_on	Bilgisayarın sürücülerini izliyor.
 rm_off	Bilgisayarın sürücülerini izlemiyor. Bunu onun ayarlarından açabilirsin.
 rm_err_failed	Sürücüler okunamadı. Nedeni bilgisayardaki günlükte yazıyor.
 rm_phone	Bilgisayarın sürücü adlarını, boş alanı ve her oyun için ad, boyut, kendi saatlerin, son oynama ve kayıt yedeğini gönderir. Klasör yok ve bu telefon hiçbirini saklamaz. Oyunlar yalnızca bilgisayarda, Steam tarafından kaldırılır.
+dy_title	Oyun günlüğü
+dy_look	Gerçek saatleri yeniden hesapla
+dy_reading	Gerçek saatler hesaplanıyor …
+dy_off	Günlük kapalı, hiçbir şey not edilmiyor.
+dy_watch	Bu sistemde Steam hangi oyunun çalıştığını söylemez, bu yüzden oturumlar not edilemez. Kütüphanenin gerçek saatleri yine de çalışır.
+dy_now	Şu an çalışıyor: %1$s, %2$s saatinden beri (%3$s)
+dy_since	Günlük %1$s tarihinde başladı.
+dy_empty	Bu sürede kendin hiçbir şey oynamadın.
+dy_sum	Kendin oynadın: %1$s
+dy_days	oynanan gün: %1$s
+dy_most	en uzun oturum: %1$s
+dy_before	önceki aynı sürede: %1$s
+dy_library	Tüm kütüphanen: Steam %1$s sa diyor, bunun %2$s saati idle, geriye gerçekten oynanan %3$s sa kalıyor.
+dy_unknown	%1$s öncesindeki idle bilinmiyor ve oynanmış sayılır.
+dy_sessions	Oturum
+dy_longest	En uzun
+dy_last	Son oynama
+dy_own	Toplam gerçek saat
+dy_idled	Bunun idle kısmı
+dy_steam	Steam'deki saatler
+dy_played	Oynandı
+dy_period_today	Bugün
+dy_period_week	7 gün
+dy_period_month	30 gün
+dy_period_year	Bir yıl
+dy_period_all	Hepsi
+dy_show_games	Oyunlar
+dy_show_days	Günler
+dy_show_sessions	Oturumlar
+dy_show_library	Kütüphanenin gerçek saatleri
+dy_phone	Bilgisayarın hangi oyunu ne zaman ve ne kadar oynadığını ve kütüphanenin saatlerini gönderir. Bu telefon hiçbirini saklamaz. Oturumlar yalnızca bilgisayarda silinir.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

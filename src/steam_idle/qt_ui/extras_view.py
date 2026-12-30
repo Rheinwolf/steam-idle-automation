@@ -229,6 +229,8 @@ class DayChart(QWidget):
         self.locale_ = QLocale(language.replace("-", "_"))
         self.bars: list[tuple[_dt.date, int]] = []
         self.group, self.log = "day", False
+        self.text = lambda n: str(n)            # what stands at the lines; v3.4.1 shows hours
+        self.tip = lambda n: f"{n:n}"
         self.hover = -1
         self.setMinimumHeight(230)
         self.setMouseTracking(True)
@@ -261,7 +263,7 @@ class DayChart(QWidget):
             self.update()
         if i >= 0:
             day, n = self.bars[i]
-            QToolTip.showText(e.globalPosition().toPoint(), f"{self.name(day)}: {n:n}", self)
+            QToolTip.showText(e.globalPosition().toPoint(), f"{self.name(day)}: {self.tip(n)}", self)
         else:
             QToolTip.hideText()
 
@@ -288,7 +290,7 @@ class DayChart(QWidget):
             p.drawLine(QPointF(self.LEFT, y), QPointF(self.width(), y))
             p.setPen(muted)
             p.drawText(QRectF(0, y - 9, self.LEFT - 6, 18),
-                       int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter), str(value))
+                       int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter), self.text(value))
         width = max(1.0, min(24.0, slot - 2 if slot > 4 else slot * 0.8))
         accent = themeColor()
         p.setPen(Qt.PenStyle.NoPen)

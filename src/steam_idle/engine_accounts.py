@@ -228,6 +228,7 @@ class AccountsMixin:
         self.save_guard.other_account()
         self.shot_guard.other_account()
         self.room.other_account()
+        self.diary.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.releases.options_changed()

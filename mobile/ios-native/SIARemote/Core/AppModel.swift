@@ -948,6 +948,16 @@ final class AppModel {
         return true
     }
 
+    /// The play diary, for the phones the PC allows it (v3.4.1).
+    var diaryOn: Bool { ping?.canDiary == true && status?.me?.diary == true }
+
+    func diary(_ ask: DiaryAsk, offset: Int, limit: Int) async -> DiaryPage? {
+        guard let pc = current, diaryOn, let p = try? await api(pc).diary(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func lookAtDiary() async -> Bool { await roomAction("diary_look", [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

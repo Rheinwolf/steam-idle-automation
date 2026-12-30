@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -86,6 +86,7 @@ final class Demo: @unchecked Sendable {
         case "saves": return saves(q)
         case "shots": return shots(q)
         case "room": return room(q)
+        case "diary": return diary(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -216,7 +217,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -783,6 +784,53 @@ final class Demo: @unchecked Sendable {
         if on { never.insert(id) } else { never.remove(id) }
     }
 
+    // the play diary (v3.4.1): five invented games, one of them runs right now
+    private struct Played { var game: Int, start: Int, end: Int; var seconds: Int { end - start } }
+    private var diaryAt: Date?
+
+    private func diary(_ q: (String) -> String) -> JSON {
+        let now = Int(Date().timeIntervalSince1970), since = began - 96 * 86_400, calendar = Calendar.current
+        let played: [Played] = (0..<139).map { n in
+            let start: Int = began - 1500 - n * 59_400, length: Int = 1200 + n * n * 137 % 97 * 90
+            return Played(game: (n * 7 + 3) % 5, start: start, end: n == 0 ? now : start + length)
+        }
+        func midnight(_ back: Int) -> Int { Int((calendar.date(byAdding: .day, value: -back, to: calendar.startOfDay(for: Date())) ?? Date()).timeIntervalSince1970) }
+        func iso(_ at: Int) -> String { String(DiaryRow.days.string(from: Date(timeIntervalSince1970: TimeInterval(at))).prefix(10)) }
+        let show = DiaryAsk.shows.contains(q("show")) ? q("show") : DiaryAsk.games, period = DiaryAsk.periods.contains(q("period")) ? q("period") : DiaryAsk.week
+        let days = [DiaryAsk.today: 1, DiaryAsk.week: 7, DiaryAsk.month: 30, DiaryAsk.year: 365][period]
+        let begin = days.map { midnight($0 - 1) } ?? 0, earlier = days.map { midnight($0 * 2 - 1) } ?? 0
+        let found = played.filter { $0.start >= begin }
+        func sum(_ all: [Played]) -> Int { all.reduce(0) { $0 + $1.seconds } }
+        func total(_ i: Int) -> Int { Int(rows[i].hours * 60) }
+        func idled(_ i: Int) -> Int { i % 3 == 0 ? 0 : total(i) * (55 + i * 3) / 100 }
+        let byGame = Dictionary(grouping: found, by: \.game).sorted { sum($0.value) > sum($1.value) }, byDay = Dictionary(grouping: found) { iso($0.start) }.sorted { $0.key > $1.key }
+        let owned = rows.indices.filter { rows[$0].hours > 0 }.sorted { total($0) - idled($0) > total($1) - idled($1) }
+        var lists: [String: [JSON]] = [:]
+        lists[DiaryAsk.games] = byGame.map { i, own in
+            var j: JSON = ["appid": rows[i].appid, "name": rows[i].name, "seconds": sum(own), "sessions": own.count, "own": total(i) - idled(i)]
+            j["longest"] = own.map(\.seconds).max() ?? 0; j["end"] = own.map(\.end).max() ?? 0
+            return j
+        }
+        lists[DiaryAsk.days] = byDay.map { day, own in
+            var names: [String] = []
+            for x in own where !names.contains(rows[x.game].name) { names.append(rows[x.game].name) }
+            return ["day": day, "name": names.joined(separator: ", "), "seconds": sum(own)]
+        }
+        lists[DiaryAsk.sessions] = found.map { ["appid": rows[$0.game].appid, "name": rows[$0.game].name, "start": $0.start, "end": $0.end, "seconds": $0.seconds] }
+        lists[DiaryAsk.library] = owned.map { ["appid": rows[$0].appid, "name": rows[$0].name, "total_min": total($0), "idled": idled($0), "own": total($0) - idled($0)] }
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count)
+        var out: JSON = ["ok": true, "on": true, "watch": true, "loaded": true, "running": diaryAt.map { Date().timeIntervalSince($0) < 3 } ?? false, "failed": false, "now": now, "since": since, "idle_since": since, "show": show, "period": period]
+        out["playing"] = [["appid": rows[played[0].game].appid, "name": rows[played[0].game].name, "start": played[0].start] as JSON]
+        out["sum"] = ["seconds": sum(found), "sessions": found.count, "days": byDay.count, "longest": found.map(\.seconds).max() ?? 0,
+                      "before": days == nil || earlier < since ? -1 : sum(played.filter { $0.start >= earlier && $0.start < begin })] as JSON
+        out["counts"] = lists.mapValues(\.count) as JSON
+        out["library"] = ["total": owned.reduce(0) { $0 + total($1) }, "idled": owned.reduce(0) { $0 + idled($1) }] as JSON
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(shown[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -1088,6 +1136,7 @@ final class Demo: @unchecked Sendable {
         case "shots_save": try copyShots()
         case "room_look": roomAt = Date()
         case "room_keep": try keepRoom(body)
+        case "diary_look": diaryAt = Date()
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()

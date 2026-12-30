@@ -667,6 +667,20 @@
 | `room_again` | 7 | 为快满的硬盘腾出空间 – … 天后再次提醒（0 = 仅一次） [0–365] (3.4.0) |
 | `room_desktop` | 开 | 为快满的硬盘腾出空间 – 在这台电脑上显示消息 (3.4.0) |
 | `room_phone` | 开 | 为快满的硬盘腾出空间 – 在手机上显示消息 (3.4.0) |
+| `diary_on` | 开 | 游戏日记 – 记日记 (3.4.1) |
+| `diary_min` | 3 | 游戏日记 – 短于此时长的不计（分钟） [0–120] (3.4.1) |
+| `diary_gap` | 10 | 游戏日记 – 休息不超过 … 分钟仍算同一次 [0–240]. 用于重启或崩溃。休息本身不计入游玩时间。 (3.4.1) |
+| `diary_break` | 0 | 游戏日记 – … 分钟后提醒休息（0 = 从不） [0–1440] (3.4.1) |
+| `diary_limit` | 0 | 游戏日记 – 一天玩满 … 分钟时告诉我（0 = 从不） [0–1440] (3.4.1) |
+| `diary_report` | `none` | 游戏日记 – 发送总结: `none` = 从不 / `week` = 每周一 / `month` = 每月一号 (3.4.1) |
+| `diary_max` | 24 | 游戏日记 – 长于此时长的不计（小时） [0–168]. 有人忘了关游戏。0 = 全部计入。 (3.4.1) |
+| `diary_day` | 0 | 游戏日记 – 一天从 … 点开始 [0–12]. 设为 5 时，玩到凌晨四点仍算前一晚。 (3.4.1) |
+| `diary_never` | `[]` | 游戏日记 – 不写入日记. AppID，用逗号分隔：例如整天运行的 Steam 软件。 (3.4.1) |
+| `diary_keep` | 0 | 游戏日记 – … 天后忘记记录 [0–36500]. 0 = 永久保留。忘记的内容无法恢复。 (3.4.1) |
+| `diary_break_again` | 30 | 游戏日记 – … 之后每 … 分钟再提醒（0 = 只一次） [0–1440] (3.4.1) |
+| `diary_hour` | 9 | 游戏日记 – 总结不早于 … 点 [0–23] (3.4.1) |
+| `diary_desktop` | 开 | 游戏日记 – 在这台电脑上显示消息 (3.4.1) |
+| `diary_phone` | 开 | 游戏日记 – 在手机上显示消息 (3.4.1) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同时查找它们的存档（推荐） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己添加到 Steam 的游戏 (2.5.5) |
@@ -865,6 +879,7 @@
 | `remote_shots` (3.3.8) | `all` | 哪些手机可以查看截图数量: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 只会向这些手机发送游戏名称、数量、日期和大小。可以控制的手机还能让电脑复制新图片。 |
 | `remote_shot_pics` (3.3.8) | `off` | 哪些手机可以查看截图缩略图: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 默认关闭，因为截图里可能有聊天或姓名。只会发送 Steam 约 200 像素宽的小预览图，通过加密连接，并且仅在你在应用中打开某个游戏时发送。手机不会保存。 |
 | `remote_room` (3.4.0) | `all` | 谁能看到硬盘和已安装的游戏: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到每个硬盘的简称和剩余空间，以及每个游戏的名称、大小、自己的小时数、上次游玩和存档备份时间。不含文件夹。手机无法卸载任何内容。 |
+| `remote_diary` (3.4.1) | `all` | 谁能看到游戏日记: `all` = 所有已配对的手机 / `control` = 仅拥有“控制”或“管理员”权限的手机 / `admin` = 仅管理员手机 / `off` = 不允许手机，仅这台电脑. 手机会收到你何时玩了哪个游戏、玩了多久，以及游戏库的真实时长。无法从手机更改或删除任何内容。 |
 | `remote_read_log` | 开 | “仅查看”的手机可以查看日志 |
 | `remote_phone_note` | 开 | 有手机配对时在这台电脑上提示 |
 | `remote_away_days` | 0 | 注销这么多天未出现的手机（0 = 从不） |
@@ -908,7 +923,7 @@
 | `push_day_max` | 100 | 每天最多消息数 |
 | `push_click` | 开 | 点按消息会打开我们的手机应用 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 关 | 发送消息到 Discord、Telegram 等 – 将消息发送到这里 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `event` = Steam 活动（特卖、贴纸、日期）, `check` = 绊线：监视游戏时间, `limit` = Steam 位置已满, `net` = 网络中断, `morning` = 早安报告, `price` = 价格提醒, `giveaway` = 其他商店的免费游戏, `release` = 发售日历, `news` = 你的游戏的新闻, `power` = 电脑睡眠, `started` = 有任务启动, `paid` = 实付价格 (3.3.0), `cards` = 卡牌看守 (3.3.1), `wish` = 愿望单和打折提醒 (3.3.3), `saves` = 自动备份存档 (3.3.4), `level` = Steam 等级 (3.3.5), `steam` = Steam 检查 (3.3.7), `shots` = 自动复制截图 (3.3.8), `room` = 为快满的硬盘腾出空间 (3.4.0), `diary` = 游戏日记 (3.4.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 开 | 写出游戏名称 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 关 | 始终静音送达 |
 | `out_discord_url` / `out_discord_card` | – / 开 | Discord: Webhook URL（请保密） / 以彩色卡片代替纯文本 |

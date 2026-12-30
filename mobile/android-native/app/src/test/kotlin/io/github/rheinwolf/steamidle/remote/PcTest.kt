@@ -3,6 +3,8 @@ package io.github.rheinwolf.steamidle.remote
 import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
+import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -126,6 +128,7 @@ class PcTest {
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.shots(ShotAsk()) }; assertFalse(a.status().me?.shots == true)
         refuses<Refused> { a.room(RoomAsk()) }; assertFalse(a.status().me?.room == true)
+        refuses<Refused> { a.diary(DiaryAsk()) }; assertFalse(a.status().me?.diary == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -206,6 +209,17 @@ class PcTest {
         a.action("room_keep", mapOf("appid" to first.appid, "on" to true)); assertTrue(rest(RoomAsk(RoomAsk.ALL)).items.single { it.appid == first.appid }.never)
         a.action("room_keep", mapOf("appid" to first.appid, "on" to false)); assertEquals(p.items, rest().items)
         a.action("room_look"); assertEquals(all.total, rest(RoomAsk(RoomAsk.ALL)).total); refuses<Refused> { a.action("room_keep", mapOf("appid" to 5, "on" to true)) }
+        a.manage("leave")
+    }
+
+    /** v3.4.1: the play diary, kept by the program of the PC in a made-up file. */
+    @Test fun thePlayDiary() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("diary") && a.status().me?.diary == true)
+        suspend fun rest(ask: DiaryAsk): DiaryPage { var p = a.diary(ask); repeat(50) { if (p.busy) { delay(200); p = a.diary(ask) } }; return p }
+        for (show in DiaryAsk.SHOWS) { val p = rest(DiaryAsk(show, DiaryAsk.ALL)); assertEquals(p.count(show), p.total); assertTrue(p.items.isNotEmpty() && p.since > 0 && p.seconds > 0) }
+        val library = rest(DiaryAsk(DiaryAsk.LIBRARY)); assertTrue(library.items.all { it.total == it.idled + it.own }); assertEquals(library.libraryTotal, library.items.sumOf { it.total })
+        a.action("diary_look"); assertEquals(library.total, rest(DiaryAsk(DiaryAsk.LIBRARY)).total); refuses<Refused> { a.action("diary_delete") }
         a.manage("leave")
     }
 

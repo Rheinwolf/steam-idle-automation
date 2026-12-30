@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Dziennik tego, w co naprawdę grasz (3.4.1)
+
+- **Także na Androidzie i iPhonie:** strona „Dziennik gry” w bibliotece pokazuje te same listy. Telefon niczego z tego nie przechowuje i niczego nie może usunąć.
+- Telefon dostaje informację, kiedy i jak długo grasz w którą grę, oraz prawdziwe godziny biblioteki. Z telefonu nie można niczego zmienić ani usunąć.
+
 ## Które gry mogą zniknąć, gdy dysk jest pełny (3.4.0)
 
 - **Także na Androidzie i iPhonie:** strona „Zwolnij miejsce” w bibliotece pokazuje każdy dysk i tę samą listę. Telefony, które mogą sterować PC, mogą chronić grę. Z telefonu niczego nie da się odinstalować.

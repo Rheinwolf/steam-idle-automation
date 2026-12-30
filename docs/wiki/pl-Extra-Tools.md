@@ -232,6 +232,16 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Nic nie jest szacowane:** Steam liczy od 1 stycznia do 14 grudnia na wszystkich twoich urządzeniach, aplikacja tylko to, co uruchomiła na tym komputerze. Strona o tym mówi. Jeśli Steam nie poda liczb, zobaczysz dlaczego, a przycisk otworzy Replay na stronie Steam.
 - **Uczciwa uwaga:** odczyt sprawdzono na prawdziwych publicznych Replay. Prywatny Replay wymaga logowania do Steam lub klucza Web API; to sprawdzono dotąd tylko na symulowanym Steam.
 
+## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
+
+- **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.
+- **Twoje prawdziwe godziny od pierwszego dnia:** lista „Prawdziwe godziny biblioteki” odejmuje od godzin Steama idling, o którym program wie, dla każdej gry i dla całej biblioteki.
+- **Cztery listy i wykres:** gry, dni, sesje i prawdziwe godziny, z dziś, 7 dni, 30 dni, roku lub całości, obok takiego samego okresu wcześniej. Można je przeszukiwać i zapisać jako tabelę CSV.
+- **Twoje zasady:** nie liczą się sesje zbyt krótkie ani tak długie, że pewnie zapomniano zamknąć grę; krótkie przerwy należą do sesji; noc grania może należeć do poprzedniego wieczoru; wybrane gry zostają poza dziennikiem. Sesje można usuwać, a stare mogą same znikać.
+- **Wiadomości, jeśli chcesz:** przypomnienie o przerwie, znak, gdy dzienny limit zostanie osiągnięty, i podsumowanie co tydzień lub co miesiąc. Są wyłączone, dopóki ich nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „Dziennik gry” w bibliotece pokazuje te same listy. Telefon niczego z tego nie przechowuje i niczego nie może usunąć.
+- Otwierasz go przyciskiem „Dziennik gry” na stronie „Statystyki”; opcje są w ustawieniach pod „Dziennik gry”. Sesje są zapisywane w Windowsie i Linuksie, dopóki program działa. Na Macu Steam nie mówi, która gra działa, więc tam są tylko prawdziwe godziny. Idling sprzed zapisków programu nie jest znany i liczy się jako granie.
+
 ## 👥 Porównaj ze znajomymi (3.1.2)
 Twój czas gry obok czasu znajomych ze Steam: wszystkie godziny, ostatnie dwa tygodnie i każda wspólna gra. Aplikacja widzi tylko to, co Steam pokazuje wszystkim; zamknięte profile są oznaczone jako prywatne. To, co odczyta, zostaje na tym PC.
 

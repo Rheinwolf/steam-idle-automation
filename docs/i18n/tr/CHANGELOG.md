@@ -8,6 +8,17 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.1] – 2026-12-30
+
+### Yeni – Gerçekten oynadıklarının günlüğü
+- **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.
+- **İlk günden gerçek saatlerin:** “Kütüphanenin gerçek saatleri” listesi, programın bildiği idle süresini Steam'in saatlerinden düşer; her oyun için ve bütün kütüphanen için.
+- **Dört liste ve bir grafik:** oyunlar, günler, oturumlar ve gerçek saatler; bugün, 7 gün, 30 gün, bir yıl ya da hepsi için, önceki aynı dönemle yan yana. İçlerinde arama yapabilir, CSV tablosu olarak kaydedebilirsin.
+- **Kuralların:** çok kısa oturumlar ve oyunu kapatmayı unuttuğun belli olacak kadar uzun olanlar sayılmaz; kısa molalar oturuma dahildir; oyunla geçen bir gece önceki akşama ait olabilir; tek tek oyunlar dışarıda kalır. Oturumları silebilir ya da eskilerin unutulmasını sağlayabilirsin.
+- **İstersen mesajlar:** mola hatırlatması, günlük sınırına ulaştığında bir uyarı ve her hafta ya da her ay bir özet. Sen açana kadar kapalıdırlar.
+- **Android ve iPhone'da da:** kütüphanedeki “Oyun günlüğü” sayfası aynı listeleri gösterir. Telefon bunlardan hiçbirini saklamaz ve hiçbir şeyi silemez.
+- “İstatistikler” sayfasındaki “Oyun günlüğü” düğmesiyle açılır; seçenekler ayarlarda “Oyun günlüğü” altındadır. Oturumlar Windows ve Linux'ta program çalıştığı sürece not edilir. Mac'te Steam hangi oyunun çalıştığını söylemez, orada yalnızca gerçek saatler çalışır. Program not tutmaya başlamadan önceki idle bilinmez ve oynanmış sayılır.
+
 ## [3.4.0] – 2026-12-30
 
 ### Yeni – Sürücü dolunca hangi oyunlar gidebilir

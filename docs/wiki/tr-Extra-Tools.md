@@ -232,6 +232,16 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Tahmin yok:** Steam 1 Ocak – 14 Aralık arasını tüm cihazlarında sayar, uygulama yalnızca bu bilgisayarda başlattıklarını. Sayfada bu yazar. Steam sayı vermezse nedeni görünür ve bir düğme Replay’i Steam’in sayfasında açar.
 - **Dürüst not:** okuma, gerçek herkese açık Replay’lerle denendi. Gizli bir Replay için Steam oturumun veya Web API anahtarın gerekir; bu şimdilik yalnızca taklit bir Steam ile denendi.
 
+## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
+
+- **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.
+- **İlk günden gerçek saatlerin:** “Kütüphanenin gerçek saatleri” listesi, programın bildiği idle süresini Steam'in saatlerinden düşer; her oyun için ve bütün kütüphanen için.
+- **Dört liste ve bir grafik:** oyunlar, günler, oturumlar ve gerçek saatler; bugün, 7 gün, 30 gün, bir yıl ya da hepsi için, önceki aynı dönemle yan yana. İçlerinde arama yapabilir, CSV tablosu olarak kaydedebilirsin.
+- **Kuralların:** çok kısa oturumlar ve oyunu kapatmayı unuttuğun belli olacak kadar uzun olanlar sayılmaz; kısa molalar oturuma dahildir; oyunla geçen bir gece önceki akşama ait olabilir; tek tek oyunlar dışarıda kalır. Oturumları silebilir ya da eskilerin unutulmasını sağlayabilirsin.
+- **İstersen mesajlar:** mola hatırlatması, günlük sınırına ulaştığında bir uyarı ve her hafta ya da her ay bir özet. Sen açana kadar kapalıdırlar.
+- **Android ve iPhone'da da:** kütüphanedeki “Oyun günlüğü” sayfası aynı listeleri gösterir. Telefon bunlardan hiçbirini saklamaz ve hiçbir şeyi silemez.
+- “İstatistikler” sayfasındaki “Oyun günlüğü” düğmesiyle açılır; seçenekler ayarlarda “Oyun günlüğü” altındadır. Oturumlar Windows ve Linux'ta program çalıştığı sürece not edilir. Mac'te Steam hangi oyunun çalıştığını söylemez, orada yalnızca gerçek saatler çalışır. Program not tutmaya başlamadan önceki idle bilinmez ve oynanmış sayılır.
+
 ## 👥 Arkadaşlarla karşılaştır (3.1.2)
 Oyun süren, Steam arkadaşlarınınkinin yanında: tüm saatler, son iki hafta ve ortak olan her oyun. Uygulama yalnızca Steam'in herkese gösterdiğini görür; kapalı profiller gizli olarak listelenir. Okuduğu her şey bu PC'de kalır.
 

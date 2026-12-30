@@ -8,6 +8,17 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.4.1] – 2026-12-30
+
+### Nouveau – Un journal de ce à quoi tu as vraiment joué
+- **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.
+- **Tes heures réelles, dès le premier jour :** la liste « Heures réelles de la bibliothèque » retire des heures de Steam l'idle connu de ce programme, pour chaque jeu et pour toute ta bibliothèque.
+- **Quatre listes et un graphique :** jeux, jours, sessions et heures réelles, pour aujourd'hui, 7 jours, 30 jours, un an ou tout, à côté de la même durée avant. Tu peux y chercher et les enregistrer en tableau CSV.
+- **Tes règles :** les sessions trop courtes ne comptent pas, ni celles si longues que tu as dû oublier de fermer le jeu ; les petites pauses font partie de la session ; une nuit de jeu peut appartenir à la veille ; certains jeux restent dehors. Tu peux supprimer des sessions ou laisser les anciennes s'oublier.
+- **Des messages, si tu veux :** un rappel de pause, un mot quand ta limite du jour est atteinte, et un résumé chaque semaine ou chaque mois. Ils sont désactivés jusqu'à ce que tu les actives.
+- **Aussi sur Android et iPhone :** la page « Journal de jeu » de la bibliothèque montre les mêmes listes. Le téléphone n'en garde rien et ne peut rien supprimer.
+- Tu l'ouvres avec le bouton « Journal de jeu » sur la page « Statistiques » ; les options sont sous « Journal de jeu » dans les réglages. Les sessions sont notées sous Windows et Linux tant que le programme tourne. Sur Mac, Steam ne dit pas quel jeu tourne, seules les heures réelles y fonctionnent. L'idle d'avant les notes du programme n'est pas connu et compte comme joué.
+
 ## [3.4.0] – 2026-12-30
 
 ### Nouveau – Quels jeux peuvent partir quand un disque est plein

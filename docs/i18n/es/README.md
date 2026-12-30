@@ -536,6 +536,7 @@ steam-idle serve playtime
 | 3.3.8 | Las capturas se copian solas en tu propia carpeta | ✅ |
 | 3.3.9 | Copias de capturas más seguras y una revisión de Steam más discreta | ✅ |
 | 3.4.0 | Qué juegos pueden irse cuando una unidad está llena | ✅ |
+| 3.4.1 | Un diario de lo que jugaste de verdad | ✅ |
 
 ## Comunidad
 

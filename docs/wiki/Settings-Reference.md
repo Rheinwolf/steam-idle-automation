@@ -667,6 +667,20 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `room_again` | 7 | Make room on full drives – Remind me again after … days (0 = only once) [0–365] (3.4.0) |
 | `room_desktop` | on | Make room on full drives – Message on this PC (3.4.0) |
 | `room_phone` | on | Make room on full drives – Message on the phone (3.4.0) |
+| `diary_on` | on | Play diary – Keep the diary (3.4.1) |
+| `diary_min` | 3 | Play diary – Shorter sessions do not count (minutes) [0–120] (3.4.1) |
+| `diary_gap` | 10 | Play diary – A break up to … minutes is still the same session [0–240]. For a restart or a crash. The break itself is not counted as playing. (3.4.1) |
+| `diary_break` | 0 | Play diary – Remind me of a break after … minutes (0 = never) [0–1440] (3.4.1) |
+| `diary_limit` | 0 | Play diary – Tell me when I have played … minutes on one day (0 = never) [0–1440] (3.4.1) |
+| `diary_report` | `none` | Play diary – Sum up: `none` = Never / `week` = Every week, on Monday / `month` = Every month, on the first (3.4.1) |
+| `diary_max` | 24 | Play diary – Longer sessions do not count (hours) [0–168]. Somebody forgot to close the game. 0 = every session counts. (3.4.1) |
+| `diary_day` | 0 | Play diary – A day begins at … o'clock [0–12]. With 5, a night of playing until four belongs to the evening before. (3.4.1) |
+| `diary_never` | `[]` | Play diary – Not in the diary. AppIDs, separated by commas: programs from Steam that run all day, for example. (3.4.1) |
+| `diary_keep` | 0 | Play diary – Forget sessions after … days [0–36500]. 0 = keep them for good. What is forgotten cannot be brought back. (3.4.1) |
+| `diary_break_again` | 30 | Play diary – … and again every … minutes (0 = only once) [0–1440] (3.4.1) |
+| `diary_hour` | 9 | Play diary – Summary not before … o'clock [0–23] (3.4.1) |
+| `diary_desktop` | on | Play diary – Message on this PC (3.4.1) |
+| `diary_phone` | on | Play diary – Message on the phone (3.4.1) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
@@ -865,6 +879,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_shots` (3.3.8) | `all` | Which phones may see how many screenshots there are: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only the names of the games, numbers, dates and sizes go to those phones. A phone that may control can also have new pictures copied. |
 | `remote_shot_pics` (3.3.8) | `off` | Which phones may see small pictures of the screenshots: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Off until you turn it on, because screenshots can show chats or names. Only Steam's small preview is sent, about 200 pixels wide, over the encrypted line, and only when you open a game in the app. The phone does not store it. |
 | `remote_room` (3.4.0) | `all` | Who sees the drives and the installed games: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the short name of each drive, its free space, and the name, size, own hours, last play and age of the savegame backup of each game. No folders. Nothing can be uninstalled from the phone. |
+| `remote_diary` (3.4.1) | `all` | Who sees the play diary: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets when you played which game and for how long, and the real hours of your library. Nothing can be changed or deleted from the phone. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -908,7 +923,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8), `room` = Make room on full drives (3.4.0) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8), `room` = Make room on full drives (3.4.0), `diary` = Play diary (3.4.1) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

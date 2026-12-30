@@ -1459,6 +1459,37 @@ rm_on	Tu PC vigila sus unidades.
 rm_off	Tu PC no vigila sus unidades. Puedes activarlo en sus ajustes.
 rm_err_failed	No se pudieron leer las unidades. El registro del PC dice por qué.
 rm_phone	Tu PC envía los nombres de sus unidades, el espacio libre y, por juego, nombre, tamaño, horas propias, última partida y copia de las partidas. Ninguna carpeta, y este móvil no guarda nada. Los juegos solo se desinstalan en el PC, con Steam.
+dy_title	Diario de juego
+dy_look	Recalcular las horas reales
+dy_reading	Calculando las horas reales …
+dy_off	El diario está desactivado, no se anota nada.
+dy_watch	En este sistema Steam no dice qué juego está abierto, así que no se pueden anotar sesiones. Las horas reales de la biblioteca funcionan igualmente.
+dy_now	En marcha: %1$s, desde las %2$s (%3$s)
+dy_since	El diario empezó el %1$s.
+dy_empty	En este tiempo no has jugado a nada tú mismo.
+dy_sum	Jugado por ti: %1$s
+dy_days	días con juego: %1$s
+dy_most	sesión más larga: %1$s
+dy_before	en el periodo anterior: %1$s
+dy_library	Toda tu biblioteca: Steam dice %1$s h, de ellas %2$s h en idle, quedan %3$s h jugadas de verdad.
+dy_unknown	El idle anterior al %1$s no se conoce y cuenta como jugado.
+dy_sessions	Sesiones
+dy_longest	Más larga
+dy_last	Última vez
+dy_own	Horas reales en total
+dy_idled	De ello, idle
+dy_steam	Horas en Steam
+dy_played	Jugado
+dy_period_today	Hoy
+dy_period_week	7 días
+dy_period_month	30 días
+dy_period_year	Un año
+dy_period_all	Todo
+dy_show_games	Juegos
+dy_show_days	Días
+dy_show_sessions	Sesiones
+dy_show_library	Horas reales de la biblioteca
+dy_phone	Tu PC envía cuándo y cuánto has jugado a cada juego, y las horas de tu biblioteca. Este móvil no guarda nada. Las sesiones solo se borran en el PC.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

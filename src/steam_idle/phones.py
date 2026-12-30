@@ -110,6 +110,7 @@ def rights_from(source: Any) -> dict[str, Any]:
     out["remote_level"] = who if (who := get("remote_level", FRIENDS[0])) in FRIENDS else FRIENDS[0]
     out["remote_steam_check"] = who if (who := get("remote_steam_check", FRIENDS[0])) in FRIENDS else FRIENDS[0]
     out["remote_room"] = who if (who := get("remote_room", FRIENDS[0])) in FRIENDS else FRIENDS[0]
+    out["remote_diary"] = who if (who := get("remote_diary", FRIENDS[0])) in FRIENDS else FRIENDS[0]
     out["remote_shots"] = who if (who := get("remote_shots", FRIENDS[0])) in FRIENDS else FRIENDS[0]
     out["remote_shot_pics"] = who if (who := get("remote_shot_pics", FRIENDS[-1])) in FRIENDS else FRIENDS[-1]
     out["remote_paid"] = who if (who := get("remote_paid", PAID)) in FRIENDS else PAID
