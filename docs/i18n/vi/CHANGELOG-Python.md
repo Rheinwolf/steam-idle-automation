@@ -4,6 +4,18 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.6.6] – 2026-12-30
+
+### Đã thêm – Xúc xắc phông chữ: cứ vài phút, giờ, ngày, tuần hoặc tháng lại một phông khác
+- **Bất ngờ theo lịch:** với “Đổi phông chữ ngẫu nhiên” trong “Phông chữ”, cửa sổ rút một phông chữ mới mỗi 20 phút, mỗi 3 ngày hoặc mỗi tháng một lần, tùy bạn. Lúc đầu tính năng này tắt.
+- **Luật do bạn đặt:** chọn phông nào tham gia (đi kèm, yêu thích, có trên PC này hoặc tất cả), loại nào, và đổi toàn bộ, chỉ tiêu đề hay từng phần riêng. Không phông nào xuất hiện hai lần trước khi tất cả đã đến lượt.
+- **Luôn có đường về:** “Trả lại phông chữ của tôi” trong thông báo, trong menu khay hoặc Ctrl+Shift+F đưa phông của bạn trở lại ngay. Các nút đó luôn được viết bằng phông thường dùng, kể cả khi xúc xắc ra chữ tượng hình.
+- **Không gây vướng:** chỉ những phông viết được ngôn ngữ của bạn mới tham gia, không tải gì từ internet, và việc đổi phông sẽ chờ khi bạn đang gõ, cuộn hoặc trả lời câu hỏi. Việc treo game không bị ảnh hưởng gì.
+- **Thử phông bằng câu của bạn:** trong “Phông chữ”, văn bản thử của bạn có thể hiện ở mọi dòng của danh sách (“Cả trong danh sách”), kèm các mẫu có sẵn cho chữ cái và ký tự giống nhau như 0 và O. Hãy gắn sao cho những phông đẹp nhất.
+- **Trang riêng:** cuối phần cài đặt giờ có “Phông chữ” và bên dưới là “Ngôn ngữ”. Bạn tải và gỡ ngôn ngữ ngay tại đó, không cần cửa sổ khác, và phương ngữ sẽ có danh sách riêng.
+
+- **Kiểm thử:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Đã thêm – Ngôn ngữ và phông chữ chỉ còn phụ thuộc vào thư mục của chúng

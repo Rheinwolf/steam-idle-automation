@@ -18,7 +18,7 @@ from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, 
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
-from .. import font_store, power_cost, stats_dashboard
+from .. import font_shuffle, font_store, power_cost, stats_dashboard
 from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma, language_files
 from . import designs
 
@@ -588,6 +588,15 @@ _LANGUAGES = language_files.Live(lambda: (("", AUTO_LANGUAGE_LABEL), *((code, "@
 def _chat_choice(key: str, prefix: str) -> Field:
     """Spans of time of the messenger; 0 = never."""
     return choice(key, tuple((n, prefix + str(n) if n else "ch_burn_0") for n in chat_options.CHOICES[key][1]), needs=on("chat_on"))
+
+
+def _fonts(usual: str) -> tuple:
+    """The fonts in the folders ``fonts`` and ``own_fonts``; all others are chosen in the window "Fonts"."""
+    return language_files.Live(lambda: (("", usual), *((name, "=" + name) for name in font_store.families())))
+
+
+def _shuffles(s: Settings) -> bool:
+    return s.font_shuffle
 
 
 GROUPS: tuple[Group, ...] = (
@@ -1656,8 +1665,6 @@ GROUPS: tuple[Group, ...] = (
     )),
     Group("program", "set_general", "APPLICATION", (
         Section(items=(
-            choice("language", _LANGUAGES, hint="hint_language"),
-            Part("languages", ("lang_manage", "lang_title", "lang_hint")),
             choice("close_action", _pairs("close_action_", cfg.CLOSE_ACTIONS), "close_action_label",
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
@@ -1666,9 +1673,6 @@ GROUPS: tuple[Group, ...] = (
             Part("tray_icon", ("tray_taskbar_btn",)),
             switch("tray_keep_shown", hint="tray_keep_shown_hint", needs=lambda s: sys.platform == "win32"),
         )),
-        Section("lang_title", (
-            switch("language_autofetch", hint="language_autofetch_hint"),
-        ), advanced=True),
         Section(items=(
             choice("setup_show", _pairs("setup_show_", setup_guide.SHOWS), hint="setup_show_hint"),
             Part("setup_guide", ("sg_again",)),
@@ -2405,6 +2409,37 @@ GROUPS: tuple[Group, ...] = (
     Group("security", "security_group", "FINGERPRINT", (
         Section(items=(Part("security", ("transfer_export", "transfer_import")),), hint="security_intro"),
     )),
+    # v3.6.6: at the very end, the fonts and below them the languages
+    Group("fonts", "fonts_title", "FONT", (
+        Section(items=(
+            Part("fonts", ("fonts_open", "fonts_sample_own", "fonts_load", "fonts_folders", "fonts_favourites")),
+            choice("qt_font", _fonts("fonts_usual"), "fonts_field_text"),
+            choice("qt_font_title", _fonts("fonts_same"), "fonts_field_title"),
+            choice("qt_font_list", _fonts("fonts_same"), "fonts_field_list"),
+            choice("qt_font_mono", _fonts("fonts_usual"), "fonts_field_mono"),
+            switch("font_web", hint="font_web_hint"),
+        )),
+        Section("font_shuffle_title", hint="font_shuffle_more", items=(
+            switch("font_shuffle", hint="font_shuffle_hint"),
+            Part("font_dice", ("fonts_shuffle_next", "fonts_shuffle_back")),
+            number("font_shuffle_every", *font_shuffle.EVERY, needs=_shuffles),
+            choice("font_shuffle_unit", _pairs("font_shuffle_unit_", font_shuffle.UNITS), needs=_shuffles),
+            choice("font_shuffle_from", _pairs("font_shuffle_from_", font_shuffle.SOURCES), needs=_shuffles),
+            choice("font_shuffle_parts", _pairs("font_shuffle_parts_", font_shuffle.PARTS), needs=_shuffles),
+            Field("font_shuffle_kinds", MULTI, choices=_pairs("fonts_kind_", font_store.KINDS), needs=_shuffles),
+            switch("font_shuffle_start", needs=_shuffles), switch("font_shuffle_fair", needs=_shuffles), switch("font_shuffle_tell", needs=_shuffles),
+        )),
+    )),
+    Group("languages", "lang_tab", "LANGUAGE", (
+        Section(items=(
+            choice("language", _LANGUAGES, hint="hint_language"),
+            switch("language_autofetch", hint="language_autofetch_hint"),
+        )),
+        Section("lang_manage", (
+            Part("languages", ("lang_title", "lang_hint", "lang_fetch", "lang_remove", "lang_folder")),
+            Part("dialects", ("lang_dialects",)),
+        )),
+    )),
 )
 
 
@@ -2415,6 +2450,7 @@ AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
+    ("set_area_fonts", ("fonts", "languages")),
 )
 
 
@@ -2431,11 +2467,6 @@ def _own_glow(s: Settings) -> bool:
 
 
 # v3.1.5: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
-def _fonts(usual: str) -> tuple:
-    """The fonts in the folders ``fonts`` and ``own_fonts``; all others are chosen in the window "Fonts"."""
-    return language_files.Live(lambda: (("", usual), *((name, "=" + name) for name in font_store.families())))
-
-
 LOOK = Group("look", "qt_settings_title", "PALETTE", (
     Section("qt_zoom", items=(
         number("qt_list_zoom", *designs.LIST_ZOOM[:2], 5, hint="qt_list_zoom_hint"),
@@ -2448,13 +2479,6 @@ LOOK = Group("look", "qt_settings_title", "PALETTE", (
         choice("qt_theme", _pairs("qt_theme_", ("auto", "light", "dark")), hint="qt_theme_hint", needs=lambda s: not designs.get(s).mode),
         _colour("qt_accent", "qt_accent", "qt_accent_hint"),
         switch("qt_mica", hint="qt_mica_hint"),
-    )),
-    Section("fonts_title", items=(
-        choice("qt_font", _fonts("fonts_usual"), "fonts_field_text"),
-        choice("qt_font_title", _fonts("fonts_same"), "fonts_field_title"),
-        choice("qt_font_list", _fonts("fonts_same"), "fonts_field_list"),
-        choice("qt_font_mono", _fonts("fonts_usual"), "fonts_field_mono"),
-        switch("font_web", hint="font_web_hint"),
     )),
     Section("qt_glow", items=(
         choice("qt_glow", _pairs("qt_glow_", designs.GLOW_TARGETS), "qt_glow_where", "qt_glow_where_hint"),
@@ -2505,6 +2529,8 @@ def choice_text(t: Tr, key: str) -> str:
         return key
     if key.startswith("@"):                 # a language, maybe one that would have to be fetched first
         name = LANGUAGE_NAMES[key[1:]]
+        if language_files.dialect_of(key[1:]):
+            name = f"{t('lang_dialect')}: {name}"
         return name if language_files.available(key[1:]) else f"{name}  ({t('lang_state_none')})"
     return key[1:] if key.startswith("=") else t(key)
 

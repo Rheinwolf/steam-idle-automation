@@ -561,6 +561,7 @@ steam-idle serve playtime
 | 3.6.3 | Cinq nouvelles langues : indonésien, vietnamien, thaï, bengali et ourdou | ✅ |
 | 3.6.4 | Extension de navigateur : valeurs du marché sur les pages de Steam | ✅ |
 | 3.6.5 | Les langues et les polices ne dépendent plus que de leurs dossiers | ✅ |
+| 3.6.6 | Le dé à polices : une autre police toutes les quelques minutes, heures, jours, semaines ou mois | ✅ |
 
 ## Communauté
 

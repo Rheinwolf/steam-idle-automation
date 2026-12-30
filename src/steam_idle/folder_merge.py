@@ -287,6 +287,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "giveaways.json": _giveaways,
     "release_calendar.json": _releases,
     "news_marks.json": game_news.merge_marks,
+    "font_shuffle.json": lambda a, b, newer: b if newer else a,  # names and files belong together
     "messenger.json": lambda a, b, newer: b if newer else a,     # sealed as a whole
     "messenger_post.json": lambda a, b, newer: b if newer else a,
 }

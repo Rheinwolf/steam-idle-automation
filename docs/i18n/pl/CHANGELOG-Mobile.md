@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.6] – 2026-12-30
+
+### Nowość – Losowanie czcionki komputera z telefonu
+- **Kostka czcionek komputera:** w ustawieniach komputera na telefonie jest teraz także „Zmieniaj czcionkę losowo”, z odstępem i wyborem. Same aplikacje zachowują czcionkę telefonu (Android i iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Nowość – Czcionki i języki takie jak na PC

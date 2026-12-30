@@ -50,7 +50,7 @@ BUTTONS = {
 }
 # What stays on the PC: keys, sign-ins, files, deleting, long lists, and whatever needs a look at the PC's screen.
 HERE_ONLY = {
-    "languages": ("lang_manage",),
+    "languages": ("lang_fetch", "lang_remove"), "fonts": ("fonts_open",), "font_dice": ("fonts_shuffle_next", "fonts_shuffle_back"),
     "steam_login": ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn"), "accounts": ("acc_switch", "acc_lists_only"),
     "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",), "news": ("gn_unhide",),
     "prices": ("itad_get_key", "price_import_csv"), "beat_times": ("igdb_get_key", "beat_import_csv"), "pace_friend": ("pace_check",),

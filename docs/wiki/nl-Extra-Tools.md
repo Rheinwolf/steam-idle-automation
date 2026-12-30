@@ -440,3 +440,12 @@ Voor al het andere dat een webhook aanneemt, zoals n8n, Node-RED, Slack, Matterm
 - **Laad alleen wat je mooi vindt:** 60 families zitten erbij. Ruim 1.800 vrije van Google Fonts haal je één voor één op met “Laden”, altijd gecontroleerd en met hun licentie.
 - **Je eigen verzameling:** met “Eigen mappen” wijs je het programma je lettertypemappen. Ze worden alleen gelezen, er wordt niets in gewijzigd of gekopieerd.
 - **Geen lege vakjes:** wat een lettertype niet kan schrijven, zoals Arabisch, Hindi of Japans, schrijft een ander dat het wel kan. Voor 19 schriften zitten er kleine Noto-lettertypen bij, voor als je systeem er geen heeft.
+
+## 🎲 De lettertypedobbelsteen: elke paar minuten, uren, dagen, weken of maanden een ander lettertype (3.6.6)
+
+- **Een verrassing volgens plan:** met “Lettertype willekeurig wisselen” onder “Lettertypen” loot het venster een nieuw lettertype, elke 20 minuten, elke 3 dagen of één keer per maand, wat je maar wilt. Standaard staat het uit.
+- **Jouw regels:** jij kiest welke lettertypen meedoen (meegeleverde, favorieten, die op deze pc of alle), welke soorten, en of alles wisselt, alleen de koppen of elk onderdeel apart. Geen enkel komt terug voordat alle aan de beurt waren.
+- **Altijd een weg terug:** “Mijn lettertype terug” in de melding, in het systeemvakmenu of Ctrl+Shift+F haalt je eigen lettertype meteen terug. Die knoppen staan altijd in het gewone lettertype, ook als de dobbelsteen hiërogliefen gooit.
+- **Het stoort niet:** alleen lettertypen die jouw taal kunnen schrijven doen mee, er wordt niets van internet geladen, en een wissel wacht zolang je typt, scrolt of een vraag beantwoordt. Het idlen merkt er niets van.
+- **Test lettertypen met je eigen tekst:** onder “Lettertypen” kan je testtekst in elke rij van de lijst staan (“Ook in de lijst”), met kant-en-klare voorbeelden voor letters en dubbelgangers zoals 0 en O. De beste krijgen een ster.
+- **Eigen pagina's:** de instellingen eindigen nu met “Lettertypen” en daaronder “Talen”. Talen haal en verwijder je daar meteen, zonder extra venster, en dialecten krijgen een eigen lijst.

@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.6] – 2026-12-30
+
+### Neu – Die Schrift des PCs vom Handy aus würfeln
+- **Der Schriften-Würfel des PCs:** In den Einstellungen des PCs am Handy steht jetzt auch „Schrift zufällig wechseln“, samt Abstand und Auswahl. Die Apps selbst behalten die Schrift des Handys (Android und iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Neu – Schriften und Sprachen richten sich nach dem PC

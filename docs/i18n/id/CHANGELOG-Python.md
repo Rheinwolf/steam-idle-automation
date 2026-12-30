@@ -4,6 +4,18 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.6.6] – 2026-12-30
+
+### Ditambahkan – Dadu font: font lain setiap beberapa menit, jam, hari, minggu, atau bulan
+- **Kejutan terjadwal:** dengan “Ganti font secara acak” di “Font”, jendela mengundi font baru setiap 20 menit, setiap 3 hari, atau sebulan sekali, terserah kamu. Awalnya fitur ini mati.
+- **Aturannya darimu:** pilih font mana yang ikut (bawaan, favorit, yang ada di PC ini, atau semua), jenisnya, dan apakah semuanya berganti, hanya judul, atau tiap bagian sendiri-sendiri. Tidak ada font yang muncul dua kali sebelum semua kebagian giliran.
+- **Selalu ada jalan pulang:** “Kembalikan font saya” di pemberitahuan, di menu tray, atau Ctrl+Shift+F langsung mengembalikan font milikmu. Tombol-tombol itu selalu ditulis dengan font biasa, bahkan kalau dadunya mendapat hieroglif.
+- **Tidak mengganggu:** hanya font yang bisa menulis bahasamu yang ikut, tidak ada yang diunduh dari internet, dan pergantian menunggu selama kamu mengetik, menggulir, atau menjawab pertanyaan. Idling sama sekali tidak terpengaruh.
+- **Coba font dengan teksmu sendiri:** di “Font”, teks ujimu bisa tampil di setiap baris daftar (“Juga di daftar”), dengan contoh siap pakai untuk huruf dan karakter yang mirip seperti 0 dan O. Beri bintang pada yang terbaik.
+- **Halaman tersendiri:** pengaturan sekarang diakhiri dengan “Font” dan di bawahnya “Bahasa”. Bahasa diambil dan dihapus langsung di sana, tanpa jendela lain, dan dialek akan punya daftar sendiri.
+
+- **Tes:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Ditambahkan – Bahasa dan font hanya bergantung pada foldernya

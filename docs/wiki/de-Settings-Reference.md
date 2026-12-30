@@ -77,6 +77,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `qt_font_mono` | `""` | Schriften – Schrift für Code und laufende Ziffern (3.6.1) |
 | `font_folders` | `[]` | Schriften – Eigene Ordner (3.6.1) |
 | `font_web` | an | Schriften – Freie Schriften zum Laden zeigen (3.6.1) |
+| `font_shuffle` | `false` | Schriften – Schrift zufällig wechseln (3.6.6) |
+| `font_shuffle_every` | `1` | Schriften – Wechsel alle (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Schriften – Einheit (3.6.6) |
+| `font_shuffle_from` | `"program"` | Schriften – Aus welchen Schriften (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Schriften – Was wechselt (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Schriften – Welche Arten (3.6.6) |
+| `font_shuffle_start` | `false` | Schriften – Auch bei jedem Programmstart (3.6.6) |
+| `font_shuffle_fair` | `true` | Schriften – Keine zweimal, bevor alle dran waren (3.6.6) |
+| `font_shuffle_tell` | `true` | Schriften – Kurz sagen, welche Schrift jetzt schreibt (3.6.6) |
+| `font_favourites` | `[]` | Schriften – Favoriten (3.6.6) |
+| `font_sample` | `""` | Schriften – Dein Testtext (3.6.6) |
+| `font_sample_size` | `22` | Schriften – Dein Testtext (px) (3.6.6) |
+| `font_sample_list` | `false` | Schriften – Auch in der Liste (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
 | `qt_list_same` | `true` | Listen in jedem Modus gleich hoch (empfohlen) (3.0.5) |
 | `qt_list_where` | `modes` | Welche Listen sich die Höhe teilen: `modes` = Spielzeit, Achievements, Free Packages / `all` = Alle Seiten mit großer Liste (3.0.5) |

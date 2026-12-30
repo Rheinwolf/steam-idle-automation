@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.6] – 2026-12-30
+
+### Yeni – Yazı tipi zarı: birkaç dakikada, saatte, günde, haftada ya da ayda bir başka yazı tipi
+- **Planlı sürpriz:** “Yazı tipleri” altındaki “Yazı tipini rastgele değiştir” ile pencere 20 dakikada bir, 3 günde bir ya da ayda bir, nasıl istersen, yeni bir yazı tipi çeker. Başlangıçta kapalıdır.
+- **Kurallar senden:** hangi yazı tiplerinin katılacağını (birlikte gelenler, favoriler, bu bilgisayardakiler ya da hepsi), hangi türleri ve her şeyin mi, yalnızca başlıkların mı, yoksa her bölümün ayrı ayrı mı değişeceğini sen seçersin. Hepsine sıra gelmeden hiçbiri tekrar çıkmaz.
+- **Her zaman dönüş var:** bildirimdeki ya da tepsi menüsündeki “Yazı tipimi geri getir” veya Ctrl+Shift+F kendi yazı tipini hemen geri getirir. Bu düğmeler her zaman alışılmış yazı tipiyle yazılır, zar hiyeroglif atsa bile.
+- **Rahatsız etmez:** yalnızca dilini yazabilen yazı tipleri katılır, internetten hiçbir şey indirilmez ve sen yazarken, kaydırırken ya da bir soruyu yanıtlarken değişim bekler. Idle bunu fark etmez bile.
+- **Yazı tiplerini kendi metninle dene:** “Yazı tipleri” altında deneme metnin listenin her satırında durabilir (“Listede de”); harfler ve 0 ile O gibi benzerler için hazır örnekler de var. En iyilerine yıldız ver.
+- **Kendi sayfaları:** ayarlar artık “Yazı tipleri” ve altında “Diller” ile bitiyor. Dilleri başka pencere açmadan doğrudan orada indirip kaldırırsın, lehçelerin de kendi listesi olacak.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Yeni – Diller ve yazı tipleri artık yalnızca klasörlerine bağlı

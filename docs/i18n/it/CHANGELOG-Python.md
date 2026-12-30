@@ -4,6 +4,18 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.6] – 2026-12-30
+
+### Novità – Il dado dei caratteri: un altro carattere ogni pochi minuti, ore, giorni, settimane o mesi
+- **Una sorpresa programmata:** con “Cambia carattere a caso” in “Caratteri” la finestra estrae un nuovo carattere ogni 20 minuti, ogni 3 giorni o una volta al mese, come vuoi. In partenza è spento.
+- **Le tue regole:** scegli quali caratteri partecipano (inclusi, preferiti, quelli su questo PC o tutti), quali tipi, e se cambia tutto, solo i titoli o ogni parte per conto suo. Nessuno torna prima che siano usciti tutti.
+- **Sempre una via di ritorno:** “Ripristina il mio carattere” nell'avviso, nel menu dell'area di notifica o Ctrl+Maiusc+F ripristina subito il tuo carattere. Quei pulsanti sono sempre scritti con il carattere abituale, anche se il dado pesca dei geroglifici.
+- **Non disturba:** partecipano solo i caratteri che sanno scrivere la tua lingua, da Internet non si scarica nulla, e un cambio aspetta mentre scrivi, scorri o rispondi a una domanda. L'idling non se ne accorge.
+- **Prova i caratteri con il tuo testo:** in “Caratteri” il tuo testo di prova può comparire in ogni riga dell'elenco (“Anche nell'elenco”), con esempi pronti per lettere e sosia come 0 e O. Ai migliori dai una stella.
+- **Pagine dedicate:** le impostazioni finiscono ora con “Caratteri” e, sotto, “Lingue”. Lì scarichi e rimuovi le lingue direttamente, senza un'altra finestra, e i dialetti avranno un elenco tutto loro.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Novità – Lingue e caratteri dipendono solo dalle loro cartelle

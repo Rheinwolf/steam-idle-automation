@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QPointF, QRect, Qt
-from PySide6.QtGui import QColor, QFont, QFontDatabase, QGlyphRun, QImage, QPainter, QPixmap, QRawFont
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QGlyphRun, QImage, QPainter, QPixmap, QRawFont, QTextLayout, QTextOption
 from PySide6.QtWidgets import QApplication, QWidget
 from qfluentwidgets import DisplayLabel, LargeTitleLabel, SubtitleLabel, TitleLabel, getFont, qconfig, setCustomStyleSheet
 
@@ -25,9 +25,12 @@ CODE = ["Consolas", "Menlo", "monospace"]
 _known: dict[str, str] = {}             # our name of a font -> how Qt calls it
 _numbers: dict[str, list[int]] = {}     # … and Qt's numbers of its files
 _mono: "weakref.WeakSet[QWidget]" = weakref.WeakSet()
+_safe: "weakref.WeakSet[QWidget]" = weakref.WeakSet()
 _digits: "weakref.WeakSet[QWidget]" = weakref.WeakSet()
 _families: dict[str, list[str]] = {fs.TITLE: [], fs.LIST: [], fs.FIXED: list(CODE)}     # empty = like the text
 _old_getters: dict[type, Callable] = {}
+_drawn_before: set[str] = set()         # … and those Qt still knows from before
+_drawn: dict[str, Any] = {}             # v3.6.6: the fonts of the shuffle, {} = everything as chosen (font_shuffle.load)
 
 
 def there(family: str) -> bool:
@@ -86,6 +89,53 @@ def fill_gaps(language: str) -> list[str]:
     return added
 
 
+def shuffled(state: Optional[dict[str, Any]]) -> None:
+    """The next :func:`apply` takes these fonts instead of the chosen ones; ``None`` = the chosen ones again."""
+    _drawn.clear()
+    _drawn.update(state or {})
+
+
+def drawn() -> dict[str, str]:
+    """Which part of the window is written in a font of the shuffle right now."""
+    return dict(_drawn.get("now", {}))
+
+
+def tidy(settings) -> None:
+    """Qt forgets fonts that nothing asks for any more. Otherwise a shuffle would hold hundreds of them after a few days."""
+    used = {getattr(settings, r) for r in fs.ROLES} | set(_drawn.get("now", {}).values())
+    for family in _drawn_before - used:
+        _drawn_before.discard(family)
+        forget(family)
+
+
+# scripts whose letters change shape or place: without rules for that in the font the words fall apart. First letter, last, their names there
+_BUILT = ((0x900, 0x97F, b"dev2", b"deva"), (0x980, 0x9FF, b"bng2", b"beng"), (0xA00, 0xA7F, b"gur2", b"guru"), (0xA80, 0xAFF, b"gjr2", b"gujr"),
+          (0xB80, 0xBFF, b"tml2", b"taml"), (0xC00, 0xC7F, b"tel2", b"telu"), (0xC80, 0xCFF, b"knd2", b"knda"), (0xD00, 0xD7F, b"mlm2", b"mlym"),
+          (0xD80, 0xDFF, b"sinh"), (0x1000, 0x109F, b"mym2", b"mymr"), (0x1780, 0x17FF, b"khmr"))
+
+
+def _rules(raw: QRawFont) -> set[bytes]:
+    """The scripts for which the font has rules to join letters (the list at the head of its GSUB table)."""
+    table = bytes(raw.fontTable("GSUB").data())
+    at = int.from_bytes(table[4:6], "big")
+    count = int.from_bytes(table[at:at + 2], "big") if at else 0
+    return {table[at + 2 + 6 * i:at + 6 + 6 * i] for i in range(min(count, 500))}
+
+
+def has_letters(font: "fs.Font", letters: str) -> bool:
+    """Can it really write all of these? Asks the font itself, so nothing is guessed from its name or its label."""
+    if font.files:
+        raw = QRawFont(str(font.files[0]), 16)
+    else:
+        own = QFont(font.family)
+        own.setStyleStrategy(QFont.StyleStrategy.NoFontMerging)
+        raw = QRawFont.fromFont(own)
+    if not raw.isValid() or not all(raw.supportsCharacter(ord(c)) for c in letters):
+        return False
+    built = [names for low, high, *names in _BUILT if any(low <= ord(c) <= high for c in letters)]
+    return not built or all(_rules(raw) & set(names) for names in built)
+
+
 def apply(settings, language: str, log: Callable[[str], None] = lambda _t: None) -> bool:
     """Everything from the settings. True = something is different from before."""
     app = QApplication.instance()
@@ -96,6 +146,11 @@ def apply(settings, language: str, log: Callable[[str], None] = lambda _t: None)
     found = {}
     for role in fs.ROLES:
         family = getattr(settings, role)
+        drawn = _drawn.get("now", {}).get(role, "")
+        found[role] = find(drawn, _drawn.get("files", ()))
+        if found[role]:
+            _drawn_before.add(drawn)
+            continue
         found[role] = find(family, settings.qt_font_files)
         if family and not found[role]:
             log(f"[fonts] {family} is not there right now, using the usual font")
@@ -141,6 +196,8 @@ def _repaint(app: QApplication, text_before: list[str], others_before: dict[str,
     text_now = qconfig.get(qconfig.fontFamilies)
     for w in app.allWidgets():
         try:
+            if w in _safe:
+                continue
             if w in _mono:
                 mono(w)
                 continue
@@ -161,6 +218,16 @@ def _repaint(app: QApplication, text_before: list[str], others_before: dict[str,
                 w.setFont(font)
         except RuntimeError:            # deleted on the Qt side
             continue
+
+
+def safe(widget: QWidget) -> QWidget:
+    """Always the usual font: for the way back when somebody has chosen, or drawn, one that cannot be read."""
+    font = QFont()
+    font.setFamilies(USUAL)
+    font.setPixelSize(14)
+    widget.setFont(font)
+    _safe.add(widget)
+    return widget
 
 
 def mono(widget: QWidget) -> QWidget:
@@ -224,6 +291,7 @@ class Previews:
 
     def __init__(self) -> None:
         self._have: OrderedDict[tuple, Any] = OrderedDict()
+        self.sample = ""                # v3.6.6: this text instead of the names, where the font is here and can write it
 
     def _of(self, key: tuple, make: Callable[[], Any]) -> Any:
         if key in self._have:
@@ -261,7 +329,42 @@ class Previews:
         raw = QRawFont(str(file), pixels)
         return raw if raw.isValid() else None
 
+    def _line(self, font: fs.Font, pixels: int, width: int) -> Optional[QTextLayout]:
+        """The test text in this font. A text layout joins Arabic letters and builds Indic ones, single glyphs would not."""
+        if not has_letters(font, "".join(c for c in dict.fromkeys(self.sample) if not c.isspace())):
+            return None
+        layout = QTextLayout(self.sample)
+        if font.files:
+            raw = self._raw(font.files[0], pixels)
+            if raw is None:
+                return None
+            layout.setRawFont(raw)
+        else:
+            own = QFont(font.family)
+            own.setPixelSize(pixels)
+            layout.setFont(own)
+        option = QTextOption()
+        option.setWrapMode(QTextOption.WrapMode.NoWrap)
+        layout.setTextOption(option)
+        layout.beginLayout()
+        line = layout.createLine()
+        if line.isValid():
+            line.setLineWidth(width)
+        layout.endLayout()
+        return layout
+
     def paint(self, painter: QPainter, rect: QRect, font: fs.Font, colour: QColor) -> None:
+        if self.sample and font.here:
+            pixels = max(10, round(rect.height() * 0.62))
+            layout = self._of((font.key, self.sample, pixels, rect.width()), lambda: self._line(font, pixels, rect.width()))
+            if layout is not None:
+                box = layout.boundingRect()
+                painter.save()
+                painter.setClipRect(rect)
+                painter.setPen(colour)
+                layout.draw(painter, QPointF(rect.left(), rect.center().y() + 1 - box.height() / 2))
+                painter.restore()
+                return
         picture = self.picture(font.number, colour)
         if picture is not None:
             height = min(rect.height(), fs.PREVIEW_SIZE[1])

@@ -4,6 +4,18 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.6] – 2026-12-30
+
+### Neu – Der Schriften-Würfel: alle paar Minuten, Stunden, Tage, Wochen oder Monate eine andere Schrift
+- **Überraschung nach Plan:** Mit „Schrift zufällig wechseln“ unter „Schriften“ würfelt das Fenster eine neue Schrift, alle 20 Minuten, alle 3 Tage oder einmal im Monat, wie du magst. Ab Werk ist das aus.
+- **Deine Regeln:** Du bestimmst, welche Schriften mitmachen (mitgelieferte, Favoriten, die auf diesem PC oder alle), welche Arten, und ob alles wechselt, nur die Überschriften oder jeder Bereich für sich. Keine kommt zweimal, bevor alle dran waren.
+- **Immer ein Weg zurück:** „Meine Schrift zurück“ im Hinweis, im Tray-Menü oder Strg+Umschalt+F holt deine Schrift sofort wieder. Diese Knöpfe stehen immer in der üblichen Schrift da, selbst wenn der Würfel Hieroglyphen erwischt.
+- **Stört nicht:** Es machen nur Schriften mit, die deine Sprache schreiben können, aus dem Internet wird nichts geladen, und ein Wechsel wartet, solange du tippst, scrollst oder eine Frage beantwortest. Das Idlen merkt davon nichts.
+- **Schriften mit eigenem Text testen:** Unter „Schriften“ kann dein Testtext in jeder Zeile der Liste stehen („Auch in der Liste“), dazu gibt es fertige Proben für Buchstaben und Verwechsler wie 0 und O. Die besten bekommen einen Stern.
+- **Eigene Reiter:** Ganz am Ende der Einstellungen stehen jetzt „Schriften“ und darunter „Sprachen“. Sprachen holst und entfernst du direkt dort, ohne Extrafenster, und Dialekte bekommen eine eigene Liste.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Neu – Sprachen und Schriften hängen nur noch an ihren Ordnern

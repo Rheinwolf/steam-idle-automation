@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.6] – 2026-12-30
+
+### Nouveau – Le dé à polices : une autre police toutes les quelques minutes, heures, jours, semaines ou mois
+- **Une surprise programmée :** avec « Changer de police au hasard » sous « Polices », la fenêtre tire une nouvelle police toutes les 20 minutes, tous les 3 jours ou une fois par mois, comme tu veux. C'est désactivé au départ.
+- **Tes règles :** choisis quelles polices participent (incluses, favorites, celles de ce PC ou toutes), quels genres, et si tout change, seulement les titres ou chaque partie séparément. Aucune ne revient avant que toutes soient passées.
+- **Toujours un retour possible :** « Remettre ma police » dans l'avis, dans le menu de la zone de notification ou Ctrl+Maj+F ramène aussitôt ta police. Ces boutons sont toujours écrits dans la police habituelle, même si le dé tombe sur des hiéroglyphes.
+- **Sans déranger :** seules participent les polices qui savent écrire ta langue, rien n'est chargé depuis Internet, et un changement attend tant que tu écris, fais défiler ou réponds à une question. L'idling ne remarque rien.
+- **Essaie les polices avec ton texte :** sous « Polices », ton texte d'essai peut s'afficher à chaque ligne de la liste (« Aussi dans la liste »), avec des exemples tout prêts pour les lettres et les sosies comme 0 et O. Donne une étoile aux meilleures.
+- **Des pages à part :** les paramètres se terminent maintenant par « Polices » puis « Langues ». Tu y ajoutes et retires des langues directement, sans autre fenêtre, et les dialectes auront leur propre liste.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Nouveau – Les langues et les polices ne dépendent plus que de leurs dossiers

@@ -36,7 +36,7 @@ Buka [Rilis](https://github.com/Rheinwolf/steam-idle-automation/releases) dan un
 ## 🌍 Setiap bahasa adalah file tersendiri (3.6.0)
 
 - **Setup menanyakan bahasa mana yang kamu mau:** bahasa sistemmu sudah dicentang, bahasa Inggris selalu ikut sebagai cadangan. Di Windows dan di Linux, di jendela beranimasi maupun yang biasa.
-- **Berubah pikiran kapan saja:** di “Pengaturan → Umum → Kelola bahasa …” kamu mengambil lebih banyak bahasa dengan satu klik atau menghapus yang tidak kamu perlukan, tanpa Setup baru dan tanpa administrator. Bahasa yang dipilih tetapi tidak ada diambil dengan sendirinya; itu bisa dimatikan.
+- **Berubah pikiran kapan saja:** di “Pengaturan → Bahasa → Kelola bahasa” kamu mengambil lebih banyak bahasa dengan satu klik atau menghapus yang tidak kamu perlukan, tanpa Setup baru dan tanpa administrator. Bahasa yang dipilih tetapi tidak ada diambil dengan sendirinya; itu bisa dimatikan.
 - **Tidak ada yang kehilangan bahasa:** pembaruan dari versi lama mempertahankan bahasamu, dan pembaruan yang berjalan sendiri mempertahankan semuanya. Setelah itu setiap pembaruan membawa persis bahasa yang kamu punya.
 - **Siap tanpa jaringan:** file portable, aplikasi Mac, dan paket Linux tetap berisi semua bahasa.
 - **Lebih ringan:** program hanya memuat bahasa yang dipakainya, ditambah bahasa Inggris. Itu menghemat sekitar 24 MB memori.

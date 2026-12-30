@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.6] – 2026-12-30
+
+### Nieuw – De lettertypedobbelsteen: elke paar minuten, uren, dagen, weken of maanden een ander lettertype
+- **Een verrassing volgens plan:** met “Lettertype willekeurig wisselen” onder “Lettertypen” loot het venster een nieuw lettertype, elke 20 minuten, elke 3 dagen of één keer per maand, wat je maar wilt. Standaard staat het uit.
+- **Jouw regels:** jij kiest welke lettertypen meedoen (meegeleverde, favorieten, die op deze pc of alle), welke soorten, en of alles wisselt, alleen de koppen of elk onderdeel apart. Geen enkel komt terug voordat alle aan de beurt waren.
+- **Altijd een weg terug:** “Mijn lettertype terug” in de melding, in het systeemvakmenu of Ctrl+Shift+F haalt je eigen lettertype meteen terug. Die knoppen staan altijd in het gewone lettertype, ook als de dobbelsteen hiërogliefen gooit.
+- **Het stoort niet:** alleen lettertypen die jouw taal kunnen schrijven doen mee, er wordt niets van internet geladen, en een wissel wacht zolang je typt, scrolt of een vraag beantwoordt. Het idlen merkt er niets van.
+- **Test lettertypen met je eigen tekst:** onder “Lettertypen” kan je testtekst in elke rij van de lijst staan (“Ook in de lijst”), met kant-en-klare voorbeelden voor letters en dubbelgangers zoals 0 en O. De beste krijgen een ster.
+- **Eigen pagina's:** de instellingen eindigen nu met “Lettertypen” en daaronder “Talen”. Talen haal en verwijder je daar meteen, zonder extra venster, en dialecten krijgen een eigen lijst.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Nieuw – Talen en lettertypen hangen alleen nog aan hun mappen

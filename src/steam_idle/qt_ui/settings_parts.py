@@ -71,7 +71,8 @@ from .steam_check_dialog import SteamCheck
 from .steam_level_dialog import SteamLevel
 from .perfect_dialog import Perfect
 from .part_invisible import InvisibleState
-from .part_languages import LanguagesPart
+from .part_fonts import DicePart, FontsPart
+from .part_languages import DialectsPart, LanguagesPart
 from .part_morning import MorningReport
 from .part_rgb import RgbDevices
 from .part_family import SteamFamily
@@ -614,7 +615,7 @@ class Security(Part):
 
 
 PARTS: dict[str, type[Part]] = {
-    "languages": LanguagesPart,
+    "languages": LanguagesPart, "dialects": DialectsPart, "fonts": FontsPart, "font_dice": DicePart,
     "compare_modes": CompareModes, "steam_login": Login, "cookie_help": CookieHelp, "prices": Prices,
     "beat_times": BeatTimes, "pictures": GamePictures, "rank_key": RankKey,
     "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart, "market_history": MarketHistoryPart, "market_watch": MarketWatchPart,

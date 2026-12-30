@@ -77,6 +77,19 @@
 | `qt_font_mono` | `""` | 字型 – 程式碼和數字字型 (3.6.1) |
 | `font_folders` | `[]` | 字型 – 自己的資料夾 (3.6.1) |
 | `font_web` | 開 | 字型 – 顯示可下載的自由字型 (3.6.1) |
+| `font_shuffle` | `false` | 字型 – 隨機更換字型 (3.6.6) |
+| `font_shuffle_every` | `1` | 字型 – 更換間隔 (3.6.6) |
+| `font_shuffle_unit` | `"days"` | 字型 – 單位 (3.6.6) |
+| `font_shuffle_from` | `"program"` | 字型 – 從哪些字型中選 (3.6.6) |
+| `font_shuffle_parts` | `"one"` | 字型 – 更換哪些部分 (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | 字型 – 哪些類型 (3.6.6) |
+| `font_shuffle_start` | `false` | 字型 – 每次啟動程式時也更換 (3.6.6) |
+| `font_shuffle_fair` | `true` | 字型 – 全部輪過一遍之前不重複 (3.6.6) |
+| `font_shuffle_tell` | `true` | 字型 – 簡短提示目前是哪個字型 (3.6.6) |
+| `font_favourites` | `[]` | 字型 – 我的最愛 (3.6.6) |
+| `font_sample` | `""` | 字型 – 你的試寫文字 (3.6.6) |
+| `font_sample_size` | `22` | 字型 – 你的試寫文字 (px) (3.6.6) |
+| `font_sample_list` | `false` | 字型 – 清單中也顯示 (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：清單和整個視窗的縮放百分比、帶名稱的選單 |
 | `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (3.0.5) |
 | `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (3.0.5) |

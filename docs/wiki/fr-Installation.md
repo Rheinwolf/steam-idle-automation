@@ -36,7 +36,7 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 ## 🌍 Chaque langue est un fichier à part (3.6.0)
 
 - **Le Setup demande quelles langues tu veux :** celle de ton système est déjà cochée, l'anglais vient toujours en réserve. Sous Windows et Linux, dans la fenêtre animée comme dans la simple.
-- **Change d'avis quand tu veux :** sous « Paramètres → Général → Gérer les langues … », tu récupères d'autres langues en un clic ou retires celles dont tu n'as pas besoin, sans nouveau Setup ni administrateur. Une langue choisie mais absente est récupérée toute seule ; cela se désactive.
+- **Change d'avis quand tu veux :** sous « Paramètres → Langues → Gérer les langues », tu récupères d'autres langues en un clic ou retires celles dont tu n'as pas besoin, sans nouveau Setup ni administrateur. Une langue choisie mais absente est récupérée toute seule ; cela se désactive.
 - **Personne ne perd sa langue :** une mise à jour depuis une version plus ancienne garde la tienne, et une mise à jour automatique les garde toutes. Ensuite, chaque mise à jour apporte exactement les langues que tu as.
 - **Prêt sans réseau :** les fichiers portables, l'app Mac et les paquets Linux contiennent toujours toutes les langues.
 - **Plus léger :** le programme ne charge plus que la langue qu'il parle, plus l'anglais. Cela économise environ 24 Mo de mémoire.

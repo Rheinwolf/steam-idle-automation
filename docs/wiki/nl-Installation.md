@@ -36,7 +36,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 ## 🌍 Elke taal is een eigen bestand (3.6.0)
 
 - **De Setup vraagt welke talen je wilt:** die van je systeem is al aangevinkt, Engels gaat altijd mee als reserve. Op Windows en op Linux, in het geanimeerde venster en in het eenvoudige.
-- **Bedenk je wanneer je wilt:** onder "Instellingen → Algemeen → Talen beheren …" haal je met één klik meer talen op of verwijder je wat je niet nodig hebt, zonder nieuwe Setup en zonder beheerder. Een gekozen taal die ontbreekt, wordt vanzelf opgehaald; dat kun je uitzetten.
+- **Bedenk je wanneer je wilt:** onder "Instellingen → Talen → Talen beheren" haal je met één klik meer talen op of verwijder je wat je niet nodig hebt, zonder nieuwe Setup en zonder beheerder. Een gekozen taal die ontbreekt, wordt vanzelf opgehaald; dat kun je uitzetten.
 - **Niemand raakt zijn taal kwijt:** een update vanaf een oudere versie behoudt de jouwe, en een update die vanzelf gaat behoudt ze allemaal. Daarna brengt elke update precies de talen mee die je hebt.
 - **Klaar zonder netwerk:** de draagbare bestanden, de Mac-app en de Linux-pakketten bevatten nog steeds alle talen.
 - **Lichter:** het programma laadt alleen de taal die het spreekt, plus Engels. Dat scheelt ongeveer 24 MB geheugen.

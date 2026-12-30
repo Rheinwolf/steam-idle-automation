@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.6] – 2026-12-30
+
+### Novo – Sortear a fonte do PC pelo celular
+- **O dado de fontes do PC:** as configurações do PC no celular agora incluem “Trocar a fonte ao acaso”, com intervalo e seleção. Os apps continuam com a fonte do celular (Android e iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Novo – Fontes e idiomas seguem o PC

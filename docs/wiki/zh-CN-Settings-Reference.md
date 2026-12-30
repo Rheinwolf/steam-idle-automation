@@ -77,6 +77,19 @@
 | `qt_font_mono` | `""` | 字体 – 代码和数字字体 (3.6.1) |
 | `font_folders` | `[]` | 字体 – 自己的文件夹 (3.6.1) |
 | `font_web` | 开 | 字体 – 显示可下载的自由字体 (3.6.1) |
+| `font_shuffle` | `false` | 字体 – 随机更换字体 (3.6.6) |
+| `font_shuffle_every` | `1` | 字体 – 更换间隔 (3.6.6) |
+| `font_shuffle_unit` | `"days"` | 字体 – 单位 (3.6.6) |
+| `font_shuffle_from` | `"program"` | 字体 – 从哪些字体中选 (3.6.6) |
+| `font_shuffle_parts` | `"one"` | 字体 – 更换哪些部分 (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | 字体 – 哪些类型 (3.6.6) |
+| `font_shuffle_start` | `false` | 字体 – 每次启动程序时也更换 (3.6.6) |
+| `font_shuffle_fair` | `true` | 字体 – 全部轮过一遍之前不重复 (3.6.6) |
+| `font_shuffle_tell` | `true` | 字体 – 简短提示当前是哪个字体 (3.6.6) |
+| `font_favourites` | `[]` | 字体 – 收藏 (3.6.6) |
+| `font_sample` | `""` | 字体 – 你的试写文字 (3.6.6) |
+| `font_sample_size` | `22` | 字体 – 你的试写文字 (px) (3.6.6) |
+| `font_sample_list` | `false` | 字体 – 列表中也显示 (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：列表和整个窗口的缩放百分比、带名称的菜单 |
 | `qt_list_same` | `true` | 所有模式的列表高度相同（推荐） (3.0.5) |
 | `qt_list_where` | `modes` | 哪些列表共用高度: `modes` = 游戏时间、成就、免费包 / `all` = 所有带大列表的页面 (3.0.5) |

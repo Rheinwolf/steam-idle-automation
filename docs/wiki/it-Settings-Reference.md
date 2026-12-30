@@ -77,6 +77,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `qt_font_mono` | `""` | Caratteri – Carattere di codice e cifre (3.6.1) |
 | `font_folders` | `[]` | Caratteri – Cartelle proprie (3.6.1) |
 | `font_web` | sì | Caratteri – Mostra i caratteri liberi da caricare (3.6.1) |
+| `font_shuffle` | `false` | Caratteri – Cambia carattere a caso (3.6.6) |
+| `font_shuffle_every` | `1` | Caratteri – Cambia ogni (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Caratteri – Unità (3.6.6) |
+| `font_shuffle_from` | `"program"` | Caratteri – Tra quali caratteri (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Caratteri – Che cosa cambia (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Caratteri – Quali tipi (3.6.6) |
+| `font_shuffle_start` | `false` | Caratteri – Anche a ogni avvio del programma (3.6.6) |
+| `font_shuffle_fair` | `true` | Caratteri – Nessuno due volte prima che siano usciti tutti (3.6.6) |
+| `font_shuffle_tell` | `true` | Caratteri – Indica brevemente qual è il carattere attuale (3.6.6) |
+| `font_favourites` | `[]` | Caratteri – Preferiti (3.6.6) |
+| `font_sample` | `""` | Caratteri – Il tuo testo di prova (3.6.6) |
+| `font_sample_size` | `22` | Caratteri – Il tuo testo di prova (px) (3.6.6) |
+| `font_sample_list` | `false` | Caratteri – Anche nell'elenco (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
 | `qt_list_same` | `true` | Elenchi della stessa altezza in ogni modalità (consigliato) (3.0.5) |
 | `qt_list_where` | `modes` | Quali elenchi condividono l'altezza: `modes` = Tempo di gioco, achievement, pacchetti gratuiti / `all` = Tutte le pagine con un elenco grande (3.0.5) |

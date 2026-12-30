@@ -12,7 +12,7 @@ from PySide6.QtGui import QColor, QFont, QKeySequence, QLinearGradient, QPainter
 from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (BodyLabel, CaptionLabel, ColorPickerButton, ComboBox,
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ColorPickerButton, ComboBox,
                                 ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
                                 MessageBox, NavigationDisplayMode, NavigationItemPosition, PushButton, ScrollArea, SettingCard,
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
@@ -29,6 +29,7 @@ from .boom import BoomBar
 from .power_dialog import PowerWatch
 from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom, mnemonic_safe,
                      plain, tell)
+from .font_dice import FontDice
 from .glow import GlowOverlay
 from .late_pages import LatePages, Slot
 from .list_pictures import Pictures
@@ -243,14 +244,12 @@ class LookSettingsPage(ScrollArea):
         adv.addGroupWidget(self._switch_row(adv, "row_numbers", "row_numbers"))
         adv.addGroupWidget(self._spin_row(adv, "qt_row_height", "qt_row_height", 20, 60, 30))
         adv.addGroupWidget(self._spin_row(adv, "qt_font_scale", "qt_font_scale", 80, 150, 100))
-        adv.addGroupWidget(self._switch_row(adv, "font_web", "font_web"))
         adv.addGroupWidget(self._spin_row(adv, "qt_demo_rows", "qt_demo_rows", 0, 200_000, 0, step=10_000))
         lay.addWidget(adv)
         lay.addStretch(1)
 
     def _open_fonts(self) -> None:
-        from .fonts_dialog import open_fonts
-        open_fonts(self.win)
+        self.win.settings_page.open("fonts")        # v3.6.6: a page of their own
 
     def _list_zoomed(self, percent: int) -> None:
         if self.list_zoom.value() != percent:
@@ -454,6 +453,7 @@ class MainWindow(FluentWindow):
         self.boom = BoomBar(self)
         self.power = PowerWatch(self)
         self.title_buttons = TitleButtons(self)
+        self.font_dice = FontDice(self)
         self._bg_pixmap: Optional[QPixmap] = None
         self.apply_mica()
         self.glow = GlowOverlay(self, self._glow_targets, self._scrolling)
@@ -663,6 +663,7 @@ class MainWindow(FluentWindow):
         self.background.sync()
         self.updates.begin()
         self.pages.begin()
+        self.font_dice.begin()
         in_background(self, update_tools.tidy_names, lambda _res: None)
         in_background(self, control.find_running, self._other_program)
 
@@ -847,8 +848,11 @@ class MainWindow(FluentWindow):
         elif attr == "qt_font_scale":
             apply_font_scale(QApplication.instance(), value)
         elif attr in font_store.ROLES:
-            font_use.apply(self.settings, self.t.language, self.live.engine.log)
-            self.restyler.set()
+            self.fonts_changed()
+        elif attr.startswith("font_shuffle") or attr == "font_favourites":
+            self.font_dice.set(attr)
+        elif attr == "font_folders":
+            self.font_dice.fonts_changed()
         if attr.startswith("qt_glow") or attr in ("qt_design", "qt_accent"):
             self.glow.configure(self.settings)
         if self.pages.made("settings") is not None:
@@ -856,12 +860,8 @@ class MainWindow(FluentWindow):
                 tile.update()
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache",
-                    "row_numbers", *font_store.ROLES):
-            self.overview.apply_look()
-            for page in self.pages.all_made():
-                page.apply_look()
-            if self.pages.made("settings") is not None:
-                apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
+                    "row_numbers"):
+            self._pages_look()
         elif attr in ("qt_list_same", "qt_list_where", "qt_list_rows"):
             self.sizes.apply()
         elif attr in ("qt_list_zoom", "qt_zoom_snap"):
@@ -888,6 +888,19 @@ class MainWindow(FluentWindow):
                 self.chat.refresh()
         self._changed.add(attr)
         self._save_timer.start()
+
+    def _pages_look(self) -> None:
+        self.overview.apply_look()
+        for page in self.pages.all_made():
+            page.apply_look()
+        if self.pages.made("settings") is not None:
+            apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
+
+    def fonts_changed(self) -> None:
+        """Other fonts were chosen, or drawn by the shuffle."""
+        font_use.apply(self.settings, self.t.language, self.live.engine.log)
+        self.restyler.set()
+        self._pages_look()
 
     def save_options(self, values: dict, fresh: bool = True) -> None:
         """v3.1.6: a Save button. All values count at once, and a running Playtime run begins again with them."""

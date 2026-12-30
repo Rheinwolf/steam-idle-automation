@@ -36,7 +36,7 @@ Otwórz [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) 
 ## 🌍 Każdy język to osobny plik (3.6.0)
 
 - **Setup pyta, które języki chcesz:** język twojego systemu jest już zaznaczony, a angielski zawsze jest w rezerwie. W Windows i w Linuksie, w oknie animowanym i w prostym.
-- **Zmień zdanie, kiedy chcesz:** w „Ustawienia → Ogólne → Zarządzaj językami …” jednym kliknięciem pobierzesz kolejne języki albo usuniesz zbędne, bez nowego Setupu i bez administratora. Wybrany język, którego brakuje, pobiera się sam; można to wyłączyć.
+- **Zmień zdanie, kiedy chcesz:** w „Ustawienia → Języki → Zarządzaj językami” jednym kliknięciem pobierzesz kolejne języki albo usuniesz zbędne, bez nowego Setupu i bez administratora. Wybrany język, którego brakuje, pobiera się sam; można to wyłączyć.
 - **Nikt nie traci swojego języka:** aktualizacja ze starszej wersji zachowuje twój, a automatyczna zachowuje wszystkie. Potem każda aktualizacja przynosi dokładnie te języki, które masz.
 - **Gotowe bez sieci:** pliki przenośne, aplikacja na Maca i pakiety dla Linuksa nadal zawierają wszystkie języki.
 - **Lżej:** program wczytuje tylko język, którym mówi, oraz angielski. To oszczędza około 24 MB pamięci.

@@ -4,6 +4,11 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [3.6.6] – 2026-12-30
+
+### Đã thêm – Rút phông chữ của PC từ điện thoại
+- **Xúc xắc phông chữ của PC:** cài đặt của PC trên điện thoại giờ có cả “Đổi phông chữ ngẫu nhiên”, kèm khoảng thời gian và lựa chọn. Bản thân các ứng dụng vẫn dùng phông của điện thoại (Android và iPhone).
+
 ## [3.6.5] – 2026-12-30
 
 ### Đã thêm – Phông chữ và ngôn ngữ theo máy tính

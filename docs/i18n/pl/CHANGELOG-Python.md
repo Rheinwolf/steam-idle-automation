@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.6] – 2026-12-30
+
+### Nowość – Kostka czcionek: inna czcionka co kilka minut, godzin, dni, tygodni lub miesięcy
+- **Niespodzianka według planu:** z opcją „Zmieniaj czcionkę losowo” w „Czcionki” okno losuje nową czcionkę co 20 minut, co 3 dni albo raz w miesiącu, jak wolisz. Fabrycznie jest to wyłączone.
+- **Twoje zasady:** wybierasz, które czcionki biorą udział (dołączone, ulubione, te na tym komputerze albo wszystkie), jakie rodzaje i czy zmienia się wszystko, tylko nagłówki, czy każda część osobno. Żadna nie wraca, zanim nie wystąpią wszystkie.
+- **Zawsze jest droga powrotna:** „Przywróć moją czcionkę” w powiadomieniu, w menu zasobnika albo Ctrl+Shift+F od razu przywraca twoją czcionkę. Te przyciski są zawsze pisane zwykłą czcionką, nawet gdy kostka wylosuje hieroglify.
+- **Nie przeszkadza:** biorą udział tylko czcionki, które potrafią zapisać twój język, nic nie jest pobierane z internetu, a zmiana czeka, gdy piszesz, przewijasz lub odpowiadasz na pytanie. Idlowanie niczego nie zauważa.
+- **Sprawdzaj czcionki na własnym tekście:** w „Czcionki” twój tekst próbny może być w każdym wierszu listy („Także na liście”), a do tego są gotowe próbki liter i znaków podobnych, jak 0 i O. Najlepsze dostają gwiazdkę.
+- **Osobne strony:** ustawienia kończą się teraz stroną „Czcionki”, a pod nią „Języki”. Języki pobierasz i usuwasz od razu tam, bez dodatkowego okna, a dialekty dostaną własną listę.
+
+- **Tests:** +44 (`tests/test_font_shuffle.py`, `tests/test_qt_font_dice.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.5] – 2026-12-30
 
 ### Nowość – Języki i czcionki zależą już tylko od swoich folderów

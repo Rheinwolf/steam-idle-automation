@@ -36,7 +36,7 @@ Abra [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e b
 ## 🌍 Cada idioma é um arquivo próprio (3.6.0)
 
 - **O Setup pergunta quais idiomas você quer:** o do seu sistema já vem marcado, e o inglês sempre vem como reserva. No Windows e no Linux, na janela animada e na simples.
-- **Mude de ideia quando quiser:** em “Configurações → Geral → Gerenciar idiomas …” você baixa mais idiomas com um clique ou remove os que não precisa, sem novo Setup e sem administrador. Um idioma escolhido que falta é baixado sozinho; isso pode ser desligado.
+- **Mude de ideia quando quiser:** em “Configurações → Idiomas → Gerenciar idiomas” você baixa mais idiomas com um clique ou remove os que não precisa, sem novo Setup e sem administrador. Um idioma escolhido que falta é baixado sozinho; isso pode ser desligado.
 - **Ninguém perde seu idioma:** uma atualização a partir de uma versão antiga mantém o seu, e uma automática mantém todos. Depois disso, cada atualização traz exatamente os idiomas que você tem.
 - **Pronto sem rede:** os arquivos portáteis, o app para Mac e os pacotes Linux continuam com todos os idiomas.
 - **Mais leve:** o programa só carrega o idioma que fala, mais o inglês. Isso economiza cerca de 24 MB de memória.

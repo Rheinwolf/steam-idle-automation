@@ -36,7 +36,7 @@ Mở [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) và
 ## 🌍 Mỗi ngôn ngữ là một tệp riêng (3.6.0)
 
 - **Setup hỏi bạn muốn những ngôn ngữ nào:** ngôn ngữ của hệ thống đã được tích sẵn, tiếng Anh luôn đi kèm để dự phòng. Trên Windows và Linux, trong cửa sổ có hoạt ảnh lẫn cửa sổ đơn giản.
-- **Đổi ý lúc nào cũng được:** dưới “Cài đặt → Chung → Quản lý ngôn ngữ …”, bạn tải thêm ngôn ngữ bằng một cú bấm hoặc gỡ những cái không cần, không cần Setup mới và không cần quản trị viên. Ngôn ngữ đã chọn mà còn thiếu thì tự được tải; việc đó có thể tắt.
+- **Đổi ý lúc nào cũng được:** dưới “Cài đặt → Ngôn ngữ → Quản lý ngôn ngữ”, bạn tải thêm ngôn ngữ bằng một cú bấm hoặc gỡ những cái không cần, không cần Setup mới và không cần quản trị viên. Ngôn ngữ đã chọn mà còn thiếu thì tự được tải; việc đó có thể tắt.
 - **Không ai mất ngôn ngữ nào:** cập nhật từ phiên bản cũ hơn sẽ giữ ngôn ngữ của bạn, và bản cập nhật tự chạy thì giữ tất cả. Sau đó, mỗi lần cập nhật mang theo đúng những ngôn ngữ bạn có.
 - **Sẵn sàng khi không có mạng:** các tệp portable, ứng dụng Mac và các gói Linux vẫn chứa mọi ngôn ngữ.
 - **Nhẹ hơn:** chương trình chỉ tải ngôn ngữ nó đang nói, cộng tiếng Anh. Việc đó tiết kiệm khoảng 24 MB bộ nhớ.

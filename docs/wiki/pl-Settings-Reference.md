@@ -77,6 +77,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `qt_font_mono` | `""` | Czcionki – Czcionka kodu i cyfr (3.6.1) |
 | `font_folders` | `[]` | Czcionki – Własne foldery (3.6.1) |
 | `font_web` | wł. | Czcionki – Pokaż wolne czcionki do wczytania (3.6.1) |
+| `font_shuffle` | `false` | Czcionki – Zmieniaj czcionkę losowo (3.6.6) |
+| `font_shuffle_every` | `1` | Czcionki – Zmiana co (3.6.6) |
+| `font_shuffle_unit` | `"days"` | Czcionki – Jednostka (3.6.6) |
+| `font_shuffle_from` | `"program"` | Czcionki – Spośród jakich czcionek (3.6.6) |
+| `font_shuffle_parts` | `"one"` | Czcionki – Co się zmienia (3.6.6) |
+| `font_shuffle_kinds` | `sans, serif, display, hand, mono, other` | Czcionki – Jakie rodzaje (3.6.6) |
+| `font_shuffle_start` | `false` | Czcionki – Także przy każdym starcie programu (3.6.6) |
+| `font_shuffle_fair` | `true` | Czcionki – Żadna drugi raz, zanim nie wystąpią wszystkie (3.6.6) |
+| `font_shuffle_tell` | `true` | Czcionki – Krótko powiedz, jaka to teraz czcionka (3.6.6) |
+| `font_favourites` | `[]` | Czcionki – Ulubione (3.6.6) |
+| `font_sample` | `""` | Czcionki – Twój tekst próbny (3.6.6) |
+| `font_sample_size` | `22` | Czcionki – Twój tekst próbny (px) (3.6.6) |
+| `font_sample_list` | `false` | Czcionki – Także na liście (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): powiększenie list i całego okna w procentach, menu z nazwami |
 | `qt_list_same` | `true` | Listy tej samej wysokości w każdym trybie (zalecane) (3.0.5) |
 | `qt_list_where` | `modes` | Które listy mają wspólną wysokość: `modes` = Czas gry, osiągnięcia, darmowe pakiety / `all` = Wszystkie strony z dużą listą (3.0.5) |
