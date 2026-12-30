@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.5.4] – 2026-12-30
+
+### Corretto – Steam Cloud e numero di giocatori più affidabili
+- **Sul telefono non c'è nulla da fare:** gli errori erano sul PC. Con la nuova app desktop, «Salvataggi nello Steam Cloud» e «Numero di giocatori» mostrano elenchi completi anche sul telefono (Android e iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

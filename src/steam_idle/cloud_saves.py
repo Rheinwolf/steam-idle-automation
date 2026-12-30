@@ -12,16 +12,16 @@ from __future__ import annotations
 import calendar
 import errno
 import filecmp
-import html
 import http.client
 import os
 import re
 import shutil
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Collection, Iterable, Mapping, Optional
@@ -37,7 +37,8 @@ FOLDER = "Steam-Cloud"          # below the documents of the person
 OLD = "_old"                    # older versions, in the folder of the game
 PART = ".sia-part"
 PAGE_BYTES = 8 * 1024 * 1024
-PAGES_MAX = 400                 # of 50 files each
+PAGE_FILES = 50                 # Steam puts so many files on one page
+PAGES_MAX = 400
 FILES_MAX = 20_000              # Steam itself allows a game no more by far
 MB, DAY = 1024 * 1024, 86400.0
 GIVE_UP = 3                     # so many files of a game in a row that do not come: the rest of it waits
@@ -143,6 +144,9 @@ class CloudFile:
         return f"{self.size}|{int(self.at)}"
 
 
+_LINES = re.compile(r"\s*[\r\n\t]\s*")
+
+
 class _Table(HTMLParser):
     """The lines of all tables: the texts of their cells and the links in them. Survives tags that are not closed."""
 
@@ -186,7 +190,7 @@ class _Table(HTMLParser):
 
     def _end(self) -> None:
         if self._cells:
-            self.rows.append(([" ".join(c.split()) for c in self._cells], self._links))
+            self.rows.append(([_LINES.sub(" ", c).strip() for c in self._cells], self._links))     # two blanks in the name of a file are two
         self._cells, self._open = None, False
 
 
@@ -271,7 +275,8 @@ def parse_files(page: str, now: float) -> tuple[list[CloudFile], int]:
     for cells, links in table.rows:
         url = next((x for x in links if x.lower().startswith("https://") and "remotestorageapp" not in x), "")
         if len(cells) >= 4 and url and cells[1]:
-            out.append(CloudFile(cells[0][:300], cells[1][:1000], size_of(cells[2]), date_of(cells[3], now), html.unescape(url)))
+            url = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")      # a name with "ä" or a blank in it is no address yet
+            out.append(CloudFile(cells[0][:300], cells[1][:1000], size_of(cells[2]), date_of(cells[3], now), url))
     following = urllib.parse.parse_qs(urllib.parse.urlsplit(table.next).query).get("index", [""])[0] if table.next else ""
     return out, int(following) if following.isdecimal() and len(following) < 9 else 0
 
@@ -284,7 +289,10 @@ def _page(session: Any, url: str) -> str:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en"})
     try:
         with session.open(request, timeout=40) as resp:
-            page = resp.read(PAGE_BYTES).decode("utf-8", errors="replace")
+            raw, length = resp.read(PAGE_BYTES), str((getattr(resp, "headers", None) or {}).get("Content-Length") or "")
+            if length.isdecimal() and len(raw) < min(int(length), PAGE_BYTES):
+                raise CloudError(NET, "half a page")        # read() says nothing about that, and the missing games would look as if they were gone
+            page = raw.decode("utf-8", errors="replace")
             final = str(getattr(resp, "geturl", lambda: "")())
     except urllib.error.HTTPError as exc:
         raise CloudError(LIMIT if exc.code == 429 else LOGIN if exc.code in (401, 403) else NET, f"HTTP {exc.code}") from None
@@ -324,6 +332,18 @@ def fetch_files(session: Any, appid: int, now: float, rest: Callable[[], bool] =
 
 
 # -- the copies --------------------------------------------------------------------------------------------------
+def _long(path: str) -> str:
+    """Games nest their savegames deeply; Windows needs the prefix for more than 260 characters."""
+    path = os.path.abspath(path)
+    if os.name == "nt" and len(path) > 200 and not path.startswith("\\\\"):     # makedirs() already gives up at 248, and the part gets a longer name
+        return "\\\\?\\" + path
+    return path
+
+
+def _place(folder: str, rel: str) -> str:
+    return _long(safe_store.inside(Path(folder), rel))
+
+
 def _part(text: str) -> str:
     """One folder or file name that every system can write. Never "..", never a name Windows keeps for itself."""
     text = re.sub(r'[<>:"/\\|?*\x00-\x1f\x7f]+', "_", text).strip().rstrip(" .")
@@ -340,6 +360,10 @@ def places(files: Iterable[CloudFile]) -> dict[str, str]:
     """Key of the file -> its path in the folder of the game. No two are the same, not even on Windows, which takes "Save" for "save"."""
     out: dict[str, str] = {}
     used: set[str] = set()
+
+    def same(path: str) -> str:
+        return unicodedata.normalize("NFC", path).casefold()        # a Mac takes the two ways to write "é" for one
+
     for f in sorted(files, key=lambda f: f.key):
         parts = [_part(p) for p in re.split(r"[\\/]+", f.key) if p.strip() not in ("", ".")]
         if not parts:
@@ -348,9 +372,9 @@ def places(files: Iterable[CloudFile]) -> dict[str, str]:
             parts[0] += "_"
         path, i = "/".join(parts), 2
         stem, dot = os.path.splitext(path)
-        while path.casefold() in used:
+        while same(path) in used:
             path, i = f"{stem} ({i}){dot}", i + 1
-        used.add(path.casefold())
+        used.add(same(path))
         out[f.key] = path
     return out
 
@@ -373,19 +397,31 @@ class Book:
     root: str = ""
     folders: dict[int, str] = field(default_factory=dict)       # the name the folder of a game got
     copies: dict[int, Copy] = field(default_factory=dict)
+    through: float = 0.0        # when everything the options want was copied last, without anything left over
+
+    def clone(self) -> "Book":
+        """For another thread. Quick, because everything but the copies is only ever replaced."""
+        return Book(self.at, dict(self.games), self.root, dict(self.folders), {k: replace(c, files=dict(c.files)) for k, c in self.copies.items()}, self.through)
 
     def use(self, root: Path) -> None:
         """Another folder starts empty."""
         if self.root != str(root):
-            self.root, self.folders, self.copies = str(root), {}, {}
+            self.root, self.folders, self.copies, self.through = str(root), {}, {}, 0.0
 
-    def folder(self, appid: int, name: str) -> str:
-        """Stays the same even if Steam renames the game; two games with one name get two folders."""
+    def folder(self, appid: int, name: str, account: str = "", taken: Collection[str] = ()) -> str:
+        """Stays the same even if Steam renames the game; two games with one name get two folders, and so do two accounts with one game:
+        ``taken`` are the folders of the others, or one would push the savegames of the other out of the older versions."""
+        others = {f.casefold() for f in taken}
+        if appid in self.folders and self.folders[appid].casefold() in others:
+            del self.folders[appid]
+            self.copies.pop(appid, None)
         if appid not in self.folders:
+            used = others | {f.casefold() for f in self.folders.values()}
             title = ml.safe_name(name, f"App {appid}")
-            if title.casefold() in {f.casefold() for f in self.folders.values()}:
-                title = f"{title} ({appid})"
-            self.folders[appid] = title
+            marks = [f" ({account})", f" ({appid}, {account})"] if title.casefold() in others else [f" ({appid})"]
+            marks += [f" ({appid}, {i})" for i in range(2, len(used) + 3)]
+            # no longer than safe_name() allows, or the name would not be read again
+            self.folders[appid] = next(n for n in (title, *(title[:80 - len(m)].rstrip(" .") + m for m in marks)) if n.casefold() not in used)
         return self.folders[appid]
 
     def due(self, game: CloudGame, o: Mapping[str, Any], now: float) -> bool:
@@ -397,12 +433,12 @@ class Book:
     def missing(self, appid: int) -> bool:
         """Has a copy been thrown away? Asks the drive."""
         copy, name = self.copies.get(appid), self.folders.get(appid)
-        return copy is not None and name is not None and any(not os.path.lexists(os.path.join(self.root, name, *rel.split("/"))) for _mark, rel in copy.files.values())
+        return copy is not None and name is not None and any(not os.path.lexists(_long(os.path.join(self.root, name, *rel.split("/")))) for _mark, rel in copy.files.values())
 
 
 def book_from(raw: Any) -> Book:
     raw = raw if isinstance(raw, Mapping) else {}
-    book = Book(_number(raw.get("at")), root=raw["root"] if isinstance(raw.get("root"), str) else "")
+    book = Book(_number(raw.get("at")), root=raw["root"] if isinstance(raw.get("root"), str) else "", through=_number(raw.get("through")))
     for key, row in _rows(raw.get("games")):
         if isinstance(row, Mapping):
             book.games[key] = CloudGame(key, str(row.get("name") or f"App {key}")[:200], int(_number(row.get("count"))), int(_number(row.get("size"))))
@@ -427,7 +463,7 @@ def _number(value: Any) -> float:
 
 
 def book_to(b: Book) -> dict[str, Any]:
-    return {"at": b.at, "root": b.root, "folders": {str(k): v for k, v in b.folders.items()},
+    return {"at": b.at, "through": b.through, "root": b.root, "folders": {str(k): v for k, v in b.folders.items()},
             "games": {str(g.appid): {"name": g.name, "count": g.count, "size": g.size} for g in b.games.values()},
             "copies": {str(k): {"at": c.at, "count": c.count, "size": c.size, **({"limit": c.limit} if c.limit else {}), "files": {f: list(v) for f, v in c.files.items()}} for k, c in b.copies.items()}}
 
@@ -457,6 +493,7 @@ def merge(ours: Any, theirs: Any, newer: bool) -> dict[str, Any]:
         if mine is None:
             a[account] = other
             continue
+        mine.through = 0.0              # whether something is missing now shows the next look
         if other.at > mine.at:
             mine.at, mine.games = other.at, other.games
         if other.root == mine.root:
@@ -551,7 +588,7 @@ def _drop(path: str) -> None:
 
 def old_versions(folder: str, rel: str) -> list[str]:
     """The older versions of one file, the oldest first."""
-    place = safe_store.inside(Path(folder), f"{OLD}/{rel}")
+    place = _place(folder, f"{OLD}/{rel}")
     try:
         found = [n for n in os.listdir(place) if re.match(r"\d{4}-\d\d-\d\d \d\d-\d\d-\d\d", n) and os.path.isfile(os.path.join(place, n))]
     except OSError:
@@ -561,7 +598,7 @@ def old_versions(folder: str, rel: str) -> list[str]:
 
 def _put_away(folder: str, rel: str, file: str, now: float) -> None:
     """What stands there now goes to the older versions, under the time of its own last change."""
-    place = safe_store.inside(Path(folder), f"{OLD}/{rel}")
+    place = _place(folder, f"{OLD}/{rel}")
     os.makedirs(place, exist_ok=True)
     try:
         at = os.path.getmtime(file)
@@ -578,7 +615,7 @@ def store(folder: str, rel: str, part: str, at: float, keep: int, ours: bool, no
     """Gives the finished file its place. ``False``: the very same one was there already.
 
     ``ours``: the program put the file there itself. Anything else is not its own and never goes without an older version."""
-    file = safe_store.inside(Path(folder), rel)
+    file = _place(folder, rel)
     if os.path.isfile(file):
         filecmp.clear_cache()
         if filecmp.cmp(part, file, shallow=False):
@@ -600,21 +637,26 @@ def store(folder: str, rel: str, part: str, at: float, keep: int, ours: bool, no
 
 def copy_game(book: Book, game: CloudGame, files: Iterable[CloudFile], o: Mapping[str, Any], out: Result, *, now: float,
               rest: Callable[[], bool] = lambda: False, stopped: Callable[[], bool] = lambda: False, opener: Callable[[str], Any] = open_file,
-              free: Callable[[Path], int] = lambda p: shutil.disk_usage(p).free, step: Callable[[], None] = lambda: None) -> bool:
+              free: Callable[[Path], int] = lambda p: shutil.disk_usage(p).free, step: Callable[[], None] = lambda: None,
+              account: str = "", taken: Collection[str] = ()) -> bool:
     """Fetches what is new or has changed. ``True``: every file of the game is there now. ``rest`` lies between two downloads.
 
     A file that has gone from the cloud stays in the folder: that is what a copy is for."""
     files = list(files)
     root = Path(book.root)
     root.mkdir(parents=True, exist_ok=True)
-    folder = safe_store.inside(root, book.folder(game.appid, game.name))
+    folder = safe_store.inside(root, book.folder(game.appid, game.name, account, taken))
     copy = book.copies.setdefault(game.appid, Copy())
     paths, row, whole, first, big = places(files), 0, True, True, out.big
+    if len(files) < game.count and len(files) % PAGE_FILES == 0:
+        whole = False                   # no file at all, or full pages and no next one: the page is built in another way, so this is no whole copy
+        out.problems.append(f"{game.name}: {len(files)}/{game.count}")
+        out.bad.add(game.appid)
     for f in files:
         if stopped():
             return False
         rel, known = paths[f.key], copy.files.get(f.key)
-        if known is not None and known == (f.mark, rel) and os.path.isfile(safe_store.inside(Path(folder), rel)):
+        if known is not None and known == (f.mark, rel) and f.at and os.path.isfile(_place(folder, rel)):     # without a date only the file itself tells
             out.old += 1
             step()
             continue
@@ -626,7 +668,7 @@ def copy_game(book: Book, game: CloudGame, files: Iterable[CloudFile], o: Mappin
             return False
         first, part = False, ""
         try:
-            file = safe_store.inside(Path(folder), rel)
+            file = _place(folder, rel)
             os.makedirs(os.path.dirname(file), exist_ok=True)
             part = f"{file}{PART}"
             _drop(part)                 # a crash left it behind
@@ -647,7 +689,7 @@ def copy_game(book: Book, game: CloudGame, files: Iterable[CloudFile], o: Mappin
             row = 0
         except TooBig:
             out.big += 1
-        except (OSError, http.client.HTTPException) as exc:
+        except (OSError, ValueError, http.client.HTTPException) as exc:
             if isinstance(exc, OSError) and exc.errno in NO_ROOM:
                 out.full = True
                 return False

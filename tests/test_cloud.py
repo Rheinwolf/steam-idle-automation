@@ -149,6 +149,35 @@ class PageTest(unittest.TestCase):
         self.assertTrue(len(long.encode()) <= 180 and long.endswith(".save"))
         self.assertEqual(cs.places([cs.CloudFile("%Root%", "a/b")]), {"%Root%/a/b": "%Root%/a/b"})
 
+    def test_odd_names_and_addresses(self):
+        """v3.5.4: two blanks in a name are two, an address is read once and may hold anything."""
+        steam = Steam()
+        steam.second = lambda appid, index: ('<table><tr><td>\n  %Root% </td><td>\n\t My  save.dat \n</td><td>1 B</td><td>12 Jul, 2024 @ 3:45pm</td>'
+                                             '<td><a href="https://x/Größe 1.dat?a=1&amp;copy=2&amp;sig=a%2Bb">D</a></td></tr></table>')
+        [f] = cs.fetch_files(steam, 10, NOW)
+        self.assertEqual((f.root, f.name, f.url), ("%Root%", "My  save.dat", "https://x/Gr%C3%B6%C3%9Fe%201.dat?a=1&copy=2&sig=a%2Bb"))
+        self.assertEqual(len(set(p.casefold() for p in cs.places([cs.CloudFile("", "\u00e9.sav"), cs.CloudFile("", "e\u0301.sav")]).values())), 2)
+        self.assertIn("(2)", "".join(cs.places([cs.CloudFile("", "\u00e9.sav"), cs.CloudFile("", "e\u0301.sav")]).values()))
+
+    def test_half_a_page_is_no_page(self):
+        steam = Steam()
+        real = steam.open
+
+        def short(*a, **k):
+            out = real(*a, **k)
+            out.headers = {"Content-Length": "999999"}
+            return out
+        steam.open = short
+        with self.assertRaises(cs.CloudError) as got:
+            cs.fetch_games(steam)
+        self.assertEqual(got.exception.code, cs.NET)
+
+    def test_long_paths_on_windows(self):
+        deep = "C:\\" + "x" * 250
+        with mock.patch.object(cs.os, "name", "nt"), mock.patch.object(cs.os.path, "abspath", lambda p: p):
+            self.assertEqual([cs._long(p) for p in ("C:\\short", deep, "\\\\?\\" + deep, "\\\\server\\" + deep)],
+                             ["C:\\short", "\\\\?\\" + deep, "\\\\?\\" + deep, "\\\\server\\" + deep])
+
 
 class CopyTest(unittest.TestCase):
     def setUp(self):
@@ -265,6 +294,46 @@ class CopyTest(unittest.TestCase):
             cs.open_file("http://x/")
         with self.assertRaises(urllib.error.URLError):
             cs._Https().redirect_request(None, None, 302, "", {}, "http://x/")
+
+    def test_two_accounts_with_one_game(self):
+        """v3.5.4: the savegames of one account must not push those of the other out."""
+        self.run_copy(o=options(cl_keep=0))
+        mine, other = self.book, cs.Book()
+        other.use(self.root)
+        self.book = other
+        for i in range(3):
+            self.change(f"other {i}".encode(), f"{i + 1} Aug, 2024 @ 1:00pm")
+            self.run_copy(o=options(cl_keep=0), account=OTHER, taken=set(mine.folders.values()))
+        self.assertEqual({k: v for k, v in self.tree().items() if "one" in k}, {"Alpha/save/one.sav": b"one", f"Alpha ({OTHER})/save/one.sav": b"other 2"})
+        long = cs.Book()
+        names = [long.folder(a, "N" * 90, ME, taken) for a, taken in ((1, ()), (2, ()), (3, ("N" * 80,)))]
+        self.assertEqual((len({n.casefold() for n in names}), max(map(len, names))), (3, 80))
+        self.assertEqual(cs.book_from(json.loads(json.dumps(cs.book_to(long)))).folders, long.folders)       # the names are read again
+        long.copies[1] = cs.Copy(NOW)
+        self.assertEqual((long.folder(1, "Short", ME, (names[0].lower(),)), long.copies), ("Short", {}))     # shared until now: the next copy goes elsewhere
+
+    def test_a_page_built_in_another_way_is_no_whole_copy(self):
+        for left in (0, 50):
+            with self.subTest(left=left):
+                self.setUp()
+                self.steam.games[10][1] = {f"f{i}": b"x" for i in range(60)}
+                full = self.steam.second
+                self.steam.second = lambda a, i, full=full, left=left: full(a, i).replace("next &gt;", "more &gt;") if left else "<p>something else</p>"
+                whole, out = self.run_copy()
+                self.assertEqual((whole, out.count, out.problems, self.book.copies[10].at), (False, left, [f"Alpha: {left}/60"], 0.0))
+                self.assertFalse(cs.rows_of(self.book, options(), ())[0].fresh)
+
+    def test_without_a_date_the_file_itself_tells(self):
+        self.change(b"one", "?")
+        self.run_copy()
+        self.change(b"two", "?")
+        whole, out = self.run_copy(now=NOW + 15 * DAY)
+        self.assertEqual((whole, out.done, self.tree()["Alpha/save/one.sav"]), (True, {10: 1}, b"two"))
+
+    def test_an_address_that_is_none(self):
+        self.steam.broken = {"save/one.sav": ValueError(SECRET)}
+        whole, out = self.run_copy()
+        self.assertEqual((whole, out.done, out.problems), (False, {10: 1}, ["Alpha: save/one.sav: ValueError"]))
 
     def test_the_file_and_two_folders(self):
         self.run_copy()
@@ -538,6 +607,136 @@ class DeskTest(unittest.TestCase):
         self.tick()
         self.assertEqual(len(self.files()), 3)
 
+    def begin(self):
+        """It copies by itself, and the first look is due."""
+        self.s.cl_copy = True
+        self.desk.options_changed()
+        self.desk.tick(0.0)
+        self.tick()
+        self.tick()
+
+    def test_looking_at_the_list_does_not_put_off_the_copying(self):
+        """v3.5.4: whoever opened the page every other day never got a copy."""
+        self.begin()
+        self.steam.games[10][1]["third"] = b"3"
+        for _day in range(5):
+            self.now += DAY
+            self.do(self.desk.wake, True)
+            self.tick()
+        self.assertEqual(len(self.files()), 4)
+
+    def test_what_was_broken_off_goes_on(self):
+        """v3.5.4: after an error, a stop or the end of the program in the middle, not only in three days."""
+        real = self.steam.file
+        for how in ("limit", "stop", "quit"):
+            with self.subTest(how=how):
+                self.setUp()
+                real = self.steam.file
+
+                def file(url, how=how, real=real):
+                    if "slot.dat" not in url:
+                        return real(url)
+                    if how == "limit":
+                        raise urllib.error.HTTPError("x", 429, "", {}, None)
+                    self.desk._stop.set() if how == "quit" else self.desk.stop()
+                    return real(url)
+                self.steam.file = file
+                self.begin()
+                self.assertEqual(len(self.files()), 2)
+                self.steam.file = real
+                if how == "quit":
+                    self.desk = desk_.CloudDesk(lambda: self.s, lambda: EN, log=self.logs.append, post=self.jobs.append, changed=lambda: None, session=lambda _s: self.steam,
+                                                login=lambda _s: self.who, owner=lambda _s: ME, there=lambda _s: self.there, opener=self.steam_file, clock=lambda: self.now)
+                    self.clock = 0.0
+                    self.desk.tick(0.0)
+                    self.tick()
+                self.tick(4)
+                self.assertEqual(len(self.files()), 3)
+
+    def test_one_page_steam_cannot_show(self):
+        """v3.5.4: the smallest game comes first; with its page broken no other game was ever copied."""
+        real = self.steam.second
+
+        def second(appid, index):
+            if appid == 10:
+                raise urllib.error.HTTPError("x", 500, "", {}, None)
+            return real(appid, index)
+        self.steam.second = second
+        self.do(self.desk.copy)
+        self.assertEqual((self.files(), self.desk.view.last.problems, self.desk.view.error), (["Beta & Söhne/%WinMyDocuments%/Beta/slot.dat"], ("Alpha: HTTP 500",), ""))
+        self.do(self.desk.copy, [10])
+        self.assertEqual(self.desk.view.error, cs.NET)      # the only one: then it is simply an error
+        self.steam.games.update({a: [f"G{a}", {"a": b"a"}] for a in range(30, 36)})
+        self.steam.second = lambda _a, _i: (_ for _ in ()).throw(urllib.error.HTTPError("x", 500, "", {}, None))
+        self.steam.asked.clear()
+        self.do(self.desk.copy)
+        self.assertEqual((len(self.steam.asked), self.desk.view.error), (4, cs.NET))                # the list and three games
+
+    def test_two_accounts_share_the_folder(self):
+        self.do(self.desk.copy)
+        self.s.steam_id = self.who = OTHER
+        self.desk._owner = lambda _s: OTHER
+        self.desk.options_changed()
+        self.steam.games[10][1]["save/one.sav"] = b"other"
+        self.do(self.desk.copy)
+        self.assertEqual([(self.home / "copies" / f / "save/one.sav").read_bytes() for f in ("Alpha", f"Alpha ({OTHER})")], [b"one", b"other"])
+
+    def test_the_files_of_the_account_before_stay_away(self):
+        self.do(self.desk.start)
+        real = cs.fetch_files
+
+        def fetch(*a, **k):
+            got = real(*a, **k)
+            self.desk.other_account()
+            return got
+        with mock.patch.object(cs, "fetch_files", fetch):
+            self.desk.show(10)
+            time.sleep(0.2)
+        self.assertEqual(self.desk._files, {})
+
+    def test_files_seen_before_are_forgotten_when_the_game_changes(self):
+        self.do(self.desk.start)
+        for appid in (10, 20):
+            self.do(self.desk.show, appid)
+        self.steam.games[10][1]["third"] = b"3"
+        self.do(self.desk.start)
+        self.assertEqual((self.desk.files(10), len(self.desk.files(20))), (None, 1))
+
+    def test_a_drive_that_never_answers(self):
+        """v3.5.4: it must not keep the PC on for ever, nor block everything after it."""
+        gate = threading.Event()
+        self.addCleanup(gate.set)
+        real = self.steam.file
+        self.steam.file = lambda url: (gate.wait(20), real(url))[1]
+        self.desk.copy()
+        end = time.monotonic() + 10
+        while not self.steam.asked[1:] and time.monotonic() < end:
+            time.sleep(0.002)
+        time.sleep(0.05)
+        self.assertTrue(self.desk.copying)
+        old = self.desk._thread
+        self.desk._alive -= desk_.STUCK + 1
+        self.assertEqual((self.desk.copying, self.desk.running), (False, True))
+        self.desk.tick(0.0)
+        self.assertTrue(self.desk.running)                  # nobody has stopped it, perhaps it comes back
+        self.desk.stop()
+        self.desk.tick(1.0)
+        self.assertFalse(self.desk.running)
+        self.steam.file = real
+        self.steam.games[30] = ["Gamma", {"a": b"a"}]
+        self.do(self.desk.copy)
+        gate.set()
+        old.join(10)
+        self.run_jobs()
+        self.assertEqual((len(self.rows()), sorted(cs.load(cfg.DATA_DIR / cs.FILE)[ME].copies)), (3, [10, 20, 30]))     # the late one writes nothing over it
+
+    def test_the_book_is_not_written_after_every_game(self):
+        self.steam.games.update({a: [f"G{a}", {"a": b"a"}] for a in range(30, 38)})
+        with mock.patch.object(cs, "save", wraps=cs.save) as save:
+            self.do(self.desk.copy)
+        self.assertLess(save.call_count, 6)
+        self.assertEqual(len(cs.load(cfg.DATA_DIR / cs.FILE)[ME].copies), 10)
+
     def test_the_files_of_one_game(self):
         self.do(self.desk.start)
         self.assertIsNone(self.desk.files(10))
@@ -550,6 +749,7 @@ class DeskTest(unittest.TestCase):
         self.steam.games[30] = ["Gamma", {"a": b"a"}]
         self.do(self.desk.start)
         self.assertEqual([(r.name, r.gone) for r in self.desk.rows(hidden_games.TOOLS)], [("Beta & Söhne", False), ("Gamma", False), ("Alpha", True)])
+        self.assertFalse(self.desk.action("cloud_save", {"appid": 10})["ok"])                       # there is nothing left to copy
 
     def test_the_phone(self):
         page = remote_cloud.answer(self.desk, {"open": "1"})

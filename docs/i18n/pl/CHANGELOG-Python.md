@@ -4,6 +4,19 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.4] – 2026-12-30
+
+### Naprawiono – Steam Cloud jest naprawdę kopiowana, a liczba graczy wie, co jest typowe
+- **Kopie naprawdę robią się same:** kto otwierał „Zapisy gier w Steam Cloud” co kilka dni, ciągle odkładał automatyczne kopiowanie. A po błędzie, zatrzymaniu lub zamknięciu programu rusza ono dalej po kilku godzinach albo przy następnym starcie, a nie dopiero po dniach.
+- **Jedna zepsuta strona nikogo nie zatrzyma:** jeśli Steam nie może pokazać plików jednej gry, wszystkie inne i tak są kopiowane. A gdy Steam przebuduje stronę, program nie twierdzi już, że kopia jest kompletna.
+- **Dwa konta, dwa foldery:** jeśli dwa konta na jednym komputerze mają tę samą grę, każde dostaje własny folder. Dotąd jedno mogło wypchnąć zapisy drugiego ze starszych wersji.
+- **Dziwne nazwy, głębokie foldery:** pliki z polskimi znakami lub spacjami w adresie docierają, a bardzo długie ścieżki w Windows też.
+- **Bez wiecznego czekania:** dysk sieciowy, który nigdy nie odpowiada, nie trzyma już komputera włączonego. A gra otwarta, gdy Steam jest jeszcze pytany, pokazuje teraz swoje pliki zamiast pustej listy.
+- **„Liczba graczy” uczy się także przy rzadkim sprawdzaniu:** przy sprawdzaniu co pięć dni lub rzadziej nigdy nie było wiadomo, co jest typowe. Gry bez odpowiedzi nie wstrzymują już pozostałych, a gra, która budzi się od zera, jest na samej górze.
+- **Wyłączone znaczy wyłączone:** jeśli wyłączysz „Liczba graczy” podczas sprawdzania, kończy się ono od razu. Duże biblioteki nie zatrzymują już okna przy zapisie, a przy zamykaniu nic nie ginie.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

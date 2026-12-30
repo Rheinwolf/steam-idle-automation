@@ -4,6 +4,19 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.4] – 2026-12-30
+
+### Fixed – The Steam Cloud is really copied, and player numbers know what is usual
+- **Copies really come by themselves:** whoever opened “Savegames in the Steam Cloud” every few days kept putting off the automatic copying. And after an error, a stop or the end of the program it now goes on after a few hours or at the next start, not only days later.
+- **One broken page stops nobody:** if Steam cannot show the files of one game, all the others are copied all the same. And if Steam rebuilds its page, the program no longer claims to have a complete copy.
+- **Two accounts, two folders:** if two accounts on one PC own the same game, each gets a folder of its own. Until now one could push the savegames of the other out of the older versions.
+- **Odd names, deep folders:** files with umlauts or blanks in their address arrive, and so do very long paths on Windows.
+- **No endless waiting:** a network drive that never answers no longer keeps the PC on. And a game you open while Steam is still being asked now shows its files instead of an empty list.
+- **“Player numbers” learns even when it rarely looks:** with a look every five days or less often, the usual number was never known. Games without an answer no longer hold up all the others, and a game that wakes up from zero stands at the top.
+- **Off means off:** if you switch off “Player numbers” during a look, it ends at once. Large libraries no longer stop the window while saving, and nothing is lost when you quit.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

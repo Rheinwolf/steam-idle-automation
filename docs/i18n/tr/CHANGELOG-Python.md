@@ -4,6 +4,19 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.4] – 2026-12-30
+
+### Düzeltildi – Steam Cloud gerçekten kopyalanıyor, oyuncu sayıları da neyin olağan olduğunu biliyor
+- **Kopyalar gerçekten kendiliğinden gelir:** “Steam Cloud'daki kayıtlar” sayfasını birkaç günde bir açanlar otomatik kopyalamayı hep erteliyordu. Bir hata, durdurma veya programın kapanması sonrasında da artık günler sonra değil, birkaç saat sonra ya da bir sonraki açılışta devam eder.
+- **Tek bozuk sayfa kimseyi durdurmaz:** Steam bir oyunun dosyalarını gösteremezse diğerlerinin hepsi yine de kopyalanır. Steam sayfasını yeniden düzenlerse program artık kopyanın eksiksiz olduğunu iddia etmez.
+- **İki hesap, iki klasör:** bir bilgisayardaki iki hesapta aynı oyun varsa her biri kendi klasörünü alır. Şimdiye kadar biri diğerinin kayıtlarını eski sürümlerin arasından itebiliyordu.
+- **Tuhaf adlar, derin klasörler:** adresinde özel harf veya boşluk olan dosyalar ulaşır, Windows'taki çok uzun yollar da.
+- **Sonsuz bekleme yok:** hiç yanıt vermeyen bir ağ sürücüsü artık bilgisayarı açık tutmaz. Steam'e hâlâ sorulurken açtığınız bir oyun da artık boş liste yerine dosyalarını gösterir.
+- **“Oyuncu sayıları” seyrek bakınca da öğrenir:** beş günde bir veya daha seyrek bakıldığında olağan sayı hiç bilinmiyordu. Yanıt vermeyen oyunlar artık diğerlerini bekletmez, sıfırdan uyanan bir oyun da en üstte durur.
+- **Kapalı, kapalı demektir:** “Oyuncu sayıları” özelliğini kontrol sırasında kapatırsanız hemen biter. Büyük kütüphaneler kaydederken pencereyi artık durdurmaz, çıkarken de hiçbir şey kaybolmaz.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

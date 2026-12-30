@@ -4,6 +4,19 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.4] – 2026-12-30
+
+### Opgelost – De Steam Cloud wordt echt gekopieerd, en spelersaantallen weten wat normaal is
+- **Kopieën komen echt vanzelf:** wie ‘Savegames in de Steam Cloud’ om de paar dagen opende, stelde het automatisch kopiëren steeds uit. En na een fout, een stop of het afsluiten gaat het nu na een paar uur of bij de volgende start verder, niet pas dagen later.
+- **Eén kapotte pagina houdt niemand op:** kan Steam de bestanden van één game niet tonen, dan worden alle andere toch gekopieerd. En als Steam zijn pagina verbouwt, beweert het programma niet meer dat de kopie compleet is.
+- **Twee accounts, twee mappen:** hebben twee accounts op één pc dezelfde game, dan krijgt elk een eigen map. Tot nu toe kon het ene de savegames van het andere uit de oudere versies verdringen.
+- **Vreemde namen, diepe mappen:** bestanden met accenten of spaties in hun adres komen aan, en heel lange paden in Windows ook.
+- **Geen eindeloos wachten:** een netwerkschijf die nooit antwoordt, houdt de pc niet meer aan. En een game die je opent terwijl Steam nog wordt gevraagd, toont nu zijn bestanden in plaats van een lege lijst.
+- **‘Spelersaantallen’ leert ook bij zelden kijken:** bij een blik om de vijf dagen of minder werd nooit bekend wat normaal is. Games zonder antwoord houden de andere niet meer op, en een game die vanaf nul ontwaakt, staat bovenaan.
+- **Uit is uit:** zet je ‘Spelersaantallen’ tijdens het kijken uit, dan stopt het meteen. Grote bibliotheken houden het venster bij het opslaan niet meer op, en bij het afsluiten gaat niets verloren.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -4,6 +4,19 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.4] – 2026-12-30
+
+### Behoben – Die Steam-Cloud wird wirklich kopiert, und die Spielerzahlen wissen, was üblich ist
+- **Kopien kommen wirklich von selbst:** Wer „Spielstände in der Steam-Cloud“ alle paar Tage öffnete, schob das automatische Kopieren immer weiter hinaus. Und nach einem Fehler, einem Stopp oder dem Programmende geht es jetzt nach ein paar Stunden oder beim nächsten Start weiter, nicht erst Tage später.
+- **Eine kaputte Seite hält niemanden auf:** Kann Steam die Dateien eines Spiels nicht zeigen, werden alle anderen trotzdem kopiert. Und baut Steam seine Seite um, behauptet das Programm nicht mehr, die Kopie sei vollständig.
+- **Zwei Konten, zwei Ordner:** Haben zwei Konten an einem PC dasselbe Spiel, bekommt jedes seinen eigenen Ordner. Bisher konnte eins die Spielstände des anderen aus den älteren Fassungen verdrängen.
+- **Seltsame Namen, tiefe Ordner:** Dateien mit Umlauten oder Leerzeichen in der Adresse kommen an, sehr lange Pfade unter Windows auch.
+- **Kein endloses Warten:** Ein Netzlaufwerk, das nie antwortet, hält den PC nicht mehr wach. Und ein Spiel, das du öffnest, während Steam noch gefragt wird, zeigt jetzt seine Dateien statt einer leeren Liste.
+- **„Spielerzahlen“ lernt auch bei seltenem Nachsehen:** Bei einem Blick alle fünf Tage oder seltener wurde nie bekannt, was üblich ist. Spiele ohne Antwort halten nicht mehr alle anderen auf, und ein Spiel, das von null aufwacht, steht ganz oben.
+- **Aus heißt aus:** Schaltest du „Spielerzahlen“ während des Nachsehens ab, ist sofort Schluss. Große Bibliotheken halten beim Speichern das Fenster nicht mehr an, und beim Beenden geht nichts verloren.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

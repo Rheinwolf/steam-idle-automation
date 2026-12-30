@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.5.4] – 2026-12-30
+
+### Behoben – Steam-Cloud und Spielerzahlen zuverlässiger
+- **Am Handy ist nichts zu tun:** Die Fehler lagen am PC. Mit der neuen Desktop-App zeigen „Spielstände in der Steam-Cloud“ und „Spielerzahlen“ auch am Handy vollständige Listen (Android und iPhone).
+
 ## [3.5.3] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

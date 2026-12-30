@@ -102,6 +102,29 @@ class QtCloudTest(unittest.TestCase):
         d.open_game(None)
         self.assertEqual((len(self.rows(d)), d.back_btn.isHidden()), (2, True))
 
+    def test_a_game_opened_while_steam_is_busy(self):
+        """v3.5.4: the list stayed empty, without a word."""
+        d = self.dialog()
+        d.look()                            # the list is being read again
+        d.open_game(d.table.model.rows()[1])
+        self.assertEqual(self.rows(d), [])
+        self.run_jobs()
+        self.run_jobs()
+        self.assertEqual([r[0] for r in self.rows(d)], ["save/one.sav", "save/two.sav"])
+        asked = len(self.steam.asked)
+        d._news(None)
+        self.run_jobs()
+        self.assertEqual(len(self.steam.asked), asked)
+        self.steam.code = 500               # an error is not asked again and again
+        self.steam.games[10][1]["third"] = b"3"
+        d.open_game(None)
+        self.desk._files.clear()
+        d.open_game(d.table.model.rows()[1])
+        for _i in range(4):
+            self.run_jobs()
+            d._news(None)
+        self.assertEqual(len(self.steam.asked), asked + 1)
+
     def test_the_menu(self):
         d = self.dialog()
         row = d.table.model.rows()[1]

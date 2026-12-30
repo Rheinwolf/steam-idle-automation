@@ -4,6 +4,19 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.4] – 2026-12-30
+
+### Corretto – Lo Steam Cloud viene copiato davvero e il numero di giocatori sa cos'è normale
+- **Le copie arrivano davvero da sole:** chi apriva «Salvataggi nello Steam Cloud» ogni pochi giorni rimandava sempre la copia automatica. E dopo un errore, uno stop o la chiusura del programma ora riprende dopo qualche ora o al prossimo avvio, non giorni dopo.
+- **Una pagina guasta non ferma nessuno:** se Steam non riesce a mostrare i file di un gioco, tutti gli altri vengono copiati lo stesso. E se Steam rifà la sua pagina, il programma non sostiene più che la copia sia completa.
+- **Due account, due cartelle:** se due account su un PC hanno lo stesso gioco, ognuno riceve la propria cartella. Finora uno poteva spingere i salvataggi dell'altro fuori dalle versioni precedenti.
+- **Nomi strani, cartelle profonde:** i file con accenti o spazi nell'indirizzo arrivano, e così i percorsi molto lunghi su Windows.
+- **Nessuna attesa infinita:** un'unità di rete che non risponde mai non tiene più acceso il PC. E un gioco aperto mentre Steam viene ancora interrogato ora mostra i suoi file invece di un elenco vuoto.
+- **«Numero di giocatori» impara anche guardando di rado:** con un controllo ogni cinque giorni o meno, il valore normale non era mai noto. I giochi senza risposta non bloccano più gli altri, e un gioco che si risveglia da zero sta in cima.
+- **Spento vuol dire spento:** se disattivi «Numero di giocatori» durante un controllo, finisce subito. Le librerie grandi non fermano più la finestra durante il salvataggio, e alla chiusura non si perde nulla.
+
+- **Tests:** +24 (`tests/test_players.py`, `tests/test_cloud.py`, `tests/test_qt_cloud.py`)
+
 ## [3.5.3] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
