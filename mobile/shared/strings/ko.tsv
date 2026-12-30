@@ -1683,6 +1683,22 @@ pn_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니�
 pn_err_limit	지금은 Steam에 너무 많이 물었습니다. 15분 뒤에 계속할 수 있습니다.
 pn_err_changed	Steam의 답을 이 프로그램이 이해하지 못했습니다. 나중에 다시 시도합니다.
 pn_phone	PC가 Steam에 물어보고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
+cf_title	Steam 클라우드의 저장 데이터
+cf_hint	많은 게임이 저장 데이터를 Steam 서버에 보관합니다. 어떤 게임인지, 파일이 몇 개이고 얼마나 큰지, 설치되지 않은 게임까지 여기서 볼 수 있습니다. 프로그램이 복사본을 이 PC의 폴더에 넣을 수 있습니다. 읽기만 하며 클라우드에서는 아무것도 바꾸거나 삭제하거나 올리지 않습니다.
+cf_sum	클라우드: 게임 %1$s개, 파일 %2$s개, %3$s. 최신 복사본 있음: %4$s.
+cf_progress	복사 중: 게임 %2$s개 중 %1$s개. %3$s
+cf_now	새 파일 지금 복사
+cf_these	이 게임의 파일 복사
+cf_copy	복사본
+cf_none	아직 없음
+cf_new	%1$s, 이후 변경됨
+cf_show_all	모든 게임
+cf_show_open	최신 복사본 없음
+cf_show_absent	설치되지 않음
+cf_show_gone	내 복사본에만
+cf_err_page	Steam 페이지가 예상과 다릅니다. 아무것도 바뀌지 않았습니다.
+cf_err_failed	Steam 클라우드에서 복사하는 중 문제가 생겼습니다. 자세한 내용은 PC의 로그에 있습니다.
+cf_phone	휴대폰에는 게임과 파일의 개수, 크기만 보이며 파일 이름이나 내용은 보이지 않습니다. 복사본은 항상 PC에 저장됩니다. 숨긴 게임은 제외됩니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

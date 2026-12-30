@@ -44,6 +44,7 @@ struct RoutePage: View {
         case .addons: AddonsView()
         case .launch: LaunchView()
         case .players: PlayersView()
+        case .cloud: CloudView()
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -368,6 +369,7 @@ private struct LibraryPage: View {
         if model.addonsOn { PageLink(route: .addons, title: t("ad_title"), icon: "puzzlepiece.extension") }
         if model.launchOn { PageLink(route: .launch, title: t("ln_title"), icon: "terminal.fill") }
         if model.playersOn { PageLink(route: .players, title: t("pn_title"), icon: "person.3.fill") }
+        if model.cloudOn { PageLink(route: .cloud, title: t("cf_title"), icon: "cloud.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }

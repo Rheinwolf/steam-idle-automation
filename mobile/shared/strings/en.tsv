@@ -1683,6 +1683,22 @@ pn_err_net	Steam did not answer. The program tries again later.
 pn_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
 pn_err_changed	Steam answered in a way this program does not understand. It tries again later.
 pn_phone	Your PC asks Steam and sends the list. This phone saves none of it.
+cf_title	Savegames in the Steam Cloud
+cf_hint	Many games keep their savegames on Steam's servers. Here you see which ones, how many files and how large, also for games that are not installed. The program can put copies of them into a folder on this PC. It only reads: nothing in the cloud is changed, deleted or uploaded.
+cf_sum	In the cloud: %1$s games, %2$s files, %3$s. With a current copy: %4$s.
+cf_progress	Copying: %1$s of %2$s games. %3$s
+cf_now	Copy new files now
+cf_these	Copy the files of this game
+cf_copy	Copy
+cf_none	none yet
+cf_new	%1$s, changed since then
+cf_show_all	All games
+cf_show_open	Without a current copy
+cf_show_absent	Not installed
+cf_show_gone	Only in my copies
+cf_err_page	Steam's page looks different than expected. Nothing was changed.
+cf_err_failed	Something went wrong while copying from the Steam Cloud. The log on the PC has the details.
+cf_phone	Phones see the games with the number and size of their files, never file names or contents. The copies always go to the PC. Hidden games stay out.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

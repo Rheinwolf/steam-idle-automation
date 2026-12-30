@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -51,6 +51,7 @@ from .pile_desk import PileDesk
 from .downloads_desk import DownloadsDesk
 from .gone_desk import GoneDesk
 from .addon_desk import AddonDesk
+from .cloud_desk import CloudDesk
 from .launch_desk import LaunchDesk
 from .players_desk import PlayersDesk
 from .steam_level_desk import LevelDesk
@@ -312,6 +313,10 @@ class Engine(BoomMixin, RankMixin):
             log=self.log, post=self.post, changed=lambda: self._emit("players", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("players", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self.cloud = CloudDesk(
+            lambda: self.settings, lambda: self.t, log=self.log, post=self.post, changed=lambda: self._emit("cloud", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("cloud", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.launch = LaunchDesk(
             self, log=self.log, post=self.post, changed=lambda: self._emit("launch", None),
             desktop=lambda *note: self._emit("event_note", note), blocked=lambda: getattr(self, "account_busy", False))
@@ -382,6 +387,7 @@ class Engine(BoomMixin, RankMixin):
         self.addons.options_changed()
         self.players.options_changed()
         self.launch.options_changed()
+        self.cloud.options_changed()
         self.level.options_changed()
         self.steam_check.options_changed()
         self.power.options_changed()
@@ -539,7 +545,7 @@ class Engine(BoomMixin, RankMixin):
                 out[mode] = pc_power.STANDBY if runner.snapshot().waiting_for_games else pc_power.BUSY
         if self.boom_phase:
             out[PLAYTIME] = pc_power.TEST
-        if self.save_guard.pending or self.shot_guard.pending:     # the PC is not switched off before the savegames and screenshots are safe
+        if self.save_guard.pending or self.shot_guard.pending or self.cloud.copying:     # the PC is not switched off before the savegames and screenshots are safe
             out[pc_power.SALE] = pc_power.TEST
         if loads := self.downloads.power():
             out[pc_power.LOADS] = loads
@@ -688,6 +694,7 @@ class Engine(BoomMixin, RankMixin):
         self.addons.stop()
         self.players.stop()
         self.launch.close()
+        self.cloud.close()
         self.level.stop()
         self.steam_check.stop()
         for th in threads:
@@ -752,6 +759,7 @@ class Engine(BoomMixin, RankMixin):
             self.gone.tick(now)
             self.addons.tick(now)
             self.players.tick(now)
+            self.cloud.tick(now)
         self.save_guard.tick(now)
         self.shot_guard.tick(now)
         self.room.tick(now)
@@ -832,6 +840,7 @@ class Engine(BoomMixin, RankMixin):
         self.addons.other_account()
         self.players.other_account()
         self.launch.other_account()
+        self.cloud.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.log(self.t("acc_external", name=active))
@@ -1951,6 +1960,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.5.0, any thread: Steam's launch options, see ``remote_launch``."""
         return remote_launch.answer(self.launch, ask)
 
+    def remote_cloud(self, ask: dict[str, str]) -> dict:
+        """v3.5.3, any thread: the files in the Steam Cloud, see ``remote_cloud``."""
+        return remote_cloud.answer(self.cloud, ask)
+
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         """v3.3.7, any thread: the Steam check, see ``remote_steam_check``."""
         return remote_steam_check.answer(self.steam_check, ask, self.settings.language)
@@ -2088,7 +2101,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "downloads:dl_look": lambda: self.downloads.start(), "gone:trophy_look": lambda: self.gone.start(), "addons:trophy_look": lambda: self.addons.start(), "launch:med_scan": lambda: self.launch.start(), "launch:lo_write": lambda: self.launch.write(), "players:trophy_look": lambda: self.players.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "downloads:dl_look": lambda: self.downloads.start(), "gone:trophy_look": lambda: self.gone.start(), "addons:trophy_look": lambda: self.addons.start(), "cloud:trophy_look": lambda: self.cloud.start(), "cloud:cl_now": lambda: self.cloud.copy(), "launch:med_scan": lambda: self.launch.start(), "launch:lo_write": lambda: self.launch.write(), "players:trophy_look": lambda: self.players.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -2207,6 +2220,8 @@ class Engine(BoomMixin, RankMixin):
             return self.players.action(action)
         if action.startswith("launch_"):        # v3.5.0
             return self.launch.action(action)
+        if action.startswith("cloud_"):         # v3.5.3
+            return self.cloud.action(action, body)
         if action.startswith("level_"):         # v3.3.5
             return self.level.action(action, body)
         if action.startswith("check_"):         # v3.3.7

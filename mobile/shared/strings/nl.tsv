@@ -1683,6 +1683,22 @@ pn_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw
 pn_err_limit	Steam heeft even genoeg vragen gehad. Over 15 minuten kan het verder.
 pn_err_changed	Steam antwoordde op een manier die dit programma niet begrijpt. Het probeert het later opnieuw.
 pn_phone	Je pc vraagt het aan Steam en stuurt de lijst. Deze telefoon slaat er niets van op.
+cf_title	Savegames in de Steam Cloud
+cf_hint	Veel games bewaren hun savegames op de servers van Steam. Hier zie je welke, hoeveel bestanden en hoe groot, ook bij games die niet geïnstalleerd zijn. Het programma kan er kopieën van in een map op deze pc zetten. Het leest alleen: in de cloud wordt niets gewijzigd, verwijderd of geüpload.
+cf_sum	In de cloud: %1$s games, %2$s bestanden, %3$s. Met actuele kopie: %4$s.
+cf_progress	Kopiëren: %1$s van %2$s games. %3$s
+cf_now	Nieuwe bestanden nu kopiëren
+cf_these	Bestanden van deze game kopiëren
+cf_copy	Kopie
+cf_none	nog geen
+cf_new	%1$s, sindsdien gewijzigd
+cf_show_all	Alle games
+cf_show_open	Zonder actuele kopie
+cf_show_absent	Niet geïnstalleerd
+cf_show_gone	Alleen in mijn kopieën
+cf_err_page	De pagina van Steam ziet er anders uit dan verwacht. Er is niets gewijzigd.
+cf_err_failed	Er ging iets mis bij het kopiëren uit de Steam Cloud. Details staan in het logboek op de pc.
+cf_phone	Telefoons zien de games met aantal en grootte van de bestanden, nooit bestandsnamen of inhoud. De kopieën komen altijd op de pc. Verborgen games blijven buiten beeld.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

@@ -297,6 +297,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo. Ukryte gry są pominięte.
 - Otwierasz ją przyciskiem „Liczba graczy” na stronie „Statystyki”. Nie potrzeba klucza ani logowania. Steam odpowiada na jedno pytanie o jedną grę, więc duża biblioteka jest odpytywana małymi porcjami w ciągu dnia; jak często i jak szybko, decydujesz ty.
 
+## ☁️ Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer (3.5.3)
+
+- **Rzut oka w chmurę:** „Zapisy gier w Steam Cloud” pokazuje, dla których gier Steam przechowuje twoje pliki, ile ich jest i jak są duże, także dla gier niezainstalowanych. Z wyszukiwaniem, filtrem i jako tabela CSV, a dla każdej gry z listą jej plików.
+- **Kopie w domu:** jeden przycisk umieszcza kopie w folderze na twoim komputerze, każdą grę w jej własnym. Potem pobierane są tylko pliki nowe i zmienione. Jeśli chcesz, program robi to sam; domyślnie jest to wyłączone.
+- **Starsze wersje zostają:** gdy zapis się zmienia, poprzednie kopie są zachowywane, domyślnie trzy na plik. To, co znika z chmury, zostaje na twoim komputerze.
+- **Tylko odczyt:** w chmurze nic nie jest zmieniane, usuwane ani wysyłane. Jeśli dysk zapełni się za bardzo, kopiowanie w porę się zatrzyma i da ci znać.
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo, oraz przycisk, którym komputer kopiuje jedną grę lub wszystkie. Kopie zawsze trafiają na komputer, a telefon nie widzi nazw plików.
+- Otwierasz ją przyciskiem „Zapisy gier w Steam Cloud” na stronie „Statystyki”. Używane jest logowanie webowe, które masz już ustawione dla darmowych pakietów. Sprawdzenie kosztuje jedno pytanie do Steam, kopiowanie jeszcze jedno na każdą grę, w której jest coś nowego.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

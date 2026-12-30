@@ -629,7 +629,7 @@
 | `sc_well` | オン | Steam チェック – 元に戻ったときも知らせる (3.3.7) |
 | `sc_pause` | 1 | Steam チェック – 質問の間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam チェック – 遅いとみなす秒数（0 = なし） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `dlcs` = ゲームの DLC (3.4.9) / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `trophies` = 実績の珍しさ (3.4.3) / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
+| `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `dlcs` = ゲームの DLC (3.4.9) / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `trophies` = 実績の珍しさ (3.4.3) / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `cloud` = Steam クラウドのファイル (3.5.3) / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
 | `sc_desktop` | オン | Steam チェック – この PC に通知 (3.3.7) |
 | `sc_phone` | オン | Steam チェック – スマホに通知 (3.3.7) |
 | `ssg_on` | オフ | スクリーンショットを自動コピー – 新しいスクリーンショットを自動でコピーする (3.3.8) |
@@ -781,6 +781,22 @@
 | `players_keep` | 60 | プレイヤー数 – 毎日の人数を … 日間保存 [7–365] (3.5.2) |
 | `players_desktop` | オン | プレイヤー数 – この PC に通知 (3.5.2) |
 | `players_phone` | オン | プレイヤー数 – スマホに通知 (3.5.2) |
+| `cl_on` | オン | Steam クラウドのセーブデータ – 一覧を最新に保つ. 無料パッケージ用の Web ログインが必要です。Steam への問い合わせは毎回 1 件だけです。 (3.5.3) |
+| `cl_days` | 3 | Steam クラウドのセーブデータ – … 日ごとに確認 [1–90] (3.5.3) |
+| `cl_copy` | オフ | Steam クラウドのセーブデータ – 新しいファイルと変更されたファイルを自動でコピーする. 初回は時間がかかることがあります。ゲームごとに 1 件の問い合わせ、ファイルごとに 1 回のダウンロードが必要です。 (3.5.3) |
+| `cl_dir` | `""` | Steam クラウドのセーブデータ – コピー先のフォルダー. 空欄 = ドキュメント内の「Steam-Cloud」。ゲームごとにフォルダーが作られます。 (3.5.3) |
+| `cl_scope` | `all` | Steam クラウドのセーブデータ – 対象のゲーム: `all` = クラウドにファイルがあるすべて / `only` = リストのゲームだけ / `except` = リスト以外のすべて / `absent` = この PC に未インストールのゲームのみ (3.5.3) |
+| `cl_games` | `[]` | Steam クラウドのセーブデータ – ゲームのリスト (AppID). カンマ区切りの数字 (例: 620, 440)。AppID はストアページのアドレスにあります。 (3.5.3) |
+| `cl_hidden` | オフ | Steam クラウドのセーブデータ – 非表示のゲームのファイルもコピーする. その場合、ゲーム名がフォルダー名として誰にでも見えます。 (3.5.3) |
+| `cl_keep` | 3 | Steam クラウドのセーブデータ – ファイルごとに残す古い版の数 [0–50]. ゲームのフォルダー内の「_old」に入ります。0 = 新しい版で置き換えます。 (3.5.3) |
+| `cl_recheck` | 14 | Steam クラウドのセーブデータ – … 日後に各ゲームをもう一度確認 [1–365]. Steam の一覧には数と丸めた大きさしか出ません。大きさが変わらずに更新されたファイルもこれで見つかります。 (3.5.3) |
+| `cl_file_mb` | 500 | Steam クラウドのセーブデータ – … MB より大きいファイルは除く [1–10000] (3.5.3) |
+| `cl_free_mb` | 1000 | Steam クラウドのセーブデータ – ドライブに最低 … MB の空きを残す（0 = 確認しない） [0–1000000] (3.5.3) |
+| `cl_pause` | 1 | Steam クラウドのセーブデータ – 問い合わせの間隔（秒） [0.5–30] (3.5.3) |
+| `cl_order` | `size` | Steam クラウドのセーブデータ – リストの並び順: `size` = 大きい順 / `name` = 名前順 / `files` = ファイルが多い順 / `copied` = 最近コピーした順 (3.5.3) |
+| `cl_tell` | `trouble` | Steam クラウドのセーブデータ – コピーしたファイルの通知: `trouble` = 問題があったときだけ / `all` = 何かをコピーするたび / `none` = しない (3.5.3) |
+| `cl_desktop` | オン | Steam クラウドのセーブデータ – この PC に通知 (3.5.3) |
+| `cl_phone` | オン | Steam クラウドのセーブデータ – スマホに通知 (3.5.3) |
 | `dl_on` | オン | Steam のダウンロード – Steam のダウンロードを見張る. Steam がこの PC に普段から書き込んでいる内容を読み、完了したものを一覧に残します。Steam にオンラインで問い合わせることはありません。 (3.4.6) |
 | `dl_yield` | オフ | Steam のダウンロード – 放置稼ぎがダウンロードに道を譲る. 放置稼ぎのせいで Steam がダウンロードを止めているときだけです。プレイ時間、実績、トレーディングカードは全部そろうまで一時停止し、その後は自動で再開します。Steam でゲーム中のダウンロードを許可していれば不要です。 (3.4.6) |
 | `dl_power` | `wait` | Steam のダウンロード – ダウンロードと PC のスリープ: `off` = 関係させない / `wait` = 全部そろうまで PC は起きたまま（おすすめ） / `alone` = … ダウンロードだけの場合も、その後に電源を切れる. 最後にどうするかは「PCのスリープ」で決めます。そこで何も選ばなければ PC は起きたままになるだけです。自分で一時停止したものや Steam が後で行う予定のものは数えません。 (3.4.6) |
@@ -1004,6 +1020,7 @@
 | `remote_addons` (3.4.9) | `all` | 所有ゲームの DLC をスマホに表示: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、未所持の DLC の名前と価格、ゲームごとの所持数が届きます。非表示のゲームは送られません。 |
 | `remote_launch` (3.5.0) | `control` | スマホでの起動オプション: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. 閲覧専用です。起動オプションはどんなプログラムも起動できるため、変更は PC でしかできません。パスワードやキーは伏せられ、非表示のゲームは送られません。 |
 | `remote_players` (3.5.2) | `all` | スマホでのプレイヤー数: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、ゲーム名、遊んでいる人数、自分のプレイ時間が送られます。非表示のゲームは含まれません。 |
+| `remote_cloud` (3.5.3) | `all` | スマホでの Steam クラウド: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホに表示されるのはゲームとファイルの数、大きさだけで、ファイル名や中身は送られません。コピーは常に PC に保存されます。非表示のゲームは送られません。 |
 | `remote_downloads` (3.4.6) | `all` | Steam のダウンロードを見られる人: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スマホには、Steam がダウンロード中または完了したものの名前とサイズ、速度、放置稼ぎが道を譲っているかどうかが届きます。フォルダーは届きません。操作できるスマホなら、道を譲らせたり再開させたりできます。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
@@ -1048,7 +1065,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9), `players` = プレイヤー数 (3.5.2) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8), `room` = 空きの少ないドライブを空ける (3.4.0), `diary` = プレイ日記 (3.4.1), `trophy` = トロフィー棚 (3.4.3), `pile` = 積みゲーの山 (3.4.4), `download` = Steam のダウンロード (3.4.6), `gone` = もう買えないゲーム (3.4.7), `addon` = 所有ゲームの DLC (3.4.9), `players` = プレイヤー数 (3.5.2), `cloud` = Steam クラウドのセーブデータ (3.5.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

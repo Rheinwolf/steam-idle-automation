@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.3] – 2026-12-30
+
+### Yeni – Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala
+- **Buluta bir bakış:** “Steam Cloud'daki kayıtlar”, Steam'in hangi oyunlar için senin dosyalarını sakladığını, kaç tane ve ne büyüklükte olduklarını gösterir; yüklü olmayan oyunlar için de. Arama, filtre ve CSV tablosuyla, her oyun için dosyalarının listesiyle.
+- **Evde kopyalar:** tek bir düğme, kopyaları bilgisayarındaki bir klasöre koyar, her oyunu kendi klasörüne. Sonrasında yalnızca yeni ve değişen dosyalar alınır. İstersen program bunu kendiliğinden yapar; başlangıçta kapalıdır.
+- **Eski sürümler kalır:** bir kayıt değiştiğinde önceki kopyaların saklanır, başlangıçta dosya başına üç tane. Buluttan kaybolan, bilgisayarında kalır.
+- **Yalnızca okur:** bulutta hiçbir şey değiştirilmez, silinmez veya yüklenmez. Sürücü fazla dolarsa kopyalama zamanında durur ve sana haber verir.
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var, ayrıca bilgisayarın bir oyunu veya hepsini kopyalamasını sağlayan bir düğme. Kopyalar her zaman bilgisayara gider ve telefon dosya adlarını görmez.
+- “İstatistikler” sayfasındaki “Steam Cloud'daki kayıtlar” düğmesiyle açarsın. Ücretsiz paketler için zaten kurduğun web oturumunu kullanır. Bakmak Steam'e bir soruya, kopyalamak yeni bir şey olan her oyun için bir soruya daha mal olur.
+
 ## [3.5.2] – 2026-12-30
 
 ### Yeni – Şu anda oyunlarını kaç kişi oynuyor

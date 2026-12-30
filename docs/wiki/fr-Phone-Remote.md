@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Voir les sauvegardes de ton Steam Cloud et les copier sur ton PC (3.5.3)
+
+- **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo, et un bouton pour que le PC copie un jeu ou tous. Les copies arrivent toujours sur le PC, et le téléphone ne voit aucun nom de fichier.
+- Les téléphones voient les jeux avec le nombre et la taille des fichiers, jamais leurs noms ni leur contenu. Les copies vont toujours sur le PC. Les jeux masqués restent exclus.
+
 ## Combien de personnes jouent à tes jeux en ce moment (3.5.2)
 
 - **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo. Les jeux masqués n'y figurent pas.

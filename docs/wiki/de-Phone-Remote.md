@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Spielstände in der Steam-Cloud ansehen und auf den PC sichern (3.5.3)
+
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo, und ein Knopf, mit dem der PC ein Spiel oder alle kopiert. Die Kopien landen immer auf dem PC, und Dateinamen sieht das Handy nicht.
+- Handys sehen die Spiele mit Anzahl und Größe der Dateien, nie Dateinamen oder Inhalte. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben draußen.
+
 ## Wie viele Menschen deine Spiele gerade spielen (3.5.2)
 
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo. Ausgeblendete Spiele bleiben draußen.

@@ -629,7 +629,7 @@
 | `sc_well` | 켜짐 | Steam 점검 – 다시 될 때도 알림 (3.3.7) |
 | `sc_pause` | 1 | Steam 점검 – 질문 사이 간격(초) [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 점검 – 느린 답으로 볼 시간(초, 0 = 안 함) [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `dlcs` = 게임의 DLC (3.4.9) / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `trophies` = 내 도전 과제의 희귀도 (3.4.3) / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
+| `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `dlcs` = 게임의 DLC (3.4.9) / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `trophies` = 내 도전 과제의 희귀도 (3.4.3) / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `cloud` = Steam 클라우드의 파일 (3.5.3) / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
 | `sc_desktop` | 켜짐 | Steam 점검 – 이 PC에 메시지 표시 (3.3.7) |
 | `sc_phone` | 켜짐 | Steam 점검 – 휴대폰에 메시지 표시 (3.3.7) |
 | `ssg_on` | 꺼짐 | 스크린샷 자동 복사 – 새 스크린샷을 알아서 복사 (3.3.8) |
@@ -781,6 +781,22 @@
 | `players_keep` | 60 | 플레이어 수 – 일별 인원을 …일 동안 보관 [7–365] (3.5.2) |
 | `players_desktop` | 켜짐 | 플레이어 수 – 이 PC에 메시지 표시 (3.5.2) |
 | `players_phone` | 켜짐 | 플레이어 수 – 휴대폰에 메시지 표시 (3.5.2) |
+| `cl_on` | 켜짐 | Steam 클라우드의 저장 데이터 – 목록을 최신으로 유지. 무료 패키지의 웹 로그인이 필요하며 매번 Steam에 한 번만 묻습니다. (3.5.3) |
+| `cl_days` | 3 | Steam 클라우드의 저장 데이터 – …일마다 확인 [1–90] (3.5.3) |
+| `cl_copy` | 꺼짐 | Steam 클라우드의 저장 데이터 – 새 파일과 바뀐 파일을 알아서 복사. 처음에는 시간이 걸릴 수 있습니다. 게임마다 질문 한 번, 파일마다 다운로드 한 번이 필요합니다. (3.5.3) |
+| `cl_dir` | `""` | Steam 클라우드의 저장 데이터 – 복사본 폴더. 비우면 문서 폴더의 “Steam-Cloud”입니다. 게임마다 폴더가 따로 생깁니다. (3.5.3) |
+| `cl_scope` | `all` | Steam 클라우드의 저장 데이터 – 대상 게임: `all` = 클라우드에 파일이 있는 모든 게임 / `only` = 목록에 있는 게임만 / `except` = 목록에 있는 게임 제외 / `absent` = 이 PC에 설치되지 않은 게임만 (3.5.3) |
+| `cl_games` | `[]` | Steam 클라우드의 저장 데이터 – 게임 목록 (AppID). 쉼표로 구분한 숫자, 예: 620, 440. AppID는 상점 페이지 주소에 있습니다. (3.5.3) |
+| `cl_hidden` | 꺼짐 | Steam 클라우드의 저장 데이터 – 숨긴 게임의 파일도 복사. 그러면 게임 이름이 폴더에 적혀 누구나 볼 수 있습니다. (3.5.3) |
+| `cl_keep` | 3 | Steam 클라우드의 저장 데이터 – 파일마다 보관할 이전 버전 수 [0–50]. 게임 폴더의 “_old”에 있습니다. 0 = 새 버전이 이전 버전을 대체합니다. (3.5.3) |
+| `cl_recheck` | 14 | Steam 클라우드의 저장 데이터 – …일 뒤 각 게임을 다시 확인 [1–365]. Steam 목록에는 개수와 반올림한 크기만 나옵니다. 커지지 않고 바뀐 파일도 이렇게 찾습니다. (3.5.3) |
+| `cl_file_mb` | 500 | Steam 클라우드의 저장 데이터 – … MB보다 큰 파일은 제외 [1–10000] (3.5.3) |
+| `cl_free_mb` | 1000 | Steam 클라우드의 저장 데이터 – 드라이브에 최소 … MB 비워 두기 (0 = 확인 안 함) [0–1000000] (3.5.3) |
+| `cl_pause` | 1 | Steam 클라우드의 저장 데이터 – 질문 사이 간격(초) [0.5–30] (3.5.3) |
+| `cl_order` | `size` | Steam 클라우드의 저장 데이터 – 목록 순서: `size` = 큰 것부터 / `name` = 이름순 / `files` = 파일이 많은 것부터 / `copied` = 최근에 복사한 것부터 (3.5.3) |
+| `cl_tell` | `trouble` | Steam 클라우드의 저장 데이터 – 복사한 파일에 대한 알림: `trouble` = 문제가 있을 때만 / `all` = 무언가 복사될 때마다 / `none` = 안 함 (3.5.3) |
+| `cl_desktop` | 켜짐 | Steam 클라우드의 저장 데이터 – 이 PC에 메시지 표시 (3.5.3) |
+| `cl_phone` | 켜짐 | Steam 클라우드의 저장 데이터 – 휴대폰에 메시지 표시 (3.5.3) |
 | `dl_on` | 켜짐 | Steam 다운로드 – Steam 다운로드 지켜보기. Steam이 이 PC에 원래 기록하는 내용을 읽고, 완료된 것을 목록으로 남깁니다. Steam에 온라인으로 묻지 않습니다. (3.4.6) |
 | `dl_yield` | 꺼짐 | Steam 다운로드 – 방치가 다운로드에 자리 비켜 주기. 방치 때문에 Steam이 다운로드를 붙잡고 있을 때만 해당합니다. 플레이 시간, 도전 과제, 트레이딩 카드가 다 받을 때까지 멈췄다가 저절로 계속됩니다. Steam에서 게임 중 다운로드를 허용하면 필요 없습니다. (3.4.6) |
 | `dl_power` | `wait` | Steam 다운로드 – 다운로드와 PC 절전: `off` = 서로 상관없음 / `wait` = 다 받을 때까지 PC가 깨어 있음 (권장) / `alone` = … 다운로드만 있었어도 끝난 뒤 끌 수 있음. 끝난 뒤 무엇을 할지는 ‘PC 절전’에서 정합니다. 거기서 아무것도 고르지 않으면 PC는 깨어 있기만 합니다. 직접 일시 정지했거나 Steam이 나중으로 예약한 다운로드는 세지 않습니다. (3.4.6) |
@@ -1004,6 +1020,7 @@
 | `remote_addons` (3.4.9) | `all` | 휴대폰에 내 게임의 DLC 표시: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 없는 DLC의 이름과 가격, 게임별 보유 DLC 수를 받습니다. 숨긴 게임은 제외됩니다. |
 | `remote_launch` (3.5.0) | `control` | 휴대폰의 시작 옵션: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 읽기 전용입니다. 시작 옵션은 어떤 프로그램이든 실행할 수 있으므로 PC에서만 바꿉니다. 안에 든 비밀번호와 키는 가려지고 숨긴 게임은 제외됩니다. |
 | `remote_players` (3.5.2) | `all` | 휴대폰의 플레이어 수: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 게임 이름, 플레이 중인 인원, 내 플레이 시간을 받습니다. 숨긴 게임은 제외됩니다. |
+| `remote_cloud` (3.5.3) | `all` | 휴대폰의 Steam 클라우드: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰에는 게임과 파일의 개수, 크기만 보이며 파일 이름이나 내용은 보이지 않습니다. 복사본은 항상 PC에 저장됩니다. 숨긴 게임은 제외됩니다. |
 | `remote_downloads` (3.4.6) | `all` | Steam 다운로드를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 휴대폰은 Steam이 받고 있거나 받은 것의 이름과 크기, 속도, 방치가 비켜 주는지를 받습니다. 폴더는 보내지 않습니다. 제어 권한이 있는 휴대폰은 방치를 비키게 하거나 계속하게 할 수 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
@@ -1048,7 +1065,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9), `players` = 플레이어 수 (3.5.2) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon, players, cloud` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8), `room` = 가득 찬 드라이브 공간 확보 (3.4.0), `diary` = 플레이 일기 (3.4.1), `trophy` = 트로피 진열장 (3.4.3), `pile` = 쌓아 둔 게임 더미 (3.4.4), `download` = Steam 다운로드 (3.4.6), `gone` = 더 이상 판매되지 않음 (3.4.7), `addon` = 내 게임의 DLC (3.4.9), `players` = 플레이어 수 (3.5.2), `cloud` = Steam 클라우드의 저장 데이터 (3.5.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

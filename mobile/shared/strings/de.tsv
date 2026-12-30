@@ -1683,6 +1683,22 @@ pn_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch ei
 pn_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weiter.
 pn_err_changed	Steam hat anders geantwortet, als dieses Programm es versteht. Es versucht es später noch einmal.
 pn_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
+cf_title	Spielstände in der Steam-Cloud
+cf_hint	Viele Spiele legen ihre Spielstände auf Steams Servern ab. Hier siehst du, welche das sind, wie viele Dateien und wie groß, auch bei Spielen, die nicht installiert sind. Das Programm kann Kopien davon in einen Ordner auf diesem PC legen. Es liest nur: In der Cloud wird nichts geändert, gelöscht oder hochgeladen.
+cf_sum	In der Cloud: %1$s Spiele, %2$s Dateien, %3$s. Mit aktueller Kopie: %4$s.
+cf_progress	Wird kopiert: %1$s von %2$s Spielen. %3$s
+cf_now	Neue Dateien jetzt kopieren
+cf_these	Dateien dieses Spiels kopieren
+cf_copy	Kopie
+cf_none	noch keine
+cf_new	%1$s, seitdem geändert
+cf_show_all	Alle Spiele
+cf_show_open	Ohne aktuelle Kopie
+cf_show_absent	Nicht installiert
+cf_show_gone	Nur noch in meinen Kopien
+cf_err_page	Steams Seite sieht anders aus als erwartet. Es wurde nichts verändert.
+cf_err_failed	Beim Kopieren aus der Steam-Cloud ging etwas schief. Einzelheiten stehen im Protokoll am PC.
+cf_phone	Handys sehen die Spiele mit Anzahl und Größe der Dateien, nie Dateinamen oder Inhalte. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben draußen.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

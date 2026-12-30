@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import io
 import json
 import socket
 import sys
@@ -22,7 +23,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, launch_desk, launch_options, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, launch_desk, launch_options, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -148,6 +149,7 @@ class FakeBridge:
         self.addons = self._addons()
         self.launch = self._launch()
         self.players = self._players()
+        self.cloud = self._cloud()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -671,6 +673,27 @@ class FakeBridge:
     def remote_launch(self, ask: dict) -> dict:
         return remote_launch.answer(self.launch, ask)
 
+    def _cloud(self) -> cloud_desk.CloudDesk:
+        """v3.5.3: two made-up pages of Steam; the program reads them itself and puts the copies into a folder of its own."""
+        files = {GAMES[0][0]: [("save01.dat", 900_000), ("save02.dat", 1_400_000), ("options.ini", 700)], GAMES[1][0]: [("slot.sav", 48_000)], GAMES[4][0]: [(f"world/{i}.bin", 60_000) for i in range(12)], GAMES[6][0]: [("profile.json", 2_300)]}
+        names = dict(GAMES)
+
+        def size(n: int) -> str:
+            return f"{n / 1024 / 1024:.2f} MB" if n >= 1 << 20 else f"{n / 1024:.2f} KB"
+
+        def opened(request, timeout: float = 0.0):
+            appid = next((a for a in files if f"appid={a}&" in request.full_url), 0)
+            rows = "".join(f'<tr><td></td><td>{n}</td><td>{size(b)}</td><td>12 Jul, 2026 @ 3:45pm</td><td><a href="https://cloud.invalid/{b}">x</a></td></tr>' for n, b in files[appid]) if appid else "".join(
+                f'<tr><td>{names[a]}</td><td>{len(f)}</td><td>{size(sum(b for _n, b in f))}</td><td><a href="https://store.steampowered.com/account/remotestorageapp/?appid={a}">x</a></td></tr>' for a, f in files.items())
+            return io.BytesIO(f'<div id="main_content"><table>{rows}</table></div>'.encode())
+
+        s = Settings(language="en", steam_id=ME, steam_path=str(Path(self.folder.name) / "no-steam"), cl_dir=str(Path(self.folder.name) / "cloud-copies"), cl_pause=0.5, cl_free_mb=0)
+        return cloud_desk.CloudDesk(lambda: s, lambda: Translator("en"), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, session=lambda _s: SimpleNamespace(open=opened), login=lambda _s: ME, owner=lambda _s: ME,
+                                    there=lambda _s: {GAMES[0][0]}, opener=lambda url: io.BytesIO(b"s" * int(url.rpartition("/")[2])))
+
+    def remote_cloud(self, ask: dict) -> dict:
+        return remote_cloud.answer(self.cloud, ask)
+
     def remote_pile(self, ask: dict) -> dict:
         return remote_pile.answer(self.pile, ask)
 
@@ -738,6 +761,8 @@ class FakeBridge:
             return self.players.action(action)
         if action.startswith("launch_"):
             return self.launch.action(action)
+        if action.startswith("cloud_"):
+            return self.cloud.action(action, body)
         if action.startswith("pile_"):
             return self.pile.action(action, body)
         if action.startswith("down_"):

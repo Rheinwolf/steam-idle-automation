@@ -27,6 +27,8 @@ import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchPage
+import io.github.rheinwolf.steamidle.remote.core.CloudAsk
+import io.github.rheinwolf.steamidle.remote.core.CloudPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -729,6 +731,18 @@ class CoreTest {
         assertEquals(listOf("X", "X", "G"), p.items.map { it.name }); assertEquals(listOf("paid", "off", "off"), p.items.map { it.state }); assertEquals(listOf(false, false, true), p.items.map { it.isGame }); assertEquals(3, p.items.map { it.id }.distinct().size); assertEquals(33, p.items[2].percent)
         val none = AddonPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty() && none.known); assertEquals("net", AddonPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).addons)
+    }
+
+    /** v3.5.3: the savegames in the Steam Cloud. No whole copy is not an old copy, and what a newer PC adds does no harm. */
+    @Test fun theSteamCloud() {
+        assertEquals(mapOf("show" to "open", "q" to "a b", "offset" to "50", "limit" to "9", "open" to "1"), CloudAsk(CloudAsk.OPEN, " a b ").query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), CloudAsk().query(0, 50).keys)
+        val p = CloudPage(JSONObject("""{"at":5,"running":true,"copying":true,"done":3,"todo":9,"game":"X","error":"page","games":80,"files":2000,"size":"1 GB","copied":2,"counts":{"all":80,"open":78,"absent":60,"gone":1},"total":3,
+            "items":[{"appid":7,"name":"X","files":4,"size":"5 MB","copied":90,"fresh":true,"installed":true},{"appid":8,"name":"Y","copied":90},{"appid":9,"name":"Z","gone":true}]}"""))
+        assertTrue(p.running && p.copying); assertEquals(listOf(3, 9, 80, 2000, 2, 3), listOf(p.done, p.todo, p.games, p.files, p.copied, p.total)); assertEquals(listOf(80, 78, 60, 1), CloudAsk.SHOWS.map(p::count)); assertEquals("X" to "1 GB", p.game to p.size)
+        assertEquals(listOf(true, false, false), p.items.map { it.fresh }); assertEquals(listOf(90L, 90L, 0L), p.items.map { it.copied }); assertEquals(listOf(false, false, true), p.items.map { it.gone })
+        assertEquals(listOf("pay_err_login", "pay_err_other", "go_err_net", "go_err_limit", "cf_err_page", "cf_err_failed", "cf_err_failed", "cf_err_failed"), listOf("login", "other", "net", "limit", "page", "full", "inside", "failed").map(CloudPage::errorKey))
+        val none = CloudPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("failed", CloudPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).cloud)
     }
 
     /** v3.5.0: Steam's launch options. "Nothing waits" is not "will be removed", and what a newer PC adds does no harm. */

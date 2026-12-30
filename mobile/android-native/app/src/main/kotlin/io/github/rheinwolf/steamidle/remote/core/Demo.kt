@@ -116,6 +116,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "addons" -> addons(query)
             "launch" -> launch(query)
             "players" -> players(query)
+            "cloud" -> cloud(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -131,9 +132,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "room_look", "room_keep", "diary_look", "trophy_look", "trophy_stop", "pile_look", "pile_mark", "down_look", "down_way", "gone_look", "gone_stop", "addon_look", "addon_stop", "launch_look", "players_look", "players_stop", "cloud_look", "cloud_save", "cloud_stop", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -167,7 +168,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -624,6 +625,38 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         )
     }
 
+    // the Steam Cloud (v3.5.3) of invented games; size in KB, copied = so many days ago, -1 = never, changed = something is new since then
+    private class Stored(val i: Int, val name: String, val files: Int, val size: Int, val copied: Int = -1, val changed: Boolean = false, val here: Boolean = false, val gone: Boolean = false)
+    private val stored = listOf(
+        Stored(0, "Hoarder's Backpack", 412, 268_400), Stored(1, "Train Simulator 1887", 96, 41_800, 2, here = true), Stored(2, "Quick Save, Regret Later", 1200, 22_600, 5, changed = true, here = true), Stored(3, "Endless Loading Screen", 3, 5120, 2),
+        Stored(4, "Goat Accountant", 18, 940), Stored(5, "Dungeon Tax Office", 7, 310, 2, here = true), Stored(6, "One Setting, Forty Megabytes", 1, 2), Stored(7, "Cancelled Before Launch", 24, 1800, 31, gone = true),
+    )
+    private var cloudAt = 0L; private var cloudCopy = 0L; private var cloudGames = emptyList<Int>(); private val cloudDone = mutableMapOf<Int, Long>()
+
+    private fun cloud(ask: Map<String, String>): JSONObject {
+        val since = clock() - cloudCopy; val copying = since < 700L * cloudGames.size
+        if (!copying && cloudCopy > 0) { cloudGames.forEach { cloudDone[it] = cloudCopy / 1000 }; cloudCopy = 0 }
+        fun fresh(g: Stored) = g.gone || g.i in cloudDone || g.copied >= 0 && !g.changed
+        fun room(kb: Int) = if (kb >= 1024) String.format(Texts.locale, "%.1f MB", kb / 1024.0) else "$kb KB"
+        val lists = mapOf(CloudAsk.ALL to stored.filter { !it.gone }, CloudAsk.OPEN to stored.filter { !it.gone && !fresh(it) }, CloudAsk.ABSENT to stored.filter { !it.gone && !it.here }, CloudAsk.GONE to stored.filter { it.gone })
+        val show = ask["show"]?.takeIf { it in lists } ?: CloudAsk.ALL; val shown = lists.getValue(show).filter { it.name.contains(ask["q"].orEmpty(), true) }
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0); val here = lists.getValue(CloudAsk.ALL); val at = if (copying) (since / 700).toInt() else 0
+        return j(
+            "ok" to true, "at" to maxOf(began - 3600, cloudAt / 1000), "now" to now, "running" to (copying || clock() - cloudAt < 1500), "copying" to copying, "done" to at, "todo" to if (copying) cloudGames.size else 0,
+            "game" to if (copying) stored[cloudGames[at]].name else "", "error" to "", "show" to show, "auto" to true, "games" to here.size, "files" to here.sumOf { it.files }, "size" to room(here.sumOf { it.size }), "copied" to here.count(::fresh),
+            "counts" to JSONObject().apply { lists.forEach { (key, games) -> put(key, games.size) } }, "total" to shown.size, "offset" to offset,
+            "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)).map { g ->
+                j("appid" to 900000700 + g.i, "name" to g.name, "files" to g.files, "size" to room(g.size), "copied" to (cloudDone[g.i] ?: if (g.copied < 0) 0L else began - g.copied * 86_400L), "fresh" to fresh(g), "gone" to g.gone, "installed" to g.here)
+            },
+        )
+    }
+
+    /** Copies one game or everything that has no current copy; on paper only. */
+    private fun cloudSave(appid: Int) {
+        cloudGames = if (appid > 0) stored.filter { it.i == appid - 900000700 && !it.gone }.map { it.i } else stored.filter { !it.gone && it.i !in cloudDone && (it.copied < 0 || it.changed) }.map { it.i }
+        cloudAt = clock() - 1500; cloudCopy = clock()
+    }
+
     // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
     private var trophyAt = 0L
     private val feats = listOf("Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall")
@@ -878,6 +911,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "launch_look" -> launchAt = clock()
             "players_look" -> playersAt = clock()
             "players_stop" -> playersAt = 0
+            "cloud_look" -> cloudAt = clock()
+            "cloud_save" -> cloudSave(body.optInt("appid"))
+            "cloud_stop" -> { cloudAt = 0; cloudCopy = 0 }
             "pile_look" -> pileAt = clock()
             "pile_mark" -> markPile(body)
             "down_look" -> { }

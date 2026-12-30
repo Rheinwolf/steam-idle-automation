@@ -297,6 +297,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone:** the same list with search and filter, also in the demo. Hidden games stay out.
 - You open it with the button “Player numbers” on the page “Statistics”. Neither a key nor a login is needed. Steam answers for one game per question, so a big library is asked in small portions spread over the day; how often and how fast is up to you.
 
+## ☁️ See the savegames in your Steam Cloud and copy them to your PC (3.5.3)
+
+- **A look into the cloud:** “Savegames in the Steam Cloud” shows for which games Steam keeps files of yours, how many and how large, also for games that are not installed. With search, filter and as a CSV table, and for each game the list of its files.
+- **Copies at home:** one button puts copies into a folder on your PC, each game in its own. After that only new and changed files are fetched. If you like, the program does it by itself; that is off unless you switch it on.
+- **Older versions stay:** when a savegame changes, your previous copies are kept, three of each file by default. What disappears from the cloud stays on your PC.
+- **It only reads:** nothing in the cloud is changed, deleted or uploaded. If the drive gets too full, the copying stops in time and tells you.
+- **On Android and iPhone:** the same list with search and filter, also in the demo, and a button that makes the PC copy one game or all of them. The copies always land on the PC, and the phone sees no file names.
+- You open it with the button “Savegames in the Steam Cloud” on the page “Statistics”. It uses the web login you already set up for the free packages. Looking costs one question to Steam; copying costs one more for each game with something new.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

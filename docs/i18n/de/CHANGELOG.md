@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.5.3] – 2026-12-30
+
+### Neu – Spielstände in der Steam-Cloud ansehen und auf den PC sichern
+- **Ein Blick in die Wolke:** „Spielstände in der Steam-Cloud“ zeigt, für welche Spiele Steam Dateien von dir aufhebt, wie viele und wie groß, auch bei Spielen, die nicht installiert sind. Mit Suche, Filter und als CSV-Tabelle, dazu für jedes Spiel die Liste seiner Dateien.
+- **Kopien für zu Hause:** Ein Knopf legt Kopien in einen Ordner auf deinem PC, jedes Spiel in seinen eigenen. Danach wird nur noch geholt, was neu oder geändert ist. Auf Wunsch macht das Programm das von selbst; ab Werk ist das aus.
+- **Ältere Fassungen bleiben:** Ändert sich ein Spielstand, werden deine bisherigen Kopien aufgehoben, ab Werk drei je Datei. Was aus der Cloud verschwindet, bleibt auf deinem PC.
+- **Es wird nur gelesen:** In der Cloud wird nichts geändert, gelöscht oder hochgeladen. Wird das Laufwerk zu voll, hört das Kopieren rechtzeitig auf und sagt Bescheid.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo, und ein Knopf, mit dem der PC ein Spiel oder alle kopiert. Die Kopien landen immer auf dem PC, und Dateinamen sieht das Handy nicht.
+- Du öffnest sie mit dem Knopf „Spielstände in der Steam-Cloud“ auf der Seite „Statistik“. Benutzt wird der Web-Login, den du schon für die Gratis-Pakete eingerichtet hast. Nachsehen kostet eine Anfrage an Steam, Kopieren eine weitere für jedes Spiel, bei dem es etwas Neues gibt.
+
 ## [3.5.2] – 2026-12-30
 
 ### Neu – Wie viele Menschen deine Spiele gerade spielen

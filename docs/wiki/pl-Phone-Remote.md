@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Zobacz zapisy gier w swoim Steam Cloud i skopiuj je na komputer (3.5.3)
+
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo, oraz przycisk, którym komputer kopiuje jedną grę lub wszystkie. Kopie zawsze trafiają na komputer, a telefon nie widzi nazw plików.
+- Telefony widzą gry z liczbą i rozmiarem plików, nigdy nazw ani zawartości. Kopie trafiają zawsze na komputer. Ukryte gry są pomijane.
+
 ## Ile osób gra teraz w twoje gry (3.5.2)
 
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo. Ukryte gry są pominięte.

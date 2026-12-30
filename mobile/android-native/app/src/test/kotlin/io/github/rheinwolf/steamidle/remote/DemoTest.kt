@@ -31,6 +31,8 @@ import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchPage
+import io.github.rheinwolf.steamidle.remote.core.CloudAsk
+import io.github.rheinwolf.steamidle.remote.core.CloudPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -235,6 +237,19 @@ class DemoTest {
         val games = page(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); assertEquals(all.items.count { it.state != "soon" }, games.sumOf { it.left }); assertTrue(games.all { it.have + it.left == it.all && it.percent == 100 * it.have / it.all })
         for (g in games) assertTrue(page(AddonAsk(game = g.appid)).items.all { it.game == g.name }); assertEquals(listOf("Leaves on the Line"), page(AddonAsk(words = "LEAVES")).items.map { it.name })
         assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_stop"}""")); assertFalse(page().running)
+    }
+
+    /** v3.5.3: an invented Steam Cloud; copying one game, then all of them, on paper only. */
+    @Test fun theSteamCloudInTheDemo() = runBlocking {
+        var time = System.currentTimeMillis(); val own = Demo { time }; val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.cloud); assertTrue(api.ping().has("cloud") && listOf("cloud_look", "cloud_save", "cloud_stop").all { api.ping().can(it) }); assertTrue(api.cloud(CloudAsk()).items.isNotEmpty())
+        suspend fun page(ask: CloudAsk = CloudAsk()) = CloudPage(own.answer("GET", "cloud", ask.query(0, 200)))
+        suspend fun act(name: String, appid: Int = 0) = own.answer("POST", "action", body = JSONObject().put("action", name).apply { if (appid > 0) put("appid", appid) })
+        for (show in CloudAsk.SHOWS) { val p = page(CloudAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.total > 0 && p.items.all { it.gone == (show == CloudAsk.GONE) }) }
+        val all = page(); assertEquals(all.games, all.total); assertEquals(all.files, all.items.sumOf { it.files }); assertEquals(all.copied, all.items.count { it.fresh }); assertEquals(all.games - all.copied, all.count(CloudAsk.OPEN)); assertTrue(all.items.any { it.copied > 0 && !it.fresh })
+        assertEquals(listOf("Goat Accountant"), page(CloudAsk(words = "GOAT")).items.map { it.name }); assertFalse(all.running)
+        act("cloud_save", all.items.first { it.copied == 0L }.appid); assertTrue(page().copying && page().todo == 1 && page().game.isNotEmpty()); time += 5000; assertFalse(page().running); assertEquals(all.copied + 1, page().copied)
+        act("cloud_save"); assertTrue(page().copying); act("cloud_stop"); assertFalse(page().running); assertEquals(all.copied + 1, page().copied); act("cloud_save"); time += 60_000; assertEquals(0, page().count(CloudAsk.OPEN)); act("cloud_look"); assertTrue(page().running && !page().copying)
     }
 
     /** v3.5.0: invented launch options; no password in them, and no way to change one. */

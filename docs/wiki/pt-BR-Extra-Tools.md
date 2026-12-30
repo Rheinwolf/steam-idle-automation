@@ -297,6 +297,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração. Jogos ocultos ficam de fora.
 - Você abre com o botão “Número de jogadores” na página “Estatísticas”. Não precisa de chave nem de login. A Steam responde sobre um jogo por pergunta, então uma biblioteca grande é consultada em pequenas porções ao longo do dia; a frequência e a velocidade são você quem decide.
 
+## ☁️ Ver os jogos salvos na sua Nuvem Steam e copiá-los para o PC (3.5.3)
+
+- **Uma olhada na nuvem:** “Jogos salvos na Nuvem Steam” mostra de quais jogos a Steam guarda arquivos seus, quantos e de que tamanho, também de jogos não instalados. Com busca, filtro e como tabela CSV, e para cada jogo a lista dos seus arquivos.
+- **Cópias em casa:** um botão coloca cópias em uma pasta do seu PC, cada jogo na sua. Depois disso só são buscados os arquivos novos ou alterados. Se quiser, o programa faz isso sozinho; vem desligado.
+- **As versões antigas ficam:** quando um jogo salvo muda, as suas cópias anteriores são guardadas, por padrão três por arquivo. O que some da nuvem continua no seu PC.
+- **Só leitura:** nada na nuvem é alterado, apagado ou enviado. Se a unidade ficar cheia demais, a cópia para a tempo e avisa você.
+- **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração, e um botão para o PC copiar um jogo ou todos. As cópias sempre ficam no PC, e o celular não vê nomes de arquivos.
+- Você abre com o botão “Jogos salvos na Nuvem Steam” na página “Estatísticas”. Ele usa o login web que você já configurou para os pacotes gratuitos. Olhar custa uma consulta à Steam; copiar custa mais uma para cada jogo com novidade.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

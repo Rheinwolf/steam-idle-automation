@@ -1683,6 +1683,22 @@ pn_err_net	Steam non ha risposto. Il programma riproverà più tardi.
 pn_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra 15 minuti.
 pn_err_changed	Steam ha risposto in un modo che questo programma non capisce. Riproverà più tardi.
 pn_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
+cf_title	Salvataggi nello Steam Cloud
+cf_hint	Molti giochi tengono i salvataggi sui server di Steam. Qui vedi quali, quanti file e quanto grandi, anche per i giochi non installati. Il programma può metterne delle copie in una cartella di questo PC. Legge soltanto: nel cloud non viene modificato, eliminato o caricato nulla.
+cf_sum	Nel cloud: %1$s giochi, %2$s file, %3$s. Con copia aggiornata: %4$s.
+cf_progress	Copia: %1$s giochi su %2$s. %3$s
+cf_now	Copia ora i file nuovi
+cf_these	Copia i file di questo gioco
+cf_copy	Copia
+cf_none	non ancora
+cf_new	%1$s, cambiato da allora
+cf_show_all	Tutti i giochi
+cf_show_open	Senza copia aggiornata
+cf_show_absent	Non installati
+cf_show_gone	Solo nelle mie copie
+cf_err_page	La pagina di Steam è diversa dal previsto. Non è stato modificato nulla.
+cf_err_failed	Qualcosa è andato storto durante la copia dallo Steam Cloud. I dettagli sono nel registro del PC.
+cf_phone	I telefoni vedono i giochi con numero e dimensione dei file, mai nomi o contenuti. Le copie vanno sempre sul PC. I giochi nascosti restano fuori.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

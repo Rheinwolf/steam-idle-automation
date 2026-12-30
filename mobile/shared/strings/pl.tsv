@@ -1683,6 +1683,22 @@ pn_err_net	Steam nie odpowiedział. Program spróbuje później.
 pn_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
 pn_err_changed	Steam odpowiedział w sposób, którego ten program nie rozumie. Spróbuje ponownie później.
 pn_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
+cf_title	Zapisy gier w Steam Cloud
+cf_hint	Wiele gier trzyma zapisy na serwerach Steam. Tu widzisz które, ile plików i jak duże, także dla gier niezainstalowanych. Program może umieścić ich kopie w folderze na tym komputerze. Tylko czyta: w chmurze nic nie jest zmieniane, usuwane ani wysyłane.
+cf_sum	W chmurze: gry %1$s, pliki %2$s, %3$s. Z aktualną kopią: %4$s.
+cf_progress	Kopiowanie: gry %1$s z %2$s. %3$s
+cf_now	Skopiuj teraz nowe pliki
+cf_these	Skopiuj pliki tej gry
+cf_copy	Kopia
+cf_none	jeszcze brak
+cf_new	%1$s, od tego czasu zmienione
+cf_show_all	Wszystkie gry
+cf_show_open	Bez aktualnej kopii
+cf_show_absent	Niezainstalowane
+cf_show_gone	Tylko w moich kopiach
+cf_err_page	Strona Steam wygląda inaczej, niż oczekiwano. Nic nie zostało zmienione.
+cf_err_failed	Coś poszło nie tak przy kopiowaniu ze Steam Cloud. Szczegóły są w dzienniku na komputerze.
+cf_phone	Telefony widzą gry z liczbą i rozmiarem plików, nigdy nazw ani zawartości. Kopie trafiają zawsze na komputer. Ukryte gry są pomijane.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

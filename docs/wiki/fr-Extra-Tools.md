@@ -297,6 +297,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo. Les jeux masqués n'y figurent pas.
 - Tu l'ouvres avec le bouton « Nombre de joueurs » sur la page « Statistiques ». Ni clé ni connexion ne sont nécessaires. Steam répond pour un seul jeu par question, donc une grande bibliothèque est interrogée par petites portions réparties sur la journée ; tu choisis à quelle fréquence et à quelle vitesse.
 
+## ☁️ Voir les sauvegardes de ton Steam Cloud et les copier sur ton PC (3.5.3)
+
+- **Un coup d'œil dans le nuage :** « Sauvegardes dans le Steam Cloud » montre pour quels jeux Steam garde des fichiers à toi, combien et de quelle taille, même pour les jeux non installés. Avec une recherche, un filtre et en tableau CSV, et pour chaque jeu la liste de ses fichiers.
+- **Des copies à la maison :** un bouton place des copies dans un dossier de ton PC, chaque jeu dans le sien. Ensuite, seuls les fichiers nouveaux ou modifiés sont récupérés. Si tu veux, le programme le fait tout seul ; c'est désactivé par défaut.
+- **Les anciennes versions restent :** quand une sauvegarde change, tes copies précédentes sont conservées, trois par fichier par défaut. Ce qui disparaît du cloud reste sur ton PC.
+- **Lecture seule :** rien n'est modifié, supprimé ni envoyé dans le cloud. Si le disque devient trop plein, la copie s'arrête à temps et te prévient.
+- **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo, et un bouton pour que le PC copie un jeu ou tous. Les copies arrivent toujours sur le PC, et le téléphone ne voit aucun nom de fichier.
+- Tu l'ouvres avec le bouton « Sauvegardes dans le Steam Cloud » sur la page « Statistiques ». La connexion web déjà configurée pour les paquets gratuits est utilisée. Regarder coûte une demande à Steam, copier en coûte une de plus par jeu où il y a du nouveau.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

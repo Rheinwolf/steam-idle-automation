@@ -58,6 +58,7 @@ GOOD = {
     "GetFriendList": {"friendslist": {"friends": [{"steamid": "76561198000000002", "relationship": "friend"}]}},
     "dynamicstore/userdata": {"rgOwnedApps": [10, 20], "rgOwnedPackages": [1], "rgWishlist": [], "rgIgnoredApps": {}, "rgIgnoredPackages": {}},
     "account/licenses": LICENCES,
+    "account/remotestorage": '<div id="main_content"><table><tr><td>Portal</td><td>2</td><td>1.50 KB</td><td><a href="https://store.steampowered.com/account/remotestorageapp/?appid=400">x</a></td></tr></table></div>',
     "account/history": history_page(),
     "/badges": BADGES_PAGE,
     f"/inventory/{ME}/753": {"success": 1, "total_inventory_count": 1, "assets": [{"classid": "1", "instanceid": "0", "assetid": "5", "amount": "1"}],
@@ -76,6 +77,7 @@ BARE = {
     "GetWishlist": {"response": {}},
     "GetFriendList": {"friendslist": {"friends": []}},
     "account/history": '<table class="wallet_history_table"><tbody></tbody></table>',
+    "account/remotestorage": '<div id="main_content">No files</div>',
     "/badges": '<html><div class="badges_sheet"></div></html>',
     f"/inventory/{ME}/753": {"success": 1, "total_inventory_count": 0},
     f"/profiles/{ME}/inventory/": "<html>var g_rgWalletInfo = false;</html>",
@@ -141,7 +143,7 @@ class ProbeTest(unittest.TestCase):
     def test_an_account_with_nothing_in_it(self):
         got = states(Steam({**GOOD, **BARE}))
         self.assertEqual({i for i, s in got.items() if s == sc.EMPTY},
-                         {"library", "counts", "trophies", "wishes", "friends", "history", "badges", "inventory", "wallet", "listings", "boosters", "family", "devices"})
+                         {"library", "counts", "trophies", "wishes", "friends", "history", "badges", "inventory", "wallet", "listings", "boosters", "family", "devices", "cloud"})
         self.assertTrue(all(s in sc.GOOD for s in got.values()), got)
 
     def test_a_rebuilt_answer_is_seen_by_every_probe(self):
@@ -255,7 +257,7 @@ class ProbeTest(unittest.TestCase):
         text = sc.report(Translator("en"), rows, "3.3.7", NOW)
         for secret in (KEY, ME, "sid", token(), "a.", "Portal", "http"):
             self.assertNotIn(secret, text.replace("HTTP", ""))
-        self.assertEqual(text.count("✓"), 29)
+        self.assertEqual(text.count("✓"), 30)
 
 
 class BookTest(unittest.TestCase):
@@ -526,7 +528,7 @@ class DeskTest(unittest.TestCase):
         self.gate.set()
         self.work()
         got = ask()
-        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 26, False, ""))
+        self.assertEqual((got["good"], got["trouble"], got["skipped"], got["running"], got["asking"]), (2, 1, 27, False, ""))
         self.assertEqual({i["id"] for i in got["items"]}, set(sc.IDS))
         self.assertEqual([i["id"] for i in got["items"] if i["group"] == "public"], [p.id for p in sc.PROBES if p.group == "public"])
         self.assertEqual(next(i["id"] for i in got["items"] if i["group"] == "key"), "library", "what needs a look comes first")

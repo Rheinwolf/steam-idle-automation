@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchPage
+import io.github.rheinwolf.steamidle.remote.core.CloudAsk
+import io.github.rheinwolf.steamidle.remote.core.CloudPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -150,6 +152,7 @@ class PcTest {
         refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
+        refuses<Refused> { a.cloud(CloudAsk()) }; assertFalse(a.status().me?.cloud == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -204,7 +207,7 @@ class PcTest {
         val a = joined("SIA_FAKE_PC_ADMIN").api
         assertTrue(a.ping().has("steamcheck") && a.status().me?.check == true)
         a.action("check_look"); var p = a.steamCheck("de"); repeat(50) { if (p.running || p.at == 0L) { delay(200); p = a.steamCheck("de") } }
-        assertEquals(29, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
+        assertEquals(30, p.items.size); assertEquals(1, p.changed); assertEquals(3, p.groups.size); assertEquals("Preise auf dem Markt", p.items.first { it.changed }.name)
         assertTrue(p.items.first { it.changed }.why.isNotEmpty() && "[market]" in p.report)
         a.manage("leave")
     }
@@ -266,6 +269,18 @@ class PcTest {
         for (show in AddonAsk.SHOWS) { val p = rest(AddonAsk(show)); assertEquals(p.count(show), p.total); assertTrue(show, p.total > 0) }
         val games = rest(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); val one = games.first { it.left > 0 }; assertTrue(rest(AddonAsk(game = one.appid)).items.let { dlcs -> dlcs.isNotEmpty() && dlcs.all { it.game == one.name } })
         a.action("addon_look"); a.action("addon_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("addon_buy") }
+        a.manage("leave")
+    }
+
+    /** v3.5.3: the Steam Cloud, from two made-up pages of Steam; the copies land in a folder of the PC, and no file has a name here. */
+    @Test fun theSteamCloud() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("cloud") && a.status().me?.cloud == true)
+        suspend fun rest(ask: CloudAsk = CloudAsk(), opened: Boolean = false): CloudPage { var p = a.cloud(ask, opened = opened); repeat(100) { if (p.running) { delay(200); p = a.cloud(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.error.isEmpty() && all.games == all.total && all.files > 0 && all.size.isNotEmpty())
+        for (show in CloudAsk.SHOWS.dropLast(1)) { val p = rest(CloudAsk(show)); assertEquals(p.count(show), p.total) }
+        a.action("cloud_save", mapOf("appid" to all.items.first().appid)); assertTrue(rest().items.first().fresh)
+        a.action("cloud_save"); val done = rest(); assertEquals(done.games, done.copied); assertEquals(0, done.count(CloudAsk.OPEN)); assertTrue(done.items.all { it.copied > 0 }); refuses<Refused> { a.action("cloud_delete") }
         a.manage("leave")
     }
 

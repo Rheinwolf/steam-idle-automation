@@ -297,6 +297,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo. I giochi nascosti restano fuori.
 - Si apre con il pulsante «Numero di giocatori» nella pagina «Statistiche». Non servono né chiave né accesso. Steam risponde per un solo gioco a domanda, quindi una libreria grande viene interrogata a piccole porzioni durante il giorno; quanto spesso e quanto in fretta lo decidi tu.
 
+## ☁️ Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC (3.5.3)
+
+- **Uno sguardo nella nuvola:** «Salvataggi nello Steam Cloud» mostra per quali giochi Steam conserva file tuoi, quanti e quanto grandi, anche per i giochi non installati. Con ricerca, filtro e come tabella CSV, e per ogni gioco l'elenco dei suoi file.
+- **Copie a casa:** un pulsante mette le copie in una cartella del tuo PC, ogni gioco nella propria. Dopo vengono presi solo i file nuovi o modificati. Se vuoi, il programma lo fa da solo; di fabbrica è spento.
+- **Le versioni precedenti restano:** quando un salvataggio cambia, le tue copie precedenti vengono conservate, di fabbrica tre per file. Ciò che sparisce dal cloud resta sul tuo PC.
+- **Legge soltanto:** nel cloud non viene modificato, eliminato o caricato nulla. Se l'unità diventa troppo piena, la copia si ferma in tempo e te lo dice.
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo, e un pulsante con cui il PC copia un gioco o tutti. Le copie finiscono sempre sul PC, e il telefono non vede nomi di file.
+- Si apre con il pulsante «Salvataggi nello Steam Cloud» nella pagina «Statistiche». Usa l'accesso web che hai già impostato per i pacchetti gratuiti. Guardare costa una richiesta a Steam, copiare una in più per ogni gioco con novità.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

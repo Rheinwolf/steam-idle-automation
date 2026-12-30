@@ -1683,6 +1683,22 @@ pn_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
 pn_err_limit	Steam'e şimdilik yeterince soruldu. 15 dakika sonra devam edilebilir.
 pn_err_changed	Steam, bu programın anlamadığı bir şekilde yanıt verdi. Daha sonra yeniden dener.
 pn_phone	Bilgisayarın Steam'e sorar ve listeyi gönderir. Bu telefon hiçbirini saklamaz.
+cf_title	Steam Cloud'daki kayıtlar
+cf_hint	Birçok oyun kayıtlarını Steam'in sunucularında tutar. Burada hangileri olduğunu, kaç dosya ve ne kadar büyük olduklarını görürsünüz, yüklü olmayan oyunlar için de. Program bunların kopyalarını bu bilgisayardaki bir klasöre koyabilir. Yalnızca okur: bulutta hiçbir şey değiştirilmez, silinmez veya yüklenmez.
+cf_sum	Bulutta: %1$s oyun, %2$s dosya, %3$s. Güncel kopyası olan: %4$s.
+cf_progress	Kopyalanıyor: %1$s/%2$s oyun. %3$s
+cf_now	Yeni dosyaları şimdi kopyala
+cf_these	Bu oyunun dosyalarını kopyala
+cf_copy	Kopya
+cf_none	henüz yok
+cf_new	%1$s, o zamandan beri değişti
+cf_show_all	Tüm oyunlar
+cf_show_open	Güncel kopyası olmayanlar
+cf_show_absent	Yüklü değil
+cf_show_gone	Yalnızca kopyalarımda
+cf_err_page	Steam'in sayfası beklenenden farklı. Hiçbir şey değiştirilmedi.
+cf_err_failed	Steam Cloud'dan kopyalarken bir sorun oldu. Ayrıntılar bilgisayardaki günlükte.
+cf_phone	Telefonlar oyunları dosya sayısı ve boyutuyla görür, dosya adlarını veya içeriğini asla görmez. Kopyalar her zaman bilgisayara gider. Gizli oyunlar gönderilmez.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

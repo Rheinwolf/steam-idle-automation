@@ -297,6 +297,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var. Gizli oyunlar dışarıda kalır.
 - “İstatistikler” sayfasındaki “Oyuncu sayıları” düğmesiyle açarsın. Ne anahtar ne de oturum gerekir. Steam her soruda tek bir oyun için yanıt verir, bu yüzden büyük bir kütüphane güne yayılan küçük parçalar hâlinde sorulur; ne sıklıkta ve ne hızda olacağına sen karar verirsin.
 
+## ☁️ Steam Cloud'undaki kayıtları gör ve bilgisayarına kopyala (3.5.3)
+
+- **Buluta bir bakış:** “Steam Cloud'daki kayıtlar”, Steam'in hangi oyunlar için senin dosyalarını sakladığını, kaç tane ve ne büyüklükte olduklarını gösterir; yüklü olmayan oyunlar için de. Arama, filtre ve CSV tablosuyla, her oyun için dosyalarının listesiyle.
+- **Evde kopyalar:** tek bir düğme, kopyaları bilgisayarındaki bir klasöre koyar, her oyunu kendi klasörüne. Sonrasında yalnızca yeni ve değişen dosyalar alınır. İstersen program bunu kendiliğinden yapar; başlangıçta kapalıdır.
+- **Eski sürümler kalır:** bir kayıt değiştiğinde önceki kopyaların saklanır, başlangıçta dosya başına üç tane. Buluttan kaybolan, bilgisayarında kalır.
+- **Yalnızca okur:** bulutta hiçbir şey değiştirilmez, silinmez veya yüklenmez. Sürücü fazla dolarsa kopyalama zamanında durur ve sana haber verir.
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var, ayrıca bilgisayarın bir oyunu veya hepsini kopyalamasını sağlayan bir düğme. Kopyalar her zaman bilgisayara gider ve telefon dosya adlarını görmez.
+- “İstatistikler” sayfasındaki “Steam Cloud'daki kayıtlar” düğmesiyle açarsın. Ücretsiz paketler için zaten kurduğun web oturumunu kullanır. Bakmak Steam'e bir soruya, kopyalamak yeni bir şey olan her oyun için bir soruya daha mal olur.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

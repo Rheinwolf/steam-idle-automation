@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Ver las partidas de tu Steam Cloud y copiarlas a tu PC (3.5.3)
+
+- **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo, y un botón para que el PC copie un juego o todos. Las copias siempre quedan en el PC, y el móvil no ve nombres de archivo.
+- Los móviles ven los juegos con el número y tamaño de sus archivos, nunca nombres ni contenidos. Las copias van siempre al PC. Los juegos ocultos quedan fuera.
+
 ## Cuántas personas juegan ahora mismo a tus juegos (3.5.2)
 
 - **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo. Los juegos ocultos no aparecen.
