@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Zobacz, których DLC brakuje twoim grom i ile kosztują (3.4.9)
+
+- **Także na Androidzie i iPhonie:** strona „DLC do twoich gier” w bibliotece pokazuje te same listy. Telefon nic z tego nie zapisuje.
+- Telefon dostaje nazwy i ceny brakujących DLC oraz liczbę DLC, które masz w każdej grze. Ukryte gry są pomijane.
+
 ## Zobaczyć, których twoich gier nie można już kupić (3.4.7)
 
 - **Także na Androidzie i iPhonie:** strona „Już nie do kupienia” w bibliotece pokazuje tę samą listę. Telefon niczego z tego nie zapisuje.

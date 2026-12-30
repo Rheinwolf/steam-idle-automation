@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.4.6 | Pobieranie w Steam na oku | ✅ |
 | 3.4.7 | Zobaczyć, których twoich gier nie można już kupić | ✅ |
 | 3.4.8 | Idling zawsze wraca po pobieraniu, a „Zatrzymaj wszystko” dociera do każdego pytania do Steam | ✅ |
+| 3.4.9 | Zobacz, których DLC brakuje twoim grom i ile kosztują | ✅ |
 
 ## Społeczność
 

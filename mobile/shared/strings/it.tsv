@@ -1610,6 +1610,24 @@ go_err_net	Steam non ha risposto. Il programma riproverà più tardi.
 go_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra 15 minuti.
 go_err_changed	Il negozio di Steam ora non dice quasi nulla dei tuoi giochi, oppure che quasi tutti sono spariti. Molto probabilmente è un singhiozzo, quindi non è stato annotato nulla.
 go_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
+ad_title	DLC dei tuoi giochi
+ad_hint	Mostra quali DLC mancano ai tuoi giochi, quanto costano oggi e quali sono in offerta. Il programma non compra mai nulla, apre solo la pagina del negozio.
+ad_progress	Richiesta a Steam: %1$s giochi e DLC su %2$s
+ad_sum	DLC mancanti: %1$s in %2$s giochi, di cui %3$s in offerta.
+ad_sum_cost	Tutti insieme: %1$s.
+ad_sum_save	Tutti insieme: %1$s invece di %2$s.
+ad_unsure	Questo PC non sa quali DLC possiedi, perché manca l'elenco delle licenze di Steam. Nell'elenco ci sono quindi anche DLC che hai già.
+ad_show_all	Tutti i mancanti
+ad_show_sale	In offerta
+ad_show_free	Gratis
+ad_show_news	Nuovi
+ad_show_games	Giochi
+ad_state_free	gratis
+ad_state_soon	annunciato
+ad_state_off	non in vendita
+ad_have	%1$s di %2$s
+ad_left	Mancano
+ad_err_changed	Il negozio di Steam ora non dice quasi nulla dei DLC. Molto probabilmente è un singhiozzo, quindi resta l'ultimo elenco noto.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

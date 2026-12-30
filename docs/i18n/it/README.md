@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.4.6 | I download di Steam a colpo d'occhio | ✅ |
 | 3.4.7 | Vedere quali dei tuoi giochi non si possono più comprare | ✅ |
 | 3.4.8 | L'idle torna sempre dopo un download, e «Ferma tutto» raggiunge ogni domanda a Steam | ✅ |
+| 3.4.9 | Vedere quali DLC mancano ai tuoi giochi e quanto costano | ✅ |
 
 ## Comunità
 

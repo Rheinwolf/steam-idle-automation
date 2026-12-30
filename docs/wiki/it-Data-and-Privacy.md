@@ -40,6 +40,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `trophies.json` (3.4.3) | I tuoi achievement sbloccati con nome e rarità, un elenco per account Steam. Resta su questo PC; i telefoni associati possono vederlo finché non lo disattivi. |
 | `shame_pile.json` (3.4.4) | Gli stati che hai impostato a mano e l'altezza della pila ogni giorno, per account Steam. Resta su questo PC; i telefoni abbinati possono vedere la pila finché non lo disattivi. |
 | `gone_games.json` (3.4.7) | Che cosa ha detto per ultimo il negozio di Steam su ognuno dei tuoi giochi, da quando un gioco manca e gli ultimi cambiamenti, per account Steam. Resta su questo PC; i telefoni abbinati possono vedere l'elenco finché non lo disattivi. |
+| `addons.json` (3.4.9) | I DLC dei tuoi giochi, i loro ultimi prezzi noti, quali possiedi e quali sono nuovi, per account Steam. Resta su questo PC; i telefoni associati possono vedere gli elenchi, a meno che tu non lo disattivi. |
 | `downloads.json` (3.4.6) | Quali giochi ha scaricato Steam, con dimensione, durata e velocità, per un anno se non scegli altro. Resta su questo PC; i telefoni associati possono vederlo se non lo disattivi. |
 | `friend_status.json` (3.2.9) | Il tuo stato di Steam prima della sessione, per ogni account Steam, così torna anche dopo un blocco. Resta su questo PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Le tue medaglie, le loro carte e quanto costano sul mercato quelle mancanti. |

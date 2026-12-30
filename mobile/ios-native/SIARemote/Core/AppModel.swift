@@ -1002,6 +1002,17 @@ final class AppModel {
     /// `gone_look` or `gone_stop`; the page itself shows what happens.
     func goneDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// The DLCs of the own games, for the phones the PC allows it (v3.4.9).
+    var addonsOn: Bool { ping?.canAddons == true && status?.me?.addons == true }
+
+    func addons(_ ask: AddonAsk, offset: Int, limit: Int, opened: Bool) async -> AddonPage? {
+        guard let pc = current, addonsOn, let p = try? await api(pc).addons(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `addon_look` or `addon_stop`; the page itself shows what happens.
+    func addonDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

@@ -238,6 +238,10 @@ final class API: @unchecked Sendable {
     func gone(_ ask: GoneAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> GonePage {
         GonePage(try await call("GET", "gone?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+    /// The DLCs of the own games (PC v3.4.9+). `opened`: the page has just been opened.
+    func addons(_ ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> AddonPage {
+        AddonPage(try await call("GET", "addons?" + ask.query(offset: offset, limit: limit, opened: opened)))
+    }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

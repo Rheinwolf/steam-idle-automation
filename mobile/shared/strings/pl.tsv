@@ -1610,6 +1610,24 @@ go_err_net	Steam nie odpowiedział. Program spróbuje później.
 go_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
 go_err_changed	Sklep Steam nie mówi teraz prawie nic o twoich grach albo podaje, że większość zniknęła. To najpewniej chwilowa usterka, więc nic nie zapisano.
 go_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
+ad_title	DLC do twoich gier
+ad_hint	Pokazuje, których DLC brakuje twoim grom, ile dziś kosztują i które są w promocji. Program nigdy niczego nie kupuje, otwiera tylko stronę sklepu.
+ad_progress	Pytanie Steam: %1$s z %2$s gier i DLC
+ad_sum	Brakujące DLC: %1$s w %2$s grach, w promocji: %3$s.
+ad_sum_cost	Wszystkie razem: %1$s.
+ad_sum_save	Wszystkie razem: %1$s zamiast %2$s.
+ad_unsure	Ten komputer nie wie, które DLC posiadasz, bo brakuje listy licencji Steam. Dlatego na liście są też takie, które już masz.
+ad_show_all	Wszystkie brakujące
+ad_show_sale	W promocji
+ad_show_free	Darmowe
+ad_show_news	Nowe
+ad_show_games	Gry
+ad_state_free	za darmo
+ad_state_soon	zapowiedziane
+ad_state_off	nie do kupienia
+ad_have	%1$s z %2$s
+ad_left	Brakuje
+ad_err_changed	Sklep Steam nie mówi teraz prawie nic o DLC. To najpewniej chwilowa usterka, więc zostaje ostatnia znana lista.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

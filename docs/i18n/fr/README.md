@@ -544,6 +544,7 @@ steam-idle serve playtime
 | 3.4.6 | Les téléchargements de Steam en un coup d'œil | ✅ |
 | 3.4.7 | Voir lesquels de vos jeux ne sont plus en vente | ✅ |
 | 3.4.8 | L'idle revient toujours après un téléchargement, et « Tout arrêter » atteint chaque question à Steam | ✅ |
+| 3.4.9 | Voir quels DLC manquent à tes jeux et combien ils coûtent | ✅ |
 
 ## Communauté
 

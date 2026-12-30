@@ -270,6 +270,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Anche su Android e iPhone:** la pagina «Non più in vendita» nella libreria mostra lo stesso elenco. Il telefono non ne salva nulla.
 - Si apre con il pulsante «Non più in vendita» nella pagina «Statistiche». Serve una domanda a Steam ogni 200 giochi, senza chiave e senza accesso. Demo, versioni di prova e strumenti restano fuori, a meno che tu non voglia vederli. L'elenco si può salvare come tabella CSV.
 
+## 🧩 Vedere quali DLC mancano ai tuoi giochi e quanto costano (3.4.9)
+
+- **Che cosa manca:** “DLC dei tuoi giochi” elenca i DLC dei tuoi giochi che non sono sul tuo account, con il prezzo di oggi, lo sconto e il giorno in cui finisce l'offerta. Puoi passare da un elenco all'altro: Tutti i mancanti, In offerta, Gratis, Nuovi, Giochi.
+- **Quanto è completo ogni gioco:** per ogni gioco vedi quanti dei suoi DLC hai e quanto costano insieme quelli che mancano, oggi e senza sconti.
+- **Niente supposizioni:** ciò che possiedi è nell'elenco delle licenze di Steam su questo PC. Se manca, la pagina lo dice invece di segnare tutto come mancante.
+- **Avvisi solo se vuoi:** quando esce un nuovo DLC per uno dei tuoi giochi o quando uno è in offerta, da uno sconto e fino a un prezzo a tua scelta. Ogni offerta viene segnalata una volta. Disattivato finché non lo attivi.
+- **Anche su Android e iPhone:** la pagina “DLC dei tuoi giochi” nella libreria mostra gli stessi elenchi. Il telefono non ne salva nulla.
+- Si apre con il pulsante “DLC dei tuoi giochi” nella pagina “Statistiche”. Serve una richiesta a Steam ogni 200 giochi e ogni 200 DLC, senza chiave e senza accesso. Il programma non compra mai nulla: un doppio clic apre solo la pagina del negozio. Gli elenchi si possono salvare come tabella CSV.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

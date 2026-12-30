@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.9] – 2026-12-30
+
+### Yeni – Oyunlarında hangi DLC'lerin eksik olduğunu ve kaça mal olduklarını gör
+- **Eksik olanlar:** “Oyunlarının DLC'leri”, oyunlarının hesabında olmayan DLC'lerini bugünkü fiyat, indirim ve indirimin bittiği günle birlikte listeler. Şunlar arasında geçiş yapabilirsin: Tüm eksikler, İndirimde, Ücretsiz, Yeni, Oyunlar.
+- **Her oyun ne kadar tam:** oyunlarda DLC'lerin kaçına sahip olduğunu ve eksiklerin toplam fiyatını görürsün, bugünkü ve indirimsiz hâliyle.
+- **Tahmin yok:** sahip oldukların, bu PC'deki Steam lisans listesinde yazar. Liste yoksa sayfa her şeyi eksik göstermek yerine bunu söyler.
+- **Bildirimler yalnızca istersen:** oyunlarından birine yeni bir DLC çıktığında ya da biri indirime girdiğinde, seçtiğin indirimden itibaren ve seçtiğin fiyata kadar. Her teklif bir kez bildirilir. Sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kitaplıktaki “Oyunlarının DLC'leri” sayfası aynı listeleri gösterir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Oyunlarının DLC'leri” düğmesiyle açılır. Her 200 oyun ve her 200 DLC için Steam'e bir soru yeter, anahtar ya da giriş gerekmez. Program asla bir şey satın almaz: çift tıklama yalnızca mağaza sayfasını açar. Listeler CSV tablosu olarak kaydedilebilir.
+
 ## [3.4.7] – 2026-12-30
 
 ### Yeni – Hangi oyunlarının artık satın alınamadığını gör

@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Nieuw – Zien welke DLC's je games missen en wat ze kosten
+- **Wat er ontbreekt:** ‘DLC's van je games’ toont de DLC's van je games die niet op je account staan, met de prijs van vandaag, de korting en de dag waarop de aanbieding afloopt. Je kunt wisselen tussen: Alle ontbrekende, In de aanbieding, Gratis, Nieuw, Games.
+- **Hoe compleet elke game is:** bij de games zie je hoeveel van hun DLC's je hebt en wat de ontbrekende samen kosten, vandaag en zonder korting.
+- **Er wordt niet gegokt:** wat van jou is, staat in Steams licentielijst op deze pc. Ontbreekt die, dan zegt de pagina dat in plaats van alles als ontbrekend te tonen.
+- **Meldingen alleen als je wilt:** wanneer er een nieuwe DLC voor een van je games uitkomt of er een in de aanbieding is, vanaf een korting en tot een prijs naar keuze. Elke aanbieding wordt één keer gemeld. Uit totdat je het aanzet.
+- **Ook op Android en iPhone:** de pagina ‘DLC's van je games’ in de bibliotheek toont dezelfde lijsten. De telefoon slaat er niets van op.
+- Je opent het met de knop ‘DLC's van je games’ op de pagina ‘Statistieken’. Het kost één vraag aan Steam per 200 games en per 200 DLC's, zonder sleutel en zonder aanmelding. Het programma koopt nooit iets: dubbelklikken opent alleen de winkelpagina. De lijsten zijn als CSV-tabel op te slaan.
+
 ## [3.4.7] – 2026-12-30
 
 ### Nieuw – Zien welke van je games niet meer te koop zijn

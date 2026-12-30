@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Vedere quali DLC mancano ai tuoi giochi e quanto costano (3.4.9)
+
+- **Anche su Android e iPhone:** la pagina “DLC dei tuoi giochi” nella libreria mostra gli stessi elenchi. Il telefono non ne salva nulla.
+- Il telefono riceve i nomi e i prezzi dei DLC mancanti e quanti DLC hai per ogni gioco. I giochi nascosti restano fuori.
+
 ## Vedere quali dei tuoi giochi non si possono più comprare (3.4.7)
 
 - **Anche su Android e iPhone:** la pagina «Non più in vendita» nella libreria mostra lo stesso elenco. Il telefono non ne salva nulla.

@@ -270,6 +270,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **También en Android y iPhone:** la página «Ya no se vende» de la biblioteca muestra la misma lista. El móvil no guarda nada de eso.
 - Se abre con el botón «Ya no se vende» de la página «Estadísticas». Cuesta una pregunta a Steam por cada 200 juegos, sin clave y sin iniciar sesión. Las demos, versiones de prueba y herramientas quedan fuera salvo que quieras verlas. La lista se puede guardar como tabla CSV.
 
+## 🧩 Ver qué DLC les faltan a tus juegos y cuánto cuestan (3.4.9)
+
+- **Lo que falta:** «DLC de tus juegos» muestra los DLC de tus juegos que no están en tu cuenta, con el precio de hoy, el descuento y el día en que acaba la oferta. Puedes cambiar entre: Todos los que faltan, En oferta, Gratis, Nuevos, Juegos.
+- **Lo completo que está cada juego:** en los juegos ves cuántos de sus DLC tienes y cuánto cuestan juntos los que faltan, hoy y sin descuentos.
+- **No se adivina nada:** lo que tienes está en la lista de licencias de Steam de este PC. Si falta, la página lo dice en vez de darlo todo por ausente.
+- **Avisos solo si quieres:** cuando sale un DLC nuevo para uno de tus juegos o cuando hay uno en oferta, desde el descuento y hasta el precio que elijas. Cada oferta se avisa una vez. Desactivado hasta que lo actives.
+- **También en Android y iPhone:** la página «DLC de tus juegos» de la biblioteca muestra las mismas listas. El móvil no guarda nada.
+- Se abre con el botón «DLC de tus juegos» de la página «Estadísticas». Hace una consulta a Steam por cada 200 juegos y cada 200 DLC, sin clave ni inicio de sesión. El programa nunca compra nada: un doble clic solo abre la página de la tienda. Las listas se pueden guardar como tabla CSV.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

@@ -1610,6 +1610,24 @@ go_err_net	Steam 没有响应。程序稍后会重试。
 go_err_limit	Steam 暂时收到了太多查询。15 分钟后可以继续。
 go_err_changed	Steam 商店目前几乎不提供你的游戏信息，或显示大多数都已消失。这很可能是暂时故障，因此没有记录任何内容。
 go_phone	电脑向 Steam 查询并发来列表。这部手机不会保存。
+ad_title	你的游戏的 DLC
+ad_hint	显示你的游戏缺少哪些 DLC、今天的价格以及哪些正在打折。程序绝不会购买任何东西，只会打开商店页面。
+ad_progress	正在查询 Steam：游戏和 DLC %1$s / %2$s
+ad_sum	缺少的 DLC：%2$s 个游戏共 %1$s 个，其中 %3$s 个打折。
+ad_sum_cost	全部合计：%1$s。
+ad_sum_save	全部合计：%1$s，原价 %2$s。
+ad_unsure	由于缺少 Steam 的许可证列表，这台电脑不知道你拥有哪些 DLC。因此列表中也包含你已拥有的。
+ad_show_all	所有缺少的
+ad_show_sale	打折中
+ad_show_free	免费
+ad_show_news	新增
+ad_show_games	游戏
+ad_state_free	免费
+ad_state_soon	已公布
+ad_state_off	无法购买
+ad_have	%1$s / %2$s
+ad_left	缺少
+ad_err_changed	Steam 商店目前几乎不提供 DLC 信息。这很可能是暂时故障，因此保留上次的列表。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

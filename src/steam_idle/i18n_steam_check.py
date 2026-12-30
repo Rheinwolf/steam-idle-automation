@@ -80,6 +80,8 @@ _ROWS: dict[str, tuple[str, ...]] = {
     # -- what is asked -------------------------------------------------------------------------------
     "sc_p_price": (
         "Prices in the shop", "Preise im Shop", "Prix de la boutique", "Precios de la tienda", "Prezzi del negozio", "Preços da loja", "Prijzen in de winkel", "Ceny w sklepie", "Цены в магазине", "Ціни в крамниці", "Mağaza fiyatları", "ストアの価格", "商店价格", "商店價格", "상점 가격", "أسعار المتجر", "स्टोर की कीमतें"),
+    "sc_p_dlcs": (
+        "DLCs of a game", "DLCs eines Spiels", "DLC d'un jeu", "DLC de un juego", "DLC di un gioco", "DLCs de um jogo", "DLC's van een game", "DLC do gry", "DLC игры", "DLC гри", "Bir oyunun DLC'leri", "ゲームの DLC", "游戏的 DLC", "遊戲的 DLC", "게임의 DLC", "إضافات لعبة", "किसी गेम के DLC"),
     "sc_p_details": (
         "Details of one game", "Angaben zu einem Spiel", "Détails d'un jeu", "Datos de un juego", "Dettagli di un gioco", "Detalhes de um jogo", "Gegevens van een spel", "Szczegóły gry", "Сведения об игре", "Відомості про гру", "Bir oyunun ayrıntıları", "ゲームの詳細", "游戏详情", "遊戲詳情", "게임 세부 정보", "تفاصيل لعبة", "एक गेम का विवरण"),
     "sc_p_page": (

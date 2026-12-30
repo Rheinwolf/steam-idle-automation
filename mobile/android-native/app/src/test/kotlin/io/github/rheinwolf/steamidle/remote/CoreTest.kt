@@ -20,7 +20,9 @@ import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
+import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
+import io.github.rheinwolf.steamidle.remote.core.AddonPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
@@ -712,6 +714,17 @@ class CoreTest {
         assertEquals(listOf(5, 2, 30, 30, 30), listOf(p, none, LoadPage(JSONObject("{}")), LoadPage(JSONObject("""{"on":true,"error":"odd"}""")), LoadPage(JSONObject("""{"on":true,"loaded":true,"open":[{"state":"paused"}]}"""))).map { it.soon })
         assertEquals("failed", LoadPage(JSONObject("""{"error":"odd"}""")).error); assertEquals("nosteam", LoadPage(JSONObject("""{"error":"nosteam"}""")).error)
         assertTrue(speedText(12_500_000, true).endsWith("100 Mbit/s")); assertTrue(speedText(5 * 1024 * 1024, false).endsWith("MB/s")); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).downloads)
+    }
+
+    /** v3.4.9: the DLCs of the own games; a line is a DLC or a game, and prices are finished texts. */
+    @Test fun whichDlcsAreMissing() {
+        assertEquals(mapOf("show" to "sale", "q" to "a b", "offset" to "50", "limit" to "9", "game" to "7", "open" to "1"), AddonAsk(AddonAsk.SALE, " a b ", 7).query(50, 9, true)); assertEquals(setOf("show", "offset", "limit"), AddonAsk(AddonAsk.GAMES, game = 7).query(0, 50).keys)
+        val p = AddonPage(JSONObject("""{"at":5,"running":true,"done":3,"todo":9,"error":"changed","asked":80,"known":false,"left":2,"cost":"6.50 €","full":"9.00 €","counts":{"all":3,"sale":1,"free":1,"news":0,"games":2},"total":3,
+            "items":[{"appid":7,"name":"G: X","title":"X","game":"G","state":"paid","price":"2.50 €","full":"5.00 €","cut":50,"ends":9},{"appid":7,"name":"H: X","title":"X","game":"H","state":"evaporated"},{"appid":1,"name":"G","have":1,"all":3,"left":2,"percent":33,"price":"6.50 €"}]}"""))
+        assertTrue(p.running && !p.known); assertEquals("changed", p.error); assertEquals(listOf(3, 9, 80, 2), listOf(p.done, p.todo, p.asked, p.left)); assertEquals(listOf(3, 1, 1, 0, 2), AddonAsk.SHOWS.map(p::count)); assertEquals("6.50 €" to "9.00 €", p.cost to p.full)
+        assertEquals(listOf("X", "X", "G"), p.items.map { it.name }); assertEquals(listOf("paid", "off", "off"), p.items.map { it.state }); assertEquals(listOf(false, false, true), p.items.map { it.isGame }); assertEquals(3, p.items.map { it.id }.distinct().size); assertEquals(33, p.items[2].percent)
+        val none = AddonPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty() && none.known); assertEquals("net", AddonPage(JSONObject("""{"error":"new one"}""")).error)
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).addons)
     }
 
     /** v3.4.7: games that can no longer be bought. A day nobody knows stays unknown. */

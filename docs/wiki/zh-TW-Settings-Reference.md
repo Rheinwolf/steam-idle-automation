@@ -629,7 +629,7 @@
 | `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `dlcs` = 遊戲的 DLC (3.4.9) / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |
@@ -731,6 +731,24 @@
 | `gone_skip` | `[]` | 已停售 – 排除這些遊戲. AppID，以逗號分隔。不計入清單，也不計入總數。 (3.4.7) |
 | `gone_desktop` | 開 | 已停售 – 在這台電腦上顯示訊息 (3.4.7) |
 | `gone_phone` | 開 | 已停售 – 在手機上顯示訊息 (3.4.7) |
+| `addon_on` | 開 | 你的遊戲的 DLC – 自動更新價格. 每 200 個遊戲和每 200 個 DLC 向 Steam 查詢一次，無需金鑰或登入。 (3.4.9) |
+| `addon_tell` | `none` | 你的遊戲的 DLC – 傳送訊息: `none` = 從不 / `sale` = 缺少的 DLC 特價時 / `new` = 有新 DLC 時 / `both` = 兩者都通知 (3.4.9) |
+| `addon_cut` | 50 | 你的遊戲的 DLC – 折扣達到此百分比起 [1–100] (3.4.9) |
+| `addon_max` | 0 | 你的遊戲的 DLC – 僅限此價格以內（0 = 不限） [0–1000]. 以你的商店貨幣計。僅影響通知，清單始終顯示全部。 (3.4.9) |
+| `addon_order` | `cut` | 你的遊戲的 DLC – 清單順序: `cut` = 折扣最大的在前 / `price` = 最便宜的在前 / `name` = 依名稱 / `game` = 依遊戲 / `newest` = 最新發行在前 (3.4.9) |
+| `addon_games_order` | `near` | 你的遊戲的 DLC – 遊戲排序: `near` = 缺得最少的在前 / `cost` = 補齊花費最少的在前 / `name` = 依名稱 / `hours` = 遊玩最多的在前 (3.4.9) |
+| `addon_music` | 開 | 你的遊戲的 DLC – 計入原聲音樂 (3.4.9) |
+| `addon_soon` | 關 | 你的遊戲的 DLC – 也顯示已公布的 DLC (3.4.9) |
+| `addon_off` | 關 | 你的遊戲的 DLC – 也顯示無法購買的 DLC. 它們從不算作缺少，否則沒人能補齊一個遊戲。 (3.4.9) |
+| `addon_family` | 關 | 你的遊戲的 DLC – 計入從 Steam 家庭借來的遊戲 (3.4.9) |
+| `addon_played` | 0 | 你的遊戲的 DLC – 僅限至少玩了 … 小時的遊戲 [0–10000] (3.4.9) |
+| `addon_hours` | 24 | 你的遊戲的 DLC – 每隔 … 小時查看 [6–336] (3.4.9) |
+| `addon_days` | 7 | 你的遊戲的 DLC – 每隔 … 天尋找新 DLC [1–90] (3.4.9) |
+| `addon_batch` | 200 | 你的遊戲的 DLC – 每次向 Steam 查詢的遊戲數 [20–200] (3.4.9) |
+| `addon_pause` | 2 | 你的遊戲的 DLC – 兩次查詢的間隔（秒） [0.5–30] (3.4.9) |
+| `addon_skip` | `[]` | 你的遊戲的 DLC – 排除這些遊戲. 遊戲或單個 DLC 的 AppID，以逗號分隔。它們既不出現在清單中，也不計入總和。 (3.4.9) |
+| `addon_desktop` | 開 | 你的遊戲的 DLC – 在這台電腦上顯示訊息 (3.4.9) |
+| `addon_phone` | 開 | 你的遊戲的 DLC – 在手機上顯示訊息 (3.4.9) |
 | `dl_on` | 開 | Steam 下載 – 關注 Steam 的下載. 讀取 Steam 本來就寫在這台電腦上的內容，並保存一份已完成的清單。不會為此連線詢問 Steam。 (3.4.6) |
 | `dl_yield` | 關 | Steam 下載 – 掛機為下載讓路. 僅當 Steam 因掛機而擱置下載時。遊戲時數、成就和交換卡片會暫停，直到全部下載完，然後自動繼續。如果你在 Steam 中允許遊戲時下載，就不需要它。 (3.4.6) |
 | `dl_power` | `wait` | Steam 下載 – 下載與電腦睡眠: `off` = 互不相關 / `wait` = 電腦保持喚醒，直到全部下載完（建議） / `alone` = ……僅有下載時，之後也可以關機. 結束後怎麼做由你在「電腦睡眠」中決定；那裡沒有選擇時，電腦只是保持喚醒。你暫停的或 Steam 計劃稍後進行的下載不算在內。 (3.4.6) |
@@ -951,6 +969,7 @@
 | `remote_trophies` (3.4.3) | `all` | 手機上的獎盃櫃: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你最稀有成就的名稱及其遊戲、分數和總數。隱藏的遊戲不會包含在內。 |
 | `remote_pile` (3.4.4) | `all` | 誰能看到積灰遊戲堆: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你的遊戲名稱及其狀態、你自己的時數、破關時數和你上次真正遊玩的時間。它也可以設定遊戲的狀態。 |
 | `remote_gone` (3.4.7) | `all` | 在手機上顯示停售遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到這些遊戲的名稱、消失時間和你的遊玩時數，也可選擇包含願望清單中的遊戲。隱藏的遊戲不會傳送。 |
+| `remote_addons` (3.4.9) | `all` | 在手機上顯示你的遊戲的 DLC: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到缺少的 DLC 的名稱和價格，以及你每個遊戲擁有的 DLC 數量。隱藏的遊戲不會傳送。 |
 | `remote_downloads` (3.4.6) | `all` | 誰可以查看 Steam 的下載: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到 Steam 正在下載和已下載內容的名稱與大小、速度，以及掛機是否在讓路。不含資料夾。有控制權限的手機可以讓掛機讓路或繼續。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
@@ -995,7 +1014,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy, pile, download, gone, addon` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3), `pile` = 積灰遊戲堆 (3.4.4), `download` = Steam 下載 (3.4.6), `gone` = 已停售 (3.4.7), `addon` = 你的遊戲的 DLC (3.4.9) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

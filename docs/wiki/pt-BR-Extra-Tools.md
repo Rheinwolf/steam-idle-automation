@@ -270,6 +270,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Também no Android e no iPhone:** a página “Fora de venda” na biblioteca mostra a mesma lista. O celular não guarda nada disso.
 - Você abre com o botão “Fora de venda” na página “Estatísticas”. Custa uma pergunta ao Steam a cada 200 jogos, sem chave e sem login. Demos, versões de teste e ferramentas ficam de fora, a menos que você queira vê-las. A lista pode ser salva como tabela CSV.
 
+## 🧩 Ver quais DLCs faltam nos seus jogos e quanto custam (3.4.9)
+
+- **O que falta:** “DLCs dos seus jogos” lista os DLCs dos seus jogos que não estão na sua conta, com o preço de hoje, o desconto e o dia em que a promoção acaba. Você pode alternar entre: Todos os que faltam, Em promoção, Grátis, Novos, Jogos.
+- **Quão completo está cada jogo:** nos jogos você vê quantos DLCs já tem e quanto custam juntos os que faltam, hoje e sem descontos.
+- **Nada de adivinhar:** o que é seu está na lista de licenças da Steam neste PC. Se ela faltar, a página avisa em vez de marcar tudo como faltando.
+- **Avisos só se você quiser:** quando sai um DLC novo para um dos seus jogos ou quando um entra em promoção, a partir de um desconto e até um preço que você escolhe. Cada oferta é avisada uma vez. Desligado até você ligar.
+- **Também no Android e no iPhone:** a página “DLCs dos seus jogos” na biblioteca mostra as mesmas listas. O celular não guarda nada disso.
+- Você abre com o botão “DLCs dos seus jogos” na página “Estatísticas”. É uma consulta à Steam a cada 200 jogos e a cada 200 DLCs, sem chave e sem login. O programa nunca compra nada: um clique duplo só abre a página da loja. As listas podem ser salvas como tabela CSV.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

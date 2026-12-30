@@ -270,6 +270,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Także na Androidzie i iPhonie:** strona „Już nie do kupienia” w bibliotece pokazuje tę samą listę. Telefon niczego z tego nie zapisuje.
 - Otwiera się przyciskiem „Już nie do kupienia” na stronie „Statystyki”. Kosztuje to jedno pytanie do Steama na 200 gier, bez klucza i bez logowania. Dema, wersje testowe i narzędzia są pomijane, chyba że chcesz je widzieć. Listę można zapisać jako tabelę CSV.
 
+## 🧩 Zobacz, których DLC brakuje twoim grom i ile kosztują (3.4.9)
+
+- **Czego brakuje:** „DLC do twoich gier” pokazuje DLC twoich gier, których nie ma na koncie, z dzisiejszą ceną, zniżką i dniem końca promocji. Możesz przełączać się między: Wszystkie brakujące, W promocji, Darmowe, Nowe, Gry.
+- **Jak kompletna jest każda gra:** przy grach widać, ile ich DLC masz i ile razem kosztują brakujące, dziś i bez zniżek.
+- **Bez zgadywania:** to, co masz, jest na liście licencji Steam na tym PC. Jeśli jej brakuje, strona o tym mówi, zamiast uznawać wszystko za brakujące.
+- **Powiadomienia tylko, jeśli chcesz:** gdy do jednej z twoich gier wyjdzie nowe DLC albo któreś jest w promocji, od wybranej zniżki i do wybranej ceny. Każda oferta jest zgłaszana raz. Wyłączone, dopóki tego nie włączysz.
+- **Także na Androidzie i iPhonie:** strona „DLC do twoich gier” w bibliotece pokazuje te same listy. Telefon nic z tego nie zapisuje.
+- Otwierasz to przyciskiem „DLC do twoich gier” na stronie „Statystyki”. Potrzeba jednego zapytania do Steam na każde 200 gier i każde 200 DLC, bez klucza i bez logowania. Program nigdy niczego nie kupuje: podwójne kliknięcie tylko otwiera stronę sklepu. Listy można zapisać jako tabelę CSV.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

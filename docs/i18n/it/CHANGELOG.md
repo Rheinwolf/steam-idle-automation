@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.4.9] – 2026-12-30
+
+### Novità – Vedere quali DLC mancano ai tuoi giochi e quanto costano
+- **Che cosa manca:** “DLC dei tuoi giochi” elenca i DLC dei tuoi giochi che non sono sul tuo account, con il prezzo di oggi, lo sconto e il giorno in cui finisce l'offerta. Puoi passare da un elenco all'altro: Tutti i mancanti, In offerta, Gratis, Nuovi, Giochi.
+- **Quanto è completo ogni gioco:** per ogni gioco vedi quanti dei suoi DLC hai e quanto costano insieme quelli che mancano, oggi e senza sconti.
+- **Niente supposizioni:** ciò che possiedi è nell'elenco delle licenze di Steam su questo PC. Se manca, la pagina lo dice invece di segnare tutto come mancante.
+- **Avvisi solo se vuoi:** quando esce un nuovo DLC per uno dei tuoi giochi o quando uno è in offerta, da uno sconto e fino a un prezzo a tua scelta. Ogni offerta viene segnalata una volta. Disattivato finché non lo attivi.
+- **Anche su Android e iPhone:** la pagina “DLC dei tuoi giochi” nella libreria mostra gli stessi elenchi. Il telefono non ne salva nulla.
+- Si apre con il pulsante “DLC dei tuoi giochi” nella pagina “Statistiche”. Serve una richiesta a Steam ogni 200 giochi e ogni 200 DLC, senza chiave e senza accesso. Il programma non compra mai nulla: un doppio clic apre solo la pagina del negozio. Gli elenchi si possono salvare come tabella CSV.
+
 ## [3.4.7] – 2026-12-30
 
 ### Novità – Vedere quali dei tuoi giochi non si possono più comprare

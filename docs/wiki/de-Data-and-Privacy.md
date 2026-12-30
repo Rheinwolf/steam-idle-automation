@@ -40,6 +40,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für alle
 | `trophies.json` (3.4.3) | Deine freigeschalteten Achievements mit Namen und Seltenheit, eine Liste je Steam-Konto. Sie bleibt auf diesem PC; gekoppelte Handys können sie ansehen, solange du das nicht abschaltest. |
 | `shame_pile.json` (3.4.4) | Die Zustände, die du von Hand gesetzt hast, und wie hoch der Stapel an jedem Tag war, je Steam-Konto. Sie bleibt auf diesem PC; gekoppelte Handys können den Stapel ansehen, solange du das nicht abschaltest. |
 | `gone_games.json` (3.4.7) | Was Steams Shop zuletzt zu jedem deiner Spiele gesagt hat, seit wann ein Spiel weg ist und die letzten Änderungen, je Steam-Konto. Sie bleibt auf diesem PC; gekoppelte Handys können die Liste ansehen, solange du das nicht abschaltest. |
+| `addons.json` (3.4.9) | Die DLCs deiner Spiele, ihre letzten bekannten Preise, welche dir gehören und welche neu sind, je Steam-Konto. Das bleibt auf diesem PC; gekoppelte Handys dürfen die Listen ansehen, außer du schaltest das ab. |
 | `downloads.json` (3.4.6) | Welche Spiele Steam geladen hat, mit Größe, Dauer und Tempo, ein Jahr lang, wenn du nichts anderes wählst. Sie bleibt auf diesem PC; gekoppelte Handys können sie ansehen, solange du das nicht abschaltest. |
 | `friend_status.json` (3.2.9) | Dein Steam-Status von vor dem Lauf, je Steam-Konto, damit er auch nach einem Absturz zurückkommt. Er bleibt auf diesem PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Deine Abzeichen, die Karten darin und was die fehlenden auf dem Markt kosten. |

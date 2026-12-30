@@ -40,6 +40,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por todas l
 | `trophies.json` (3.4.3) | Tus logros desbloqueados con su nombre y su rareza, una lista por cuenta de Steam. Se queda en este PC; los móviles emparejados pueden verla mientras no lo desactives. |
 | `shame_pile.json` (3.4.4) | Los estados que has fijado a mano y la altura de la pila cada día, por cuenta de Steam. Se queda en este PC; los móviles vinculados pueden ver la pila si no lo desactivas. |
 | `gone_games.json` (3.4.7) | Lo último que dijo la tienda de Steam sobre cada uno de tus juegos, desde cuándo falta un juego y los últimos cambios, por cuenta de Steam. Se queda en este PC; los móviles vinculados pueden ver la lista si no lo desactivas. |
+| `addons.json` (3.4.9) | Los DLC de tus juegos, sus últimos precios conocidos, cuáles tienes y cuáles son nuevos, por cuenta de Steam. Se queda en este PC; los móviles vinculados pueden ver las listas salvo que lo desactives. |
 | `downloads.json` (3.4.6) | Qué juegos ha descargado Steam, con tamaño, duración y velocidad, durante un año si no eliges otra cosa. Se queda en este PC; los móviles vinculados pueden verlo si no lo desactivas. |
 | `friend_status.json` (3.2.9) | Tu estado de Steam anterior a la sesión, por cada cuenta de Steam, para que vuelva incluso tras un bloqueo. Se queda en este PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Tus insignias, sus cromos y lo que cuestan en el mercado los que faltan. |

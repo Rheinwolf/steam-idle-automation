@@ -270,6 +270,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Ook op Android en iPhone:** de pagina ‘Niet meer te koop’ in de bibliotheek toont dezelfde lijst. De telefoon bewaart er niets van.
 - Je opent hem met de knop ‘Niet meer te koop’ op de pagina ‘Statistieken’. Het kost één vraag aan Steam per 200 games, zonder sleutel en zonder aanmelding. Demo's, testversies en hulpprogramma's blijven weg, tenzij je ze wilt zien. De lijst is op te slaan als CSV-tabel.
 
+## 🧩 Zien welke DLC's je games missen en wat ze kosten (3.4.9)
+
+- **Wat er ontbreekt:** ‘DLC's van je games’ toont de DLC's van je games die niet op je account staan, met de prijs van vandaag, de korting en de dag waarop de aanbieding afloopt. Je kunt wisselen tussen: Alle ontbrekende, In de aanbieding, Gratis, Nieuw, Games.
+- **Hoe compleet elke game is:** bij de games zie je hoeveel van hun DLC's je hebt en wat de ontbrekende samen kosten, vandaag en zonder korting.
+- **Er wordt niet gegokt:** wat van jou is, staat in Steams licentielijst op deze pc. Ontbreekt die, dan zegt de pagina dat in plaats van alles als ontbrekend te tonen.
+- **Meldingen alleen als je wilt:** wanneer er een nieuwe DLC voor een van je games uitkomt of er een in de aanbieding is, vanaf een korting en tot een prijs naar keuze. Elke aanbieding wordt één keer gemeld. Uit totdat je het aanzet.
+- **Ook op Android en iPhone:** de pagina ‘DLC's van je games’ in de bibliotheek toont dezelfde lijsten. De telefoon slaat er niets van op.
+- Je opent het met de knop ‘DLC's van je games’ op de pagina ‘Statistieken’. Het kost één vraag aan Steam per 200 games en per 200 DLC's, zonder sleutel en zonder aanmelding. Het programma koopt nooit iets: dubbelklikken opent alleen de winkelpagina. De lijsten zijn als CSV-tabel op te slaan.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

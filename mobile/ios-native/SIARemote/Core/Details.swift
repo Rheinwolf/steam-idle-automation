@@ -486,6 +486,8 @@ enum Route: Hashable {
     case downloads
     /// What can no longer be bought (v3.4.7).
     case gone
+    /// The DLCs of the own games (v3.4.9).
+    case addons
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -529,6 +531,7 @@ enum Route: Hashable {
         case "pile": self = .pile
         case "downloads": self = .downloads
         case "gone": self = .gone
+        case "addons": self = .addons
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.9] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_addons.py`, `tests/test_qt_addons.py`)
+
 ## [3.4.8] – 2026-12-30
 
 ### Corrigido – O idle sempre volta depois de um download, e “Parar tudo” alcança cada pergunta ao Steam

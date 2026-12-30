@@ -29,12 +29,12 @@ DISCORD, TELEGRAM, HOME, WEB = TARGETS = ("discord", "telegram", "home", "web")
 # kind: the text that names it in the settings
 KINDS = {"game": "pp_tell_game", "finished": "pp_tell_finished", "stopped": "pp_tell_stopped",
          "standby": "pp_tell_standby", "free": "pp_tell_free", "event": "pp_tell_notice", "check": "tw_title",
-         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "release": "cal_title", "news": "gn_title", "party": "pty_section", "perfect": "perfect_title", "paid": "paid_title", "cards": "cw_title", "wish": "wish_title", "saves": "asv_title", "level": "lv_title", "steam": "sc_title", "shots": "ssg_title", "room": "room_title", "diary": "diary_title", "trophy": "trophy_title", "pile": "pile_title", "download": "dl_title", "gone": "gone_title",
+         "limit": "lw_title", "net": "net_title", "morning": "mr_title", "price": "mw_title", "giveaway": "gw_title", "release": "cal_title", "news": "gn_title", "party": "pty_section", "perfect": "perfect_title", "paid": "paid_title", "cards": "cw_title", "wish": "wish_title", "saves": "asv_title", "level": "lv_title", "steam": "sc_title", "shots": "ssg_title", "room": "room_title", "diary": "diary_title", "trophy": "trophy_title", "pile": "pile_title", "download": "dl_title", "gone": "gone_title", "addon": "addon_title",
          "power": "pw_title",
          "started": "pp_tell_started"}
 DEFAULT_KINDS = tuple(KINDS)[:-1]
 ICONS = {"game": "🎮", "finished": "✅", "stopped": "⚠️", "standby": "⏳", "free": "🎁", "event": "🔔", "check": "🪤",
-         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "release": "📅", "news": "📰", "party": "🎉", "perfect": "💯", "paid": "🧾", "cards": "🃏", "wish": "💝", "saves": "💾", "level": "🏅", "steam": "🩺", "shots": "📸", "room": "💽", "diary": "📔", "trophy": "🏆", "pile": "📚", "download": "⬇️", "gone": "🪦", "power": "🌙", "started": "▶️", "test": "🎉"}
+         "limit": "🚦", "net": "📶", "morning": "🌅", "price": "🏷️", "giveaway": "🎁", "release": "📅", "news": "📰", "party": "🎉", "perfect": "💯", "paid": "🧾", "cards": "🃏", "wish": "💝", "saves": "💾", "level": "🏅", "steam": "🩺", "shots": "📸", "room": "💽", "diary": "📔", "trophy": "🏆", "pile": "📚", "download": "⬇️", "gone": "🪦", "addon": "🧩", "power": "🌙", "started": "▶️", "test": "🎉"}
 COLOURS = {"finished": 0x2ECC71, "party": 0xF1C40F, "level": 0xF1C40F, "perfect": 0xE67E22, "game": 0x2ECC71, "test": 0x2ECC71, "free": 0x9B59B6, "giveaway": 0x9B59B6, "stopped": 0xE67E22,
            "check": 0xE67E22, "steam": 0xE67E22, "room": 0xE67E22, "limit": 0xE67E22, "net": 0xE67E22}
 BLUE = 0x3498DB

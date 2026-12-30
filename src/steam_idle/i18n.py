@@ -3670,6 +3670,12 @@ from .i18n_gone import TEXTS as _GONE_TEXTS  # noqa: E402
 for _lang, _texts in _GONE_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.4.9: the DLCs of the own games, also in its own file (all 17 languages)
+from .i18n_addons import TEXTS as _ADDON_TEXTS  # noqa: E402
+
+for _lang, _texts in _ADDON_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.3.1: the card watch, also in its own file (all 17 languages)
 from .i18n_card_watch import TEXTS as _CARD_WATCH_TEXTS  # noqa: E402
 

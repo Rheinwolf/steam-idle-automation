@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_level, remote_paid, remote_pile, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_level, remote_paid, remote_pile, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -49,6 +49,7 @@ from .trophies_desk import TrophyDesk
 from .pile_desk import PileDesk
 from .downloads_desk import DownloadsDesk
 from .gone_desk import GoneDesk
+from .addon_desk import AddonDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -298,6 +299,11 @@ class Engine(BoomMixin, RankMixin):
             log=self.log, post=self.post, changed=lambda: self._emit("gone", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("gone", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self.addons = AddonDesk(
+            lambda: self.settings, lambda: self.t, games=lambda: self.games, owned=self._on_account,
+            log=self.log, post=self.post, changed=lambda: self._emit("addons", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("addon", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.level = LevelDesk(
             lambda: self.settings, lambda: self.t, self.card_buy, log=self.log, post=self.post, changed=lambda: self._emit("level", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("level", *note),
@@ -362,6 +368,7 @@ class Engine(BoomMixin, RankMixin):
         self.pile.options_changed()
         self.downloads.options_changed()
         self.gone.options_changed()
+        self.addons.options_changed()
         self.level.options_changed()
         self.steam_check.options_changed()
         self.power.options_changed()
@@ -665,6 +672,7 @@ class Engine(BoomMixin, RankMixin):
         self.pile.close()
         self.downloads.close()
         self.gone.stop()
+        self.addons.stop()
         self.level.stop()
         self.steam_check.stop()
         for th in threads:
@@ -727,6 +735,7 @@ class Engine(BoomMixin, RankMixin):
             self.steam_check.tick(now)
             self.trophies.tick(now)
             self.gone.tick(now)
+            self.addons.tick(now)
         self.save_guard.tick(now)
         self.shot_guard.tick(now)
         self.room.tick(now)
@@ -803,6 +812,7 @@ class Engine(BoomMixin, RankMixin):
         self.pile.other_account()
         self.downloads.other_account()
         self.gone.other_account()
+        self.addons.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.log(self.t("acc_external", name=active))
@@ -1896,6 +1906,15 @@ class Engine(BoomMixin, RankMixin):
         """v3.4.7, any thread: the games that can no longer be bought, see ``remote_gone``."""
         return remote_gone.answer(self.gone, ask)
 
+    def remote_addons(self, ask: dict[str, str]) -> dict:
+        """v3.4.9, any thread: the DLCs of the own games, see ``remote_addons``."""
+        return remote_addons.answer(self.addons, ask)
+
+    def _on_account(self) -> Optional[set[int]]:
+        """v3.4.9, any thread: every AppID on the account, DLCs as well. ``None``: neither Steam's list of licences nor a web login is there."""
+        apps, subs, history = self.free.owned()
+        return apps | history.appids if subs else None
+
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         """v3.3.7, any thread: the Steam check, see ``remote_steam_check``."""
         return remote_steam_check.answer(self.steam_check, ask, self.settings.language)
@@ -2033,7 +2052,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "downloads:dl_look": lambda: self.downloads.start(), "gone:trophy_look": lambda: self.gone.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "downloads:dl_look": lambda: self.downloads.start(), "gone:trophy_look": lambda: self.gone.start(), "addons:trophy_look": lambda: self.addons.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -2146,6 +2165,8 @@ class Engine(BoomMixin, RankMixin):
             return self.downloads.action(action, body)
         if action.startswith("gone_"):          # v3.4.7
             return self.gone.action(action)
+        if action.startswith("addon_"):         # v3.4.9
+            return self.addons.action(action)
         if action.startswith("level_"):         # v3.3.5
             return self.level.action(action, body)
         if action.startswith("check_"):         # v3.3.7

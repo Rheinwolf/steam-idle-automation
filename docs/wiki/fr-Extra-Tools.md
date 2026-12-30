@@ -270,6 +270,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Aussi sur Android et iPhone :** la page « Plus en vente » dans la bibliothèque montre la même liste. Le téléphone n'en garde rien.
 - Vous l'ouvrez avec le bouton « Plus en vente » sur la page « Statistiques ». Il faut une question à Steam pour 200 jeux, sans clé ni connexion. Démos, versions de test et outils sont laissés de côté sauf si vous voulez les voir. La liste s'enregistre en tableau CSV.
 
+## 🧩 Voir quels DLC manquent à tes jeux et combien ils coûtent (3.4.9)
+
+- **Ce qui manque :** « DLC de tes jeux » liste les DLC de tes jeux qui ne sont pas sur ton compte, avec le prix du jour, la remise et le jour où la promotion se termine. Tu peux passer de l'une à l'autre de ces listes : Tous les manquants, En promotion, Gratuits, Nouveaux, Jeux.
+- **À quel point chaque jeu est complet :** pour chaque jeu, tu vois combien de ses DLC tu as et ce que coûtent ensemble ceux qui manquent, aujourd'hui et sans remise.
+- **Rien n'est deviné :** ce que tu possèdes figure dans la liste des licences de Steam sur ce PC. Si elle manque, la page le dit au lieu de tout présenter comme manquant.
+- **Des messages seulement si tu veux :** quand un nouveau DLC sort pour un de tes jeux ou quand l'un d'eux est en promotion, à partir d'une remise et jusqu'à un prix que tu choisis. Chaque offre est signalée une seule fois. Désactivé tant que tu ne l'actives pas.
+- **Aussi sur Android et iPhone :** la page « DLC de tes jeux » de la bibliothèque montre les mêmes listes. Le téléphone n'en enregistre rien.
+- Tu l'ouvres avec le bouton « DLC de tes jeux » de la page « Statistiques ». Il faut une question à Steam par 200 jeux et par 200 DLC, sans clé ni connexion. Le programme n'achète jamais rien : un double clic ouvre seulement la page du magasin. Les listes peuvent être enregistrées en tableau CSV.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

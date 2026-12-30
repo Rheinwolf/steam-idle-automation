@@ -1610,6 +1610,24 @@ go_err_net	Steam did not answer. The program tries again later.
 go_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
 go_err_changed	Steam's shop says next to nothing about your games right now, or that most of them are gone. That is very likely a hiccup, so nothing was noted.
 go_phone	Your PC asks Steam and sends the list. This phone saves none of it.
+ad_title	DLCs of your games
+ad_hint	Shows which DLCs your games are missing, what they cost today and which are on sale. The program never buys anything; it only opens the store page.
+ad_progress	Steam is being asked: %1$s of %2$s games and DLCs
+ad_sum	Missing DLCs: %1$s in %2$s games, %3$s of them on sale.
+ad_sum_cost	All of them together: %1$s.
+ad_sum_save	All of them together: %1$s instead of %2$s.
+ad_unsure	This PC does not know which DLCs you own, because Steam's list of licences is missing. So the list also names some that you have.
+ad_show_all	All missing
+ad_show_sale	On sale
+ad_show_free	Free
+ad_show_news	New
+ad_show_games	Games
+ad_state_free	free
+ad_state_soon	announced
+ad_state_off	cannot be bought
+ad_have	%1$s of %2$s
+ad_left	Missing
+ad_err_changed	Steam's shop says next to nothing about the DLCs right now. That is very likely a hiccup, so the last known list stays.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Zien welke DLC's je games missen en wat ze kosten (3.4.9)
+
+- **Ook op Android en iPhone:** de pagina ‘DLC's van je games’ in de bibliotheek toont dezelfde lijsten. De telefoon slaat er niets van op.
+- De telefoon krijgt de namen en prijzen van de ontbrekende DLC's en hoeveel DLC's je per game hebt. Verborgen games blijven buiten beeld.
+
 ## Zien welke van je games niet meer te koop zijn (3.4.7)
 
 - **Ook op Android en iPhone:** de pagina ‘Niet meer te koop’ in de bibliotheek toont dezelfde lijst. De telefoon bewaart er niets van.

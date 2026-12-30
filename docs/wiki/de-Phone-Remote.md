@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Sehen, welche DLCs deinen Spielen fehlen und was sie kosten (3.4.9)
+
+- **Auch auf Android und iPhone:** Die Seite „DLCs deiner Spiele“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon.
+- Das Handy bekommt die Namen und Preise der fehlenden DLCs und wie viele DLCs du je Spiel hast. Ausgeblendete Spiele bleiben draußen.
+
 ## Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt (3.4.7)
 
 - **Auch auf Android und iPhone:** Die Seite „Nicht mehr zu kaufen“ in der Bibliothek zeigt dieselbe Liste. Das Handy speichert nichts davon.

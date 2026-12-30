@@ -1610,6 +1610,24 @@ go_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
 go_err_limit	A Steam já recebeu consultas demais por enquanto. Dá para continuar em 15 minutos.
 go_err_changed	A loja da Steam quase não diz nada sobre seus jogos agora, ou diz que a maioria sumiu. Muito provavelmente é uma falha passageira, então nada foi anotado.
 go_phone	Seu PC consulta a Steam e envia a lista. Este celular não guarda nada disso.
+ad_title	DLCs dos seus jogos
+ad_hint	Mostra quais DLCs faltam nos seus jogos, quanto custam hoje e quais estão em promoção. O programa nunca compra nada, só abre a página da loja.
+ad_progress	Consultando a Steam: %1$s de %2$s jogos e DLCs
+ad_sum	DLCs que faltam: %1$s em %2$s jogos, %3$s deles em promoção.
+ad_sum_cost	Todos juntos: %1$s.
+ad_sum_save	Todos juntos: %1$s em vez de %2$s.
+ad_unsure	Este PC não sabe quais DLCs você tem, porque falta a lista de licenças da Steam. Por isso a lista inclui alguns que você já tem.
+ad_show_all	Todos os que faltam
+ad_show_sale	Em promoção
+ad_show_free	Grátis
+ad_show_news	Novos
+ad_show_games	Jogos
+ad_state_free	grátis
+ad_state_soon	anunciado
+ad_state_off	não está à venda
+ad_have	%1$s de %2$s
+ad_left	Faltam
+ad_err_changed	A loja da Steam quase não diz nada sobre os DLCs agora. Muito provavelmente é uma falha passageira, então fica a última lista conhecida.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

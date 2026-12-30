@@ -218,7 +218,7 @@ class QtStopTests(unittest.TestCase):
     def test_what_asks_steam_about_the_library_listens_too(self) -> None:
         """v3.4.8: the games that can no longer be bought were neither counted nor stopped, and began again by themselves."""
         engine = self.engine
-        desks = engine.gone, engine.trophies
+        desks = engine.gone, engine.trophies, engine.addons
         for desk in desks:
             desk.stop, desk.tick = mock.Mock(), mock.Mock()
             self.addCleanup(delattr, desk, "stop")
@@ -229,6 +229,10 @@ class QtStopTests(unittest.TestCase):
         self.assertEqual(engine.stop_counts()["scans"], before + 1)
         self.assertTrue(engine._account_unfinished())
         engine.gone._thread = None
+        engine.addons._thread, engine.addons._asking = threading.current_thread(), True
+        self.assertEqual(engine.stop_counts()["scans"], before + 1)
+        self.assertTrue(engine._account_unfinished())
+        engine.addons._thread = None
         self.on_engine(engine.stop_all)
         for desk in desks:
             desk.stop.assert_called_once()

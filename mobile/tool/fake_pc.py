@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -145,6 +145,7 @@ class FakeBridge:
         self.pile = self._pile()
         self.downloads = self._downloads()
         self.gone = self._gone()
+        self.addons = self._addons()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -617,6 +618,25 @@ class FakeBridge:
     def remote_gone(self, ask: dict) -> dict:
         return remote_gone.answer(self.gone, ask)
 
+    def _addons(self) -> addon_desk.AddonDesk:
+        """v3.4.9: an invented shop with a few DLCs of these games; the rules are those of the program."""
+        now, s = time.time(), Settings(language="en", steam_id=ME, wishlist_country="DE", addon_pause=0.5, addon_soon=True)
+        paid = lambda name, price, full=0, cut=0: addons.Offer(addons.PAID, 4, name, price, full or price, cut, now + 5 * 86_400 if cut else 0.0, now - 90 * 86_400, "EUR")  # noqa: E731
+        lists = {GAMES[0][0]: [9001, 9002, 9003], GAMES[1][0]: [9011, 9012], GAMES[4][0]: [9041, 9042]}
+        shop = {9001: paid("Shadow of the Sun", 1999, 3999, 50), 9002: paid("Night Shift", 499), 9003: addons.Offer(addons.FREE, 4, "Welcome Gift"), 9011: paid("Extra Levels", 249, 999, 75), 9012: paid("Hats", 99),
+                9041: paid("More Rain", 799), 9042: addons.Offer(addons.SOON, 4, "Even More Rain")}
+        book = addons.Book(now - 3 * 86_400, "DE")
+        book.learn_lists(lists, {**lists, GAMES[0][0]: [9001, 9002]}, now - 3 * 86_400)
+        book.learn_lists([GAMES[0][0]], lists, now - 2 * 86_400)            # the third one is new
+        book.learn(shop, now - 2 * 86_400)
+        book.know({9002, 9012})
+        addons.save(Path(self.folder.name) / addons.FILE, {ME: book})
+        return addon_desk.AddonDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)], owned=lambda: {9002, 9012}, log=self.feed.append, post=lambda fn: fn(),
+                                    changed=lambda: None, owner=lambda _s: ME, lists=lambda appids, _c: {a: lists[a] for a in appids if a in lists}, offers=lambda appids, _c, _l: {a: shop[a] for a in appids})
+
+    def remote_addons(self, ask: dict) -> dict:
+        return remote_addons.answer(self.addons, ask)
+
     def remote_pile(self, ask: dict) -> dict:
         return remote_pile.answer(self.pile, ask)
 
@@ -678,6 +698,8 @@ class FakeBridge:
             return self.diary.action(action)
         if action.startswith("gone_"):
             return self.gone.action(action)
+        if action.startswith("addon_"):
+            return self.addons.action(action)
         if action.startswith("pile_"):
             return self.pile.action(action, body)
         if action.startswith("down_"):

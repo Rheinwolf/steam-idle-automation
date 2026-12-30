@@ -1610,6 +1610,24 @@ go_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
 go_err_limit	Steam a reçu assez de demandes pour l'instant. Reprise possible dans 15 minutes.
 go_err_changed	La boutique Steam ne dit presque rien de tes jeux en ce moment, ou que la plupart ont disparu. C'est très probablement un raté, donc rien n'a été noté.
 go_phone	Ton PC interroge Steam et envoie la liste. Ce téléphone n'enregistre rien.
+ad_title	DLC de tes jeux
+ad_hint	Montre les DLC qui manquent à tes jeux, leur prix du jour et ceux en promotion. Le programme n'achète jamais rien, il ouvre seulement la page de la boutique.
+ad_progress	Steam est interrogé : %1$s jeux et DLC sur %2$s
+ad_sum	DLC manquants : %1$s dans %2$s jeux, dont %3$s en promotion.
+ad_sum_cost	Tous ensemble : %1$s.
+ad_sum_save	Tous ensemble : %1$s au lieu de %2$s.
+ad_unsure	Ce PC ne sait pas quels DLC tu possèdes, car la liste des licences de Steam manque. La liste en contient donc que tu as déjà.
+ad_show_all	Tous les manquants
+ad_show_sale	En promotion
+ad_show_free	Gratuits
+ad_show_news	Nouveaux
+ad_show_games	Jeux
+ad_state_free	gratuit
+ad_state_soon	annoncé
+ad_state_off	pas en vente
+ad_have	%1$s sur %2$s
+ad_left	Manquants
+ad_err_changed	La boutique Steam ne dit presque rien des DLC en ce moment. C'est très probablement un raté, donc la dernière liste connue reste.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)
