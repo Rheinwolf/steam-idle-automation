@@ -92,6 +92,15 @@ Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en ope
 - **Ook op Android en iPhone:** de pagina “Steam-level” in de bibliotheek toont level, doel en lijst. Telefoons die de pc mogen bedienen, kunnen hem opnieuw bij Steam laten kijken en goedkopere sets laten zoeken. Op de pc kies je welke telefoons dit zien.
 - Nodig zijn je Steam Web API-sleutel en een openbaar profiel, en voor de weg met kaarten ook je aanmelding op de website van Steam. Als je wilt, kijkt het programma regelmatig en meldt het elk nieuw level; standaard staat dat uit.
 
+## 🩺 De Steam-controle merkt het als Steam iets verandert (3.3.7)
+
+- **Wat hij doet:** Steam verbouwt zijn pagina's soms zonder iets te zeggen, en dan blijft een lijst in dit programma leeg. Het venster “Steam-check” op het tabblad Free Packages stelt Steam de 26 vragen die het programma anders ook stelt, en toont bij elke vraag of het antwoord klopt en wat het nodig heeft.
+- **Hij zegt wat er echt aan de hand is:** Heeft Steam iets veranderd, is je aanmelding verlopen, wordt je Web API-sleutel niet geaccepteerd, is je profiel privé of heeft Steam even een storing? Elke regel heeft uitleg in gewone woorden en wat je kunt doen.
+- **Een verslag om te kopiëren:** één knop kopieert het resultaat als tekst, zodat een reparatie meteen op de juiste plek begint. Er staat geen sleutel, geen accountnaam en niets uit je antwoorden in.
+- **Vanzelf, als je wilt:** het programma kijkt regelmatig en meldt het als Steam anders antwoordt, en nog eens als het weer werkt. Het meldt pas iets als een tweede controle hetzelfde vindt; een korte hapering blijft stil. Standaard staat dit uit.
+- **Ook op Android en iPhone:** de pagina “Steam-check” in de bibliotheek toont elke regel, met bovenaan wat aandacht nodig heeft. Telefoons die de pc mogen bedienen, kunnen een controle starten. Op de pc kies je welke telefoons dit zien.
+- Hij leest alleen: er wordt niets gekocht, verkocht of veranderd. Vragen die je sleutel of je aanmelding nodig hebben, vervallen als die er niet zijn, en je kunt elke vraag uitzetten.
+
 ## 💖 Verlanglijst en koopjesalarm (0.7.5)
 *Verlanglijst …* op het tabblad Free Packages: je verlanglijst met prijzen van vandaag, kortingen en einde van de actie. Het **koopjesalarm** kijkt elke N uur (`wishlist_check_hours`) en schrijft een logregel als een game je minimale korting (`wishlist_min_discount`, standaard 50 %) of prijsgrens (`wishlist_max_price`) haalt. Elke prijs wordt één keer gemeld.
 

@@ -19,7 +19,7 @@ import tempfile
 import time
 import urllib.request
 from dataclasses import dataclass, field
-from typing import Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 from .ach_sets import LINE as SETS_LINE, Group
 
@@ -129,12 +129,12 @@ def parse_global_percentages(payload: dict) -> dict[str, float]:
     return out
 
 
-def fetch_global_percentages(appid: int, timeout: float = 15.0) -> dict[str, float]:
+def fetch_global_percentages(appid: int, timeout: float = 15.0, opener: Any = None) -> dict[str, float]:
     """Global unlock rate per API name; empty when Steam has none (or no network)."""
     req = urllib.request.Request(GLOBAL_PERCENT_URL.format(appid=int(appid)),
                                  headers={"User-Agent": "SteamIdleAutomation"})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with (opener or urllib.request.urlopen)(req, timeout=timeout) as resp:
             return parse_global_percentages(json.loads(resp.read().decode("utf-8", "replace")))
     except Exception:
         return {}

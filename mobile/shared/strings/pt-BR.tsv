@@ -1370,6 +1370,38 @@ sl_err_key	O Steam não aceita a chave Web API.
 sl_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.
 sl_err_private	O Steam não mostra insígnias desta conta. O perfil precisa ser público.
 sl_err_nokey	Para isso é preciso sua chave da Web API do Steam (Configurações → Conta).
+ck_title	Verificação do Steam
+ck_hint	Às vezes o Steam muda suas páginas sem avisar e então algo neste programa fica vazio. A verificação faz ao Steam todas as perguntas que o programa costuma fazer e diz qual resposta mudou. Ela só lê: nada é comprado, vendido ou resgatado.
+ck_look	Verificar agora
+ck_copy	Copiar relatório
+ck_running	Perguntando ao Steam …
+ck_step	Pergunta %1$s de %2$s: %3$s
+ck_sum_good	%1$s de %2$s respostas estão como esperado
+ck_sum_changed	diferentes: %1$s
+ck_sum_trouble	sem resposta útil: %1$s
+ck_sum_skipped	não perguntadas: %1$s
+ck_col_uses	O que precisa disso
+ck_col_good	Última vez certo
+ck_slow_tag	lento
+ck_s_new	Ainda não perguntado
+ck_p_price	Preços da loja
+ck_p_search	Busca de jogos grátis
+ck_p_market	Preços do mercado
+ck_p_library	Seus jogos e as horas
+ck_p_level	Seu nível e suas insígnias
+ck_p_friends	Sua lista de amigos
+ck_p_history	Seu histórico de compras
+ck_p_badges	Sua página de insígnias e cartas
+ck_s_ok	Como esperado
+ck_s_changed	O Steam responde diferente
+ck_s_down	O Steam está com falha
+ck_w_changed	O Steam provavelmente mudou algo. O que precisa desta resposta pode ficar vazio até uma atualização do programa. O relatório copiado ajuda a consertar.
+ck_w_down	A falha é do Steam. Principalmente às terças, o Steam faz manutenção nos servidores.
+ck_g_public	Aberto a todos
+ck_g_key	Com sua chave Web API
+ck_g_login	Com seu login no site do Steam
+ck_at	Última verificação: %1$s
+ck_phone	A página só mostra quais respostas estão como esperado, nunca o que dizem.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

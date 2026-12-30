@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Neu – Der Steam-Check merkt, wenn Steam etwas umbaut
+- **Was er macht:** Steam baut seine Seiten manchmal um, ohne ein Wort zu sagen, und dann bleibt in diesem Programm eine Liste leer. Das Fenster „Steam-Check“ im Tab Free Packages stellt Steam die 26 Fragen, die das Programm sonst auch stellt, und zeigt bei jeder, ob die Antwort wie erwartet ist und wer sie braucht.
+- **Er sagt dir, woran es wirklich liegt:** Hat Steam etwas umgebaut, ist deine Anmeldung abgelaufen, wird dein Web-API-Key nicht angenommen, ist dein Profil verborgen oder hat Steam gerade eine Störung? Zu jeder Zeile gibt es eine Erklärung in einfachen Worten und was du tun kannst.
+- **Ein Bericht zum Kopieren:** Ein Knopf kopiert das Ergebnis als Text, damit eine Reparatur gleich an der richtigen Stelle anfängt. Darin steht kein Key, kein Kontoname und nichts aus deinen Antworten.
+- **Auf Wunsch von selbst:** Das Programm sieht regelmäßig nach und meldet sich, wenn Steam anders antwortet, und noch einmal, wenn es wieder geht. Es meldet erst, wenn ein zweites Nachsehen dasselbe findet; ein kurzer Schluckauf bleibt still. Das ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Steam-Check“ in der Bibliothek zeigt jede Zeile, und was Aufmerksamkeit braucht, steht zuerst. Handys, die den PC steuern dürfen, können eine Prüfung starten. Am PC wählst du, welche Handys das sehen.
+- Er liest nur: Es wird nichts gekauft, verkauft oder geändert. Fragen, die deinen Key oder deine Anmeldung brauchen, fallen weg, wenn beides fehlt, und jede lässt sich abwählen.
+
 ## [3.3.5] – 2026-12-30
 
 ### Neu – Dein Steam-Level und der billigste Weg nach oben

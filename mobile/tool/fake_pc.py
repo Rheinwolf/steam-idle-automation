@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_saves, remote_wishes, save_guard_desk, savegames, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_saves, remote_steam_check, remote_wishes, save_guard_desk, savegames, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -136,6 +136,11 @@ class FakeBridge:
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
+        answers = {p.id: steam_check.Found(steam_check.OK, 3, 200, "json", 14_000, 120 + 30 * i) for i, p in enumerate(steam_check.PROBES)}          # v3.3.7: an invented Steam that has rebuilt one page
+        answers |= {"market": steam_check.Found(steam_check.CHANGED, 0, 200, "page", 51_000, 400), "tags": steam_check.Found(steam_check.DOWN, 0, 503, "", 0, 60), "family": steam_check.Found(steam_check.EMPTY, 0, 200, "json", 60, 90)}
+        self.asked_steam = Settings(steam_id=ME)
+        self.steam_check = steam_check_desk.CheckDesk(lambda: self.asked_steam, lambda: Translator("en"), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, owner=lambda _s: ME,
+                                                      look=lambda _access, wanted, **_: {i: f for i, f in answers.items() if i in wanted})
         plans.adopt(self.settings)                                # v3.1.7: what is played, as blocks
         self.news = None                                          # main() makes it, in a folder of its own
         for i in range(236):
@@ -506,6 +511,9 @@ class FakeBridge:
     def remote_saves(self, ask: dict) -> dict:
         return remote_saves.answer(self.save_guard, ask)
 
+    def remote_steam_check(self, ask: dict) -> dict:
+        return remote_steam_check.answer(self.steam_check, ask, "en")
+
     def remote_level(self, ask: dict) -> dict:
         return remote_level.answer(self.level, ask)
 
@@ -523,6 +531,8 @@ class FakeBridge:
             return {"ok": self.paid.start()}
         if action.startswith("wish_"):
             return self.wishes.action(action, body)
+        if action.startswith("check_"):
+            return self.steam_check.action(action, body)
         if action.startswith("level_"):
             return self.level.action(action, body)
         if action.startswith("saves_"):

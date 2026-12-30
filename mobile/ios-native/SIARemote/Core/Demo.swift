@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "level", "action:level_look", "action:level_prices", "action:level_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -85,6 +85,7 @@ final class Demo: @unchecked Sendable {
         case "wishes": return wishes(q)
         case "saves": return saves(q)
         case "level": return level(q)
+        case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
@@ -213,7 +214,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -611,6 +612,39 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the Steam check (v3.3.7): eight invented answers; a new look takes half a second for each
+    private var checkAt: Date?
+    private var checkOne = ""
+    private struct Asked { let id: String, group: String, uses: String, state: String, ms: Int }
+
+    private func steamCheck() -> JSON {
+        let all = [Asked(id: "price", group: "public", uses: "wp_title", state: "ok", ms: 210), Asked(id: "search", group: "public", uses: "sec_free", state: "ok", ms: 11_400),
+                   Asked(id: "market", group: "public", uses: "buy_title", state: "changed", ms: 180), Asked(id: "library", group: "key", uses: "sec_library", state: "ok", ms: 640),
+                   Asked(id: "level", group: "key", uses: "sl_title", state: "ok", ms: 150), Asked(id: "friends", group: "key", uses: "fc_title", state: "ok", ms: 170),
+                   Asked(id: "history", group: "login", uses: "pay_title", state: "down", ms: 90), Asked(id: "badges", group: "login", uses: "cards_open", state: "ok", ms: 480)]
+        let todo = all.filter { checkOne.isEmpty || $0.id == checkOne }, now = Date(), step = checkAt.map { max(0, Int(now.timeIntervalSince($0) / 0.5)) } ?? todo.count, running = step < todo.count
+        let at = running ? began - 3600 : checkAt.map { Int($0.timeIntervalSince1970) } ?? began - 3600
+        func tech(_ a: Asked) -> String { a.state == "down" ? "HTTP 503 · \(a.ms) ms" : "HTTP 200 · \(a.group == "login" || a.id == "market" ? "page" : "json") · 14 kB · \(a.ms) ms" }
+        var report = [t("ck_title")]
+        for group in ["public", "key", "login"] {
+            report += ["", t("ck_g_\(group)")]
+            for a in all where a.group == group {
+                let mark = a.state == "ok" ? "✓" : a.state == "changed" ? "✗" : "!"
+                report.append("  \(mark) \(t("ck_p_\(a.id)")) [\(a.id)]: \(t("ck_s_\(a.state)")) (\(tech(a)))")
+            }
+        }
+        let items: [JSON] = all.map { a in
+            let fine = a.state == "ok"
+            var out: JSON = ["id": a.id, "group": a.group, "name": t("ck_p_\(a.id)"), "uses": t(a.uses), "state": a.state, "text": t("ck_s_\(a.state)"), "why": fine ? "" : t("ck_w_\(a.state)")]
+            out["tech"] = tech(a); out["n"] = 0; out["slow"] = a.ms > 10_000; out["at"] = at; out["since"] = at; out["good"] = fine ? at : began - 90_000
+            return out
+        }
+        var out: JSON = ["ok": true, "at": at, "now": Int(now.timeIntervalSince1970), "running": running, "asking": running ? t("ck_p_\(todo[step].id)") : "", "n": running ? step + 1 : 0, "of": running ? todo.count : 0]
+        out["on"] = true; out["hours"] = 24; out["good"] = all.filter { $0.state == "ok" }.count; out["changed"] = 1; out["trouble"] = 1; out["skipped"] = 0
+        out["groups"] = ["public": t("ck_g_public"), "key": t("ck_g_key"), "login": t("ck_g_login")] as JSON; out["items"] = items; out["report"] = report.joined(separator: "\n")
+        return out
+    }
+
     // the savegame backups (v3.3.4): invented games, and nothing is ever written
     private var saveAt: Date? // a backup was asked for; the invented one takes three seconds
     private var saveLast: JSON?
@@ -954,6 +988,8 @@ final class Demo: @unchecked Sendable {
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()
+        case "check_look": checkAt = Date(); checkOne = J.s(body["probe"])
+        case "check_stop": checkAt = nil
         case "level_prices": shopJob = "prices"; shopAt = Date(); shopKeys = Set(shelf.filter { !$0.foil && (!$0.priced || $0.opened > 0) }.map(key))
         case "level_stop": shopJob = ""
         case "wish_set":

@@ -322,11 +322,11 @@ class _NoOtherPlace(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch(url: str, timeout: float = 25.0) -> bytes:
+def fetch(url: str, timeout: float = 25.0, opener: Any = None) -> bytes:
     """Neither cookies nor anything about the person go along. ``b""`` = Steam knows no such game or news."""
     request = urllib.request.Request(url, headers={"User-Agent": "SteamIdleAutomation"})
     try:
-        with urllib.request.build_opener(_NoOtherPlace).open(request, timeout=timeout) as answer:
+        with (opener or urllib.request.build_opener(_NoOtherPlace).open)(request, timeout=timeout) as answer:
             raw = answer.read(MAX_BYTES + 1)
     except urllib.error.HTTPError as exc:
         # Steam says 403 with "{}" for a number it has no news for; a real block comes with a page.

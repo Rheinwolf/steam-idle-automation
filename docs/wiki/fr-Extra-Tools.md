@@ -92,6 +92,15 @@ Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de 
 - **Aussi sur Android et iPhone :** la page « Niveau Steam » dans la bibliothèque montre le niveau, l'objectif et la liste. Les téléphones autorisés à piloter le PC peuvent lui faire réinterroger Steam et chercher des séries moins chères. Sur le PC, vous choisissez quels téléphones la voient.
 - Il faut votre clé Steam Web API et un profil public, et pour le chemin par les cartes votre connexion au site de Steam. Si vous le souhaitez, le programme vérifie régulièrement et annonce chaque nouveau niveau ; c'est désactivé au départ.
 
+## 🩺 Le contrôle Steam remarque quand Steam change quelque chose (3.3.7)
+
+- **Ce qu'il fait :** Steam refait parfois ses pages sans rien dire, et une liste de ce programme reste alors vide. La fenêtre « Contrôle de Steam » de l'onglet Free Packages pose à Steam les 26 questions que le programme pose aussi d'habitude, et montre pour chacune si la réponse est celle attendue et ce qui en a besoin.
+- **Il dit d'où vient vraiment le problème :** Steam a-t-il changé quelque chose, votre connexion a-t-elle expiré, votre clé Web API est-elle refusée, votre profil est-il privé, ou Steam est-il en panne un moment ? Chaque ligne a une explication simple et ce que vous pouvez faire.
+- **Un rapport à copier :** un bouton copie le résultat en texte, pour qu'une réparation commence au bon endroit. Il ne contient ni clé, ni nom de compte, ni rien de vos réponses.
+- **Tout seul, si vous le souhaitez :** le programme vérifie régulièrement et prévient quand Steam répond autrement, puis quand tout remarche. Il ne parle que si une deuxième vérification trouve la même chose ; un petit raté reste silencieux. C'est désactivé au départ.
+- **Aussi sur Android et iPhone :** la page « Contrôle de Steam » dans la bibliothèque montre chaque ligne, avec d'abord ce qui mérite un coup d'œil. Les téléphones autorisés à piloter le PC peuvent lancer un contrôle. Sur le PC, vous choisissez quels téléphones la voient.
+- Il ne fait que lire : rien n'est acheté, vendu ou modifié. Les questions qui demandent votre clé ou votre connexion sont laissées de côté quand elles manquent, et chacune peut être décochée.
+
 ## 💖 Liste de souhaits et alerte promo (0.7.5)
 *Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
 

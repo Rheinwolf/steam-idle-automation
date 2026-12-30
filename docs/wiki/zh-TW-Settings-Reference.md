@@ -622,6 +622,16 @@
 | `lv_tell` | `up` | Steam 等級 – 提醒我: `up` = 每次升級時 / `goal` = 僅在達到我的目標時 / `none` = 從不 (3.3.5) |
 | `lv_desktop` | 開 | Steam 等級 – 在這台電腦上顯示訊息 (3.3.5) |
 | `lv_phone` | 開 | Steam 等級 – 在手機上顯示訊息 (3.3.5) |
+| `sc_on` | 關 | Steam 檢查 – 定期檢查 Steam (3.3.7) |
+| `sc_tell` | `changed` | Steam 檢查 – 通知內容: `changed` = 僅當 Steam 有改動時 / `all` = 登入過期、金鑰錯誤或故障時也通知 / `none` = 從不 (3.3.7) |
+| `sc_hours` | 24 | Steam 檢查 – 查看間隔（小時） [1–336] (3.3.7) |
+| `sc_sure` | 2 | Steam 檢查 – 連續多少次後才通知 [1–5] (3.3.7) |
+| `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
+| `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
+| `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
+| `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
@@ -816,6 +826,7 @@
 | `remote_wishes` (3.3.3) | `all` | 哪些手機可以查看願望單: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 清單、價格和您的心願會從這台電腦傳到這些手機，僅透過加密線路。只有可以控制的手機才能修改心願。 |
 | `remote_saves` (3.3.4) | `all` | 哪些手機可以查看存檔備份: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 只會向這些手機傳送遊戲名稱以及備份的日期和大小，絕不傳送檔案。可以控制的手機還能啟動備份。 |
 | `remote_level` (3.3.5) | `all` | 哪些手機可以查看 Steam 等級: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 會向這些手機傳送您的等級、XP 以及最便宜方案中的徽章。可以控制的手機還能讓電腦重新詢問 Steam。 |
+| `remote_steam_check` (3.3.7) | `all` | 手機可以查看 Steam 檢查: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 該頁面只顯示哪些回答符合預期，絕不顯示其中內容。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -859,7 +870,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

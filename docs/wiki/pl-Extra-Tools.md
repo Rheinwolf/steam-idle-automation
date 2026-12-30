@@ -92,6 +92,15 @@ Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwi
 - **Także na Androidzie i iPhonie:** strona „Poziom Steam” w bibliotece pokazuje poziom, cel i listę. Telefony, które mogą sterować komputerem, mogą kazać mu ponownie zapytać Steam i poszukać tańszych zestawów. Na komputerze wybierasz, które telefony to widzą.
 - Potrzebny jest twój klucz Steam Web API i publiczny profil, a do drogi przez karty także logowanie na stronie Steam. Jeśli chcesz, program sprawdza regularnie i zgłasza każdy nowy poziom; domyślnie jest to wyłączone.
 
+## 🩺 Kontrola Steam zauważa, gdy Steam coś zmieni (3.3.7)
+
+- **Co robi:** Steam czasem przebudowuje swoje strony bez słowa i wtedy jakaś lista w tym programie zostaje pusta. Okno „Kontrola Steam” w karcie Free Packages zadaje Steam 26 pytań, które program zadaje też na co dzień, i przy każdym pokazuje, czy odpowiedź jest taka jak zwykle i co jej potrzebuje.
+- **Mówi, w czym naprawdę leży problem:** czy Steam coś zmienił, wygasło twoje logowanie, klucz Web API nie jest przyjmowany, profil jest prywatny, czy Steam ma chwilową awarię? Każdy wiersz ma wyjaśnienie prostymi słowami i radę, co możesz zrobić.
+- **Raport do skopiowania:** jeden przycisk kopiuje wynik jako tekst, żeby naprawa zaczęła się od razu we właściwym miejscu. Nie ma w nim klucza, nazwy konta ani niczego z twoich odpowiedzi.
+- **Na życzenie samo:** program sprawdza regularnie i zgłasza, gdy Steam odpowiada inaczej, i jeszcze raz, gdy znów działa. Odzywa się dopiero, gdy drugie sprawdzenie znajdzie to samo; krótka czkawka przechodzi po cichu. Domyślnie jest to wyłączone.
+- **Także na Androidzie i iPhonie:** strona „Kontrola Steam” w bibliotece pokazuje każdy wiersz, a na początku to, co wymaga uwagi. Telefony, które mogą sterować komputerem, mogą uruchomić sprawdzenie. Na komputerze wybierasz, które telefony to widzą.
+- Tylko czyta: nic nie jest kupowane, sprzedawane ani zmieniane. Pytania, które wymagają klucza albo logowania, są pomijane, gdy ich brak, i każde można odznaczyć.
+
 ## 💖 Lista życzeń i alarm promocji (0.7.5)
 *Lista życzeń …* w zakładce Free Packages: twoja lista z dzisiejszymi cenami, rabatami i końcem promocji. **Alarm promocji** sprawdza co N godzin (`wishlist_check_hours`) i zapisuje wiersz w dzienniku, gdy gra osiągnie twój minimalny rabat (`wishlist_min_discount`, domyślnie 50 %) lub limit ceny (`wishlist_max_price`). Każda cena jest zgłaszana raz.
 

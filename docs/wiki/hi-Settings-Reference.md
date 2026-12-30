@@ -622,6 +622,16 @@
 | `lv_tell` | `up` | Steam लेवल – मुझे बताएँ: `up` = हर नए लेवल पर / `goal` = केवल मेरा लक्ष्य पूरा होने पर / `none` = कभी नहीं (3.3.5) |
 | `lv_desktop` | चालू | Steam लेवल – इस PC पर संदेश (3.3.5) |
 | `lv_phone` | चालू | Steam लेवल – फ़ोन पर संदेश (3.3.5) |
+| `sc_on` | बंद | Steam जाँच – Steam की नियमित जाँच करें (3.3.7) |
+| `sc_tell` | `changed` | Steam जाँच – किसकी सूचना दें: `changed` = सिर्फ़ जब Steam ने कुछ बदला हो / `all` = लॉगिन खत्म, गलत कुंजी या खराबी पर भी / `none` = कभी नहीं (3.3.7) |
+| `sc_hours` | 24 | Steam जाँच – हर (घंटे) देखें [1–336] (3.3.7) |
+| `sc_sure` | 2 | Steam जाँच – लगातार इतनी जाँचों के बाद ही बताएँ [1–5] (3.3.7) |
+| `sc_well` | चालू | Steam जाँच – फिर से चलने पर भी बताएँ (3.3.7) |
+| `sc_pause` | 1 | Steam जाँच – दो सवालों के बीच रुकना (सेकंड) [0.5–30] (3.3.7) |
+| `sc_slow` | 10 | Steam जाँच – जवाब धीमा माना जाए (सेकंड से, 0 = कभी नहीं) [0–60] (3.3.7) |
+| `sc_probes` | `all` | Steam जाँच – Steam से क्या पूछा जाए: `price` = स्टोर की कीमतें / `details` = एक गेम का विवरण / `page` = गेम का स्टोर पेज / `search` = मुफ़्त गेम की खोज / `tags` = टैग के नाम / `rare` = उपलब्धियाँ कितनी दुर्लभ हैं / `sets` = उपलब्धि सूची और उसके सेट / `news` = एक गेम की खबरें / `servers` = Steam सर्वरों की सूची / `market` = मार्केट की कीमतें / `library` = आपके गेम और उनके घंटे / `counts` = हर गेम की आपकी उपलब्धियाँ / `level` = आपका लेवल और बैज / `profile` = आपकी प्रोफ़ाइल / `wishes` = आपकी विशलिस्ट / `friends` = आपकी मित्र सूची / `owned` = आपके खाते में क्या है / `licences` = आपके लाइसेंस / `history` = आपका खरीद इतिहास / `badges` = आपका बैज पेज और कार्ड / `inventory` = आपकी इन्वेंटरी / `wallet` = आपके वॉलेट की मुद्रा और शुल्क / `listings` = मार्केट पर आपके ऑफ़र / `boosters` = बूस्टर पैक बनाने का पेज / `family` = आपका Steam परिवार / `devices` = Steam में साइन इन डिवाइस (3.3.7) |
+| `sc_desktop` | चालू | Steam जाँच – इस PC पर संदेश (3.3.7) |
+| `sc_phone` | चालू | Steam जाँच – फ़ोन पर संदेश (3.3.7) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | इनके सेव भी खोजें (अनुशंसित) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | वे गेम जिन्हें आपने खुद Steam में जोड़ा (2.5.5) |
@@ -816,6 +826,7 @@
 | `remote_wishes` (3.3.3) | `all` | कौन से फ़ोन विशलिस्ट देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. सूची, कीमतें और आपकी इच्छाएँ तब इस PC से उन फ़ोन तक सिर्फ़ एन्क्रिप्टेड लाइन से जाती हैं। इच्छा सिर्फ़ वही फ़ोन बदल सकता है जिसे नियंत्रण की अनुमति है। |
 | `remote_saves` (3.3.4) | `all` | कौन से फ़ोन सेव गेम के बैकअप देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. उन फ़ोन पर केवल गेम के नाम और बैकअप की तारीख़ और आकार जाते हैं, कभी कोई फ़ाइल नहीं। नियंत्रण वाला फ़ोन बैकअप शुरू भी कर सकता है। |
 | `remote_level` (3.3.5) | `all` | कौन से फ़ोन Steam लेवल देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. उन फ़ोन पर आपका लेवल, आपके XP और सबसे सस्ते रास्ते के बैज जाते हैं। नियंत्रण वाला फ़ोन PC से Steam को फिर से पुछवा भी सकता है। |
+| `remote_steam_check` (3.3.7) | `all` | फ़ोन Steam जाँच देख सकते हैं: `all` = सभी जोड़े गए फ़ोन / `control` = केवल “नियंत्रण” या “एडमिन” वाले फ़ोन / `admin` = केवल एडमिन फ़ोन / `off` = कोई फ़ोन नहीं, केवल यह PC. पेज सिर्फ़ दिखाता है कि कौन से जवाब उम्मीद के मुताबिक हैं, उनमें क्या लिखा है यह कभी नहीं। |
 | `remote_read_log` | चालू | “केवल देखना” वाले फ़ोन लॉग देख सकते हैं |
 | `remote_phone_note` | चालू | फ़ोन जुड़ने पर इस PC पर संदेश |
 | `remote_away_days` | 0 | इतने दिन न दिखे फ़ोन साइन ऑफ़ करें (0 = कभी नहीं) |
@@ -859,7 +870,7 @@
 | `push_day_max` | 100 | प्रतिदिन अधिकतम संदेश |
 | `push_click` | चालू | संदेश पर टैप करने से हमारा फ़ोन ऐप खुलता है |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | बंद | Discord, Telegram आदि पर संदेश – संदेश यहाँ भेजें (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0), `cards` = कार्ड पहरेदार (3.3.1), `wish` = विशलिस्ट और डील अलार्म (3.3.3), `saves` = सेव गेम का अपने-आप बैकअप (3.3.4), `level` = Steam लेवल (3.3.5) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | क्या बताया जाए: `game` = कोई गेम लक्ष्य तक पहुँचा, `finished` = सब पूरा, `stopped` = काम बाकी रहते रुका, `standby` = नए गेम का इंतज़ार, `free` = नए मुफ़्त पैकेज जोड़े गए, `event` = Steam इवेंट (सेल, स्टिकर, तारीखें), `check` = चौकीदार: खेल के समय पर नज़र, `limit` = Steam की सभी जगहें भरी हैं, `net` = इंटरनेट बंद होना, `morning` = सुप्रभात रिपोर्ट, `price` = कीमत अलार्म, `giveaway` = दूसरे स्टोर के मुफ़्त गेम, `release` = रिलीज़ कैलेंडर, `news` = आपके गेम की ख़बरें, `power` = PC स्लीप, `started` = कुछ शुरू हुआ, `paid` = चुकाई गई कीमतें (3.3.0), `cards` = कार्ड पहरेदार (3.3.1), `wish` = विशलिस्ट और डील अलार्म (3.3.3), `saves` = सेव गेम का अपने-आप बैकअप (3.3.4), `level` = Steam लेवल (3.3.5), `steam` = Steam जाँच (3.3.7) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | चालू | गेम के नाम बताएँ |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | बंद | हमेशा बिना आवाज़ के आएँ |
 | `out_discord_url` / `out_discord_card` | – / चालू | Discord: वेबहुक URL (गुप्त रखें) / सादे पाठ की जगह रंगीन कार्ड के रूप में |

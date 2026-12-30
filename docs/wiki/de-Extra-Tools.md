@@ -92,6 +92,15 @@ Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level no
 - **Auch auf Android und iPhone:** Die Seite „Steam-Level“ in der Bibliothek zeigt Level, Ziel und Liste. Handys, die den PC steuern dürfen, können ihn neu bei Steam nachsehen und billigere Sets suchen lassen. Am PC wählst du, welche Handys das sehen.
 - Dafür braucht es deinen Steam-Web-API-Schlüssel und ein öffentliches Profil, für den Weg über Karten auch deine Anmeldung bei Steams Webseite. Auf Wunsch sieht das Programm regelmäßig nach und meldet jedes neue Level; das ist aus, bis du es einschaltest.
 
+## 🩺 Der Steam-Check merkt, wenn Steam etwas umbaut (3.3.7)
+
+- **Was er macht:** Steam baut seine Seiten manchmal um, ohne ein Wort zu sagen, und dann bleibt in diesem Programm eine Liste leer. Das Fenster „Steam-Check“ im Tab Free Packages stellt Steam die 26 Fragen, die das Programm sonst auch stellt, und zeigt bei jeder, ob die Antwort wie erwartet ist und wer sie braucht.
+- **Er sagt dir, woran es wirklich liegt:** Hat Steam etwas umgebaut, ist deine Anmeldung abgelaufen, wird dein Web-API-Key nicht angenommen, ist dein Profil verborgen oder hat Steam gerade eine Störung? Zu jeder Zeile gibt es eine Erklärung in einfachen Worten und was du tun kannst.
+- **Ein Bericht zum Kopieren:** Ein Knopf kopiert das Ergebnis als Text, damit eine Reparatur gleich an der richtigen Stelle anfängt. Darin steht kein Key, kein Kontoname und nichts aus deinen Antworten.
+- **Auf Wunsch von selbst:** Das Programm sieht regelmäßig nach und meldet sich, wenn Steam anders antwortet, und noch einmal, wenn es wieder geht. Es meldet erst, wenn ein zweites Nachsehen dasselbe findet; ein kurzer Schluckauf bleibt still. Das ist aus, bis du es einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Steam-Check“ in der Bibliothek zeigt jede Zeile, und was Aufmerksamkeit braucht, steht zuerst. Handys, die den PC steuern dürfen, können eine Prüfung starten. Am PC wählst du, welche Handys das sehen.
+- Er liest nur: Es wird nichts gekauft, verkauft oder geändert. Fragen, die deinen Key oder deine Anmeldung brauchen, fallen weg, wenn beides fehlt, und jede lässt sich abwählen.
+
 ## 💖 Wunschliste und Schnäppchen-Alarm (0.7.5)
 *Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
 

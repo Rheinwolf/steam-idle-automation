@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Nieuw – De Steam-controle merkt het als Steam iets verandert
+- **Wat hij doet:** Steam verbouwt zijn pagina's soms zonder iets te zeggen, en dan blijft een lijst in dit programma leeg. Het venster “Steam-check” op het tabblad Free Packages stelt Steam de 26 vragen die het programma anders ook stelt, en toont bij elke vraag of het antwoord klopt en wat het nodig heeft.
+- **Hij zegt wat er echt aan de hand is:** Heeft Steam iets veranderd, is je aanmelding verlopen, wordt je Web API-sleutel niet geaccepteerd, is je profiel privé of heeft Steam even een storing? Elke regel heeft uitleg in gewone woorden en wat je kunt doen.
+- **Een verslag om te kopiëren:** één knop kopieert het resultaat als tekst, zodat een reparatie meteen op de juiste plek begint. Er staat geen sleutel, geen accountnaam en niets uit je antwoorden in.
+- **Vanzelf, als je wilt:** het programma kijkt regelmatig en meldt het als Steam anders antwoordt, en nog eens als het weer werkt. Het meldt pas iets als een tweede controle hetzelfde vindt; een korte hapering blijft stil. Standaard staat dit uit.
+- **Ook op Android en iPhone:** de pagina “Steam-check” in de bibliotheek toont elke regel, met bovenaan wat aandacht nodig heeft. Telefoons die de pc mogen bedienen, kunnen een controle starten. Op de pc kies je welke telefoons dit zien.
+- Hij leest alleen: er wordt niets gekocht, verkocht of veranderd. Vragen die je sleutel of je aanmelding nodig hebben, vervallen als die er niet zijn, en je kunt elke vraag uitzetten.
+
 ## [3.3.5] – 2026-12-30
 
 ### Nieuw – Je Steam-level en de goedkoopste weg omhoog

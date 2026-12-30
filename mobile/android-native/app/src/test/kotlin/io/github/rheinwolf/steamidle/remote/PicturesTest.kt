@@ -62,7 +62,7 @@ abstract class Pictures(private val name: String, private val page: Page, privat
 
     @get:Rule val temp = TemporaryFolder()
 
-    private val joined = name == "pcsettings-end" || page == Page.Fleet || page == Page.Friends || page == Page.FriendAch || page == Page.Paid || page == Page.Wishes || page == Page.Saves || page == Page.Level || page is Page.GameAch || page in chats || page in options
+    private val joined = name == "pcsettings-end" || page == Page.Fleet || page == Page.Friends || page == Page.FriendAch || page == Page.Paid || page == Page.Wishes || page == Page.Saves || page == Page.Level || page == Page.SteamCheck || page is Page.GameAch || page in chats || page in options
 
     @Test fun picture() {
         val pc = System.getenv(if (joined) "SIA_FAKE_PC_ADMIN" else "SIA_FAKE_PC"); val folder = System.getenv("SIA_SHOTS")
@@ -142,7 +142,7 @@ private val options = setOf(Page.Options, Page.OptionGroup("run", "Was wie lange
 
 private val pages = listOf(
     arrayOf<Any>("home", Page.Home), arrayOf("outage", Page.Home), arrayOf("lists", Page.Lists), arrayOf("game", Page.GameInfo(1245620, "ELDEN RING")),
-    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library), arrayOf("friends", Page.Friends), arrayOf("friend", Page.Friends), arrayOf("achs", Page.FriendAch), arrayOf("friend-ach", Page.FriendAch), arrayOf("game-ach", Page.GameAch(1245620, "ELDEN RING")), arrayOf("paid", Page.Paid), arrayOf("wishes", Page.Wishes), arrayOf("saves", Page.Saves), arrayOf("level", Page.Level), arrayOf("buy", Page.Buy), arrayOf("buy-one", Page.BuyOne("620", "Portal 2")), arrayOf("news", Page.News()), arrayOf("news-game", Page.News(620, "Portal 2")),
+    arrayOf("playtime", Page.Playtime), arrayOf("library", Page.Library), arrayOf("friends", Page.Friends), arrayOf("friend", Page.Friends), arrayOf("achs", Page.FriendAch), arrayOf("friend-ach", Page.FriendAch), arrayOf("game-ach", Page.GameAch(1245620, "ELDEN RING")), arrayOf("paid", Page.Paid), arrayOf("wishes", Page.Wishes), arrayOf("saves", Page.Saves), arrayOf("level", Page.Level), arrayOf("steamcheck", Page.SteamCheck), arrayOf("buy", Page.Buy), arrayOf("buy-one", Page.BuyOne("620", "Portal 2")), arrayOf("news", Page.News()), arrayOf("news-game", Page.News(620, "Portal 2")),
     arrayOf("log", Page.Log), arrayOf("achievements", Page.Achievements), arrayOf("free", Page.Free), arrayOf("rank", Page.Rank), arrayOf("party", Page.Party), arrayOf("perfect", Page.Perfect),
     *Sheet.entries.map { arrayOf<Any>("review-${it.name.lowercase()}", Page.Review(it)) }.toTypedArray(),
     arrayOf("pings", Page.Pings), arrayOf("internet", Page.Internet), arrayOf("pcsettings", Page.PcSettings), arrayOf("pcsettings-end", Page.PcSettings), arrayOf("settings", Page.Settings), arrayOf("changelog", Page.ChangeLog),

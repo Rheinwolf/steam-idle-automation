@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Kontrola Steam zauważa, gdy Steam coś zmieni (3.3.7)
+
+- **Także na Androidzie i iPhonie:** strona „Kontrola Steam” w bibliotece pokazuje każdy wiersz, a na początku to, co wymaga uwagi. Telefony, które mogą sterować komputerem, mogą uruchomić sprawdzenie. Na komputerze wybierasz, które telefony to widzą.
+- Strona pokazuje tylko, które odpowiedzi są zgodne z oczekiwaniami, nigdy ich treść.
+
 ## Twój poziom Steam i najtańsza droga w górę (3.3.5)
 
 - **Także na Androidzie i iPhonie:** strona „Poziom Steam” w bibliotece pokazuje poziom, cel i listę. Telefony, które mogą sterować komputerem, mogą kazać mu ponownie zapytać Steam i poszukać tańszych zestawów. Na komputerze wybierasz, które telefony to widzą.

@@ -1370,6 +1370,38 @@ sl_err_key	Steam accepteert de Web API-sleutel niet.
 sl_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw.
 sl_err_private	Steam toont geen badges voor dit account. Het profiel moet openbaar zijn.
 sl_err_nokey	Hiervoor is je Steam Web API-sleutel nodig (Instellingen → Account).
+ck_title	Steam-check
+ck_hint	Steam verbouwt zijn pagina's soms zonder iets te zeggen, en dan blijft er in dit programma iets leeg. De check stelt Steam elke vraag die het programma ook stelt en vertelt je welk antwoord anders is geworden. Hij leest alleen: er wordt niets gekocht, verkocht of opgehaald.
+ck_look	Nu controleren
+ck_copy	Rapport kopiëren
+ck_running	Steam wordt gevraagd …
+ck_step	Vraag %1$s van %2$s: %3$s
+ck_sum_good	%1$s van %2$s antwoorden zijn zoals verwacht
+ck_sum_changed	anders geworden: %1$s
+ck_sum_trouble	zonder bruikbaar antwoord: %1$s
+ck_sum_skipped	niet gevraagd: %1$s
+ck_col_uses	Wat het nodig heeft
+ck_col_good	Laatst in orde
+ck_slow_tag	traag
+ck_s_new	Nog niet gevraagd
+ck_p_price	Prijzen in de winkel
+ck_p_search	Zoeken naar gratis spellen
+ck_p_market	Prijzen op de markt
+ck_p_library	Je spellen met uren
+ck_p_level	Je level en badges
+ck_p_friends	Je vriendenlijst
+ck_p_history	Je aankoopgeschiedenis
+ck_p_badges	Je badgepagina met kaarten
+ck_s_ok	Zoals verwacht
+ck_s_changed	Steam antwoordt anders
+ck_s_down	Steam heeft een storing
+ck_w_changed	Steam heeft waarschijnlijk iets verbouwd. Wat dit antwoord nodig heeft, blijft misschien leeg tot er een update van het programma is. Het gekopieerde rapport helpt bij het repareren.
+ck_w_down	De storing ligt bij Steam. Vooral op dinsdag onderhoudt Steam zijn servers.
+ck_g_public	Voor iedereen open
+ck_g_key	Met je Web API-sleutel
+ck_g_login	Met je aanmelding op de Steam-website
+ck_at	Laatst gekeken: %1$s
+ck_phone	De pagina toont alleen welke antwoorden zoals verwacht zijn, nooit wat erin staat.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

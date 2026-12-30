@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Added – The Steam check notices when Steam changes something
+- **What it does:** Steam sometimes rebuilds its pages without saying a word, and then a list in this program stays empty. The window “Steam check” on the Free Packages tab asks Steam the 26 questions the program otherwise asks, too, and shows for each whether the answer is as expected and what needs it.
+- **It tells you what is really wrong:** Has Steam changed something, has your sign-in run out, is your Web API key not accepted, is your profile private, or is Steam down for a moment? Every line has an explanation in plain words, and what you can do.
+- **A report to copy:** one button copies the result as text, so a repair can start at the right place. It holds no key, no account name and nothing from your answers.
+- **By itself, if you like:** the program looks regularly and tells you when Steam answers differently, and again when it works. It only speaks up when a second look finds the same, so a short hiccup stays quiet. This is off until you turn it on.
+- **On Android and iPhone, too:** the page “Steam check” in the library shows every line, with what needs a look first. Phones that may control the PC can start a check. On the PC you choose which phones see it.
+- It only reads: nothing is bought, sold or changed. Questions that need your key or your sign-in are left out when there is none, and you can deselect each one.
+
 ## [3.3.5] – 2026-12-30
 
 ### Added – Your Steam level and the cheapest way up

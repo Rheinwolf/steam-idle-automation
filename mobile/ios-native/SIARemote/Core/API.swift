@@ -209,6 +209,9 @@ final class API: @unchecked Sendable {
         return try await call("POST", "buy", body: body)
     }
 
+    /// The Steam check (PC v3.3.7+), its texts in `lang`.
+    func steamCheck(_ lang: String = L10n.language) async throws -> CheckPage { CheckPage(try await call("GET", "steamcheck?lang=" + lang)) }
+
     /// What was paid for the games (PC v3.3.0+).
     func paid(_ ask: PaidAsk, offset: Int = 0, limit: Int = 50) async throws -> PaidPage { PaidPage(try await call("GET", "paid?" + ask.query(offset: offset, limit: limit))) }
     /// The wishlist with today's prices (PC v3.3.3+).

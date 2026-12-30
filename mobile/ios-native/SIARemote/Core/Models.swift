@@ -149,6 +149,8 @@ struct Ping {
     var canSaves: Bool { capabilities.contains("saves") }
     /// The Steam level (PC v3.3.5+).
     var canLevel: Bool { capabilities.contains("level") }
+    /// The Steam check (PC v3.3.7+).
+    var canCheck: Bool { capabilities.contains("steamcheck") }
     /// The same as `canFriends` for the achievements (v3.2.6+).
     var canFriendAch: Bool { capabilities.contains("friend_ach") }
     /// The PC puts missing trading cards together (v3.2.7+).
@@ -214,10 +216,10 @@ struct LoginInfo: Equatable {
 /// What this phone may do. The PC checks it at every request; this only hides what would be refused.
 struct Me: Equatable {
     var id = "", role = "", road = "-"
-    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false
+    var login = true, friends = false, friendAch = false, paid = false, wishes = false, saves = false, level = false, check = false
 
     init(_ j: JSON) {
-        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"])
+        id = J.s(j["id"]); role = J.s(j["role"]); login = J.b(j["login"], true); friends = J.b(j["friends"]); friendAch = J.b(j["friend_ach"]); paid = J.b(j["paid"]); wishes = J.b(j["wishes"]); saves = J.b(j["saves"]); level = J.b(j["level"]); check = J.b(j["steam_check"])
         let way = J.s(j["road"]); road = way.isEmpty ? "-" : way
     }
     var admin: Bool { role == "admin" }

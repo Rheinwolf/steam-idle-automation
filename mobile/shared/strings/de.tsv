@@ -1370,6 +1370,38 @@ sl_err_key	Steam nimmt den Web-API-Schlüssel nicht an.
 sl_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
 sl_err_private	Steam zeigt für dieses Konto keine Abzeichen. Das Profil muss öffentlich sein.
 sl_err_nokey	Dafür braucht es deinen Steam-Web-API-Schlüssel (Einstellungen → Konto).
+ck_title	Steam-Check
+ck_hint	Steam baut seine Seiten manchmal um, ohne etwas zu sagen, und dann bleibt in diesem Programm etwas leer. Der Check stellt Steam jede Frage, die das Programm sonst auch stellt, und sagt dir, welche Antwort anders geworden ist. Er liest nur: Es wird nichts gekauft, verkauft oder abgeholt.
+ck_look	Jetzt prüfen
+ck_copy	Bericht kopieren
+ck_running	Steam wird gefragt …
+ck_step	Frage %1$s von %2$s: %3$s
+ck_sum_good	%1$s von %2$s Antworten sind wie erwartet
+ck_sum_changed	anders geworden: %1$s
+ck_sum_trouble	ohne brauchbare Antwort: %1$s
+ck_sum_skipped	nicht gefragt: %1$s
+ck_col_uses	Wer das braucht
+ck_col_good	Zuletzt in Ordnung
+ck_slow_tag	langsam
+ck_s_new	Noch nicht gefragt
+ck_p_price	Preise im Shop
+ck_p_search	Suche nach Gratis-Spielen
+ck_p_market	Preise auf dem Markt
+ck_p_library	Deine Spiele mit Stunden
+ck_p_level	Dein Level und deine Abzeichen
+ck_p_friends	Deine Freundesliste
+ck_p_history	Dein Kaufverlauf
+ck_p_badges	Deine Abzeichenseite mit Karten
+ck_s_ok	Wie erwartet
+ck_s_changed	Steam antwortet anders
+ck_s_down	Steam hat eine Störung
+ck_w_changed	Steam hat wahrscheinlich etwas umgebaut. Was diese Antwort braucht, bleibt vielleicht leer, bis es ein Update des Programms gibt. Der kopierte Bericht hilft beim Reparieren.
+ck_w_down	Der Fehler liegt bei Steam. Vor allem dienstags wartet Steam seine Server.
+ck_g_public	Für jeden offen
+ck_g_key	Mit deinem Web-API-Key
+ck_g_login	Mit deiner Anmeldung auf Steams Website
+ck_at	Zuletzt nachgeschaut: %1$s
+ck_phone	Die Seite zeigt nur, welche Antworten wie erwartet sind, nie, was darin steht.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

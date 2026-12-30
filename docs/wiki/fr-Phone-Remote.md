@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Le contrôle Steam remarque quand Steam change quelque chose (3.3.7)
+
+- **Aussi sur Android et iPhone :** la page « Contrôle de Steam » dans la bibliothèque montre chaque ligne, avec d'abord ce qui mérite un coup d'œil. Les téléphones autorisés à piloter le PC peuvent lancer un contrôle. Sur le PC, vous choisissez quels téléphones la voient.
+- La page montre seulement quelles réponses sont conformes, jamais leur contenu.
+
 ## Votre niveau Steam et le chemin le moins cher pour monter (3.3.5)
 
 - **Aussi sur Android et iPhone :** la page « Niveau Steam » dans la bibliothèque montre le niveau, l'objectif et la liste. Les téléphones autorisés à piloter le PC peuvent lui faire réinterroger Steam et chercher des séries moins chères. Sur le PC, vous choisissez quels téléphones la voient.

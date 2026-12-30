@@ -895,6 +895,22 @@ final class AppModel {
         return true
     }
 
+    /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
+    var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
+
+    func steamCheck() async -> CheckPage? {
+        guard let pc = current, checkOn, let p = try? await api(pc).steamCheck(), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `look` (all questions, or only `probe`) or `stop`; the page itself shows what happens.
+    func checkDo(_ what: String, probe: String = "") async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action("check_" + what, probe.isEmpty ? [:] : ["probe": probe]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
     /// The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5).
     var levelOn: Bool { ping?.canLevel == true && status?.me?.level == true }
 

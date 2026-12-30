@@ -103,6 +103,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "paid" -> paid(query)
             "wishes" -> wishes(query)
             "saves" -> saves(query)
+            "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
             "voice" -> voice(q("q"))
@@ -117,9 +118,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "level", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "level_look", "level_prices", "level_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -152,7 +153,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "level" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -542,6 +543,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "wish_look" -> wishAt = clock()
             "saves_look" -> {}
             "level_look" -> levelAt = clock()
+            "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
+            "check_stop" -> checkAt = 0
             "level_prices" -> { shopJob = "prices"; shopAt = clock(); shopKeys = shelf.filter { !it.foil && (!it.priced || it.opened > 0) }.map(::key).toSet() }
             "level_stop" -> shopJob = ""
             "saves_all" -> backUp(900000101)
@@ -821,6 +824,31 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friends" to 5 * goal, "showcases" to goal / 10, "booster" to goal / 10 * 20, "badges" to 91, "cards_xp" to 9200, "foil_xp" to 700, "other_xp" to have - 9900, "rare" to rows[3].name, "rare_people" to 412,
             "login" to true, "job" to job, "done" to if (job.isEmpty()) 0 else ((clock() - shopAt) / 700).toInt(), "of" to if (job == "prices") shopKeys.size else 0, "wait" to 0, "trouble" to "", "cards_at" to now - 1800, "currency" to "EUR",
             "total" to lines.size, "offset" to offset, "items" to lines.drop(offset).take(limit),
+        )
+    }
+
+    // the Steam check (v3.3.7): eight invented answers; a new look takes half a second for each
+    private var checkAt = 0L
+    private var checkOne = ""
+    private fun steamCheck(): JSONObject {
+        class Asked(val id: String, val group: String, val uses: String, val state: String, val ms: Int)
+        val all = listOf(
+            Asked("price", "public", "wp_title", "ok", 210), Asked("search", "public", "sec_free", "ok", 11_400), Asked("market", "public", "buy_title", "changed", 180), Asked("library", "key", "sec_library", "ok", 640),
+            Asked("level", "key", "sl_title", "ok", 150), Asked("friends", "key", "fc_title", "ok", 170), Asked("history", "login", "pay_title", "down", 90), Asked("badges", "login", "cards_open", "ok", 480),
+        )
+        val todo = all.filter { checkOne.isEmpty() || it.id == checkOne }; val step = ((clock() - checkAt) / 500).toInt(); val running = checkAt > 0 && step in todo.indices
+        val at = if (checkAt > 0 && !running) checkAt / 1000 else began - 3600
+        fun tech(a: Asked) = if (a.state == "down") "HTTP 503 · ${a.ms} ms" else "HTTP 200 · ${if (a.group == "login" || a.id == "market") "page" else "json"} · 14 kB · ${a.ms} ms"
+        fun words(a: Asked) = t("ck_s_${a.state}")
+        val report = listOf(t("ck_title")) + listOf("public", "key", "login").flatMap { g ->
+            listOf("", t("ck_g_$g")) + all.filter { it.group == g }.map { "  ${if (it.state == "ok") "✓" else if (it.state == "changed") "✗" else "!"} ${t("ck_p_${it.id}")} [${it.id}]: ${words(it)} (${tech(it)})" }
+        }
+        return j(
+            "ok" to true, "at" to at, "now" to now, "running" to running, "asking" to if (running) t("ck_p_${todo[step].id}") else "", "n" to if (running) step + 1 else 0, "of" to if (running) todo.size else 0, "on" to true, "hours" to 24,
+            "good" to all.count { it.state == "ok" }, "changed" to 1, "trouble" to 1, "skipped" to 0, "groups" to j("public" to t("ck_g_public"), "key" to t("ck_g_key"), "login" to t("ck_g_login")),
+            "items" to all.map { j("id" to it.id, "group" to it.group, "name" to t("ck_p_${it.id}"), "uses" to t(it.uses), "state" to it.state, "text" to words(it), "why" to if (it.state == "ok") "" else t("ck_w_${it.state}"), "tech" to tech(it),
+                "n" to 0, "slow" to (it.ms > 10_000), "at" to at, "since" to at, "good" to if (it.state == "ok") at else began - 90_000) },
+            "report" to report.joinToString("\n"),
         )
     }
 

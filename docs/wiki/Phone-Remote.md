@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## The Steam check notices when Steam changes something (3.3.7)
+
+- **On Android and iPhone, too:** the page “Steam check” in the library shows every line, with what needs a look first. Phones that may control the PC can start a check. On the PC you choose which phones see it.
+- The page only shows which answers are as expected, never what stands in them.
+
 ## Your Steam level and the cheapest way up (3.3.5)
 
 - **On Android and iPhone, too:** the page “Steam level” in the library shows level, goal and list. Phones that may control the PC can have it ask Steam again and look for cheaper sets. On the PC you choose which phones see it.

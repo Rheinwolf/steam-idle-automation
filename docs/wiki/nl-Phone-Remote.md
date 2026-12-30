@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## De Steam-controle merkt het als Steam iets verandert (3.3.7)
+
+- **Ook op Android en iPhone:** de pagina “Steam-check” in de bibliotheek toont elke regel, met bovenaan wat aandacht nodig heeft. Telefoons die de pc mogen bedienen, kunnen een controle starten. Op de pc kies je welke telefoons dit zien.
+- De pagina toont alleen welke antwoorden zoals verwacht zijn, nooit wat erin staat.
+
 ## Je Steam-level en de goedkoopste weg omhoog (3.3.5)
 
 - **Ook op Android en iPhone:** de pagina “Steam-level” in de bibliotheek toont level, doel en lijst. Telefoons die de pc mogen bedienen, kunnen hem opnieuw bij Steam laten kijken en goedkopere sets laten zoeken. Op de pc kies je welke telefoons dit zien.

@@ -101,6 +101,11 @@ def parse_licenses_page(page: str) -> list[FreeLicense]:
     return out
 
 
+def has_rows(page: str) -> bool:
+    """The page lists licences at all, also ones that cannot be removed (v3.3.7)."""
+    return any(_TD_RE.search(row) for row in _ROW_RE.findall(page or ""))
+
+
 def mark_claimed(licenses: Iterable[FreeLicense], claimed_subids: Iterable[int]) -> list[FreeLicense]:
     ids = set(claimed_subids)
     out = list(licenses)

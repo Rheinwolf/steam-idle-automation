@@ -1370,6 +1370,38 @@ sl_err_key	Steam no acepta la clave Web API.
 sl_err_net	Steam no respondió. El programa lo intentará más tarde.
 sl_err_private	Steam no muestra insignias de esta cuenta. El perfil debe ser público.
 sl_err_nokey	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
+ck_title	Revisión de Steam
+ck_hint	A veces Steam cambia sus páginas sin avisar y entonces algo de este programa se queda vacío. La revisión le hace a Steam todas las preguntas que el programa hace normalmente y te dice qué respuesta ha cambiado. Solo lee: no compra, vende ni reclama nada.
+ck_look	Comprobar ahora
+ck_copy	Copiar informe
+ck_running	Preguntando a Steam …
+ck_step	Pregunta %1$s de %2$s: %3$s
+ck_sum_good	%1$s de %2$s respuestas son las esperadas
+ck_sum_changed	distintas: %1$s
+ck_sum_trouble	sin respuesta útil: %1$s
+ck_sum_skipped	sin preguntar: %1$s
+ck_col_uses	Qué lo necesita
+ck_col_good	Última vez bien
+ck_slow_tag	lento
+ck_s_new	Aún sin preguntar
+ck_p_price	Precios de la tienda
+ck_p_search	Búsqueda de juegos gratis
+ck_p_market	Precios del mercado
+ck_p_library	Tus juegos y sus horas
+ck_p_level	Tu nivel y tus insignias
+ck_p_friends	Tu lista de amigos
+ck_p_history	Tu historial de compras
+ck_p_badges	Tu página de insignias y cartas
+ck_s_ok	Como se esperaba
+ck_s_changed	Steam responde de otra forma
+ck_s_down	Steam tiene una avería
+ck_w_changed	Probablemente Steam ha cambiado algo. Lo que necesita esta respuesta puede quedarse vacío hasta que haya una actualización del programa. El informe copiado ayuda a arreglarlo.
+ck_w_down	El fallo está en Steam. Sobre todo los martes, Steam hace mantenimiento de sus servidores.
+ck_g_public	Abierto a todos
+ck_g_key	Con tu clave Web API
+ck_g_login	Con tu sesión en la web de Steam
+ck_at	Última consulta: %1$s
+ck_phone	La página solo muestra qué respuestas son las esperadas, nunca lo que dicen.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

@@ -474,6 +474,8 @@ enum Route: Hashable {
     case saves
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
+    /// Does Steam still answer the PC as expected (v3.3.7)?
+    case steamcheck
     /// Missing trading cards (v3.2.7), and the cards of one set.
     case buy, buySet(key: String, name: String)
 
@@ -504,6 +506,7 @@ enum Route: Hashable {
         case "wishes": self = .wishes
         case "saves": self = .saves
         case "level": self = .level
+        case "steamcheck": self = .steamcheck
         case "buy": self = .buy
         case "buyset":
             let key = url.lastPathComponent

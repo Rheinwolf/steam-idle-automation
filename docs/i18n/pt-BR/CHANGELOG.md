@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Novo – A verificação do Steam percebe quando o Steam muda algo
+- **O que ela faz:** às vezes o Steam refaz suas páginas sem avisar, e então uma lista deste programa fica vazia. A janela “Verificação do Steam” na aba Free Packages faz ao Steam as 26 perguntas que o programa também costuma fazer e mostra em cada uma se a resposta é a esperada e o que depende dela.
+- **Ela diz o que está errado de verdade:** o Steam mudou algo, seu login expirou, sua chave Web API não é aceita, seu perfil está privado ou o Steam está fora do ar por um momento? Cada linha tem uma explicação simples e o que você pode fazer.
+- **Um relatório para copiar:** um botão copia o resultado como texto, para que um conserto comece no lugar certo. Ele não contém chave, nome de conta nem nada das suas respostas.
+- **Sozinha, se você quiser:** o programa verifica regularmente e avisa quando o Steam responde diferente, e de novo quando volta a funcionar. Ele só avisa se uma segunda verificação achar a mesma coisa; um soluço rápido fica em silêncio. Vem desligado.
+- **Também no Android e no iPhone:** a página “Verificação do Steam” na biblioteca mostra cada linha, com o que precisa de atenção primeiro. Celulares que podem controlar o PC podem iniciar uma verificação. No PC você escolhe quais celulares veem a página.
+- Ela só lê: nada é comprado, vendido ou alterado. Perguntas que precisam da sua chave ou do seu login ficam de fora quando eles faltam, e você pode desmarcar cada uma.
+
 ## [3.3.5] – 2026-12-30
 
 ### Novo – Seu nível Steam e o caminho mais barato para subir

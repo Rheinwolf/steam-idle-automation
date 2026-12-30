@@ -92,6 +92,15 @@ Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegid
 - **También en Android y iPhone:** la página «Nivel de Steam» de la biblioteca muestra nivel, objetivo y lista. Los teléfonos que pueden controlar el PC pueden hacer que pregunte de nuevo a Steam y busque sets más baratos. En el PC eliges qué teléfonos la ven.
 - Hace falta tu clave de Steam Web API y un perfil público, y para el camino con cartas tu inicio de sesión en la web de Steam. Si quieres, el programa mira con regularidad y te avisa de cada nivel nuevo; viene desactivado.
 
+## 🩺 La comprobación de Steam nota cuando Steam cambia algo (3.3.7)
+
+- **Qué hace:** Steam a veces rehace sus páginas sin decir nada, y entonces una lista de este programa se queda vacía. La ventana «Revisión de Steam» de la pestaña Free Packages le hace a Steam las 26 preguntas que el programa también hace normalmente y muestra en cada una si la respuesta es la esperada y quién la necesita.
+- **Te dice qué pasa de verdad:** ¿Steam ha cambiado algo, tu sesión ha caducado, no se acepta tu clave Web API, tu perfil es privado o Steam está caído un momento? Cada línea tiene una explicación sencilla y lo que puedes hacer.
+- **Un informe para copiar:** un botón copia el resultado como texto, para que un arreglo empiece en el sitio correcto. No contiene ninguna clave, ningún nombre de cuenta ni nada de tus respuestas.
+- **Por sí solo, si quieres:** el programa mira con regularidad y avisa cuando Steam responde de otra manera, y otra vez cuando vuelve a funcionar. Solo avisa si una segunda comprobación encuentra lo mismo; un pequeño hipo se queda en silencio. Viene desactivado.
+- **También en Android y iPhone:** la página «Revisión de Steam» de la biblioteca muestra cada línea, con lo que necesita atención primero. Los teléfonos que pueden controlar el PC pueden iniciar una comprobación. En el PC eliges qué teléfonos la ven.
+- Solo lee: no se compra, vende ni cambia nada. Las preguntas que necesitan tu clave o tu sesión se omiten si no las hay, y puedes desmarcar cualquiera.
+
 ## 💖 Lista de deseados y alarma de ofertas (0.7.5)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

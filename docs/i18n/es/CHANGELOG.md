@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Nuevo – La comprobación de Steam nota cuando Steam cambia algo
+- **Qué hace:** Steam a veces rehace sus páginas sin decir nada, y entonces una lista de este programa se queda vacía. La ventana «Revisión de Steam» de la pestaña Free Packages le hace a Steam las 26 preguntas que el programa también hace normalmente y muestra en cada una si la respuesta es la esperada y quién la necesita.
+- **Te dice qué pasa de verdad:** ¿Steam ha cambiado algo, tu sesión ha caducado, no se acepta tu clave Web API, tu perfil es privado o Steam está caído un momento? Cada línea tiene una explicación sencilla y lo que puedes hacer.
+- **Un informe para copiar:** un botón copia el resultado como texto, para que un arreglo empiece en el sitio correcto. No contiene ninguna clave, ningún nombre de cuenta ni nada de tus respuestas.
+- **Por sí solo, si quieres:** el programa mira con regularidad y avisa cuando Steam responde de otra manera, y otra vez cuando vuelve a funcionar. Solo avisa si una segunda comprobación encuentra lo mismo; un pequeño hipo se queda en silencio. Viene desactivado.
+- **También en Android y iPhone:** la página «Revisión de Steam» de la biblioteca muestra cada línea, con lo que necesita atención primero. Los teléfonos que pueden controlar el PC pueden iniciar una comprobación. En el PC eliges qué teléfonos la ven.
+- Solo lee: no se compra, vende ni cambia nada. Las preguntas que necesitan tu clave o tu sesión se omiten si no las hay, y puedes desmarcar cualquiera.
+
 ## [3.3.5] – 2026-12-30
 
 ### Nuevo – Tu nivel de Steam y el camino más barato para subir

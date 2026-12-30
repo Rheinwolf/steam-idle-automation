@@ -622,6 +622,16 @@
 | `lv_tell` | `up` | مستوى Steam – أخبرني: `up` = عند كل مستوى جديد / `goal` = فقط عند بلوغ هدفي / `none` = أبدًا (3.3.5) |
 | `lv_desktop` | مفعّل | مستوى Steam – رسالة على هذا الكمبيوتر (3.3.5) |
 | `lv_phone` | مفعّل | مستوى Steam – رسالة على الهاتف (3.3.5) |
+| `sc_on` | معطّل | فحص Steam – افحص Steam بانتظام (3.3.7) |
+| `sc_tell` | `changed` | فحص Steam – أخبرني عن: `changed` = فقط عندما يغيّر Steam شيئًا / `all` = أيضًا عند انتهاء تسجيل الدخول أو خطأ المفتاح أو العطل / `none` = أبدًا (3.3.7) |
+| `sc_hours` | 24 | فحص Steam – البحث كل (ساعات) [1–336] (3.3.7) |
+| `sc_sure` | 2 | فحص Steam – أبلغ فقط بعد هذا العدد من الفحوص المتتالية [1–5] (3.3.7) |
+| `sc_well` | مفعّل | فحص Steam – أخبرني أيضًا عندما يعود للعمل (3.3.7) |
+| `sc_pause` | 1 | فحص Steam – استراحة بين سؤالين (ثوانٍ) [0.5–30] (3.3.7) |
+| `sc_slow` | 10 | فحص Steam – تُعد الإجابة بطيئة من (ثوانٍ، 0 = أبدًا) [0–60] (3.3.7) |
+| `sc_probes` | `all` | فحص Steam – ما يُسأل عنه Steam: `price` = أسعار المتجر / `details` = تفاصيل لعبة / `page` = صفحة لعبة في المتجر / `search` = البحث عن ألعاب مجانية / `tags` = أسماء الوسوم / `rare` = ندرة الإنجازات / `sets` = قائمة الإنجازات ومجموعاتها / `news` = أخبار لعبة / `servers` = قائمة خوادم Steam / `market` = أسعار السوق / `library` = ألعابك وساعاتها / `counts` = إنجازاتك لكل لعبة / `level` = مستواك وشاراتك / `profile` = ملفك الشخصي / `wishes` = قائمة أمنياتك / `friends` = قائمة أصدقائك / `owned` = ما يملكه حسابك / `licences` = تراخيصك / `history` = سجل مشترياتك / `badges` = صفحة شاراتك وبطاقاتك / `inventory` = مخزونك / `wallet` = عملة محفظتك ورسومها / `listings` = عروضك في السوق / `boosters` = صفحة صنع حزم البطاقات / `family` = عائلتك في Steam / `devices` = الأجهزة المسجلة في Steam (3.3.7) |
+| `sc_desktop` | مفعّل | فحص Steam – رسالة على هذا الكمبيوتر (3.3.7) |
+| `sc_phone` | مفعّل | فحص Steam – رسالة على الهاتف (3.3.7) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | ابحث عن ملفات حفظها أيضًا (موصى به) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | ألعاب أضفتها بنفسك إلى Steam (2.5.5) |
@@ -816,6 +826,7 @@
 | `remote_wishes` (3.3.3) | `all` | أي الهواتف يمكنها رؤية قائمة الأمنيات: `all` = جميع الهواتف المقترنة / `control` = هواتف «تحكم» أو «مشرف» فقط / `admin` = هواتف المشرف فقط / `off` = لا هاتف، هذا الحاسوب فقط. تنتقل القائمة وأسعارها ورغباتك عندها من هذا الحاسوب إلى تلك الهواتف عبر الخط المشفّر فقط. لا يغيّر الرغبة إلا هاتف يُسمح له بالتحكم. |
 | `remote_saves` (3.3.4) | `all` | أي الهواتف يمكنها رؤية نسخ ملفات الحفظ: `all` = جميع الهواتف المقترنة / `control` = هواتف «تحكم» أو «مشرف» فقط / `admin` = هواتف المشرف فقط / `off` = لا هاتف، هذا الحاسوب فقط. لا يُرسل إلى تلك الهواتف سوى أسماء الألعاب وتاريخ النسخ وحجمها، ولا يُرسل أي ملف أبدًا. ويمكن لهاتف مسموح له بالتحكم أن يبدأ نسخة أيضًا. |
 | `remote_level` (3.3.5) | `all` | أي الهواتف يمكنها رؤية مستوى Steam: `all` = جميع الهواتف المقترنة / `control` = هواتف «تحكم» أو «مشرف» فقط / `admin` = هواتف المشرف فقط / `off` = لا هاتف، هذا الحاسوب فقط. يُرسل إلى تلك الهواتف مستواك ونقاط XP وشارات أرخص طريق. ويمكن لهاتف مسموح له بالتحكم أن يجعل الحاسوب يسأل Steam من جديد. |
+| `remote_steam_check` (3.3.7) | `all` | يمكن للهواتف رؤية فحص Steam: `all` = جميع الهواتف المقترنة / `control` = هواتف «تحكم» أو «مشرف» فقط / `admin` = هواتف المشرف فقط / `off` = لا هاتف، هذا الحاسوب فقط. تعرض الصفحة أي الإجابات متوقعة فقط، ولا تعرض محتواها أبدًا. |
 | `remote_read_log` | مفعّل | يمكن لهواتف «عرض فقط» رؤية السجل |
 | `remote_phone_note` | مفعّل | إشعار على هذا الحاسوب عند اقتران هاتف |
 | `remote_away_days` | 0 | إلغاء اقتران الهواتف الغائبة لهذا العدد من الأيام (0 = أبدًا) |
@@ -859,7 +870,7 @@
 | `push_day_max` | 100 | أقصى عدد رسائل في اليوم |
 | `push_click` | مفعّل | النقر على رسالة يفتح تطبيقنا على الهاتف |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | معطّل | رسائل إلى Discord وTelegram وغيرهما – إرسال الرسائل إلى هنا (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `price` = تنبيه السعر, `giveaway` = ألعاب مجانية في متاجر أخرى, `release` = تقويم الإصدارات, `news` = أخبار ألعابك, `power` = سكون الحاسوب, `started` = بدأ تشغيل شيء ما, `paid` = الأسعار المدفوعة (3.3.0), `cards` = مراقب البطاقات (3.3.1), `wish` = قائمة الأمنيات وتنبيه العروض (3.3.3), `saves` = نسخ احتياطي تلقائي لملفات الحفظ (3.3.4), `level` = مستوى Steam (3.3.5) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | ما الذي يُبلَّغ عنه: `game` = بلغت لعبة هدفها, `finished` = اكتمل كل شيء, `stopped` = توقف وما زال هناك عمل, `standby` = بانتظار ألعاب جديدة, `free` = أُضيفت حزم مجانية جديدة, `event` = فعاليات Steam (تخفيضات، ملصقات، مواعيد), `check` = سلك الإنذار: مراقبة وقت اللعب, `limit` = كل أماكن Steam مشغولة, `net` = انقطاع الإنترنت, `morning` = تقرير الصباح, `price` = تنبيه السعر, `giveaway` = ألعاب مجانية في متاجر أخرى, `release` = تقويم الإصدارات, `news` = أخبار ألعابك, `power` = سكون الحاسوب, `started` = بدأ تشغيل شيء ما, `paid` = الأسعار المدفوعة (3.3.0), `cards` = مراقب البطاقات (3.3.1), `wish` = قائمة الأمنيات وتنبيه العروض (3.3.3), `saves` = نسخ احتياطي تلقائي لملفات الحفظ (3.3.4), `level` = مستوى Steam (3.3.5), `steam` = فحص Steam (3.3.7) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | مفعّل | ذكر أسماء الألعاب |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | معطّل | تصل دائمًا بلا صوت |
 | `out_discord_url` / `out_discord_card` | – / مفعّل | Discord: عنوان Webhook (أبقه سريًا) / كبطاقة ملوّنة بدل النص العادي |

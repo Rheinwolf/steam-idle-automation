@@ -1016,6 +1016,13 @@ class MarketClient:
                     break
         return list(out.values())
 
+    def first_listings(self) -> tuple[int, list[Listing]]:
+        """How many things are on offer, and the newest of them (v3.3.7). One question."""
+        data = self._ask("/market/actions", "QueryMyListings", 0, 10, {"category": "active", "bGetAllData": True})
+        if not isinstance(data, dict) or to_number(data.get("eResult"), 0) != 1:
+            raise MarketError("refused", _result_text(data))
+        return to_number(data.get("cTotal"), 0), parse_listings(data, "active")
+
     def unconfirmed(self) -> int:
         """How many own listings still wait for the confirmation in the Steam app (v3.2.5). One question."""
         part = LISTING_PARTS[0]

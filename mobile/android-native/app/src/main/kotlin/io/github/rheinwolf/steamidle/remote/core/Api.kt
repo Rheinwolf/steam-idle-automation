@@ -178,6 +178,8 @@ class Api(
         if (opened) put("open", "1")
         put("offset", "$offset"); put("limit", "$limit")
     }))
+    /** The Steam check (PC v3.3.7+), its texts in [lang]. */
+    suspend fun steamCheck(lang: String = Texts.language) = CheckPage(call("GET", "steamcheck", mapOf("lang" to lang)))
     /** News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark. */
     suspend fun news(ask: NewsAsk, offset: Int, limit: Int) = NewsPage(call("GET", "news", buildMap {
         put("view", ask.view); put("offset", "$offset"); put("limit", "$limit")

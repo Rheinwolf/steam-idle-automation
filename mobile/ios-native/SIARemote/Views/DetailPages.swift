@@ -34,6 +34,7 @@ struct RoutePage: View {
         case .wishes: WishesView()
         case .saves: SavesView()
         case .level: LevelView()
+        case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
         case .gameFeats(let appid, let name, let with): GameAchView(appid: appid, name: name, with: with)
         case .buy: BuyView()
@@ -355,6 +356,7 @@ private struct LibraryPage: View {
         if model.savesOn { PageLink(route: .saves, title: t("sv_title"), icon: "externaldrive.fill") }
         if model.levelOn { PageLink(route: .level, title: t("sl_title"), icon: "trophy.circle.fill") }
         if model.buyOn { PageLink(route: .buy, title: t("buy_title"), icon: "cart.fill") }
+        if model.checkOn { PageLink(route: .steamcheck, title: t("ck_title"), icon: "stethoscope") }
         if let s = model.details?.stats {
             Headline(share: s.games > 0 ? Double(s.played) / Double(s.games) : 0, value: s.games.formatted(),
                      text: t("d_played_sub", s.played.formatted(), s.unplayed.formatted()))

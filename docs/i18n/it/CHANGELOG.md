@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.7] – 2026-12-30
+
+### Novità – Il controllo di Steam nota quando Steam cambia qualcosa
+- **Cosa fa:** a volte Steam rifà le sue pagine senza dire nulla, e allora un elenco di questo programma resta vuoto. La finestra «Controllo di Steam» nella scheda Free Packages fa a Steam le 26 domande che il programma fa anche di solito e mostra per ognuna se la risposta è quella attesa e a cosa serve.
+- **Ti dice cosa non va davvero:** Steam ha cambiato qualcosa, il tuo accesso è scaduto, la tua chiave Web API non è accettata, il tuo profilo è privato o Steam ha un guasto momentaneo? Ogni riga ha una spiegazione semplice e cosa puoi fare.
+- **Un rapporto da copiare:** un pulsante copia il risultato come testo, così una riparazione parte dal punto giusto. Non contiene chiavi, nomi di account né nulla delle tue risposte.
+- **Da solo, se vuoi:** il programma controlla regolarmente e ti avvisa quando Steam risponde in modo diverso, e di nuovo quando torna a funzionare. Parla solo se un secondo controllo trova la stessa cosa; un piccolo singhiozzo resta in silenzio. All'inizio è disattivato.
+- **Anche su Android e iPhone:** la pagina «Controllo di Steam» nella libreria mostra ogni riga, con in cima ciò che richiede attenzione. I telefoni che possono controllare il PC possono avviare un controllo. Sul PC scegli quali telefoni la vedono.
+- Legge soltanto: nulla viene comprato, venduto o modificato. Le domande che richiedono la tua chiave o il tuo accesso vengono saltate se mancano, e puoi deselezionarle una per una.
+
 ## [3.3.5] – 2026-12-30
 
 ### Novità – Il tuo livello Steam e la via più economica per salire
