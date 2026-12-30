@@ -8,6 +8,7 @@ import tempfile
 import threading
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -186,7 +187,7 @@ class ProbeTest(unittest.TestCase):
         steam = Steam({**GOOD, "api/appdetails": 429})
         got = states(steam, ["price", "details", "page", "search", "tags"])
         self.assertEqual(got, {"price": sc.OK, "details": sc.BUSY, "page": sc.BUSY, "search": sc.BUSY, "tags": sc.OK})
-        self.assertEqual(sum("store.steampowered.com" in u for u, _d in steam.asked), 1)
+        self.assertEqual(sum(urllib.parse.urlsplit(u).hostname == "store.steampowered.com" for u, _d in steam.asked), 1)
 
     def test_without_a_connection_it_gives_up(self):
         steam = Steam(every=urllib.error.URLError("x"))
