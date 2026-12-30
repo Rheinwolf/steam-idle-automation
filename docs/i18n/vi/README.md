@@ -571,6 +571,7 @@ steam-idle serve playtime
 | 3.6.1 | Chọn phông chữ của bạn: 60 phông đi kèm, hơn 1.800 phông nữa khi cần | ✅ |
 | 3.6.2 | Ngôn ngữ được giữ lại, mod trên ổ đĩa đã rút không bị coi là mất, chương trình khởi động đáng tin cậy | ✅ |
 | 3.6.3 | Năm ngôn ngữ mới: tiếng Indonesia, tiếng Việt, tiếng Thái, tiếng Bengal và tiếng Urdu | ✅ |
+| 3.6.4 | Tiện ích trình duyệt: giá thị trường trên các trang Steam | ✅ |
 
 ## Dành cho nhà phát triển
 

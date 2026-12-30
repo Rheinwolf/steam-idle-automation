@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Tô nổi đến … % trên giá thấp nhất"
+ },
+ "m_price": {
+  "message": "Trên chợ"
+ },
+ "m_net": {
+  "message": "Bạn nhận sau phí"
+ },
+ "m_owned": {
+  "message": "Bạn có"
+ },
+ "m_month": {
+  "message": "30 ngày gần nhất"
+ },
+ "m_year": {
+  "message": "Một năm qua"
+ },
+ "m_range": {
+  "message": "Khoảng giá trong một năm qua"
+ },
+ "m_sold": {
+  "message": "Đã bán trong 24 giờ"
+ },
+ "m_pieces": {
+  "message": "Vật phẩm trong kho đồ của bạn"
+ },
+ "m_worth": {
+  "message": "Giá trị sau phí"
+ },
+ "m_unpriced": {
+  "message": "Vật phẩm chưa có giá"
+ },
+ "c_reading": {
+  "message": "Chương trình đang đọc thẻ …"
+ },
+ "c_wait": {
+  "message": "Steam cần nghỉ. Tiếp tục sau $1 phút."
+ },
+ "c_limit": {
+  "message": "Steam cần nghỉ. Hãy thử lại sau vài phút."
+ },
+ "c_login": {
+  "message": "Chương trình chưa đăng nhập vào trang web Steam."
+ },
+ "c_none": {
+  "message": "Steam không có huy hiệu kèm thẻ cho game này."
+ },
+ "c_read": {
+  "message": "Lấy giá thẻ"
+ },
+ "c_next": {
+  "message": "Còn thiếu cho cấp $1"
+ },
+ "c_all": {
+  "message": "không thiếu gì, bạn có đủ thẻ"
+ },
+ "c_full": {
+  "message": "Còn thiếu đến cấp $1"
+ },
+ "c_nowhere": {
+  "message": "Thẻ hiện không ai bán"
+ },
+ "c_list": {
+  "message": "Thẻ còn thiếu"
+ },
+ "c_open": {
+  "message": "Mở trang mua của Steam"
+ },
+ "o_market": {
+  "message": "Giá thị trường của vật phẩm có trang đang mở"
+ },
+ "o_market_signs": {
+  "message": "Dấu nhỏ ghi giá trị trên vật phẩm ở chợ và trong kho đồ"
+ },
+ "o_inventory": {
+  "message": "Giá trị kho đồ của bạn trên trang kho đồ"
+ },
+ "o_cards": {
+  "message": "Tiền mua thẻ còn thiếu trên trang huy hiệu"
+ },
+ "o_market_amount": {
+  "message": "Số tiền trên dấu"
+ },
+ "a_net": {
+  "message": "Số bạn nhận sau phí"
+ },
+ "a_price": {
+  "message": "Số người mua trả"
+ },
+ "o_market_from": {
+  "message": "Chỉ hiện dấu từ số tiền này"
  }
 }

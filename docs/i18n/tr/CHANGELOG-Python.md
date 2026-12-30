@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.4] – 2026-12-30
+
+### Eklendi – Tarayıcı uzantısı: Steam sayfalarında pazar değerleri
+- **Eşyaların değeri:** Pazar aramasında ve envanterinizde her eşyanın üzerindeki küçük etiket, kesintilerden sonra elinize ne geçeceğini ve ondan kaç tane olduğunu gösterir. Değerler programın zaten bildiklerinden gelir; dolu bir sayfa Steam'e tek bir sorgu bile göndermez. "≈", tüm pazarın listesinden alınan yaklaşık bir değeri gösterir.
+- **Sayfası açık olan eşya:** fiyat, kesintilerden sonra elinize geçen, kaç tane olduğu, 30 günlük ve bir yıllık değişim, son bir yılın aralığı ve son 24 saatteki satışlar.
+- **Envanteriniz:** Envanter sayfası kaç eşyanız olduğunu ve kesintilerden sonra ne getireceklerini gösterir.
+- **Rozetler:** Bir rozetin sayfasında tek tıklama, sonraki seviye ve en yüksek seviye için eksik kartların kaça geleceğini getirir. Sonraki düğme, Steam'in kendi satın alma sayfasını bu kartlarla açar.
+- **Yalnızca bakar:** Uzantı hiçbir zaman bir şey satın almaz, satmaz veya onaylamaz; bunu Steam'de siz yaparsınız. Her bölüm kapatılabilir; etiketlerin hangi tutarı göstereceğini ve hangi tutardan itibaren görüneceğini siz seçersiniz.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

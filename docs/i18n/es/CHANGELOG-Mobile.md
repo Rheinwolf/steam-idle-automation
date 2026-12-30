@@ -4,6 +4,10 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.4] – 2026-12-30
+
+Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.
+
 ## [3.6.3] – 2026-12-30
 
 ### Nuevo – Cinco idiomas más para leer y hablar

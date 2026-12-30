@@ -472,6 +472,8 @@
       "bx_failed": "Không ghi được thư mục: {error}",
       "bx_intro": "Hiện trên các trang Steam trong trình duyệt game đã tới đâu ở đây: số giờ, mục tiêu, thành tựu, đang chạy hay không. Một cú nhấp là chạy hoặc dừng.",
       "bx_log_on": "Tiện ích trình duyệt: được kết nối qua 127.0.0.1:{port} (chỉ PC này).",
+      "bx_market": "Giá thị trường trên trang Steam",
+      "bx_market_hint": "Trên trang chợ và kho đồ, tiện ích cho biết vật phẩm đáng giá bao nhiêu và còn lại bao nhiêu sau phí; trên trang huy hiệu là tiền mua thẻ còn thiếu. Các con số lấy từ danh sách chợ của chương trình; chỉ với vật phẩm có trang đang mở thì nó mới hỏi Steam, và không cần đăng nhập. Ở đây không mua hay bán gì cả.",
       "bx_new_confirm": "Tạo khóa mới? Tiện ích sẽ bị chặn cho đến khi bạn dán mã kết nối mới vào.",
       "bx_not_seen": "Chưa có tiện ích nào ghé qua từ lúc khởi động.",
       "bx_on": "Cho tiện ích trình duyệt vào",

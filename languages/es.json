@@ -472,6 +472,8 @@
       "bx_failed": "No se pudo escribir la carpeta: {error}",
       "bx_intro": "Muestra en las páginas de Steam del navegador cómo va un juego aquí: horas, objetivo, logros, en marcha o no. Un clic lo inicia o lo detiene.",
       "bx_log_on": "Extensión del navegador: puede conectarse en 127.0.0.1:{port} (solo este PC).",
+      "bx_market": "Valores de mercado en las páginas de Steam",
+      "bx_market_hint": "En las páginas del mercado y del inventario, la extensión muestra lo que valen los artículos y lo que queda tras las comisiones; en las de insignias, lo que cuestan los cromos que faltan. Los números salen de las listas de mercado del programa; solo pregunta a Steam, sin iniciar sesión, por el artículo cuya página está abierta. Aquí no se vende ni se compra nada.",
       "bx_new_confirm": "¿Crear una clave nueva? La extensión queda fuera hasta que pegues en ella el nuevo código de conexión.",
       "bx_not_seen": "Desde el inicio no se ha conectado ninguna extensión.",
       "bx_on": "Dejar entrar a la extensión del navegador",

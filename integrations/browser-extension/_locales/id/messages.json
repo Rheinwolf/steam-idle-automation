@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Sorot sampai … % di atas harga terendah"
+ },
+ "m_price": {
+  "message": "Di pasar"
+ },
+ "m_net": {
+  "message": "Kamu terima setelah biaya"
+ },
+ "m_owned": {
+  "message": "Kamu punya"
+ },
+ "m_month": {
+  "message": "30 hari terakhir"
+ },
+ "m_year": {
+  "message": "Setahun terakhir"
+ },
+ "m_range": {
+  "message": "Kisaran setahun terakhir"
+ },
+ "m_sold": {
+  "message": "Terjual dalam 24 jam"
+ },
+ "m_pieces": {
+  "message": "Item di inventarismu"
+ },
+ "m_worth": {
+  "message": "Nilai setelah biaya"
+ },
+ "m_unpriced": {
+  "message": "Item tanpa harga"
+ },
+ "c_reading": {
+  "message": "Program sedang membaca kartunya …"
+ },
+ "c_wait": {
+  "message": "Steam minta jeda. Lanjut lagi dalam $1 mnt."
+ },
+ "c_limit": {
+  "message": "Steam minta jeda. Coba lagi beberapa menit lagi."
+ },
+ "c_login": {
+  "message": "Program tidak masuk ke situs web Steam."
+ },
+ "c_none": {
+  "message": "Steam tidak punya lencana dengan kartu untuk game ini."
+ },
+ "c_read": {
+  "message": "Ambil harga kartu"
+ },
+ "c_next": {
+  "message": "Kurang untuk level $1"
+ },
+ "c_all": {
+  "message": "tidak ada, kamu punya semua kartunya"
+ },
+ "c_full": {
+  "message": "Kurang sampai level $1"
+ },
+ "c_nowhere": {
+  "message": "Kartu yang saat ini tidak dijual siapa pun"
+ },
+ "c_list": {
+  "message": "Kartu yang kurang"
+ },
+ "c_open": {
+  "message": "Buka halaman pembelian Steam"
+ },
+ "o_market": {
+  "message": "Nilai pasar item yang halamannya terbuka"
+ },
+ "o_market_signs": {
+  "message": "Tanda kecil berisi nilai pada item di pasar dan inventaris"
+ },
+ "o_inventory": {
+  "message": "Nilai inventarismu di halaman inventaris"
+ },
+ "o_cards": {
+  "message": "Biaya kartu yang kurang di halaman lencana"
+ },
+ "o_market_amount": {
+  "message": "Jumlah pada tanda"
+ },
+ "a_net": {
+  "message": "Yang kamu terima setelah biaya"
+ },
+ "a_price": {
+  "message": "Yang dibayar pembeli"
+ },
+ "o_market_from": {
+  "message": "Tanda hanya mulai dari jumlah ini"
  }
 }

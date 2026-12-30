@@ -472,6 +472,8 @@
       "bx_failed": "Nie udało się zapisać folderu: {error}",
       "bx_intro": "Pokazuje na stronach Steam w przeglądarce, jak daleko jest tu gra: godziny, cel, osiągnięcia, działa czy nie. Jedno kliknięcie uruchamia ją lub zatrzymuje.",
       "bx_log_on": "Rozszerzenie przeglądarki: może łączyć się na 127.0.0.1:{port} (tylko ten komputer).",
+      "bx_market": "Wartości rynkowe na stronach Steam",
+      "bx_market_hint": "Na stronach rynku i ekwipunku rozszerzenie pokazuje, ile warte są przedmioty i co zostaje po opłatach, a na stronach odznak, ile kosztują brakujące karty. Liczby pochodzą z list rynkowych programu; tylko o przedmiot, którego strona jest otwarta, pyta Steam, bez logowania. Niczego się tu nie sprzedaje ani nie kupuje.",
       "bx_new_confirm": "Utworzyć nowy klucz? Rozszerzenie nie wejdzie, dopóki nie wkleisz w nim nowego kodu połączenia.",
       "bx_not_seen": "Od uruchomienia nie zgłosiło się żadne rozszerzenie.",
       "bx_on": "Wpuszczaj rozszerzenie przeglądarki",

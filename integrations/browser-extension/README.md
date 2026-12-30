@@ -1,6 +1,6 @@
 # Browser extension
 
-Shows on Steam's pages what Steam Idle Automation on the same PC knows about a game (hours, target, achievements, running or not, on the free list or not) and starts or stops it. On store pages it also shows the price and the lowest price ever; the program asks Steam and IsThereAnyDeal for them, not the extension. Chrome, Edge, Brave, Opera, Vivaldi and Firefox, 22 languages.
+Shows on Steam's pages what Steam Idle Automation on the same PC knows about a game (hours, target, achievements, running or not, on the free list or not) and starts or stops it. On store pages it also shows the price and the lowest price ever; the program asks Steam and IsThereAnyDeal for them, not the extension. On the market, in the inventory and on badge pages it shows market values: what things bring after fees and what missing cards cost. It never buys, sells or confirms anything. Chrome, Edge, Brave, Opera, Vivaldi and Firefox, 22 languages.
 
 ## Install
 
@@ -15,7 +15,7 @@ It is not in any browser store yet. Firefox therefore forgets it when it closes;
 | Permission | Why |
 | --- | --- |
 | `http://127.0.0.1/*` | to ask the program on this PC. The extension's own security rules (CSP) forbid every other address |
-| `store.steampowered.com`, `steamcommunity.com` | to show the box and the signs. It reads only which game a page or picture is about |
+| `store.steampowered.com`, `steamcommunity.com` | to show the box and the signs. It reads only which game or market item a page or picture is about |
 | `storage` | connection code and settings, in this browser only |
 | `alarms` | the number on the icon, once a minute |
 

@@ -472,6 +472,8 @@
       "bx_failed": "The folder could not be written: {error}",
       "bx_intro": "Shows on Steam's pages in your browser how far a game is here: hours, target, achievements, running or not. One click starts or stops it.",
       "bx_log_on": "Browser extension: may connect on 127.0.0.1:{port} (this PC only).",
+      "bx_market": "Market values on Steam's pages",
+      "bx_market_hint": "On market and inventory pages the extension shows what things are worth and what is left after fees, on badge pages what the missing cards cost. The program takes the numbers from its market lists; only for the item whose page is open does it ask Steam, without signing in. Nothing is sold or bought here.",
       "bx_new_confirm": "Make a new key? The extension is locked out until you paste the new connection code into it.",
       "bx_not_seen": "No extension has been here since the start.",
       "bx_on": "Let the browser extension in",

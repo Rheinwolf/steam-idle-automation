@@ -21,6 +21,9 @@
   let price = null;               // what the game of this store page costs and cost at best
   let priceAt = 0;                // when that was asked, 0 = not yet
 
+  const market = globalThis.siaMarket({ t, make, send, number, day: (seconds) => day(seconds), settings: () => settings,
+    redraw: () => drawBox(last), language: api.i18n.getUILanguage() });
+
   /** Null = the extension was reloaded or removed: this copy of the script is an orphan and stays quiet. */
   async function send(message) {
     try {
@@ -48,6 +51,9 @@
     .bar i { display: block; height: 100%; background: #a4d007; border-radius: 3px; }
     .price { display: flex; flex-wrap: wrap; gap: 4px 18px; } .price.below { flex: 1 1 100%; } .price span { white-space: normal; } .price .low { color: #a4d007; }
     section[data-price="low"] { border-color: #a4d007; }
+    details { flex: 1 1 100%; } summary { cursor: pointer; } details div { display: flex; justify-content: space-between; gap: 12px; max-width: 420px; padding: 1px 0; }
+    a { color: #66c0f4; } a.button { padding: 6px 16px; border-radius: 3px; background: #3d5a75; color: #fff; font-weight: 600; text-decoration: none; }
+    a.button:hover { background: #4e7192; } a:focus-visible, summary:focus-visible { outline: 2px solid #66c0f4; outline-offset: 2px; }
     button { margin-inline-start: auto; padding: 6px 16px; border: 0; border-radius: 3px; background: #5c7e10; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
     button:hover { background: #75a013; } button.stop { background: #3d5a75; } button.stop:hover { background: #4e7192; }
     button:disabled { opacity: .55; cursor: default; } button:focus-visible { outline: 2px solid #66c0f4; outline-offset: 2px; }`;
@@ -126,7 +132,8 @@
     const free = settings.free && game && !game.owned ? FREE[game.free] : "";
     const about = Boolean(game && (game.owned || free) && !(settings.hideDone && game.state === "done"));
     const priced = Boolean(price && settings.price && (!game?.owned || settings.priceOwned));
-    const quiet = !wanted || (answer.ok ? !about && !priced : answer.error === "not_linked");
+    const worth = market.wanted();
+    const quiet = !wanted || (answer.ok ? !about && !priced && !worth : !appid || answer.error === "not_linked");
     if (quiet) {
       if (box) box.host.hidden = true;
       return;
@@ -135,7 +142,7 @@
     box.host.hidden = false;
     putBox();
     if (Date.now() > box.sure) box.sure = 0;
-    const look = JSON.stringify([game, box.note, Boolean(box.sure), box.busy, answer.ok, answer.error, answer.control, settings, price]);
+    const look = JSON.stringify([game, box.note, Boolean(box.sure), box.busy, answer.ok, answer.error, answer.control, settings, price, market.state()]);
     if (look === box.drawn) return;         // nothing new: leave the button alone, somebody may be about to press it
     box.drawn = look;
 
@@ -178,6 +185,7 @@
       parts.push(priceRow());
       if (about) parts.at(-1).classList.add("below");
     }
+    if (answer.ok && worth) parts.push(market.draw());
     parts.push(make("p", note));
     parts.at(-1).setAttribute("role", "status");
     box.section.dataset.state = answer.ok ? game?.state ?? "" : "";
@@ -275,7 +283,12 @@
     looking = true;
     try {
       const ids = collect().filter((id) => !fresh || !known.has(id));
-      if (fresh && !ids.length) { await drawSigns(); return; }
+      if (fresh && !ids.length) {
+        if (market.turn() || box) drawBox(last);
+        if (last.ok) market.look();
+        await drawSigns();
+        return;
+      }
       for (let i = 0; i < Math.max(1, ids.length); i += 300) {
         const part = ids.slice(i, i + 300);
         const answer = await send({ type: "games", appids: part });
@@ -286,8 +299,8 @@
         for (const id of part) known.set(id, answer.games[id] ?? null);
       }
       if (!last.ok) known = new Map();
-      if (appid) drawBox(last);
-      if (last.ok) askPrice();
+      if (market.turn() || appid || box) drawBox(last);
+      if (last.ok) { askPrice(); market.look(); }
       await drawSigns();
     } finally {
       looking = false;
@@ -306,8 +319,8 @@
     if (soon || !settings || changes.every((c) => [...c.addedNodes].every((n) => n.className === "sia-sign" || n.localName === "sia-box"))) return;
     soon = setTimeout(() => {
       soon = 0;
-      if (appid && box && !box.host.hidden) putBox();
-      if (settings.lists) look(true);
+      if (box && !box.host.hidden) putBox();
+      if (settings.lists || settings.marketSigns || settings.market) look(true);
     }, 700);
   });
 
@@ -316,6 +329,7 @@
     clearTimeout(timer);
     observer.disconnect();
     box?.host.remove();
+    market.stop();
     for (const { sign } of holders.values()) sign?.remove();
   }
 

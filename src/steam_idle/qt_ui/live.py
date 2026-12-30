@@ -56,7 +56,7 @@ __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot
 
 SERVER_KEYS = ("remote_", "ai_", "browser_")   # settings that restart phone remote / AI access
 # … except these: they count at once without a restart
-QUIET_KEYS = {"browser_control", "browser_prices", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
+QUIET_KEYS = {"browser_control", "browser_prices", "browser_market", "browser_lock_tries", "browser_lock_seconds", "ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds",
               "remote_phones", "remote_new_role", "remote_control_login", "remote_control_settings", "remote_sync_phones", "remote_read_log", "remote_friends", "remote_friend_achievements", "remote_paid", "remote_wishes", "remote_saves", "remote_shots", "remote_shot_pics", "remote_room", "remote_diary", "remote_trophies", "remote_pile", "remote_downloads", "remote_gone", "remote_addons", "remote_cloud", "remote_mods", "remote_launch", "remote_players", "remote_jotter", "remote_companions", "remote_shops", "remote_level", "remote_steam_check", "remote_relay_admin",
               "remote_phone_note", "remote_away_days", "remote_relay_pair", "remote_invite_minutes", "remote_invite_phones",
               "remote_patch_show", "remote_patch_days"}

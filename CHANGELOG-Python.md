@@ -4,6 +4,17 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.6.4] – 2026-12-30
+
+### Added – Browser extension: market values on Steam's pages
+- **What things are worth:** in the market search and in your inventory, a small sign on each item shows what you would get for it after fees, and how many you have. The values come from what the program already knows, so a full page costs Steam no question. "≈" marks a rough value from the list of the whole market.
+- **The item whose page is open:** price, what you get after fees, how many you own, the change over 30 days and a year, the range of the last year and the sales of the last 24 hours.
+- **Your inventory:** the inventory page shows how many items you have and what they bring after fees.
+- **Badges:** on the page of a badge, a click fetches what the missing cards for the next level and for the highest level cost. The next button opens Steam's own purchase page with those cards.
+- **Only looking:** the extension never buys, sells or confirms anything, you do that on Steam. Every part can be switched off, and you choose which amount the signs show and from which amount on they appear.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

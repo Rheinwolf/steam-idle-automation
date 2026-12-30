@@ -16,7 +16,10 @@ KEYS = """desc running waiting done excluded hours ach start stop free_wait free
 e_control e_excluded e_unknown e_failed e_code e_allow code code_help connect disconnect connected playtime start_all
 stop_all active none eta reload settings o_where o_store o_community o_lists o_what o_progress o_button o_free o_adv
 o_place p_page p_right p_left o_hide_done o_confirm o_refresh o_badge b_running b_open b_off o_signs s_all s_open sure
-paused saved price low_ever low_seen low_now above o_price o_price_owned o_price_near""".split()
+paused saved price low_ever low_seen low_now above o_price o_price_owned o_price_near
+m_price m_net m_owned m_month m_year m_range m_sold m_pieces m_worth m_unpriced c_reading c_wait c_limit
+c_login c_none c_read c_next c_all c_full c_nowhere c_list c_open
+o_market o_market_signs o_inventory o_cards o_market_amount a_net a_price o_market_from""".split()
 
 TEXTS = {
     "en": """Shows on Steam's pages what Steam Idle Automation on your PC knows about a game, and starts or stops it.
@@ -86,7 +89,37 @@ At its lowest price right now
 $1 above the lowest price
 Price and lowest price in the store
 Prices also for games you own
-Highlight up to … % above the lowest price""",
+Highlight up to … % above the lowest price
+On the market
+You get after fees
+You have
+Last 30 days
+Last year
+Range over the last year
+Sold in 24 hours
+Items in your inventory
+Worth after fees
+Items without a price
+The program is reading the cards …
+Steam wants a break. It goes on in $1 min.
+Steam wants a break. Try again in a few minutes.
+The program is not signed in to Steam's website.
+Steam lists no badge with cards for this game.
+Get card prices
+Missing for level $1
+nothing, you have every card
+Missing up to level $1
+Cards nobody is selling right now
+Missing cards
+Open Steam's purchase page
+Market value of the item whose page is open
+Small signs with the value on market and inventory items
+Value of your inventory on the inventory page
+What the missing cards cost on badge pages
+Amount on the signs
+What you get after fees
+What the buyer pays
+Signs only from this amount on""",
     "de": """Zeigt auf den Steam-Seiten, was Steam Idle Automation auf deinem PC über ein Spiel weiß, und startet oder stoppt es.
 Läuft
 Wartet
@@ -154,7 +187,37 @@ Jetzt zum Tiefstpreis
 $1 über dem Tiefstpreis
 Preis und Tiefstpreis im Shop
 Preise auch bei Spielen, die du besitzt
-Hervorheben bis … % über dem Tiefstpreis""",
+Hervorheben bis … % über dem Tiefstpreis
+Auf dem Markt
+Du bekommst nach Gebühren
+Du hast
+Letzte 30 Tage
+Letztes Jahr
+Spanne im letzten Jahr
+In 24 Stunden verkauft
+Gegenstände in deinem Inventar
+Wert nach Gebühren
+Gegenstände ohne Preis
+Das Programm liest die Karten …
+Steam will eine Pause. In $1 min geht es weiter.
+Steam will eine Pause. Versuch es in ein paar Minuten noch einmal.
+Das Programm ist auf der Steam-Website nicht angemeldet.
+Zu diesem Spiel nennt Steam kein Abzeichen mit Karten.
+Kartenpreise holen
+Fehlt für Stufe $1
+nichts, du hast alle Karten
+Fehlt bis Stufe $1
+Karten, die gerade niemand verkauft
+Fehlende Karten
+Kaufseite bei Steam öffnen
+Marktwert des Gegenstands, dessen Seite offen ist
+Kleine Marken mit dem Wert auf Gegenständen im Markt und im Inventar
+Wert deines Inventars auf der Inventarseite
+Was die fehlenden Karten kosten, auf Abzeichen-Seiten
+Betrag auf den Marken
+Was du nach Gebühren bekommst
+Was der Käufer zahlt
+Marken erst ab diesem Betrag""",
     "fr": """Montre sur les pages Steam ce que Steam Idle Automation sait d'un jeu sur votre PC, et le lance ou l'arrête.
 En cours
 En attente
@@ -222,7 +285,37 @@ Actuellement au prix le plus bas
 $1 au-dessus du prix le plus bas
 Prix et prix le plus bas dans le magasin
 Prix aussi pour les jeux que vous possédez
-Mettre en valeur jusqu'à … % au-dessus du prix le plus bas""",
+Mettre en valeur jusqu'à … % au-dessus du prix le plus bas
+Sur le marché
+Vous recevez après frais
+Vous en avez
+30 derniers jours
+Dernière année
+Fourchette sur un an
+Vendus en 24 heures
+Objets dans votre inventaire
+Valeur après frais
+Objets sans prix
+Le programme lit les cartes…
+Steam demande une pause. Reprise dans $1 min.
+Steam demande une pause. Réessayez dans quelques minutes.
+Le programme n'est pas connecté au site de Steam.
+Steam n'indique aucun badge à cartes pour ce jeu.
+Obtenir les prix des cartes
+Il manque pour le niveau $1
+rien, vous avez toutes les cartes
+Il manque jusqu'au niveau $1
+Cartes que personne ne vend en ce moment
+Cartes manquantes
+Ouvrir la page d'achat de Steam
+Valeur sur le marché de l'objet dont la page est ouverte
+Petites marques avec la valeur sur les objets du marché et de l'inventaire
+Valeur de votre inventaire sur la page de l'inventaire
+Prix des cartes manquantes sur les pages de badges
+Montant sur les marques
+Ce que vous recevez après frais
+Ce que paie l'acheteur
+Marques seulement à partir de ce montant""",
     "es": """Muestra en las páginas de Steam lo que Steam Idle Automation sabe de un juego en tu PC, y lo inicia o detiene.
 En marcha
 En espera
@@ -290,7 +383,37 @@ Ahora a su precio más bajo
 $1 por encima del precio más bajo
 Precio y precio más bajo en la tienda
 Precios también de los juegos que tienes
-Resaltar hasta un … % por encima del precio más bajo""",
+Resaltar hasta un … % por encima del precio más bajo
+En el mercado
+Recibes tras las comisiones
+Tienes
+Últimos 30 días
+Último año
+Rango en el último año
+Vendidos en 24 horas
+Artículos en tu inventario
+Valor tras las comisiones
+Artículos sin precio
+El programa está leyendo los cromos…
+Steam pide una pausa. Sigue en $1 min.
+Steam pide una pausa. Inténtalo de nuevo en unos minutos.
+El programa no ha iniciado sesión en la web de Steam.
+Steam no indica ninguna insignia con cromos para este juego.
+Obtener precios de los cromos
+Falta para el nivel $1
+nada, tienes todos los cromos
+Falta hasta el nivel $1
+Cromos que nadie vende ahora mismo
+Cromos que faltan
+Abrir la página de compra de Steam
+Valor de mercado del artículo cuya página está abierta
+Pequeñas marcas con el valor en los artículos del mercado y del inventario
+Valor de tu inventario en la página del inventario
+Lo que cuestan los cromos que faltan, en las páginas de insignias
+Importe en las marcas
+Lo que recibes tras las comisiones
+Lo que paga el comprador
+Marcas solo a partir de este importe""",
     "it": """Mostra sulle pagine di Steam cosa sa di un gioco Steam Idle Automation sul tuo PC, e lo avvia o lo ferma.
 In corso
 In attesa
@@ -358,7 +481,37 @@ Ora al prezzo più basso
 $1 sopra il prezzo più basso
 Prezzo e prezzo più basso nel negozio
 Prezzi anche per i giochi che possiedi
-Evidenzia fino al … % sopra il prezzo più basso""",
+Evidenzia fino al … % sopra il prezzo più basso
+Sul mercato
+Ricevi dopo le commissioni
+Ne hai
+Ultimi 30 giorni
+Ultimo anno
+Intervallo nell'ultimo anno
+Venduti in 24 ore
+Oggetti nel tuo inventario
+Valore dopo le commissioni
+Oggetti senza prezzo
+Il programma sta leggendo le carte…
+Steam vuole una pausa. Si continua tra $1 min.
+Steam vuole una pausa. Riprova tra qualche minuto.
+Il programma non ha eseguito l'accesso al sito di Steam.
+Steam non indica medaglie con carte per questo gioco.
+Ottieni i prezzi delle carte
+Mancano per il livello $1
+nulla, hai tutte le carte
+Mancano fino al livello $1
+Carte che nessuno vende al momento
+Carte mancanti
+Apri la pagina di acquisto di Steam
+Valore di mercato dell'oggetto la cui pagina è aperta
+Piccoli segni con il valore sugli oggetti del mercato e dell'inventario
+Valore del tuo inventario nella pagina dell'inventario
+Quanto costano le carte mancanti, nelle pagine delle medaglie
+Importo sui segni
+Quello che ricevi dopo le commissioni
+Quello che paga chi compra
+Segni solo a partire da questo importo""",
     "pt_BR": """Mostra nas páginas da Steam o que o Steam Idle Automation no seu PC sabe sobre um jogo, e o inicia ou para.
 Em execução
 Aguardando
@@ -426,7 +579,37 @@ Agora pelo menor preço
 $1 acima do menor preço
 Preço e menor preço na loja
 Preços também dos jogos que você tem
-Destacar até … % acima do menor preço""",
+Destacar até … % acima do menor preço
+No mercado
+Você recebe após as taxas
+Você tem
+Últimos 30 dias
+Último ano
+Faixa no último ano
+Vendidos em 24 horas
+Itens no seu inventário
+Valor após as taxas
+Itens sem preço
+O programa está lendo as cartas…
+A Steam quer uma pausa. Continua em $1 min.
+A Steam quer uma pausa. Tente de novo em alguns minutos.
+O programa não está conectado ao site da Steam.
+A Steam não mostra insígnia com cartas para este jogo.
+Buscar preços das cartas
+Falta para o nível $1
+nada, você tem todas as cartas
+Falta até o nível $1
+Cartas que ninguém está vendendo agora
+Cartas que faltam
+Abrir a página de compra da Steam
+Valor de mercado do item cuja página está aberta
+Pequenas marcas com o valor nos itens do mercado e do inventário
+Valor do seu inventário na página do inventário
+Quanto custam as cartas que faltam, nas páginas de insígnias
+Valor nas marcas
+O que você recebe após as taxas
+O que o comprador paga
+Marcas só a partir deste valor""",
     "nl": """Toont op de Steam-pagina's wat Steam Idle Automation op je pc over een game weet, en start of stopt hem.
 Actief
 Wacht
@@ -494,7 +677,37 @@ Nu voor de laagste prijs
 $1 boven de laagste prijs
 Prijs en laagste prijs in de winkel
 Prijzen ook bij games die je bezit
-Markeren tot … % boven de laagste prijs""",
+Markeren tot … % boven de laagste prijs
+Op de markt
+Je krijgt na kosten
+Je hebt
+Laatste 30 dagen
+Laatste jaar
+Bereik in het laatste jaar
+Verkocht in 24 uur
+Voorwerpen in je inventaris
+Waarde na kosten
+Voorwerpen zonder prijs
+Het programma leest de kaarten…
+Steam wil een pauze. Over $1 min gaat het verder.
+Steam wil een pauze. Probeer het over een paar minuten opnieuw.
+Het programma is niet aangemeld op de website van Steam.
+Steam noemt bij dit spel geen badge met kaarten.
+Kaartprijzen ophalen
+Nodig voor niveau $1
+niets, je hebt alle kaarten
+Nodig tot en met niveau $1
+Kaarten die nu niemand verkoopt
+Ontbrekende kaarten
+Aankooppagina van Steam openen
+Marktwaarde van het voorwerp waarvan de pagina open is
+Kleine labels met de waarde op voorwerpen in de markt en de inventaris
+Waarde van je inventaris op de inventarispagina
+Wat de ontbrekende kaarten kosten, op badgepagina's
+Bedrag op de labels
+Wat je na kosten krijgt
+Wat de koper betaalt
+Labels pas vanaf dit bedrag""",
     "pl": """Pokazuje na stronach Steam, co Steam Idle Automation na Twoim komputerze wie o grze, i uruchamia ją lub zatrzymuje.
 Działa
 Czeka
@@ -562,7 +775,37 @@ Teraz w najniższej cenie
 $1 powyżej najniższej ceny
 Cena i najniższa cena w sklepie
 Ceny także dla gier, które masz
-Wyróżniaj do … % powyżej najniższej ceny""",
+Wyróżniaj do … % powyżej najniższej ceny
+Na rynku
+Dostajesz po opłatach
+Masz
+Ostatnie 30 dni
+Ostatni rok
+Zakres w ostatnim roku
+Sprzedane w 24 godziny
+Przedmioty w twoim ekwipunku
+Wartość po opłatach
+Przedmioty bez ceny
+Program czyta karty…
+Steam chce przerwy. Dalej za $1 min.
+Steam chce przerwy. Spróbuj ponownie za kilka minut.
+Program nie jest zalogowany na stronie Steam.
+Steam nie podaje dla tej gry odznaki z kartami.
+Pobierz ceny kart
+Brakuje do poziomu $1
+niczego, masz wszystkie karty
+Brakuje aż do poziomu $1
+Karty, których nikt teraz nie sprzedaje
+Brakujące karty
+Otwórz stronę zakupu Steam
+Wartość rynkowa przedmiotu, którego strona jest otwarta
+Małe znaczniki z wartością na przedmiotach na rynku i w ekwipunku
+Wartość twojego ekwipunku na stronie ekwipunku
+Ile kosztują brakujące karty, na stronach odznak
+Kwota na znacznikach
+Ile dostajesz po opłatach
+Ile płaci kupujący
+Znaczniki dopiero od tej kwoty""",
     "ru": """Показывает на страницах Steam, что Steam Idle Automation на вашем ПК знает об игре, и запускает или останавливает её.
 Запущена
 Ждёт
@@ -630,7 +873,37 @@ Wyróżniaj do … % powyżej najniższej ceny""",
 на $1 выше самой низкой цены
 Цена и самая низкая цена в магазине
 Цены и для игр, которые у вас есть
-Выделять до … % выше самой низкой цены""",
+Выделять до … % выше самой низкой цены
+На торговой площадке
+Вы получите после комиссии
+У вас есть
+За 30 дней
+За год
+Разброс за год
+Продано за 24 часа
+Предметов в вашем инвентаре
+Стоимость после комиссии
+Предметов без цены
+Программа читает карточки…
+Steam просит паузу. Продолжение через $1 мин.
+Steam просит паузу. Попробуйте снова через несколько минут.
+Программа не вошла на сайт Steam.
+Steam не показывает для этой игры значка с карточками.
+Узнать цены карточек
+Не хватает до уровня $1
+ничего, у вас есть все карточки
+Не хватает вплоть до уровня $1
+Карточки, которые сейчас никто не продаёт
+Недостающие карточки
+Открыть страницу покупки Steam
+Рыночная стоимость предмета, страница которого открыта
+Маленькие метки со стоимостью на предметах площадки и инвентаря
+Стоимость вашего инвентаря на странице инвентаря
+Сколько стоят недостающие карточки, на страницах значков
+Сумма на метках
+Сколько вы получите после комиссии
+Сколько платит покупатель
+Метки только от этой суммы""",
     "uk": """Показує на сторінках Steam, що Steam Idle Automation на вашому ПК знає про гру, і запускає або зупиняє її.
 Запущена
 Чекає
@@ -698,7 +971,37 @@ Wyróżniaj do … % powyżej najniższej ceny""",
 на $1 вище за найнижчу ціну
 Ціна та найнижча ціна в крамниці
 Ціни й для ігор, які у вас є
-Виділяти до … % вище за найнижчу ціну""",
+Виділяти до … % вище за найнижчу ціну
+На торговому майданчику
+Ви отримаєте після комісії
+У вас є
+За 30 днів
+За рік
+Розкид за рік
+Продано за 24 години
+Предметів у вашому інвентарі
+Вартість після комісії
+Предметів без ціни
+Програма читає картки…
+Steam просить паузу. Продовження за $1 хв.
+Steam просить паузу. Спробуйте знову за кілька хвилин.
+Програма не увійшла на сайт Steam.
+Steam не показує для цієї гри значка з картками.
+Дізнатися ціни карток
+Бракує до рівня $1
+нічого, у вас є всі картки
+Бракує аж до рівня $1
+Картки, які зараз ніхто не продає
+Відсутні картки
+Відкрити сторінку покупки Steam
+Ринкова вартість предмета, сторінку якого відкрито
+Маленькі позначки з вартістю на предметах майданчика та інвентарю
+Вартість вашого інвентарю на сторінці інвентарю
+Скільки коштують відсутні картки, на сторінках значків
+Сума на позначках
+Скільки ви отримаєте після комісії
+Скільки платить покупець
+Позначки лише від цієї суми""",
     "tr": """Steam sayfalarında, PC'nizdeki Steam Idle Automation'ın bir oyun hakkında bildiklerini gösterir; oyunu başlatır veya durdurur.
 Çalışıyor
 Bekliyor
@@ -766,7 +1069,37 @@ Burada görülen en düşük fiyat ($1 tarihinden beri)
 En düşük fiyatın $1 üzerinde
 Mağazada fiyat ve en düşük fiyat
 Sahip olduğunuz oyunlarda da fiyatlar
-En düşük fiyatın en çok % … üzerindeyse vurgula""",
+En düşük fiyatın en çok % … üzerindeyse vurgula
+Pazarda
+Kesintilerden sonra alacağın
+Sende olan
+Son 30 gün
+Son bir yıl
+Son bir yıldaki aralık
+24 saatte satılan
+Envanterindeki eşyalar
+Kesintilerden sonraki değer
+Fiyatı olmayan eşyalar
+Program kartları okuyor…
+Steam ara istiyor. $1 dk sonra devam edecek.
+Steam ara istiyor. Birkaç dakika sonra yeniden dene.
+Program Steam'in web sitesinde oturum açmamış.
+Steam bu oyun için kartlı bir rozet göstermiyor.
+Kart fiyatlarını al
+Seviye $1 için eksik
+hiçbir şey, bütün kartlar sende
+Seviye $1 dahil eksik
+Şu anda kimsenin satmadığı kartlar
+Eksik kartlar
+Steam'in satın alma sayfasını aç
+Sayfası açık olan eşyanın pazar değeri
+Pazardaki ve envanterdeki eşyalarda değeri gösteren küçük işaretler
+Envanter sayfasında envanterinin değeri
+Rozet sayfalarında eksik kartların fiyatı
+İşaretlerdeki tutar
+Kesintilerden sonra alacağın
+Alıcının ödediği
+İşaretler yalnızca bu tutardan itibaren""",
     "ja": """PC の Steam Idle Automation が知っているゲームの状況を Steam のページに表示し、開始・停止もできます。
 実行中
 待機中
@@ -834,7 +1167,37 @@ En düşük fiyatın en çok % … üzerindeyse vurgula""",
 過去最安値より $1 高い
 ストアで価格と過去最安値
 所有しているゲームにも価格を表示
-過去最安値の … % 増しまでを強調表示""",
+過去最安値の … % 増しまでを強調表示
+マーケット価格
+手数料を引いた受取額
+所持数
+過去30日
+過去1年
+過去1年の価格帯
+24時間の販売数
+インベントリのアイテム数
+手数料を引いた価値
+価格のないアイテム
+プログラムがカードを読み込んでいます…
+Steamが休憩を求めています。$1分後に再開します。
+Steamが休憩を求めています。数分後にもう一度お試しください。
+プログラムがSteamのウェブサイトにサインインしていません。
+Steamにはこのゲームのカード付きバッジがありません。
+カードの価格を取得
+レベル$1に足りない分
+なし、カードは全部そろっています
+レベル$1までに足りない分
+今は誰も売っていないカード
+足りないカード
+Steamの購入ページを開く
+開いているページのアイテムの市場価値
+マーケットとインベントリのアイテムに価値を示す小さな印
+インベントリページにインベントリの価値
+バッジページに足りないカードの費用
+印に表示する金額
+手数料を引いた受取額
+購入者が払う金額
+この金額以上だけに印を付ける""",
     "zh_CN": """在 Steam 页面上显示你电脑中的 Steam Idle Automation 所掌握的游戏情况，并可启动或停止它。
 运行中
 等待中
@@ -902,7 +1265,37 @@ En düşük fiyatın en çok % … üzerindeyse vurgula""",
 比历史最低价高 $1
 商店中的价格和历史最低价
 已拥有的游戏也显示价格
-高出历史最低价不超过 … % 时突出显示""",
+高出历史最低价不超过 … % 时突出显示
+市场价格
+扣除手续费后你得到
+你拥有
+最近 30 天
+最近一年
+最近一年的价格区间
+24 小时内售出
+你库存中的物品
+扣除手续费后的价值
+没有价格的物品
+程序正在读取卡牌……
+Steam 需要休息一下，$1 分钟后继续。
+Steam 需要休息一下，请几分钟后再试。
+程序没有登录 Steam 网站。
+Steam 没有列出这款游戏的卡牌徽章。
+获取卡牌价格
+升到 $1 级还缺
+不缺，你已有全部卡牌
+一直到 $1 级还缺
+目前没有人出售的卡牌
+缺少的卡牌
+打开 Steam 的购买页面
+当前打开页面的物品的市场价值
+在市场和库存的物品上用小标记显示价值
+在库存页面显示你的库存价值
+在徽章页面显示缺少的卡牌要多少钱
+标记上的金额
+扣除手续费后你得到的
+买家支付的
+只在达到此金额时显示标记""",
     "zh_TW": """在 Steam 頁面上顯示你電腦中的 Steam Idle Automation 所掌握的遊戲情況，並可啟動或停止它。
 執行中
 等待中
@@ -970,7 +1363,37 @@ En düşük fiyatın en çok % … üzerindeyse vurgula""",
 比歷史最低價高 $1
 商店中的價格和歷史最低價
 已擁有的遊戲也顯示價格
-高出歷史最低價不超過 … % 時醒目顯示""",
+高出歷史最低價不超過 … % 時醒目顯示
+市集價格
+扣除手續費後你得到
+你擁有
+最近 30 天
+最近一年
+最近一年的價格區間
+24 小時內售出
+你物品庫中的物品
+扣除手續費後的價值
+沒有價格的物品
+程式正在讀取卡片……
+Steam 需要休息一下，$1 分鐘後繼續。
+Steam 需要休息一下，請幾分鐘後再試。
+程式沒有登入 Steam 網站。
+Steam 沒有列出這款遊戲的卡片徽章。
+取得卡片價格
+升到 $1 級還缺
+不缺，你已有全部卡片
+一直到 $1 級還缺
+目前沒有人出售的卡片
+缺少的卡片
+開啟 Steam 的購買頁面
+目前開啟頁面的物品的市場價值
+在市集和物品庫的物品上用小標記顯示價值
+在物品庫頁面顯示你的物品庫價值
+在徽章頁面顯示缺少的卡片要多少錢
+標記上的金額
+扣除手續費後你得到的
+買家支付的
+只在達到此金額時顯示標記""",
     "ko": """PC의 Steam Idle Automation이 게임에 대해 아는 내용을 Steam 페이지에 보여 주고, 게임을 시작하거나 중지합니다.
 실행 중
 대기 중
@@ -1038,7 +1461,37 @@ $1부터 여기서 본 최저가
 역대 최저가보다 $1 비쌈
 상점에서 가격과 역대 최저가
 보유한 게임에도 가격 표시
-역대 최저가보다 … % 높은 가격까지 강조""",
+역대 최저가보다 … % 높은 가격까지 강조
+장터 가격
+수수료를 뺀 수령액
+보유 수
+최근 30일
+최근 1년
+최근 1년 가격 범위
+24시간 판매 수
+내 보관함의 아이템 수
+수수료를 뺀 가치
+가격이 없는 아이템
+프로그램이 카드를 읽는 중…
+Steam이 잠시 쉬기를 원합니다. $1분 뒤에 계속합니다.
+Steam이 잠시 쉬기를 원합니다. 몇 분 뒤에 다시 시도하세요.
+프로그램이 Steam 웹사이트에 로그인되어 있지 않습니다.
+Steam에 이 게임의 카드 배지가 없습니다.
+카드 가격 가져오기
+레벨 $1까지 부족한 카드
+없음, 카드를 모두 가지고 있습니다
+최대 레벨 $1까지 부족한 카드
+지금 아무도 팔지 않는 카드
+부족한 카드
+Steam 구매 페이지 열기
+열려 있는 페이지의 아이템 장터 가치
+장터와 보관함 아이템에 가치를 보여 주는 작은 표시
+보관함 페이지에 내 보관함의 가치
+배지 페이지에 부족한 카드의 비용
+표시에 보일 금액
+수수료를 뺀 수령액
+구매자가 내는 금액
+이 금액부터만 표시""",
     "ar": """تعرض على صفحات Steam ما يعرفه Steam Idle Automation على حاسوبك عن اللعبة، وتشغّلها أو توقفها.
 تعمل
 تنتظر
@@ -1106,7 +1559,37 @@ $1부터 여기서 본 최저가
 أعلى من أدنى سعر بمقدار $1
 السعر وأدنى سعر في المتجر
 الأسعار أيضًا للألعاب التي تملكها
-تمييز حتى … % فوق أدنى سعر""",
+تمييز حتى … % فوق أدنى سعر
+في السوق
+تحصل بعد الرسوم على
+لديك
+آخر 30 يومًا
+آخر سنة
+النطاق في آخر سنة
+بيع خلال 24 ساعة
+العناصر في مخزونك
+القيمة بعد الرسوم
+عناصر بلا سعر
+البرنامج يقرأ البطاقات…
+يريد Steam استراحة. نتابع بعد $1 دقيقة.
+يريد Steam استراحة. حاول مرة أخرى بعد بضع دقائق.
+البرنامج غير مسجل الدخول في موقع Steam.
+لا يذكر Steam شارة ببطاقات لهذه اللعبة.
+جلب أسعار البطاقات
+الناقص للمستوى $1
+لا شيء، لديك كل البطاقات
+الناقص حتى المستوى $1
+بطاقات لا يبيعها أحد الآن
+البطاقات الناقصة
+فتح صفحة الشراء في Steam
+القيمة السوقية للعنصر المفتوحة صفحته
+علامات صغيرة بالقيمة على عناصر السوق والمخزون
+قيمة مخزونك في صفحة المخزون
+تكلفة البطاقات الناقصة في صفحات الشارات
+المبلغ على العلامات
+ما تحصل عليه بعد الرسوم
+ما يدفعه المشتري
+العلامات بدءًا من هذا المبلغ فقط""",
     "hi": """Steam के पेजों पर दिखाता है कि आपके PC का Steam Idle Automation किसी गेम के बारे में क्या जानता है, और उसे शुरू या बंद करता है।
 चल रहा है
 इंतज़ार में
@@ -1174,7 +1657,37 @@ $1 से यहाँ देखी गई सबसे कम कीमत
 सबसे कम कीमत से $1 ज़्यादा
 स्टोर में कीमत और सबसे कम कीमत
 आपके पास मौजूद गेम की भी कीमतें
-सबसे कम कीमत से … % ऊपर तक हाइलाइट करें""",
+सबसे कम कीमत से … % ऊपर तक हाइलाइट करें
+मार्केट में
+फ़ीस के बाद आपको मिलेगा
+आपके पास हैं
+पिछले 30 दिन
+पिछला साल
+पिछले साल की रेंज
+24 घंटे में बिके
+आपकी इन्वेंटरी में आइटम
+फ़ीस के बाद कीमत
+बिना कीमत वाले आइटम
+प्रोग्राम कार्ड पढ़ रहा है…
+Steam थोड़ा रुकना चाहता है। $1 मिनट में आगे बढ़ेगा।
+Steam थोड़ा रुकना चाहता है। कुछ मिनट बाद फिर कोशिश करें।
+प्रोग्राम Steam की वेबसाइट पर साइन इन नहीं है।
+Steam इस गेम के लिए कार्ड वाला कोई बैज नहीं दिखाता।
+कार्ड की कीमतें लाएँ
+लेवल $1 के लिए कमी
+कुछ नहीं, आपके पास सभी कार्ड हैं
+लेवल $1 तक की कमी
+कार्ड जो अभी कोई नहीं बेच रहा
+कम पड़ रहे कार्ड
+Steam का खरीद पेज खोलें
+खुले पेज वाले आइटम की मार्केट कीमत
+मार्केट और इन्वेंटरी के आइटम पर कीमत के छोटे निशान
+इन्वेंटरी पेज पर आपकी इन्वेंटरी की कीमत
+बैज पेज पर कम पड़ रहे कार्ड का खर्च
+निशानों पर रकम
+फ़ीस के बाद आपको जो मिलेगा
+खरीदार जो देता है
+निशान सिर्फ़ इस रकम से""",
     "id": """Menampilkan di Steam apa yang diketahui Steam Idle Automation di PC-mu tentang sebuah game, dan memulai atau menghentikannya.
 Berjalan
 Menunggu
@@ -1242,7 +1755,37 @@ Sekarang di harga terendahnya
 $1 di atas harga terendah
 Harga dan harga terendah di toko
 Harga juga untuk game yang kamu miliki
-Sorot sampai … % di atas harga terendah""",
+Sorot sampai … % di atas harga terendah
+Di pasar
+Kamu terima setelah biaya
+Kamu punya
+30 hari terakhir
+Setahun terakhir
+Kisaran setahun terakhir
+Terjual dalam 24 jam
+Item di inventarismu
+Nilai setelah biaya
+Item tanpa harga
+Program sedang membaca kartunya …
+Steam minta jeda. Lanjut lagi dalam $1 mnt.
+Steam minta jeda. Coba lagi beberapa menit lagi.
+Program tidak masuk ke situs web Steam.
+Steam tidak punya lencana dengan kartu untuk game ini.
+Ambil harga kartu
+Kurang untuk level $1
+tidak ada, kamu punya semua kartunya
+Kurang sampai level $1
+Kartu yang saat ini tidak dijual siapa pun
+Kartu yang kurang
+Buka halaman pembelian Steam
+Nilai pasar item yang halamannya terbuka
+Tanda kecil berisi nilai pada item di pasar dan inventaris
+Nilai inventarismu di halaman inventaris
+Biaya kartu yang kurang di halaman lencana
+Jumlah pada tanda
+Yang kamu terima setelah biaya
+Yang dibayar pembeli
+Tanda hanya mulai dari jumlah ini""",
     "vi": """Cho thấy trên trang Steam những gì Steam Idle Automation trên PC của bạn biết về một game, và chạy hoặc dừng nó.
 Đang chạy
 Đang chờ
@@ -1310,7 +1853,37 @@ Hiện đang ở giá thấp nhất
 cao hơn giá thấp nhất $1
 Giá và giá thấp nhất trong cửa hàng
 Cả giá của game bạn đã có
-Tô nổi đến … % trên giá thấp nhất""",
+Tô nổi đến … % trên giá thấp nhất
+Trên chợ
+Bạn nhận sau phí
+Bạn có
+30 ngày gần nhất
+Một năm qua
+Khoảng giá trong một năm qua
+Đã bán trong 24 giờ
+Vật phẩm trong kho đồ của bạn
+Giá trị sau phí
+Vật phẩm chưa có giá
+Chương trình đang đọc thẻ …
+Steam cần nghỉ. Tiếp tục sau $1 phút.
+Steam cần nghỉ. Hãy thử lại sau vài phút.
+Chương trình chưa đăng nhập vào trang web Steam.
+Steam không có huy hiệu kèm thẻ cho game này.
+Lấy giá thẻ
+Còn thiếu cho cấp $1
+không thiếu gì, bạn có đủ thẻ
+Còn thiếu đến cấp $1
+Thẻ hiện không ai bán
+Thẻ còn thiếu
+Mở trang mua của Steam
+Giá thị trường của vật phẩm có trang đang mở
+Dấu nhỏ ghi giá trị trên vật phẩm ở chợ và trong kho đồ
+Giá trị kho đồ của bạn trên trang kho đồ
+Tiền mua thẻ còn thiếu trên trang huy hiệu
+Số tiền trên dấu
+Số bạn nhận sau phí
+Số người mua trả
+Chỉ hiện dấu từ số tiền này""",
     "th": """แสดงบนหน้าของ Steam ว่า Steam Idle Automation บนพีซีของคุณรู้อะไรเกี่ยวกับเกม และสั่งเริ่มหรือหยุดมัน
 กำลังรัน
 รออยู่
@@ -1378,7 +1951,37 @@ Tô nổi đến … % trên giá thấp nhất""",
 แพงกว่าราคาต่ำสุด $1
 ราคาและราคาต่ำสุดในร้านค้า
 ราคาสำหรับเกมที่คุณมีแล้วด้วย
-เน้นเมื่อแพงกว่าราคาต่ำสุดไม่เกิน … %""",
+เน้นเมื่อแพงกว่าราคาต่ำสุดไม่เกิน … %
+ในตลาด
+คุณได้รับหลังหักค่าธรรมเนียม
+คุณมี
+30 วันล่าสุด
+ปีที่ผ่านมา
+ช่วงราคาในปีที่ผ่านมา
+ขายได้ใน 24 ชั่วโมง
+ไอเทมในช่องเก็บของของคุณ
+มูลค่าหลังหักค่าธรรมเนียม
+ไอเทมที่ไม่มีราคา
+โปรแกรมกำลังอ่านการ์ด …
+Steam ขอพัก จะทำต่อในอีก $1 นาที
+Steam ขอพัก ลองใหม่อีกครั้งในไม่กี่นาที
+โปรแกรมยังไม่ได้เข้าสู่ระบบเว็บไซต์ Steam
+Steam ไม่มีเหรียญตราที่ใช้การ์ดสำหรับเกมนี้
+ดึงราคาการ์ด
+ที่ขาดสำหรับเลเวล $1
+ไม่ขาดเลย คุณมีการ์ดครบแล้ว
+ที่ขาดจนถึงเลเวล $1
+การ์ดที่ตอนนี้ไม่มีใครขาย
+การ์ดที่ขาด
+เปิดหน้าซื้อของ Steam
+มูลค่าตลาดของไอเทมที่เปิดหน้าอยู่
+ป้ายเล็กบอกมูลค่าบนไอเทมในตลาดและในช่องเก็บของ
+มูลค่าช่องเก็บของของคุณบนหน้าช่องเก็บของ
+ราคาการ์ดที่ขาดบนหน้าเหรียญตรา
+จำนวนเงินบนป้าย
+ที่คุณได้รับหลังหักค่าธรรมเนียม
+ที่ผู้ซื้อจ่าย
+แสดงป้ายตั้งแต่จำนวนเงินนี้ขึ้นไป""",
     "bn": """আপনার পিসির Steam Idle Automation কোনো গেম সম্পর্কে যা জানে তা Steam-এর পাতায় দেখায়, আর গেমটি শুরু করে বা থামায়।
 চলছে
 অপেক্ষায়
@@ -1446,7 +2049,37 @@ $1 থেকে এখানে দেখা সর্বনিম্ন
 সর্বনিম্ন দামের চেয়ে $1 বেশি
 স্টোরে দাম ও সর্বনিম্ন দাম
 আপনার আছে এমন গেমের দামও
-সর্বনিম্ন দামের … % ওপর পর্যন্ত রঙিন করুন""",
+সর্বনিম্ন দামের … % ওপর পর্যন্ত রঙিন করুন
+মার্কেটে
+ফি বাদে আপনি পাবেন
+আপনার আছে
+শেষ 30 দিন
+গত এক বছর
+গত এক বছরের দামের পরিসর
+24 ঘণ্টায় বিক্রি
+আপনার ইনভেন্টরির আইটেম
+ফি বাদে মূল্য
+দাম ছাড়া আইটেম
+প্রোগ্রাম কার্ডগুলো পড়ছে …
+Steam একটু বিরতি চায়। $1 মিনিট পরে আবার চলবে।
+Steam একটু বিরতি চায়। কয়েক মিনিট পরে আবার চেষ্টা করুন।
+প্রোগ্রাম Steam-এর ওয়েবসাইটে সাইন ইন করা নেই।
+এই গেমের জন্য Steam-এ কার্ডের কোনো ব্যাজ নেই।
+কার্ডের দাম আনুন
+লেভেল $1-এর জন্য বাকি
+কিছুই না, আপনার সব কার্ড আছে
+লেভেল $1 পর্যন্ত বাকি
+যে কার্ড এখন কেউ বিক্রি করছে না
+না থাকা কার্ড
+Steam-এর কেনার পাতা খুলুন
+যে আইটেমের পাতা খোলা, তার বাজারমূল্য
+মার্কেট ও ইনভেন্টরির আইটেমে মূল্যসহ ছোট চিহ্ন
+ইনভেন্টরি পাতায় আপনার ইনভেন্টরির মূল্য
+ব্যাজের পাতায় না থাকা কার্ডের খরচ
+চিহ্নে যে অঙ্ক থাকবে
+ফি বাদে আপনি যা পাবেন
+ক্রেতা যা দেন
+শুধু এই অঙ্ক থেকে চিহ্ন দেখান""",
     "ur": """Steam کے صفحوں پر دکھاتا ہے کہ آپ کے PC کا Steam Idle Automation کسی گیم کے بارے میں کیا جانتا ہے، اور اسے شروع کرتا یا روکتا ہے۔
 چل رہی ہے
 انتظار میں
@@ -1514,7 +2147,37 @@ $1 سے یہاں دیکھی گئی سب سے کم
 سب سے کم قیمت سے $1 اوپر
 اسٹور میں قیمت اور سب سے کم قیمت
 اپنی گیمز کی قیمتیں بھی
-سب سے کم قیمت سے … % اوپر تک نمایاں کرے""",
+سب سے کم قیمت سے … % اوپر تک نمایاں کرے
+مارکیٹ میں
+فیس کے بعد آپ کو ملیں گے
+آپ کے پاس
+آخری 30 دن
+پچھلا سال
+پچھلے سال کی قیمتوں کی حد
+24 گھنٹوں میں فروخت
+آپ کی انوینٹری میں چیزیں
+فیس کے بعد مالیت
+بغیر قیمت کی چیزیں
+پروگرام کارڈز پڑھ رہا ہے …
+Steam کو وقفہ چاہیے۔ $1 منٹ میں کام آگے بڑھے گا۔
+Steam کو وقفہ چاہیے۔ چند منٹ بعد دوبارہ کوشش کریں۔
+پروگرام Steam کی ویب سائٹ پر سائن ان نہیں ہے۔
+اس گیم کے لیے Steam پر کارڈز والا کوئی بیج نہیں۔
+کارڈز کی قیمتیں لائیں
+لیول $1 کے لیے باقی
+کچھ نہیں، آپ کے پاس تمام کارڈز ہیں
+لیول $1 تک باقی
+وہ کارڈز جو اس وقت کوئی نہیں بیچ رہا
+باقی کارڈز
+Steam کا خریداری کا صفحہ کھولیں
+جس چیز کا صفحہ کھلا ہے اس کی مارکیٹ قیمت
+مارکیٹ اور انوینٹری کی چیزوں پر مالیت والے چھوٹے نشان
+انوینٹری کے صفحے پر آپ کی انوینٹری کی مالیت
+بیج کے صفحات پر باقی کارڈز کی لاگت
+نشانوں پر رقم
+جو فیس کے بعد آپ کو ملے
+جو خریدار ادا کرے
+نشان صرف اس رقم سے اوپر""",
 }
 
 

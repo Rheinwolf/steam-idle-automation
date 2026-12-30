@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Markeren tot … % boven de laagste prijs"
+ },
+ "m_price": {
+  "message": "Op de markt"
+ },
+ "m_net": {
+  "message": "Je krijgt na kosten"
+ },
+ "m_owned": {
+  "message": "Je hebt"
+ },
+ "m_month": {
+  "message": "Laatste 30 dagen"
+ },
+ "m_year": {
+  "message": "Laatste jaar"
+ },
+ "m_range": {
+  "message": "Bereik in het laatste jaar"
+ },
+ "m_sold": {
+  "message": "Verkocht in 24 uur"
+ },
+ "m_pieces": {
+  "message": "Voorwerpen in je inventaris"
+ },
+ "m_worth": {
+  "message": "Waarde na kosten"
+ },
+ "m_unpriced": {
+  "message": "Voorwerpen zonder prijs"
+ },
+ "c_reading": {
+  "message": "Het programma leest de kaarten…"
+ },
+ "c_wait": {
+  "message": "Steam wil een pauze. Over $1 min gaat het verder."
+ },
+ "c_limit": {
+  "message": "Steam wil een pauze. Probeer het over een paar minuten opnieuw."
+ },
+ "c_login": {
+  "message": "Het programma is niet aangemeld op de website van Steam."
+ },
+ "c_none": {
+  "message": "Steam noemt bij dit spel geen badge met kaarten."
+ },
+ "c_read": {
+  "message": "Kaartprijzen ophalen"
+ },
+ "c_next": {
+  "message": "Nodig voor niveau $1"
+ },
+ "c_all": {
+  "message": "niets, je hebt alle kaarten"
+ },
+ "c_full": {
+  "message": "Nodig tot en met niveau $1"
+ },
+ "c_nowhere": {
+  "message": "Kaarten die nu niemand verkoopt"
+ },
+ "c_list": {
+  "message": "Ontbrekende kaarten"
+ },
+ "c_open": {
+  "message": "Aankooppagina van Steam openen"
+ },
+ "o_market": {
+  "message": "Marktwaarde van het voorwerp waarvan de pagina open is"
+ },
+ "o_market_signs": {
+  "message": "Kleine labels met de waarde op voorwerpen in de markt en de inventaris"
+ },
+ "o_inventory": {
+  "message": "Waarde van je inventaris op de inventarispagina"
+ },
+ "o_cards": {
+  "message": "Wat de ontbrekende kaarten kosten, op badgepagina's"
+ },
+ "o_market_amount": {
+  "message": "Bedrag op de labels"
+ },
+ "a_net": {
+  "message": "Wat je na kosten krijgt"
+ },
+ "a_price": {
+  "message": "Wat de koper betaalt"
+ },
+ "o_market_from": {
+  "message": "Labels pas vanaf dit bedrag"
  }
 }

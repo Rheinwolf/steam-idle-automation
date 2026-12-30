@@ -472,6 +472,8 @@
       "bx_failed": "Impossibile scrivere la cartella: {error}",
       "bx_intro": "Mostra sulle pagine di Steam nel browser a che punto è un gioco qui: ore, obiettivo, achievement, in corso o no. Un clic lo avvia o lo ferma.",
       "bx_log_on": "Estensione del browser: può collegarsi su 127.0.0.1:{port} (solo questo PC).",
+      "bx_market": "Valori di mercato sulle pagine di Steam",
+      "bx_market_hint": "Sulle pagine del mercato e dell'inventario l'estensione mostra quanto valgono gli oggetti e quanto resta dopo le commissioni; su quelle delle medaglie, quanto costano le carte mancanti. I numeri vengono dalle liste di mercato del programma; chiede a Steam, senza accesso, solo per l'oggetto la cui pagina è aperta. Qui non si vende né si compra nulla.",
       "bx_new_confirm": "Creare una nuova chiave? L'estensione resta fuori finché non vi incolli il nuovo codice di connessione.",
       "bx_not_seen": "Dall'avvio non si è ancora presentata nessuna estensione.",
       "bx_on": "Fai entrare l'estensione del browser",

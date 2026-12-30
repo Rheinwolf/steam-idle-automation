@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.4] – 2026-12-30
+
+### Neu – Browser-Erweiterung: Marktwerte auf den Seiten von Steam
+- **Was Dinge wert sind:** In der Marktsuche und in deinem Inventar zeigt eine kleine Marke auf jedem Gegenstand, was du nach Gebühren dafür bekommst und wie viele du hast. Die Werte stammen aus dem, was das Programm schon weiß, eine volle Seite kostet Steam also keine einzige Anfrage. „≈“ steht für einen ungefähren Wert aus der Liste des ganzen Marktes.
+- **Der Gegenstand, dessen Seite offen ist:** Preis, dein Erlös nach Gebühren, wie viele du hast, die Veränderung über 30 Tage und ein Jahr, die Spanne des letzten Jahres und die Verkäufe der letzten 24 Stunden.
+- **Dein Inventar:** Die Inventarseite zeigt, wie viele Gegenstände du hast und was sie nach Gebühren bringen.
+- **Abzeichen:** Auf der Seite eines Abzeichens holt ein Klick, was die fehlenden Karten für die nächste und für die höchste Stufe kosten. Der nächste Knopf öffnet Steams eigene Kaufseite mit genau diesen Karten.
+- **Nur schauen:** Die Erweiterung kauft, verkauft und bestätigt nie etwas, das machst du bei Steam. Jeder Teil lässt sich abschalten, und du wählst, welchen Betrag die Marken zeigen und ab welchem Betrag sie erscheinen.
+
+- **Tests:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

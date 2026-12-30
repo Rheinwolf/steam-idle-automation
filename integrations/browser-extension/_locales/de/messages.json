@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Hervorheben bis … % über dem Tiefstpreis"
+ },
+ "m_price": {
+  "message": "Auf dem Markt"
+ },
+ "m_net": {
+  "message": "Du bekommst nach Gebühren"
+ },
+ "m_owned": {
+  "message": "Du hast"
+ },
+ "m_month": {
+  "message": "Letzte 30 Tage"
+ },
+ "m_year": {
+  "message": "Letztes Jahr"
+ },
+ "m_range": {
+  "message": "Spanne im letzten Jahr"
+ },
+ "m_sold": {
+  "message": "In 24 Stunden verkauft"
+ },
+ "m_pieces": {
+  "message": "Gegenstände in deinem Inventar"
+ },
+ "m_worth": {
+  "message": "Wert nach Gebühren"
+ },
+ "m_unpriced": {
+  "message": "Gegenstände ohne Preis"
+ },
+ "c_reading": {
+  "message": "Das Programm liest die Karten …"
+ },
+ "c_wait": {
+  "message": "Steam will eine Pause. In $1 min geht es weiter."
+ },
+ "c_limit": {
+  "message": "Steam will eine Pause. Versuch es in ein paar Minuten noch einmal."
+ },
+ "c_login": {
+  "message": "Das Programm ist auf der Steam-Website nicht angemeldet."
+ },
+ "c_none": {
+  "message": "Zu diesem Spiel nennt Steam kein Abzeichen mit Karten."
+ },
+ "c_read": {
+  "message": "Kartenpreise holen"
+ },
+ "c_next": {
+  "message": "Fehlt für Stufe $1"
+ },
+ "c_all": {
+  "message": "nichts, du hast alle Karten"
+ },
+ "c_full": {
+  "message": "Fehlt bis Stufe $1"
+ },
+ "c_nowhere": {
+  "message": "Karten, die gerade niemand verkauft"
+ },
+ "c_list": {
+  "message": "Fehlende Karten"
+ },
+ "c_open": {
+  "message": "Kaufseite bei Steam öffnen"
+ },
+ "o_market": {
+  "message": "Marktwert des Gegenstands, dessen Seite offen ist"
+ },
+ "o_market_signs": {
+  "message": "Kleine Marken mit dem Wert auf Gegenständen im Markt und im Inventar"
+ },
+ "o_inventory": {
+  "message": "Wert deines Inventars auf der Inventarseite"
+ },
+ "o_cards": {
+  "message": "Was die fehlenden Karten kosten, auf Abzeichen-Seiten"
+ },
+ "o_market_amount": {
+  "message": "Betrag auf den Marken"
+ },
+ "a_net": {
+  "message": "Was du nach Gebühren bekommst"
+ },
+ "a_price": {
+  "message": "Was der Käufer zahlt"
+ },
+ "o_market_from": {
+  "message": "Marken erst ab diesem Betrag"
  }
 }

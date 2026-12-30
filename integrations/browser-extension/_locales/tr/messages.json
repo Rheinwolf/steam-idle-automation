@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "En düşük fiyatın en çok % … üzerindeyse vurgula"
+ },
+ "m_price": {
+  "message": "Pazarda"
+ },
+ "m_net": {
+  "message": "Kesintilerden sonra alacağın"
+ },
+ "m_owned": {
+  "message": "Sende olan"
+ },
+ "m_month": {
+  "message": "Son 30 gün"
+ },
+ "m_year": {
+  "message": "Son bir yıl"
+ },
+ "m_range": {
+  "message": "Son bir yıldaki aralık"
+ },
+ "m_sold": {
+  "message": "24 saatte satılan"
+ },
+ "m_pieces": {
+  "message": "Envanterindeki eşyalar"
+ },
+ "m_worth": {
+  "message": "Kesintilerden sonraki değer"
+ },
+ "m_unpriced": {
+  "message": "Fiyatı olmayan eşyalar"
+ },
+ "c_reading": {
+  "message": "Program kartları okuyor…"
+ },
+ "c_wait": {
+  "message": "Steam ara istiyor. $1 dk sonra devam edecek."
+ },
+ "c_limit": {
+  "message": "Steam ara istiyor. Birkaç dakika sonra yeniden dene."
+ },
+ "c_login": {
+  "message": "Program Steam'in web sitesinde oturum açmamış."
+ },
+ "c_none": {
+  "message": "Steam bu oyun için kartlı bir rozet göstermiyor."
+ },
+ "c_read": {
+  "message": "Kart fiyatlarını al"
+ },
+ "c_next": {
+  "message": "Seviye $1 için eksik"
+ },
+ "c_all": {
+  "message": "hiçbir şey, bütün kartlar sende"
+ },
+ "c_full": {
+  "message": "Seviye $1 dahil eksik"
+ },
+ "c_nowhere": {
+  "message": "Şu anda kimsenin satmadığı kartlar"
+ },
+ "c_list": {
+  "message": "Eksik kartlar"
+ },
+ "c_open": {
+  "message": "Steam'in satın alma sayfasını aç"
+ },
+ "o_market": {
+  "message": "Sayfası açık olan eşyanın pazar değeri"
+ },
+ "o_market_signs": {
+  "message": "Pazardaki ve envanterdeki eşyalarda değeri gösteren küçük işaretler"
+ },
+ "o_inventory": {
+  "message": "Envanter sayfasında envanterinin değeri"
+ },
+ "o_cards": {
+  "message": "Rozet sayfalarında eksik kartların fiyatı"
+ },
+ "o_market_amount": {
+  "message": "İşaretlerdeki tutar"
+ },
+ "a_net": {
+  "message": "Kesintilerden sonra alacağın"
+ },
+ "a_price": {
+  "message": "Alıcının ödediği"
+ },
+ "o_market_from": {
+  "message": "İşaretler yalnızca bu tutardan itibaren"
  }
 }

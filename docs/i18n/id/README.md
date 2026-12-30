@@ -571,6 +571,7 @@ steam-idle serve playtime
 | 3.6.1 | Pilih font-mu: 60 disertakan, lebih dari 1.800 lagi sekali klik | ✅ |
 | 3.6.2 | Bahasa tetap ada, mod di drive yang dicabut tidak dianggap hilang, program mulai dengan andal | ✅ |
 | 3.6.3 | Lima bahasa baru: Indonesia, Vietnam, Thailand, Bengali, dan Urdu | ✅ |
+| 3.6.4 | Ekstensi browser: nilai pasar di halaman Steam | ✅ |
 
 ## Untuk pengembang
 

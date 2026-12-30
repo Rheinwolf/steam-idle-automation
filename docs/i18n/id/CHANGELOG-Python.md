@@ -4,6 +4,17 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.6.4] – 2026-12-30
+
+### Ditambahkan – Ekstensi browser: nilai pasar di halaman Steam
+- **Berapa nilai barangmu:** di pencarian pasar dan di inventarismu, tanda kecil pada setiap item menunjukkan berapa yang kamu terima setelah biaya dan berapa banyak yang kamu punya. Nilainya diambil dari yang sudah diketahui program, jadi halaman penuh pun tidak menambah satu permintaan pun ke Steam. "≈" berarti nilai perkiraan dari daftar seluruh pasar.
+- **Item yang halamannya terbuka:** harga, yang kamu terima setelah biaya, jumlah yang kamu punya, perubahan selama 30 hari dan setahun, kisaran setahun terakhir, dan penjualan 24 jam terakhir.
+- **Inventarismu:** halaman inventaris menunjukkan berapa item yang kamu punya dan berapa hasilnya setelah biaya.
+- **Lencana:** di halaman lencana, satu klik mengambil biaya kartu yang kurang untuk level berikutnya dan untuk level tertinggi. Tombol berikutnya membuka halaman pembelian milik Steam sendiri, berisi kartu-kartu itu.
+- **Hanya melihat:** ekstensi tidak pernah membeli, menjual, atau mengonfirmasi apa pun, itu kamu lakukan sendiri di Steam. Setiap bagian bisa dimatikan, dan kamu memilih jumlah mana yang tampil pada tanda dan mulai dari jumlah berapa tanda itu muncul.
+
+- **Tes:** +14 (`tests/test_market_lookup.py`, `tests/test_browser_link.py`)
+
 ## [3.6.3] – 2026-12-30
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

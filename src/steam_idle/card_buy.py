@@ -434,20 +434,25 @@ class Desk:
     # -- the list
     def every(self) -> list[Row]:
         """All badges with what is needed for them, without looking at the filters."""
-        opts, book = self.options, self.book
-        book.look_again()
+        self.book.look_again()
         hours = {g.appid: g.playtime_minutes / 60 for g in self._live()}
-        out = []
-        for badge in list(book.badges.values()):
-            target = min(opts["buy_level"], TOP_LEVEL[badge.foil])
-            found = book.sets.get(badge.key)
-            # a set of another level was read before the badge was made
-            read = found is not None and found.level == badge.level
-            cards = found.cards if found is not None and read else ()
-            needs = tuple(Need(c, n, book.offers.get(c.hash_name) if n and c.hash_name else None)
-                          for c in cards for n in (needed(c.owned, badge.level, target),))
-            out.append(Row(badge, target, hours.get(badge.appid), needs, book.opened.get(badge.key, 0.0), read))
-        return out
+        return [self._make_row(badge, self.options["buy_level"], hours.get(badge.appid)) for badge in list(self.book.badges.values())]
+
+    def _make_row(self, badge: mk.Badge, level: int, hours: Optional[float]) -> Row:
+        book, target = self.book, min(level, TOP_LEVEL[badge.foil])
+        found = book.sets.get(badge.key)
+        # a set of another level was read before the badge was made
+        read = found is not None and found.level == badge.level
+        cards = found.cards if found is not None and read else ()
+        needs = tuple(Need(c, n, book.offers.get(c.hash_name) if n and c.hash_name else None)
+                      for c in cards for n in (needed(c.owned, badge.level, target),))
+        return Row(badge, target, hours, needs, book.opened.get(badge.key, 0.0), read)
+
+    def row(self, key: str, level: int) -> Optional[Row]:
+        """v3.6.4: one badge up to a level of its own, whatever the filters say. The browser asks for it."""
+        self.book.look_again()
+        badge = self.book.badges.get(key)
+        return None if badge is None else self._make_row(badge, level, None)
 
     def rows(self, place: str = hidden_games.TOOLS) -> list[Row]:
         """The list as the options want it."""

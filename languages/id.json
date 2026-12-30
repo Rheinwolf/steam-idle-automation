@@ -472,6 +472,8 @@
       "bx_failed": "Folder tidak bisa ditulis: {error}",
       "bx_intro": "Menunjukkan di halaman Steam di browser-mu sejauh mana sebuah game di sini: jam, target, pencapaian, berjalan atau tidak. Satu klik memulai atau menghentikannya.",
       "bx_log_on": "Ekstensi browser: boleh terhubung di 127.0.0.1:{port} (hanya PC ini).",
+      "bx_market": "Nilai pasar di halaman Steam",
+      "bx_market_hint": "Di halaman pasar dan inventaris, ekstensi menunjukkan nilai item dan berapa yang tersisa setelah biaya; di halaman lencana, biaya kartu yang kurang. Angkanya berasal dari daftar pasar milik program; hanya untuk item yang halamannya terbuka program bertanya ke Steam, dan itu tanpa masuk akun. Di sini tidak ada yang dijual atau dibeli.",
       "bx_new_confirm": "Buat kunci baru? Ekstensi terkunci di luar sampai kamu menempelkan kode koneksi yang baru.",
       "bx_not_seen": "Belum ada ekstensi yang mampir sejak program dimulai.",
       "bx_on": "Izinkan ekstensi browser masuk",

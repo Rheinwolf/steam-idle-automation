@@ -424,6 +424,11 @@ Webhook kabul eden diğer her şey için: n8n, Node-RED, Slack, Mattermost veya 
 - **Fiyat ve en düşük fiyat (3.2.3):** henüz sahip olmadığınız bir oyunun mağaza sayfasında kutu bugünkü fiyatı, tüm zamanların en düşük fiyatını tarihiyle ve aradaki farkı gösterir. En düşük fiyatta yeşile döner. Bunun için programın fiyat ayarlarında kendi ücretsiz IsThereAnyDeal anahtarınız gerekir.
 - **Anahtarsız:** kutu, programın kendi gördüğü en düşük fiyatı ve ne zamandan beri izlediğini gösterir. Bunun tüm zamanların en düşüğü olduğunu iddia etmez.
 - **Ayarlanabilir:** programda veya uzantıda kapatın, sahip olduğunuz oyunlarda da gösterin ve en düşük fiyata ne kadar yakınken yeşile döneceğini seçin.
+- **Eşyaların değeri (3.6.4):** Pazar aramasında ve envanterinizde her eşyanın üzerindeki küçük etiket, kesintilerden sonra elinize ne geçeceğini ve ondan kaç tane olduğunu gösterir. Değerler programın zaten bildiklerinden gelir; dolu bir sayfa Steam'e tek bir sorgu bile göndermez. "≈", tüm pazarın listesinden alınan yaklaşık bir değeri gösterir.
+- **Sayfası açık olan eşya:** fiyat, kesintilerden sonra elinize geçen, kaç tane olduğu, 30 günlük ve bir yıllık değişim, son bir yılın aralığı ve son 24 saatteki satışlar.
+- **Envanteriniz:** Envanter sayfası kaç eşyanız olduğunu ve kesintilerden sonra ne getireceklerini gösterir.
+- **Rozetler:** Bir rozetin sayfasında tek tıklama, sonraki seviye ve en yüksek seviye için eksik kartların kaça geleceğini getirir. Sonraki düğme, Steam'in kendi satın alma sayfasını bu kartlarla açar.
+- **Yalnızca bakar:** Uzantı hiçbir zaman bir şey satın almaz, satmaz veya onaylamaz; bunu Steam'de siz yaparsınız. Her bölüm kapatılabilir; etiketlerin hangi tutarı göstereceğini ve hangi tutardan itibaren görüneceğini siz seçersiniz.
 - **Tarayıcıdaki simge:** kaç oyunun çalıştığını gösterir. Tıklayınca onları görür, tek birini durdurur, oynama süresini başlatır veya durdurursunuz.
 - **Nasıl alınır:** Ayarlar → Tarayıcı uzantısı → “Uzantıyı kur” üç adımı gösterir. Chrome, Edge, Brave, Opera, Vivaldi ve Firefox’ta çalışır. Henüz tarayıcı mağazalarında olmadığı için onu bir klasörden yüklersiniz; program güncellenince kendini yeniler. Firefox kapanınca onu unutur.
 - **Gizlilik:** yalnızca aynı PC’deki programla, kendi anahtarıyla konuşur. Ne parolaları ne de Steam oturumunuzu görür ve başarım açamaz. İsterseniz yalnızca bakar.

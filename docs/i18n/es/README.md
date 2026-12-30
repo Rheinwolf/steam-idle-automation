@@ -559,6 +559,7 @@ steam-idle serve playtime
 | 3.6.1 | La letra que quieras: 60 incluidas y más de 1800 a un clic | ✅ |
 | 3.6.2 | Los idiomas se quedan, los mods desconectados no se pierden y los programas arrancan siempre | ✅ |
 | 3.6.3 | Cinco idiomas nuevos: indonesio, vietnamita, tailandés, bengalí y urdu | ✅ |
+| 3.6.4 | Extensión del navegador: valores del mercado en las páginas de Steam | ✅ |
 
 ## Comunidad
 

@@ -205,5 +205,95 @@
  },
  "o_price_near": {
   "message": "Mettre en valeur jusqu'à … % au-dessus du prix le plus bas"
+ },
+ "m_price": {
+  "message": "Sur le marché"
+ },
+ "m_net": {
+  "message": "Vous recevez après frais"
+ },
+ "m_owned": {
+  "message": "Vous en avez"
+ },
+ "m_month": {
+  "message": "30 derniers jours"
+ },
+ "m_year": {
+  "message": "Dernière année"
+ },
+ "m_range": {
+  "message": "Fourchette sur un an"
+ },
+ "m_sold": {
+  "message": "Vendus en 24 heures"
+ },
+ "m_pieces": {
+  "message": "Objets dans votre inventaire"
+ },
+ "m_worth": {
+  "message": "Valeur après frais"
+ },
+ "m_unpriced": {
+  "message": "Objets sans prix"
+ },
+ "c_reading": {
+  "message": "Le programme lit les cartes…"
+ },
+ "c_wait": {
+  "message": "Steam demande une pause. Reprise dans $1 min."
+ },
+ "c_limit": {
+  "message": "Steam demande une pause. Réessayez dans quelques minutes."
+ },
+ "c_login": {
+  "message": "Le programme n'est pas connecté au site de Steam."
+ },
+ "c_none": {
+  "message": "Steam n'indique aucun badge à cartes pour ce jeu."
+ },
+ "c_read": {
+  "message": "Obtenir les prix des cartes"
+ },
+ "c_next": {
+  "message": "Il manque pour le niveau $1"
+ },
+ "c_all": {
+  "message": "rien, vous avez toutes les cartes"
+ },
+ "c_full": {
+  "message": "Il manque jusqu'au niveau $1"
+ },
+ "c_nowhere": {
+  "message": "Cartes que personne ne vend en ce moment"
+ },
+ "c_list": {
+  "message": "Cartes manquantes"
+ },
+ "c_open": {
+  "message": "Ouvrir la page d'achat de Steam"
+ },
+ "o_market": {
+  "message": "Valeur sur le marché de l'objet dont la page est ouverte"
+ },
+ "o_market_signs": {
+  "message": "Petites marques avec la valeur sur les objets du marché et de l'inventaire"
+ },
+ "o_inventory": {
+  "message": "Valeur de votre inventaire sur la page de l'inventaire"
+ },
+ "o_cards": {
+  "message": "Prix des cartes manquantes sur les pages de badges"
+ },
+ "o_market_amount": {
+  "message": "Montant sur les marques"
+ },
+ "a_net": {
+  "message": "Ce que vous recevez après frais"
+ },
+ "a_price": {
+  "message": "Ce que paie l'acheteur"
+ },
+ "o_market_from": {
+  "message": "Marques seulement à partir de ce montant"
  }
 }

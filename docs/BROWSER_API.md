@@ -19,8 +19,14 @@ How `integrations/browser-extension` talks to the program. Server: `src/steam_id
 | `status` | – | `version`, `control`, `library`, `playtime`, `achievements`, `free`, `active` (running games) |
 | `games` | `{"appids": [620, 440]}`, at most 300 | `control`, `games`: only those the program knows, by AppID |
 | `action` | `{"action": "game_start", "appid": 620}` | `ok`, `message` |
+| `price` | `{"appid": 620}` | `price`: today's price and the lowest one of a game in the store (v3.2.3) |
+| `market` | `{"things": [[753, "753-Sack of Gems"]], "assets": ["753_6_100"], "inventory": true}`, at most 100 and 300 | `market`: `currency`, `things` in the order of the question, `assets` by name, `inventory` (`pieces`, `value`, `unpriced`, `asked`). Only from the caches, Steam is not asked |
+| `thing` | `{"app": 753, "name": "753-Sack of Gems"}` | `thing`: the line below and `currency`, `sold`, `month`, `year`, `low`, `high`. Asks Steam without a login if the price is too old |
+| `cards` | `{"appid": 620, "foil": false, "do": ""}` | `cards`: `next` and `full` (`cards`, `cost`, `nowhere`), `cards`, `pages`. `do` = `read` asks for the badge and its prices, `opened` notes that Steam's purchase page was opened |
 
 A game of the library: `{"owned": true, "name", "state", "hours", "target_hours", "progress", "ach_unlocked", "ach_total"}` with `state` = `running`, `queued`, `done` or `excluded` and `progress` from 0 to 1. A package of the free list: `{"owned": false, "free": "waiting"}`.
+
+A line of the market: `{"price", "net", "owned", "asked", "about"}`: the lowest offer, what the seller gets after fees, how many are in the kept inventory, when it was asked (Unix time), and whether it is only the rough value from the walk through the whole market. All amounts are in the `currency` of the answer. With `browser_market` off, `market`, `thing` and `cards` are `null`. Nothing here can buy, sell or confirm: `pages` are addresses on Steam, the button there is pressed by the person.
 
 Actions: `game_start`, `game_stop` (with `appid`), `playtime_start`, `playtime_stop`, `library_reload`. Starting what already runs is no error and changes nothing. Achievements cannot be started or unlocked here, on purpose.
 

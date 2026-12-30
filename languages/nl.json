@@ -472,6 +472,8 @@
       "bx_failed": "De map kon niet worden geschreven: {error}",
       "bx_intro": "Toont op de Steam-pagina's in je browser hoe ver een game hier is: uren, doel, prestaties, actief of niet. Eén klik start of stopt hem.",
       "bx_log_on": "Browserextensie: mag verbinden op 127.0.0.1:{port} (alleen deze pc).",
+      "bx_market": "Marktwaarden op de pagina's van Steam",
+      "bx_market_hint": "Op markt- en inventarispagina's laat de extensie zien wat voorwerpen waard zijn en wat er na kosten overblijft, op badgepagina's wat de ontbrekende kaarten kosten. De getallen komen uit de marktlijsten van het programma; alleen voor het voorwerp waarvan de pagina open is, vraagt het Steam, zonder aan te melden. Hier wordt niets verkocht of gekocht.",
       "bx_new_confirm": "Nieuwe sleutel maken? De extensie komt er niet meer in tot je daar de nieuwe verbindingscode plakt.",
       "bx_not_seen": "Sinds de start is er nog geen extensie geweest.",
       "bx_on": "De browserextensie toelaten",

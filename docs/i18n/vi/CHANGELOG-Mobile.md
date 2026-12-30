@@ -4,6 +4,10 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [3.6.4] – 2026-12-30
+
+Không có thay đổi riêng. Phiên bản này chỉ thay đổi ứng dụng máy tính.
+
 ## [3.6.3] – 2026-12-30
 
 ### Đã thêm – Thêm năm ngôn ngữ để đọc và để nói

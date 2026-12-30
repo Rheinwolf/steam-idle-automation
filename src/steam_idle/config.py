@@ -941,6 +941,7 @@ class Settings:
     browser_enabled: bool = False         # the extension may ask on http://127.0.0.1:browser_port
     browser_control: bool = True          # … and may start and stop games (off = it only looks)
     browser_prices: bool = True           # v3.2.3 … and may ask what the game on the store page costs and cost at best
+    browser_market: bool = True           # v3.6.4 … and may show what things on the market, in the inventory and for a badge are worth
     browser_port: int = 8767
     browser_key: str = ""                 # its own key, made when first turned on (stored encrypted)
     browser_lock_tries: int = 10          # wrong keys until the door locks (3–100) …
@@ -2625,6 +2626,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.browser_enabled = settings.browser_enabled is True
     settings.browser_control = settings.browser_control is not False
     settings.browser_prices = settings.browser_prices is not False
+    settings.browser_market = settings.browser_market is not False
     settings.browser_key = str(settings.browser_key or "").strip()
     for key, low, high, default in AI_LIMITS + BROWSER_LIMITS:
         try:

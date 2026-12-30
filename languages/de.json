@@ -472,6 +472,8 @@
       "bx_failed": "Der Ordner konnte nicht geschrieben werden: {error}",
       "bx_intro": "Zeigt auf den Steam-Seiten im Browser, wie weit ein Spiel hier ist: Stunden, Ziel, Achievements, läuft oder läuft nicht. Ein Klick startet oder stoppt es.",
       "bx_log_on": "Browser-Erweiterung: darf sich auf 127.0.0.1:{port} verbinden (nur dieser PC).",
+      "bx_market": "Marktwerte auf den Steam-Seiten",
+      "bx_market_hint": "Auf Markt- und Inventarseiten zeigt die Erweiterung, was Gegenstände wert sind und was nach Gebühren übrig bleibt, auf Abzeichen-Seiten, was die fehlenden Karten kosten. Die Zahlen kommen aus den Marktlisten des Programms; nur zu dem Gegenstand, dessen Seite offen ist, fragt es Steam, und zwar ohne Anmeldung. Verkauft oder gekauft wird hier nichts.",
       "bx_new_confirm": "Neuen Schlüssel machen? Die Erweiterung ist ausgesperrt, bis du dort den neuen Verbindungscode einfügst.",
       "bx_not_seen": "Seit dem Start war noch keine Erweiterung da.",
       "bx_on": "Browser-Erweiterung hereinlassen",
