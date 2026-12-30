@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.5] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +34 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`)
+
 ## [3.5.4] – 2026-12-30
 
 ### Corrigido – A Nuvem Steam é copiada de verdade, e o número de jogadores sabe o que é comum

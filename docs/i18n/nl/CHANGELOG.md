@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Nieuw – Je eigen notities, cijfers en status voor elke game
+- **Waar was ik ook alweer?** “Gamenotities” bewaart een notitie bij elke game: waar je stopte, wat er daarna komt en welke deur je nooit meer moet openen. Met zoeken in namen en teksten, filters, vastgezette games bovenaan en als CSV-tabel.
+- **Jouw cijfer, jouw oordeel:** vijf sterren met halve, 1 tot 10 of 1 tot 100; je kunt de schaal altijd wisselen zonder iets te verliezen. Op dezelfde plek zeg je of een game klaar, gepauzeerd of opgegeven is, en “Stapel der schaamte” weet het meteen. Een lijst toont wat je hebt uitgespeeld maar nooit beoordeeld.
+- **Een herinnering op het juiste moment:** als je wilt verschijnt de notitie zodra je een game start, en aan het eind wordt gevraagd waar je stopte. Geïdlede games tellen niet mee. Standaard uit.
+- **Privé:** de notities blijven in de map van het programma. Steam ziet ze nooit, ze staan niet in het logboek, en meldingen op de telefoon zeggen alleen dát er een notitie is, niet wat erin staat.
+- **Op Android en iPhone:** lezen, schrijven, beoordelen en vastzetten vanaf de bank, ook in de demo. Is de notitie intussen op de pc gewijzigd, dan wordt niets overschreven en hoor je het. De telefoon bewaart geen kopie, en jij bepaalt welke telefoons de notities zien.
+- Je opent het met de knop “Gamenotities” op de pagina “Statistieken” of met “Notitie en cijfer” in het menu van een game. Voor herinneringen moet bekend zijn welke game draait; waar Steam dat niet zegt, werken de notities toch.
+
 ## [3.5.3] – 2026-12-30
 
 ### Nieuw – De savegames in je Steam Cloud bekijken en naar je pc kopiëren

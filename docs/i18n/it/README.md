@@ -550,6 +550,7 @@ steam-idle serve playtime
 | 3.5.2 | Quante persone stanno giocando ai tuoi giochi in questo momento | ✅ |
 | 3.5.3 | Vedere i salvataggi nel tuo Steam Cloud e copiarli sul PC | ✅ |
 | 3.5.4 | Lo Steam Cloud viene copiato davvero e il numero di giocatori sa cos'è normale | ✅ |
+| 3.5.5 | Note, voti e stati tuoi per ogni gioco | ✅ |
 
 ## Comunità
 

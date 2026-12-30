@@ -306,6 +306,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo, e un pulsante con cui il PC copia un gioco o tutti. Le copie finiscono sempre sul PC, e il telefono non vede nomi di file.
 - Si apre con il pulsante «Salvataggi nello Steam Cloud» nella pagina «Statistiche». Usa l'accesso web che hai già impostato per i pacchetti gratuiti. Guardare costa una richiesta a Steam, copiare una in più per ogni gioco con novità.
 
+## 📌 Note, voti e stati tuoi per ogni gioco (3.5.5)
+
+- **Dov'ero rimasto?** «Note sui giochi» conserva una nota per ogni gioco: dove ti sei fermato, che cosa viene dopo e quale porta non aprire mai più. Con ricerca in nomi e testi, filtri, giochi fissati in alto e come tabella CSV.
+- **Il tuo voto, il tuo verdetto:** cinque stelle con le mezze, da 1 a 10 o da 1 a 100; puoi cambiare scala in ogni momento senza perdere nulla. Nello stesso punto dici se un gioco è finito, in pausa o abbandonato, e «Pila della vergogna» lo sa subito. Un elenco mostra ciò che hai finito ma mai votato.
+- **Un promemoria al momento giusto:** se vuoi, la nota appare quando avvii un gioco e alla fine ti viene chiesto dove ti sei fermato. I giochi in idle non contano. Spento di fabbrica.
+- **Privato:** le note restano nella cartella del programma. Steam non le vede mai, non finiscono nel registro e i messaggi al telefono dicono solo che c'è una nota, non che cosa contiene.
+- **Su Android e iPhone:** leggere, scrivere, votare e fissare dal divano, anche nella demo. Se nel frattempo la nota è stata cambiata sul PC, nulla viene sovrascritto e vieni avvisato. Il telefono non ne tiene copia, e decidi tu quali telefoni vedono le note.
+- Si apre con il pulsante «Note sui giochi» nella pagina «Statistiche» o con «Nota e voto» nel menu di un gioco. Per i promemoria bisogna sapere quale gioco è in esecuzione; dove Steam non lo dice, le note funzionano lo stesso.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

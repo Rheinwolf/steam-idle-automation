@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Your own notes, ratings and states for every game (3.5.5)
+
+- **On Android and iPhone:** read, write, rate and pin on the couch, also in the demo. If the note was changed on the PC in the meantime, nothing is overwritten; you are told instead. The phone keeps no copy, and you decide which phones may see the notes.
+- The phone gets everything you wrote, your ratings, the states and your hours, always encrypted. It keeps none of it. Phones that may control can also write. Hidden games stay out.
+
 ## See the savegames in your Steam Cloud and copy them to your PC (3.5.3)
 
 - **On Android and iPhone:** the same list with search and filter, also in the demo, and a button that makes the PC copy one game or all of them. The copies always land on the PC, and the phone sees no file names.

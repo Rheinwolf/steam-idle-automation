@@ -106,7 +106,7 @@ class QtPileTest(unittest.TestCase):
         self.assertEqual(self.said, ["Select a game in the list first."])
         row = next(r for r in d.table.model.rows() if r.appid == 20)
         menu = d.menu([row])
-        self.assertEqual(len(menu.actions()), len(sp.MARKS) + 2)         # nothing to take back yet
+        self.assertEqual(len(menu.actions()), len(sp.MARKS) + 3)         # nothing to take back yet
         next(a for a in menu.actions() if a.text() == "Given up").trigger()
         self.app.processEvents()
         self.assertEqual([r[0] for r in self.rows(d)], ["Alpha", "Gamma", "Delta & Co"])

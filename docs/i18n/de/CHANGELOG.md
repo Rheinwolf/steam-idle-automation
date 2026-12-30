@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.5.5] – 2026-12-30
+
+### Neu – Eigene Notizen, Noten und Stand für jedes Spiel
+- **Wo war ich noch gleich?** „Merkzettel“ merkt sich zu jedem Spiel eine Notiz: wo du aufgehört hast, was als Nächstes kommt und welche Tür du nie wieder öffnen solltest. Mit Suche in Namen und Texten, Filtern, angehefteten Spielen ganz oben und als CSV-Tabelle.
+- **Deine Note, dein Urteil:** fünf Sterne mit halben, 1 bis 10 oder 1 bis 100; die Skala lässt sich jederzeit wechseln, ohne dass etwas verloren geht. An derselben Stelle sagst du, ob ein Spiel fertig, pausiert oder abgebrochen ist, und „Stapel der Schande“ weiß es sofort. Eine Liste zeigt, was du durchgespielt, aber nie benotet hast.
+- **Erinnerung im richtigen Moment:** Auf Wunsch erscheint die Notiz, wenn du ein Spiel startest, und am Ende wirst du gefragt, wo du aufgehört hast. Geidlete Spiele zählen nicht. Ab Werk aus.
+- **Privat:** Die Notizen bleiben im Ordner des Programms. Steam sieht sie nie, sie stehen nicht im Protokoll, und Meldungen ans Handy sagen nur, dass es eine Notiz gibt, nicht was darin steht.
+- **Auf Android und iPhone:** lesen, schreiben, benoten und anheften vom Sofa aus, auch in der Demo. Wurde die Notiz inzwischen am PC geändert, wird nichts überschrieben, sondern du erfährst es. Das Handy behält keine Kopie, und du bestimmst, welche Handys die Notizen sehen.
+- Du öffnest ihn mit dem Knopf „Merkzettel“ auf der Seite „Statistik“ oder mit „Notiz und Note“ im Menü eines Spiels. Für Erinnerungen muss bekannt sein, welches Spiel läuft; wo Steam das nicht verrät, gehen die Notizen trotzdem.
+
 ## [3.5.3] – 2026-12-30
 
 ### Neu – Spielstände in der Steam-Cloud ansehen und auf den PC sichern

@@ -32,7 +32,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - Every `/api/v1/*` call except `ping` and `cert` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
 - After **10 wrong codes** from one address, that address gets `429` for **60 seconds**.
 - CORS: `/api/` answers `OPTIONS` preflights and sends `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Headers: Authorization, Content-Type`, `Access-Control-Allow-Methods: GET, POST, OPTIONS`. (The code is still required; CORS only lets a client from another origin ask.)
-- POST bodies: JSON, at most 4 KB.
+- POST bodies: JSON, at most 4 KB; `/api/v1/action` at most 12 KB (3.5.5).
 
 ## Endpoints
 
@@ -71,6 +71,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/launch?show=…&q=…&offset=…&limit=…` (3.5.0) | ✔ | Steam's launch options, only to read (see below) |
 | GET | `/api/v1/players?show=…&q=…&offset=…&limit=…` (3.5.2) | ✔ | how many people are playing the own games (see below) |
 | GET | `/api/v1/cloud?show=…&q=…&offset=…&limit=…` (3.5.3) | ✔ | the games with files in the Steam Cloud (see below) |
+| GET | `/api/v1/jotter?show=…&q=…&offset=…&limit=…` (3.5.5) | ✔ | the own notes about the games (see below) |
 | GET | `/api/v1/downloads?q=…&offset=…&limit=…` (3.4.6) | ✔ | what Steam loads, what waits and why, and what it has loaded (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
@@ -166,7 +167,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "downloads": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -310,6 +311,26 @@ While `on` is `true` and `loaded` is `false` without an `error`, ask again soon.
 `state` = `running`, `unpacking` (being installed), `held` (Steam waits because something is running), `waiting` or `paused` (by the person, in Steam); read an unknown one as `waiting`. `share` and
 `seconds` -1 = nobody knows yet. `planned`: Steam wants to load it then. `secs` and `speed` 0 = nobody watched it. While idling makes way, `playtime.paused` and `achievements.paused` in the status say
 `downloads`.
+
+### `GET /api/v1/jotter` (3.5.5)
+
+Announced as `jotter` in `capabilities`. Only over an encrypted line and only while `me.jotter` in the status is `true` (`remote_jotter` = `all`, `control`, `admin` or `off`), else `403`; the action follows the same
+rule and needs the role `control`. `show` = `noted`, `pinned`, `rated`, `open` (finished, but not rated) or `all` (every game of the library). `q` searches names and notes. Hidden games are not in it.
+
+```jsonc
+{"loaded": true,                                     // false: the PC has not read its file yet, ask again soon
+ "show": "noted", "scale": "stars",                  // stars, ten or hundred: only how a rating is shown
+ "average": 72, "max": 2000,                         // of all ratings, 0 = none; characters a note may have
+ "counts": {"noted": 12, "pinned": 2, "rated": 31, "open": 4, "all": 412},
+ "total": 12, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "text": "Stopped at the bridge.", "rating": 80, "pin": true, "at": 1798700100, "minutes": 200, "here": true, "state": "stalled", "hand": false}]}
+```
+
+`rating`: always 1 to 100, `0` = none, whatever the scale. `at`: when the note was changed last. `here`: the game is in the library. `state` and `hand`: as in `/api/v1/pile`, `""` = the pile of shame does not know the
+game. Long notes make an answer end early: ask on from `offset` + the number of items until `total`.
+
+`jot_set`: `rating` 0 to 100, `state` as in `pile_mark`. Send the `at` you have read as `seen`: if the note was changed since, nothing is written and the answer is an error with the reason in the language of the PC. Read
+again then. A phone keeps no note.
 
 ### `GET /api/v1/cloud` (3.5.3)
 
@@ -1058,6 +1079,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `players_look`, `players_stop` (3.5.2) | – | ask Steam about every game now; watch `running`, `done` and `todo` |
 | `cloud_look`, `cloud_stop` (3.5.3) | – | read the list at Steam now, or end what is running; watch `running` |
 | `cloud_save` (3.5.3) | `appid` (optional) | the PC copies the files of this game into its folder, without `appid` everything new; watch `copying`, `done` and `todo` |
+| `jot_set` (3.5.5) | `appid`, `text`, `rating`, `pin`, `state`, `seen` | change the note of a game, see below. Everything but `appid` is optional: what is missing stays as it is |
 | `down_look` (3.4.6) | – | look at Steam's downloads right now |
 | `down_way` (3.4.6) | `on` | `true`: idling makes way for the downloads, for at most the time set at the PC; `false`: it goes on |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
@@ -1420,7 +1442,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "downloads": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

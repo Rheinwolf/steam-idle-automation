@@ -306,6 +306,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo, oraz przycisk, którym komputer kopiuje jedną grę lub wszystkie. Kopie zawsze trafiają na komputer, a telefon nie widzi nazw plików.
 - Otwierasz ją przyciskiem „Zapisy gier w Steam Cloud” na stronie „Statystyki”. Używane jest logowanie webowe, które masz już ustawione dla darmowych pakietów. Sprawdzenie kosztuje jedno pytanie do Steam, kopiowanie jeszcze jedno na każdą grę, w której jest coś nowego.
 
+## 📌 Własne notatki, oceny i stany dla każdej gry (3.5.5)
+
+- **Na czym to ja skończyłem?** „Notatki o grach” przechowuje notatkę do każdej gry: gdzie przerwano, co dalej i których drzwi nigdy więcej nie otwierać. Z wyszukiwaniem w nazwach i tekstach, filtrami, przypiętymi grami na górze i jako tabela CSV.
+- **Twoja ocena, twój werdykt:** pięć gwiazdek z połówkami, od 1 do 10 albo od 1 do 100; skalę można zmienić w każdej chwili i nic nie przepada. W tym samym miejscu zaznaczasz, czy gra jest ukończona, wstrzymana czy porzucona, a „Kupka wstydu” wie o tym od razu. Lista pokazuje gry ukończone, ale nigdy nieocenione.
+- **Przypomnienie we właściwej chwili:** jeśli chcesz, notatka pojawia się przy starcie gry, a na końcu program pyta, gdzie przerwano. Gry idlowane się nie liczą. Domyślnie wyłączone.
+- **Prywatnie:** notatki zostają w folderze programu. Steam nigdy ich nie widzi, nie trafiają do dziennika, a powiadomienia na telefonie mówią tylko, że notatka istnieje, a nie co zawiera.
+- **Na Androidzie i iPhonie:** czytanie, pisanie, ocenianie i przypinanie z kanapy, także w wersji demo. Jeśli notatkę zmieniono w międzyczasie na komputerze, nic nie zostanie nadpisane i dowiesz się o tym. Telefon nie zachowuje kopii, a ty decydujesz, które telefony widzą notatki.
+- Otwierasz je przyciskiem „Notatki o grach” na stronie „Statystyki” albo pozycją „Notatka i ocena” w menu gry. Do przypomnień trzeba wiedzieć, która gra działa; tam, gdzie Steam tego nie podaje, notatki i tak działają.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

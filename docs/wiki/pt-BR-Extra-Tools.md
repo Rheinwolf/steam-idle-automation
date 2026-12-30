@@ -306,6 +306,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **No Android e no iPhone:** a mesma lista com busca e filtro, também na demonstração, e um botão para o PC copiar um jogo ou todos. As cópias sempre ficam no PC, e o celular não vê nomes de arquivos.
 - Você abre com o botão “Jogos salvos na Nuvem Steam” na página “Estatísticas”. Ele usa o login web que você já configurou para os pacotes gratuitos. Olhar custa uma consulta à Steam; copiar custa mais uma para cada jogo com novidade.
 
+## 📌 Suas próprias notas, avaliações e estados para cada jogo (3.5.5)
+
+- **Onde foi que eu parei?** “Notas dos jogos” guarda uma nota para cada jogo: onde você parou, o que vem depois e qual porta nunca mais abrir. Com busca em nomes e textos, filtros, jogos fixados no topo e como tabela CSV.
+- **Sua avaliação, seu veredito:** cinco estrelas com meias, de 1 a 10 ou de 1 a 100; dá para trocar a escala a qualquer momento sem perder nada. No mesmo lugar você diz se um jogo está terminado, em pausa ou abandonado, e “Pilha da vergonha” já sabe. Uma lista mostra o que você terminou mas nunca avaliou.
+- **Um lembrete na hora certa:** se quiser, a nota aparece quando você inicia um jogo e, no fim, você é perguntado onde parou. Jogos em idle não contam. Desligado de fábrica.
+- **Privado:** as notas ficam na pasta do programa. A Steam nunca as vê, elas não aparecem no registro, e os avisos no celular só dizem que há uma nota, não o que está nela.
+- **No Android e no iPhone:** ler, escrever, avaliar e fixar do sofá, também na demonstração. Se a nota foi alterada no PC nesse meio-tempo, nada é sobrescrito e você é avisado. O celular não guarda cópia, e você decide quais celulares veem as notas.
+- Você abre com o botão “Notas dos jogos” na página “Estatísticas” ou com “Nota e avaliação” no menu de um jogo. Para os lembretes é preciso saber qual jogo está rodando; onde a Steam não informa, as notas funcionam do mesmo jeito.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

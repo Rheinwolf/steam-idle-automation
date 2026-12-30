@@ -306,6 +306,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo, et un bouton pour que le PC copie un jeu ou tous. Les copies arrivent toujours sur le PC, et le téléphone ne voit aucun nom de fichier.
 - Tu l'ouvres avec le bouton « Sauvegardes dans le Steam Cloud » sur la page « Statistiques ». La connexion web déjà configurée pour les paquets gratuits est utilisée. Regarder coûte une demande à Steam, copier en coûte une de plus par jeu où il y a du nouveau.
 
+## 📌 Tes propres notes, évaluations et états pour chaque jeu (3.5.5)
+
+- **Où en étais-je déjà ?** « Notes de jeu » garde une note pour chaque jeu : où tu t'es arrêté, ce qui vient ensuite, quelle porte ne plus jamais ouvrir. Avec une recherche dans les noms et les textes, des filtres, les jeux épinglés en haut et en tableau CSV.
+- **Ta note, ton verdict :** cinq étoiles avec demi-étoiles, 1 à 10 ou 1 à 100 ; tu peux changer d'échelle à tout moment sans rien perdre. Au même endroit, tu dis si un jeu est terminé, en pause ou abandonné, et « Pile de la honte » le sait aussitôt. Une liste montre ce que tu as terminé sans jamais l'évaluer.
+- **Un rappel au bon moment :** si tu veux, la note apparaît quand tu lances un jeu, et à la fin on te demande où tu t'es arrêté. Les jeux idlés ne comptent pas. Désactivé par défaut.
+- **Privé :** les notes restent dans le dossier du programme. Steam ne les voit jamais, elles ne figurent pas dans le journal, et les messages au téléphone disent seulement qu'il y a une note, pas ce qu'elle contient.
+- **Sur Android et iPhone :** lire, écrire, évaluer et épingler depuis le canapé, aussi dans la démo. Si la note a été modifiée entre-temps sur le PC, rien n'est écrasé et tu en es informé. Le téléphone ne garde aucune copie, et tu choisis quels téléphones voient les notes.
+- Tu l'ouvres avec le bouton « Notes de jeu » sur la page « Statistiques », ou avec « Note et évaluation » dans le menu d'un jeu. Pour les rappels, il faut savoir quel jeu tourne ; là où Steam ne le dit pas, les notes fonctionnent quand même.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

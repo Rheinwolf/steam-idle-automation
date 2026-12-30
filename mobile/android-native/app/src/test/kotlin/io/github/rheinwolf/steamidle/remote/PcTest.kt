@@ -13,6 +13,8 @@ import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
+import io.github.rheinwolf.steamidle.remote.core.JotterAsk
+import io.github.rheinwolf.steamidle.remote.core.JotterPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -150,6 +152,7 @@ class PcTest {
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
         refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
+        refuses<Refused> { a.jotter(JotterAsk()) }; refuses<Refused> { a.action("jot_set", mapOf("appid" to 730, "text" to "x")) }; assertFalse(a.status().me?.jotter == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
         refuses<Refused> { a.cloud(CloudAsk()) }; assertFalse(a.status().me?.cloud == true)
@@ -293,6 +296,20 @@ class PcTest {
         for (show in LaunchAsk.SHOWS) { val p = rest(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
         assertTrue(all.items.any { "••••" in it.text } && all.items.none { "hunter2" in it.text }); assertTrue(all.items.any { it.planned != null })
         a.action("launch_look"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("launch_write") }
+        a.manage("leave")
+    }
+
+    /** v3.5.5: a note that a phone writes, the longest there is, and nobody's words are overwritten unseen. */
+    @Test fun theOwnNotes() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("jotter") && a.ping().can("jot_set") && a.status().me?.jotter == true)
+        suspend fun all(): JotterPage { var p = a.jotter(JotterAsk(JotterAsk.ALL), limit = 200); repeat(100) { if (!p.loaded) { delay(100); p = a.jotter(JotterAsk(JotterAsk.ALL), limit = 200) } }; return p }
+        val first = all(); assertTrue(first.count(JotterAsk.NOTED) > 0 && first.average > 0)
+        val r = first.items.first { it.text.isEmpty() && it.state.isNotEmpty() }; val long = "\uD83C\uDFAE\u00E4\n".repeat(400).trim()
+        a.action("jot_set", r.changes(long, 60, true, "endless"))
+        val now = all().items.first { it.appid == r.appid }; assertEquals(listOf(long, 60, true, "endless", true), listOf(now.text, now.rating, now.pin, now.state, now.hand))
+        refuses<Refused> { a.action("jot_set", r.changes("older", 0, false, null)) }; refuses<Refused> { a.action("jot_burn") }
+        a.action("jot_set", now.changes("", 0, false, "")); assertTrue(all().items.first { it.appid == r.appid }.empty)
         a.manage("leave")
     }
 

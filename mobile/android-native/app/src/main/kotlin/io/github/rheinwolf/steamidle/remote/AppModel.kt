@@ -84,6 +84,7 @@ import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
+import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
@@ -633,6 +634,10 @@ class AppModel(
     /** The DLCs of the own games, for the phones the PC allows it (v3.4.9). */
     val addonsOn get() = has("addons") && status?.me?.addons == true
     suspend fun addons(ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.addons(ask, offset, limit, opened) }
+
+    /** The own notes about the games, for the phones the PC allows it (v3.5.5). */
+    val jotterOn get() = has("jotter") && status?.me?.jotter == true
+    suspend fun jotter(ask: JotterAsk, offset: Int = 0, limit: Int = 50) = ask { it.jotter(ask, offset, limit) }
 
     /** How many people are playing the own games, for the phones the PC allows it (v3.5.2). */
     val playersOn get() = has("players") && status?.me?.players == true

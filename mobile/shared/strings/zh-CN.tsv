@@ -1699,6 +1699,32 @@ cf_show_gone	仅在我的副本中
 cf_err_page	Steam 的页面与预期不同。没有更改任何内容。
 cf_err_failed	从 Steam 云复制时出了问题。详情见电脑上的日志。
 cf_phone	手机只能看到游戏及其文件的数量和大小，看不到文件名或内容。副本始终保存到电脑。隐藏的游戏不会发送。
+jo_title	游戏笔记
+jo_hint	记下你玩到哪里，给游戏打分，并标明是否已经玩完。笔记只保存在本程序的文件夹里，绝不会发送给 Steam。
+jo_empty	还没有笔记。选择“全部”，挑一款游戏写下第一条。
+jo_sum	有笔记的游戏：%1$s
+jo_sum_rated	已评分：%1$s，平均 %2$s
+jo_show_noted	有笔记
+jo_show_pinned	已置顶
+jo_show_rated	已评分
+jo_show_open	已通关，未评分
+jo_text	玩到哪里了？接下来想做什么？
+jo_no_rating	未评分
+jo_pin	置顶
+jo_date	插入日期
+jo_clear	删除笔记和评分
+jo_letters	%1$s / %2$s 字
+jo_show_all	全部
+jo_note	笔记
+jo_rating	评分
+jo_at	修改时间
+jo_state	状态
+jo_auto	自动判断
+jo_phone	笔记保存在电脑上。这部手机只显示，不保存。
+jo_failed	电脑没有保存。你的文字还在这里：重新打开笔记前请先复制。
+jo_demo_1	停在有两个守卫的桥边。 接下来：找地下室的钥匙。
+jo_demo_2	打首领前先存档。真的。
+jo_demo_3	通关了。结局莫名其妙，山羊很棒。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

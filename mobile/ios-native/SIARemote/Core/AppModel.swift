@@ -1013,6 +1013,17 @@ final class AppModel {
     /// `addon_look` or `addon_stop`; the page itself shows what happens.
     func addonDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// The own notes about the games, for the phones the PC allows it (v3.5.5).
+    var jotterOn: Bool { ping?.canJotter == true && status?.me?.jotter == true }
+
+    func jotter(_ ask: JotterAsk, offset: Int, limit: Int) async -> JotterPage? {
+        guard let pc = current, jotterOn, let p = try? await api(pc).jotter(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// What the person changed about one game, see `JotterRow.changes`.
+    func jot(_ changes: JSON) async -> Bool { await roomAction("jot_set", changes) }
+
     /// How many people are playing the own games, for the phones the PC allows it (v3.5.2).
     var playersOn: Bool { ping?.canPlayers == true && status?.me?.players == true }
 

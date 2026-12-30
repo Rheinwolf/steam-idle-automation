@@ -235,6 +235,7 @@ class AccountsMixin:
         self.gone.other_account()
         self.addons.other_account()
         self.players.other_account()
+        self.jotter.other_account()
         self.launch.other_account()
         self.cloud.other_account()
         self.level.other_account()

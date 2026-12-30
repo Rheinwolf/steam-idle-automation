@@ -1699,6 +1699,32 @@ cf_show_gone	Solo nelle mie copie
 cf_err_page	La pagina di Steam è diversa dal previsto. Non è stato modificato nulla.
 cf_err_failed	Qualcosa è andato storto durante la copia dallo Steam Cloud. I dettagli sono nel registro del PC.
 cf_phone	I telefoni vedono i giochi con numero e dimensione dei file, mai nomi o contenuti. Le copie vanno sempre sul PC. I giochi nascosti restano fuori.
+jo_title	Note sui giochi
+jo_hint	Annota dove ti sei fermato, dai un voto al gioco e di' se l'hai finito. Le note restano nella cartella di questo programma e non vengono mai inviate a Steam.
+jo_empty	Ancora nessuna nota. Scegli "Tutti", prendi un gioco e scrivi la prima.
+jo_sum	Giochi con una nota: %1$s
+jo_sum_rated	votati: %1$s, in media %2$s
+jo_show_noted	Con una nota
+jo_show_pinned	Fissati
+jo_show_rated	Votati
+jo_show_open	Finiti, senza voto
+jo_text	Dove ti sei fermato? Cosa vuoi fare dopo?
+jo_no_rating	Nessun voto
+jo_pin	Fissa in alto
+jo_date	Inserisci data
+jo_clear	Elimina nota e voto
+jo_letters	%1$s di %2$s caratteri
+jo_show_all	Tutti
+jo_note	Nota
+jo_rating	Voto
+jo_at	Modificata
+jo_state	Stato
+jo_auto	Decidi automaticamente
+jo_phone	Le tue note sono sul tuo PC. Questo telefono le mostra e non ne salva nessuna.
+jo_failed	Il PC non ha salvato. Il tuo testo è ancora qui: copialo prima di riaprire la nota.
+jo_demo_1	Fermo al ponte con le due guardie. Poi: trovare la chiave in cantina.
+jo_demo_2	Salvare prima del boss. Davvero.
+jo_demo_3	Finito. Il finale non ha senso, le capre erano fantastiche.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

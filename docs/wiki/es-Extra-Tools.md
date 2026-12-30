@@ -306,6 +306,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo, y un botón para que el PC copie un juego o todos. Las copias siempre quedan en el PC, y el móvil no ve nombres de archivo.
 - Lo abres con el botón «Partidas en Steam Cloud» en la página «Estadísticas». Usa el inicio de sesión web que ya configuraste para los paquetes gratuitos. Mirar cuesta una consulta a Steam; copiar, una más por cada juego con novedades.
 
+## 📌 Tus propias notas, valoraciones y estados para cada juego (3.5.5)
+
+- **¿Por dónde iba?** «Notas de juegos» guarda una nota para cada juego: dónde lo dejaste, qué viene después y qué puerta no deberías volver a abrir. Con búsqueda en nombres y textos, filtros, juegos fijados arriba y como tabla CSV.
+- **Tu valoración, tu veredicto:** cinco estrellas con medias, de 1 a 10 o de 1 a 100; puedes cambiar la escala cuando quieras sin perder nada. En el mismo sitio dices si un juego está terminado, en pausa o abandonado, y «Pila de la vergüenza» lo sabe al instante. Una lista muestra lo que terminaste pero nunca valoraste.
+- **Un recordatorio en el momento justo:** si quieres, la nota aparece al iniciar un juego y al final se te pregunta dónde lo dejaste. Los juegos en idle no cuentan. Desactivado de fábrica.
+- **Privado:** las notas se quedan en la carpeta del programa. Steam nunca las ve, no aparecen en el registro y los avisos al móvil solo dicen que hay una nota, no lo que pone.
+- **En Android y iPhone:** leer, escribir, valorar y fijar desde el sofá, también en la demo. Si la nota se cambió mientras tanto en el PC, no se sobrescribe nada y se te avisa. El móvil no guarda ninguna copia y tú decides qué móviles ven las notas.
+- Lo abres con el botón «Notas de juegos» en la página «Estadísticas» o con «Nota y puntuación» en el menú de un juego. Para los recordatorios hay que saber qué juego está en marcha; donde Steam no lo dice, las notas funcionan igual.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

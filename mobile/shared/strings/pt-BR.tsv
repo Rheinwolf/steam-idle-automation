@@ -1699,6 +1699,32 @@ cf_show_gone	Só nas minhas cópias
 cf_err_page	A página da Steam está diferente do esperado. Nada foi alterado.
 cf_err_failed	Algo deu errado ao copiar da Nuvem Steam. Os detalhes estão no registro do PC.
 cf_phone	Os celulares veem os jogos com a quantidade e o tamanho dos arquivos, nunca nomes ou conteúdo. As cópias vão sempre para o PC. Jogos ocultos ficam de fora.
+jo_title	Notas dos jogos
+jo_hint	Anote onde você parou, dê uma nota ao jogo e diga se já terminou. As notas ficam na pasta deste programa e nunca são enviadas à Steam.
+jo_empty	Ainda não há notas. Escolha "Todos", pegue um jogo e escreva a primeira.
+jo_sum	Jogos com nota: %1$s
+jo_sum_rated	avaliados: %1$s, em média %2$s
+jo_show_noted	Com nota
+jo_show_pinned	Fixados
+jo_show_rated	Avaliados
+jo_show_open	Terminados, sem avaliação
+jo_text	Onde você parou? O que quer fazer depois?
+jo_no_rating	Sem avaliação
+jo_pin	Fixar no topo
+jo_date	Inserir data
+jo_clear	Excluir nota e avaliação
+jo_letters	%1$s de %2$s caracteres
+jo_show_all	Todos
+jo_note	Nota
+jo_rating	Avaliação
+jo_at	Alterada
+jo_state	Estado
+jo_auto	Decidir automaticamente
+jo_phone	Suas notas ficam no seu PC. Este celular mostra e não guarda nenhuma.
+jo_failed	O PC não salvou. Seu texto continua aqui: copie antes de abrir a nota de novo.
+jo_demo_1	Parei na ponte com os dois guardas. Depois: achar a chave no porão.
+jo_demo_2	Salvar antes do chefe. Sério.
+jo_demo_3	Zerado. O final não faz sentido, as cabras eram ótimas.
 road_title	Controle remoto fora de casa (sem VPN)
 road_hint	Em casa, o app fala direto com o PC. Fora, ele usa a caixa postal da sua própria conta da Cloudflare; só este celular e o PC conseguem ler o que passa por ela.
 road_auto	Escolher sozinho (recomendado)

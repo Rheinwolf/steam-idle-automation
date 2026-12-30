@@ -1699,6 +1699,32 @@ cf_show_gone	Nur noch in meinen Kopien
 cf_err_page	Steams Seite sieht anders aus als erwartet. Es wurde nichts verändert.
 cf_err_failed	Beim Kopieren aus der Steam-Cloud ging etwas schief. Einzelheiten stehen im Protokoll am PC.
 cf_phone	Handys sehen die Spiele mit Anzahl und Größe der Dateien, nie Dateinamen oder Inhalte. Die Kopien landen immer auf dem PC. Ausgeblendete Spiele bleiben draußen.
+jo_title	Merkzettel
+jo_hint	Schreib auf, wo du aufgehört hast, gib dem Spiel eine Note und sag, ob du damit fertig bist. Die Notizen bleiben im Ordner dieses Programms und gehen nie an Steam.
+jo_empty	Noch keine Notizen. Wähle „Alle“, such dir ein Spiel aus und schreib die erste.
+jo_sum	Spiele mit Notiz: %1$s
+jo_sum_rated	benotet: %1$s, im Schnitt %2$s
+jo_show_noted	Mit Notiz
+jo_show_pinned	Angeheftet
+jo_show_rated	Benotet
+jo_show_open	Fertig, noch ohne Note
+jo_text	Wo hast du aufgehört? Was willst du als Nächstes tun?
+jo_no_rating	Keine Note
+jo_pin	Oben anheften
+jo_date	Datum einfügen
+jo_clear	Notiz und Note löschen
+jo_letters	%1$s von %2$s Zeichen
+jo_show_all	Alle
+jo_note	Notiz
+jo_rating	Note
+jo_at	Geändert
+jo_state	Stand
+jo_auto	Automatisch bestimmen
+jo_phone	Deine Notizen liegen auf deinem PC. Dieses Handy zeigt sie und speichert nichts davon.
+jo_failed	Der PC hat das nicht gespeichert. Dein Text steht noch hier: Kopiere ihn, bevor du die Notiz neu öffnest.
+jo_demo_1	Aufgehört an der Brücke mit den zwei Wachen. Als Nächstes: den Schlüssel im Keller suchen.
+jo_demo_2	Vor dem Boss speichern. Wirklich.
+jo_demo_3	Durchgespielt. Das Ende ergibt keinen Sinn, die Ziegen waren toll.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

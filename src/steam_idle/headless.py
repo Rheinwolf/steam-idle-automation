@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -54,6 +54,7 @@ from .addon_desk import AddonDesk
 from .cloud_desk import CloudDesk
 from .launch_desk import LaunchDesk
 from .players_desk import PlayersDesk
+from .jotter_desk import JotterDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -317,6 +318,10 @@ class Engine(BoomMixin, RankMixin):
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, changed=lambda: self._emit("cloud", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("cloud", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self._jotter_games = play_detect.PlayDetector()
+        self.jotter = JotterDesk(
+            self, self._jotter_playing, log=self.log, post=self.post, changed=lambda: self._emit("jotter", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, blocked=lambda: getattr(self, "account_busy", False))
         self.launch = LaunchDesk(
             self, log=self.log, post=self.post, changed=lambda: self._emit("launch", None),
             desktop=lambda *note: self._emit("event_note", note), blocked=lambda: getattr(self, "account_busy", False))
@@ -386,6 +391,7 @@ class Engine(BoomMixin, RankMixin):
         self.gone.options_changed()
         self.addons.options_changed()
         self.players.options_changed()
+        self.jotter.options_changed()
         self.launch.options_changed()
         self.cloud.options_changed()
         self.level.options_changed()
@@ -573,6 +579,11 @@ class Engine(BoomMixin, RankMixin):
         found = self._diary_games.foreign(self.slot_pool.active_appids())
         return set() if self.boom_phase else found
 
+    def _jotter_playing(self) -> set[int]:
+        """v3.5.5: the same for the notes."""
+        found = self._jotter_games.foreign(self.slot_pool.active_appids())
+        return set() if self.boom_phase else found
+
     # -- internet outage (v2.5.1) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
@@ -693,6 +704,7 @@ class Engine(BoomMixin, RankMixin):
         self.gone.stop()
         self.addons.stop()
         self.players.close()
+        self.jotter.close()
         self.launch.close()
         self.cloud.close()
         self.level.stop()
@@ -764,6 +776,7 @@ class Engine(BoomMixin, RankMixin):
         self.shot_guard.tick(now)
         self.room.tick(now)
         self.diary.tick(now)
+        self.jotter.tick(now)
         self.pile.tick(now)
         self.downloads.tick(now)
         self.launch.tick(now)
@@ -839,6 +852,7 @@ class Engine(BoomMixin, RankMixin):
         self.gone.other_account()
         self.addons.other_account()
         self.players.other_account()
+        self.jotter.other_account()
         self.launch.other_account()
         self.cloud.other_account()
         self.level.other_account()
@@ -1956,6 +1970,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.5.2, any thread: how many people are playing the own games, see ``remote_players``."""
         return remote_players.answer(self.players, ask)
 
+    def remote_jotter(self, ask: dict[str, str]) -> dict:
+        """v3.5.5, any thread: the own notes about the games, see ``remote_jotter``."""
+        return remote_jotter.answer(self.jotter, ask)
+
     def remote_launch(self, ask: dict[str, str]) -> dict:
         """v3.5.0, any thread: Steam's launch options, see ``remote_launch``."""
         return remote_launch.answer(self.launch, ask)
@@ -2218,6 +2236,8 @@ class Engine(BoomMixin, RankMixin):
             return self.addons.action(action)
         if action.startswith("players_"):       # v3.5.2
             return self.players.action(action)
+        if action.startswith("jot_"):           # v3.5.5
+            return self.jotter.action(action, body)
         if action.startswith("launch_"):        # v3.5.0
             return self.launch.action(action)
         if action.startswith("cloud_"):         # v3.5.3

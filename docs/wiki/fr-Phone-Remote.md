@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Tes propres notes, évaluations et états pour chaque jeu (3.5.5)
+
+- **Sur Android et iPhone :** lire, écrire, évaluer et épingler depuis le canapé, aussi dans la démo. Si la note a été modifiée entre-temps sur le PC, rien n'est écrasé et tu en es informé. Le téléphone ne garde aucune copie, et tu choisis quels téléphones voient les notes.
+- Le téléphone reçoit tout ce que tu as écrit, tes évaluations, les états et tes heures, toujours chiffrés. Il n'en garde rien. Les téléphones autorisés à commander peuvent aussi écrire. Les jeux masqués restent en dehors.
+
 ## Voir les sauvegardes de ton Steam Cloud et les copier sur ton PC (3.5.3)
 
 - **Sur Android et iPhone :** la même liste avec recherche et filtre, aussi dans la démo, et un bouton pour que le PC copie un jeu ou tous. Les copies arrivent toujours sur le PC, et le téléphone ne voit aucun nom de fichier.

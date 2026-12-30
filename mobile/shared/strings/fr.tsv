@@ -1699,6 +1699,32 @@ cf_show_gone	Seulement dans mes copies
 cf_err_page	La page de Steam est différente de celle attendue. Rien n'a été modifié.
 cf_err_failed	Un problème est survenu pendant la copie depuis le Steam Cloud. Les détails sont dans le journal du PC.
 cf_phone	Les téléphones voient les jeux avec le nombre et la taille des fichiers, jamais leurs noms ni leur contenu. Les copies vont toujours sur le PC. Les jeux masqués restent exclus.
+jo_title	Notes de jeu
+jo_hint	Note où tu t'es arrêté, donne une note au jeu et dis si tu l'as fini. Les notes restent dans le dossier de ce programme et ne sont jamais envoyées à Steam.
+jo_empty	Pas encore de notes. Choisis « Tous », prends un jeu et écris la première.
+jo_sum	Jeux avec une note : %1$s
+jo_sum_rated	évalués : %1$s, en moyenne %2$s
+jo_show_noted	Avec une note
+jo_show_pinned	Épinglés
+jo_show_rated	Évalués
+jo_show_open	Finis, pas encore évalués
+jo_text	Où t'es-tu arrêté ? Que veux-tu faire ensuite ?
+jo_no_rating	Pas d'évaluation
+jo_pin	Épingler en haut
+jo_date	Insérer la date
+jo_clear	Supprimer la note et l'évaluation
+jo_letters	%1$s caractères sur %2$s
+jo_show_all	Tous
+jo_note	Note
+jo_rating	Évaluation
+jo_at	Modifié
+jo_state	État
+jo_auto	Décider automatiquement
+jo_phone	Tes notes sont sur ton PC. Ce téléphone les affiche et n'en enregistre aucune.
+jo_failed	Le PC n'a pas enregistré. Ton texte est encore là : copie-le avant de rouvrir la note.
+jo_demo_1	Arrêté au pont avec les deux gardes. Ensuite : trouver la clé dans la cave.
+jo_demo_2	Sauvegarder avant le boss. Vraiment.
+jo_demo_3	Terminé. La fin n'a aucun sens, les chèvres étaient géniales.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

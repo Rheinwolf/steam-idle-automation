@@ -190,6 +190,9 @@ class Api(
     suspend fun gone(ask: GoneAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = GonePage(call("GET", "gone", ask.query(offset, limit, opened)))
     /** The DLCs of the own games (PC v3.4.9+). [opened]: the page has just been opened. */
     suspend fun addons(ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = AddonPage(call("GET", "addons", ask.query(offset, limit, opened)))
+    /** The own notes about the games (PC v3.5.5+). */
+    suspend fun jotter(ask: JotterAsk, offset: Int = 0, limit: Int = 50) = JotterPage(call("GET", "jotter", ask.query(offset, limit)))
+
     /** How many people are playing the own games (PC v3.5.2+). [opened]: the page has just been opened. */
     suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = PlayersPage(call("GET", "players", ask.query(offset, limit, opened)))
     /** Steam's launch options (PC v3.5.0+). [opened]: the page has just been opened. */

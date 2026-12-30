@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Tus propias notas, valoraciones y estados para cada juego (3.5.5)
+
+- **En Android y iPhone:** leer, escribir, valorar y fijar desde el sofá, también en la demo. Si la nota se cambió mientras tanto en el PC, no se sobrescribe nada y se te avisa. El móvil no guarda ninguna copia y tú decides qué móviles ven las notas.
+- El móvil recibe todo lo que escribiste, tus puntuaciones, los estados y tus horas, siempre cifrado. No guarda nada. Los móviles que pueden controlar también pueden escribir. Los juegos ocultos quedan fuera.
+
 ## Ver las partidas de tu Steam Cloud y copiarlas a tu PC (3.5.3)
 
 - **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo, y un botón para que el PC copie un juego o todos. Las copias siempre quedan en el PC, y el móvil no ve nombres de archivo.

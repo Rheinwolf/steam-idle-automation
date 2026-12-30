@@ -1699,6 +1699,32 @@ cf_show_gone	Tylko w moich kopiach
 cf_err_page	Strona Steam wygląda inaczej, niż oczekiwano. Nic nie zostało zmienione.
 cf_err_failed	Coś poszło nie tak przy kopiowaniu ze Steam Cloud. Szczegóły są w dzienniku na komputerze.
 cf_phone	Telefony widzą gry z liczbą i rozmiarem plików, nigdy nazw ani zawartości. Kopie trafiają zawsze na komputer. Ukryte gry są pomijane.
+jo_title	Notatki o grach
+jo_hint	Zapisz, gdzie skończyłeś, oceń grę i powiedz, czy masz ją za sobą. Notatki zostają w folderze tego programu i nigdy nie trafiają do Steam.
+jo_empty	Nie ma jeszcze notatek. Wybierz „Wszystkie”, wskaż grę i napisz pierwszą.
+jo_sum	Gry z notatką: %1$s
+jo_sum_rated	ocenione: %1$s, średnio %2$s
+jo_show_noted	Z notatką
+jo_show_pinned	Przypięte
+jo_show_rated	Ocenione
+jo_show_open	Ukończone, bez oceny
+jo_text	Gdzie skończyłeś? Co chcesz zrobić dalej?
+jo_no_rating	Brak oceny
+jo_pin	Przypnij na górze
+jo_date	Wstaw datę
+jo_clear	Usuń notatkę i ocenę
+jo_letters	%1$s z %2$s znaków
+jo_show_all	Wszystkie
+jo_note	Notatka
+jo_rating	Ocena
+jo_at	Zmieniono
+jo_state	Stan
+jo_auto	Określ automatycznie
+jo_phone	Twoje notatki są na komputerze. Ten telefon je pokazuje i niczego nie zapisuje.
+jo_failed	Komputer tego nie zapisał. Twój tekst nadal tu jest: skopiuj go, zanim otworzysz notatkę ponownie.
+jo_demo_1	Skończyłem przy moście z dwoma strażnikami. Dalej: znaleźć klucz w piwnicy.
+jo_demo_2	Zapisać grę przed bossem. Serio.
+jo_demo_3	Ukończone. Zakończenie bez sensu, kozy świetne.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

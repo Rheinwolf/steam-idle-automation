@@ -1699,6 +1699,32 @@ cf_show_gone	Alleen in mijn kopieën
 cf_err_page	De pagina van Steam ziet er anders uit dan verwacht. Er is niets gewijzigd.
 cf_err_failed	Er ging iets mis bij het kopiëren uit de Steam Cloud. Details staan in het logboek op de pc.
 cf_phone	Telefoons zien de games met aantal en grootte van de bestanden, nooit bestandsnamen of inhoud. De kopieën komen altijd op de pc. Verborgen games blijven buiten beeld.
+jo_title	Gamenotities
+jo_hint	Schrijf op waar je gestopt bent, geef de game een cijfer en zeg of je ermee klaar bent. De notities blijven in de map van dit programma en gaan nooit naar Steam.
+jo_empty	Nog geen notities. Kies "Alle", pak een game en schrijf de eerste.
+jo_sum	Games met een notitie: %1$s
+jo_sum_rated	beoordeeld: %1$s, gemiddeld %2$s
+jo_show_noted	Met notitie
+jo_show_pinned	Vastgezet
+jo_show_rated	Beoordeeld
+jo_show_open	Uitgespeeld, nog geen cijfer
+jo_text	Waar ben je gestopt? Wat wil je hierna doen?
+jo_no_rating	Geen cijfer
+jo_pin	Bovenaan vastzetten
+jo_date	Datum invoegen
+jo_clear	Notitie en cijfer verwijderen
+jo_letters	%1$s van %2$s tekens
+jo_show_all	Alle
+jo_note	Notitie
+jo_rating	Cijfer
+jo_at	Gewijzigd
+jo_state	Status
+jo_auto	Automatisch bepalen
+jo_phone	Je notities staan op je pc. Deze telefoon toont ze en slaat er niets van op.
+jo_failed	De pc heeft dit niet opgeslagen. Je tekst staat er nog: kopieer hem voordat je de notitie opnieuw opent.
+jo_demo_1	Gestopt bij de brug met de twee wachters. Hierna: de sleutel in de kelder zoeken.
+jo_demo_2	Opslaan vóór de eindbaas. Echt.
+jo_demo_3	Uitgespeeld. Het einde slaat nergens op, de geiten waren geweldig.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

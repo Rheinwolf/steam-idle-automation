@@ -1699,6 +1699,32 @@ cf_show_gone	Yalnızca kopyalarımda
 cf_err_page	Steam'in sayfası beklenenden farklı. Hiçbir şey değiştirilmedi.
 cf_err_failed	Steam Cloud'dan kopyalarken bir sorun oldu. Ayrıntılar bilgisayardaki günlükte.
 cf_phone	Telefonlar oyunları dosya sayısı ve boyutuyla görür, dosya adlarını veya içeriğini asla görmez. Kopyalar her zaman bilgisayara gider. Gizli oyunlar gönderilmez.
+jo_title	Oyun notları
+jo_hint	Nerede kaldığını yaz, oyuna puan ver ve bitirip bitirmediğini belirt. Notlar bu programın klasöründe kalır ve asla Steam'e gönderilmez.
+jo_empty	Henüz not yok. "Tümü" seç, bir oyun bul ve ilkini yaz.
+jo_sum	Notu olan oyunlar: %1$s
+jo_sum_rated	puanlanan: %1$s, ortalama %2$s
+jo_show_noted	Notu olanlar
+jo_show_pinned	Sabitlenenler
+jo_show_rated	Puanlananlar
+jo_show_open	Bitti, puan yok
+jo_text	Nerede kaldın? Sırada ne yapmak istiyorsun?
+jo_no_rating	Puan yok
+jo_pin	Üste sabitle
+jo_date	Tarih ekle
+jo_clear	Notu ve puanı sil
+jo_letters	%1$s / %2$s karakter
+jo_show_all	Tümü
+jo_note	Not
+jo_rating	Puan
+jo_at	Değişti
+jo_state	Durum
+jo_auto	Otomatik belirle
+jo_phone	Notların bilgisayarında durur. Bu telefon onları gösterir, hiçbirini saklamaz.
+jo_failed	Bilgisayar bunu kaydetmedi. Metnin hâlâ burada: notu yeniden açmadan önce kopyala.
+jo_demo_1	İki muhafızlı köprüde kaldım. Sırada: bodrumdaki anahtarı bulmak.
+jo_demo_2	Boss'tan önce kaydet. Ciddiyim.
+jo_demo_3	Bitti. Sonu saçma ama keçiler harikaydı.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)
