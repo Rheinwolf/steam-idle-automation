@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## I download di Steam a colpo d'occhio (3.4.6)
+
+- **Anche su Android e iPhone:** la pagina «Download di Steam» nella libreria mostra le stesse cose. Un telefono che può controllare può far spostare l'idle o farlo riprendere. Il telefono non ne salva nulla.
+- Il telefono riceve nome e dimensione di ciò che Steam scarica e ha scaricato, la velocità e se l'idle si fa da parte. Nessuna cartella. Un telefono che può controllare può far spostare o riprendere l'idle.
+
 ## Smaltire la pila della vergogna (3.4.4)
 
 - **Anche su Android e iPhone:** la pagina «Pila della vergogna» nella libreria mostra gli stessi elenchi. Un telefono che può comandare può anche impostare lo stato di un gioco. Il telefono non ne salva nulla.

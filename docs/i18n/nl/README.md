@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | Een prijzenkast met je zeldzaamste prestaties | ✅ |
 | 3.4.4 | De stapel der schaamte wegwerken | ✅ |
 | 3.4.5 | ‘Prijzenkast’ vult zich zonder de prestatiemodus, en ‘Stapel der schaamte’ kent je echte tempo | ✅ |
+| 3.4.6 | De downloads van Steam in één oogopslag | ✅ |
 
 ## Community
 

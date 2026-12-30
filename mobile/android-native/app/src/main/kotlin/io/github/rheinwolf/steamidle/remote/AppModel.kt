@@ -617,6 +617,10 @@ class AppModel(
     val pileOn get() = has("pile") && status?.me?.pile == true
     suspend fun pile(ask: PileAsk, offset: Int = 0, limit: Int = 50) = ask { it.pile(ask, offset, limit) }
 
+    /** Steam's downloads, for the phones the PC allows it (v3.4.6). */
+    val downloadsOn get() = has("downloads") && status?.me?.downloads == true
+    suspend fun downloads(words: String, offset: Int = 0, limit: Int = 50) = ask { it.downloads(words, offset, limit) }
+
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true
     suspend fun level(goal: Int, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.level(goal, offset, limit, opened) }

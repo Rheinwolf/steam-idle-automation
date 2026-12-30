@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.6] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
+
 ## [3.4.5] – 2026-12-30
 
 ### Fixed – “Trophy cabinet” fills without the achievements mode, and “Pile of shame” knows your real pace

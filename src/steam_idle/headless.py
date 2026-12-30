@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_pile, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -47,6 +47,7 @@ from .room_desk import RoomDesk
 from .diary_desk import DiaryDesk
 from .trophies_desk import TrophyDesk
 from .pile_desk import PileDesk
+from .downloads_desk import DownloadsDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -287,6 +288,10 @@ class Engine(BoomMixin, RankMixin):
             self, log=self.log, post=self.post, changed=lambda: self._emit("pile", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
             out=lambda *note: self.outlets.send("pile", *note), blocked=lambda: getattr(self, "account_busy", False))
+        self.downloads = DownloadsDesk(
+            self, log=self.log, post=self.post, changed=lambda: self._emit("downloads", None), ours=self._own_appids, pauses=self._apply_pauses,
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone,
+            out=lambda *note: self.outlets.send("download", *note), blocked=lambda: getattr(self, "account_busy", False))
         self.level = LevelDesk(
             lambda: self.settings, lambda: self.t, self.card_buy, log=self.log, post=self.post, changed=lambda: self._emit("level", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("level", *note),
@@ -349,6 +354,7 @@ class Engine(BoomMixin, RankMixin):
         self.diary.options_changed()
         self.trophies.options_changed()
         self.pile.options_changed()
+        self.downloads.options_changed()
         self.level.options_changed()
         self.steam_check.options_changed()
         self.power.options_changed()
@@ -508,6 +514,8 @@ class Engine(BoomMixin, RankMixin):
             out[PLAYTIME] = pc_power.TEST
         if self.save_guard.pending or self.shot_guard.pending:     # the PC is not switched off before the savegames and screenshots are safe
             out[pc_power.SALE] = pc_power.TEST
+        if loads := self.downloads.power():
+            out[pc_power.LOADS] = loads
         return out
 
     def _friend_status(self, status: str) -> None:
@@ -515,7 +523,7 @@ class Engine(BoomMixin, RankMixin):
         open_link(friend_status.LINK.format(status), find_steam_folder(self.settings.steam_path))
 
     def _power_paused(self, mode: str) -> str:
-        other = self._steam_down or self._detector.paused or mode in self._other_paused()
+        other = self._steam_down or self._detector.paused or mode in self._other_paused() or self.downloads.way.on
         return pc_power.SCHEDULE if mode in self._schedule_paused and not other else pc_power.PAUSED
 
     def _power_playing(self) -> bool:
@@ -648,6 +656,7 @@ class Engine(BoomMixin, RankMixin):
         self.diary.close()
         self.trophies.stop()
         self.pile.close()
+        self.downloads.close()
         self.level.stop()
         self.steam_check.stop()
         for th in threads:
@@ -714,6 +723,7 @@ class Engine(BoomMixin, RankMixin):
         self.diary.tick(now)
         self.trophies.tick(now)
         self.pile.tick(now)
+        self.downloads.tick(now)
         self.power.tick(now)
         self.invisible.tick(now)
         reachable = not self.net.offline or not self.settings.api_key.strip()      # without a key all is on the disk
@@ -782,6 +792,7 @@ class Engine(BoomMixin, RankMixin):
         self.diary.other_account()
         self.trophies.other_account()
         self.pile.other_account()
+        self.downloads.other_account()
         self.level.other_account()
         self.steam_check.other_account()
         self.log(self.t("acc_external", name=active))
@@ -1540,7 +1551,7 @@ class Engine(BoomMixin, RankMixin):
             runner = self.runners[mode]
             if runner is self.boom:
                 continue
-            want = (self._steam_down or self._detector.paused or mode in other or mode in self._schedule_paused
+            want = (self._steam_down or self._detector.paused or self.downloads.way.on or mode in other or mode in self._schedule_paused
                     or mode in self._cards_held())
             if want and not runner.is_paused:
                 runner.pause()
@@ -1558,7 +1569,8 @@ class Engine(BoomMixin, RankMixin):
         if mode not in self.runners:
             return ""
         return remote_server.pause_reason(mode, own_play=self._detector.paused, other=self._other_paused(),
-                                          schedule=self._schedule_paused, steam_down=self._steam_down, cards=self._cards_held())
+                                          schedule=self._schedule_paused, steam_down=self._steam_down, cards=self._cards_held(),
+                                          downloads=self.downloads.way.on)
 
     def _check_schedule(self, now: float) -> None:
         s = self.settings
@@ -1805,7 +1817,7 @@ class Engine(BoomMixin, RankMixin):
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
                        "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
-                       "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
+                       "downloads": self.downloads.way.on, "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
         }
 
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
@@ -1865,6 +1877,10 @@ class Engine(BoomMixin, RankMixin):
     def remote_pile(self, ask: dict[str, str]) -> dict:
         """v3.4.4, any thread: what still waits to be played, see ``remote_pile``."""
         return remote_pile.answer(self.pile, ask)
+
+    def remote_downloads(self, ask: dict[str, str]) -> dict:
+        """v3.4.6, any thread: what Steam is downloading, see ``remote_downloads``."""
+        return remote_downloads.answer(self.downloads, ask)
 
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         """v3.3.7, any thread: the Steam check, see ``remote_steam_check``."""
@@ -2003,7 +2019,7 @@ class Engine(BoomMixin, RankMixin):
         """v3.1.5: the buttons of the settings that a phone may press (``remote_settings.BUTTONS``). They run on this thread."""
         work: dict[str, Callable[[], Any]] = {
             "tripwire:tw_check": lambda: self.tripwire.check(), "net:net_check": lambda: self.net.check(), "plan_dice:plan_roll": self.roll_again, "net:net_read": lambda: self.net.mark_read(),
-            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
+            "power:pw_cancel": lambda: self.power.cancel(), "invisible:inv_show": lambda: self.invisible.skip(), "invisible:inv_hide": lambda: self.invisible.skip(False), "giveaways:gw_look": lambda: self.giveaways.start(), "releases:cal_look": lambda: self.releases.start(), "perfect:perfect_look": lambda: self.perfect.start(), "paid:paid_look": lambda: self.paid.start(), "wishes:wish_check_now": lambda: self.wishes.start(), "save_guard:asv_now": lambda: self.save_guard.start(), "shot_guard:ssg_now": lambda: self.shot_guard.start(), "shot_guard:ssg_again": lambda: self.shot_guard.start(True), "trophies:trophy_look": lambda: self.trophies.start(), "room:room_look": lambda: self.room.start(), "diary:diary_look": lambda: self.diary.start(), "pile:pile_look": lambda: self.pile.start(), "downloads:dl_look": lambda: self.downloads.start(), "level:lv_look": lambda: self.level.start(), "steam_check:sc_look": lambda: self.steam_check.start(), "news:cal_look": lambda: self.news.start(),
             "push_own:pp_test": lambda: self.remote_action("notify_test", {}), "push:pp_test": lambda: self.phone_push.test(),
             "relay_tools:rl_test": lambda: self.phone_relay.test(),
             **{f"out_{target}:pp_test": lambda target=target: self.outlets.test(target) for target in outlets.TARGETS}, **self._more_presses()}
@@ -2112,6 +2128,8 @@ class Engine(BoomMixin, RankMixin):
             return self.trophies.action(action)
         if action.startswith("pile_"):          # v3.4.4
             return self.pile.action(action, body)
+        if action.startswith("down_"):          # v3.4.6
+            return self.downloads.action(action, body)
         if action.startswith("level_"):         # v3.3.5
             return self.level.action(action, body)
         if action.startswith("check_"):         # v3.3.7
@@ -2194,6 +2212,8 @@ def status_line(st: dict) -> str:
         parts.append("paused while you play")
     if srv.get("other_device"):
         parts.append("paused: you play on another device")
+    if srv.get("downloads"):
+        parts.append("paused: Steam is downloading")
     if srv.get("schedule_paused"):
         parts.append("paused by schedule: " + ", ".join(srv["schedule_paused"]))
     return " · ".join(parts)

@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## De downloads van Steam in één oogopslag (3.4.6)
+
+- **Ook op Android en iPhone:** de pagina ‘Steam-downloads’ in de bibliotheek toont hetzelfde. Een telefoon die mag bedienen kan het idlen plaats laten maken of verder laten gaan. De telefoon slaat er niets van op.
+- De telefoon krijgt de naam en grootte van wat Steam downloadt en heeft gedownload, de snelheid en of het idlen plaatsmaakt. Geen mappen. Een telefoon die mag besturen, kan het idlen laten plaatsmaken of verdergaan.
+
 ## De stapel der schaamte wegwerken (3.4.4)
 
 - **Ook op Android en iPhone:** de pagina ‘Stapel der schaamte’ in de bibliotheek toont dezelfde lijsten. Een telefoon die mag bedienen, kan ook de staat van een game instellen. De telefoon bewaart er niets van.

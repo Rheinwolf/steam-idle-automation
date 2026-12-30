@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.6] – 2026-12-30
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
+
 ## [3.4.5] – 2026-12-30
 
 ### Naprawiono – „Gablota z trofeami” wypełnia się bez trybu osiągnięć, a „Kupka wstydu” zna twoje prawdziwe tempo

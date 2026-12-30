@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Added – Steam's downloads at a glance
+- **What is loading, what is waiting and why:** “Steam downloads” shows every game that is not up to date with how far it is, the speed and the time left, and keeps a list of what was finished.
+- **Idling no longer blocks your updates:** unless you allow it in Steam, it does not load while a game runs, and to Steam an idled game is a running one. With “Idling makes way for downloads”, playtime, achievements and trading cards pause until everything is loaded and then go on by themselves. It is off until you turn it on; the button “Make way now” does it once.
+- **The PC stays awake for it:** it does not go to sleep before Steam is finished. What happens afterwards is up to you under “PC sleep”; if you like, downloads alone can switch it off, too.
+- **Messages only if you like:** for every finished game or once when everything is there, and when Steam holds a download back.
+- **On Android and iPhone, too:** the page “Steam downloads” in the library shows the same. A phone that may control can let idling make way or go on. The phone saves none of it.
+- You open it with the button “Steam downloads” on the page “Statistics”. Steam's files are only read, its settings are never changed, and nothing is asked at Steam online for it. How closely it follows depends on how often Steam writes those files.
+
 ## [3.4.4] – 2026-12-30
 
 ### Added – Work off your pile of shame

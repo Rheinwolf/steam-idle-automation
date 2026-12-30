@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.6] – 2026-12-30
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
+
 ## [3.4.5] – 2026-12-30
 
 ### Corregido – «Vitrina de trofeos» se llena sin el modo de logros, y «Pila de la vergüenza» conoce tu ritmo real

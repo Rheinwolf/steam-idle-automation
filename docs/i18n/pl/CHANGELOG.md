@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.4.6] – 2026-12-30
+
+### Nowość – Pobieranie w Steam na oku
+- **Co się pobiera, co czeka i dlaczego:** „Pobieranie w Steam” pokazuje każdą nieaktualną grę z postępem, szybkością i pozostałym czasem oraz prowadzi listę tego, co zostało ukończone.
+- **Idling nie blokuje już aktualizacji:** jeśli nie zezwolisz na to w Steam, nie pobiera on, gdy działa gra, a dla Steam idlowana gra działa. Z „Idling ustępuje miejsca pobieraniu” czas gry, osiągnięcia i karty wstrzymują się, aż wszystko się pobierze, i potem same ruszają dalej. Jest to wyłączone, dopóki tego nie włączysz; przycisk „Ustąp miejsca teraz” robi to jeden raz.
+- **Komputer nie zasypia w tym czasie:** nie uśnie, zanim Steam skończy. O tym, co potem, decydujesz w „Uśpienie komputera”; jeśli chcesz, samo pobieranie też może go wyłączyć.
+- **Powiadomienia tylko, jeśli chcesz:** przy każdej ukończonej grze albo raz, gdy wszystko już jest, oraz gdy Steam wstrzymuje pobieranie.
+- **Także na Androidzie i iPhonie:** strona „Pobieranie w Steam” w bibliotece pokazuje to samo. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca albo ruszyć dalej. Telefon niczego z tego nie zapisuje.
+- Otworzysz to przyciskiem „Pobieranie w Steam” na stronie „Statystyki”. Pliki Steam są tylko czytane, jego ustawienia nigdy nie są zmieniane i o nic nie pyta się Steam przez internet. To, jak dokładnie nadąża, zależy od tego, jak często Steam zapisuje te pliki.
+
 ## [3.4.4] – 2026-12-30
 
 ### Nowość – Rozprawić się z kupką wstydu

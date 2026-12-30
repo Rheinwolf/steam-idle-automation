@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | Uma estante com as suas conquistas mais raras | ✅ |
 | 3.4.4 | Dar conta da pilha da vergonha | ✅ |
 | 3.4.5 | “Estante de troféus” se preenche sem o modo de conquistas, e “Pilha da vergonha” conhece seu ritmo real | ✅ |
+| 3.4.6 | Os downloads do Steam num relance | ✅ |
 
 ## Comunidade
 

@@ -66,6 +66,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/diary?show=…&period=…&q=…&offset=…&limit=…` (3.4.1) | ✔ | what was really played, without the idling (see below) |
 | GET | `/api/v1/trophies?show=…&own=…&game=…&q=…&offset=…&limit=…&open=…` (3.4.3) | ✔ | the rarest unlocked achievements of the whole library (see below) |
 | GET | `/api/v1/pile?show=…&q=…&offset=…&limit=…` (3.4.4) | ✔ | the pile of shame: which games still wait, and how long that takes (see below) |
+| GET | `/api/v1/downloads?q=…&offset=…&limit=…` (3.4.6) | ✔ | what Steam loads, what waits and why, and what it has loaded (see below) |
 | GET · POST | `/api/v1/buy` (3.2.7) | ✔ | missing trading cards, their prices and the addresses of Steam's pages for buying them (see below) |
 | GET · POST | `/api/v1/pings` (2.3.3) | ✔ | history of the pings, and measuring from the PC to the phone (see below) |
 | GET · POST | `/api/v1/news` (3.2.4) | ✔ | news and patch notes of the PC's games, one post, read marks and stars (see below) |
@@ -129,7 +130,7 @@ ping and `os` was missing). To recognise the program use the ping, it does not t
 `eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
 
 `paused` (since 1.9.2; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
-`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (3.0.4: one game collects its trading cards alone) or `""` when it does not wait.
+`other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (3.0.4: one game collects its trading cards alone), `downloads` (3.4.6: it makes way for Steam's downloads) or `""` when it does not wait.
 
 `net` (since 2.5.1; missing in older versions) tells about the PC's internet:
 
@@ -160,7 +161,7 @@ do not rely on it: the PC checks every request itself. With the shared code `id`
 sign in to Steam and see the log. When `road` changes, the phone asks `GET /api/v1/relay` again: its key to the mailbox is a new one.
 
 ```json
-"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true}
+"me": {"id": "k3v9x0q2m7ab", "name": "Tobi's Pixel", "role": "control", "login": true, "log": true, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true}
 ```
 
 **`sale`** (3.2.5, offered when `capabilities` contains `sale`) is `null` unless the PC is listing items on the Steam market right now:
@@ -281,6 +282,29 @@ transactions and ways of payment never leave the PC.
 `kind` is `buy`, `gift` (for somebody else) or `ingame`. `of` is the name of the game when the item is called differently, `appid` 0 means none. `guess`: the share of a
 cart, because Steam shows only its sum. `back`: refunded. `extra`: DLC or soundtrack. `known`: `false` while nobody knows which game it is. `until`: last moment for a
 refund, 0 = no longer possible. `paid_look` reads the page again; watch `running`.
+
+### `GET /api/v1/downloads` (3.4.6)
+
+Announced as `downloads` in `capabilities`. Only over an encrypted line and only while `me.downloads` in the status is `true` (`remote_downloads` = `all`, `control`, `admin` or `off`; `all` unless the person
+chose otherwise), else `403`; the two actions follow the same rule. `q` searches the names of the finished ones. Hidden games are not in it, and no folder is. Sizes are in bytes, speeds in bytes a second.
+While `on` is `true` and `loaded` is `false` without an `error`, ask again soon.
+
+```jsonc
+{"on": true, "loaded": true, "error": "",            // "nosteam" = no Steam found, "failed" = its files could not be read
+ "now": 1798700160, "looked": 1798700155,
+ "unit": "bytes",                                    // or "bits": how the person wants to read a speed
+ "way": false, "until": 0,                           // idling makes way, until then at the latest
+ "allow": null, "hours": [2, 6], "limit": 0,         // Steam's own settings: may it load while a game runs (null = not said, then usually not), updates only between these hours, the most a second
+ "open": [{"appid": 1245620, "name": "ELDEN RING", "state": "held", "need": 6200000000, "have": 2700000000, "share": 43, "install": false, "planned": 0}],
+ "sums": {"games": 1, "need": 6200000000, "have": 2700000000, "speed": 0, "seconds": -1},
+ "all": {"games": 214, "size": 3900000000000, "name": "Baldur's Gate 3", "big": 122000000000},   // everything finished, and the biggest of them
+ "total": 214, "offset": 0,
+ "items": [{"appid": 620, "name": "Portal 2", "at": 1798600000, "size": 12000000000, "install": true, "secs": 136, "speed": 88000000}]}
+```
+
+`state` = `running`, `unpacking` (being installed), `held` (Steam waits because something is running), `waiting` or `paused` (by the person, in Steam); read an unknown one as `waiting`. `share` and
+`seconds` -1 = nobody knows yet. `planned`: Steam wants to load it then. `secs` and `speed` 0 = nobody watched it. While idling makes way, `playtime.paused` and `achievements.paused` in the status say
+`downloads`.
 
 ### `GET /api/v1/pile` (3.4.4)
 
@@ -925,6 +949,8 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `trophy_look`, `trophy_stop` (3.4.3) | – | the PC asks Steam for the unlocked achievements now, or stops after the question that is on its way; watch `running` |
 | `pile_look` (3.4.4) | – | the PC works the pile out anew; watch `running`. Already running counts as done (since 3.4.5) |
 | `pile_mark` (3.4.4) | `appid`, `state` | what the person says about a game: `done`, `full`, `dropped`, `endless`, `stalled` or `new`; `""` = the PC decides again |
+| `down_look` (3.4.6) | – | look at Steam's downloads right now |
+| `down_way` (3.4.6) | `on` | `true`: idling makes way for the downloads, for at most the time set at the PC; `false`: it goes on |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |
 | `game_hide` (3.2.2) | `"appid": 440` | hides a game from the lists; it goes on running and counting unless the settings of the PC say otherwise |
@@ -1285,7 +1311,7 @@ The phone makes its own secret and sends one letter, sealed with `HKDF-SHA256(ke
 POST /api/v1/phones
 {"do": "join", "secret": "<43 chars>", "name": "Tobi's Pixel", "model": "Pixel 9", "os": "Android 17", "app": "2.7.2"}
 → {"ok": true, "phone": {"id": "k3v9…", "role": "control", …},
-   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true}}
+   "pc": {"name": "GAMING-PC", "host": "192.168.1.5", "port": 8765, "fp": "<fingerprint, hex>", "relay": {…}, "road": "6f1c0a52be93", "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true, "shots": true, "shot_pics": false, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true}}
 ```
 
 `relay` is the answer of `GET /api/v1/relay` for this phone, `host` may be empty. From then on it is a phone like every other one, with rights and a key that can be taken away. It never learns the shared code, so it must not accept a certificate proof made with an empty secret.

@@ -1557,6 +1557,35 @@ pl_state_dropped	تخليت عنها
 pl_state_endless	بلا نهاية
 pl_state_auto	تحديد تلقائي
 pl_phone	يرسل حاسوبك الألعاب التي لم تلمسها أو لم تنهها قط، وكم ستستغرق. لا يحفظ هذا الهاتف شيئًا منها.
+dn_title	تنزيلات Steam
+dn_look	انظر الآن
+dn_failed	تعذرت قراءة ملفات التنزيل الخاصة بـ Steam.
+dn_none	كل شيء محدَّث، وليس لدى Steam ما ينزّله.
+dn_open	لم يكتمل: %1$s
+dn_of	%1$s من %2$s
+dn_left	بقي %1$s
+dn_off	لا أحد يراقب التنزيلات؛ هذا معطل في الإعدادات.
+dn_wait	يفسح المجال لتنزيلات Steam
+dn_way_on	التشغيل الخامل يفسح المجال.
+dn_way_until	حتى %1$s على أبعد تقدير.
+dn_way_now	أفسح المجال الآن
+dn_way_stop	متابعة التشغيل الخامل
+dn_held_now	ينتظر Steam لأن شيئًا ما يعمل.
+dn_rule_yes	يُسمح لـ Steam بالتنزيل أثناء تشغيل لعبة.
+dn_rule_no	لا ينزّل Steam أثناء تشغيل لعبة. يمكنك السماح بذلك في Steam ضمن الإعدادات، التنزيلات.
+dn_rule_hours	التحديثات فقط بين %1$s و%2$s.
+dn_rule_limit	محدود في Steam بـ %1$s.
+dn_done_sum	اكتمل: %1$s · المجموع %2$s · الأكبر: %3$s (%4$s)
+dn_done_none	لم يكتمل شيء بعد منذ بداية هذه القائمة.
+dn_state_running	قيد التنزيل
+dn_state_unpacking	قيد التثبيت
+dn_state_held	مؤخَّر: شيء ما يعمل
+dn_state_waiting	بانتظار الدور
+dn_state_paused	متوقف مؤقتًا في Steam
+dn_planned	جدوله Steam في %1$s
+dn_install	جديد
+dn_update	تحديث
+dn_phone	يرسل حاسوبك أسماء وأحجام ما ينزّله Steam وما نزّله. لا يحفظ هذا الهاتف شيئًا منها.
 road_title	التحكم من الهاتف خارج المنزل (بدون VPN)
 road_hint	في المنزل يتحدث التطبيق مع الحاسوب مباشرة. وخارجه يستخدم صندوق البريد في حساب Cloudflare الخاص بك؛ ولا يقرأ ما يمر به سوى هذا الهاتف والحاسوب.
 road_auto	الاختيار تلقائيًا (موصى به)

@@ -980,6 +980,17 @@ final class AppModel {
     func lookAtPile() async -> Bool { await roomAction("pile_look", [:]) }
     func markPile(_ appid: Int, _ state: String) async -> Bool { await roomAction("pile_mark", ["appid": appid, "state": state]) }
 
+    /// Steam's downloads, for the phones the PC allows it (v3.4.6).
+    var downloadsOn: Bool { ping?.canDownloads == true && status?.me?.downloads == true }
+
+    func downloads(_ words: String, offset: Int, limit: Int) async -> LoadPage? {
+        guard let pc = current, downloadsOn, let p = try? await api(pc).downloads(words, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
+    func lookAtDownloads() async -> Bool { await roomAction("down_look", [:]) }
+    func makeWay(_ on: Bool) async -> Bool { await roomAction("down_way", ["on": on]) }
+
     /// Whether Steam still answers the PC as expected, for the phones the PC allows it (v3.3.7).
     var checkOn: Bool { ping?.canCheck == true && status?.me?.check == true }
 

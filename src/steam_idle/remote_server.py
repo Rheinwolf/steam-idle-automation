@@ -59,6 +59,7 @@ CAPABILITIES = (
     "diary", "action:diary_look",
     "trophies", "action:trophy_look", "action:trophy_stop",
     "pile", "action:pile_look", "action:pile_mark",
+    "downloads", "action:down_look", "action:down_way",
     "steamcheck", "action:check_look", "action:check_stop",
     "voice", "action:stop_all",
     "cards", "action:cards_start", "action:cards_stop", "action:cards_load",
@@ -203,7 +204,7 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
 
 
 def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule: Collection[str],
-                 steam_down: bool = False, cards: Collection[str] = ()) -> str:
+                 steam_down: bool = False, cards: Collection[str] = (), downloads: bool = False) -> str:
     """``paused`` of a mode in the status (v1.9.2): why its games wait, "" when they do not."""
     if steam_down:
         return "steam"
@@ -213,6 +214,8 @@ def pause_reason(mode: str, *, own_play: bool, other: Collection[str], schedule:
         return "other_device"
     if mode in schedule:
         return "schedule"
+    if downloads:
+        return "downloads"
     return "cards" if mode in cards else ""
 
 
@@ -630,6 +633,10 @@ class RemoteServer:
         """v3.4.4: which games were never played or never finished."""
         return _may_compare(self, who, "remote_pile", self.phones.options().get("remote_pile", "all") if self.phones is not None else "all")
 
+    def may_downloads(self, who: ph.Who) -> bool:
+        """v3.4.6: what Steam is downloading on this PC."""
+        return _may_compare(self, who, "remote_downloads", self.phones.options().get("remote_downloads", "all") if self.phones is not None else "all")
+
     def may_saves(self, who: ph.Who) -> bool:
         """v3.3.4: which games have savegame backups."""
         return _may_compare(self, who, "remote_saves", self.phones.options().get("remote_saves", "all") if self.phones is not None else "all")
@@ -640,7 +647,7 @@ class RemoteServer:
         return {"id": who.id, "name": who.name, "role": who.role, "login": self.may_login(who), "log": self.may_log(who),
                 "settings": self.may_set(who), "friends": self.may_friends(who),
                 "friend_ach": self.may_friend_ach(who), "paid": self.may_paid(who), "wishes": self.may_wishes(who), "saves": self.may_saves(who), "level": self.may_level(who), "steam_check": self.may_check(who),
-                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "road": road(who.id) if road is not None else ""}
+                "shots": self.may_shots(who), "shot_pics": self.may_shot_pics(who), "room": self.may_room(who), "diary": self.may_diary(who), "trophies": self.may_trophies(who), "pile": self.may_pile(who), "downloads": self.may_downloads(who), "road": road(who.id) if road is not None else ""}
 
     # -- auth -----------------------------------------------------------------
     def check_auth(self, ip: str, header: str) -> Checked:
@@ -1000,6 +1007,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._denied(who, "ph_no_pile", "this phone may not see the pile of shame")
             elif method == "GET" and endpoint == "pile":
                 self._json(200, bridge.remote_pile({k: v[0][:200] for k, v in query.items() if v}))    # v3.4.4
+            elif endpoint == "downloads" and not server.may_downloads(who):
+                self._denied(who, "ph_no_downloads", "this phone may not see Steam's downloads")
+            elif method == "GET" and endpoint == "downloads":
+                self._json(200, bridge.remote_downloads({k: v[0][:200] for k, v in query.items() if v}))    # v3.4.6
             elif endpoint == "steamcheck" and not server.may_check(who):
                 self._denied(who, "ph_no_check", "this phone may not see the Steam check")
             elif method == "GET" and endpoint == "steamcheck":
@@ -1134,7 +1145,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                         ("room_", server.may_room, "ph_no_room", "this phone may not see the drives"),
                         ("trophy_", server.may_trophies, "ph_no_trophies", "this phone may not see the trophy cabinet"),
                         ("diary_", server.may_diary, "ph_no_diary", "this phone may not see the play diary"),
-                        ("pile_", server.may_pile, "ph_no_pile", "this phone may not see the pile of shame")):
+                        ("pile_", server.may_pile, "ph_no_pile", "this phone may not see the pile of shame"),
+                        ("down_", server.may_downloads, "ph_no_downloads", "this phone may not see Steam's downloads")):
                     if action.startswith(start) and not may(who):
                         self._denied(who, key, plain)
                         return
@@ -1285,6 +1297,9 @@ class UiThreadBridge:
 
     def remote_pile(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_pile(ask)  # type: ignore[attr-defined]    # and here
+
+    def remote_downloads(self, ask: dict[str, str]) -> dict:
+        return self.inner.remote_downloads(ask)  # type: ignore[attr-defined]    # and here
 
     def remote_steam_check(self, ask: dict[str, str]) -> dict:
         return self.inner.remote_steam_check(ask)  # type: ignore[attr-defined]    # and here

@@ -14,7 +14,10 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.LoadItem
+import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
+import io.github.rheinwolf.steamidle.remote.core.speedText
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
@@ -695,6 +698,18 @@ class CoreTest {
         assertEquals(0.4, p.items[0].percent, 0.0); assertEquals("X", p.items[2].game); assertEquals(-1.0, p.items[2].rarest, 0.0); assertEquals(3, p.items.map { it.id }.distinct().size)
         val none = TrophyPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.running && none.items.isEmpty() && none.error.isEmpty()); assertEquals("net", TrophyPage(JSONObject("""{"error":"new one"}""")).error)
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).trophies)
+    }
+
+    /** v3.4.6: Steam's downloads. What Steam has not said is not zero, and a state from a newer PC only waits. */
+    @Test fun theDownloads() {
+        val p = LoadPage(JSONObject("""{"on":true,"loaded":true,"unit":"bits","way":true,"until":99,"allow":null,"hours":[2,6],"limit":1000000,"open":[{"appid":7,"name":"X","state":"held","need":10,"have":4,"share":40,"install":true},
+            {"appid":8,"name":"Y","state":"dreaming","planned":5}],"sums":{"games":2,"need":10,"have":4,"speed":3,"seconds":2},"all":{"games":1,"size":9,"name":"Z","big":9},"total":1,"items":[{"appid":9,"name":"Z","at":5,"size":9,"secs":3,"speed":3}]}"""))
+        assertEquals(listOf(LoadItem.HELD, LoadItem.WAITING), p.open.map { it.state }); assertEquals(listOf(40, -1), p.open.map { it.share }); assertTrue(p.open[0].install); assertEquals(5L, p.open[1].planned)
+        assertEquals(2 to 6, p.hours); assertFalse(p.allow); assertTrue(p.bits && p.way && p.waits); assertEquals(listOf(10L, 4L, 3L, 2L, 9L, 9L), listOf(p.need, p.have, p.speed, p.seconds, p.allSize, p.bigSize)); assertEquals("Z" to 3L, p.items[0].name to p.items[0].secs)
+        val none = LoadPage(JSONObject("""{"on":true,"hours":null}""")); assertEquals(-1L, none.seconds); assertEquals(null, none.hours); assertFalse(none.waits)
+        assertEquals(listOf(5, 2, 30, 30, 30), listOf(p, none, LoadPage(JSONObject("{}")), LoadPage(JSONObject("""{"on":true,"error":"odd"}""")), LoadPage(JSONObject("""{"on":true,"loaded":true,"open":[{"state":"paused"}]}"""))).map { it.soon })
+        assertEquals("failed", LoadPage(JSONObject("""{"error":"odd"}""")).error); assertEquals("nosteam", LoadPage(JSONObject("""{"error":"nosteam"}""")).error)
+        assertTrue(speedText(12_500_000, true).endsWith("100 Mbit/s")); assertTrue(speedText(5 * 1024 * 1024, false).endsWith("MB/s")); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).downloads)
     }
 
     /** v3.4.4: the pile of shame. What the PC does not know is not zero, and a state from a newer PC still waits. */

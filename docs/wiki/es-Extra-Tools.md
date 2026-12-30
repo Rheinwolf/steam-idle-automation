@@ -252,6 +252,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **También en Android y iPhone:** la página «Pila de la vergüenza» de la biblioteca muestra las mismas listas. Un móvil que puede controlar también puede fijar el estado de un juego. El móvil no guarda nada de eso.
 - Se abre con el botón «Pila de la vergüenza» de la página «Estadísticas». No se pregunta nada a Steam. Las duraciones vienen de IGDB con tu propia clave gratuita, o de ti; sin ellas también ves lo que nunca has tocado.
 
+## 📥 Las descargas de Steam de un vistazo (3.4.6)
+
+- **Qué se descarga, qué espera y por qué:** «Descargas de Steam» muestra cada juego que no está al día con su avance, la velocidad y el tiempo restante, y guarda una lista de lo que ha terminado.
+- **El idle ya no bloquea tus actualizaciones:** si no lo permites en Steam, no descarga mientras hay un juego en marcha, y para Steam un juego en idle está en marcha. Con «El idle se aparta para las descargas», el tiempo de juego, los logros y los cromos se pausan hasta que todo está descargado y luego siguen solos. Está desactivado hasta que lo actives; el botón «Apartarse ahora» lo hace una vez.
+- **El PC sigue despierto para ello:** no se duerme antes de que Steam acabe. Lo que pasa después lo decides en «Reposo del PC»; si quieres, las descargas por sí solas también pueden apagarlo.
+- **Mensajes solo si quieres:** por cada juego terminado o una vez cuando está todo, y cuando Steam retiene una descarga.
+- **También en Android y iPhone:** la página «Descargas de Steam» de la biblioteca muestra lo mismo. Un móvil que puede controlar puede hacer que el idle se aparte o siga. El móvil no guarda nada de eso.
+- Se abre con el botón «Descargas de Steam» de la página «Estadísticas». Los archivos de Steam solo se leen, sus ajustes no se cambian nunca y no se pregunta nada a Steam por internet. Lo de cerca que lo siga depende de cada cuánto escribe Steam esos archivos.
+
 ## 📔 Un diario de lo que jugaste de verdad (3.4.1)
 
 - **Sin el idle:** Steam suma el juego y el idle, así que sus horas dicen poco aquí. El diario anota cada juego que está en marcha sin que lo haya iniciado este programa, con su comienzo y su final.

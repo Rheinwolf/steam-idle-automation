@@ -1508,6 +1508,35 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "trophy_stop"]); XCTAssertFalse(try page().running)
     }
 
+    // v3.4.6: Steam's downloads; what Steam has not said is not zero, and a state from a newer PC only waits
+    func testTheDownloads() {
+        let open: [JSON] = [["appid": 7, "name": "X", "state": "held", "need": 10, "have": 4, "share": 40, "install": true], ["appid": 8, "name": "Y", "state": "dreaming", "planned": 5]]
+        let p = LoadPage(["on": true, "loaded": true, "unit": "bits", "way": true, "until": 99, "allow": NSNull(), "hours": [2, 6], "limit": 1_000_000, "open": open, "sums": ["games": 2, "need": 10, "have": 4, "speed": 3, "seconds": 2] as JSON,
+                          "all": ["games": 1, "size": 9, "name": "Z", "big": 9] as JSON, "total": 1, "items": [["appid": 9, "name": "Z", "at": 5, "size": 9, "secs": 3, "speed": 3] as JSON]])
+        XCTAssertEqual(p.open.map(\.state), [LoadItem.held, LoadItem.waiting]); XCTAssertEqual(p.open.map(\.share), [40, -1]); XCTAssertTrue(p.open[0].install); XCTAssertEqual(p.open[1].planned, 5)
+        XCTAssertEqual(p.hours, [2, 6]); XCTAssertFalse(p.allow); XCTAssertTrue(p.bits && p.way && p.waits); XCTAssertEqual([p.need, p.have, p.speed, p.seconds, p.allSize, p.bigSize, p.items[0].secs], [10, 4, 3, 2, 9, 9, 3])
+        let none = LoadPage(["on": true, "hours": NSNull()])
+        XCTAssertEqual(none.seconds, -1); XCTAssertEqual(none.hours, []); XCTAssertFalse(none.waits)
+        XCTAssertEqual([p, none, LoadPage([:]), LoadPage(["on": true, "error": "odd"]), LoadPage(["on": true, "loaded": true, "open": [["state": "paused"] as JSON]])].map(\.soon), [5, 2, 30, 30, 30])
+        XCTAssertEqual(LoadPage(["error": "odd"]).error, "failed"); XCTAssertEqual(LoadPage(["error": "nosteam"]).error, "nosteam")
+        XCTAssertEqual(speedText(12_500_000, bits: true), "100 Mbit/s"); XCTAssertTrue(speedText(5 << 20, bits: false).hasSuffix("MB/s")); XCTAssertFalse(Me(["id": "a", "role": "admin"]).downloads)
+        XCTAssertEqual(Route(url: Route.downloads.url), .downloads)
+    }
+
+    func testTheDownloadsOfTheDemo() throws {
+        let own = Demo()
+        func page(_ words: String = "") throws -> LoadPage { LoadPage(try own.answer("GET", "downloads?" + WishAsk(words: words).query(offset: 0, limit: 200), nil)) }
+        func paused() throws -> String { J.s((try own.answer("GET", "status", nil)["playtime"] as? JSON)?["paused"]) }
+        let p = try page()
+        XCTAssertEqual(p.open.map(\.state), [LoadItem.held, LoadItem.held, LoadItem.paused]); XCTAssertEqual(p.need, p.open.reduce(0) { $0 + $1.need }); XCTAssertEqual(p.allGames, p.total); XCTAssertTrue(p.waits); XCTAssertEqual(p.seconds, -1)
+        XCTAssertThrowsError(try own.answer("POST", "action", ["action": "down_way", "on": "yes"])); XCTAssertEqual(try paused(), "")
+        _ = try own.answer("POST", "action", ["action": "down_way", "on": true])
+        let q = try page()
+        XCTAssertTrue(q.way); XCTAssertGreaterThan(q.speed, 0); XCTAssertEqual(q.open.map(\.state), [LoadItem.running, LoadItem.waiting, LoadItem.paused]); XCTAssertEqual(try paused(), "downloads")
+        _ = try own.answer("POST", "action", ["action": "down_way", "on": false]); XCTAssertFalse(try page().way); XCTAssertEqual(try paused(), "")
+        XCTAssertEqual(try page("GOAT").items.map(\.name), ["Goat Accountant"]); _ = try own.answer("POST", "action", ["action": "down_look"])
+    }
+
     // v3.4.4: the pile of shame; what the PC does not know is not zero, and a state from a newer PC still waits
     func testThePileOfShame() {
         XCTAssertEqual(PileAsk(show: PileAsk.stalled, words: " a b ").query(offset: 50, limit: 9), "show=stalled&q=a%20b&offset=50&limit=9")

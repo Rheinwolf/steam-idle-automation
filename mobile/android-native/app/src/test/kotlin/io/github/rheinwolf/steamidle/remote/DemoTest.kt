@@ -19,6 +19,8 @@ import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
 import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.TrophyPage
+import io.github.rheinwolf.steamidle.remote.core.LoadItem
+import io.github.rheinwolf.steamidle.remote.core.LoadPage
 import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.PilePage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
@@ -198,6 +200,21 @@ class DemoTest {
         val alone = page(TrophyAsk(own = true)); assertTrue(alone.own && alone.leftOut > 0 && alone.unlocked < all.unlocked)
         assertTrue(page(TrophyAsk(words = "GOAT")).items.all { it.game == "Goat Accountant" })
         assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_stop"}""")); assertFalse(page().running)
+    }
+
+    /** v3.4.6: the downloads of the demo wait for the idling, come when it makes way, and then the idling goes on by itself. */
+    @Test fun theDownloadsOfTheDemo() = runBlocking {
+        var at = 1_800_000_000_000L; val own = Demo { at }; val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.downloads); assertTrue(api.ping().has("downloads") && api.ping().can("down_look") && api.ping().can("down_way")); assertTrue(api.downloads().open.isNotEmpty())
+        suspend fun page(words: String = "") = LoadPage(own.answer("GET", "downloads", mapOf("q" to words, "limit" to "200")))
+        suspend fun way(on: Any?) = own.answer("POST", "action", body = JSONObject(mapOf("action" to "down_way", "on" to on)))
+        suspend fun paused() = own.answer("GET", "status").getJSONObject("playtime").getString("paused")
+        val p = page(); assertEquals(listOf(LoadItem.HELD, LoadItem.HELD, LoadItem.PAUSED), p.open.map { it.state }); assertEquals(p.open.sumOf { it.need }, p.need); assertEquals(p.allGames, p.total); assertTrue(p.waits && p.speed == 0L && p.seconds == -1L)
+        at += 50_000; assertEquals(p.have, page().have); assertTrue(runCatching { way("yes") }.isFailure); assertEquals("", paused())
+        way(true); at += 10_000; val q = page(); assertTrue(q.way && q.speed > 0 && q.seconds > 0 && q.have > p.have); assertEquals(LoadItem.RUNNING, q.open[0].state); assertEquals("downloads", paused())
+        way(false); val r = page(); at += 9_000; assertEquals(r.have, page().have); way(true)
+        repeat(3) { at += 60_000; page() }
+        val end = page(); assertFalse(end.way); assertEquals(listOf(LoadItem.PAUSED), end.open.map { it.state }); assertEquals(p.total + 2, end.total); assertEquals("", paused()); assertEquals(listOf("Goat Accountant"), page("GOAT").items.map { it.name })
     }
 
     /** v3.4.4: the demo says the same in every list, and a mark can be taken back. */

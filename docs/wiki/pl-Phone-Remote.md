@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Pobieranie w Steam na oku (3.4.6)
+
+- **Także na Androidzie i iPhonie:** strona „Pobieranie w Steam” w bibliotece pokazuje to samo. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca albo ruszyć dalej. Telefon niczego z tego nie zapisuje.
+- Telefon otrzymuje nazwy i rozmiary tego, co Steam pobiera i pobrał, prędkość oraz informację, czy idling ustępuje miejsca. Żadnych folderów. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca lub ruszyć dalej.
+
 ## Rozprawić się z kupką wstydu (3.4.4)
 
 - **Także na Androidzie i iPhonie:** strona „Kupka wstydu” w bibliotece pokazuje te same listy. Telefon, który może sterować, może też ustawić stan gry. Telefon niczego z tego nie zapisuje.

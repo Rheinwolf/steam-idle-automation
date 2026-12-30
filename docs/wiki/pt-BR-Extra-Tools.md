@@ -252,6 +252,15 @@ Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinst
 - **Também no Android e no iPhone:** a página “Pilha da vergonha” na biblioteca mostra as mesmas listas. Um celular que pode controlar também pode definir o estado de um jogo. O celular não guarda nada disso.
 - Você abre com o botão “Pilha da vergonha” na página “Estatísticas”. Nada é perguntado ao Steam. As durações vêm do IGDB com a sua própria chave gratuita, ou de você; sem elas você ainda vê o que nunca tocou.
 
+## 📥 Os downloads do Steam num relance (3.4.6)
+
+- **O que está baixando, o que espera e por quê:** “Downloads do Steam” mostra cada jogo que não está em dia com o andamento, a velocidade e o tempo que falta, e mantém uma lista do que terminou.
+- **O idle não trava mais suas atualizações:** se você não permitir no Steam, ele não baixa enquanto um jogo está rodando, e para o Steam um jogo em idle está rodando. Com “O idle dá lugar aos downloads”, tempo de jogo, conquistas e cartas pausam até tudo estar baixado e depois continuam sozinhos. Fica desligado até você ligar; o botão “Dar lugar agora” faz isso uma vez.
+- **O PC fica acordado para isso:** ele não dorme antes de o Steam terminar. O que acontece depois você decide em “Suspensão do PC”; se quiser, só os downloads também podem desligá-lo.
+- **Mensagens só se você quiser:** para cada jogo terminado ou uma vez quando tudo estiver lá, e quando o Steam segura um download.
+- **No Android e no iPhone também:** a página “Downloads do Steam” na biblioteca mostra o mesmo. Um celular que pode controlar pode fazer o idle dar lugar ou continuar. O celular não guarda nada disso.
+- Você abre com o botão “Downloads do Steam” na página “Estatísticas”. Os arquivos do Steam são só lidos, as configurações dele nunca são alteradas, e nada é perguntado ao Steam pela internet. O quão de perto ele acompanha depende de quantas vezes o Steam grava esses arquivos.
+
 ## 📔 Um diário do que você jogou de verdade (3.4.1)
 
 - **Sem o idle:** o Steam soma jogo e idle, então as horas dele dizem pouco aqui. O diário anota cada jogo que está rodando sem ter sido iniciado por este programa, com começo e fim.

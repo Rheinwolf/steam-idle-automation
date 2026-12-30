@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Steam'in indirmeleri bir bakışta (3.4.6)
+
+- **Android ve iPhone'da da:** kütüphanedeki “Steam indirmeleri” sayfası aynısını gösterir. Kontrol yetkisi olan bir telefon idle'ın yol vermesini ya da devam etmesini sağlayabilir. Telefon bunların hiçbirini saklamaz.
+- Telefon, Steam'in indirdiği ve indirmiş olduğu şeylerin adını ve boyutunu, hızı ve idle'ın yol verip vermediğini alır. Klasör yok. Kontrol izni olan bir telefon idle'a yol verdirebilir veya devam ettirebilir.
+
 ## Utanç yığınını eritmek (3.4.4)
 
 - **Android ve iPhone'da da:** kütüphanedeki “Utanç yığını” sayfası aynı listeleri gösterir. Kontrol yetkisi olan bir telefon bir oyunun durumunu da ayarlayabilir. Telefon bunların hiçbirini saklamaz.

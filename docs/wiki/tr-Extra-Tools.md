@@ -252,6 +252,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da da:** kütüphanedeki “Utanç yığını” sayfası aynı listeleri gösterir. Kontrol yetkisi olan bir telefon bir oyunun durumunu da ayarlayabilir. Telefon bunların hiçbirini saklamaz.
 - “İstatistikler” sayfasındaki “Utanç yığını” düğmesiyle açılır. Bunun için Steam'e hiçbir şey sorulmaz. Bitirme süreleri kendi ücretsiz anahtarınla IGDB'den ya da senden gelir; onlar olmadan da hiç dokunmadıklarını görürsün.
 
+## 📥 Steam'in indirmeleri bir bakışta (3.4.6)
+
+- **Ne iniyor, ne bekliyor ve neden:** “Steam indirmeleri”, güncel olmayan her oyunu ilerlemesi, hızı ve kalan süresiyle gösterir ve bitenlerin listesini tutar.
+- **Idle artık güncellemelerini engellemez:** Steam'de izin vermedikçe bir oyun çalışırken indirme yapmaz ve Steam için idle'daki oyun çalışan bir oyundur. “Idle, indirmelere yol versin” ile oyun süresi, başarımlar ve kartlar her şey inene kadar durur, sonra kendiliğinden devam eder. Sen açana kadar kapalıdır; “Şimdi yol ver” düğmesi bunu bir kez yapar.
+- **PC bunun için uyanık kalır:** Steam bitirmeden uyumaz. Sonrasında ne olacağına “Bilgisayar uykusu” altında sen karar verirsin; istersen tek başına indirmeler de onu kapatabilir.
+- **Yalnızca istersen mesaj:** biten her oyun için ya da her şey indiğinde bir kez, bir de Steam bir indirmeyi beklettiğinde.
+- **Android ve iPhone'da da:** kütüphanedeki “Steam indirmeleri” sayfası aynısını gösterir. Kontrol yetkisi olan bir telefon idle'ın yol vermesini ya da devam etmesini sağlayabilir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Steam indirmeleri” düğmesiyle açılır. Steam'in dosyaları yalnızca okunur, ayarları asla değiştirilmez ve bunun için internette Steam'e hiçbir şey sorulmaz. Ne kadar yakından izlediği, Steam'in bu dosyaları ne sıklıkla yazdığına bağlıdır.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

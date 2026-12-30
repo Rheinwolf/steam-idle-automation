@@ -55,6 +55,7 @@ BUSY, PAUSED, STANDBY = "busy", "paused", "standby"
 SCHEDULE = "schedule"               # waits for its hours
 ENDING = "ending"                   # was told to stop
 SALE = "sale"                       # part: things are being listed on the market; its end switches nothing off, but nothing may cut it off either. Savegames that are being backed up count the same
+LOADS = "loads"                     # part: Steam is downloading (v3.4.6). BUSY = its end counts like that of any other work, TEST = it only is in the way
 TEST = "test"                       # test run or self-destruct mode: never a reason to sleep, but in the way
 
 WAIT, COUNT = "wait", "count"
@@ -201,7 +202,7 @@ class PowerDesk:
     def _keep_awake(self, now: float, o: dict[str, Any], states: Mapping[str, str]) -> None:
         counts = {BUSY, ENDING, TEST} | ({PAUSED, SCHEDULE} if o["awake_paused"] else set()) \
             | ({STANDBY} if o["awake_standby"] else set())
-        want = o["awake_on"] and any(state in counts and part in (*o["awake_parts"], SALE) for part, state in states.items())
+        want = o["awake_on"] and any(state in counts and part in (*o["awake_parts"], SALE, LOADS) for part, state in states.items())
         if self._phase and o["after_action"] != SLEEP:
             want = True         # the PC must not doze off on the way to being switched off
         if want and now >= self._battery_at:
@@ -216,7 +217,7 @@ class PowerDesk:
 
     # -- afterwards ------------------------------------------------------------------------------------------------
     def _after(self, now: float, o: dict[str, Any], states: Mapping[str, str]) -> None:
-        parts, action = o["after_parts"], o["after_action"]
+        parts, action = (*o["after_parts"], LOADS), o["after_action"]
         if action == NONE:
             if self._phase:
                 self.cancel()
@@ -225,7 +226,7 @@ class PowerDesk:
         if any(state == TEST or (state in busy and part in parts) for part, state in states.items()):
             if self._phase:         # something began again: it will come back here by itself
                 self._forget()
-                if SALE in states:  # except this one, so the end of the work is not forgotten
+                if SALE in states or LOADS in states:   # except these, so the end of the work is not forgotten
                     self._worked = set(parts)
             return
         if not self._phase:

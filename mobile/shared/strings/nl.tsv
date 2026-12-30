@@ -1557,6 +1557,35 @@ pl_state_dropped	Opgegeven
 pl_state_endless	Eindigt nooit
 pl_state_auto	Automatisch bepalen
 pl_phone	Je pc stuurt welke games je nooit hebt aangeraakt of uitgespeeld en hoelang ze zouden duren. Deze telefoon slaat er niets van op.
+dn_title	Steam-downloads
+dn_look	Nu kijken
+dn_failed	De downloadbestanden van Steam konden niet worden gelezen.
+dn_none	Alles is up-to-date, Steam heeft niets te downloaden.
+dn_open	Open: %1$s
+dn_of	%1$s van %2$s
+dn_left	nog %1$s
+dn_off	Niemand houdt de downloads in de gaten; dat staat uit in de instellingen.
+dn_wait	Maakt plaats voor de downloads van Steam
+dn_way_on	Het idlen maakt plaats.
+dn_way_until	Uiterlijk tot %1$s uur.
+dn_way_now	Nu plaatsmaken
+dn_way_stop	Verder idlen
+dn_held_now	Steam wacht omdat er iets draait.
+dn_rule_yes	Steam mag downloaden terwijl er een game draait.
+dn_rule_no	Steam downloadt niet terwijl er een game draait. Je kunt het in Steam toestaan onder Instellingen, Downloads.
+dn_rule_hours	Updates alleen tussen %1$s en %2$s uur.
+dn_rule_limit	In Steam beperkt tot %1$s.
+dn_done_sum	Klaar: %1$s · %2$s in totaal · de grootste: %3$s (%4$s)
+dn_done_none	Sinds het begin van deze lijst is er nog niets klaar.
+dn_state_running	Downloadt
+dn_state_unpacking	Wordt geïnstalleerd
+dn_state_held	Tegengehouden: er draait iets
+dn_state_waiting	Wacht
+dn_state_paused	Gepauzeerd in Steam
+dn_planned	Door Steam gepland voor %1$s
+dn_install	Nieuw
+dn_update	Update
+dn_phone	Je pc stuurt de namen en groottes van wat Steam downloadt en heeft gedownload. Deze telefoon slaat er niets van op.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

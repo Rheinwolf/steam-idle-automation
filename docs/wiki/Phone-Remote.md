@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Steam's downloads at a glance (3.4.6)
+
+- **On Android and iPhone, too:** the page “Steam downloads” in the library shows the same. A phone that may control can let idling make way or go on. The phone saves none of it.
+- The phone gets the names and sizes of what Steam loads and has loaded, the speed, and whether idling makes way. No folders. A phone that may control can let idling make way or go on.
+
 ## Work off your pile of shame (3.4.4)
 
 - **On Android and iPhone, too:** the page “Pile of shame” in the library shows the same lists. A phone that may control can also set the state of a game. The phone saves none of it.

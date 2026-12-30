@@ -252,6 +252,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Ook op Android en iPhone:** de pagina ‘Stapel der schaamte’ in de bibliotheek toont dezelfde lijsten. Een telefoon die mag bedienen, kan ook de staat van een game instellen. De telefoon bewaart er niets van.
 - Je opent hem met de knop ‘Stapel der schaamte’ op de pagina ‘Statistieken’. Steam wordt hiervoor niets gevraagd. De speelduren komen van IGDB met je eigen gratis sleutel, of van jou; ook zonder zie je wat je nooit hebt aangeraakt.
 
+## 📥 De downloads van Steam in één oogopslag (3.4.6)
+
+- **Wat er downloadt, wat wacht en waarom:** ‘Steam-downloads’ toont elke game die niet bij is met de voortgang, de snelheid en de resterende tijd, en houdt een lijst bij van wat klaar is.
+- **Idlen houdt je updates niet meer tegen:** tenzij je het in Steam toestaat, downloadt het niet terwijl er een game draait, en voor Steam draait een geïdlede game. Met ‘Idlen maakt plaats voor downloads’ pauzeren speeltijd, achievements en kaarten tot alles is gedownload en gaan ze daarna vanzelf verder. Het staat uit tot je het aanzet; de knop ‘Nu plaatsmaken’ doet het één keer.
+- **De pc blijft ervoor wakker:** hij gaat niet slapen voordat Steam klaar is. Wat er daarna gebeurt, bepaal je onder ‘Slaapstand pc’; als je wilt, kunnen ook alleen downloads hem uitzetten.
+- **Meldingen alleen als je wilt:** voor elke game die klaar is of één keer als alles er is, en als Steam een download tegenhoudt.
+- **Ook op Android en iPhone:** de pagina ‘Steam-downloads’ in de bibliotheek toont hetzelfde. Een telefoon die mag bedienen kan het idlen plaats laten maken of verder laten gaan. De telefoon slaat er niets van op.
+- Je opent het met de knop ‘Steam-downloads’ op de pagina ‘Statistieken’. De bestanden van Steam worden alleen gelezen, de instellingen nooit veranderd, en online wordt Steam er niets voor gevraagd. Hoe goed het bijblijft, hangt af van hoe vaak Steam die bestanden schrijft.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

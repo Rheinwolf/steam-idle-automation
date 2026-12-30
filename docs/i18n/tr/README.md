@@ -541,6 +541,7 @@ steam-idle serve playtime
 | 3.4.3 | En nadir başarımların için bir kupa dolabı | ✅ |
 | 3.4.4 | Utanç yığınını eritmek | ✅ |
 | 3.4.5 | “Kupa dolabı” başarım modu olmadan doluyor, “Utanç yığını” gerçek temponuzu biliyor | ✅ |
+| 3.4.6 | Steam'in indirmeleri bir bakışta | ✅ |
 
 ## Topluluk
 
