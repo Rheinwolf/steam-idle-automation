@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO, Iterable, Optional
 
+from .env_paths import absolute
+
 ENDINGS = (".ttf", ".otf", ".ttc", ".otc")
 _MOST = 40_000_000          # a table larger than that is a broken file
 
@@ -179,9 +181,12 @@ class _Letters:
 
 
 def read_font(source: Path | str | BinaryIO) -> FontInfo:
-    """Raises ``NotAFont`` for a broken file and ``OSError`` for one that cannot be opened."""
+    """Raises ``NotAFont`` for a broken file or no full path, and ``OSError`` for a file that cannot be opened."""
     if isinstance(source, (str, Path)):
-        with open(source, "rb") as f:
+        path = absolute(str(source))
+        if not path:
+            raise NotAFont("not a full path")
+        with open(path, "rb") as f:
             return read_font(f)
     try:
         tables = _tables(source)

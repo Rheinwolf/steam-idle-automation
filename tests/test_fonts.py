@@ -67,6 +67,10 @@ class ReadFontTest(unittest.TestCase):
         for data in (b"", b"nope" * 40, whole[:40], whole[:3000], b"\0\1\0\0\xff\xff" + b"\xff" * 200):
             with self.assertRaises(ff.NotAFont):
                 ff.read_font(io.BytesIO(data))
+        with mock.patch("builtins.open", side_effect=AssertionError("opened")):
+            for path in ("fonts/Inter.ttf", "../Inter.ttf", Path("Inter.ttf"), "", "/tmp/a\0.ttf"):
+                with self.assertRaises(ff.NotAFont):
+                    ff.read_font(path)
 
     def test_every_language_of_the_program_names_what_it_needs(self):
         for language in LANGUAGE_NAMES:

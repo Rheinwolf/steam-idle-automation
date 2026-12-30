@@ -195,6 +195,7 @@ def main() -> int:
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=ROOT / "fonts")
     args = ap.parse_args()
+    args.cache = args.cache.resolve()
     (args.cache / "files").mkdir(parents=True, exist_ok=True)
     text = args.metadata.read_text(encoding="utf-8")
     listed = [m for m in json.loads(text[text.index("{"):])["familyMetadataList"] if not UNREADABLE.search(m["family"])]
