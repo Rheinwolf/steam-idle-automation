@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.8] – 2026-12-30
+
+### Yeni – Ekran görüntüleri kendiliğinden kendi klasörünüze gelir
+- **F12'ye basın, oynamaya devam edin, sonra kolayca bulun:** Steam, ekran görüntülerini adı yalnızca sayılardan oluşan klasörlerde saklar. Oyunu bitirdiğinizde program her yeni görüntünün bir kopyasını “Half-Life 2 2026-12-28 21-04-10.jpg” gibi okunur bir adla ve her oyun için ayrı klasörle klasörünüze koyar.
+- **Üstelik bulutunuzda bir yedek:** Proton Drive, OneDrive veya başka bir hizmetin eşitlediği bir klasör seçin, resimler oraya da gider. Programın kendisi hiçbir şey yüklemez.
+- **Asıl dosyalar olduğu gibi kalır:** Steam'in klasörü yalnızca okunur, sizin klasörünüzde hiçbir şey silinmez veya değiştirilmez. Zaten orada olan bir resim iki kez kopyalanmaz, attığınız bir kopya da geri gelmez.
+- **Kurallar sizin:** tüm oyunlar, yalnızca bazıları veya bazıları dışında hepsi; oyuna, yıla ya da aya göre sıralama; elinizdeki resimler de ya da yalnızca yenileri. Program sürücüde yer bırakır (başka bir değer seçmezseniz 1000 MB) ve yalnızca bir şey ters gittiğinde haber verir.
+- **Android ve iPhone'da da:** kitaplıktaki “Ekran görüntüleri” sayfası her oyunun kaç resmi olduğunu ve kaçının kopyalandığını gösterir. PC'yi kontrol edebilen telefonlar yenilerini kopyalatabilir. Telefondaki küçük önizlemeler siz PC'de izin verene kadar kapalıdır, çünkü ekran görüntülerinde sohbetler veya adlar görünebilir.
+- Program çalıştığı sürece işler ve siz açana kadar kapalıdır: ayarlarda “Ekran görüntülerini otomatik kopyala” altında veya “Ekran görüntüleri ve Atölye” penceresinde. Gizli oyunların resimleri siz istemedikçe dışarıda kalır.
+
 ## [3.3.7] – 2026-12-30
 
 ### Yeni – Steam denetimi, Steam bir şeyi değiştirince fark eder

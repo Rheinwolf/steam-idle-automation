@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, plans, self_destruct, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import bundles, save_guard, steam_check, steam_level, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import bundles, save_guard, shot_guard, steam_check, steam_level, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -258,6 +258,18 @@ def _guards_some(s: Settings) -> bool:
 
 def _guard_tells(s: Settings) -> bool:
     return s.asv_on and s.asv_tell != save_guard.NONE
+
+
+def _shots_some(s: Settings) -> bool:
+    return s.ssg_on and s.ssg_scope != shot_guard.ALL
+
+
+def _shots_play(s: Settings) -> bool:
+    return s.ssg_on and s.ssg_play
+
+
+def _shot_tells(s: Settings) -> bool:
+    return s.ssg_on and s.ssg_tell != shot_guard.NONE
 
 
 def _after(s: Settings) -> bool:
@@ -842,6 +854,31 @@ GROUPS: tuple[Group, ...] = (
             choice("asv_tell", _pairs("asv_tell_", save_guard.TELL), needs=on("asv_on")),
             switch("asv_desktop", "ev_desktop", needs=_guard_tells),
             switch("asv_phone", "ev_phone", needs=_guard_tells),
+        ), advanced=True),
+    )),
+    # v3.3.8
+    Group("shot_guard", "ssg_title", "PHOTO", (
+        Section(items=(
+            switch("ssg_on"),
+            Field("ssg_dir", TEXT, hint="ssg_dir_hint", clean=str.strip),
+            choice("ssg_layout", _pairs("ssg_layout_", shot_guard.LAYOUTS)),
+            choice("ssg_scope", _pairs("asv_scope_", shot_guard.SCOPES), "asv_scope", needs=on("ssg_on")),
+            Field("ssg_games", IDS, "asv_games", "asv_games_hint", clean=play_detect.parse_ignore_list, needs=_shots_some),
+            Part("shot_guard", ("ssg_now", "ssg_open", "ssg_pick", "ssg_again")),
+        ), hint="ssg_hint"),
+        Section(items=(
+            switch("ssg_play", needs=on("ssg_on")),
+            number("ssg_wait", *shot_guard.LIMITS["ssg_wait"][1:], 5, "asv_wait", needs=_shots_play),
+            number("ssg_every", *shot_guard.LIMITS["ssg_every"][1:], 15, hint="ssg_every_hint", needs=on("ssg_on")),
+            switch("ssg_start", needs=on("ssg_on")),
+            switch("ssg_past", hint="ssg_past_hint"),
+            switch("ssg_readable", "med_opt_readable"),
+            switch("ssg_hidden", hint="ssg_hidden_hint"),
+            switch("ssg_accounts"),
+            number("ssg_free_mb", *shot_guard.LIMITS["ssg_free_mb"][1:], 500),
+            choice("ssg_tell", tuple((v, ("ssg_tell_" if v == shot_guard.EVERY else "asv_tell_") + v) for v in shot_guard.TELL), needs=on("ssg_on")),
+            switch("ssg_desktop", "ev_desktop", needs=_shot_tells),
+            switch("ssg_phone", "ev_phone", needs=_shot_tells),
         ), advanced=True),
     )),
     # v3.2.4
@@ -1450,6 +1487,8 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_wishes", _pairs("ph_friends_", phones.FRIENDS), "ph_wishes", "ph_wishes_hint"),
             choice("remote_saves", _pairs("ph_friends_", phones.FRIENDS), "ph_saves", "ph_saves_hint"),
             choice("remote_level", _pairs("ph_friends_", phones.FRIENDS), "ph_level", "ph_level_hint"),
+            choice("remote_shots", _pairs("ph_friends_", phones.FRIENDS), "ph_shots", "ph_shots_hint"),
+            choice("remote_shot_pics", _pairs("ph_friends_", phones.FRIENDS), "ph_shot_pics", "ph_shot_pics_hint", needs=lambda s: s.remote_shots != "off"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -1938,7 +1977,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

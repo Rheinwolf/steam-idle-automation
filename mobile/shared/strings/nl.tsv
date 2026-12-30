@@ -1402,6 +1402,27 @@ ck_g_key	Met je Web API-sleutel
 ck_g_login	Met je aanmelding op de Steam-website
 ck_at	Laatst gekeken: %1$s
 ck_phone	De pagina toont alleen welke antwoorden zoals verwacht zijn, nooit wat erin staat.
+sh_title	Screenshots
+sh_off	Automatisch kopiëren staat uit. Je kunt het aanzetten in de instellingen van de pc.
+sh_show_all	Alle
+sh_show_open	Nog niet gekopieerd
+sh_show_saved	Gekopieerd
+sh_count	In Steam: %1$s, gekopieerd: %2$s
+sh_kept	Verwijderd in Steam, maar nog als kopie aanwezig: %1$s
+sh_none	Er zijn nog geen screenshots. In een game maakt Steam er een met F12.
+sh_now	Nieuwe nu kopiëren
+sh_running	Screenshots worden gekopieerd …
+sh_result	Gekopieerd: %1$s (%2$s)
+sh_problems	problemen: %1$s
+sh_sum	Screenshots in Steam: %1$s, gekopieerd: %2$s
+sh_err_nosteam	Steam-map niet gevonden.
+sh_err_account	Het is niet duidelijk bij welk Steam-account de afbeeldingen horen. Vul je SteamID in bij de instellingen.
+sh_on	Je pc kopieert nieuwe screenshots vanzelf.
+sh_err_full	De schijf voor de kopieën is bijna vol, dus er wordt niets meer gekopieerd.
+sh_err_failed	De screenshots konden niet worden gekopieerd. Het logboek op de pc zegt waarom.
+sh_phone	Van je pc komen alleen namen, aantallen, datums en groottes. Kleine voorbeelden kun je op de pc toestaan, bij ‘Telefoonbediening’.
+sh_phone_pics	Van je pc komen alleen kleine voorbeelden, via de versleutelde verbinding, en deze telefoon slaat ze niet op. De grote blijven op de pc.
+sh_no_pics	Je pc houdt de afbeeldingen voor zichzelf. Kleine voorbeelden kun je daar toestaan, bij ‘Telefoonbediening’.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

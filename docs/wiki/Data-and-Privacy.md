@@ -34,6 +34,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `wish_prices.json` (3.3.3) | For each Steam account: your wish prices, the lowest prices of the games on your wishlist and which offers you were told about. It stays on this PC. |
 | `steam_level.json` (3.3.5) | For each Steam account: your level, your XP day by day and how many badges you have. It stays on this PC. |
 | `steam_check.json` (3.3.7) | What became of each question to Steam, how long the answer took, when it was last fine and for which Steam account. Never what the answers say. It stays on this PC. |
+| `shot_guard.json` (3.3.8) | Which screenshots were copied, under which names, and the folder of each game. No pictures. It stays on this PC. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |
 | `game_news` / `steam_cache.db` (3.2.4) | titles and first words of the latest posts about your games. Emptied, it fills itself again; read marks and stars stay. |

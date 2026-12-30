@@ -213,6 +213,12 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Les captures d'écran se copient toutes seules dans ton dossier (3.3.8)
+
+- **Aussi sur Android et iPhone :** la page « Captures d'écran » de la bibliothèque montre combien d'images a chaque jeu et combien sont copiées. Les téléphones autorisés à commander le PC peuvent faire copier les nouvelles. Les miniatures sur le téléphone restent désactivées tant que tu ne les autorises pas sur le PC, car une capture peut montrer des discussions ou des noms.
+- Seuls les noms des jeux, les nombres, les dates et les tailles vont à ces téléphones. Un téléphone qui peut commander peut aussi faire copier les nouvelles images.
+- Désactivé tant que tu ne l'actives pas, car une capture peut montrer des discussions ou des noms. Seule la petite miniature de Steam est envoyée, large d'environ 200 pixels, par la liaison chiffrée et seulement quand tu ouvres un jeu dans l'app. Le téléphone ne l'enregistre pas.
+
 ## Le contrôle Steam remarque quand Steam change quelque chose (3.3.7)
 
 - **Aussi sur Android et iPhone :** la page « Contrôle de Steam » dans la bibliothèque montre chaque ligne, avec d'abord ce qui mérite un coup d'œil. Les téléphones autorisés à piloter le PC peuvent lancer un contrôle. Sur le PC, vous choisissez quels téléphones la voient.

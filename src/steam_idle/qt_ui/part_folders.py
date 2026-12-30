@@ -141,7 +141,7 @@ class FoldersPart(Part):
             tell(self.win, fd.error_text(t, exc), error=True, title=title)
             return
         engine = self.win.live.engine
-        if engine.account_busy or engine.account_moved() or engine.save_guard.running or (plan.restart and self._tied_up()):
+        if engine.account_busy or engine.account_moved() or engine.save_guard.running or engine.shot_guard.running or (plan.restart and self._tied_up()):
             tell(self.win, t("fold_busy"), error=True, title=title)
             return
         if plan.taken():
@@ -173,7 +173,7 @@ class FoldersPart(Part):
             tell(self.win, fd.error_text(t, exc), error=True, title=title)
             return
         engine = self.win.live.engine
-        if engine.account_busy or engine.account_moved() or engine.save_guard.running or (plan.restart and self._tied_up()):
+        if engine.account_busy or engine.account_moved() or engine.save_guard.running or engine.shot_guard.running or (plan.restart and self._tied_up()):
             tell(self.win, t("fold_busy"), error=True, title=title)
             return
         if ask(self.win, fd.connect_text(t, plan, found), title):

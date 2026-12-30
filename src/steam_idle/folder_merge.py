@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, Optional
 
-from . import account_switch, cache_store, card_log, card_watch, config as cfg, game_news, inventory_log, limit_watch, milestones, paid_prices, perfect_games, play_history, safe_store, secret_box, steam_check, steam_level, wish_prices
+from . import account_switch, cache_store, card_log, card_watch, config as cfg, game_news, inventory_log, limit_watch, milestones, paid_prices, perfect_games, play_history, safe_store, secret_box, shot_guard, steam_check, steam_level, wish_prices
 from .debug_log import dlog_info, dlog_warn
 
 if TYPE_CHECKING:
@@ -52,7 +52,7 @@ TLS = ("remote_tls_cert.pem", "remote_tls_key.pem", "remote_tls.json")
 # what the program noted about itself on this PC; the same notes from another Windows mean nothing
 _HERE = re.compile(r"(?:resume|rgb_restore|phone_push|update_(?:auto|watch|handoff|leftovers)_(?:python|flutter)"
                    r"|version_back_(?:python|flutter))\.json")
-_PATHS = ("cache_dir", "spic_folder", "spic_place", "savegame_dir", "shots_backup_dir", "log_dir")
+_PATHS = ("cache_dir", "spic_folder", "spic_place", "savegame_dir", "shots_backup_dir", "ssg_dir", "log_dir")
 _THIS_PC = ("autostart",)                # registered with this Windows, not with the folder
 _ACCOUNT_FILES = {name: part for part, names in account_switch.PART_FILES.items() for name in names}
 
@@ -267,6 +267,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "wish_prices.json": wish_prices.merge,
     "steam_level.json": steam_level.merge,
     "steam_check.json": steam_check.merge,
+    "shot_guard.json": shot_guard.merge,
     "tripwire.json": _tripwire,
     "market_watch.json": _watch_list,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two

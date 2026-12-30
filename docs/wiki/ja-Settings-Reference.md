@@ -632,6 +632,23 @@
 | `sc_probes` | `all` | Steam チェック – Steam に尋ねること: `price` = ストアの価格 / `details` = ゲームの詳細 / `page` = ゲームのストアページ / `search` = 無料ゲームの検索 / `tags` = タグの名前 / `rare` = 実績のレア度 / `sets` = 実績リストとセット / `news` = ゲームのニュース / `servers` = Steam サーバーの一覧 / `market` = マーケットの価格 / `library` = あなたのゲームとプレイ時間 / `counts` = ゲームごとの実績 / `level` = レベルとバッジ / `profile` = あなたのプロフィール / `wishes` = ウィッシュリスト / `friends` = フレンドリスト / `owned` = アカウントの所有物 / `licences` = あなたのライセンス / `history` = 購入履歴 / `badges` = バッジページとカード / `inventory` = インベントリ / `wallet` = ウォレットの通貨と手数料 / `listings` = マーケットの出品 / `boosters` = ブースターパック作成ページ / `family` = Steam ファミリー / `devices` = Steam にログイン中の機器 (3.3.7) |
 | `sc_desktop` | オン | Steam チェック – この PC に通知 (3.3.7) |
 | `sc_phone` | オン | Steam チェック – スマホに通知 (3.3.7) |
+| `ssg_on` | オフ | スクリーンショットを自動コピー – 新しいスクリーンショットを自動でコピーする (3.3.8) |
+| `ssg_dir` | `""` | スクリーンショットを自動コピー – コピー先のフォルダー. 空欄 = ピクチャ内の「Steam-Screenshots」。Proton Drive や OneDrive など、クラウドが同期するフォルダーを選ぶと、画像は自動でそこにも届きます。 (3.3.8) |
+| `ssg_layout` | `game` | スクリーンショットを自動コピー – コピーの分け方: `game` = ゲームごとに 1 フォルダー / `game_year` = ゲーム → 年 / `year_game` = 年 → ゲーム / `month` = 月ごとに 1 フォルダー / `flat` = すべて 1 つのフォルダーに (3.3.8) |
+| `ssg_scope` | `all` | スクリーンショットを自動コピー – 対象のゲーム: `all` = プレイするすべてのゲーム / `only` = リストのゲームだけ / `except` = リスト以外のすべて (3.3.8) |
+| `ssg_games` | `[]` | スクリーンショットを自動コピー – ゲームのリスト (AppID) (3.3.8) |
+| `ssg_play` | オン | スクリーンショットを自動コピー – ゲームを終了したときに確認する (3.3.8) |
+| `ssg_wait` | 10 | スクリーンショットを自動コピー – ゲーム終了後に待つ秒数 [5–600] (3.3.8) |
+| `ssg_every` | 60 | スクリーンショットを自動コピー – さらに … 分ごとに確認する（0 = しない） [0–1440] (3.3.8) |
+| `ssg_start` | オン | スクリーンショットを自動コピー – プログラムの起動後にも確認する (3.3.8) |
+| `ssg_past` | オン | スクリーンショットを自動コピー – 以前の画像もコピーする (3.3.8) |
+| `ssg_readable` | オン | スクリーンショットを自動コピー – ゲーム名と日付でファイル名を付ける (3.3.8) |
+| `ssg_hidden` | オフ | スクリーンショットを自動コピー – 非表示のゲームの画像もコピーする (3.3.8) |
+| `ssg_accounts` | オフ | スクリーンショットを自動コピー – この PC のすべての Steam アカウントの画像 (3.3.8) |
+| `ssg_free_mb` | 1000 | スクリーンショットを自動コピー – ドライブに最低 … MB の空きを残す（0 = 確認しない） [0–1000000] (3.3.8) |
+| `ssg_tell` | `trouble` | スクリーンショットを自動コピー – コピーしたスクリーンショットの通知: `trouble` = 問題があったときだけ / `all` = 何かをコピーするたび / `none` = しない (3.3.8) |
+| `ssg_desktop` | オン | スクリーンショットを自動コピー – この PC に通知 (3.3.8) |
+| `ssg_phone` | オン | スクリーンショットを自動コピー – スマホに通知 (3.3.8) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | これらのセーブも探す (推奨) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 自分で Steam に追加したゲーム (2.5.5) |
@@ -827,6 +844,8 @@
 | `remote_saves` (3.3.4) | `all` | セーブデータのバックアップを見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. これらのスマホに送られるのはゲーム名とバックアップの日時とサイズだけで、ファイルは決して送られません。操作できるスマホはバックアップを開始することもできます。 |
 | `remote_level` (3.3.5) | `all` | Steam レベルを見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. これらのスマホにはレベル、XP、最安の道のバッジが送られます。操作できるスマホは PC に Steam への再確認をさせることもできます。 |
 | `remote_steam_check` (3.3.7) | `all` | スマホで Steam チェックを見られる: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. どの答えが想定どおりかだけを表示し、中身は表示しません。 |
+| `remote_shots` (3.3.8) | `all` | スクリーンショットの数を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. これらのスマホに送られるのはゲーム名、枚数、日時、サイズだけです。操作できるスマホは新しい画像をコピーさせることもできます。 |
+| `remote_shot_pics` (3.3.8) | `off` | スクリーンショットの縮小画像を見られるスマホ: `all` = ペアリング済みのすべてのスマホ / `control` = 「操作」または「管理者」のスマホだけ / `admin` = 管理者のスマホだけ / `off` = スマホには表示しない（この PC だけ）. スクリーンショットにはチャットや名前が写ることがあるため、オンにするまでオフです。送られるのは幅約 200 ピクセルの Steam の縮小画像だけで、暗号化された接続を使い、アプリでゲームを開いたときに限ります。スマホには保存されません。 |
 | `remote_read_log` | オン | 「閲覧のみ」のスマホにログの表示を許可 |
 | `remote_phone_note` | オン | スマホがペアリングされたらこの PC に通知 |
 | `remote_away_days` | 0 | この日数使われていないスマホの登録を解除（0 = しない） |
@@ -870,7 +889,7 @@
 | `push_day_max` | 100 | 1 日の最大メッセージ数 |
 | `push_click` | オン | メッセージをタップすると専用アプリを開く |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | オフ | Discord・Telegram などへの通知 – ここに通知を送る (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `event` = Steam イベント（セール、ステッカー、日程）, `check` = 見張り番：プレイ時間の監視, `limit` = Steam の枠がすべて埋まっています, `net` = インターネットの切断, `morning` = おはようレポート, `price` = 価格アラーム, `giveaway` = 他ストアの無料ゲーム, `release` = 発売カレンダー, `news` = あなたのゲームのニュース, `power` = PCのスリープ, `started` = 何かが開始された, `paid` = 支払った価格 (3.3.0), `cards` = カード見張り (3.3.1), `wish` = ウィッシュリストとセール通知 (3.3.3), `saves` = セーブデータの自動バックアップ (3.3.4), `level` = Steam レベル (3.3.5), `steam` = Steam チェック (3.3.7), `shots` = スクリーンショットを自動コピー (3.3.8) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | オン | ゲーム名を含める |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | オフ | 常に音なしで届く |
 | `out_discord_url` / `out_discord_card` | – / オン | Discord: ウェブフック URL（秘密に） / ただの文字ではなく色付きカードで |

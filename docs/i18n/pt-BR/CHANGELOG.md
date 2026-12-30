@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Novo – As capturas de tela vão sozinhas para a sua própria pasta
+- **Aperte F12, continue jogando, encontre depois:** o Steam esconde as capturas em pastas que só têm números como nome. Quando você para de jogar, o programa põe uma cópia de cada nova captura na sua pasta, com um nome legível como “Half-Life 2 2026-12-28 21-04-10.jpg” e uma pasta por jogo.
+- **De quebra, um backup na sua nuvem:** escolha uma pasta sincronizada pelo Proton Drive, OneDrive ou outro serviço, e as imagens chegam lá também. O programa em si não envia nada.
+- **Seus originais ficam como estão:** a pasta do Steam é apenas lida, e na sua pasta nada é apagado ou substituído. Uma imagem que já está lá não é copiada duas vezes, e uma cópia que você joga fora não volta.
+- **Suas regras:** todos os jogos, só alguns ou todos menos alguns; organizadas por jogo, ano ou mês; também as imagens que você já tem ou só as novas. O programa deixa espaço livre na unidade, 1000 MB se você não escolher outro valor, e só avisa quando algo dá errado.
+- **Também no Android e no iPhone:** a página “Capturas de tela” na biblioteca mostra quantas imagens cada jogo tem e quantas estão copiadas. Celulares que podem controlar o PC podem mandar copiar as novas. As miniaturas no celular ficam desligadas até você permitir no PC, porque capturas podem mostrar conversas ou nomes.
+- Funciona enquanto o programa está aberto e fica desligado até você ligar, em “Copiar capturas automaticamente” nas configurações ou na janela “Capturas e Oficina”. Imagens de jogos ocultos ficam de fora, a não ser que você queira.
+
 ## [3.3.7] – 2026-12-30
 
 ### Novo – A verificação do Steam percebe quando o Steam muda algo

@@ -1402,6 +1402,27 @@ ck_g_key	Z twoim kluczem Web API
 ck_g_login	Z twoim logowaniem na stronie Steam
 ck_at	Ostatnio sprawdzono: %1$s
 ck_phone	Strona pokazuje tylko, które odpowiedzi są zgodne z oczekiwaniami, nigdy ich treść.
+sh_title	Zrzuty ekranu
+sh_off	Automatyczne kopiowanie jest wyłączone. Możesz je włączyć w ustawieniach PC.
+sh_show_all	Wszystkie
+sh_show_open	Jeszcze nieskopiowane
+sh_show_saved	Skopiowane
+sh_count	W Steam: %1$s, skopiowane: %2$s
+sh_kept	Usunięte w Steam, ale nadal jako kopia: %1$s
+sh_none	Nie ma jeszcze zrzutów. W grze Steam robi zrzut klawiszem F12.
+sh_now	Kopiuj nowe teraz
+sh_running	Kopiowanie zrzutów ekranu …
+sh_result	Skopiowane: %1$s (%2$s)
+sh_problems	problemy: %1$s
+sh_sum	Zrzuty w Steam: %1$s, skopiowane: %2$s
+sh_err_nosteam	Nie znaleziono folderu Steam.
+sh_err_account	Nie wiadomo, do którego konta Steam należą obrazy. Wpisz swój SteamID w ustawieniach.
+sh_on	Twój PC sam kopiuje nowe zrzuty ekranu.
+sh_err_full	Dysk na kopie jest prawie pełny, więc nic więcej nie jest kopiowane.
+sh_err_failed	Nie udało się skopiować zrzutów. Powód podaje dziennik na PC.
+sh_phone	Z komputera przychodzą tylko nazwy, liczby, daty i rozmiary. Miniatury możesz dopuścić na PC, w „Pilot w telefonie”.
+sh_phone_pics	Z komputera przychodzą tylko miniatury, przez szyfrowane połączenie, a ten telefon ich nie zapisuje. Duże obrazy zostają na PC.
+sh_no_pics	Twój PC zachowuje obrazy dla siebie. Miniatury możesz tam dopuścić, w „Pilot w telefonie”.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -18,6 +18,8 @@ import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
+import io.github.rheinwolf.steamidle.remote.core.ShotAsk
+import io.github.rheinwolf.steamidle.remote.core.ShotPage
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.core.Rank
@@ -34,6 +36,7 @@ import io.github.rheinwolf.steamidle.remote.ui.cardState
 import io.github.rheinwolf.steamidle.remote.ui.hoursMinutes
 import io.github.rheinwolf.steamidle.remote.ui.portrait
 import io.github.rheinwolf.steamidle.remote.ui.small
+import io.github.rheinwolf.steamidle.remote.ui.smallPicture
 import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.ui.watchLines
 import io.github.rheinwolf.steamidle.remote.ui.wide
@@ -156,6 +159,22 @@ class DemoTest {
         for (p in listOf(near, far)) { assertEquals(p.steps, p.items.sumOf { it.more }); assertEquals(p.cents, p.items.sumOf { it.cents }) }
         assertEquals(0, page(5).need); assertEquals(1, far.unpriced); assertEquals(far.total, page(60, 1).total)
         api.action("level_look"); assertTrue(api.level().running); api.action("level_prices"); assertTrue(api.level().reading); api.action("level_stop"); assertFalse(api.level().reading)
+    }
+
+    /** v3.3.8: invented screenshots with drawn pictures; copying them leaves none open. */
+    @Test fun theScreenshotsOfTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.shots); assertTrue(api.ping().has("shots") && api.ping().can("shots_save"))
+        suspend fun page(ask: ShotAsk = ShotAsk()) = ShotPage(own.answer("GET", "shots", ask.query(0, 50)))
+        val p = page(); assertEquals(p.games, p.items.size); assertTrue(p.pics && !p.busy); assertEquals(p.items.map { it.last }.sortedDescending(), p.items.map { it.last })
+        assertEquals(p.shots, p.items.sumOf { it.count }); assertEquals(p.saved, p.items.sumOf { it.saved })
+        for ((show, n) in listOf(ShotAsk.OPEN to p.open, ShotAsk.SAVED to p.copied)) assertEquals(n, page(ShotAsk(show)).also { assertTrue(it.total in 1 until p.games) }.total)
+        assertEquals(listOf("Pixel Attic"), page(ShotAsk(words = "PIXEL")).items.map { it.name })
+        val big = p.items[0]; val first = api.shotsOf(big.game); val rest = api.shotsOf(big.game, first.items.size)
+        assertEquals(12, first.items.size); assertEquals(big.count, first.total); assertEquals(big.count, (first.items + rest.items).map { it.at }.distinct().size)
+        for (s in p.items.flatMap { api.shotsOf(it.game).items }) assertEquals(200, smallPicture(s.pic)!!.width)
+        assertNull(smallPicture("")); assertNull(smallPicture("bm8gcGljdHVyZQ=="))
+        own.answer("POST", "action", body = JSONObject("""{"action":"shots_save"}""")); val more = page(); assertTrue(more.running); assertEquals(0, more.open); assertEquals(more.shots, more.saved); assertEquals(p.shots - p.saved, more.last.done)
     }
 
     /** v3.3.4: invented backups; one more can be made, and only one at a time. */

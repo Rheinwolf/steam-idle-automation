@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.8] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +32 (`tests/test_shot_guard.py`, `tests/test_qt_shot_guard.py`)
+
 ## [3.3.7] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

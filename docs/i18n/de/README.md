@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.5 | Dein Steam-Level und der billigste Weg nach oben | ✅ |
 | 3.3.6 | Sicherere Spielstände, Korrekturen für Wunschpreise und Steam-Level | ✅ |
 | 3.3.7 | Der Steam-Check merkt, wenn Steam etwas umbaut | ✅ |
+| 3.3.8 | Screenshots landen von selbst in deinem eigenen Ordner | ✅ |
 
 ## Community
 

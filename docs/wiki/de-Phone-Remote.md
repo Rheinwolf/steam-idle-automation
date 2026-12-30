@@ -213,6 +213,12 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Screenshots landen von selbst in deinem eigenen Ordner (3.3.8)
+
+- **Auch auf Android und iPhone:** Die Seite „Screenshots“ in der Bibliothek zeigt, wie viele Bilder jedes Spiel hat und wie viele davon kopiert sind. Handys, die den PC steuern dürfen, können neue kopieren lassen. Kleine Vorschaubilder am Handy sind aus, bis du sie am PC erlaubst, denn auf Screenshots können Chats oder Namen zu sehen sein.
+- An diese Handys gehen nur die Namen der Spiele, Anzahl, Datum und Größe. Ein Handy, das steuern darf, kann neue Bilder auch kopieren lassen.
+- Aus, bis du es einschaltest, denn auf Screenshots können Chats oder Namen zu sehen sein. Gesendet wird nur Steams kleine Vorschau, etwa 200 Pixel breit, über die verschlüsselte Leitung, und erst, wenn du in der App ein Spiel öffnest. Das Handy speichert sie nicht.
+
 ## Der Steam-Check merkt, wenn Steam etwas umbaut (3.3.7)
 
 - **Auch auf Android und iPhone:** Die Seite „Steam-Check“ in der Bibliothek zeigt jede Zeile, und was Aufmerksamkeit braucht, steht zuerst. Handys, die den PC steuern dürfen, können eine Prüfung starten. Am PC wählst du, welche Handys das sehen.

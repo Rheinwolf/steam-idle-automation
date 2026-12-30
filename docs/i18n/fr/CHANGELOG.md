@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Nouveau – Les captures d'écran se copient toutes seules dans ton dossier
+- **Appuie sur F12, continue à jouer, retrouve l'image :** Steam cache les captures dans des dossiers qui n'ont que des numéros pour noms. Quand tu arrêtes de jouer, le programme place une copie de chaque nouvelle capture dans ton dossier, avec un nom lisible comme « Half-Life 2 2026-12-28 21-04-10.jpg » et un dossier par jeu.
+- **Au passage, une sauvegarde dans ton cloud :** choisis un dossier synchronisé par Proton Drive, OneDrive ou un autre service, et les images y arrivent aussi. Le programme lui-même n'envoie rien.
+- **Tes originaux restent intacts :** le dossier de Steam est seulement lu, et rien n'est jamais supprimé ni remplacé dans ton dossier. Une image déjà présente n'est pas copiée deux fois, et une copie que tu jettes ne revient pas.
+- **Tes règles :** tous les jeux, certains seulement ou tous sauf certains ; classement par jeu, année ou mois ; aussi les images que tu as déjà, ou seulement les nouvelles. Le programme laisse de la place sur le disque, 1000 Mo par défaut, et ne se manifeste qu'en cas de problème.
+- **Aussi sur Android et iPhone :** la page « Captures d'écran » de la bibliothèque montre combien d'images a chaque jeu et combien sont copiées. Les téléphones autorisés à commander le PC peuvent faire copier les nouvelles. Les miniatures sur le téléphone restent désactivées tant que tu ne les autorises pas sur le PC, car une capture peut montrer des discussions ou des noms.
+- Cela fonctionne tant que le programme tourne et reste désactivé jusqu'à ce que tu l'actives, sous « Copier les captures automatiquement » dans les réglages ou dans la fenêtre « Captures et Workshop ». Les images des jeux masqués sont laissées de côté, sauf si tu les veux.
+
 ## [3.3.7] – 2026-12-30
 
 ### Nouveau – Le contrôle Steam remarque quand Steam change quelque chose

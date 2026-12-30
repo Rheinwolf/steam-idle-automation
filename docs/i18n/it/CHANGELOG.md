@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Novità – Gli screenshot si copiano da soli nella tua cartella
+- **Premi F12, continua a giocare, ritrovalo:** Steam nasconde gli screenshot in cartelle che hanno solo numeri come nome. Quando smetti di giocare, il programma mette una copia di ogni nuovo screenshot nella tua cartella, con un nome leggibile come “Half-Life 2 2026-12-28 21-04-10.jpg” e una cartella per gioco.
+- **Intanto, un backup nel tuo cloud:** scegli una cartella sincronizzata da Proton Drive, OneDrive o un altro servizio e le immagini arrivano anche lì. Il programma da solo non carica nulla.
+- **I tuoi originali restano come sono:** la cartella di Steam viene solo letta e nella tua non viene mai eliminato o sostituito nulla. Un'immagine già presente non viene copiata due volte e una copia che butti via non ritorna.
+- **Le tue regole:** tutti i giochi, solo alcuni o tutti tranne alcuni; ordinate per gioco, anno o mese; anche le immagini che hai già o solo quelle nuove. Il programma lascia spazio libero sull'unità, 1000 MB se non scegli altro, e si fa sentire solo quando qualcosa va storto.
+- **Anche su Android e iPhone:** la pagina “Screenshot” nella libreria mostra quante immagini ha ogni gioco e quante sono copiate. I telefoni che possono controllare il PC possono far copiare quelle nuove. Le miniature sul telefono sono disattivate finché non le permetti sul PC, perché negli screenshot si possono vedere chat o nomi.
+- Funziona mentre il programma è in esecuzione ed è disattivato finché non lo attivi, in “Copiare gli screenshot automaticamente” nelle impostazioni o nella finestra “Screenshot e Workshop”. Le immagini dei giochi nascosti restano fuori, a meno che tu non le voglia.
+
 ## [3.3.7] – 2026-12-30
 
 ### Novità – Il controllo di Steam nota quando Steam cambia qualcosa

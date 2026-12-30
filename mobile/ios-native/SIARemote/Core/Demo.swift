@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -84,6 +84,7 @@ final class Demo: @unchecked Sendable {
         case "paid": return paid(q)
         case "wishes": return wishes(q)
         case "saves": return saves(q)
+        case "shots": return shots(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -214,7 +215,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -683,6 +684,56 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the screenshots (v3.3.8): invented games with three drawn pictures, and nothing is ever copied
+    private struct Album { var game: String, name: String, hours: [Int], saved: Int, kept: Int }
+    private static let shotSize = 2_050_000 // bytes of an invented screenshot
+    /// Three small landscapes of a few hundred bytes, drawn for the demo.
+    private static let shotPics = [
+        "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",
+    ]
+    private var shotAt: Date? // copying was asked for; the invented one takes three seconds
+    private var shotLast: JSON?
+    private lazy var albums: [Album] = {
+        func name(_ i: Int) -> String { J.s(wished[i]["name"]) }
+        return [Album(game: "900000102", name: name(1), hours: (0..<17).map { 2 + $0 * 7 + $0 % 3 }, saved: 15, kept: 0), Album(game: "900000104", name: name(3), hours: [30, 31, 120, 121, 700], saved: 5, kept: 2),
+                Album(game: "13900000000000000001", name: "Pixel Attic", hours: [400, 2200, 2210], saved: 3, kept: 0), Album(game: "900000101", name: name(0), hours: [5000, 5010], saved: 0, kept: 0)] // a game that is not from Steam has such a long number
+    }()
+
+    private func copyShots() throws {
+        if let shotAt, Date().timeIntervalSince(shotAt) < 3 { throw ApiError.server(code: 409, text: "busy") }
+        let open = albums.reduce(0) { $0 + $1.hours.count - $1.saved }, now = Date()
+        shotAt = now; shotLast = ["at": Int(now.timeIntervalSince1970), "done": open, "size": open * Self.shotSize, "bad": 0]
+        for i in albums.indices { albums[i].saved = albums[i].hours.count }
+    }
+
+    private func shots(_ q: (String) -> String) -> JSON {
+        if !q("game").isEmpty { return album(q("game"), Int(q("offset")) ?? 0) }
+        let open = albums.filter { $0.saved < $0.hours.count }, copied = albums.filter { $0.saved + $0.kept > 0 }
+        var shown = q("show") == ShotAsk.open ? open : q("show") == ShotAsk.saved ? copied : albums
+        if !q("q").isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), now = Date(), count = albums.reduce(0) { $0 + $1.hours.count }
+        let rows: [JSON] = shown.map { a in
+            ["game": a.game, "name": a.name, "last": began - a.hours[0] * 3600 - 600, "n": a.hours.count, "saved": a.saved, "kept": a.kept, "size": a.hours.count * Self.shotSize]
+        }
+        var out: JSON = ["ok": true, "on": true, "loaded": true, "running": shotAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": "", "now": Int(now.timeIntervalSince1970), "pics": true]
+        out["last"] = shotLast ?? ["at": began - 5400, "done": 2, "size": 4_100_000, "bad": 0] as JSON
+        out["games"] = albums.count; out["open"] = open.count; out["copied"] = copied.count
+        out["shots"] = count; out["saved"] = albums.reduce(0) { $0 + $1.saved }; out["size"] = count * Self.shotSize
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(rows[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
+    private func album(_ game: String, _ offset: Int) -> JSON {
+        let place = albums.firstIndex { $0.game == game }, all = place.map { albums[$0].hours } ?? [], from = min(max(0, offset), all.count)
+        let items: [JSON] = all.enumerated().dropFirst(from).prefix(12).map { i, hours in
+            let at = began - hours * 3600 - 600, copied = i >= all.count - (place.map { albums[$0].saved } ?? 0)
+            return ["at": at, "size": Self.shotSize, "w": 1920, "h": 1080, "saved": copied, "up": i == 1, "pic": Self.shotPics[(i + (place ?? 0)) % Self.shotPics.count]]
+        }
+        return ["ok": true, "game": game, "name": place.map { albums[$0].name } ?? "", "pics": true, "total": all.count, "offset": from, "items": items]
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -984,7 +1035,8 @@ final class Demo: @unchecked Sendable {
         case "friend_ach_stop": friendAchAt = nil
         case "paid_look": paidAt = Date()
         case "wish_look": wishAt = Date()
-        case "saves_look": break
+        case "saves_look", "shots_look": break
+        case "shots_save": try copyShots()
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()

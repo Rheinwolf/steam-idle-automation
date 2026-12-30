@@ -1402,6 +1402,27 @@ ck_g_key	使用您的 Web API 金鑰
 ck_g_login	使用您在 Steam 網站的登入
 ck_at	上次查看：%1$s
 ck_phone	該頁面只顯示哪些回答符合預期，絕不顯示其中內容。
+sh_title	擷圖
+sh_off	自動複製已關閉。可在電腦的設定中開啟。
+sh_show_all	全部
+sh_show_open	尚未複製
+sh_show_saved	已複製
+sh_count	Steam 中：%1$s，已複製：%2$s
+sh_kept	已在 Steam 中刪除，但仍有副本：%1$s
+sh_none	還沒有擷圖。在遊戲中按 F12 即可用 Steam 擷圖。
+sh_now	立即複製新圖片
+sh_running	正在複製擷圖 …
+sh_result	已複製：%1$s（%2$s）
+sh_problems	問題：%1$s
+sh_sum	Steam 中的擷圖：%1$s，已複製：%2$s
+sh_err_nosteam	找不到 Steam 資料夾。
+sh_err_account	不清楚這些圖片屬於哪個 Steam 帳戶。請在設定中填寫你的 SteamID。
+sh_on	電腦會自動複製新的螢幕擷圖。
+sh_err_full	存放副本的磁碟機快滿了，因此不再複製。
+sh_err_failed	無法複製擷圖。原因見電腦上的記錄。
+sh_phone	電腦只會傳來名稱、數量、日期和大小。可以在電腦的「手機遙控」中允許縮圖。
+sh_phone_pics	電腦只會透過加密連線傳來小預覽圖，這支手機不會儲存。大圖留在電腦上。
+sh_no_pics	電腦不會傳送圖片。可以在電腦的「手機遙控」中允許縮圖。
 road_title	外出時的手機遙控（無需 VPN）
 road_hint	在家中，應用程式直接與電腦通訊。外出時使用您自己 Cloudflare 帳戶中的信箱；只有這支手機和電腦能讀取經過它的內容。
 road_auto	自動選擇（建議）

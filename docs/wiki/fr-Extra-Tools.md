@@ -195,6 +195,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Workshop :** chaque élément téléchargé avec nom, taille et état : à jour, version plus récente en attente, manquant, retiré du Workshop. Les restes de jeux désinstallés vont à la corbeille après confirmation.
 - **Options :** `shots_*` et `workshop_*` dans `config.json`. Testé jusqu'ici seulement avec des dossiers Steam inventés, pas avec un vrai.
 
+### Les captures d'écran se copient toutes seules dans ton dossier (3.3.8)
+
+- **Appuie sur F12, continue à jouer, retrouve l'image :** Steam cache les captures dans des dossiers qui n'ont que des numéros pour noms. Quand tu arrêtes de jouer, le programme place une copie de chaque nouvelle capture dans ton dossier, avec un nom lisible comme « Half-Life 2 2026-12-28 21-04-10.jpg » et un dossier par jeu.
+- **Au passage, une sauvegarde dans ton cloud :** choisis un dossier synchronisé par Proton Drive, OneDrive ou un autre service, et les images y arrivent aussi. Le programme lui-même n'envoie rien.
+- **Tes originaux restent intacts :** le dossier de Steam est seulement lu, et rien n'est jamais supprimé ni remplacé dans ton dossier. Une image déjà présente n'est pas copiée deux fois, et une copie que tu jettes ne revient pas.
+- **Tes règles :** tous les jeux, certains seulement ou tous sauf certains ; classement par jeu, année ou mois ; aussi les images que tu as déjà, ou seulement les nouvelles. Le programme laisse de la place sur le disque, 1000 Mo par défaut, et ne se manifeste qu'en cas de problème.
+- **Aussi sur Android et iPhone :** la page « Captures d'écran » de la bibliothèque montre combien d'images a chaque jeu et combien sont copiées. Les téléphones autorisés à commander le PC peuvent faire copier les nouvelles. Les miniatures sur le téléphone restent désactivées tant que tu ne les autorises pas sur le PC, car une capture peut montrer des discussions ou des noms.
+- Cela fonctionne tant que le programme tourne et reste désactivé jusqu'à ce que tu l'actives, sous « Copier les captures automatiquement » dans les réglages ou dans la fenêtre « Captures et Workshop ». Les images des jeux masqués sont laissées de côté, sauf si tu les veux.
+
 ## 🖼️ Les images de toute la boutique Steam à l'avance (1.7.4)
 - **Toute la boutique sur votre disque :** une option des paramètres charge les images de toutes les pages de la boutique Steam dans un seul fichier. La recherche de la boutique et les Free Packages affichent alors leurs images immédiatement, même sans internet. Désactivé par défaut.
 - **La taille est connue avant de commencer :** le programme charge quelques vraies images et indique la place et le temps nécessaires pour le reste. Mesuré en décembre 2026 pour toute la boutique : environ 12 Go en taille normale, 3 Go en petit, 25 Go en grand, plusieurs heures en arrière-plan.

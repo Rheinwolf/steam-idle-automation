@@ -213,6 +213,12 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Las capturas se copian solas en tu propia carpeta (3.3.8)
+
+- **También en Android y iPhone:** la página «Capturas» de la biblioteca muestra cuántas imágenes tiene cada juego y cuántas están copiadas. Los móviles que pueden controlar el PC pueden mandar copiar las nuevas. Las miniaturas en el móvil están desactivadas hasta que las permitas en el PC, porque en las capturas pueden verse chats o nombres.
+- A esos móviles solo van los nombres de los juegos, cantidades, fechas y tamaños. Un móvil que puede controlar también puede mandar copiar las imágenes nuevas.
+- Desactivado hasta que lo actives, porque en las capturas pueden verse chats o nombres. Solo se envía la miniatura de Steam, de unos 200 píxeles de ancho, por la conexión cifrada y solo cuando abres un juego en la app. El móvil no la guarda.
+
 ## La comprobación de Steam nota cuando Steam cambia algo (3.3.7)
 
 - **También en Android y iPhone:** la página «Revisión de Steam» de la biblioteca muestra cada línea, con lo que necesita atención primero. Los teléfonos que pueden controlar el PC pueden iniciar una comprobación. En el PC eliges qué teléfonos la ven.

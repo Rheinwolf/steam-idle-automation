@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.8] – 2026-12-30
+
+### Nieuw – Screenshots komen vanzelf in je eigen map terecht
+- **Druk op F12, speel verder, vind hem terug:** Steam verstopt screenshots in mappen met alleen nummers als naam. Als je stopt met spelen, zet het programma van elke nieuwe een kopie in jouw map, met een leesbare naam zoals ‘Half-Life 2 2026-12-28 21-04-10.jpg’ en één map per game.
+- **Meteen een back-up in je cloud:** kies een map die Proton Drive, OneDrive of een andere dienst synchroniseert, dan komen de afbeeldingen daar ook terecht. Het programma zelf uploadt niets.
+- **Je originelen blijven zoals ze zijn:** de map van Steam wordt alleen gelezen en in jouw map wordt nooit iets verwijderd of vervangen. Een afbeelding die er al is, wordt niet dubbel gekopieerd, en een kopie die je weggooit komt niet terug.
+- **Jouw regels:** alle games, alleen sommige of alle behalve sommige; gesorteerd per game, jaar of maand; ook de afbeeldingen die je al hebt, of alleen nieuwe. Het programma laat ruimte vrij op de schijf, standaard 1000 MB, en meldt zich alleen als er iets misgaat.
+- **Ook op Android en iPhone:** de pagina ‘Screenshots’ in de bibliotheek toont hoeveel afbeeldingen elke game heeft en hoeveel daarvan gekopieerd zijn. Telefoons die de pc mogen bedienen, kunnen nieuwe laten kopiëren. Kleine voorbeelden op de telefoon staan uit tot je ze op de pc toestaat, want op screenshots kunnen chats of namen te zien zijn.
+- Het werkt zolang het programma draait en staat uit tot je het aanzet, onder ‘Screenshots automatisch kopiëren’ in de instellingen of in het venster ‘Screenshots en Workshop’. Afbeeldingen van verborgen games blijven erbuiten, tenzij je ze wilt.
+
 ## [3.3.7] – 2026-12-30
 
 ### Nieuw – De Steam-controle merkt het als Steam iets verandert

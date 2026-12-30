@@ -1402,6 +1402,27 @@ ck_g_key	Web API anahtarınızla
 ck_g_login	Steam web sitesindeki oturumunuzla
 ck_at	Son bakış: %1$s
 ck_phone	Sayfa yalnızca hangi yanıtların beklendiği gibi olduğunu gösterir, içeriklerini asla göstermez.
+sh_title	Ekran görüntüleri
+sh_off	Otomatik kopyalama kapalı. PC'nin ayarlarından açabilirsiniz.
+sh_show_all	Hepsi
+sh_show_open	Henüz kopyalanmadı
+sh_show_saved	Kopyalandı
+sh_count	Steam'de: %1$s, kopyalanan: %2$s
+sh_kept	Steam'de silinmiş, ama kopyası duruyor: %1$s
+sh_none	Henüz ekran görüntüsü yok. Oyunda Steam F12 ile çeker.
+sh_now	Yenileri şimdi kopyala
+sh_running	Ekran görüntüleri kopyalanıyor …
+sh_result	Kopyalanan: %1$s (%2$s)
+sh_problems	sorun: %1$s
+sh_sum	Steam'deki ekran görüntüleri: %1$s, kopyalanan: %2$s
+sh_err_nosteam	Steam klasörü bulunamadı.
+sh_err_account	Resimlerin hangi Steam hesabına ait olduğu belli değil. Ayarlara SteamID'ni gir.
+sh_on	PC'n yeni ekran görüntülerini kendisi kopyalar.
+sh_err_full	Kopyaların sürücüsü neredeyse dolu, bu yüzden artık kopyalanmıyor.
+sh_err_failed	Ekran görüntüleri kopyalanamadı. Nedeni PC'deki günlükte.
+sh_phone	Bilgisayarından yalnızca adlar, sayılar, tarihler ve boyutlar gelir. Küçük resimlere bilgisayarda, “Telefonda kumanda” bölümünde izin verebilirsin.
+sh_phone_pics	Bilgisayarından yalnızca küçük resimler, şifreli bağlantıyla gelir ve bu telefon onları saklamaz. Büyükleri bilgisayarda kalır.
+sh_no_pics	Bilgisayarın resimleri kendine saklıyor. Küçük resimlere orada, “Telefonda kumanda” bölümünde izin verebilirsin.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

@@ -213,6 +213,12 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Zrzuty ekranu same trafiają do twojego folderu (3.3.8)
+
+- **Także na Androidzie i iPhonie:** strona „Zrzuty ekranu” w bibliotece pokazuje, ile obrazów ma każda gra i ile z nich skopiowano. Telefony, które mogą sterować komputerem, mogą zlecić skopiowanie nowych. Miniatury na telefonie są wyłączone, dopóki nie zezwolisz na nie na komputerze, bo na zrzutach mogą być czaty lub imiona.
+- Na te telefony trafiają tylko nazwy gier, liczby, daty i rozmiary. Telefon, który może sterować, może też zlecić skopiowanie nowych obrazów.
+- Wyłączone, dopóki tego nie włączysz, bo na zrzutach mogą być czaty lub imiona. Wysyłana jest tylko mała miniatura Steam o szerokości ok. 200 pikseli, szyfrowanym połączeniem i dopiero gdy otworzysz grę w aplikacji. Telefon jej nie zapisuje.
+
 ## Kontrola Steam zauważa, gdy Steam coś zmieni (3.3.7)
 
 - **Także na Androidzie i iPhonie:** strona „Kontrola Steam” w bibliotece pokazuje każdy wiersz, a na początku to, co wymaga uwagi. Telefony, które mogą sterować komputerem, mogą uruchomić sprawdzenie. Na komputerze wybierasz, które telefony to widzą.

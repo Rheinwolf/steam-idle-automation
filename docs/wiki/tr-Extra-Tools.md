@@ -195,6 +195,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Atölye:** indirilen her öğe adı, boyutu ve durumuyla: güncel, yeni sürüm bekliyor, eksik, Atölye'den kaldırılmış. Artık yüklü olmayan oyunların kalıntıları sorulduktan sonra çöp kutusuna gider.
 - **Seçenekler:** `config.json` içinde `shots_*` ve `workshop_*`. Şimdiye kadar yalnızca uydurma Steam klasörleriyle denendi, gerçek biriyle değil.
 
+### Ekran görüntüleri kendiliğinden kendi klasörünüze gelir (3.3.8)
+
+- **F12'ye basın, oynamaya devam edin, sonra kolayca bulun:** Steam, ekran görüntülerini adı yalnızca sayılardan oluşan klasörlerde saklar. Oyunu bitirdiğinizde program her yeni görüntünün bir kopyasını “Half-Life 2 2026-12-28 21-04-10.jpg” gibi okunur bir adla ve her oyun için ayrı klasörle klasörünüze koyar.
+- **Üstelik bulutunuzda bir yedek:** Proton Drive, OneDrive veya başka bir hizmetin eşitlediği bir klasör seçin, resimler oraya da gider. Programın kendisi hiçbir şey yüklemez.
+- **Asıl dosyalar olduğu gibi kalır:** Steam'in klasörü yalnızca okunur, sizin klasörünüzde hiçbir şey silinmez veya değiştirilmez. Zaten orada olan bir resim iki kez kopyalanmaz, attığınız bir kopya da geri gelmez.
+- **Kurallar sizin:** tüm oyunlar, yalnızca bazıları veya bazıları dışında hepsi; oyuna, yıla ya da aya göre sıralama; elinizdeki resimler de ya da yalnızca yenileri. Program sürücüde yer bırakır (başka bir değer seçmezseniz 1000 MB) ve yalnızca bir şey ters gittiğinde haber verir.
+- **Android ve iPhone'da da:** kitaplıktaki “Ekran görüntüleri” sayfası her oyunun kaç resmi olduğunu ve kaçının kopyalandığını gösterir. PC'yi kontrol edebilen telefonlar yenilerini kopyalatabilir. Telefondaki küçük önizlemeler siz PC'de izin verene kadar kapalıdır, çünkü ekran görüntülerinde sohbetler veya adlar görünebilir.
+- Program çalıştığı sürece işler ve siz açana kadar kapalıdır: ayarlarda “Ekran görüntülerini otomatik kopyala” altında veya “Ekran görüntüleri ve Atölye” penceresinde. Gizli oyunların resimleri siz istemedikçe dışarıda kalır.
+
 ## 🖼️ Tüm Steam mağazasının resimleri önceden (1.7.4)
 - **Bütün mağaza diskinizde:** ayarlardaki bir seçenek, tüm Steam mağaza sayfalarının resimlerini tek bir dosyaya yükler. Mağaza araması ve Free Packages resimlerini böylece hemen, internet olmadan da gösterir. Varsayılan olarak kapalıdır.
 - **Boyutu başlamadan önce bilirsiniz:** program birkaç gerçek resim yükler ve geri kalanın ne kadar yer ve zaman istediğini söyler. Aralık 2026'da tüm mağaza için ölçüldü: normal boyutta yaklaşık 12 GB, küçükte 3 GB, büyükte 25 GB, arka planda birkaç saat.

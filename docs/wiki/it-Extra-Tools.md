@@ -195,6 +195,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Workshop:** ogni elemento scaricato con nome, dimensione e stato: aggiornato, versione più recente in attesa, mancante, rimosso dal Workshop. I resti di giochi non più installati vanno nel cestino dopo una domanda.
 - **Opzioni:** `shots_*` e `workshop_*` in `config.json`. Finora provato solo con cartelle Steam inventate, non con una vera.
 
+### Gli screenshot si copiano da soli nella tua cartella (3.3.8)
+
+- **Premi F12, continua a giocare, ritrovalo:** Steam nasconde gli screenshot in cartelle che hanno solo numeri come nome. Quando smetti di giocare, il programma mette una copia di ogni nuovo screenshot nella tua cartella, con un nome leggibile come “Half-Life 2 2026-12-28 21-04-10.jpg” e una cartella per gioco.
+- **Intanto, un backup nel tuo cloud:** scegli una cartella sincronizzata da Proton Drive, OneDrive o un altro servizio e le immagini arrivano anche lì. Il programma da solo non carica nulla.
+- **I tuoi originali restano come sono:** la cartella di Steam viene solo letta e nella tua non viene mai eliminato o sostituito nulla. Un'immagine già presente non viene copiata due volte e una copia che butti via non ritorna.
+- **Le tue regole:** tutti i giochi, solo alcuni o tutti tranne alcuni; ordinate per gioco, anno o mese; anche le immagini che hai già o solo quelle nuove. Il programma lascia spazio libero sull'unità, 1000 MB se non scegli altro, e si fa sentire solo quando qualcosa va storto.
+- **Anche su Android e iPhone:** la pagina “Screenshot” nella libreria mostra quante immagini ha ogni gioco e quante sono copiate. I telefoni che possono controllare il PC possono far copiare quelle nuove. Le miniature sul telefono sono disattivate finché non le permetti sul PC, perché negli screenshot si possono vedere chat o nomi.
+- Funziona mentre il programma è in esecuzione ed è disattivato finché non lo attivi, in “Copiare gli screenshot automaticamente” nelle impostazioni o nella finestra “Screenshot e Workshop”. Le immagini dei giochi nascosti restano fuori, a meno che tu non le voglia.
+
 ## 🖼️ Le immagini di tutto il negozio di Steam in anticipo (1.7.4)
 - **Tutto il negozio sul tuo disco:** un'opzione nelle impostazioni carica le immagini di tutte le pagine del negozio di Steam in un unico file. La ricerca nel negozio e i Free Packages mostrano poi le immagini subito, anche senza internet. Disattivato di fabbrica.
 - **Conosci la dimensione prima di iniziare:** il programma carica alcune immagini vere e dice quanto spazio e tempo serve per il resto. Misurato a dicembre 2026 per tutto il negozio: circa 12 GB in dimensione normale, 3 GB piccola, 25 GB grande, diverse ore in background.

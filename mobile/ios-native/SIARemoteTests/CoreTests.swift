@@ -1449,6 +1449,39 @@ final class CoreTests: XCTestCase {
         try await api.action("level_stop"); let idle = try await api.level(); XCTAssertFalse(idle.reading)
     }
 
+    // v3.3.8: the screenshots of the PC; the number of a game that is not from Steam does not fit into an Int
+    func testTheScreenshots() {
+        XCTAssertEqual(ShotAsk(show: ShotAsk.open, words: " a&b ").query(offset: 50, limit: 9), "show=open&q=a%26b&offset=50&limit=9")
+        let row: JSON = ["game": "13900000000000000001", "name": "X", "last": 9, "n": 4, "saved": 3, "kept": 1, "size": 2048]
+        let p = ShotPage(["on": true, "loaded": true, "pics": true, "error": "boom", "last": ["at": 5, "done": 1, "bad": 2] as JSON, "total": 1, "items": [row] as [JSON]])
+        XCTAssertEqual(p.error, "failed"); XCTAssertTrue(p.on && p.pics && !p.busy); XCTAssertEqual(p.last.bad, 2); XCTAssertEqual(p.items.first?.game, "13900000000000000001"); XCTAssertEqual(p.items.first?.kept, 1)
+        XCTAssertTrue(ShotPage([:]).busy); XCTAssertFalse(ShotPage(["error": "nosteam"]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).shots)
+        let shots: [JSON] = [["at": 9, "size": 5, "saved": true, "pic": "AAAA"], ["at": 8], ["at": 7, "pic": "not base64!"]]
+        let a = ShotAlbum(["pics": true, "total": 3, "items": shots])
+        XCTAssertEqual(a.items.map { $0.pic?.count ?? 0 }, [3, 0, 0]); XCTAssertEqual(a.items.map(\.saved), [true, false, false])
+        for route in [Route.shots, .shotsOf(game: "13900000000000000001", name: "")] { XCTAssertEqual(Route(url: route.url), route) }
+        for bad in ["", "1&x=2", "-1", "a", "123456789012345678901", "1\n"] { XCTAssertFalse(ShotAsk.valid(bad)) }
+    }
+
+    func testTheScreenshotsOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.shots, true); XCTAssertTrue(ping.canShots && ping.can("shots_save"))
+        let own = Demo() // the shared one may have copied everything in another test
+        func page(_ ask: ShotAsk = ShotAsk()) throws -> ShotPage { ShotPage(try own.answer("GET", "shots?" + ask.query(offset: 0, limit: 50), nil)) }
+        func album(_ game: String, _ offset: Int) throws -> ShotAlbum { ShotAlbum(try own.answer("GET", "shots?game=\(game)&offset=\(offset)", nil)) }
+        let p = try page()
+        XCTAssertEqual(p.games, p.items.count); XCTAssertTrue(p.pics && !p.busy); XCTAssertEqual(p.items.map(\.last), p.items.map(\.last).sorted(by: >))
+        XCTAssertEqual(p.shots, p.items.reduce(0) { $0 + $1.count }); XCTAssertEqual(p.saved, p.items.reduce(0) { $0 + $1.saved })
+        for (show, n) in [(ShotAsk.open, p.open), (ShotAsk.saved, p.copied)] { let part = try page(ShotAsk(show: show)); XCTAssertEqual(part.total, n); XCTAssertTrue(n > 0 && n < p.games) }
+        let found = try page(ShotAsk(words: "PIXEL")); XCTAssertEqual(found.items.map(\.name), ["Pixel Attic"])
+        let big = try XCTUnwrap(p.items.first), first = try album(big.game, 0), rest = try album(big.game, first.items.count)
+        XCTAssertEqual(first.items.count, 12); XCTAssertEqual(first.total, big.count); XCTAssertEqual(Set((first.items + rest.items).map(\.at)).count, big.count)
+        for s in first.items { XCTAssertEqual(smallPicture(s.pic)?.size.width, 200) }
+        XCTAssertNil(smallPicture(nil)); XCTAssertNil(smallPicture(Data([1, 2, 3])))
+        _ = try own.answer("POST", "action", ["action": "shots_save"]); let more = try page()
+        XCTAssertTrue(more.running); XCTAssertEqual(more.open, 0); XCTAssertEqual(more.saved, more.shots); XCTAssertEqual(more.last.done, p.shots - p.saved)
+    }
+
     // v3.3.4: the savegame backups of the PC
     func testTheSavegames() {
         XCTAssertEqual(SaveAsk(show: SaveAsk.auto, words: " a&b ").query(offset: 50, limit: 9), "show=auto&q=a%26b&offset=50&limit=9")

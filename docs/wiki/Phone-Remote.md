@@ -213,6 +213,12 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Screenshots copied into your own folder by themselves (3.3.8)
+
+- **On Android and iPhone, too:** the page “Screenshots” in the library shows how many pictures each game has and how many have a copy. Phones that may control the PC can have new ones copied. Small previews on the phone are off until you allow them on the PC, because screenshots can show chats or names.
+- Only the names of the games, numbers, dates and sizes go to those phones. A phone that may control can also have new pictures copied.
+- Off until you turn it on, because screenshots can show chats or names. Only Steam's small preview is sent, about 200 pixels wide, over the encrypted line, and only when you open a game in the app. The phone does not store it.
+
 ## The Steam check notices when Steam changes something (3.3.7)
 
 - **On Android and iPhone, too:** the page “Steam check” in the library shows every line, with what needs a look first. Phones that may control the PC can start a check. On the PC you choose which phones see it.

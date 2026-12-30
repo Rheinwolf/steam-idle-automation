@@ -632,6 +632,23 @@
 | `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
+| `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |
+| `ssg_dir` | `""` | 自動複製螢幕擷圖 – 副本資料夾. 留空 = 圖片資料夾中的「Steam-Screenshots」。如果選擇由雲端同步的資料夾（例如 Proton Drive 或 OneDrive），圖片會自動同步過去。 (3.3.8) |
+| `ssg_layout` | `game` | 自動複製螢幕擷圖 – 副本的分類方式: `game` = 每款遊戲一個資料夾 / `game_year` = 遊戲，其下依年份 / `year_game` = 年份，其下依遊戲 / `month` = 每月一個資料夾 / `flat` = 全部放在一個資料夾 (3.3.8) |
+| `ssg_scope` | `all` | 自動複製螢幕擷圖 – 哪些遊戲: `all` = 我玩的所有遊戲 / `only` = 僅清單中的遊戲 / `except` = 除清單外的所有遊戲 (3.3.8) |
+| `ssg_games` | `[]` | 自動複製螢幕擷圖 – 遊戲清單（AppID） (3.3.8) |
+| `ssg_play` | 開 | 自動複製螢幕擷圖 – 我結束遊戲時檢查 (3.3.8) |
+| `ssg_wait` | 10 | 自動複製螢幕擷圖 – 遊戲結束後等待的秒數 [5–600] (3.3.8) |
+| `ssg_every` | 60 | 自動複製螢幕擷圖 – 另外每隔 … 分鐘檢查一次（0 = 否） [0–1440] (3.3.8) |
+| `ssg_start` | 開 | 自動複製螢幕擷圖 – 程式啟動後也檢查 (3.3.8) |
+| `ssg_past` | 開 | 自動複製螢幕擷圖 – 也複製較早的圖片 (3.3.8) |
+| `ssg_readable` | 開 | 自動複製螢幕擷圖 – 依遊戲和日期命名檔案 (3.3.8) |
+| `ssg_hidden` | 關 | 自動複製螢幕擷圖 – 也複製已隱藏遊戲的圖片 (3.3.8) |
+| `ssg_accounts` | 關 | 自動複製螢幕擷圖 – 這台電腦上所有 Steam 帳戶的圖片 (3.3.8) |
+| `ssg_free_mb` | 1000 | 自動複製螢幕擷圖 – 磁碟機至少保留 … MB 可用空間（0 = 不檢查） [0–1000000] (3.3.8) |
+| `ssg_tell` | `trouble` | 自動複製螢幕擷圖 – 關於已複製擷圖的訊息: `trouble` = 僅在出錯時 / `all` = 每次複製後 / `none` = 從不 (3.3.8) |
+| `ssg_desktop` | 開 | 自動複製螢幕擷圖 – 在這台電腦上顯示訊息 (3.3.8) |
+| `ssg_phone` | 開 | 自動複製螢幕擷圖 – 在手機上顯示訊息 (3.3.8) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
@@ -827,6 +844,8 @@
 | `remote_saves` (3.3.4) | `all` | 哪些手機可以查看存檔備份: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 只會向這些手機傳送遊戲名稱以及備份的日期和大小，絕不傳送檔案。可以控制的手機還能啟動備份。 |
 | `remote_level` (3.3.5) | `all` | 哪些手機可以查看 Steam 等級: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 會向這些手機傳送您的等級、XP 以及最便宜方案中的徽章。可以控制的手機還能讓電腦重新詢問 Steam。 |
 | `remote_steam_check` (3.3.7) | `all` | 手機可以查看 Steam 檢查: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 該頁面只顯示哪些回答符合預期，絕不顯示其中內容。 |
+| `remote_shots` (3.3.8) | `all` | 哪些手機可以查看擷圖數量: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 只會向這些手機傳送遊戲名稱、數量、日期和大小。可以控制的手機還能讓電腦複製新圖片。 |
+| `remote_shot_pics` (3.3.8) | `off` | 哪些手機可以查看擷圖縮圖: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 預設關閉，因為擷圖裡可能有聊天或姓名。只會傳送 Steam 約 200 像素寬的小預覽圖，透過加密連線，並且僅在你在應用程式中開啟某款遊戲時傳送。手機不會儲存。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -870,7 +889,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

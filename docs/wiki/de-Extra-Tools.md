@@ -195,6 +195,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Workshop:** jeder geladene Inhalt mit Name, Größe und Zustand: aktuell, neuere Version wartet, fehlt, aus dem Workshop entfernt. Reste nicht mehr installierter Spiele wandern nach einer Rückfrage in den Papierkorb.
 - **Optionen:** `shots_*` und `workshop_*` in `config.json`. Bisher nur mit ausgedachten Steam-Ordnern getestet, nicht mit einem echten.
 
+### Screenshots landen von selbst in deinem eigenen Ordner (3.3.8)
+
+- **F12 drücken, weiterspielen, wiederfinden:** Steam versteckt Screenshots in Ordnern, die nur Nummern als Namen haben. Wenn du ein Spiel beendest, legt das Programm von jedem neuen eine Kopie in deinen Ordner, mit lesbarem Namen wie „Half-Life 2 2026-12-28 21-04-10.jpg“ und einem Ordner je Spiel.
+- **Nebenbei eine Sicherung in deiner Cloud:** Wähle einen Ordner, den Proton Drive, OneDrive oder ein anderer Dienst abgleicht, dann landen die Bilder auch dort. Das Programm selbst lädt nichts hoch.
+- **Deine Originale bleiben, wie sie sind:** Steams Ordner wird nur gelesen, und in deinem Ordner wird nie etwas gelöscht oder ersetzt. Ein Bild, das schon da ist, wird nicht doppelt kopiert, und eine Kopie, die du wegwirfst, kommt nicht zurück.
+- **Deine Regeln:** alle Spiele, nur bestimmte oder alle außer bestimmten; sortiert nach Spiel, Jahr oder Monat; auch die Bilder, die du schon hast, oder nur neue. Das Programm lässt Platz auf dem Laufwerk frei, ab Werk 1000 MB, und meldet sich nur, wenn etwas schiefgeht.
+- **Auch auf Android und iPhone:** Die Seite „Screenshots“ in der Bibliothek zeigt, wie viele Bilder jedes Spiel hat und wie viele davon kopiert sind. Handys, die den PC steuern dürfen, können neue kopieren lassen. Kleine Vorschaubilder am Handy sind aus, bis du sie am PC erlaubst, denn auf Screenshots können Chats oder Namen zu sehen sein.
+- Das klappt, solange das Programm läuft, und ist aus, bis du es einschaltest: in den Einstellungen unter „Screenshots automatisch kopieren“ oder im Fenster „Screenshots & Workshop“. Bilder ausgeblendeter Spiele bleiben außen vor, außer du willst sie.
+
 ## 🖼️ Bilder des ganzen Steam-Stores im Voraus (1.7.4)
 - **Der ganze Store auf deiner Platte:** Eine Option in den Einstellungen lädt die Bilder aller Steam-Store-Seiten in eine einzige Datei. Store-Suche und Free Packages zeigen ihre Bilder dann sofort, auch ohne Internet. Ab Werk aus.
 - **Du kennst die Größe vor dem Start:** Das Programm lädt ein paar echte Bilder und sagt, wie viel Platz und Zeit der Rest braucht. Gemessen im Dezember 2026 für den ganzen Store: etwa 12 GB in normaler Größe, 3 GB klein, 25 GB groß, mehrere Stunden im Hintergrund.

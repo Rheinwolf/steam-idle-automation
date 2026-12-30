@@ -15,6 +15,9 @@ import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
+import io.github.rheinwolf.steamidle.remote.core.ShotAlbum
+import io.github.rheinwolf.steamidle.remote.core.ShotAsk
+import io.github.rheinwolf.steamidle.remote.core.ShotPage
 import io.github.rheinwolf.steamidle.remote.core.sizeText
 import io.github.rheinwolf.steamidle.remote.core.Wish
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -660,6 +663,17 @@ class CoreTest {
         val none = LevelPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.busy && none.items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).level)
         assertEquals(listOf(60, 70), listOf(57, 60).map(LevelPage::ten)); assertEquals(LevelPage.GOALS, listOf(58, 60, 80).map { LevelPage.kind(it, 57) }); assertEquals("next", LevelPage.kind(60, 59))
         assertEquals(listOf(80, null, null, null), listOf(" 80 ", "0", "5001", "x").map(LevelPage::typed))
+    }
+
+    /** v3.3.8: the screenshots of the PC. The number of a game that is not from Steam does not fit into a number of the phone. */
+    @Test fun theScreenshots() {
+        assertEquals(mapOf("show" to "open", "q" to "a b", "offset" to "50", "limit" to "9"), ShotAsk(ShotAsk.OPEN, " a b ").query(50, 9))
+        val p = ShotPage(JSONObject("""{"on":true,"loaded":true,"pics":true,"error":"boom","games":2,"open":1,"copied":2,"shots":9,"saved":8,"size":70,"last":{"at":5,"done":1,"size":7,"bad":2},"total":1,"items":[{"game":"13900000000000000001","name":"X","last":9,"n":4,"saved":3,"kept":1,"size":2048}]}"""))
+        assertEquals("failed", p.error); assertTrue(p.on && p.pics && !p.busy); assertEquals(2, p.last.bad); assertEquals("13900000000000000001", p.items[0].game); assertEquals(1, p.items[0].kept)
+        val none = ShotPage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on && !none.pics); assertFalse(ShotPage(JSONObject("""{"error":"nosteam"}""")).busy)
+        val a = ShotAlbum(JSONObject("""{"pics":true,"total":3,"offset":1,"items":[{"at":9,"size":5,"w":1920,"h":1080,"saved":true,"pic":"AA"},{"at":8}]}"""))
+        assertEquals(3, a.total); assertTrue(a.items[0].saved && !a.items[1].saved); assertEquals("", a.items[1].pic); assertTrue(ShotAlbum(JSONObject("{}")).items.isEmpty())
+        assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).shots)
     }
 
     /** v3.3.4: the savegame backups of the PC. */

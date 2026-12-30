@@ -103,6 +103,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "paid" -> paid(query)
             "wishes" -> wishes(query)
             "saves" -> saves(query)
+            "shots" -> shots(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
             "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
@@ -118,9 +119,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private val reachedAt = clock() / 1000 - 7200 // the same all the time, else the party would never be over
     private fun missing(): Nothing = throw Refused(404, "not found")
-    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "level", "steamcheck", "buy", "sale") + listOf(
+    private val can = listOf("details", "review", "news", "pings", "net", "phones", "chat", "events_wait", "boom", "cards", "voice", "friends", "friend_ach", "paid", "wishes", "saves", "shots", "level", "steamcheck", "buy", "sale") + listOf(
         "playtime_start", "playtime_stop", "achievements_start", "achievements_stop", "free_start", "free_stop", "set_playtime_slots", "library_reload", "game_toggle", "game_hide", "game_unhide", "stop_all",
-        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
+        "notify_test", "boom_arm", "boom_start", "boom_cancel", "boom_stop", "boom_seen", "cards_start", "cards_stop", "cards_load", "inv_show", "inv_hide", "perfect_look", "perfect_again", "perfect_mute", "friends_load", "friends_stop", "friend_ach_load", "friend_ach_stop", "paid_look", "wish_look", "wish_set", "saves_look", "saves_all", "saves_one", "shots_look", "shots_save", "level_look", "level_prices", "level_stop", "check_look", "check_stop",
         "sale_hold", "sale_go_on", "sale_stop", "sale_pace",
     ).map { "action:$it" }
 
@@ -153,7 +154,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
             "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
-            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
+            "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }
 
@@ -324,6 +325,43 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "ok" to true, "on" to true, "watch" to true, "loaded" to true, "running" to (clock() - saveAt < 3000), "error" to "", "now" to now, "playing" to 0, "last" to saveLast,
             "games" to all.size, "auto" to all.count(::auto), "hand" to all.count(::hand), "size" to all.sumOf { it.optLong("size") },
             "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)),
+        )
+    }
+
+    // the screenshots (v3.3.8): invented games with three drawn pictures, and nothing is ever copied
+    private var shotAt = 0L
+    private var shotLast = j("at" to began - 5400, "done" to 2, "size" to 4_100_000L, "bad" to 0)
+    private class Album(val game: String, val name: String, val hours: List<Int>, var saved: Int, val kept: Int)
+    private val albums: List<Album> by lazy {
+        fun name(i: Int) = wished[i].text("name")
+        listOf(
+            Album("900000102", name(1), List(17) { 2 + it * 7 + it % 3 }, 15, 0), Album("900000104", name(3), listOf(30, 31, 120, 121, 700), 5, 2),
+            Album("13900000000000000001", "Pixel Attic", listOf(400, 2200, 2210), 3, 0), Album("900000101", name(0), listOf(5000, 5010), 0, 0), // a game that is not from Steam has such a long number
+        )
+    }
+    private fun copyShots() {
+        if (clock() - shotAt < 3000) throw Refused(409, "busy")
+        val open = albums.sumOf { it.hours.size - it.saved }
+        shotAt = clock(); shotLast = j("at" to now, "done" to open, "size" to open * SHOT, "bad" to 0); albums.forEach { it.saved = it.hours.size }
+    }
+    private fun shots(ask: Map<String, String>): JSONObject {
+        val offset = maxOf(0, ask["offset"]?.toIntOrNull() ?: 0)
+        fun at(hours: Int) = began - hours * 3600L - 600
+        ask["game"]?.let { game ->
+            val a = albums.firstOrNull { it.game == game }; val all = a?.hours.orEmpty()
+            return j(
+                "ok" to true, "game" to game, "name" to a?.name.orEmpty(), "pics" to true, "total" to all.size, "offset" to offset,
+                "items" to all.withIndex().drop(offset).take(12).map { (i, h) -> j("at" to at(h), "size" to SHOT, "w" to 1920, "h" to 1080, "saved" to (i >= all.size - a!!.saved), "up" to (i == 1), "pic" to SHOT_PICS[(i + albums.indexOf(a)) % SHOT_PICS.size]) },
+            )
+        }
+        val shown = albums.filter { (when (ask["show"]) { ShotAsk.OPEN -> it.saved < it.hours.size; ShotAsk.SAVED -> it.saved + it.kept > 0; else -> true }) && it.name.contains(ask["q"].orEmpty(), true) }
+        val count = albums.sumOf { it.hours.size }
+        return j(
+            "ok" to true, "on" to true, "loaded" to true, "running" to (clock() - shotAt < 3000), "error" to "", "now" to now, "pics" to true, "last" to shotLast,
+            "games" to albums.size, "open" to albums.count { it.saved < it.hours.size }, "copied" to albums.count { it.saved + it.kept > 0 }, "shots" to count, "saved" to albums.sumOf { it.saved }, "size" to count * SHOT,
+            "total" to shown.size, "offset" to offset, "items" to shown.drop(offset).take(maxOf(0, ask["limit"]?.toIntOrNull() ?: 50)).map {
+                j("game" to it.game, "name" to it.name, "last" to at(it.hours[0]), "n" to it.hours.size, "saved" to it.saved, "kept" to it.kept, "size" to it.hours.size * SHOT)
+            },
         )
     }
 
@@ -541,7 +579,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "friend_ach_stop" -> friendAchAt = 0
             "paid_look" -> paidAt = clock()
             "wish_look" -> wishAt = clock()
-            "saves_look" -> {}
+            "saves_look", "shots_look" -> {}
+            "shots_save" -> copyShots()
             "level_look" -> levelAt = clock()
             "check_look" -> { checkAt = clock(); checkOne = body.optString("probe") }
             "check_stop" -> checkAt = 0
@@ -989,3 +1028,12 @@ private class DemoOffice(private val now: () -> Long) {
 
     private fun put(who: String, d: Device, to: Card, content: JSONObject) { box += j("q" to ++count, "from" to who, "l" to ChatLetters.seal(d.sign, to, content)) }
 }
+
+private const val SHOT = 2_050_000L // bytes of an invented screenshot
+
+/** Three small landscapes of a few hundred bytes, drawn for the demo. */
+private val SHOT_PICS = listOf(
+    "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",
+)

@@ -195,6 +195,15 @@ Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos
 - **Workshop:** cada elemento descargado con nombre, tamaño y estado: actualizado, versión más nueva pendiente, falta, retirado de Workshop. Los restos de juegos que ya no están instalados van a la papelera tras preguntar.
 - **Opciones:** `shots_*` y `workshop_*` en `config.json`. Hasta ahora solo probado con carpetas de Steam inventadas, no con una real.
 
+### Las capturas se copian solas en tu propia carpeta (3.3.8)
+
+- **Pulsa F12, sigue jugando y encuéntrala después:** Steam esconde las capturas en carpetas que solo tienen números por nombre. Cuando dejas de jugar, el programa pone una copia de cada captura nueva en tu carpeta, con un nombre legible como «Half-Life 2 2026-12-28 21-04-10.jpg» y una carpeta por juego.
+- **De paso, una copia en tu nube:** elige una carpeta que sincronice Proton Drive, OneDrive u otro servicio y las imágenes llegarán también allí. El programa en sí no sube nada.
+- **Tus originales no se tocan:** la carpeta de Steam solo se lee, y en la tuya nunca se borra ni se sustituye nada. Una imagen que ya está no se copia dos veces, y una copia que tires no vuelve.
+- **Tus reglas:** todos los juegos, solo algunos o todos menos algunos; ordenadas por juego, año o mes; también las imágenes que ya tienes o solo las nuevas. El programa deja sitio libre en la unidad, 1000 MB si no eliges otra cosa, y solo avisa cuando algo sale mal.
+- **También en Android y iPhone:** la página «Capturas» de la biblioteca muestra cuántas imágenes tiene cada juego y cuántas están copiadas. Los móviles que pueden controlar el PC pueden mandar copiar las nuevas. Las miniaturas en el móvil están desactivadas hasta que las permitas en el PC, porque en las capturas pueden verse chats o nombres.
+- Funciona mientras el programa está en marcha y está desactivado hasta que lo actives, en «Copiar capturas automáticamente» en los ajustes o en la ventana «Capturas y Workshop». Las imágenes de juegos ocultos se dejan fuera, salvo que las quieras.
+
 ## 🖼️ Las imágenes de toda la tienda de Steam por adelantado (1.7.4)
 - **Toda la tienda en tu disco:** una opción de los ajustes carga las imágenes de todas las páginas de la tienda de Steam en un solo archivo. La búsqueda de la tienda y Free Packages muestran entonces sus imágenes al instante, incluso sin internet. Desactivado de fábrica.
 - **Conoces el tamaño antes de empezar:** el programa carga unas cuantas imágenes reales y dice cuánto espacio y tiempo necesita el resto. Medido en diciembre de 2026 para toda la tienda: unos 12 GB en tamaño normal, 3 GB en pequeño, 25 GB en grande, varias horas en segundo plano.

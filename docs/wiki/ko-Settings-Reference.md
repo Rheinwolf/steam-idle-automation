@@ -632,6 +632,23 @@
 | `sc_probes` | `all` | Steam 점검 – Steam에 물을 것: `price` = 상점 가격 / `details` = 게임 세부 정보 / `page` = 게임 상점 페이지 / `search` = 무료 게임 검색 / `tags` = 태그 이름 / `rare` = 도전 과제 희귀도 / `sets` = 도전 과제 목록과 세트 / `news` = 게임 소식 / `servers` = Steam 서버 목록 / `market` = 장터 가격 / `library` = 내 게임과 시간 / `counts` = 게임별 내 도전 과제 / `level` = 내 레벨과 배지 / `profile` = 내 프로필 / `wishes` = 내 찜 목록 / `friends` = 내 친구 목록 / `owned` = 내 계정이 가진 것 / `licences` = 내 라이선스 / `history` = 내 구매 내역 / `badges` = 내 배지 페이지와 카드 / `inventory` = 내 보관함 / `wallet` = 지갑의 통화와 수수료 / `listings` = 장터에 올린 내 물건 / `boosters` = 부스터 팩 제작 페이지 / `family` = 내 Steam 가족 / `devices` = Steam에 로그인한 기기 (3.3.7) |
 | `sc_desktop` | 켜짐 | Steam 점검 – 이 PC에 메시지 표시 (3.3.7) |
 | `sc_phone` | 켜짐 | Steam 점검 – 휴대폰에 메시지 표시 (3.3.7) |
+| `ssg_on` | 꺼짐 | 스크린샷 자동 복사 – 새 스크린샷을 알아서 복사 (3.3.8) |
+| `ssg_dir` | `""` | 스크린샷 자동 복사 – 복사본 폴더. 비워 두면 사진 폴더의 “Steam-Screenshots”입니다. Proton Drive나 OneDrive처럼 클라우드가 동기화하는 폴더를 고르면 사진이 저절로 그곳에도 올라갑니다. (3.3.8) |
+| `ssg_layout` | `game` | 스크린샷 자동 복사 – 복사본 정리 방식: `game` = 게임마다 폴더 하나 / `game_year` = 게임, 그 안에 연도 / `year_game` = 연도, 그 안에 게임 / `month` = 월마다 폴더 하나 / `flat` = 모두 한 폴더에 (3.3.8) |
+| `ssg_scope` | `all` | 스크린샷 자동 복사 – 대상 게임: `all` = 내가 플레이하는 모든 게임 / `only` = 목록에 있는 게임만 / `except` = 목록에 있는 게임 제외 (3.3.8) |
+| `ssg_games` | `[]` | 스크린샷 자동 복사 – 게임 목록 (AppID) (3.3.8) |
+| `ssg_play` | 켜짐 | 스크린샷 자동 복사 – 게임을 끝내면 확인 (3.3.8) |
+| `ssg_wait` | 10 | 스크린샷 자동 복사 – 게임 종료 후 대기 시간(초) [5–600] (3.3.8) |
+| `ssg_every` | 60 | 스크린샷 자동 복사 – … 분마다도 확인 (0 = 안 함) [0–1440] (3.3.8) |
+| `ssg_start` | 켜짐 | 스크린샷 자동 복사 – 프로그램을 시작한 뒤에도 확인 (3.3.8) |
+| `ssg_past` | 켜짐 | 스크린샷 자동 복사 – 이전 사진도 복사 (3.3.8) |
+| `ssg_readable` | 켜짐 | 스크린샷 자동 복사 – 게임과 날짜로 파일 이름 지정 (3.3.8) |
+| `ssg_hidden` | 꺼짐 | 스크린샷 자동 복사 – 숨긴 게임의 사진도 복사 (3.3.8) |
+| `ssg_accounts` | 꺼짐 | 스크린샷 자동 복사 – 이 PC의 모든 Steam 계정 사진 (3.3.8) |
+| `ssg_free_mb` | 1000 | 스크린샷 자동 복사 – 드라이브에 최소 … MB 비워 두기 (0 = 확인 안 함) [0–1000000] (3.3.8) |
+| `ssg_tell` | `trouble` | 스크린샷 자동 복사 – 복사된 스크린샷 알림: `trouble` = 문제가 있을 때만 / `all` = 무언가 복사될 때마다 / `none` = 안 함 (3.3.8) |
+| `ssg_desktop` | 켜짐 | 스크린샷 자동 복사 – 이 PC에 메시지 표시 (3.3.8) |
+| `ssg_phone` | 켜짐 | 스크린샷 자동 복사 – 휴대폰에 메시지 표시 (3.3.8) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
@@ -827,6 +844,8 @@
 | `remote_saves` (3.3.4) | `all` | 세이브 백업을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 게임 이름과 백업의 날짜 및 크기만 전송되며 파일은 절대 전송되지 않습니다. 제어할 수 있는 휴대폰은 백업을 시작할 수도 있습니다. |
 | `remote_level` (3.3.5) | `all` | Steam 레벨을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 레벨, XP, 가장 싼 길의 배지가 전송됩니다. 제어할 수 있는 휴대폰은 PC가 Steam에 다시 확인하게 할 수도 있습니다. |
 | `remote_steam_check` (3.3.7) | `all` | 휴대폰에서 Steam 점검 보기: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 어떤 답이 예상대로인지만 보여 주고 내용은 보여 주지 않습니다. |
+| `remote_shots` (3.3.8) | `all` | 스크린샷 수를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 게임 이름, 개수, 날짜, 크기만 전송됩니다. 제어할 수 있는 휴대폰은 새 사진을 복사하게 할 수도 있습니다. |
+| `remote_shot_pics` (3.3.8) | `off` | 스크린샷 미리보기를 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 스크린샷에 채팅이나 이름이 보일 수 있어 직접 켤 때까지 꺼져 있습니다. 약 200픽셀 너비의 Steam 미리보기만 암호화된 연결로, 앱에서 게임을 열 때만 전송됩니다. 휴대폰은 저장하지 않습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -870,7 +889,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5), `steam` = Steam 점검 (3.3.7), `shots` = 스크린샷 자동 복사 (3.3.8) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

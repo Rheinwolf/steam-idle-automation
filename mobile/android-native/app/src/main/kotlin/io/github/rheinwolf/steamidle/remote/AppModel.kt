@@ -81,6 +81,7 @@ import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
+import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
@@ -579,6 +580,11 @@ class AppModel(
     /** The savegame backups, for the phones the PC allows it (v3.3.4). */
     val savesOn get() = has("saves") && status?.me?.saves == true
     suspend fun saves(ask: SaveAsk, offset: Int = 0, limit: Int = 50) = ask { it.saves(ask, offset, limit) }
+
+    /** The screenshots, for the phones the PC allows it (v3.3.8). */
+    val shotsOn get() = has("shots") && status?.me?.shots == true
+    suspend fun shots(ask: ShotAsk, offset: Int = 0, limit: Int = 50) = ask { it.shots(ask, offset, limit) }
+    suspend fun shotsOf(game: String, offset: Int = 0) = ask { it.shotsOf(game, offset) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

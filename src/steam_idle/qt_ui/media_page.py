@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 PushButton, RoundMenu, SearchLineEdit, SegmentedWidget, TitleLabel, ToggleButton,
                                 getFont, isDarkTheme, themeColor)
 
-from .. import hidden_games, media_library as ml
+from .. import hidden_games, media_library as ml, shot_guard
 from ..engine_catalog import num
 from ..media_tools import MediaTools, Workshop
 from ..storage import human_size
@@ -256,6 +256,13 @@ class MediaPanel(SidePanel):
         self._check(fold, "shots_export_readable", "med_opt_readable")
         self._check(fold, "shots_export_folders", "med_opt_folders")
 
+        fold = self._fold("guard", t("ssg_title"))
+        self._check(fold, "ssg_on", "ssg_on")
+        self._line(fold, "ssg_dir", "ssg_dir")
+        self._button(fold, "ssg_pick", self.pick_copies, FIF.FOLDER)
+        self._choice(fold, "ssg_layout", {k: f"ssg_layout_{k}" for k in shot_guard.LAYOUTS}, "ssg_layout")
+        self._button(fold, "asv_more", lambda: win.open_settings("shot_guard"), FIF.SETTING)
+
         fold = self._fold("add", t("med_opt_add"))
         self._choice(fold, "shots_add_date", {k: f"med_opt_date_{k}" for k in ml.IMPORT_DATES})
         self._number(fold, "shots_add_quality", "med_opt_quality", 100, 5, 50)
@@ -270,10 +277,12 @@ class MediaPanel(SidePanel):
 
     def value(self, key: str) -> Any:
         value = super().value(key)
+        if key == "ssg_dir":
+            return value or str(shot_guard.target({"ssg_dir": ""}))
         return value or str(MediaTools(self.win.live.engine).folder()) if key == "shots_backup_dir" else value
 
     def change(self, key: str, value: Any) -> None:
-        if key == "shots_backup_dir" and value == self.value(key):
+        if key in ("shots_backup_dir", "ssg_dir") and value == self.value(key):
             return
         super().change(key, value)
         if key in ("shots_show", "shots_sort", "shots_thumb_size", "workshop_show"):
@@ -285,6 +294,11 @@ class MediaPanel(SidePanel):
         chosen = QFileDialog.getExistingDirectory(self.win, self.t("med_opt_backup_dir"), self.value("shots_backup_dir"))
         if chosen:
             self.change("shots_backup_dir", str(Path(chosen)))
+
+    def pick_copies(self) -> None:
+        chosen = QFileDialog.getExistingDirectory(self.win, self.t("ssg_dir"), self.value("ssg_dir"))
+        if chosen:
+            self.change("ssg_dir", str(Path(chosen)))
 
 
 class GameDialog(ToolDialog):
