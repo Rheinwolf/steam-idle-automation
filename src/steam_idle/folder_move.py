@@ -84,7 +84,7 @@ _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices
                                          "trade_stock.json", "ludusavi_manifest.json")
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
-_LANGUAGE_FILE = re.compile(r"[a-z]{2,3}(?:-[a-z]{2,4})?\.json", re.IGNORECASE)
+_LANGUAGE_FILE = re.compile(r"[a-z0-9]{2,12}(?:[-_][a-z0-9]{1,12}){0,3}(?:\.(?:own|fetched))?\.json(?:\.mine)?", re.IGNORECASE)      # v3.6.5: also one's own
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
 _TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v2.5.4: unlock pace of public profiles
 _PICTURE_FILE = re.compile(r"store_pictures\.db(?:-wal)?", re.IGNORECASE)
@@ -142,7 +142,7 @@ def files_of(place: str, folder: Path) -> Iterator[str]:
         yield from _plain(folder, _DATA_FILE)
         for name in _DATA_DIRS:
             yield from _tree(folder, name)
-        beside = language_files.program_dir()       # v3.6.2: fetched languages come along, those of a portable program stay
+        beside = language_files.program_dir()       # v3.6.2: languages in the data folder come along, those of a portable program stay
         if beside is None or _key(folder / language_files.FOLDER) != _key(beside):
             yield from _languages(folder)
     elif place == CACHE:

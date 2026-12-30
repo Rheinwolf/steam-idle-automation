@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.5] – 2026-12-30
+
+### Added – Fonts and languages follow the PC
+- **The same choice as on the PC:** the settings on the phone list the languages and fonts that are in the folders of the PC. The app itself is unchanged (Android and iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 No individual changes. This version only changes the desktop app.

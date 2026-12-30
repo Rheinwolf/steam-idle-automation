@@ -125,11 +125,11 @@ def beside_the_program() -> bool:
 
 
 def languages_inside(version: str, everything: bool) -> Path:
-    """The folder that goes into the program: the catalog, the checklist, and English or every language."""
+    """The folder that goes into the program: the list of what can be fetched, and English or every language."""
     folder = BUILD / "languages" / ("all" if everything else "reserve")
     shutil.rmtree(folder, ignore_errors=True)
-    languages.put_into(folder, None if everything else {"catalog", languages.RESERVE})
-    (folder / "checklist.json").write_text(languages.checklist(version), encoding="utf-8", newline="\n")
+    languages.put_into(folder, None if everything else {languages.RESERVE})
+    (folder / languages.lf.OFFERS).write_text(languages.offers(version), encoding="utf-8", newline="\n")
     return folder
 
 
@@ -527,9 +527,21 @@ BIN_DIR="$HOME/.local/bin"
 APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
 
+# v3.6.5: languages and fonts somebody put into these folders are not part of the program and stay
+KEEP="$APP_DIR.keep"
+for d in languages fonts; do
+  [ -d "$APP_DIR/$d" ] && mkdir -p "$KEEP/$d" && cp -a "$APP_DIR/$d/." "$KEEP/$d/"
+done
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR" "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
 cp -a ${SIA_COPY_VERBOSE:+-v} "$SRC/." "$APP_DIR/"
+if [ -d "$KEEP" ]; then
+  (cd "$KEEP" && find . -type f) | while IFS= read -r f; do
+    [ -e "$APP_DIR/$f" ] && continue
+    mkdir -p "$APP_DIR/$(dirname "$f")" && cp -a "$KEEP/$f" "$APP_DIR/$f"
+  done
+  rm -rf "$KEEP"
+fi
 chmod +x "$APP_DIR/SteamIdleAutomation"
 cat > "$BIN_DIR/steam-idle-automation" <<'EOF'
 #!/usr/bin/env bash

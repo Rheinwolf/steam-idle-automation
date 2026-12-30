@@ -80,7 +80,7 @@ def fill_gaps(language: str) -> list[str]:
         names = fs.FOR_SCRIPT.get(script, ())
         if names and not have.intersection(names):
             for name in names:
-                if register(name, fs.files_in(fs.shipped() / fs.folder_name(name))):
+                if register(name, fs.files_of(name)):
                     added.append(name)
                     break
     return added

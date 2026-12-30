@@ -1,5 +1,5 @@
 {
-  "about": {"code": "nl", "name": "Nederlands", "english": "Dutch"},
+  "about": {"name": "Nederlands", "english": "Dutch", "locales": ["nl", "dutch"], "steam": "dutch", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Account toevoegen: kies in Steam “Van account wisselen” (niet “Afmelden”), meld je één keer aan en vink “Mij onthouden” aan.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} kon niet worden opgehaald, GitHub is niet bereikbaar. Het programma probeert het vanzelf opnieuw.",
       "lang_fetch": "Ophalen",
       "lang_fetching": "{name} wordt opgehaald …",
-      "lang_hint": "Elke taal is een eigen bestand. Wat ontbreekt, wordt van GitHub gehaald (ongeveer een halve megabyte), ook zonder beheerder. Engels blijft altijd als reserve.",
+      "lang_folder": "Map openen",
+      "lang_hint": "Elke taal is één bestand. Leg er nog een in de map en hij is er na de volgende start; wat kapot is, wordt overgeslagen. Wat ontbreekt, wordt van GitHub gehaald (ongeveer een halve megabyte), ook zonder beheerder. Engels blijft altijd als reserve.",
       "lang_keep_folder": "{name} staat in de programmamap, en die is tegen schrijven beveiligd. De Setup kan de taal verwijderen.",
       "lang_keep_in_use": "{name} is in gebruik of hoort bij het programma en blijft.",
+      "lang_keep_own": "{name} is een bestand van jou. Het programma verwijdert het niet, dat kan in de map.",
       "lang_manage": "Talen beheren …",
       "lang_on_pc": "Op deze pc ({n} van {all}): {names}",
       "lang_pick_first": "Kies eerst een of meer talen in de lijst.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "later opgehaald",
       "lang_state_inside": "deel van het programma",
       "lang_state_none": "niet geïnstalleerd",
+      "lang_state_own": "eigen bestand",
       "lang_state_program": "geïnstalleerd",
       "lang_state_reserve": "altijd aanwezig",
       "lang_system": "Je systeemtaal {name} is niet geïnstalleerd, daarom spreekt het programma Engels. ‘Talen beheren’ haalt haar op.",

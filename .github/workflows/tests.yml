@@ -399,7 +399,7 @@ jobs:
           if ((Languages) -ne "en,fr") { throw "chosen: fr, there: $(Languages)" }
           Remove-Item -Recurse (Join-Path $dir "languages")   # as before v3.6.0: all of them were inside the program
           Update
-          $all = (Get-ChildItem languages -Filter *.json).Count - 1
+          $all = (Get-ChildItem languages -Filter *.json).Count
           if ((Languages).Split(",").Count -ne $all) { throw "the first update took a language away: $(Languages)" }
           Write-Host "OK: the Setup installs the chosen languages, an update keeps them, nobody loses one."
 

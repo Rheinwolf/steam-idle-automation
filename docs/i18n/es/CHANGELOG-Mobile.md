@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.5] – 2026-12-30
+
+### Nuevo – Fuentes e idiomas siguen al PC
+- **La misma elección que en el PC:** los ajustes del móvil muestran los idiomas y las fuentes que hay en las carpetas del PC. La aplicación en sí no cambia (Android y iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Sin cambios propios. Esta versión solo cambia la aplicación de escritorio.

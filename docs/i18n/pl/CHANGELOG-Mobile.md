@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.5] – 2026-12-30
+
+### Nowość – Czcionki i języki takie jak na PC
+- **Ten sam wybór co na PC:** ustawienia w telefonie pokazują języki i czcionki, które leżą w folderach na PC. Sama aplikacja się nie zmieniła (Android i iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.

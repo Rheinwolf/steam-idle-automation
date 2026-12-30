@@ -4,6 +4,17 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.6.5] – 2026-12-30
+
+### Đã thêm – Ngôn ngữ và phông chữ chỉ còn phụ thuộc vào thư mục của chúng
+- **Bỏ vào là có:** đặt một tệp ngôn ngữ vào `languages` hoặc một phông chữ vào `fonts`, và bạn chọn được nó sau lần khởi động tiếp theo. Xóa đi thì nó biến mất. Không cần thay đổi gì khác.
+- **Thiếu cũng không sao:** tệp hỏng hoặc không có được lặng lẽ bỏ qua, chỉ nhật ký ghi lại. Nếu thiếu ngôn ngữ đã chọn, chương trình dùng tiếng Anh, không có nữa thì dùng ngôn ngữ nào tìm thấy; nếu thiếu phông chữ, nó dùng phông chuẩn. Chương trình vẫn khởi động ngay cả khi cả hai thư mục đều trống.
+- **Mỗi tệp tự giới thiệu:** tệp ngôn ngữ cho biết tên, hướng viết và cách viết số của nó. Danh sách chung không còn nữa, nên một tệp không thể làm hỏng các tệp khác.
+- **Tệp của bạn vẫn còn:** Setup, bản cập nhật và việc tải về không động đến chúng. Nếu bạn đã sửa một tệp ngôn ngữ của chương trình, bản của bạn được giữ trong thư mục dữ liệu trước khi bản cập nhật thay thế nó.
+- **Vào thẳng thư mục:** “Quản lý ngôn ngữ” có nút mới “Mở thư mục”. Các ngôn ngữ giờ xếp theo bảng chữ cái, tiếng Anh đứng đầu.
+
+- **Kiểm thử:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Đã thêm – Tiện ích trình duyệt: giá thị trường trên các trang Steam

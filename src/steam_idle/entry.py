@@ -42,7 +42,9 @@ def _self_check() -> int:
         ok = cache_store.load(Path(tmp) / "free_cache.json") == {"self_check": 1}
         cache_store.close_all()
     from steam_idle.i18n import TEXTS
-    failed += [f"language {code}" for code in TEXTS if len(TEXTS[code]) < 1000]     # v3.6.0: they are files of their own
+    from steam_idle import language_files
+    # what came with the program has to be complete; what somebody else put there is their business
+    failed += [f"language {code}" for code in {"en", *language_files.offers()} & {"en", *TEXTS} if len(TEXTS.get(code, {})) < 1000]
     if failed or not ok:
         print("SELF-CHECK FAILED " + "; ".join(failed or ["steam_cache.db round trip"]), flush=True)
         return 1

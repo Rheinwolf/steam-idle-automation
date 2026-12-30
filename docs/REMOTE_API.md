@@ -624,7 +624,7 @@ person allows it. An app must not store the pictures and should check their size
 
 Announced as `steamcheck` in `capabilities`. Only over an encrypted line and only while `me.steam_check` in the status is `true` (`remote_steam_check` = `all`, `control`, `admin` or `off`;
 `all` unless the person chose otherwise), else `403`. The phone learns whether an answer of Steam is as expected, never what stands in it: no key, no sign-in, no SteamID. The check only reads.
-All texts come from the PC in the language `lang` (one of the codes in `languages/catalog.json`; without it the PC's own), so a question added later needs no new app.
+All texts come from the PC in the language `lang` (the name of a file in `languages/`, such as `de`; without it the PC's own), so a question added later needs no new app.
 
 ```jsonc
 {"at": 1798700000,           // the last look, 0 = never

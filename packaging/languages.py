@@ -1,13 +1,15 @@
-"""Everything around the language files in ``languages/`` (v3.6.0).
+"""Everything around the language files in ``languages/``. What is in the folder is what there is (v3.6.5), there is no list of languages.
 
     python packaging/languages.py check         every language complete, same {placeholders}, no key twice, generated files fresh
-    python packaging/languages.py new id        languages/id.json with the English texts, ready to be translated
+    python packaging/languages.py new sv Svenska Swedish      languages/sv.json with the English texts, ready to be translated
     python packaging/languages.py open id       what is still missing in languages/id.json or still reads as in English
     python packaging/languages.py fold          takes src/steam_idle/i18n_*.py (TEXTS = {language: {key: text}}) into the files
     python packaging/languages.py put folder    copies the files next to a built program (a folder in this repository)
     python packaging/languages.py write         sorts the files and writes what comes from them: the Setup (.isi, .dart), the phone texts
 
-A new language: an entry in ``languages/catalog.json``, ``new``, translate, ``write``, ``check``. No code.
+A new language: ``new``, translate, ``write``, ``check``. No code. The first line of a file (``about``) says what the program has to know:
+``name`` in the language itself, ``english``, ``locales`` = what Windows, macOS and Linux call it, ``steam`` = Steam's name for it, and where it
+is so ``decimal_comma`` (1,5) and ``right_to_left``.
 What else a language needs before it counts as complete (GitHub, wiki, phones, …): ``language_complete.py``.
 
 ``phone_shared.json`` names the texts that the phone apps have in common with the PC. ``write`` puts them into
@@ -28,10 +30,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from steam_idle import language_files as lf  # noqa: E402
 from steam_idle.readable_json import dumps_readable, natural_key  # noqa: E402
 
 FOLDER = ROOT / "languages"
-CATALOG = FOLDER / "catalog.json"
 SOURCE = ROOT / "src" / "steam_idle"
 SHARED = ROOT / "packaging" / "phone_shared.json"
 STRINGS = ROOT / "mobile" / "shared" / "strings"
@@ -51,6 +53,7 @@ INNO_HAS = {"ar": "Arabic", "bg": "Bulgarian", "ca": "Catalan", "cs": "Czech", "
             "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sv": "Swedish", "ta": "Tamil", "th": "Thai", "tr": "Turkish",
             "uk": "Ukrainian"}
 RESERVE = "en"
+FACTS = ("name", "english", "locales", "steam", "decimal_comma", "right_to_left", "scripts")
 Areas = dict[str, dict[str, str]]
 
 
@@ -67,8 +70,17 @@ def file_of(code: str) -> Path:
     return below(FOLDER, f"{code}.json")
 
 
+def files() -> list[Path]:
+    return [path for path in sorted(FOLDER.glob("*.json")) if path.stem not in lf.OTHER_FILES]
+
+
 def catalog() -> list[dict]:
-    return json.loads(CATALOG.read_text(encoding="utf-8"))["languages"]
+    """What the files say about themselves, in the order of the settings: English first, then by name."""
+    rows = []
+    for path in files():
+        language = lf.language_of(path.stem, lf.head(path))
+        rows.append({"code": path.stem, **{fact: getattr(language, fact) for fact in FACTS}})
+    return sorted(rows, key=lambda row: (row["code"] != RESERVE, row["name"].casefold(), row["code"]))
 
 
 def codes() -> list[str]:
@@ -93,9 +105,10 @@ def flat(areas: Areas) -> dict[str, str]:
     return {key: text for area in areas.values() for key, text in area.items()}
 
 
-def save(code: str, areas: Areas) -> None:
-    entry = next(row for row in catalog() if row["code"] == code)
-    about = {"code": code, "name": entry["name"], "english": entry["english"]}
+def save(code: str, areas: Areas, about: dict | None = None) -> None:
+    """``about``: for a new file; an old one keeps its own."""
+    about = about or lf.head(file_of(code))
+    about = {**{fact: about[fact] for fact in FACTS if fact in about}, **{fact: value for fact, value in about.items() if fact not in FACTS}}
     lines = ["{", f'  "about": {json.dumps(about, ensure_ascii=False)},', '  "texts": {']
     named = [area for area in sorted(areas, key=natural_key) if areas[area]]
     for i, area in enumerate(named):        # always one text per line, even in a small area
@@ -118,13 +131,16 @@ def slots(text: str) -> set[str]:
 
 def problems() -> list[str]:
     """What would show up as English or break in one language only. Empty = all is well."""
-    out, listed = [], codes()
-    files = {path.stem for path in FOLDER.glob("*.json")} - {"catalog"}
-    out += [f"{code}: in the catalog, but there is no languages/{code}.json" for code in listed if code not in files]
-    out += [f"languages/{code}.json has no entry in the catalog" for code in sorted(files - set(listed))]
+    out, rows = [], catalog()
+    out += [f"{row['code']}: another language has the same {fact}" for fact in ("name", "english") for row in rows
+            if sum(other[fact] == row[fact] for other in rows) > 1]
+    for path in files():
+        about = lf.head(path)
+        out += [f"{path.stem}: the first line does not say its {fact}" for fact in ("name", "english", "locales", "steam") if not about.get(fact)]
+        out += [f"{path.stem}: {fact} in the first line means nothing" for fact in about if fact not in FACTS]
     base = load(RESERVE)
     english = flat(base)
-    for code in (c for c in listed if c in files):
+    for code in codes():
         path, twice = FOLDER / f"{code}.json", []
 
         def pairs(rows: list[tuple]) -> dict:
@@ -225,10 +241,10 @@ def windows_ids(code: str) -> list[str]:
 
 
 def setup_text() -> str:
-    """``languages.isi``: the list of languages for the Setup, from the catalog."""
+    """``languages.isi``: the list of languages for the Setup."""
     rows = [row for row in catalog() if row["code"] in setup_codes()]
     # A section first: the file is included right after [Code], where a comment line would be read as Pascal.
-    lines = ["[Setup]", "; Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
+    lines = ["[Setup]", "; Written by packaging/languages.py from the files in languages/. Do not edit, run: python packaging/languages.py write", "",
              "; installer.iss copies the files, installer_combo.iss only needs the list",
              "#ifdef LanguageFiles", "[Files]"]
     source = r"..\dist\SteamIdleAutomation\languages"
@@ -237,6 +253,9 @@ def setup_text() -> str:
     lines += ["", "[InstallDelete]"]
     lines += [f"Type: files; Name: \"{{app}}\\languages\\{row['code']}.json\"; Check: LanguageUnwanted('{row['code']}')"
               for row in rows if row["code"] != RESERVE]
+    # what somebody put there themselves stays; the program or an update may have brought a file the Setup does not know of
+    lines += ["", "[UninstallDelete]", *(f"Type: files; Name: \"{{app}}\\languages\\{row['code']}.json\"" for row in rows),
+              "Type: files; Name: \"{app}\\languages\\*.fetched.json\"", "Type: dirifempty; Name: \"{app}\\languages\""]
     lines += ["#endif", "", "[Code]", "const", f"  LanguageCount = {len(rows)};", "",
               "{ code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }",
               "function LanguageRow(Index: Integer): String;", "begin", "  case Index of"]
@@ -249,7 +268,7 @@ def setup_text() -> str:
 
 def window_text() -> str:
     """``languages.dart``: the same list for the animated Setup window."""
-    lines = ["// Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
+    lines = ["// Written by packaging/languages.py from the files in languages/. Do not edit, run: python packaging/languages.py write", "",
              "/// (code, name in the language itself, English name)", "const setupLanguages = <(String, String, String)>["]
     lines += [f"  ({dart(row['code'])}, {dart(row['name'])}, {dart(row['english'])})," for row in catalog() if row["code"] in setup_codes()]
     return "\n".join([*lines, "];", ""])
@@ -313,19 +332,19 @@ def terminal_texts() -> str:
 def put_into(folder: Path, only: set[str] | None = None) -> Path:
     """Copies the files to ``folder``, on every system with the same bytes as on GitHub (LF)."""
     folder.mkdir(parents=True, exist_ok=True)
-    for path in sorted(FOLDER.glob("*.json")):
+    for path in files():
         if only is None or path.stem in only:
             (folder / path.name).write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
     return folder
 
 
-def checklist(version: str) -> str:
-    """SHA-256 and size of every language file, so that a fetched one is known to be the right one."""
-    files = {}
-    for code in codes():
-        data = (FOLDER / f"{code}.json").read_bytes().replace(b"\r\n", b"\n")
-        files[code] = {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
-    return dumps_readable({"version": version, "files": files})
+def offers(version: str) -> str:
+    """``offers.json`` for the built program: what can be fetched, with SHA-256 and size, so that a fetched file is known to be the right one."""
+    out = []
+    for row in catalog():
+        data = (FOLDER / f"{row['code']}.json").read_bytes().replace(b"\r\n", b"\n")
+        out.append({**row, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)})
+    return dumps_readable({"version": version, "languages": out})
 
 
 def stale() -> list[str]:
@@ -359,12 +378,13 @@ def main(argv: list[str]) -> int:
     elif what == "fold":
         print("taken in: " + (", ".join(fold()) or "nothing"))
         write()
-    elif what == "new" and len(argv) == 2:
-        if argv[1] not in codes():
-            raise SystemExit(f"{argv[1]} needs an entry in languages/catalog.json first")
-        if file_of(argv[1]).exists():
-            raise SystemExit(f"languages/{argv[1]}.json is there already")
-        save(argv[1], load(RESERVE))
+    elif what == "new" and len(argv) == 4:
+        code, name, english = argv[1:]
+        if file_of(code).exists():
+            raise SystemExit(f"languages/{code}.json is there already")
+        # "german": Windows names a language in English
+        save(code, load(RESERVE), {"name": name, "english": english, "locales": [code.lower(), english.lower()], "steam": english.lower()})
+        print(f"languages/{code}.json: look at its first line, then translate")
     elif what == "put" and len(argv) == 2:
         put_into(below(ROOT, argv[1]), set(codes()))
     elif what == "open" and len(argv) == 2:

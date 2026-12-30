@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.5] – 2026-12-30
+
+### Yeni – Diller ve yazı tipleri artık yalnızca klasörlerine bağlı
+- **Koy, hazır:** `languages` klasörüne bir dil dosyası ya da `fonts` klasörüne bir yazı tipi koy, sonraki açılışta seçebilirsin. Sil, gitsin. Başka hiçbir şeyi değiştirmen gerekmez.
+- **Eksik olması dert değil:** bozuk ya da eksik olan sessizce atlanır, yalnızca günlük not alır. Seçilen dil yoksa program İngilizce, o da yoksa bulduğu bir dili konuşur; yazı tipi yoksa standart olanı kullanır. İki klasör de boşken bile açılır.
+- **Her dosya kendi adına konuşur:** dil dosyası kendi adını, yazı yönünü ve sayı biçimini söyler. Merkezi liste kalktı, yani bir dosya diğerlerini tökezletemez.
+- **Kendi dosyaların kalır:** Setup, güncellemeler ve indirmeler onlara dokunmaz. Programın bir dil dosyasını değiştirdiysen, güncelleme onu değiştirmeden önce senin sürümün veri klasöründe saklanır.
+- **Doğrudan klasöre:** “Dilleri yönet” içinde yeni “Klasörü aç” düğmesi var. Diller artık alfabetik sırada, İngilizce en başta.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Eklendi – Tarayıcı uzantısı: Steam sayfalarında pazar değerleri

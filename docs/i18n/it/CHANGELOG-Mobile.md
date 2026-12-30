@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.5] – 2026-12-30
+
+### Novità – Caratteri e lingue seguono il PC
+- **La stessa scelta del PC:** le impostazioni sul telefono mostrano le lingue e i caratteri che si trovano nelle cartelle del PC. L'app in sé non cambia (Android e iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Nessuna modifica propria. Questa versione cambia solo l'app desktop.

@@ -1,7 +1,6 @@
 """Checks the Windows Setup (packaging/installer_combo.iss) against the program's
 own Setup: it must update exactly the program that one installs."""
 
-import json
 import locale
 import re
 import sys
@@ -107,9 +106,11 @@ class SetupLanguagesTest(unittest.TestCase):
         cls.page = (PACK / "language_page.isi").read_text(encoding="utf-8-sig")
 
     def test_every_language_is_copied_only_when_wanted(self):
-        codes = [row["code"] for row in json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]]
+        codes = languages.codes()
         self.assertEqual(re.findall(r"^Source: .*\\([\w-]+)\.json\".*Check: LanguageWanted\('\1'\)$", self.rows, re.M), codes)
         self.assertEqual(re.findall(r"Check: LanguageUnwanted\('([\w-]+)'\)", self.rows), [c for c in codes if c != "en"])
+        self.assertEqual(re.findall(r"^Type: files; Name: \"\{app\}\\languages\\([\w-]+)\.json\"$", self.rows, re.M), codes)
+        self.assertNotIn("filesandordirs; Name: \"{app}\\languages\"", self.rows + self.py)      # a file of one's own stays
         self.assertIn('Excludes: "\\languages\\*"', self.py)       # else the big entry would bring them all
 
     def test_both_setups_ask(self):

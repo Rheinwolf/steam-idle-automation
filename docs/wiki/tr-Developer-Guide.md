@@ -53,11 +53,10 @@ Mağaza araması her içerik türü için bir kez çalışır (`stream_all_kinds
 
 Masaüstü uygulamasının bütün metinleri `languages/<code>.json` içindedir; dil başına bir dosya, konulara göre sıralı. Yeni bir dil için kod gerekmez:
 
-1. `languages/catalog.json` dosyasına bir satır ekle: kodu, kendi adı, İngilizce adı ve sistemlerin ona verdiği ad.
-2. `python packaging/languages.py new <code>` İngilizce metinlerle dosyayı oluşturur.
-3. Çevir ve `{süslü parantez}` içindeki her şeyi olduğu gibi bırak. `python packaging/languages.py open <code>` neyin eksik olduğunu gösterir.
-4. `python packaging/languages.py write`, ardından `check`. Bu, dili kurulumlara da ekler.
-5. Telefon uygulamalarının, tarayıcı eklentisinin ve bu wikinin kendi metinleri vardır; sonradan gelebilirler.
+1. `python packaging/languages.py new <code> <ad> <İngilizce ad>` İngilizce metinlerle dosyayı oluşturur. İlk satırı dilin adını ve sistemlerin ona ne dediğini söyler; başka liste yoktur (3.6.5).
+2. Çevir ve `{süslü parantez}` içindeki her şeyi olduğu gibi bırak. `python packaging/languages.py open <code>` neyin eksik olduğunu gösterir.
+3. `python packaging/languages.py write`, ardından `check`. Bu, dili kurulumlara da ekler.
+4. Telefon uygulamalarının, tarayıcı eklentisinin ve bu wikinin kendi metinleri vardır; sonradan gelebilirler.
 
 ## Bu wiki'yi güncel tutmak
 

@@ -9,7 +9,6 @@ folder is a temporary one, and games, covers and numbers below are invented. Nee
 """
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import sys
@@ -19,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
-LANGS = [language["code"] for language in json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]]
+LANGS = sorted(path.stem for path in (ROOT / "languages").glob("*.json"))
 SCENES = ("playtime", "achievements", "free-packages", "statistics", "designs")
 SIZE, SCALE = (1360, 860), "1.25"
 FIRST = 7_700_001            # no real AppIDs

@@ -4,6 +4,17 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.5] – 2026-12-30
+
+### Nieuw – Talen en lettertypen hangen alleen nog aan hun mappen
+- **Erin leggen en het is er:** leg een taalbestand in `languages` of een lettertype in `fonts` en je kunt het na de volgende start kiezen. Verwijder het en het is weg. Verder hoeft er niets te veranderen.
+- **Iets kwijt is geen drama:** wat kapot is of ontbreekt, wordt zonder een woord overgeslagen, alleen het logboek noteert het. Ontbreekt de gekozen taal, dan spreekt het programma Engels en anders een taal die het vindt; ontbreekt het lettertype, dan neemt het het standaardlettertype. Het start zelfs als beide mappen leeg zijn.
+- **Elk bestand spreekt voor zichzelf:** een taalbestand noemt zijn naam, schrijfrichting en getalnotatie. De centrale lijst is weg, dus één bestand laat de andere niet meer struikelen.
+- **Je eigen bestanden blijven:** Setup, updates en ophalen laten ze met rust. Heb je een taalbestand van het programma aangepast, dan wordt jouw versie in de gegevensmap bewaard voordat een update die vervangt.
+- **Meteen naar de map:** “Talen beheren” heeft de nieuwe knop “Map openen”. De talen staan nu op alfabet, met Engels bovenaan.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Toegevoegd – Browserextensie: marktwaarden op de pagina's van Steam

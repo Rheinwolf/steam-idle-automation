@@ -113,7 +113,7 @@ def options_from(settings: object) -> dict:
         elif key in CHOICES:
             out[key] = raw if raw in CHOICES[key] else default
         elif key == "update_log_language":
-            out[key] = raw if isinstance(raw, str) and re.fullmatch(r"[a-z]{2}(-[A-Z]{2})?", raw) else ""
+            out[key] = raw if isinstance(raw, str) and re.fullmatch(r"[A-Za-z0-9]{2,12}(-[A-Za-z0-9]{1,12}){0,3}", raw) else ""
         else:
             low, high = LIMITS[key]
             try:

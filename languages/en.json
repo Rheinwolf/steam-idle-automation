@@ -1,5 +1,5 @@
 {
-  "about": {"code": "en", "name": "English", "english": "English"},
+  "about": {"name": "English", "english": "English", "locales": ["en", "english"], "steam": "english"},
   "texts": {
     "accounts": {
       "acc_add_hint": "Add an account: in Steam choose “Change account” (not “Sign out”), sign in once and tick “Remember me”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} could not be fetched, there is no connection to GitHub. The program tries again by itself.",
       "lang_fetch": "Fetch",
       "lang_fetching": "{name} is being fetched …",
-      "lang_hint": "Every language is a file of its own. What is missing is fetched from GitHub (about half a megabyte) and works without an administrator. English always stays as a reserve.",
+      "lang_folder": "Open folder",
+      "lang_hint": "Every language is one file. Put one more into the folder and it is there after the next start; a broken one is skipped. What is missing is fetched from GitHub (about half a megabyte) and works without an administrator. English always stays as a reserve.",
       "lang_keep_folder": "{name} is in the program folder, and that is write-protected. The Setup can remove it.",
       "lang_keep_in_use": "{name} is in use or part of the program and stays.",
+      "lang_keep_own": "{name} is a file of yours. The program does not delete it, you can do that in the folder.",
       "lang_manage": "Manage languages …",
       "lang_on_pc": "On this PC ({n} of {all}): {names}",
       "lang_pick_first": "Pick one or more languages in the list first.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "fetched later",
       "lang_state_inside": "part of the program",
       "lang_state_none": "not installed",
+      "lang_state_own": "your own file",
       "lang_state_program": "installed",
       "lang_state_reserve": "always there",
       "lang_system": "Your system language {name} is not installed, so the program speaks English. \"Manage languages\" fetches it.",

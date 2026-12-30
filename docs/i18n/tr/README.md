@@ -560,6 +560,7 @@ steam-idle serve playtime
 | 3.6.2 | Diller kalıyor, çıkarılan sürücüdeki modlar kaybolmuyor, programlar güvenle açılıyor | ✅ |
 | 3.6.3 | Beş yeni dil: Endonezce, Vietnamca, Tayca, Bengalce ve Urduca | ✅ |
 | 3.6.4 | Tarayıcı uzantısı: Steam sayfalarında pazar değerleri | ✅ |
+| 3.6.5 | Diller ve yazı tipleri artık yalnızca klasörlerine bağlı | ✅ |
 
 ## Topluluk
 

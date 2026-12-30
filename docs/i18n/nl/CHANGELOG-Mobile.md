@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.6.5] – 2026-12-30
+
+### Nieuw – Lettertypen en talen volgen de pc
+- **Dezelfde keuze als op de pc:** de instellingen op de telefoon tonen de talen en lettertypen die in de mappen van de pc staan. De app zelf is niet veranderd (Android en iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.

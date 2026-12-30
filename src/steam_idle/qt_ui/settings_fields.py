@@ -580,8 +580,10 @@ _RGB_COLORS = (("app", "rgb_like_window"), *_pairs("qt_glow_colors_", rgb_sync.C
 _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
            *_pairs("cli_start_", ("both", "resume", "none")))
-_LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
-_LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "@" + code) for code in LANGUAGE_NAMES))
+# v3.6.5: what is in the folders, looked up when somebody opens the list
+_LOG_LANGUAGES = language_files.Live(lambda: (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items())))
+_LANGUAGES = language_files.Live(lambda: (("", AUTO_LANGUAGE_LABEL), *((code, "@" + code) for code in LANGUAGE_NAMES)))
+
 
 def _chat_choice(key: str, prefix: str) -> Field:
     """Spans of time of the messenger; 0 = never."""
@@ -2430,8 +2432,8 @@ def _own_glow(s: Settings) -> bool:
 
 # v3.1.5: the page for designs and zoom as data, for the phone. The window draws it itself (``LookSettingsPage``).
 def _fonts(usual: str) -> tuple:
-    """The fonts that come with the program; all others are chosen in the window "Fonts"."""
-    return (("", usual), *((name, "=" + name) for name in font_store.SHIPPED_FONTS))
+    """The fonts in the folders ``fonts`` and ``own_fonts``; all others are chosen in the window "Fonts"."""
+    return language_files.Live(lambda: (("", usual), *((name, "=" + name) for name in font_store.families())))
 
 
 LOOK = Group("look", "qt_settings_title", "PALETTE", (

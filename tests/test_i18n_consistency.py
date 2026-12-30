@@ -5,7 +5,6 @@ in one language would leave that text in English – only for users of that lang
 catches both before a release. The checks themselves are in ``packaging/languages.py``, so a
 translator can run them without the tests.
 """
-import json
 import re
 import sys
 import tempfile
@@ -49,23 +48,15 @@ class I18nConsistencyTest(unittest.TestCase):
 
 
 class ToolTest(unittest.TestCase):
-    """The checks find what they are for, and a new language needs a file and an entry, nothing else."""
+    """The checks find what they are for, and a new language needs a file, nothing else."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.folder = languages.put_into(Path(self.tmp.name) / "languages", {"catalog", "en", "de"})
-        raw = json.loads((self.folder / "catalog.json").read_text("utf-8"))
-        raw["languages"] = [row for row in raw["languages"] if row["code"] in ("en", "de")]
-        self.catalog = raw
-        self.save_catalog()
-        for name, value in (("FOLDER", self.folder), ("CATALOG", self.folder / "catalog.json")):
-            patch = mock.patch.object(languages, name, value)
-            patch.start()
-            self.addCleanup(patch.stop)
-
-    def save_catalog(self):
-        (self.folder / "catalog.json").write_text(json.dumps(self.catalog), "utf-8")
+        self.folder = languages.put_into(Path(self.tmp.name) / "languages", {"en", "de"})
+        patch = mock.patch.object(languages, "FOLDER", self.folder)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def test_nothing_outside_the_folder(self):
         self.assertEqual(languages.file_of("de"), self.folder / "de.json")
@@ -96,15 +87,16 @@ class ToolTest(unittest.TestCase):
 
     def test_a_new_language(self):
         with self.assertRaises(SystemExit):
-            languages.main(["new", "id"])
-        self.catalog["languages"].append({"code": "id", "name": "Bahasa Indonesia", "english": "Indonesian", "locales": ["id", "indonesian"]})
-        self.save_catalog()
-        self.assertEqual(languages.problems(), ["id: in the catalog, but there is no languages/id.json"])
-        self.assertEqual(languages.main(["new", "id"]), 0)
+            languages.main(["new", "de", "Deutsch", "German"])
+        self.assertEqual(languages.main(["new", "sv", "Svenska", "Swedish"]), 0)
         self.assertEqual(languages.problems(), [])
-        self.assertGreater(len(languages.still_english("id")), 6000)        # all of it waits for a translation
+        self.assertEqual([(row["code"], row["steam"], row["locales"]) for row in languages.catalog()][-1], ("sv", "swedish", ("sv", "swedish")))
+        self.assertGreater(len(languages.still_english("sv")), 6000)        # all of it waits for a translation
         self.assertLess(len(languages.still_english("de")), 700)
-        self.assertIn("languages\\id.json", languages.setup_text())
+        self.assertIn("languages\\sv.json", languages.setup_text())
+        languages.save("sv", languages.load("sv"), {"name": "Deutsch", "english": "Swedish", "steam": "swedish", "colour": 1})
+        self.assertEqual(languages.problems(), ["de: another language has the same name", "sv: another language has the same name",
+                                                "sv: the first line does not say its locales", "sv: colour in the first line means nothing"])
 
     def test_a_module_is_taken_in(self):
         module = Path(self.tmp.name) / "i18n_sample.py"

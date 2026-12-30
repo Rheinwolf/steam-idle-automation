@@ -207,7 +207,7 @@ class GuideDialog(MessageBoxBase):
 
     def _make_start(self, body: QWidget, lay: QVBoxLayout) -> None:
         self._row("start", "language", body, lay)
-        if self.s.language and not language_files.available(self.s.language):
+        if self.s.language in LANGUAGE_NAMES and not language_files.available(self.s.language):
             lay.addWidget(self._note(self.t("lang_fetching", name=LANGUAGE_NAMES[self.s.language]), body))
         elif self.t.language != self.started_in:
             lay.addWidget(self._note(self.t("sg_restarts"), body))

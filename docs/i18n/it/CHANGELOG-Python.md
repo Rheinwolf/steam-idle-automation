@@ -4,6 +4,17 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.5] – 2026-12-30
+
+### Novità – Lingue e caratteri dipendono solo dalle loro cartelle
+- **Lo metti dentro e c'è:** metti un file di lingua in `languages` o un carattere in `fonts` e potrai sceglierlo dal prossimo avvio. Se lo cancelli, sparisce. Non serve cambiare altro.
+- **Se manca qualcosa non è un dramma:** ciò che è rovinato o assente viene saltato senza una parola, lo annota solo il registro. Se manca la lingua scelta, il programma parla inglese, altrimenti una che trova; se manca il carattere, usa quello standard. Parte perfino con le due cartelle vuote.
+- **Ogni file parla per sé:** un file di lingua dice il suo nome, la direzione di scrittura e come scrive i numeri. L'elenco centrale non c'è più, quindi un file non può far inciampare gli altri.
+- **I tuoi file restano:** Setup, aggiornamenti e download non li toccano. Se hai modificato un file di lingua del programma, la tua versione viene conservata nella cartella dei dati prima che un aggiornamento la sostituisca.
+- **Dritto alla cartella:** “Gestisci lingue” ha il nuovo pulsante “Apri cartella”. Le lingue ora sono in ordine alfabetico, con l'inglese per primo.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Aggiunto – Estensione del browser: valori di mercato sulle pagine di Steam

@@ -53,11 +53,10 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 桌面应用的所有文字都在 `languages/<code>.json` 中，每种语言一个文件，按主题排列。新语言不需要写代码：
 
-1. 在 `languages/catalog.json` 中加一行：代码、本语言名称、英语名称以及各系统对它的称呼。
-2. `python packaging/languages.py new <code>` 会创建含英语文字的文件。
-3. 进行翻译，`{花括号}` 中的内容保持不变。`python packaging/languages.py open <code>` 会显示还缺什么。
-4. 先运行 `python packaging/languages.py write`，再运行 `check`。这样安装程序里也会有该语言。
-5. 手机应用、浏览器扩展和本 Wiki 有各自的文字，可以以后再跟上。
+1. `python packaging/languages.py new <code> <名称> <英文名称>` 会生成带英文文本的文件。第一行写明语言的名称以及各系统对它的叫法；没有别的列表（3.6.5）。
+2. 进行翻译，`{花括号}` 中的内容保持不变。`python packaging/languages.py open <code>` 会显示还缺什么。
+3. 先运行 `python packaging/languages.py write`，再运行 `check`。这样安装程序里也会有该语言。
+4. 手机应用、浏览器扩展和本 Wiki 有各自的文字，可以以后再跟上。
 
 ## 保持本 Wiki 最新
 

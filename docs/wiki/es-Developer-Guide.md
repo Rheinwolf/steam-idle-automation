@@ -53,11 +53,10 @@ La búsqueda en la Store se ejecuta una vez por tipo de contenido (`stream_all_k
 
 Todos los textos de la app de escritorio están en `languages/<code>.json`, un archivo por idioma, ordenados por tema. Un idioma nuevo no necesita código:
 
-1. Añade una línea a `languages/catalog.json`: su código, su propio nombre, su nombre en inglés y cómo lo llaman los sistemas.
-2. `python packaging/languages.py new <code>` crea el archivo con los textos en inglés.
-3. Traduce y deja como está todo lo que va entre `{llaves}`. `python packaging/languages.py open <code>` muestra lo que aún falta.
-4. `python packaging/languages.py write` y luego `check`. Esto también añade el idioma a los Setups.
-5. Las apps móviles, la extensión del navegador y este wiki tienen sus propios textos y pueden seguir más tarde.
+1. `python packaging/languages.py new <code> <nombre> <nombre en inglés>` crea el archivo con los textos en inglés. Su primera línea dice cómo se llama el idioma y cómo lo llaman los sistemas; no hay otra lista (3.6.5).
+2. Traduce y deja como está todo lo que va entre `{llaves}`. `python packaging/languages.py open <code>` muestra lo que aún falta.
+3. `python packaging/languages.py write` y luego `check`. Esto también añade el idioma a los Setups.
+4. Las apps móviles, la extensión del navegador y este wiki tienen sus propios textos y pueden seguir más tarde.
 
 ## Mantener esta wiki al día
 

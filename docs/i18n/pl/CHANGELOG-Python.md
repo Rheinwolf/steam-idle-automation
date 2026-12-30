@@ -4,6 +4,17 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.5] – 2026-12-30
+
+### Nowość – Języki i czcionki zależą już tylko od swoich folderów
+- **Wrzucasz i jest:** włóż plik językowy do `languages` albo czcionkę do `fonts`, a po następnym uruchomieniu możesz je wybrać. Usuniesz plik i znika. Niczego więcej nie trzeba zmieniać.
+- **Brak to nie dramat:** to, co uszkodzone lub czego nie ma, jest po cichu pomijane, notuje to tylko dziennik. Gdy brakuje wybranego języka, program mówi po angielsku, a w ostateczności w dowolnym znalezionym; gdy brakuje czcionki, bierze standardową. Uruchamia się nawet przy obu pustych folderach.
+- **Każdy plik mówi sam za siebie:** plik językowy podaje swoją nazwę, kierunek pisma i zapis liczb. Centralnej listy już nie ma, więc jeden plik nie wywróci pozostałych.
+- **Twoje pliki zostają:** Setup, aktualizacje i pobieranie ich nie ruszają. Jeśli zmienisz plik językowy programu, twoja wersja trafia do folderu danych, zanim aktualizacja ją zastąpi.
+- **Prosto do folderu:** „Zarządzaj językami” ma nowy przycisk „Otwórz folder”. Języki są teraz ułożone alfabetycznie, z angielskim na początku.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Dodano – Rozszerzenie przeglądarki: wartości rynkowe na stronach Steam

@@ -143,9 +143,8 @@ class FontsDialog(ToolDialog):
         self.status.setText(self.t("fonts_reading"))
         self.round += 1                 # an older round that is still reading other folders has nothing more to say
         now = self.round
-        mine = fs.loaded_dir()
-        folders = [mine, *map(Path, self.s.font_folders)]
-        skip = {str(mine / fs.folder_name(f.family)) for f in self.known if f.source == fs.LOADED}
+        fs.changed()
+        folders, skip = [*fs.roots(), *map(Path, self.s.font_folders)], fs.listed(self.known)
         kinds, index = {f.family.casefold(): f.kind for f in self.known}, Path(cfg.CACHE_DIR) / fs.INDEX_FILE
         in_background(self, lambda: fs.scan(folders, index, kinds, skip=skip, stop=lambda: self.stopped.is_set() or self.round != now),
                       lambda got: self._read(got, now))
@@ -159,7 +158,7 @@ class FontsDialog(ToolDialog):
         self.own, broken = got
         self._merge()
         if broken:
-            self.status.setText(self.status.text() + " · " + self.t("fonts_broken", n=broken))
+            self.win.live.engine.log("[fonts] " + self.t("fonts_broken", n=broken))      # skipped, nothing to worry about
 
     def _merge(self) -> None:
         self.fonts = fs.merge(self.known, self.own, self.installed)

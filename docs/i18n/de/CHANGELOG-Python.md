@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.5] – 2026-12-30
+
+### Neu – Sprachen und Schriften hängen nur noch an ihren Ordnern
+- **Reinlegen, und es ist da:** Leg eine Sprachdatei in `languages` oder eine Schrift in `fonts`, und du kannst sie nach dem nächsten Start auswählen. Lösch sie, und sie ist weg. Sonst muss nichts geändert werden.
+- **Fehlt etwas, ist das kein Drama:** Kaputtes und Fehlendes wird wortlos übersprungen, nur das Protokoll notiert es. Fehlt die gewählte Sprache, spricht das Programm Englisch, sonst irgendeine, die es findet; fehlt die Schrift, nimmt es die Standardschrift. Es startet sogar, wenn beide Ordner leer sind.
+- **Jede Datei spricht für sich selbst:** Eine Sprachdatei nennt ihren Namen, ihre Schreibrichtung und ihre Zahlenschreibweise. Die zentrale Liste ist weg, also bringt keine Datei mehr die anderen zu Fall.
+- **Deine eigenen Dateien bleiben:** Setup, Updates und Nachladen lassen sie in Ruhe. Hast du eine Sprachdatei des Programms geändert, wird deine Fassung im Datenordner aufgehoben, bevor ein Update sie ersetzt.
+- **Direkt in den Ordner:** „Sprachen verwalten“ hat den neuen Knopf „Ordner öffnen“. Die Sprachen stehen jetzt alphabetisch, Englisch zuerst.
+
+- **Tests:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Neu – Browser-Erweiterung: Marktwerte auf den Seiten von Steam

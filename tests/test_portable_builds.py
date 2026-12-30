@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import shutil
+import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,6 +58,36 @@ class OldEnoughLinuxTest(unittest.TestCase):
         job = RELEASE.split("  build-linux:\n", 1)[1].split("\n  build-linux-setup:", 1)[0]
         self.assertNotIn("os: ubuntu-latest", job)
         self.assertIn("os: ubuntu-24.04\n", job)
+
+
+@unittest.skipUnless(sys.platform.startswith("linux"), "the script is for Linux")
+class InstallScriptTest(unittest.TestCase):
+    def test_one_s_own_languages_and_fonts_stay(self):
+        """v3.6.5: the script replaces the whole program, but not what somebody put into these two folders."""
+        build, folder = _load_build(), Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        new = folder / "new"
+        for name, text in (("SteamIdleAutomation", "#!/bin/sh"), ("languages/en.json", "new"), ("fonts/Inter/a.ttf", "new")):
+            (new / name).parent.mkdir(parents=True, exist_ok=True)
+            (new / name).write_text(text)
+        with mock.patch.object(build, "DIST", folder), mock.patch.object(build, "BUILD", folder / "build"):
+            archive = build.build_linux_tarball("1.2.3", new)
+        with tarfile.open(archive) as tar:
+            tar.extractall(folder / "out", filter="data")
+        script, home = next((folder / "out").glob("*/install.sh")), folder / "home"
+        app = home / ".local" / "share" / "steam-idle-automation"
+        env = {"HOME": str(home), "PATH": os.environ["PATH"]}
+        for _again in range(2):
+            subprocess.run(["bash", script], env=env, check=True, capture_output=True)
+            (app / "languages" / "en.json").write_text("old")
+            (app / "old.so").write_text("old")
+            for name in ("languages/my own.json", "fonts/Mine/deep/b.ttf"):
+                (app / name).parent.mkdir(parents=True, exist_ok=True)
+                (app / name).write_text("mine")
+        subprocess.run(["bash", script], env=env, check=True, capture_output=True)
+        there = {p.relative_to(app).as_posix(): p.read_text() for p in app.rglob("*") if p.is_file() and p.parent != app}
+        self.assertEqual(there, {"languages/en.json": "new", "languages/my own.json": "mine", "fonts/Inter/a.ttf": "new", "fonts/Mine/deep/b.ttf": "mine"})
+        self.assertFalse((app / "old.so").exists() or app.with_name(app.name + ".keep").exists())
 
 
 class AppImageFolderTest(unittest.TestCase):

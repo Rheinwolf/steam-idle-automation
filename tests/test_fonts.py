@@ -10,6 +10,7 @@ import unittest
 import urllib.error
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -192,8 +193,69 @@ class ListTest(Folder):
         path = str(self.mine / "mono" / file_of("VT323").name)
         self.assertEqual(fs.files_of("Inter")[0], file_of("Inter"))
         self.assertEqual(fs.files_of("No such font", [path, str(self.root / "gone.ttf")]), ())
-        with mock.patch.object(fs, "shipped", lambda: self.root):
+        with mock.patch.object(fs, "roots", lambda: []):
             self.assertEqual(fs.files_of("VT323", [path]), (Path(path),))
+
+
+class OnlyTheFoldersTest(Folder):
+    """v3.6.5: what is in the folders is what there is to choose, with or without a catalogue, and nothing complains."""
+
+    def setUp(self):
+        super().setUp()
+        self.fonts, self.own = self.root / "fonts", self.root / "own_fonts"
+        self.fonts.mkdir()
+        for name, value in (("_places", lambda: [self.fonts]), ("loaded_dir", lambda: self.own)):
+            patch = mock.patch.object(fs, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        fs.changed()
+        self.addCleanup(fs.changed)
+
+    def put(self, family, where):
+        where.mkdir(parents=True, exist_ok=True)
+        fs.changed()
+        return Path(shutil.copy(file_of(family), where))
+
+    def test_a_file_more_is_a_font_more(self):
+        self.assertEqual((fs.families(), fs.catalogue(), fs.files_of("Lora"), fs.present()), ([], [], (), []))
+        loose = self.put("Lora", self.fonts)
+        named = self.put("Caveat", self.fonts / "whatever I like" / "deeper")
+        shipped = self.put("Inter", self.fonts / "Inter")
+        loaded = self.put("VT323", self.own / "VT323")
+        self.put("Noto Sans Thai", self.fonts)                          # only fills gaps, nobody chooses it
+        self.assertEqual(fs.families(), ["Caveat", "Inter", "Lora", "VT323"])
+        for family, path in (("Lora", loose), ("Caveat", named), ("Inter", shipped), ("VT323", loaded)):
+            self.assertEqual(fs.files_of(family), (path,), family)
+        self.assertEqual({f.family for f in fs.present(cache=self.root / "index.json")}, {"Caveat", "Inter", "Lora", "VT323", "Noto Sans Thai"})
+        loose.unlink()
+        fs.changed()
+        self.assertEqual((fs.families(), fs.files_of("Lora")), (["Caveat", "Inter", "VT323"], ()))
+
+    def test_a_broken_one_is_as_good_as_none(self):
+        whole = self.put("Lato", self.fonts / "Lato")
+        half = self.put("Lora", self.fonts / "Lora")
+        half.write_bytes(half.read_bytes()[:-5000])
+        (self.fonts / "Lato" / "Lato-Aaa.ttf").write_bytes(b"nope" * 99)
+        (self.fonts / "Empty.otf").write_bytes(b"")
+        shutil.copy(FONTS / fs.CATALOGUE, self.fonts)
+        fs.changed()
+        self.assertEqual((fs.families(), fs.files_of("Lato"), fs.files_of("Lora")), (["Lato"], (whole,), ()))
+        rows = {f.family: f for f in fs.catalogue()}
+        self.assertEqual([rows[n].source for n in ("Lato", "Lora", "Inter")], [fs.BUNDLED, fs.WEB, fs.WEB])       # offered again
+
+    def test_a_broken_catalogue_takes_no_font_away(self):
+        self.put("Lato", self.fonts / "Lato")
+        (self.fonts / fs.CATALOGUE).write_text('{"families": [', encoding="utf-8")
+        self.assertEqual((fs.families(), fs.catalogue()), (["Lato"], []))
+
+    def test_what_a_new_language_needs(self):
+        about = {"xa": ("thai",), "xb": ("nonsense",), "xc": ()}
+        catalog = {code: SimpleNamespace(scripts=scripts, name={"xc": "Ελληνικά"}.get(code, code)) for code, scripts in about.items()}
+        with mock.patch("steam_idle.language_files.catalog", lambda: catalog):
+            self.assertIn("thai", ff.needs("xa"))
+            self.assertIn("greek", ff.needs("xc"))
+            for code in (*about, "no such language", ""):
+                self.assertTrue(set(ff.needs(code)) <= set(ff.PROBES), code)
 
 
 class LoadTest(Folder):
@@ -272,7 +334,7 @@ class SettingsTest(Folder):
         from steam_idle import remote_settings as rs
         from steam_idle.qt_ui import settings_fields as sf
         field = next(f for g in (*sf.GROUPS, sf.LOOK) for _s, f in g.items() if getattr(f, "key", "") == "qt_font")
-        self.assertEqual([v for v, _k in field.choices], ["", *fs.SHIPPED_FONTS])
+        self.assertEqual([v for v, _k in field.choices], ["", *sorted(fs.SHIPPED_FONTS, key=str.casefold)])
         for value, more in (("Lora", 0), ("My own", 1)):
             desk = rs.Desk(Settings(language="en", qt_font=value), "en", store=lambda *_a: None, playing=lambda: False, log=lambda _t: None)
             row = next(i for s in desk.page("look", rs.Asker("admin"))["sections"] for i in s["items"] if i.get("key") == "qt_font")

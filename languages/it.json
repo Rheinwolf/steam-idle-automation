@@ -1,5 +1,5 @@
 {
-  "about": {"code": "it", "name": "Italiano", "english": "Italian"},
+  "about": {"name": "Italiano", "english": "Italian", "locales": ["it", "italian"], "steam": "italian", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Aggiungere un account: in Steam scegli “Cambia account” (non “Esci”), accedi una volta e spunta “Ricordami”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "Impossibile scaricare {name}, GitHub non è raggiungibile. Il programma riprova da solo.",
       "lang_fetch": "Scarica",
       "lang_fetching": "Scaricamento di {name} …",
-      "lang_hint": "Ogni lingua è un file a sé. Ciò che manca viene scaricato da GitHub (circa mezzo megabyte), anche senza amministratore. L’inglese resta sempre come riserva.",
+      "lang_folder": "Apri cartella",
+      "lang_hint": "Ogni lingua è un file. Mettine un altro nella cartella e ci sarà dal prossimo avvio; ciò che è danneggiato viene saltato. Ciò che manca viene scaricato da GitHub (circa mezzo megabyte), anche senza amministratore. L’inglese resta sempre come riserva.",
       "lang_keep_folder": "{name} è nella cartella del programma, protetta da scrittura. Il Setup può rimuoverlo.",
       "lang_keep_in_use": "{name} è in uso o fa parte del programma e resta.",
+      "lang_keep_own": "{name} è un file tuo. Il programma non lo elimina, puoi farlo nella cartella.",
       "lang_manage": "Gestisci lingue …",
       "lang_on_pc": "Su questo PC ({n} di {all}): {names}",
       "lang_pick_first": "Scegli prima una o più lingue nell’elenco.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "scaricata dopo",
       "lang_state_inside": "parte del programma",
       "lang_state_none": "non installata",
+      "lang_state_own": "file tuo",
       "lang_state_program": "installata",
       "lang_state_reserve": "sempre presente",
       "lang_system": "La lingua del sistema, {name}, non è installata, quindi il programma parla inglese. «Gestisci lingue» la scarica.",

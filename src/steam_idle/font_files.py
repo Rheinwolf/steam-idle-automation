@@ -7,6 +7,7 @@ the same code, so both say the same about a font.
 from __future__ import annotations
 
 import struct
+import unicodedata
 from bisect import bisect_right
 from dataclasses import dataclass
 from pathlib import Path
@@ -81,7 +82,20 @@ class FontInfo:
 
 
 def needs(language: str) -> tuple[str, ...]:
-    return NEEDS.get(language) or NEEDS.get(language.split("-")[0]) or _OTHER
+    """What the file of the language says, else what we know about it, else the letters of its own name (v3.6.5)."""
+    from . import language_files
+
+    about = language_files.catalog().get(language)
+    said = tuple(s for s in about.scripts if s in PROBES) if about else ()
+    return said or NEEDS.get(language) or NEEDS.get(language.split("-")[0]) or (script_of(about.name) if about else ()) or _OTHER
+
+
+def script_of(text: str) -> tuple[str, ...]:
+    """The script most letters of a name are in; () for Latin ones. By the names Unicode gives them: "THAI CHARACTER KO KAI"."""
+    found = [unicodedata.name(c, "").split(" ", 1)[0].casefold() for c in text if c.isalpha()]
+    word = max(found, key=found.count, default="")
+    return ("japanese",) if word in ("hiragana", "katakana") else ("korean",) if word == "hangul" else ("chinese_s",) if word == "cjk" \
+        else (word,) if word in PROBES and word != "latin" else ()
 
 
 def covers(scripts: Iterable[str], language: str) -> bool:
@@ -103,6 +117,17 @@ def _tables(f: BinaryIO) -> dict[bytes, tuple[int, int]]:
     f.seek(start + 12)
     raw = f.read(16 * count)
     return {raw[i:i + 4]: struct.unpack(">II", raw[i + 8:i + 16]) for i in range(0, len(raw) - 15, 16)}
+
+
+def whole(path: Path) -> bool:
+    """A quick look, a few hundred bytes: is it a font, and is its end there? For lists that must not wait."""
+    try:
+        with open(path, "rb") as f:
+            tables = _tables(f)
+            size = f.seek(0, 2)
+    except (OSError, NotAFont, struct.error):
+        return False
+    return bool(tables) and all(at + length <= size for at, length in tables.values())
 
 
 def _table(f: BinaryIO, tables: dict[bytes, tuple[int, int]], tag: bytes) -> bytes:

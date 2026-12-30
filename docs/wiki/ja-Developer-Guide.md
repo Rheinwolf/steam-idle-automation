@@ -53,11 +53,10 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 デスクトップアプリの文章はすべて `languages/<code>.json` にあり、言語ごとに 1 ファイル、テーマ別に並んでいます。新しい言語にコードは要りません:
 
-1. `languages/catalog.json` に 1 行追加します: コード、その言語での名前、英語名、各システムでの呼び名。
-2. `python packaging/languages.py new <code>` で英語の文章が入ったファイルができます。
-3. 翻訳します。`{波かっこ}` の中はそのまま残します。`python packaging/languages.py open <code>` で残りが分かります。
-4. `python packaging/languages.py write`、続けて `check`。これでセットアップにも追加されます。
-5. スマホアプリ、ブラウザー拡張、この Wiki は別の文章を使うので、あとから追加できます。
+1. `python packaging/languages.py new <code> <名前> <英語名>` で英語の文章が入ったファイルができます。最初の行に言語の名前と各システムでの呼び名が入ります。ほかに一覧はありません (3.6.5)。
+2. 翻訳します。`{波かっこ}` の中はそのまま残します。`python packaging/languages.py open <code>` で残りが分かります。
+3. `python packaging/languages.py write`、続けて `check`。これでセットアップにも追加されます。
+4. スマホアプリ、ブラウザー拡張、この Wiki は別の文章を使うので、あとから追加できます。
 
 ## この Wiki を最新に保つ
 

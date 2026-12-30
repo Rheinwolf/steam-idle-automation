@@ -1,5 +1,5 @@
 {
-  "about": {"code": "ko", "name": "한국어", "english": "Korean"},
+  "about": {"name": "한국어", "english": "Korean", "locales": ["ko", "korean"], "steam": "koreana"},
   "texts": {
     "accounts": {
       "acc_add_hint": "계정 추가: Steam에서 “계정 변경”을 선택하고(“로그아웃” 아님) 한 번 로그인한 뒤 “로그인 정보 저장”을 선택하세요.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name}을(를) 가져오지 못했습니다. GitHub에 연결할 수 없습니다. 프로그램이 스스로 다시 시도합니다.",
       "lang_fetch": "가져오기",
       "lang_fetching": "{name} 가져오는 중 …",
-      "lang_hint": "언어마다 파일이 하나씩 있습니다. 없는 언어는 GitHub에서 가져오며 (약 0.5MB) 관리자 권한이 필요 없습니다. 영어는 항상 예비로 남습니다.",
+      "lang_folder": "폴더 열기",
+      "lang_hint": "언어마다 파일이 하나씩 있습니다. 폴더에 하나 더 넣으면 다음 시작 후에 고를 수 있고, 손상된 것은 건너뜁니다. 없는 언어는 GitHub에서 가져오며 (약 0.5MB) 관리자 권한이 필요 없습니다. 영어는 항상 예비로 남습니다.",
       "lang_keep_folder": "{name}은(는) 쓰기 금지된 프로그램 폴더에 있습니다. 설치 프로그램으로 제거할 수 있습니다.",
       "lang_keep_in_use": "{name}은(는) 사용 중이거나 프로그램의 일부라서 그대로 둡니다.",
+      "lang_keep_own": "{name}은(는) 직접 넣은 파일입니다. 프로그램은 지우지 않으며, 폴더에서 지울 수 있습니다.",
       "lang_manage": "언어 관리 …",
       "lang_on_pc": "이 PC에 있는 언어 ({n}/{all}): {names}",
       "lang_pick_first": "먼저 목록에서 언어를 선택하세요.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "나중에 가져옴",
       "lang_state_inside": "프로그램에 포함",
       "lang_state_none": "설치 안 됨",
+      "lang_state_own": "내 파일",
       "lang_state_program": "설치됨",
       "lang_state_reserve": "항상 있음",
       "lang_system": "시스템 언어 {name}이(가) 설치되어 있지 않아 영어로 표시합니다. \"언어 관리\"에서 가져올 수 있습니다.",

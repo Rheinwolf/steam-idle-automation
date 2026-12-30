@@ -1,5 +1,5 @@
 {
-  "about": {"code": "pl", "name": "Polski", "english": "Polish"},
+  "about": {"name": "Polski", "english": "Polish", "locales": ["pl", "polish"], "steam": "polish", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Dodawanie konta: w Steam wybierz „Zmień konto” (nie „Wyloguj”), zaloguj się raz i zaznacz „Zapamiętaj mnie”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "Nie udało się pobrać: {name}. GitHub jest nieosiągalny. Program sam spróbuje ponownie.",
       "lang_fetch": "Pobierz",
       "lang_fetching": "Pobieranie: {name} …",
-      "lang_hint": "Każdy język to osobny plik. Brakujący jest pobierany z GitHuba (około pół megabajta), także bez administratora. Angielski zawsze zostaje w rezerwie.",
+      "lang_folder": "Otwórz folder",
+      "lang_hint": "Każdy język to jeden plik. Włóż kolejny do folderu, a będzie dostępny po następnym uruchomieniu; uszkodzone pliki są pomijane. Brakujący jest pobierany z GitHuba (około pół megabajta), także bez administratora. Angielski zawsze zostaje w rezerwie.",
       "lang_keep_folder": "{name}: plik leży w folderze programu, a ten jest chroniony przed zapisem. Usunie go instalator.",
       "lang_keep_in_use": "{name}: język jest używany albo należy do programu, więc zostaje.",
+      "lang_keep_own": "{name} to twój plik. Program go nie usuwa, możesz to zrobić w folderze.",
       "lang_manage": "Zarządzaj językami …",
       "lang_on_pc": "Na tym komputerze ({n} z {all}): {names}",
       "lang_pick_first": "Najpierw wybierz na liście jeden lub kilka języków.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "pobrany później",
       "lang_state_inside": "część programu",
       "lang_state_none": "niezainstalowany",
+      "lang_state_own": "twój plik",
       "lang_state_program": "zainstalowany",
       "lang_state_reserve": "zawsze obecny",
       "lang_system": "Język systemu {name} nie jest zainstalowany, dlatego program mówi po angielsku. „Zarządzaj językami” go pobierze.",

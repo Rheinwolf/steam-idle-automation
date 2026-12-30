@@ -1,7 +1,8 @@
 """Languages that were not installed: fetch them later, keep them up to date, remove them (v3.6.0).
 
 A fetched file comes from the release tag of exactly this version and is only kept if size and SHA-256 are those of the
-checklist inside the program. It goes into the data folder, so nobody needs admin rights for a language.
+list inside the program (``offers.json``). It goes into the data folder as ``<code>.fetched.json``, so nobody needs admin rights for a
+language, and only files with that name are ever renewed or tidied away: a file somebody put there stays as it is (v3.6.5).
 
 :class:`LanguageDesk` does the work next to the engine. By itself (``language_autofetch``) it fetches
 
@@ -10,12 +11,16 @@ checklist inside the program. It goes into the data folder, so nobody needs admi
 * the language of a phone that asked for one the PC does not have.
 
 A system language that is not installed is *not* fetched by itself: whoever left it out in the Setup meant it.
+What does not work by itself is only written into the log. Who pressed a button gets an answer.
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import http.client
+import json
 import os
+import shutil
 import threading
 import urllib.error
 import urllib.request
@@ -23,17 +28,17 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from . import __version__, language_files as lf, updater
-from .i18n import LANGUAGE_NAMES, MISSED, TEXTS, wanted_language
+from .i18n import MISSED, TEXTS, wanted_language
 
 RAW_URL = f"https://raw.githubusercontent.com/{updater.REPO}/v{{version}}/{lf.FOLDER}/{{code}}.json"
 MAX_BYTES = 8 * 1024 * 1024
 RETRY_SECONDS = 1800.0      # offline at the start: look again
 
 # Where a language is
-RESERVE, INSIDE, PROGRAM, FETCHED, NONE = "reserve", "inside", "program", "fetched", "none"
+RESERVE, INSIDE, PROGRAM, FETCHED, NONE, OWN = "reserve", "inside", "program", "fetched", "none", "own"
 # Why it could not be fetched or removed
 OFFLINE, MISSING, DAMAGED, FOLDER, IN_USE = "offline", "missing", "damaged", "folder", "in_use"
-KNOWN = "known"             # still the same as last time: nothing to say, only the list changes
+KNOWN = "known"             # nobody asked: nothing to say, only the list changes
 
 
 class StoreError(Exception):
@@ -46,39 +51,48 @@ def place(code: str) -> str:
     path = lf.path_of(code)
     if path is None:
         return NONE
-    if code == lf.RESERVE:
-        return RESERVE
-    folder = path.parent
-    return PROGRAM if folder == lf.program_dir() else INSIDE if folder == lf.bundled_dir() else FETCHED
+    if lf.is_fetched(path):
+        return FETCHED
+    if not lf.complete(path) or (lf.offers() and code not in lf.offers()):
+        return OWN
+    return RESERVE if code == lf.RESERVE else PROGRAM if path.parent == lf.program_dir() else INSIDE
 
 
 def size(code: str) -> int:
     """Bytes of the file here, or of the one that would be fetched; 0 = unknown."""
     path = lf.path_of(code)
     try:
-        return path.stat().st_size if path is not None else int(lf.checklist().get(code, {}).get("size", 0))
+        return path.stat().st_size if path is not None else int(lf.offers().get(code, {}).get("size", 0))
     except OSError:
         return 0
 
 
 def fits(code: str, data: bytes) -> bool:
-    wanted = lf.checklist().get(code)
+    wanted = lf.offers().get(code)
     return wanted is None or (len(data) == wanted["size"] and hashlib.sha256(data).hexdigest() == wanted["sha256"])
 
 
 def outdated(code: str) -> bool:
-    """A fetched file from another version of the program."""
-    if place(code) != FETCHED:
+    """A fetched file from another version of the program, and no file of this version is there."""
+    files = lf.files(code)
+    old = next((path for path in files if lf.is_fetched(path)), None)
+    if old is None or any(lf.complete(path) for path in files):
         return False
     try:
-        return not fits(code, (lf.data_dir() / f"{code}.json").read_bytes())
+        return not fits(code, old.read_bytes())
     except OSError:
         return True
 
 
+def renew(code: str) -> None:
+    """The files of this language have changed."""
+    lf.rescan()
+    TEXTS.forget(code)
+
+
 def fetch(code: str, opener: Optional[Callable[..., Any]] = None) -> Path:
     """Loads one language and puts it into the data folder. Raises :class:`StoreError`."""
-    if code not in LANGUAGE_NAMES:
+    if code not in lf.offers():
         raise StoreError(MISSING, code)
     request = urllib.request.Request(RAW_URL.format(version=__version__, code=code),
                                      headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})
@@ -91,7 +105,8 @@ def fetch(code: str, opener: Optional[Callable[..., Any]] = None) -> Path:
         raise StoreError(OFFLINE, str(exc)) from exc
     if len(data) > MAX_BYTES or not fits(code, data):
         raise StoreError(DAMAGED, f"{len(data)} bytes, another checksum")
-    target = lf.data_dir() / f"{code}.json"
+    target = lf.data_dir() / f"{code}.{lf.FETCHED}.json"
+    older = [path for path in lf.files(code) if lf.is_fetched(path) and path != target]
     fresh = target.with_name(target.name + ".new")
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -104,7 +119,9 @@ def fetch(code: str, opener: Optional[Callable[..., Any]] = None) -> Path:
     except OSError as exc:
         _drop(fresh)
         raise StoreError(FOLDER, str(exc)) from exc
-    TEXTS.forget(code)
+    for path in older:          # from v3.6.0 to v3.6.4 they had no name of their own
+        _drop(path)
+    renew(code)
     return target
 
 
@@ -120,33 +137,52 @@ def removable(code: str, setting: str) -> bool:
 
 
 def remove(code: str, setting: str) -> None:
-    """Deletes the file, also in the program folder; an update then leaves that language out."""
+    """Deletes what the Setup or the program itself put there; an update then leaves that language out. Never a file of one's own."""
+    if place(code) == OWN:
+        raise StoreError(OWN)
     if not removable(code, setting):
         raise StoreError(IN_USE)
     try:
-        for folder in (lf.program_dir(), lf.data_dir()):
-            if folder is not None:
-                (folder / f"{code}.json").unlink(missing_ok=True)
+        for path in lf.files(code):
+            path.unlink(missing_ok=True)
     except OSError as exc:
         raise StoreError(FOLDER, str(exc)) from exc
-    TEXTS.forget(code)
+    finally:
+        renew(code)
 
 
 def tidy() -> None:
-    """A fetched file is not needed any more once the program folder has the language.
-
-    Next to a portable program both are the same folder: there nothing is spare.
-    """
-    if any(folder is not None and _same(folder, lf.data_dir()) for folder in (lf.program_dir(), lf.bundled_dir())):
-        return
-    for code in LANGUAGE_NAMES:
-        spare = lf.data_dir() / f"{code}.json"
-        if place(code) not in (FETCHED, NONE) and lf.path_of(code) != spare and spare.is_file():
-            _drop(spare)
+    """A fetched file is not needed any more once the program folder has the language."""
+    for code in lf.installed():
+        files = lf.files(code)
+        spare = [path for path in files if lf.is_fetched(path)] if any(lf.complete(path) for path in files) else []
+        for path in spare:
+            _drop(path)
+        if spare:
+            renew(code)
 
 
-def _same(one: Path, other: Path) -> bool:
-    return os.path.normcase(os.path.realpath(one)) == os.path.normcase(os.path.realpath(other))
+def rescue() -> list[str]:
+    """Somebody changed a file next to the program. The next update would replace it, so a copy goes into the data folder and counts first."""
+    folder, out = lf.program_dir(), []
+    try:
+        version = json.loads((lf.bundled_dir() / lf.OFFERS).read_text(encoding="utf-8"))["version"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return out
+    if folder is None or version != __version__:        # an update is just being put in place
+        return out
+    for code in lf.offers():
+        path = next((p for p in lf.files(code) if p.parent == folder and lf.complete(p)), None)
+        copy = lf.data_dir() / f"{code}.{lf.OWN}.json"
+        with contextlib.suppress(OSError):
+            if path is None or copy.exists() and copy.stat().st_mtime_ns >= path.stat().st_mtime_ns:
+                continue
+            data = path.read_bytes()
+            if not fits(code, data.replace(b"\r\n", b"\n")):
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, copy)
+                out.append(code)
+    return out
 
 
 class LanguageDesk:
@@ -160,7 +196,7 @@ class LanguageDesk:
         self._next = 0.0
         self._failed: set[str] = set()      # not asked for again by itself: there is no such file in this version
         self._later: dict[str, float] = {}  # did not work just now: not before this time by itself
-        self._told: dict[str, str] = {}     # why a language could not be fetched by itself; said once
+        self._told: dict[str, str] = {}     # why a language could not be fetched by itself; logged once
         self._now = 0.0
 
     def wanted(self) -> list[str]:
@@ -168,9 +204,9 @@ class LanguageDesk:
         s = self.settings()
         if not s.language_autofetch:
             return []
-        codes = [s.language] if s.language in LANGUAGE_NAMES and not lf.available(s.language) else []
+        codes = [s.language] if s.language in lf.offers() and not lf.available(s.language) else []
         codes += [code for code in lf.installed() if outdated(code)]
-        codes += [code for code in sorted(MISSED) if not lf.available(code)]
+        codes += [code for code in sorted(MISSED) if code in lf.offers() and not lf.available(code)]
         return [code for code in dict.fromkeys(codes) if code not in self._failed and self._later.get(code, 0.0) <= self._now]
 
     def tick(self, now: float) -> None:
@@ -178,6 +214,10 @@ class LanguageDesk:
         if (now >= self._next or MISSED) and not self.busy:
             if not self._next:
                 tidy()
+                for path, why in list(lf.skipped.items()):
+                    self.log(f"language file {path} skipped: {why}")
+                for code in rescue():
+                    self.log(f"language {code}: its file next to the program was changed, a copy that no update touches is in {lf.data_dir()}")
             self._next = now + RETRY_SECONDS
             wanted = self.wanted()
             MISSED.clear()
@@ -187,11 +227,11 @@ class LanguageDesk:
     def chosen(self) -> None:
         """Somebody has picked a language in the settings: that is an order, also without ``language_autofetch``."""
         code = self.settings().language
-        if code in LANGUAGE_NAMES and not lf.available(code):
+        if code in lf.offers() and not lf.available(code):
             self.fetch([code])
 
     def fetch(self, codes: Iterable[str], asked: bool = True) -> None:
-        """``asked``: somebody pressed for it and wants to hear in any case; by itself the same trouble is told once."""
+        """``asked``: somebody pressed for it and wants to hear how it went; else trouble only goes into the log, the same one once."""
         with self._lock:
             new = [code for code in codes if code not in self.busy]
             self.busy.update(new)
@@ -216,8 +256,6 @@ class LanguageDesk:
                 self._told[code] = reason
             else:
                 self._told.pop(code, None)
-            if not asked and known == reason and reason:
-                self.changed(code, KNOWN)
-                continue
-            self.log(f"language {code}: " + (f"{reason} ({detail})" if reason else "fetched"))
-            self.changed(code, reason)
+            if asked or not reason or known != reason:
+                self.log(f"language {code}: " + (f"{reason} ({detail})" if reason else "fetched"))
+            self.changed(code, KNOWN if reason and not asked else reason)

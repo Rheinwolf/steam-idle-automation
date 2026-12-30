@@ -4,6 +4,11 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.6.5] – 2026-12-30
+
+### Ditambahkan – Font dan bahasa mengikuti PC
+- **Pilihan yang sama seperti di PC:** pengaturan di HP menampilkan bahasa dan font yang ada di folder PC. Aplikasinya sendiri tidak berubah (Android dan iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Tidak ada perubahan tersendiri. Versi ini hanya mengubah aplikasi desktop.

@@ -4,6 +4,17 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.6.5] – 2026-12-30
+
+### Ditambahkan – Bahasa dan font hanya bergantung pada foldernya
+- **Taruh, dan langsung ada:** taruh file bahasa di `languages` atau font di `fonts`, dan kamu bisa memilihnya setelah program dimulai lagi. Hapus, dan ia hilang. Tidak ada lagi yang perlu diubah.
+- **Ada yang kurang bukan masalah:** yang rusak atau tidak ada dilewati tanpa sepatah kata, hanya log yang mencatatnya. Kalau bahasa yang dipilih tidak ada, program memakai bahasa Inggris, kalau tidak ada juga bahasa apa pun yang ditemukan; kalau font tidak ada, dipakai font standar. Program bahkan tetap mulai saat kedua folder kosong.
+- **Setiap file menjelaskan dirinya sendiri:** file bahasa menyebut nama, arah tulisan, dan format angkanya. Daftar pusatnya sudah tidak ada, jadi satu file tidak bisa menjatuhkan yang lain.
+- **File milikmu tetap ada:** Setup, pembaruan, dan pengunduhan tidak menyentuhnya. Kalau kamu mengubah file bahasa dari program, versimu disimpan di folder data sebelum pembaruan menggantinya.
+- **Langsung ke folder:** “Kelola bahasa” punya tombol baru “Buka folder”. Bahasa sekarang urut abjad, dengan bahasa Inggris paling atas.
+
+- **Tes:** +19 (`tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_portable_builds.py`, `tests/test_qt_languages.py`)
+
 ## [3.6.4] – 2026-12-30
 
 ### Ditambahkan – Ekstensi browser: nilai pasar di halaman Steam

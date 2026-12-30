@@ -53,11 +53,10 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ডেস্কটপ অ্যাপের সব লেখা থাকে `languages/<code>.json`-এ, প্রতি ভাষায় একটি ফাইল, বিষয় অনুযায়ী সাজানো। নতুন ভাষার জন্য কোনো কোড লাগে না:
 
-1. `languages/catalog.json`-এ একটি লাইন যোগ করুন: ভাষার কোড, তার নিজের নাম, ইংরেজি নাম আর সিস্টেমগুলো তাকে কী বলে।
-2. `python packaging/languages.py new <code>` ইংরেজি লেখা দিয়ে ফাইলটি বানায়।
-3. অনুবাদ করুন আর `{curly brackets}`-এর ভেতরের সব যেমন আছে তেমনই রাখুন। `python packaging/languages.py open <code>` দেখায় এখনও কী বাকি।
-4. `python packaging/languages.py write` আর তারপর `check`। এতে সেটআপগুলোতেও ভাষাটি যোগ হয়।
-5. ফোন অ্যাপ, ব্রাউজার এক্সটেনশন আর এই উইকির নিজস্ব লেখা আছে, সেগুলো পরে আসতে পারে।
+1. `python packaging/languages.py new <code> <নাম> <ইংরেজি নাম>` ইংরেজি লেখাসহ ফাইলটি তৈরি করে। প্রথম লাইনে ভাষার নাম এবং সিস্টেমগুলো তাকে কী নামে ডাকে তা থাকে; অন্য কোনো তালিকা নেই (3.6.5)।
+2. অনুবাদ করুন আর `{curly brackets}`-এর ভেতরের সব যেমন আছে তেমনই রাখুন। `python packaging/languages.py open <code>` দেখায় এখনও কী বাকি।
+3. `python packaging/languages.py write` আর তারপর `check`। এতে সেটআপগুলোতেও ভাষাটি যোগ হয়।
+4. ফোন অ্যাপ, ব্রাউজার এক্সটেনশন আর এই উইকির নিজস্ব লেখা আছে, সেগুলো পরে আসতে পারে।
 
 ## এই উইকি হালনাগাদ রাখা
 

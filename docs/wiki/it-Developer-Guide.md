@@ -53,11 +53,10 @@ La ricerca nello Store viene eseguita una volta per tipo di contenuto (`stream_a
 
 Tutti i testi dell'app desktop sono in `languages/<code>.json`, un file per lingua, ordinati per tema. Una nuova lingua non richiede codice:
 
-1. Aggiungi una riga a `languages/catalog.json`: il codice, il nome proprio, il nome inglese e come la chiamano i sistemi.
-2. `python packaging/languages.py new <code>` crea il file con i testi inglesi.
-3. Traduci e lascia com'è tutto ciò che sta tra `{parentesi graffe}`. `python packaging/languages.py open <code>` mostra che cosa manca ancora.
-4. `python packaging/languages.py write` e poi `check`. Così la lingua entra anche nei Setup.
-5. Le app per telefono, l'estensione del browser e questo wiki hanno testi propri e possono seguire più tardi.
+1. `python packaging/languages.py new <code> <nome> <nome inglese>` crea il file con i testi inglesi. La sua prima riga dice come si chiama la lingua e come la chiamano i sistemi; non c'è nessun altro elenco (3.6.5).
+2. Traduci e lascia com'è tutto ciò che sta tra `{parentesi graffe}`. `python packaging/languages.py open <code>` mostra che cosa manca ancora.
+3. `python packaging/languages.py write` e poi `check`. Così la lingua entra anche nei Setup.
+4. Le app per telefono, l'estensione del browser e questo wiki hanno testi propri e possono seguire più tardi.
 
 ## Tenere aggiornata questa wiki
 

@@ -1,5 +1,5 @@
 {
-  "about": {"code": "ja", "name": "日本語", "english": "Japanese"},
+  "about": {"name": "日本語", "english": "Japanese", "locales": ["ja", "japanese"], "steam": "japanese"},
   "texts": {
     "accounts": {
       "acc_add_hint": "アカウントの追加：Steam で「アカウントの変更」（「サインアウト」ではなく）を選び、一度サインインして「ログイン情報を記憶する」にチェックを入れます。",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} を取得できませんでした。GitHub に接続できません。プログラムが自動でもう一度試します。",
       "lang_fetch": "取得",
       "lang_fetching": "{name} を取得しています …",
-      "lang_hint": "言語ごとに 1 つのファイルになっています。足りない言語は GitHub から取得します (約 0.5 MB、管理者権限は不要)。英語は予備として必ず残ります。",
+      "lang_folder": "フォルダーを開く",
+      "lang_hint": "言語は1つにつき1ファイルです。フォルダーにもう1つ入れると、次の起動後に選べます。壊れたものは飛ばされます。足りない言語は GitHub から取得します (約 0.5 MB、管理者権限は不要)。英語は予備として必ず残ります。",
       "lang_keep_folder": "{name} は書き込み禁止のプログラムフォルダーにあります。セットアップから削除できます。",
       "lang_keep_in_use": "{name} は使用中か、プログラムの一部なので残ります。",
+      "lang_keep_own": "{name}は自分で置いたファイルです。プログラムは削除しません。フォルダーで削除できます。",
       "lang_manage": "言語を管理 …",
       "lang_on_pc": "この PC にある言語 ({n}/{all}): {names}",
       "lang_pick_first": "先にリストから言語を選んでください。",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "後から取得",
       "lang_state_inside": "プログラムに内蔵",
       "lang_state_none": "未インストール",
+      "lang_state_own": "自分のファイル",
       "lang_state_program": "インストール済み",
       "lang_state_reserve": "常にあり",
       "lang_system": "システムの言語 {name} が入っていないため、英語で表示しています。「言語を管理」で取得できます。",

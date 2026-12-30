@@ -4,6 +4,11 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [3.6.5] – 2026-12-30
+
+### Đã thêm – Phông chữ và ngôn ngữ theo máy tính
+- **Cùng lựa chọn như trên máy tính:** phần cài đặt trên điện thoại hiện các ngôn ngữ và phông chữ có trong thư mục của máy tính. Bản thân ứng dụng không thay đổi (Android và iPhone).
+
 ## [3.6.4] – 2026-12-30
 
 Không có thay đổi riêng. Phiên bản này chỉ thay đổi ứng dụng máy tính.

@@ -1,5 +1,5 @@
 {
-  "about": {"code": "id", "name": "Bahasa Indonesia", "english": "Indonesian"},
+  "about": {"name": "Bahasa Indonesia", "english": "Indonesian", "locales": ["id", "indonesian"], "steam": "indonesian", "decimal_comma": true},
   "texts": {
     "accounts": {
       "acc_add_hint": "Tambah akun: di Steam pilih “Ganti akun” (bukan “Keluar”), masuk sekali, lalu centang “Ingat saya”.",
@@ -3749,9 +3749,11 @@
       "lang_fail_offline": "{name} tidak bisa diambil, tidak ada koneksi ke GitHub. Program mencoba lagi sendiri.",
       "lang_fetch": "Ambil",
       "lang_fetching": "{name} sedang diambil …",
-      "lang_hint": "Setiap bahasa punya filenya sendiri. Yang kurang diambil dari GitHub (sekitar setengah megabyte) dan berfungsi tanpa administrator. Bahasa Inggris selalu tetap ada sebagai cadangan.",
+      "lang_folder": "Buka folder",
+      "lang_hint": "Setiap bahasa adalah satu file. Taruh satu lagi di folder dan bahasa itu ada setelah program dimulai lagi; yang rusak dilewati. Yang kurang diambil dari GitHub (sekitar setengah megabyte) dan berfungsi tanpa administrator. Bahasa Inggris selalu tetap ada sebagai cadangan.",
       "lang_keep_folder": "{name} ada di folder program, dan folder itu dilindungi dari penulisan. Setup bisa menghapusnya.",
       "lang_keep_in_use": "{name} sedang dipakai atau bagian dari program dan tetap ada.",
+      "lang_keep_own": "{name} adalah file milikmu. Program tidak menghapusnya, kamu bisa melakukannya di folder.",
       "lang_manage": "Kelola bahasa …",
       "lang_on_pc": "Di PC ini ({n} dari {all}): {names}",
       "lang_pick_first": "Pilih dulu satu bahasa atau lebih di daftar.",
@@ -3761,6 +3763,7 @@
       "lang_state_fetched": "diambil belakangan",
       "lang_state_inside": "bagian dari program",
       "lang_state_none": "tidak terpasang",
+      "lang_state_own": "file milikmu",
       "lang_state_program": "terpasang",
       "lang_state_reserve": "selalu ada",
       "lang_system": "Bahasa sistemmu {name} tidak terpasang, jadi program memakai bahasa Inggris. \"Kelola bahasa\" mengambilnya.",
