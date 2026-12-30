@@ -67,6 +67,15 @@ class ToolTest(unittest.TestCase):
     def save_catalog(self):
         (self.folder / "catalog.json").write_text(json.dumps(self.catalog), "utf-8")
 
+    def test_nothing_outside_the_folder(self):
+        self.assertEqual(languages.file_of("de"), self.folder / "de.json")
+        for name in ("../de", "../../src/de", "/etc/de"):
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                languages.file_of(name)
+        with self.assertRaises(SystemExit):
+            languages.main(["put", str(self.folder.parent / "elsewhere")])
+        self.assertFalse((self.folder.parent / "elsewhere").exists())
+
     def test_all_kinds_of_mistakes(self):
         self.assertEqual(languages.problems(), [])
         areas = languages.load("de")

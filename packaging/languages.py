@@ -4,7 +4,7 @@
     python packaging/languages.py new id        languages/id.json with the English texts, ready to be translated
     python packaging/languages.py open id       what is still missing in languages/id.json or still reads as in English
     python packaging/languages.py fold          takes src/steam_idle/i18n_*.py (TEXTS = {language: {key: text}}) into the files
-    python packaging/languages.py put folder    copies the files next to a built program
+    python packaging/languages.py put folder    copies the files next to a built program (a folder in this repository)
     python packaging/languages.py write         sorts the files and writes what comes from them: languages.isi, languages.dart, the phone texts
 
 A new language: an entry in ``languages/catalog.json``, ``new``, translate, ``write``, ``check``. No code.
@@ -18,6 +18,7 @@ import hashlib
 import importlib
 import json
 import locale
+import os
 import re
 import string
 import sys
@@ -39,6 +40,19 @@ RESERVE = "en"
 Areas = dict[str, dict[str, str]]
 
 
+def below(folder: Path, name: str) -> Path:
+    """``name`` in ``folder``, never outside of it: what is typed on the command line ends up as a path."""
+    base = os.path.normpath(str(folder))
+    path = os.path.normpath(os.path.join(base, name))
+    if not path.startswith(base + os.sep):
+        raise SystemExit(f"{name} is not in {base}")
+    return Path(path)
+
+
+def file_of(code: str) -> Path:
+    return below(FOLDER, f"{code}.json")
+
+
 def catalog() -> list[dict]:
     return json.loads(CATALOG.read_text(encoding="utf-8"))["languages"]
 
@@ -48,7 +62,7 @@ def codes() -> list[str]:
 
 
 def load(code: str) -> Areas:
-    return json.loads((FOLDER / f"{code}.json").read_text(encoding="utf-8"))["texts"]
+    return json.loads(file_of(code).read_text(encoding="utf-8"))["texts"]
 
 
 def flat(areas: Areas) -> dict[str, str]:
@@ -65,7 +79,7 @@ def save(code: str, areas: Areas) -> None:
         keys = sorted(areas[area], key=natural_key)
         lines += [f"      {json.dumps(key)}: {json.dumps(areas[area][key], ensure_ascii=False)}{',' if key != keys[-1] else ''}" for key in keys]
         lines.append("    }" + ("," if i < len(named) - 1 else ""))
-    _write(FOLDER / f"{code}.json", "\n".join([*lines, "  }", "}"]) + "\n")
+    _write(file_of(code), "\n".join([*lines, "  }", "}"]) + "\n")
 
 
 def _write(path: Path, text: str) -> None:
@@ -117,7 +131,7 @@ def problems() -> list[str]:
 
 
 def still_english(code: str) -> list[str]:
-    mine, english = flat(load(code)) if (FOLDER / f"{code}.json").is_file() else {}, flat(load(RESERVE))
+    mine, english = flat(load(code)) if file_of(code).is_file() else {}, flat(load(RESERVE))
     return [key for key, text in english.items() if mine.get(key, text) == text and re.search(r"[a-zA-Z]{3}", re.sub(r"\{\w+\}", "", text))]
 
 
@@ -270,11 +284,11 @@ def main(argv: list[str]) -> int:
     elif what == "new" and len(argv) == 2:
         if argv[1] not in codes():
             raise SystemExit(f"{argv[1]} needs an entry in languages/catalog.json first")
-        if (FOLDER / f"{argv[1]}.json").exists():
+        if file_of(argv[1]).exists():
             raise SystemExit(f"languages/{argv[1]}.json is there already")
         save(argv[1], load(RESERVE))
     elif what == "put" and len(argv) == 2:
-        put_into(Path(argv[1]), set(codes()))
+        put_into(below(ROOT, argv[1]), set(codes()))
     elif what == "open" and len(argv) == 2:
         print("\n".join(still_english(argv[1])))
     else:
