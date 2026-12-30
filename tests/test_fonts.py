@@ -1,5 +1,6 @@
 """The fonts of the program without a window (v3.6.1): reading files, the lists, loading one, and what lies in ``fonts``."""
 import hashlib
+import http.client
 import io
 import json
 import shutil
@@ -152,6 +153,24 @@ class ListTest(Folder):
         self.assertEqual(len(fs.scan([self.root / "gone", self.mine], self.cache)[0]), 3)
         self.cache.write_text("[")
         self.assertEqual(len(fs.scan([self.mine], self.cache)[0]), 3)
+
+    def test_the_index_is_only_written_when_something_changed(self):
+        index = self.root / "index.json"
+        mine = self.root / "own"
+        mine.mkdir()
+        shutil.copy(file_of("Bangers"), mine)
+        fs.scan([mine], index)
+        with mock.patch.object(fs.safe_store, "atomic_write_json") as write:
+            fs.scan([mine], index)
+            write.assert_not_called()
+        index.unlink()
+        with mock.patch.object(fs.safe_store, "atomic_write_json", side_effect=OSError("full")):
+            self.assertEqual([f.family for f in fs.scan([mine], index)[0]], ["Bangers"])
+
+    def test_a_name_with_an_apostrophe_is_found_again(self):
+        info = replace(ff.read_font(file_of("Bangers")), family="Baby's Font")
+        with mock.patch.object(ff, "read_font", return_value=info):
+            self.assertEqual(fs.files_of(fs.clean_family("Baby's Font"), ["/x/baby.ttf"]), (Path("/x/baby.ttf"),))
 
     def test_stop_keeps_the_old_index(self):
         self.assertEqual(fs.scan([self.mine], self.cache, stop=lambda: True), ([], 0))

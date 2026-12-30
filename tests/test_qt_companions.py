@@ -108,6 +108,22 @@ class QtCompanionsTest(unittest.TestCase):
         self.assertEqual((len(self.desk.view), self.said[-1]), (0, 'Take "OBS" off this list? The program itself stays on your PC.'))
         self.assertEqual(self.rows(d), [])
 
+    def test_the_page_stays_until_it_is_saved(self):
+        """v3.6.2: what was typed is not thrown away when it cannot be taken."""
+        d = self.page()
+        d.file.setText("/opt/mods/mods")
+        with mock.patch.object(cp, "PROGRAMS_MAX", 1):
+            d.save()
+        self.assertEqual((d.saved, d.save_btn.isEnabled(), len(self.said), len(self.desk.view)), (False, True, 1, 1))
+        call = self.win.live.call
+        self.win.live.call = lambda _fn, _owner, done: done(OSError("odd"))
+        d.save()
+        self.assertEqual((d.saved, self.said[-1]), (False, "OSError: odd"))
+        self.win.live.call = call
+        d.save()
+        self.assertTrue(self.gone(d))
+        self.assertEqual(len(self.desk.view), 2)
+
     def test_a_new_program(self):
         d = self.page()
         self.assertFalse(d.save_btn.isEnabled())

@@ -4,6 +4,17 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.2] – 2026-12-30
+
+### Corregido – Los idiomas se quedan, los mods desconectados no se pierden y los programas arrancan siempre
+- **Un archivo de idioma dañado cede su sitio:** el programa usa entonces el siguiente que esté bien en lugar de mostrar huecos. Una descarga fallida ya no frena a las demás, un error se avisa una vez y no sin parar, y quitar el idioma que se está mostrando ya no cierra la ventana de golpe.
+- **«Programas para tus juegos» no se atasca:** un programa que no quiere arrancar ya no detiene a los demás, y uno que se está cerrando vuelve a arrancar para el siguiente juego. Un historial vaciado sigue vacío. En Linux también arrancan los accesos directos y los scripts sencillos.
+- **Desconectado no es desaparecido:** «Mods de Workshop» ya no da tus mods por perdidos solo porque falte una unidad. Un mod que no cabe o no se puede leer ya no interrumpe la copia del resto.
+- **«Fuentes» no olvida nada:** las fuentes con apóstrofo en el nombre funcionan, una fuente en una unidad desconectada sigue elegida, y un disco lleno ya no te cuesta la lista de fuentes cargadas.
+- **Ocupado solo significa ocupado:** si «Pila de la vergüenza», «Diario de juego», «Descargas de Steam» o el historial de juego no pueden leer su archivo un momento, ya no ponen en su lugar una copia más antigua. En Windows, la ventana espera menos veces mientras se guarda algo.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Nuevo – La letra que quieras: 60 incluidas y más de 1800 a un clic

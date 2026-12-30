@@ -122,6 +122,7 @@ class DownloadsDesk:
         self.view = View()
         self._reader, self._watch = _Reader(), dl.Watch()
         self._doc: Optional[dict[str, Any]] = None
+        self._unsaved: list[dl.Done] = []           # the file was in use, or the disk full
         self._home: Optional[Path] = None       # where that was read: the folder can move while the program runs
         self._thread: Optional[threading.Thread] = None
         self._again = False
@@ -262,9 +263,11 @@ class DownloadsDesk:
         self._doc["seen"] = seen
         done = tuple(self._doc["done"])
         if news:
+            self._unsaved += new
             try:
-                done = dl.save(self._path(), seen, new, o, now)
-            except (OSError, RuntimeError, ValueError) as exc:      # it stays in memory
+                done = dl.save(self._path(), seen, self._unsaved, o, now)
+                self._unsaved = []
+            except (OSError, RuntimeError, ValueError) as exc:      # it stays in memory and goes along with the next one
                 dlog_warn("downloads", f"save: {exc}")
                 done = tuple(dl.kept([*sorted(new, key=lambda d: -d.at), *done], o, now))
             self._doc["done"] = list(done)
@@ -394,6 +397,7 @@ class DownloadsDesk:
         except (OSError, RuntimeError, ValueError) as exc:
             dlog_warn("downloads", f"forget: {exc}")
             return
+        self._unsaved = []
         if self._doc is not None:
             self._doc["done"] = []
         elif self._thread is not None:

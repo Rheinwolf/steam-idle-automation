@@ -70,6 +70,23 @@ class QtFontsTest(unittest.TestCase):
         from qfluentwidgets import qconfig
         return qconfig.get(qconfig.fontFamilies)[0]
 
+    def test_a_font_on_an_unplugged_drive_stays_chosen(self):
+        gone = str(self.root / "stick" / "Fancy.ttf")
+        self.s.qt_font_title, self.s.qt_font_files = "Fancy", [gone]
+        self.pick("Lora")
+        self.dlg.use()
+        self.assertEqual((self.s.qt_font, self.s.qt_font_files), ("Lora", [gone]))
+
+    def test_an_older_round_of_reading_is_ignored(self):
+        from steam_idle.qt_ui import fonts_dialog
+        late = []
+        with mock.patch.object(fonts_dialog, "in_background", lambda _w, work, done: late.append((work, done))):
+            self.dlg.set_folders([str(self.root / "mine")])
+            self.dlg.set_folders([])
+        for work, done in reversed(late):
+            done(work())
+        self.assertEqual([f.family for f in self.dlg.own], [])
+
     def test_use_and_back_to_the_usual(self):
         from qfluentwidgets import BodyLabel, TitleLabel
         usual, text, title = self.first(), BodyLabel("x", self.win), TitleLabel("x", self.win)

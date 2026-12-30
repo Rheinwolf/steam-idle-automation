@@ -39,7 +39,8 @@ STAY, QUIET, KEEP = "stay", "quiet", "keep"
 SWITCHES = ("update_mode", "update_auto_download", "check_updates")
 
 _BACKUP_RE = re.compile(r"v\d+\.\d+\.\d+-\d{8}-\d{6}(?:-\d+)?")
-_SKIP_DIRS = ("steam_login_profile", BACKUPS)       # a whole browser profile; the login itself is in config.json
+# a whole browser profile (the login itself is in config.json); fonts and languages: big, untouched by an update, loaded again
+_SKIP_DIRS = ("steam_login_profile", "own_fonts", "languages", BACKUPS)
 _SKIP_FILES = re.compile(r"(?:update_handoff|update_leftovers|version_back)_\w+\.json.*|resume\.json.*", re.IGNORECASE)
 
 

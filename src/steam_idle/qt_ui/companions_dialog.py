@@ -165,14 +165,20 @@ class ProgramDialog(ToolDialog):
             self.told()
 
     def save(self) -> None:
-        p, desk, key, win = self.program(), self.desk, self.key, self.win
+        p, desk, key = self.program(), self.desk, self.key
+        self.save_btn.setEnabled(False)
+        self.win.live.call(lambda: desk.edit(key, p), self.win, self.answered)
 
-        def there(got: Any) -> None:
-            if not got:
-                tell(win, win.t("comp_full", n=cp.PROGRAMS_MAX), error=True)
-        win.live.call(lambda: desk.put(key, p), win, there)
-        self.saved = True
-        self.done(1)
+    def answered(self, got: Any) -> None:
+        """The page only closes once its words are really taken."""
+        if self.closed:
+            return
+        self.told()
+        if isinstance(got, str) and got:
+            self.saved = True
+            self.done(1)
+        else:
+            tell(self.win, f"{got.__class__.__name__}: {got}" if isinstance(got, Exception) else self.t("comp_full", n=cp.PROGRAMS_MAX), error=True)
 
     def reject(self) -> None:
         if not self.saved and self.program() != self.old and self.file.text() and not ask(self.win, self.t("jot_lose"), self.t("comp_title")):

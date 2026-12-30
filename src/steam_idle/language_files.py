@@ -82,13 +82,28 @@ def checklist() -> Mapping[str, Mapping]:
         return MappingProxyType({})
 
 
+_damaged: dict[Path, tuple[int, int]] = {}      # files that could not be read, and what they looked like then
+
+
+def _look(path: Path) -> Optional[tuple[int, int]]:
+    try:
+        stat = path.stat()
+        return stat.st_mtime_ns, stat.st_size
+    except OSError:
+        return None
+
+
+def _usable(path: Path) -> bool:
+    return path.is_file() and (path not in _damaged or _damaged[path] != _look(path))
+
+
 def path_of(code: str) -> Optional[Path]:
-    """The file that is used for ``code``; ``None`` = not installed."""
+    """The file that is used for ``code``; ``None`` = not installed. A damaged file counts as not there, so another one steps in."""
     if code not in catalog():
         return None
     name = f"{code}.json"
     fixed = [d for d in (program_dir(), bundled_dir()) if d is not None]
-    return next((p for d in (*fixed, data_dir()) if (p := d / name).is_file()), None)
+    return next((p for d in (*fixed, data_dir()) if _usable(p := d / name)), None)
 
 
 def available(code: str) -> bool:
@@ -121,15 +136,17 @@ class Texts(Mapping):
             return known
         with self._lock:
             if code not in self._flat:
-                path = path_of(code)
-                if path is None:
+                while (path := path_of(code)) is not None:
+                    try:
+                        self._flat[code] = {key: text for area in read(path).values() for key, text in area.items()}
+                        break
+                    except (OSError, ValueError, KeyError, TypeError) as exc:
+                        look = _look(path)
+                        if look is None or _damaged.get(path) == look:
+                            raise KeyError(code) from exc
+                        _damaged[path] = look       # as if it were not there: the next folder, a fetched one, or English
+                else:
                     raise KeyError(code)
-                try:
-                    self._flat[code] = {key: text for area in read(path).values() for key, text in area.items()}
-                except (OSError, ValueError, KeyError, TypeError) as exc:
-                    if code == RESERVE:
-                        raise
-                    raise KeyError(code) from exc       # damaged: as if it were not there, English steps in
             return self._flat[code]
 
     def __contains__(self, code: object) -> bool:

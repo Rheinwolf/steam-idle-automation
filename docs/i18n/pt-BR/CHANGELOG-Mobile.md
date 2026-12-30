@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.2] – 2026-12-30
+
+### Corrigido – As listas do PC estão certas
+- **Programas e mods:** o celular mostra o que o PC sabe, então as correções de “Programas para seus jogos” e “Mods da Oficina” também chegam lá. O aplicativo em si não muda (Android e iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Novo – Escolher no celular a fonte da janela do PC

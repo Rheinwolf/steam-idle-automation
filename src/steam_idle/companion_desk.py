@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import companion_run as run, companions as cp, config as cfg, folder_move, hidden_games
+from . import companion_run as run, companions as cp, config as cfg, folder_move, hidden_games, safe_store
 from .debug_log import dlog_warn
 from .play_detect import CHECK_SECONDS
 from .save_guard_desk import can_watch
@@ -42,7 +42,8 @@ class CompanionDesk:
         self._thread = thread or (lambda work: threading.Thread(target=work, name="companion", daemon=True).start())
         self._pc = cp.this_pc()
         self._doc: Optional[dict] = None            # the file as it is in memory
-        self._dirty, self._read, self._cleared = False, -READ_SECONDS, 0
+        self._dirty, self._read = False, -READ_SECONDS
+        self._stamp: Any = None                     # what the file looked like when it was read or written last
         self._next = self._now = 0.0
         self._games: Optional[set[int]] = None      # what runs; None = nobody has looked yet
         self._runs: dict[str, cp.Run] = {}
@@ -52,6 +53,7 @@ class CompanionDesk:
         self._end: dict[str, float] = {}            # program -> when it is closed, or its turn is over
         self._asked: set[str] = set()               # the person wants it closed now
         self._busy: dict[str, threading.Event] = {}         # a thread works on it; set = look no longer for its processes
+        self._closing: set[str] = set()             # … and it is closing the program
         self._trouble: dict[str, str] = {}
         self._seen: dict[str, Any] = {}
         self.view: Mapping[str, cp.Program] = {}
@@ -100,6 +102,8 @@ class CompanionDesk:
 
     def _look(self, now: float) -> None:
         self._mine()
+        if not self._dirty and self._stamp != self._look_at_file():
+            self._fresh()                           # another PC with the same folder has changed something, and nobody has the list open here
         for key, mine in list(self._runs.items()):
             if key not in self._busy and not run.alive(mine.pids):
                 self._forget(key)                   # the person has closed it
@@ -122,8 +126,8 @@ class CompanionDesk:
                     self._done.add(key)
                 elif key not in self._done:
                     self._done.add(key)
-                    if p.on and o["comp_on"] and (key not in self._runs or not self._runs[key].pids):
-                        self._start[key] = (now + p.wait, game)
+                    if p.on and o["comp_on"] and (key not in self._runs or not self._runs[key].pids or key in self._closing):
+                        self._start[key] = (now + p.wait, game)     # one that is just being closed starts again as soon as it is gone
             else:
                 self._start.pop(key, None)
                 if key in self._done or key in self._runs and self._runs[key].game:
@@ -155,8 +159,16 @@ class CompanionDesk:
         if p is None or key in self._busy:
             return
         stop = self._busy[key] = threading.Event()
+        open_: list[bool] = []
 
         def work() -> None:
+            try:
+                look()
+            except Exception as exc:  # noqa: BLE001 - whatever it is, the program must not count as "being started" for ever
+                dlog_warn("companions", f"start: {exc.__class__.__name__}")
+                self.post((lambda: self._free(key, stop)) if open_ else lambda: self._started(key, game, cp.BROKEN, ()))
+
+        def look() -> None:
             name = cp.process_of(p)
             before = run.called(name)
             if p.once and before:
@@ -168,6 +180,7 @@ class CompanionDesk:
                 what = str(exc)
                 self.post(lambda: self._started(key, game, what, ()))
                 return
+            open_.append(True)
             first = run.born(number) if number else None
             pids = {first} if first else set()
             self.post(lambda: self._started(key, game, cp.STARTED, tuple(pids)))
@@ -180,7 +193,11 @@ class CompanionDesk:
                 if over:
                     break
             self.post(lambda: self._free(key, stop))
-        self._thread(work)
+        try:
+            self._thread(work)
+        except RuntimeError as exc:                 # the system gives no more threads
+            dlog_warn("companions", f"start: {exc}")
+            self._started(key, game, cp.BROKEN, ())
 
     def _found(self, key: str, pids: tuple[run.Pid, ...]) -> None:
         self.post(lambda: self._track(key, pids))
@@ -216,14 +233,24 @@ class CompanionDesk:
     def _close(self, key: str, mine: cp.Run, force: bool) -> None:
         stop, grace = threading.Event(), self.options["comp_grace"]
         self._busy[key] = stop
+        self._closing.add(key)
 
         def work() -> None:
-            what = run.close(mine.pids, grace, force)
+            try:
+                what = run.close(mine.pids, grace, force)
+            except Exception as exc:  # noqa: BLE001 - see _launch
+                dlog_warn("companions", f"close: {exc.__class__.__name__}")
+                what = cp.STAYS
             self.post(lambda: self._closed(key, mine, what))
-        self._thread(work)
+        try:
+            self._thread(work)
+        except RuntimeError as exc:
+            dlog_warn("companions", f"close: {exc}")
+            self._closed(key, mine, cp.STAYS)
 
     def _closed(self, key: str, mine: cp.Run, what: str) -> None:
         self._busy.pop(key, None)
+        self._closing.discard(key)
         if self._runs.get(key) is mine:
             del self._runs[key]
         if what:
@@ -242,7 +269,8 @@ class CompanionDesk:
         name = p.name if p else "?"
         doc = self._mine()
         if o["comp_keep"]:
-            doc["past"] = [*doc["past"], dataclasses.asdict(cp.Past(int(self._clock()), name, game, what))][-o["comp_keep"]:]
+            at = max(int(self._clock()), doc.get("cleared", 0) + 1)      # in the very second in which the past was emptied, too
+            doc["past"] = [*doc["past"], dataclasses.asdict(cp.Past(at, name, game, what))][-o["comp_keep"]:]
         self._store()
         t = self.engine.t
         text = f"{name}: {t('comp_what_' + what)}"
@@ -259,13 +287,26 @@ class CompanionDesk:
     # -- the file ------------------------------------------------------------------------------------
     def _mine(self) -> dict:
         if self._doc is None:
-            self._take(cp.load(self._path()))
+            self._take(self._load())
             assert self._doc is not None
             for raw in self._doc["runs"].get(self._pc, []):
                 r = cp.run_from(raw)
                 if r is not None and r.id not in self._runs:
                     self._runs[r.id] = r            # from before the restart; if it is over by now, closing finds nothing
         return self._doc
+
+    def _look_at_file(self) -> Any:
+        try:
+            seen = self._path().stat()
+        except OSError:
+            return None
+        return seen.st_mtime_ns, seen.st_size, str(self._path())
+
+    def _load(self) -> dict:
+        stamp, doc = self._look_at_file(), cp.load(self._path())
+        # another program has it open: what came back is the backup, so it is looked at again
+        self._stamp = "locked" if safe_store.last_status(self._path()) == safe_store.STATUS_LOCKED else stamp
+        return doc
 
     def _take(self, doc: dict) -> None:
         self._doc = doc
@@ -291,8 +332,8 @@ class CompanionDesk:
     def _save(self) -> None:
         assert self._doc is not None
         try:
-            self._take(cp.save(self._path(), self._doc, self._pc, self.options["comp_keep"], self._cleared))
-            self._dirty, self._cleared = False, 0
+            self._take(cp.save(self._path(), self._doc, self._pc, self.options["comp_keep"]))
+            self._dirty, self._stamp = False, self._look_at_file()
         except (OSError, RuntimeError, ValueError) as exc:      # it stays in memory and is tried again
             dlog_warn("companions", f"save: {exc.__class__.__name__}")
 
@@ -355,11 +396,9 @@ class CompanionDesk:
             return
         self._read = self._clock()
         mine = doc["runs"].get(self._pc)
-        new = cp.combine(cp.load(self._path()), doc)
+        new = cp.combine(self._load(), doc)
         if mine is None:
             new["runs"].pop(self._pc, None)
-        if self._cleared:
-            new["past"] = [x for x in new["past"] if x["at"] > self._cleared]
         self._take(new)
 
     def _check(self, programs: Mapping[str, cp.Program]) -> None:
@@ -388,7 +427,8 @@ class CompanionDesk:
         if not key and len(self.view) >= cp.PROGRAMS_MAX:
             return ""
         key, old = key or cp.new_id(), self.view.get(key)
-        raw = cp.raw_of(dataclasses.replace(p, at=max(int(self._clock()), old.at + 1 if old else 0)))      # also when the clock was put back
+        before = doc["programs"].get(key, {}).get("at", -1)         # also of one that was deleted
+        raw = cp.raw_of(dataclasses.replace(p, at=max(int(self._clock()), before + 1)))      # also when the clock was put back
         doc["programs"][key] = cp.raw_of(cp.program_from(raw))
         self._trouble.pop(key, None)
         if old is None and self._games is not None and cp.wanted_by(p, self._games):
@@ -397,6 +437,11 @@ class CompanionDesk:
         self._store()
         self._check({key: self.view[key]})
         return key
+
+    def edit(self, key: str, p: cp.Program) -> str:
+        """:meth:`put` for the page of a program: whether it is switched on is not on that page, and somebody may have changed it since."""
+        self._fresh()
+        return self.put(key, dataclasses.replace(p, on=self.view[key].on) if key in self.view else p)
 
     def remove(self, key: str) -> None:
         """What it has opened stays open."""
@@ -443,7 +488,7 @@ class CompanionDesk:
 
     def clear_past(self) -> None:
         doc = self._mine()
-        doc["past"], self._cleared = [], int(self._clock())
+        doc["past"], doc["cleared"] = [], max(int(self._clock()), *(x["at"] for x in doc["past"]), 0)
         self._store()
 
     # -- what the lists show, any thread -------------------------------------------------------------

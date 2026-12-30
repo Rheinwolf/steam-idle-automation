@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.2] – 2026-12-30
+
+### Corretto – Gli elenchi del PC sono giusti
+- **Programmi e mod:** il telefono mostra quello che sa il PC, quindi le correzioni di “Programmi per i tuoi giochi” e “Mod del Workshop” arrivano anche lì. L'app in sé non cambia (Android e iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Novità – Scegliere dal telefono il carattere della finestra del PC

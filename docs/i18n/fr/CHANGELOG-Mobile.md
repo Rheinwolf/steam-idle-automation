@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.2] – 2026-12-30
+
+### Corrigé – Les listes du PC sont justes
+- **Programmes et mods :** le téléphone montre ce que sait le PC, les corrections de « Programmes pour tes jeux » et « Mods du Workshop » y arrivent donc aussi. L'application elle-même ne change pas (Android et iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Nouveau – Choisir la police de la fenêtre du PC sur le téléphone

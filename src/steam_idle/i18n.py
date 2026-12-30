@@ -95,14 +95,18 @@ class Translator:
 
     def __init__(self, language: str = "") -> None:
         self.wanted = wanted_language(language)
+        self._mine: dict[str, str] = {}
         try:
-            TEXTS[self.wanted]
+            self._mine = TEXTS[self.wanted]
             self.language = self.wanted
         except KeyError:
             self.language = language_files.RESERVE
 
     def __call__(self, key: str, **values) -> str:
-        text = TEXTS[self.language].get(key)
+        try:
+            text = TEXTS[self.language].get(key)
+        except KeyError:                # the file was removed; who speaks this language keeps it until the restart
+            text = self._mine.get(key)
         if text and self.language != language_files.RESERVE and values:
             try:
                 return text.format(**values)

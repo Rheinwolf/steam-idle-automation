@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.2] – 2026-12-30
+
+### Düzeltildi – Bilgisayardan gelen listeler doğru
+- **Programlar ve modlar:** telefon bilgisayarın bildiğini gösterir, bu yüzden “Oyunların için programlar” ve “Atölye modları” için yapılan düzeltmeler oraya da ulaşıyor. Uygulamanın kendisi değişmedi (Android ve iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Yeni – PC penceresinin yazı tipini telefondan seç

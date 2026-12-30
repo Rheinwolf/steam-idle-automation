@@ -557,6 +557,7 @@ steam-idle serve playtime
 | 3.5.9 | Surveiller et sauvegarder tes mods du Workshop | ✅ |
 | 3.6.0 | Chaque langue est un fichier à part | ✅ |
 | 3.6.1 | La police de ton choix : 60 incluses, plus de 1 800 autres à la demande | ✅ |
+| 3.6.2 | Les langues restent, les mods débranchés ne sont pas perdus, les programmes démarrent à coup sûr | ✅ |
 
 ## Communauté
 

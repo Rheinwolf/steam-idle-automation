@@ -61,6 +61,24 @@ class RecorderTests(Folder):
         self.rec.watch(job, kind)
         return job
 
+    def test_a_locked_file_is_left_alone(self):
+        """v3.6.2: what can be read is the old backup, and that must not replace the file."""
+        self.job(10)
+        self.wait(600)
+        self.rec.flush()
+        path = ph.files_in(self.dir)[0][1]
+        before = path.read_text()
+        self.job(20)
+        self.wait(600)
+        def locked(path, **_k):
+            ph.safe_store._last_status[ph.safe_store._key(path)] = ph.safe_store.STATUS_LOCKED
+            return {}
+        with mock.patch.object(ph.safe_store, "read_json", locked):
+            self.rec.flush()
+        self.assertEqual(path.read_text(), before)
+        self.rec.flush()
+        self.assertEqual(set(ph.load(self.dir, ME).runs[ph.IDLE]), {10, 20})
+
     def test_a_run_is_kept_with_start_end_and_name(self):
         job = self.job()
         self.wait(600)

@@ -174,6 +174,22 @@ class DeskTest(unittest.TestCase):
     def sums(self, period="today", place="tools"):
         return self.desk.summary(period, place)
 
+    def test_a_locked_file_is_left_alone(self):
+        """v3.6.2: what can be read is the old backup, and that must not replace what another PC has written."""
+        self.go(20, 10)
+        self.go(5)
+        path = cfg.DATA_DIR / pd.FILE_NAME
+        before = path.read_text()
+        def locked(path, **_k):
+            pd.safe_store._last_status[pd.safe_store._key(path)] = pd.safe_store.STATUS_LOCKED
+            return {}
+        with mock.patch.object(pd.safe_store, "read_json", locked):
+            self.go(20, 20)
+            self.go(20)
+        self.assertEqual(path.read_text(), before)
+        self.go(20)
+        self.assertEqual({k.split("-")[1] for a in pd.load(path)["accounts"].values() for k in a["runs"]}, {"10", "20"})
+
     def test_it_notes_what_is_played(self):
         self.go(5)
         self.assertEqual((self.sums().seconds, self.desk.view.since), (0, NOW))

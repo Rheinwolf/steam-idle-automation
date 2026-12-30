@@ -62,7 +62,9 @@ def find(family: str, files: Iterable[str]) -> str:
     """The name Qt knows for a chosen font, "" when it is no longer there (a drive that is not plugged in)."""
     if not family:
         return ""
-    return register(family, fs.files_of(family, files)) or (family if there(family) else "")
+    # the settings keep the name without quotes and the like, the system has it with them
+    return register(family, fs.files_of(family, files)) or next(
+        (n for n in sorted(QFontDatabase.families()) if n == family or fs.clean_family(n) == family), "")
 
 
 def behind(language: str) -> list[str]:
@@ -162,7 +164,7 @@ def _repaint(app: QApplication, text_before: list[str], others_before: dict[str,
 
 def mono(widget: QWidget) -> QWidget:
     """A box with fixed-width text. It follows when another font is chosen."""
-    names = ",".join(n if n == "monospace" else f"'{n}'" for n in _families[fs.FIXED])
+    names = ",".join(n if n == "monospace" else f"'{n}'" for n in _families[fs.FIXED] if not set(n) & set("'\"\\{};"))
     qss = f"PlainTextEdit{{font-family:{names}}}"
     setCustomStyleSheet(widget, qss, qss)
     _mono.add(widget)

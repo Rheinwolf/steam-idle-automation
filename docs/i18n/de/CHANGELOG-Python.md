@@ -4,6 +4,17 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.2] – 2026-12-30
+
+### Behoben – Sprachen bleiben, abgesteckte Mods gelten nicht als weg, Programme starten zuverlässig
+- **Eine kaputte Sprachdatei macht Platz:** Das Programm nimmt dann die nächste gute, statt Lücken zu zeigen. Ein gescheiterter Download hält die anderen nicht mehr auf, ein Fehler wird einmal gemeldet und nicht immer wieder, und das Entfernen der gerade angezeigten Sprache bringt das Fenster nicht mehr zum Absturz.
+- **„Programme zu deinen Spielen“ bleibt nicht hängen:** Ein Programm, das nicht starten will, hält die anderen nicht mehr auf, und eines, das sich gerade schließt, startet fürs nächste Spiel wieder. Ein geleerter Verlauf bleibt leer. Unter Linux starten auch Verknüpfungen und einfache Skripte.
+- **Abgesteckt ist nicht verschwunden:** „Workshop-Mods“ meldet deine Mods nicht mehr als weg, nur weil ein Laufwerk fehlt. Eine Mod, die nicht mehr passt oder sich nicht lesen lässt, beendet das Kopieren der übrigen nicht mehr.
+- **„Schriften“ vergisst nichts:** Schriften mit Apostroph im Namen funktionieren, eine Schrift auf einem abgesteckten Laufwerk bleibt ausgewählt, und eine volle Festplatte kostet dich nicht mehr die Liste der geladenen Schriften.
+- **Belegt heißt nur belegt:** Können „Stapel der Schande“, „Spieltagebuch“, „Steam-Downloads“ oder der Spielverlauf ihre Datei kurz nicht lesen, setzen sie keine ältere Sicherung mehr an ihre Stelle. Unter Windows wartet das Fenster seltener, während etwas gespeichert wird.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Neu – Schrift nach Wahl: 60 dabei, über 1.800 weitere auf Klick

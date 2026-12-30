@@ -61,6 +61,18 @@ class ReadWhileSavingTest(unittest.TestCase):
             self.assertTrue(cache_store.exists(self.path))
             self.assertLess(time.monotonic() - begun, 5)
 
+    def test_windows_may_spell_the_folder_differently(self):
+        """v3.6.2: for a moment the real path came back in its long form, and the read queued behind the save."""
+        real, long = os.path.realpath, "\\\\?\\"
+        begun = time.monotonic()
+        with Busy(), mock.patch.object(cache_store.os.path, "realpath", lambda p, **kw: long + real(p, **kw)), \
+                mock.patch.object(cache_store, "_inside", lambda folder, name: os.path.join(real(folder), name)):
+            self.assertTrue(cache_store.exists(self.path))
+            self.assertTrue(cache_store.exists(self.path.parent / "." / self.path.name))
+            self.assertLess(time.monotonic() - begun, 5)
+        self.assertEqual(cache_store._usual(long + "C:\\x"), os.path.normcase("C:\\x"))
+        self.assertEqual(cache_store._usual(long + "UNC\\pc\\x"), os.path.normcase("\\\\pc\\x"))
+
     def test_what_was_read_past_a_save_never_hides_a_change(self):
         cache_store._rows.clear()
         with Busy():

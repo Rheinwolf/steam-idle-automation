@@ -16,7 +16,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import config as cfg, folder_move, hidden_games, media_library as ml, mod_watch as mw, storage
 from .debug_log import dlog_warn
 from .give_way import breathe
-from .library import find_steam_folder, library_folders
+from .library import every_library_there, find_steam_folder, library_folders
 from .media_tools import post_form
 from .save_guard import moment
 from .shot_guard import within
@@ -94,11 +94,11 @@ def read_disk(s: cfg.Settings) -> Disk:
     steam = find_steam_folder(s.steam_path)
     if steam is None:
         return Disk(None)
-    names, played, whole = {}, {}, True
+    names, played, whole = {}, {}, every_library_there(steam)
     for library in library_folders(steam):
         apps = library / "steamapps"
         if not apps.is_dir():
-            whole = False                       # its drive is not plugged in
+            whole = False
             continue
         for file in sorted(apps.glob("appmanifest_*.acf")):
             try:
@@ -139,6 +139,9 @@ class ModDesk:
         self._writing = threading.Lock()    # only for the file: a slow drive must not hold up the window
         self._path: Any = None
         self._pc = ""
+        self._lost = False                  # there was no Steam folder yet when the book was opened, so it is the wrong one
+        self._dirty = False                 # the book on the drive is older than the one in memory: the file was in use, or the drive full
+        self._saver: Optional[threading.Thread] = None
         self._kept = mw.Book()
         self._disk = Disk(None)
         self._here: dict[str, mw.Here] = {}
@@ -188,7 +191,10 @@ class ModDesk:
     # -- the file, any thread ------------------------------------------------------------------------
     def _book(self) -> mw.Book:
         with self._lock:
-            pc = mw.place_id(find_steam_folder(self._settings().steam_path), self._host) if not self._pc else self._pc
+            pc = self._pc
+            if not pc:
+                steam = find_steam_folder(self._settings().steam_path)
+                pc, self._lost = mw.place_id(steam, self._host), steam is None
             path = cfg.DATA_DIR / mw.FILE           # the folder can move while the program runs
             if (path, pc) != self._path:
                 self._kept, self._pc, self._path = mw.load(path).get(pc, mw.Book()), pc, (path, pc)
@@ -209,11 +215,26 @@ class ModDesk:
                     return
                 self._written = time.monotonic()
                 path, pc = self._path
-            try:
-                if not mw.save(path, pc, mine):
-                    dlog_warn("mods", f"{mw.FILE}: in use")
-            except (OSError, ValueError) as exc:
-                dlog_warn("mods", f"{mw.FILE}: {exc.__class__.__name__}")
+            self._save(path, pc, mine)
+
+    def _save(self, path: Path, pc: str, book: mw.Book) -> None:
+        self._dirty = True
+        try:
+            if mw.save(path, pc, book):
+                self._dirty = False
+            else:
+                dlog_warn("mods", f"{mw.FILE}: in use")
+        except (OSError, RuntimeError, ValueError) as exc:
+            dlog_warn("mods", f"{mw.FILE}: {exc.__class__.__name__}")
+
+    def _save_again(self) -> None:
+        """Otherwise the next start of the program would know nothing of the last round: the same news once more, and copies nobody remembers."""
+        with self._writing:
+            with self._lock:
+                self._book()
+                (path, pc), mine = self._path, self._kept.clone()
+            if self._dirty:
+                self._save(path, pc, mine)
 
     # -- every second --------------------------------------------------------------------------------
     def tick(self, now: float) -> None:
@@ -228,6 +249,9 @@ class ModDesk:
         if now < self._next or self._waits:
             return
         self._next = now + LOOK_SECONDS
+        if self._dirty and (self._saver is None or not self._saver.is_alive()):
+            self._saver = threading.Thread(target=self._save_again, name="mods-save", daemon=True)
+            self._saver.start()
         o = self.options
         if o["mods_on"] and self._due(o):
             self._begin(COPY if o["mods_copy"] else LOOK, False)
@@ -240,7 +264,8 @@ class ModDesk:
             book = self._book()
             # A look at the list, by hand or because a page was opened, copies nothing, and neither does a round that was broken off
             since = min(book.at, book.through) if o["mods_copy"] else book.at
-            return self._soon or not 0 <= at - since < o["mods_hours"] * 3600 or book.again(o, at)      # also when the clock was set back
+            # also when the clock was set back. Steam may leave out the very mod whose second look is due: not every 30 seconds then
+            return self._soon or not 0 <= at - since < o["mods_hours"] * 3600 or book.again(o, at) and at - book.at >= RETRY
 
     def options_changed(self) -> None:
         """Also called when something else in the settings was changed."""
@@ -282,6 +307,8 @@ class ModDesk:
         thread = self._thread
         if thread is not None and self._doing == COPY:
             thread.join(CLOSE_SECONDS)
+        if self._dirty and not folder_move.MOVING.is_set() and (thread is None or not thread.is_alive()) and (self._saver is None or not self._saver.is_alive()):
+            self._save_again()
 
     # -- the thread ----------------------------------------------------------------------------------
     def _old(self) -> bool:
@@ -325,7 +352,7 @@ class ModDesk:
 
         def body() -> None:
             try:
-                answer = self._work(s, o, what, items, stop)
+                answer = self._work(s, o, what, items, stop, manual)
             except Exception as exc:  # noqa: BLE001 - tried again later. The text may carry a path, so only the kind
                 dlog_warn("mods", exc.__class__.__name__)
                 answer = _Answer(FAILED, exc.__class__.__name__)
@@ -351,7 +378,7 @@ class ModDesk:
             self._alive = time.monotonic()
         return stop.is_set()
 
-    def _work(self, s: cfg.Settings, o: Mapping[str, Any], what: str, items: frozenset[str], stop: threading.Event) -> _Answer:
+    def _work(self, s: cfg.Settings, o: Mapping[str, Any], what: str, items: frozenset[str], stop: threading.Event, manual: bool = True) -> _Answer:
         breathe()
         disk = self._read(s)
         if disk.steam is None:
@@ -361,10 +388,14 @@ class ModDesk:
             if self._sign(stop):
                 return answer
             self._disk, self._here = disk, found
+            if self._lost:
+                self._pc = ""                       # Steam has been installed since, or its drive has been plugged in
             book = self._book().clone()
-        book.look(found, now, disk.whole)
+        book.look(found, now, disk.whole, disk.names)
         self._keep(book, False)
-        if not items and not self.resting:          # copying one mod by hand needs no answer of Steam
+        # something that is still to be copied brings a round every hour; what Steam said is good for as long as the person wants
+        young = what == COPY and not manual and 0 <= now - book.at < o["mods_hours"] * 3600 and not book.again(o, now) and all(f.asked for f in book.mods.values())
+        if not items and not young and not self.resting:            # copying one mod by hand needs no answer of Steam
             answer.error = self._ask(book, o, stop, answer)
         if what == COPY and not stop.is_set():
             self._copy(s, o, book, disk, found, items, now, stop, answer)
@@ -418,7 +449,7 @@ class ModDesk:
                 self._keep(book, time.monotonic() - self._written >= WRITE_SECONDS)
 
             _got, whole = mw.copy_all(book, todo, lambda a: names.get(a, f"App {a}"), o, now=now, stopped=lambda: self._sign(stop), step=step, kept=kept, out=got)
-            if whole and not items and not got.problems and not got.busy:
+            if whole and not items and not got.problems and not got.busy and not got.full:
                 book.through = now
             if got.full:
                 answer.error = FULL
@@ -538,8 +569,10 @@ class ModDesk:
             return {"ok": True, "message": ""}
         if action not in ("mods_look", "mods_save"):
             return {"ok": False, "error": "unknown action"}
-        item = body.get("item")
-        only = [item] if isinstance(item, str) and item else []
+        item = body.get("item", "")
+        if not isinstance(item, str):               # one mod was meant, not all of them
+            return {"ok": False, "error": t("trophy_empty")}
+        only = [item] if item else []
         if only and item not in {r.item for r in self.rows(hidden_games.PHONE) if r.files}:
             return {"ok": False, "error": t("trophy_empty")}
         if self.start() if action == "mods_look" else self.copy(only):

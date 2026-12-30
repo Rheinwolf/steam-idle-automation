@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Mapping, Optional
 
-from . import config as cfg, folder_merge, safe_store
+from . import config as cfg, folder_merge, language_files, safe_store
 from .debug_log import dlog_info, dlog_warn
 
 DATA, CACHE, PICTURES, SAVES, SHOTS, LOGS = "data", "cache", "pictures", "saves", "shots", "logs"
@@ -84,6 +84,7 @@ _CACHE_NAMES = tuple(cfg.CACHE_FILES) + ("workshop_details.json", "market_prices
                                          "trade_stock.json", "ludusavi_manifest.json")
 _CACHE_FILE = re.compile(r"(?:" + "|".join(re.escape(n) for n in _CACHE_NAMES) + r")(?:-wal|" + _SIDE + r")",
                          re.IGNORECASE)
+_LANGUAGE_FILE = re.compile(r"[a-z]{2,3}(?:-[a-z]{2,4})?\.json", re.IGNORECASE)
 _COVER = re.compile(r"\d+\.(?:jpg|png|webp)|pictures\.json", re.IGNORECASE)
 _TEMPLATE = re.compile(r"\d+\.json", re.IGNORECASE)               # v2.5.4: unlock pace of public profiles
 _PICTURE_FILE = re.compile(r"store_pictures\.db(?:-wal)?", re.IGNORECASE)
@@ -129,6 +130,11 @@ def _tree(folder: Path, name: str) -> Iterator[str]:
                 yield os.path.relpath(full, folder)
 
 
+def _languages(folder: Path) -> Iterator[str]:
+    for name in _plain(folder / language_files.FOLDER, _LANGUAGE_FILE):
+        yield os.path.join(language_files.FOLDER, name)
+
+
 def files_of(place: str, folder: Path) -> Iterator[str]:
     """Every file of ``place`` that lies in ``folder``, as a relative path. Unknown files are left out."""
     folder = Path(folder)
@@ -136,6 +142,9 @@ def files_of(place: str, folder: Path) -> Iterator[str]:
         yield from _plain(folder, _DATA_FILE)
         for name in _DATA_DIRS:
             yield from _tree(folder, name)
+        beside = language_files.program_dir()       # v3.6.2: fetched languages come along, those of a portable program stay
+        if beside is None or _key(folder / language_files.FOLDER) != _key(beside):
+            yield from _languages(folder)
     elif place == CACHE:
         yield from _plain(folder, _CACHE_FILE)
         for name in _plain(folder / "cover_cache", _COVER):
@@ -342,7 +351,7 @@ def make_plan(targets: Mapping[str, str], settings: Any) -> Plan:
 
 def check_inside(steps: list[Step]) -> None:
     """Nobody can carry a box into itself."""
-    trees = [s.src / d for s in steps for d in (_DATA_DIRS if s.place == DATA else ("cover_cache", "pace_templates")
+    trees = [s.src / d for s in steps for d in ((*_DATA_DIRS, language_files.FOLDER) if s.place == DATA else ("cover_cache", "pace_templates")
                                                 if s.place == CACHE else ())]
     trees += [Path(e.path) for s in steps if s.place == SAVES for e in _names(s.src) if _SAVE_DIR.fullmatch(e.name)]
     for step in steps:
@@ -748,7 +757,7 @@ class Mover:
 def _drop_empty_trees(step: Step) -> None:
     """v2.1.3: a browser profile has folders that never held a file; they stayed behind as an empty skeleton."""
     if step.place == DATA:
-        tops = [step.src / name for name in _DATA_DIRS]
+        tops = [step.src / name for name in (*_DATA_DIRS, language_files.FOLDER)]
     elif step.place == SAVES:
         tops = [step.src / e.name for e in _names(step.src) if _SAVE_DIR.fullmatch(e.name)]
     else:

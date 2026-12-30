@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.2] – 2026-12-30
+
+### Fixed – The lists from the PC are right
+- **Programs and mods:** the phone shows what the PC knows, so the corrections for “Programs for your games” and “Workshop mods” arrive there too. The app itself is unchanged (Android and iPhone).
+
 ## [3.6.1] – 2026-12-30
 
 ### Added – Choose the font of the PC window on the phone

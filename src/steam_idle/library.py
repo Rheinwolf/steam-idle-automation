@@ -321,6 +321,17 @@ def library_folders(steam: Path) -> list[Path]:
     return folders
 
 
+def every_library_there(steam: Path) -> bool:
+    """``False``: :func:`library_folders` leaves one out, because its drive is not plugged in, or Steam's list of them cannot be read right now."""
+    try:
+        text = (steam / "steamapps" / "libraryfolders.vdf").read_text(encoding="utf-8", errors="replace")
+    except FileNotFoundError:
+        return True
+    except OSError:
+        return False
+    return all((Path(value) / "steamapps").is_dir() for value in _vdf_values(text, "path"))
+
+
 def installed_apps(steam: Optional[Path]) -> list[Game]:
     """Everything installed through Steam (games, apps, tools, software), from appmanifest_*.acf."""
     if steam is None:

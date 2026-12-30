@@ -33,7 +33,8 @@ PART = ".sia-part"                  # an unfinished copy; no name of ours ends l
 MB = 1024 * 1024
 DAY = 86400.0
 GIVE_UP = 3                         # so many mods in a row that cannot be written: it is the drive
-DOUBT = 3                           # that many mods all vanish at once: Steam has a bad day, not the Workshop
+DOUBT = 3                           # that many mods all vanish at once: Steam has a bad day, not the Workshop …
+BELIEVE = DAY                       # … unless it still says so a day later: they may all have been of one person
 KEEP = 180 * DAY                    # so long a vanished mod without files and without a copy stays in the list
 ITEMS_MAX = 20_000
 CHANGELOG = "https://steamcommunity.com/sharedfiles/filedetails/changelog/{}"
@@ -91,7 +92,8 @@ def target(o: Mapping[str, Any]) -> Path:
 
 def place_id(steam: Optional[Path], host: str = "") -> str:
     """Which PC a book belongs to: two of them can share one data folder and have different mods. Says nothing about either."""
-    return hashlib.blake2s(f"{host or socket.gethostname()}\n{steam or ''}".casefold().encode("utf-8", "replace"), digest_size=6).hexdigest()
+    # without what comes behind the first dot: a Mac is called "mac.local" here and "mac.home" there
+    return hashlib.blake2s(f"{host or socket.gethostname().split('.')[0]}\n{steam or ''}".casefold().encode("utf-8", "replace"), digest_size=6).hexdigest()
 
 
 # -- what is on this PC ---------------------------------------------------------------------------------
@@ -121,7 +123,10 @@ def here(items: Iterable[ml.WorkshopItem], newest: Callable[[Path], int] = _newe
         known = out.get(i.item)
         if known is not None and (known.folder is not None and known.have >= i.updated or not there):
             continue
-        mark = str(i.updated) if i.updated else f"m{newest(i.folder)}-{i.size}" if there else ""
+        try:
+            mark = str(i.updated) if i.updated else f"m{newest(i.folder)}-{i.size}" if there else ""
+        except OSError:                     # Steam takes it away right now, or nobody may read it: one mod does not hold up the others
+            mark = ""
         out[i.item] = Here(i.item, i.appid, i.folder if there else None, i.size, i.updated, mark)
     return out
 
@@ -168,6 +173,7 @@ class Book:
     seen: float = 0.0           # when the folders were read last
     through: float = 0.0        # when everything the options want was copied last, with nothing left over
     root: str = ""              # where the copies are
+    doubt: float = 0.0          # since when Steam says that every mod has gone
     mods: dict[str, Fact] = field(default_factory=dict)
 
     def clone(self) -> "Book":
@@ -180,15 +186,16 @@ class Book:
             self.root, self.through = str(root), 0.0
             self.mods = {k: replace(f, copy=None) for k, f in self.mods.items()}
 
-    def look(self, found: Mapping[str, Here], now: float, whole: bool = True) -> None:
-        """What lies on this PC. ``whole``: every drive with games was there; what is on one that is unplugged has not been given up."""
+    def look(self, found: Mapping[str, Here], now: float, whole: bool = True, games: Collection[int] = ()) -> None:
+        """What lies on this PC. ``whole``: every drive with games was there; what is on one that is unplugged has not been given up.
+        ``games``: these are on a drive that is there, and the mods of a game lie on the same one."""
         for item, h in found.items():
             old = self.mods.get(item)
             base = old if old is not None else Fact(h.appid)
             unsaid = bool(h.folder is not None and not h.have and base.have)        # Steam's list could not be read just now
             self.mods[item] = replace(base, appid=h.appid, have=base.have if unsaid else h.have, mark=base.mark if unsaid else h.mark, size=h.size if h.folder is not None else base.size, files=h.folder is not None, listed=True)
         for item, f in list(self.mods.items()):
-            if whole and item not in found and f.listed:
+            if (whole or f.appid in games) and item not in found and f.listed:
                 self.mods[item] = replace(f, files=False, listed=False)
         self.seen = now
 
@@ -200,7 +207,10 @@ class Book:
         """What Steam said (:func:`media_library.parse_details`), and what of it is news. ``None``: not to be believed, nothing was changed."""
         alive = [k for k in details if k in self.mods and self.mods[k].asked and not self.mods[k].gone_at]
         if len(alive) >= DOUBT and all(details[k].get("gone") for k in alive):
-            return None
+            self.doubt = self.doubt if 0 < self.doubt <= now else now
+            if now - self.doubt < BELIEVE:
+                return None
+        since_when, self.doubt = self.doubt or now, 0.0
         news = []
         for item, d in details.items():
             f = self.mods.get(item)
@@ -208,7 +218,7 @@ class Book:
                 continue
             title, first = str(d.get("title") or "") or f.title, not f.asked
             if d.get("gone"):
-                since = f.gone_at or now
+                since = f.gone_at or since_when
                 sure = f.sure or first or not o["mods_sure"] or now - since >= o["mods_sure"] * 3600     # what was gone before the first look is no news
                 if sure and not f.sure and not first:
                     news.append(News(item, f.appid, GONE, title))
@@ -276,7 +286,7 @@ def book_from(raw: Any) -> Book:
     raw = raw if isinstance(raw, Mapping) else {}
     mods = raw.get("mods")
     facts = {str(k): _fact(v) for k, v in mods.items() if str(k).isdecimal()} if isinstance(mods, Mapping) else {}
-    return Book(_number(raw.get("at")), _number(raw.get("seen")), _number(raw.get("through")), raw["root"] if isinstance(raw.get("root"), str) else "", {k: f for k, f in facts.items() if f is not None})
+    return Book(_number(raw.get("at")), _number(raw.get("seen")), _number(raw.get("through")), raw["root"] if isinstance(raw.get("root"), str) else "", _number(raw.get("doubt")), {k: f for k, f in facts.items() if f is not None})
 
 
 def book_to(b: Book) -> dict[str, Any]:
@@ -288,7 +298,7 @@ def book_to(b: Book) -> dict[str, Any]:
         if f.copy is not None:
             out["copy"] = {"at": int(f.copy.at), "mark": f.copy.mark, "path": f.copy.path, "size": f.copy.size}
         return out
-    return {"at": int(b.at), "seen": int(b.seen), "through": int(b.through), "root": b.root, "mods": {k: row(f) for k, f in b.mods.items()}}
+    return {"at": int(b.at), "seen": int(b.seen), "through": int(b.through), "root": b.root, **({"doubt": int(b.doubt)} if b.doubt else {}), "mods": {k: row(f) for k, f in b.mods.items()}}
 
 
 def books_from(raw: Any) -> dict[str, Book]:
@@ -532,6 +542,8 @@ def copy_all(book: Book, todo: Iterable[Here], name: Callable[[int], str], o: Ma
         step(h.item)
         try:
             if not copy_mod(book, h, name(h.appid), o, out, now=now, stopped=stopped, **more):
+                if out.full and book.mods[h.item].gone_at and not stopped():
+                    continue                # the vanished ones come first and may be large: a smaller one may still fit
                 return out, False
             row = 0
         except OSError as exc:
@@ -542,11 +554,27 @@ def copy_all(book: Book, todo: Iterable[Here], name: Callable[[int], str], o: Ma
             out.problems.append(f"{book.mods[h.item].title or h.item}: {os.strerror(exc.errno) if exc.errno else exc.__class__.__name__}")
             out.bad.add(h.appid)
             row += 1
-            if row >= GIVE_UP or not root.is_dir():
+            if row >= GIVE_UP:
+                if not _takes(root):
+                    return out, False
+                row = 0                     # the drive is fine, only these mods cannot be read
+            elif not root.is_dir():
                 return out, False
         finally:
             kept()
-    return out, True
+    return out, not out.full
+
+
+def _takes(root: Path) -> bool:
+    """Can anything be written there at all?"""
+    probe = os.path.join(root, f"{time.time_ns():x}{PART}")
+    try:
+        with open(_long(probe), "xb") as out:
+            out.write(b"x")
+        os.remove(_long(probe))
+    except OSError:
+        return False
+    return True
 
 
 # -- what the windows and the phone show ---------------------------------------------------------------------------

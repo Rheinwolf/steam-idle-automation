@@ -4,6 +4,17 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.2] – 2026-12-30
+
+### Corrigido – Os idiomas ficam, mods desconectados não se perdem e os programas abrem sempre
+- **Um arquivo de idioma danificado dá lugar a outro:** o programa usa o próximo que estiver bom em vez de mostrar lacunas. Um download que falha não atrasa mais os outros, um erro é avisado uma vez e não sem parar, e remover o idioma que está na tela não derruba mais a janela.
+- **“Programas para seus jogos” não trava:** um programa que não quer abrir não impede mais os outros, e um que está fechando abre de novo para o próximo jogo. Um histórico limpo continua limpo. No Linux, atalhos e scripts simples também abrem.
+- **Desconectado não é sumido:** “Mods da Oficina” não avisa mais que seus mods sumiram só porque falta uma unidade. Um mod que não cabe ou não pode ser lido não interrompe mais a cópia dos outros.
+- **“Fontes” não esquece nada:** fontes com apóstrofo no nome funcionam, uma fonte em uma unidade desconectada continua escolhida, e um disco cheio não custa mais a lista das fontes carregadas.
+- **Ocupado é só ocupado:** se “Pilha da vergonha”, “Diário de jogo”, “Downloads do Steam” ou o histórico de jogo não conseguem ler o arquivo por um instante, não colocam mais uma cópia antiga no lugar dele. No Windows, a janela espera menos vezes enquanto algo é salvo.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Novo – A fonte que você quiser: 60 incluídas e mais de 1.800 com um clique

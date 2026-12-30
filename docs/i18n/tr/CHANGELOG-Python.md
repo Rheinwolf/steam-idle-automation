@@ -4,6 +4,17 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.2] – 2026-12-30
+
+### Düzeltildi – Diller kalıyor, çıkarılan sürücüdeki modlar kaybolmuyor, programlar güvenle açılıyor
+- **Bozuk dil dosyası yerini bırakıyor:** program boşluk göstermek yerine sıradaki sağlam dosyayı kullanıyor. Başarısız bir indirme artık diğerlerini bekletmiyor, bir hata sürekli değil bir kez bildiriliyor ve ekrandaki dili kaldırmak artık pencereyi çökertmiyor.
+- **“Oyunların için programlar” takılıp kalmıyor:** açılmak istemeyen bir program artık diğerlerini durdurmuyor, tam o sırada kapanan bir program da sonraki oyun için yeniden açılıyor. Temizlenen geçmiş temiz kalıyor. Linux'ta kısayollar ve basit betikler de açılıyor.
+- **Çıkarılmış, kaybolmuş demek değil:** “Atölye modları” sırf bir sürücü takılı değil diye modlarını artık kayıp saymıyor. Sığmayan ya da okunamayan bir mod artık diğerlerinin kopyalanmasını yarıda kesmiyor.
+- **“Yazı tipleri” hiçbir şeyi unutmuyor:** adında kesme işareti olan yazı tipleri çalışıyor, çıkarılmış bir sürücüdeki yazı tipi seçili kalıyor ve dolu bir disk artık yüklenen yazı tiplerinin listesini yok etmiyor.
+- **Meşgul, yalnızca meşgul demek:** “Utanç yığını”, “Oyun günlüğü”, “Steam indirmeleri” ya da oyun geçmişi dosyasını bir anlığına okuyamazsa artık yerine daha eski bir yedek koymuyor. Windows'ta bir şey kaydedilirken pencere daha seyrek bekliyor.
+
+- **Tests:** +35 (`tests/test_companions.py`, `tests/test_diary.py`, `tests/test_downloads.py`, `tests/test_fonts.py`, `tests/test_language_store.py`, `tests/test_mods.py`, `tests/test_pile.py`, `tests/test_play_history.py`, `tests/test_qt_companions.py`, `tests/test_qt_fonts.py`, `tests/test_window_never_queues.py`)
+
 ## [3.6.1] – 2026-12-30
 
 ### Yeni – Dilediğin yazı tipi: 60'ı hazır, 1.800'den fazlası tek tıkla

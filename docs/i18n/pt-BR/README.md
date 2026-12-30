@@ -557,6 +557,7 @@ steam-idle serve playtime
 | 3.5.9 | Acompanhar e guardar seus mods da Oficina | ✅ |
 | 3.6.0 | Cada idioma é um arquivo próprio | ✅ |
 | 3.6.1 | A fonte que você quiser: 60 incluídas e mais de 1.800 com um clique | ✅ |
+| 3.6.2 | Os idiomas ficam, mods desconectados não se perdem e os programas abrem sempre | ✅ |
 
 ## Comunidade
 

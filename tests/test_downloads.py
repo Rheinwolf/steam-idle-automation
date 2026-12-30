@@ -494,6 +494,26 @@ class DeskTest(unittest.TestCase):
             self.look()
         self.assertEqual(self.desk.view.error, "")
 
+    def test_a_locked_file_is_left_alone(self):
+        """v3.6.2: what can be read is the old backup, and what was finished meanwhile goes along with the next one."""
+        self.game(1, flags=BEGUN, need=GB)
+        self.look()
+        self.finish(1)
+        path = cfg.DATA_DIR / dl.FILE_NAME
+        before = path.read_text() if path.exists() else ""
+        def locked(path, **_k):
+            dl.safe_store._last_status[dl.safe_store._key(path)] = dl.safe_store.STATUS_LOCKED
+            return {}
+        with mock.patch.object(dl.safe_store, "read_json", locked):
+            self.look()
+            self.desk.forget()
+        self.assertEqual((path.read_text() if path.exists() else "", len(self.desk.done("tools"))), (before, 1))
+        self.game(2, flags=BEGUN, need=GB)
+        self.look()
+        self.finish(2)
+        self.look()
+        self.assertEqual({d.appid for d in dl.load(path)["done"]}, {1, 2})
+
     def test_a_disk_that_is_full(self):
         self.game(1, flags=BEGUN, need=GB)
         self.look()
