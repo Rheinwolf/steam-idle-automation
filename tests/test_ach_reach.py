@@ -15,8 +15,10 @@ from steam_idle import ach_reach as ar  # noqa: E402
 from steam_idle import catalog  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
-from steam_idle.i18n_ach_reach import KEYS  # noqa: E402
+from steam_idle.i18n import area  # noqa: E402
 from steam_idle.library import KIND_FAMILY, Game  # noqa: E402
+
+KEYS = area("ach_reach").KEYS
 
 FIXTURE = Path(__file__).parent / "fixtures" / "shared" / "ach_reach.json"
 HAVE_SCREEN = sys.platform in ("win32", "darwin") or bool(os.environ.get("DISPLAY"))

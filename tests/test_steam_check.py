@@ -15,11 +15,13 @@ from types import SimpleNamespace
 
 from steam_idle import config as cfg, remote_steam_check, steam_check as sc, steam_check_desk as sd
 from steam_idle.i18n import LANGUAGE_NAMES, TEXTS as ALL, Translator
-from steam_idle.i18n_steam_check import TEXTS
+from steam_idle.i18n import area
 
 from test_card_farming import PAGE1 as BADGES_PAGE
 from test_license_cleanup import PAGE as LICENCES
 from test_paid_prices import page as history_page
+
+TEXTS = area("steam_check").TEXTS
 
 ME = "76561198000000001"
 KEY = "0123456789ABCDEF0123456789ABCDEF"

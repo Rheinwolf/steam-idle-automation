@@ -555,6 +555,7 @@ steam-idle serve playtime
 | 3.5.7 | Les notes ne sont jamais écrasées, et aucun lanceur ne perd ses jeux | ✅ |
 | 3.5.8 | Des programmes qui démarrent et se ferment avec tes jeux | ✅ |
 | 3.5.9 | Surveiller et sauvegarder tes mods du Workshop | ✅ |
+| 3.6.0 | Chaque langue est un fichier à part | ✅ |
 
 ## Communauté
 

@@ -18,8 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from steam_idle import cache_store, family as fam, progress as pg, scheduler as sch  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
-from steam_idle.i18n_family import _ROWS  # noqa: E402
+from steam_idle.i18n import area  # noqa: E402
 from steam_idle.library import KIND_FAMILY, Game, own_appids  # noqa: E402
+
+_ROWS = area("family").rows
 
 FX = json.loads((Path(__file__).parent / "fixtures" / "shared" / "family.json").read_text("utf-8"))
 ME, NOW = FX["me"], FX["now"]

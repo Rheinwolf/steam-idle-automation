@@ -49,6 +49,16 @@ Wyszukiwanie w Sklepie działa raz na rodzaj treści (`stream_all_kinds` / `Free
 
 `.github/workflows/preview-setup.yml` buduje instalator x64, potem wspólny `…-Windows-Setup.exe` przez `installer_combo.iss` (bez programów ARM64; skrypt dodaje je tylko, gdy istnieją), uruchamia autotest okna instalatora i wysyła go jako artefakt `preview-windows-setup` (przechowywany 7 dni). Nowszy push do tego samego pull requesta anuluje starszą kompilację.
 
+## Dodawanie języka (3.6.0)
+
+Wszystkie teksty aplikacji na komputer leżą w `languages/<code>.json`, jeden plik na język, ułożone tematami. Nowy język nie wymaga kodu:
+
+1. Dodaj wiersz w `languages/catalog.json`: kod, własną nazwę, nazwę angielską i to, jak nazywają go systemy.
+2. `python packaging/languages.py new <code>` tworzy plik z angielskimi tekstami.
+3. Przetłumacz i zostaw bez zmian wszystko w `{nawiasach klamrowych}`. `python packaging/languages.py open <code>` pokazuje, czego jeszcze brakuje.
+4. `python packaging/languages.py write`, a potem `check`. To dodaje język także do Setupów.
+5. Aplikacje na telefon, rozszerzenie przeglądarki i ta wiki mają własne teksty i mogą dołączyć później.
+
 ## Aktualizowanie tego wiki
 
 Wiki jest w **`docs/wiki/`** w repozytorium. Workflow `wiki.yml` kopiuje je do wiki GitHub przy każdym pushu do `main`, który zmienia `docs/wiki/`. **Nie edytuj stron na stronie wiki** – zostaną nadpisane.

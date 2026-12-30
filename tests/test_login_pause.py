@@ -12,8 +12,10 @@ from pathlib import Path
 from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
-from steam_idle import i18n_login_pause, login_pause, steam_login
+from steam_idle import i18n, login_pause, steam_login
 from steam_idle.i18n import TEXTS
+
+i18n_login_pause = i18n.area("login_pause")
 
 
 class WaitTests(unittest.TestCase):

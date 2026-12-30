@@ -11,9 +11,11 @@ from pathlib import Path
 from unittest import mock
 
 import test_000_key_isolation  # noqa: F401
-from steam_idle import config as cfg, free_live as fl, i18n_free_live
+from steam_idle import config as cfg, free_live as fl, i18n
 from steam_idle.freepackages import FreeSearchFilter
 from steam_idle.steam_stream import Changes, StreamError, read_package
+
+i18n_free_live = i18n.area("free_live")
 
 CASES = json.loads((Path(__file__).parent / "fixtures" / "shared" / "free_live.json").read_text(encoding="utf-8"))
 NOW = float(CASES["now"])

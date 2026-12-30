@@ -7,7 +7,8 @@ from pathlib import Path
 
 from steam_idle.companions import ENDS, WHATS, WHENS
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_companions import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {**{f"cp_{x}": f"comp_{x}" for x in ("title", "hint", "no_watch", "paused", "more", "games_but", "games_none", "after", "state_running", "state_ready", "state_off",
                                             *(f"when_{w}" for w in WHENS), *(f"end_{e}" for e in ENDS), *(f"what_{w}" for w in WHATS))},

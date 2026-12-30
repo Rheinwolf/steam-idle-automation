@@ -27,7 +27,7 @@ from typing import Any, Callable, Mapping, NamedTuple, Optional
 
 from . import phones as ph, plans
 from .config import Settings
-from .i18n import LANGUAGE_NAMES, Translator
+from .i18n import LANGUAGE_NAMES, Translator, language_files, phone_language
 from .plain_text import plain, title
 
 # Access to this PC, sign-ins and what other services get to see.
@@ -50,6 +50,7 @@ BUTTONS = {
 }
 # What stays on the PC: keys, sign-ins, files, deleting, long lists, and whatever needs a look at the PC's screen.
 HERE_ONLY = {
+    "languages": ("lang_manage",),
     "steam_login": ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn"), "accounts": ("acc_switch", "acc_lists_only"),
     "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",), "news": ("gn_unhide",),
     "prices": ("itad_get_key", "price_import_csv"), "beat_times": ("igdb_get_key", "beat_import_csv"), "pace_friend": ("pace_check",),
@@ -102,7 +103,7 @@ class Desk:
                  save: Optional[Callable[[dict[str, Any]], None]] = None) -> None:
         self.s, self.store, self.playing, self.log, self.presses = settings, store, playing, log, presses or {}
         self.save = save or (lambda values: [store(key, value) for key, value in values.items()] and None)
-        self.t = Translator(language if language in LANGUAGE_NAMES else settings.language)
+        self.t = Translator(phone_language(language, settings.language))
         self.t_log = Translator(log_language or settings.language)
         self.sf = _fields()
         from .qt_ui import plan_fields
@@ -323,7 +324,9 @@ class Desk:
                 self.log(self.t_log("retarget_accepted", new=self._targets(self.t_log, f.key, value)[1]))
             self.store(f.key, value)
             self._note(f, value, who)
-            if f.key == "language" and Translator(value).language != self.t_log.language:
+            if f.key == "language" and value and not language_files.available(value):
+                out["message"] = plain(t("lang_fetching", name=LANGUAGE_NAMES[value]))
+            elif f.key == "language" and Translator(value).language != self.t_log.language:
                 out["message"] = plain(t("language_restart"))
         return {**self.page(group.key, who), **out}
 

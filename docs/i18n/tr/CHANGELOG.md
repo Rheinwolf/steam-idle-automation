@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.6.0] – 2026-12-30
+
+### Yeni – Her dil ayrı bir dosya
+- **Kurulum hangi dilleri istediğini soruyor:** sisteminin dili zaten işaretli, İngilizce her zaman yedek olarak gelir. Windows'ta ve Linux'ta, hareketli pencerede ve sade olanda.
+- **İstediğin zaman fikrini değiştir:** "Ayarlar → Genel → Dilleri yönet …" altında tek tıkla başka diller indirir ya da gerekmeyenleri kaldırırsın; yeni kurulum ve yönetici gerekmez. Seçilen ama eksik olan bir dil kendiliğinden indirilir; bu kapatılabilir.
+- **Kimse dilini kaybetmez:** eski bir sürümden güncelleme seninkini korur, kendiliğinden çalışan güncelleme hepsini korur. Sonrasında her güncelleme tam olarak sende olan dilleri getirir.
+- **Ağ olmadan da hazır:** taşınabilir dosyalar, Mac uygulaması ve Linux paketleri hâlâ bütün dilleri içerir.
+- **Daha hafif:** program yalnızca konuştuğu dili ve İngilizceyi yükler. Bu yaklaşık 24 MB bellek kazandırır.
+- **Telefonun da:** bir telefon bilgisayarda olmayan bir dilde sorarsa bilgisayar onu indirir ve o zamana kadar kendi dilinde yanıt verir.
+
 ## [3.5.9] – 2026-12-30
 
 ### Yeni – Atölye modlarını izle ve sakla

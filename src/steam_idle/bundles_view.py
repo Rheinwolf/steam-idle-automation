@@ -6,9 +6,9 @@ import time
 from typing import Any, Callable, Iterable, Optional
 
 from . import bundles, cart, store_search as ss
+from .i18n import decimal_comma
 
 ON, OFF = "☑", "☐"
-POINT_LANGUAGES = frozenset({"en", "ja", "zh-CN", "zh-TW", "ko", "hi"})     # 0.99 €, everywhere else 0,99 €
 WIDTHS = {"name": 306, "kind": 80, "games": 76, "new": 96, "price": 86, "per_game": 86, "per_new": 124, "discount": 72,
           "reviews": 92, "votes": 84, "ends": 104}
 HEADS = {"name": "ss_col_name", "kind": "ss_col_kind", "games": "ss_kind_game", "price": "ss_col_price",
@@ -18,7 +18,7 @@ MAX_NAMES = 12
 
 
 def comma(t: Any) -> bool:
-    return t.language not in POINT_LANGUAGES
+    return decimal_comma(t.language)
 
 
 def money(t: Any, cents: Optional[float]) -> str:

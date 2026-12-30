@@ -9,14 +9,14 @@ import time
 from typing import Any, Mapping
 
 from . import __version__, steam_check as sc
-from .i18n import LANGUAGE_NAMES, Translator
+from .i18n import Translator, phone_language
 from .steam_check_desk import CheckDesk
 
 
 def answer(desk: CheckDesk, ask: Mapping[str, str], language: str) -> dict[str, Any]:
     """Answer of ``GET /api/v1/steamcheck``. ``lang``: the language of the phone. Any thread."""
     lang = ask.get("lang", "")
-    t = Translator(lang if lang in LANGUAGE_NAMES else language)
+    t = Translator(phone_language(lang, language))
     if not desk.view.at and not desk.running:
         desk.post(desk.wake)
     view, o = desk.view, desk.options

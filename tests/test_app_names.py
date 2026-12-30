@@ -60,7 +60,7 @@ class StatusTests(unittest.TestCase):
 
 class NameTests(unittest.TestCase):
     def test_the_outdated_name_is_shown_nowhere(self):
-        shown = [*(ROOT / "src/steam_idle/locales").glob("*.py"), *(ROOT / "src/steam_idle").glob("i18n*.py"),
+        shown = [*(ROOT / "languages").glob("*.json"),
                  *(ROOT / "src/steam_idle/qt_ui").glob("*.py"), *(ROOT / "mobile/shared/strings").glob("*.tsv"),
                  *(ROOT / "mobile/android-native/app/src/main").rglob("*.kt"), *(ROOT / "mobile/ios-native/SIARemote").rglob("*.swift"),
                  ROOT / "src/steam_idle/remote_web/index.html", ROOT / "src/steam_idle/updater.py", ROOT / "packaging/release_notes.py"]
@@ -86,7 +86,10 @@ class NameTests(unittest.TestCase):
             t = Translator(lang)
             self.assertNotIn(t("app_desktop"), ("app_desktop", t("app_phone")), lang)
             self.assertNotEqual(t("app_phone"), "app_phone", lang)
-            strings = dict(line.split("\t")[:2] for line in (ROOT / f"mobile/shared/strings/{lang}.tsv").read_text(
+            file = ROOT / f"mobile/shared/strings/{lang}.tsv"
+            if not file.exists():       # a new language of the program that the phones do not speak yet (v3.6.0)
+                continue
+            strings = dict(line.split("\t")[:2] for line in file.read_text(
                 encoding="utf-8").splitlines() if "\t" in line)
             self.assertEqual((strings["app_desktop"], strings["app_phone"]), (t("app_desktop"), t("app_phone")), lang)
 

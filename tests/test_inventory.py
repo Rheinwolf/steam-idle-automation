@@ -6,11 +6,13 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import cache_store, i18n_inventory, inventory as inv, market as mk, market_desk as md
+from steam_idle import cache_store, i18n, inventory as inv, market as mk, market_desk as md
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 
 from tests.test_market import FIX as MARKET, WALLET, FakeClient
+
+i18n_inventory = i18n.area("inventory")
 
 FIX = json.loads((Path(__file__).parent / "fixtures" / "shared" / "inventory.json").read_text(encoding="utf-8"))
 GUARD = FIX["protect"]
@@ -87,7 +89,7 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(inv.csv_text([tuple(r) for r in FIX["csv"]["rows"]], FIX["csv"]["heads"]), FIX["csv"]["out"])
 
     def test_texts(self):
-        self.assertEqual(len(i18n_inventory.TEXTS), 17)
+        self.assertEqual(len(i18n_inventory.TEXTS), len(i18n.LANGUAGE_NAMES))
         for lang, texts in i18n_inventory.TEXTS.items():
             for key, text in texts.items():
                 self.assertTrue(text.strip(), (lang, key))

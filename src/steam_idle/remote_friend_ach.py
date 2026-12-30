@@ -10,7 +10,7 @@ import time
 from typing import Any, Collection, Mapping, Optional
 
 from . import friend_achievements as fa, friend_hours as fh
-from .i18n import TEXTS, steam_language
+from .i18n import LANGUAGE_NAMES, steam_language
 from .remote_friends import paged, switch
 
 GAME = "game"                           # one game with every achievement, beside one friend
@@ -89,7 +89,7 @@ def _game(out: dict[str, Any], desk: fa.Desk, ask: Mapping[str, str], language: 
                     key=lambda f: (-book.sheet(f.id).count(appid), f.title.casefold()))
     who = next((f for f in owners if f.id == ask.get("with")), owners[0] if owners else None)
     lang = ask.get("lang", "")
-    found = desk.peek(appid, who.id, steam_language(lang if lang in TEXTS else language), ask.get("again") == "1") if who is not None else fa.Game(appid)
+    found = desk.peek(appid, who.id, steam_language(lang if lang in LANGUAGE_NAMES else language), ask.get("again") == "1") if who is not None else fa.Game(appid)
     lines = fa.lines(found.what, found.mine or {}, found.theirs or {}) if found is not None else []
     groups = [r.group for r in lines]
     both = groups.count(fa.BOTH)

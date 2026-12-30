@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import 'backend.dart';
+import 'languages.dart';
 import 'strings.dart';
 import 'ui/background.dart';
 import 'ui/logo3d.dart';
@@ -104,6 +105,7 @@ class SetupHomeState extends State<SetupHome> {
     if (!mounted) return;
     setState(() {
       apps = found.where((a) => a.available).toList();
+      widget.backend.languages = apps!.map((a) => a.languages).nonNulls.firstOrNull ?? widget.backend.languages;
       desktopIcons
         ..clear()
         ..addEntries(apps!.map((a) => MapEntry(a.kind, a.installed ? a.desktopShortcut : true)));
@@ -683,6 +685,10 @@ class ChoosePage extends StatelessWidget {
                                 ),
                               ),
                             ],
+                            const SizedBox(width: 22),
+                            Expanded(
+                              child: Entrance(delay: 290, dy: 40, child: LanguagePanel(state: state)),
+                            ),
                           ],
                         ),
                 ),
@@ -808,6 +814,86 @@ class _AppCard extends StatelessWidget {
   }
 }
 
+/// v3.6.0: which languages to install. English is always there, it steps in for a missing text.
+class LanguagePanel extends StatelessWidget {
+  const LanguagePanel({super.key, required this.state});
+
+  final SetupHomeState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = state.s;
+    final backend = state.widget.backend;
+    final chosen = backend.languages;
+    void set(Iterable<String> codes) => state.update(() => backend.languages = parseLanguages(codes.join(',')));
+    return Glass(
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.translate_rounded, color: Sia.cyan),
+              const SizedBox(width: 10),
+              Text(s.programLanguages, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+              const Spacer(),
+              Text(
+                s.languageCount(chosen.length, setupLanguages.length),
+                style: const TextStyle(fontSize: 13, color: Sia.muted),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(s.programLanguagesHint, style: const TextStyle(fontSize: 13, color: Sia.muted, height: 1.4)),
+          const SizedBox(height: 12),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (code, name, english) in setupLanguages)
+                    Tooltip(
+                      message: english,
+                      child: Opacity(
+                        opacity: code == 'en' ? 0.6 : 1, // cannot be left out
+                        child: _LangChip(
+                          key: ValueKey('install-$code'),
+                          label: name,
+                          selected: chosen.contains(code),
+                          onTap: () => set(chosen.contains(code) ? chosen.where((c) => c != code) : [...chosen, code]),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              TextButton(
+                key: const ValueKey('install-all'),
+                onPressed: () => set(setupLanguages.map((l) => l.$1)),
+                child: Text(s.allLanguages),
+              ),
+              TextButton(
+                key: const ValueKey('install-none'),
+                onPressed: () => set(const []),
+                child: Text(s.noExtraLanguages),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The names of the chosen languages, in the order of the list.
+String languageNames(Set<String> chosen) =>
+    [for (final (code, name, _) in setupLanguages) if (chosen.contains(code)) name].join(', ');
+
 /// What happens to a running program, as text + colour.
 (String, Color) runningText(AppState a, bool keepGames, S s) =>
     a.live && keepGames ? (s.runningLive, Sia.green) : (s.running, Sia.amber);
@@ -910,7 +996,7 @@ class SummaryPage extends StatelessWidget {
                             child: Entrance(
                               delay: 150 + 130 * i,
                               dy: 30,
-                              child: _SummaryCard(app: chosen[i], s: s, info: info, keepGames: state.widget.backend.keepGames, desktop: state.desktopIcons[chosen[i].kind] ?? false),
+                              child: _SummaryCard(app: chosen[i], s: s, info: info, keepGames: state.widget.backend.keepGames, languages: state.widget.backend.languages, desktop: state.desktopIcons[chosen[i].kind] ?? false),
                             ),
                           ),
                         ],
@@ -965,9 +1051,11 @@ class _SummaryCard extends StatelessWidget {
     required this.info,
     required this.desktop,
     required this.keepGames,
+    required this.languages,
   });
 
   final AppState app;
+  final Set<String> languages;
   final bool desktop;
   final bool keepGames;
   final S s;
@@ -1023,6 +1111,7 @@ class _SummaryCard extends StatelessWidget {
           row(Icons.person_rounded, s.forWhom, app.adminInstall ? s.forAll : s.forMe),
           row(Icons.inventory_2_rounded, s.size, app.setupBytes > 0 ? _mb(app.setupBytes) : '–'),
           row(Icons.desktop_windows_rounded, s.desktopShort, desktopHint(app, desktop, s).$1, color: desktopHint(app, desktop, s).$2),
+          row(Icons.translate_rounded, s.programLanguages, languageNames(languages)),
           if (app.running)
             row(Icons.bolt_rounded, s.action, runningText(app, keepGames, s).$1, color: runningText(app, keepGames, s).$2),
         ],

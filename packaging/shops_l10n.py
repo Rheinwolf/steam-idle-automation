@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_trophies import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"os_title": "shops_title", "os_hint": "shops_hint", "os_look": "shops_look", "os_reading": "shops_reading", "os_at": "trophy_at", "os_never": "shops_never", "os_failed": "shops_failed",
         "os_empty": "trophy_empty", "os_sum": "shops_sum", "os_library": "shops_match_steam", "os_wish": "gone_wish", "os_maybe": "shops_maybe", "os_here": "shops_col_here", "os_show_all": "gone_show_all",

@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_trophies import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {**{f"jo_{x}": f"jot_{x}" for x in ("title", "hint", "empty", "sum", "sum_rated", "show_noted", "show_pinned", "show_rated", "show_open", "text", "no_rating", "pin", "date", "clear", "letters")},
         "jo_show_all": "gone_show_all", "jo_note": "jot_col_note", "jo_rating": "jot_col_rating", "jo_at": "jot_col_at", "jo_state": "pile_col_state", "jo_auto": "pile_state_auto"}

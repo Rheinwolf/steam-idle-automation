@@ -26,6 +26,7 @@ RUN dpkg --add-architecture i386 \
  && rm -rf /var/lib/apt/lists/*
 
 COPY src /opt/steam-idle-automation/src
+COPY languages /opt/steam-idle-automation/languages
 COPY VERSION LICENSE /opt/steam-idle-automation/
 COPY packaging/server/entrypoint.sh packaging/server/steam-idle /usr/local/bin/
 RUN chmod 755 /usr/local/bin/entrypoint.sh /usr/local/bin/steam-idle \

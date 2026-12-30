@@ -28,6 +28,7 @@ OWN = "python"
 FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CHANGELOG-Flutter.md",
          "mobile": "CHANGELOG-Mobile.md"}
 LAST_FLUTTER = "2.2.8"                      # up to this version there was a second program for the PC
+# Languages the changelogs are translated into, everybody else reads them in English.
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v2.1.3; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024

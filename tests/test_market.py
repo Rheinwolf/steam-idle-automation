@@ -7,9 +7,13 @@ import urllib.error
 from io import BytesIO
 from pathlib import Path
 
-from steam_idle import cache_store, card_farming as cf, i18n_market, i18n_sale_pace, i18n_trade, market as mk, market_desk as md, trade_stock as ts
+from steam_idle import cache_store, card_farming as cf, i18n, market as mk, market_desk as md, trade_stock as ts
 from steam_idle.config import Settings
 from steam_idle.i18n import Translator
+
+i18n_market = i18n.area("market")
+i18n_sale_pace = i18n.area("sale_pace")
+i18n_trade = i18n.area("trade")
 
 FIX = json.loads((Path(__file__).parent / "fixtures" / "shared" / "market.json").read_text(encoding="utf-8"))
 

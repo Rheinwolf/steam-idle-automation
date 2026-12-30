@@ -33,6 +33,17 @@ Otwórz [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) 
 - **Linux .tar.gz:** rozpakuj, potem `./install.sh` (bez `sudo`).
 - **Linux AppImage:** nadaj prawa wykonania przez `chmod +x` (lub *Właściwości → Zezwól na uruchamianie*), potem kliknij dwukrotnie.
 
+## 🌍 Każdy język to osobny plik (3.6.0)
+
+- **Setup pyta, które języki chcesz:** język twojego systemu jest już zaznaczony, a angielski zawsze jest w rezerwie. W Windows i w Linuksie, w oknie animowanym i w prostym.
+- **Zmień zdanie, kiedy chcesz:** w „Ustawienia → Ogólne → Zarządzaj językami …” jednym kliknięciem pobierzesz kolejne języki albo usuniesz zbędne, bez nowego Setupu i bez administratora. Wybrany język, którego brakuje, pobiera się sam; można to wyłączyć.
+- **Nikt nie traci swojego języka:** aktualizacja ze starszej wersji zachowuje twój, a automatyczna zachowuje wszystkie. Potem każda aktualizacja przynosi dokładnie te języki, które masz.
+- **Gotowe bez sieci:** pliki przenośne, aplikacja na Maca i pakiety dla Linuksa nadal zawierają wszystkie języki.
+- **Lżej:** program wczytuje tylko język, którym mówi, oraz angielski. To oszczędza około 24 MB pamięci.
+- **Telefon też:** gdy telefon pyta w języku, którego komputer nie ma, komputer go pobiera, a do tego czasu odpowiada w swoim.
+
+Bez pytań: `/SIALANGS=de,fr` w Setupie dla Windows, `--languages de,fr` lub `--languages all` w Setupie dla Linuksa.
+
 ## 3. Czego jeszcze potrzebujesz
 
 - **Klienta Steam**, uruchomionego i zalogowanego (do czasu gry i osiągnięć).

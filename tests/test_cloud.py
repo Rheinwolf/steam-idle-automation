@@ -15,9 +15,11 @@ from urllib.parse import parse_qs, urlsplit
 
 from steam_idle import cache_store, cloud_desk as desk_, cloud_saves as cs, config as cfg, folder_merge, hidden_games, remote_cloud
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_cloud import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("cloud").TEXTS
 
 ME, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 NOW = float(calendar.timegm((2026, 12, 29, 12, 0, 0)))

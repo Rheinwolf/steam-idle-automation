@@ -8,11 +8,13 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from steam_idle import cache_store, i18n_sale_pace, market as mk, sale_pace as sp
+from steam_idle import cache_store, i18n, market as mk, sale_pace as sp
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 
 from tests.test_inventory import make_desk
+
+i18n_sale_pace = i18n.area("sale_pace")
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -56,17 +58,10 @@ class RulesTest(unittest.TestCase):
         self.assertIn("8 listings to confirm", sp.words(t, {**state, "why": "full", "open": 8, "limit": 5}))
 
     def test_texts(self):
-        for key, row in i18n_sale_pace._ROWS.items():
-            self.assertEqual(len(row), 17, key)
+        for key, row in i18n_sale_pace.rows.items():
+            self.assertEqual(len(row), len(i18n.LANGUAGE_NAMES), key)
             for text in row:
                 self.assertEqual(sorted(re.findall(r"\{\w+\}", text)), sorted(re.findall(r"\{\w+\}", row[0])), (key, text))
-
-    def test_the_phone_files_have_the_same_words(self):
-        sys.path.insert(0, str(ROOT / "packaging"))
-        import sale_l10n
-        for lang in sale_l10n.LANGS:
-            lines = (sale_l10n.STRINGS / f"{lang}.tsv").read_text(encoding="utf-8").splitlines()
-            self.assertEqual([x for x in lines if x.startswith("sp_")], sale_l10n.lines(lang), "run packaging/sale_l10n.py")
 
 
 class SaleTest(unittest.TestCase):

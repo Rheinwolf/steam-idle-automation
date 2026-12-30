@@ -23,7 +23,7 @@ from .. import __version__, autostart, control, folder_desk, handoff, plans, pla
 from ..config import Settings, save_settings
 from ..debug_log import dlog_debug
 from ..library import Game
-from . import achievements_dialog, designs, quick_styles, scrolling
+from . import achievements_dialog, designs, part_languages, quick_styles, scrolling
 from .background import Background
 from .boom import BoomBar
 from .power_dialog import PowerWatch
@@ -417,6 +417,7 @@ class MainWindow(FluentWindow):
         self.live.desktop_note.connect(self.background.system_note)
         self.live.setting.connect(self._set_from_phone)
         self.live.party.connect(self._party)
+        self.live.languages.connect(lambda code, reason: part_languages.news(self, code, reason))
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
         self.account_dialog = None   # progress of a change of the Steam account

@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         update_tools, version_back
     from ..config import load_settings
     from ..debug_log import dlog_warn
-    from ..i18n import Translator
+    from ..i18n import Translator, right_to_left
     from . import designs, update_card
     from .window import THEMES, MainWindow, apply_font_scale
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
     app.setApplicationName("Steam Idle Automation")
-    if tr.language == "ar":
+    if right_to_left(tr.language):
         app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)   # Qt can do RTL, Tk could not
     icon = _find_icon()
     if icon:
@@ -126,13 +126,13 @@ def _card_of_the_old_program(moving: bool):
         from PySide6.QtWidgets import QApplication
 
         from ..config import load_settings
-        from ..i18n import Translator
+        from ..i18n import Translator, right_to_left
         settings = load_settings()
         t = Translator(settings.language)
         set_window_zoom(settings.qt_ui_zoom)
         QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
         app = QApplication.instance() or QApplication(sys.argv)
-        if t.language == "ar":
+        if right_to_left(t.language):
             app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
         icon = _find_icon()
         if icon:

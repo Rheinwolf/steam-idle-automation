@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import beat_times, bundles, cart, catalog, config as cfg, game_facts, protondb, store_search as ss
 from ..engine_catalog import CatalogStatus, num
+from ..i18n import decimal_comma
 from ..library import own_appids
 from .cart_bar import CartBar, mark_column
 from .common import NameDialog, TextDialog, add_tabs, guard_wheel, in_background, mnemonic_safe, plain, tell
@@ -35,7 +36,6 @@ WIDTHS = {"appid": 86, "name": 0, "kind": 88, "ach": 70, "price": 98, "orig": 98
 RIGHT = {"appid", "ach", "price", "orig", "discount", "ppa", "reviews", "votes", "beat"}
 UNSORTED = {"mark", "platforms", "cards", "tags"}
 HIGH_FIRST = {"ach", "discount", "reviews", "votes", "released", "proton", "owned"}
-POINT_LANGUAGES = {"en", "ja", "zh-CN", "zh-TW", "ko", "hi"}     # 0.99 €, everywhere else 0,99 €
 DECK_SIGNS = {3: "✔", 2: "◐", 1: "✖"}
 
 
@@ -51,7 +51,7 @@ class RowText:
 
     def __init__(self, win) -> None:
         self.win, self.t = win, win.t
-        self.comma = win.t.language not in POINT_LANGUAGES
+        self.comma = decimal_comma(win.t.language)
 
     def text(self, key: str) -> Callable[[ss.Hit], str]:
         return getattr(self, key)

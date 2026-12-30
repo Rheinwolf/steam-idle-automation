@@ -4,6 +4,12 @@
 
 जो संस्करण यहाँ नहीं है, उसमें इस प्रोग्राम में कोई बदलाव नहीं है।
 
+## [3.6.0] – 2026-12-30
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +27 (`tests/test_language_store.py`, `tests/test_qt_languages.py`, `tests/test_desktop_setups.py`, `tests/test_combo_installer.py`)
+
 ## [3.5.9] – 2026-12-30
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

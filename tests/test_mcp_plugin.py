@@ -124,7 +124,8 @@ class PluginFilesTest(unittest.TestCase):
     def test_status_line_speaks_every_language_and_uses_the_buttons_name(self):
         text = (PLUGIN / "hooks" / "texts.ts").read_text(encoding="utf-8")
         rows = dict(re.findall(r"^  '?([\w-]+)'?: row\(`(.*)`\),$", text, re.M))
-        self.assertEqual(set(rows), set(i18n.TEXTS))
+        spoken = {p.stem for p in (ROOT / "mobile" / "shared" / "strings").glob("*.tsv")}     # a new language comes to the program first
+        self.assertEqual(set(rows), spoken & set(i18n.TEXTS))
         for lang, row in rows.items():
             self.assertEqual(len(row.split("|")), 15, lang)
             self.assertEqual(row.count(i18n.TEXTS[lang]["ai_wiz_title"]), 2, lang)

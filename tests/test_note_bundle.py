@@ -11,7 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from steam_idle import note_bundle as nb  # noqa: E402
 from steam_idle.config import Settings  # noqa: E402
-from steam_idle.i18n_note_bundle import TEXTS  # noqa: E402
+from steam_idle.i18n import LANGUAGE_NAMES, area  # noqa: E402
+
+TEXTS = area("note_bundle").TEXTS
 
 BEGIN = dt.datetime(2026, 12, 26, 12, 0).timestamp()
 
@@ -170,7 +172,7 @@ class OptionTests(unittest.TestCase):
         self.assertEqual(bundle.wish({}), {})
 
     def test_texts_in_all_languages(self) -> None:
-        self.assertEqual(len(TEXTS), 17)
+        self.assertEqual(len(TEXTS), len(LANGUAGE_NAMES))
         for lang, texts in TEXTS.items():
             self.assertEqual(texts.keys(), TEXTS["en"].keys(), lang)
             self.assertTrue(all(texts.values()), lang)

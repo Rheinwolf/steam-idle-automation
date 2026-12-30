@@ -22,9 +22,12 @@ fail() { echo "::error::$1"; exit 1; }
 echo "== in the terminal: no, then yes"
 rc=0; echo n | env -u DISPLAY -u WAYLAND_DISPLAY sh "$run" || rc=$?
 [ "$rc" = 1 ] && [ ! -e "$app" ] || fail "a No must not install anything (exit $rc)"
-echo y | env -u DISPLAY -u WAYLAND_DISPLAY sh "$run" | tee "$work/first.txt"
+echo y | env -u DISPLAY -u WAYLAND_DISPLAY LC_ALL=de_DE.UTF-8 sh "$run" | tee "$work/first.txt"
 grep -q "new install ($v)" "$work/first.txt"
 test -x "$app/SteamIdleAutomation"
+# v3.6.0: the language of the system and English, one file each
+languages() { (cd "$app/languages" && echo *.json); }
+[ "$(languages)" = "de.json en.json" ] || fail "German system, but the languages are: $(languages)"
 
 echo "== animated window: updates the program by itself"
 echo 0.0.0 > "$app/.sia-version"
@@ -39,4 +42,7 @@ echo 0.0.0 > "$app/.sia-version"
 sh "$run" --yes | tee "$work/second.txt"
 grep -q "update 0.0.0 → $v" "$work/second.txt"
 test -f "$data/applications/steam-idle-automation.desktop"
+[ "$(languages)" = "de.json en.json" ] || fail "an update changed the languages: $(languages)"
+sh "$run" --yes --languages fr,zh-TW > /dev/null
+[ "$(languages)" = "en.json fr.json zh-TW.json" ] || fail "chosen fr and zh-TW, there: $(languages)"
 echo "OK: $(basename "$run") installs and updates the program, in the terminal and in its window."

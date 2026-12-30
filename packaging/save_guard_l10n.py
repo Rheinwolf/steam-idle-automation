@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_save_guard import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"sv_title": "svt_tab", "sv_off": "asv_off", "sv_show_all": "asv_show_all", "sv_show_auto": "asv_show_auto", "sv_show_hand": "asv_show_hand", "sv_count": "asv_count", "sv_files": "asv_files",
         "sv_none": "asv_none", "sv_one": "asv_one", "sv_now": "asv_now", "sv_running": "asv_running", "sv_waits": "asv_waits", "sv_cannot": "asv_cannot", "sv_result": "asv_result", "sv_problems": "asv_problems",

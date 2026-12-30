@@ -49,6 +49,16 @@ De Store-zoekopdracht draait één keer per inhoudssoort (`stream_all_kinds` / `
 
 `.github/workflows/preview-setup.yml` bouwt de x64-setup, daarna met `installer_combo.iss` de gecombineerde `…-Windows-Setup.exe` (zonder de ARM64-programma's; het script neemt ze alleen op als ze er zijn), draait de zelftest van het setupvenster en uploadt hem als artefact `preview-windows-setup` (7 dagen bewaard). Een nieuwere push naar dezelfde pull request breekt de oudere build af.
 
+## Een taal toevoegen (3.6.0)
+
+Alle teksten van de desktop-app staan in `languages/<code>.json`, één bestand per taal, op onderwerp gesorteerd. Een nieuwe taal heeft geen code nodig:
+
+1. Voeg een regel toe aan `languages/catalog.json`: de code, de eigen naam, de Engelse naam en hoe de systemen haar noemen.
+2. `python packaging/languages.py new <code>` maakt het bestand met de Engelse teksten.
+3. Vertaal en laat alles tussen `{accolades}` zoals het is. `python packaging/languages.py open <code>` toont wat nog ontbreekt.
+4. `python packaging/languages.py write` en daarna `check`. Zo komt de taal ook in de Setups.
+5. De telefoon-apps, de browserextensie en deze wiki hebben eigen teksten en kunnen later volgen.
+
 ## Deze wiki actueel houden
 
 De wiki staat in **`docs/wiki/`** in de repository. De workflow `wiki.yml` kopieert hem naar de GitHub-wiki bij elke push naar `main` die `docs/wiki/` wijzigt. **Bewerk geen pagina's op de wikiwebsite** – ze worden overschreven.

@@ -33,6 +33,17 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 - **Linux .tar.gz:** unpack, then `./install.sh` (no `sudo` needed).
 - **Linux AppImage:** `chmod +x` the file (or *Properties → Allow executing*), then double-click.
 
+## 🌍 Every language is a file of its own (3.6.0)
+
+- **The Setup asks which languages you want:** the one of your system is already ticked, English always comes along as a reserve. On Windows and on Linux, in the animated window and in the plain one.
+- **Change your mind any time:** under “Settings → General → Manage languages …” you fetch more languages with one click or remove those you do not need, without a new Setup and without an administrator. A language that is chosen but missing is fetched by itself; that can be switched off.
+- **Nobody loses a language:** an update from an older version keeps yours, and one that runs by itself keeps all of them. After that every update brings exactly the languages you have.
+- **Ready without a network:** the portable files, the Mac app and the Linux packages still contain all languages.
+- **Lighter:** the program only loads the language it speaks, plus English. That saves about 24 MB of memory.
+- **Your phone too:** if a phone asks in a language the PC does not have, the PC fetches it and answers in its own language until then.
+
+Without questions: `/SIALANGS=de,fr` for the Windows Setup, `--languages de,fr` or `--languages all` for the Linux Setup.
+
 ## 3. What you need besides
 
 - The **Steam client**, running and logged in (for idling and achievements).

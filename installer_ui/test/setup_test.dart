@@ -77,6 +77,15 @@ void main() {
     expect(b.subParams(app, desktopIcon: false), contains('/SIACLOSE'));
   });
 
+  test('v3.6.0: the chosen languages reach the program Setup', () {
+    expect(parseLanguages(' DE,xx,pt-br'), {'en', 'de', 'pt-BR'});
+    expect(parseLanguages(''), {'en'});
+    final b = WindowsBackend(
+      const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false, languages: 'de,'),
+    );
+    expect(b.subParams(AppState(kind: AppKind.python), desktopIcon: false), contains('/SIALANGS=en,de'));
+  });
+
   group('v1.2.6', () {
     test('Inno logs in UTF-8 or UTF-16 are both read', () {
       final line = 'x   Dest filename: C:\\P\\a.dll\r\n';
@@ -140,9 +149,17 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Dein Programm'), findsOneWidget);
     expect(find.text('Update 1.2.2 → 1.2.3'), findsOneWidget);
+    // v3.6.0: the language of the PC is chosen, English cannot be left out
+    expect(backend.languages, {'en', 'de'});
+    for (final code in ['en', 'fr', 'de']) {
+      await tester.tap(find.byKey(ValueKey('install-$code')));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    expect(backend.languages, {'en', 'fr'});
     await tester.tap(find.text('Weiter'));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Das ist der Plan'), findsOneWidget);
+    expect(find.text('English, Français'), findsOneWidget);
     // v1.7.3: the running program is updated without stopping its games, unless switched off
     expect(find.text('Läuft – Spiele laufen weiter'), findsWidgets);
     await tester.tap(find.byKey(const ValueKey('keep-games')));

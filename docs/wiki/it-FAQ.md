@@ -33,7 +33,7 @@ Bug: scrivici, vedi [Aiuto e contatti](https://github.com/Rheinwolf/steam-idle-a
 Sì: *Impostazioni → Assistenti IA (MCP)*, vedi [Assistenti IA](it-AI-Assistants).
 
 **Quali lingue parla il programma?**
-Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano, portoghese (Brasile), olandese, polacco, russo, ucraino, turco, giapponese, cinese (semplificato e tradizionale), coreano, arabo e hindi (1.4.0). Con *Impostazioni → Lingua: Auto / System* segue la lingua di visualizzazione di Windows e usa l'inglese se quella lingua manca. Un cambio vale dopo un riavvio.
+Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano, portoghese (Brasile), olandese, polacco, russo, ucraino, turco, giapponese, cinese (semplificato e tradizionale), coreano, arabo e hindi (1.4.0). Con *Impostazioni → Lingua: Auto / System* segue la lingua di visualizzazione di Windows e usa l'inglese se quella lingua manca. Un cambio vale dopo un riavvio. **Cambia idea quando vuoi:** in «Impostazioni → Generale → Gestisci lingue …» scarichi altre lingue con un clic o togli quelle che non ti servono, senza un nuovo Setup e senza amministratore. Una lingua scelta ma mancante viene scaricata da sola; si può disattivare. (3.6.0)
 
 ## Problemi
 

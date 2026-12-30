@@ -118,13 +118,6 @@ class ReviewTest(unittest.TestCase):
         box.wait()
         self.assertEqual(asked, [2026, 2026])
 
-    def test_the_texts_of_the_phone_are_those_of_the_pc(self):
-        sys.path.insert(0, str(ROOT / "packaging"))
-        import review_l10n
-        for lang in review_l10n.i18n_review.TEXTS:
-            text = (review_l10n.PHONE / f"{lang}.tsv").read_text(encoding="utf-8")
-            self.assertEqual([x for x in text.splitlines() if x.startswith("rv_")], review_l10n.lines(lang), lang)
-
     def test_an_empty_computer(self):
         d = rr.document(ir.build(ph.History(), {}, 2026, NOW, ir.DEFAULTS), [2026], ir.options_from(self.s))
         self.assertEqual((d["since"], d["best_day"], d["longest"], d["days"], d["replay"]), (None, None, None, {}, None))

@@ -1,0 +1,301 @@
+"""Everything around the language files in ``languages/`` (v3.6.0).
+
+    python packaging/languages.py check         every language complete, same {placeholders}, no key twice, generated files fresh
+    python packaging/languages.py new id        languages/id.json with the English texts, ready to be translated
+    python packaging/languages.py open id       what is still missing in languages/id.json or still reads as in English
+    python packaging/languages.py fold          takes src/steam_idle/i18n_*.py (TEXTS = {language: {key: text}}) into the files
+    python packaging/languages.py put folder    copies the files next to a built program (a folder in this repository)
+    python packaging/languages.py write         sorts the files and writes what comes from them: languages.isi, languages.dart, the phone texts
+
+A new language: an entry in ``languages/catalog.json``, ``new``, translate, ``write``, ``check``. No code.
+
+``phone_shared.json`` names the texts that the phone apps have in common with the PC. ``write`` puts them into
+``mobile/shared/strings/*.tsv``; afterwards run ``gen_mobile_strings.py``.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib
+import json
+import locale
+import os
+import re
+import string
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from steam_idle.readable_json import dumps_readable, natural_key  # noqa: E402
+
+FOLDER = ROOT / "languages"
+CATALOG = FOLDER / "catalog.json"
+SOURCE = ROOT / "src" / "steam_idle"
+SHARED = ROOT / "packaging" / "phone_shared.json"
+STRINGS = ROOT / "mobile" / "shared" / "strings"
+SETUP = ROOT / "packaging" / "languages.isi"
+WINDOW = ROOT / "installer_ui" / "lib" / "languages.dart"
+RESERVE = "en"
+Areas = dict[str, dict[str, str]]
+
+
+def below(folder: Path, name: str) -> Path:
+    """``name`` in ``folder``, never outside of it: what is typed on the command line ends up as a path."""
+    base = os.path.normpath(str(folder))
+    path = os.path.normpath(os.path.join(base, name))
+    if not path.startswith(base + os.sep):
+        raise SystemExit(f"{name} is not in {base}")
+    return Path(path)
+
+
+def file_of(code: str) -> Path:
+    return below(FOLDER, f"{code}.json")
+
+
+def catalog() -> list[dict]:
+    return json.loads(CATALOG.read_text(encoding="utf-8"))["languages"]
+
+
+def codes() -> list[str]:
+    return [row["code"] for row in catalog()]
+
+
+def load(code: str) -> Areas:
+    return json.loads(file_of(code).read_text(encoding="utf-8"))["texts"]
+
+
+def flat(areas: Areas) -> dict[str, str]:
+    return {key: text for area in areas.values() for key, text in area.items()}
+
+
+def save(code: str, areas: Areas) -> None:
+    entry = next(row for row in catalog() if row["code"] == code)
+    about = {"code": code, "name": entry["name"], "english": entry["english"]}
+    lines = ["{", f'  "about": {json.dumps(about, ensure_ascii=False)},', '  "texts": {']
+    named = [area for area in sorted(areas, key=natural_key) if areas[area]]
+    for i, area in enumerate(named):        # always one text per line, even in a small area
+        lines.append(f"    {json.dumps(area)}: {{")
+        keys = sorted(areas[area], key=natural_key)
+        lines += [f"      {json.dumps(key)}: {json.dumps(areas[area][key], ensure_ascii=False)}{',' if key != keys[-1] else ''}" for key in keys]
+        lines.append("    }" + ("," if i < len(named) - 1 else ""))
+    _write(file_of(code), "\n".join([*lines, "  }", "}"]) + "\n")
+
+
+def _write(path: Path, text: str) -> None:
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+# -- checks -------------------------------------------------------------------
+
+def slots(text: str) -> set[str]:
+    return {re.split(r"[.\[!:]", name, maxsplit=1)[0] for _, name, _, _ in string.Formatter().parse(text) if name is not None}
+
+
+def problems() -> list[str]:
+    """What would show up as English or break in one language only. Empty = all is well."""
+    out, listed = [], codes()
+    files = {path.stem for path in FOLDER.glob("*.json")} - {"catalog"}
+    out += [f"{code}: in the catalog, but there is no languages/{code}.json" for code in listed if code not in files]
+    out += [f"languages/{code}.json has no entry in the catalog" for code in sorted(files - set(listed))]
+    base = load(RESERVE)
+    english = flat(base)
+    for code in (c for c in listed if c in files):
+        path, twice = FOLDER / f"{code}.json", []
+
+        def pairs(rows: list[tuple]) -> dict:
+            names = [name for name, _ in rows]
+            twice.extend(sorted({name for name in names if names.count(name) > 1}) if len(set(names)) != len(names) else [])
+            return dict(rows)
+
+        areas = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs)["texts"]
+        seen: dict[str, str] = {}
+        for area, texts in areas.items():
+            for key, text in texts.items():
+                if key in seen:
+                    twice.append(f"{key} ({seen[key]} and {area})")
+                seen[key] = area
+                if key not in base.get(area, {}):
+                    out.append(f"{code}: {area}.{key} is not in English")
+                elif not isinstance(text, str) or bool(text.strip()) != bool(english[key].strip()):
+                    out.append(f"{code}: {area}.{key} is empty")
+                else:
+                    try:
+                        if slots(text) != slots(english[key]):
+                            out.append(f"{code}: {area}.{key} has other placeholders than English")
+                    except ValueError as exc:
+                        out.append(f"{code}: {area}.{key}: {exc}")
+        out += [f"{code}: {name} is there twice" for name in twice]
+        out += [f"{code}: {area}.{key} is missing" for area, texts in base.items() for key in texts if key not in areas.get(area, {})]
+    return out
+
+
+def still_english(code: str) -> list[str]:
+    mine, english = flat(load(code)) if file_of(code).is_file() else {}, flat(load(RESERVE))
+    return [key for key, text in english.items() if mine.get(key, text) == text and re.search(r"[a-zA-Z]{3}", re.sub(r"\{\w+\}", "", text))]
+
+
+# -- texts from Python modules --------------------------------------------------
+
+def fold(modules: list[Path] | None = None) -> list[str]:
+    """v3.6.0: ``i18n_fonts.py`` with ``TEXTS`` becomes the area "fonts" of every language file; the module is deleted."""
+    modules = sorted(SOURCE.glob("i18n_*.py")) if modules is None else modules
+    done, every = [], {code: load(code) for code in codes()}
+    for path in modules:
+        texts = importlib.import_module(f"steam_idle.{path.stem}").TEXTS
+        area = path.stem.removeprefix("i18n_")
+        if missing := sorted(set(every) - set(texts)):
+            raise SystemExit(f"{path.name} lacks {', '.join(missing)}")
+        for code, areas in every.items():
+            for other in areas.values():
+                for key in texts[code]:
+                    other.pop(key, None)        # the newer module wins, as before
+            areas[area] = {**areas.get(area, {}), **texts[code]}
+        done.append(area)
+    for code, areas in every.items():
+        save(code, areas)
+    for path in modules:
+        path.unlink()
+    return done
+
+
+# -- texts of the phone apps ------------------------------------------------------
+
+def phone_line(code_texts: dict[str, str], spec: dict) -> str:
+    """The text as the apps read it: ``{time}`` becomes ``%1$s`` or ``%s``, one line of the file."""
+    text = code_texts[spec["pc"]].replace("%", "%%")
+    for slot, sign in spec.get("slots", {}).items():
+        text = text.replace("{" + slot + "}", sign)
+    return text.replace("\n", "\\n")
+
+
+def phone_files() -> dict[Path, str]:
+    """``{path: new content}`` of mobile/shared/strings with the texts the phones share with the PC."""
+    shared, out = json.loads(SHARED.read_text(encoding="utf-8"))["texts"], {}
+    for path in sorted(STRINGS.glob("*.tsv")):
+        texts, lines = flat(load(path.stem)), []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            name = line.split("\t", 1)[0]
+            lines.append(f"{name}\t{phone_line(texts, shared[name])}" if name in shared else line)
+        out[path] = "\n".join(lines) + "\n"
+    return out
+
+
+# -- the Windows Setup --------------------------------------------------------------
+
+def windows_ids(code: str) -> list[str]:
+    """What Windows calls the language: "P07" for every German, "0404" for one Chinese of several."""
+    from steam_idle.i18n import language_from_locale  # noqa: PLC0415
+
+    # Neither sort orders (above 0xFFFF) nor neutral ones (from 0x7800): Windows never names them as its language,
+    # and which of them are in the table depends on the version of Python.
+    all_ids = {number: language_from_locale(name) for number, name in locale.windows_locale.items() if number < 0x7800}
+    out = []
+    for number in sorted(n for n, lang in all_ids.items() if lang == code):
+        same = {lang for n, lang in all_ids.items() if n & 0x3FF == number & 0x3FF}
+        out.append(f"P{number & 0x3FF:02X}" if same == {code} else f"{number:04X}")
+    return sorted(set(out))
+
+
+def setup_text() -> str:
+    """``languages.isi``: the list of languages for the Setup, from the catalog."""
+    rows = catalog()
+    # A section first: the file is included right after [Code], where a comment line would be read as Pascal.
+    lines = ["[Setup]", "; Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
+             "; installer.iss copies the files, installer_combo.iss only needs the list",
+             "#ifdef LanguageFiles", "[Files]"]
+    source = r"..\dist\SteamIdleAutomation\languages"
+    lines += [f"Source: \"{source}\\{row['code']}.json\"; DestDir: \"{{app}}\\languages\"; Flags: ignoreversion; Check: LanguageWanted('{row['code']}')"
+              for row in rows]
+    lines += ["", "[InstallDelete]"]
+    lines += [f"Type: files; Name: \"{{app}}\\languages\\{row['code']}.json\"; Check: LanguageUnwanted('{row['code']}')"
+              for row in rows if row["code"] != RESERVE]
+    lines += ["#endif", "", "[Code]", "const", f"  LanguageCount = {len(rows)};", "",
+              "{ code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }",
+              "function LanguageRow(Index: Integer): String;", "begin", "  case Index of"]
+    for i, row in enumerate(rows):
+        text = "|".join((row["code"], row["name"], row["english"], ",".join(windows_ids(row["code"])))).replace("'", "''")
+        lines.append(f"    {i}: Result := '{text}';")
+    lines += ["  else", "    Result := '';", "  end;", "end;", ""]
+    return "\n".join(lines)
+
+
+def window_text() -> str:
+    """``languages.dart``: the same list for the animated Setup window."""
+    def text(value: str) -> str:
+        return "'" + value.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$") + "'"
+
+    lines = ["// Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
+             "/// (code, name in the language itself, English name)", "const setupLanguages = <(String, String, String)>["]
+    lines += [f"  ({text(row['code'])}, {text(row['name'])}, {text(row['english'])})," for row in catalog()]
+    return "\n".join([*lines, "];", ""])
+
+
+# -- the built program ------------------------------------------------------------------
+
+def put_into(folder: Path, only: set[str] | None = None) -> Path:
+    """Copies the files to ``folder``, on every system with the same bytes as on GitHub (LF)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for path in sorted(FOLDER.glob("*.json")):
+        if only is None or path.stem in only:
+            (folder / path.name).write_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+    return folder
+
+
+def checklist(version: str) -> str:
+    """SHA-256 and size of every language file, so that a fetched one is known to be the right one."""
+    files = {}
+    for code in codes():
+        data = (FOLDER / f"{code}.json").read_bytes().replace(b"\r\n", b"\n")
+        files[code] = {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+    return dumps_readable({"version": version, "files": files})
+
+
+def stale() -> list[str]:
+    """Generated files that do not fit the language files any more."""
+    out = [path.name for path, text in phone_files().items() if path.read_text(encoding="utf-8") != text]
+    if not SETUP.is_file() or SETUP.read_text(encoding="utf-8-sig") != setup_text():
+        out.append(SETUP.name)
+    if not WINDOW.is_file() or WINDOW.read_text(encoding="utf-8") != window_text():
+        out.append(WINDOW.name)
+    return out
+
+
+def write() -> None:
+    for code in codes():
+        save(code, load(code))
+    for path, text in phone_files().items():
+        _write(path, text)
+    SETUP.write_text(setup_text(), encoding="utf-8-sig", newline="\n")
+    _write(WINDOW, window_text())
+
+
+def main(argv: list[str]) -> int:
+    what = argv[0] if argv else "check"
+    if what == "check":
+        found = problems() or [f"{name} is out of date: python packaging/languages.py write" for name in stale()]
+        print("\n".join(found) or f"{len(codes())} languages, {len(flat(load(RESERVE)))} texts each: all is well")
+        return 1 if found else 0
+    if what == "write":
+        write()
+    elif what == "fold":
+        print("taken in: " + (", ".join(fold()) or "nothing"))
+        write()
+    elif what == "new" and len(argv) == 2:
+        if argv[1] not in codes():
+            raise SystemExit(f"{argv[1]} needs an entry in languages/catalog.json first")
+        if file_of(argv[1]).exists():
+            raise SystemExit(f"languages/{argv[1]}.json is there already")
+        save(argv[1], load(RESERVE))
+    elif what == "put" and len(argv) == 2:
+        put_into(below(ROOT, argv[1]), set(codes()))
+    elif what == "open" and len(argv) == 2:
+        print("\n".join(still_english(argv[1])))
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -49,6 +49,16 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 `.github/workflows/preview-setup.yml` は x64 セットアップをビルドし、続いて `installer_combo.iss` で統合 `…-Windows-Setup.exe` を作ります（ARM64 プログラムは含みません。スクリプトは存在するときだけ追加します）。セットアップ画面のセルフテストを実行し、成果物 `preview-windows-setup`（7 日間保存）としてアップロードします。同じプルリクエストへの新しいプッシュは古いビルドを取り消します。
 
+## 言語を追加する (3.6.0)
+
+デスクトップアプリの文章はすべて `languages/<code>.json` にあり、言語ごとに 1 ファイル、テーマ別に並んでいます。新しい言語にコードは要りません:
+
+1. `languages/catalog.json` に 1 行追加します: コード、その言語での名前、英語名、各システムでの呼び名。
+2. `python packaging/languages.py new <code>` で英語の文章が入ったファイルができます。
+3. 翻訳します。`{波かっこ}` の中はそのまま残します。`python packaging/languages.py open <code>` で残りが分かります。
+4. `python packaging/languages.py write`、続けて `check`。これでセットアップにも追加されます。
+5. スマホアプリ、ブラウザー拡張、この Wiki は別の文章を使うので、あとから追加できます。
+
 ## この Wiki を最新に保つ
 
 Wiki はリポジトリの **`docs/wiki/`** にあります。ワークフロー `wiki.yml` は、`docs/wiki/` に触れる `main` への push ごとにそれを GitHub Wiki にコピーします。**Wiki のウェブサイトでページを編集しないでください**――上書きされます。

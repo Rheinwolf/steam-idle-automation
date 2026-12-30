@@ -10,7 +10,9 @@ from pathlib import Path
 from steam_idle import stop_all as sa
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_stop_all import LANGS, _ROWS
+from steam_idle.i18n import area
+
+LANGS, _ROWS = (area("stop_all").LANGS, area("stop_all").rows)
 
 ROOT = Path(__file__).resolve().parent.parent
 CC = shutil.which("gcc") or shutil.which("cc")

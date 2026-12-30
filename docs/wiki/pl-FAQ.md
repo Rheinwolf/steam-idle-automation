@@ -33,7 +33,7 @@ Błędy: napisz do nas, zobacz [Pomoc i kontakt](https://github.com/Rheinwolf/st
 Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants).
 
 **Jakie języki zna program?**
-Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (1.4.0). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu.
+Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski, portugalski (Brazylia), niderlandzki, polski, rosyjski, ukraiński, turecki, japoński, chiński (uproszczony i tradycyjny), koreański, arabski i hindi (1.4.0). Z *Ustawienia → Język: Auto / System* podąża za językiem wyświetlania Windows i używa angielskiego, gdy tego języka brak. Zmiana działa po ponownym uruchomieniu. **Zmień zdanie, kiedy chcesz:** w „Ustawienia → Ogólne → Zarządzaj językami …” jednym kliknięciem pobierzesz kolejne języki albo usuniesz zbędne, bez nowego Setupu i bez administratora. Wybrany język, którego brakuje, pobiera się sam; można to wyłączyć. (3.6.0)
 
 ## Problemy
 

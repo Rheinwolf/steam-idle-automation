@@ -21,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 SubtitleLabel)
 
 from .. import account_switch, autostart, cache_manager, plans, setup_guide as sg, window_choice
-from ..i18n import Translator
+from ..i18n import LANGUAGE_NAMES, Translator, language_files, right_to_left
 from ..library import find_steam_folder
 from . import designs, plan_fields, settings_fields as sf
 from .common import Radio, keep_ltr, mnemonic_safe, plain, tell
@@ -86,6 +86,7 @@ class GuideDialog(MessageBoxBase):
             b.setDefault(False)
         self.pages: dict[str, QWidget] = {}
         self.finished.connect(self._finished)
+        win.live.languages.connect(self._language_here)
         self.timer = QTimer(self, interval=1000)
         self.timer.timeout.connect(self.tick)
         self.timer.start()
@@ -103,7 +104,7 @@ class GuideDialog(MessageBoxBase):
     def _speak(self) -> None:
         """Everything in the chosen language: the steps are simply made again."""
         t = self.t = Translator(self.s.language)
-        self.setLayoutDirection(Qt.LayoutDirection.RightToLeft if t.language == "ar" else Qt.LayoutDirection.LeftToRight)
+        self.setLayoutDirection(Qt.LayoutDirection.RightToLeft if right_to_left(t.language) else Qt.LayoutDirection.LeftToRight)
         for page in self.pages.values():
             self.stack.removeWidget(page)
             page.hide()
@@ -112,6 +113,11 @@ class GuideDialog(MessageBoxBase):
         self.cancelButton.setText(mnemonic_safe(t("sg_skip")))
         self.back.setText(mnemonic_safe(t("sg_back")))
         self.go(self.step)
+
+    def _language_here(self, code: str, reason: str) -> None:
+        """The language that was picked first had to be fetched."""
+        if not self.closed and code == self.s.language and not reason:
+            self._speak()
 
     def go(self, step: int) -> None:
         self.step = max(0, min(step, len(STEPS) - 1))
@@ -201,7 +207,9 @@ class GuideDialog(MessageBoxBase):
 
     def _make_start(self, body: QWidget, lay: QVBoxLayout) -> None:
         self._row("start", "language", body, lay)
-        if self.t.language != self.started_in:
+        if self.s.language and not language_files.available(self.s.language):
+            lay.addWidget(self._note(self.t("lang_fetching", name=LANGUAGE_NAMES[self.s.language]), body))
+        elif self.t.language != self.started_in:
             lay.addWidget(self._note(self.t("sg_restarts"), body))
         lay.addSpacing(10)
         lay.addWidget(self._note(self.t("sg_where_again", place=place(self.t)), body))

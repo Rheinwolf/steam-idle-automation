@@ -12,9 +12,11 @@ from urllib.parse import parse_qs, urlsplit
 
 from steam_idle import addon_desk as desk_, addons as ad, config as cfg, folder_merge, free_dlc, hidden_games, remote_addons
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_addons import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import KIND_APP, KIND_FAMILY, Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("addons").TEXTS
 
 ME, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 NOW = 1_800_000_000.0

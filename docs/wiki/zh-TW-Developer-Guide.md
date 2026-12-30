@@ -49,6 +49,16 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 `.github/workflows/preview-setup.yml` 建置 x64 安裝程式，再以 `installer_combo.iss` 產生合併的 `…-Windows-Setup.exe`（不含 ARM64 程式；腳本只在其存在時加入），執行安裝視窗自我測試，並以成品 `preview-windows-setup` 上傳（保留 7 天）。同一拉取請求的新推送會取消舊的建置。
 
+## 新增語言 (3.6.0)
+
+桌面應用程式的所有文字都在 `languages/<code>.json` 中，每種語言一個檔案，依主題排列。新語言不需要寫程式碼：
+
+1. 在 `languages/catalog.json` 中加一行：代碼、該語言的名稱、英文名稱，以及各系統對它的稱呼。
+2. `python packaging/languages.py new <code>` 會建立含英文文字的檔案。
+3. 進行翻譯，`{大括號}` 中的內容保持不變。`python packaging/languages.py open <code>` 會顯示還缺什麼。
+4. 先執行 `python packaging/languages.py write`，再執行 `check`。這樣安裝程式裡也會有該語言。
+5. 手機應用程式、瀏覽器擴充功能和本 Wiki 有各自的文字，可以之後再跟上。
+
 ## 保持本 Wiki 最新
 
 Wiki 位於倉庫的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `docs/wiki/` 時，工作流 `wiki.yml` 會把它複製到 GitHub Wiki。**不要在 Wiki 網站上編輯頁面**——它們會被覆蓋。

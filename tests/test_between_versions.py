@@ -13,13 +13,15 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT)]
 
-from steam_idle import (config as cfg, friend_achievements as fa, friend_hours as fh, game_news as gn, hidden_games as hg, i18n_sale_pace,  # noqa: E402
+from steam_idle import (config as cfg, friend_achievements as fa, friend_hours as fh, game_news as gn, hidden_games as hg, i18n,  # noqa: E402
                         remote_settings as rs)
 from steam_idle.i18n import Translator  # noqa: E402
 from steam_idle.pc_power import SALE, SHUTDOWN, TEST  # noqa: E402
 
 from tests import (test_engine_accounts as accounts, test_friend_achievements as friends, test_game_news_desk as news, test_hidden_games as hidden,  # noqa: E402
                    test_pc_power as power, test_perfect_games as perfect, test_remote_settings as line, test_sale_pace as sale)
+
+i18n_sale_pace = i18n.area("sale_pace")
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 ANNA, ME = friends.ANNA, friends.ME
@@ -248,7 +250,7 @@ class Window(unittest.TestCase):
             self.assertFalse(live.busy())
             desk.busy = "sell"
             self.assertEqual((live.busy(), live.tied_up(), live.engine._power_work()), (True, True, {SALE: TEST}))
-            self.assertEqual(live.quit_question(), i18n_sale_pace._ROWS["sp_quit"][0])
+            self.assertEqual(live.quit_question(), i18n_sale_pace.rows["sp_quit"][0])
             with mock.patch.object(live, "playing", lambda: True):
                 self.assertEqual(live.quit_question(), live.engine.t("confirm_quit"))
         app.processEvents()

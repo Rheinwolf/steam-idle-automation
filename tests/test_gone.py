@@ -12,10 +12,12 @@ from urllib.parse import parse_qs, urlsplit
 
 from steam_idle import config as cfg, folder_merge, gone_desk as gd, gone_games as gg, hidden_games, remote_gone
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_gone import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import KIND_APP, KIND_FAMILY, Game
 from steam_idle.savegames import STEAMID64_BASE
 from steam_idle.wishlist import WishItem
+
+TEXTS = area("gone").TEXTS
 
 ME, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 NOW = 1_800_000_000.0

@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_shot_guard import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"sh_title": "med_tab_shots", "sh_off": "ssg_off", "sh_show_all": "asv_show_all", "sh_show_open": "ssg_show_open", "sh_show_saved": "ssg_show_saved", "sh_count": "ssg_count", "sh_kept": "ssg_kept",
         "sh_none": "ssg_none", "sh_now": "ssg_now", "sh_running": "ssg_running", "sh_result": "ssg_result", "sh_problems": "asv_problems", "sh_sum": "ssg_sum",

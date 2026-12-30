@@ -71,12 +71,12 @@ class DetectTests(unittest.TestCase):
 
 
 class LanguageListTests(unittest.TestCase):
-    def test_seventeen_languages_with_texts(self):
-        self.assertEqual(len(LANGUAGE_NAMES), 17)
+    def test_all_languages_have_texts(self):
+        self.assertGreaterEqual(len(LANGUAGE_NAMES), 17)
         self.assertEqual(set(LANGUAGE_NAMES), set(TEXTS))
 
     def test_names_are_unique(self):
-        self.assertEqual(len(set(LANGUAGE_NAMES.values())), 17)
+        self.assertEqual(len(set(LANGUAGE_NAMES.values())), len(LANGUAGE_NAMES))
         self.assertNotIn(i18n.AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES.values())
 
     def test_weekday_lists_have_seven_entries(self):

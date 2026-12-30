@@ -48,6 +48,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `other_shops.json` (3.5.6) | Os jogos das outras lojas como foram lidos da última vez: nome, loja, se está instalado, suas horas lá e quais coincidências já foram avisadas. Sem pastas e sem dados de login. Nada disso vai para a Steam, para as lojas ou para outro lugar. |
 | `companions.json` (3.5.8) | Os programas que você adicionou: nome, arquivo, opções de inicialização, pasta, jogos e o que acontece no fim, além do histórico de aberturas e fechamentos. Fica neste PC; os celulares recebem só nomes e estados. |
 | `mod_watch.json` (3.5.9) | Seus mods da Oficina: número, nome, jogo, tamanho, última mudança, desde quando um sumiu e quais têm cópia. Fica neste PC; a Steam só recebe os números dos mods. As cópias ficam na pasta que você escolheu. |
+| `languages/` (3.6.0) | Idiomas baixados depois. O programa os carrega do GitHub. |
 | `downloads.json` (3.4.6) | Quais jogos o Steam baixou, com tamanho, duração e velocidade, por um ano se você não escolher outra coisa. Fica neste PC; celulares pareados podem ver isso se você não desligar. |
 | `friend_status.json` (3.2.9) | Seu status do Steam antes da sessão, para cada conta Steam, para que ele volte mesmo após um travamento. Fica neste PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Suas insígnias, as cartas delas e quanto custam no mercado as que faltam. |

@@ -49,6 +49,16 @@ Mağaza araması her içerik türü için bir kez çalışır (`stream_all_kinds
 
 `.github/workflows/preview-setup.yml` x64 kurulumunu derler, ardından `installer_combo.iss` ile birleşik `…-Windows-Setup.exe` dosyasını oluşturur (ARM64 programları yoktur; betik onları yalnızca varsa ekler), kurulum penceresinin kendi testini çalıştırır ve `preview-windows-setup` yapıtı olarak yükler (7 gün saklanır). Aynı pull request'e gelen daha yeni bir push eski derlemeyi iptal eder.
 
+## Dil ekleme (3.6.0)
+
+Masaüstü uygulamasının bütün metinleri `languages/<code>.json` içindedir; dil başına bir dosya, konulara göre sıralı. Yeni bir dil için kod gerekmez:
+
+1. `languages/catalog.json` dosyasına bir satır ekle: kodu, kendi adı, İngilizce adı ve sistemlerin ona verdiği ad.
+2. `python packaging/languages.py new <code>` İngilizce metinlerle dosyayı oluşturur.
+3. Çevir ve `{süslü parantez}` içindeki her şeyi olduğu gibi bırak. `python packaging/languages.py open <code>` neyin eksik olduğunu gösterir.
+4. `python packaging/languages.py write`, ardından `check`. Bu, dili kurulumlara da ekler.
+5. Telefon uygulamalarının, tarayıcı eklentisinin ve bu wikinin kendi metinleri vardır; sonradan gelebilirler.
+
 ## Bu wiki'yi güncel tutmak
 
 Wiki depoda **`docs/wiki/`** içinde yaşar. `wiki.yml` iş akışı, `docs/wiki/`'ye dokunan her `main` push'unda onu GitHub wiki'sine kopyalar. **Wiki web sitesinde sayfa düzenlemeyin** – üzerine yazılır.

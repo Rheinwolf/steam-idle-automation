@@ -12,12 +12,14 @@ from pathlib import Path
 from unittest import mock
 
 from qt_box import on_a_box
-from steam_idle import config as cfg, i18n_qt_smooth
+from steam_idle import config as cfg, i18n
 from steam_idle.config import Settings
 from steam_idle.i18n import TEXTS, Translator
 from steam_idle.library import KIND_GAME
 from steam_idle.progress import ACH_TABS, Row, achievement_tab_of
 from steam_idle.safe_store import inside
+
+i18n_qt_smooth = i18n.area("qt_smooth")
 
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
 QT_DIR = Path(__file__).resolve().parents[1] / "src" / "steam_idle" / "qt_ui"

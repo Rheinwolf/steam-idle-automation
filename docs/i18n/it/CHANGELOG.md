@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Novità – Ogni lingua è un file a sé
+- **Il Setup chiede quali lingue vuoi:** quella del tuo sistema è già spuntata, l'inglese c'è sempre come riserva. Su Windows e su Linux, nella finestra animata e in quella semplice.
+- **Cambia idea quando vuoi:** in «Impostazioni → Generale → Gestisci lingue …» scarichi altre lingue con un clic o togli quelle che non ti servono, senza un nuovo Setup e senza amministratore. Una lingua scelta ma mancante viene scaricata da sola; si può disattivare.
+- **Nessuno perde la sua lingua:** un aggiornamento da una versione precedente conserva la tua, uno automatico le conserva tutte. Poi ogni aggiornamento porta esattamente le lingue che hai.
+- **Pronto senza rete:** i file portatili, l'app per Mac e i pacchetti Linux contengono ancora tutte le lingue.
+- **Più leggero:** il programma carica solo la lingua che parla, più l'inglese. Così risparmia circa 24 MB di memoria.
+- **Anche il telefono:** se un telefono chiede in una lingua che il PC non ha, il PC la scarica e nel frattempo risponde nella sua.
+
 ## [3.5.9] – 2026-12-30
 
 ### Novità – Tenere d'occhio e salvare le mod del Workshop

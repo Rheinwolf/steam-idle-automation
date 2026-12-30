@@ -14,9 +14,11 @@ from unittest import mock
 
 from steam_idle import cache_store, config as cfg, folder_merge, folder_move, headless, kept, other_shops as osh, remote_shops, shops_desk as sd
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_shops import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import KIND_APP, KIND_FAMILY, Game
 from steam_idle.wishlist import WishItem
+
+TEXTS = area("shops").TEXTS
 
 ME, SHE = "76561197960265735", "76561197960265736"
 NOW = 1_700_000_000.0

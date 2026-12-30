@@ -10,9 +10,11 @@ from types import SimpleNamespace
 
 from steam_idle import cache_store, friend_achievements as fa, friend_hours as fh, market as mk
 from steam_idle.card_swap import FriendsClosed
-from steam_idle.i18n_friend_achievements import TEXTS
+from steam_idle.i18n import LANGUAGE_NAMES, area
 
 from tests.test_friend_hours import ANNA, BEN, CARL, DORA, ME, Fake, played
+
+TEXTS = area("friend_achievements").TEXTS
 
 
 def opts(**kw):
@@ -42,7 +44,7 @@ class OptionTests(unittest.TestCase):
 
     def test_all_languages_have_all_texts(self):
         marks = {k: set(re.findall(r"\{(\w+)\}", v)) for k, v in TEXTS["en"].items()}
-        self.assertEqual(len(TEXTS), 17)
+        self.assertEqual(len(TEXTS), len(LANGUAGE_NAMES))
         for lang, texts in TEXTS.items():
             self.assertEqual({k: set(re.findall(r"\{(\w+)\}", v)) for k, v in texts.items()}, marks, lang)
 

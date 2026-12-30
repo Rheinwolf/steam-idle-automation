@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_room import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"rm_title": "room_tab", "rm_look": "room_look", "rm_reading": "room_reading", "rm_all_drives": "room_all_drives", "rm_drive": "room_drive", "rm_need": "room_need", "rm_fine": "room_fine",
         "rm_left": "room_left", "rm_picks": "room_picks", "rm_short": "room_short", "rm_pick": "room_pick", "rm_never": "room_never_btn", "rm_again": "room_again_btn",

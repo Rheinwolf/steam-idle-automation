@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_diary import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"dy_title": "diary_title", "dy_look": "diary_look", "dy_reading": "diary_reading", "dy_failed": "diary_failed", "dy_off": "diary_off", "dy_watch": "diary_no_watch", "dy_now": "diary_now", "dy_since": "diary_since",
         "dy_empty": "diary_empty", "dy_sum": "diary_sum", "dy_days": "diary_sum_days", "dy_most": "diary_sum_longest", "dy_before": "diary_sum_before", "dy_library": "diary_library",

@@ -1,12 +1,19 @@
 """Checks the Windows Setup (packaging/installer_combo.iss) against the program's
 own Setup: it must update exactly the program that one installs."""
 
+import json
+import locale
 import re
+import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK = ROOT / "packaging"
+sys.path[:0] = [str(PACK), str(ROOT / "src")]
+
+import languages  # noqa: E402
 
 
 def app_id(iss: str) -> str:
@@ -90,8 +97,49 @@ class ComboInstallerTest(unittest.TestCase):
         self.assertNotIn("flutter-dart", name)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class SetupLanguagesTest(unittest.TestCase):
+    """v3.6.0: one file per language; both Setups ask with the same page, the window only shows the list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.combo, cls.py, cls.update = ((PACK / name).read_text(encoding="utf-8") for name in ("installer_combo.iss", "installer.iss", "update_mode.isi"))
+        cls.rows = (PACK / "languages.isi").read_text(encoding="utf-8-sig")
+        cls.page = (PACK / "language_page.isi").read_text(encoding="utf-8-sig")
+
+    def test_every_language_is_copied_only_when_wanted(self):
+        codes = [row["code"] for row in json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]]
+        self.assertEqual(re.findall(r"^Source: .*\\([\w-]+)\.json\".*Check: LanguageWanted\('\1'\)$", self.rows, re.M), codes)
+        self.assertEqual(re.findall(r"Check: LanguageUnwanted\('([\w-]+)'\)", self.rows), [c for c in codes if c != "en"])
+        self.assertIn('Excludes: "\\languages\\*"', self.py)       # else the big entry would bring them all
+
+    def test_both_setups_ask(self):
+        for text in (self.update, self.combo):
+            self.assertLess(text.index('#include "close_running.isi"'), text.index('#include "languages.isi"'))
+            self.assertLess(text.index('#include "languages.isi"'), text.index('#include "language_page.isi"'))
+            self.assertIn("LanguageMemo()", text)
+        for text in (self.py, self.combo):
+            self.assertIn("#define LanguageKey", text)
+        self.assertIn("#define LanguageFiles", self.py)
+        self.assertNotIn("#define LanguageFiles", self.combo)
+
+    def test_no_comment_is_read_as_code(self):
+        """Both files are included right after a [Code] section: a comment line there stops the compiler."""
+        self.assertEqual((self.rows.split("\n")[0], self.page.split("\n")[0]), ("[Setup]", "[CustomMessages]"))
+
+    def test_the_list_is_the_same_with_every_python(self):
+        more = {**locale.windows_locale, 0x7804: "zh_CN", 0x7C04: "zh_CHT", 0x20804: "zh_CN", 0x21404: "zh_MO", 0x10407: "de_DE"}
+        less = {number: name for number, name in locale.windows_locale.items() if number < 0x7800}
+        for table in (more, less):
+            with mock.patch.object(locale, "windows_locale", table):
+                self.assertEqual(languages.setup_text(), self.rows)
+
+    def test_the_choice_gets_through(self):
+        ui = ROOT / "installer_ui" / "lib"
+        self.assertIn("' --languages \"' + LanguageList()", self.combo)
+        self.assertIn("argValue(args, 'languages')", (ui / "platform_io.dart").read_text(encoding="utf-8"))
+        self.assertIn("'/SIALANGS=${languages.join(',')}'", (ui / "backend_io.dart").read_text(encoding="utf-8"))
+        self.assertIn("' /SIALANGS=' + LanguageList()", self.combo)
+        self.assertIn("Pos('/SIALANGS=',", self.page)
 
 
 class SetupSmartsTest(unittest.TestCase):
@@ -182,3 +230,7 @@ class WindowsSetupTest(unittest.TestCase):
         for line in self.combo.splitlines():
             if line.startswith("Source:"):
                 self.assertIn("dontcopy", line)
+
+
+if __name__ == "__main__":
+    unittest.main()

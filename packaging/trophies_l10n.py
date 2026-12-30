@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 from steam_idle.i18n import TEXTS
-from steam_idle.i18n_trophies import LANGS
+
+LANGS = ("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 KEYS = {"tr_title": "trophy_title", "tr_points": "trophy_hint", "tr_look": "trophy_look", "tr_reading": "trophy_reading", "tr_progress": "trophy_progress", "tr_at": "trophy_at", "tr_never": "trophy_never",
         "tr_sum": "trophy_sum", "tr_first": "trophy_step_first", "tr_step": "trophy_step", "tr_left_out": "trophy_left_out", "tr_empty": "trophy_empty", "tr_own": "trophy_own", "tr_own_hint": "trophy_own_hint",

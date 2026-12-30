@@ -518,6 +518,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         """The window has changed (and saved) these settings. ``fresh``: with the Save button, see :meth:`begin_anew`."""
         if "language" in keys:
             self.t = Translator(self.settings.language)
+            self.languages.chosen()
         if "qt_demo_rows" in keys:
             self.set_demo(self.settings.qt_demo_rows)
         if all(k.startswith("qt_") for k in keys):
@@ -960,6 +961,7 @@ class Live(QObject):
     market_watch = Signal(object)     # market_watch.Status
     account = Signal(object)          # engine_accounts.AccountNews
     events = Signal(object)           # the Steam event helper has news
+    languages = Signal(str, str)      # a language was fetched: its code, "" or why it did not work
     giveaways = Signal(object)        # free games at Epic, GOG and Prime: the list changed
     releases = Signal(object)         # release calendar of the wishlist: something has changed
     news = Signal(object)             # news of the own games: something has changed
@@ -1011,8 +1013,8 @@ class Live(QObject):
 
     def _event(self, kind: str, data: Any) -> None:   # engine thread (or a worker thread for "log")
         try:
-            if kind in ("run", "free_notice", "free_login", "event_note", "desktop_note"):
-                {"run": self.run_changed, "free_notice": self.free_notice, "free_login": self.free_login,
+            if kind in ("run", "languages", "free_notice", "free_login", "event_note", "desktop_note"):
+                {"run": self.run_changed, "languages": self.languages, "free_notice": self.free_notice, "free_login": self.free_login,
                  "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,

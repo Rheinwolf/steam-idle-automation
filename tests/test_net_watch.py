@@ -16,12 +16,13 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT / "packaging")]
 
-import net_l10n  # noqa: E402
-from steam_idle import (config as cfg, folder_merge, folder_move, i18n_net, licence, net_desk as nd, net_watch as nw,  # noqa: E402
-                        problems, safe_store, scheduler as sch, steam_state)
+from steam_idle import (config as cfg, folder_merge, folder_move, i18n, licence, net_desk as nd, net_watch as nw, problems, safe_store,  # noqa: E402
+                        scheduler as sch, steam_state)
 from steam_idle.headless import Engine, Options  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
+
+i18n_net = i18n.area("net")
 
 ME = "76561190000000001"
 HAVE_QT = importlib.util.find_spec("PySide6") is not None and importlib.util.find_spec("qfluentwidgets") is not None
@@ -59,18 +60,6 @@ class OptionTests(unittest.TestCase):
             for key, text in texts.items():
                 self.assertTrue(text.strip(), (lang, key))
                 self.assertEqual(names(text), names(i18n_net.TEXTS["en"][key]), (lang, key))
-        for key in i18n_net.PHONE:
-            self.assertLessEqual(len(names(i18n_net.TEXTS["en"][key])), 1, key)
-
-    def test_phone_texts_are_up_to_date(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            phone = Path(tmp) / "strings"
-            shutil.copytree(net_l10n.PHONE, phone)
-            with mock.patch.object(net_l10n, "PHONE", phone):
-                net_l10n.phone()
-            for path in phone.glob("*.tsv"):
-                self.assertEqual(path.read_text("utf-8"), (net_l10n.PHONE / path.name).read_text("utf-8"),
-                                 f"{path.name}: run python packaging/net_l10n.py")
 
 
 class DeskTests(Folder):

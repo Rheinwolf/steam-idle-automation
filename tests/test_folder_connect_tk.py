@@ -9,8 +9,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from steam_idle import folder_desk as fd, folder_merge as merge, folder_move as fm, i18n_folders, secret_box  # noqa: E402
+from steam_idle import folder_desk as fd, folder_merge as merge, folder_move as fm, i18n, secret_box  # noqa: E402
 from steam_idle.i18n import TEXTS, Translator  # noqa: E402
+
+i18n_folders = i18n.area("folders")
 
 
 class Words(unittest.TestCase):

@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Nieuw – Elke taal is een eigen bestand
+- **De Setup vraagt welke talen je wilt:** die van je systeem is al aangevinkt, Engels gaat altijd mee als reserve. Op Windows en op Linux, in het geanimeerde venster en in het eenvoudige.
+- **Bedenk je wanneer je wilt:** onder "Instellingen → Algemeen → Talen beheren …" haal je met één klik meer talen op of verwijder je wat je niet nodig hebt, zonder nieuwe Setup en zonder beheerder. Een gekozen taal die ontbreekt, wordt vanzelf opgehaald; dat kun je uitzetten.
+- **Niemand raakt zijn taal kwijt:** een update vanaf een oudere versie behoudt de jouwe, en een update die vanzelf gaat behoudt ze allemaal. Daarna brengt elke update precies de talen mee die je hebt.
+- **Klaar zonder netwerk:** de draagbare bestanden, de Mac-app en de Linux-pakketten bevatten nog steeds alle talen.
+- **Lichter:** het programma laadt alleen de taal die het spreekt, plus Engels. Dat scheelt ongeveer 24 MB geheugen.
+- **Ook je telefoon:** vraagt een telefoon in een taal die de pc niet heeft, dan haalt de pc die op en antwoordt tot die tijd in zijn eigen taal.
+
 ## [3.5.9] – 2026-12-30
 
 ### Nieuw – Je Workshop-mods in de gaten houden en bewaren

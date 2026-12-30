@@ -44,6 +44,7 @@ MAX_ROWS = 50_000         # rows read from one list for searching/statistics
 MAX_PAGE = 200            # rows returned by one search call (default of ``ai_max_page``)
 MAX_PAGE_LIMIT = 1000     # highest value the user may set
 MAX_DOC_CHARS = 40_000    # a help page longer than this is cut
+# Languages the help pages are translated into. A language that only has its texts in languages/ gets them in English.
 WIKI_LANGS = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
 # For a Claude (or any other AI) that has never heard of the program: what it is, can do and must not do.

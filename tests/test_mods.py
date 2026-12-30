@@ -13,9 +13,11 @@ from unittest import mock
 
 from steam_idle import cache_store, config as cfg, folder_merge, folder_move, hidden_games, media_library as ml, mod_desk as desk_, mod_watch as mw, remote_mods, safe_store
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_mods import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("mods").TEXTS
 
 ME = str(STEAMID64_BASE + 7)
 NOW = 1_760_000_000.0

@@ -33,6 +33,17 @@
 - **Linux .tar.gz:** entpacken, dann `./install.sh` (kein `sudo` nötig).
 - **Linux AppImage:** Datei per `chmod +x` ausführbar machen (oder *Eigenschaften → Ausführen erlauben*), dann doppelklicken.
 
+## 🌍 Jede Sprache ist eine eigene Datei (3.6.0)
+
+- **Das Setup fragt, welche Sprachen du willst:** Die deines Systems ist schon angehakt, Englisch kommt immer als Reserve mit. Unter Windows und Linux, im animierten Fenster und im schlichten.
+- **Jederzeit umentscheiden:** Unter „Einstellungen → Allgemein → Sprachen verwalten …“ holst du weitere Sprachen mit einem Klick oder entfernst, was du nicht brauchst, ohne neues Setup und ohne Administrator. Eine gewählte Sprache, die fehlt, wird von selbst geholt; das lässt sich abschalten.
+- **Niemand verliert seine Sprache:** Ein Update von einer älteren Version behält deine, und eines, das von selbst läuft, behält alle. Danach bringt jedes Update genau die Sprachen mit, die du hast.
+- **Auch ohne Netz fertig:** Die portablen Dateien, die Mac-App und die Linux-Pakete enthalten weiterhin alle Sprachen.
+- **Leichter:** Das Programm lädt nur noch die Sprache, die es spricht, dazu Englisch. Das spart rund 24 MB Arbeitsspeicher.
+- **Auch dein Handy:** Fragt ein Handy in einer Sprache, die der PC nicht hat, holt er sie und antwortet bis dahin in seiner eigenen.
+
+Ohne Fragen: `/SIALANGS=de,fr` beim Windows-Setup, `--languages de,fr` oder `--languages all` beim Linux-Setup.
+
 ## 3. Was du außerdem brauchst
 
 - Den **Steam-Client**, gestartet und angemeldet (für Spielzeit und Achievements).

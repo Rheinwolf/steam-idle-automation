@@ -33,6 +33,10 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "packaging"))
+
+import languages  # noqa: E402 - the language files, packaging/languages.py
+
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
 ENTRY = ROOT / "src" / "steam_idle" / "entry.py"
@@ -114,7 +118,21 @@ def find_iscc() -> Path | None:
     return None
 
 
-def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
+def beside_the_program() -> bool:
+    """v3.6.0: Windows and Linux folders have ``languages`` next to the program; a Mac app and the one-file .exe carry all inside."""
+    return sys.platform != "darwin"
+
+
+def languages_inside(version: str, everything: bool) -> Path:
+    """The folder that goes into the program: the catalog, the checklist, and English or every language."""
+    folder = BUILD / "languages" / ("all" if everything else "reserve")
+    shutil.rmtree(folder, ignore_errors=True)
+    languages.put_into(folder, None if everything else {"catalog", languages.RESERVE})
+    (folder / "checklist.json").write_text(languages.checklist(version), encoding="utf-8", newline="\n")
+    return folder
+
+
+def _pyinstaller_common(version: str, *, windowed: bool = True, all_languages: bool = True) -> list[str]:
     cmd = [
         sys.executable, "-m", "PyInstaller",
         "--noconfirm", "--clean",
@@ -139,6 +157,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
     # Phone remote control page (served by steam_idle.remote_server)
     cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
+    # The texts of the program (read by steam_idle.language_files)
+    cmd += ["--add-data", f"{languages_inside(version, all_languages)}{os.pathsep}languages"]
     # Savegame values, cheats and mods per game (read by steam_idle.game_cheats)
     cmd += ["--add-data", f"{GAME_CHEATS}{os.pathsep}steam_idle"]
     # The neural network of the random playtimes and the usual playtime of each game (read by steam_idle.playtime_dice)
@@ -313,7 +333,7 @@ STEAM_IDLE_CMD = '@"%~dp0SteamIdleAutomation.exe" --cli %*\r\n@exit /b %ERRORLEV
 
 def build_onedir(version: str, *, windowed: bool = True) -> Path:
     cmd = [
-        *_pyinstaller_common(version, windowed=windowed),
+        *_pyinstaller_common(version, windowed=windowed, all_languages=not beside_the_program()),
         *_version_file_args(version, "SteamIdleAutomation", PRODUCT),
         "--onedir",
         "--name", "SteamIdleAutomation",
@@ -323,6 +343,8 @@ def build_onedir(version: str, *, windowed: bool = True) -> Path:
         str(ENTRY),
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
+    if beside_the_program():
+        languages.put_into(DIST / "SteamIdleAutomation" / "languages", set(languages.codes()))
     if sys.platform == "win32":
         (DIST / "SteamIdleAutomation" / "steam-idle.cmd").write_bytes(STEAM_IDLE_CMD.encode("ascii"))
     return DIST / "SteamIdleAutomation"
@@ -752,6 +774,8 @@ def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = 
     if proc.returncode != 0 or "SELF-CHECK OK" not in proc.stdout:
         raise RuntimeError(f"Self-check failed for {label}: exit={proc.returncode}, "
                            f"stdout={proc.stdout!r}, stderr={proc.stderr!r}")
+    if f"languages {len(languages.codes())}" not in proc.stdout:
+        raise RuntimeError(f"{label} does not find all its languages: {proc.stdout.strip()!r}")
     if sys.platform == "win32" and os.environ.get("CI"):
         want = _pinned_sqlite()
         if f"sqlite {want}" not in proc.stdout:

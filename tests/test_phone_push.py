@@ -10,8 +10,10 @@ import unittest
 import urllib.error
 from pathlib import Path
 
-from steam_idle import config as cfg, i18n, i18n_push, phone_push as pp, secret_box
+from steam_idle import config as cfg, i18n, phone_push as pp, secret_box
 from steam_idle.debug_log import _SENSITIVE_SETTINGS
+
+i18n_push = i18n.area("push")
 
 NIGHT = time.mktime((2026, 12, 23, 23, 30, 0, 0, 0, -1))
 NOON = time.mktime((2026, 12, 23, 12, 0, 0, 0, 0, -1))
@@ -124,11 +126,10 @@ class OptionTests(unittest.TestCase):
         self.assertTrue(text.endswith("ä …"))
 
     def test_every_language_has_the_same_placeholders(self) -> None:
-        for texts, keys in ((i18n_push.TEXTS, i18n_push.KEYS), (i18n_push.PHONE_TEXTS, i18n_push.PHONE_KEYS)):
-            for key in keys:
-                wanted = set(re.findall(r"{\w+}", texts["en"][key]))
-                for lang in i18n.LANGUAGE_NAMES:
-                    self.assertEqual(set(re.findall(r"{\w+}", texts[lang][key])), wanted, (lang, key))
+        for key in i18n_push.KEYS:
+            wanted = set(re.findall(r"{\w+}", i18n_push.TEXTS["en"][key]))
+            for lang in i18n.LANGUAGE_NAMES:
+                self.assertEqual(set(re.findall(r"{\w+}", i18n_push.TEXTS[lang][key])), wanted, (lang, key))
 
 
 class PushTests(unittest.TestCase):

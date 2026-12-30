@@ -25,6 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 from urllib.parse import quote, unquote
 
 from . import save_editor
+from .i18n import decimal_comma
 from .save_editor import EditorError
 
 DEFINITIONS = Path(__file__).with_name("game_cheats.json")
@@ -178,7 +179,6 @@ def check_game(g: Any) -> str:
 
 _GROUPED = re.compile(r"^[+-]?\d{1,3}(?:[.,'\u2019\u00a0\u202f ]\d{3})+$")
 _UNITS = {"k": 1e3, "m": 1e6, "mio": 1e6, "mio.": 1e6, "mrd": 1e9, "mrd.": 1e9, "b": 1e9}
-_COMMA_LANGS = ("en", "ja", "zh-CN", "zh-TW", "ko", "hi", "ar")
 
 
 def parse_number(text: str, kind: str = "int") -> float | int:
@@ -214,7 +214,7 @@ def format_number(value: float | int, lang: str = "en", group: bool = True) -> s
         s = f"{int(value):,}"
     if not group:
         return s.replace(",", "")
-    if lang in _COMMA_LANGS:
+    if not decimal_comma(lang):
         return s
     sep = "\u00a0" if lang in ("fr", "pl", "ru", "uk") else "."
     return s.replace(",", "\0").replace(".", ",").replace("\0", sep)

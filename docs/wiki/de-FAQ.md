@@ -33,7 +33,7 @@ Fehler: schreib uns, siehe [Hilfe und Kontakt](https://github.com/Rheinwolf/stea
 Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assistants).
 
 **Welche Sprachen spricht das Programm?**
-Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Arabisch und Hindi (1.4.0). Mit *Einstellungen → Sprache: Auto / System* folgt es der Windows-Anzeigesprache und nimmt Englisch, wenn diese Sprache fehlt. Ein Wechsel gilt nach einem Neustart.
+Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Arabisch und Hindi (1.4.0). Mit *Einstellungen → Sprache: Auto / System* folgt es der Windows-Anzeigesprache und nimmt Englisch, wenn diese Sprache fehlt. Ein Wechsel gilt nach einem Neustart. **Jederzeit umentscheiden:** Unter „Einstellungen → Allgemein → Sprachen verwalten …“ holst du weitere Sprachen mit einem Klick oder entfernst, was du nicht brauchst, ohne neues Setup und ohne Administrator. Eine gewählte Sprache, die fehlt, wird von selbst geholt; das lässt sich abschalten. (3.6.0)
 
 ## Probleme
 

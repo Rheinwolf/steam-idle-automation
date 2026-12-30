@@ -301,12 +301,6 @@ class RunTests(Folder):
 
 
 class ReachTests(unittest.TestCase):
-    def test_the_phone_texts_are_up_to_date(self) -> None:
-        import boom_l10n
-        for lang in boom_l10n.LANGS:
-            have = [x for x in (boom_l10n.STRINGS / f"{lang}.tsv").read_text("utf-8").splitlines() if x.startswith("boom_")]
-            self.assertEqual(have, boom_l10n.lines(lang), lang)
-
     def test_an_ai_cannot_press_the_button(self) -> None:
         self.assertNotIn("boom_", Path(mcp_core.__file__).read_text("utf-8"))
 

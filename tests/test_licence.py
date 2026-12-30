@@ -21,8 +21,10 @@ from test_library import _bvdf  # noqa: E402
 from steam_idle import family, licence as lic, library, progress as pg, scheduler as sch, steam_state, worker  # noqa: E402
 from steam_idle.config import Settings, load_settings, save_settings  # noqa: E402
 from steam_idle.i18n import LANGUAGE_NAMES, Translator  # noqa: E402
-from steam_idle.i18n_licence import _ROWS  # noqa: E402
+from steam_idle.i18n import area  # noqa: E402
 from steam_idle.library import KIND_FAMILY, Game  # noqa: E402
+
+_ROWS = area("licence").rows
 
 FX = json.loads((ROOT / "tests" / "fixtures" / "shared" / "licence.json").read_text("utf-8"))
 NOW, ME = FX["now"], FX["account"]

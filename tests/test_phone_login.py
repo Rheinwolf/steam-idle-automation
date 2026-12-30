@@ -14,8 +14,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from steam_idle import config as cfg, i18n, i18n_phone_login as texts, phone_login as pl, qr_login as qr, remote_server, secret_box
+from steam_idle import config as cfg, i18n, phone_login as pl, qr_login as qr, remote_server, secret_box
 from steam_idle import steam_login
+
+texts = i18n.area("phone_login")
 
 ME, OTHER = 76561198000000001, 76561198000000002
 URL, URL2 = "https://s.team/q/1/111", "https://s.team/q/1/222"
@@ -308,10 +310,9 @@ class PhoneTests(unittest.TestCase):
 
     def test_texts(self) -> None:
         for lang in texts.LANGS:
-            for table, keys in ((texts.TEXTS, texts.KEYS), (texts.PHONE_TEXTS, texts.PHONE_KEYS)):
-                for key in keys:
-                    self.assertTrue(table[lang][key].strip())
-                    self.assertEqual(sorted(re.findall(r"{\w+}", table[lang][key])), sorted(re.findall(r"{\w+}", table["en"][key])))
+            for key in texts.KEYS:
+                self.assertTrue(texts.TEXTS[lang][key].strip())
+                self.assertEqual(sorted(re.findall(r"{\w+}", texts.TEXTS[lang][key])), sorted(re.findall(r"{\w+}", texts.TEXTS["en"][key])))
 
 
 class ServerTests(unittest.TestCase):

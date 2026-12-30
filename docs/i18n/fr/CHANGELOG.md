@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Nouveau – Chaque langue est un fichier à part
+- **Le Setup demande quelles langues tu veux :** celle de ton système est déjà cochée, l'anglais vient toujours en réserve. Sous Windows et Linux, dans la fenêtre animée comme dans la simple.
+- **Change d'avis quand tu veux :** sous « Paramètres → Général → Gérer les langues … », tu récupères d'autres langues en un clic ou retires celles dont tu n'as pas besoin, sans nouveau Setup ni administrateur. Une langue choisie mais absente est récupérée toute seule ; cela se désactive.
+- **Personne ne perd sa langue :** une mise à jour depuis une version plus ancienne garde la tienne, et une mise à jour automatique les garde toutes. Ensuite, chaque mise à jour apporte exactement les langues que tu as.
+- **Prêt sans réseau :** les fichiers portables, l'app Mac et les paquets Linux contiennent toujours toutes les langues.
+- **Plus léger :** le programme ne charge plus que la langue qu'il parle, plus l'anglais. Cela économise environ 24 Mo de mémoire.
+- **Ton téléphone aussi :** si un téléphone demande dans une langue que le PC n'a pas, le PC la récupère et répond dans la sienne en attendant.
+
 ## [3.5.9] – 2026-12-30
 
 ### Nouveau – Surveiller et sauvegarder tes mods du Workshop

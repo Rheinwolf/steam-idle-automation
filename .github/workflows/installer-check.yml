@@ -62,6 +62,8 @@ jobs:
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           New-Item -ItemType Directory -Force dist\SteamIdleAutomation | Out-Null
           Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
+          python packaging/languages.py put dist/SteamIdleAutomation/languages
+          if ($LASTEXITCODE) { throw "no language files" }
           Set-Content dist\installed.flag "1"
           $runs = @(
             @("packaging\installer.iss"), @("/DDesignAlpha", "packaging\installer.iss"),

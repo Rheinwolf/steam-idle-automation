@@ -13,9 +13,11 @@ from unittest import mock
 from steam_idle import cache_store, config as cfg, folder_merge, folder_move, jotter as jt, jotter_desk as jd, remote_jotter, shame_pile as sp
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
-from steam_idle.i18n_jotter import TEXTS
+from steam_idle.i18n import area
 from steam_idle.library import Game
 from steam_idle.savegames import STEAMID64_BASE
+
+TEXTS = area("jotter").TEXTS
 
 SID, OTHER = str(STEAMID64_BASE + 7), str(STEAMID64_BASE + 8)
 NOW = 1_798_000_000

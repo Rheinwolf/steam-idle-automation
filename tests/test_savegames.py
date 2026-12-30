@@ -133,15 +133,6 @@ class SavegameTests(unittest.TestCase):
             self.assertIn("💾", table["storage_win_open"])
             self.assertIn("save_title", table)
 
-    def test_i18n_has_no_duplicate_keys(self):
-        import ast
-        tree = ast.parse((ROOT / "src" / "steam_idle" / "i18n.py").read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Dict) and len(node.keys) > 50:
-                keys = [k.value for k in node.keys if isinstance(k, ast.Constant)]
-                dupes = sorted({k for k in keys if keys.count(k) > 1})
-                self.assertEqual(dupes, [], f"duplicate i18n keys: {dupes}")
-
     def test_normalize_keep(self):
         self.assertEqual(sg.normalize_keep("3"), 3)
         self.assertEqual(sg.normalize_keep("-1"), 0)

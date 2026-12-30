@@ -9,10 +9,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-from steam_idle import config as cfg, folder_merge, folder_move, i18n, i18n_paid as texts, outlets, paid_prices as pp, price_target as pt, remote_paid, remote_server
+from steam_idle import config as cfg, folder_merge, folder_move, i18n, outlets, paid_prices as pp, price_target as pt, remote_paid, remote_server
 from steam_idle.i18n import Translator
 from steam_idle.library import Game
 from steam_idle.paid_desk import FIRST_SECONDS, NEWS_SECONDS, OTHER, RETRY, PaidDesk, cash, facts, per_hour_of_all
+
+texts = i18n.area("paid")
 
 ME, YOU = "76561197960287930", "76561197960287931"
 OPTS = pp.options_from({})

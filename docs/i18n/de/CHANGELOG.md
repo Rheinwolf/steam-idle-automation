@@ -8,6 +8,16 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.6.0] – 2026-12-30
+
+### Neu – Jede Sprache ist eine eigene Datei
+- **Das Setup fragt, welche Sprachen du willst:** Die deines Systems ist schon angehakt, Englisch kommt immer als Reserve mit. Unter Windows und Linux, im animierten Fenster und im schlichten.
+- **Jederzeit umentscheiden:** Unter „Einstellungen → Allgemein → Sprachen verwalten …“ holst du weitere Sprachen mit einem Klick oder entfernst, was du nicht brauchst, ohne neues Setup und ohne Administrator. Eine gewählte Sprache, die fehlt, wird von selbst geholt; das lässt sich abschalten.
+- **Niemand verliert seine Sprache:** Ein Update von einer älteren Version behält deine, und eines, das von selbst läuft, behält alle. Danach bringt jedes Update genau die Sprachen mit, die du hast.
+- **Auch ohne Netz fertig:** Die portablen Dateien, die Mac-App und die Linux-Pakete enthalten weiterhin alle Sprachen.
+- **Leichter:** Das Programm lädt nur noch die Sprache, die es spricht, dazu Englisch. Das spart rund 24 MB Arbeitsspeicher.
+- **Auch dein Handy:** Fragt ein Handy in einer Sprache, die der PC nicht hat, holt er sie und antwortet bis dahin in seiner eigenen.
+
 ## [3.5.9] – 2026-12-30
 
 ### Neu – Workshop-Mods beobachten und sichern

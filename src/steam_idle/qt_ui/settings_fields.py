@@ -19,7 +19,7 @@ from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
 from .. import power_cost, stats_dashboard
-from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma
+from ..i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, decimal_comma, language_files
 from . import designs
 
 SWITCH, NUMBER, CHOICE, TEXT, SECRET, IDS, WORDS, MULTI = (
@@ -581,7 +581,7 @@ _ACH_ORDER = _pairs("ach_order_", cfg.ACH_ORDER_MODES)
 _STARTS = (("playtime", "schedule_mode_playtime"), ("achievements", "schedule_mode_achievements"),
            *_pairs("cli_start_", ("both", "resume", "none")))
 _LOG_LANGUAGES = (("", "update_log_language_app"), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
-_LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "=" + name) for code, name in LANGUAGE_NAMES.items()))
+_LANGUAGES = (("", AUTO_LANGUAGE_LABEL), *((code, "@" + code) for code in LANGUAGE_NAMES))
 
 def _chat_choice(key: str, prefix: str) -> Field:
     """Spans of time of the messenger; 0 = never."""
@@ -1655,6 +1655,7 @@ GROUPS: tuple[Group, ...] = (
     Group("program", "set_general", "APPLICATION", (
         Section(items=(
             choice("language", _LANGUAGES, hint="hint_language"),
+            Part("languages", ("lang_manage", "lang_title", "lang_hint")),
             choice("close_action", _pairs("close_action_", cfg.CLOSE_ACTIONS), "close_action_label",
                    hint="close_action_hint"),
             switch("minimize_to_tray"),
@@ -1663,6 +1664,9 @@ GROUPS: tuple[Group, ...] = (
             Part("tray_icon", ("tray_taskbar_btn",)),
             switch("tray_keep_shown", hint="tray_keep_shown_hint", needs=lambda s: sys.platform == "win32"),
         )),
+        Section("lang_title", (
+            switch("language_autofetch", hint="language_autofetch_hint"),
+        ), advanced=True),
         Section(items=(
             choice("setup_show", _pairs("setup_show_", setup_guide.SHOWS), hint="setup_show_hint"),
             Part("setup_guide", ("sg_again",)),
@@ -2484,6 +2488,9 @@ def value_text(t: Tr, f: Field, value: Any) -> str:
 def choice_text(t: Tr, key: str) -> str:
     if key == AUTO_LANGUAGE_LABEL:
         return key
+    if key.startswith("@"):                 # a language, maybe one that would have to be fetched first
+        name = LANGUAGE_NAMES[key[1:]]
+        return name if language_files.available(key[1:]) else f"{name}  ({t('lang_state_none')})"
     return key[1:] if key.startswith("=") else t(key)
 
 

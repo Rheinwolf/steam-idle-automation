@@ -287,7 +287,7 @@ class Query:
         return q
 
 
-# Ready-made searches: key -> (search line, sort, descending). The texts live in i18n_store_search.
+# Ready-made searches: key -> (search line, sort, descending). The texts live in languages/, area "store_search".
 PRESETS: dict[str, tuple[str, str, bool]] = {
     "most_ach": ("ach>=5000", "ach", True),
     "cheap_games": ("type:game f2p:no soon:no owned:no price>0 price<=1", "price", False),

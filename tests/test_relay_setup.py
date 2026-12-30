@@ -19,7 +19,6 @@ from unittest import mock
 from steam_idle import relay_setup as rs, remote_relay as rr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packaging"))
-import relay_l10n  # noqa: E402
 
 TOKEN = "cfut_" + "a1B2" * 12
 
@@ -197,20 +196,6 @@ class TailscaleTest(unittest.TestCase):
     def test_a_program_that_answers_nonsense(self):
         with mock.patch.object(rs.subprocess, "run", return_value=mock.Mock(stdout=b"no json")):
             self.assertEqual(rs.check_tailscale(tr, None, program=lambda: "ts"), [(False, "rl_ts_off")])
-
-
-class GeneratedFilesTest(unittest.TestCase):
-    """The phone apps carry the same texts."""
-
-    def test_they_are_current(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            phone = Path(tmp, "strings")
-            shutil.copytree(relay_l10n.PHONE, phone)
-            with mock.patch.object(relay_l10n, "PHONE", phone):
-                relay_l10n.phone()
-            for path in phone.iterdir():
-                self.assertEqual(path.read_text(encoding="utf-8"), (relay_l10n.PHONE / path.name).read_text(encoding="utf-8"),
-                                 f"{path.name}: run python packaging/relay_l10n.py")
 
 
 if __name__ == "__main__":

@@ -33,6 +33,17 @@
 - **Linux .tar.gz:** açın, sonra `./install.sh` (`sudo` gerekmez).
 - **Linux AppImage:** dosyaya `chmod +x` (veya *Özellikler → Çalıştırmaya izin ver*), sonra çift tıklayın.
 
+## 🌍 Her dil ayrı bir dosya (3.6.0)
+
+- **Kurulum hangi dilleri istediğini soruyor:** sisteminin dili zaten işaretli, İngilizce her zaman yedek olarak gelir. Windows'ta ve Linux'ta, hareketli pencerede ve sade olanda.
+- **İstediğin zaman fikrini değiştir:** "Ayarlar → Genel → Dilleri yönet …" altında tek tıkla başka diller indirir ya da gerekmeyenleri kaldırırsın; yeni kurulum ve yönetici gerekmez. Seçilen ama eksik olan bir dil kendiliğinden indirilir; bu kapatılabilir.
+- **Kimse dilini kaybetmez:** eski bir sürümden güncelleme seninkini korur, kendiliğinden çalışan güncelleme hepsini korur. Sonrasında her güncelleme tam olarak sende olan dilleri getirir.
+- **Ağ olmadan da hazır:** taşınabilir dosyalar, Mac uygulaması ve Linux paketleri hâlâ bütün dilleri içerir.
+- **Daha hafif:** program yalnızca konuştuğu dili ve İngilizceyi yükler. Bu yaklaşık 24 MB bellek kazandırır.
+- **Telefonun da:** bir telefon bilgisayarda olmayan bir dilde sorarsa bilgisayar onu indirir ve o zamana kadar kendi dilinde yanıt verir.
+
+Soru sormadan: Windows kurulumunda `/SIALANGS=de,fr`, Linux kurulumunda `--languages de,fr` ya da `--languages all`.
+
 ## 3. Bunun dışında gerekenler
 
 - **Steam istemcisi**, açık ve oturum açılmış (idle ve başarımlar için).
