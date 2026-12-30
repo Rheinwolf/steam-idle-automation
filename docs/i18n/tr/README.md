@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.4.5 | “Kupa dolabı” başarım modu olmadan doluyor, “Utanç yığını” gerçek temponuzu biliyor | ✅ |
 | 3.4.6 | Steam'in indirmeleri bir bakışta | ✅ |
 | 3.4.7 | Hangi oyunlarının artık satın alınamadığını gör | ✅ |
+| 3.4.8 | Idle indirmeden sonra hep geri geliyor, “Her şeyi durdur” Steam'e sorulan her soruya ulaşıyor | ✅ |
 
 ## Topluluk
 

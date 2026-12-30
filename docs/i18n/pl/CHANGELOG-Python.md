@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.8] – 2026-12-30
+
+### Naprawiono – Idling zawsze wraca po pobieraniu, a „Zatrzymaj wszystko” dociera do każdego pytania do Steam
+- **Ustępowanie zawsze się kończy:** gdy folder Steam przestał odpowiadać, na przykład wyłączony dysk sieciowy, idling mógł pozostać wstrzymany na zawsze. Teraz ustawiony czas maksymalny obowiązuje w każdym przypadku.
+- **„Pobieranie w Steam” przeoczy mniej:** mała aktualizacja, która zaczęła się i skończyła między dwoma sprawdzeniami, jest teraz na liście. Ignorowane gry i tak liczą się przy ocenie, czy Steam jest zajęty, a cofnięty zegar nie myli już prędkości.
+- **Opcje działają od razu:** wyłączenie obserwowania kończy też wstrzymanie idlingu i nie trzyma już komputera w gotowości. Czas przechowywania listy obowiązuje natychmiast, a ręczne sprawdzenie pokazuje wynik także przy wyłączonym obserwowaniu.
+- **„Zatrzymaj wszystko” dociera wszędzie:** zatrzymują się też pytania dla „Już nie do kupienia”. Zmiana innej opcji nie wznawia już pytań o twój poziom Steam. Podczas zmiany konta i w trybie offline sklep ma spokój.
+- **„Już nie do kupienia” pyta rzadziej:** jeśli sklep pominie grę w odpowiedzi, kolejne pytanie pada najwcześniej po godzinie, a nie co 30 sekund. Sklep, który zna tylko kilka twoich gier, nie jest już brany za zmieniony.
+- **Notatki zostają:** jeśli gry na krótko zabraknie w bibliotece, dzień jej zniknięcia ze sklepu jest przechowywany przez 90 dni.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

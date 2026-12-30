@@ -4,6 +4,18 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.8] – 2026-12-30
+
+### Corrigido – O idle sempre volta depois de um download, e “Parar tudo” alcança cada pergunta ao Steam
+- **Dar lugar sempre termina:** se uma pasta do Steam parasse de responder, como uma unidade de rede desligada, o idle podia ficar pausado para sempre. Agora a duração máxima definida vale em todos os casos.
+- **“Downloads do Steam” deixa passar menos:** uma atualização pequena que começou e terminou entre duas consultas agora aparece na lista. Jogos ignorados contam mesmo assim para saber se o Steam está ocupado, e um relógio atrasado não confunde mais a velocidade.
+- **As opções valem na hora:** desligar o acompanhamento também encerra a pausa do idle e não mantém mais o PC acordado. O tempo de guarda da lista vale imediatamente, e uma consulta manual mostra o resultado mesmo com o acompanhamento desligado.
+- **“Parar tudo” alcança tudo:** as perguntas de “Fora de venda” também param. Mudar outra opção não reinicia mais as do seu nível Steam. Enquanto você troca de conta ou está offline, a loja fica em paz.
+- **“Fora de venda” pergunta menos:** se a loja omitir um jogo na resposta, a nova pergunta vem no mínimo uma hora depois, não a cada 30 segundos. Uma loja que conhece poucos dos seus jogos não é mais tomada por uma loja alterada.
+- **As notas ficam:** se um jogo faltar por pouco tempo na sua biblioteca, o dia em que sumiu da loja é guardado por 90 dias.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

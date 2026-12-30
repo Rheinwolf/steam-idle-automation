@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.4.8] – 2026-12-30
+
+### Düzeltildi – “Steam indirmeleri” ve “Artık satılmıyor” için bilgisayardan düzeltmeler
+- **Telefonda yapılacak bir şey yok:** hatalar bilgisayardaydı. Yeni masaüstü uygulamasıyla “Steam indirmeleri” ve “Artık satılmıyor” telefonda da doğru listeleri gösteriyor, idle da artık duraklamış kalmıyor (Android ve iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

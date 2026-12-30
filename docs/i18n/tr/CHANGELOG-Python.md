@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.8] – 2026-12-30
+
+### Düzeltildi – Idle indirmeden sonra hep geri geliyor, “Her şeyi durdur” Steam'e sorulan her soruya ulaşıyor
+- **Yer açma her zaman bitiyor:** bir Steam klasörü yanıt vermeyince, örneğin kapatılmış bir ağ sürücüsünde, idle sonsuza dek duraklamış kalabiliyordu. Artık ayarladığınız en uzun süre her durumda geçerli.
+- **“Steam indirmeleri” daha az şey kaçırıyor:** iki bakış arasında başlayıp biten küçük bir güncelleme artık listede. Yok saydığınız oyunlar, Steam'in meşgul olup olmadığına bakılırken yine sayılıyor; geri alınan saat de hızı artık şaşırtmıyor.
+- **Seçenekler hemen etkili:** izlemeyi kapatmak yer açmayı da bitiriyor ve bilgisayarı artık bunun için uyanık tutmuyor. Listenin saklanma süresi hemen geçerli oluyor, elle yapılan bakış ise izleme kapalıyken de sonucunu gösteriyor.
+- **“Her şeyi durdur” her şeye ulaşıyor:** “Artık satılmıyor” için sorulan sorular da artık duruyor. Başka bir seçeneği değiştirmek Steam seviyenizle ilgili soruları yeniden başlatmıyor. Hesap değiştirirken veya çevrimdışıyken mağaza rahat bırakılıyor.
+- **“Artık satılmıyor” daha az soruyor:** mağaza yanıtında bir oyunu atlarsa, 30 saniyede bir değil, en erken bir saat sonra yeniden soruluyor. Oyunlarınızdan yalnızca birkaçını bilen bir mağaza artık değişmiş sayılmıyor.
+- **Notlar kalıyor:** bir oyun kütüphanenizde kısa süre eksik olursa, mağazadan kaybolduğu gün 90 gün saklanıyor.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

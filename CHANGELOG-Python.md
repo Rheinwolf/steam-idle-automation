@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.8] – 2026-12-30
+
+### Fixed – Idling always comes back after a download, and “Stop everything” reaches every question to Steam
+- **Making way always ends:** if a Steam folder stopped answering, such as a network drive that was switched off, idling could stay paused for good. Now the longest time you set always counts.
+- **“Steam downloads” misses less:** a small update that began and ended between two looks now appears in the list. Games you ignore still count when the program checks whether Steam is busy, and a clock that is put back no longer confuses the speed.
+- **Options work at once:** switching the watching off also ends making way and no longer keeps the PC awake. How long the list is kept applies right away, and “Look now” shows its result even while the watching is off.
+- **“Stop everything” reaches everything:** it now also stops the questions for “No longer for sale”. Changing another option no longer starts the ones for your Steam level again. While you switch accounts or are offline, the shop is left alone.
+- **“No longer for sale” asks less:** if the shop leaves a game out of its answer, it is asked again after an hour at the earliest instead of every 30 seconds. A shop that knows only a few of your games is no longer taken for a changed one.
+- **Notes stay:** if a game is missing from your library for a short time, the day it vanished from the shop is kept for 90 days.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

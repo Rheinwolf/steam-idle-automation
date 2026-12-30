@@ -553,6 +553,7 @@ steam-idle serve playtime
 | 3.4.5 | “Trophy cabinet” fills without the achievements mode, and “Pile of shame” knows your real pace | ✅ |
 | 3.4.6 | Steam's downloads at a glance | ✅ |
 | 3.4.7 | See which of your games can no longer be bought | ✅ |
+| 3.4.8 | Idling always comes back after a download, and “Stop everything” reaches every question to Steam | ✅ |
 
 ## For developers
 

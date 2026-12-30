@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.4.8] – 2026-12-30
+
+### Opgelost – Correcties vanaf de pc voor ‘Steam-downloads’ en ‘Niet meer te koop’
+- **Op de telefoon hoef je niets te doen:** de fouten zaten op de pc. Met de nieuwe desktop-app tonen ‘Steam-downloads’ en ‘Niet meer te koop’ ook op de telefoon de juiste lijsten, en het idlen blijft niet meer gepauzeerd (Android en iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

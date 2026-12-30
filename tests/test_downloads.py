@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -93,6 +94,19 @@ class RuleTest(unittest.TestCase):
         self.assertEqual([(d.appid, d.at, d.size, d.install, d.secs) for d in new], [(1, 200, 7, False, 0), (2, 300, 9, True, 0)])        # 3 came with an old drive
         self.assertEqual(seen, {1: 200, 2: 300, 3: 50})
 
+    def test_loaded_between_two_looks(self):
+        w, seen = dl.Watch(), {1: 5}
+        old, new = app(flags=IDLE, need=0, updated=5), app(flags=IDLE, need=GB, have=GB, updated=NOW + 30)
+        w.step([old], None, NOW, seen, False)
+        self.assertEqual([(d.got, d.secs, d.speed) for d in w.step([new], None, NOW + 60, seen, False)[1]], [(GB, 0, 0)])
+        self.assertEqual([d.got for d in dl.Watch().step([new], None, NOW + 60, {1: 5}, False)[1]], [0])        # nobody was watching
+
+    def test_nothing_loads_for_hours_after_the_clock_was_put_back(self):
+        w = dl.Watch()
+        w.step([app(have=GB)], None, NOW, {}, False)
+        self.assertEqual(w.step([app(have=GB)], None, NOW - 5 * HOUR, {}, False)[0][0].state, "waiting")
+        self.assertEqual(w.step([app(have=2 * GB)], None, NOW - 5 * HOUR + 15, {}, False)[0][0].state, "running")
+
     def test_a_game_in_two_libraries_counts_once(self):
         self.assertEqual(len(dl.Watch().step([app(), app(flags=IDLE, updated=5)], None, NOW, {}, False)[0]), 1)
 
@@ -183,6 +197,11 @@ class WayTest(unittest.TestCase):
         self.way.by_hand = False
         self.o["dl_yield"] = False                                                      # switched off meanwhile
         self.assertEqual(self.step(63), "late")
+
+    def test_a_tool_that_does_not_count_loads_meanwhile(self):
+        self.way.begin(self.o, NOW)
+        self.assertEqual(self.way.step([item()], self.o, NOW + 20 * 60, 0.0, False, NOW + 19 * 60), "")
+        self.assertEqual(self.way.step([], self.o, NOW + 21 * 60, 0.0, False, NOW + 21 * 60), "done")      # nobody steps aside for the tool itself
 
     def test_the_clock_was_put_back(self):
         self.way.begin(self.o, NOW + 5 * HOUR)
@@ -348,6 +367,43 @@ class DeskTest(unittest.TestCase):
         self.look(40)
         self.assertEqual((self.desk.view.way, self.paused, self.said), (False, [True, False], []))
 
+    def test_a_drive_that_does_not_answer_does_not_hold_the_idling_for_ever(self):
+        self.game(1, flags=QUEUED, need=GB)
+        self.look()
+        self.desk.make_way(True)
+        gate = threading.Event()
+        self.addCleanup(gate.set)
+        with mock.patch.object(self.desk, "_work", side_effect=lambda *_a: gate.wait(20)):
+            self.desk.start()
+            self.wall += 119 * 60
+            self.desk.tick(5000)
+            self.assertTrue(self.desk.way.on)
+            self.wall += 60
+            self.desk.tick(5001)
+        self.assertEqual((self.desk.way.on, self.desk.view.way, self.paused), (False, False, [True, False]))
+
+    def test_a_tool_is_loading_so_nothing_is_held_back(self):
+        self.s.dl_yield, self.s.dl_held_after = True, 1
+        self.game(1, "Alpha", QUEUED, GB)
+        for n in range(4):
+            self.game(2, "Proton 9", BEGUN, GB, n * 1000)
+            self.assertEqual(self.look(60), [("Alpha", "waiting")])
+        self.assertEqual((self.desk.view.way, self.paused), (False, []))
+
+    def test_an_update_for_tonight_holds_nobody_up(self):
+        (self.steam / "config" / "config.vdf").write_text('"AutoUpdateWindowEnabled" "1"\n"AutoUpdateWindowStart" "2"\n"AutoUpdateWindowEnd" "6"', encoding="utf-8")
+        self.s.dl_yield, self.s.dl_held_after = True, 1
+        self.game(1, "New", 2, GB)                          # is installed, Steam loads it at any time
+        self.game(2, "Update", 4 | 2, GB)
+        self.look()
+        self.look(120)
+        self.assertTrue(self.desk.view.way)
+        self.game(1, "New", 2 | 1024, GB, 5)
+        self.look()
+        self.finish(1)
+        self.look(40)
+        self.assertEqual((self.desk.view.way, [x.name for x in self.desk.items("tools")]), (False, ["Update"]))
+
     def test_steam_may_load_anyway(self):
         (self.steam / "config" / "config.vdf").write_text('"AllowDownloadsDuringGameplay" "1"', encoding="utf-8")
         self.game(1, flags=QUEUED, need=GB)
@@ -404,6 +460,15 @@ class DeskTest(unittest.TestCase):
         for at in (0, 100):
             self.desk.tick(at)
         self.assertEqual((self.desk.view.way, self.desk.items("tools"), self.paused, self.desk._thread), (False, [], [True, False], None))
+
+    def test_a_look_by_hand_while_it_is_switched_off(self):
+        self.s.dl_on, self.s.dl_yield, self.s.dl_held_after = False, True, 1
+        self.game(1, "Alpha", QUEUED, GB)
+        self.look()
+        for at in (0, 100, 200):
+            self.desk.tick(at)
+        self.assertEqual(self.look(300), [("Alpha", "held")])       # stays on the page
+        self.assertEqual((self.desk.view.way, self.paused, self.desk.power()), (False, [], ""))
 
     def test_no_steam_and_a_broken_one(self):
         self.game(1, flags=QUEUED, need=GB)
@@ -473,6 +538,36 @@ class DeskTest(unittest.TestCase):
         self.desk.options_changed()
         self.assertEqual((len(self.changes), self.desk._next), (1, 0))
         self.assertEqual(len(self.look()), 1)
+
+    def test_the_first_option_after_the_start_counts_too(self):
+        self.s.dl_tools = True
+        self.desk.options_changed()
+        self.assertEqual(len(self.changes), 1)
+
+    def test_a_shorter_list_at_once(self):
+        dl.save(self.file, {1: 5}, [dl.Done(1, "A", NOW - 40 * DAY, 5), dl.Done(1, "A", NOW, 5)], options(), NOW)
+        self.look()
+        self.s.dl_keep = 30
+        self.desk.options_changed()
+        self.assertEqual(len(self.desk.done("tools")), 1)
+
+    def test_another_folder_has_its_own_list(self):
+        dl.save(self.file, {1: 5}, [dl.Done(1, "A", NOW, 5)], options(), NOW)
+        self.look()
+        cfg.set_data_dir(cfg.DATA_DIR.parent / "other")
+        dl.save(cfg.DATA_DIR / dl.FILE_NAME, {2: 5}, [dl.Done(2, "B", NOW, 5)], options(), NOW)
+        self.look()
+        self.assertEqual([d.name for d in self.desk.done("tools")], ["B"])
+
+    def test_emptied_while_the_first_look_is_under_way(self):
+        dl.save(self.file, {1: 5}, [dl.Done(1, "A", NOW, 5)], options(), NOW)
+        self.desk.start()
+        while not self.jobs:
+            time.sleep(0.002)                               # it has read the old list
+        self.desk.forget()
+        self.run_jobs()
+        self.look()
+        self.assertEqual(self.desk.done("tools"), [])
 
     def test_what_a_phone_gets(self):
         (self.steam / "config" / "config.vdf").write_text('"RefreshToken" "secret"\n"DownloadThrottleKbps" "8000"', encoding="utf-8")

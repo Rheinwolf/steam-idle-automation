@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.4.8] – 2026-12-30
+
+### Fixed – Fixes for “Steam downloads” and “No longer for sale” from the PC
+- **Nothing to do on the phone:** the errors were on the PC. With the new desktop app, “Steam downloads” and “No longer for sale” show the corrected lists on the phone, too, and idling no longer stays paused (Android and iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

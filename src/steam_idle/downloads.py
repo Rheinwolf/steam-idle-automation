@@ -208,7 +208,8 @@ class Watch:
         """What is open and what was finished. ``seen``: AppID -> when its last download was finished, is brought up to date.
         ``first``: nobody has ever looked at this PC, so nothing is news. The last answer: is there anything to write down?"""
         gap = now - self.at if self.marks and 0 < now - self.at < 900 else 0.0
-        self.at, items, done, there = now, [], [], set()
+        last, self.at = self.at, now
+        items, done, there = [], [], set()
         changed, newest = first, max(seen.values(), default=0)
         for a in apps:
             if a.appid in there:
@@ -223,7 +224,8 @@ class Watch:
                 size = max(a.need, a.have, mark.need if mark else 0)
                 if not first and a.updated > (before or 0) and size and (before is not None or mark is not None or a.updated > newest):
                     # not in the notes, but newer than all of them: installed while this program was closed. A drive that was plugged in is older
-                    got = min(size, mark.got + max(0, size - mark.have)) if mark else 0
+                    # … or loaded from begin to end between two looks: seen all the same, only how long it took is not known
+                    got = min(size, mark.got + max(0, size - mark.have)) if mark else size if last and a.updated >= last - 5 else 0
                     done.append(Done(a.appid, a.name, a.updated, size, mark.install if mark else before is None, round(mark.secs + gap) if mark and got else 0, got))
                 seen[a.appid], changed = a.updated, True
             self.marks.pop(a.appid, None)
@@ -241,7 +243,7 @@ class Watch:
         if new or a.staged > mark.staged or begun and rate:
             mark.moved = now
         mark.flags = a.flags
-        running = now - mark.moved < (30.0 if a.flags & PAUSED_BIT else STALL) if mark.moved else False
+        running = 0 <= now - mark.moved < (30.0 if a.flags & PAUSED_BIT else STALL) if mark.moved else False       # below 0: the clock was put back
         if running:
             mark.secs += gap
             mark.got += new
@@ -258,8 +260,17 @@ def held(items: list[Item], rules: Rules, busy: bool, now: float) -> list[Item]:
     """The same items; those that only wait because something is played or idled say so."""
     if not busy or rules.allow or any(x.state in (RUNNING, UNPACKING) for x in items):
         return items
-    late = rules.window is not None and not in_hours(time.localtime(now).tm_hour, *rules.window)
-    return [Item(**{**vars(x), "state": HELD}) if x.state == WAITING and not x.planned and (x.install or not late) else x for x in items]
+    return [Item(**{**vars(x), "state": HELD}) if x.state == WAITING and _due(x, rules, now) else x for x in items]
+
+
+def _due(x: Item, rules: Rules, now: float) -> bool:
+    """Steam would load it now. An update waits for the hours the person set in Steam, a new game does not."""
+    return not x.planned and (x.install or rules.window is None or in_hours(time.localtime(now).tm_hour, *rules.window))
+
+
+def awaited(items: Iterable[Item], rules: Rules, now: float) -> list[Item]:
+    """What idling makes way for: nobody has to step aside for an update that Steam only loads tonight."""
+    return [x for x in items if x.state != PAUSED and (x.state != WAITING or _due(x, rules, now))]
 
 
 # -- the sums ---------------------------------------------------------------------------------------------------
@@ -326,18 +337,22 @@ class Way:
         self.by_hand = False
         self.tired = frozenset(x.appid for x in items)
 
-    def step(self, items: list[Item], o: Mapping[str, Any], now: float, moved: float, own: bool) -> str:
-        """``""``, ``"begin"``, or why it ends: ``"done"``, ``"late"`` or ``"useless"``. ``moved``: when anything was loading last,
-        ``own``: the person is playing, then it would be no use."""
+    def over(self, o: Mapping[str, Any], now: float) -> bool:
+        """It took too long, also when the clock was put back."""
+        return self.on and (self.until - o["dl_yield_max"] * 60 > now + 60 or now >= self.until)
+
+    def step(self, items: list[Item], o: Mapping[str, Any], now: float, moved: float, own: bool, other: float = 0.0) -> str:
+        """``""``, ``"begin"``, or why it ends: ``"done"``, ``"late"`` or ``"useless"``. ``moved``: when one of these was loading last,
+        ``other``: when one that does not count was, ``own``: the person is playing, then it would be no use."""
         wait = [x for x in items if x.state != PAUSED and not x.planned]
         if self.on:
-            if self.until - o["dl_yield_max"] * 60 > now + 60 or now >= self.until:     # also when the clock was put back
+            if self.over(o, now):
                 self.end(wait)
                 return "late"
             if not wait and now - moved > 30:
                 self.end()
                 return "done"
-            if now - max(moved, self.began) > HOPELESS:
+            if now - max(moved, other, self.began) > HOPELESS:
                 self.end(wait)
                 return "useless"
             if not self.by_hand and not o["dl_yield"]:

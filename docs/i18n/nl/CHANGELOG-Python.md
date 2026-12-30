@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.8] – 2026-12-30
+
+### Opgelost – Idlen komt na een download altijd terug, en ‘Alles stoppen’ bereikt elke vraag aan Steam
+- **Plaatsmaken eindigt altijd:** als een Steam-map niet meer antwoordde, zoals een uitgeschakelde netwerkschijf, kon het idlen voorgoed gepauzeerd blijven. Nu geldt de ingestelde maximale duur in elk geval.
+- **‘Steam-downloads’ mist minder:** een kleine update die tussen twee controles begon en klaar was, staat nu in de lijst. Genegeerde games tellen toch mee als het programma kijkt of Steam bezig is, en een teruggezette klok brengt de snelheid niet meer in de war.
+- **Opties werken meteen:** zet je het volgen uit, dan eindigt ook het plaatsmaken en blijft de pc daar niet meer wakker voor. Hoelang de lijst bewaard blijft, geldt direct, en een controle met de hand toont haar resultaat ook als het volgen uit staat.
+- **‘Alles stoppen’ bereikt alles:** ook de vragen voor ‘Niet meer te koop’ stoppen nu. Een andere gewijzigde optie start de vragen over je Steam-level niet meer opnieuw. Terwijl je van account wisselt of offline bent, wordt de winkel met rust gelaten.
+- **‘Niet meer te koop’ vraagt minder:** laat de winkel een game weg uit het antwoord, dan wordt er op zijn vroegst na een uur weer gevraagd in plaats van elke 30 seconden. Een winkel die maar weinig van je games kent, geldt niet meer als veranderd.
+- **Notities blijven:** ontbreekt een game even in je bibliotheek, dan blijft de dag waarop hij uit de winkel verdween 90 dagen bewaard.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

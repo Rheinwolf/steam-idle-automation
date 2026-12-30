@@ -4,6 +4,18 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.8] – 2026-12-30
+
+### Corretto – L'idle torna sempre dopo un download, e «Ferma tutto» raggiunge ogni domanda a Steam
+- **Farsi da parte finisce sempre:** se una cartella di Steam non rispondeva più, per esempio un'unità di rete spenta, l'idle poteva restare in pausa per sempre. Ora la durata massima impostata vale in ogni caso.
+- **A «Download di Steam» sfugge meno:** un piccolo aggiornamento iniziato e finito tra due controlli compare ora nell'elenco. I giochi ignorati contano comunque per capire se Steam è occupato, e un orologio spostato indietro non confonde più la velocità.
+- **Le opzioni valgono subito:** disattivando il controllo finisce anche la pausa dell'idle e il PC non resta più sveglio per questo. Il tempo di conservazione dell'elenco vale subito, e un controllo a mano mostra il risultato anche con il controllo automatico spento.
+- **«Ferma tutto» raggiunge tutto:** si fermano anche le domande per «Non più in vendita». Cambiare un'altra opzione non fa più ripartire quelle sul tuo livello Steam. Mentre cambi account o sei offline, il negozio viene lasciato in pace.
+- **«Non più in vendita» chiede meno:** se il negozio omette un gioco nella risposta, si chiede di nuovo non prima di un'ora, invece che ogni 30 secondi. Un negozio che conosce solo pochi dei tuoi giochi non viene più scambiato per uno cambiato.
+- **Gli appunti restano:** se un gioco manca per poco dalla tua libreria, il giorno in cui è sparito dal negozio viene conservato per 90 giorni.
+
+- **Tests:** +18 (`tests/test_downloads.py`, `tests/test_gone.py`, `tests/test_steam_level.py`, `tests/test_qt_stop_all.py`)
+
 ## [3.4.7] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

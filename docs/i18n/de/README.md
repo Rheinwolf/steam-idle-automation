@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.5 | „Trophäenschrank“ füllt sich ohne Achievements-Modus, und „Stapel der Schande“ kennt dein echtes Tempo | ✅ |
 | 3.4.6 | Steams Downloads im Blick | ✅ |
 | 3.4.7 | Sehen, welche deiner Spiele es nicht mehr zu kaufen gibt | ✅ |
+| 3.4.8 | Das Idlen kommt nach einem Download immer zurück, und „Alles stoppen“ erreicht jede Frage an Steam | ✅ |
 
 ## Community
 

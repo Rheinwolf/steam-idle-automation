@@ -122,12 +122,15 @@ class DownloadsDesk:
         self.view = View()
         self._reader, self._watch = _Reader(), dl.Watch()
         self._doc: Optional[dict[str, Any]] = None
+        self._home: Optional[Path] = None       # where that was read: the folder can move while the program runs
         self._thread: Optional[threading.Thread] = None
         self._again = False
         self._next = self._began = 0.0
         self._first = True
-        self._seen: dict[str, Any] = {}
+        self._on = False                        # it was watching by itself
+        self._seen = self.options
         self._moved = self._stood = 0.0         # when something was loading last, and when idling held something back last
+        self._other = 0.0                       # when something was loading last that nobody wants to hear of
         self._told_held = False
         self._batch: list[dl.Done] = []         # finished since the last "everything is here"
 
@@ -146,6 +149,8 @@ class DownloadsDesk:
 
     # -- every second --------------------------------------------------------------------------------
     def tick(self, now: float) -> None:
+        if self.way.over(self.options, self._clock()):      # not only after a look: a drive that does not answer must not hold the idling for ever
+            self.make_way(False)
         if now < self._next or self._waits or self._thread is not None:
             return
         if self._first:
@@ -154,8 +159,11 @@ class DownloadsDesk:
         o = self.options
         if not o["dl_on"]:
             self._next = now + 60
-            self._rest()
+            if self._on or self.way.on:                     # what somebody looks up by hand stays on the page
+                self._on = False
+                self._rest()
             return
+        self._on = True
         self._next = now + (RETRY if self.view.error else o["dl_every"] if self.view.items or self.way.on else o["dl_calm"])
         self._began = now
         self._look()
@@ -173,10 +181,12 @@ class DownloadsDesk:
     def options_changed(self) -> None:
         o = self.options
         if o != self._seen:
-            if self._seen:
-                self._next = min(self._next, 0.0)
-                self.changed()
-            self._seen = o
+            shorter, self._seen = o["dl_keep"] != self._seen["dl_keep"], o
+            self._next = min(self._next, 0.0)
+            if shorter and self._doc is not None:           # not only after the next download
+                self._doc["done"] = dl.kept(self._doc["done"], o, self._clock())
+                self.view = dataclasses.replace(self.view, done=tuple(self._doc["done"]))
+            self.changed()
 
     def other_account(self) -> None:
         """Steam starts anew. The downloads belong to the PC, so the list stays."""
@@ -207,6 +217,8 @@ class DownloadsDesk:
 
     def _look(self) -> None:
         ours, reader = frozenset(self.ours()), self._reader
+        if self._home != self._path():
+            self._home, self._doc = self._path(), None
 
         def body() -> None:
             try:
@@ -256,12 +268,16 @@ class DownloadsDesk:
                 dlog_warn("downloads", f"save: {exc}")
                 done = tuple(dl.kept([*sorted(new, key=lambda d: -d.at), *done], o, now))
             self._doc["done"] = list(done)
-        items = dl.in_order(dl.held([x for x in items if dl.counts(x, o)], a.rules, bool(self.ours()) or a.others, now))
+        # all of them: while Steam loads a tool that nobody wants to hear of, the games only wait for their turn
+        every = dl.in_order(dl.held(items, a.rules, bool(self.ours()) or a.others, now))
+        items = [x for x in every if dl.counts(x, o)]
+        if any(x.state in (dl.RUNNING, dl.UNPACKING) for x in every):
+            self._other = now
         if any(x.state in (dl.RUNNING, dl.UNPACKING) for x in items):
             self._moved = now
         if any(x.state == dl.HELD for x in items):
             self._stood = now
-        self._step_aside(items, o, now, a.others)
+        self._step_aside(dl.awaited(items, a.rules, now), o, now, a.others)
         self._show(View(tuple(items), done, a.rules, True, now, self.way.on, self.way.until))
         if items or self.way.on:
             self._next = min(self._next, self._began + o["dl_every"])       # there is something to watch now
@@ -273,7 +289,8 @@ class DownloadsDesk:
 
     # -- idling makes way ----------------------------------------------------------------------------
     def _step_aside(self, items: list[dl.Item], o: Mapping[str, Any], now: float, others: bool) -> None:
-        what, t = self.way.step(items, o, now, self._moved, others or not self.ours()), self.engine.t
+        # without the watching nobody would see when it is time to go on
+        what, t = self.way.step(items, o, now, self._moved, others or not self.ours() or not o["dl_on"], self._other), self.engine.t
         if what == "begin":
             self.log("⬇️ " + t("dl_way_begin", time=format_eta_duration(t, o["dl_yield_max"] * 60)))
         elif what:
@@ -298,8 +315,9 @@ class DownloadsDesk:
 
     def power(self) -> str:
         """For :mod:`pc_power`: ``""`` = the downloads have nothing to say about sleeping."""
-        kind = self.options["dl_power"]
-        if kind == dl.OFF or not self.view.loaded or not any(x.state != dl.PAUSED and not x.planned for x in self.view.items):
+        o = self.options
+        kind = o["dl_power"]
+        if not o["dl_on"] or kind == dl.OFF or not self.view.loaded or not any(x.state != dl.PAUSED and not x.planned for x in self.view.items):
             return ""
         if any(x.state == dl.HELD for x in self.view.items) and self.ours():
             return ""                               # the idling that is in the way decides for itself about staying awake
@@ -378,6 +396,9 @@ class DownloadsDesk:
             return
         if self._doc is not None:
             self._doc["done"] = []
+        elif self._thread is not None:
+            self._thread, self._reader = None, _Reader()    # it may have read the old list: another look
+            self._next = 0.0
         self._show(dataclasses.replace(self.view, done=()))
 
     def open_steam(self) -> None:

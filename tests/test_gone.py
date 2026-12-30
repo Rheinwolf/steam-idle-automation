@@ -7,6 +7,7 @@ import time
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 from steam_idle import config as cfg, folder_merge, gone_desk as gd, gone_games as gg, hidden_games, remote_gone
@@ -73,6 +74,14 @@ class ShopTest(unittest.TestCase):
                 gg.fetch([400], "DE", made)
             self.assertEqual(caught.exception.code, code)
 
+    def test_a_few_games_without_a_word_are_no_error(self):
+        def opener(_request, timeout=0):
+            return io.BytesIO(json.dumps({"response": {"store_items": [{"id": i, "success": 2} for i in range(1, 30)]}}).encode())
+        self.assertEqual(gg.fetch([7, 8], "DE", opener), {})
+        for ids in ([77], range(1, 30)):                    # not even a row, or a word about nobody: Steam has changed something
+            with self.assertRaises(gg.ShopError):
+                gg.fetch(ids, "DE", opener)
+
     def test_what_was_never_for_sale(self):
         self.assertEqual([gg.trial(k, "x") for k in (0, 2, 6, 1, 4, 12, 13, 14)], [False] * 3 + [True] * 5)
         for name in ("Hunt Playtest", "Dying Light - Public Test", "Dead by Daylight PTB", "Left 4 Dead 2 Beta", "Rust Dedicated Server", "Source SDK", "Rage Demo"):
@@ -90,10 +99,10 @@ class BookTest(unittest.TestCase):
     def test_only_a_second_look_counts(self):
         book, sure = book_of(a1="sold"), 12 * HOUR
         self.assertEqual(book.learn({1: UNSOLD}, NOW + HOUR, sure), [])
-        self.assertEqual((book.facts[1].state, book.second, gg.shelf(book, options(), {1: "A"}, {}).waiting), ("sold", NOW + HOUR, 1))
+        self.assertEqual((book.facts[1].state, book.second({1}), gg.shelf(book, options(), {1: "A"}, {}).waiting), ("sold", NOW + HOUR, 1))
         self.assertEqual(book.learn({1: UNSOLD}, NOW + 5 * HOUR, sure), [])
         self.assertEqual([(n.kind, n.at, n.state) for n in book.learn({1: PAGE}, NOW + 13 * HOUR, sure)], [("gone", NOW + HOUR, "page")])     # the day it was noticed, not the day it was certain
-        self.assertEqual((book.facts[1].since, book.second), (NOW + HOUR, 0))
+        self.assertEqual((book.facts[1].since, book.second({1})), (NOW + HOUR, 0))
         self.assertEqual(book.learn({1: UNSOLD}, NOW + 20 * HOUR, sure), [])
         self.assertEqual((book.facts[1].state, book.facts[1].since), ("unsold", NOW + HOUR))
         self.assertEqual([n.kind for n in book.learn({1: SOLD}, NOW + 21 * HOUR, sure)], ["back"])
@@ -131,6 +140,14 @@ class BookTest(unittest.TestCase):
         self.assertEqual(sorted(book.due([1, 2, 3], options(), NOW + 3)), [1, 2, 3])
         self.assertEqual(book.learn({1: UNSOLD, 2: SOLD, 3: UNSOLD}, NOW + 4, 0), [])
         self.assertEqual((book.news, book.facts[1].since, book.facts[1].seen, book.facts[3].since), (news, 0, NOW + 4, NOW + 2))
+
+    def test_a_game_that_is_missing_for_a_while_keeps_its_day(self):
+        book = book_of(a1="sold", a2="sold")
+        book.learn({1: PAGE}, NOW + 5, 0)
+        book.tidy({2}, NOW + 9)                             # Steam only named a part of the library, or an option was switched off
+        self.assertEqual((book.facts[1].since, len(book.news)), (NOW + 5, 1))
+        book.tidy({2}, NOW + 5 + gg.KEEP)
+        self.assertEqual((set(book.facts), book.news), ({2}, []))
 
     def test_the_shelf(self):
         book = book_of(a1="unsold", a2="page", a3="region", a4="sold")
@@ -254,6 +271,46 @@ class DeskTest(unittest.TestCase):
         self.s.gone_on = False
         tick(50)
         self.assertEqual(len(self.asked), 2)
+
+    def later(self, clock, hours=0.0):
+        self.now += hours * HOUR
+        self.desk.tick(clock)
+        self.run_jobs()
+
+    def test_no_word_at_the_second_look_is_not_asked_for_ever(self):
+        self.s.gone_sure = 6
+        self.look()
+        self.shop["DE"][10] = PAGE
+        self.look()
+        del self.shop["DE"][10]                             # from now on Steam says nothing about it
+        self.asked.clear()
+        self.desk.tick(0.0)
+        for n in range(1, 11):
+            self.later(n * 300.0, 7 if n == 1 else 30 / 3600)       # ten times within five minutes
+        self.assertEqual(len(self.asked), 1)
+        self.later(9000.0, 1)
+        self.assertEqual(len(self.asked), 2)
+
+    def test_a_game_to_leave_out_waits_for_nothing(self):
+        self.s.gone_sure = 6
+        self.look()
+        self.shop["DE"][10] = PAGE
+        self.look()
+        self.s.gone_skip = [10]
+        self.desk.options_changed()
+        self.desk.tick(0.0)
+        with mock.patch.object(self.desk, "_begin", side_effect=AssertionError):
+            self.later(300.0, 8)
+            self.later(600.0, 1)
+
+    def test_the_list_is_drawn_anew_when_an_option_changes(self):
+        self.look()
+        before = self.desk.view
+        self.desk.options_changed()
+        self.assertEqual(self.desk.view, before)
+        self.s.gone_order = "name"
+        self.desk.options_changed()
+        self.assertNotEqual(self.desk.view, before)
 
     def test_messages(self):
         self.look()

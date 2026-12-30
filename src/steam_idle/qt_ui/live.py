@@ -258,6 +258,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.wishes.stop()
             self.level.stop()
             self.trophies.stop()
+            self.gone.stop()
             self.steam_check.stop()
             self.news.stop()
             self.phone_login.stop()

@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.4.8] – 2026-12-30
+
+### Naprawiono – Poprawki z komputera dla „Pobieranie w Steam” i „Już nie do kupienia”
+- **W telefonie nie trzeba nic robić:** błędy były na komputerze. Z nową aplikacją na komputer „Pobieranie w Steam” i „Już nie do kupienia” także w telefonie pokazują właściwe listy, a idling nie pozostaje już wstrzymany (Android i iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

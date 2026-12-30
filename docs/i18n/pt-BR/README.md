@@ -543,6 +543,7 @@ steam-idle serve playtime
 | 3.4.5 | “Estante de troféus” se preenche sem o modo de conquistas, e “Pilha da vergonha” conhece seu ritmo real | ✅ |
 | 3.4.6 | Os downloads do Steam num relance | ✅ |
 | 3.4.7 | Ver quais dos seus jogos não dá mais para comprar | ✅ |
+| 3.4.8 | O idle sempre volta depois de um download, e “Parar tudo” alcança cada pergunta ao Steam | ✅ |
 
 ## Comunidade
 

@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.4.8] – 2026-12-30
+
+### Corrigé – Corrections du PC pour « Téléchargements Steam » et « Plus en vente »
+- **Rien à faire sur le téléphone :** les erreurs étaient sur le PC. Avec la nouvelle application de bureau, « Téléchargements Steam » et « Plus en vente » affichent aussi les bonnes listes sur le téléphone, et l'idle ne reste plus en pause (Android et iPhone).
+
 ## [3.4.7] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
