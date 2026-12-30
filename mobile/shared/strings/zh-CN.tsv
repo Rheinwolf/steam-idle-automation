@@ -1423,6 +1423,42 @@ sh_err_failed	无法复制截图。原因见电脑上的日志。
 sh_phone	电脑只会发来名称、数量、日期和大小。可以在电脑的“手机遥控”中允许缩略图。
 sh_phone_pics	电脑只会通过加密连接发来小预览图，这部手机不会保存。大图留在电脑上。
 sh_no_pics	电脑不会发送图片。可以在电脑的“手机遥控”中允许缩略图。
+rm_title	腾出空间
+rm_look	立即检查
+rm_reading	正在读取已安装的游戏 …
+rm_all_drives	所有硬盘
+rm_drive	%1$s：剩余 %2$s，共 %3$s
+rm_need	距离 %2$s 还差 %1$s
+rm_fine	无需删除，目标剩余 %1$s
+rm_left	残留文件：%1$s
+rm_picks	已标记游戏：%1$s（%2$s）
+rm_short	仍然差 %1$s
+rm_pick	可以删掉
+rm_never	从不建议
+rm_again	重新建议
+rm_played	上次真正游玩
+rm_hours	自己的小时数
+rm_backup	存档备份
+rm_backup_none	无
+rm_date_lately	最近两周内
+rm_date_idled	未知，之后挂过机
+rm_date_none	据知从未玩过
+rm_err_nosteam	找不到 Steam 文件夹。
+rm_show_picks	建议
+rm_show_could	所有可删的
+rm_show_all	所有已安装的游戏
+rm_keep_tool	保留：Steam 需要
+rm_keep_running	保留：正在运行
+rm_keep_updating	保留：正在更新
+rm_keep_never	保留：你的选择
+rm_keep_recent	保留：最近玩过
+rm_keep_fresh	保留：新安装，尚未玩过
+rm_keep_hours	保留：自己玩了很久
+rm_keep_small	保留：太小，作用不大
+rm_on	电脑正在监视它的硬盘。
+rm_off	电脑没有监视它的硬盘。可以在电脑的设置中打开。
+rm_err_failed	无法读取硬盘。原因见电脑上的日志。
+rm_phone	电脑会发来硬盘名称、剩余空间，以及每个游戏的名称、大小、自己的小时数、上次游玩和存档备份。不含文件夹，这部手机也不会保存。游戏只能在电脑上由 Steam 卸载。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

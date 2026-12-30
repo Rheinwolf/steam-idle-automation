@@ -8,6 +8,16 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Nowość – Które gry mogą zniknąć, gdy dysk jest pełny
+- **Nabijanie to nie granie:** Steam wpisuje „ostatnio grane: dzisiaj” przy każdej grze, która była nabijana. Program najpierw odejmuje własne nabijanie i widzisz, czego naprawdę nie ruszasz od lat.
+- **Tylko tyle, ile trzeba:** mówisz, ile GB ma być wolne. Program zaznacza akurat tyle gier, ile wystarczy, najpierw duże i dawno niegrane, a wcześniej liczy to, co Steam zapomniał usunąć.
+- **Odinstalowuje Steam:** ty wybierasz, Steam pyta jeszcze raz przy każdej grze. Lista pokazuje, które gry mają kopię zapisów, a jeden przycisk najpierw robi brakujące. Do nabijania gra nie musi być zainstalowana.
+- **Twoje zasady:** ostrzeżenie poniżej liczby GB lub części dysku; najpierw największe, najdawniej grane albo najmniej grane; gry niedawne, nowe i dużo grane zostają; pojedyncze gry i dyski można wykluczyć na stałe.
+- **Także na Androidzie i iPhonie:** strona „Zwolnij miejsce” w bibliotece pokazuje każdy dysk i tę samą listę. Telefony, które mogą sterować PC, mogą chronić grę. Z telefonu niczego nie da się odinstalować.
+- Lista jest w oknie „Instalacja i miejsce na dysku” na karcie „Zwolnij miejsce”. Wiadomość o prawie pełnym dysku jest wyłączona, dopóki nie włączysz jej w ustawieniach pod „Zwalnianie miejsca na pełnych dyskach”. Odjąć można tylko nabijanie zapisane przez ten program.
+
 ## [3.3.8] – 2026-12-30
 
 ### Nowość – Zrzuty ekranu same trafiają do twojego folderu

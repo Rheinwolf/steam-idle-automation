@@ -649,6 +649,24 @@
 | `ssg_tell` | `trouble` | 自動複製螢幕擷圖 – 關於已複製擷圖的訊息: `trouble` = 僅在出錯時 / `all` = 每次複製後 / `none` = 從不 (3.3.8) |
 | `ssg_desktop` | 開 | 自動複製螢幕擷圖 – 在這台電腦上顯示訊息 (3.3.8) |
 | `ssg_phone` | 開 | 自動複製螢幕擷圖 – 在手機上顯示訊息 (3.3.8) |
+| `room_on` | 關 | 為快滿的硬碟騰出空間 – 監看硬碟，快滿時通知我 (3.4.0) |
+| `room_mode` | `gb` | 為快滿的硬碟騰出空間 – 硬碟何時算快滿: `gb` = 低於指定的 GB / `percent` = 低於硬碟的一定比例 (3.4.0) |
+| `room_gb` | 50 | 為快滿的硬碟騰出空間 – 剩餘少於 … GB 時通知 [1–100000] (3.4.0) |
+| `room_percent` | 10 | 為快滿的硬碟騰出空間 – 剩餘少於百分之 … 時通知 [1–90] (3.4.0) |
+| `room_goal` | 100 | 為快滿的硬碟騰出空間 – 最終應空出的 GB [1–100000]. 程式只標記達到目標所需的遊戲。對於小硬碟，最多要求 90%。 (3.4.0) |
+| `room_order` | `mix` | 為快滿的硬碟騰出空間 – 優先建議: `mix` = 體積大且久未玩 / `old` = 最久未玩 / `size` = 體積最大 / `hours` = 自己遊玩時間最少 (3.4.0) |
+| `room_real` | 開 | 為快滿的硬碟騰出空間 – 先扣除我的掛機時間. 只能扣除本程式記錄過的執行。關閉後，昨天掛機的遊戲會算作昨天玩過。 (3.4.0) |
+| `room_rest` | 90 | 為快滿的硬碟騰出空間 – 保留最近 … 天真正玩過的遊戲（0 = 不限） [0–3650] (3.4.0) |
+| `room_fresh` | 14 | 為快滿的硬碟騰出空間 – 從未玩過的遊戲在安裝或更新後保留 … 天 [0–365] (3.4.0) |
+| `room_hours` | 0 | 為快滿的硬碟騰出空間 – 保留自己玩了 … 小時以上的遊戲（0 = 不限） [0–100000] (3.4.0) |
+| `room_min_mb` | 1000 | 為快滿的硬碟騰出空間 – 不建議小於 … MB 的遊戲 [0–1000000] (3.4.0) |
+| `room_leftovers` | 開 | 為快滿的硬碟騰出空間 – 先計算 Steam 遺忘的檔案. 已解除安裝遊戲的著色器快取、工作坊檔案和下載。可在殘留分頁中移到資源回收筒，這樣需要刪除的遊戲就更少。 (3.4.0) |
+| `room_never` | `[]` | 為快滿的硬碟騰出空間 – 從不建議這些遊戲. 以逗號分隔的 AppID。視窗中的清單和手機應用程式裡都有對應的按鈕。 (3.4.0) |
+| `room_skip` | `""` | 為快滿的硬碟騰出空間 – 忽略這些硬碟. 例如 D: 或 /media/games，多個以分號分隔。 (3.4.0) |
+| `room_every` | 60 | 為快滿的硬碟騰出空間 – 每隔 … 分鐘檢查一次 [5–1440] (3.4.0) |
+| `room_again` | 7 | 為快滿的硬碟騰出空間 – … 天後再次提醒（0 = 僅一次） [0–365] (3.4.0) |
+| `room_desktop` | 開 | 為快滿的硬碟騰出空間 – 在這台電腦上顯示訊息 (3.4.0) |
+| `room_phone` | 開 | 為快滿的硬碟騰出空間 – 在手機上顯示訊息 (3.4.0) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
@@ -846,6 +864,7 @@
 | `remote_steam_check` (3.3.7) | `all` | 手機可以查看 Steam 檢查: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 該頁面只顯示哪些回答符合預期，絕不顯示其中內容。 |
 | `remote_shots` (3.3.8) | `all` | 哪些手機可以查看擷圖數量: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 只會向這些手機傳送遊戲名稱、數量、日期和大小。可以控制的手機還能讓電腦複製新圖片。 |
 | `remote_shot_pics` (3.3.8) | `off` | 哪些手機可以查看擷圖縮圖: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 預設關閉，因為擷圖裡可能有聊天或姓名。只會傳送 Steam 約 200 像素寬的小預覽圖，透過加密連線，並且僅在你在應用程式中開啟某款遊戲時傳送。手機不會儲存。 |
+| `remote_room` (3.4.0) | `all` | 誰能看到硬碟和已安裝的遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到每個硬碟的簡稱和剩餘空間，以及每款遊戲的名稱、大小、自己的小時數、上次遊玩和存檔備份時間。不含資料夾。手機無法解除安裝任何內容。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -889,7 +908,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

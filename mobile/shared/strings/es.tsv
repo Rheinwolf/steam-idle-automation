@@ -1423,6 +1423,42 @@ sh_err_failed	No se pudieron copiar las capturas. El registro del PC dice por qu
 sh_phone	De tu PC solo llegan nombres, cantidades, fechas y tamaños. Puedes permitir las miniaturas en el PC, en «Mando desde el móvil».
 sh_phone_pics	De tu PC solo llegan miniaturas, por la conexión cifrada, y este móvil no las guarda. Las imágenes grandes se quedan en el PC.
 sh_no_pics	Tu PC se guarda las imágenes. Allí puedes permitir miniaturas, en «Mando desde el móvil».
+rm_title	Hacer sitio
+rm_look	Mirar ahora
+rm_reading	Leyendo los juegos instalados …
+rm_all_drives	Todas las unidades
+rm_drive	%1$s: %2$s libres de %3$s
+rm_need	faltan %1$s para llegar a %2$s
+rm_fine	no hay que quitar nada, deben quedar libres %1$s
+rm_left	restos: %1$s
+rm_picks	juegos marcados: %1$s (%2$s)
+rm_short	aún faltan %1$s
+rm_pick	Podría irse
+rm_never	No proponer nunca
+rm_again	Volver a proponer
+rm_played	Jugado de verdad por última vez
+rm_hours	Horas propias
+rm_backup	Copia de la partida
+rm_backup_none	ninguna
+rm_date_lately	en las últimas 2 semanas
+rm_date_idled	desconocido, en idle desde entonces
+rm_date_none	nunca, que se sepa
+rm_err_nosteam	No se encontró la carpeta de Steam.
+rm_show_picks	Propuestas
+rm_show_could	Todo lo que podría irse
+rm_show_all	Todos los juegos instalados
+rm_keep_tool	Se queda: Steam lo necesita
+rm_keep_running	Se queda: está en marcha
+rm_keep_updating	Se queda: se está actualizando
+rm_keep_never	Se queda: así lo quieres
+rm_keep_recent	Se queda: jugado hace poco
+rm_keep_fresh	Se queda: nuevo, sin probar
+rm_keep_hours	Se queda: muchas horas propias
+rm_keep_small	Se queda: demasiado pequeño
+rm_on	Tu PC vigila sus unidades.
+rm_off	Tu PC no vigila sus unidades. Puedes activarlo en sus ajustes.
+rm_err_failed	No se pudieron leer las unidades. El registro del PC dice por qué.
+rm_phone	Tu PC envía los nombres de sus unidades, el espacio libre y, por juego, nombre, tamaño, horas propias, última partida y copia de las partidas. Ninguna carpeta, y este móvil no guarda nada. Los juegos solo se desinstalan en el PC, con Steam.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

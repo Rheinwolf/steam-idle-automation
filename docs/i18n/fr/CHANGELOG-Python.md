@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.0] – 2026-12-30
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_room.py`, `tests/test_qt_room.py`)
+
 ## [3.3.9] – 2026-12-30
 
 ### Corrigé – Copies de captures plus sûres et un contrôle de Steam plus discret

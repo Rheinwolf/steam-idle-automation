@@ -35,6 +35,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `steam_level.json` (3.3.5) | Per ogni account Steam: il tuo livello, i tuoi XP giorno per giorno e quante medaglie hai. Resta su questo PC. |
 | `steam_check.json` (3.3.7) | Che fine ha fatto ogni domanda a Steam, quanto è durata la risposta, quando è andata bene l'ultima volta e per quale account Steam. Mai il contenuto delle risposte. Resta su questo PC. |
 | `shot_guard.json` (3.3.8) | Quali screenshot sono stati copiati, con quali nomi, e la cartella di ogni gioco. Nessuna immagine. Resta su questo PC. |
+| `room_guard.json` (3.4.0) | Quali dischi sono stati segnalati come quasi pieni, e quando. Resta su questo PC. |
 | `friend_status.json` (3.2.9) | Il tuo stato di Steam prima della sessione, per ogni account Steam, così torna anche dopo un blocco. Resta su questo PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Le tue medaglie, le loro carte e quanto costano sul mercato quelle mancanti. |
 | `game_news` / `steam_cache.db` (3.2.4) | titoli e prime parole degli ultimi articoli sui tuoi giochi. Se svuotata, si riempie da sola; i segni di lettura e le stelle restano. |

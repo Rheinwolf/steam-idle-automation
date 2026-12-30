@@ -649,6 +649,24 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ssg_tell` | `trouble` | Copy screenshots automatically – Messages about copied screenshots: `trouble` = Only when something went wrong / `all` = Whenever something was copied / `none` = Never (3.3.8) |
 | `ssg_desktop` | on | Copy screenshots automatically – Message on this PC (3.3.8) |
 | `ssg_phone` | on | Copy screenshots automatically – Message on the phone (3.3.8) |
+| `room_on` | off | Make room on full drives – Watch the drives and tell me when one is nearly full (3.4.0) |
+| `room_mode` | `gb` | Make room on full drives – A drive counts as nearly full: `gb` = below a number of GB / `percent` = below a share of the drive (3.4.0) |
+| `room_gb` | 50 | Make room on full drives – Tell me below … GB free [1–100000] (3.4.0) |
+| `room_percent` | 10 | Make room on full drives – Tell me below … percent free [1–90] (3.4.0) |
+| `room_goal` | 100 | Make room on full drives – So many GB should be free in the end [1–100000]. The program marks only as many games as are needed for this. On small drives it asks for 90 percent at most. (3.4.0) |
+| `room_order` | `mix` | Make room on full drives – Suggest first: `mix` = Large and long not played / `old` = Longest not played / `size` = The largest / `hours` = Those with the fewest own hours (3.4.0) |
+| `room_real` | on | Make room on full drives – Take my idling off first. Only runs this program has noted can be taken off. Without this, a game idled yesterday counts as played yesterday. (3.4.0) |
+| `room_rest` | 90 | Make room on full drives – Games really played in the last … days stay (0 = never mind) [0–3650] (3.4.0) |
+| `room_fresh` | 14 | Make room on full drives – Untried games stay for … days after installing or updating [0–365] (3.4.0) |
+| `room_hours` | 0 | Make room on full drives – Games with … own hours or more stay (0 = never mind) [0–100000] (3.4.0) |
+| `room_min_mb` | 1000 | Make room on full drives – Do not suggest games below … MB [0–1000000] (3.4.0) |
+| `room_leftovers` | on | Make room on full drives – Count what Steam forgot first. Shader cache, workshop files and downloads of games that are no longer installed. They go to the recycle bin under “Leftovers”, then fewer games have to go. (3.4.0) |
+| `room_never` | `[]` | Make room on full drives – Never suggest these games. AppIDs, separated by commas. The list in the window and the phone app have a button for it. (3.4.0) |
+| `room_skip` | `""` | Make room on full drives – Leave these drives alone. For example D: or /media/games, several separated by semicolons. (3.4.0) |
+| `room_every` | 60 | Make room on full drives – Look every … minutes [5–1440] (3.4.0) |
+| `room_again` | 7 | Make room on full drives – Remind me again after … days (0 = only once) [0–365] (3.4.0) |
+| `room_desktop` | on | Make room on full drives – Message on this PC (3.4.0) |
+| `room_phone` | on | Make room on full drives – Message on the phone (3.4.0) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
@@ -846,6 +864,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_steam_check` (3.3.7) | `all` | Phones may see the Steam check: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The page only shows which answers are as expected, never what stands in them. |
 | `remote_shots` (3.3.8) | `all` | Which phones may see how many screenshots there are: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only the names of the games, numbers, dates and sizes go to those phones. A phone that may control can also have new pictures copied. |
 | `remote_shot_pics` (3.3.8) | `off` | Which phones may see small pictures of the screenshots: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Off until you turn it on, because screenshots can show chats or names. Only Steam's small preview is sent, about 200 pixels wide, over the encrypted line, and only when you open a game in the app. The phone does not store it. |
+| `remote_room` (3.4.0) | `all` | Who sees the drives and the installed games: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The phone gets the short name of each drive, its free space, and the name, size, own hours, last play and age of the savegame backup of each game. No folders. Nothing can be uninstalled from the phone. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -889,7 +908,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5), `steam` = Steam check (3.3.7), `shots` = Copy screenshots automatically (3.3.8), `room` = Make room on full drives (3.4.0) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

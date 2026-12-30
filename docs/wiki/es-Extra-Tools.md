@@ -162,6 +162,15 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 ## 💽 Espacio en disco e instalaciones (0.7.6)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 
+### Qué juegos pueden irse cuando una unidad está llena (3.4.0)
+
+- **Dejarlo en marcha no es jugar:** Steam apunta «última partida: hoy» en cada juego que se dejó en marcha. El programa descuenta antes su propio tiempo, y ves lo que de verdad no has tocado en años.
+- **Solo los necesarios:** dices cuántos GB deben quedar libres. El programa marca justo los juegos que hacen falta, primero los grandes que llevas mucho sin jugar, y antes cuenta lo que Steam olvidó borrar.
+- **Desinstala Steam:** tú eliges y Steam vuelve a preguntar por cada juego. La lista muestra qué juegos tienen copia de sus partidas, y un botón crea antes las que faltan. Un juego no tiene que estar instalado para dejarlo en marcha.
+- **Tus reglas:** avisar por debajo de un número de GB o de una parte de la unidad; primero los más grandes, los más abandonados o los menos jugados; los recientes, nuevos o muy jugados se quedan; puedes excluir juegos y unidades para siempre.
+- **También en Android y iPhone:** la página «Hacer sitio» de la biblioteca muestra cada unidad y la misma lista. Los móviles que pueden controlar el PC pueden proteger un juego. Desde el móvil no se puede desinstalar nada.
+- La lista está en la ventana «Instalación y espacio en disco», pestaña «Hacer sitio». El aviso de unidad casi llena está desactivado hasta que lo actives en «Hacer sitio en unidades llenas», en los ajustes. Solo se puede descontar el tiempo que este programa ha apuntado.
+
 ## 🗂 Ordenar colecciones (0.8.0, opcional)
 Crea colecciones de Steam adicionales según reglas que marques: género, grupos de tiempo de juego, instalados, licencias gratuitas, logros al 100 %. **Por defecto no pasa nada.** Tus colecciones nunca se tocan – el programa solo escribe colecciones con su prefijo (`SIA · `). Steam debe estar cerrado; antes se hace una copia, *Restaurar copia* lo deshace.
 

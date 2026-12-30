@@ -81,6 +81,7 @@ import io.github.rheinwolf.steamidle.remote.core.passes
 import io.github.rheinwolf.steamidle.remote.core.random
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
+import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -596,6 +597,10 @@ class AppModel(
     val shotsOn get() = has("shots") && status?.me?.shots == true
     suspend fun shots(ask: ShotAsk, offset: Int = 0, limit: Int = 50) = ask { it.shots(ask, offset, limit) }
     suspend fun shotsOf(game: String, offset: Int = 0) = ask { it.shotsOf(game, offset) }
+
+    /** Room on full drives, for the phones the PC allows it (v3.4.0). */
+    val roomOn get() = has("room") && status?.me?.room == true
+    suspend fun room(ask: RoomAsk, offset: Int = 0, limit: Int = 50) = ask { it.room(ask, offset, limit) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

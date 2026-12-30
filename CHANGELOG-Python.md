@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.0] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +29 (`tests/test_room.py`, `tests/test_qt_room.py`)
+
 ## [3.3.9] – 2026-12-30
 
 ### Fixed – Safer screenshot copies and a gentler Steam check

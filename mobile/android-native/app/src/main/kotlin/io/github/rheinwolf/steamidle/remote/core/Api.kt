@@ -176,6 +176,8 @@ class Api(
     suspend fun shots(ask: ShotAsk, offset: Int = 0, limit: Int = 50) = ShotPage(call("GET", "shots", ask.query(offset, limit)))
     /** Those of one game, twelve at a time, with small pictures if the PC allows them. */
     suspend fun shotsOf(game: String, offset: Int = 0) = ShotAlbum(call("GET", "shots", mapOf("game" to game, "offset" to "$offset")))
+    /** Room on full drives (PC v3.4.0+). */
+    suspend fun room(ask: RoomAsk, offset: Int = 0, limit: Int = 50) = RoomPage(call("GET", "room", ask.query(offset, limit)))
     /** The Steam level (PC v3.3.5+). [goal] 0 = as the PC wants it, [opened]: the page has just been opened. */
     suspend fun level(goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LevelPage(call("GET", "level", buildMap {
         if (goal > 0) put("goal", "$goal")

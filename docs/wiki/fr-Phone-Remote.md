@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Quels jeux peuvent partir quand un disque est plein (3.4.0)
+
+- **Aussi sur Android et iPhone :** la page « Faire de la place » de la bibliothèque montre chaque disque et la même liste. Les téléphones autorisés à commander le PC peuvent protéger un jeu. Rien ne peut être désinstallé depuis le téléphone.
+- Le téléphone reçoit le nom court de chaque disque, l'espace libre et, par jeu, le nom, la taille, les heures jouées, la dernière partie et l'âge de la copie des sauvegardes. Aucun dossier. Rien ne peut être désinstallé depuis le téléphone.
+
 ## Les captures d'écran se copient toutes seules dans ton dossier (3.3.8)
 
 - **Aussi sur Android et iPhone :** la page « Captures d'écran » de la bibliothèque montre combien d'images a chaque jeu et combien sont copiées. Les téléphones autorisés à commander le PC peuvent faire copier les nouvelles. Les miniatures sur le téléphone restent désactivées tant que tu ne les autorises pas sur le PC, car une capture peut montrer des discussions ou des noms.

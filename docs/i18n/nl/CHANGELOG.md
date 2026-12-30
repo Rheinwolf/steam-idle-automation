@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Nieuw – Welke games weg kunnen als een schijf vol is
+- **Idlen is geen spelen:** Steam schrijft bij elke geïdlede game “laatst gespeeld: vandaag”. Het programma trekt zijn eigen idlen er eerst af, zodat je ziet wat je echt al jaren niet hebt aangeraakt.
+- **Alleen zoveel als nodig:** jij zegt hoeveel GB vrij moet zijn. Het programma markeert daarvoor net genoeg games, eerst grote die je lang niet hebt gespeeld, en telt daarvoor mee wat Steam vergeten is te verwijderen.
+- **Steam verwijdert:** jij kiest, Steam vraagt het per game nog een keer. De lijst laat zien welke games een savegame-back-up hebben, en één knop maakt eerst de ontbrekende. Om te idlen hoeft een game niet geïnstalleerd te zijn.
+- **Jouw regels:** waarschuwen onder een aantal GB of een deel van de schijf; eerst de grootste, de langst niet gespeelde of de minst gespeelde; recent gespeelde, nieuwe en veel gespeelde games blijven; losse games en schijven kun je voorgoed overslaan.
+- **Ook op Android en iPhone:** de pagina “Ruimte maken” in de bibliotheek toont elke schijf en dezelfde lijst. Telefoons die de pc mogen bedienen, kunnen een game beschermen. Vanaf de telefoon kun je niets verwijderen.
+- De lijst staat in het venster “Installatie en schijfruimte” op het tabblad “Ruimte maken”. De melding over een bijna volle schijf staat uit tot je hem aanzet onder “Ruimte maken op volle schijven” in de instellingen. Alleen idlen dat dit programma heeft genoteerd, kan worden afgetrokken.
+
 ## [3.3.8] – 2026-12-30
 
 ### Nieuw – Screenshots komen vanzelf in je eigen map terecht

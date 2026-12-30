@@ -535,6 +535,7 @@ steam-idle serve playtime
 | 3.3.7 | Kontrola Steam zauważa, gdy Steam coś zmieni | ✅ |
 | 3.3.8 | Zrzuty ekranu same trafiają do twojego folderu | ✅ |
 | 3.3.9 | Bezpieczniejsze kopie zrzutów ekranu i delikatniejsza kontrola Steam | ✅ |
+| 3.4.0 | Które gry mogą zniknąć, gdy dysk jest pełny | ✅ |
 
 ## Społeczność
 

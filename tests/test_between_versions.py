@@ -167,6 +167,7 @@ class Switch(accounts.Base):
         e.level.other_account = mock.Mock()
         e.steam_check.other_account = mock.Mock()
         e.shot_guard.other_account = mock.Mock()
+        e.room.other_account = mock.Mock()
         e.switch_account(accounts.B, lists_only=True)
         for _ in range(5):
             e.step()

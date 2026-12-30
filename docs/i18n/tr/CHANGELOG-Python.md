@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.0] – 2026-12-30
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +29 (`tests/test_room.py`, `tests/test_qt_room.py`)
+
 ## [3.3.9] – 2026-12-30
 
 ### Düzeltildi – Daha güvenli ekran görüntüsü kopyaları ve daha nazik Steam kontrolü

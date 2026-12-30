@@ -1423,6 +1423,42 @@ sh_err_failed	Ekran görüntüleri kopyalanamadı. Nedeni PC'deki günlükte.
 sh_phone	Bilgisayarından yalnızca adlar, sayılar, tarihler ve boyutlar gelir. Küçük resimlere bilgisayarda, “Telefonda kumanda” bölümünde izin verebilirsin.
 sh_phone_pics	Bilgisayarından yalnızca küçük resimler, şifreli bağlantıyla gelir ve bu telefon onları saklamaz. Büyükleri bilgisayarda kalır.
 sh_no_pics	Bilgisayarın resimleri kendine saklıyor. Küçük resimlere orada, “Telefonda kumanda” bölümünde izin verebilirsin.
+rm_title	Yer aç
+rm_look	Şimdi bak
+rm_reading	Yüklü oyunlar okunuyor …
+rm_all_drives	Tüm sürücüler
+rm_drive	%1$s: %3$s içinden %2$s boş
+rm_need	%2$s için %1$s eksik
+rm_fine	hiçbir şeyin gitmesi gerekmiyor, %1$s boş olmalı
+rm_left	kalıntılar: %1$s
+rm_picks	işaretli oyunlar: %1$s (%2$s)
+rm_short	yine de %1$s eksik
+rm_pick	Gidebilir
+rm_never	Asla önerme
+rm_again	Yeniden öner
+rm_played	Gerçekten son oynanma
+rm_hours	Kendi saatiniz
+rm_backup	Kayıt yedeği
+rm_backup_none	yok
+rm_date_lately	son 2 haftada
+rm_date_idled	bilinmiyor, sonrasında idle
+rm_date_none	bilindiği kadarıyla hiç
+rm_err_nosteam	Steam klasörü bulunamadı.
+rm_show_picks	Öneriler
+rm_show_could	Gidebilecek her şey
+rm_show_all	Tüm yüklü oyunlar
+rm_keep_tool	Kalıyor: Steam'e gerekli
+rm_keep_running	Kalıyor: çalışıyor
+rm_keep_updating	Kalıyor: güncelleniyor
+rm_keep_never	Kalıyor: siz istediniz
+rm_keep_recent	Kalıyor: yakında oynandı
+rm_keep_fresh	Kalıyor: yeni, henüz denenmedi
+rm_keep_hours	Kalıyor: çok oynadınız
+rm_keep_small	Kalıyor: işe yaramayacak kadar küçük
+rm_on	Bilgisayarın sürücülerini izliyor.
+rm_off	Bilgisayarın sürücülerini izlemiyor. Bunu onun ayarlarından açabilirsin.
+rm_err_failed	Sürücüler okunamadı. Nedeni bilgisayardaki günlükte yazıyor.
+rm_phone	Bilgisayarın sürücü adlarını, boş alanı ve her oyun için ad, boyut, kendi saatlerin, son oynama ve kayıt yedeğini gönderir. Klasör yok ve bu telefon hiçbirini saklamaz. Oyunlar yalnızca bilgisayarda, Steam tarafından kaldırılır.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

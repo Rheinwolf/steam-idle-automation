@@ -162,6 +162,15 @@ Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou
 ## 💽 Espace disque et installations (0.7.6)
 Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
 
+### Quels jeux peuvent partir quand un disque est plein (3.4.0)
+
+- **Laisser tourner n'est pas jouer :** Steam note « dernière partie : aujourd'hui » pour chaque jeu laissé en marche. Le programme retire d'abord ses propres heures, et tu vois ce que tu n'as vraiment pas touché depuis des années.
+- **Seulement ce qu'il faut :** tu dis combien de Go doivent être libres. Le programme marque juste assez de jeux, d'abord les gros que tu n'as pas joués depuis longtemps, et compte avant cela ce que Steam a oublié d'effacer.
+- **C'est Steam qui désinstalle :** tu choisis, Steam redemande pour chaque jeu. La liste montre quels jeux ont une copie de leurs sauvegardes, et un bouton crée d'abord celles qui manquent. Un jeu n'a pas besoin d'être installé pour que le programme le fasse tourner.
+- **Tes règles :** alerte sous un nombre de Go ou une part du disque ; d'abord les plus gros, les plus anciens ou les moins joués ; les jeux récents, nouveaux ou beaucoup joués restent ; tu peux exclure des jeux et des disques pour de bon.
+- **Aussi sur Android et iPhone :** la page « Faire de la place » de la bibliothèque montre chaque disque et la même liste. Les téléphones autorisés à commander le PC peuvent protéger un jeu. Rien ne peut être désinstallé depuis le téléphone.
+- La liste se trouve dans la fenêtre « Installation et espace disque », onglet « Faire de la place ». Le message sur un disque presque plein reste désactivé jusqu'à ce que tu l'actives sous « Libérer de la place sur les disques pleins » dans les réglages. Seules les heures notées par ce programme peuvent être retirées.
+
 ## 🗂 Ranger les collections (0.8.0, facultatif)
 Crée des collections Steam supplémentaires selon les règles cochées : genre, tranches de temps de jeu, installés, licences gratuites, succès à 100 %. **Rien ne se passe par défaut.** Vos propres collections ne sont jamais touchées – le programme n'écrit que des collections avec son préfixe (`SIA · `). Steam doit être fermé ; une sauvegarde est faite avant, *Restaurer la sauvegarde* annule.
 

@@ -210,7 +210,10 @@ class QtDiceTest(unittest.TestCase):
             d.roll()
             self.assertTrue(d.die.rolling)
             self.assertIsNone(d.current)
-            self.spin(0.6)
+            for _ in range(100):                             # a busy machine takes longer than the 160 ms
+                if not d.die.rolling and d.current is not None:
+                    break
+                self.spin(0.1)
         self.assertFalse(d.die.rolling)
         self.assertIsNotNone(d.current)
         self.assertTrue(d.roll_btn.isEnabled())

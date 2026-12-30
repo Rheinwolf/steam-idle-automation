@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.4.0] – 2026-12-30
+
+### Nuevo – Qué juegos pueden irse cuando una unidad está llena
+- **Dejarlo en marcha no es jugar:** Steam apunta «última partida: hoy» en cada juego que se dejó en marcha. El programa descuenta antes su propio tiempo, y ves lo que de verdad no has tocado en años.
+- **Solo los necesarios:** dices cuántos GB deben quedar libres. El programa marca justo los juegos que hacen falta, primero los grandes que llevas mucho sin jugar, y antes cuenta lo que Steam olvidó borrar.
+- **Desinstala Steam:** tú eliges y Steam vuelve a preguntar por cada juego. La lista muestra qué juegos tienen copia de sus partidas, y un botón crea antes las que faltan. Un juego no tiene que estar instalado para dejarlo en marcha.
+- **Tus reglas:** avisar por debajo de un número de GB o de una parte de la unidad; primero los más grandes, los más abandonados o los menos jugados; los recientes, nuevos o muy jugados se quedan; puedes excluir juegos y unidades para siempre.
+- **También en Android y iPhone:** la página «Hacer sitio» de la biblioteca muestra cada unidad y la misma lista. Los móviles que pueden controlar el PC pueden proteger un juego. Desde el móvil no se puede desinstalar nada.
+- La lista está en la ventana «Instalación y espacio en disco», pestaña «Hacer sitio». El aviso de unidad casi llena está desactivado hasta que lo actives en «Hacer sitio en unidades llenas», en los ajustes. Solo se puede descontar el tiempo que este programa ha apuntado.
+
 ## [3.3.8] – 2026-12-30
 
 ### Nuevo – Las capturas se copian solas en tu propia carpeta

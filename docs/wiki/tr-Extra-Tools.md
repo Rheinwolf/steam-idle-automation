@@ -162,6 +162,15 @@ Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunlar�
 ## 💽 Disk alanı ve kurulumlar (0.7.6)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 
+### Sürücü dolunca hangi oyunlar gidebilir (3.4.0)
+
+- **Açık bırakmak oynamak değildir:** Steam, açık bırakılan her oyuna “son oynama: bugün” yazar. Program önce kendi açık bırakma sürelerini çıkarır ve gerçekten yıllardır dokunmadıklarını görürsün.
+- **Yalnızca gerektiği kadar:** kaç GB boş kalması gerektiğini sen söylersin. Program buna yetecek kadar oyunu işaretler, önce uzun süredir oynamadığın büyükleri, ve ondan önce Steam'in silmeyi unuttuklarını sayar.
+- **Kaldıran Steam'dir:** sen seçersin, Steam her oyun için bir kez daha sorar. Liste hangi oyunların kayıt yedeği olduğunu gösterir, bir düğme eksikleri önce oluşturur. Açık bırakmak için oyunun kurulu olması gerekmez.
+- **Senin kuralların:** belirli bir GB'nin ya da sürücü payının altında uyar; önce en büyükler, en uzun süredir oynanmayanlar ya da en az oynananlar; yeni oynanan, yeni kurulan ve çok oynananlar kalır; tek tek oyunlar ve sürücüler tamamen dışarıda bırakılabilir.
+- **Android ve iPhone'da da:** kitaplıktaki “Yer aç” sayfası her sürücüyü ve aynı listeyi gösterir. Bilgisayarı yönetebilen telefonlar bir oyunu koruyabilir. Telefondan hiçbir şey kaldırılamaz.
+- Liste “Kurulum ve disk alanı” penceresindeki “Yer aç” sekmesindedir. Dolmak üzere olan sürücü mesajı, ayarlarda “Dolu sürücülerde yer aç” altında açana kadar kapalıdır. Yalnızca bu programın not ettiği süreler çıkarılabilir.
+
 ## 🗂 Koleksiyonları düzenleme (0.8.0, isteğe bağlı)
 İşaretlenen kurallara göre ek Steam koleksiyonları oluşturur: tür, oyun süresi grupları, kurulu, ücretsiz lisanslar, %100 başarım. **Varsayılan olarak hiçbir şey olmaz.** Kendi koleksiyonlarınıza asla dokunulmaz – program yalnızca kendi önekiyle (`SIA · `) koleksiyon yazar. Steam kapalı olmalıdır; önce bir yedek oluşturulur, *Yedeği geri yükle* değişiklikleri geri alır.
 

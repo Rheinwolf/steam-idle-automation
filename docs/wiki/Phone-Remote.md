@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Which games can go when a drive is full (3.4.0)
+
+- **On Android and iPhone, too:** the page “Make room” in the library shows every drive and the same list. Phones that may control the PC can protect a game. Nothing can be uninstalled from the phone.
+- The phone gets the short name of each drive, its free space, and the name, size, own hours, last play and age of the savegame backup of each game. No folders. Nothing can be uninstalled from the phone.
+
 ## Screenshots copied into your own folder by themselves (3.3.8)
 
 - **On Android and iPhone, too:** the page “Screenshots” in the library shows how many pictures each game has and how many have a copy. Phones that may control the PC can have new ones copied. Small previews on the phone are off until you allow them on the PC, because screenshots can show chats or names.

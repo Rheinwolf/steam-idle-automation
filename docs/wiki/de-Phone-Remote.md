@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Welche Spiele weg können, wenn ein Laufwerk voll ist (3.4.0)
+
+- **Auch auf Android und iPhone:** Die Seite „Platz schaffen“ in der Bibliothek zeigt jedes Laufwerk und dieselbe Liste. Handys, die den PC steuern dürfen, können ein Spiel schützen. Deinstallieren lässt sich vom Handy aus nichts.
+- Das Handy bekommt den kurzen Namen jedes Laufwerks, den freien Platz und je Spiel Name, Größe, eigene Stunden, letztes Spielen und Alter des Spielstand-Backups. Keine Ordner. Vom Handy aus lässt sich nichts deinstallieren.
+
 ## Screenshots landen von selbst in deinem eigenen Ordner (3.3.8)
 
 - **Auch auf Android und iPhone:** Die Seite „Screenshots“ in der Bibliothek zeigt, wie viele Bilder jedes Spiel hat und wie viele davon kopiert sind. Handys, die den PC steuern dürfen, können neue kopieren lassen. Kleine Vorschaubilder am Handy sind aus, bis du sie am PC erlaubst, denn auf Screenshots können Chats oder Namen zu sehen sein.

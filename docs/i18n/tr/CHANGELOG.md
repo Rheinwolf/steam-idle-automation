@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.0] – 2026-12-30
+
+### Yeni – Sürücü dolunca hangi oyunlar gidebilir
+- **Açık bırakmak oynamak değildir:** Steam, açık bırakılan her oyuna “son oynama: bugün” yazar. Program önce kendi açık bırakma sürelerini çıkarır ve gerçekten yıllardır dokunmadıklarını görürsün.
+- **Yalnızca gerektiği kadar:** kaç GB boş kalması gerektiğini sen söylersin. Program buna yetecek kadar oyunu işaretler, önce uzun süredir oynamadığın büyükleri, ve ondan önce Steam'in silmeyi unuttuklarını sayar.
+- **Kaldıran Steam'dir:** sen seçersin, Steam her oyun için bir kez daha sorar. Liste hangi oyunların kayıt yedeği olduğunu gösterir, bir düğme eksikleri önce oluşturur. Açık bırakmak için oyunun kurulu olması gerekmez.
+- **Senin kuralların:** belirli bir GB'nin ya da sürücü payının altında uyar; önce en büyükler, en uzun süredir oynanmayanlar ya da en az oynananlar; yeni oynanan, yeni kurulan ve çok oynananlar kalır; tek tek oyunlar ve sürücüler tamamen dışarıda bırakılabilir.
+- **Android ve iPhone'da da:** kitaplıktaki “Yer aç” sayfası her sürücüyü ve aynı listeyi gösterir. Bilgisayarı yönetebilen telefonlar bir oyunu koruyabilir. Telefondan hiçbir şey kaldırılamaz.
+- Liste “Kurulum ve disk alanı” penceresindeki “Yer aç” sekmesindedir. Dolmak üzere olan sürücü mesajı, ayarlarda “Dolu sürücülerde yer aç” altında açana kadar kapalıdır. Yalnızca bu programın not ettiği süreler çıkarılabilir.
+
 ## [3.3.8] – 2026-12-30
 
 ### Yeni – Ekran görüntüleri kendiliğinden kendi klasörünüze gelir

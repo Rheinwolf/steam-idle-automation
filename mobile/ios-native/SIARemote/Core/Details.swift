@@ -474,6 +474,8 @@ enum Route: Hashable {
     case saves
     /// The screenshots of the PC (v3.3.8), and those of one game.
     case shots, shotsOf(game: String, name: String)
+    /// Room on full drives (v3.4.0).
+    case room
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -511,6 +513,7 @@ enum Route: Hashable {
         case "shotsof":
             guard ShotAsk.valid(url.lastPathComponent) else { return nil }
             self = .shotsOf(game: url.lastPathComponent, name: "")
+        case "room": self = .room
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -85,6 +85,7 @@ final class Demo: @unchecked Sendable {
         case "wishes": return wishes(q)
         case "saves": return saves(q)
         case "shots": return shots(q)
+        case "room": return room(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -215,7 +216,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -734,6 +735,54 @@ final class Demo: @unchecked Sendable {
         return ["ok": true, "game": game, "name": place.map { albums[$0].name } ?? "", "pics": true, "total": all.count, "offset": from, "items": items]
     }
 
+    // room on full drives (v3.4.0): two invented drives, and nothing is ever uninstalled
+    private struct Own { var id: Int, name: String, gb: Double, drive: Int, days: Int, hours: Double, keep = "", saved = 0 } // days since the last play, 0 = lately, -1 = never, -2 = idled since
+    private var roomAt: Date? // a look was asked for; the invented one takes three seconds
+    private var never: Set<Int> = [13]
+    private static func gb(_ n: Double) -> Int { Int(n * 1_073_741_824) }
+    private lazy var owned: [Own] = {
+        func name(_ i: Int) -> String { J.s(wished[i]["name"]) }
+        return [Own(id: 1, name: name(0), gb: 86.3, drive: 1, days: 1480, hours: 3.2, saved: 1475), Own(id: 2, name: name(4), gb: 41.9, drive: 1, days: -1, hours: 0), Own(id: 3, name: name(2), gb: 63.5, drive: 1, days: 820, hours: 11.4),
+                Own(id: 4, name: "Pixel Attic", gb: 28.7, drive: 1, days: -2, hours: 6.1), Own(id: 5, name: name(1), gb: 112.8, drive: 1, days: 0, hours: 64.2, keep: "recent", saved: 1), Own(id: 6, name: name(3), gb: 54, drive: 1, days: 610, hours: 148, keep: "hours", saved: 600),
+                Own(id: 7, name: "Lantern Keep", gb: 19.2, drive: 1, days: -1, hours: 0, keep: "fresh"), Own(id: 8, name: name(5), gb: 0.4, drive: 1, days: 2100, hours: 1.5, keep: "small"), Own(id: 9, name: "Steam Linux Runtime", gb: 0.7, drive: 1, days: -1, hours: 0, keep: "tool"),
+                Own(id: 12, name: "Glacier Post", gb: 38.6, drive: 0, days: 930, hours: 2.4), Own(id: 13, name: "Velvet Circuit", gb: 72.1, drive: 0, days: 1210, hours: 9.8), Own(id: 14, name: "Harbor Radio", gb: 24.5, drive: 0, days: 9, hours: 33, keep: "recent", saved: 9)]
+    }()
+
+    private func room(_ q: (String) -> String) -> JSON {
+        let drives: [(name: String, total: Double, free: Double)] = [("C:", 953, 212.4), ("D:", 1863, 31.7)], goal = 150.0, left = 4.6, missing = goal - drives[1].free
+        var gain = left, picked = Set<Int>()
+        for g in owned where g.drive == 1 && g.keep.isEmpty && !never.contains(g.id) && gain < missing { picked.insert(g.id); gain += g.gb } // as many as it takes
+        func why(_ g: Own) -> String { never.contains(g.id) ? "never" : g.keep }
+        func rank(_ g: Own) -> Int { picked.contains(g.id) ? 0 : why(g).isEmpty ? 1 : 2 }
+        let here = owned.filter { q("drive").isEmpty || drives[$0.drive].name == q("drive") }.sorted { (rank($0), -$0.gb) < (rank($1), -$1.gb) }
+        func of(_ show: String) -> [Own] { here.filter { show == RoomAsk.all || rank($0) == 0 || (show == RoomAsk.could && rank($0) == 1) } }
+        let show = RoomAsk.shows.contains(q("show")) ? q("show") : RoomAsk.picks
+        var shown = of(show)
+        if !q("q").isEmpty { shown = shown.filter { $0.name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), now = Date()
+        let rows: [JSON] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { g in
+            var j: JSON = ["appid": 900000200 + g.id, "name": g.name, "size": Self.gb(g.gb), "drive": drives[g.drive].name, "minutes": Int(g.hours * 60), "lately": g.days == 0, "idled": g.days == -2]
+            j["played"] = g.days > 0 ? began - g.days * 86_400 : 0; j["pick"] = picked.contains(g.id); j["keep"] = why(g); j["backup"] = g.saved > 0 ? began - g.saved * 86_400 : 0
+            return j
+        }
+        let places: [JSON] = drives.enumerated().map { i, drive in
+            let own = owned.filter { $0.drive == i }, gone = own.filter { picked.contains($0.id) }
+            var j: JSON = ["name": drive.name, "total": Self.gb(drive.total), "free": Self.gb(drive.free), "low": i == 1, "goal": Self.gb(goal), "picks": gone.count, "games": own.count]
+            j["need"] = i == 1 ? Self.gb(missing) : 0; j["left"] = i == 1 ? Self.gb(left) : 0; j["gain"] = gone.reduce(0) { $0 + Self.gb($1.gb) }; j["size"] = own.reduce(0) { $0 + Self.gb($1.gb) }
+            return j
+        }
+        var out: JSON = ["ok": true, "on": true, "loaded": true, "running": roomAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": "", "now": Int(now.timeIntervalSince1970), "at": began, "show": show, "drive": q("drive")]
+        out["counts"] = [RoomAsk.picks: of(RoomAsk.picks).count, RoomAsk.could: of(RoomAsk.could).count, RoomAsk.all: here.count] as JSON
+        out["drives"] = places; out["total"] = shown.count; out["offset"] = from; out["items"] = rows
+        return out
+    }
+
+    private func keepRoom(_ body: JSON) throws {
+        let id = J.i(body["appid"]) - 900000200
+        guard owned.contains(where: { $0.id == id }), let on = body["on"] as? Bool else { throw ApiError.server(code: 400, text: "unknown game") }
+        if on { never.insert(id) } else { never.remove(id) }
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -1037,6 +1086,8 @@ final class Demo: @unchecked Sendable {
         case "wish_look": wishAt = Date()
         case "saves_look", "shots_look": break
         case "shots_save": try copyShots()
+        case "room_look": roomAt = Date()
+        case "room_keep": try keepRoom(body)
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()

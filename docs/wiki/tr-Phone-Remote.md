@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Sürücü dolunca hangi oyunlar gidebilir (3.4.0)
+
+- **Android ve iPhone'da da:** kitaplıktaki “Yer aç” sayfası her sürücüyü ve aynı listeyi gösterir. Bilgisayarı yönetebilen telefonlar bir oyunu koruyabilir. Telefondan hiçbir şey kaldırılamaz.
+- Telefon her sürücünün kısa adını, boş alanı ve her oyun için adı, boyutu, kendi saatlerinizi, son oynamayı ve kayıt yedeğinin yaşını alır. Klasör yok. Telefondan hiçbir şey kaldırılamaz.
+
 ## Ekran görüntüleri kendiliğinden kendi klasörünüze gelir (3.3.8)
 
 - **Android ve iPhone'da da:** kitaplıktaki “Ekran görüntüleri” sayfası her oyunun kaç resmi olduğunu ve kaçının kopyalandığını gösterir. PC'yi kontrol edebilen telefonlar yenilerini kopyalatabilir. Telefondaki küçük önizlemeler siz PC'de izin verene kadar kapalıdır, çünkü ekran görüntülerinde sohbetler veya adlar görünebilir.

@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_saves, remote_shots, remote_steam_check, remote_wishes, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_history, remote_details, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -139,6 +139,7 @@ class FakeBridge:
                                          desktop=lambda *_: None, phone=lambda *_: None, out=lambda *_: None)
         self.save_guard = self._guard()
         self.shots = self._shots()
+        self.room = self._room()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -528,6 +529,30 @@ class FakeBridge:
         engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n) for a, n in GAMES])
         return shot_guard_desk.ShotDesk(engine, lambda: (), log=self.feed.append, post=lambda fn: fn(), changed=lambda: None)
 
+    def _room(self) -> room_desk.RoomDesk:
+        """v3.4.0: the same Steam folder on a drive that is nearly full; the games are empty, Steam only says how big they are."""
+        steam = Path(self.folder.name) / "steam"
+        for (appid, name), (gigas, days) in zip(GAMES, ((62, 900), (48, 1400), (91, 3), (35, 0), (70, 400))):
+            (steam / "steamapps/common" / str(appid)).mkdir(parents=True)
+            played = int(time.time()) - days * 86400 if days else 0
+            (steam / "steamapps" / f"appmanifest_{appid}.acf").write_text(
+                f'"AppState"\n{{\n\t"appid"\t"{appid}"\n\t"name"\t"{name}"\n\t"StateFlags"\t"4"\n\t"installdir"\t"{appid}"\n\t"SizeOnDisk"\t"{gigas * room_guard.GIGA}"\n\t"LastPlayed"\t"{played}"\n}}\n', encoding="utf-8")
+        s = Settings(language="en", steam_path=str(steam), steam_id=str(savegames.STEAMID64_BASE + 7), room_on=True, room_goal=150, room_real=False)
+        engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n, playtime_minutes=90, recent_minutes=0) for a, n in GAMES], save_guard=self.save_guard)
+
+        class Desk(room_desk.RoomDesk):
+            def _work(self, o, games, stop, full):  # noqa: ANN001, ANN202
+                real = room_guard.places
+                room_guard.places = lambda libraries, *_: real(libraries, lambda _p: (1000 * room_guard.GIGA, 969 * room_guard.GIGA, 31 * room_guard.GIGA), lambda _p: Path("/games"))
+                try:
+                    return super()._work(o, games, stop, full)
+                finally:
+                    room_guard.places = real
+        return Desk(engine, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, store=lambda games: setattr(s, "room_never", games))
+
+    def remote_room(self, ask: dict) -> dict:
+        return remote_room.answer(self.room, ask)
+
     def remote_shots(self, ask: dict, pictures: bool) -> dict:
         return remote_shots.answer(self.shots, ask, pictures)
 
@@ -558,6 +583,8 @@ class FakeBridge:
             return self.steam_check.action(action, body)
         if action.startswith("level_"):
             return self.level.action(action, body)
+        if action.startswith("room_"):
+            return self.room.action(action, body)
         if action.startswith("shots_"):
             return self.shots.action(action)
         if action.startswith("saves_"):
