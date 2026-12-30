@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.4.5] – 2026-12-30
+
+### Corrigido – “Pilha da vergonha” mostra os mesmos números do PC
+- **Mesmas porcentagens:** celular e PC às vezes diferiam em um ponto, e o celular podia mostrar 100 % mesmo faltando algo. Pedir para ler a lista de novo enquanto o PC já faz isso não é mais um erro. “Estante de troféus” também se preenche no celular sem o modo de conquistas (Android e iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

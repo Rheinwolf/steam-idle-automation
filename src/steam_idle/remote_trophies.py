@@ -23,13 +23,14 @@ def answer(desk: TrophyDesk, ask: Mapping[str, str]) -> dict[str, Any]:
         desk.post(lambda: desk.wake(True))
     o = desk.options
     own = switch(ask, "own", o["trophy_own"])
+    secret = desk._tr()("trophy_hidden") if not o["trophy_secret"] else ""     # once, not for every line
     view, c, name = desk.view, desk.cabinet(hidden_games.PHONE, {**o, "trophy_own": own}), desk.name
     show = ask.get("show", "") if ask.get("show") in SHOWN else SHOWN[0]
     game = ask.get("game", "")
     appid = int(game[:10]) if game.isascii() and game.isdigit() else 0
 
     def row(x: tr.Trophy) -> dict[str, Any]:
-        return {"id": "/".join(map(str, x.id)), "appid": x.appid, "name": f"{x.name} · {name(x.appid)}", "title": x.name, "game": name(x.appid), "text": desk.text(x), "percent": x.percent}
+        return {"id": "/".join(map(str, x.id)), "appid": x.appid, "name": f"{x.name} · {name(x.appid)}", "title": x.name, "game": name(x.appid), "text": secret if x.hidden and secret else x.text, "percent": x.percent}
 
     rows: list[dict[str, Any]]
     if show == "games":

@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.4.5] – 2026-12-30
+
+### Corregido – «Pila de la vergüenza» muestra los mismos números que el PC
+- **Los mismos porcentajes:** móvil y PC a veces diferían en un punto, y el móvil podía mostrar 100 % aunque quedara algo. Volver a leer la lista mientras el PC ya está en ello deja de ser un error. «Vitrina de trofeos» también se llena en el móvil sin el modo de logros (Android e iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

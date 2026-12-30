@@ -4,6 +4,18 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.5] – 2026-12-30
+
+### Düzeltildi – “Kupa dolabı” başarım modu olmadan doluyor, “Utanç yığını” gerçek temponuzu biliyor
+- **“Kupa dolabı” artık boş kalmıyor:** yalnızca başarım modunun daha önce saydığı oyunları biliyordu. Artık her oyunu soruyor, son zamanlarda oynananları ise her bakışta yeniden soruyor.
+- **İlki de sayılıyor:** bir oyunun ilk başarımı ve yeni başladığınız bir oyundaki her şey artık en yeniler arasında ve bildirimlerde görünüyor. Önceden bu yalnızca zaten başarımı olan oyunlarda oluyordu.
+- **Daha az yanlış alarm:** Steam'in hakkında bir şey söylemediği tek bir oyun artık profilinizi gizli göstermiyor. Boş bir kütüphane dolabı boşaltmıyor ve %0,0'da elli başarımı olan bir oyun diğerlerini gizlemiyor.
+- **“Her şeyi durdur” geçerli:** bir seçeneği değiştirmek Steam'e soruları artık yeniden başlatmıyor. Durdurmadan önce okunanlar yine de bildiriliyor.
+- **“Utanç yığını” hesapları ayrı tutuyor:** liste okunurken SteamID'yi değiştirirseniz bir hesabın saatleri artık diğerinin notlarına karışmıyor.
+- **Daha doğru tempo:** Steam Deck'te veya başka bir bilgisayarda oynadıklarınız artık “Utanç yığını” için sayılıyor. Yeni eklenen oyunlar bitirme süresini hemen alıyor, okuma sırasında yazdığınız süre de artık kaybolmuyor.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

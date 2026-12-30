@@ -4,6 +4,18 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.5] – 2026-12-30
+
+### Naprawiono – „Gablota z trofeami” wypełnia się bez trybu osiągnięć, a „Kupka wstydu” zna twoje prawdziwe tempo
+- **„Gablota z trofeami” nie zostaje już pusta:** znała tylko gry, których osiągnięcia policzył wcześniej tryb osiągnięć. Teraz pyta o każdą grę, a o niedawno grane pyta ponownie przy każdym sprawdzeniu.
+- **Pierwsze też się liczy:** pierwsze osiągnięcie w grze i wszystko z gry dopiero zaczętej pojawia się teraz wśród najnowszych i w powiadomieniach. Wcześniej tylko w grach, które już jakieś miały.
+- **Mniej fałszywych alarmów:** jedna gra, o której Steam nic nie mówi, nie sprawia już, że profil wygląda na prywatny. Pusta biblioteka nie opróżnia już gabloty, a gra z pięćdziesięcioma osiągnięciami na 0,0 % nie ukrywa pozostałych.
+- **„Zatrzymaj wszystko” obowiązuje:** zmiana opcji nie wznawia już pytań do Steam. To, co odczytano przed zatrzymaniem, i tak zostanie zgłoszone.
+- **„Kupka wstydu” rozdziela konta:** jeśli zmienisz SteamID podczas odczytu listy, godziny jednego konta nie trafią już do notatek drugiego.
+- **Prawdziwsze tempo:** to, w co grasz na Steam Decku lub innym komputerze, liczy się teraz w „Kupka wstydu”. Nowo włączone gry od razu dostają czas przejścia, a czas wpisany podczas odczytu już nie ginie.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

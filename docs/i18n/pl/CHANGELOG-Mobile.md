@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.4.5] – 2026-12-30
+
+### Naprawiono – „Kupka wstydu” pokazuje te same liczby co komputer
+- **Te same procenty:** telefon i komputer różniły się czasem o jeden procent, a telefon mógł pokazać 100 %, choć coś jeszcze zostało. Ponowne wczytanie listy, gdy komputer już to robi, nie jest już błędem. „Gablota z trofeami” także w telefonie wypełnia się bez trybu osiągnięć (Android i iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

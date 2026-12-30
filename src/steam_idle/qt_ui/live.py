@@ -552,7 +552,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.trophies.other_account()
         elif "api_key" in keys or any(k.startswith("trophy_") for k in keys):
             self.trophies.options_changed()
-        if any(k.startswith(("pile_", "beat_")) for k in keys):
+        if "steam_id" in keys or any(k.startswith(("pile_", "beat_", "igdb_")) for k in keys):
             self.pile.options_changed()
         if keys & {"steam_id", "api_key"} or any(k.startswith("lv_") for k in keys):
             self.level.options_changed()

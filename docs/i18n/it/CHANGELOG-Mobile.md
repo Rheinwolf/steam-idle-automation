@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.4.5] – 2026-12-30
+
+### Corretto – «Pila della vergogna» mostra gli stessi numeri del PC
+- **Stesse percentuali:** telefono e PC a volte differivano di un punto, e il telefono poteva mostrare 100 % anche se mancava qualcosa. Far rileggere l'elenco mentre il PC lo sta già facendo non è più un errore. «Bacheca dei trofei» si riempie anche sul telefono senza la modalità obiettivi (Android e iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

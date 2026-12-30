@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.4.5] – 2026-12-30
+
+### Fixed – “Pile of shame” shows the same numbers as the PC
+- **Same percentages:** phone and PC sometimes differed by one percent, and a phone could show 100 % although something was left. Reading the list again while the PC is already at it is no longer an error. “Trophy cabinet” fills on the phone, too, without the achievements mode (Android and iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

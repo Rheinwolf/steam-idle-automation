@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.4.5] – 2026-12-30
+
+### Behoben – „Stapel der Schande“ zeigt dieselben Zahlen wie der PC
+- **Gleiche Prozente:** Handy und PC lagen manchmal ein Prozent auseinander, und das Handy konnte 100 % zeigen, obwohl noch etwas übrig war. Die Liste neu lesen zu lassen, während der PC schon dabei ist, ist kein Fehler mehr. Auch am Handy füllt sich „Trophäenschrank“ ohne Achievements-Modus (Android und iPhone).
+
 ## [3.4.4] – 2026-12-30
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

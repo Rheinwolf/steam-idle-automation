@@ -4,6 +4,18 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.5] – 2026-12-30
+
+### Corregido – «Vitrina de trofeos» se llena sin el modo de logros, y «Pila de la vergüenza» conoce tu ritmo real
+- **«Vitrina de trofeos» ya no se queda vacía:** solo conocía los juegos cuyos logros había contado antes el modo de logros. Ahora pregunta por todos los juegos, y en cada consulta vuelve a preguntar por los jugados hace poco.
+- **El primero también cuenta:** el primer logro de un juego, y todo lo de un juego recién empezado, aparece ahora entre los últimos y en los avisos. Antes solo pasaba con juegos que ya tenían uno.
+- **Menos falsas alarmas:** un solo juego del que Steam no dice nada ya no hace que tu perfil parezca privado. Una biblioteca vacía ya no vacía la vitrina, y un juego con cincuenta logros al 0,0 % ya no oculta los demás.
+- **«Detener todo» se respeta:** cambiar una opción ya no reinicia las preguntas a Steam. Lo que se leyó antes de parar se avisa igualmente.
+- **«Pila de la vergüenza» separa las cuentas:** si cambias el SteamID mientras se lee la lista, las horas de una cuenta ya no acaban en las notas de la otra.
+- **Un ritmo más fiel:** lo que jugaste en una Steam Deck o en otro PC cuenta ahora para «Pila de la vergüenza». Los juegos recién incluidos reciben su duración al momento, y una duración que escribes durante la lectura ya no se pierde.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

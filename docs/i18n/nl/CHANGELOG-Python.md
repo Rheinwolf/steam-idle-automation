@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.5] – 2026-12-30
+
+### Opgelost – ‘Prijzenkast’ vult zich zonder de prestatiemodus, en ‘Stapel der schaamte’ kent je echte tempo
+- **‘Prijzenkast’ blijft niet meer leeg:** hij kende alleen games waarvan de prestatiemodus de prestaties al had geteld. Nu vraagt hij naar elke game, en bij elke controle opnieuw naar games die je pas hebt gespeeld.
+- **De eerste telt ook:** de eerste prestatie van een game, en alles uit een game die je net bent begonnen, staat nu bij de nieuwste en in de meldingen. Eerst kon dat alleen bij games die er al een hadden.
+- **Minder vals alarm:** één game waarover Steam niets zegt, laat je profiel niet meer privé lijken. Een lege bibliotheek maakt de kast niet meer leeg, en een game met vijftig prestaties op 0,0 % verbergt de andere niet meer.
+- **‘Alles stoppen’ blijft gelden:** een gewijzigde optie start de vragen aan Steam niet meer opnieuw. Wat voor het stoppen is gelezen, wordt toch gemeld.
+- **‘Stapel der schaamte’ houdt accounts uit elkaar:** wissel je van SteamID terwijl de lijst wordt gelezen, dan komen de uren van het ene account niet meer in de notities van het andere.
+- **Een eerlijker tempo:** wat je op een Steam Deck of een andere pc speelde, telt nu mee voor ‘Stapel der schaamte’. Nieuw opgenomen games krijgen meteen hun speelduur, en een duur die je tijdens het lezen invult gaat niet meer verloren.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

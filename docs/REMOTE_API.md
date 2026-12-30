@@ -923,7 +923,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `room_keep` (3.4.0) | `appid`, `on` | `on` = `true`: never suggest this game, `false`: do it again. A game can only be uninstalled at the PC |
 | `diary_look` (3.4.1) | – | the PC works out the real hours of the library again; watch `running`. Sessions can only be deleted at the PC |
 | `trophy_look`, `trophy_stop` (3.4.3) | – | the PC asks Steam for the unlocked achievements now, or stops after the question that is on its way; watch `running` |
-| `pile_look` (3.4.4) | – | the PC works the pile out anew; watch `running` |
+| `pile_look` (3.4.4) | – | the PC works the pile out anew; watch `running`. Already running counts as done (since 3.4.5) |
 | `pile_mark` (3.4.4) | `appid`, `state` | what the person says about a game: `done`, `full`, `dropped`, `endless`, `stalled` or `new`; `""` = the PC decides again |
 | `set_playtime_slots` | `"value": 1–32` | parallel playtime games |
 | `game_toggle` | `"appid": 440` | starts one game for playtime, or stops it if it runs; with `"want": "start"` or `"stop"` (3.1.1) it only does that and leaves a game alone that is already there |

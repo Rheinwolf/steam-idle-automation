@@ -4,6 +4,18 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.5] – 2026-12-30
+
+### Fixed – “Trophy cabinet” fills without the achievements mode, and “Pile of shame” knows your real pace
+- **“Trophy cabinet” no longer stays empty:** it only knew games whose achievements the achievements mode had counted before. Now it asks about every game, and games you played lately are asked about again at every look.
+- **The first one counts, too:** the first achievement of a game, and everything in a game you have just begun, now appears under the latest ones and in the messages. Before, only games that already had one did.
+- **Fewer false alarms:** a single game Steam says nothing about no longer makes your profile look private. An empty library no longer clears the cabinet, and a game with fifty achievements at 0.0 % no longer hides its other ones.
+- **“Stop everything” stays:** changing an option no longer starts the questions to Steam again. What was read before the stop is still reported.
+- **“Pile of shame” keeps accounts apart:** if you change the SteamID while the list is being read, the hours of one account no longer end up in the notes of the other.
+- **A truer pace:** what you played on a Steam Deck or another PC now counts for “Pile of shame”. Newly included games get their playthrough time at once, and a time you type in while the list is being read is no longer lost.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

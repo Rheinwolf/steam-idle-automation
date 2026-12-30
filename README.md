@@ -550,6 +550,7 @@ steam-idle serve playtime
 | 3.4.2 | “Make room” and “Play diary” say the same, and nothing goes without a question | ✅ |
 | 3.4.3 | A trophy cabinet with your rarest achievements | ✅ |
 | 3.4.4 | Work off your pile of shame | ✅ |
+| 3.4.5 | “Trophy cabinet” fills without the achievements mode, and “Pile of shame” knows your real pace | ✅ |
 
 ## For developers
 

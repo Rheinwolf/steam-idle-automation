@@ -540,6 +540,7 @@ steam-idle serve playtime
 | 3.4.2 | “Yer aç” ve “Oyun günlüğü” aynı şeyi söylüyor, sormadan hiçbir şey gitmiyor | ✅ |
 | 3.4.3 | En nadir başarımların için bir kupa dolabı | ✅ |
 | 3.4.4 | Utanç yığınını eritmek | ✅ |
+| 3.4.5 | “Kupa dolabı” başarım modu olmadan doluyor, “Utanç yığını” gerçek temponuzu biliyor | ✅ |
 
 ## Topluluk
 

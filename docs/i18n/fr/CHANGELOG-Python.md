@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.5] – 2026-12-30
+
+### Corrigé – « Vitrine à trophées » se remplit sans le mode succès, et « Pile de la honte » connaît votre vrai rythme
+- **« Vitrine à trophées » ne reste plus vide :** elle ne connaissait que les jeux dont le mode succès avait déjà compté les succès. Elle interroge maintenant Steam sur chaque jeu, et de nouveau à chaque passage sur les jeux joués récemment.
+- **Le premier compte aussi :** le premier succès d'un jeu, et tout ce qui vient d'un jeu tout juste commencé, apparaît maintenant parmi les derniers et dans les messages. Avant, il fallait que le jeu en ait déjà un.
+- **Moins de fausses alertes :** un seul jeu dont Steam ne dit rien ne fait plus passer votre profil pour privé. Une bibliothèque vide ne vide plus la vitrine, et un jeu avec cinquante succès à 0,0 % ne cache plus les autres.
+- **« Tout arrêter » reste valable :** changer une option ne relance plus les questions à Steam. Ce qui a été lu avant l'arrêt est tout de même signalé.
+- **« Pile de la honte » sépare les comptes :** si vous changez de SteamID pendant la lecture de la liste, les heures d'un compte n'arrivent plus dans les notes de l'autre.
+- **Un rythme plus juste :** ce que vous avez joué sur un Steam Deck ou un autre PC compte maintenant pour « Pile de la honte ». Les jeux ajoutés reçoivent tout de suite leur durée, et une durée saisie pendant la lecture n'est plus perdue.
+
+- **Tests:** +20 (`tests/test_trophies.py`, `tests/test_pile.py`)
+
 ## [3.4.4] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

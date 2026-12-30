@@ -57,7 +57,7 @@ class PileDialog(ToolDialog):
             Column(t("room_col_hours"), lambda r: hours(t, r.fact.minutes), 140, key=lambda r: r.fact.minutes, right=True),
             Column(t("pile_col_need"), lambda r: ("~" if r.guess else "") + hours(t, r.need) if r.need else "", 140, key=lambda r: r.need, right=True),
             Column(t("pile_col_left"), lambda r: left_text(t, r) if r.state in sp.OPEN else "", 130, key=lambda r: r.left, right=True),
-            Column(t("pile_col_share"), lambda r: f"{int(r.share * 100)} %" if r.state in sp.OPEN and r.share >= 0 else "", 100, key=lambda r: r.share, right=True),
+            Column(t("pile_col_share"), lambda r: f"{r.percent} %" if r.state in sp.OPEN and r.share >= 0 else "", 100, key=lambda r: r.share, right=True),
             Column(t("room_col_played"), lambda r: last_text(t, r), 190, key=lambda r: r.fact.last)), lambda r: r.appid, t, self, search=False, multi=True)
         self.table.apply_look(self.s)
         self.table.show_pictures(win.pictures, 0, lambda r: r.appid)
@@ -138,7 +138,7 @@ class PileDialog(ToolDialog):
 
     def own_time(self, row: sp.Row) -> None:
         self.win.overview.ask_own_time(row)
-        self.win.live.post(self.desk.start)
+        self.win.live.post(lambda: self.desk.start(True))
 
     # -- the other buttons ---------------------------------------------------------------------------
     def export(self) -> None:
