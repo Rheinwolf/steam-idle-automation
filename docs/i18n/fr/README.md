@@ -538,6 +538,7 @@ steam-idle serve playtime
 | 3.4.0 | Quels jeux peuvent partir quand un disque est plein | ✅ |
 | 3.4.1 | Un journal de ce à quoi tu as vraiment joué | ✅ |
 | 3.4.2 | « Faire de la place » et « Journal de jeu » disent la même chose, et rien ne part sans question | ✅ |
+| 3.4.3 | Une vitrine avec vos succès les plus rares | ✅ |
 
 ## Communauté
 

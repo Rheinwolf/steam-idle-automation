@@ -17,6 +17,8 @@ import io.github.rheinwolf.steamidle.remote.core.Invisible
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryPage
+import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
+import io.github.rheinwolf.steamidle.remote.core.TrophyPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -181,6 +183,19 @@ class DemoTest {
         own.answer("POST", "action", body = keep(first, false)); assertEquals(p.items, page().items)
         assertThrows(Refused::class.java) { runBlocking { own.answer("POST", "action", body = keep(5, true)) } }
         own.answer("POST", "action", body = JSONObject("""{"action":"room_look"}""")); assertTrue(page().busy)
+    }
+
+    /** v3.4.3: invented achievements; every list and the sums say the same. */
+    @Test fun theTrophiesOfTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.trophies); assertTrue(api.ping().has("trophies") && api.ping().can("trophy_look") && api.ping().can("trophy_stop")); assertTrue(api.trophies(TrophyAsk(), opened = true).items.isNotEmpty())
+        suspend fun page(ask: TrophyAsk = TrophyAsk()) = TrophyPage(own.answer("GET", "trophies", ask.query(0, 200)))
+        for (show in TrophyAsk.SHOWS) { val p = page(TrophyAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.map { it.id }.distinct().size) }
+        val all = page(); assertEquals(all.items.map { it.percent }.sorted(), all.items.map { it.percent }); assertEquals(all.unlocked, all.steps.sumOf { it.second }); assertTrue(all.steps[0].second > 0); assertEquals(1, all.perfect)
+        val games = page(TrophyAsk(TrophyAsk.GAMES)).items; assertEquals(all.unlocked, games.sumOf { it.unlocked }); assertEquals(games[0].unlocked, page(TrophyAsk(game = games[0].appid)).total); assertEquals(all.items[0].percent, games.minOf { it.rarest }, 0.0)
+        val alone = page(TrophyAsk(own = true)); assertTrue(alone.own && alone.leftOut > 0 && alone.unlocked < all.unlocked)
+        assertTrue(page(TrophyAsk(words = "GOAT")).items.all { it.game == "Goat Accountant" })
+        assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"trophy_stop"}""")); assertFalse(page().running)
     }
 
     /** v3.4.1: invented sessions; every list adds up to the same. */

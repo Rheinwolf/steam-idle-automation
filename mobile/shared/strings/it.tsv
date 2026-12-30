@@ -1492,6 +1492,35 @@ dy_show_days	Giorni
 dy_show_sessions	Sessioni
 dy_show_library	Ore reali della libreria
 dy_phone	Il tuo PC invia quando e quanto hai giocato a ogni gioco, e le ore della tua libreria. Questo telefono non salva nulla. Le sessioni si eliminano solo sul PC.
+tr_title	Bacheca dei trofei
+tr_points	Gli achievement più rari di tutta la tua libreria. Steam dice quale percentuale di giocatori ha ciascuno. Più è raro, più punti dà: 1 punto se ce l'hanno tutti, 100 punti all'1 %%, 1000 punti dallo 0,1 %% in giù.
+tr_look	Chiedi ora a Steam
+tr_reading	Richiesta a Steam in corso …
+tr_progress	Richiesta a Steam: %1$s giochi su %2$s
+tr_at	Dati del %1$s.
+tr_never	Steam non è ancora stato interrogato.
+tr_sum	Achievement: %1$s · punti: %2$s · giochi: %3$s · al 100 %%: %4$s
+tr_first	fino a %1$s
+tr_step	da %1$s a %2$s
+tr_left_out	Giochi esclusi dalle opzioni: %1$s
+tr_empty	Qui non c'è ancora nulla.
+tr_own	Solo giochi senza l'aiuto di questo programma
+tr_own_hint	Esclude ogni gioco in cui la modalità achievement è stata attiva o che ha completato, per quanto il programma ricordi.
+tr_rare	Rari (fino al 5 %%)
+tr_rarest	Il più raro
+tr_col_points	Punti
+tr_show_rarest	Achievement più rari
+tr_show_games	Giochi
+tr_show_news	Aggiunti di recente
+tr_err_nokey	Serve la tua chiave Steam Web API (Impostazioni → Account).
+tr_err_noid	Non si sa di quale account Steam si tratti. Inserisci il tuo SteamID64 (Impostazioni → Account).
+tr_err_nogames	La libreria non è ancora caricata.
+tr_err_key	Steam non accetta la chiave Web API.
+tr_err_net	Steam non ha risposto. Il programma riproverà più tardi.
+tr_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra 15 minuti.
+tr_err_changed	Steam risponde, ma non dice più quanto sono rari gli achievement.
+tr_err_private	Steam non mostra achievement. Imposta «Dettagli di gioco» su pubblico nella privacy di Steam.
+tr_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

@@ -83,6 +83,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.core.text
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.DiaryAsk
+import io.github.rheinwolf.steamidle.remote.core.TrophyAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -606,6 +607,10 @@ class AppModel(
     /** The play diary, for the phones the PC allows it (v3.4.1). */
     val diaryOn get() = has("diary") && status?.me?.diary == true
     suspend fun diary(ask: DiaryAsk, offset: Int = 0, limit: Int = 50) = ask { it.diary(ask, offset, limit) }
+
+    /** The rarest achievements, for the phones the PC allows it (v3.4.3). */
+    val trophiesOn get() = has("trophies") && status?.me?.trophies == true
+    suspend fun trophies(ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.trophies(ask, offset, limit, opened) }
 
     /** The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5). */
     val levelOn get() = has("level") && status?.me?.level == true

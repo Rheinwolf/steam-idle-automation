@@ -1492,6 +1492,35 @@ dy_show_days	Days
 dy_show_sessions	Sessions
 dy_show_library	Real hours of the library
 dy_phone	Your PC sends when you played which game and for how long, and the hours of your library. This phone saves none of it. Sessions can only be deleted on the PC.
+tr_title	Trophy cabinet
+tr_points	The rarest achievements of your whole library. Steam says how many percent of all players have each one. The rarer, the more points: 1 point if everybody has it, 100 points at 1 %%, 1000 points from 0.1 %% down.
+tr_look	Ask Steam now
+tr_reading	Steam is being asked …
+tr_progress	Steam is being asked: %1$s of %2$s games
+tr_at	As of %1$s.
+tr_never	Steam has not been asked yet.
+tr_sum	Achievements: %1$s · points: %2$s · games: %3$s · of them at 100 %%: %4$s
+tr_first	up to %1$s
+tr_step	%1$s to %2$s
+tr_left_out	Games left out by the options: %1$s
+tr_empty	Nothing in here yet.
+tr_own	Only games without this program's help
+tr_own_hint	Leaves out every game in which the achievements mode ever ran or that it has finished, as far as this program remembers.
+tr_rare	Rare (up to 5 %%)
+tr_rarest	The rarest one
+tr_col_points	Points
+tr_show_rarest	Rarest achievements
+tr_show_games	Games
+tr_show_news	Added lately
+tr_err_nokey	This needs your Steam Web API key (Settings → Account).
+tr_err_noid	It is not known whose Steam account this is. Enter your SteamID64 (Settings → Account).
+tr_err_nogames	The library has not been loaded yet.
+tr_err_key	Steam does not accept the Web API key.
+tr_err_net	Steam did not answer. The program tries again later.
+tr_err_limit	Steam has had enough questions for now. It can go on in 15 minutes.
+tr_err_changed	Steam answers, but no longer says how rare the achievements are.
+tr_err_private	Steam shows no achievements. Set "Game details" to Public in your Steam privacy settings.
+tr_phone	Your PC asks Steam and sends the list. This phone saves none of it.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

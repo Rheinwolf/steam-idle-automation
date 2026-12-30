@@ -629,7 +629,7 @@
 | `sc_well` | 開 | Steam 檢查 – 恢復正常時也通知 (3.3.7) |
 | `sc_pause` | 1 | Steam 檢查 – 兩個問題之間的間隔（秒） [0.5–30] (3.3.7) |
 | `sc_slow` | 10 | Steam 檢查 – 回答超過多少秒算慢（0 = 從不） [0–60] (3.3.7) |
-| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
+| `sc_probes` | `all` | Steam 檢查 – 向 Steam 詢問的內容: `price` = 商店價格 / `details` = 遊戲詳情 / `page` = 遊戲商店頁面 / `search` = 免費遊戲搜尋 / `tags` = 標籤名稱 / `rare` = 成就稀有度 / `sets` = 成就清單及分組 / `news` = 遊戲新聞 / `servers` = Steam 伺服器清單 / `market` = 市集價格 / `library` = 您的遊戲和時數 / `counts` = 每個遊戲的成就 / `trophies` = 您的成就有多稀有 (3.4.3) / `level` = 您的等級和徽章 / `profile` = 您的個人檔案 / `wishes` = 您的願望清單 / `friends` = 您的好友名單 / `owned` = 您的帳戶擁有的內容 / `licences` = 您的授權 / `history` = 您的購買紀錄 / `badges` = 您的徽章頁面和卡片 / `inventory` = 您的物品庫 / `wallet` = 您錢包的貨幣和手續費 / `listings` = 您在市集上的出售 / `boosters` = 補充包製作頁面 / `family` = 您的 Steam 家庭 / `devices` = 已登入 Steam 的裝置 (3.3.7) |
 | `sc_desktop` | 開 | Steam 檢查 – 在這台電腦上顯示訊息 (3.3.7) |
 | `sc_phone` | 開 | Steam 檢查 – 在手機上顯示訊息 (3.3.7) |
 | `ssg_on` | 關 | 自動複製螢幕擷圖 – 自動複製新的螢幕擷圖 (3.3.8) |
@@ -681,6 +681,21 @@
 | `diary_hour` | 9 | 遊戲日記 – 總結不早於 … 點 [0–23] (3.4.1) |
 | `diary_desktop` | 開 | 遊戲日記 – 在這台電腦上顯示訊息 (3.4.1) |
 | `diary_phone` | 開 | 遊戲日記 – 在手機上顯示訊息 (3.4.1) |
+| `trophy_own` | 關 | 獎盃櫃 – 僅限未借助本程式的遊戲. 排除成就模式曾執行過或已完成的所有遊戲，以本程式的記錄為準。 (3.4.3) |
+| `trophy_on` | 關 | 獎盃櫃 – 自動尋找新的成就 (3.4.3) |
+| `trophy_hours` | 24 | 獎盃櫃 – 每隔 … 小時查看 [1–336] (3.4.3) |
+| `trophy_tell` | `none` | 獎盃櫃 – 獲得稀有成就時通知: `none` = 從不 / `own` = 僅限未借助本程式的遊戲 / `all` = 所有遊戲 (3.4.3) |
+| `trophy_rare` | 5 | 獎盃櫃 – 通知的稀有標準：至多 … % 的玩家 [0.1–50] (3.4.3) |
+| `trophy_secret` | 開 | 獎盃櫃 – 顯示隱藏成就的說明 (3.4.3) |
+| `trophy_zero` | 開 | 獎盃櫃 – 計入 0.0 % 的成就. 成就剛推出或數據有誤時，Steam 也會顯示 0.0 %。 (3.4.3) |
+| `trophy_per_game` | 0 | 獎盃櫃 – 清單中每款遊戲最多 … 個 [0–50]. 0 = 每款遊戲最稀有的 50 個。總數一律計入全部。 (3.4.3) |
+| `trophy_most` | 0 | 獎盃櫃 – 排除成就超過 … 個的遊戲 [0–10000]. 0 = 不限制。有些遊戲會白送上千個成就。 (3.4.3) |
+| `trophy_skip` | `[]` | 獎盃櫃 – 排除這些遊戲. AppID，以逗號分隔。不計入清單，也不計入總數。 (3.4.3) |
+| `trophy_days` | 30 | 獎盃櫃 – … 天後重新讀取百分比 [1–365]. 期間只查詢有新成就的遊戲。遊戲庫很大時可省去大量等待。 (3.4.3) |
+| `trophy_batch` | 50 | 獎盃櫃 – 每次向 Steam 查詢的遊戲數 [5–100] (3.4.3) |
+| `trophy_pause` | 1 | 獎盃櫃 – 兩次查詢的間隔（秒） [0.5–30] (3.4.3) |
+| `trophy_desktop` | 開 | 獎盃櫃 – 在這台電腦上顯示訊息 (3.4.3) |
+| `trophy_phone` | 開 | 獎盃櫃 – 在手機上顯示訊息 (3.4.3) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
@@ -880,6 +895,7 @@
 | `remote_shot_pics` (3.3.8) | `off` | 哪些手機可以查看擷圖縮圖: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 預設關閉，因為擷圖裡可能有聊天或姓名。只會傳送 Steam 約 200 像素寬的小預覽圖，透過加密連線，並且僅在你在應用程式中開啟某款遊戲時傳送。手機不會儲存。 |
 | `remote_room` (3.4.0) | `all` | 誰能看到硬碟和已安裝的遊戲: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到每個硬碟的簡稱和剩餘空間，以及每款遊戲的名稱、大小、自己的小時數、上次遊玩和存檔備份時間。不含資料夾。手機無法解除安裝任何內容。 |
 | `remote_diary` (3.4.1) | `all` | 誰能看到遊戲日記: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你何時玩了哪款遊戲、玩了多久，以及遊戲庫的真實時數。無法從手機變更或刪除任何內容。 |
+| `remote_trophies` (3.4.3) | `all` | 手機上的獎盃櫃: `all` = 所有已配對的手機 / `control` = 僅擁有「控制」或「管理員」權限的手機 / `admin` = 僅管理員手機 / `off` = 不允許手機，僅這台電腦. 手機會收到你最稀有成就的名稱及其遊戲、分數和總數。隱藏的遊戲不會包含在內。 |
 | `remote_read_log` | 開 | 「僅檢視」的手機可以查看記錄 |
 | `remote_phone_note` | 開 | 有手機配對時在這台電腦上提示 |
 | `remote_away_days` | 0 | 登出這麼多天未出現的手機（0 = 永不） |
@@ -923,7 +939,7 @@
 | `push_day_max` | 100 | 每天最多訊息數 |
 | `push_click` | 開 | 點按訊息會開啟我們的手機應用程式 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 關 | 傳送訊息到 Discord、Telegram 等 – 將訊息傳送到這裡 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level, steam, shots, room, diary, trophy` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `event` = Steam 活動（特賣、貼紙、日期）, `check` = 絆線：監視遊戲時間, `limit` = Steam 位置已滿, `net` = 網路中斷, `morning` = 早安報告, `price` = 價格提醒, `giveaway` = 其他商店的免費遊戲, `release` = 發售日曆, `news` = 你的遊戲的新聞, `power` = 電腦睡眠, `started` = 有工作啟動, `paid` = 實付價格 (3.3.0), `cards` = 卡片看守 (3.3.1), `wish` = 願望單和打折提醒 (3.3.3), `saves` = 自動備份存檔 (3.3.4), `level` = Steam 等級 (3.3.5), `steam` = Steam 檢查 (3.3.7), `shots` = 自動複製螢幕擷圖 (3.3.8), `room` = 為快滿的硬碟騰出空間 (3.4.0), `diary` = 遊戲日記 (3.4.1), `trophy` = 獎盃櫃 (3.4.3) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 開 | 寫出遊戲名稱 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 關 | 一律靜音送達 |
 | `out_discord_url` / `out_discord_card` | – / 開 | Discord: Webhook 網址（請保密） / 以彩色卡片取代純文字 |

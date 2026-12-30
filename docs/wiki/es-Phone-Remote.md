@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Una vitrina con tus logros más raros (3.4.3)
+
+- **También en Android y iPhone:** la página «Vitrina de trofeos» de la biblioteca muestra las mismas listas y el interruptor. El móvil no guarda nada.
+- El móvil recibe los nombres de tus logros más raros con su juego, los puntos y las sumas. Los juegos ocultos quedan fuera.
+
 ## Un diario de lo que jugaste de verdad (3.4.1)
 
 - **También en Android y iPhone:** la página «Diario de juego» de la biblioteca muestra las mismas listas. El móvil no guarda nada y no puede borrar nada.

@@ -226,6 +226,10 @@ final class API: @unchecked Sendable {
     func room(_ ask: RoomAsk, offset: Int = 0, limit: Int = 50) async throws -> RoomPage { RoomPage(try await call("GET", "room?" + ask.query(offset: offset, limit: limit))) }
     /// What was really played (PC v3.4.1+).
     func diary(_ ask: DiaryAsk, offset: Int = 0, limit: Int = 50) async throws -> DiaryPage { DiaryPage(try await call("GET", "diary?" + ask.query(offset: offset, limit: limit))) }
+    /// The rarest achievements (PC v3.4.3+). `opened`: the page has just been opened.
+    func trophies(_ ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> TrophyPage {
+        TrophyPage(try await call("GET", "trophies?" + ask.query(offset: offset, limit: limit, opened: opened)))
+    }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

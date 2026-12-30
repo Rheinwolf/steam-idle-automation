@@ -8,6 +8,17 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.4.3] – 2026-12-30
+
+### Neu – Ein Trophäenschrank mit deinen seltensten Achievements
+- **Das Seltenste zuerst:** Steam zeigt nur Spiel für Spiel, wie selten ein Achievement ist. „Trophäenschrank“ stellt die freigeschalteten Achievements deiner ganzen Bibliothek in eine Liste, mit dem Anteil der Spieler, die jedes davon haben.
+- **Punkte:** Je seltener, desto mehr: 1 Punkt für das, was jeder hat, 100 Punkte bei 1 %, 1000 Punkte bei 0,1 % und darunter. Dazu siehst du, wie viele du bis 1 %, 5 %, 10 %, 25 % und 100 % hast.
+- **Drei Listen:** die Achievements, die Spiele mit ihren Punkten und ihrem seltensten Stück und was zuletzt dazugekommen ist. Du kannst sie durchsuchen und als CSV-Tabelle speichern.
+- **Auf Wunsch ohne Hilfe dieses Programms:** Der Schalter „Nur Spiele ohne Hilfe dieses Programms“ lässt jedes Spiel weg, in dem der Achievements-Modus lief. Was übrig bleibt, hast du wirklich selbst geschafft.
+- **Eine Meldung für ein seltenes Stück, wenn du magst:** Du wählst, ab wie viel Prozent, und ob für alle Spiele oder nur für die ohne Hilfe. Sie ist aus, bis du sie einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Trophäenschrank“ in der Bibliothek zeigt dieselben Listen und den Schalter. Das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Trophäenschrank“ auf der Seite „Statistik“. Er braucht deinen Web-API-Schlüssel, und die „Spieldetails“ müssen bei Steam öffentlich sein. Eine große Bibliothek wird Stück für Stück mit Pausen abgefragt, später nur noch Spiele mit neuen Achievements. Einzelne Spiele und solche mit Tausenden Achievements lassen sich weglassen.
+
 ## [3.4.1] – 2026-12-30
 
 ### Neu – Ein Tagebuch, was du wirklich gespielt hast

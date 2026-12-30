@@ -538,6 +538,7 @@ steam-idle serve playtime
 | 3.4.0 | Które gry mogą zniknąć, gdy dysk jest pełny | ✅ |
 | 3.4.1 | Dziennik tego, w co naprawdę grasz | ✅ |
 | 3.4.2 | „Zwolnij miejsce” i „Dziennik gry” mówią to samo, a nic nie znika bez pytania | ✅ |
+| 3.4.3 | Gablota z najrzadszymi osiągnięciami | ✅ |
 
 ## Społeczność
 

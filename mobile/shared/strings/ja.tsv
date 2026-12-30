@@ -1492,6 +1492,35 @@ dy_show_days	日
 dy_show_sessions	セッション
 dy_show_library	ライブラリの実際の時間
 dy_phone	PC から届くのは、どのゲームをいつどれだけ遊んだかと、ライブラリの時間です。このスマホには保存されません。セッションの削除は PC でのみできます。
+tr_title	トロフィー棚
+tr_points	ライブラリ全体で最も珍しい実績です。それぞれを何パーセントのプレイヤーが持っているかは Steam が教えてくれます。珍しいほどポイントが高く、全員が持っていれば 1、1 %% なら 100、0.1 %% 以下なら 1000 ポイントです。
+tr_look	今すぐ Steam に問い合わせる
+tr_reading	Steam に問い合わせ中 …
+tr_progress	Steam に問い合わせ中：%2$s 本中 %1$s 本
+tr_at	%1$s 時点。
+tr_never	Steam にはまだ問い合わせていません。
+tr_sum	実績：%1$s · ポイント：%2$s · ゲーム：%3$s · うち 100 %%：%4$s
+tr_first	%1$s まで
+tr_step	%1$s ～ %2$s
+tr_left_out	オプションで除いたゲーム：%1$s
+tr_empty	まだ何もありません。
+tr_own	このプログラムを使っていないゲームだけ
+tr_own_hint	実績モードが動いたことのあるゲームや完了したゲームを、プログラムが覚えている範囲で除きます。
+tr_rare	珍しい（5 %% まで）
+tr_rarest	最も珍しいもの
+tr_col_points	ポイント
+tr_show_rarest	最も珍しい実績
+tr_show_games	ゲーム
+tr_show_news	最近増えたもの
+tr_err_nokey	Steam Web API キーが必要です(設定 → アカウント)。
+tr_err_noid	どの Steam アカウントか不明です。SteamID64 を入力してください（設定 → アカウント）。
+tr_err_nogames	ライブラリがまだ読み込まれていません。
+tr_err_key	Steam が Web API キーを受け付けません。
+tr_err_net	Steam から応答がありません。あとで再試行します。
+tr_err_limit	Steam への問い合わせが多すぎました。15 分後に続けられます。
+tr_err_changed	Steam は応答しますが、実績の珍しさを返さなくなりました。
+tr_err_private	Steam が実績を表示しません。Steam のプライバシー設定で「ゲームの詳細」を公開にしてください。
+tr_phone	PC が Steam に問い合わせて一覧を送ります。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import (achievement_view, card_farming as cf, collections_tidy, dlc_sets, family, freepackages as fp, game_news, library, license_cleanup as lc,
-               market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, wishlist)
+               market as mk, other_device, paid_prices, profile_features, safe_store, steam_level, steam_stream, store_userdata, trophies, wishlist)
 from .card_swap import FriendClient, FriendsClosed
 
 FILE = "steam_check.json"
@@ -300,6 +300,23 @@ def _counts(a: Access, ear: Ear) -> Result:
     return (OK, len(found)) if any(total for _done, total in found.values()) else (EMPTY, 0) if found else ("", 0)
 
 
+def _trophies(a: Access, ear: Ear) -> Result:
+    if not a.apps and "library" not in a.good:
+        state, _n = _library(a, ear)
+        if state not in GOOD:
+            return state, 0
+    if not a.apps:
+        return EMPTY, 0
+    try:
+        found = trophies.fetch(a.key, a.steam_id, a.apps, opener=ear.on(a.opener))
+    except trophies.TrophyError as exc:
+        if exc.code == trophies.CHANGED:
+            return CHANGED, 0
+        raise
+    n = sum(len(s.trophies) for s in found.values())
+    return (OK, n) if n else (EMPTY, 0) if found else ("", 0)
+
+
 def _level(a: Access, ear: Ear) -> Result:
     try:
         now = steam_level.fetch(a.key, a.steam_id, opener=ear.on(a.opener))
@@ -447,6 +464,7 @@ PROBES: tuple[Probe, ...] = (
     Probe("market", PUBLIC, COMMUNITY, ("mw_title", "mh_title", "buy_title"), _market),
     Probe("library", WITH_KEY, API, ("sc_u_library", "fc_title"), _library),
     Probe("counts", WITH_KEY, API, ("sc_u_progress", "perfect_title"), _counts),
+    Probe("trophies", WITH_KEY, API, ("trophy_title",), _trophies),
     Probe("level", WITH_KEY, API, ("lv_title",), _level),
     Probe("profile", WITH_KEY, API, ("od_title", "fc_title"), _profile),
     Probe("wishes", WITH_KEY, API, ("wish_title", "cal_title"), _wishes),

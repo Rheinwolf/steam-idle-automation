@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.4.3] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
+
 ## [3.4.2] – 2026-12-30
 
 ### Fixed – “Make room” and “Play diary” say the same, and nothing goes without a question

@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.3] – 2026-12-30
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
+
 ## [3.4.2] – 2026-12-30
 
 ### Opgelost – ‘Ruimte maken’ en ‘Speeldagboek’ zeggen hetzelfde, en niets gaat weg zonder vraag

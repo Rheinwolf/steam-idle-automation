@@ -1492,6 +1492,35 @@ dy_show_days	Dni
 dy_show_sessions	Sesje
 dy_show_library	Prawdziwe godziny biblioteki
 dy_phone	Twój PC wysyła, kiedy i jak długo grasz w którą grę, oraz godziny biblioteki. Ten telefon nic z tego nie zapisuje. Sesje można usunąć tylko na PC.
+tr_title	Gablota z trofeami
+tr_points	Najrzadsze osiągnięcia z całej biblioteki. Steam podaje, jaki procent graczy ma każde z nich. Im rzadsze, tym więcej punktów: 1 punkt, jeśli mają je wszyscy, 100 punktów przy 1 %%, 1000 punktów od 0,1 %% w dół.
+tr_look	Zapytaj Steam teraz
+tr_reading	Trwa pytanie do Steam …
+tr_progress	Pytanie do Steam: %1$s z %2$s gier
+tr_at	Stan na %1$s.
+tr_never	Steam nie został jeszcze zapytany.
+tr_sum	Osiągnięcia: %1$s · punkty: %2$s · gry: %3$s · w tym na 100 %%: %4$s
+tr_first	do %1$s
+tr_step	%1$s do %2$s
+tr_left_out	Gry pominięte przez opcje: %1$s
+tr_empty	Nic tu jeszcze nie ma.
+tr_own	Tylko gry bez pomocy tego programu
+tr_own_hint	Pomija każdą grę, w której działał tryb osiągnięć lub którą ukończył, o ile program to pamięta.
+tr_rare	Rzadkie (do 5 %%)
+tr_rarest	Najrzadsze
+tr_col_points	Punkty
+tr_show_rarest	Najrzadsze osiągnięcia
+tr_show_games	Gry
+tr_show_news	Ostatnio dodane
+tr_err_nokey	Do tego potrzebny jest twój klucz Steam Web API (Ustawienia → Konto).
+tr_err_noid	Nie wiadomo, o które konto Steam chodzi. Wpisz swój SteamID64 (Ustawienia → Konto).
+tr_err_nogames	Biblioteka nie jest jeszcze wczytana.
+tr_err_key	Steam nie przyjmuje klucza Web API.
+tr_err_net	Steam nie odpowiedział. Program spróbuje później.
+tr_err_limit	Steam ma na razie dość zapytań. Dalej można za 15 minut.
+tr_err_changed	Steam odpowiada, ale nie podaje już rzadkości osiągnięć.
+tr_err_private	Steam nie pokazuje osiągnięć. Ustaw "Szczegóły gier" jako publiczne w ustawieniach prywatności Steam.
+tr_phone	Twój PC pyta Steam i wysyła listę. Ten telefon nic z tego nie zapisuje.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

@@ -232,6 +232,16 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Niente stime:** Steam conta dal 1° gennaio al 14 dicembre su tutti i tuoi dispositivi, l’app solo ciò che ha avviato su questo PC. La pagina lo dice. Se Steam non dà numeri, spiega il perché, e un pulsante apre il Replay sulla pagina di Steam.
 - **Nota onesta:** la lettura è stata provata con veri Replay pubblici. Un Replay privato richiede il tuo accesso a Steam o la tua chiave Web API; finora è stato provato solo con uno Steam simulato.
 
+## 🏆 Una bacheca con i tuoi achievement più rari (3.4.3)
+
+- **Prima i più rari:** Steam mostra quanto è raro un achievement solo gioco per gioco. «Bacheca dei trofei» mette gli achievement sbloccati di tutta la tua libreria in un elenco, con la quota di giocatori che ha ciascuno.
+- **Punti:** più è raro, più ne dà: 1 punto per ciò che hanno tutti, 100 punti all'1 %, 1000 punti allo 0,1 % e sotto. Vedi anche quanti ne hai fino all'1 %, 5 %, 10 %, 25 % e 100 %.
+- **Tre elenchi:** gli achievement, i giochi con i loro punti e il loro pezzo più raro, e gli ultimi arrivati. Puoi cercarci dentro e salvarli come tabella CSV.
+- **Senza l'aiuto di questo programma, se vuoi:** l'interruttore «Solo giochi senza l'aiuto di questo programma» lascia fuori ogni gioco in cui ha girato la modalità achievement. Quello che resta l'hai guadagnato davvero.
+- **Un avviso per un pezzo raro, se vuoi:** scegli da quale percentuale, e se per tutti i giochi o solo per quelli senza aiuto. È spento finché non lo accendi.
+- **Anche su Android e iPhone:** la pagina «Bacheca dei trofei» nella libreria mostra gli stessi elenchi e l'interruttore. Il telefono non salva nulla.
+- Si apre con il pulsante «Bacheca dei trofei» nella pagina «Statistiche». Serve la tua chiave Web API, e i «dettagli di gioco» devono essere pubblici su Steam. Una libreria grande viene chiesta poco per volta, con pause; poi solo i giochi con nuovi achievement. Puoi lasciare fuori singoli giochi e quelli con migliaia di achievement.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

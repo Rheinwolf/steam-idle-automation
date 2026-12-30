@@ -8,6 +8,17 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.4.3] – 2026-12-30
+
+### Yeni – En nadir başarımların için bir kupa dolabı
+- **Önce en nadirler:** Steam bir başarımın ne kadar nadir olduğunu yalnızca oyun oyun gösterir. “Kupa dolabı” tüm kütüphanendeki açılmış başarımları tek listede toplar ve her birine oyuncuların ne kadarının sahip olduğunu yazar.
+- **Puanlar:** ne kadar nadirse o kadar çok: herkeste olan için 1 puan, %1 ise 100 puan, %0,1 ve altında 1000 puan. Ayrıca %1, %5, %10, %25 ve %100'e kadar kaç tane olduğunu görürsün.
+- **Üç liste:** başarımlar, puanları ve en nadir başarımlarıyla oyunlar ve son eklenenler. İçlerinde arama yapabilir, CSV tablosu olarak kaydedebilirsin.
+- **İstersen bu programın yardımı olmadan:** “Yalnızca bu programın yardımı olmayan oyunlar” anahtarı, başarım modunun çalıştığı her oyunu dışarıda bırakır. Geriye kalanı gerçekten sen kazandın.
+- **İstersen nadir bir başarım için bildirim:** yüzde kaçtan itibaren olacağını ve tüm oyunlar için mi yoksa yalnızca yardımsız olanlar için mi olacağını sen seçersin. Sen açana kadar kapalıdır.
+- **Android ve iPhone'da da:** kütüphanedeki “Kupa dolabı” sayfası aynı listeleri ve anahtarı gösterir. Telefon bunların hiçbirini saklamaz.
+- “İstatistikler” sayfasındaki “Kupa dolabı” düğmesiyle açılır. Web API anahtarın gerekir ve Steam'de “Oyun ayrıntıları” herkese açık olmalıdır. Büyük bir kütüphane aralarla parça parça sorulur, sonra yalnızca yeni başarımı olan oyunlar sorulur. Tek tek oyunları ve binlerce başarımı olanları dışarıda bırakabilirsin.
+
 ## [3.4.1] – 2026-12-30
 
 ### Yeni – Gerçekten oynadıklarının günlüğü

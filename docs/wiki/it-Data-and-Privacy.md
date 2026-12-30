@@ -37,6 +37,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `shot_guard.json` (3.3.8) | Quali screenshot sono stati copiati, con quali nomi, e la cartella di ogni gioco. Nessuna immagine. Resta su questo PC. |
 | `room_guard.json` (3.4.0) | Quali dischi sono stati segnalati come quasi pieni, e quando. Resta su questo PC. |
 | `play_diary.json` (3.4.1) | A quali giochi hai giocato tu, da quando a quando. Resta su questo PC; i telefoni associati possono vederlo finché non lo disattivi. |
+| `trophies.json` (3.4.3) | I tuoi achievement sbloccati con nome e rarità, un elenco per account Steam. Resta su questo PC; i telefoni associati possono vederlo finché non lo disattivi. |
 | `friend_status.json` (3.2.9) | Il tuo stato di Steam prima della sessione, per ogni account Steam, così torna anche dopo un blocco. Resta su questo PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Le tue medaglie, le loro carte e quanto costano sul mercato quelle mancanti. |
 | `game_news` / `steam_cache.db` (3.2.4) | titoli e prime parole degli ultimi articoli sui tuoi giochi. Se svuotata, si riempie da sola; i segni di lettura e le stelle restano. |

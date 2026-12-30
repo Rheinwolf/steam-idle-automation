@@ -70,7 +70,7 @@ class QtCheckTest(unittest.TestCase):
     def test_before_the_first_look(self):
         d = self.dialog()
         self.assertEqual(d.head.text(), "Not asked yet")
-        self.assertEqual(len(self.cells(d)), 26)
+        self.assertEqual(len(self.cells(d)), 27)
         self.assertFalse(d.copy_btn.isEnabled())
         self.assertFalse(d.one_btn.isEnabled())
 
@@ -80,8 +80,8 @@ class QtCheckTest(unittest.TestCase):
         self.assertFalse(d.look_btn.isEnabled())
         self.assertTrue(d.stop_btn.isEnabled())
         self.work()
-        self.assertEqual(len(self.asked[0]), 25)
-        self.assertEqual(d.head.text(), "2 of 4 answers are as expected · different: 1 · without a usable answer: 1 · not asked: 22")
+        self.assertEqual(len(self.asked[0]), 26)
+        self.assertEqual(d.head.text(), "2 of 4 answers are as expected · different: 1 · without a usable answer: 1 · not asked: 23")
         got = self.cells(d)
         self.assertEqual(got["price"][:3], ["Prices in the shop", "As expected", Translator("en")("wish_title") + ", " + Translator("en")("catalog_title") + ", Price goal"])
         self.assertEqual(got["page"][1], "As expected (slow)")

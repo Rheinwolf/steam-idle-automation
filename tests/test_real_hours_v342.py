@@ -140,7 +140,7 @@ class ButtonsTest(unittest.TestCase):
         server, code = rs.RemoteServer(bridge, version="0"), "ABCD2345"
         server.start(free_port(), code, host="127.0.0.1")
         self.addCleanup(server.stop)
-        pages = {"room_keep": "room", "diary_look": "diary", "saves_all": "saves", "shots_save": "shots", "level_look": "level", "check_look": "check", "paid_look": "paid", "wish_look": "wishes"}
+        pages = {"room_keep": "room", "diary_look": "diary", "trophy_look": "trophies", "trophy_stop": "trophies", "saves_all": "saves", "shots_save": "shots", "level_look": "level", "check_look": "check", "paid_look": "paid", "wish_look": "wishes"}
         for action, page in pages.items():
             with mock.patch.object(type(server), "may_" + page, lambda _self, _who: False):
                 self.assertEqual(call(server.port, "POST", "/api/v1/action", code, {"action": action})[0], 403, action)

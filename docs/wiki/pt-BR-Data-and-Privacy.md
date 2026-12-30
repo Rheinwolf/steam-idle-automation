@@ -37,6 +37,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado por toda
 | `shot_guard.json` (3.3.8) | Quais capturas foram copiadas, com quais nomes, e a pasta de cada jogo. Nenhuma imagem. Fica neste PC. |
 | `room_guard.json` (3.4.0) | Quais discos foram avisados como quase cheios, e quando. Fica neste PC. |
 | `play_diary.json` (3.4.1) | Quais jogos você mesmo jogou, de quando até quando. Fica neste PC; celulares pareados podem ver, a menos que você desligue isso. |
+| `trophies.json` (3.4.3) | Suas conquistas desbloqueadas com nome e raridade, uma lista por conta Steam. Fica neste PC; celulares pareados podem ver enquanto você não desativar. |
 | `friend_status.json` (3.2.9) | Seu status do Steam antes da sessão, para cada conta Steam, para que ele volte mesmo após um travamento. Fica neste PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Suas insígnias, as cartas delas e quanto custam no mercado as que faltam. |
 | `game_news` / `steam_cache.db` (3.2.4) | títulos e primeiras palavras dos últimos artigos sobre seus jogos. Se for esvaziado, enche sozinho de novo; marcas de leitura e estrelas ficam. |

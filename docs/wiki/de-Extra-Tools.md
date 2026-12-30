@@ -232,6 +232,16 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Nichts geschätzt:** Steam zählt vom 1. Januar bis zum 14. Dezember auf allen deinen Geräten, die App nur, was sie auf diesem PC gestartet hat. Das steht auch auf dem Blatt. Liefert Steam keine Zahlen, steht dort der Grund, und ein Knopf öffnet den Replay auf der Seite von Steam.
 - **Ehrlicher Hinweis:** Das Auslesen ist mit echten öffentlichen Replays getestet. Ein privater Replay braucht deine Steam-Anmeldung oder deinen Web-API-Key; das ist bisher nur mit einem nachgebauten Steam getestet.
 
+## 🏆 Ein Trophäenschrank mit deinen seltensten Achievements (3.4.3)
+
+- **Das Seltenste zuerst:** Steam zeigt nur Spiel für Spiel, wie selten ein Achievement ist. „Trophäenschrank“ stellt die freigeschalteten Achievements deiner ganzen Bibliothek in eine Liste, mit dem Anteil der Spieler, die jedes davon haben.
+- **Punkte:** Je seltener, desto mehr: 1 Punkt für das, was jeder hat, 100 Punkte bei 1 %, 1000 Punkte bei 0,1 % und darunter. Dazu siehst du, wie viele du bis 1 %, 5 %, 10 %, 25 % und 100 % hast.
+- **Drei Listen:** die Achievements, die Spiele mit ihren Punkten und ihrem seltensten Stück und was zuletzt dazugekommen ist. Du kannst sie durchsuchen und als CSV-Tabelle speichern.
+- **Auf Wunsch ohne Hilfe dieses Programms:** Der Schalter „Nur Spiele ohne Hilfe dieses Programms“ lässt jedes Spiel weg, in dem der Achievements-Modus lief. Was übrig bleibt, hast du wirklich selbst geschafft.
+- **Eine Meldung für ein seltenes Stück, wenn du magst:** Du wählst, ab wie viel Prozent, und ob für alle Spiele oder nur für die ohne Hilfe. Sie ist aus, bis du sie einschaltest.
+- **Auch auf Android und iPhone:** Die Seite „Trophäenschrank“ in der Bibliothek zeigt dieselben Listen und den Schalter. Das Handy speichert nichts davon.
+- Du öffnest ihn mit dem Knopf „Trophäenschrank“ auf der Seite „Statistik“. Er braucht deinen Web-API-Schlüssel, und die „Spieldetails“ müssen bei Steam öffentlich sein. Eine große Bibliothek wird Stück für Stück mit Pausen abgefragt, später nur noch Spiele mit neuen Achievements. Einzelne Spiele und solche mit Tausenden Achievements lassen sich weglassen.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

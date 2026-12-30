@@ -538,6 +538,7 @@ steam-idle serve playtime
 | 3.4.0 | Sürücü dolunca hangi oyunlar gidebilir | ✅ |
 | 3.4.1 | Gerçekten oynadıklarının günlüğü | ✅ |
 | 3.4.2 | “Yer aç” ve “Oyun günlüğü” aynı şeyi söylüyor, sormadan hiçbir şey gitmiyor | ✅ |
+| 3.4.3 | En nadir başarımların için bir kupa dolabı | ✅ |
 
 ## Topluluk
 

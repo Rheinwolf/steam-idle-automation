@@ -180,6 +180,8 @@ class Api(
     suspend fun room(ask: RoomAsk, offset: Int = 0, limit: Int = 50) = RoomPage(call("GET", "room", ask.query(offset, limit)))
     /** What was really played (PC v3.4.1+). */
     suspend fun diary(ask: DiaryAsk, offset: Int = 0, limit: Int = 50) = DiaryPage(call("GET", "diary", ask.query(offset, limit)))
+    /** The rarest achievements (PC v3.4.3+). [opened]: the page has just been opened. */
+    suspend fun trophies(ask: TrophyAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = TrophyPage(call("GET", "trophies", ask.query(offset, limit, opened)))
     /** The Steam level (PC v3.3.5+). [goal] 0 = as the PC wants it, [opened]: the page has just been opened. */
     suspend fun level(goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LevelPage(call("GET", "level", buildMap {
         if (goal > 0) put("goal", "$goal")

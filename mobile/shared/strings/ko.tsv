@@ -1492,6 +1492,35 @@ dy_show_days	날짜
 dy_show_sessions	세션
 dy_show_library	라이브러리의 실제 시간
 dy_phone	PC는 어떤 게임을 언제 얼마나 플레이했는지와 라이브러리의 시간을 보냅니다. 이 휴대폰은 저장하지 않습니다. 세션은 PC에서만 삭제할 수 있습니다.
+tr_title	트로피 진열장
+tr_points	라이브러리 전체에서 가장 희귀한 도전 과제입니다. Steam이 각 과제를 플레이어의 몇 퍼센트가 가졌는지 알려 줍니다. 희귀할수록 점수가 높습니다. 모두가 가졌으면 1점, 1 %%면 100점, 0.1 %% 이하면 1000점입니다.
+tr_look	지금 Steam에 묻기
+tr_reading	Steam에 묻는 중 …
+tr_progress	Steam에 묻는 중: 게임 %2$s개 중 %1$s개
+tr_at	기준: %1$s.
+tr_never	아직 Steam에 묻지 않았습니다.
+tr_sum	도전 과제: %1$s · 점수: %2$s · 게임: %3$s · 그중 100 %%: %4$s
+tr_first	%1$s까지
+tr_step	%1$s~%2$s
+tr_left_out	옵션으로 제외된 게임: %1$s
+tr_empty	아직 아무것도 없습니다.
+tr_own	이 프로그램의 도움이 없던 게임만
+tr_own_hint	도전 과제 모드가 실행된 적이 있거나 완료한 게임을 프로그램이 기억하는 범위에서 제외합니다.
+tr_rare	희귀(5 %%까지)
+tr_rarest	가장 희귀한 것
+tr_col_points	점수
+tr_show_rarest	가장 희귀한 과제
+tr_show_games	게임
+tr_show_news	최근 추가됨
+tr_err_nokey	Steam Web API 키가 필요합니다(설정 → 계정).
+tr_err_noid	어느 Steam 계정인지 알 수 없습니다. SteamID64를 입력하세요(설정 → 계정).
+tr_err_nogames	라이브러리를 아직 불러오지 않았습니다.
+tr_err_key	Steam이 Web API 키를 받아들이지 않습니다.
+tr_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.
+tr_err_limit	지금은 Steam에 너무 많이 물었습니다. 15분 뒤에 계속할 수 있습니다.
+tr_err_changed	Steam이 응답하지만 과제의 희귀도를 더는 알려 주지 않습니다.
+tr_err_private	Steam이 과제를 보여 주지 않습니다. Steam 개인정보 설정에서 '게임 세부 정보'를 공개로 바꾸세요.
+tr_phone	PC가 Steam에 물어보고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

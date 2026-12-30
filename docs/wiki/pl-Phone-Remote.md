@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Gablota z najrzadszymi osiągnięciami (3.4.3)
+
+- **Także na Androidzie i iPhonie:** strona „Gablota z trofeami” w bibliotece pokazuje te same listy i przełącznik. Telefon niczego z tego nie zapisuje.
+- Telefon otrzymuje nazwy najrzadszych osiągnięć wraz z grą, punkty i sumy. Ukryte gry są pomijane.
+
 ## Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Także na Androidzie i iPhonie:** strona „Dziennik gry” w bibliotece pokazuje te same listy. Telefon niczego z tego nie przechowuje i niczego nie może usunąć.

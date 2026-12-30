@@ -478,6 +478,8 @@ enum Route: Hashable {
     case room
     /// What was really played (v3.4.1).
     case diary
+    /// The rarest achievements of the whole library (v3.4.3).
+    case trophies
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -517,6 +519,7 @@ enum Route: Hashable {
             self = .shotsOf(game: url.lastPathComponent, name: "")
         case "room": self = .room
         case "diary": self = .diary
+        case "trophies": self = .trophies
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

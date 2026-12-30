@@ -96,7 +96,7 @@ class PhoneParity(unittest.TestCase):
     def test_a_silent_pc_is_not_asked_for_ever(self) -> None:
         """v3.4.2: the pages "Make room" and "Play diary" asked a PC that no longer answers every other second, for as long as they were open."""
         for name, code in (("Android", self.kotlin), ("iPhone", self.swift)):
-            self.assertGreaterEqual(len(re.findall(r"missed >= 10", code)), 2, name)
+            self.assertGreaterEqual(len(re.findall(r"missed >= 10", code)), 3, name)
             self.assertIn('"dy_failed"', code, name)
 
 

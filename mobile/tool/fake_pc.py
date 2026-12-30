@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import card_buy, card_farming, diary_desk, friend_achievements, friend_hours, game_news, idle_review, market, note_bundle, paid_desk, paid_prices, plans, play_diary, play_history, remote_details, remote_diary, remote_friend_ach, remote_friends, remote_level, remote_paid, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -141,6 +141,7 @@ class FakeBridge:
         self.shots = self._shots()
         self.room = self._room()
         self.diary = self._diary()
+        self.trophies = self._trophies()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -569,6 +570,20 @@ class FakeBridge:
     def remote_diary(self, ask: dict) -> dict:
         return remote_diary.answer(self.diary, ask)
 
+    def _trophies(self) -> trophies_desk.TrophyDesk:
+        """v3.4.3: an invented Steam that knows how rare the achievements of these games are."""
+        def sheet(i: int, appid: int) -> trophies.Sheet:
+            found = tuple(trophies.Trophy(appid, 1, n, f"Achievement {n + 1}", f"Task number {n + 1}", n % 7 == 6, max(0.0, 88.0 - n * (4.1 + i % 5))) for n in range(3 + i * 5 % 17))
+            return trophies.Sheet(appid, len(found), len(found) + i % 4 * 3, found)
+
+        sheets = {appid: sheet(i, appid) for i, (appid, _name) in enumerate(GAMES)}
+        s = Settings(language="en", steam_id=ME, api_key="A" * 32, trophy_pause=0.5)
+        return trophies_desk.TrophyDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 600, achievements_unlocked=sheets[a].unlocked) for a, n in GAMES], ticked=lambda: [GAMES[1][0]], log=self.feed.append, post=lambda fn: fn(),
+                                        changed=lambda: None, owner=lambda _s: ME, unlocks=lambda _a: [GAMES[4][0]], fetch=lambda _key, _id, appids, *_a, **_k: {a: sheets[a] for a in appids})
+
+    def remote_trophies(self, ask: dict) -> dict:
+        return remote_trophies.answer(self.trophies, ask)
+
     def remote_shots(self, ask: dict, pictures: bool) -> dict:
         return remote_shots.answer(self.shots, ask, pictures)
 
@@ -601,6 +616,8 @@ class FakeBridge:
             return self.level.action(action, body)
         if action.startswith("room_"):
             return self.room.action(action, body)
+        if action.startswith("trophy_"):
+            return self.trophies.action(action)
         if action.startswith("diary_"):
             return self.diary.action(action)
         if action.startswith("shots_"):

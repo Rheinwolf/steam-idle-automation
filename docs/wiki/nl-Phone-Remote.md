@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Een prijzenkast met je zeldzaamste prestaties (3.4.3)
+
+- **Ook op Android en iPhone:** de pagina ‘Prijzenkast’ in de bibliotheek toont dezelfde lijsten en de schakelaar. De telefoon slaat er niets van op.
+- De telefoon krijgt de namen van je zeldzaamste prestaties met hun game, de punten en de totalen. Verborgen games blijven erbuiten.
+
 ## Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Ook op Android en iPhone:** de pagina “Speeldagboek” in de bibliotheek toont dezelfde lijsten. De telefoon bewaart er niets van en kan niets verwijderen.

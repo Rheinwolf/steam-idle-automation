@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -87,6 +87,7 @@ final class Demo: @unchecked Sendable {
         case "shots": return shots(q)
         case "room": return room(q)
         case "diary": return diary(q)
+        case "trophies": return trophies(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -217,7 +218,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -831,6 +832,54 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    /// How many players have the achievement number `n` of `of`: the last ones of a game are the rare ones.
+    private func rarity(_ n: Int, _ of: Int) -> Double {
+        let left = 1 - Double(n) / Double(of)
+        return max(0.3, 90 * left * left)
+    }
+
+    // the trophy cabinet (v3.4.3): the same invented achievements as on the pages of the games
+    private struct Won { var game: Int, n: Int, percent: Double; var points: Double { 100 / percent } }
+    private static let trophyNames = ["Nobody Asked for This", "Read the Manual", "Slept Through the Tutorial", "One More Turn, Honest", "Fell off the Map", "Paid the Bill", "Hugged the Final Boss", "Still Loading", "Beat It with a Banana", "Lost Every Sock", "Found the Exit", "Touched Grass", "Broke the Fourth Wall"]
+    private var trophyAt: Date?
+
+    private func trophies(_ q: (String) -> String) -> JSON {
+        let own = q("own") == "1", had = rows.indices.filter { rows[$0].ach > 0 && !rows[$0].hidden }, games = had.filter { !own || $0 % 3 != 1 }
+        var won: [Won] = []
+        for i in games { for n in 0..<rows[i].ach { won.append(Won(game: i, n: n, percent: rarity(n, rows[i].achTotal))) } }
+        won.sort { ($0.percent, $0.game) < ($1.percent, $1.game) }
+        func json(_ x: Won) -> JSON {
+            let title = Self.trophyNames[(x.game * 5 + x.n) % Self.trophyNames.count], game = rows[x.game]
+            return ["id": "\(game.appid)/0/\(x.n)", "appid": game.appid, "name": title + " · " + game.name, "title": title, "game": game.name, "text": "Demo", "percent": x.percent]
+        }
+        func points(_ all: [Won]) -> Double { all.reduce(0) { $0 + $1.points } }
+        let only = Int(q("game")) ?? 0, asked = won.filter { only == 0 || rows[$0.game].appid == only }
+        let byGame = Dictionary(grouping: won, by: \.game).sorted { points($0.value) > points($1.value) }
+        var lists: [String: [JSON]] = [:]
+        lists[TrophyAsk.rarest] = asked.map(json)
+        lists[TrophyAsk.games] = byGame.map { i, all in
+            var j: JSON = ["appid": rows[i].appid, "name": rows[i].name, "unlocked": all.count, "of": rows[i].achTotal, "points": Int(points(all).rounded())]
+            j["rare"] = all.filter { $0.percent <= 5 }.count; j["rarest"] = all.map(\.percent).min() ?? -1
+            return j
+        }
+        lists[TrophyAsk.news] = asked.filter { $0.n == rows[$0.game].ach - 1 }.sorted { $0.game < $1.game }.map { x in
+            var j = json(x); j["at"] = began - 7200 - x.game * 90_000
+            return j
+        }
+        let show = TrophyAsk.shows.contains(q("show")) ? q("show") : TrophyAsk.rarest
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { J.s($0["name"]).localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), since = trophyAt.map { Date().timeIntervalSince($0) } ?? 99, limits = [1, 5, 10, 25, 100]
+        var steps: [JSON] = [], below = -1.0
+        for to in limits { steps.append(["to": to, "n": won.filter { $0.percent > below && $0.percent <= Double(to) }.count]); below = Double(to) }
+        var out: JSON = ["ok": true, "at": max(began - 3600, Int(trophyAt?.timeIntervalSince1970 ?? 0)), "now": Int(Date().timeIntervalSince1970), "running": since < 3, "error": "", "show": show, "own": own, "game": only]
+        out["done"] = since < 3 ? Int(Double(had.count) * since / 3) : 0; out["todo"] = since < 3 ? had.count : 0
+        out["unlocked"] = won.count; out["points"] = Int(points(won).rounded()); out["perfect"] = games.filter { rows[$0].ach == rows[$0].achTotal }.count; out["left_out"] = had.count - games.count
+        out["steps"] = steps; out["counts"] = lists.mapValues(\.count) as JSON
+        out["total"] = shown.count; out["offset"] = from; out["items"] = Array(shown[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
     // their achievements (v3.2.6), made up from the same hours: who played longer has more
     private var friendAchAt: Date?
     private static let own = Pal(id: "me", name: "", state: "ok")
@@ -923,7 +972,7 @@ final class Demo: @unchecked Sendable {
         for a in 0..<total {
             let mine = has(own, i, a), theirs = has(pal, i, a), group = mine ? (theirs ? "both" : "mine") : theirs ? "theirs" : "nobody"
             if !["", "all", group].contains(q("has")) { continue }
-            let secret = a % 9 == 8 && !mine, percent = max(1.5, 90 - Double(a) * 88 / Double(total))
+            let secret = a % 9 == 8 && !mine, percent = rarity(a, total)
             let since = theirs ? (a % 7 == 6 ? 0 : now - (a + 3) * 172_800) : -1
             items.append(["name": "\(rows[i].name) #\(a + 1)", "text": secret ? "" : "Demo", "secret": secret, "percent": percent, "mine": mine ? now - (a + 1) * 86_400 : -1, "theirs": since])
         }
@@ -1070,7 +1119,7 @@ final class Demo: @unchecked Sendable {
         let items: [JSON] = (0..<max(0, r.achTotal)).map { i in
             let open = i >= r.ach
             return ["name": "DEMO_\(i)", "display": "\(r.name) #\(i + 1)", "desc": "Demo", "hidden": false, "icon": "", "icon_locked": "",
-                    "unlocked": !open, "time": open ? 0 : now - (i + 1) * 86_400, "percent": max(1.5, 90 - Double(i) * 88 / Double(r.achTotal))]
+                    "unlocked": !open, "time": open ? 0 : now - (i + 1) * 86_400, "percent": rarity(i, r.achTotal)]
         }
         return ["ok": true, "error": "", "items": items]
     }
@@ -1137,6 +1186,8 @@ final class Demo: @unchecked Sendable {
         case "room_look": roomAt = Date()
         case "room_keep": try keepRoom(body)
         case "diary_look": diaryAt = Date()
+        case "trophy_look": trophyAt = Date()
+        case "trophy_stop": trophyAt = nil
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
         case "level_look": levelAt = Date()
