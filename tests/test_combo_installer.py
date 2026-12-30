@@ -124,7 +124,7 @@ class SetupLanguagesTest(unittest.TestCase):
 
     def test_no_comment_is_read_as_code(self):
         """Both files are included right after a [Code] section: a comment line there stops the compiler."""
-        self.assertEqual((self.rows.split("\n")[0], self.page.split("\n")[0]), ("[Setup]", "[CustomMessages]"))
+        self.assertEqual((self.rows.split("\n")[0], self.page.split("\n")[0]), ("[Setup]", "[Setup]"))
 
     def test_the_list_is_the_same_with_every_python(self):
         more = {**locale.windows_locale, 0x7804: "zh_CN", 0x7C04: "zh_CHT", 0x20804: "zh_CN", 0x21404: "zh_MO", 0x10407: "de_DE"}
@@ -140,6 +140,43 @@ class SetupLanguagesTest(unittest.TestCase):
         self.assertIn("'/SIALANGS=${languages.join(',')}'", (ui / "backend_io.dart").read_text(encoding="utf-8"))
         self.assertIn("' /SIALANGS=' + LanguageList()", self.combo)
         self.assertIn("Pos('/SIALANGS=',", self.page)
+
+
+class SetupTextsTest(unittest.TestCase):
+    """v3.6.3: both Setups speak every language of the program, not only offer it."""
+
+    def test_the_wizard_has_every_language(self):
+        texts = (PACK / "setup_texts.isi").read_text(encoding="utf-8-sig")
+        for script in ("installer.iss", "installer_combo.iss"):
+            self.assertIn('#include "setup_texts.isi"', (PACK / script).read_text(encoding="utf-8"))
+        names = re.findall(r'^Name: "(\w+)"; MessagesFile: "compiler:Default\.isl(.*)"$', texts, re.M)
+        self.assertEqual([name for name, _ in names], [languages.inno_name(code) for code in languages.setup_codes()])
+        self.assertEqual([name for name, more in names if not more], ["english"])
+        asked = set()
+        for name in ("installer.iss", "installer_combo.iss", "update_mode.isi", "design.isi", "close_running.isi", "language_page.isi", "languages.isi"):
+            script = (PACK / name).read_text(encoding="utf-8-sig")
+            self.assertNotRegex(script, r"(?m)^(english|german)\.", name)
+            asked |= set(re.findall(r"CustomMessage\('(\w+)'\)|\{cm:(\w+)", script))
+        asked = {a or b for a, b in asked}
+        known = {"CreateDesktopIcon", "AdditionalIcons", "LaunchProgram", "UninstallProgram"}   # Inno Setup's own
+        for name, _ in names:
+            there = dict(re.findall(rf"^{name}\.(\w+)=(.+)$", texts, re.M))
+            self.assertEqual(asked - known - set(there), set(), name)
+
+    def test_our_own_wizard_languages_are_complete(self):
+        """A sentence missing here would come in English in the middle of the wizard."""
+        keys = {}
+        for file in sorted((PACK / "setup_languages").glob("*.isl")):
+            raw = file.read_bytes()
+            self.assertTrue(raw.startswith(b"\xef\xbb\xbf"), f"{file.name}: Inno Setup only sees UTF-8 with a mark")
+            sections = re.split(r"^\[(\w+)\]\s*$", raw.decode("utf-8-sig").replace("\r", ""), flags=re.M)
+            parts = dict(zip(sections[1::2], sections[2::2]))
+            keys[file.stem] = {part: set(re.findall(r"^(\w+)=.", parts[part], re.M)) - {"TranslatorNote"} for part in ("Messages", "CustomMessages")}
+            self.assertEqual("RightToLeft=yes" in parts["LangOptions"],
+                             next(row for row in languages.catalog() if row["code"] == file.stem).get("right_to_left", False), file.name)
+        self.assertGreater(len(keys["hi"]["Messages"]), 250)
+        for code, found in keys.items():
+            self.assertEqual(found, keys["hi"], code)
 
 
 class SetupSmartsTest(unittest.TestCase):

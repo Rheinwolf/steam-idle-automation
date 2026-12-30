@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.6.3] – 2026-12-30
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### 修复 – 语言不再丢失，拔掉硬盘的模组不算消失，程序可靠启动

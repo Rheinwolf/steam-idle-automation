@@ -5,9 +5,10 @@
     python packaging/languages.py open id       what is still missing in languages/id.json or still reads as in English
     python packaging/languages.py fold          takes src/steam_idle/i18n_*.py (TEXTS = {language: {key: text}}) into the files
     python packaging/languages.py put folder    copies the files next to a built program (a folder in this repository)
-    python packaging/languages.py write         sorts the files and writes what comes from them: languages.isi, languages.dart, the phone texts
+    python packaging/languages.py write         sorts the files and writes what comes from them: the Setup (.isi, .dart), the phone texts
 
 A new language: an entry in ``languages/catalog.json``, ``new``, translate, ``write``, ``check``. No code.
+What else a language needs before it counts as complete (GitHub, wiki, phones, …): ``language_complete.py``.
 
 ``phone_shared.json`` names the texts that the phone apps have in common with the PC. ``write`` puts them into
 ``mobile/shared/strings/*.tsv``; afterwards run ``gen_mobile_strings.py``.
@@ -36,6 +37,19 @@ SHARED = ROOT / "packaging" / "phone_shared.json"
 STRINGS = ROOT / "mobile" / "shared" / "strings"
 SETUP = ROOT / "packaging" / "languages.isi"
 WINDOW = ROOT / "installer_ui" / "lib" / "languages.dart"
+# v3.6.3: the area "setup" speaks for both Setups: setup_win_* in the classic Windows wizard, setup_sh_* in the
+# terminal and in simple Linux dialogs, setup_mac_* in the README of the Mac image, everything else in the animated window
+SETUP_AREA = "setup"
+SETUP_TEXTS = ROOT / "packaging" / "setup_texts.isi"
+WINDOW_TEXTS = ROOT / "installer_ui" / "lib" / "texts.dart"
+# The wizard's own sentences ("Welcome to the … Setup Wizard"). Inno Setup brings those languages along; for the
+# others there is packaging/setup_languages/<code>.isl.
+WIZARD = ROOT / "packaging" / "setup_languages"
+INNO_HAS = {"ar": "Arabic", "bg": "Bulgarian", "ca": "Catalan", "cs": "Czech", "da": "Danish", "de": "German", "es": "Spanish",
+            "fi": "Finnish", "fr": "French", "he": "Hebrew", "hu": "Hungarian", "hy": "Armenian", "it": "Italian", "ja": "Japanese",
+            "ko": "Korean", "nl": "Dutch", "no": "Norwegian", "pl": "Polish", "pt": "Portuguese", "pt-BR": "BrazilianPortuguese",
+            "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sv": "Swedish", "ta": "Tamil", "th": "Thai", "tr": "Turkish",
+            "uk": "Ukrainian"}
 RESERVE = "en"
 Areas = dict[str, dict[str, str]]
 
@@ -59,6 +73,16 @@ def catalog() -> list[dict]:
 
 def codes() -> list[str]:
     return [row["code"] for row in catalog()]
+
+
+def areas_of(code: str) -> set[str]:
+    """The areas a language must have to count as complete: every one that English has."""
+    return set(load(RESERVE))
+
+
+def setup_codes() -> list[str]:
+    """The languages the Setups speak and offer."""
+    return [code for code in codes() if SETUP_AREA in areas_of(code)]
 
 
 def load(code: str) -> Areas:
@@ -108,7 +132,7 @@ def problems() -> list[str]:
             twice.extend(sorted({name for name in names if names.count(name) > 1}) if len(set(names)) != len(names) else [])
             return dict(rows)
 
-        areas = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs)["texts"]
+        areas, needed = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs)["texts"], areas_of(code)
         seen: dict[str, str] = {}
         for area, texts in areas.items():
             for key, text in texts.items():
@@ -126,7 +150,10 @@ def problems() -> list[str]:
                     except ValueError as exc:
                         out.append(f"{code}: {area}.{key}: {exc}")
         out += [f"{code}: {name} is there twice" for name in twice]
-        out += [f"{code}: {area}.{key} is missing" for area, texts in base.items() for key in texts if key not in areas.get(area, {})]
+        out += [f"{code}: {area}.{key} is missing" for area, texts in base.items() if area in needed
+                for key in texts if key not in areas.get(area, {})]
+        if code != RESERVE and SETUP_AREA in needed and code not in INNO_HAS and not (WIZARD / f"{code}.isl").is_file():
+            out.append(f"{code}: Inno Setup has no wizard in this language, packaging/setup_languages/{code}.isl is missing")
     return out
 
 
@@ -199,7 +226,7 @@ def windows_ids(code: str) -> list[str]:
 
 def setup_text() -> str:
     """``languages.isi``: the list of languages for the Setup, from the catalog."""
-    rows = catalog()
+    rows = [row for row in catalog() if row["code"] in setup_codes()]
     # A section first: the file is included right after [Code], where a comment line would be read as Pascal.
     lines = ["[Setup]", "; Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
              "; installer.iss copies the files, installer_combo.iss only needs the list",
@@ -222,13 +249,63 @@ def setup_text() -> str:
 
 def window_text() -> str:
     """``languages.dart``: the same list for the animated Setup window."""
-    def text(value: str) -> str:
-        return "'" + value.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$") + "'"
-
     lines = ["// Written by packaging/languages.py from languages/catalog.json. Do not edit, run: python packaging/languages.py write", "",
              "/// (code, name in the language itself, English name)", "const setupLanguages = <(String, String, String)>["]
-    lines += [f"  ({text(row['code'])}, {text(row['name'])}, {text(row['english'])})," for row in catalog()]
+    lines += [f"  ({dart(row['code'])}, {dart(row['name'])}, {dart(row['english'])})," for row in catalog() if row["code"] in setup_codes()]
     return "\n".join([*lines, "];", ""])
+
+
+def inno_name(code: str) -> str:
+    """How the Windows Setup calls the language. The first two keep their old names: installations remember them."""
+    return {"en": "english", "de": "german"}.get(code, code.replace("-", "_"))
+
+
+def setup_texts() -> str:
+    """``setup_texts.isi``: languages and texts of the classic Windows wizard."""
+    lines = ["[Languages]", "; Written by packaging/languages.py from languages/*.json. Do not edit, run: python packaging/languages.py write",
+             "; Default.isl first: a sentence missing in a language comes in English."]
+    for code in setup_codes():
+        more = "" if code == RESERVE else rf",setup_languages\{code}.isl" if (WIZARD / f"{code}.isl").is_file() else rf",compiler:Languages\{INNO_HAS[code]}.isl"
+        lines.append(f'Name: "{inno_name(code)}"; MessagesFile: "compiler:Default.isl{more}"')
+    lines += ["", "[CustomMessages]", "; SetupCode = what the program calls the language"]
+    for code in setup_codes():
+        lines.append(f"{inno_name(code)}.SetupCode={code}")
+        for key, text in load(code)[SETUP_AREA].items():
+            if key.startswith("setup_win_"):
+                name = "".join(part.capitalize() for part in key.removeprefix("setup_win_").split("_"))
+                text = re.sub(r"\{a(\d)\}", r"%\1", text.replace("%", "%%")).replace("\n", "%n")
+                lines.append(f"{inno_name(code)}.{name}={text}")
+    return "\n".join([*lines, ""])
+
+
+def dart(value: str) -> str:
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$").replace("\n", "\\n") + "'"
+
+
+def window_texts() -> str:
+    """``texts.dart``: the texts of the animated Setup window."""
+    rows = {row["code"]: row for row in catalog()}
+    lines = ["// Written by packaging/languages.py from languages/*.json. Do not edit, run: python packaging/languages.py write", "",
+             "/// Languages written from right to left.",
+             "const setupRightToLeft = {" + ", ".join(dart(code) for code in setup_codes() if rows[code].get("right_to_left")) + "};", "",
+             "/// Beginnings of the names systems use, the longest first → language.", "const setupLocales = <(String, String)>["]
+    names = [(name.lower().replace("-", "_"), code) for code in setup_codes() for name in rows[code]["locales"]]
+    lines += [f"  ({dart(name)}, {dart(code)})," for name, code in sorted(names, key=lambda row: -len(row[0]))]
+    lines += ["];", "", "/// language → key → text", "const setupTexts = <String, Map<String, String>>{"]
+    for code in setup_codes():
+        lines.append(f"  {dart(code)}: {{")
+        lines += [f"    {dart(key.removeprefix('setup_'))}: {dart(text)}," for key, text in load(code)[SETUP_AREA].items()
+                  if not key.startswith(("setup_win_", "setup_sh_", "setup_mac_"))]
+        lines.append("  },")
+    return "\n".join([*lines, "};", ""])
+
+
+def terminal_texts() -> str:
+    """For setup.sh on Linux: ``code|key|text``, a line break as ``\\n``."""
+    borrowed = ("setup_yes", "setup_language", "setup_win_languages_memo")
+    return "".join(f"{code}|{key.removeprefix('setup_sh_').removeprefix('setup_')}|" + text.replace("\n", "\\n") + "\n"
+                   for code in setup_codes() for key, text in load(code)[SETUP_AREA].items()
+                   if key.startswith("setup_sh_") or key in borrowed)
 
 
 # -- the built program ------------------------------------------------------------------
@@ -254,11 +331,12 @@ def checklist(version: str) -> str:
 def stale() -> list[str]:
     """Generated files that do not fit the language files any more."""
     out = [path.name for path, text in phone_files().items() if path.read_text(encoding="utf-8") != text]
-    if not SETUP.is_file() or SETUP.read_text(encoding="utf-8-sig") != setup_text():
-        out.append(SETUP.name)
-    if not WINDOW.is_file() or WINDOW.read_text(encoding="utf-8") != window_text():
-        out.append(WINDOW.name)
+    out += [path.name for path, text in setup_files().items() if not path.is_file() or path.read_text(encoding="utf-8-sig") != text]
     return out
+
+
+def setup_files() -> dict[Path, str]:
+    return {SETUP: setup_text(), SETUP_TEXTS: setup_texts(), WINDOW: window_text(), WINDOW_TEXTS: window_texts()}
 
 
 def write() -> None:
@@ -266,8 +344,8 @@ def write() -> None:
         save(code, load(code))
     for path, text in phone_files().items():
         _write(path, text)
-    SETUP.write_text(setup_text(), encoding="utf-8-sig", newline="\n")
-    _write(WINDOW, window_text())
+    for path, text in setup_files().items():
+        path.write_text(text, encoding="utf-8-sig" if path.suffix == ".isi" else "utf-8", newline="\n")
 
 
 def main(argv: list[str]) -> int:

@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.3] – 2026-12-30
+
+### Nuevo – Cinco idiomas más para leer y hablar
+- **También los comandos de voz:** las aplicaciones entienden ahora indonesio, vietnamita, tailandés, bengalí y urdu, siempre que el reconocimiento de voz de tu móvil conozca el idioma (Android y iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Corregido – Las listas del PC son correctas

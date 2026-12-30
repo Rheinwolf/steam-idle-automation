@@ -77,11 +77,12 @@ CloseApplications=yes
 UsePreviousAppDir=yes
 UsePreviousTasks=yes
 UsePreviousPrivileges=yes
+; v3.6.3: before it, only English and German were there to be remembered
+UsePreviousLanguage=no
 RestartApplications=no
 
-[Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+; Every language of the program (v3.6.3), written by languages.py
+#include "setup_texts.isi"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

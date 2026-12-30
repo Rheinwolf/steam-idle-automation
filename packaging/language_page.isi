@@ -1,4 +1,4 @@
-﻿[CustomMessages]
+﻿[Setup]
 ; (Section first: this file is included right after a [Code] section, where comment lines would be read as Pascal.)
 ; Part of installer.iss (through update_mode.isi) and installer_combo.iss (#include), v3.6.0.
 ; Asks which languages to install. English is always there: it steps in wherever a text is missing.
@@ -11,16 +11,7 @@
 ; 4) a new installation: the language of Windows, and the one in settings left from an earlier installation
 ;
 ; A language left out can be fetched later in the program (Settings > Language).
-; Needs: close_running.isi, languages.isi, #define LanguageKey "{xxxxxxxx-...}_is1" (as UninstallKey).
-
-english.LanguagesTitle=Languages
-german.LanguagesTitle=Sprachen
-english.LanguagesHint=Which languages should the program know?
-german.LanguagesHint=Welche Sprachen soll das Programm können?
-english.LanguagesText=The language of your Windows is ticked. English is always there. You can add the others later in the settings of the program.
-german.LanguagesText=Die Sprache deines Windows ist angehakt, Englisch ist immer dabei. Die anderen kannst du später in den Einstellungen des Programms nachholen.
-english.LanguagesMemo=Languages:
-german.LanguagesMemo=Sprachen:
+; Needs: close_running.isi, languages.isi, setup_texts.isi, #define LanguageKey "{xxxxxxxx-...}_is1" (as UninstallKey).
 
 [Code]
 var

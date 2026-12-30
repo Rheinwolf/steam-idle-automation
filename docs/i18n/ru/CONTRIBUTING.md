@@ -1,6 +1,6 @@
 # Как помочь проекту
 
-> 🌍 [English](../../../CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · **Русский** · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md)
+> 🌍 [English](../../../CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · **Русский** · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md)
 
 > ℹ️ Это перевод. Определяющей является английская версия.
 
@@ -22,7 +22,7 @@
 3. Опубликуйте ссылку на свою ветку: [Начать обсуждение](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Правила проекта
-- **Язык:** код, комментарии и документация на английском. Тексты и документация есть также в 16 переводах (`docs/i18n/<язык>/`); обновите их или напишите в своей публикации, что они ещё нужны.
+- **Язык:** код, комментарии и документация на английском. Тексты и документация есть также в 21 переводах (`docs/i18n/<язык>/`); обновите их или напишите в своей публикации, что они ещё нужны.
 - **Номера версий:** каждое изменение в `main` — одна версия, а её номер — порядковый: 306-я это 3.0.6, 1648-я это 16.4.8. У pull request тот же номер, поэтому сопровождающий открывает его, только когда он следующий.
 - **Только свой аккаунт:** никаких функций для чужих аккаунтов, жульничества в мультиплеере или обхода античита.
 - **Достижения по умолчанию остаются выключенными.**

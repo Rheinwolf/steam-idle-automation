@@ -20,7 +20,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -33,7 +33,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · **Español** · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · **Español** · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ Esta es una traducción. La versión en inglés es la que prevalece.
 
@@ -172,7 +172,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 2. Haz clic en **Conectar Claude** → **Abrir la extensión en Claude** y confirma *Instalar* en Claude. Otra app de IA: **Otras apps de IA…**, elígela y copia el texto que muestra.
 3. La ventana muestra tres luces; la tercera se pone verde en cuanto Claude ha estado allí. Pregunta a Claude: *«¿Cómo va mi biblioteca de Steam?»*
 
-- **Siempre (solo lectura):** estado de los tres modos con tiempo restante · buscar en las listas grandes (miles de juegos) por nombre, estado, progreso, horas o logros pendientes · estadísticas de una lista · encontrar un juego en todas partes · el registro (secretos filtrados) · eventos (ciclo terminado, objetivo alcanzado, paquetes añadidos) · este manual en 17 idiomas.
+- **Siempre (solo lectura):** estado de los tres modos con tiempo restante · buscar en las listas grandes (miles de juegos) por nombre, estado, progreso, horas o logros pendientes · estadísticas de una lista · encontrar un juego en todas partes · el registro (secretos filtrados) · eventos (ciclo terminado, objetivo alcanzado, paquetes añadidos) · este manual en 22 idiomas.
 - **Solo con *Permitir control*:** iniciar/detener Tiempo de juego, Logros y Free Packages · recargar la biblioteca · juegos a la vez · iniciar/detener un juego. Los logros necesitan además tu *sí* en el chat: la IA debe preguntar antes.
 - **Desactivado por defecto.** El control es un segundo interruptor aparte (pide confirmación).
 - Escucha **solo en 127.0.0.1** – nada de tu red ni de Internet puede alcanzarlo.
@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.6.0 | Cada idioma es un archivo propio | ✅ |
 | 3.6.1 | La letra que quieras: 60 incluidas y más de 1800 a un clic | ✅ |
 | 3.6.2 | Los idiomas se quedan, los mods desconectados no se pierden y los programas arrancan siempre | ✅ |
+| 3.6.3 | Cinco idiomas nuevos: indonesio, vietnamita, tailandés, bengalí y urdu | ✅ |
 
 ## Comunidad
 

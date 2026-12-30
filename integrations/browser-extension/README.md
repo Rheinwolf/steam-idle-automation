@@ -1,6 +1,6 @@
 # Browser extension
 
-Shows on Steam's pages what Steam Idle Automation on the same PC knows about a game (hours, target, achievements, running or not, on the free list or not) and starts or stops it. On store pages it also shows the price and the lowest price ever; the program asks Steam and IsThereAnyDeal for them, not the extension. Chrome, Edge, Brave, Opera, Vivaldi and Firefox, 17 languages.
+Shows on Steam's pages what Steam Idle Automation on the same PC knows about a game (hours, target, achievements, running or not, on the free list or not) and starts or stops it. On store pages it also shows the price and the lowest price ever; the program asks Steam and IsThereAnyDeal for them, not the extension. Chrome, Edge, Brave, Opera, Vivaldi and Firefox, 22 languages.
 
 ## Install
 

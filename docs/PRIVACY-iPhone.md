@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -256,3 +256,78 @@ Sorular: <support@rheinwolf.net>
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 
 प्रश्न: <support@rheinwolf.net>
+
+## Kebijakan privasi aplikasi iPhone “SIA: Remote Control”
+
+- Kami tidak mengumpulkan apa pun. Tidak ada server milik kami, tidak ada akun, iklan, atau pelacakan.
+- Aplikasi berbicara langsung dengan PC-mu sendiri. Data penyandingan dan pengaturan tetap di Keychain iPhone-mu dan hilang saat kamu menghapus PC di aplikasi.
+- Kamera: hanya untuk memindai kode QR PC-mu. Gambar tidak disimpan. Jaringan lokal: hanya untuk menjangkau PC-mu.
+- Perintah suara: pengenalan suara Apple mengubah suaramu menjadi teks, di iPhone atau di Apple. Aplikasi ini tidak menyimpan rekaman dan hanya mengirim teksnya ke PC-mu.
+- Gambar game berasal dari server gambar Steam, yang melihat alamat IP-mu dan gambar mana yang diminta. Gambar bisa dimatikan di pengaturan desain.
+- Widget dan Aktivitas Langsung menyimpan status terakhir dan gambar game kecil hanya di iPhone ini, sampai kamu menghapus aplikasinya. Widget meminta angka baru dari PC-mu sendiri secara otomatis. Untuk itu aplikasi memberinya data penyandingan lewat Keychain iPhone ini yang terlindungi.
+- Notifikasi bersifat opsional. Aplikasi sendiri menanyakan kabar baru ke PC-mu. Hanya kalau kamu menaruh kunci push Apple di kotak surat Cloudflare-mu sendiri, kotak surat itu menyimpan alamat push iPhone ini dan Apple mengantarkan pesan umum yang singkat; nama game tidak ada di dalamnya. Aplikasi terpisah ntfy adalah cara lain, dengan aturannya sendiri.
+- Catatan perubahan dimuat dari GitHub saat kamu membukanya. GitHub lalu melihat alamat IP-mu; tidak ada apa pun tentang kamu atau PC-mu yang ikut dikirim. Kalau kamu memasang aplikasi dari komputer, aplikasi juga menanyakan versi terbaru ke GitHub saat kamu membuka pengaturannya; ini bisa dimatikan.
+- Ikhtisar alamat IP menanyakan ke Cloudflare dengan alamat mana internet melihat iPhone ini; tidak ada hal lain yang ikut dikirim. PC-mu sendiri menerima alamat iPhone ini supaya bisa menampilkannya. Keduanya bisa dimatikan di sana.
+- Demo memakai data rekaan dan tidak mengirim apa pun.
+
+Pertanyaan: <support@rheinwolf.net>
+
+## Chính sách quyền riêng tư của ứng dụng iPhone “SIA: Remote Control”
+
+- Chúng tôi không thu thập gì cả. Không có máy chủ nào của chúng tôi, không tài khoản, không quảng cáo, không theo dõi.
+- Ứng dụng nói chuyện trực tiếp với PC của chính bạn. Dữ liệu ghép nối và cài đặt ở lại trong Keychain của iPhone và biến mất khi bạn gỡ PC khỏi ứng dụng.
+- Máy ảnh: chỉ để quét mã QR của PC. Ảnh không được lưu. Mạng nội bộ: chỉ để kết nối tới PC của bạn.
+- Lệnh thoại: tính năng nhận dạng giọng nói của Apple chuyển giọng nói của bạn thành văn bản, trên iPhone hoặc tại Apple. Ứng dụng này không giữ bản ghi âm nào và chỉ gửi văn bản tới PC của bạn.
+- Ảnh game đến từ máy chủ ảnh của Steam, máy chủ này thấy địa chỉ IP của bạn và ảnh nào được yêu cầu. Bạn có thể tắt ảnh trong cài đặt giao diện.
+- Tiện ích và Hoạt động trực tiếp chỉ giữ trạng thái gần nhất và ảnh game nhỏ trên iPhone này, cho đến khi bạn xóa ứng dụng. Tiện ích tự hỏi PC của bạn số liệu mới. Để làm vậy, ứng dụng đưa cho nó dữ liệu ghép nối qua Keychain được bảo vệ của iPhone này.
+- Thông báo là tùy chọn. Ứng dụng tự hỏi PC của bạn xem có gì mới. Chỉ khi bạn đặt khóa đẩy của Apple vào hộp thư Cloudflare của riêng mình, hộp thư đó mới giữ địa chỉ đẩy của iPhone này và Apple chuyển một tin ngắn chung chung; trong đó không có tên game. Ứng dụng riêng ntfy là một cách khác, với quy định riêng của nó.
+- Nhật ký thay đổi được tải từ GitHub khi bạn mở. Khi đó GitHub thấy địa chỉ IP của bạn; không có gì về bạn hay PC của bạn được gửi kèm. Nếu bạn cài ứng dụng từ máy tính, nó cũng hỏi GitHub phiên bản mới nhất khi bạn mở cài đặt của nó; việc này có thể tắt.
+- Phần tổng quan địa chỉ IP hỏi Cloudflare xem internet thấy iPhone này ở địa chỉ nào; không gửi kèm gì khác. PC của bạn nhận các địa chỉ của iPhone này để có thể hiển thị. Cả hai đều có thể tắt ở đó.
+- Bản dùng thử dùng dữ liệu bịa ra và không gửi gì.
+
+Câu hỏi: <support@rheinwolf.net>
+
+## นโยบายความเป็นส่วนตัวของแอป iPhone “SIA: Remote Control”
+
+- เราไม่เก็บข้อมูลใด ๆ ไม่มีเซิร์ฟเวอร์ของเรา ไม่มีบัญชี ไม่มีโฆษณา และไม่มีการติดตาม
+- แอปคุยกับพีซีของคุณโดยตรง ข้อมูลการจับคู่และการตั้งค่าอยู่ในพวงกุญแจ (Keychain) ของ iPhone และหายไปเมื่อคุณลบพีซีออกจากแอป
+- กล้อง: ใช้สแกน QR โค้ดของพีซีเท่านั้น ไม่มีการเก็บภาพ เครือข่ายภายใน: ใช้เพื่อเชื่อมต่อกับพีซีของคุณเท่านั้น
+- คำสั่งเสียง: ระบบรู้จำเสียงพูดของ Apple เปลี่ยนเสียงของคุณเป็นข้อความ บน iPhone หรือที่ Apple แอปนี้ไม่เก็บเสียงบันทึกใด ๆ และส่งเพียงข้อความไปยังพีซีของคุณ
+- รูปเกมมาจากเซิร์ฟเวอร์รูปภาพของ Steam ซึ่งเห็นที่อยู่ IP ของคุณและรูปที่ขอ คุณปิดรูปได้ในการตั้งค่าดีไซน์
+- วิดเจ็ตและกิจกรรมสดเก็บสถานะล่าสุดกับรูปเกมขนาดเล็กไว้บน iPhone เครื่องนี้เท่านั้น จนกว่าคุณจะลบแอป วิดเจ็ตขอตัวเลขใหม่จากพีซีของคุณเอง แอปจึงส่งข้อมูลการจับคู่ให้ผ่านพวงกุญแจที่มีการป้องกันของ iPhone เครื่องนี้
+- การแจ้งเตือนเป็นทางเลือก แอปถามข่าวใหม่จากพีซีของคุณเอง เฉพาะเมื่อคุณใส่คีย์พุชของ Apple ไว้ในกล่องจดหมาย Cloudflare ของตัวเอง กล่องนั้นจึงเก็บที่อยู่พุชของ iPhone เครื่องนี้ และ Apple ส่งข้อความสั้นทั่วไปซึ่งไม่มีชื่อเกม แอป ntfy ที่แยกต่างหากเป็นอีกทางหนึ่ง ซึ่งมีกฎของตัวเอง
+- บันทึกการเปลี่ยนแปลงโหลดจาก GitHub เมื่อคุณเปิดดู ตอนนั้น GitHub เห็นที่อยู่ IP ของคุณ แต่ไม่มีการส่งข้อมูลเกี่ยวกับคุณหรือพีซีของคุณไปด้วย ถ้าคุณติดตั้งแอปจากคอมพิวเตอร์ แอปจะถามหาเวอร์ชันล่าสุดจาก GitHub เมื่อคุณเปิดการตั้งค่าของแอปด้วย ซึ่งปิดได้
+- ภาพรวมที่อยู่ IP ถาม Cloudflare ว่าอินเทอร์เน็ตเห็น iPhone เครื่องนี้จากที่อยู่ใด ไม่มีการส่งอย่างอื่นไปด้วย พีซีของคุณได้รับที่อยู่ของ iPhone เครื่องนี้เพื่อนำไปแสดง ปิดได้ทั้งสองอย่างที่นั่น
+- เดโมใช้ข้อมูลสมมติและไม่ส่งอะไรเลย
+
+คำถาม: <support@rheinwolf.net>
+
+## iPhone অ্যাপ “SIA: Remote Control”-এর গোপনীয়তা নীতি
+
+- আমরা কিছুই সংগ্রহ করি না। আমাদের কোনো সার্ভার, অ্যাকাউন্ট, বিজ্ঞাপন বা ট্র্যাকিং নেই।
+- অ্যাপটি সরাসরি আপনার নিজের পিসির সঙ্গে কথা বলে। পেয়ারিংয়ের তথ্য ও সেটিংস আপনার iPhone-এর কিচেইনে থাকে এবং অ্যাপে পিসিটি সরালে মুছে যায়।
+- ক্যামেরা: শুধু আপনার পিসির QR কোড স্ক্যান করতে। ছবি সংরক্ষণ করা হয় না। লোকাল নেটওয়ার্ক: শুধু আপনার পিসিতে পৌঁছাতে।
+- ভয়েস কমান্ড: Apple-এর স্পিচ রিকগনিশন আপনার কণ্ঠকে লেখায় বদলায়, iPhone-এ বা Apple-এর কাছে। এই অ্যাপ কোনো রেকর্ডিং রাখে না এবং আপনার পিসিতে শুধু লেখাটা পাঠায়।
+- গেমের ছবি আসে Steam-এর ছবির সার্ভার থেকে, যা আপনার IP ঠিকানা ও কোন ছবি চাওয়া হয়েছে তা দেখে। ডিজাইন সেটিংসে ছবি বন্ধ করা যায়।
+- উইজেট ও লাইভ অ্যাক্টিভিটি শেষ অবস্থা ও গেমের ছোট ছবি শুধু এই iPhone-এ রাখে, যতক্ষণ না আপনি অ্যাপটি মোছেন। উইজেট নিজে থেকেই আপনার নিজের পিসির কাছে নতুন সংখ্যা চায়। এজন্য অ্যাপটি এই iPhone-এর সুরক্ষিত কিচেইনের মাধ্যমে তাকে পেয়ারিংয়ের তথ্য দেয়।
+- নোটিফিকেশন ঐচ্ছিক। অ্যাপটি নিজেই আপনার পিসির কাছে নতুন খবর জানতে চায়। শুধু আপনি নিজের Cloudflare মেইলবক্সে Apple-এর পুশ কী রাখলে, সেই মেইলবক্স এই iPhone-এর পুশ ঠিকানা রাখে এবং Apple একটি ছোট সাধারণ বার্তা পৌঁছে দেয়; তাতে গেমের নাম থাকে না। আলাদা অ্যাপ ntfy আরেকটি উপায়, তার নিজস্ব নিয়মসহ।
+- পরিবর্তন তালিকা খুললে তা GitHub থেকে লোড হয়। তখন GitHub আপনার IP ঠিকানা দেখে; আপনার বা আপনার পিসির বিষয়ে কিছু পাঠানো হয় না। কম্পিউটার থেকে অ্যাপ ইনস্টল করে থাকলে, তার সেটিংস খোলার সময়ও এটি GitHub-এ সবচেয়ে নতুন সংস্করণ জানতে চায়; এটি বন্ধ করা যায়।
+- IP ঠিকানার সারসংক্ষেপ Cloudflare-কে জিজ্ঞেস করে ইন্টারনেট এই iPhone-কে কোন ঠিকানায় দেখে; আর কিছু পাঠানো হয় না। আপনার নিজের পিসি এই iPhone-এর ঠিকানাগুলো পায়, যাতে সেগুলো দেখাতে পারে। দুটোই সেখানে বন্ধ করা যায়।
+- ডেমো বানানো তথ্য ব্যবহার করে এবং কিছুই পাঠায় না।
+
+প্রশ্ন: <support@rheinwolf.net>
+
+## iPhone ایپ ‏“SIA: Remote Control” کی رازداری کی پالیسی
+
+- ہم کچھ بھی جمع نہیں کرتے۔ ہمارا کوئی سرور نہیں، نہ اکاؤنٹ، نہ اشتہار، نہ ٹریکنگ۔
+- ایپ براہِ راست آپ کے اپنے پی سی سے بات کرتی ہے۔ پیئرنگ کا ڈیٹا اور سیٹنگز آپ کے iPhone کی کی چین میں رہتی ہیں اور ایپ میں پی سی ہٹانے پر ختم ہو جاتی ہیں۔
+- کیمرہ: صرف آپ کے پی سی کا QR کوڈ اسکین کرنے کے لیے۔ تصویریں محفوظ نہیں کی جاتیں۔ مقامی نیٹ ورک: صرف آپ کے پی سی تک پہنچنے کے لیے۔
+- صوتی احکامات: Apple کی آواز کی پہچان آپ کی آواز کو متن میں بدلتی ہے، iPhone پر یا Apple کے ہاں۔ یہ ایپ کوئی ریکارڈنگ نہیں رکھتی اور آپ کے پی سی کو صرف متن بھیجتی ہے۔
+- گیمز کی تصویریں Steam کے تصویری سرور سے آتی ہیں، جو آپ کا IP پتا اور مانگی گئی تصویر دیکھتا ہے۔ ڈیزائن کی سیٹنگز میں تصویریں بند کی جا سکتی ہیں۔
+- ویجیٹ اور لائیو ایکٹیویٹی آخری حالت اور گیمز کی چھوٹی تصویریں صرف اسی iPhone پر رکھتے ہیں، جب تک آپ ایپ حذف نہ کریں۔ ویجیٹ خود آپ کے اپنے پی سی سے نئے اعداد مانگتا ہے۔ اس کے لیے ایپ اسے اس iPhone کی محفوظ کی چین کے ذریعے پیئرنگ کا ڈیٹا دیتی ہے۔
+- اطلاعات اختیاری ہیں۔ ایپ خود آپ کے پی سی سے نئی خبریں پوچھتی ہے۔ صرف اگر آپ اپنے Cloudflare میل باکس میں Apple کی پش کلید رکھیں تو وہ میل باکس اس iPhone کا پش پتا رکھتا ہے اور Apple ایک مختصر عام پیغام پہنچاتا ہے؛ اس میں گیمز کے نام نہیں ہوتے۔ الگ ایپ ntfy دوسرا طریقہ ہے، اپنے قواعد کے ساتھ۔
+- تبدیلیوں کی فہرست کھولنے پر GitHub سے لوڈ ہوتی ہے۔ تب GitHub آپ کا IP پتا دیکھتا ہے؛ آپ یا آپ کے پی سی کے بارے میں کچھ نہیں بھیجا جاتا۔ اگر آپ نے ایپ کمپیوٹر سے انسٹال کی ہے تو اس کی سیٹنگز کھولنے پر بھی یہ GitHub سے تازہ ترین ورژن پوچھتی ہے؛ اسے بند کیا جا سکتا ہے۔
+- IP پتوں کا جائزہ Cloudflare سے پوچھتا ہے کہ انٹرنیٹ اس iPhone کو کس پتے سے دیکھتا ہے؛ اور کچھ نہیں بھیجا جاتا۔ آپ کے اپنے پی سی کو اس iPhone کے پتے ملتے ہیں تاکہ وہ انہیں دکھا سکے۔ دونوں وہیں بند کیے جا سکتے ہیں۔
+- ڈیمو فرضی ڈیٹا استعمال کرتا ہے اور کچھ نہیں بھیجتا۔
+
+سوالات: <support@rheinwolf.net>

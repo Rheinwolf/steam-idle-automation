@@ -41,14 +41,6 @@
 ;   SiaLiveEnd()                         the files are in place (or never will be): come back
 ;   SiaWasLive()                         was the program updated while it ran?
 
-[CustomMessages]
-english.SiaRunningAsk=%1 is running right now.%n%nTo update it, Setup has to close it first. Games that are idling right now are stopped; your settings and progress stay saved.%n%nClose it now and continue?
-german.SiaRunningAsk=%1 läuft gerade.%n%nFür das Update muss Setup das Programm zuerst beenden. Spiele, die gerade idlen, werden dabei gestoppt; Einstellungen und Fortschritt bleiben gespeichert.%n%nJetzt beenden und weitermachen?
-english.SiaRunningFailed=%1 could not be closed.%n%nPlease close it yourself and start Setup again.
-german.SiaRunningFailed=%1 konnte nicht beendet werden.%n%nBitte schließe es selbst und starte Setup danach noch einmal.
-english.SiaRunningCancelled=Setup was cancelled. Nothing was changed.
-german.SiaRunningCancelled=Setup wurde abgebrochen. Es wurde nichts verändert.
-
 [Code]
 const
   SiaUninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';

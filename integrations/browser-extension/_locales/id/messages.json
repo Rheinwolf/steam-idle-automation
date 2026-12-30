@@ -1,0 +1,209 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Menampilkan di Steam apa yang diketahui Steam Idle Automation di PC-mu tentang sebuah game, dan memulai atau menghentikannya."
+ },
+ "running": {
+  "message": "Berjalan"
+ },
+ "waiting": {
+  "message": "Menunggu"
+ },
+ "done": {
+  "message": "Target tercapai"
+ },
+ "excluded": {
+  "message": "Dikecualikan"
+ },
+ "hours": {
+  "message": "Jam"
+ },
+ "ach": {
+  "message": "Pencapaian"
+ },
+ "start": {
+  "message": "Mulai"
+ },
+ "stop": {
+  "message": "Hentikan"
+ },
+ "free_wait": {
+  "message": "Ada di daftar gratismu, belum ditambahkan"
+ },
+ "free_done": {
+  "message": "Ditambahkan lewat daftar gratismu"
+ },
+ "not_linked": {
+  "message": "Belum terhubung. Klik ikon ekstensi di bagian atas browser."
+ },
+ "offline": {
+  "message": "Program tidak menjawab. Apakah terbuka, dan apakah ekstensi browser aktif di pengaturannya?"
+ },
+ "e_key": {
+  "message": "Kuncinya salah. Salin lagi kode koneksi dari program."
+ },
+ "e_locked": {
+  "message": "Terlalu banyak kunci salah. Tunggu satu menit."
+ },
+ "e_control": {
+  "message": "Program hanya mengizinkan ekstensi melihat. Kamu bisa mengubahnya di pengaturannya."
+ },
+ "e_excluded": {
+  "message": "Kamu mengecualikan game ini di program."
+ },
+ "e_unknown": {
+  "message": "Program tidak punya game ini di pustakanya."
+ },
+ "e_failed": {
+  "message": "Itu tidak berhasil. Log program menjelaskan lebih banyak."
+ },
+ "e_code": {
+  "message": "Itu bukan kode koneksi. Bentuknya seperti 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Browser belum mengizinkan koneksinya. Tekan “Hubungkan” lagi dan setujui."
+ },
+ "code": {
+  "message": "Kode koneksi"
+ },
+ "code_help": {
+  "message": "Di program: Pengaturan, “Ekstensi browser”, “Salin”."
+ },
+ "connect": {
+  "message": "Hubungkan"
+ },
+ "disconnect": {
+  "message": "Putuskan"
+ },
+ "connected": {
+  "message": "Terhubung dengan versi $1"
+ },
+ "playtime": {
+  "message": "Waktu bermain"
+ },
+ "start_all": {
+  "message": "Mulai semua"
+ },
+ "stop_all": {
+  "message": "Hentikan semua"
+ },
+ "active": {
+  "message": "Sedang berjalan"
+ },
+ "none": {
+  "message": "Tidak ada yang berjalan."
+ },
+ "eta": {
+  "message": "Selesai dalam"
+ },
+ "reload": {
+  "message": "Muat ulang pustaka"
+ },
+ "settings": {
+  "message": "Pengaturan"
+ },
+ "o_where": {
+  "message": "Di mana"
+ },
+ "o_store": {
+  "message": "Di halaman game di toko"
+ },
+ "o_community": {
+  "message": "Di halaman komunitas dan kartu trading"
+ },
+ "o_lists": {
+  "message": "Tanda kecil pada gambar di daftar dan di pencarian"
+ },
+ "o_what": {
+  "message": "Yang ditampilkan"
+ },
+ "o_progress": {
+  "message": "Batang kemajuan"
+ },
+ "o_button": {
+  "message": "Tombol untuk mulai dan berhenti"
+ },
+ "o_free": {
+  "message": "Apakah game ada di daftar gratis"
+ },
+ "o_adv": {
+  "message": "Lanjutan"
+ },
+ "o_place": {
+  "message": "Tempat kotaknya"
+ },
+ "p_page": {
+  "message": "Di dalam halaman"
+ },
+ "p_right": {
+  "message": "Sudut kanan bawah"
+ },
+ "p_left": {
+  "message": "Sudut kiri bawah"
+ },
+ "o_hide_done": {
+  "message": "Sembunyikan kotak saat target tercapai"
+ },
+ "o_confirm": {
+  "message": "Tanya sebelum menghentikan"
+ },
+ "o_refresh": {
+  "message": "Tanya program setiap … detik"
+ },
+ "o_badge": {
+  "message": "Angka di ikon"
+ },
+ "b_running": {
+  "message": "Game yang berjalan"
+ },
+ "b_open": {
+  "message": "Game yang belum selesai"
+ },
+ "b_off": {
+  "message": "Tidak ada"
+ },
+ "o_signs": {
+  "message": "Tanda di daftar untuk"
+ },
+ "s_all": {
+  "message": "Semua game"
+ },
+ "s_open": {
+  "message": "Game yang belum selesai"
+ },
+ "sure": {
+  "message": "Yakin hentikan?"
+ },
+ "paused": {
+  "message": "Dijeda"
+ },
+ "saved": {
+  "message": "Tersimpan"
+ },
+ "price": {
+  "message": "Harga"
+ },
+ "low_ever": {
+  "message": "Harga terendah"
+ },
+ "low_seen": {
+  "message": "Terendah yang terlihat di sini sejak $1"
+ },
+ "low_now": {
+  "message": "Sekarang di harga terendahnya"
+ },
+ "above": {
+  "message": "$1 di atas harga terendah"
+ },
+ "o_price": {
+  "message": "Harga dan harga terendah di toko"
+ },
+ "o_price_owned": {
+  "message": "Harga juga untuk game yang kamu miliki"
+ },
+ "o_price_near": {
+  "message": "Sorot sampai … % di atas harga terendah"
+ }
+}

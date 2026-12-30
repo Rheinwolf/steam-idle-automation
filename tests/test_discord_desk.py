@@ -175,13 +175,13 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_furnishing_a_fresh_server(self):
         self.quiet(desk.furnish)
-        self.assertEqual(len(desk.ROOMS), 18)
+        self.assertEqual(len(desk.ROOMS), 23)
         self.assertEqual([language.news for language in LANGUAGES][:3], ["changelog", "changelog-de", "changelog-fr"])
         for category, rooms in desk.ROOMS:
             for name, *_ in rooms:
                 self.server.room(category, name)
         names = [c["name"] for c in self.server.channels]
-        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 34)    # 17 change logs, 17 announcements
+        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 44)    # 22 change logs, 22 announcements
         for gone in ("allgemein", "Textkanäle", "Sprachkanäle"):
             self.assertNotIn(gone, names)
         self.assertIn("Allgemein", names)    # the voice channel stays
@@ -360,7 +360,7 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_all_languages_are_complete(self):
         self.assertEqual({language.folder for language in LANGUAGES[1:]},
-                         {f"docs/i18n/{p.name}/" for p in (ROOT / "docs" / "i18n").iterdir() if p.is_dir()})
+                         {f"docs/i18n/{p.name}/" for p in (ROOT / "docs" / "i18n").iterdir() if (p / "CHANGELOG.md").is_file()})
         for language in LANGUAGES:
             rooms = [language.rules, language.news, language.announcements, language.chat, language.help, language.bugs, language.ideas]
             self.assertEqual(len(set(rooms)), 7)

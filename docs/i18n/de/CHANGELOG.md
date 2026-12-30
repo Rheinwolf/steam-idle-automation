@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.6.3] – 2026-12-30
+
+### Neu – Fünf neue Sprachen: Indonesisch, Vietnamesisch, Thai, Bengalisch und Urdu
+- **22 Sprachen statt 17:** Das Programm spricht jetzt auch Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Die Apps für Android und iPhone und die Browser-Erweiterung ebenso, und jede Sprache hat ihre eigene README.
+- **Mit einem Klick geholt:** Du findest sie unter „Einstellungen → Allgemein → Sprachen verwalten …“. Bei einer neuen Installation ist die Sprache deines Systems von selbst angehakt.
+- **Urdu von rechts nach links:** Fenster, Listen und Knöpfe sind gespiegelt, wie bei Arabisch. Schriften für Thai, Bengalisch und Urdu sind dabei, damit kein Buchstabe als leeres Kästchen endet. Davon hat auch Arabisch etwas: Knopfreihen beginnen jetzt rechts, Pfeile und Lupen verdecken keinen Text mehr.
+- **Das Setup spricht deine Sprache:** Die Installation unter Windows und Linux gibt es jetzt in allen 22 Sprachen, bisher nur auf Deutsch oder Englisch. Auch der Hinweis im Mac-Download ist in jeder Sprache da.
+- **Nichts ausgelassen:** Die fünf neuen Sprachen haben auch Wiki, Änderungsprotokolle und alle Seiten auf GitHub. Klingt etwas schief, sag Bescheid; Korrekturen sind willkommen.
+
 ## [3.6.0] – 2026-12-30
 
 ### Neu – Jede Sprache ist eine eigene Datei

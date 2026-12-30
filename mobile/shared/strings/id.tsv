@@ -1,0 +1,1822 @@
+app_name	SIA: Remote Control
+pcs_title	PC-mu
+pcs_empty	Belum ada PC yang disandingkan. Di PC-mu buka Pengaturan → Remote HP, aktifkan, dan pindai kode QR.
+add_pc	Tambah PC
+pair_title	Sandingkan PC
+pair_scan	Pindai kode QR
+pair_or_manual	…atau masukkan manual
+pair_link	Tautan dari PC (http://…/?t=…)
+pair_host	Alamat (IP atau nama)
+pair_port	Port
+pair_code	Kode penyandingan
+pair_connect	Hubungkan
+pair_checking	Memeriksa…
+pair_tailscale	Apakah HP ini tidak berada di Wi-Fi PC, atau ada VPN yang menghalangi? Di PC buka Pengaturan → Remote HP → “Di rumah dan di luar” dan pindai kode QR itu. Ini butuh kotak surat di akun Cloudflare-mu. Dengan Tailscale di kedua perangkat, alamat 100.x dari PC juga berfungsi.
+err_offline	PC tidak bisa dijangkau. Apakah menyala dan di jaringan yang sama? Di luar rumah dibutuhkan kotak surat atau Tailscale.
+err_vpn	PC tidak menjawab, dan sebuah VPN aktif di HP ini. VPN sering menghalangi jalan ke PC di Wi-Fi-mu sendiri. Yang membantu: pilih “Di rumah dan di luar” di PC dan pindai kode QR itu, atau izinkan koneksi jaringan lokal (LAN) di aplikasi VPN, atau jeda VPN selama kamu menyandingkan. VPN di PC juga bisa jadi penyebabnya.
+err_invite	Kode QR ini tidak berlaku lagi. Buat yang baru di PC.
+err_auth	Kode penyandingan salah. Sandingkan PC lagi.
+err_locked	Terlalu banyak kode salah. Tunggu satu menit dan coba lagi.
+err_api	PC ini memakai versi remote yang lebih baru. Silakan perbarui aplikasi ini.
+err_server	PC menjawab: %1$s
+err_link	Itu tidak terlihat seperti tautan atau alamat penyandingan.
+err_scan	Pemindai tidak tersedia. Masukkan tautan atau kode secara manual.
+tab_home	Ringkasan
+tab_lists	Daftar
+tab_log	Log
+tab_settings	Pengaturan
+sec_playtime	Waktu bermain
+sec_achievements	Pencapaian
+sec_free	Paket gratis
+sec_library	Pustaka
+state_live	berjalan
+state_standby	siaga
+state_idle	berhenti
+k_active	Berjalan
+k_open	Belum
+k_eta	Sisa
+k_waiting	Menunggu
+k_claimed	Diklaim
+k_session	Putaran ini
+progress_done	%1$d %% · %2$d dari %3$d selesai
+ach_progress	%1$d / %2$d terbuka
+start	Mulai
+stop	Hentikan
+reload_library	Muat ulang pustaka
+lib_titles	%1$d judul
+lib_loading	memuat…
+lib_source	Sumber: %1$s
+free_no_session	Login Steam belum disiapkan di PC.
+free_pause_until	sampai %1$s
+active_title	Sedang berjalan
+nothing_running	Sekarang tidak ada yang berjalan.
+ach_confirm_title	Buka pencapaian?
+ach_confirm_text	Ini membuka pencapaian sungguhan di akun Steam-mu. Tidak bisa diurungkan.
+ach_confirm_ok	Buka
+cancel	Batal
+f_all	Semua
+f_running	Berjalan
+f_open	Belum
+f_done	Selesai
+f_checked	Diperiksa
+f_skipped	Dilewati
+f_waiting	Menunggu
+f_claimed	Diklaim
+f_cooldown	Jeda
+search_hint	Nama atau ID aplikasi
+load_more	Muat lagi
+list_count	%1$d entri
+st_running	berjalan
+st_queued	antre
+st_done	selesai
+st_excluded	dikecualikan
+st_waiting	menunggu
+st_claiming	mengklaim
+st_cooldown	jeda
+st_claimed	diklaim
+st_skipped	dilewati
+hours_of	%1$s / %2$s jam
+hours	%1$s jam
+ach_of	%1$d / %2$d pencapaian
+slots	Game pada saat yang sama
+notifications	Pemberitahuan
+notifications_text	Memeriksa PC ini sekitar setiap 15 menit dan memberi tahu kalau ada yang selesai atau berhenti.
+forget_pc	Hapus PC ini
+forget_confirm	Hapus %1$s dari HP ini? Kamu bisa menyandingkannya lagi kapan saja.
+remove	Hapus
+offline_banner	Koneksi terputus – mencoba lagi…
+sent	Terkirim
+game_toggle	Mulai atau hentikan game ini
+about	Tentang
+app_version	Versi aplikasi %1$s · remote API v1
+pc_program	Program PC
+app_desktop	Aplikasi desktop
+app_phone	Aplikasi HP
+n_channel	Aktivitas PC
+n_started	%1$s dimulai
+n_finished	%1$s selesai – tidak ada lagi yang harus dikerjakan
+n_stopped	%1$s berhenti padahal masih ada pekerjaan
+n_standby	%1$s menunggu game baru
+n_game_finished	%1$s mencapai targetnya
+n_free_claimed	%1$d paket gratis baru ditambahkan
+n_free_many	%1$d paket gratis baru sudah datang 💸
+n_games_many	%1$d game mencapai targetnya 🎮
+nt_direct	Langsung dari PC-mu ke aplikasi ini, tidak perlu aplikasi lain.
+nt_what	Apa yang harus diberitahukan kepadaku?
+nt_free	Paket gratis baru
+nt_game	Sebuah game mencapai targetnya
+nt_done	Semuanya selesai, tidak ada lagi yang harus dikerjakan
+nt_stopped	Berhenti padahal masih ada sisa
+nt_standby	Menunggu game baru
+nt_started	Ada yang dimulai
+nt_news	Kabar lain dari PC: acara Steam, harga, internet terputus …
+nt_when_hint	Untuk paket gratis baru dan game yang selesai. Digabung berarti satu pesan, seperti “29 paket gratis baru sudah datang 💸”. Berlaku untuk semua HP dari PC ini; semua kabar lain langsung datang.
+nt_other_android	Kamu tidak butuh ini di Android: aplikasi ini memberi tahu semuanya sendiri. ntfy hanya untuk yang mau pesannya tanpa aplikasi ini.
+nt_other_ios	Di iPhone hanya diperlukan kalau pesan harus langsung sampai: iOS hanya sesekali mengizinkan aplikasi ini memeriksa.
+nt_when	Kapan pesannya datang?
+nt_way_calm	Digabung, begitu tidak ada yang baru lagi (disarankan)
+nt_way_every	Digabung, dengan jarak tetap
+nt_way_daily	Digabung, sekali sehari
+nt_way_each	Langsung, satu per satu (banyak pesan)
+nt_quiet	Tidak ada yang baru selama (menit)
+nt_max	Tetapi tunggu paling lama (menit)
+nt_every	Jarak (menit)
+nt_hour	Pada jam berapa (0–23)
+err_cert	Sertifikat PC tidak cocok dengan kode QR. Pindai lagi kode QR yang sekarang di PC.
+conn_cert	PC menunjukkan sertifikat baru yang tidak bisa diverifikasi HP ini. Sandingkan PC lagi (Tambah PC).
+fp_title	Bandingkan sidik jarinya
+fp_text	PC menampilkan sidik jarinya di Pengaturan → Remote HP. Lanjutkan hanya kalau awalnya sama:
+fp_ok	Sama – hubungkan
+enc_on	Terenkripsi
+enc_off	Tidak terenkripsi (aktifkan "Enkripsi" di PC)
+offline_alarm_text	Alarm kalau PC ini offline: tadinya menjawab lalu tidak bisa dijangkau lagi (mati listrik, crash, mulai ulang karena pembaruan Windows).
+offline_after	Alarm setelah
+minutes_n	%1$d mnt
+n_offline	Tidak bisa dijangkau selama %1$d menit – apakah PC masih menyala?
+n_back	Bisa dijangkau lagi
+n_channel_offline	Alarm PC offline
+settings_title	Pengaturan aplikasi
+start_title	Layar awal
+start_hint	Layar yang pertama dibuka aplikasi.
+start_auto	Otomatis – langsung ke PC kalau hanya satu yang ditampilkan
+start_overview	Selalu ringkasan PC
+start_last	PC yang terakhir dipakai
+start_pc	Buka %1$s langsung
+ov_show	Tampilkan ringkasan PC
+ov_hint	Kalau dimatikan, aplikasi selalu terbuka dengan PC utamamu dan panah di kiri atas hilang. PC lainmu dan “Tambah PC” lalu ada di tab Pengaturan.
+main_pc	PC utama
+via_home	Jaringan rumah
+via_direct	Langsung
+via_now	Terhubung lewat: %1$s
+shown_title	PC di ringkasan
+shown_hint	PC yang disembunyikan tetap disandingkan dan tetap mengirim pemberitahuan.
+hidden_show	Tampilkan %1$d PC tersembunyi
+hidden_hide	Sembunyikan lagi
+ios_recommended	(disarankan)
+ios_stop_confirm	Benar-benar hentikan %1$s?
+ios_design	Desain
+ios_design_hint	Seperti apa tampilan aplikasi. Tidak ada yang dipaksakan: nilai yang disarankan hanya ditandai.
+ios_advanced	Lanjutan
+ios_look	Tampilan
+ios_look_auto	Otomatis
+ios_look_glass	Liquid Glass
+ios_look_material	Kaca buram
+ios_look_solid	Kartu padat
+ios_look_glass_note	Liquid Glass butuh iOS 26. iPhone ini memakai iOS %1$s, jadi kaca buram yang dipakai.
+ios_glass_variant	Kaca
+ios_glass_regular	Biasa
+ios_glass_clear	Bening
+ios_tint	Warnai kaca dengan warna status
+ios_accent	Warna aksen
+ios_acc_steam	Biru Steam
+ios_acc_purple	Ungu
+ios_acc_green	Hijau
+ios_acc_orange	Oranye
+ios_acc_pink	Merah muda
+ios_acc_teal	Biru toska
+ios_background	Latar belakang
+ios_bg_aurora	Aurora bergerak
+ios_bg_gradient	Gradien tenang
+ios_bg_art	Sampul game yang sedang berjalan
+ios_bg_plain	Polos
+ios_scheme	Mode warna
+ios_scheme_dark	Gelap
+ios_scheme_light	Terang
+ios_scheme_system	Seperti iPhone
+ios_haptics	Bergetar saat diketuk
+ios_interactive	Kaca bereaksi terhadap sentuhan
+ios_morph	Animasi kaca yang berubah bentuk
+ios_radius	Radius sudut
+ios_spacing	Jarak antarkartu
+ios_bg_speed	Kecepatan animasi latar belakang
+ios_tab_minimize	Kecilkan bilah tab saat menggulir (iOS 26)
+ios_accessory	Bilah status di atas tab (iOS 26)
+ios_covers	Tampilkan sampul game
+ios_progress	Tampilan kemajuan
+ios_progress_ring	Cincin
+ios_progress_bar	Batang
+ios_refresh	Segarkan setiap
+ios_seconds_n	%1$d dtk
+ios_log_lines	Baris log
+ios_log_size	Ukuran teks log
+ios_confirm_stop	Tanya sebelum menghentikan
+ios_reset_design	Kembalikan desain ke yang disarankan
+ios_preview	Pratinjau
+ios_done	Selesai
+d_store	Halaman toko
+d_share	Bagikan tautan toko
+notify_blocked_ios	iOS memblokir pemberitahuan aplikasi ini. Silakan izinkan di Pengaturan.
+d_old_pc	PC-mu masih memakai versi %1$s. Perbarui untuk melihat semua detail di sini.
+d_done_of	%1$d dari %2$d selesai
+d_of_n	dari %1$s
+d_games	game
+d_games_n	%1$d game
+d_hours	Total jam
+d_tripwire	Kawat jebakan
+d_events	Acara Steam
+d_wait_own	Menunggu: kamu sendiri sedang bermain
+d_wait_device	Menunggu: akunmu sedang bermain di perangkat lain
+d_wait_schedule	Menunggu jadwal
+d_wait_steam	Menunggu Steam
+d_tw_ok	Steam menghitung dengan benar (%1$d game diperiksa)
+d_tw_bad	Steam menghitung lebih sedikit dari yang diharapkan
+d_tw_no_key	Butuh kunci Steam Web API di PC
+d_tw_error	Steam tidak menjawab pemeriksaan terakhir
+d_tw_wait	Pemeriksaan pertama masih berjalan
+d_tw_off	Dimatikan
+d_tw_idle	Memeriksa begitu ada game yang berjalan
+d_tw_hint	PC membandingkan jamnya sendiri dengan waktu bermain yang dilaporkan Steam. Kalau keduanya berbeda jauh, kamu melihatnya di sini.
+d_ev_items	%1$d dari %2$d item terkumpul
+d_ev_none	Sekarang tidak ada acara
+d_ev_dates	Tanggal
+d_rate	%1$d jam waktu bermain setiap jam
+d_schedule	Jadwal
+d_sched_on	Diizinkan sampai
+d_sched_off	Dijeda sampai
+d_stats	Statistik
+d_perfect	Game yang tuntas
+d_started	Dimulai
+d_ach_avg	Rata-rata
+d_played_sub	%1$s dimainkan, %2$s tidak pernah dimulai
+d_buckets	Game menurut waktu bermain
+d_buckets_unit	Jam bermain
+d_nonstop	Bermain tanpa henti
+d_days_n	%1$s hari
+d_two_weeks	Dua minggu terakhir
+d_avg	Rata-rata per game
+d_value	Nilai pustaka
+d_regular	Harga normal
+d_now	Harga hari ini
+d_lowest	Harga terendah
+d_shame	Belum pernah dimainkan
+d_per_hour	Harga per jam
+d_at_goal	Game yang mencapai target hargamu
+d_top	Paling sering dimainkan
+d_closest	Dekat dengan target harga
+d_worst	Termahal per jam
+d_more	Tampilkan lagi
+d_less	Tampilkan lebih sedikit
+d_per_day	sekitar %1$s jam sehari
+d_goals	Target berikutnya
+d_rank_all	Semua
+d_rank_paid	Hanya game berbayar
+d_rank_now	%1$d game sedang menambahnya sekarang
+d_checked	Pemeriksaan terakhir
+d_goal	Target
+d_left	Sisa
+d_price	Harga
+d_paid	Kamu bayar
+d_zero_at	Target harga tercapai di
+d_length	Waktu tamat
+d_beat_main	Cerita utama
+d_beat_extra	Cerita dan ekstra
+d_beat_full	Semuanya
+d_own	Nilaimu sendiri
+d_proton_native	Berjalan natif
+d_proton_platinum	Platinum
+d_proton_gold	Emas
+d_proton_silver	Perak
+d_proton_bronze	Perunggu
+d_proton_borked	Tidak berjalan
+d_reports	%1$d laporan dari pemain
+d_kind_free	Game gratis
+d_kind_app	Program
+d_kind_family	Dari keluargamu
+d_protected	%1$d dilindungi Steam dan tidak bisa dibuka
+d_ach_all	Semua
+d_ach_got	Terbuka
+d_ach_open	Belum
+d_ach_hidden	Pencapaian tersembunyi
+d_ach_none	Tidak ada pencapaian di sini
+d_tap_reveal	Ketuk untuk mengungkap
+ios_app_name	SIA: Remote Control
+ios_not_valve	Bukan produk resmi Valve. Steam adalah merek dagang Valve Corporation.
+ios_what_title	Apa yang dilakukan aplikasi ini
+ios_what_text	Ini adalah remote control untuk program gratis Steam Idle Automation di PC-mu sendiri. Program itu membuat Steam menghitung waktu bermain untuk game-mu tanpa ada yang memainkannya, bisa membuka pencapaian, dan bisa mengklaim game gratis. Aplikasi ini menampilkan apa yang sedang dikerjakannya dan memulai atau menghentikannya.
+ios_terms_text	Aturan Steam tidak mengizinkan otomatisasi seperti ini. Steam bisa membatasi akunmu. Kamu memakainya dengan risikomu sendiri.
+ios_demo_start	Coba demo
+ios_demo_hint	Menampilkan setiap halaman dengan PC rekaan dan game karangan. Tidak ada yang dikirim ke Steam atau ke PC sungguhan, dan satu detik dihitung satu menit.
+ios_demo_banner	Demo · data karangan
+ios_demo_pc	PC demo
+ios_demo_done	Selesai (hanya di demo)
+ios_privacy	Kebijakan privasi
+ios_source	Kode sumber di GitHub
+login_title	Masuk ke Steam dengan HP
+login_plain	Masuk dengan HP hanya berfungsi lewat koneksi terenkripsi. Aktifkan enkripsi untuk remote HP di PC.
+login_needed	“%1$s” keluar dari Steam dan Free Packages menunggu.
+login_none	“%1$s” belum masuk ke Steam.
+login_open	Setujui di aplikasi Steam
+login_again	Buka lagi aplikasi Steam
+login_renew	Perbarui login Steam
+login_starting	PC sedang bertanya ke Steam …
+login_wait	Menunggu persetujuanmu di aplikasi Steam …
+login_check	Steam menampilkan perangkat “%1$s”. Setujui hanya kalau kamu sendiri baru saja mengetuk di sini.
+login_scanned	Dibuka di aplikasi Steam. Sekarang setujui di sana.
+login_finishing	Disetujui. PC sedang masuk …
+login_done	Selesai, “%1$s” sudah masuk lagi ke Steam.
+login_offline	PC sekarang tidak bisa menjangkau Steam dan terus mencoba.
+login_noapp	Aplikasi Steam tidak terbuka. Pasang, masuk di sana, lalu ketuk lagi.
+lv_title	Layar kunci dan Dynamic Island
+lv_on	Tampilkan Aktivitas Langsung selama PC berjalan
+lv_button	Tombol hentikan
+lv_clock	Jam berjalan dari game berikutnya
+lv_hint	Ini dimulai saat kamu melihat ke aplikasi dan bertahan sampai delapan jam. Jamnya berjalan sendiri; angka lain menyusul saat iOS mengizinkan aplikasi memeriksa, biasanya beberapa kali per jam.
+lv_sentence	%1$s ada di %2$d persen, %3$d dari %4$d game selesai.
+lv_left	Sisa sekitar %1$s.
+lv_nothing	Sekarang tidak ada yang berjalan.
+lv_stop	Hentikan semuanya
+lv_old	Per %1$s
+ios_haptic_strength	Kekuatan getaran
+w_title	Kemajuan
+w_text	Sejauh mana PC-mu dan game apa yang sedang berjalan.
+w_choice	Yang ditampilkan
+w_covers	Tampilkan sampul
+w_open_once	Buka aplikasi sekali untuk mengisi widget.
+w_no_group	Salinan aplikasi ini ditandatangani tanpa laci yang dipakai bersama oleh aplikasi dan widget-nya, jadi widget mungkin tetap kosong. Itu biasa dengan Sideloadly dan Apple ID gratis. Salinan yang dipasang dengan AltStore atau SideStore seharusnya punya laci itu, yang dari TestFlight selalu punya. Aktivitas Langsung, Siri, dan Pusat Kontrol tetap berfungsi.
+w_group_ok	Widget siap: tahan tempat kosong di layar utamamu dan cari aplikasi ini.
+in_part	Bagian
+in_on	Aktif
+in_no_pc	Belum ada PC yang disandingkan. Buka aplikasi dan sandingkan satu dulu.
+in_stop_all	Hentikan semuanya
+in_stop_all_text	Menghentikan waktu bermain, pencapaian, dan paket gratis di PC.
+in_switch_playtime	Waktu bermain aktif atau mati
+in_switch_free	Paket gratis aktif atau mati
+in_start	Mulai
+in_start_text	Memulai waktu bermain, pencapaian, atau paket gratis di PC.
+in_start_sum	Mulai %1$s
+in_stop	Hentikan
+in_stop_text	Menghentikan waktu bermain, pencapaian, atau paket gratis di PC.
+in_stop_sum	Hentikan %1$s
+in_status	Sejauh mana PC-ku?
+in_status_text	Memberi tahu berapa yang sudah selesai, apa yang berjalan, dan berapa lama lagi.
+in_slots	Atur jumlah game sekaligus
+in_slots_text	Mengubah berapa game yang mengumpulkan waktu bermain pada saat yang sama.
+in_number	Jumlah
+in_game	Game
+in_open_game	Buka game
+in_open_game_text	Membuka halaman sebuah game di aplikasi.
+in_start_playtime	Mulai waktu bermain
+in_stop_playtime	Hentikan waktu bermain
+say_status	Sejauh mana %1$s
+say_status2	Status %1$s
+say_start	Mulai waktu bermain dengan %1$s
+say_start2	Mulai %1$s
+say_stop	Hentikan waktu bermain dengan %1$s
+say_stop_all	Hentikan semuanya dengan %1$s
+say_stop_all2	Hentikan %1$s
+say_game	Buka game di %1$s
+# v2.2.6
+ping_title	Ping ke PC
+ping_go	Ping!
+ping_hint	Tekan, tunggu, dan lihat berapa milidetik yang dibutuhkan PC-mu untuk menjawab.
+ping_wait	Di jalan …
+ping_none	Tidak ada jawaban. PC-nya mati, tidur, atau pura-pura mati.
+ping_avg	Rata-rata dari %1$s
+ping_history	Pengukuran terakhir
+ping_best	Tercepat
+ping_mean	Rata-rata
+ping_slowest	Paling lambat
+ping_what	Apa yang diukur?
+ping_what_text	Seluruh perjalanannya: HP menghubungi PC, keduanya menyepakati enkripsi, program PC menjawab, dan jawabannya kembali. Setiap ketukan di aplikasi ini menempuh perjalanan yang sama. Ping di dalam game lebih kecil karena jalurnya sudah terbuka.
+ping_far_text	Sekarang jalannya lewat kotak suratmu di Cloudflare. PC menjaga jalur terbuka ke sana, jadi suratnya langsung diteruskan dan tidak menumpuk. Waktunya habis untuk jalan memutar, dan VPN di HP atau PC menambah satu putaran lagi.
+ping_options	Opsi
+ping_count	Pengukuran per ketukan
+ping_jokes	Komentar lucu
+ping_j1	Lebih cepat dari kedipan mata. Apa kamu duduk di atas PC-nya?
+ping_j2	Sangat cepat. PC-nya jelas sedang bosan.
+ping_j3	Bagus. Kira-kira selama yang dibutuhkan manusia untuk kaget.
+ping_j4	Lumayan. Sinyalnya memilih jalur wisata.
+ping_j5	Lambat. Di suatu tempat, seekor merpati pos sedang mengatur napas.
+ping_j6	Aduh. Merpatinya sudah meninggal, kami mengirim ahli warisnya.
+cl_title	Apa yang baru
+cl_installed	di HP ini
+cl_on_pc	di PC
+cl_offline	GitHub sekarang tidak bisa dijangkau. Yang kamu lihat adalah yang sudah dimiliki HP ini.
+cl_nothing	Di versi ini hanya aplikasi desktop yang berubah.
+cl_others	Tampilkan juga aplikasi desktop
+cl_tests	Tampilkan juga baris tentang tes
+cl_search	Cari di catatan perubahan
+cl_new	baru
+cl_preview	Pratinjau
+cl_loading	Memuat catatan perubahan…
+cl_english	Sebagian saat ini tidak tersedia dalam bahasamu dan ditampilkan dalam bahasa Inggris.
+cl_empty	Tidak ada yang ditemukan.
+# v2.3.3
+ping_up	HP ke PC
+ping_down	PC ke HP
+ping_dir	Arah
+ping_dir_both	Keduanya
+ping_period	Rentang waktu
+ping_day	24 jam
+ping_week	7 hari
+ping_everything	Semuanya
+ping_both	Ukur juga dari PC ke HP
+ping_both_text	Kedua angka adalah perjalanan pulang-pergi. Yang pertama diukur oleh HP. Yang kedua diukur oleh PC: PC melempar bola ke HP dan menunggu sampai bolanya kembali. Waktu untuk satu arah saja butuh dua jam yang cocok sampai milidetik, dan itu tidak pernah terjadi.
+ping_kept	Disimpan di PC: %1$s
+ping_list	Pengukuran satu per satu
+ping_empty	Belum ada yang diukur dalam rentang ini.
+ping_off	PC saat ini tidak mencatat apa pun. Ini dimatikan di pengaturannya.
+push_title	Cara lain: aplikasi ntfy
+push_hint	Sampai ke HP bahkan saat aplikasi HP tertutup atau kamu tidak di rumah. Aplikasi gratis ntfy menampilkan pesannya. Pesan lewat servernya, yang bisa membacanya dan melihat alamat internet PC ini.
+push_enable	Kirim pesan ke HP
+push_topic	Kanal pribadi (rahasiakan seperti kata sandi)
+push_copy	Salin kanal
+push_test	Kirim uji coba
+push_step1	1. Pasang aplikasi gratis ntfy.
+push_step2	2. Salin kanalnya, ketuk + di ntfy, dan tempel.
+push_step3	3. Kirim uji coba.
+push_get	Ambil ntfy
+push_open	Buka kanal di ntfy
+push_copied	Kanal disalin
+push_plain	Kanalnya rahasia dan hanya ditampilkan lewat koneksi terenkripsi. Aktifkan enkripsi di PC atau baca kanalnya di sana.
+push_twice	Pemberitahuan aplikasi ini sendiri untuk PC ini dimatikan supaya tidak ada yang datang dua kali.
+push_own_text	Melaporkan kalau ada yang selesai atau berhenti.
+push_own_ios	Melaporkan kalau ada yang selesai atau berhenti. iOS yang menentukan kapan aplikasi ini boleh memeriksa, jadi pesannya bisa terlambat. Langsung hanya berfungsi kalau aplikasi punya akses push dari Apple.
+push_own_on	ntfy dimatikan. Aplikasi ini melapor sendiri lagi.
+push_double	ntfy juga aktif, jadi kabar yang sama datang dua kali.
+push_live	Laporkan langsung
+push_live_hint	Aplikasi menjaga jalur ke PC tetap terbuka. Android menampilkan pesan kecil tanpa suara untuk itu, yang bisa kamu sembunyikan di pengaturan sistem aplikasi ini. Tanpa ini aplikasi hanya memeriksa sekitar setiap 15 menit.
+push_live_road	Di luar rumah juga, lewat kotak suratmu
+push_live_every	Di luar rumah tanpa jalur terbuka, periksa setiap
+push_live_awake	Jaga prosesor tetap bangun (paling aman, lebih boros baterai)
+push_battery	Android bisa memutus jalur untuk menghemat baterai, terutama di malam hari. Beri aplikasi ini pengecualian supaya pesan langsung sampai.
+push_battery_allow	Izinkan pengecualian
+push_line	Jalur terbuka ke PC
+push_line_on	Mendengarkan %1$s
+push_line_wait	Tidak bisa dijangkau: %1$s
+term_way	Jalan ke PC: %1$s
+term_sealed	Enkripsi: %1$s
+term_unsealed	tidak ada
+term_answer	PC menjawab setelah %1$s md
+term_found	Baris di PC: %1$s, memuat %2$s
+term_done	Baris dimuat: %1$s dalam %2$s dtk
+term_failed	Tidak dimuat: %1$s
+term_gone	Terputus saat memuat: %1$s
+term_back	Koneksi sudah kembali, lanjut setelah baris %1$s
+term_go_on	Lanjut memuat
+term_live	langsung
+term_reload	Muat lagi
+term_pause	Berhenti mengikuti
+term_resume	Ke baris terbaru
+term_copy	Salin log
+term_title	Log sebagai terminal
+term_replay	Muat dan luncurkan barisnya
+term_once	Sekali per kunjungan ke PC
+term_always	Setiap kali log dibuka
+term_speed	Kecepatan
+term_slow	Bisa dibaca
+term_normal	Mengalir deras
+term_fast	Matrix
+term_instant	Langsung, tanpa pertunjukan
+term_color	Warna
+term_green	Hijau hacker
+term_amber	Kuning ambar seperti tahun 1983
+term_white	Putih
+term_app	Warna aplikasi
+term_wrap	Lipat baris panjang
+term_all	Semua
+term_all_long	Semua yang ada di file log
+term_source	Dibaca dari
+term_src_file	Seluruh file log
+term_src_app	Hanya baris di jendela program
+term_new	Baris baru
+term_now	Langsung, waktu nyata
+term_every_s	Setiap %1$s detik
+term_by_hand	Hanya saat aku memuat lagi
+term_file	File log: %1$s MB
+term_important	PC hanya menulis baris penting ke dalamnya
+term_no_file	PC tidak menulis file log, ini baris-baris di jendelanya
+term_copied	Baris disalin: %1$s
+# v2.5.0
+back	Kembali
+allow	Izinkan
+pair_again	Aplikasi ini dibangun ulang dari dasar. Silakan sandingkan PC-mu sekali lagi: di PC buka Pengaturan → Remote HP dan pindai kode QR. Semua yang ada di PC tetap seperti semula.
+upd_title	Pembaruan aplikasi
+upd_auto	Pasang sendiri (disarankan)
+upd_load	Unduh, lalu tanya aku
+upd_tell	Beri tahu saja
+upd_off	Mati
+upd_new	Versi %1$s sudah ada
+upd_current	Aplikasi sudah versi terbaru
+upd_checked	Terakhir diperiksa: %1$s
+upd_look	Periksa sekarang
+upd_looking	Mencari versi baru…
+upd_get	Unduh dan pasang
+upd_loading	Mengunduh… %1$s
+upd_ready	Sudah diunduh dan diperiksa
+upd_install	Pasang sekarang
+upd_installing	Memasang… Aplikasi tertutup sebentar.
+upd_skip	Lewati versi ini
+upd_allow	Supaya aplikasi bisa memperbarui dirinya sendiri, izinkan sekali untuk memasang aplikasi.
+upd_silent	Setelah itu Android tidak bertanya lagi.
+upd_asks	Versi Android ini masih bertanya sebelum setiap pembaruan.
+upd_tap	Versi %1$s sudah diunduh. Ketuk untuk memasangnya.
+upd_done	Aplikasi memperbarui dirinya ke versi %1$s.
+upd_every	Periksa setiap
+upd_wifi	Unduh hanya lewat Wi-Fi
+upd_when	Pasang sendiri
+upd_unused	Begitu kamu tidak memakai aplikasi
+upd_night	Di malam hari, dari jam 2 sampai jam 5
+upd_charging	Pasang hanya saat mengisi daya
+upd_tell_after	Beri tahu aku setelah pembaruan
+upd_err_net	GitHub sekarang tidak bisa dijangkau.
+upd_err_file	File yang diunduh tidak asli atau rusak. File itu sudah dihapus.
+upd_err_space	Ruang penyimpanan kosong tidak cukup untuk pembaruan.
+upd_err_install	Android tidak memasang pembaruan. %1$s
+upd_iphone	iPhone tidak mengizinkan aplikasi yang dipasang dari komputer memperbarui dirinya sendiri. Unduh file-nya di komputermu dan pasang seperti pertama kali, misalnya dengan Sideloadly. PC yang sudah disandingkan tetap ada.
+upd_file	Ambil file
+upd_tell_new	Beri tahu aku tentang versi aplikasi baru
+back_btn	Downgrade ke v%1$s …
+back_head	Yakin kembali dari v%1$s ke v%2$s?
+back_looking	Mencari v%1$s di GitHub …
+back_next	Lanjutkan
+back_updates	Pembaruan otomatis setelah downgrade
+back_updates_stay	Mati, tetapi tetap beri tahu aku tentang versi baru
+back_updates_quiet	Mati, dan jangan cari versi baru
+back_updates_keep	Biarkan seperti sekarang (bisa langsung menaikkan versi aplikasi lagi)
+back_data	Versi lama ini mungkin tidak mengenal pengaturan yang lebih baru. Sebagian bisa diabaikan, nilainya bisa salah, atau aplikasinya tidak mulai dengan benar.
+back_swap	Aplikasi mengambil v%1$s dan mengganti dirinya dengan versi itu. PC yang disandingkan, pengaturan, dan pesanmu tetap ada. Aplikasi tertutup selama proses itu.
+back_note	Sebelumnya, aplikasi mencatat pengaturanmu. Saat kamu kembali ke v%1$s atau yang lebih baru, aplikasi mengisi lagi apa pun yang dibuang versi lama.
+back_gone	Android tidak mengizinkan v%1$s menggantikan aplikasi ini: itu baru bisa mulai v%2$s. Aplikasi harus dicopot dulu. Ini menghapus SEMUA datanya di HP ini: PC yang disandingkan, pengaturan, dan pesan.
+back_again	Setelah itu kamu menyandingkan setiap PC lagi dengan kode QR-nya. Di PC sendiri tidak ada yang berubah: game, waktu bermain, dan pengaturannya tetap ada.
+back_climb	v%1$s akan memperbarui dirinya lagi kalau kamu mengizinkannya memasang aplikasi. Supaya tetap di versi itu, atur “Pembaruan aplikasi” ke “Mati” di sana.
+back_missing	GitHub tidak punya file Android jadi untuk v%1$s.
+back_ready	v%1$s: tinggal tiga langkah
+back_step_file	File %1$s yang sudah diperiksa ada di folder “Download” HP ini. File itu tetap di sana saat aplikasinya hilang.
+back_step_web	Browser-mu sedang mengambil file %1$s. Tunggu sampai file-nya lengkap.
+back_step_remove	Copot aplikasi dengan tombol di bawah. Baca langkah 3 dulu: halaman ini hilang bersama aplikasinya.
+back_step_open	Buka aplikasi file di HP-mu, pergi ke “Download”, ketuk file-nya, dan izinkan pemasangan. Lalu sandingkan PC-mu lagi.
+back_remove	Copot aplikasi
+back_retry	Coba lagi
+back_done	Aplikasi kembali ke versi %1$s.
+notify_blocked	Android memblokir pemberitahuan aplikasi ini. Silakan izinkan di pengaturan HP.
+live_update	Kemajuan langsung
+live_update_hint	Menampilkan di bilah status dan layar kunci sejauh mana PC selama game berjalan. Mati: hanya pesan kecil tanpa suara dari “Laporkan langsung” yang tersisa.
+wallpaper	Warna dari wallpaper
+scheme_system	Seperti HP
+d_rank_known	Dihitung Steam
+d_rank_learning	%1$d game yang masih dipelajari Steam tidak dihitung.
+name_title	Nama perangkat ini
+name_auto	Otomatis: nama dari Pengaturan, kalau tidak ada modelnya
+name_model	Selalu modelnya
+name_own	Nama sendiri
+name_maker	Tampilkan pembuatnya sebelum model
+name_maker_off	Sekarang tidak mengubah apa pun, karena modelnya tidak ditampilkan.
+name_hint	Beginilah PC mencantumkan perangkat ini. Nama yang diberikan di PC didahulukan.
+name_sys	Nama dari Pengaturan
+name_none	belum diketahui
+name_why	Apple hanya memberi tahu aplikasi "iPhone", bukan nama aslinya. Tetapi aplikasi Pintasan boleh membacanya dan meneruskannya. Supaya selalu terbaru dengan sendirinya, buat otomatisasi di Pintasan: Aplikasi, aplikasi ini, Dibuka, Jalankan Segera, lalu pintasan ini.
+name_step1	Buat pintasan baru (tombol di bawah).
+name_step2	Tambahkan tindakan "Dapatkan Detail Perangkat" dan pilih "Nama Perangkat".
+name_step3	Di bawahnya, tambahkan "Atur nama perangkat ini" dari aplikasi ini dan masukkan nama perangkat ke kolomnya.
+name_step4	Ketuk Putar sekali. Selesai.
+name_open	Buka Pintasan
+name_forget	Lupakan nama ini
+in_name	Atur nama perangkat ini
+in_name_text	Mengambil nama perangkat ini dari tindakan sebelumnya, supaya PC tidak hanya menampilkan "iPhone".
+in_name_is	Nama
+in_name_sum	Beri perangkat ini nama %1$s
+rv_button	Kilas balik tahunan
+rv_title	Berkas karyawan %s
+rv_year	Tahun:
+rv_file	BERKAS KARYAWAN
+rv_name	Nama
+rv_name_value	PC-mu
+rv_dept	Departemen
+rv_dept_value	Giliran malam
+rv_since	Tercatat sejak
+rv_hours_big	%s jam
+rv_hours_sub	waktu bermain hasil idle, semua game digabung
+rv_clock_sub	dalam %s jam yang benar-benar berlalu
+rv_note_none	Tidak ada putaran yang tercatat untuk tahun ini.
+rv_note_since	Jam dihitung sejak %s. Sebelum itu aplikasi tidak menyimpan catatan, jadi tidak ada yang ditambahkan.
+rv_note_log	Putaran yang paling lama berasal dari log.
+rv_tab_card	Kartu absen
+rv_tab_shift	Giliran
+rv_tab_duty	Tugas
+rv_tab_medal	Penghargaan
+rv_tab_letter	Referensi
+rv_card_less	sedikit jam
+rv_card_more	banyak
+rv_card_none	tidak ada catatan
+rv_best_day	Hari tersibuk
+rv_day_hours	%1$s jam pada %2$s
+rv_days_worked	Hari bertugas
+rv_shift_hint	Jam yang terkumpul menurut waktu
+rv_most	Game terbanyak sekaligus
+rv_factor	Jam per jam nyata
+rv_longest	Giliran terpanjang tanpa jeda
+rv_games	Game yang bertugas
+rv_game_n	Game %s
+rv_unlocked	pencapaian terbuka
+rv_unlock_games	Di game
+rv_unlock_day	Hari terbaik
+rv_unlock_value	%1$s pada %2$s
+rv_unlock_read	Tanggal dari Steam, dibaca untuk %1$s dari %2$s game.
+rv_free	Paket gratis yang ditambahkan
+rv_letter_title	Surat referensi kerja
+rv_l_start	PC-mu bekerja di departemen giliran malam kami dari %1$s sampai %2$s.
+rv_l_hours	Dalam waktu itu PC mencatat %1$s jam, padahal hanya %2$s jam yang berlalu. Kami memilih untuk tidak bertanya caranya.
+rv_l_most	PC menjaga sampai %s game sekaligus dan tidak memainkan satu pun.
+rv_l_long	Giliran terpanjangnya tanpa jeda berlangsung %s jam. Serikat pekerja sudah diberi tahu.
+rv_l_unlocked	Berkas ini mencatat %s pencapaian. Siapa yang meraihnya bukan urusan departemen kami.
+rv_l_free	Sambil lalu, PC membawa pulang %s paket gratis. Tidak pernah bayar, dan tidak ada yang mengeluh.
+rv_l_end	PC selalu bekerja dengan sangat memuaskan dan sangat tenang, kecuali kipasnya.
+rv_sign	Manajemen (sedang tidur saat itu)
+rv_stamp	DIPERPANJANG
+rv_tab_replay	Steam Replay
+rv_rp_from	Dihitung sejak
+rv_rp_hours	Jam semua game
+rv_rp_games	Game
+rv_rp_ach	Pencapaian
+rv_rp_streak	Hari berturut-turut
+rv_rp_sessions	Kali dimulai
+rv_rp_new	Game baru
+rv_rp_months	Jam per bulan, dihitung oleh Steam
+rv_rp_top	Game paling sering dimainkan, dihitung oleh Steam
+rv_rp_note	Steam menghitung dari 1 Januari sampai 14 Desember di semua perangkatmu, tanpa bermain offline dan game privat. Aplikasi hanya menghitung apa yang dimulainya di PC ini. Karena itu angkanya berbeda.
+rv_rp_loading	Bertanya ke Steam …
+rv_rp_signin	Steam hanya menampilkan Replay-mu kepadamu. Masuk ke Steam di halaman “Free Packages”, lalu buka berkas ini lagi. Tombol di bawah membuka Replay di halaman Steam sendiri.
+rv_rp_none	Steam tidak memberikan Replay untuk tahun ini. Entah memang tidak ada, atau Steam tidak menunjukkannya ke aplikasi. Tombol di bawah membuka halaman Steam sendiri.
+rv_rp_network	Steam sekarang tidak bisa dijangkau. Silakan coba lagi nanti.
+rv_rp_changed	Steam menjawab dengan cara yang tidak dipahami aplikasi. Tombol di bawah membuka halaman Steam sendiri.
+rv_rp_open	Buka Steam Replay
+tw_missing	Di Steam kurang %s
+tw_count_app	Di aplikasi
+tw_count_steam	Di Steam
+tw_offset	Selisih
+tw_since	Steam berhenti menghitung
+tw_why	Kemungkinan penyebab
+tw_why_outage	Internet hilang dari %1$s sampai %2$s. Gamenya terus berjalan, tetapi sejak itu mungkin tidak lagi sampai ke Steam.
+tw_why_one	Steam menghitung game lain, tetapi tidak yang ini. Kemungkinan game ini kehilangan koneksinya ke Steam.
+tw_why_all	Steam tidak menghitung satu pun game yang berjalan. Entah Steam sangat terlambat, atau Steam di PC tidak punya koneksi.
+tw_why_ahead	Steam punya lebih banyak daripada yang ditampilkan aplikasi. Tidak ada yang hilang, pustakanya hanya perlu dimuat lagi.
+tw_what	Yang membantu
+tw_help_auto	Aplikasi mengakhiri game, memulainya lagi, dan mengejar waktu yang kurang. Itu dilakukannya sendiri.
+tw_help_you	Akhiri game dan mulai lagi sekali. Tombolnya melakukan itu dan mengejar waktu yang kurang.
+tw_help_ended	Gamenya sudah berakhir. Aplikasi bisa menjalankannya lagi persis selama waktu yang kurang.
+tw_help_tried	Diperbaiki %1$s×. Sekarang menunggu laporan berikutnya dari Steam, yang bisa butuh sampai %2$s.
+tw_help_gave_up	%s percobaan tidak membantu. Tutup Steam di PC sepenuhnya, mulai lagi, lalu coba sekali lagi di sini.
+tw_fix	Mulai ulang game
+tw_fix_ended	Kejar waktunya
+tw_fix_all	Perbaiki semua
+tw_never	Jangan pernah periksa game ini
+tw_auto	Perbaiki secara otomatis
+tw_fixed	Baru diperbaiki
+tw_fixed_restart	dimulai ulang
+tw_fixed_time	mengejar %s
+tw_fixed_ok	Steam menghitung lagi
+tw_fixed_wait	menunggu Steam
+tw_unknown	Tidak bisa diperiksa, Steam tidak memberi angka: %s
+tw_wait_hint	Steam melapor terlambat dan bertahap. Karena itu alarm baru datang setelah %s tanpa satu menit baru pun.
+tw_check	Periksa sekarang
+vo_title	Perintah suara
+vo_say	Katakan apa yang harus dilakukan PC
+vo_examples	Misalnya
+vo_ex_start	Mulai %1$s
+vo_ex_stop	Hentikan %1$s
+vo_ex_all	Hentikan semuanya
+vo_ex_part	Mulai waktu bermain
+vo_ex_slots	12 game sekaligus
+vo_ex_open	Tampilkan %1$s
+vo_ex_status	Berapa lama lagi?
+vo_speak	Bicara
+vo_again	Bicara lagi
+vo_type	Atau ketik
+vo_heard	Terdengar
+vo_listening	Aku mendengarkan …
+vo_slots	Game sekaligus: %1$s
+vo_open	Tampilkan %1$s
+vo_unknown	Aku tidak mengerti itu.
+vo_else	Atau maksudmu
+vo_running	Sudah berjalan.
+vo_idle	Sekarang tidak berjalan.
+vo_excluded	Game ini dikecualikan. Tidak akan dimulai sampai kamu mengizinkannya lagi di PC.
+vo_go	Jalankan
+vo_in	Berjalan dalam %1$s dtk
+vo_none	HP ini tidak punya pengenalan suara. Kamu bisa mengetik perintahnya saja.
+vo_nothing	Aku tidak mendengar apa-apa. Silakan coba lagi.
+vo_denied	Aplikasi tidak boleh memakai mikrofon atau pengenalan suara. Keduanya bisa kamu izinkan di pengaturan iPhone, atau ketik perintahnya.
+vo_button	Tombol mikrofon di ringkasan
+vo_ask	Sebelum perintah dijalankan
+vo_ask_always	Selalu tanya
+vo_ask_soon	Tunggu 3 detik, lalu jalankan
+vo_ask_unsure	Tanya hanya kalau tidak yakin
+vo_ask_hint	Membuka pencapaian selalu bertanya, karena tidak bisa diurungkan.
+vo_auto	Langsung mendengarkan saat halaman dibuka
+vo_lang	Bahasa yang kamu ucapkan
+vo_lang_app	Seperti aplikasi
+vo_local	Kenali di HP kalau bisa
+vo_local_hint	Dengan begitu suaramu tetap di HP. Mungkin sedikit kurang mengerti, dan bahasanya harus diunduh di sana.
+vo_privacy	Pengenalan suara HP-mu yang mendengarkan. Aplikasi ini tidak punya akses ke mikrofon: ia hanya mendapat teksnya dan mengirimnya ke PC-mu.
+vo_privacy_ios	Pengenalan suara Apple mengubah suaramu menjadi teks, di iPhone atau di Apple. Aplikasi ini tidak menyimpan rekaman dan hanya mengirim teksnya ke PC-mu.
+vo_mic	Aplikasi mendengarkan saat kamu mengucapkan perintah untuk PC-mu. Tidak ada rekaman yang disimpan.
+vo_speech	Perintah yang kamu ucapkan menjadi teks supaya PC-mu bisa mengerti.
+in_voice	Perintah suara
+in_voice_text	Ucapkan atau ketik apa yang harus dilakukan PC, misalnya “Mulai Portal 2”. Ia bertanya sebelum menjalankannya.
+in_voice_say	Perintah
+in_voice_ask	Apa yang harus dilakukan PC?
+in_voice_no	Aku tidak mengerti “%1$s”.
+say_voice	Perintah untuk %1$s
+pcset_title	Semua pengaturan PC
+pcset_sub	Ubah pengaturan program PC dari sini
+pcset_search	Cari pengaturan
+pcset_none	Tidak ada pengaturan yang ditemukan.
+pcset_only_pc	Hanya bisa diubah di PC
+pcset_only_admin	Hanya HP admin yang boleh mengubah ini
+pcset_look	HP ini hanya boleh melihat di sini. Haknya diatur di PC atau oleh HP admin.
+pcset_hidden	Halaman khusus HP admin: %1$s
+pcset_rest	Tabel, login, dan tombol halaman ini masih hanya ada di PC.
+pcset_long	Terlalu panjang untuk HP, silakan ubah di PC
+pcset_set	Tersimpan
+pcset_unset	Kosong
+pcset_default	Disarankan: %1$s
+pcset_back	Pakai yang disarankan
+pcset_more	Lanjutan
+pcset_old	Untuk ini PC butuh versi 2.9.8 atau lebih baru.
+pcset_range	Dari %1$s sampai %2$s
+pcset_save	Simpan
+pcset_open	Belum disimpan: %1$s
+pcset_open_hint	Tidak ada yang berubah di PC sebelum kamu menyimpan.
+pcset_drop	Buang
+pcset_sure	Ubah
+pcset_many	Masih ada lagi. Tambahkan satu kata ke pencarian.
+play_plan	Apa yang dimainkan, dan berapa lama
+play_plan_sub	Game apa, berapa jam, dan dalam urutan apa
+buy_title	Beli kartu yang kurang
+buy_hint	Menghitung berapa lembar tiap kartu yang masih kamu butuhkan sampai level lencana pilihanmu, lalu membuka halaman Steam dengan jumlah yang tepat sudah terisi. Tombol di sana kamu tekan sendiri; program ini tidak pernah membeli apa pun.
+buy_load	Baca lencanaku
+buy_prices	Hitung harga
+buy_cart	Ke keranjang di Steam
+buy_next	Buka halaman berikutnya (%1$s dari %2$s)
+buy_col_need	Perlu dibeli
+buy_col_cost	Sekitar
+buy_col_owned	Kamu punya
+buy_sum	Set yang cocok: %1$s. Disarankan: %2$s set, %3$s kartu, sekitar %4$s.
+buy_picked	Dipilih: %1$s set, %2$s kartu, sekitar %3$s.
+buy_never	Belum dibaca. Program melihat lencanamu dulu dan hanya menanyakan harga di tempat yang kamu mau.
+buy_reading	Membaca kartu dan harga: %1$s dari %2$s …
+buy_none	Tidak ada set yang cocok dengan pengaturan ini.
+buy_nothing	Saat ini tidak ada yang menjual kartu yang kurang dari set ini.
+buy_confirm	Buka halaman Steam dengan %1$s kartu dari %2$s set seharga sekitar %3$s?
+buy_yes	Buka di Steam
+buy_pages	Itu lebih banyak dari yang muat di satu halaman. Ada %s halaman, satu demi satu.
+buy_note	Di Steam, periksa harganya lalu tekan tombol di sana. Steam memasang pesanan beli dan butuh saldo yang cukup di Dompet Steam-mu. Kartu yang kamu beli tidak bisa dijual atau ditukar selama seminggu. Pesanan beli yang masih terbuka tidak dihitung di sini.
+buy_opened	Steam terbuka di browser. Mau beli atau tidak, terserah kamu.
+buy_state_new	harga tidak diketahui
+buy_state_ready	siap
+buy_state_short	tidak dijual: %s
+buy_state_opened	dibuka pada %s
+buy_gone	tidak dijual
+buy_library	Muat dulu pustakamu: tanpa itu, jam bermain game-gamemu tidak diketahui.
+buy_err_login	Komunitas Steam tidak melihat loginmu. Masuk lagi di tab Free Packages.
+buy_err_limit	Steam bilang: terlalu banyak permintaan. Silakan coba lagi nanti.
+buy_err_offline	Tidak ada koneksi ke Steam.
+buy_err_refused	Steam menolak:
+buy_err_unknown	Steam tidak memberi jawaban yang bisa dipakai.
+buy_waiting	Steam bilang: terlalu banyak permintaan. Menunggu %s menit, lalu lanjut.
+buy_loading	Bertanya ke Steam …
+buy_level	Level
+buy_foil	Kartu foil
+fc_title	Bandingkan dengan teman
+fc_view_friends	Teman
+fc_view_games	Game demi game
+fc_load	Baca ulang
+fc_col_total	Total jam
+fc_col_recent	2 minggu terakhir
+fc_col_games	Game
+fc_col_shared	Yang sama
+fc_col_ahead	Dibandingkan denganmu
+fc_col_best	Jam terbanyak
+fc_me	Kamu
+fc_state_private	privat
+fc_state_no_hours	menyembunyikan jamnya
+fc_line_place	Kamu di peringkat %1$s dari %2$s.
+fc_line_above	%1$s unggul %2$s darimu.
+fc_line_below	%1$s tertinggal %2$s darimu.
+fc_line_two	Game yang sama: %1$s. Kamu punya lebih banyak jam di %2$s, %3$s di %4$s.
+fc_reading	Membaca %1$s dari %2$s …
+fc_done	Teman dengan jam: %1$s. Tanpa: %2$s.
+fc_never	Belum ada yang dibaca. "Baca ulang" memulainya.
+fc_err_key	Ini butuh kunci Steam Web API-mu (Pengaturan → Akun).
+fc_err_closed	Steam tidak memberikan daftar temanmu. Apakah daftarnya publik, dan apakah kunci Web API-nya benar?
+fc_why_private	%1$s tidak menampilkan game dan jam kepada semua orang. Hanya %1$s yang bisa mengubahnya, di pengaturan privasi Steam.
+fc_why_no_hours	%s menampilkan game tetapi menyembunyikan jamnya.
+fc_by_total	semua jam
+fc_by_recent	dua minggu terakhir
+fc_played	Hanya game yang dimainkan keduanya
+fc_search	Cari berdasarkan nama
+fc_show_ahead	Kamu punya lebih banyak
+fc_show_behind	Temanmu punya lebih banyak
+fc_phone_note	PC membacanya dari Steam, dan Steam menampilkannya kepada semua orang. HP ini hanya menampilkannya dan tidak menyimpan apa pun.
+fa_title	Bandingkan pencapaian
+fa_col_unlocked	Terbuka
+fa_col_perfect	Game 100 %%
+fa_col_average	Rata-rata
+fa_col_started	Dimulai
+fa_col_best	Teman terbaik di sini
+fa_col_rare	Seluruh dunia
+fa_by_unlocked	pencapaian terbuka
+fa_by_perfect	game dengan 100 %%
+fa_by_average	rata-rata kemajuan
+fa_started	Hanya game yang sudah dimulai keduanya
+fa_line_above	Tepat di atasmu: %1$s (+%2$s).
+fa_line_below	Tepat di bawahmu: %1$s (−%2$s).
+fa_line_two	Game yang sama: %1$s. Kamu punya lebih banyak pencapaian di %2$s, %3$s di %4$s.
+fa_done	Teman dengan pencapaian: %1$s. Tanpa: %2$s.
+fa_why_private	%1$s tidak menampilkan pencapaian kepada semua orang. Hanya %1$s yang bisa mengubahnya, di pengaturan privasi Steam.
+fa_yes	ya
+fa_loading	Membaca pencapaian …
+fa_no_achievements	Game ini tidak punya pencapaian.
+fa_line_game	Dari %1$s pencapaian, kamu punya %2$s dan %3$s punya %4$s. Keduanya punya %5$s.
+fa_mine_closed	Steam tidak menampilkan punyamu sendiri: apakah profilmu terbuka untuk game?
+fa_has_all	semua pencapaian
+fa_has_theirs	hanya temanmu yang punya
+fa_has_mine	hanya kamu yang punya
+fa_has_both	keduanya punya
+fa_has_nobody	tidak ada yang punya
+fc_state_new	belum dibaca
+fc_state_error	tidak bisa dibaca
+fc_err_limit	Steam bilang: terlalu banyak permintaan. Silakan coba lagi nanti.
+fc_err_offline	Tidak ada koneksi ke Steam.
+fc_err_unknown	Steam tidak memberi jawaban yang bisa dipakai.
+fc_loading	Memuat daftar teman …
+fc_checked	Terakhir diperiksa: %s
+fc_profile	Buka profil Steam
+fc_again	Baca lagi
+fa_secret	(pencapaian tersembunyi)
+fleet_role_read	Hanya lihat
+fleet_role_control	Kendali
+fleet_role_admin	Admin
+fleet_roles	Hanya lihat: melihat semuanya, tidak mengubah apa pun. Kendali: memulai dan menghentikan sesuatu di PC ini. Admin: juga boleh mengelola HP lain.
+fleet_shared	Browser atau aplikasi lama (kode bersama)
+fleet_seen	Terakhir terlihat %1$s · %2$s
+fleet_never	Belum pernah terlihat
+fleet_rename	Ganti nama
+fleet_name	Nama HP ini
+fleet_remove	Keluarkan
+fleet_remove_ask	Keluarkan %1$s? HP itu langsung keluar, di luar rumah juga. HP lain tetap ada. Kode penyandingan berubah, jadi browser dan aplikasi lama butuh yang baru.
+fleet_shared_ask	Perbarui kode bersama? Browser dan aplikasi lama lalu butuh yang baru. HP dengan kuncinya sendiri tetap ada.
+fleet_removed	%1$s sudah dikeluarkan.
+fleet_admin_ask	Jadikan %1$s admin? HP itu lalu boleh mengeluarkan HP lain dan mengubah haknya.
+fleet_way_home	Wi-Fi (di rumah)
+fleet_way_other	jaringan lain
+fleet_add_left	Berlaku sampai %1$s. HP yang masih boleh masuk: %2$s.
+fleet_add_used	HP sudah disandingkan. Kode QR ini tidak memasukkan siapa pun lagi.
+fleet_add_end	Batalkan kode QR ini
+fleet_out_title	HP ini sudah dikeluarkan
+fleet_out_text	%1$s tidak lagi menerima HP ini. Tidak ada yang rusak: sandingkan lagi kapan pun kamu mau, atau hapus PC-nya di sini.
+fleet_title	Kelola HP
+fleet_mine	Hak HP ini
+fleet_me	HP ini
+fleet_add	Sandingkan HP lain
+fleet_add_hint	HP ini membuat kode QR yang memasukkan HP lain, dari mana saja lewat kotak surat Cloudflare-mu. Tidak perlu ada orang di depan PC. Setelah itu kamu bisa menjadikan HP baru admin, di daftar di bawah.
+fleet_add_scan	Di HP lain: buka aplikasi ini, ketuk “Tambah PC”, dan pindai kode QR ini. Kalau HP itu tidak di dekatmu, kirimi tautannya, yang ditempel di sana. Berikan hanya kepada orang yang kamu percaya, karena kode ini memasukkan sebuah HP.
+fleet_add_role	Hak HP baru
+fleet_add_minutes	Berlaku selama (menit)
+fleet_add_count	Jumlah HP yang boleh masuk
+fleet_add_go	Buat kode QR
+fleet_add_send	Kirim tautan
+d_places	Tempat berikutnya
+d_place_up	▲ %1$s sejak %2$s
+d_place_down	▼ %1$s sejak %2$s
+d_place_same	tidak berubah sejak %1$s
+d_place_estimated	Diperkirakan dari tempatmu, jammu, dan para pemain di puncak. Begitu kamu sudah naik selama sehari, kenaikanmu yang sebenarnya yang dihitung.
+d_place_measured	Dihitung dari kenaikanmu yang sebenarnya sejak %1$s.
+d_area_country	Negara
+d_area_region	Wilayah
+d_area_world	Dunia
+d_rank_ladder	Steam Ladder pada %1$s: mengenal %2$s jammu.
+d_ladder_ask	Tanya Steam Ladder lagi
+d_ladder_fresh	Steam Ladder membaca jammu lagi mulai %1$s.
+d_ladder_wait	Kamu bisa bertanya lagi pada %1$s.
+d_ladder_asking	Bertanya ke Steam Ladder …
+d_ladder_limit	Batas: %1$s dari %2$s permintaan dalam satu jam terakhir.
+d_ladder_key	Steam Ladder tidak menerima kuncinya.
+d_ladder_unknown	Steam Ladder tidak mengenal profil ini. Buka sekali di steamladder.com.
+d_ladder_throttled	Steam Ladder minta istirahat. Aplikasi mencoba lagi nanti.
+d_ladder_network	Steam Ladder sekarang tidak bisa dijangkau.
+boom_name	Mode penghancuran diri
+boom_warning	PERINGATAN! Mode ini memulai SELURUH PUSTAKAMU SEKALIGUS!! (Punyamu: %1$s aplikasi)
+boom_warning_real	PERINGATAN! Mode ini SUNGGUH-SUNGGUH MEMULAI SEMUA GAME TERPASANG, SEKALIGUS!! (Punyamu: %1$s game)
+boom_warning_both	PERINGATAN! Mode ini memulai SELURUH PUSTAKAMU SEKALIGUS!! (Punyamu: %1$s aplikasi, %2$s di antaranya SUNGGUHAN)
+boom_real_note	Game sungguhan terbuka lengkap dengan jendela, grafis, dan suara. Menghentikan akan menutupnya, kalau perlu dengan paksa: kemajuan yang belum disimpan akan hilang.
+boom_safe_title	Fiuh, kamu beruntung!
+boom_safe_text	Mode ini tidak bisa kamu mulai dari jauh. PC-mu tetap hidup.
+boom_safe_how	Siapa pun yang benar-benar mau harus mengizinkannya di PC: Pengaturan → Waktu bermain → Mode penghancuran diri.
+boom_safe_ok	Biarkan hidup
+boom_text	Ini bukan simulasi. Waktu bermainmu mungkin tersimpan, tetapi PC bisa macet atau tumbang dengan layar biru. Simpan semuanya dan tutup semua program lain SEBELUM kamu mulai.
+boom_unproven	Steam diketahui menghitung 32 game sekaligus. Apakah lebih dari itu dihitung, belum terbukti. Game yang kamu kecualikan, pinjam, atau masih bisa dikembalikan tidak ikut.
+boom_ram	Memori yang dibutuhkan: sekitar %1$s GB. Kosong sekarang: %2$s dari %3$s GB.
+boom_wait	“Mulai” terbuka dalam %1$s. Manfaatkan waktunya untuk menyimpan semuanya.
+boom_open	“Mulai” sudah terbuka. Semuanya sudah disimpan?
+boom_go	Mulai semuanya
+boom_stop	Akhiri penghancuran diri
+boom_live	%1$s dari %2$s berjalan, %3$s gagal, %4$s GB memori kosong
+boom_clearing	Bersiap: game yang berjalan ditutup, pengaturan dicadangkan …
+boom_stopping	Penghancuran diri diakhiri. Semua game ditutup …
+boom_crash_pc	Terakhir kali PC-nya tidak selamat.
+boom_crash_app	Terakhir kali programnya tidak selamat.
+boom_crash_facts	Mulai %1$s, bertahan %2$s, sampai %3$s dari %4$s game berjalan, memori kosong di akhir: %5$s, game terakhir dimulai: %6$s.
+boom_seen	Mengerti
+cards_open	Kartu trading
+cards_start	Mulai mengumpulkan
+cards_stop	Berhenti mengumpulkan
+cards_title	Kumpulkan semua kartu trading tersisa
+cards_loading	Membaca halaman lencanamu …
+cards_stopping	Pengumpulan kartu sedang dihentikan …
+cards_hint	Mengerjakan semua game yang masih punya kartu trading tersisa, menutupnya begitu kartu terakhir jatuh, lalu memulai yang berikutnya. Steam hampir tidak memberi kartu selagi banyak game berjalan, jadi mode sapu bersih memainkannya satu per satu.
+cards_hold_note	Waktu bermain dan Pencapaian dijeda selama kartu dikumpulkan, lalu lanjut sendiri.
+cards_state_warm	pemanasan, sisa %1$s
+cards_state_next	kartu berikutnya sekitar %1$s lagi
+cards_state_soon	kartu berikutnya sebentar lagi
+cards_state_wait	menunggu
+cards_sum	Game: %1$s · kartu yang masih akan datang: %2$s
+cards_sum_time	semua selesai sekitar %1$s lagi
+cards_sum_now	tiba kali ini: %1$s
+cards_sum_paused	dijeda
+cards_came	Kartu yang sudah tiba
+cards_came_none	Belum ada kartu yang tiba.
+cards_none	Tidak ada kartu trading tersisa.
+cards_paused	Dijeda selama kartu trading dikumpulkan
+cards_login	PC belum masuk ke Steam di bagian browser. Kamu bisa melakukannya di Free Packages.
+cards_col_drops	Kartu tersisa
+pty_title	%1$s tercapai!
+pty_joke_0	PC yang bekerja. Kamu yang dapat pujian.
+pty_joke_1	Tidak ada yang bertanya pada tagihan listrik bagaimana perasaannya soal ini.
+pty_joke_2	Di suatu tempat, sebuah kartu grafis minta cuti sehari.
+pty_line	%1$s tercapai pada %2$s
+pty_line_old	%1$s tercapai
+pty_show	Tampilkan gambar
+pty_window	Target yang tercapai
+pty_hint	Setiap target dirayakan sekali. Gambarnya tetap di perangkat ini sampai kamu menyimpan atau membagikannya.
+pty_share	Bagikan gambar
+pty_none	Belum ada target yang tercapai. Pesta pertamanya masih akan datang.
+pty_pic_total	Total waktu bermain di Steam
+pty_pic_days	%1$s tanpa jeda
+pty_pic_games	%1$s game dimainkan
+pty_form_wide	lebar
+pty_form_square	persegi
+pty_form_story	tegak
+pty_day	1 hari
+pty_days	%1$s hari
+d_chase	Kalkulator kejar-kejaran
+d_chase_pace	Jamku per hari
+d_chase_still	Kalau dia berhenti
+d_chase_same	Kalau mereka lanjut seperti sebelumnya
+d_chase_nonstop	Kalau dia menjalankannya 24/7
+d_chase_passed	sudah disalip
+d_chase_keeps	tidak pernah, selisihnya tetap
+d_chase_grows	tidak pernah, selisihnya membesar
+d_chase_unknown	laju tidak diketahui
+d_cost	Biaya listrik
+d_cost_today	Hari ini
+d_cost_week	7 hari terakhir
+d_cost_month	Bulan ini
+d_cost_year	Tahun ini
+d_cost_all	Semua yang tercatat
+d_cost_estimate	Diperkirakan dengan %1$s W dan %2$s per kWh.
+d_cost_typical	Ini nilai yang umum, bukan nilaimu. Masukkan nilaimu sendiri di pengaturan.
+d_cost_since	Dicatat sejak %1$s.
+d_cost_none	Belum ada waktu berjalan yang dicatat.
+d_cost_around	Siang dan malam, itu sekitar %1$s dalam 30 hari.
+d_cost_thousand	1.000 jam game berbiaya sekitar %1$s.
+d_cost_extra	Selama PC memang akan menyala, hanya %1$s W yang dihitung.
+wg_title	Widget layar utama
+wg_hint	Menampilkan di layar utamamu apa yang sedang dikerjakan PC, tanpa membuka aplikasi. Kamu juga bisa menahan tempat kosong di sana, mengetuk Widget, dan mencari SIA Remote.
+wg_add	Tambah widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Semuanya sekilas
+wg_main	PC utama
+wg_button	Tombol untuk mulai dan berhenti
+wg_button_ach	Widget hanya menghentikan pencapaian. Memulainya tetap di aplikasi, karena di sana ditanya dulu.
+wg_clear	Transparansi
+wg_size	Ukuran teks
+wg_games	Jumlah game paling banyak
+wg_order	Urutan game
+wg_order_soon	Yang hampir selesai dulu
+wg_order_far	Yang kemajuannya sedikit dulu
+wg_order_pc	Seperti di PC
+wg_value	Angka di samping setiap game
+wg_value_share	Persen
+wg_value_hours	Jam dan target
+wg_value_left	Sisa jam
+wg_fill	Sampul terisi sesuai kemajuan
+wg_name	Nama PC
+wg_time	Waktu angka diambil
+wg_refresh	Tombol untuk menyegarkan
+wg_now	Segarkan sekarang
+wg_tap	Ketukan membuka
+wg_tap_page	Halaman yang sesuai
+wg_tap_home	Halaman awal
+wg_every	Ambil angka baru
+wg_every_hint	Android bisa sedikit menggeser ini untuk menghemat baterai. Dengan pemberitahuan langsung aktif, widget juga diperbarui olehnya.
+wg_never	Hanya saat diketuk
+wg_spare	Jeda selama baterai lemah
+wg_off	PC tidak bisa dijangkau
+wg_as_of	Per %1$s
+wg_loading	Memuat …
+wi_closed	Tidak ada akses ke data aplikasi. Ketuk untuk melihat alasannya.
+wi_like_app	Seperti aplikasi
+wi_spare	Jeda dalam Mode Daya Rendah
+wi_how	Tahan tempat kosong di layar utama, ketuk Edit lalu Tambah Widget, dan cari SIA Remote. Nanti, tahan widget-nya dan pilih Edit Widget: setiap widget punya pengaturannya sendiri.
+wi_buttons	Tombolnya berfungsi tanpa membuka aplikasi. Widget hanya menghentikan pencapaian; memulainya tetap di aplikasi, karena di sana ditanya dulu.
+wi_every_hint	Widget bertanya sendiri ke PC-mu, setiap 30 menit kecuali kamu memilih lain. iOS yang menentukan waktu persisnya. Selama aplikasi terbuka, angkanya diteruskan.
+wi_ready	Siap
+wi_unsure	Mungkin tetap kosong
+ch_title	Messenger
+ch_hint	Menulis dari PC ke HP dan sebaliknya, berdua atau dalam grup. Tidak ada yang butuh. Tetap saja ada.
+ch_empty	Belum ada yang bisa dikirimi pesan. Pasangkan sebuah HP dan buka messenger di sana sekali.
+ch_no_msgs	Belum ada apa-apa di sini. Tulislah sesuatu yang bersejarah.
+ch_input	Pesan
+ch_send	Kirim
+ch_secret	Sangat rahasia
+ch_covered	Sangat rahasia. Ketuk untuk membaca.
+ch_burn	Hancurkan otomatis
+ch_burn_0	Tidak pernah
+ch_burn_10	10 detik
+ch_burn_60	1 menit
+ch_burn_3600	1 jam
+ch_burn_86400	1 hari
+ch_day_7	7 hari
+ch_day_14	14 hari
+ch_day_30	30 hari
+ch_day_90	90 hari
+ch_day_365	1 tahun
+ch_waiting	Menunggu
+ch_sent	Terkirim
+ch_failed	Tidak terkirim
+ch_read	Dibaca
+ch_group_new	Grup baru
+ch_group_name	Nama grup
+ch_group_edit	Edit grup
+ch_group_left	Kamu sudah tidak ada di grup ini.
+ch_group_owner	Hanya perangkat yang membuat grup yang bisa mengubahnya, atau yang pengaturannya sama dengan perangkat itu.
+ch_delete_chat	Hapus chat
+ch_delete_chat_ask	Hapus chat ini di perangkat ini? Yang lain tetap menyimpan punya mereka. Dengan ini kamu keluar dari grup.
+ch_delete_msg	Hapus pesan
+ch_delete_msg_ask	Hapus pesan ini? Kalau itu pesanmu sendiri, di perangkat lain juga ikut hilang.
+ch_copy	Salin
+ch_you	Kamu
+ch_gone	Perangkat ini sudah tidak dipasangkan. Kamu masih bisa membaca chatnya.
+ch_no_rights	PC tidak mengizinkan HP ini menulis.
+ch_number	Nomor keamanan
+ch_number_hint	Bandingkan angka ini di kedua perangkat. Kalau sama, tidak ada yang menyusup di tengah.
+ch_number_same	Nomornya sama
+ch_unchecked	Terenkripsi, nomor belum dibandingkan
+ch_checked	Terenkripsi dan sudah dibandingkan
+ch_key_new	%1$s menunjukkan kunci baru. Setelah pasang ulang itu wajar, selain itu mencurigakan. Tidak ada yang dikirim sampai kamu setuju.
+ch_key_accept	Terima kunci baru
+ch_safe	Apa yang dilindungi
+ch_safe_1	Setiap pesan disegel di perangkat pengirim dan hanya terbuka di perangkat penerima (HPKE dengan X25519 dan AES-256, ditandatangani Ed25519). Cloudflare tidak bisa membacanya, dan di antara dua HP, PC di tengahnya pun tidak.
+ch_safe_2	PC melihat siapa menulis ke siapa dan kapan, serta kira-kira seberapa banyak. Cloudflare hanya melihat ada sesuatu yang lewat.
+ch_safe_3	Kunci surat diganti secara berkala lalu dibuang. Apa yang direkam seseorang hari ini tidak bisa lagi dibuka beberapa minggu kemudian, bahkan dengan perangkat curian.
+ch_safe_4	Tidak dilindungi: perangkat yang terbuka atau terinfeksi, tangkapan layar, orang yang mengintip dari balik bahumu. Sampai kamu membandingkan nomor keamanan, kunci pertama dipercaya begitu saja. Komputer kuantum masa depan mungkin bisa membuka surat yang direkam.
+ch_safe_5	Belum ada pakar dari luar yang memeriksa messenger ini. Untuk kode peluncuran sungguhan, silakan tetap pakai telepon merah.
+ch_off_pc	Messenger dimatikan di PC.
+ch_missing	PC ini tidak menawarkan messenger. Butuh versi 2.5.8 atau lebih baru, koneksi terenkripsi, dan messenger yang diaktifkan di pengaturannya.
+ch_note_one	Pesan baru
+ch_note_from	Pesan baru dari %1$s
+ch_note_many	Pesan baru: %1$s
+ch_wipe	Musnahkan semua pesan
+ch_wipe_ask	Hapus semua pesan di perangkat ini? Tidak ada jalan kembali, bahkan bagi mata-mata.
+ch_earlier	Pesan sebelumnya
+chat_note	Pemberitahuan untuk pesan baru
+chat_note_off	Tidak ada
+chat_note_some	Hanya bahwa ada pesan
+chat_note_name	Siapa yang menulis
+chat_note_full	Teksnya juga
+chat_receipts	Beri tahu yang lain apa yang sudah kubaca
+chat_secret	Tutupi pesan baru (sangat rahasia)
+chat_burn	Pesan baru hancur sendiri setelah dibaca
+chat_key_days	Kunci surat baru setelah
+chat_keep_days	Hapus pesan di perangkat ini setelah
+ch_sync	Pengaturan sama di semua perangkat
+ch_sync_hint	Ubah pengaturan di sini dan yang lain ikut berubah, di messenger dan di semua yang kamu pilih di bawah. Tampilan, warna, login, dan folder selalu tetap di masing-masing perangkat. Antara PC dan HP-nya ini aktif sejak awal (disarankan); perangkat lain masing-masing bertanya sekali. Pada awalnya yang berlaku adalah pengaturan perangkat tempat kamu mengaktifkannya. Butuh versi 2.9.7 di semua perangkat.
+ch_sync_ask	“%1$s” ingin pengaturan yang sama di semua perangkat. Ikut serta dengan perangkat ini? Pengaturan di sini bisa berubah, tetapi tampilannya tidak.
+ch_sync_new	HP ini sekarang punya pengaturan yang sama dengan PC-mu. Tampilan dan warna tetap seperti di sini.
+ch_sync_ok	Bagus, biarkan begini
+ch_sync_undo	Batalkan, jangan ikut
+chat_sync_pick	Pilih apa yang dibagikan
+chat_sync_pick_sub	Dan lihat perangkat mana yang ikut
+ch_sync_yes	Ikut serta
+ch_sync_no	Tidak, terima kasih
+ch_sync_in	Ikut serta
+ch_sync_wait	Menunggu persetujuanmu di perangkat itu
+ch_sync_out	Tidak ikut
+ch_sync_invite	Tanyakan
+chat_sync_what	Dibagikan dari messenger
+chat_sync_more	Dibagikan dari pengaturan lain
+ch_sync_more	Selain messenger, sekarang pengaturan lain juga bisa sama di mana-mana, misalnya untuk log perubahan dan pembaruan. Kalau perangkat lain sudah membagikannya, pengaturan perangkat itu yang berlaku di sini.
+ch_sync_more_yes	Sertakan pengaturan lain
+ch_sync_need	Ini berjalan lewat messenger. Buka PC yang messengernya aktif.
+ch_sync_groups	Ubah grup dari perangkat mana pun
+ch_sync_sent	Perubahan dikirim ke “%1$s”, tempat grup ini dibuat, dan berlaku begitu perangkat itu menerimanya.
+ch_safe_6	Dengan pengaturan yang sama di semua perangkat, yang ikut serta saling memberitahukan pengaturannya, disegel seperti setiap pesan. Tidak ada yang ikut tanpa persetujuan di perangkat itu sendiri. Yang ikut juga bisa mengubah pengaturan untuk yang lain, misalnya kapan pesan lama dihapus.
+ch_day_1	1 hari
+ch_shut	Keychain saat ini tidak memberikan kunci obrolanmu. Buka kunci iPhone dan buka lagi aplikasinya. Tidak ada yang hilang.
+chat_shots	Tidak ada tangkapan layar obrolan
+chat_shade	Tutupi obrolan di pengalih aplikasi
+net_ask	Android bertanya sebelum sebuah aplikasi boleh menjangkau perangkat di jaringan rumahmu. Tanpa izin ini aplikasi tidak bisa menemukan PC-mu di rumah.
+net_state_offline	Tidak ada internet selama %s. Game terus berjalan.
+net_good	PC tadi offline, tetapi semuanya baik-baik saja
+net_good_sub	Game-nya bahkan tidak sadar.
+net_partly	PC tadi offline, dan ada yang terlewat oleh Steam
+net_partly_sub	Steam berkedip. Aplikasinya tidak.
+net_unsure	PC tadi offline, dan Steam diam saja soal itu
+net_unsure_sub	Tidak semuanya bisa diperiksa.
+net_off_for	Offline selama %s
+net_li_games	Game yang terus berjalan: %s
+net_li_time_ok	Waktu bermain sampai di Steam
+net_li_time_wait	Waktu bermain yang belum dilaporkan Steam, game: %s
+net_li_time_missing	Waktu bermain yang tidak sampai, menit: %s
+net_li_time_unsure	Waktu bermain yang tidak bisa diperiksa, game: %s
+net_li_time_short	Terlalu singkat untuk mengukur waktu bermain
+net_li_time_nokey	Waktu bermain tidak diperiksa: tidak ada kunci Steam Web API
+net_li_ach_ok	Pencapaian yang sampai: %s
+net_li_ach_wait	Pencapaian yang masih di jalan: %s
+net_li_ach_missing	Pencapaian yang tidak sampai: %s
+net_li_ach_unsure	Pencapaian yang tidak bisa diperiksa: %s
+net_li_catch_up	Aplikasi mengejar yang kurang
+net_li_free	Free Packages tadi menunggu dan sekarang lanjut
+net_close	Baiklah
+net_checking	PC tadi offline. Membandingkan dengan Steam …
+net_title	Internet terputus
+net_group	Internet dan alamat IP
+net_read	Tandai sudah dibaca
+net_hist	Internet terputus sejauh ini
+net_hist_none	Belum ada putus internet yang dicatat.
+net_hist_count	Kali terputus
+net_hist_total	Total offline
+net_hist_long	Terlama
+net_hist_off	PC saat ini tidak mencatat apa pun. Sakelarnya ada di pengaturan program PC di bagian Cache.
+net_hist_all	Tampilkan semua
+net_res_good	semuanya sampai
+net_res_partly	ada yang kurang
+net_res_unsure	tidak bisa diperiksa
+net_res_checking	masih dibandingkan
+net_ip_title	Alamat IP
+net_ip_pc	PC
+net_ip_phone	HP ini
+net_ip_wifi	Wi-Fi
+net_ip_lan	Kabel jaringan
+net_ip_home	Jaringan rumah
+net_ip_mobile	Data seluler
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Adaptor lain
+net_ip_public	Di internet
+net_ip_hint	"Di internet" adalah alamat yang dilihat situs web. Dengan VPN, alamat itu milik server VPN, bukan koneksi sendiri. Alamat lainnya hanya ada di dalam jaringan sendiri. Ketuk untuk menyalin alamat.
+net_ip_none	tidak ditemukan
+net_ip_copied	Alamat disalin
+net_ip_ask	Cari alamat di internet (bertanya ke Cloudflare)
+net_ip_share	Tampilkan alamat HP ini di PC
+net_old_pc	Program PC butuh v2.8.5 atau lebih baru untuk ini.
+pf_title	100 %% yang hilang
+pf_hint	Pengembang menambahkan pencapaian ke game yang sudah lama kamu tuntaskan, dan game itu diam-diam turun di bawah 100 %%. Program mengingat game sempurnamu, membandingkannya dengan Steam, dan memberi tahu saat itu terjadi. Dengan kunci Web API, Steam sendiri yang ditanya; tanpa itu hanya file klien Steam di PC ini yang dibaca, jadi sebagian perubahan muncul terlambat.
+pf_sum	Di 100 %%: %1$s, hilang: %2$s
+pf_none	Tidak ada game yang kehilangan 100 %%-nya. Para pengembang sedang baik-baik.
+pf_never	Belum diperiksa. Pemeriksaan pertama hanya mencatat apa yang hari ini di 100 %%; semua yang terjadi setelah itu dilaporkan.
+pf_look	Periksa sekarang
+pf_looking	Bertanya ke Steam tentang game sempurnamu …
+pf_net	Steam tidak menjawab. Dicoba lagi nanti.
+pf_hidden	Steam tidak menampilkan satu pun pencapaian yang terbuka. Apakah profilnya privat? Tidak ada yang diubah.
+pf_unlock	Buka lagi
+pf_ask	Serahkan ke mode pencapaian: %1$s. Mode itu benar-benar membuka pencapaian yang kurang di Steam, langsung kalau sedang berjalan, kalau tidak saat kamu memulainya lagi.
+pf_what_new	Pencapaian baru
+pf_what_gone	Diatur ulang
+pf_what_old	Belum terbuka sejak sebelum pemantauan
+pf_state_back	100 %% lagi sejak %1$s
+pf_state_free	Dengan mode pencapaian
+pf_state_wait	Menunggu sampai %1$s
+pf_state_hand	Menunggumu
+pf_checked	Terakhir diperiksa: %1$s
+pf_mute	Tidak ada pesan tentang game ini
+pf_unmute	Beri tahu aku lagi tentang game ini
+pf_muted	dibisukan
+hide_title	Game tersembunyi
+hide_btn	Sembunyikan game
+hide_back	Tampilkan lagi
+hide_back_all	Tampilkan lagi semuanya
+hide_none	Tidak ada game yang disembunyikan.
+hide_count	Tersembunyi: %1$d
+hide_hint	Game ini tidak ada di daftar. Tetap di-idle dan dihitung kecuali pengaturan PC-mu mengatakan lain.
+nw_title	Berita game-gamemu
+nw_game	Berita game ini
+nw_look	Periksa sekarang
+nw_read_all	Tandai semua sudah dibaca
+nw_unread	Hanya yang belum dibaca
+nw_stars	Hanya game berbintang
+nw_all	Semuanya
+nw_patch	Catatan patch
+nw_news	Berita
+nw_press	Media
+nw_web	Buka di Steam
+nw_star	Beri game ini bintang
+nw_unstar	Cabut bintangnya
+nw_mark_read	Tandai sudah dibaca
+nw_mark_unread	Tandai belum dibaca
+nw_sum	Kiriman: %1$s, belum dibaca: %2$s
+nw_progress	Game yang sudah ditanyakan: %1$s dari %2$s
+nw_reading	Bertanya ke Steam: %1$s dari %2$s …
+nw_empty	Belum ada apa-apa di sini. Pustaka besar butuh satu atau dua hari sampai setiap game ditanyakan sekali. "Periksa sekarang" mulai dari game yang kamu mainkan.
+nw_none	Steam tidak punya berita untuk game ini.
+nw_loading	Memuat teks …
+nw_no_text	Tidak ada teks untuk kiriman ini di sini. Halamannya di Steam menampilkannya.
+nw_cut	Kirimannya lebih panjang. Sisanya ada di Steam.
+nw_err_net	Steam tidak bisa dihubungi, dicoba lagi nanti
+nw_err_busy	Steam sedang tidak menjawab, program menunggu sebentar
+nw_err_changed	Steam menjawab berbeda dari yang diharapkan
+sp_sale	Menjual inventaris
+sp_state	%1$s dari %2$s ditawarkan
+sp_next	berikutnya dalam %1$s
+sp_rest	sedang istirahat, lanjut dalam %1$s
+sp_full	menunggumu: %1$s penawaran untuk dikonfirmasi di aplikasi Steam, lanjut kalau di bawah %2$s
+sp_held	dijeda
+sp_left	sisa sekitar %1$s
+sp_hold	Jeda
+sp_go_on	Lanjutkan
+sp_every	satu setiap %1$s dtk
+sp_title	Kecepatan
+iv_title	Tidak terlihat oleh teman
+iv_show	Tampilkan aku sekarang
+iv_hide	Sembunyikan aku lagi
+iv_unsure	(Steam tidak mengonfirmasinya.)
+iv_st_idle	Siap: statusmu berubah begitu ada yang di-idle.
+iv_st_busy	Statusmu sedang diubah …
+iv_st_hidden	Tersembunyi dari temanmu. Status Steam: %1$s.
+iv_st_back	Yang lama kembali dalam %1$s dtk.
+iv_st_skip	Kamu ditampilkan sampai putaran ini selesai. Setelah itu kamu disembunyikan lagi.
+iv_why_unknown	Steam tidak memberi tahu statusmu saat ini, jadi tidak ada yang disembunyikan: tidak ada yang bisa mengembalikannya. Pilih status tetap untuk sesudahnya.
+iv_why_refused	Steam tidak menerima statusnya. Teman-temanmu mungkin melihat game-gamenya.
+iv_why_open	Steam tidak bisa dihubungi untuk mengubah statusmu. Teman-temanmu mungkin melihat game-gamenya.
+iv_why_stuck	Status Steam-mu tidak bisa dikembalikan. Silakan pilih sendiri %1$s di daftar teman.
+iv_s_invisible	Tidak terlihat
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Pergi
+iv_s_busy	Sibuk
+pay_title	Harga yang dibayar
+pay_hint	Membaca riwayat pembelianmu sendiri dari Steam, jadi harga per jam dihitung dengan apa yang benar-benar kamu bayar. Ini butuh login web (sessionid dan steamLoginSecure). Program hanya membaca: tidak pernah membeli atau mengembalikan apa pun, dan daftarnya tetap di PC ini.
+pay_never	Riwayat pembelian belum pernah dibaca.
+pay_look	Baca riwayat pembelian
+pay_looking	Membaca riwayat pembelian …
+pay_sum	%1$s dibelanjakan · harga diketahui untuk %2$s game
+pay_refunded	%1$s dikembalikan
+pay_per_hour	%1$s per jam bermain
+pay_unknown	%1$s nama tidak cocok dengan game mana pun
+pay_err_login	Steam tidak mengenali login web. Silakan masuk lagi di Pengaturan (sessionid dan steamLoginSecure).
+pay_err_page	Halaman Steam terlihat berbeda dari yang diharapkan. Pembelian yang sudah dibaca tetap ada.
+pay_err_net	Steam tidak menjawab. Program mencoba lagi nanti.
+pay_err_other	Login web ini milik akun Steam yang berbeda dari pustaka ini.
+pay_refundable	Bisa dikembalikan
+pay_state_until	Pengembalian dana sampai %1$s
+pay_state_back	Dana kembali
+pay_state_unknown	Game tidak ditemukan
+pay_state_none	Bukan game-ku
+pay_state_extra	Ekstra untuk %1$s
+pay_kind_gift	Hadiah untuk seseorang
+pay_kind_ingame	Dibeli di dalam game
+pay_checked	Terakhir diperiksa: %1$s
+pay_phone	Apa yang kamu beli dan berapa harganya lalu dikirim dari PC ini ke HP-HP itu, hanya lewat jalur terenkripsi. Tidak ada data pembayaran yang dibaca atau dikirim.
+cw_title	Penjaga kartu
+cw_next	Pengecekan berikutnya: %1$s
+cw_soon	Pengecekan pertama beberapa menit lagi.
+cw_none_new	Tidak ada kartu trading baru sejak pengecekan terakhir.
+cw_why_play	Mulai begitu waktu bermain dan pencapaian selesai.
+cw_why_schedule	Menunggu jadwal.
+cw_why_refund	Menunggu: game ini masih bisa dikembalikan.
+cw_why_few	Menunggu sampai ada %1$s kartu tersisa.
+cw_why_stopped	Dihentikan manual: game ini istirahat sampai ada kartu baru atau kamu memulainya sendiri.
+cw_checked	Terakhir diperiksa: %1$s
+cw_off	Mati. Kamu bisa mengaktifkannya di pengaturan PC, di bawah kartu trading.
+wp_sum	%1$s game, %2$s sedang diskon, %3$s cocok
+wp_until	sampai %1$s
+wp_today	Hari ini: %1$s
+wp_low_ever	Harga terendah sepanjang masa: %1$s
+wp_low_seen	Harga terendah yang terlihat sejak %1$s: %2$s
+wp_col_low	Terendah
+wp_set	Harga keinginan
+wp_most	Paling tinggi
+wp_cut	Mulai dari diskon ini dalam %%
+wp_at_low	Pada harga terendahnya
+wp_mute	Jangan pernah beri tahu aku tentang game ini
+wp_own_hint	Salah satunya sudah cukup, 0 berarti tidak dihitung. Game dengan keinginannya sendiri tidak lagi mengikuti aturan untuk semua game.
+wp_clear	Hapus keinginan
+wp_silent	dibisukan
+wp_show_all	Semua
+wp_show_sale	Sedang diskon
+wp_show_fits	Cocok
+wp_show_own	Dengan keinginanku
+wp_title	Wishlist dan alarm diskon
+wp_look	Cek sekarang
+wp_looking	memuat wishlist dan harga …
+wp_err_net	Wishlist tidak bisa dimuat (jaringan?).
+wp_err_empty	Wishlist kosong atau privat – jadikan publik di Steam › Profil › Privasi, atau isi kunci Web API.
+wp_err_noid	SteamID64 tidak ditemukan – isi di Pengaturan.
+wp_checked	Terakhir diperiksa: %1$s
+wp_phone	Daftarnya datang dari PC-mu lewat jalur terenkripsi, dan HP tidak menyimpan apa pun darinya. Tidak pernah ada yang dibeli.
+sv_title	Save game
+sv_off	Cadangan otomatis mati. Kamu bisa mengaktifkannya di pengaturan PC.
+sv_show_all	Semua
+sv_show_auto	Otomatis
+sv_show_hand	Manual
+sv_count	Cadangan: %1$s, otomatis: %2$s
+sv_files	File: %1$s
+sv_none	Belum ada cadangan.
+sv_one	Cadangkan game ini sekarang
+sv_now	Cadangkan yang berubah
+sv_running	Mencadangkan save game …
+sv_waits	Menunggu kamu memainkan sebuah game.
+sv_cannot	Di sistem ini Steam tidak memberi tahu game mana yang sedang berjalan, jadi cadangan hanya dibuat dengan tombol.
+sv_result	Dicadangkan: %1$s (%2$s), tidak berubah: %3$s
+sv_problems	masalah: %1$s
+sv_tag_auto	Otomatis
+sv_tag_manual	Cadangan
+sv_tag_before	Sebelum pemulihan
+sv_err_nosteam	Folder Steam tidak ditemukan.
+sv_playing	Sebuah game sedang berjalan. Save game-nya dicadangkan saat kamu berhenti bermain.
+sv_err_failed	Cadangan tidak bisa dibaca atau ditulis. Log di PC menjelaskan alasannya.
+sv_phone	Dari PC-mu hanya datang nama, tanggal, dan ukuran, selalu lewat jalur terenkripsi, tidak pernah file. Cadangan dikembalikan di PC itu sendiri.
+sl_title	Level Steam
+sl_goal	Target
+sl_goal_next	Level berikutnya
+sl_goal_ten	Puluhan penuh berikutnya (etalase baru)
+sl_goal_own	Level pilihanku sendiri
+sl_own	Targetku: level
+sl_look	Tanya Steam sekarang
+sl_prices	Cari set lebih murah
+sl_reading	Menanyakan level-mu ke Steam …
+sl_now	Level %1$s · %2$s XP
+sl_left	%1$s XP ke level %2$s
+sl_pace	+%1$s XP dalam %2$s hari
+sl_when	dengan laju ini level %1$s pada %2$s
+sl_gives	Level %1$s berarti: %2$s tempat lebih banyak di daftar teman daripada di level 0, etalase: %3$s, booster pack %4$s %% lebih sering.
+sl_from	%1$s lencana: %2$s XP dari kartu, %3$s XP dari kartu foil, %4$s XP dari yang lain
+sl_rare	Lencana paling langkamu: %1$s, dimiliki %2$s orang
+sl_need	Level lencana yang kurang untuk level %1$s: %2$s
+sl_reached	Level %1$s sudah tercapai.
+sl_plan	Di daftar: %1$s, %2$s di antaranya tanpa membeli apa pun. Biaya: %3$s. Itu menjadi level %4$s.
+sl_held	Batas pengeluaranmu mengakhiri daftarnya di sini.
+sl_opened	Set yang halamannya di Steam sudah dibuka: %1$s. Set itu dibaca lagi sebelum pembelian berikutnya, jadi tidak ada yang dibeli dua kali.
+sl_unknown	Set tanpa harga yang diketahui: %1$s. Salah satunya mungkin lebih murah.
+sl_first	Kartumu belum pernah dibaca. “Cari set lebih murah” melakukannya.
+sl_login	Cara dengan kartu butuh login-mu di situs Steam di PC (tab Free Packages).
+sl_free	tidak ada yang perlu dibeli, buat di Steam
+sl_old	harga sudah lama
+sl_err_noid	Tidak diketahui ini akun Steam milik siapa. Masukkan SteamID64-mu (Pengaturan → Akun).
+sl_err_key	Steam tidak menerima kunci Web API.
+sl_err_net	Steam tidak menjawab. Program mencoba lagi nanti.
+sl_err_private	Steam tidak menampilkan lencana untuk akun ini. Profilnya harus publik.
+sl_err_nokey	Ini butuh kunci Steam Web API-mu (Pengaturan → Akun).
+ck_title	Pemeriksaan Steam
+ck_hint	Steam kadang membangun ulang halamannya tanpa bilang apa-apa, lalu ada bagian di program ini yang tetap kosong. Pemeriksaan ini mengajukan ke Steam setiap pertanyaan yang pernah diajukan program dan memberi tahu jawaban mana yang berubah. Ini hanya membaca: tidak ada yang dibeli, dijual, atau diklaim.
+ck_look	Periksa sekarang
+ck_copy	Salin laporan
+ck_running	Steam sedang ditanya …
+ck_step	Pertanyaan %1$s dari %2$s: %3$s
+ck_sum_good	%1$s dari %2$s jawaban sesuai harapan
+ck_sum_changed	berbeda: %1$s
+ck_sum_trouble	tanpa jawaban yang bisa dipakai: %1$s
+ck_sum_skipped	tidak ditanyakan: %1$s
+ck_col_uses	Yang membutuhkannya
+ck_col_good	Terakhir baik
+ck_slow_tag	lambat
+ck_s_new	Belum ditanyakan
+ck_p_price	Harga di toko
+ck_p_search	Pencarian game gratis
+ck_p_market	Harga di pasar
+ck_p_library	Game-mu dan jam bermainnya
+ck_p_level	Level dan lencanamu
+ck_p_friends	Daftar temanmu
+ck_p_history	Riwayat pembelianmu
+ck_p_badges	Halaman lencanamu dengan kartu yang tersisa
+ck_s_ok	Sesuai harapan
+ck_s_changed	Steam menjawab berbeda
+ck_s_down	Steam sedang gangguan
+ck_w_changed	Steam mungkin membangun ulang sesuatu. Yang membutuhkan jawaban ini bisa tetap kosong sampai ada pembaruan program. Laporan yang disalin membantu memperbaikinya.
+ck_w_down	Gangguannya ada di Steam. Terutama pada hari Selasa, Steam merawat server-servernya.
+ck_g_public	Terbuka untuk semua orang
+ck_g_key	Dengan kunci Web API-mu
+ck_g_login	Dengan login-mu di situs Steam
+ck_at	Terakhir diperiksa: %1$s
+ck_phone	Halaman ini hanya menampilkan jawaban mana yang sesuai harapan, tidak pernah isinya.
+sh_title	Tangkapan layar
+sh_off	Penyalinan otomatis mati. Kamu bisa mengaktifkannya di pengaturan PC.
+sh_show_all	Semua
+sh_show_open	Belum disalin
+sh_show_saved	Disalin
+sh_count	Di Steam: %1$s, disalin: %2$s
+sh_kept	Dihapus di Steam, tapi masih ada sebagai salinan: %1$s
+sh_none	Belum ada tangkapan layar. Di dalam game, Steam mengambilnya dengan F12.
+sh_now	Salin gambar baru sekarang
+sh_running	Menyalin tangkapan layar …
+sh_result	Disalin: %1$s (%2$s)
+sh_problems	masalah: %1$s
+sh_sum	Tangkapan layar di Steam: %1$s, disalin: %2$s
+sh_err_nosteam	Folder Steam tidak ditemukan.
+sh_err_account	Tidak jelas gambar-gambar ini milik akun Steam yang mana. Silakan masukkan SteamID-mu di pengaturan.
+sh_on	PC-mu menyalin tangkapan layar baru dengan sendirinya.
+sh_err_full	Drive untuk salinan hampir penuh, jadi tidak ada lagi yang disalin.
+sh_err_failed	Tangkapan layar tidak bisa disalin. Log di PC menjelaskan alasannya.
+sh_phone	Dari PC-mu hanya datang nama, angka, tanggal, dan ukuran. Gambar kecil bisa diizinkan di PC, di “Remote HP”.
+sh_phone_pics	Dari PC-mu hanya datang gambar kecil, lewat jalur terenkripsi, dan HP ini tidak menyimpannya. Yang besar tetap di PC.
+sh_no_pics	PC-mu menyimpan gambarnya untuk dirinya sendiri. Yang kecil bisa kamu izinkan di sana, di “Remote HP”.
+rm_title	Kosongkan ruang
+rm_look	Periksa sekarang
+rm_reading	Membaca game yang terpasang …
+rm_all_drives	Semua drive
+rm_drive	%1$s: %2$s kosong dari %3$s
+rm_need	kurang %1$s ke %2$s
+rm_fine	tidak ada yang harus pergi, %1$s seharusnya kosong
+rm_left	sisa: %1$s
+rm_picks	game yang ditandai: %1$s (%2$s)
+rm_short	itu masih kurang %1$s
+rm_pick	Bisa dihapus
+rm_never	Jangan pernah sarankan
+rm_again	Sarankan lagi
+rm_played	Terakhir benar-benar dimainkan
+rm_hours	Jam sendiri
+rm_backup	Cadangan save game
+rm_backup_none	tidak ada
+rm_date_lately	dalam 2 minggu terakhir
+rm_date_idled	tidak diketahui, sejak itu di-idle
+rm_date_none	tidak pernah, sejauh yang diketahui
+rm_err_nosteam	Folder Steam tidak ditemukan.
+rm_err_stopped	Belum diperiksa.
+rm_show_picks	Saran
+rm_show_could	Semua yang bisa dihapus
+rm_show_all	Semua game yang terpasang
+rm_keep_tool	Tetap: dibutuhkan Steam
+rm_keep_running	Tetap: sedang berjalan
+rm_keep_updating	Tetap: sedang diperbarui
+rm_keep_never	Tetap: kamu yang bilang
+rm_keep_recent	Tetap: belum lama dimainkan
+rm_keep_fresh	Tetap: baru, belum dicoba
+rm_keep_hours	Tetap: banyak jam sendiri
+rm_keep_small	Tetap: terlalu kecil untuk membantu
+rm_on	PC-mu mengawasi drive-nya.
+rm_off	PC-mu tidak mengawasi drive-nya. Kamu bisa mengaktifkannya di pengaturannya.
+rm_err_failed	Drive tidak bisa dibaca. Log di PC menjelaskan alasannya.
+rm_phone	PC-mu mengirim nama drive-nya, ruang kosongnya, serta nama, ukuran, jam sendiri, terakhir dimainkan, dan cadangan save game dari setiap game. Tanpa folder, dan HP ini tidak menyimpan apa pun darinya. Game hanya dicopot di PC, oleh Steam.
+dy_title	Buku harian bermain
+dy_look	Hitung ulang jam sungguhan
+dy_reading	Menghitung jam sungguhan …
+dy_failed	Jam pustakamu belum ada. Muat daftar game di PC, lalu lihat lagi.
+dy_off	Buku harian dimatikan, tidak ada yang dicatat.
+dy_watch	Di sistem ini Steam tidak memberi tahu game mana yang berjalan, jadi sesi tidak bisa dicatat. Jam sungguhan pustakamu tetap berfungsi.
+dy_now	Sekarang berjalan: %1$s, sejak %2$s (%3$s)
+dy_since	Buku harian dimulai pada %1$s.
+dy_empty	Tidak ada yang kamu mainkan sendiri dalam waktu ini.
+dy_sum	Dimainkan sendiri: %1$s
+dy_days	hari dengan bermain: %1$s
+dy_most	sesi terpanjang: %1$s
+dy_before	rentang yang sama sebelumnya: %1$s
+dy_library	Seluruh pustakamu: Steam berkata %1$s jam, %2$s jam di antaranya di-idle, %3$s jam tersisa sebagai benar-benar dimainkan.
+dy_unknown	Idle sebelum %1$s tidak diketahui dan dihitung sebagai bermain.
+dy_sessions	Sesi
+dy_longest	Sesi terpanjang
+dy_last	Terakhir dimainkan
+dy_own	Total jam sungguhan
+dy_idled	Di antaranya idle
+dy_steam	Jam di Steam
+dy_played	Dimainkan
+dy_period_today	Hari ini
+dy_period_week	7 hari
+dy_period_month	30 hari
+dy_period_year	Satu tahun
+dy_period_all	Semuanya
+dy_show_games	Game
+dy_show_days	Hari
+dy_show_sessions	Sesi
+dy_show_library	Jam sungguhan pustaka
+dy_phone	PC-mu mengirim kapan kamu memainkan game apa dan berapa lama, serta jam pustakamu. HP ini tidak menyimpan apa pun darinya. Sesi hanya bisa dihapus di PC.
+tr_title	Lemari piala
+tr_points	Pencapaian paling langka dari seluruh pustakamu. Steam memberi tahu berapa persen dari semua pemain yang punya masing-masing. Makin langka, makin banyak poin: 1 poin kalau semua orang punya, 100 poin di 1 %%, 1000 poin mulai 0,1 %% ke bawah.
+tr_look	Tanya Steam sekarang
+tr_reading	Steam sedang ditanya …
+tr_progress	Sedang bertanya ke Steam: %1$s dari %2$s game
+tr_at	Per %1$s.
+tr_never	Steam belum pernah ditanya.
+tr_sum	Pencapaian: %1$s · poin: %2$s · game: %3$s · di antaranya di 100 %%: %4$s
+tr_first	sampai %1$s
+tr_step	%1$s sampai %2$s
+tr_left_out	Game yang tidak disertakan karena opsi: %1$s
+tr_empty	Belum ada apa-apa di sini.
+tr_own	Hanya game tanpa bantuan program ini
+tr_own_hint	Melewati setiap game yang pernah dijalankan atau diselesaikan mode pencapaian, sejauh yang diingat program ini.
+tr_rare	Langka (sampai 5 %%)
+tr_rarest	Yang paling langka
+tr_col_points	Poin
+tr_show_rarest	Pencapaian paling langka
+tr_show_games	Game
+tr_show_news	Baru ditambahkan
+tr_err_nokey	Ini butuh kunci Steam Web API-mu (Pengaturan → Akun).
+tr_err_noid	Tidak diketahui ini akun Steam milik siapa. Masukkan SteamID64-mu (Pengaturan → Akun).
+tr_err_nogames	Pustakanya belum dimuat.
+tr_err_key	Steam tidak menerima kunci Web API.
+tr_err_net	Steam tidak menjawab. Program mencoba lagi nanti.
+tr_err_limit	Steam sudah cukup ditanya untuk saat ini. Bisa dilanjutkan dalam 15 menit.
+tr_err_changed	Steam menjawab, tetapi tidak lagi menyebut seberapa langka pencapaiannya.
+tr_err_private	Steam tidak menampilkan pencapaian. Atur "Detail game" ke Publik di pengaturan privasi Steam-mu.
+tr_phone	PC-mu bertanya ke Steam dan mengirim daftarnya. HP ini tidak menyimpan apa pun darinya.
+pl_title	Tumpukan memalukan
+pl_look	Hitung ulang
+pl_reading	Tumpukannya sedang dihitung …
+pl_failed	Jam pustakamu belum ada. Muat daftar game di PC, lalu lihat lagi.
+pl_empty	Tumpukannya kosong. Entah kamu sudah selesai, atau kamu tidak menghitung dengan jujur.
+pl_sum	Game di tumpukan: %1$s, sisa waktu: %2$s
+pl_unknown	tanpa waktu yang diketahui: %1$s
+pl_pace	dengan %1$s jam seminggu itu butuh %2$s
+pl_never	dengan tempomu sekarang: tidak akan pernah
+pl_trend	sejak %1$s: %2$s game
+pl_share	Tamat: %1$s %%
+pl_no_times	Belum ada waktu tamat yang diketahui. Masukkan kunci IGDB gratis di pengaturan pustaka, atau klik kanan sebuah game untuk mengetik waktunya.
+pl_order	Urutan: %1$s. Bisa diubah di pengaturan.
+pl_own	Jam sendiri
+pl_need	Waktu tamat
+pl_left	Sisa waktu
+pl_played	Terakhir benar-benar dimainkan
+pl_mark	Atur status …
+pl_date_lately	dalam 2 minggu terakhir
+pl_date_idled	tidak diketahui, sejak itu di-idle
+pl_date_none	tidak pernah, sejauh yang diketahui
+pl_order_near	Yang paling jauh dimainkan dulu
+pl_order_short	Sisa waktu tersedikit dulu
+pl_order_old	Yang paling lama menunggu dulu
+pl_order_long	Sisa waktu terbanyak dulu
+pl_show_next	Apa yang ditamatkan berikutnya
+pl_show_all	Semua game
+pl_state_new	Belum disentuh
+pl_state_going	Sedang dimainkan
+pl_state_stalled	Telantar
+pl_state_done	Tamat
+pl_state_full	Dikuasai
+pl_state_dropped	Menyerah
+pl_state_endless	Tidak pernah tamat
+pl_state_auto	Tentukan otomatis
+pl_phone	PC-mu mengirim game apa yang tidak pernah kamu sentuh atau tidak pernah kamu tamatkan, dan berapa lama waktunya. HP ini tidak menyimpan apa pun darinya.
+dn_title	Unduhan Steam
+dn_look	Periksa sekarang
+dn_failed	File unduhan Steam tidak bisa dibaca.
+dn_none	Semuanya sudah terbaru, tidak ada yang perlu diunduh Steam.
+dn_open	Belum selesai: %1$s
+dn_of	%1$s dari %2$s
+dn_left	sisa %1$s
+dn_off	Tidak ada yang mengawasi unduhan; itu dimatikan di pengaturan.
+dn_wait	Memberi jalan untuk unduhan Steam
+dn_way_on	Idle memberi jalan.
+dn_way_until	Paling lambat sampai %1$s.
+dn_way_now	Beri jalan sekarang
+dn_way_stop	Lanjutkan idle
+dn_held_now	Steam menunggu karena ada yang berjalan.
+dn_rule_yes	Steam boleh mengunduh selama game berjalan.
+dn_rule_no	Steam tidak mengunduh selama game berjalan. Kamu bisa mengizinkannya di Steam di bawah Pengaturan, Unduhan.
+dn_rule_hours	Pembaruan hanya antara %1$s dan %2$s.
+dn_rule_limit	Dibatasi ke %1$s di Steam.
+dn_done_sum	Selesai: %1$s · %2$s semuanya · yang terbesar: %3$s (%4$s)
+dn_done_none	Belum ada yang selesai sejak daftar ini dimulai.
+dn_state_running	Mengunduh
+dn_state_unpacking	Sedang dipasang
+dn_state_held	Tertahan: ada yang berjalan
+dn_state_waiting	Menunggu
+dn_state_paused	Dijeda di Steam
+dn_planned	Direncanakan Steam untuk %1$s
+dn_install	Baru
+dn_update	Pembaruan
+dn_phone	PC-mu mengirim nama dan ukuran dari apa yang sedang dan sudah dimuat Steam. HP ini tidak menyimpan apa pun darinya.
+go_title	Tidak dijual lagi
+go_hint	Game-gamemu yang menghilang dari toko Steam. Kamu tetap memilikinya dan bisa terus memainkannya, tetapi orang lain tidak bisa lagi membelinya di sana. Steam tidak memberi tahu kapan itu terjadi, jadi tanggalnya adalah hari saat program ini menyadarinya.
+go_look	Tanya Steam sekarang
+go_reading	Steam sedang ditanya …
+go_progress	Sedang bertanya ke Steam: %1$s dari %2$s game
+go_at	Per %1$s.
+go_never	Steam belum pernah ditanya.
+go_empty	Belum ada apa-apa di sini.
+go_sum	Tidak dijual lagi: %1$s dari %2$s game.
+go_waiting	Sekarang tidak ditemukan, pemeriksaan kedua yang menentukan: %1$s.
+go_since	Sejak
+go_before	sebelum %1$s
+go_wish	di wishlist-mu
+go_show_all	Semua
+go_show_news	Baru disadari
+go_state_unsold	Tidak dijual lagi
+go_state_page	Halaman toko hilang
+go_state_region	Tidak di negaramu
+go_state_back	Dijual lagi
+go_err_nogames	Pustakanya belum dimuat.
+go_err_net	Steam tidak menjawab. Program mencoba lagi nanti.
+go_err_limit	Steam sudah cukup ditanya untuk saat ini. Bisa dilanjutkan dalam 15 menit.
+go_err_changed	Toko Steam saat ini hampir tidak mengatakan apa pun tentang game-gamemu, atau bilang sebagian besar sudah hilang. Itu kemungkinan besar hanya gangguan sesaat, jadi tidak ada yang dicatat.
+go_phone	PC-mu bertanya ke Steam dan mengirim daftarnya. HP ini tidak menyimpan apa pun darinya.
+ad_title	DLC game-gamemu
+ad_hint	Menunjukkan DLC mana yang belum kamu punya, berapa harganya hari ini, dan mana yang sedang diskon. Program ini tidak pernah membeli apa pun; ia hanya membuka halaman toko.
+ad_progress	Sedang bertanya ke Steam: %1$s dari %2$s game dan DLC
+ad_sum	DLC yang belum dimiliki: %1$s di %2$s game, %3$s di antaranya sedang diskon.
+ad_sum_cost	Semuanya bersama: %1$s.
+ad_sum_save	Semuanya bersama: %1$s, bukan %2$s.
+ad_unsure	PC ini tidak tahu DLC mana yang kamu punya, karena daftar lisensi Steam tidak ada. Jadi daftarnya juga memuat beberapa yang sudah kamu punya.
+ad_show_all	Semua yang kurang
+ad_show_sale	Diskon
+ad_show_free	Gratis
+ad_show_news	Baru
+ad_show_games	Game
+ad_state_free	gratis
+ad_state_soon	diumumkan
+ad_state_off	tidak bisa dibeli
+ad_have	%1$s dari %2$s
+ad_left	Kurang
+ad_err_changed	Toko Steam sekarang nyaris tidak menjawab soal DLC. Kemungkinan besar cuma tersedak, jadi daftar terakhir tetap dipakai.
+ln_title	Opsi peluncuran
+ln_hint	Opsi peluncuran Steam dari semua game-mu dalam satu daftar, untuk dibaca, diubah, dan dikembalikan. Opsi itu hanya ada di PC ini, jadi PC baru mulai tanpanya. Steam menulis file itu sendiri saat ditutup, jadi perubahan menunggu sampai Steam ditutup.
+ln_phone	Hanya untuk dibaca: opsi peluncuran bisa memulai program apa pun, jadi hanya diubah di PC. Kata sandi dan kunci di dalamnya dihitamkan, game tersembunyi tidak ikut.
+ln_look	Baca ulang
+ln_reading	Membaca file Steam …
+ln_at	Per %1$s.
+ln_never	File Steam belum dibaca.
+ln_empty	Tidak ada game di daftar ini.
+ln_sum	%1$s dari %2$s game punya opsi peluncuran
+ln_waits	Perubahan yang menunggu: %1$s. Ditulis begitu Steam ditutup.
+ln_waits_hand	Perubahan yang menunggu: %1$s. Tutup Steam, lalu tekan “Tulis sekarang”.
+ln_will	akan menjadi: %1$s
+ln_will_none	akan dihapus
+ln_show_set	Dengan opsi peluncuran
+ln_show_planned	Menunggu
+ln_show_odd	Tampak aneh
+ln_hint_quote	ada tanda kutip yang terbuka
+ln_hint_twice	ada kata yang muncul dua kali
+ln_hint_command	%%command%% tidak ada
+ln_hint_linux	hanya berfungsi di Linux
+ln_err_nosteam	Folder Steam tidak ditemukan.
+ln_err_noaccount	Belum ada yang masuk ke Steam di PC ini.
+ln_err_nofile	File Steam yang berisi opsi peluncuran tidak ada atau tidak bisa dibaca.
+ln_err_changed	File Steam terlihat berbeda dari yang diharapkan. File itu tidak disentuh.
+ln_err_write	File Steam tidak bisa ditulis. File itu tidak berubah, perubahannya tetap menunggu.
+ln_err_running	Steam masih berjalan. Tutup dulu, kalau tidak Steam akan menimpa perubahannya.
+pn_title	Jumlah pemain
+pn_hint	Berapa orang di seluruh dunia yang sedang memainkan game-mu saat ini. Steam hanya pernah menyebut angka saat ini. Apa yang biasa dan angka tertinggi berasal dari catatan program ini sendiri, jadi makin hari makin baik.
+pn_look	Tanya Steam sekarang
+pn_reading	Steam sedang ditanya …
+pn_progress	Sedang bertanya ke Steam: %1$s dari %2$s game
+pn_at	Per %1$s.
+pn_never	Steam belum pernah ditanya.
+pn_empty	Belum ada apa-apa di sini.
+pn_sum	Pemain sekarang: %1$s di %2$s game-mu.
+pn_sum_empty	Game tanpa satu jiwa pun: %1$s.
+pn_sum_alone	Game yang seluruh komunitasnya adalah PC-mu: %1$s.
+pn_waiting	Jauh dari biasanya, pemeriksaan kedua yang menentukan: %1$s.
+pn_usual	Biasanya
+pn_peak	Tertinggi terlihat
+pn_show_all	Semua
+pn_show_news	Baru disadari
+pn_state_crowd	Ramai
+pn_state_alive	Hidup
+pn_state_tiny	Hampir tidak ada orang
+pn_state_alone	Hanya kamu
+pn_state_empty	Tidak ada orang
+pn_state_unknown	Steam tidak menghitungnya
+pn_state_wake	Terbangun
+pn_state_fall	Mulai tertidur
+pn_err_nogames	Pustakanya belum dimuat.
+pn_err_net	Steam tidak menjawab. Program mencoba lagi nanti.
+pn_err_limit	Steam sudah cukup ditanya untuk saat ini. Bisa dilanjutkan dalam 15 menit.
+pn_err_changed	Steam menjawab dengan cara yang tidak dipahami program ini. Dicoba lagi nanti.
+pn_phone	PC-mu bertanya ke Steam dan mengirim daftarnya. HP ini tidak menyimpan apa pun darinya.
+cf_title	Save game di Steam Cloud
+cf_hint	Banyak game menyimpan save game di server Steam. Di sini kamu melihat game yang mana, berapa file, dan seberapa besar, juga untuk game yang tidak terpasang. Program bisa menaruh salinannya di folder di PC ini. Program hanya membaca: di cloud tidak ada yang diubah, dihapus, atau diunggah.
+cf_sum	Di cloud: %1$s game, %2$s file, %3$s. Dengan salinan terbaru: %4$s.
+cf_progress	Menyalin: %1$s dari %2$s game. %3$s
+cf_now	Salin file baru sekarang
+cf_these	Salin file game ini
+cf_copy	Salinan
+cf_none	belum ada
+cf_new	%1$s, berubah sejak itu
+cf_show_all	Semua game
+cf_show_open	Tanpa salinan terbaru
+cf_show_absent	Tidak terpasang
+cf_show_gone	Hanya ada di salinanku
+cf_err_page	Halaman Steam terlihat berbeda dari yang diharapkan. Tidak ada yang diubah.
+cf_err_failed	Ada yang salah saat menyalin dari Steam Cloud. Rinciannya ada di log di PC.
+cf_phone	HP melihat game beserta jumlah dan ukuran filenya, tidak pernah nama file atau isinya. Salinan selalu masuk ke PC. Game tersembunyi tidak ikut.
+jo_title	Catatan game
+jo_hint	Catat sampai mana kamu bermain, beri nilai gamenya, dan tandai apakah kamu sudah selesai dengannya. Catatannya tetap di folder program ini dan tidak pernah dikirim ke Steam.
+jo_empty	Belum ada catatan. Pilih "Semua", pilih sebuah game, dan tulis yang pertama.
+jo_sum	Game dengan catatan: %1$s
+jo_sum_rated	dinilai: %1$s, rata-rata %2$s
+jo_show_noted	Dengan catatan
+jo_show_pinned	Disematkan
+jo_show_rated	Dinilai
+jo_show_open	Selesai, belum dinilai
+jo_text	Sampai mana kamu bermain? Apa yang mau kamu lakukan berikutnya?
+jo_no_rating	Tanpa nilai
+jo_pin	Sematkan di atas
+jo_date	Sisipkan tanggal
+jo_clear	Hapus catatan dan nilai
+jo_letters	%1$s dari %2$s karakter
+jo_show_all	Semua
+jo_note	Catatan
+jo_rating	Nilai
+jo_at	Diubah
+jo_state	Status
+jo_auto	Tentukan otomatis
+jo_phone	Catatanmu ada di PC-mu. HP ini menampilkannya dan tidak menyimpan satu pun.
+jo_failed	PC tidak menyimpan ini. Teksmu masih ada di sini: salin dulu sebelum kamu membuka catatannya lagi.
+jo_demo_1	Berhenti di jembatan dengan dua penjaga. Berikutnya: cari kunci di ruang bawah tanah.
+jo_demo_2	Simpan sebelum bosnya. Aku serius.
+jo_demo_3	Tamat. Akhirnya tidak masuk akal, kambingnya luar biasa.
+os_title	Game dari toko lain
+os_hint	Menampilkan apa yang kamu miliki di Epic, GOG, Amazon, dan lainnya, dan apa di antaranya yang juga kamu miliki di Steam atau masih ingin kamu beli di sana. Yang dibaca hanya file launcher di PC ini: tanpa login, tanpa internet, dan tidak ada yang diubah di sana.
+os_look	Baca lagi sekarang
+os_reading	File launcher sedang dibaca …
+os_at	Per %1$s.
+os_never	Belum ada yang dibaca.
+os_failed	Gagal membaca. Daftar lama tetap ada.
+os_empty	Belum ada apa-apa di sini.
+os_sum	%1$s game dari toko lain, %2$s di antaranya juga di Steam, %3$s di wishlist Steam-mu.
+os_library	di pustakamu
+os_wish	di wishlist-mu
+os_maybe	mungkin %1$s
+os_here	Terpasang
+os_show_all	Semua
+os_show_steam	Juga di Steam
+os_show_wish	Di wishlist Steam
+os_show_only	Hanya di toko lain
+os_show_twice	Di beberapa toko lain
+os_show_here	Terpasang
+os_state_ok	%1$s game
+os_state_missing	tidak ditemukan di PC ini
+os_state_broken	sekarang tidak bisa dibaca, %1$s game dari terakhir kali
+os_phone	PC-mu membaca file-nya dan mengirim daftarnya. HP ini tidak menyimpan apa pun darinya.
+cp_title	Program untuk game-gamemu
+cp_hint	Perekaman, obrolan suara, pengelola mod: program ini mulai saat kamu sungguh-sungguh bermain, dan ditutup lagi setelah kamu selesai. Game yang hanya idle tidak dihitung. Yang ditutup hanya yang dimulai dari sini.
+cp_no_watch	Di sistem ini Steam tidak memberi tahu game mana yang berjalan, jadi tidak ada yang mulai sendiri. Kamu tetap bisa memulai program secara manual.
+cp_paused	Dimatikan di pengaturan: tidak ada yang mulai sendiri.
+cp_more	dan %1$s lagi
+cp_games_but	Semua game kecuali %1$s
+cp_games_none	Belum ada game dipilih
+cp_after	%1$s dtk kemudian
+cp_state_running	berjalan
+cp_state_ready	siap
+cp_state_off	mati
+cp_when_start	Bersama game
+cp_when_stop	Setelah game
+cp_end_leave	Biarkan terbuka
+cp_end_close	Tutup dengan sopan
+cp_end_force	Tutup, kalau perlu dengan paksa
+cp_what_started	dimulai
+cp_what_there	sudah berjalan
+cp_what_closed	ditutup
+cp_what_forced	ditutup paksa
+cp_what_stays	tidak mau ditutup
+cp_what_missing	file atau folder tidak ditemukan
+cp_what_denied	sistem tidak mengizinkannya
+cp_what_admin	minta hak administrator
+cp_what_args	ada tanda kutip yang tidak ditutup di opsi peluncuran
+cp_what_broken	tidak mau terbuka
+cp_games_all	Semua game
+cp_past	Riwayat
+cp_state_waiting	menunggu
+cp_state_failed	tidak mau terbuka
+cp_empty	Belum ada program. Program ditambahkan di PC, di "Program untuk game-mu".
+cp_phone	File dan folder tetap di PC-mu. HP ini bisa mengaktifkan atau mematikan sebuah program, tapi tidak bisa memulainya.
+mo_title	Mod Workshop
+mo_hint	Mod-mu yang mana yang punya pembaruan, dan mana yang lenyap dari Workshop. Kalau sebuah mod hilang di sana, cepat atau lambat Steam juga menghapusnya dari PC ini. Program bisa lebih dulu menaruh salinan mod-mu di sebuah folder. Yang disalin hanya apa yang sudah diunduh Steam, dan tidak ada yang diubah di folder Steam.
+mo_sum	Di PC ini: %1$s mod untuk %2$s game, %3$s. Hilang dari Workshop: %4$s. Dengan salinan terbaru: %5$s.
+mo_progress	Menyalin: %1$s dari %2$s mod. %3$s
+mo_now	Salin mod baru sekarang
+mo_this	Salin mod ini
+mo_web	Halaman Workshop
+mo_none	Tidak ada mod dari Workshop di PC ini. Beberapa game lama menyimpan mod-nya di folder sendiri, dan program ini tidak melihatnya.
+mo_show_all	Semua mod
+mo_show_gone	Lenyap
+mo_show_waits	Pembaruan belum ada di sini
+mo_show_fresh	Baru diperbarui
+mo_show_since	Berubah sejak terakhir kamu main
+mo_show_left	Hanya ada di salinanku
+mo_state_gone	lenyap
+mo_state_unsure	sekarang tidak bisa ditemukan
+mo_state_lost	lenyap, juga dari PC ini
+mo_state_waits	ada pembaruan, belum di sini
+mo_state_fresh	baru diperbarui
+mo_state_unknown	belum ditanyakan
+mo_state_ok	terbaru
+mo_state_left	tidak lagi dilanggan
+mo_err_page	Jawaban Steam terlihat berbeda dari yang diharapkan. Tidak ada yang diubah.
+mo_err_doubt	Steam bilang semua mod-mu lenyap sekaligus. Kemungkinan besar itu hanya gangguan sesaat, jadi daftarnya tetap seperti semula.
+mo_err_nosteam	Folder Steam tidak ditemukan.
+mo_err_failed	Ada yang salah saat menyalin mod. Detailnya ada di log di PC.
+mo_phone	HP melihat mod dengan status dan ukurannya, tidak pernah melihat folder di PC ini. Salinan selalu berakhir di PC. Game tersembunyi tetap tersembunyi.
+road_title	Remote HP di luar rumah (tanpa VPN)
+road_hint	Di rumah aplikasi berbicara langsung dengan PC. Di luar rumah ia memakai kotak surat di akun Cloudflare-mu sendiri; hanya HP ini dan PC yang bisa membaca apa yang lewat di sana.
+road_auto	Pilih sendiri (disarankan)
+road_home	Hanya langsung (jaringan rumah atau VPN)
+road_only	Hanya lewat kotak surat
+road_none	Belum disiapkan di PC: Pengaturan → "Di rumah dan di luar".
+road_ready	HP ini tahu jalannya dan boleh keluar rumah.
+road_direct	Terhubung langsung.
+road_relay	Terhubung lewat kotak suratmu.
+road_offline	Kotak suratnya menjawab, tapi PC-nya tidak. PC-nya mati atau tidak punya internet.
+road_key	PC punya kode penyandingan baru. Buka aplikasi sekali di rumah atau sandingkan PC lagi.
+road_limit	Batas harian gratis kotak suratmu sudah habis. Dimulai lagi tengah malam UTC.
+road_gone	Kotak suratnya hilang atau disiapkan ulang. Buka aplikasi sekali di rumah, lalu ia mengenal yang baru. Atau pindai kode QR “Di rumah dan di luar” di PC.

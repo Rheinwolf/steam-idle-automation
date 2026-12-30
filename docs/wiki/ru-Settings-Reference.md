@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | пусто | ключ Steam Web API (необязательно, 32 символа) |
 | `steam_id` | авто | ваш 17-значный SteamID64 |
-| `language` | авто | язык программы: пусто = язык системы (иначе английский) или один из `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; действует после перезапуска (1.4.0) |
+| `language` | авто | язык программы: пусто = язык системы (иначе английский) или один из `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; действует после перезапуска (1.4.0) |
 | `language_autofetch` | вкл | Загружать недостающие языки автоматически. Выбранный язык, устаревший после обновления и язык телефона, который о нём просит. Если выключено, только по вашей команде. (3.6.0) |
 | `setup_show` | `first` | Показывать помощник настройки: `first` (Только в первый раз), `always` (При каждом запуске), `never` (Никогда). Он шаг за шагом проходит по главным настройкам. При автозапуске и после обновления сам никогда не открывается. (2.9.1) |
 | `steam_path` | авто | папка Steam |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Загрузки Steam – Хранить список … дней (0 = всегда) [0–3650] (3.4.6) |
 | `dl_desktop` | вкл | Загрузки Steam – Сообщение на этом ПК (3.4.6) |
 | `dl_phone` | вкл | Загрузки Steam – Сообщение на телефоне (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | сохранения (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Искать и их сохранения (рекомендуется) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Игры, которые вы сами добавили в Steam (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Также скрытые в Steam (2.5.5) |

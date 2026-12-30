@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "packaging"))
 
+import languages  # noqa: E402
 import linux_setup  # noqa: E402
 import macos_setup  # noqa: E402
 
@@ -109,7 +110,7 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertIn("Cancelled.", self._run(stdin="n\n", rc=1))
         self.assertIn("Cancelled.", self._run(rc=1))  # nobody there to answer
         self.assertFalse(app.exists())
-        self.assertIn("new install (9.9.9)", self._run(stdin="\n"))
+        self.assertIn("new installation (9.9.9)", self._run(stdin="\n"))
         self.assertEqual((app / ".sia-version").read_text().strip(), "9.9.9")
         (app / ".sia-version").write_text("9.9.8\n")
         self.assertIn("update 9.9.8 → 9.9.9", self._run("--yes"))
@@ -146,8 +147,8 @@ class LinuxRunSetupTest(unittest.TestCase):
 
     def test_window_opens_and_installs_through_setup_sh(self):
         out = self._run(DISPLAY=":99")
-        self.assertIn("opening the Setup window", out)
-        self.assertNotIn("Install it now", out)
+        self.assertIn("Opening the Setup window", out)
+        self.assertNotIn("now? [Y/n]", out)
         args = (self.home / "ui-args").read_text()
         self.assertIn("--version 9.9.9 --arch " + ("arm64" if ARCH == "arm64" else "x64"), args)
         status = (self.home / "status").read_text().splitlines()
@@ -180,6 +181,23 @@ class LinuxRunSetupTest(unittest.TestCase):
         self.assertEqual(self._languages(), ["de", "en", "fr", "zh-CN", "zh-TW"])
         self._run("--yes", "--languages", "en")
         self.assertEqual(self._languages(), ["en"])
+
+    def test_speaks_every_language_of_the_program(self):
+        """v3.6.3: before that the questions were English for everybody."""
+        for code in languages.setup_codes():
+            text = languages.load(code)["setup"]
+            with self.subTest(code=code):
+                out = self._run("--lang", code, stdin="n\n", rc=1)
+                self.assertIn(text["setup_sh_new"].format(version="9.9.9"), out)
+                self.assertIn(text["setup_sh_cancelled"], out)
+                self.assertNotRegex(out, r"\{\w+\}")
+        self.assertIn("Abgebrochen.", self._run(stdin="nein\n", rc=1, LC_ALL="de_AT.UTF-8"))
+        for answer in ("j", "Ja", "y"):
+            self.assertIn("ist bereit.\n\nDu startest", self._run(stdin=f"{answer}\n\n", LC_ALL="de_AT.UTF-8"))
+        self._run(DISPLAY=":99", LC_ALL="zh_HK.UTF-8")             # the window speaks the same one
+        self.assertIn("--lang zh-TW", (self.home / "ui-args").read_text())
+        self._run("--lang", "PT_br", DISPLAY=":99")
+        self.assertIn("--lang pt-BR", (self.home / "ui-args").read_text())
 
     def test_nobody_loses_a_language_with_the_first_update(self):
         """Before v3.6.0 every language was inside the program and nothing says which one is used."""
@@ -270,8 +288,10 @@ exit
 
 class MacSetupNamesTest(unittest.TestCase):
     def test_the_readme_in_the_dmg_names_the_app(self):
-        text = macos_setup.README.format(version="9.9.9", python_app=macos_setup.PYTHON_APP)
+        text = macos_setup.readme("9.9.9")
         self.assertIn("Drag SteamIdleAutomation.app into", text)
+        for language in languages.catalog():                      # v3.6.3
+            self.assertIn(f"--- {language['name']} ---", text)
 
     def test_release_ships_desktop_setups(self):
         wf = ((ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")

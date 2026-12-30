@@ -20,7 +20,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 
-[![Languages](https://img.shields.io/badge/Languages-17-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
@@ -33,7 +33,7 @@
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **한국어** · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **한국어** · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
 > ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
 
@@ -172,7 +172,7 @@ Steam Idle Automation은 Windows, macOS, Linux용 **하나의 프로그램**이�
 2. **Claude 연결** → **Claude에서 확장 프로그램 열기**을(를) 클릭하고 Claude에서 *설치*를 확인하세요. 다른 AI 앱: **다른 AI 앱…**에서 앱을 고르고 표시된 텍스트를 복사하세요.
 3. 창에 램프 세 개가 있으며, Claude가 연결되면 세 번째가 초록색이 됩니다. Claude에게 물어보세요: *"내 Steam 라이브러리는 얼마나 진행됐어?"*
 
-- **항상 (읽기 전용):** 세 모드의 상태와 남은 시간 · 큰 목록(수천 개 게임)을 이름·상태·진행률·시간·남은 도전 과제로 검색 · 목록 통계 · 모든 목록에서 게임 찾기 · 로그(비밀 정보 제거) · 이벤트(실행 완료, 목표 도달, 패키지 추가) · 17개 언어로 된 이 설명서.
+- **항상 (읽기 전용):** 세 모드의 상태와 남은 시간 · 큰 목록(수천 개 게임)을 이름·상태·진행률·시간·남은 도전 과제로 검색 · 목록 통계 · 모든 목록에서 게임 찾기 · 로그(비밀 정보 제거) · 이벤트(실행 완료, 목표 도달, 패키지 추가) · 22개 언어로 된 이 설명서.
 - **「제어 허용」 시에만:** 플레이 시간·도전 과제·Free Packages 시작/중지 · 라이브러리 다시 불러오기 · 동시 게임 수 · 게임 하나 시작/중지. 도전 과제는 채팅에서 당신의 *예*가 추가로 필요합니다: AI가 먼저 물어봐야 합니다.
 - **기본값은 꺼짐.** 제어는 별도의 두 번째 스위치입니다(한 번 확인).
 - **127.0.0.1에서만** 대기 – 네트워크나 인터넷에서는 접근할 수 없습니다.
@@ -558,6 +558,7 @@ steam-idle serve playtime
 | 3.6.0 | 언어마다 따로 된 파일 | ✅ |
 | 3.6.1 | 원하는 글꼴로: 60종 포함, 1,800종 이상은 클릭 한 번으로 | ✅ |
 | 3.6.2 | 언어는 그대로, 분리한 드라이브의 모드도 그대로, 프로그램은 확실하게 시작 | ✅ |
+| 3.6.3 | 새로운 언어 다섯 가지: 인도네시아어, 베트남어, 태국어, 벵골어, 우르두어 | ✅ |
 
 ## 커뮤니티
 

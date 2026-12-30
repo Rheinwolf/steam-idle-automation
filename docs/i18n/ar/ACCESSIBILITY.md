@@ -1,6 +1,6 @@
 # إمكانية الوصول
 
-> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · **العربية** · [हिन्दी](../hi/ACCESSIBILITY.md)
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · **العربية** · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md)
 
 > ℹ️ هذه ترجمة. النسخة الإنجليزية هي المعتمدة.
 
@@ -10,7 +10,7 @@
 - **الألوان:** تصاميم داكنة بتباين نص قوي.
 - **لوحة المفاتيح:** يمكن الوصول إلى الوظائف الرئيسية بلوحة المفاتيح (Tab وEnter والمسافة والأسهم في الجداول).
 - **نصوص واضحة:** لغة قصيرة وبسيطة وشروحات عند تمرير الفأرة.
-- **اللغات:** الإنجليزية والألمانية في البرامج؛ الوثائق بـ 17 لغة.
+- **اللغات:** البرنامج وبرنامج الإعداد وتطبيقات الهاتف والوثائق بـ 22 لغة.
 - **التحجيم:** تتبع البرامج تحجيم الشاشة في Windows وmacOS وLinux.
 - **تطبيق الهاتف:** يتبع حجم خط النظام في Android وiPhone.
 

@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.3] – 2026-12-30
+
+### Nouveau – Cinq langues de plus à lire et à parler
+- **Les commandes vocales aussi :** les applications comprennent maintenant l'indonésien, le vietnamien, le thaï, le bengali et l'ourdou, si la reconnaissance vocale de ton téléphone connaît la langue (Android et iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Corrigé – Les listes du PC sont justes

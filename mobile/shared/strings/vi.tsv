@@ -1,0 +1,1822 @@
+app_name	SIA: Remote Control
+pcs_title	Các PC của bạn
+pcs_empty	Chưa ghép đôi PC nào. Trên PC, hãy mở Cài đặt → Điều khiển từ điện thoại, bật nó lên và quét mã QR.
+add_pc	Thêm PC
+pair_title	Ghép đôi PC
+pair_scan	Quét mã QR
+pair_or_manual	…hoặc nhập bằng tay
+pair_link	Liên kết từ PC (http://…/?t=…)
+pair_host	Địa chỉ (IP hoặc tên)
+pair_port	Cổng
+pair_code	Mã ghép đôi
+pair_connect	Kết nối
+pair_checking	Đang kiểm tra…
+pair_tailscale	Điện thoại này không ở trong Wi-Fi của PC, hay có VPN chắn đường? Trên PC, hãy mở Cài đặt → Điều khiển từ điện thoại → “Ở nhà và khi ra ngoài” và quét mã QR đó. Cần có hộp thư trong tài khoản Cloudflare của bạn. Nếu cả hai thiết bị có Tailscale thì địa chỉ 100.x của PC cũng dùng được.
+err_offline	Không liên lạc được với PC. Nó có bật và ở cùng mạng không? Khi ra ngoài thì cần hộp thư hoặc Tailscale.
+err_vpn	PC không trả lời, và trên điện thoại này đang bật VPN. VPN thường chặn đường tới PC trong Wi-Fi của chính bạn. Cách khắc phục: chọn “Ở nhà và khi ra ngoài” trên PC rồi quét mã QR đó, hoặc cho phép kết nối mạng nội bộ (LAN) trong ứng dụng VPN, hoặc tạm dừng VPN trong lúc ghép đôi. VPN trên PC cũng có thể là nguyên nhân.
+err_invite	Mã QR này không còn hiệu lực. Hãy tạo mã mới trên PC.
+err_auth	Mã ghép đôi sai. Hãy ghép đôi lại PC.
+err_locked	Quá nhiều mã sai. Hãy chờ một phút rồi thử lại.
+err_api	PC này nói phiên bản điều khiển mới hơn. Vui lòng cập nhật ứng dụng này.
+err_server	PC trả lời: %1$s
+err_link	Trông không giống liên kết hay địa chỉ ghép đôi.
+err_scan	Không dùng được máy quét. Hãy nhập liên kết hoặc mã bằng tay.
+tab_home	Tổng quan
+tab_lists	Danh sách
+tab_log	Nhật ký
+tab_settings	Cài đặt
+sec_playtime	Thời gian chơi
+sec_achievements	Thành tựu
+sec_free	Gói miễn phí
+sec_library	Thư viện
+state_live	đang chạy
+state_standby	chờ sẵn
+state_idle	đã dừng
+k_active	Đang chạy
+k_open	Còn lại
+k_eta	Thời gian còn lại
+k_waiting	Đang chờ
+k_claimed	Đã nhận
+k_session	Lượt chạy này
+progress_done	%1$d%% · xong %2$d/%3$d
+ach_progress	đã mở khóa %1$d / %2$d
+start	Chạy
+stop	Dừng
+reload_library	Tải lại thư viện
+lib_titles	%1$d tựa game
+lib_loading	đang tải…
+lib_source	Nguồn: %1$s
+free_no_session	Đăng nhập Steam chưa được thiết lập trên PC.
+free_pause_until	đến %1$s
+active_title	Đang chạy
+nothing_running	Hiện không có gì đang chạy.
+ach_confirm_title	Mở khóa thành tựu?
+ach_confirm_text	Việc này mở khóa thành tựu thật trên tài khoản Steam của bạn. Không thể hoàn tác.
+ach_confirm_ok	Mở khóa
+cancel	Hủy
+f_all	Tất cả
+f_running	Đang chạy
+f_open	Còn lại
+f_done	Xong
+f_checked	Đã kiểm tra
+f_skipped	Bỏ qua
+f_waiting	Đang chờ
+f_claimed	Đã nhận
+f_cooldown	Thời gian chờ
+search_hint	Tên hoặc ID ứng dụng
+load_more	Tải thêm
+list_count	%1$d mục
+st_running	đang chạy
+st_queued	trong hàng đợi
+st_done	xong
+st_excluded	bị loại trừ
+st_waiting	đang chờ
+st_claiming	đang nhận
+st_cooldown	thời gian chờ
+st_claimed	đã nhận
+st_skipped	bỏ qua
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d thành tựu
+slots	Số game cùng lúc
+notifications	Thông báo
+notifications_text	Kiểm tra PC này khoảng 15 phút một lần và báo cho bạn khi có gì đó xong hoặc dừng.
+forget_pc	Gỡ PC này
+forget_confirm	Gỡ %1$s khỏi điện thoại này? Bạn có thể ghép đôi lại bất cứ lúc nào.
+remove	Gỡ
+offline_banner	Mất kết nối – đang thử lại…
+sent	Đã gửi
+game_toggle	Chạy hoặc dừng game này
+about	Giới thiệu
+app_version	Phiên bản ứng dụng %1$s · API điều khiển v1
+pc_program	Chương trình trên PC
+app_desktop	Ứng dụng máy tính
+app_phone	Ứng dụng điện thoại
+n_channel	Hoạt động của PC
+n_started	%1$s đã chạy
+n_finished	%1$s đã xong – không còn gì để làm
+n_stopped	%1$s đã dừng khi vẫn còn việc
+n_standby	%1$s đang chờ game mới
+n_game_finished	%1$s đã đạt mục tiêu
+n_free_claimed	Đã thêm %1$d gói miễn phí mới
+n_free_many	%1$d gói miễn phí mới đã về 💸
+n_games_many	%1$d game đã đạt mục tiêu 🎮
+nt_direct	Đi thẳng từ PC vào ứng dụng này, bạn không cần ứng dụng nào khác.
+nt_what	Báo cho tôi về những gì?
+nt_free	Gói miễn phí mới
+nt_game	Một game đã đạt mục tiêu
+nt_done	Mọi thứ đã xong, không còn gì để làm
+nt_stopped	Đã dừng dù vẫn còn việc
+nt_standby	Đang chờ game mới
+nt_started	Có gì đó đã được chạy
+nt_news	Tin khác từ PC: sự kiện Steam, giá, mất internet …
+nt_when_hint	Cho gói miễn phí mới và game đã xong. Gộp nghĩa là một thông báo duy nhất, như “29 gói miễn phí mới đã về 💸”. Áp dụng cho mọi điện thoại của PC này; mọi tin khác đến ngay.
+nt_other_android	Trên Android bạn không cần cái này: ứng dụng này tự báo cho bạn mọi thứ. ntfy chỉ dành cho ai muốn nhận thông báo mà không cần ứng dụng này.
+nt_other_ios	Chỉ cần trên iPhone nếu thông báo phải đến ngay: iOS chỉ thỉnh thoảng cho ứng dụng này nhìn qua.
+nt_when	Khi nào thì gửi thông báo?
+nt_way_calm	Gộp lại, ngay khi không còn gì mới (khuyên dùng)
+nt_way_every	Gộp lại, theo khoảng cách cố định
+nt_way_daily	Gộp lại, mỗi ngày một lần
+nt_way_each	Ngay lập tức, từng cái một (nhiều thông báo)
+nt_quiet	Không có gì mới trong (phút)
+nt_max	Nhưng chờ không quá (phút)
+nt_every	Khoảng cách (phút)
+nt_hour	Vào giờ này (0–23)
+err_cert	Chứng chỉ của PC không khớp với mã QR. Hãy quét lại mã QR hiện tại trên PC.
+conn_cert	PC đưa ra chứng chỉ mới mà điện thoại này không xác minh được. Hãy ghép đôi lại PC (Thêm PC).
+fp_title	So vân tay
+fp_text	PC hiện vân tay của nó trong Cài đặt → Điều khiển từ điện thoại. Chỉ tiếp tục nếu nó bắt đầu giống hệt:
+fp_ok	Giống nhau – kết nối
+enc_on	Đã mã hóa
+enc_off	Chưa mã hóa (bật "Mã hóa" trên PC)
+offline_alarm_text	Báo động khi PC này ngoại tuyến: trước đó nó có trả lời rồi mất liên lạc luôn (mất điện, sập máy, Windows khởi động lại để cập nhật).
+offline_after	Báo động sau
+minutes_n	%1$d phút
+n_offline	Mất liên lạc đã %1$d phút – PC còn bật không?
+n_back	Đã liên lạc lại được
+n_channel_offline	Báo động PC ngoại tuyến
+settings_title	Cài đặt ứng dụng
+start_title	Màn hình đầu tiên
+start_hint	Ứng dụng mở ra ở màn hình nào.
+start_auto	Tự động – vào thẳng PC khi chỉ hiện một cái
+start_overview	Luôn là tổng quan các PC
+start_last	PC dùng gần nhất
+start_pc	Mở thẳng %1$s
+ov_show	Hiện tổng quan các PC
+ov_hint	Khi tắt, ứng dụng luôn mở bằng PC chính của bạn và mũi tên ở góc trên bên trái biến mất. Các PC khác và “Thêm PC” khi đó nằm trong tab Cài đặt.
+main_pc	PC chính
+via_home	Mạng nhà
+via_direct	Trực tiếp
+via_now	Kết nối qua: %1$s
+shown_title	Các PC trong tổng quan
+shown_hint	PC bị ẩn vẫn được ghép đôi và vẫn gửi thông báo.
+hidden_show	Hiện %1$d PC đang ẩn
+hidden_hide	Ẩn chúng lại
+ios_recommended	(khuyên dùng)
+ios_stop_confirm	Thật sự dừng %1$s?
+ios_design	Giao diện
+ios_design_hint	Ứng dụng trông thế nào. Không ép buộc gì: các giá trị khuyên dùng chỉ được đánh dấu.
+ios_advanced	Nâng cao
+ios_look	Kiểu hiển thị
+ios_look_auto	Tự động
+ios_look_glass	Kính Liquid Glass
+ios_look_material	Kính mờ
+ios_look_solid	Thẻ đặc
+ios_look_glass_note	Liquid Glass cần iOS 26. iPhone này chạy iOS %1$s, nên dùng kính mờ.
+ios_glass_variant	Kính
+ios_glass_regular	Bình thường
+ios_glass_clear	Trong suốt
+ios_tint	Nhuộm kính theo màu trạng thái
+ios_accent	Màu nhấn
+ios_acc_steam	Xanh Steam
+ios_acc_purple	Tím
+ios_acc_green	Xanh lá
+ios_acc_orange	Cam
+ios_acc_pink	Hồng
+ios_acc_teal	Xanh mòng két
+ios_background	Nền
+ios_bg_aurora	Cực quang chuyển động
+ios_bg_gradient	Dải màu đứng yên
+ios_bg_art	Ảnh bìa của game đang chạy
+ios_bg_plain	Một màu
+ios_scheme	Sáng hay tối
+ios_scheme_dark	Tối
+ios_scheme_light	Sáng
+ios_scheme_system	Theo iPhone
+ios_haptics	Rung khi chạm
+ios_interactive	Kính phản ứng khi chạm
+ios_morph	Hiệu ứng kính biến hình
+ios_radius	Độ bo góc
+ios_spacing	Khoảng cách giữa các thẻ
+ios_bg_speed	Tốc độ chuyển động của nền
+ios_tab_minimize	Thu nhỏ thanh tab khi cuộn (iOS 26)
+ios_accessory	Thanh trạng thái phía trên các tab (iOS 26)
+ios_covers	Hiện ảnh bìa game
+ios_progress	Kiểu hiện tiến độ
+ios_progress_ring	Vòng tròn
+ios_progress_bar	Thanh
+ios_refresh	Làm mới mỗi
+ios_seconds_n	%1$d s
+ios_log_lines	Số dòng nhật ký
+ios_log_size	Cỡ chữ nhật ký
+ios_confirm_stop	Hỏi trước khi dừng
+ios_reset_design	Đặt giao diện về mức khuyên dùng
+ios_preview	Xem trước
+ios_done	Xong
+d_store	Trang cửa hàng
+d_share	Chia sẻ liên kết cửa hàng
+notify_blocked_ios	iOS đang chặn thông báo của ứng dụng này. Vui lòng cho phép trong Cài đặt.
+d_old_pc	PC của bạn vẫn chạy phiên bản %1$s. Hãy cập nhật để thấy mọi chi tiết ở đây.
+d_done_of	xong %1$d/%2$d
+d_of_n	trên %1$s
+d_games	game
+d_games_n	%1$d game
+d_hours	Tổng số giờ
+d_tripwire	Dây bẫy
+d_events	Sự kiện Steam
+d_wait_own	Đang chờ: chính bạn đang chơi
+d_wait_device	Đang chờ: tài khoản của bạn đang chơi trên thiết bị khác
+d_wait_schedule	Đang chờ lịch hẹn
+d_wait_steam	Đang chờ Steam
+d_tw_ok	Steam đếm đúng (đã kiểm tra %1$d game)
+d_tw_bad	Steam đếm ít hơn mong đợi
+d_tw_no_key	Cần khóa Steam Web API trên PC
+d_tw_error	Steam không trả lời lần kiểm tra gần nhất
+d_tw_wait	Lần kiểm tra đầu tiên vẫn đang chạy
+d_tw_off	Đã tắt
+d_tw_idle	Sẽ kiểm tra ngay khi có game chạy
+d_tw_hint	PC so đồng hồ của chính nó với thời gian chơi Steam báo. Nếu hai bên lệch nhau, bạn sẽ thấy ở đây.
+d_ev_items	đã gom %1$d/%2$d vật phẩm
+d_ev_none	Hiện không có sự kiện nào
+d_ev_dates	Các ngày
+d_rate	%1$d giờ chơi mỗi giờ
+d_schedule	Lịch hẹn
+d_sched_on	Được phép đến
+d_sched_off	Tạm dừng đến
+d_stats	Thống kê
+d_perfect	Game đã hoàn thành
+d_started	Đã bắt đầu
+d_ach_avg	Trung bình
+d_played_sub	đã chơi %1$s, chưa bao giờ mở %2$s
+d_buckets	Game theo thời gian chơi
+d_buckets_unit	Số giờ đã chơi
+d_nonstop	Nếu chơi liền một mạch
+d_days_n	%1$s ngày
+d_two_weeks	Hai tuần gần nhất
+d_avg	Trung bình mỗi game
+d_value	Giá trị thư viện
+d_regular	Giá thường
+d_now	Giá hôm nay
+d_lowest	Giá thấp nhất từng có
+d_shame	Chưa bao giờ chơi
+d_per_hour	Giá mỗi giờ
+d_at_goal	Game đạt mức giá mong muốn
+d_top	Chơi nhiều nhất
+d_closest	Gần đạt mức giá mong muốn
+d_worst	Đắt nhất mỗi giờ
+d_more	Hiện thêm
+d_less	Hiện ít hơn
+d_per_day	khoảng %1$s giờ mỗi ngày
+d_goals	Các mục tiêu tiếp theo
+d_rank_all	Tất cả
+d_rank_paid	Chỉ game trả phí
+d_rank_now	%1$d game đang góp thêm vào ngay lúc này
+d_checked	Lần kiểm tra gần nhất
+d_goal	Mục tiêu
+d_left	Còn
+d_price	Giá
+d_paid	Bạn đã trả
+d_zero_at	Đạt mức giá mong muốn ở
+d_length	Thời gian phá đảo
+d_beat_main	Cốt truyện chính
+d_beat_extra	Cốt truyện và phần phụ
+d_beat_full	Mọi thứ
+d_own	Giá trị của riêng bạn
+d_proton_native	Chạy nguyên bản
+d_proton_platinum	Bạch kim
+d_proton_gold	Vàng
+d_proton_silver	Bạc
+d_proton_bronze	Đồng
+d_proton_borked	Không chạy được
+d_reports	%1$d báo cáo từ người chơi
+d_kind_free	Game miễn phí
+d_kind_app	Phần mềm
+d_kind_family	Từ gia đình bạn
+d_protected	%1$d cái được Steam bảo vệ và không mở khóa được
+d_ach_all	Tất cả
+d_ach_got	Đã mở khóa
+d_ach_open	Còn lại
+d_ach_hidden	Thành tựu ẩn
+d_ach_none	Ở đây không có thành tựu
+d_tap_reveal	Chạm để xem
+ios_app_name	SIA: Remote Control
+ios_not_valve	Không phải sản phẩm chính thức của Valve. Steam là nhãn hiệu của Valve Corporation.
+ios_what_title	Ứng dụng này làm gì
+ios_what_text	Đây là điều khiển từ xa cho chương trình miễn phí Steam Idle Automation trên PC của chính bạn. Chương trình khiến Steam tính thời gian chơi cho game của bạn mà không ai phải chơi, có thể mở khóa thành tựu và có thể nhận game miễn phí. Ứng dụng này cho biết nó đang làm gì và chạy hoặc dừng nó.
+ios_terms_text	Quy định của Steam không cho phép kiểu tự động hóa này. Steam có thể hạn chế tài khoản của bạn. Bạn tự chịu rủi ro khi dùng.
+ios_demo_start	Thử bản demo
+ios_demo_hint	Hiện mọi trang với một PC bịa và các game tưởng tượng. Không có gì được gửi tới Steam hay PC thật, và một giây được tính là một phút.
+ios_demo_banner	Demo · dữ liệu bịa
+ios_demo_pc	PC demo
+ios_demo_done	Xong (chỉ trong bản demo)
+ios_privacy	Chính sách quyền riêng tư
+ios_source	Mã nguồn trên GitHub
+login_title	Đăng nhập Steam bằng điện thoại
+login_plain	Đăng nhập bằng điện thoại chỉ hoạt động qua kết nối mã hóa. Hãy bật mã hóa cho điều khiển từ điện thoại trên PC.
+login_needed	“%1$s” đã bị đăng xuất khỏi Steam và Free Packages đang chờ.
+login_none	“%1$s” chưa đăng nhập Steam.
+login_open	Phê duyệt trong ứng dụng Steam
+login_again	Mở lại ứng dụng Steam
+login_renew	Gia hạn đăng nhập Steam
+login_starting	PC đang hỏi Steam …
+login_wait	Đang chờ bạn phê duyệt trong ứng dụng Steam …
+login_check	Steam hiện thiết bị “%1$s”. Chỉ phê duyệt nếu chính bạn vừa chạm ở đây.
+login_scanned	Đã mở trong ứng dụng Steam. Giờ hãy phê duyệt ở đó.
+login_finishing	Đã phê duyệt. PC đang đăng nhập …
+login_done	Xong, “%1$s” đã đăng nhập lại Steam.
+login_offline	PC hiện không liên lạc được với Steam và tiếp tục thử.
+login_noapp	Ứng dụng Steam không mở. Hãy cài nó, đăng nhập ở đó rồi chạm lại.
+lv_title	Màn hình khóa và Dynamic Island
+lv_on	Hiện Hoạt động trực tiếp khi PC đang chạy
+lv_button	Nút dừng
+lv_clock	Đồng hồ chạy của game tiếp theo
+lv_hint	Nó bắt đầu khi bạn mở ứng dụng và ở lại tối đa tám giờ. Đồng hồ tự đếm; các con số khác theo sau khi iOS cho ứng dụng kiểm tra, thường vài lần mỗi giờ.
+lv_sentence	%1$s đạt %2$d phần trăm, đã xong %3$d/%4$d game.
+lv_left	Còn khoảng %1$s.
+lv_nothing	Hiện không có gì đang chạy.
+lv_stop	Dừng tất cả
+lv_old	Tính đến %1$s
+ios_haptic_strength	Độ mạnh của rung
+w_title	Tiến độ
+w_text	PC của bạn đã đi được bao xa và những game nào đang chạy.
+w_choice	Hiện những gì
+w_covers	Hiện ảnh bìa
+w_open_once	Hãy mở ứng dụng một lần để lấp đầy widget.
+w_no_group	Bản ứng dụng này được ký mà không có ngăn kéo chung cho ứng dụng và các widget, nên widget có lẽ sẽ trống. Đó là chuyện thường với Sideloadly và Apple ID miễn phí. Bản cài bằng AltStore hoặc SideStore thì nên có ngăn kéo, bản từ TestFlight thì luôn có. Hoạt động trực tiếp, Siri và Trung tâm điều khiển vẫn hoạt động.
+w_group_ok	Widget đã sẵn sàng: giữ một chỗ trống trên màn hình chính và tìm ứng dụng này.
+in_part	Mục
+in_on	Bật
+in_no_pc	Chưa ghép đôi PC nào. Hãy mở ứng dụng và ghép đôi một cái trước.
+in_stop_all	Dừng tất cả
+in_stop_all_text	Dừng thời gian chơi, thành tựu và gói miễn phí trên PC.
+in_switch_playtime	Bật hoặc tắt thời gian chơi
+in_switch_free	Bật hoặc tắt gói miễn phí
+in_start	Chạy
+in_start_text	Chạy thời gian chơi, thành tựu hoặc gói miễn phí trên PC.
+in_start_sum	Chạy %1$s
+in_stop	Dừng
+in_stop_text	Dừng thời gian chơi, thành tựu hoặc gói miễn phí trên PC.
+in_stop_sum	Dừng %1$s
+in_status	PC của tôi đến đâu rồi?
+in_status_text	Cho biết đã xong bao nhiêu, cái gì đang chạy và còn mất bao lâu.
+in_slots	Đặt số game cùng lúc
+in_slots_text	Đổi số game gom thời gian chơi cùng lúc.
+in_number	Số lượng
+in_game	Game
+in_open_game	Mở game
+in_open_game_text	Mở trang của một game trong ứng dụng.
+in_start_playtime	Chạy thời gian chơi
+in_stop_playtime	Dừng thời gian chơi
+say_status	%1$s đến đâu rồi
+say_status2	Trạng thái của %1$s
+say_start	Chạy thời gian chơi bằng %1$s
+say_start2	Chạy %1$s
+say_stop	Dừng thời gian chơi bằng %1$s
+say_stop_all	Dừng tất cả bằng %1$s
+say_stop_all2	Dừng %1$s
+say_game	Mở một game trong %1$s
+# v2.2.6
+ping_title	Ping tới PC
+ping_go	Ping thôi!
+ping_hint	Bấm vào, chờ, và xem PC của bạn cần bao nhiêu mili giây để trả lời.
+ping_wait	Đang trên đường …
+ping_none	Không có câu trả lời. PC đang tắt, đang ngủ hoặc đang giả chết.
+ping_avg	Trung bình của %1$s
+ping_history	Các lần đo gần nhất
+ping_best	Nhanh nhất
+ping_mean	Trung bình
+ping_slowest	Chậm nhất
+ping_what	Đo cái gì?
+ping_what_text	Cả chuyến đi: điện thoại gọi PC, hai bên thống nhất cách mã hóa, chương trình trên PC trả lời, và câu trả lời quay về. Mỗi cú chạm trong ứng dụng này đều đi đúng chuyến đó. Ping trong game nhỏ hơn vì đường nối của nó đã mở sẵn.
+ping_far_text	Hiện giờ nó đi qua hộp thư của bạn ở Cloudflare. PC giữ một đường nối mở tới đó, nên lá thư được chuyển đi ngay chứ không nằm chờ. Thời gian mất vào đường vòng, và VPN trên điện thoại hoặc PC thêm một vòng nữa.
+ping_options	Tùy chọn
+ping_count	Số lần đo mỗi lần bấm
+ping_jokes	Lời bình hài hước
+ping_j1	Nhanh hơn một cái chớp mắt. Bạn đang ngồi lên PC đấy à?
+ping_j2	Rất nhanh. Rõ ràng PC đang buồn chán.
+ping_j3	Tốt. Khoảng bằng thời gian một người cần để giật mình.
+ping_j4	Tạm được. Tín hiệu đã chọn đường ngắm cảnh.
+ping_j5	Chậm. Đâu đó một con bồ câu đưa thư đang đứng thở.
+ping_j6	Ối. Con bồ câu đã qua đời, chúng tôi đang cử những người thừa kế.
+cl_title	Có gì mới
+cl_installed	trên điện thoại này
+cl_on_pc	trên PC
+cl_offline	Hiện không liên lạc được với GitHub. Bạn đang thấy những gì điện thoại này đã có.
+cl_nothing	Phiên bản này chỉ thay đổi ứng dụng máy tính.
+cl_others	Hiện cả ứng dụng máy tính
+cl_tests	Hiện cả các dòng kiểm thử
+cl_search	Tìm trong nhật ký thay đổi
+cl_new	mới
+cl_preview	Xem trước
+cl_loading	Đang tải nhật ký thay đổi…
+cl_english	Một phần hiện chưa có bằng ngôn ngữ của bạn và được hiện bằng tiếng Anh.
+cl_empty	Không tìm thấy gì.
+# v2.3.3
+ping_up	Điện thoại đến PC
+ping_down	PC đến điện thoại
+ping_dir	Hướng
+ping_dir_both	Cả hai
+ping_period	Khoảng thời gian
+ping_day	24 giờ
+ping_week	7 ngày
+ping_everything	Tất cả
+ping_both	Đo cả từ PC đến điện thoại
+ping_both_text	Cả hai con số đều là đi và về. Số đầu do điện thoại bấm giờ. Số thứ hai do PC bấm giờ: nó ném cho điện thoại một quả bóng và chờ đến khi bóng quay lại. Muốn biết riêng một chiều thì cần hai đồng hồ khớp nhau đến từng mili giây, mà chuyện đó không bao giờ có.
+ping_kept	Đã lưu trên PC: %1$s
+ping_list	Từng lần đo
+ping_empty	Trong khoảng thời gian này chưa đo gì.
+ping_off	Hiện PC không ghi lại gì. Điều này đang tắt trong cài đặt của nó.
+push_title	Một cách khác: ứng dụng ntfy
+push_hint	Tới được điện thoại cả khi ứng dụng điện thoại đã đóng hoặc bạn không ở nhà. Ứng dụng miễn phí ntfy hiện các thông báo. Chúng đi qua máy chủ của ntfy, nơi có thể đọc chúng và thấy địa chỉ internet của PC này.
+push_enable	Gửi thông báo tới điện thoại
+push_topic	Kênh riêng (giữ bí mật như mật khẩu)
+push_copy	Chép tên kênh
+push_test	Gửi thử
+push_step1	1. Lấy ứng dụng miễn phí ntfy.
+push_step2	2. Chép kênh, chạm + trong ntfy và dán vào.
+push_step3	3. Gửi thử.
+push_get	Lấy ntfy
+push_open	Mở kênh trong ntfy
+push_copied	Đã chép kênh
+push_plain	Kênh là bí mật và chỉ được hiện qua kết nối mã hóa. Hãy bật mã hóa trên PC hoặc xem kênh ở đó.
+push_twice	Thông báo riêng của ứng dụng này cho PC này đã được tắt để không có gì đến hai lần.
+push_own_text	Báo khi có gì đó xong hoặc dừng.
+push_own_ios	Báo khi có gì đó xong hoặc dừng. iOS quyết định khi nào ứng dụng này được nhìn qua, nên thông báo có thể đến muộn. Báo ngay chỉ hoạt động khi ứng dụng có quyền đẩy của Apple.
+push_own_on	ntfy đang tắt. Ứng dụng này lại tự báo.
+push_double	ntfy cũng đang bật, nên cùng một tin sẽ đến hai lần.
+push_live	Báo ngay
+push_live_hint	Ứng dụng giữ một đường nối mở tới PC. Android hiện một thông báo nhỏ im lặng cho việc này, bạn có thể ẩn nó trong cài đặt hệ thống của ứng dụng. Không có mục này, ứng dụng chỉ nhìn qua khoảng 15 phút một lần.
+push_live_road	Cả khi ra ngoài, qua hộp thư của bạn
+push_live_every	Khi ra ngoài mà không có đường nối mở, xem mỗi
+push_live_awake	Giữ bộ xử lý thức (chắc chắn nhất, tốn pin hơn)
+push_battery	Android có thể cắt đường nối để tiết kiệm pin, nhất là ban đêm. Hãy cho ứng dụng này một ngoại lệ để thông báo đến ngay.
+push_battery_allow	Cho phép ngoại lệ
+push_line	Đường nối mở tới PC
+push_line_on	Đang lắng nghe %1$s
+push_line_wait	Không liên lạc được: %1$s
+term_way	Đường tới PC: %1$s
+term_sealed	Mã hóa: %1$s
+term_unsealed	không có
+term_answer	PC trả lời sau %1$s ms
+term_found	Số dòng trên PC: %1$s, đang tải %2$s
+term_done	Số dòng đã tải: %1$s trong %2$s s
+term_failed	Không tải được: %1$s
+term_gone	Đứt giữa chừng khi tải: %1$s
+term_back	Đã có kết nối lại, tiếp tục sau dòng %1$s
+term_go_on	Tải tiếp
+term_live	trực tiếp
+term_reload	Tải lại
+term_pause	Ngừng chạy theo
+term_resume	Đến dòng mới nhất
+term_copy	Chép nhật ký
+term_title	Nhật ký dạng terminal
+term_replay	Tải và cho chạy vụt qua
+term_once	Một lần mỗi lượt ghé PC
+term_always	Mỗi lần mở nhật ký
+term_speed	Tốc độ
+term_slow	Đọc kịp
+term_normal	Vụt qua
+term_fast	Ma trận
+term_instant	Hiện ngay, khỏi trình diễn
+term_color	Màu sắc
+term_green	Xanh hacker
+term_amber	Màu hổ phách như năm 1983
+term_white	Trắng
+term_app	Màu của ứng dụng
+term_wrap	Ngắt dòng dài
+term_all	Tất cả
+term_all_long	Mọi thứ trong tệp nhật ký
+term_source	Đọc từ
+term_src_file	Toàn bộ tệp nhật ký
+term_src_app	Chỉ các dòng trong cửa sổ chương trình
+term_new	Dòng mới
+term_now	Trực tiếp, theo thời gian thực
+term_every_s	Mỗi %1$s giây
+term_by_hand	Chỉ khi tôi tải lại
+term_file	Tệp nhật ký: %1$s MB
+term_important	PC chỉ ghi các dòng quan trọng vào đó
+term_no_file	PC không ghi tệp nhật ký, đây là các dòng trong cửa sổ của nó
+term_copied	Số dòng đã chép: %1$s
+# v2.5.0
+back	Quay lại
+allow	Cho phép
+pair_again	Ứng dụng này đã được xây lại từ đầu. Vui lòng ghép đôi PC thêm một lần: trên PC, mở Cài đặt → Điều khiển từ điện thoại và quét mã QR. Mọi thứ trên PC giữ nguyên.
+upd_title	Cập nhật ứng dụng
+upd_auto	Tự cài (khuyên dùng)
+upd_load	Tải xuống, rồi hỏi tôi
+upd_tell	Chỉ báo cho tôi
+upd_off	Tắt
+upd_new	Đã có phiên bản %1$s
+upd_current	Ứng dụng đang là bản mới nhất
+upd_checked	Xem lần cuối: %1$s
+upd_look	Xem ngay
+upd_looking	Đang tìm phiên bản mới…
+upd_get	Tải xuống và cài đặt
+upd_loading	Đang tải xuống… %1$s
+upd_ready	Đã tải xuống và kiểm tra
+upd_install	Cài ngay
+upd_installing	Đang cài… Ứng dụng đóng lại một lát.
+upd_skip	Bỏ qua phiên bản này
+upd_allow	Để ứng dụng tự cập nhật được, hãy cho phép nó cài ứng dụng một lần.
+upd_silent	Sau đó Android không hỏi nữa.
+upd_asks	Phiên bản Android này vẫn hỏi trước mỗi bản cập nhật.
+upd_tap	Đã tải xuống phiên bản %1$s. Chạm để cài.
+upd_done	Ứng dụng đã tự cập nhật lên phiên bản %1$s.
+upd_every	Xem mỗi
+upd_wifi	Chỉ tải xuống qua Wi-Fi
+upd_when	Tự cài khi nào
+upd_unused	Ngay khi bạn không dùng ứng dụng
+upd_night	Ban đêm, từ 2 đến 5 giờ
+upd_charging	Chỉ cài khi đang sạc
+upd_tell_after	Báo cho tôi sau khi cập nhật
+upd_err_net	Hiện không liên lạc được với GitHub.
+upd_err_file	Tệp tải xuống không phải bản thật hoặc bị hỏng. Nó đã bị xóa.
+upd_err_space	Không đủ dung lượng trống cho bản cập nhật.
+upd_err_install	Android đã không cài bản cập nhật. %1$s
+upd_iphone	iPhone không cho ứng dụng cài từ máy tính tự cập nhật. Hãy tải tệp về máy tính và cài như lần đầu bạn đã làm, ví dụ bằng Sideloadly. Các PC đã ghép đôi vẫn còn.
+upd_file	Lấy tệp
+upd_tell_new	Báo cho tôi về phiên bản mới của ứng dụng
+back_btn	Hạ cấp xuống v%1$s …
+back_head	Thật sự quay từ v%1$s về v%2$s?
+back_looking	Đang tìm v%1$s trên GitHub …
+back_next	Tiếp tục
+back_updates	Cập nhật tự động sau khi hạ cấp
+back_updates_stay	Tắt, nhưng vẫn báo cho tôi về phiên bản mới
+back_updates_quiet	Tắt, và không tìm phiên bản mới
+back_updates_keep	Để như cũ (có thể kéo ứng dụng lên lại ngay)
+back_data	Phiên bản cũ này có thể không biết các cài đặt mới hơn. Nó có thể bỏ qua một số, hiện giá trị sai hoặc không khởi động đúng cách.
+back_swap	Ứng dụng lấy v%1$s và tự thay mình bằng bản đó. Các PC đã ghép đôi, cài đặt và thông báo vẫn còn. Trong lúc đó ứng dụng đóng lại.
+back_note	Trước đó, ứng dụng ghi lại các cài đặt của bạn. Khi bạn quay lại v%1$s hoặc mới hơn, nó điền lại những gì phiên bản cũ đã làm rơi mất.
+back_gone	Android không cho v%1$s thay thế ứng dụng này: điều đó chỉ được từ v%2$s trở đi. Phải gỡ ứng dụng trước. Việc này xóa TOÀN BỘ dữ liệu của nó trên điện thoại này: các PC đã ghép đôi, cài đặt và thông báo.
+back_again	Sau đó bạn ghép đôi lại từng PC bằng mã QR của nó. Trên PC không có gì thay đổi: game, thời gian chơi và cài đặt vẫn còn.
+back_climb	v%1$s sẽ lại tự cập nhật nếu bạn cho nó cài ứng dụng. Để ở lại phiên bản đó, hãy đặt “Cập nhật ứng dụng” thành “Tắt” ở đó.
+back_missing	GitHub không có tệp Android hoàn chỉnh của v%1$s.
+back_ready	v%1$s: còn ba bước
+back_step_file	Tệp đã kiểm tra %1$s nằm trong thư mục “Downloads” của điện thoại này. Nó vẫn ở đó khi ứng dụng bị gỡ.
+back_step_web	Trình duyệt của bạn đang tải tệp %1$s. Hãy chờ đến khi tải xong hẳn.
+back_step_remove	Gỡ ứng dụng bằng nút bên dưới. Hãy đọc bước 3 trước: trang này biến mất cùng ứng dụng.
+back_step_open	Mở ứng dụng quản lý tệp của điện thoại, vào “Downloads”, chạm vào tệp và cho phép cài đặt. Sau đó ghép đôi lại các PC của bạn.
+back_remove	Gỡ ứng dụng
+back_retry	Thử lại
+back_done	Ứng dụng đã quay về phiên bản %1$s.
+notify_blocked	Android đang chặn thông báo của ứng dụng này. Vui lòng cho phép trong cài đặt của điện thoại.
+live_update	Tiến độ trực tiếp
+live_update_hint	Cho thấy trên thanh trạng thái và màn hình khóa PC đã đi được bao xa khi game đang chạy. Tắt: chỉ còn thông báo nhỏ im lặng của “Báo ngay”.
+wallpaper	Màu lấy từ hình nền
+scheme_system	Theo điện thoại
+d_rank_known	Steam tính
+d_rank_learning	%1$d game mà Steam vẫn đang tìm hiểu được bỏ ra.
+name_title	Tên của thiết bị này
+name_auto	Tự động: tên trong Cài đặt, nếu không thì kiểu máy
+name_model	Luôn là kiểu máy
+name_own	Tên tự đặt
+name_maker	Hiện hãng sản xuất trước kiểu máy
+name_maker_off	Hiện không thay đổi gì, vì kiểu máy không được hiện.
+name_hint	PC liệt kê thiết bị này như thế. Tên được đặt trên PC đi trước.
+name_sys	Tên trong Cài đặt
+name_none	chưa biết
+name_why	Apple chỉ cho ứng dụng biết "iPhone" thay vì tên thật. Nhưng ứng dụng Phím tắt được phép đọc nó và chuyển lại. Để tên tự cập nhật, hãy tạo một tự động hóa trong Phím tắt: Ứng dụng, ứng dụng này, Được mở, Chạy ngay, rồi đến phím tắt này.
+name_step1	Tạo phím tắt mới (nút bên dưới).
+name_step2	Thêm tác vụ "Lấy chi tiết thiết bị" và chọn "Tên thiết bị".
+name_step3	Bên dưới, thêm "Đặt tên cho thiết bị này" của ứng dụng này và đưa tên thiết bị vào ô của nó.
+name_step4	Chạm Phát một lần. Xong.
+name_open	Mở Phím tắt
+name_forget	Quên tên này
+in_name	Đặt tên cho thiết bị này
+in_name_text	Lấy tên của thiết bị này từ tác vụ đứng trước, để PC không chỉ hiện "iPhone".
+in_name_is	Tên
+in_name_sum	Đặt tên thiết bị này là %1$s
+rv_button	Nhìn lại cả năm
+rv_title	Hồ sơ nhân sự %s
+rv_year	Năm:
+rv_file	HỒ SƠ NHÂN SỰ
+rv_name	Tên
+rv_name_value	PC của bạn
+rv_dept	Phòng ban
+rv_dept_value	Ca đêm
+rv_since	Có hồ sơ từ
+rv_hours_big	%s giờ
+rv_hours_sub	thời gian chơi đã treo, tất cả game cộng lại
+rv_clock_sub	trong %s giờ thật sự trôi qua
+rv_note_none	Năm này không ghi nhận lượt chạy nào.
+rv_note_since	Số giờ tính từ %s. Trước đó ứng dụng không ghi chép, nên không có gì được cộng thêm.
+rv_note_log	Những lượt chạy cũ nhất lấy từ nhật ký.
+rv_tab_card	Thẻ chấm công
+rv_tab_shift	Ca làm
+rv_tab_duty	Nhiệm vụ
+rv_tab_medal	Khen thưởng
+rv_tab_letter	Thư giới thiệu
+rv_card_less	ít giờ
+rv_card_more	nhiều
+rv_card_none	không có ghi chép
+rv_best_day	Ngày chăm chỉ nhất
+rv_day_hours	%1$s giờ ngày %2$s
+rv_days_worked	Số ngày trực
+rv_shift_hint	Số giờ gom được theo giờ trong ngày
+rv_most	Nhiều game cùng lúc nhất
+rv_factor	Số giờ trên mỗi giờ thật
+rv_longest	Ca dài nhất không nghỉ
+rv_games	Game đang làm nhiệm vụ
+rv_game_n	Game %s
+rv_unlocked	thành tựu đã mở khóa
+rv_unlock_games	Trong số game
+rv_unlock_day	Ngày tốt nhất
+rv_unlock_value	%1$s vào %2$s
+rv_unlock_read	Ngày lấy từ Steam, đã đọc cho %1$s/%2$s game.
+rv_free	Gói miễn phí đã thêm
+rv_letter_title	Thư giới thiệu
+rv_l_start	PC của bạn đã làm việc ở bộ phận ca đêm của chúng tôi từ %1$s đến %2$s.
+rv_l_hours	Trong thời gian đó nó đã làm %1$s giờ, dù chỉ có %2$s giờ trôi qua. Chúng tôi chọn cách không hỏi vì sao.
+rv_l_most	Nó trông nom tới %s game cùng lúc và chẳng chơi game nào.
+rv_l_long	Ca dài nhất không nghỉ của nó kéo dài %s giờ. Công đoàn đã được thông báo.
+rv_l_unlocked	Hồ sơ ghi %s thành tựu. Ai là người giành được chúng thì không thuộc phận sự của chúng tôi.
+rv_l_free	Trên đường nó còn mang về %s gói miễn phí. Nó chưa bao giờ trả tiền, và chẳng ai phàn nàn.
+rv_l_end	Nó luôn làm việc khiến chúng tôi hoàn toàn hài lòng và rất im lặng, trừ cái quạt.
+rv_sign	Ban giám đốc (lúc đó đang ngủ)
+rv_stamp	ĐÃ GIA HẠN
+rv_tab_replay	Steam Replay
+rv_rp_from	Tính từ
+rv_rp_hours	Số giờ của mọi game
+rv_rp_games	Game
+rv_rp_ach	Thành tựu
+rv_rp_streak	Số ngày liên tiếp
+rv_rp_sessions	Số lần mở
+rv_rp_new	Game mới
+rv_rp_months	Số giờ mỗi tháng, do Steam đếm
+rv_rp_top	Game chơi nhiều nhất, do Steam đếm
+rv_rp_note	Steam tính từ 1 tháng 1 đến 14 tháng 12 trên mọi thiết bị của bạn, không kể chơi ngoại tuyến và game riêng tư. Ứng dụng chỉ tính những gì nó đã chạy trên PC này. Vì vậy các con số khác nhau.
+rv_rp_loading	Đang hỏi Steam …
+rv_rp_signin	Steam chỉ cho chính bạn xem Replay của mình. Hãy đăng nhập Steam ở trang “Free Packages”, rồi mở lại hồ sơ này. Nút bên dưới mở Replay trên trang của chính Steam.
+rv_rp_none	Steam không cho Replay của năm này. Hoặc không có, hoặc Steam không cho ứng dụng xem. Nút bên dưới mở trang của chính Steam.
+rv_rp_network	Hiện không liên lạc được với Steam. Vui lòng thử lại sau.
+rv_rp_changed	Steam trả lời theo cách ứng dụng không hiểu. Nút bên dưới mở trang của chính Steam.
+rv_rp_open	Mở Steam Replay
+tw_missing	Steam thiếu %s
+tw_count_app	Trong ứng dụng
+tw_count_steam	Ở Steam
+tw_offset	Độ lệch
+tw_since	Steam đã ngừng đếm
+tw_why	Nguyên nhân có thể
+tw_why_outage	Internet mất từ %1$s đến %2$s. Game vẫn chạy, nhưng từ đó có lẽ nó không còn liên lạc được với Steam.
+tw_why_one	Steam đếm các game khác nhưng không đếm game này. Có lẽ nó đã mất kết nối với Steam.
+tw_why_all	Steam không đếm game nào trong số đang chạy. Hoặc Steam rất trễ, hoặc Steam trên PC không có kết nối.
+tw_why_ahead	Steam có nhiều hơn ứng dụng hiện. Không mất gì cả, chỉ cần tải lại thư viện.
+tw_what	Cách khắc phục
+tw_help_auto	Ứng dụng kết thúc game, chạy lại nó và bù phần thời gian còn thiếu. Nó tự làm việc đó.
+tw_help_you	Kết thúc game và chạy lại một lần. Nút này làm việc đó và bù phần thời gian còn thiếu.
+tw_help_ended	Game đã kết thúc rồi. Ứng dụng có thể cho nó chạy lại đúng bằng phần thời gian còn thiếu.
+tw_help_tried	Đã sửa %1$s×. Giờ nó chờ báo cáo tiếp theo từ Steam, có thể mất tới %2$s.
+tw_help_gave_up	%s lần thử không giúp được gì. Hãy thoát hẳn Steam trên PC, mở lại, rồi thử thêm một lần ở đây.
+tw_fix	Khởi động lại game
+tw_fix_ended	Bù thời gian
+tw_fix_all	Sửa tất cả
+tw_never	Không bao giờ kiểm tra game này
+tw_auto	Tự sửa
+tw_fixed	Đã sửa gần đây
+tw_fixed_restart	đã khởi động lại
+tw_fixed_time	đang bù %s
+tw_fixed_ok	Steam lại đếm rồi
+tw_fixed_wait	đang chờ Steam
+tw_unknown	Không kiểm tra được, Steam không cho con số: %s
+tw_wait_hint	Steam báo muộn và theo từng nấc. Vì vậy chỉ báo động sau %s không có thêm phút nào.
+tw_check	Kiểm tra ngay
+vo_title	Lệnh thoại
+vo_say	Nói PC nên làm gì
+vo_examples	Ví dụ
+vo_ex_start	Chạy %1$s
+vo_ex_stop	Dừng %1$s
+vo_ex_all	Dừng tất cả
+vo_ex_part	Chạy thời gian chơi
+vo_ex_slots	12 game cùng lúc
+vo_ex_open	Cho xem %1$s
+vo_ex_status	Còn bao lâu nữa?
+vo_speak	Nói
+vo_again	Nói lại
+vo_type	Hoặc gõ vào
+vo_heard	Đã nghe
+vo_listening	Tôi đang nghe …
+vo_slots	Số game cùng lúc: %1$s
+vo_open	Hiện %1$s
+vo_unknown	Tôi không hiểu câu đó.
+vo_else	Hay ý bạn là
+vo_running	Đang chạy rồi.
+vo_idle	Hiện không chạy.
+vo_excluded	Game này bị loại trừ. Nó sẽ không chạy cho đến khi bạn cho phép lại trên PC.
+vo_go	Thực hiện
+vo_in	Chạy sau %1$s s
+vo_none	Điện thoại này không có nhận dạng giọng nói. Bạn có thể gõ lệnh thay thế.
+vo_nothing	Tôi không nghe thấy gì. Vui lòng thử lại.
+vo_denied	Ứng dụng không được dùng micrô hoặc nhận dạng giọng nói. Bạn có thể cho phép cả hai trong cài đặt của iPhone, hoặc gõ lệnh.
+vo_button	Nút micrô ở trang tổng quan
+vo_ask	Trước khi một lệnh chạy
+vo_ask_always	Luôn hỏi
+vo_ask_soon	Chờ 3 giây rồi chạy
+vo_ask_unsure	Chỉ hỏi khi không chắc
+vo_ask_hint	Mở khóa thành tựu thì luôn hỏi, vì không thể hoàn tác.
+vo_auto	Nghe ngay khi trang mở ra
+vo_lang	Ngôn ngữ bạn nói
+vo_lang_app	Theo ứng dụng
+vo_local	Nhận dạng ngay trên điện thoại nếu được
+vo_local_hint	Khi đó giọng nói của bạn ở lại trên điện thoại. Có thể nó hiểu kém hơn một chút, và ngôn ngữ phải được tải xuống ở đó.
+vo_privacy	Việc nghe là do phần nhận dạng giọng nói của điện thoại. Ứng dụng này không được dùng micrô: nó chỉ nhận văn bản và gửi tới PC của bạn.
+vo_privacy_ios	Nhận dạng giọng nói của Apple biến giọng của bạn thành văn bản, trên iPhone hoặc ở Apple. Ứng dụng này không giữ bản ghi âm nào và chỉ gửi văn bản tới PC của bạn.
+vo_mic	Ứng dụng nghe trong lúc bạn nói một lệnh cho PC. Nó không giữ bản ghi âm nào.
+vo_speech	Lệnh bạn nói được chuyển thành văn bản để PC hiểu được.
+in_voice	Lệnh thoại
+in_voice_text	Nói hoặc gõ PC nên làm gì, ví dụ “Chạy Portal 2”. Nó hỏi trước khi chạy.
+in_voice_say	Lệnh
+in_voice_ask	PC nên làm gì?
+in_voice_no	Tôi không hiểu “%1$s”.
+say_voice	Lệnh cho %1$s
+pcset_title	Mọi cài đặt của PC
+pcset_sub	Đổi cài đặt của chương trình trên PC từ đây
+pcset_search	Tìm cài đặt
+pcset_none	Không tìm thấy cài đặt nào.
+pcset_only_pc	Chỉ đổi được trên PC
+pcset_only_admin	Chỉ điện thoại quản trị được đổi mục này
+pcset_look	Ở đây điện thoại này chỉ được xem. Quyền của nó được đặt trên PC hoặc bởi điện thoại quản trị.
+pcset_hidden	Các trang chỉ dành cho điện thoại quản trị: %1$s
+pcset_rest	Bảng, phần đăng nhập và các nút của trang này vẫn chỉ có trên PC.
+pcset_long	Quá dài cho điện thoại, vui lòng đổi trên PC
+pcset_set	Đã lưu sẵn
+pcset_unset	Trống
+pcset_default	Khuyên dùng: %1$s
+pcset_back	Dùng mức khuyên dùng
+pcset_more	Nâng cao
+pcset_old	Việc này cần PC có phiên bản 2.9.8 hoặc mới hơn.
+pcset_range	Từ %1$s đến %2$s
+pcset_save	Lưu
+pcset_open	Chưa lưu: %1$s
+pcset_open_hint	Trên PC không có gì thay đổi trước khi bạn lưu.
+pcset_drop	Bỏ
+pcset_sure	Đổi
+pcset_many	Vẫn còn nữa. Hãy thêm một từ vào ô tìm.
+play_plan	Chạy gì và trong bao lâu
+play_plan_sub	Những game nào, bao nhiêu giờ và theo thứ tự nào
+buy_title	Mua thẻ còn thiếu
+buy_hint	Tính xem mỗi loại thẻ bạn còn cần bao nhiêu để đạt cấp huy hiệu đã chọn, rồi mở trang Steam với số lượng điền sẵn. Bạn tự bấm nút ở đó; chương trình không bao giờ mua gì.
+buy_load	Đọc huy hiệu của tôi
+buy_prices	Tính giá
+buy_cart	Vào giỏ trên Steam
+buy_next	Mở trang tiếp theo (%1$s/%2$s)
+buy_col_need	Cần mua
+buy_col_cost	Khoảng
+buy_col_owned	Bạn có
+buy_sum	Bộ phù hợp: %1$s. Gợi ý: %2$s bộ, %3$s thẻ, khoảng %4$s.
+buy_picked	Đã chọn: %1$s bộ, %2$s thẻ, khoảng %3$s.
+buy_never	Chưa đọc. Chương trình xem huy hiệu của bạn trước và chỉ hỏi giá ở chỗ bạn muốn.
+buy_reading	Đang đọc thẻ và giá: %1$s/%2$s …
+buy_none	Không có bộ nào khớp với các thiết lập này.
+buy_nothing	Hiện không có ai bán thẻ còn thiếu của các bộ này.
+buy_confirm	Mở trang Steam với %1$s thẻ của %2$s bộ, giá khoảng %3$s?
+buy_yes	Mở trên Steam
+buy_pages	Nhiều hơn mức vừa một trang. Có %s trang, lần lượt từng trang.
+buy_note	Trên Steam, hãy kiểm tra giá và bấm nút ở đó. Steam đặt lệnh mua và cần đủ tiền trong Ví Steam. Thẻ đã mua không thể bán hay trao đổi trong một tuần. Lệnh mua còn đang mở không được tính ở đây.
+buy_opened	Steam đã mở trong trình duyệt. Mua hay không là tùy bạn.
+buy_state_new	chưa rõ giá
+buy_state_ready	sẵn sàng
+buy_state_short	không có bán: %s
+buy_state_opened	đã mở ngày %s
+buy_gone	không có bán
+buy_library	Hãy tải thư viện trước: thiếu nó thì không biết số giờ của các game.
+buy_err_login	Cộng đồng Steam không thấy đăng nhập của bạn. Hãy đăng nhập lại trong tab Free Packages.
+buy_err_limit	Steam nói: quá nhiều yêu cầu. Vui lòng thử lại sau.
+buy_err_offline	Không có kết nối tới Steam.
+buy_err_refused	Steam từ chối:
+buy_err_unknown	Steam không cho câu trả lời dùng được.
+buy_waiting	Steam nói: quá nhiều yêu cầu. Chờ %s phút rồi chạy tiếp.
+buy_loading	Đang hỏi Steam …
+buy_level	Cấp
+buy_foil	Thẻ foil
+fc_title	So sánh với bạn bè
+fc_view_friends	Bạn bè
+fc_view_games	Từng game
+fc_load	Đọc lại
+fc_col_total	Tổng giờ
+fc_col_recent	2 tuần qua
+fc_col_games	Game
+fc_col_shared	Chung
+fc_col_ahead	So với bạn
+fc_col_best	Nhiều giờ nhất
+fc_me	Bạn
+fc_state_private	riêng tư
+fc_state_no_hours	ẩn số giờ
+fc_line_place	Bạn đứng hạng %1$s/%2$s.
+fc_line_above	%1$s hơn bạn %2$s.
+fc_line_below	%1$s kém bạn %2$s.
+fc_line_two	Game chung: %1$s. Bạn có nhiều giờ hơn trong %2$s game, %3$s trong %4$s game.
+fc_reading	Đang đọc %1$s/%2$s …
+fc_done	Bạn bè có số giờ: %1$s. Không có: %2$s.
+fc_never	Chưa đọc gì cả. Bấm "Đọc lại" để bắt đầu.
+fc_err_key	Việc này cần khóa Steam Web API của bạn (Cài đặt → Tài khoản).
+fc_err_closed	Steam không cung cấp danh sách bạn bè của bạn. Nó có công khai không, và khóa Web API có đúng không?
+fc_why_private	%1$s không hiện game và số giờ cho mọi người. Chỉ %1$s mới đổi được điều đó, trong thiết lập quyền riêng tư của Steam.
+fc_why_no_hours	%s hiện game nhưng ẩn số giờ.
+fc_by_total	tổng số giờ
+fc_by_recent	hai tuần vừa qua
+fc_played	Chỉ game cả hai đã chơi
+fc_search	Tìm theo tên
+fc_show_ahead	Bạn có nhiều hơn
+fc_show_behind	Người kia có nhiều hơn
+fc_phone_note	PC đọc cái này từ Steam, và Steam hiện nó cho mọi người. Điện thoại này chỉ hiển thị và không lưu gì.
+fa_title	So sánh thành tựu
+fa_col_unlocked	Đã mở khóa
+fa_col_perfect	Game 100%%
+fa_col_average	Trung bình
+fa_col_started	Đã bắt đầu
+fa_col_best	Bạn bè giỏi nhất ở đây
+fa_col_rare	Toàn cầu
+fa_by_unlocked	thành tựu đã mở khóa
+fa_by_perfect	game đạt 100%%
+fa_by_average	mức hoàn thành trung bình
+fa_started	Chỉ game cả hai đã bắt đầu
+fa_line_above	Ngay trên bạn: %1$s (+%2$s).
+fa_line_below	Ngay dưới bạn: %1$s (−%2$s).
+fa_line_two	Game chung: %1$s. Bạn có nhiều thành tựu hơn trong %2$s game, %3$s trong %4$s game.
+fa_done	Bạn bè có thành tựu: %1$s. Không có: %2$s.
+fa_why_private	%1$s không hiện thành tựu cho mọi người. Chỉ %1$s mới đổi được điều đó, trong thiết lập quyền riêng tư của Steam.
+fa_yes	có
+fa_loading	Đang đọc thành tựu …
+fa_no_achievements	Game này không có thành tựu.
+fa_line_game	Trong %1$s thành tựu, bạn có %2$s và %3$s có %4$s. Cả hai cùng có %5$s.
+fa_mine_closed	Steam không hiện thành tựu của chính bạn: hồ sơ của bạn có công khai phần game không?
+fa_has_all	mọi thành tựu
+fa_has_theirs	chỉ bạn bè của bạn có
+fa_has_mine	chỉ bạn có
+fa_has_both	cả hai đều có
+fa_has_nobody	không ai có
+fc_state_new	chưa đọc
+fc_state_error	không đọc được
+fc_err_limit	Steam nói: quá nhiều yêu cầu. Vui lòng thử lại sau.
+fc_err_offline	Không có kết nối tới Steam.
+fc_err_unknown	Steam không cho câu trả lời dùng được.
+fc_loading	Đang tải danh sách bạn bè …
+fc_checked	Lần xem gần nhất: %s
+fc_profile	Mở hồ sơ Steam
+fc_again	Đọc lại
+fa_secret	(thành tựu ẩn)
+fleet_role_read	Chỉ xem
+fleet_role_control	Điều khiển
+fleet_role_admin	Quản trị
+fleet_roles	Chỉ xem: thấy mọi thứ, không đổi gì. Điều khiển: chạy và dừng mọi thứ trên PC này. Quản trị: còn được quản lý các điện thoại khác.
+fleet_shared	Trình duyệt hoặc ứng dụng cũ (mã dùng chung)
+fleet_seen	Thấy lần cuối %1$s · %2$s
+fleet_never	Chưa thấy lần nào
+fleet_rename	Đổi tên
+fleet_name	Tên của điện thoại này
+fleet_remove	Đăng xuất
+fleet_remove_ask	Đăng xuất %1$s? Nó bị loại ra ngay, cả khi ở ngoài. Các điện thoại khác vẫn còn. Mã ghép đôi thay đổi, nên trình duyệt và ứng dụng cũ cần mã mới.
+fleet_shared_ask	Đổi mã dùng chung? Trình duyệt và ứng dụng cũ khi đó cần mã mới. Điện thoại có khóa riêng vẫn giữ nguyên.
+fleet_removed	%1$s đã được đăng xuất.
+fleet_admin_ask	Cho %1$s làm quản trị? Khi đó nó được đăng xuất các điện thoại khác và đổi quyền của chúng.
+fleet_way_home	Wi-Fi (ở nhà)
+fleet_way_other	một mạng khác
+fleet_add_left	Có hiệu lực đến %1$s. Số điện thoại còn được vào: %2$s.
+fleet_add_used	Điện thoại đã được ghép đôi. Mã QR này không cho ai khác vào nữa.
+fleet_add_end	Vô hiệu hóa mã QR này
+fleet_out_title	Điện thoại này đã bị đăng xuất
+fleet_out_text	%1$s không cho điện thoại này vào nữa. Không có gì hỏng cả: hãy ghép đôi lại lúc nào bạn muốn, hoặc gỡ PC ở đây.
+fleet_title	Quản lý điện thoại
+fleet_mine	Quyền của điện thoại này
+fleet_me	điện thoại này
+fleet_add	Ghép đôi điện thoại khác
+fleet_add_hint	Điện thoại này tạo một mã QR cho điện thoại khác vào, từ bất cứ đâu qua hộp thư Cloudflare của bạn. Không ai phải ngồi ở PC. Sau đó bạn có thể cho điện thoại mới làm quản trị, trong danh sách bên dưới.
+fleet_add_scan	Trên điện thoại kia: mở ứng dụng này, chạm “Thêm PC” và quét mã QR này. Nếu nó không ở cạnh bạn, hãy gửi liên kết để dán vào đó. Chỉ đưa cho người bạn tin tưởng, vì nó cho một điện thoại vào.
+fleet_add_role	Quyền của điện thoại mới
+fleet_add_minutes	Có hiệu lực trong (phút)
+fleet_add_count	Số điện thoại được vào
+fleet_add_go	Tạo mã QR
+fleet_add_send	Gửi liên kết
+d_places	Các hạng tiếp theo
+d_place_up	▲ %1$s từ %2$s
+d_place_down	▼ %1$s từ %2$s
+d_place_same	không đổi từ %1$s
+d_place_estimated	Ước tính từ hạng, số giờ của bạn và các người chơi ở đỉnh. Ngay khi bạn đã leo hạng được một ngày, tốc độ leo thật của bạn sẽ được dùng.
+d_place_measured	Tính từ tốc độ leo hạng thật của bạn từ %1$s.
+d_area_country	Quốc gia
+d_area_region	Khu vực
+d_area_world	Thế giới
+d_rank_ladder	Steam Ladder ngày %1$s: nó biết %2$s của bạn.
+d_ladder_ask	Hỏi lại Steam Ladder
+d_ladder_fresh	Steam Ladder đọc lại số giờ của bạn từ %1$s.
+d_ladder_wait	Bạn có thể hỏi lại lúc %1$s.
+d_ladder_asking	Đang hỏi Steam Ladder …
+d_ladder_limit	Giới hạn: %1$s/%2$s yêu cầu trong giờ qua.
+d_ladder_key	Steam Ladder không chấp nhận khóa.
+d_ladder_unknown	Steam Ladder không biết hồ sơ này. Hãy mở nó một lần trên steamladder.com.
+d_ladder_throttled	Steam Ladder yêu cầu nghỉ một lát. Ứng dụng sẽ thử lại sau.
+d_ladder_network	Hiện không liên lạc được với Steam Ladder.
+boom_name	Chế độ tự hủy
+boom_warning	CẢNH BÁO! Chế độ này chạy TOÀN BỘ THƯ VIỆN CỦA BẠN CÙNG MỘT LÚC!! (Với bạn: %1$s ứng dụng)
+boom_warning_real	CẢNH BÁO! Chế độ này CHẠY THẬT MỌI GAME ĐÃ CÀI, TẤT CẢ CÙNG MỘT LÚC!! (Với bạn: %1$s game)
+boom_warning_both	CẢNH BÁO! Chế độ này chạy TOÀN BỘ THƯ VIỆN CỦA BẠN CÙNG MỘT LÚC!! (Với bạn: %1$s ứng dụng, trong đó %2$s chạy THẬT)
+boom_real_note	Game thật mở ra với cửa sổ, đồ họa và âm thanh. Dừng sẽ đóng chúng, cần thì dùng vũ lực: tiến trình chưa lưu là mất.
+boom_safe_title	Phù, may cho bạn!
+boom_safe_text	Bạn không thể bật chế độ này từ xa. PC của bạn vẫn sống.
+boom_safe_how	Ai thật sự muốn thì phải cho phép tại PC: Cài đặt → Thời gian chơi → Chế độ tự hủy.
+boom_safe_ok	Tha mạng cho nó
+boom_text	Đây không phải diễn tập. Thời gian chơi có thể được lưu, nhưng PC có thể treo cứng hoặc sập màn hình xanh. Hãy lưu mọi thứ và đóng mọi chương trình khác TRƯỚC KHI chạy.
+boom_unproven	Đã biết là Steam tính được 32 game cùng lúc. Có tính nhiều hơn không thì chưa ai chứng minh. Game bạn loại trừ, mượn hoặc còn hoàn tiền được sẽ không tham gia.
+boom_ram	Bộ nhớ cần: khoảng %1$s GB. Hiện còn trống: %2$s/%3$s GB.
+boom_wait	“Chạy” mở khóa sau %1$s. Hãy tranh thủ lưu mọi thứ.
+boom_open	“Chạy” đã mở khóa. Bạn lưu hết mọi thứ chưa?
+boom_go	Chạy tất cả
+boom_stop	Kết thúc tự hủy
+boom_live	%1$s/%2$s đang chạy, %3$s lỗi, còn trống %4$s GB bộ nhớ
+boom_clearing	Đang chuẩn bị: các game đang chạy dừng lại, cài đặt được sao lưu …
+boom_stopping	Đang kết thúc tự hủy. Mọi game đang đóng …
+boom_crash_pc	Lần trước PC không sống sót.
+boom_crash_app	Lần trước chương trình không sống sót.
+boom_crash_facts	Bắt đầu %1$s, cầm cự được %2$s, cao nhất %3$s/%4$s game cùng chạy, bộ nhớ trống lúc cuối: %5$s, game chạy sau cùng: %6$s.
+boom_seen	Đã hiểu
+cards_open	Thẻ bài
+cards_start	Bắt đầu gom
+cards_stop	Dừng gom
+cards_title	Gom mọi thẻ bài còn lại
+cards_loading	Đang đọc trang huy hiệu của bạn …
+cards_stopping	Đang dừng gom thẻ …
+cards_hint	Đi qua mọi game còn thẻ bài, đóng game khi rớt thẻ cuối và chạy game tiếp theo. Steam gần như không phát thẻ khi nhiều game cùng chạy, nên đợt quét này chơi lần lượt từng game.
+cards_hold_note	Thời gian chơi và Thành tựu tạm dừng trong lúc gom thẻ rồi tự chạy tiếp.
+cards_state_warm	đang làm nóng, còn %1$s
+cards_state_next	thẻ tiếp theo sau khoảng %1$s
+cards_state_soon	thẻ tiếp theo sắp rớt
+cards_state_wait	đang chờ
+cards_sum	Game: %1$s · thẻ còn sẽ có: %2$s
+cards_sum_time	xong hết sau khoảng %1$s
+cards_sum_now	đã về trong lượt này: %1$s
+cards_sum_paused	tạm dừng
+cards_came	Thẻ đã về
+cards_came_none	Chưa có thẻ nào về.
+cards_none	Không còn thẻ bài nào để lấy.
+cards_paused	Tạm dừng trong lúc gom thẻ bài
+cards_login	PC chưa đăng nhập Steam ở phần trình duyệt. Bạn có thể làm việc đó trong Free Packages.
+cards_col_drops	Thẻ còn rớt
+pty_title	Đã đạt %1$s!
+pty_joke_0	PC làm việc. Bạn nhận công.
+pty_joke_1	Chẳng ai hỏi hóa đơn tiền điện xem nó cảm thấy thế nào.
+pty_joke_2	Đâu đó có một chiếc card đồ họa đang xin nghỉ phép.
+pty_line	đạt %1$s ngày %2$s
+pty_line_old	đã đạt %1$s
+pty_show	Hiện ảnh
+pty_window	Các mốc đã đạt
+pty_hint	Mỗi mốc được ăn mừng một lần. Ảnh ở lại trên thiết bị này đến khi bạn lưu hoặc chia sẻ nó.
+pty_share	Chia sẻ ảnh
+pty_none	Chưa đạt mốc nào. Bữa tiệc đầu tiên vẫn còn ở phía trước.
+pty_pic_total	Tổng thời gian chơi trên Steam
+pty_pic_days	%1$s liền không nghỉ
+pty_pic_games	đã chơi %1$s game
+pty_form_wide	ngang
+pty_form_square	vuông
+pty_form_story	dọc
+pty_day	1 ngày
+pty_days	%1$s ngày
+d_chase	Máy tính đuổi kịp
+d_chase_pace	Giờ mỗi ngày của tôi
+d_chase_still	Nếu họ dừng
+d_chase_same	Nếu họ cứ như trước giờ
+d_chase_nonstop	Nếu họ chạy 24/7
+d_chase_passed	đã vượt rồi
+d_chase_keeps	không bao giờ, khoảng cách giữ nguyên
+d_chase_grows	không bao giờ, khoảng cách tăng
+d_chase_unknown	chưa rõ tốc độ
+d_cost	Chi phí tiền điện
+d_cost_today	Hôm nay
+d_cost_week	7 ngày qua
+d_cost_month	Tháng này
+d_cost_year	Năm nay
+d_cost_all	Toàn bộ đã ghi
+d_cost_estimate	Ước tính với %1$s W và %2$s mỗi kWh.
+d_cost_typical	Đây là giá trị thường gặp, không phải của bạn. Hãy nhập số của mình trong cài đặt.
+d_cost_since	Ghi nhận từ %1$s.
+d_cost_none	Chưa ghi nhận thời gian chạy nào.
+d_cost_around	Chạy ngày đêm thì khoảng %1$s trong 30 ngày.
+d_cost_thousand	1.000 giờ game tốn khoảng %1$s.
+d_cost_extra	Khi PC đằng nào cũng bật, chỉ tính %1$s W.
+wg_title	Widget màn hình chính
+wg_hint	Cho thấy trên màn hình chính PC của bạn đang làm gì mà không cần mở ứng dụng. Bạn cũng có thể nhấn giữ một chỗ trống ở đó, chạm Widget và tìm SIA Remote.
+wg_add	Thêm widget
+wg_one	Widget số %1$d
+wg_pc	Máy tính
+wg_all	Mọi thứ trong một cái nhìn
+wg_main	PC chính
+wg_button	Nút chạy và dừng
+wg_button_ach	Widget chỉ dừng thành tựu. Việc chạy chúng vẫn nằm trong ứng dụng, vì ở đó có hỏi trước.
+wg_clear	Độ trong suốt
+wg_size	Cỡ chữ
+wg_games	Số game nhiều nhất
+wg_order	Thứ tự các game
+wg_order_soon	Sắp xong trước
+wg_order_far	Ít tiến độ nhất trước
+wg_order_pc	Như trên PC
+wg_value	Con số cạnh mỗi game
+wg_value_share	Phần trăm
+wg_value_hours	Giờ và mục tiêu
+wg_value_left	Số giờ còn lại
+wg_fill	Ảnh bìa đầy dần theo tiến độ
+wg_name	Tên của PC
+wg_time	Giờ của số liệu
+wg_refresh	Nút làm mới
+wg_now	Làm mới ngay
+wg_tap	Chạm vào thì mở
+wg_tap_page	Trang tương ứng
+wg_tap_home	Trang đầu
+wg_every	Lấy số liệu mới
+wg_every_hint	Android có thể dời việc này đi một chút để tiết kiệm pin. Khi bật thông báo ngay, chúng cũng giữ cho widget luôn mới.
+wg_never	Chỉ khi chạm
+wg_spare	Tạm dừng khi pin yếu
+wg_off	Không liên lạc được với PC
+wg_as_of	Tính đến %1$s
+wg_loading	Đang tải …
+wi_closed	Không truy cập được dữ liệu của ứng dụng. Chạm để xem vì sao.
+wi_like_app	Theo ứng dụng
+wi_spare	Tạm dừng ở Chế độ nguồn điện thấp
+wi_how	Giữ một chỗ trống trên màn hình chính, chạm Sửa rồi Thêm tiện ích, và tìm SIA Remote. Sau đó giữ widget và chọn Sửa tiện ích: mỗi widget có cài đặt riêng.
+wi_buttons	Các nút hoạt động mà không cần mở ứng dụng. Widget chỉ dừng thành tựu; việc chạy chúng vẫn nằm trong ứng dụng, vì ở đó có hỏi trước.
+wi_every_hint	Widget tự hỏi PC của bạn, mỗi 30 phút nếu bạn không chọn khác. Thời điểm chính xác do iOS quyết định. Khi ứng dụng đang mở, nó chuyển số liệu của mình sang.
+wi_ready	Sẵn sàng
+wi_unsure	Có thể sẽ trống
+ch_title	Nhắn tin
+ch_hint	Nhắn từ PC sang điện thoại và ngược lại, một đối một hoặc theo nhóm. Chẳng ai cần cả. Nhưng nó vẫn ở đây.
+ch_empty	Chưa có ai để nhắn. Hãy ghép đôi một điện thoại và mở trình nhắn tin ở đó một lần.
+ch_no_msgs	Chưa có gì ở đây. Hãy nói điều gì đó đi vào lịch sử.
+ch_input	Tin nhắn
+ch_send	Gửi
+ch_secret	Tối mật
+ch_covered	Tối mật. Chạm để đọc.
+ch_burn	Tự hủy
+ch_burn_0	Không bao giờ
+ch_burn_10	10 giây
+ch_burn_60	1 phút
+ch_burn_3600	1 giờ
+ch_burn_86400	1 ngày
+ch_day_7	7 ngày
+ch_day_14	14 ngày
+ch_day_30	30 ngày
+ch_day_90	90 ngày
+ch_day_365	1 năm
+ch_waiting	Đang chờ
+ch_sent	Đã gửi
+ch_failed	Chưa gửi được
+ch_read	Đã đọc
+ch_group_new	Nhóm mới
+ch_group_name	Tên nhóm
+ch_group_edit	Sửa nhóm
+ch_group_left	Bạn không còn trong nhóm này.
+ch_group_owner	Chỉ thiết bị đã tạo nhóm mới sửa được, hoặc thiết bị có cùng cài đặt với nó.
+ch_delete_chat	Xóa cuộc trò chuyện
+ch_delete_chat_ask	Xóa cuộc trò chuyện này trên thiết bị này? Những người khác vẫn giữ bản của họ. Với nhóm, việc này đồng nghĩa rời nhóm.
+ch_delete_msg	Xóa tin nhắn
+ch_delete_msg_ask	Xóa tin nhắn này? Nếu là tin của bạn thì nó cũng mất trên các thiết bị khác.
+ch_copy	Chép
+ch_you	Bạn
+ch_gone	Thiết bị này không còn được ghép đôi. Bạn vẫn đọc được cuộc trò chuyện.
+ch_no_rights	PC không cho điện thoại này nhắn tin.
+ch_number	Mã an toàn
+ch_number_hint	Hãy so các chữ số này trên cả hai thiết bị. Nếu giống nhau thì không có ai chen giữa.
+ch_number_same	Các số giống nhau
+ch_unchecked	Đã mã hóa, chưa đối chiếu mã
+ch_checked	Đã mã hóa và đã đối chiếu
+ch_key_new	%1$s có khóa mới. Sau khi cài lại thì bình thường, còn không thì đáng ngờ. Không gì được gửi cho đến khi bạn đồng ý.
+ch_key_accept	Chấp nhận khóa mới
+ch_safe	Những gì được bảo vệ
+ch_safe_1	Mỗi tin nhắn được niêm phong trên thiết bị gửi và chỉ mở được trên thiết bị nhận (HPKE với X25519 và AES-256, ký bằng Ed25519). Cloudflare không đọc được, và giữa hai điện thoại thì PC ở giữa cũng không.
+ch_safe_2	PC thấy ai nhắn cho ai, khi nào và khoảng bao nhiêu. Cloudflare chỉ thấy có gì đó đi ngang qua.
+ch_safe_3	Khóa của thư được thay thường xuyên rồi vứt đi. Thứ ai đó ghi lại hôm nay thì vài tuần sau không mở được nữa, kể cả khi trộm được thiết bị.
+ch_safe_4	Không được bảo vệ: thiết bị đang mở khóa hoặc nhiễm mã độc, ảnh chụp màn hình, người nhìn trộm qua vai bạn. Trước khi bạn đối chiếu mã an toàn, khóa đầu tiên được tin tưởng tạm. Máy tính lượng tử tương lai có thể mở các thư đã bị ghi lại.
+ch_safe_5	Chưa có chuyên gia bên ngoài nào kiểm tra trình nhắn tin này. Mã phóng tên lửa thật thì vui lòng tiếp tục dùng điện thoại đỏ.
+ch_off_pc	Trình nhắn tin đang tắt trên PC.
+ch_missing	PC không cung cấp trình nhắn tin. Cần phiên bản 2.5.8 trở lên, kết nối được mã hóa và bật trình nhắn tin trong cài đặt của nó.
+ch_note_one	Tin nhắn mới
+ch_note_from	Tin nhắn mới từ %1$s
+ch_note_many	Tin nhắn mới: %1$s
+ch_wipe	Tiêu hủy mọi tin nhắn
+ch_wipe_ask	Xóa mọi tin nhắn trên thiết bị này? Không có đường quay lại, kể cả cho điệp viên.
+ch_earlier	Tin nhắn cũ hơn
+chat_note	Thông báo khi có tin nhắn mới
+chat_note_off	Không có
+chat_note_some	Chỉ báo là có tin
+chat_note_name	Ai đã viết
+chat_note_full	Cả nội dung
+chat_receipts	Cho người khác biết tôi đã đọc gì
+chat_secret	Che tin nhắn mới (tối mật)
+chat_burn	Tin nhắn mới tự hủy sau khi đọc
+chat_key_days	Khóa thư mới sau
+chat_keep_days	Xóa tin nhắn trên thiết bị này sau
+ch_sync	Cùng cài đặt trên mọi thiết bị
+ch_sync_hint	Đổi một cài đặt ở đây thì các thiết bị khác cũng đổi theo, trong trình nhắn tin và trong mọi thứ bạn chọn bên dưới. Giao diện, màu sắc, đăng nhập và thư mục luôn ở riêng từng thiết bị. Giữa PC và các điện thoại của nó, tính năng này bật sẵn (khuyên dùng); mọi thiết bị khác hỏi bạn một lần. Ban đầu áp dụng cài đặt của thiết bị nơi bạn bật nó. Cần phiên bản 2.9.7 ở mọi nơi.
+ch_sync_ask	“%1$s” muốn dùng cùng cài đặt trên mọi thiết bị. Cho thiết bị này tham gia? Cài đặt ở đây có thể thay đổi, nhưng giao diện thì không.
+ch_sync_new	Điện thoại này giờ có cùng cài đặt với PC của bạn. Giao diện và màu sắc vẫn như cũ ở đây.
+ch_sync_ok	Tốt, giữ vậy
+ch_sync_undo	Hoàn tác và rời đi
+chat_sync_pick	Chọn những gì được chia sẻ
+chat_sync_pick_sub	Và xem thiết bị nào tham gia
+ch_sync_yes	Tham gia
+ch_sync_no	Không, cảm ơn
+ch_sync_in	Có tham gia
+ch_sync_wait	Đang chờ bạn đồng ý trên thiết bị đó
+ch_sync_out	Không tham gia
+ch_sync_invite	Hỏi
+chat_sync_what	Chia sẻ từ trình nhắn tin
+chat_sync_more	Chia sẻ từ các cài đặt khác
+ch_sync_more	Ngoài trình nhắn tin, giờ các cài đặt khác cũng có thể giống nhau ở mọi nơi, ví dụ cho nhật ký thay đổi và cập nhật. Nếu thiết bị khác đã chia sẻ chúng, cài đặt của nó sẽ áp dụng ở đây.
+ch_sync_more_yes	Gồm cả các cài đặt khác
+ch_sync_need	Việc này chạy qua trình nhắn tin. Hãy mở một PC đã bật trình nhắn tin.
+ch_sync_groups	Sửa nhóm từ mọi thiết bị
+ch_sync_sent	Thay đổi được gửi tới “%1$s”, nơi tạo nhóm, và có hiệu lực ngay khi thiết bị đó nhận được.
+ch_safe_6	Khi dùng cùng cài đặt trên mọi thiết bị, các thiết bị tham gia báo cài đặt cho nhau, được niêm phong như mọi tin nhắn. Không thiết bị nào tham gia nếu chưa đồng ý ngay trên chính nó. Ai tham gia cũng có thể đổi cài đặt cho các thiết bị khác, ví dụ khi nào xóa tin nhắn cũ.
+ch_day_1	1 ngày
+ch_shut	Hiện Chuỗi khóa không đưa ra khóa cho các đoạn chat của bạn. Hãy mở khóa iPhone rồi mở lại ứng dụng. Không mất gì cả.
+chat_shots	Không cho chụp màn hình đoạn chat
+chat_shade	Che đoạn chat trong trình chuyển ứng dụng
+net_ask	Android hỏi trước khi một ứng dụng được liên lạc với thiết bị trong mạng nhà bạn. Không có quyền này, ứng dụng không tìm được PC của bạn ở nhà.
+net_state_offline	Mất internet đã %s. Các game vẫn chạy.
+net_good	PC đã ngoại tuyến, nhưng mọi thứ đều ổn
+net_good_sub	Các game thậm chí còn không nhận ra.
+net_partly	PC đã ngoại tuyến, và Steam đã bỏ lỡ gì đó
+net_partly_sub	Steam chớp mắt. Ứng dụng thì không.
+net_unsure	PC đã ngoại tuyến, và Steam im lặng về chuyện đó
+net_unsure_sub	Không kiểm tra được mọi thứ.
+net_off_for	Ngoại tuyến %s
+net_li_games	Game vẫn chạy: %s
+net_li_time_ok	Thời gian chơi đã tới Steam
+net_li_time_wait	Thời gian chơi Steam chưa báo lại, số game: %s
+net_li_time_missing	Thời gian chơi chưa tới nơi, số phút: %s
+net_li_time_unsure	Thời gian chơi không kiểm tra được, số game: %s
+net_li_time_short	Quá ngắn để đo thời gian chơi
+net_li_time_nokey	Chưa kiểm tra thời gian chơi: không có khóa Steam Web API
+net_li_ach_ok	Thành tựu đã tới nơi: %s
+net_li_ach_wait	Thành tựu còn trên đường: %s
+net_li_ach_missing	Thành tựu chưa tới nơi: %s
+net_li_ach_unsure	Thành tựu không kiểm tra được: %s
+net_li_catch_up	Ứng dụng đang bù những gì còn thiếu
+net_li_free	Free Packages đã chờ và chạy tiếp
+net_close	Được rồi
+net_checking	PC đã ngoại tuyến. Đang so với Steam …
+net_title	Mất internet
+net_group	Internet và địa chỉ IP
+net_read	Đánh dấu đã đọc
+net_hist	Các lần mất mạng đến giờ
+net_hist_none	Chưa ghi lại lần mất mạng nào.
+net_hist_count	Số lần mất mạng
+net_hist_total	Tổng thời gian ngoại tuyến
+net_hist_long	Lâu nhất
+net_hist_off	PC hiện không ghi lại gì. Nút bật nằm trong cài đặt của chương trình PC, mục Bộ nhớ đệm.
+net_hist_all	Hiện tất cả
+net_res_good	mọi thứ đã tới nơi
+net_res_partly	có gì đó bị thiếu
+net_res_unsure	không kiểm tra được
+net_res_checking	vẫn đang so sánh
+net_ip_title	Địa chỉ IP
+net_ip_pc	PC
+net_ip_phone	Điện thoại này
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cáp mạng
+net_ip_home	Mạng nhà
+net_ip_mobile	Dữ liệu di động
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Bộ điều hợp khác
+net_ip_public	Trên internet
+net_ip_hint	"Trên internet" là địa chỉ mà các trang web nhìn thấy. Khi dùng VPN, nó thuộc về máy chủ VPN chứ không phải kết nối của bạn. Các địa chỉ khác chỉ tồn tại trong mạng của bạn. Chạm để chép địa chỉ.
+net_ip_none	không tìm thấy
+net_ip_copied	Đã chép địa chỉ
+net_ip_ask	Tra địa chỉ trên internet (hỏi Cloudflare)
+net_ip_share	Hiện địa chỉ của điện thoại này trên PC
+net_old_pc	Chương trình PC cần v2.8.5 trở lên cho việc này.
+pf_title	100%% bị mất
+pf_hint	Một nhà phát triển thêm thành tựu vào game bạn đã hoàn thành từ lâu, và game lẳng lặng tụt xuống dưới 100%%. Chương trình nhớ các game hoàn hảo của bạn, so chúng với Steam và báo khi điều đó xảy ra. Có khóa Web API thì hỏi chính Steam; không có thì chỉ đọc tệp của Steam trên PC này, nên một số thay đổi hiện ra muộn.
+pf_sum	Đạt 100%%: %1$s, bị mất: %2$s
+pf_none	Không game nào mất 100%% của mình. Các nhà phát triển đang ngoan.
+pf_never	Chưa xem. Lần xem đầu tiên chỉ ghi lại những gì hôm nay đạt 100%%; mọi thứ sau đó sẽ được báo.
+pf_look	Xem ngay
+pf_looking	Đang hỏi Steam về các game hoàn hảo của bạn …
+pf_net	Steam không trả lời. Sẽ thử lại sau.
+pf_hidden	Steam không hiện thành tựu đã mở nào cả. Hồ sơ có đang riêng tư không? Không có gì thay đổi.
+pf_unlock	Mở khóa lại
+pf_ask	Giao cho chế độ thành tựu: %1$s. Nó thật sự mở khóa các thành tựu còn thiếu trên Steam, ngay lập tức nếu đang chạy, nếu không thì lần tới bạn chạy nó.
+pf_what_new	Thành tựu mới
+pf_what_gone	Đã đặt lại
+pf_what_old	Còn dở từ trước khi theo dõi
+pf_state_back	Lại đạt 100%% từ %1$s
+pf_state_free	Đang ở chế độ Thành tựu
+pf_state_wait	Chờ đến %1$s
+pf_state_hand	Đang chờ bạn
+pf_checked	Xem lần cuối: %1$s
+pf_mute	Không báo gì về game này
+pf_unmute	Lại báo cho tôi về game này
+pf_muted	đã tắt báo
+hide_title	Game đã ẩn
+hide_btn	Ẩn game
+hide_back	Hiện lại
+hide_back_all	Hiện lại tất cả
+hide_none	Không có game nào bị ẩn.
+hide_count	Đã ẩn: %1$d
+hide_hint	Các game này không có trong danh sách. Chúng vẫn được treo và được tính, trừ khi cài đặt trên PC của bạn nói khác.
+nw_title	Tin tức về game của bạn
+nw_game	Tin của game này
+nw_look	Xem ngay
+nw_read_all	Đánh dấu đã đọc tất cả
+nw_unread	Chỉ tin chưa đọc
+nw_stars	Chỉ game có sao
+nw_all	Tất cả
+nw_patch	Ghi chú bản vá
+nw_news	Tin tức
+nw_press	Báo chí
+nw_web	Mở trên Steam
+nw_star	Gắn sao cho game này
+nw_unstar	Bỏ sao
+nw_mark_read	Đánh dấu đã đọc
+nw_mark_unread	Đánh dấu chưa đọc
+nw_sum	Bài đăng: %1$s, chưa đọc: %2$s
+nw_progress	Số game đã hỏi: %1$s/%2$s
+nw_reading	Đang hỏi Steam: %1$s/%2$s …
+nw_empty	Chưa có gì ở đây. Thư viện lớn cần một hai ngày để hỏi hết mỗi game một lần. "Xem ngay" bắt đầu với các game bạn chơi.
+nw_none	Steam không có tin nào cho game này.
+nw_loading	Đang tải nội dung …
+nw_no_text	Ở đây không có nội dung của bài này. Trang trên Steam có hiện.
+nw_cut	Bài đăng còn dài hơn. Phần còn lại ở trên Steam.
+nw_err_net	Không kết nối được với Steam, sẽ thử lại sau
+nw_err_busy	Hiện Steam không trả lời, chương trình chờ một lúc
+nw_err_changed	Steam trả lời khác với dự kiến
+sp_sale	Bán kho đồ
+sp_state	đã đăng bán %1$s/%2$s
+sp_next	món tiếp theo sau %1$s
+sp_rest	đang nghỉ, chạy tiếp sau %1$s
+sp_full	đang chờ bạn: %1$s tin bán cần xác nhận trong ứng dụng Steam, chạy tiếp khi dưới %2$s
+sp_held	tạm dừng
+sp_left	còn khoảng %1$s
+sp_hold	Tạm dừng
+sp_go_on	Tiếp tục
+sp_every	mỗi %1$s giây một món
+sp_title	Tốc độ
+iv_title	Vô hình với bạn bè
+iv_show	Hiện tôi ngay
+iv_hide	Ẩn tôi lại
+iv_unsure	(Steam không xác nhận.)
+iv_st_idle	Sẵn sàng: trạng thái của bạn đổi ngay khi có gì đó được treo.
+iv_st_busy	Đang đổi trạng thái của bạn …
+iv_st_hidden	Đang ẩn với bạn bè. Trạng thái Steam: %1$s.
+iv_st_back	Trạng thái cũ quay lại sau %1$s s.
+iv_st_skip	Bạn hiện ra đến hết lượt chạy này. Sau đó nó lại ẩn bạn.
+iv_why_unknown	Steam không cho biết trạng thái hiện tại của bạn, nên không có gì bị ẩn: sẽ chẳng ai đặt lại được. Hãy chọn một trạng thái cố định cho sau đó.
+iv_why_refused	Steam không nhận trạng thái. Bạn bè có thể thấy các game.
+iv_why_open	Không liên lạc được với Steam để đổi trạng thái của bạn. Bạn bè có thể thấy các game.
+iv_why_stuck	Không trả lại được trạng thái Steam của bạn. Vui lòng tự chọn %1$s trong danh sách bạn bè.
+iv_s_invisible	Vô hình
+iv_s_offline	Ngoại tuyến
+iv_s_online	Trực tuyến
+iv_s_away	Vắng mặt
+iv_s_busy	Bận
+pay_title	Giá đã trả
+pay_hint	Đọc lịch sử mua hàng của chính bạn từ Steam, để giá mỗi giờ tính theo số tiền bạn thật sự đã trả. Cần đăng nhập web (sessionid và steamLoginSecure). Chương trình chỉ đọc: nó không bao giờ mua hay trả lại gì, và danh sách ở lại trên PC này.
+pay_never	Chưa đọc lịch sử mua hàng.
+pay_look	Đọc lịch sử mua hàng
+pay_looking	Đang đọc lịch sử mua hàng …
+pay_sum	đã chi %1$s · biết giá của %2$s game
+pay_refunded	đã hoàn tiền %1$s
+pay_per_hour	%1$s mỗi giờ đã chơi
+pay_unknown	%1$s tên không gán được cho game nào
+pay_err_login	Steam không nhận ra đăng nhập web. Vui lòng đăng nhập lại trong Cài đặt (sessionid và steamLoginSecure).
+pay_err_page	Trang của Steam trông khác với dự kiến. Các lần mua đã đọc đến giờ vẫn còn.
+pay_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.
+pay_err_other	Đăng nhập web thuộc về một tài khoản Steam khác với thư viện này.
+pay_refundable	Hoàn tiền được
+pay_state_until	Hoàn tiền đến %1$s
+pay_state_back	Đã hoàn tiền
+pay_state_unknown	Không tìm thấy game
+pay_state_none	Không phải game của tôi
+pay_state_extra	Phần thêm cho %1$s
+pay_kind_gift	Quà cho ai đó
+pay_kind_ingame	Mua trong game
+pay_checked	Xem lần cuối: %1$s
+pay_phone	Khi đó những gì bạn đã mua và giá của chúng đi từ PC này tới các điện thoại ấy, chỉ qua đường truyền mã hóa. Không đọc hay gửi dữ liệu thanh toán.
+cw_title	Lính canh thẻ
+cw_next	Lần xem tiếp theo: %1$s
+cw_soon	Lần xem đầu tiên sau vài phút nữa.
+cw_none_new	Không có thẻ bài mới từ lần xem trước.
+cw_why_play	Bắt đầu ngay khi thời gian chơi và thành tựu xong.
+cw_why_schedule	Đang chờ lịch hẹn.
+cw_why_refund	Đang chờ: các game này vẫn hoàn tiền được.
+cw_why_few	Chờ đến khi có %1$s thẻ để lấy.
+cw_why_stopped	Đã dừng bằng tay: các game này nghỉ cho đến khi có thêm thẻ hoặc bạn tự chạy.
+cw_checked	Xem lần cuối: %1$s
+cw_off	Đang tắt. Bạn có thể bật trong cài đặt trên PC, mục thẻ bài.
+wp_sum	%1$s game, %2$s đang giảm giá, %3$s hợp ý
+wp_until	đến %1$s
+wp_today	Hôm nay: %1$s
+wp_low_ever	Giá thấp nhất từng có: %1$s
+wp_low_seen	Giá thấp nhất thấy được từ %1$s: %2$s
+wp_col_low	Thấp nhất
+wp_set	Giá mong muốn
+wp_most	Nhiều nhất
+wp_cut	Từ mức giảm giá này, tính bằng %%
+wp_at_low	Ở giá thấp nhất
+wp_mute	Không bao giờ báo cho tôi về game này
+wp_own_hint	Chỉ cần một điều kiện là đủ, 0 nghĩa là không tính. Game có mong muốn riêng không còn theo quy tắc chung cho mọi game.
+wp_clear	Xóa mong muốn
+wp_silent	im lặng
+wp_show_all	Tất cả
+wp_show_sale	Đang giảm giá
+wp_show_fits	Hợp ý
+wp_show_own	Có mong muốn của tôi
+wp_title	Danh sách ước và báo giảm giá
+wp_look	Kiểm tra ngay
+wp_looking	đang tải danh sách ước và giá …
+wp_err_net	Không tải được danh sách ước (lỗi mạng?).
+wp_err_empty	Danh sách ước trống hoặc riêng tư – hãy đặt công khai trong Steam › Hồ sơ › Quyền riêng tư, hoặc nhập khóa Web API.
+wp_err_noid	Không tìm thấy SteamID64 – hãy nhập nó trong Cài đặt.
+wp_checked	Xem lần cuối: %1$s
+wp_phone	Danh sách đến từ PC của bạn qua đường truyền mã hóa, và điện thoại không giữ lại gì. Không bao giờ mua gì cả.
+sv_title	Bản lưu
+sv_off	Sao lưu tự động đang tắt. Bạn có thể bật nó trong cài đặt của PC.
+sv_show_all	Tất cả
+sv_show_auto	Tự động
+sv_show_hand	Bằng tay
+sv_count	Bản sao lưu: %1$s, tự động: %2$s
+sv_files	Tệp: %1$s
+sv_none	Chưa có bản sao lưu nào.
+sv_one	Sao lưu game này ngay
+sv_now	Sao lưu những gì đã thay đổi
+sv_running	Đang sao lưu bản lưu …
+sv_waits	Đang chờ bạn chơi một game.
+sv_cannot	Trên hệ thống này Steam không cho biết game nào đang chạy, nên bản sao lưu chỉ được tạo bằng nút.
+sv_result	Đã sao lưu: %1$s (%2$s), không đổi: %3$s
+sv_problems	lỗi: %1$s
+sv_tag_auto	Tự động
+sv_tag_manual	Sao lưu
+sv_tag_before	Trước khi khôi phục
+sv_err_nosteam	Không tìm thấy thư mục Steam.
+sv_playing	Một game đang chạy. Bản lưu của nó được sao lưu khi bạn ngừng chơi.
+sv_err_failed	Không đọc hoặc ghi được các bản sao lưu. Nhật ký trên PC cho biết vì sao.
+sv_phone	Chỉ tên, ngày và kích thước đến từ PC của bạn, luôn qua đường truyền mã hóa, không bao giờ có tệp. Việc khôi phục bản sao lưu bạn làm ngay trên PC.
+sl_title	Cấp độ Steam
+sl_goal	Mục tiêu
+sl_goal_next	Cấp tiếp theo
+sl_goal_ten	Mốc chục tiếp theo (thêm ô trưng bày)
+sl_goal_own	Một cấp tự chọn
+sl_own	Mục tiêu của tôi: cấp
+sl_look	Hỏi Steam ngay
+sl_prices	Tìm bộ rẻ hơn
+sl_reading	Đang hỏi Steam về cấp độ của bạn …
+sl_now	Cấp %1$s · %2$s XP
+sl_left	còn %1$s XP đến cấp %2$s
+sl_pace	+%1$s XP trong %2$s ngày
+sl_when	với nhịp độ này đạt cấp %1$s vào %2$s
+sl_gives	Cấp %1$s nghĩa là: thêm %2$s chỗ trong danh sách bạn bè so với cấp 0, ô trưng bày: %3$s, gói thẻ rơi thường xuyên hơn %4$s%%.
+sl_from	%1$s huy hiệu: %2$s XP từ thẻ, %3$s XP từ thẻ foil, %4$s XP từ mọi thứ khác
+sl_rare	Huy hiệu hiếm nhất của bạn: %1$s, %2$s người sở hữu
+sl_need	Số cấp huy hiệu còn thiếu cho cấp %1$s: %2$s
+sl_reached	Đã đạt cấp %1$s.
+sl_plan	Trong danh sách: %1$s, trong đó %2$s không cần mua gì. Chi phí: %3$s. Như vậy đạt cấp %4$s.
+sl_held	Giới hạn chi tiêu của bạn kết thúc danh sách ở đây.
+sl_opened	Số bộ đã mở trang ở Steam: %1$s. Chúng được đọc lại trước lần mua tiếp theo, nên không gì bị mua hai lần.
+sl_unknown	Số bộ chưa biết giá: %1$s. Có thể một trong số đó rẻ hơn.
+sl_first	Thẻ của bạn chưa được đọc. “Tìm bộ rẻ hơn” làm việc đó.
+sl_login	Con đường bằng thẻ cần bạn đăng nhập trang web Steam trên PC (tab Free Packages).
+sl_free	không cần mua gì, hãy chế tạo ở Steam
+sl_old	giá đã cũ
+sl_err_noid	Không biết tài khoản Steam này là của ai. Hãy nhập SteamID64 của bạn (Cài đặt → Tài khoản).
+sl_err_key	Steam không chấp nhận khóa Web API.
+sl_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.
+sl_err_private	Steam không cho thấy huy hiệu nào của tài khoản này. Hồ sơ phải công khai.
+sl_err_nokey	Việc này cần khóa Steam Web API của bạn (Cài đặt → Tài khoản).
+ck_title	Kiểm tra Steam
+ck_hint	Đôi khi Steam lẳng lặng xây lại các trang của mình, và rồi có gì đó trong chương trình này bị trống. Phần kiểm tra hỏi Steam mọi câu mà chương trình từng hỏi và cho bạn biết câu trả lời nào đã khác. Nó chỉ đọc: không mua, không bán, không nhận gì.
+ck_look	Kiểm tra ngay
+ck_copy	Chép báo cáo
+ck_running	Đang hỏi Steam …
+ck_step	Câu hỏi %1$s/%2$s: %3$s
+ck_sum_good	%1$s/%2$s câu trả lời đúng như mong đợi
+ck_sum_changed	đã khác: %1$s
+ck_sum_trouble	không có câu trả lời dùng được: %1$s
+ck_sum_skipped	không hỏi: %1$s
+ck_col_uses	Phần nào cần nó
+ck_col_good	Lần gần nhất còn ổn
+ck_slow_tag	chậm
+ck_s_new	Chưa hỏi
+ck_p_price	Giá trong cửa hàng
+ck_p_search	Tìm game miễn phí
+ck_p_market	Giá trên chợ
+ck_p_library	Game của bạn và số giờ của chúng
+ck_p_level	Cấp độ và huy hiệu của bạn
+ck_p_friends	Danh sách bạn bè của bạn
+ck_p_history	Lịch sử mua hàng của bạn
+ck_p_badges	Trang huy hiệu của bạn với số thẻ rơi
+ck_s_ok	Như mong đợi
+ck_s_changed	Steam trả lời khác đi
+ck_s_down	Steam đang gặp sự cố
+ck_w_changed	Có lẽ Steam đã xây lại gì đó. Phần nào cần câu trả lời này có thể bị trống cho đến khi chương trình được cập nhật. Báo cáo đã chép giúp sửa nó.
+ck_w_down	Lỗi nằm ở Steam. Đặc biệt vào thứ Ba, Steam bảo trì máy chủ của mình.
+ck_g_public	Mở cho mọi người
+ck_g_key	Bằng khóa Web API của bạn
+ck_g_login	Bằng đăng nhập của bạn ở trang web Steam
+ck_at	Xem lần cuối: %1$s
+ck_phone	Trang này chỉ cho biết câu trả lời nào đúng như mong đợi, không bao giờ cho biết trong đó viết gì.
+sh_title	Ảnh chụp màn hình
+sh_off	Chép tự động đang tắt. Bạn có thể bật nó trong cài đặt của PC.
+sh_show_all	Tất cả
+sh_show_open	Chưa chép
+sh_show_saved	Đã chép
+sh_count	Trong Steam: %1$s, đã chép: %2$s
+sh_kept	Đã xóa trong Steam nhưng vẫn còn bản chép: %1$s
+sh_none	Chưa có ảnh chụp màn hình nào. Trong game, Steam chụp bằng phím F12.
+sh_now	Chép ảnh mới ngay
+sh_running	Đang chép ảnh chụp màn hình …
+sh_result	Đã chép: %1$s (%2$s)
+sh_problems	lỗi: %1$s
+sh_sum	Ảnh chụp màn hình trong Steam: %1$s, đã chép: %2$s
+sh_err_nosteam	Không tìm thấy thư mục Steam.
+sh_err_account	Không rõ các ảnh thuộc tài khoản Steam nào. Vui lòng nhập SteamID của bạn trong cài đặt.
+sh_on	PC của bạn tự chép ảnh chụp màn hình mới.
+sh_err_full	Ổ đĩa cho các bản chép gần đầy, nên không chép thêm gì nữa.
+sh_err_failed	Không chép được ảnh chụp màn hình. Nhật ký trên PC cho biết vì sao.
+sh_phone	Chỉ tên, số lượng, ngày và kích thước đến từ PC của bạn. Có thể cho phép hình nhỏ trên PC, trong “Điều khiển từ điện thoại”.
+sh_phone_pics	Chỉ hình nhỏ đến từ PC của bạn, qua đường truyền mã hóa, và điện thoại này không lưu chúng. Ảnh lớn ở lại trên PC.
+sh_no_pics	PC của bạn giữ ảnh cho riêng mình. Bạn có thể cho phép hình nhỏ ở đó, trong “Điều khiển từ điện thoại”.
+rm_title	Dọn chỗ trống
+rm_look	Xem ngay
+rm_reading	Đang đọc các game đã cài …
+rm_all_drives	Mọi ổ đĩa
+rm_drive	%1$s: trống %2$s/%3$s
+rm_need	còn thiếu %1$s để đạt %2$s
+rm_fine	không cần bỏ gì, nên còn trống %1$s
+rm_left	đồ còn sót: %1$s
+rm_picks	game đã đánh dấu: %1$s (%2$s)
+rm_short	vẫn còn thiếu %1$s
+rm_pick	Có thể bỏ
+rm_never	Không bao giờ đề xuất
+rm_again	Lại đề xuất
+rm_played	Thật sự chơi lần cuối
+rm_hours	Giờ tự chơi
+rm_backup	Sao lưu bản lưu
+rm_backup_none	không có
+rm_date_lately	trong 2 tuần qua
+rm_date_idled	không rõ, đã treo từ đó
+rm_date_none	chưa bao giờ, theo những gì biết được
+rm_err_nosteam	Không tìm thấy thư mục Steam.
+rm_err_stopped	Chưa xem lần nào.
+rm_show_picks	Đề xuất
+rm_show_could	Mọi thứ có thể bỏ
+rm_show_all	Mọi game đã cài
+rm_keep_tool	Ở lại: Steam cần nó
+rm_keep_running	Ở lại: đang chạy
+rm_keep_updating	Ở lại: đang được cập nhật
+rm_keep_never	Ở lại: bạn muốn thế
+rm_keep_recent	Ở lại: mới chơi gần đây
+rm_keep_fresh	Ở lại: mới, chưa thử
+rm_keep_hours	Ở lại: nhiều giờ tự chơi
+rm_keep_small	Ở lại: quá nhỏ, chẳng giúp được gì
+rm_on	PC của bạn đang theo dõi các ổ đĩa.
+rm_off	PC của bạn không theo dõi các ổ đĩa. Bạn có thể bật điều đó trong cài đặt của nó.
+rm_err_failed	Không đọc được các ổ đĩa. Nhật ký trên PC cho biết vì sao.
+rm_phone	PC của bạn gửi tên các ổ đĩa, dung lượng trống, và với mỗi game là tên, kích thước, số giờ tự chơi, lần chơi cuối và bản sao lưu bản lưu. Không có thư mục, và điện thoại này không lưu gì. Game chỉ được gỡ trên PC, bởi Steam.
+dy_title	Nhật ký chơi
+dy_look	Tính lại giờ thật
+dy_reading	Đang tính giờ thật …
+dy_failed	Chưa có số giờ của thư viện. Hãy tải danh sách game trên PC rồi xem lại.
+dy_off	Nhật ký đang tắt, không có gì được ghi.
+dy_watch	Trên hệ thống này Steam không cho biết game nào đang chạy, nên không ghi được phiên nào. Giờ thật của thư viện vẫn hoạt động.
+dy_now	Đang chạy: %1$s, từ %2$s (%3$s)
+dy_since	Nhật ký chơi bắt đầu từ %1$s.
+dy_empty	Bạn không tự chơi gì trong khoảng này.
+dy_sum	Tự chơi: %1$s
+dy_days	số ngày có chơi: %1$s
+dy_most	phiên dài nhất: %1$s
+dy_before	cùng khoảng thời gian trước đó: %1$s
+dy_library	Cả thư viện của bạn: Steam nói %1$s h, trong đó %2$s h là treo, còn lại %3$s h là thật sự chơi.
+dy_unknown	Phần treo trước %1$s thì không biết và được tính là đã chơi.
+dy_sessions	Số phiên
+dy_longest	Phiên dài nhất
+dy_last	Chơi gần nhất
+dy_own	Tổng giờ thật
+dy_idled	Trong đó treo
+dy_steam	Giờ trên Steam
+dy_played	Đã chơi
+dy_period_today	Hôm nay
+dy_period_week	7 ngày
+dy_period_month	30 ngày
+dy_period_year	Một năm
+dy_period_all	Tất cả
+dy_show_games	Game
+dy_show_days	Theo ngày
+dy_show_sessions	Theo phiên
+dy_show_library	Giờ thật của thư viện
+dy_phone	PC của bạn gửi bạn đã chơi game nào khi nào và bao lâu, cùng số giờ của thư viện. Điện thoại này không lưu gì. Chỉ xóa được các phiên trên PC.
+tr_title	Tủ cúp
+tr_points	Những thành tựu hiếm nhất trong cả thư viện của bạn. Steam cho biết bao nhiêu phần trăm người chơi có mỗi cái. Càng hiếm càng nhiều điểm: 1 điểm nếu ai cũng có, 100 điểm ở mức 1%%, 1000 điểm từ 0.1%% trở xuống.
+tr_look	Hỏi Steam ngay
+tr_reading	Đang hỏi Steam …
+tr_progress	Đang hỏi Steam: %1$s/%2$s game
+tr_at	Tính đến %1$s.
+tr_never	Chưa hỏi Steam.
+tr_sum	Thành tựu: %1$s · điểm: %2$s · game: %3$s · trong đó đạt 100%%: %4$s
+tr_first	đến %1$s
+tr_step	%1$s đến %2$s
+tr_left_out	Số game bị các tùy chọn bỏ ra: %1$s
+tr_empty	Ở đây chưa có gì.
+tr_own	Chỉ game không có chương trình này giúp
+tr_own_hint	Bỏ qua mọi game mà chế độ thành tựu từng chạy hoặc đã làm xong, trong chừng mực chương trình này còn nhớ.
+tr_rare	Hiếm (đến 5%%)
+tr_rarest	Cái hiếm nhất
+tr_col_points	Điểm
+tr_show_rarest	Thành tựu hiếm nhất
+tr_show_games	Game
+tr_show_news	Mới thêm gần đây
+tr_err_nokey	Việc này cần khóa Steam Web API của bạn (Cài đặt → Tài khoản).
+tr_err_noid	Không biết tài khoản Steam này là của ai. Hãy nhập SteamID64 của bạn (Cài đặt → Tài khoản).
+tr_err_nogames	Thư viện chưa được tải.
+tr_err_key	Steam không chấp nhận khóa Web API.
+tr_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.
+tr_err_limit	Steam tạm thời đã bị hỏi đủ rồi. Có thể tiếp tục sau 15 phút.
+tr_err_changed	Steam trả lời, nhưng không còn cho biết thành tựu hiếm đến đâu.
+tr_err_private	Steam không cho thấy thành tựu nào. Hãy đặt "Chi tiết game" thành Công khai trong cài đặt quyền riêng tư của Steam.
+tr_phone	PC của bạn hỏi Steam và gửi danh sách. Điện thoại này không lưu gì.
+pl_title	Chồng game đáng xấu hổ
+pl_look	Tính lại
+pl_reading	Đang đếm chồng game …
+pl_failed	Chưa có số giờ của thư viện. Hãy tải danh sách game trên PC rồi xem lại.
+pl_empty	Chồng game trống trơn. Hoặc bạn đã xong hết, hoặc bạn đếm không thật thà.
+pl_sum	Số game trong chồng: %1$s, thời gian còn lại: %2$s
+pl_unknown	chưa rõ thời gian: %1$s
+pl_pace	với %1$s h mỗi tuần thì mất %2$s
+pl_never	với nhịp hiện tại của bạn: không bao giờ
+pl_trend	từ %1$s: %2$s game
+pl_share	Đã phá đảo: %1$s%%
+pl_no_times	Chưa biết thời gian phá đảo nào. Hãy nhập khóa IGDB miễn phí trong cài đặt của thư viện, hoặc nhấp chuột phải vào game để gõ thời gian của nó.
+pl_order	Thứ tự: %1$s. Có thể đổi trong cài đặt.
+pl_own	Giờ tự chơi
+pl_need	Thời gian phá đảo
+pl_left	Thời gian còn lại
+pl_played	Thật sự chơi lần cuối
+pl_mark	Đặt tình trạng …
+pl_date_lately	trong 2 tuần qua
+pl_date_idled	không rõ, đã treo từ đó
+pl_date_none	chưa bao giờ, theo những gì biết được
+pl_order_near	Đi xa nhất trước
+pl_order_short	Còn ít thời gian nhất trước
+pl_order_old	Chờ lâu nhất trước
+pl_order_long	Còn nhiều thời gian nhất trước
+pl_show_next	Tiếp theo nên phá đảo game nào
+pl_show_all	Mọi game
+pl_state_new	Chưa từng đụng tới
+pl_state_going	Đang chơi
+pl_state_stalled	Bỏ dở
+pl_state_done	Đã phá đảo
+pl_state_full	Tinh thông
+pl_state_dropped	Đã bỏ cuộc
+pl_state_endless	Không bao giờ hết
+pl_state_auto	Tự động quyết định
+pl_phone	PC của bạn gửi những game bạn chưa từng đụng tới hoặc chưa phá đảo, và chúng sẽ mất bao lâu. Điện thoại này không lưu gì.
+dn_title	Tải xuống của Steam
+dn_look	Kiểm tra ngay
+dn_failed	Không đọc được các tệp tải xuống của Steam.
+dn_none	Mọi thứ đều mới nhất, Steam không có gì để tải.
+dn_open	Còn lại: %1$s
+dn_of	%1$s/%2$s
+dn_left	còn %1$s
+dn_off	Không ai trông chừng các lượt tải; việc này đang tắt trong cài đặt.
+dn_wait	Nhường đường cho lượt tải của Steam
+dn_way_on	Việc treo đang nhường đường.
+dn_way_until	Muộn nhất đến %1$s.
+dn_way_now	Nhường đường ngay
+dn_way_stop	Treo tiếp
+dn_held_now	Steam đang chờ vì có thứ đang chạy.
+dn_rule_yes	Steam được phép tải khi có game chạy.
+dn_rule_no	Steam không tải khi có game chạy. Bạn có thể cho phép trong Steam ở mục Cài đặt, Tải xuống.
+dn_rule_hours	Chỉ cập nhật từ %1$s đến %2$s.
+dn_rule_limit	Bị giới hạn ở %1$s trong Steam.
+dn_done_sum	Đã xong: %1$s · tổng cộng %2$s · lớn nhất: %3$s (%4$s)
+dn_done_none	Chưa có gì tải xong kể từ khi có danh sách này.
+dn_state_running	Đang tải
+dn_state_unpacking	Đang cài đặt
+dn_state_held	Bị giữ lại: có thứ đang chạy
+dn_state_waiting	Đang chờ
+dn_state_paused	Tạm dừng trong Steam
+dn_planned	Steam dự định vào %1$s
+dn_install	Mới
+dn_update	Cập nhật
+dn_phone	PC của bạn gửi tên và kích thước của những gì Steam đang tải và đã tải. Điện thoại này không lưu gì.
+go_title	Không còn bán
+go_hint	Những game của bạn đã biến mất khỏi cửa hàng Steam. Bạn vẫn giữ và chơi tiếp được, nhưng không ai khác mua được chúng ở đó nữa. Steam không cho biết chuyện đó xảy ra khi nào, nên ngày ở đây là ngày chương trình này nhận ra.
+go_look	Hỏi Steam ngay
+go_reading	Đang hỏi Steam …
+go_progress	Đang hỏi Steam: %1$s/%2$s game
+go_at	Tính đến %1$s.
+go_never	Chưa hỏi Steam.
+go_empty	Ở đây chưa có gì.
+go_sum	Không còn được bán: %1$s/%2$s game.
+go_waiting	Hiện đang thiếu, lần xem thứ hai sẽ quyết định: %1$s.
+go_since	Từ
+go_before	trước %1$s
+go_wish	trong danh sách ước của bạn
+go_show_all	Tất cả
+go_show_news	Nhận ra gần đây
+go_state_unsold	Không còn bán
+go_state_page	Trang cửa hàng đã mất
+go_state_region	Không có ở quốc gia của bạn
+go_state_back	Bán lại rồi
+go_err_nogames	Thư viện chưa được tải.
+go_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.
+go_err_limit	Steam tạm thời đã bị hỏi đủ rồi. Có thể tiếp tục sau 15 phút.
+go_err_changed	Cửa hàng Steam hiện gần như không nói gì về game của bạn, hoặc nói phần lớn đã biến mất. Rất có thể chỉ là trục trặc, nên không có gì được ghi lại.
+go_phone	PC của bạn hỏi Steam và gửi danh sách. Điện thoại này không lưu gì.
+ad_title	DLC cho game của bạn
+ad_hint	Cho biết game của bạn còn thiếu DLC nào, hôm nay giá bao nhiêu và cái nào đang giảm giá. Chương trình không bao giờ mua gì; nó chỉ mở trang cửa hàng.
+ad_progress	Đang hỏi Steam: %1$s/%2$s game và DLC
+ad_sum	DLC còn thiếu: %1$s trong %2$s game, %3$s cái đang giảm giá.
+ad_sum_cost	Tất cả cộng lại: %1$s.
+ad_sum_save	Tất cả cộng lại: %1$s thay vì %2$s.
+ad_unsure	PC này không biết bạn sở hữu DLC nào vì thiếu danh sách giấy phép của Steam. Vì vậy danh sách có cả vài cái bạn đã có.
+ad_show_all	Tất cả cái thiếu
+ad_show_sale	Giảm giá
+ad_show_free	Miễn phí
+ad_show_news	Mới
+ad_show_games	Game
+ad_state_free	miễn phí
+ad_state_soon	đã công bố
+ad_state_off	không mua được
+ad_have	%1$s/%2$s
+ad_left	Còn thiếu
+ad_err_changed	Cửa hàng Steam hiện gần như không nói gì về các DLC. Nhiều khả năng chỉ là trục trặc nhỏ, nên danh sách gần nhất được giữ lại.
+ln_title	Tùy chọn khởi chạy
+ln_hint	Tùy chọn khởi chạy Steam của mọi game trong một danh sách, để đọc, sửa và lấy lại. Chúng chỉ nằm trên PC này, nên PC mới khởi đầu không có chúng. Steam tự ghi tệp đó khi thoát, nên thay đổi chờ đến khi Steam đóng.
+ln_phone	Chỉ để đọc: tùy chọn khởi chạy có thể mở bất kỳ chương trình nào, nên chỉ được sửa trên PC. Mật khẩu và khóa trong đó bị bôi đen, game đã ẩn không được gửi.
+ln_look	Đọc lại
+ln_reading	Đang đọc tệp của Steam …
+ln_at	Tính đến %1$s.
+ln_never	Chưa đọc tệp của Steam.
+ln_empty	Không có game nào trong danh sách này.
+ln_sum	%1$s/%2$s game có tùy chọn khởi chạy
+ln_waits	Thay đổi đang chờ: %1$s. Chúng được ghi ngay khi Steam đóng.
+ln_waits_hand	Thay đổi đang chờ: %1$s. Hãy đóng Steam rồi bấm “Ghi ngay”.
+ln_will	sẽ thành: %1$s
+ln_will_none	sẽ bị xóa
+ln_show_set	Có tùy chọn khởi chạy
+ln_show_planned	Đang chờ
+ln_show_odd	Trông lạ
+ln_hint_quote	có dấu ngoặc kép chưa đóng
+ln_hint_twice	có một từ xuất hiện hai lần
+ln_hint_command	Thiếu %%command%%
+ln_hint_linux	chỉ hoạt động trên Linux
+ln_err_nosteam	Không tìm thấy thư mục Steam.
+ln_err_noaccount	Chưa có ai đăng nhập Steam trên PC này.
+ln_err_nofile	Tệp chứa tùy chọn khởi chạy của Steam không có hoặc không đọc được.
+ln_err_changed	Tệp của Steam trông khác với dự kiến. Nó được để nguyên.
+ln_err_write	Không ghi được tệp của Steam. Nó không đổi, thay đổi tiếp tục chờ.
+ln_err_running	Steam vẫn đang chạy. Hãy đóng nó trước, nếu không nó sẽ ghi đè thay đổi.
+pn_title	Số người chơi
+pn_hint	Bao nhiêu người trên khắp thế giới đang chơi game của bạn ngay lúc này. Steam chỉ luôn cho biết con số hiện tại. Mức thường lệ và con số cao nhất đến từ ghi chép của chính chương trình này, nên chúng tốt lên mỗi ngày.
+pn_look	Hỏi Steam ngay
+pn_reading	Đang hỏi Steam …
+pn_progress	Đang hỏi Steam: %1$s/%2$s game
+pn_at	Tính đến %1$s.
+pn_never	Chưa hỏi Steam.
+pn_empty	Ở đây chưa có gì.
+pn_sum	Số người chơi lúc này: %1$s trong %2$s game của bạn.
+pn_sum_empty	Game không có lấy một bóng người: %1$s.
+pn_sum_alone	Game mà PC của bạn là toàn bộ cộng đồng: %1$s.
+pn_waiting	Khác xa bình thường, lần xem thứ hai sẽ quyết định: %1$s.
+pn_usual	Thường lệ
+pn_peak	Cao nhất từng thấy
+pn_show_all	Tất cả
+pn_show_news	Nhận ra gần đây
+pn_state_crowd	Đông nghẹt
+pn_state_alive	Sôi động
+pn_state_tiny	Hầu như không ai
+pn_state_alone	Chỉ mình bạn
+pn_state_empty	Không một ai
+pn_state_unknown	Steam không đếm nó
+pn_state_wake	Đang tỉnh giấc
+pn_state_fall	Thiu thiu ngủ
+pn_err_nogames	Thư viện chưa được tải.
+pn_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.
+pn_err_limit	Steam tạm thời đã bị hỏi đủ rồi. Có thể tiếp tục sau 15 phút.
+pn_err_changed	Steam trả lời theo cách chương trình này không hiểu. Nó sẽ thử lại sau.
+pn_phone	PC của bạn hỏi Steam và gửi danh sách. Điện thoại này không lưu gì.
+cf_title	Bản lưu trên Steam Cloud
+cf_hint	Nhiều game giữ bản lưu trên máy chủ của Steam. Ở đây bạn thấy đó là game nào, bao nhiêu tệp và lớn cỡ nào, kể cả game chưa cài. Chương trình có thể đặt bản sao của chúng vào một thư mục trên PC này. Nó chỉ đọc: không có gì trên đám mây bị đổi, xóa hay tải lên.
+cf_sum	Trên đám mây: %1$s game, %2$s tệp, %3$s. Có bản chép mới nhất: %4$s.
+cf_progress	Đang chép: %1$s/%2$s game. %3$s
+cf_now	Sao chép tệp mới ngay
+cf_these	Sao chép tệp của game này
+cf_copy	Bản sao
+cf_none	chưa có
+cf_new	%1$s, đã thay đổi từ đó
+cf_show_all	Mọi game
+cf_show_open	Không có bản sao mới nhất
+cf_show_absent	Chưa cài
+cf_show_gone	Chỉ còn trong bản sao của tôi
+cf_err_page	Trang của Steam trông khác với dự kiến. Không có gì bị thay đổi.
+cf_err_failed	Có trục trặc khi sao chép từ Steam Cloud. Chi tiết nằm trong nhật ký trên PC.
+cf_phone	Điện thoại thấy các game kèm số lượng và dung lượng tệp, không bao giờ thấy tên hay nội dung tệp. Bản sao luôn về PC. Game đã ẩn thì không gửi.
+jo_title	Ghi chú game
+jo_hint	Ghi lại bạn dừng ở đâu, chấm điểm game và cho biết bạn đã xong với nó chưa. Ghi chú nằm trong thư mục của chương trình này và không bao giờ được gửi tới Steam.
+jo_empty	Chưa có ghi chú nào. Chọn "Tất cả", chọn một game và viết cái đầu tiên.
+jo_sum	Game có ghi chú: %1$s
+jo_sum_rated	đã chấm điểm: %1$s, trung bình %2$s
+jo_show_noted	Có ghi chú
+jo_show_pinned	Đã ghim
+jo_show_rated	Đã chấm điểm
+jo_show_open	Đã phá đảo, chưa chấm điểm
+jo_text	Bạn dừng ở đâu? Tiếp theo muốn làm gì?
+jo_no_rating	Không chấm điểm
+jo_pin	Ghim lên đầu
+jo_date	Chèn ngày
+jo_clear	Xóa ghi chú và điểm
+jo_letters	%1$s/%2$s ký tự
+jo_show_all	Tất cả
+jo_note	Ghi chú
+jo_rating	Điểm
+jo_at	Đã sửa
+jo_state	Tình trạng
+jo_auto	Tự động quyết định
+jo_phone	Ghi chú của bạn nằm trên PC. Điện thoại này hiện chúng và không lưu cái nào.
+jo_failed	PC đã không lưu. Văn bản của bạn vẫn ở đây: hãy chép nó trước khi mở lại ghi chú.
+jo_demo_1	Dừng ở cây cầu có hai tên lính gác. Tiếp theo: tìm chìa khóa dưới hầm.
+jo_demo_2	Lưu trước khi gặp trùm. Tôi nói nghiêm túc đấy.
+jo_demo_3	Đã phá đảo. Cái kết chẳng có nghĩa lý gì, mấy con dê thì tuyệt vời.
+os_title	Game từ cửa hàng khác
+os_hint	Cho biết bạn có gì ở Epic, GOG, Amazon và nơi khác, và trong đó cái gì bạn cũng có trên Steam hoặc còn định mua ở đó. Nó chỉ đọc các tệp của trình khởi chạy trên PC này: không đăng nhập, không internet, và không thay đổi gì ở đó.
+os_look	Đọc lại ngay
+os_reading	Đang đọc tệp của các trình khởi chạy …
+os_at	Tính đến %1$s.
+os_never	Chưa đọc gì cả.
+os_failed	Đọc thất bại. Danh sách cũ được giữ lại.
+os_empty	Ở đây chưa có gì.
+os_sum	%1$s game từ cửa hàng khác, trong đó %2$s cũng có trên Steam, %3$s nằm trong danh sách ước Steam của bạn.
+os_library	trong thư viện của bạn
+os_wish	trong danh sách ước của bạn
+os_maybe	có lẽ %1$s
+os_here	Đã cài
+os_show_all	Tất cả
+os_show_steam	Có cả trên Steam
+os_show_wish	Trong danh sách ước Steam
+os_show_only	Chỉ có ở cửa hàng khác
+os_show_twice	Có ở nhiều cửa hàng khác
+os_show_here	Đã cài
+os_state_ok	%1$s game
+os_state_missing	không tìm thấy trên PC này
+os_state_broken	hiện không đọc được, %1$s game từ lần trước
+os_phone	PC của bạn đọc các tệp và gửi danh sách. Điện thoại này không lưu gì.
+cp_title	Chương trình cho game của bạn
+cp_hint	Quay phim, trò chuyện thoại, trình quản lý mod: các chương trình này chạy khi bạn chơi game thật, và đóng lại khi bạn chơi xong. Game chỉ treo thì không tính. Chỉ những gì được chạy từ đây mới bị đóng.
+cp_no_watch	Trên hệ thống này Steam không cho biết game nào đang chạy, nên không có gì tự chạy. Bạn vẫn có thể chạy các chương trình bằng tay.
+cp_paused	Đã tắt trong cài đặt: không gì tự chạy.
+cp_more	và %1$s cái nữa
+cp_games_but	Mọi game trừ %1$s
+cp_games_none	Chưa chọn game nào
+cp_after	sau đó %1$s s
+cp_state_running	đang chạy
+cp_state_ready	sẵn sàng
+cp_state_off	tắt
+cp_when_start	Cùng lúc với game
+cp_when_stop	Sau khi thoát game
+cp_end_leave	Để nó mở
+cp_end_close	Đóng một cách lịch sự
+cp_end_force	Đóng, cần thì ép buộc
+cp_what_started	đã chạy
+cp_what_there	đã chạy sẵn
+cp_what_closed	đã đóng
+cp_what_forced	bị buộc đóng
+cp_what_stays	không chịu đóng
+cp_what_missing	không tìm thấy tệp hoặc thư mục
+cp_what_denied	hệ thống không cho phép
+cp_what_admin	đòi quyền quản trị viên
+cp_what_args	tùy chọn khởi chạy có một dấu ngoặc kép không được đóng
+cp_what_broken	không chạy được
+cp_games_all	Mọi game
+cp_past	Lịch sử
+cp_state_waiting	đang chờ
+cp_state_failed	không chạy được
+cp_empty	Chưa có chương trình nào. Chúng được thêm trên PC, trong "Chương trình cho game của bạn".
+cp_phone	Tệp và thư mục ở lại trên PC của bạn. Điện thoại này có thể bật hoặc tắt một chương trình nhưng không thể khởi động nó.
+mo_title	Mod Workshop
+mo_hint	Mod nào của bạn có bản cập nhật, và mod nào đã biến mất khỏi Workshop. Khi một mod biến mất ở đó, sớm muộn gì Steam cũng xóa nó khỏi PC này. Chương trình có thể chép mod của bạn vào một thư mục trước. Nó chỉ chép những gì Steam đã tải về và không thay đổi gì trong thư mục của Steam.
+mo_sum	Trên PC này: %1$s mod cho %2$s game, %3$s. Đã biến mất khỏi Workshop: %4$s. Có bản chép mới nhất: %5$s.
+mo_progress	Đang chép: %1$s/%2$s mod. %3$s
+mo_now	Chép mod mới ngay
+mo_this	Chép mod này
+mo_web	Trang Workshop
+mo_none	Không có mod nào từ Workshop trên PC này. Một số game cũ giữ mod trong thư mục riêng, và chương trình không thấy những mod đó.
+mo_show_all	Mọi mod
+mo_show_gone	Đã biến mất
+mo_show_waits	Bản cập nhật chưa về đây
+mo_show_fresh	Mới cập nhật
+mo_show_since	Đã đổi từ lần chơi cuối
+mo_show_left	Chỉ còn trong bản sao của tôi
+mo_state_gone	đã biến mất
+mo_state_unsure	hiện không tìm thấy
+mo_state_lost	đã biến mất, cả trên PC này
+mo_state_waits	có bản cập nhật, chưa về đây
+mo_state_fresh	mới cập nhật
+mo_state_unknown	chưa hỏi
+mo_state_ok	mới nhất
+mo_state_left	không còn đăng ký
+mo_err_page	Câu trả lời của Steam trông khác với dự kiến. Không có gì thay đổi.
+mo_err_doubt	Steam nói rằng mọi mod của bạn biến mất cùng một lúc. Rất có thể chỉ là trục trặc, nên danh sách giữ nguyên như cũ.
+mo_err_nosteam	Không tìm thấy thư mục Steam.
+mo_err_failed	Có trục trặc khi chép các mod. Chi tiết nằm trong nhật ký trên PC.
+mo_phone	Điện thoại thấy các mod với tình trạng và kích thước, không bao giờ thấy thư mục của PC này. Bản sao luôn nằm trên PC. Game đã ẩn vẫn ẩn.
+road_title	Điều khiển từ điện thoại khi ra ngoài (không cần VPN)
+road_hint	Ở nhà, ứng dụng nói chuyện thẳng với PC. Khi ra ngoài, nó dùng hộp thư trong tài khoản Cloudflare của riêng bạn; chỉ điện thoại này và PC đọc được những gì đi qua đó.
+road_auto	Tự chọn (khuyên dùng)
+road_home	Chỉ trực tiếp (mạng nhà hoặc VPN)
+road_only	Chỉ qua hộp thư
+road_none	Chưa thiết lập trên PC: Cài đặt → "Ở nhà và khi ra ngoài".
+road_ready	Điện thoại này biết đường và có thể ra khỏi nhà.
+road_direct	Đã kết nối trực tiếp.
+road_relay	Đã kết nối qua hộp thư của bạn.
+road_offline	Hộp thư trả lời, nhưng PC thì không. Nó đang tắt hoặc không có internet.
+road_key	PC có mã ghép đôi mới. Hãy mở ứng dụng một lần ở nhà hoặc ghép đôi lại PC.
+road_limit	Hạn mức miễn phí hằng ngày của hộp thư đã dùng hết. Nó bắt đầu lại lúc nửa đêm UTC.
+road_gone	Hộp thư đã mất hoặc đã được thiết lập lại. Hãy mở ứng dụng một lần ở nhà, khi đó nó biết hộp thư mới. Hoặc quét mã QR “Ở nhà và khi ra ngoài” trên PC.

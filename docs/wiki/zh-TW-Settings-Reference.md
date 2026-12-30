@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 金鑰（可選，32 個字元） |
 | `steam_id` | 自動 | 你的 17 位 SteamID64 |
-| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；重新啟動後生效 (1.4.0) |
+| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` 之一；重新啟動後生效 (1.4.0) |
 | `language_autofetch` | 開 | 自動取得缺少的語言. 包括所選語言、更新後過期的語言，以及手機要求的語言。關閉後只在你要求時取得。 (3.6.0) |
 | `setup_show` | `first` | 顯示設定助理: `first` (僅第一次), `always` (每次啟動), `never` (永不). 它會一步一步帶你設定最重要的選項。開機自動啟動和更新後絕不會自動開啟。 (2.9.1) |
 | `steam_path` | 自動 | Steam 資料夾 |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Steam 下載 – 清單保留 … 天（0 = 永久） [0–3650] (3.4.6) |
 | `dl_desktop` | 開 | Steam 下載 – 在這台電腦上顯示訊息 (3.4.6) |
 | `dl_phone` | 開 | Steam 下載 – 在手機上顯示訊息 (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | 存檔 (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 同時尋找它們的存檔（建議） (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 你自己加入 Steam 的遊戲 (2.5.5) |
 | `savegame_nonsteam_hidden` | true | 包括在 Steam 中隱藏的 (2.5.5) |

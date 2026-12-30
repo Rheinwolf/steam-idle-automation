@@ -1,0 +1,209 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Cho thấy trên trang Steam những gì Steam Idle Automation trên PC của bạn biết về một game, và chạy hoặc dừng nó."
+ },
+ "running": {
+  "message": "Đang chạy"
+ },
+ "waiting": {
+  "message": "Đang chờ"
+ },
+ "done": {
+  "message": "Đã đạt mục tiêu"
+ },
+ "excluded": {
+  "message": "Bị loại trừ"
+ },
+ "hours": {
+  "message": "Giờ"
+ },
+ "ach": {
+  "message": "Thành tựu"
+ },
+ "start": {
+  "message": "Chạy"
+ },
+ "stop": {
+  "message": "Dừng"
+ },
+ "free_wait": {
+  "message": "Nằm trong danh sách miễn phí của bạn, chưa được thêm"
+ },
+ "free_done": {
+  "message": "Đã thêm qua danh sách miễn phí của bạn"
+ },
+ "not_linked": {
+  "message": "Chưa kết nối. Hãy bấm vào biểu tượng của tiện ích ở phía trên trình duyệt."
+ },
+ "offline": {
+  "message": "Chương trình không trả lời. Nó có đang mở không, và tiện ích trình duyệt có được bật trong cài đặt của nó không?"
+ },
+ "e_key": {
+  "message": "Khóa sai. Hãy chép lại mã kết nối từ chương trình."
+ },
+ "e_locked": {
+  "message": "Quá nhiều khóa sai. Hãy chờ một phút."
+ },
+ "e_control": {
+  "message": "Chương trình chỉ cho tiện ích xem. Bạn có thể đổi điều đó trong cài đặt của nó."
+ },
+ "e_excluded": {
+  "message": "Bạn đã loại trừ game này trong chương trình."
+ },
+ "e_unknown": {
+  "message": "Chương trình không có game này trong thư viện."
+ },
+ "e_failed": {
+  "message": "Không thành công. Nhật ký của chương trình nói rõ hơn."
+ },
+ "e_code": {
+  "message": "Đó không phải mã kết nối. Nó trông giống 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Trình duyệt không cho phép kết nối. Hãy bấm “Kết nối” lần nữa và đồng ý."
+ },
+ "code": {
+  "message": "Mã kết nối"
+ },
+ "code_help": {
+  "message": "Trong chương trình: Cài đặt, “Tiện ích trình duyệt”, “Chép”."
+ },
+ "connect": {
+  "message": "Kết nối"
+ },
+ "disconnect": {
+  "message": "Ngắt kết nối"
+ },
+ "connected": {
+  "message": "Đã kết nối với phiên bản $1"
+ },
+ "playtime": {
+  "message": "Thời gian chơi"
+ },
+ "start_all": {
+  "message": "Chạy tất cả"
+ },
+ "stop_all": {
+  "message": "Dừng tất cả"
+ },
+ "active": {
+  "message": "Đang chạy"
+ },
+ "none": {
+  "message": "Không có gì đang chạy."
+ },
+ "eta": {
+  "message": "Xong sau"
+ },
+ "reload": {
+  "message": "Tải lại thư viện"
+ },
+ "settings": {
+  "message": "Cài đặt"
+ },
+ "o_where": {
+  "message": "Ở đâu"
+ },
+ "o_store": {
+  "message": "Trên trang game trong cửa hàng"
+ },
+ "o_community": {
+  "message": "Trên trang cộng đồng và trang thẻ bài"
+ },
+ "o_lists": {
+  "message": "Dấu nhỏ trên ảnh trong danh sách và khi tìm kiếm"
+ },
+ "o_what": {
+  "message": "Hiện những gì"
+ },
+ "o_progress": {
+  "message": "Thanh tiến độ"
+ },
+ "o_button": {
+  "message": "Nút chạy và dừng"
+ },
+ "o_free": {
+  "message": "Game có nằm trong danh sách miễn phí không"
+ },
+ "o_adv": {
+  "message": "Nâng cao"
+ },
+ "o_place": {
+  "message": "Vị trí của khung"
+ },
+ "p_page": {
+  "message": "Trong trang"
+ },
+ "p_right": {
+  "message": "Góc dưới bên phải"
+ },
+ "p_left": {
+  "message": "Góc dưới bên trái"
+ },
+ "o_hide_done": {
+  "message": "Ẩn khung khi đã đạt mục tiêu"
+ },
+ "o_confirm": {
+  "message": "Hỏi trước khi dừng"
+ },
+ "o_refresh": {
+  "message": "Hỏi chương trình mỗi … giây"
+ },
+ "o_badge": {
+  "message": "Con số trên biểu tượng"
+ },
+ "b_running": {
+  "message": "Game đang chạy"
+ },
+ "b_open": {
+  "message": "Game còn lại"
+ },
+ "b_off": {
+  "message": "Không có"
+ },
+ "o_signs": {
+  "message": "Dấu trong danh sách cho"
+ },
+ "s_all": {
+  "message": "Mọi game"
+ },
+ "s_open": {
+  "message": "Game chưa xong"
+ },
+ "sure": {
+  "message": "Thật sự dừng?"
+ },
+ "paused": {
+  "message": "Tạm dừng"
+ },
+ "saved": {
+  "message": "Đã lưu"
+ },
+ "price": {
+  "message": "Giá"
+ },
+ "low_ever": {
+  "message": "Giá thấp nhất"
+ },
+ "low_seen": {
+  "message": "Giá thấp nhất thấy ở đây từ $1"
+ },
+ "low_now": {
+  "message": "Hiện đang ở giá thấp nhất"
+ },
+ "above": {
+  "message": "cao hơn giá thấp nhất $1"
+ },
+ "o_price": {
+  "message": "Giá và giá thấp nhất trong cửa hàng"
+ },
+ "o_price_owned": {
+  "message": "Cả giá của game bạn đã có"
+ },
+ "o_price_near": {
+  "message": "Tô nổi đến … % trên giá thấp nhất"
+ }
+}

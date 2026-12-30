@@ -88,7 +88,7 @@ class OptionsTest {
         rule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 1.3f)) { AppTheme(false) { key(now) { if (now.isNotEmpty()) OptionGroupPage(m, now.substringAfter(' '), PaddingValues()) } } }
         }
-        for (language in listOf("de", "ru", "ja", "ar")) {
+        for (language in listOf("de", "ru", "ja", "ar", "vi", "th", "bn", "ur")) {
             rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)) }
             runBlocking { m.loadOptionMenu() }
             for (group in m.optionMenu!!.areas.flatMap { it.second }.map { it.first } + "run") { // the Playtime page is not in the menu (v3.1.7)

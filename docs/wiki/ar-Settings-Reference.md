@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | فارغ | مفتاح Steam Web API (اختياري، 32 حرفًا) |
 | `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
-| `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`؛ يسري بعد إعادة التشغيل (1.4.0) |
+| `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`؛ يسري بعد إعادة التشغيل (1.4.0) |
 | `language_autofetch` | مفعّل | جلب اللغات الناقصة تلقائيًا. اللغة المختارة، ولغة أصبحت قديمة بعد تحديث، ولغة هاتف يطلبها. عند الإيقاف يحدث ذلك بطلب منك فقط. (3.6.0) |
 | `setup_show` | `first` | إظهار مساعد الإعداد: `first` (في المرة الأولى فقط), `always` (عند كل تشغيل), `never` (أبدًا). يمرّ بأهم الإعدادات خطوة بخطوة. ولا يفتح من تلقاء نفسه أبدًا عند بدء التشغيل مع الحاسوب أو بعد تحديث. (2.9.1) |
 | `steam_path` | تلقائي | مجلد Steam |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | تنزيلات Steam – الاحتفاظ بالقائمة … يومًا (0 = دائمًا) [0–3650] (3.4.6) |
 | `dl_desktop` | مفعّل | تنزيلات Steam – رسالة على هذا الكمبيوتر (3.4.6) |
 | `dl_phone` | مفعّل | تنزيلات Steam – رسالة على الهاتف (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | ملفات الحفظ (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | ابحث عن ملفات حفظها أيضًا (موصى به) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | ألعاب أضفتها بنفسك إلى Steam (2.5.5) |
 | `savegame_nonsteam_hidden` | true | بما فيها المخفية في Steam (2.5.5) |

@@ -25,9 +25,9 @@ Worker wypisuje `STATUS starting|achievements|running|finished|stopped|error`; k
 
 ## Zasady projektu
 
-- Wszystko po **angielsku**, plus 16 tłumaczeń: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
+- Wszystko po **angielsku**, plus 21 tłumaczeń: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur`.
 - Jeden wspólny numer wersji w `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nigdy dwucyfrowych części (bez 2.10.0); drobiazgi = krok poprawki.
-- Każda wersja: wpisy w `CHANGELOG.md`, `CHANGELOG-Python.md` (i `CHANGELOG-Mobile.md`, jeśli zmienia się aplikacja) plus ich 16 tłumaczeń.
+- Każda wersja: wpisy w `CHANGELOG.md`, `CHANGELOG-Python.md` (i `CHANGELOG-Mobile.md`, jeśli zmienia się aplikacja) plus ich 21 tłumaczeń.
 - Repozytorium używa **identyfikatorów obiektów SHA-256**: `actions/checkout` nie działa, workflowy używają `git init --object-format=sha256`.
 - Pliki danych zapisuj wyłącznie przez **safe_store** (`src/steam_idle/safe_store.py`): unikalny plik tymczasowy, sprawdzenie, `.bak`, blokada i scalanie, gdy zapisuje kilka programów (okno, tryb serwera). Wspólne dane testowe: `tests/fixtures/shared/`.
 
@@ -65,5 +65,5 @@ Wiki jest w **`docs/wiki/`** w repozytorium. Workflow `wiki.yml` kopiuje je do w
 
 - Strony angielskie: `docs/wiki/<Strona>.md`
 - Tłumaczenia: `docs/wiki/<lang>-<Strona>.md` (nazwy stron muszą być unikalne)
-- Każda zmiana funkcji lub ustawienia → zaktualizuj stronę angielską **i** 16 tłumaczeń w tym samym pull requeście.
-- `tests/test_wiki.py` sprawdza, czy każda strona istnieje we wszystkich 17 językach i czy linki wiki wskazują na istniejące strony.
+- Każda zmiana funkcji lub ustawienia → zaktualizuj stronę angielską **i** 21 tłumaczeń w tym samym pull requeście.
+- `tests/test_wiki.py` sprawdza, czy każda strona istnieje we wszystkich 22 językach i czy linki wiki wskazują na istniejące strony.

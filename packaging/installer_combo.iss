@@ -91,29 +91,8 @@ PrivilegesRequiredOverridesAllowed=commandline
 ShowLanguageDialog=no
 CloseApplications=no
 
-[Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "german"; MessagesFile: "compiler:Languages\German.isl"
-
-[CustomMessages]
-english.Installing=Installing %1 …
-german.Installing=Installiere %1 …
-english.Failed=%1 could not be installed (code %2).%n%nDetails: %3
-german.Failed=%1 konnte nicht installiert werden (Code %2).%n%nDetails: %3
-english.MemoTitle=Program:
-german.MemoTitle=Programm:
-english.MemoNew=new installation
-german.MemoNew=neu installieren
-english.MemoUpdate=update %1 → %2
-german.MemoUpdate=Update %1 → %2
-english.MemoSame=reinstall %1
-german.MemoSame=%1 neu installieren
-english.MemoFolder=folder
-german.MemoFolder=Ordner
-english.MemoArch=Build for this PC: %1
-german.MemoArch=Ausführung für diesen PC: %1
-english.LaunchPython=Start Steam Idle Automation
-german.LaunchPython=Steam Idle Automation starten
+; Every language of the program (v3.6.3), written by languages.py
+#include "setup_texts.isi"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -286,7 +265,9 @@ begin
     Exe := ExtractUi();
     if Exe = '' then exit;
     ExtractTemporaryFile(SubSetupName());
-    if ActiveLanguage = 'german' then Lang := 'de' else Lang := 'en';
+    { Inno Setup knows one Chinese for all, our list knows Hong Kong too. /LANG= has the last word. }
+    Lang := LanguageOfWindows();
+    if (Lang = '') or (ExpandConstant('{param:LANG|}') <> '') then Lang := CustomMessage('SetupCode');
     Params := '--payload "' + ExpandConstant('{tmp}') + '" --version {#AppVersion}' +
               ' --arch ' + MachineArch() + ' --lang ' + Lang +
               ' --py-files ' + FileCount() + ' --languages "' + LanguageList() + '"';

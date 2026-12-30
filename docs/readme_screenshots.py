@@ -5,10 +5,11 @@
 
 Writes ``docs/screenshots/<language>/<scene>.webp``. No Steam, no internet, no settings of this computer: the data
 folder is a temporary one, and games, covers and numbers below are invented. Needs the packages of
-``requirements-qt.txt`` and fonts for all languages (Noto Sans, Noto Sans CJK, Noto Sans Arabic / Devanagari).
+``requirements-qt.txt`` and fonts for all languages (Noto Sans, Noto Sans CJK, Noto Sans Arabic / Devanagari / Thai / Bengali).
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -18,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
-LANGS = "en de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi".split()
+LANGS = [language["code"] for language in json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]]
 SCENES = ("playtime", "achievements", "free-packages", "statistics", "designs")
 SIZE, SCALE = (1360, 860), "1.25"
 FIRST = 7_700_001            # no real AppIDs
@@ -103,15 +104,16 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     from PySide6.QtWidgets import QApplication
     from steam_idle import config as cfg
     from steam_idle.config import Settings
-    from steam_idle.i18n import Translator
+    from steam_idle.i18n import Translator, right_to_left
     folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
     cfg.set_data_dir(Path(folder.name) / "data")
     cfg.set_cache_dir(str(Path(folder.name) / "cache"))
     app = QApplication([])
-    if lang == "ar":
-        app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+    if right_to_left(lang):
+        from steam_idle.qt_ui import rtl
+        rtl.mirror(app)
     from steam_idle.freepackages import CLAIM_CLAIMING, CLAIM_OK, FreeItem
-    from steam_idle.qt_ui import list_pictures, rank_view, window as qw
+    from steam_idle.qt_ui import font_use, list_pictures, rank_view, window as qw
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
     from PySide6.QtGui import QColor
     names = {FIRST + i: g[0] for i, g in enumerate(GAMES)} | {FIRST + 500 + i: f[0] for i, f in enumerate(FREE)}
@@ -139,6 +141,7 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     setTheme(qw.THEMES[settings.qt_theme])
     setThemeColor(QColor(settings.qt_accent))
     qw.apply_font_scale(app, settings.qt_font_scale)
+    font_use.apply(settings, lang)
     win = qw.MainWindow(settings, t)
     win.live.post = win.live.ask = win.live.load = lambda *_a, **_k: None
     win.resize(*SIZE)

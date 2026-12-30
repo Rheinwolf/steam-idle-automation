@@ -24,7 +24,7 @@ private fun layout(n: SemanticsNode): TextLayoutResult? =
 
 /** Texts on the screen with a line that ends inside a word; in writing without spaces: with lines of one or two signs. */
 fun SemanticsNodeInteractionsProvider.crushed(): List<String> = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull(::layout).filter { l ->
-    val text = l.layoutInput.text.text; val dense = Texts.language in setOf("ja", "ko", "zh-CN", "zh-TW")
+    val text = l.layoutInput.text.text; val dense = Texts.language in setOf("ja", "ko", "zh-CN", "zh-TW", "th")
     (0 until l.lineCount - 1).any { i ->
         val end = l.getLineEnd(i)
         if (dense) end - l.getLineStart(i) < 3 else text[end - 1].isLetter() && text[end].isLetter()

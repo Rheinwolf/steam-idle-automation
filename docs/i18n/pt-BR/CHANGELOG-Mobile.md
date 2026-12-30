@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.3] – 2026-12-30
+
+### Novo – Mais cinco idiomas para ler e falar
+- **Os comandos de voz também:** os aplicativos agora entendem indonésio, vietnamita, tailandês, bengali e urdu, desde que o reconhecimento de voz do seu celular conheça o idioma (Android e iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Corrigido – As listas do PC estão certas

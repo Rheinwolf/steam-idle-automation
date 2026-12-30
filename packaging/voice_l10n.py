@@ -867,6 +867,256 @@ Apple की वाक् पहचान आपकी आवाज़ को iP
 “{0}” समझ में नहीं आया।
 {0} के लिए कमांड
 """,
+    "id": """
+Perintah suara
+Katakan apa yang harus dilakukan PC
+Misalnya
+Mulai {0}
+Hentikan {0}
+Hentikan semuanya
+Mulai waktu bermain
+12 game sekaligus
+Tampilkan {0}
+Berapa lama lagi?
+Bicara
+Bicara lagi
+Atau ketik
+Terdengar
+Aku mendengarkan …
+Game sekaligus: {0}
+Tampilkan {0}
+Aku tidak mengerti itu.
+Atau maksudmu
+Sudah berjalan.
+Sekarang tidak berjalan.
+Game ini dikecualikan. Tidak akan dimulai sampai kamu mengizinkannya lagi di PC.
+Jalankan
+Berjalan dalam {0} dtk
+HP ini tidak punya pengenalan suara. Kamu bisa mengetik perintahnya saja.
+Aku tidak mendengar apa-apa. Silakan coba lagi.
+Aplikasi tidak boleh memakai mikrofon atau pengenalan suara. Keduanya bisa kamu izinkan di pengaturan iPhone, atau ketik perintahnya.
+Tombol mikrofon di ringkasan
+Sebelum perintah dijalankan
+Selalu tanya
+Tunggu 3 detik, lalu jalankan
+Tanya hanya kalau tidak yakin
+Membuka pencapaian selalu bertanya, karena tidak bisa diurungkan.
+Langsung mendengarkan saat halaman dibuka
+Bahasa yang kamu ucapkan
+Seperti aplikasi
+Kenali di HP kalau bisa
+Dengan begitu suaramu tetap di HP. Mungkin sedikit kurang mengerti, dan bahasanya harus diunduh di sana.
+Pengenalan suara HP-mu yang mendengarkan. Aplikasi ini tidak punya akses ke mikrofon: ia hanya mendapat teksnya dan mengirimnya ke PC-mu.
+Pengenalan suara Apple mengubah suaramu menjadi teks, di iPhone atau di Apple. Aplikasi ini tidak menyimpan rekaman dan hanya mengirim teksnya ke PC-mu.
+Aplikasi mendengarkan saat kamu mengucapkan perintah untuk PC-mu. Tidak ada rekaman yang disimpan.
+Perintah yang kamu ucapkan menjadi teks supaya PC-mu bisa mengerti.
+Perintah suara
+Ucapkan atau ketik apa yang harus dilakukan PC, misalnya “Mulai Portal 2”. Ia bertanya sebelum menjalankannya.
+Perintah
+Apa yang harus dilakukan PC?
+Aku tidak mengerti “{0}”.
+Perintah untuk {0}
+""",
+    "vi": """
+Lệnh thoại
+Nói PC nên làm gì
+Ví dụ
+Chạy {0}
+Dừng {0}
+Dừng tất cả
+Chạy thời gian chơi
+12 game cùng lúc
+Cho xem {0}
+Còn bao lâu nữa?
+Nói
+Nói lại
+Hoặc gõ vào
+Đã nghe
+Tôi đang nghe …
+Số game cùng lúc: {0}
+Hiện {0}
+Tôi không hiểu câu đó.
+Hay ý bạn là
+Đang chạy rồi.
+Hiện không chạy.
+Game này bị loại trừ. Nó sẽ không chạy cho đến khi bạn cho phép lại trên PC.
+Thực hiện
+Chạy sau {0} s
+Điện thoại này không có nhận dạng giọng nói. Bạn có thể gõ lệnh thay thế.
+Tôi không nghe thấy gì. Vui lòng thử lại.
+Ứng dụng không được dùng micrô hoặc nhận dạng giọng nói. Bạn có thể cho phép cả hai trong cài đặt của iPhone, hoặc gõ lệnh.
+Nút micrô ở trang tổng quan
+Trước khi một lệnh chạy
+Luôn hỏi
+Chờ 3 giây rồi chạy
+Chỉ hỏi khi không chắc
+Mở khóa thành tựu thì luôn hỏi, vì không thể hoàn tác.
+Nghe ngay khi trang mở ra
+Ngôn ngữ bạn nói
+Theo ứng dụng
+Nhận dạng ngay trên điện thoại nếu được
+Khi đó giọng nói của bạn ở lại trên điện thoại. Có thể nó hiểu kém hơn một chút, và ngôn ngữ phải được tải xuống ở đó.
+Việc nghe là do phần nhận dạng giọng nói của điện thoại. Ứng dụng này không được dùng micrô: nó chỉ nhận văn bản và gửi tới PC của bạn.
+Nhận dạng giọng nói của Apple biến giọng của bạn thành văn bản, trên iPhone hoặc ở Apple. Ứng dụng này không giữ bản ghi âm nào và chỉ gửi văn bản tới PC của bạn.
+Ứng dụng nghe trong lúc bạn nói một lệnh cho PC. Nó không giữ bản ghi âm nào.
+Lệnh bạn nói được chuyển thành văn bản để PC hiểu được.
+Lệnh thoại
+Nói hoặc gõ PC nên làm gì, ví dụ “Chạy Portal 2”. Nó hỏi trước khi chạy.
+Lệnh
+PC nên làm gì?
+Tôi không hiểu “{0}”.
+Lệnh cho {0}
+""",
+    "th": """
+คำสั่งเสียง
+พูดว่าอยากให้พีซีทำอะไร
+ตัวอย่างเช่น
+เริ่ม {0}
+หยุด {0}
+หยุดทุกอย่าง
+เริ่มเวลาเล่น
+12 เกมพร้อมกัน
+แสดง {0}
+อีกนานไหม
+พูด
+พูดอีกครั้ง
+หรือพิมพ์เอา
+ได้ยินว่า
+กำลังฟังอยู่ …
+เกมพร้อมกัน: {0}
+แสดง {0}
+ไม่เข้าใจที่พูด
+หรือคุณหมายถึง
+รันอยู่แล้ว
+ตอนนี้ไม่ได้รันอยู่
+เกมนี้อยู่ในรายการยกเว้น มันจะไม่เริ่มจนกว่าคุณจะอนุญาตอีกครั้งบนพีซี
+ทำเลย
+ทำในอีก {0} วิ.
+มือถือเครื่องนี้ไม่มีการรู้จำเสียงพูด พิมพ์คำสั่งแทนได้
+ไม่ได้ยินอะไรเลย โปรดลองอีกครั้ง
+แอปใช้ไมโครโฟนหรือการรู้จำเสียงพูดไม่ได้ อนุญาตทั้งสองอย่างได้ในการตั้งค่าของ iPhone หรือพิมพ์คำสั่ง
+ปุ่มไมโครโฟนในภาพรวม
+ก่อนที่คำสั่งจะทำงาน
+ถามเสมอ
+รอ 3 วินาที แล้วทำ
+ถามเฉพาะเมื่อไม่แน่ใจ
+การปลดล็อกรางวัลความสำเร็จจะถามเสมอ เพราะย้อนกลับไม่ได้
+ฟังทันทีเมื่อเปิดหน้านี้
+ภาษาที่คุณพูด
+เหมือนแอป
+รู้จำบนมือถือถ้าทำได้
+เสียงของคุณจะอยู่บนมือถือ มันอาจเข้าใจน้อยลงนิดหน่อย และต้องดาวน์โหลดภาษาไว้บนเครื่อง
+การรู้จำเสียงพูดของมือถือเป็นคนฟัง แอปนี้ไม่ได้เข้าถึงไมโครโฟน: มันได้แค่ข้อความแล้วส่งไปที่พีซีของคุณ
+การรู้จำเสียงพูดของ Apple เปลี่ยนเสียงของคุณเป็นข้อความ บน iPhone หรือที่ Apple แอปนี้ไม่เก็บเสียงที่อัดไว้และส่งแค่ข้อความไปที่พีซีของคุณ
+แอปฟังขณะที่คุณพูดคำสั่งให้พีซี มันไม่เก็บเสียงที่อัดไว้
+คำสั่งที่คุณพูดจะกลายเป็นข้อความ เพื่อให้พีซีของคุณเข้าใจ
+คำสั่งเสียง
+พูดหรือพิมพ์ว่าอยากให้พีซีทำอะไร เช่น "เริ่ม Portal 2" มันจะถามก่อนทำ
+คำสั่ง
+อยากให้พีซีทำอะไร?
+ไม่เข้าใจ "{0}"
+คำสั่งสำหรับ {0}
+""",
+    "bn": """
+মুখের কমান্ড
+পিসি কী করবে তা বলুন
+যেমন
+{0} চালু করো
+{0} থামাও
+সব থামাও
+খেলার সময় শুরু করো
+একসঙ্গে 12টি গেম
+{0} দেখাও
+আর কতক্ষণ?
+বলুন
+আবার বলুন
+বা লিখুন
+শোনা গেছে
+শুনছি …
+একসঙ্গে গেম: {0}
+{0} দেখান
+বুঝতে পারিনি।
+নাকি আপনি বলতে চেয়েছেন
+আগে থেকেই চলছে।
+এখন চলছে না।
+এই গেমটি বাদ দেওয়া। পিসিতে আবার অনুমতি না দেওয়া পর্যন্ত এটি শুরু হবে না।
+করুন
+{0} সে. পর চলবে
+এই ফোনে কথা চেনার সুবিধা নেই। তার বদলে কমান্ডটি লিখতে পারেন।
+কিছু শুনতে পাইনি। আবার চেষ্টা করুন।
+অ্যাপের মাইক্রোফোন বা কথা চেনার সুবিধা ব্যবহারের অনুমতি নেই। iPhone-এর সেটিংসে দুটিরই অনুমতি দিতে পারেন, বা কমান্ডটি লিখুন।
+ওভারভিউতে মাইক্রোফোনের বোতাম
+কমান্ড চলার আগে
+সবসময় জিজ্ঞেস করুন
+3 সেকেন্ড অপেক্ষা করে চালান
+শুধু নিশ্চিত না হলে জিজ্ঞেস করুন
+অ্যাচিভমেন্ট আনলকের আগে সবসময় জিজ্ঞেস করে, কারণ তা আর ফেরানো যায় না।
+পাতা খুললেই শুনতে শুরু করুন
+আপনি যে ভাষায় বলেন
+অ্যাপের মতো
+সম্ভব হলে ফোনেই চিনুন
+তাহলে আপনার কণ্ঠ ফোনেই থাকে। একটু কম বুঝতে পারে, আর ভাষাটি সেখানে ডাউনলোড করা থাকতে হবে।
+শোনার কাজটা করে আপনার ফোনের কথা চেনার সুবিধা। এই অ্যাপ মাইক্রোফোন ব্যবহার করতে পারে না: শুধু লেখাটা পায় আর আপনার পিসিতে পাঠায়।
+Apple-এর কথা চেনার সুবিধা আপনার কণ্ঠকে লেখায় বদলায়, iPhone-এ বা Apple-এর কাছে। এই অ্যাপ কোনো রেকর্ডিং রাখে না, শুধু লেখাটা আপনার পিসিতে পাঠায়।
+আপনি পিসির জন্য কমান্ড বলার সময় অ্যাপ শোনে। কোনো রেকর্ডিং রাখে না।
+আপনার মুখের কমান্ড লেখায় বদলায়, যাতে আপনার পিসি তা বুঝতে পারে।
+মুখের কমান্ড
+পিসি কী করবে তা বলুন বা লিখুন, যেমন "Portal 2 চালু করো"। চালানোর আগে জিজ্ঞেস করে।
+কমান্ড
+পিসি কী করবে?
+"{0}" বুঝতে পারিনি।
+{0}-এর জন্য কমান্ড
+""",
+    "ur": """
+صوتی حکم
+بولیں کہ PC کیا کرے
+مثال کے طور پر
+{0} شروع کرو
+{0} روکو
+سب کچھ روکو
+کھیل کا وقت شروع کرو
+ایک ساتھ 12 گیمز
+{0} دکھاؤ
+اور کتنی دیر؟
+بولیں
+پھر بولیں
+یا لکھیں
+سنا گیا
+سن رہا ہوں …
+ایک ساتھ گیمز: {0}
+{0} دکھائیں
+یہ سمجھ نہیں آیا۔
+یا آپ کا مطلب تھا
+پہلے سے چل رہا ہے۔
+ابھی نہیں چل رہا۔
+یہ گیم خارج ہے۔ یہ تب تک شروع نہیں ہو گی جب تک آپ PC پر اسے پھر اجازت نہ دیں۔
+کر دیں
+{0} s میں چلے گا
+اس فون میں آواز کی پہچان نہیں۔ آپ حکم لکھ بھی سکتے ہیں۔
+کچھ سنائی نہیں دیا۔ براہِ کرم پھر کوشش کریں۔
+ایپ کو مائیکروفون یا آواز کی پہچان کی اجازت نہیں۔ آپ iPhone کی سیٹنگز میں دونوں کی اجازت دے سکتے ہیں، یا حکم لکھ دیں۔
+جائزے پر مائیکروفون کا بٹن
+حکم چلنے سے پہلے
+ہمیشہ پوچھے
+3 سیکنڈ رکے، پھر چلائے
+صرف شک ہو تو پوچھے
+اچیومنٹس ان لاک کرنا ہمیشہ پوچھتا ہے، کیونکہ یہ واپس نہیں ہو سکتا۔
+صفحہ کھلتے ہی سننا شروع کرے
+آپ کون سی زبان بولتے ہیں
+ایپ جیسی
+ممکن ہو تو فون پر ہی پہچانے
+پھر آپ کی آواز فون پر ہی رہتی ہے۔ ہو سکتا ہے یہ تھوڑا کم سمجھے، اور زبان وہاں ڈاؤن لوڈ کرنی پڑتی ہے۔
+سننے کا کام آپ کے فون کی آواز کی پہچان کرتی ہے۔ اس ایپ کو مائیکروفون تک رسائی نہیں: اسے صرف متن ملتا ہے اور وہی آپ کے PC کو بھیجتی ہے۔
+Apple کی آواز کی پہچان آپ کی آواز کو متن بناتی ہے، iPhone پر یا Apple کے ہاں۔ یہ ایپ کوئی ریکارڈنگ نہیں رکھتی اور صرف متن آپ کے PC کو بھیجتی ہے۔
+جب آپ اپنے PC کے لیے حکم بولتے ہیں تو ایپ سنتی ہے۔ یہ کوئی ریکارڈنگ نہیں رکھتی۔
+آپ کا بولا ہوا حکم متن بنتا ہے، تاکہ آپ کا PC اسے سمجھ سکے۔
+صوتی حکم
+بولیں یا لکھیں کہ PC کیا کرے، مثلاً ”Portal 2 شروع کرو“۔ چلانے سے پہلے یہ پوچھتا ہے۔
+حکم
+PC کیا کرے؟
+”{0}“ سمجھ نہیں آیا۔
+{0} کے لیے حکم
+""",
 }
 
 

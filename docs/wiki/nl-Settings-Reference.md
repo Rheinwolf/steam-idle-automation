@@ -9,7 +9,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 |---|---|---|
 | `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
 | `steam_id` | auto | je 17-cijferige SteamID64 |
-| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; geldt na een herstart (1.4.0) |
+| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; geldt na een herstart (1.4.0) |
 | `language_autofetch` | aan | Ontbrekende talen automatisch ophalen. De gekozen taal, een taal die na een update verouderd is en de taal van een telefoon die erom vraagt. Uit: alleen als jij het zegt. (3.6.0) |
 | `setup_show` | `first` | Installatieassistent tonen: `first` (Alleen de eerste keer), `always` (Bij elke start), `never` (Nooit). Hij loopt stap voor stap door de belangrijkste instellingen. Bij het opstarten van de computer en na een update opent hij nooit vanzelf. (2.9.1) |
 | `steam_path` | auto | Steam-map |
@@ -874,7 +874,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dl_keep` | 365 | Steam-downloads – Lijst … dagen bewaren (0 = altijd) [0–3650] (3.4.6) |
 | `dl_desktop` | aan | Steam-downloads – Melding op deze pc (3.4.6) |
 | `dl_phone` | aan | Steam-downloads – Melding op de telefoon (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | opgeslagen spellen (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Ook hun savegames zoeken (aanbevolen) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Spellen die je zelf aan Steam hebt toegevoegd (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Ook de in Steam verborgen spellen (2.5.5) |

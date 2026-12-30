@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.6.3] – 2026-12-30
+
+### Nowość – Pięć nowych języków: indonezyjski, wietnamski, tajski, bengalski i urdu
+- **22 języki zamiast 17:** program mówi teraz także w tych językach: Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Tak samo aplikacje na Androida i iPhone'a oraz rozszerzenie przeglądarki, a każdy język ma własne README.
+- **Jednym kliknięciem:** znajdziesz je w „Ustawienia → Ogólne → Zarządzaj językami …”. Nowa instalacja sama zaznacza język twojego systemu.
+- **Urdu od prawej do lewej:** okna, listy i przyciski są odbite lustrzanie, tak jak w arabskim. Czcionki dla tajskiego, bengalskiego i urdu są dołączone, więc żadna litera nie kończy jako pusty kwadrat. Zyskuje też arabski: rzędy przycisków zaczynają się teraz od prawej, a strzałki i lupy nie zasłaniają już tekstu.
+- **Instalator mówi w twoim języku:** instalacja w Windows i Linuksie jest teraz we wszystkich 22 językach, dotąd tylko po niemiecku lub angielsku. Notatka w pliku dla Maca też jest w każdym języku.
+- **Nic nie pominięto:** pięć nowych języków ma też wiki, dzienniki zmian i wszystkie strony na GitHubie. Jeśli coś brzmi dziwnie, daj znać; poprawki są mile widziane.
+
 ## [3.6.0] – 2026-12-30
 
 ### Nowość – Każdy język to osobny plik

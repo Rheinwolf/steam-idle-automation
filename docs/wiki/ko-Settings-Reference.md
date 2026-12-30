@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 비어 있음 | Steam Web API 키(선택, 32자) |
 | `steam_id` | 자동 | 17자리 SteamID64 |
-| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 중 하나; 다시 시작한 후 적용 (1.4.0) |
+| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` 중 하나; 다시 시작한 후 적용 (1.4.0) |
 | `language_autofetch` | 켜짐 | 없는 언어 자동으로 가져오기. 선택한 언어, 업데이트 후 오래된 언어, 휴대폰이 요청한 언어가 해당됩니다. 끄면 직접 시킬 때만 가져옵니다. (3.6.0) |
 | `setup_show` | `first` | 설정 도우미 표시: `first` (처음 한 번만), `always` (시작할 때마다), `never` (표시 안 함). 가장 중요한 설정을 단계별로 안내합니다. 자동 시작이나 업데이트 후에는 스스로 열리지 않습니다. (2.9.1) |
 | `steam_path` | 자동 | Steam 폴더 |
@@ -874,7 +874,7 @@
 | `dl_keep` | 365 | Steam 다운로드 – 목록을 … 일 동안 보관 (0 = 계속) [0–3650] (3.4.6) |
 | `dl_desktop` | 켜짐 | Steam 다운로드 – 이 PC에 메시지 표시 (3.4.6) |
 | `dl_phone` | 켜짐 | Steam 다운로드 – 휴대폰에 메시지 표시 (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | 세이브 파일 (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Steam에서 숨긴 게임도 포함 (2.5.5) |

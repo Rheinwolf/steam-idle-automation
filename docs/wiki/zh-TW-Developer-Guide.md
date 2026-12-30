@@ -25,9 +25,9 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 ## 專案規則
 
-- 一切用**英語**，外加 16 種翻譯：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`。
+- 一切用**英語**，外加 21 種翻譯：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur`。
 - 一個共同的版本號，位於 `VERSION`、`src/steam_idle/__init__.py`、`mobile/ios-native/project.yml`。絕不使用兩位數部分（不要 2.10.0）；小改動 = 補丁號。
-- 每個版本：在 `CHANGELOG.md`、`CHANGELOG-Python.md`（手機應用有變化時還有 `CHANGELOG-Mobile.md`）中新增條目，外加它們的 16 種翻譯。
+- 每個版本：在 `CHANGELOG.md`、`CHANGELOG-Python.md`（手機應用有變化時還有 `CHANGELOG-Mobile.md`）中新增條目，外加它們的 21 種翻譯。
 - 倉庫使用 **SHA-256 物件 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
 - 資料檔只能透過 **safe_store**（`src/steam_idle/safe_store.py`）儲存：唯一的暫存檔、檢查、`.bak`、鎖定，以及多個程式（視窗、伺服器模式）同時儲存時的合併。共用的測試資料：`tests/fixtures/shared/`。
 
@@ -65,5 +65,5 @@ Wiki 位於倉庫的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `do
 
 - 英文頁面：`docs/wiki/<Page>.md`
 - 翻譯：`docs/wiki/<lang>-<Page>.md`（Wiki 頁面名稱必須唯一）
-- 每次修改功能或設定 → 在同一個 pull request 中更新英文頁面**和** 16 種翻譯。
-- `tests/test_wiki.py` 檢查每個頁面都存在於全部 17 種語言中，並且 Wiki 連結指向已存在的頁面。
+- 每次修改功能或設定 → 在同一個 pull request 中更新英文頁面**和** 21 種翻譯。
+- `tests/test_wiki.py` 檢查每個頁面都存在於全部 22 種語言中，並且 Wiki 連結指向已存在的頁面。

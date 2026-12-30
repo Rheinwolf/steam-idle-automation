@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.6.3] – 2026-12-30
+
+### Nieuw – Vijf talen erbij om te lezen en te spreken
+- **Ook de spraakopdrachten:** de apps verstaan nu ook Indonesisch, Vietnamees, Thai, Bengaals en Urdu, zolang de spraakherkenning van je telefoon de taal kent (Android en iPhone).
+
 ## [3.6.2] – 2026-12-30
 
 ### Opgelost – De lijsten van de pc kloppen

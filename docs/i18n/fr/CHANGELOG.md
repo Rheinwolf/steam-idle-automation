@@ -8,6 +8,15 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.6.3] – 2026-12-30
+
+### Nouveau – Cinq nouvelles langues : indonésien, vietnamien, thaï, bengali et ourdou
+- **22 langues au lieu de 17 :** le programme parle maintenant aussi Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Les applications Android et iPhone et l'extension de navigateur également, et chaque langue a son propre README.
+- **En un clic :** tu les trouves sous « Paramètres → Général → Gérer les langues … ». Une nouvelle installation coche d'elle-même la langue de ton système.
+- **L'ourdou de droite à gauche :** fenêtres, listes et boutons sont inversés, comme pour l'arabe. Les polices pour le thaï, le bengali et l'ourdou sont fournies, aucune lettre ne devient donc un carré vide. L'arabe en profite : les rangées de boutons commencent maintenant à droite, flèches et loupes ne couvrent plus le texte.
+- **L'installation parle votre langue :** sous Windows et Linux, elle existe maintenant dans les 22 langues, jusqu'ici seulement en allemand ou en anglais. La note dans le téléchargement Mac est aussi dans chaque langue.
+- **Rien d'oublié :** les cinq nouvelles langues ont aussi le wiki, les journaux des modifications et toutes les pages sur GitHub. Une formulation sonne mal ? Dites-le-nous, les corrections sont bienvenues.
+
 ## [3.6.0] – 2026-12-30
 
 ### Nouveau – Chaque langue est un fichier à part

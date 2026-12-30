@@ -101,7 +101,8 @@ def apply(settings, language: str, log: Callable[[str], None] = lambda _t: None)
             log(f"[fonts] {family} is not there right now, using the usual font")
     text = found[fs.TEXT]
     rest = behind(language)
-    base = [text, *rest] if text else list(USUAL) + [n for n in rest if n not in USUAL and n in _known.values()]
+    script = fs.FOR_SCRIPT.get(ff.needs(language)[0], ())       # else Linux may take one with serifs for Bengali and the figures in it
+    base = [text, *rest] if text else list(USUAL) + [n for n in rest if n not in USUAL and (n in script or n in _known.values())]
     qconfig.set(qconfig.fontFamilies, base, save=False)
     for role in (fs.TITLE, fs.LIST):
         _families[role] = [found[role], *rest] if found[role] else []

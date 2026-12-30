@@ -23,7 +23,7 @@ echo "== in the terminal: no, then yes"
 rc=0; echo n | env -u DISPLAY -u WAYLAND_DISPLAY sh "$run" || rc=$?
 [ "$rc" = 1 ] && [ ! -e "$app" ] || fail "a No must not install anything (exit $rc)"
 echo y | env -u DISPLAY -u WAYLAND_DISPLAY LC_ALL=de_DE.UTF-8 sh "$run" | tee "$work/first.txt"
-grep -q "new install ($v)" "$work/first.txt"
+grep -q "Neuinstallation ($v)" "$work/first.txt" || fail "German system, but the Setup does not speak German"
 test -x "$app/SteamIdleAutomation"
 # v3.6.0: the language of the system and English, one file each
 languages() { (cd "$app/languages" && echo *.json); }

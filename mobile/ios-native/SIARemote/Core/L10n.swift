@@ -1,10 +1,10 @@
 import Foundation
 
-/// Texts in the phone's language: the same 17 tables (`mobile/shared/strings/<lang>.tsv`)
+/// Texts in the phone's language: the same tables (`mobile/shared/strings/<lang>.tsv`)
 /// as the Android app, read at start. English is the fallback for a missing text.
 /// Placeholders like on the PC: `%1$s`, `%2$d`; `%%` is a literal percent sign.
 enum L10n {
-    static let languages = ["ar", "de", "en", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN", "zh-TW"]
+    static let languages = ["ar", "bn", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
     private(set) static var language = "en"
     private static var tables: [String: [String: String]] = [:]
     private static let lock = NSLock()

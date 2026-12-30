@@ -1,6 +1,6 @@
 # Accessibility
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/ACCESSIBILITY.md) · [Français](docs/i18n/fr/ACCESSIBILITY.md) · [Español](docs/i18n/es/ACCESSIBILITY.md) · [Italiano](docs/i18n/it/ACCESSIBILITY.md) · [Português (BR)](docs/i18n/pt-BR/ACCESSIBILITY.md) · [Nederlands](docs/i18n/nl/ACCESSIBILITY.md) · [Polski](docs/i18n/pl/ACCESSIBILITY.md) · [Русский](docs/i18n/ru/ACCESSIBILITY.md) · [Українська](docs/i18n/uk/ACCESSIBILITY.md) · [Türkçe](docs/i18n/tr/ACCESSIBILITY.md) · [日本語](docs/i18n/ja/ACCESSIBILITY.md) · [简体中文](docs/i18n/zh-CN/ACCESSIBILITY.md) · [繁體中文](docs/i18n/zh-TW/ACCESSIBILITY.md) · [한국어](docs/i18n/ko/ACCESSIBILITY.md) · [العربية](docs/i18n/ar/ACCESSIBILITY.md) · [हिन्दी](docs/i18n/hi/ACCESSIBILITY.md)
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/ACCESSIBILITY.md) · [Français](docs/i18n/fr/ACCESSIBILITY.md) · [Español](docs/i18n/es/ACCESSIBILITY.md) · [Italiano](docs/i18n/it/ACCESSIBILITY.md) · [Português (BR)](docs/i18n/pt-BR/ACCESSIBILITY.md) · [Nederlands](docs/i18n/nl/ACCESSIBILITY.md) · [Polski](docs/i18n/pl/ACCESSIBILITY.md) · [Русский](docs/i18n/ru/ACCESSIBILITY.md) · [Українська](docs/i18n/uk/ACCESSIBILITY.md) · [Türkçe](docs/i18n/tr/ACCESSIBILITY.md) · [日本語](docs/i18n/ja/ACCESSIBILITY.md) · [简体中文](docs/i18n/zh-CN/ACCESSIBILITY.md) · [繁體中文](docs/i18n/zh-TW/ACCESSIBILITY.md) · [한국어](docs/i18n/ko/ACCESSIBILITY.md) · [العربية](docs/i18n/ar/ACCESSIBILITY.md) · [हिन्दी](docs/i18n/hi/ACCESSIBILITY.md) · [Bahasa Indonesia](docs/i18n/id/ACCESSIBILITY.md) · [Tiếng Việt](docs/i18n/vi/ACCESSIBILITY.md) · [ไทย](docs/i18n/th/ACCESSIBILITY.md) · [বাংলা](docs/i18n/bn/ACCESSIBILITY.md) · [اردو](docs/i18n/ur/ACCESSIBILITY.md)
 
 We want everyone to be able to use Steam Idle Automation.
 
@@ -8,7 +8,7 @@ We want everyone to be able to use Steam Idle Automation.
 - **Colours:** dark designs with strong text contrast.
 - **Keyboard:** the main functions can be reached with the keyboard (Tab, Enter, Space, arrow keys in tables).
 - **Clear texts:** short, plain language and explanations on hover.
-- **Languages:** English and German in the programs; documentation in 17 languages.
+- **Languages:** the program, the Setup, the phone apps and the documentation in 22 languages.
 - **Scaling:** the programs follow the display scaling of Windows, macOS and Linux.
 - **Phone app:** follows the system text size of Android and iPhone.
 

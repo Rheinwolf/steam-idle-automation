@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sia_setup/app.dart';
 import 'package:sia_setup/backend.dart';
 import 'package:sia_setup/backend_io.dart';
+import 'package:sia_setup/languages.dart';
 import 'package:sia_setup/strings.dart';
+import 'package:sia_setup/texts.dart';
 import 'package:sia_setup/ui/widgets.dart';
 
 void main() {
@@ -52,7 +54,7 @@ void main() {
     });
 
     test('silent command line keeps the install mode and the shortcut choice', () {
-      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
+      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W'));
       final user = b.subParams(AppState(kind: AppKind.python), desktopIcon: true);
       expect(user, containsAll(['/VERYSILENT', '/CURRENTUSER', '/MERGETASKS=desktopicon']));
       final admin = b.subParams(
@@ -70,7 +72,7 @@ void main() {
       '"SteamIdleAutomation.exe","815","Console","1","9,000 K"\r\n',
     );
     expect(list['steamidleautomation.exe'], [812, 815]);
-    final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
+    final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W'));
     final app = AppState(kind: AppKind.python, installedVersion: '1', running: true, live: true);
     expect(b.subParams(app, desktopIcon: false), isNot(contains('/SIACLOSE')));
     b.keepGames = false;
@@ -81,7 +83,7 @@ void main() {
     expect(parseLanguages(' DE,xx,pt-br'), {'en', 'de', 'pt-BR'});
     expect(parseLanguages(''), {'en'});
     final b = WindowsBackend(
-      const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false, languages: 'de,'),
+      const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', languages: 'de,'),
     );
     expect(b.subParams(AppState(kind: AppKind.python), desktopIcon: false), contains('/SIALANGS=en,de'));
   });
@@ -98,7 +100,7 @@ void main() {
     });
 
     test('desktop shortcut: kept, removed, created or none', () {
-      final s = S(true);
+      final s = S('de');
       final there = AppState(kind: AppKind.python, installedVersion: '0.3.8', desktopShortcut: true);
       final missing = AppState(kind: AppKind.python, installedVersion: '0.3.8');
       expect(desktopHint(there, true, s).$1, 'vorhanden – bleibt erhalten');
@@ -108,7 +110,7 @@ void main() {
     });
 
     test('all-users programs run in ONE elevated helper (one admin prompt)', () {
-      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W', german: false));
+      final b = WindowsBackend(const SetupInfo(version: '0.3.8', arch: 'x64', osName: 'W'));
       final script = b.elevatedScript([
         ('C:\\t\\python-setup.exe', ['/VERYSILENT', '/LOG=C:\\t\\p.log'], 'C:\\t\\p.code'),
         ("C:\\t\\it's\\python-setup.exe", ['/VERYSILENT'], 'C:\\t\\f.code'),
@@ -127,7 +129,14 @@ void main() {
     await tester.pumpWidget(SetupApp(backend: DemoBackend(speed: 50)));
     await tester.pump(const Duration(seconds: 2));
     expect(find.text('Bereit, wenn du es bist.'), findsOneWidget);
-    await tester.tap(find.text('English'));
+    await tester.tap(find.byKey(const ValueKey('lang-button')));
+    await tester.pump(); // the menu starts to open
+    await tester.pump(const Duration(seconds: 1));
+    await tester.ensureVisible(find.byKey(const ValueKey('lang-en'))); // the list starts at the own language
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('lang-en')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Ready when you are.'), findsOneWidget);
     await tester.tap(find.text('Let\'s go'));
@@ -135,6 +144,69 @@ void main() {
     expect(find.text('Your program'), findsOneWidget);
     expect(find.text('Shortcut on the desktop'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  group('v3.6.3: every language of the program', () {
+    test('has all texts, with the same placeholders', () {
+      final slots = RegExp(r'\{\w+\}');
+      Set<String?> of(String text) => {for (final m in slots.allMatches(text)) m[0]};
+      expect(setupTexts.keys, [for (final (code, _, _) in setupLanguages) code]);
+      for (final MapEntry(key: code, value: texts) in setupTexts.entries) {
+        expect(texts.keys.toSet(), setupTexts['en']!.keys.toSet(), reason: code);
+        for (final MapEntry(:key, :value) in texts.entries) {
+          expect(of(value), of(setupTexts['en']![key]!), reason: '$code $key');
+        }
+      }
+    });
+
+    test('is found by the name the system uses', () {
+      const names = {
+        'de_AT.UTF-8': 'de', 'pt_BR': 'pt-BR', 'zh-Hant-HK': 'zh-TW', 'zh_CN.UTF-8': 'zh-CN', 'ur-PK': 'ur', 'bn_BD': 'bn',
+        'id_ID': 'id', 'zh-TW': 'zh-TW', 'C': 'en', '': 'en', 'xx_YY': 'en',
+      };
+      names.forEach((name, code) => expect(knownLanguage(name), code, reason: name));
+    });
+
+    test('capitals and the room between letters follow the script', () {
+      expect(S('tr').upper('Sistem'), 'SİSTEM');
+      expect(S('de').upper('Sistem'), 'SISTEM');
+      expect(letterRoom('System', 2), 2);
+      expect(letterRoom('نظام', 2), 0);
+      expect(letterRoom('सिस्टम', 2), 0);
+    });
+
+    for (final (code, _, _) in setupLanguages) {
+      testWidgets('$code: every page fits into the window', (tester) async {
+        tester.view.physicalSize = const Size(1040, 680);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final backend = DemoBackend(
+          speed: 50,
+          info: SetupInfo(version: '1.2.3', arch: 'arm64', osName: 'Windows 11 Pro', language: code),
+        );
+        final s = S(code);
+        await tester.pumpWidget(SetupApp(backend: backend));
+        await tester.pump(const Duration(seconds: 2));
+        expect(find.text(s.welcomeHeadline), findsOneWidget);
+        expect(Directionality.of(tester.element(find.text(s.welcomeHeadline))), code == 'ar' || code == 'ur' ? TextDirection.rtl : TextDirection.ltr);
+        await tester.tap(find.byIcon(Icons.close_rounded).first);
+        await tester.pump(const Duration(seconds: 1));
+        expect(Directionality.of(tester.element(find.text(s.confirmCancel))), code == 'ar' || code == 'ur' ? TextDirection.rtl : TextDirection.ltr);
+        await tester.tap(find.text(s.no));
+        await tester.pump(const Duration(seconds: 1));
+        for (final (button, headline) in [(s.letsGo, s.chooseHeadline), (s.next, s.summaryHeadline)]) {
+          await tester.tap(find.text(button));
+          await tester.pump(const Duration(seconds: 2));
+          expect(find.text(headline), findsWidgets); // also a step, in some languages
+        }
+        await tester.tap(find.text(s.updateNow));
+        for (var i = 0; i < 40; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(find.text(s.doneHeadline), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
   });
 
   testWidgets('walks through all pages with a pretend PC', (tester) async {

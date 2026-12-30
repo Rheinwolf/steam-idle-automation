@@ -1,8 +1,14 @@
 # Changelog – Steam Idle Automation (Desktop app)
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md)
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG-Python.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG-Python.md) · [ไทย](docs/i18n/th/CHANGELOG-Python.md) · [বাংলা](docs/i18n/bn/CHANGELOG-Python.md) · [اردو](docs/i18n/ur/CHANGELOG-Python.md)
 
 A version that is missing here contains no changes to this program.
+
+## [3.6.3] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
 
 ## [3.6.2] – 2026-12-30
 

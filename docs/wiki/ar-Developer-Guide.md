@@ -25,7 +25,7 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## قواعد المشروع
 
-- كل شيء **بالإنجليزية**، إضافة إلى 16 ترجمة: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
+- كل شيء **بالإنجليزية**، إضافة إلى 21 ترجمة: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur`.
 - رقم إصدار مشترك واحد في `VERSION` و`src/steam_idle/__init__.py` و`mobile/ios-native/project.yml`. لا أجزاء من رقمين أبدًا (لا 2.10.0)؛ الأشياء الصغيرة = خطوة تصحيح.
 - كل إصدار: إدخالات في `CHANGELOG.md` و`CHANGELOG-Python.md` (و`CHANGELOG-Mobile.md` إن تغيّر تطبيق الهاتف) إضافة إلى ترجماتها الـ 16.
 - يستخدم المستودع **معرّفات كائنات SHA-256**: لا يعمل `actions/checkout`، وتستخدم سير العمل `git init --object-format=sha256`.
@@ -65,5 +65,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - الصفحات الإنجليزية: `docs/wiki/<Page>.md`
 - الترجمات: `docs/wiki/<lang>-<Page>.md` (يجب أن تكون أسماء صفحات الويكي فريدة)
-- كل تغيير في ميزة أو إعداد ← حدّث الصفحة الإنجليزية **و**الترجمات الـ 16 في طلب السحب نفسه.
-- يتحقق `tests/test_wiki.py` من وجود كل صفحة بجميع اللغات الـ 17 ومن أن روابط الويكي تشير إلى صفحات موجودة.
+- كل تغيير في ميزة أو إعداد ← حدّث الصفحة الإنجليزية **و**الترجمات الـ 21 في طلب السحب نفسه.
+- يتحقق `tests/test_wiki.py` من وجود كل صفحة بجميع اللغات الـ 22 ومن أن روابط الويكي تشير إلى صفحات موجودة.

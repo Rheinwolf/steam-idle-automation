@@ -33,7 +33,7 @@ Hatalar: bize yaz, bkz. [Yardım ve iletişim](https://github.com/Rheinwolf/stea
 Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanları](tr-AI-Assistants).
 
 **Program hangi dilleri konuşuyor?**
-Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş ve Geleneksel), Korece, Arapça ve Hintçe (1.4.0). *Ayarlar → Dil: Auto / System* ile Windows'un görüntüleme dilini izler, o dil yoksa İngilizce kullanır. Değişiklik yeniden başlatmadan sonra geçerli olur. **İstediğin zaman fikrini değiştir:** "Ayarlar → Genel → Dilleri yönet …" altında tek tıkla başka diller indirir ya da gerekmeyenleri kaldırırsın; yeni kurulum ve yönetici gerekmez. Seçilen ama eksik olan bir dil kendiliğinden indirilir; bu kapatılabilir. (3.6.0)
+Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş ve Geleneksel), Korece, Arapça ve Hintçe (1.4.0). *Ayarlar → Dil: Auto / System* ile Windows'un görüntüleme dilini izler, o dil yoksa İngilizce kullanır. Değişiklik yeniden başlatmadan sonra geçerli olur. **İstediğin zaman fikrini değiştir:** "Ayarlar → Genel → Dilleri yönet …" altında tek tıkla başka diller indirir ya da gerekmeyenleri kaldırırsın; yeni kurulum ve yönetici gerekmez. Seçilen ama eksik olan bir dil kendiliğinden indirilir; bu kapatılabilir. (3.6.0) **17 yerine 22 dil:** Program artık şu dilleri de konuşuyor: Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Android ve iPhone uygulamaları ile tarayıcı eklentisi de öyle, ayrıca her dilin kendi README dosyası var. (3.6.3)
 
 ## Sorunlar
 

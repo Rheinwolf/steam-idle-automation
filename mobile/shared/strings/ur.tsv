@@ -1,0 +1,1822 @@
+app_name	SIA: Remote Control
+pcs_title	آپ کے PCs
+pcs_empty	ابھی کوئی PC نہیں جڑا۔ اپنے PC پر سیٹنگز → فون ریموٹ کھولیں، اسے آن کریں اور QR کوڈ اسکین کریں۔
+add_pc	PC شامل کریں
+pair_title	PC جوڑیں
+pair_scan	QR کوڈ اسکین کریں
+pair_or_manual	…یا ہاتھ سے درج کریں
+pair_link	PC کا لنک (http://…/?t=…)
+pair_host	پتہ (IP یا نام)
+pair_port	پورٹ
+pair_code	جوڑنے کا کوڈ
+pair_connect	جوڑیں
+pair_checking	جانچا جا رہا ہے…
+pair_tailscale	کیا یہ فون PC کے Wi-Fi میں نہیں، یا بیچ میں VPN ہے؟ PC پر سیٹنگز → فون ریموٹ → ”گھر پر اور باہر“ کھولیں اور وہ QR کوڈ اسکین کریں۔ اس کے لیے آپ کے Cloudflare اکاؤنٹ میں میل باکس چاہیے۔ دونوں ڈیوائسز پر Tailscale ہو تو PC کا 100.x پتہ بھی چلتا ہے۔
+err_offline	PC سے رابطہ نہیں ہو رہا۔ کیا وہ آن ہے اور اسی نیٹ ورک میں ہے؟ باہر سے اسے میل باکس یا Tailscale چاہیے۔
+err_vpn	PC جواب نہیں دیتا، اور اس فون پر VPN چل رہا ہے۔ VPN اکثر آپ کے اپنے Wi-Fi میں PC کا راستہ روک دیتے ہیں۔ حل: PC پر ”گھر پر اور باہر“ چنیں اور وہ QR کوڈ اسکین کریں، یا VPN ایپ میں مقامی نیٹ ورک (LAN) کی اجازت دیں، یا جوڑنے تک VPN کو وقفہ دیں۔ PC پر چلتا VPN بھی وجہ ہو سکتا ہے۔
+err_invite	یہ QR کوڈ اب درست نہیں۔ PC پر نیا بنائیں۔
+err_auth	جوڑنے کا کوڈ غلط ہے۔ PC کو پھر جوڑیں۔
+err_locked	بہت زیادہ غلط کوڈ۔ ایک منٹ انتظار کر کے پھر کوشش کریں۔
+err_api	یہ PC ریموٹ کا نیا ورژن بولتا ہے۔ براہِ کرم یہ ایپ اپ ڈیٹ کریں۔
+err_server	PC کا جواب: %1$s
+err_link	یہ جوڑنے کا لنک یا پتہ نہیں لگتا۔
+err_scan	اسکینر دستیاب نہیں۔ لنک یا کوڈ ہاتھ سے درج کریں۔
+tab_home	جائزہ
+tab_lists	فہرستیں
+tab_log	لاگ
+tab_settings	سیٹنگز
+sec_playtime	کھیل کا وقت
+sec_achievements	اچیومنٹس
+sec_free	مفت پیکیج
+sec_library	لائبریری
+state_live	چل رہا ہے
+state_standby	اسٹینڈ بائی
+state_idle	رکا ہوا
+k_active	چل رہی
+k_open	باقی
+k_eta	باقی وقت
+k_waiting	انتظار میں
+k_claimed	لیے گئے
+k_session	یہ رن
+progress_done	%1$d %% · %3$d میں سے %2$d مکمل
+ach_progress	%1$d / %2$d ان لاک
+start	شروع
+stop	روکیں
+reload_library	لائبریری دوبارہ لوڈ کریں
+lib_titles	%1$d عنوان
+lib_loading	لوڈ ہو رہا ہے…
+lib_source	ذریعہ: %1$s
+free_no_session	PC پر Steam لاگ ان ابھی سیٹ اپ نہیں ہوا۔
+free_pause_until	%1$s تک
+active_title	ابھی چل رہا ہے
+nothing_running	ابھی کچھ نہیں چل رہا۔
+ach_confirm_title	اچیومنٹس ان لاک کریں؟
+ach_confirm_text	اس سے آپ کے Steam اکاؤنٹ پر اصل اچیومنٹس ان لاک ہوتی ہیں۔ یہ واپس نہیں ہو سکتا۔
+ach_confirm_ok	ان لاک کریں
+cancel	منسوخ
+f_all	سب
+f_running	چل رہی
+f_open	باقی
+f_done	مکمل
+f_checked	جانچے گئے
+f_skipped	چھوڑے گئے
+f_waiting	انتظار میں
+f_claimed	لیے گئے
+f_cooldown	ٹھنڈا ہونا
+search_hint	نام یا ایپ ID
+load_more	مزید لوڈ کریں
+list_count	%1$d اندراج
+st_running	چل رہی ہے
+st_queued	قطار میں
+st_done	مکمل
+st_excluded	خارج
+st_waiting	انتظار میں
+st_claiming	لیا جا رہا ہے
+st_cooldown	ٹھنڈا ہو رہا ہے
+st_claimed	لیا گیا
+st_skipped	چھوڑا گیا
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d اچیومنٹس
+slots	ایک ساتھ چلنے والی گیمز
+notifications	اطلاعات
+notifications_text	تقریباً ہر 15 منٹ بعد اس PC کو دیکھتا ہے اور بتاتا ہے جب کچھ مکمل ہو یا رک جائے۔
+forget_pc	یہ PC ہٹائیں
+forget_confirm	%1$s کو اس فون سے ہٹائیں؟ آپ اسے کسی بھی وقت پھر جوڑ سکتے ہیں۔
+remove	ہٹائیں
+offline_banner	رابطہ ٹوٹ گیا – پھر کوشش ہو رہی ہے…
+sent	بھیج دیا
+game_toggle	یہ گیم شروع کریں یا روکیں
+about	معلومات
+app_version	ایپ ورژن %1$s · ریموٹ API v1
+pc_program	PC پروگرام
+app_desktop	ڈیسک ٹاپ ایپ
+app_phone	فون ایپ
+n_channel	PC کی سرگرمی
+n_started	%1$s شروع ہوا
+n_finished	%1$s مکمل ہوا – کرنے کو کچھ باقی نہیں
+n_stopped	%1$s کام باقی چھوڑ کر رک گیا
+n_standby	%1$s کو نئی گیمز کا انتظار ہے
+n_game_finished	%1$s اپنے ہدف تک پہنچ گئی
+n_free_claimed	%1$d نئے مفت پیکیج شامل ہوئے
+n_free_many	%1$d نئے مفت پیکیج آ گئے 💸
+n_games_many	%1$d گیمز اپنے ہدف تک پہنچ گئیں 🎮
+nt_direct	سیدھا آپ کے PC سے اس ایپ میں، کسی اور ایپ کی ضرورت نہیں۔
+nt_what	مجھے کیا بتایا جائے؟
+nt_free	نئے مفت پیکیج
+nt_game	کوئی گیم اپنے ہدف تک پہنچی
+nt_done	سب مکمل، کرنے کو کچھ باقی نہیں
+nt_stopped	کچھ باقی ہونے کے باوجود رک گیا
+nt_standby	نئی گیمز کا انتظار
+nt_started	کچھ شروع ہوا
+nt_news	PC کی دوسری خبریں: Steam ایونٹس، قیمتیں، انٹرنیٹ کی بندش …
+nt_when_hint	نئے مفت پیکیجز اور مکمل گیمز کے لیے۔ اکٹھا کا مطلب ایک ہی پیغام، جیسے ”29 نئے مفت پیکیج آ گئے 💸“۔ اس PC کے تمام فونز پر لاگو؛ باقی سب خبریں فوراً آتی ہیں۔
+nt_other_android	Android پر آپ کو اس کی ضرورت نہیں: یہ ایپ سب کچھ خود بتاتی ہے۔ ntfy صرف ان کے لیے ہے جو پیغامات اس ایپ کے بغیر چاہتے ہیں۔
+nt_other_ios	صرف iPhone پر ضروری، اگر پیغامات فوراً پہنچنے ہوں: iOS اس ایپ کو بس کبھی کبھی دیکھنے دیتا ہے۔
+nt_when	پیغام کب آئے؟
+nt_way_calm	اکٹھا، جیسے ہی نیا آنا رک جائے (تجویز کردہ)
+nt_way_every	اکٹھا، مقررہ وقفے پر
+nt_way_daily	اکٹھا، دن میں ایک بار
+nt_way_each	فوراً، ہر ایک الگ (بہت سے پیغامات)
+nt_quiet	اتنے منٹ کچھ نیا نہ آئے
+nt_max	مگر اس سے زیادہ انتظار نہ کریں (منٹ)
+nt_every	وقفہ (منٹ)
+nt_hour	کس گھنٹے میں (0–23)
+err_cert	PC کا سرٹیفکیٹ QR کوڈ سے میل نہیں کھاتا۔ PC پر موجودہ QR کوڈ پھر اسکین کریں۔
+conn_cert	PC ایک نیا سرٹیفکیٹ دکھا رہا ہے جس کی یہ فون تصدیق نہیں کر سکتا۔ PC کو پھر جوڑیں (PC شامل کریں)۔
+fp_title	فنگر پرنٹ کا موازنہ کریں
+fp_text	PC اپنا فنگر پرنٹ سیٹنگز → فون ریموٹ میں دکھاتا ہے۔ صرف تب آگے بڑھیں جب اس کا آغاز یہی ہو:
+fp_ok	ایک جیسا ہے – جوڑیں
+enc_on	خفیہ
+enc_off	خفیہ نہیں (PC پر خفیہ کاری آن کریں)
+offline_alarm_text	یہ PC آف لائن ہو جائے تو الارم: پہلے جواب دیتا تھا، پھر غائب رہتا ہے (بجلی گئی، کریش، Windows اپ ڈیٹ کا ری اسٹارٹ)۔
+offline_after	الارم اتنی دیر بعد
+minutes_n	%1$d min
+n_offline	%1$d منٹ سے رابطہ نہیں – کیا PC ابھی آن ہے؟
+n_back	رابطہ بحال
+n_channel_offline	PC آف لائن الارم
+settings_title	ایپ سیٹنگز
+start_title	آغاز کی اسکرین
+start_hint	ایپ کس اسکرین پر کھلے۔
+start_auto	خودکار – اگر ایک ہی PC دکھایا گیا ہو تو سیدھا وہی
+start_overview	ہمیشہ PCs کا جائزہ
+start_last	آخری بار استعمال ہونے والا PC
+start_pc	سیدھا %1$s کھولیں
+ov_show	PCs کا جائزہ دکھائیں
+ov_hint	بند ہو تو ایپ ہمیشہ آپ کے مرکزی PC پر کھلتی ہے اور اوپر والا واپسی کا تیر غائب ہو جاتا ہے۔ آپ کے دوسرے PCs اور ”PC شامل کریں“ پھر سیٹنگز کے ٹیب میں ہوتے ہیں۔
+main_pc	مرکزی PC
+via_home	گھر کا نیٹ ورک
+via_direct	براہِ راست
+via_now	رابطہ بذریعہ: %1$s
+shown_title	جائزے میں PCs
+shown_hint	چھپے ہوئے PCs جڑے رہتے ہیں اور اطلاعات بھیجتے رہتے ہیں۔
+hidden_show	%1$d چھپے ہوئے PCs دکھائیں
+hidden_hide	پھر چھپائیں
+ios_recommended	(تجویز کردہ)
+ios_stop_confirm	واقعی %1$s روکیں؟
+ios_design	ڈیزائن
+ios_design_hint	ایپ کیسی دکھے۔ کوئی زبردستی نہیں: تجویز کردہ قدروں پر بس نشان ہے۔
+ios_advanced	ایڈوانسڈ
+ios_look	انداز
+ios_look_auto	خودکار
+ios_look_glass	Liquid Glass
+ios_look_material	دھندلا شیشہ
+ios_look_solid	ٹھوس کارڈ
+ios_look_glass_note	Liquid Glass کے لیے iOS 26 چاہیے۔ اس iPhone پر iOS %1$s ہے، اس لیے دھندلا شیشہ استعمال ہوتا ہے۔
+ios_glass_variant	شیشہ
+ios_glass_regular	عام
+ios_glass_clear	شفاف
+ios_tint	شیشے کو حالت کے رنگ سے رنگیں
+ios_accent	نمایاں رنگ
+ios_acc_steam	Steam نیلا
+ios_acc_purple	جامنی
+ios_acc_green	سبز
+ios_acc_orange	نارنجی
+ios_acc_pink	گلابی
+ios_acc_teal	فیروزی
+ios_background	پس منظر
+ios_bg_aurora	چلتی قطبی روشنی
+ios_bg_gradient	ساکن ڈھلتا رنگ
+ios_bg_art	چلتی گیم کی تصویر
+ios_bg_plain	سادہ
+ios_scheme	ظاہری شکل
+ios_scheme_dark	گہری
+ios_scheme_light	ہلکی
+ios_scheme_system	iPhone جیسی
+ios_haptics	چھونے پر تھرتھراہٹ
+ios_interactive	شیشہ چھونے پر ردِعمل دے
+ios_morph	شکل بدلتے شیشے کی حرکت
+ios_radius	کونوں کی گولائی
+ios_spacing	کارڈز کے بیچ فاصلہ
+ios_bg_speed	پس منظر کی حرکت کی رفتار
+ios_tab_minimize	اسکرول کے دوران ٹیب بار چھوٹی کریں (iOS 26)
+ios_accessory	ٹیبز کے اوپر حالت کی پٹی (iOS 26)
+ios_covers	گیمز کی تصویریں دکھائیں
+ios_progress	پیش رفت کا انداز
+ios_progress_ring	دائرہ
+ios_progress_bar	پٹی
+ios_refresh	تازہ کریں ہر
+ios_seconds_n	%1$d s
+ios_log_lines	لاگ کی لائنیں
+ios_log_size	لاگ کے متن کا سائز
+ios_confirm_stop	روکنے سے پہلے پوچھیں
+ios_reset_design	ڈیزائن تجویز کردہ پر واپس کریں
+ios_preview	جھلک
+ios_done	ہو گیا
+d_store	اسٹور کا صفحہ
+d_share	اسٹور کا لنک شیئر کریں
+notify_blocked_ios	iOS اس ایپ کی اطلاعات روک رہا ہے۔ براہِ کرم سیٹنگز میں اجازت دیں۔
+d_old_pc	آپ کے PC پر ابھی ورژن %1$s ہے۔ یہاں تمام تفصیل دیکھنے کے لیے اسے اپ ڈیٹ کریں۔
+d_done_of	%2$d میں سے %1$d مکمل
+d_of_n	از %1$s
+d_games	گیمز
+d_games_n	%1$d گیمز
+d_hours	کل گھنٹے
+d_tripwire	چوکس تار
+d_events	Steam ایونٹس
+d_wait_own	انتظار: آپ خود کھیل رہے ہیں
+d_wait_device	انتظار: آپ کا اکاؤنٹ کسی اور ڈیوائس پر کھیل رہا ہے
+d_wait_schedule	شیڈول کا انتظار
+d_wait_steam	Steam کا انتظار
+d_tw_ok	Steam درست گن رہا ہے (%1$d گیمز جانچی گئیں)
+d_tw_bad	Steam توقع سے کم گن رہا ہے
+d_tw_no_key	PC پر Steam Web API کلید چاہیے
+d_tw_error	Steam نے آخری جانچ کا جواب نہیں دیا
+d_tw_wait	پہلی جانچ ابھی چل رہی ہے
+d_tw_off	بند ہے
+d_tw_idle	گیمز چلتے ہی جانچ ہوتی ہے
+d_tw_hint	PC اپنی گھڑی کا موازنہ Steam کے بتائے کھیل کے وقت سے کرتا ہے۔ دونوں میں فرق آنے لگے تو یہاں نظر آتا ہے۔
+d_ev_items	%2$d میں سے %1$d چیزیں جمع ہوئیں
+d_ev_none	ابھی کوئی ایونٹ نہیں
+d_ev_dates	تاریخیں
+d_rate	ہر گھنٹے میں کھیل کے %1$d گھنٹے
+d_schedule	شیڈول
+d_sched_on	اجازت، تک
+d_sched_off	وقفہ، تک
+d_stats	اعداد و شمار
+d_perfect	پوری مکمل گیمز
+d_started	شروع کی ہوئی
+d_ach_avg	اوسط
+d_played_sub	%1$s کھیلی گئیں، %2$s کبھی شروع نہیں ہوئیں
+d_buckets	کھیل کے وقت کے حساب سے گیمز
+d_buckets_unit	کھیلے گئے گھنٹے
+d_nonstop	لگاتار کھیلا جائے تو
+d_days_n	%1$s دن
+d_two_weeks	پچھلے دو ہفتے
+d_avg	فی گیم اوسط
+d_value	لائبریری کی قیمت
+d_regular	عام قیمت
+d_now	آج کی قیمت
+d_lowest	اب تک کی سب سے کم قیمت
+d_shame	کبھی نہیں کھیلی
+d_per_hour	فی گھنٹہ قیمت
+d_at_goal	آپ کے قیمت کے ہدف پر گیمز
+d_top	سب سے زیادہ کھیلی گئی
+d_closest	قیمت کے ہدف کے قریب
+d_worst	فی گھنٹہ سب سے مہنگی
+d_more	زیادہ دکھائیں
+d_less	کم دکھائیں
+d_per_day	روزانہ تقریباً %1$s گھنٹے
+d_goals	اگلے اہداف
+d_rank_all	سب
+d_rank_paid	صرف پیسوں والی گیمز
+d_rank_now	%1$d گیمز ابھی اس میں اضافہ کر رہی ہیں
+d_checked	آخری جانچ
+d_goal	ہدف
+d_left	باقی
+d_price	قیمت
+d_paid	آپ نے ادا کیے
+d_zero_at	قیمت کا ہدف پورا ہو گا
+d_length	مکمل کرنے کا وقت
+d_beat_main	مرکزی کہانی
+d_beat_extra	کہانی اور اضافی چیزیں
+d_beat_full	سب کچھ
+d_own	آپ کی اپنی قدر
+d_proton_native	براہِ راست چلتی ہے
+d_proton_platinum	پلاٹینم
+d_proton_gold	گولڈ
+d_proton_silver	سلور
+d_proton_bronze	برونز
+d_proton_borked	نہیں چلتی
+d_reports	کھلاڑیوں کی %1$d رپورٹیں
+d_kind_free	مفت گیم
+d_kind_app	پروگرام
+d_kind_family	آپ کی فیملی سے
+d_protected	%1$d کو Steam نے محفوظ کر رکھا ہے، یہ ان لاک نہیں ہو سکتیں
+d_ach_all	سب
+d_ach_got	ان لاک شدہ
+d_ach_open	باقی
+d_ach_hidden	چھپا ہوا اچیومنٹ
+d_ach_none	یہاں کوئی اچیومنٹ نہیں
+d_tap_reveal	دیکھنے کے لیے چھوئیں
+ios_app_name	SIA: Remote Control
+ios_not_valve	یہ Valve کا سرکاری پروڈکٹ نہیں۔ Steam، Valve Corporation کا ٹریڈ مارک ہے۔
+ios_what_title	یہ ایپ کیا کرتی ہے
+ios_what_text	یہ آپ کے اپنے PC پر چلنے والے مفت پروگرام Steam Idle Automation کا ریموٹ کنٹرول ہے۔ وہ پروگرام Steam سے آپ کی گیمز کا کھیل کا وقت گنواتا ہے بغیر اس کے کہ کوئی کھیلے، اچیومنٹس ان لاک کر سکتا ہے اور مفت گیمز لے سکتا ہے۔ یہ ایپ دکھاتی ہے کہ وہ کیا کر رہا ہے اور اسے شروع یا بند کرتی ہے۔
+ios_terms_text	Steam کے قواعد اس قسم کی آٹومیشن کی اجازت نہیں دیتے۔ Steam آپ کے اکاؤنٹ پر پابندی لگا سکتا ہے۔ استعمال آپ کی اپنی ذمہ داری پر ہے۔
+ios_demo_start	ڈیمو آزمائیں
+ios_demo_hint	ہر صفحہ ایک فرضی PC اور من گھڑت گیمز کے ساتھ دکھاتا ہے۔ Steam یا کسی اصل PC کو کچھ نہیں بھیجا جاتا، اور ایک سیکنڈ ایک منٹ گنا جاتا ہے۔
+ios_demo_banner	ڈیمو · فرضی ڈیٹا
+ios_demo_pc	ڈیمو PC
+ios_demo_done	ہو گیا (صرف ڈیمو میں)
+ios_privacy	پرائیویسی پالیسی
+ios_source	GitHub پر سورس کوڈ
+login_title	فون سے Steam سائن ان
+login_plain	فون سے سائن ان صرف خفیہ رابطے پر چلتا ہے۔ PC پر فون ریموٹ کی خفیہ کاری آن کریں۔
+login_needed	”%1$s“ Steam سے سائن آؤٹ ہے اور مفت پیکیج انتظار میں ہیں۔
+login_none	”%1$s“ Steam میں سائن ان نہیں۔
+login_open	Steam ایپ میں منظور کریں
+login_again	Steam ایپ پھر کھولیں
+login_renew	Steam سائن ان تازہ کریں
+login_starting	PC، Steam سے پوچھ رہا ہے …
+login_wait	Steam ایپ میں آپ کی منظوری کا انتظار ہے …
+login_check	Steam ڈیوائس ”%1$s“ دکھاتا ہے۔ صرف تب منظور کریں جب آپ نے خود ابھی یہاں دبایا ہو۔
+login_scanned	Steam ایپ میں کھل گیا۔ اب وہاں منظور کریں۔
+login_finishing	منظور ہو گیا۔ PC سائن ان کر رہا ہے …
+login_done	ہو گیا، ”%1$s“ پھر Steam میں سائن ان ہے۔
+login_offline	PC کا ابھی Steam سے رابطہ نہیں ہو رہا، کوشش جاری ہے۔
+login_noapp	Steam ایپ نہیں کھلی۔ اسے انسٹال کریں، وہاں سائن ان کریں اور پھر دبائیں۔
+lv_title	لاک اسکرین اور Dynamic Island
+lv_on	PC کے چلنے کے دوران Live Activity دکھائیں
+lv_button	روکنے کا بٹن
+lv_clock	اگلی گیم کی چلتی گھڑی
+lv_hint	یہ تب شروع ہوتی ہے جب آپ ایپ دیکھیں اور آٹھ گھنٹے تک رہتی ہے۔ گھڑی خود گنتی ہے؛ دوسرے نمبر تب بدلتے ہیں جب iOS ایپ کو دیکھنے دے، عموماً گھنٹے میں چند بار۔
+lv_sentence	%1$s %2$d فیصد پر ہے، %4$d میں سے %3$d گیمز مکمل ہیں۔
+lv_left	تقریباً %1$s باقی۔
+lv_nothing	ابھی کچھ نہیں چل رہا۔
+lv_stop	سب کچھ روکیں
+lv_old	%1$s کی صورتحال
+ios_haptic_strength	تھرتھراہٹ کی طاقت
+w_title	پیش رفت
+w_text	آپ کا PC کہاں تک پہنچا اور کون سی گیمز چل رہی ہیں۔
+w_choice	کیا دکھایا جائے
+w_covers	تصویریں دکھائیں
+w_open_once	ویجٹ بھرنے کے لیے ایپ ایک بار کھولیں۔
+w_no_group	ایپ کی یہ کاپی اس مشترکہ دراز کے بغیر سائن کی گئی ہے جو ایپ اور اس کے ویجٹس بانٹتے ہیں، اس لیے ویجٹ غالباً خالی رہے گا۔ Sideloadly اور مفت Apple ID کے ساتھ یہ معمول ہے۔ AltStore یا SideStore سے انسٹال کی گئی کاپی میں دراز ہونی چاہیے، TestFlight والی میں ہمیشہ ہوتی ہے۔ Live Activity، Siri اور کنٹرول سینٹر بہرحال چلتے ہیں۔
+w_group_ok	ویجٹس تیار ہیں: ہوم اسکرین پر خالی جگہ دبا کر رکھیں اور یہ ایپ تلاش کریں۔
+in_part	حصہ
+in_on	آن
+in_no_pc	ابھی کوئی PC نہیں جڑا۔ پہلے ایپ کھول کر ایک جوڑیں۔
+in_stop_all	سب کچھ روکیں
+in_stop_all_text	PC پر کھیل کا وقت، اچیومنٹس اور مفت پیکیج روکتا ہے۔
+in_switch_playtime	کھیل کا وقت آن یا آف
+in_switch_free	مفت پیکیج آن یا آف
+in_start	شروع کریں
+in_start_text	PC پر کھیل کا وقت، اچیومنٹس یا مفت پیکیج شروع کرتا ہے۔
+in_start_sum	%1$s شروع کریں
+in_stop	روکیں
+in_stop_text	PC پر کھیل کا وقت، اچیومنٹس یا مفت پیکیج روکتا ہے۔
+in_stop_sum	%1$s روکیں
+in_status	میرا PC کہاں تک پہنچا؟
+in_status_text	بتاتا ہے کہ کتنا مکمل ہوا، کیا چل رہا ہے اور ابھی کتنی دیر لگے گی۔
+in_slots	ایک ساتھ چلنے والی گیمز کی تعداد مقرر کریں
+in_slots_text	بدلتا ہے کہ کتنی گیمز ایک ساتھ کھیل کا وقت جمع کریں۔
+in_number	تعداد
+in_game	گیم
+in_open_game	گیم کھولیں
+in_open_game_text	ایپ میں کسی گیم کا صفحہ کھولتا ہے۔
+in_start_playtime	کھیل کا وقت شروع کریں
+in_stop_playtime	کھیل کا وقت روکیں
+say_status	%1$s کہاں تک پہنچا
+say_status2	%1$s کی حالت
+say_start	%1$s سے کھیل کا وقت شروع کرو
+say_start2	%1$s شروع کرو
+say_stop	%1$s سے کھیل کا وقت روکو
+say_stop_all	%1$s سے سب کچھ روکو
+say_stop_all2	%1$s روکو
+say_game	%1$s میں گیم کھولو
+# v2.2.6
+ping_title	PC تک پنگ
+ping_go	پنگ!
+ping_hint	دبائیں، انتظار کریں، اور دیکھیں کہ آپ کے PC کو جواب دینے میں کتنے ملی سیکنڈ لگتے ہیں۔
+ping_wait	راستے میں ہے …
+ping_none	کوئی جواب نہیں۔ PC بند ہے، سو رہا ہے یا مرنے کی اداکاری کر رہا ہے۔
+ping_avg	%1$s کی اوسط
+ping_history	آخری پیمائشیں
+ping_best	سب سے تیز
+ping_mean	اوسط
+ping_slowest	سب سے سست
+ping_what	کیا ناپا جاتا ہے؟
+ping_what_text	پورا سفر: فون PC کو پکارتا ہے، دونوں خفیہ کاری طے کرتے ہیں، PC کا پروگرام جواب دیتا ہے، اور جواب واپس آتا ہے۔ اس ایپ میں ہر بار چھونا یہی سفر کرتا ہے۔ گیم میں پنگ کم ہوتا ہے کیونکہ وہاں رابطہ پہلے سے کھلا ہوتا ہے۔
+ping_far_text	ابھی راستہ Cloudflare پر آپ کے میل باکس سے گزرتا ہے۔ PC اس سے رابطہ کھلا رکھتا ہے، اس لیے خط فوراً آگے جاتا ہے اور پڑا نہیں رہتا۔ وقت چکر کاٹنے میں لگتا ہے، اور فون یا PC پر VPN ایک اور چکر جوڑ دیتا ہے۔
+ping_options	آپشنز
+ping_count	ہر بار دبانے پر پیمائشیں
+ping_jokes	مزاحیہ تبصرے
+ping_j1	پلک جھپکنے سے بھی تیز۔ کیا آپ PC پر بیٹھے ہیں؟
+ping_j2	بہت تیز۔ ظاہر ہے PC بور ہو رہا تھا۔
+ping_j3	اچھا ہے۔ اتنی ہی دیر جتنی انسان کو چونکنے میں لگتی ہے۔
+ping_j4	ٹھیک ہے۔ سگنل نظارے والے راستے سے آیا۔
+ping_j5	سست۔ کہیں کوئی نامہ بر کبوتر سانس لے رہا ہے۔
+ping_j6	افسوس۔ کبوتر چل بسا، اب ہم اس کے وارث بھیج رہے ہیں۔
+cl_title	نیا کیا ہے
+cl_installed	اس فون پر
+cl_on_pc	PC پر
+cl_offline	GitHub سے ابھی رابطہ نہیں ہو رہا۔ آپ وہ دیکھ رہے ہیں جو اس فون کے پاس پہلے سے ہے۔
+cl_nothing	اس ورژن میں صرف ڈیسک ٹاپ ایپ بدلی۔
+cl_others	ڈیسک ٹاپ ایپ بھی دکھائیں
+cl_tests	ٹیسٹس والی لائنیں بھی دکھائیں
+cl_search	تبدیلیوں میں تلاش کریں
+cl_new	نیا
+cl_preview	جھلک
+cl_loading	تبدیلیوں کی فہرست لوڈ ہو رہی ہے…
+cl_english	اس کا کچھ حصہ ابھی آپ کی زبان میں دستیاب نہیں اور انگریزی میں دکھایا جا رہا ہے۔
+cl_empty	کچھ نہیں ملا۔
+# v2.3.3
+ping_up	فون سے PC
+ping_down	PC سے فون
+ping_dir	سمت
+ping_dir_both	دونوں
+ping_period	مدت
+ping_day	24 گھنٹے
+ping_week	7 دن
+ping_everything	سب کچھ
+ping_both	PC سے فون تک بھی ناپیں
+ping_both_text	دونوں نمبر آنے جانے کے ہیں۔ پہلا وقت فون ناپتا ہے۔ دوسرا PC ناپتا ہے: وہ فون کی طرف گیند پھینکتا ہے اور اس کے واپس آنے کا انتظار کرتا ہے۔ صرف ایک طرف کا وقت جاننے کے لیے دو ایسی گھڑیاں چاہئیں جو ملی سیکنڈ تک ملتی ہوں، اور ایسا کبھی نہیں ہوتا۔
+ping_kept	PC پر محفوظ: %1$s
+ping_list	الگ الگ پیمائشیں
+ping_empty	اس مدت میں ابھی کچھ نہیں ناپا گیا۔
+ping_off	PC ابھی کچھ نہیں لکھ رہا۔ یہ اس کی سیٹنگز میں بند ہے۔
+push_title	دوسرا طریقہ: ntfy ایپ
+push_hint	فون تک تب بھی پہنچتا ہے جب فون ایپ بند ہو یا آپ گھر سے باہر ہوں۔ پیغامات مفت ایپ ntfy دکھاتی ہے۔ وہ اس کے سرور سے گزرتے ہیں، جو انہیں پڑھ سکتا ہے اور اس PC کا انٹرنیٹ پتہ دیکھتا ہے۔
+push_enable	فون پر پیغامات بھیجیں
+push_topic	نجی چینل (پاس ورڈ کی طرح خفیہ رکھیں)
+push_copy	چینل کاپی کریں
+push_test	ٹیسٹ بھیجیں
+push_step1	1. مفت ایپ ntfy لیں۔
+push_step2	2. چینل کاپی کریں، ntfy میں + دبائیں اور اسے پیسٹ کریں۔
+push_step3	3. ٹیسٹ بھیجیں۔
+push_get	ntfy لیں
+push_open	چینل ntfy میں کھولیں
+push_copied	چینل کاپی ہو گیا
+push_plain	چینل خفیہ ہے اور صرف خفیہ رابطے پر دکھایا جاتا ہے۔ PC پر خفیہ کاری آن کریں یا چینل وہیں پڑھ لیں۔
+push_twice	اس PC کے لیے اس ایپ کی اپنی اطلاعات بند کر دی گئیں تاکہ کچھ دو بار نہ آئے۔
+push_own_text	بتاتا ہے جب کچھ مکمل ہو یا رک جائے۔
+push_own_ios	بتاتا ہے جب کچھ مکمل ہو یا رک جائے۔ iOS طے کرتا ہے کہ یہ ایپ کب دیکھے، اس لیے پیغام دیر سے آ سکتا ہے۔ ”فوراً“ صرف تب چلتا ہے جب ایپ کو Apple کی پش رسائی حاصل ہو۔
+push_own_on	ntfy بند ہے۔ یہ ایپ پھر خود بتاتی ہے۔
+push_double	ntfy بھی آن ہے، اس لیے ایک ہی خبر دو بار آتی ہے۔
+push_live	فوراً بتائے
+push_live_hint	ایپ PC سے رابطہ کھلا رکھتی ہے۔ Android اس کے لیے ایک چھوٹا خاموش پیغام دکھاتا ہے، جسے آپ اس ایپ کی سسٹم سیٹنگز میں چھپا سکتے ہیں۔ اس کے بغیر ایپ صرف تقریباً ہر 15 منٹ بعد دیکھتی ہے۔
+push_live_road	باہر سے بھی، آپ کے میل باکس کے ذریعے
+push_live_every	باہر، کھلے رابطے کے بغیر، دیکھے ہر
+push_live_awake	پروسیسر جگائے رکھے (سب سے یقینی، بیٹری زیادہ لیتا ہے)
+push_battery	Android بیٹری بچانے کے لیے رابطہ کاٹ سکتا ہے، خاص طور پر رات کو۔ اس ایپ کو استثنا دیں تاکہ پیغامات فوراً پہنچیں۔
+push_battery_allow	استثنا دیں
+push_line	PC سے کھلا رابطہ
+push_line_on	سن رہا ہے: %1$s
+push_line_wait	رابطہ نہیں: %1$s
+term_way	PC تک راستہ: %1$s
+term_sealed	خفیہ کاری: %1$s
+term_unsealed	کوئی نہیں
+term_answer	PC نے %1$s ms بعد جواب دیا
+term_found	PC پر لائنیں: %1$s، %2$s لوڈ ہو رہی ہیں
+term_done	لائنیں لوڈ ہوئیں: %1$s، %2$s s میں
+term_failed	لوڈ نہیں ہوا: %1$s
+term_gone	لوڈنگ کے دوران ٹوٹا: %1$s
+term_back	رابطہ واپس آ گیا، لائن %1$s کے بعد سے جاری
+term_go_on	لوڈنگ جاری رکھیں
+term_live	لائیو
+term_reload	پھر لوڈ کریں
+term_pause	ساتھ چلنا بند کریں
+term_resume	سب سے نئی لائن پر
+term_copy	لاگ کاپی کریں
+term_title	لاگ ٹرمینل کی شکل میں
+term_replay	لوڈ ہو کر تیزی سے گزرے
+term_once	PC کے ہر وزٹ پر ایک بار
+term_always	ہر بار جب لاگ کھلے
+term_speed	رفتار
+term_slow	پڑھنے لائق
+term_normal	تیز بہاؤ
+term_fast	Matrix
+term_instant	فوراً، بغیر تماشے کے
+term_color	رنگ
+term_green	ہیکر سبز
+term_amber	1983 والا عنبری
+term_white	سفید
+term_app	ایپ کا رنگ
+term_wrap	لمبی لائنیں توڑیں
+term_all	سب
+term_all_long	لاگ فائل کی ہر چیز
+term_source	کہاں سے پڑھے
+term_src_file	پوری لاگ فائل
+term_src_app	صرف پروگرام کی ونڈو والی لائنیں
+term_new	نئی لائنیں
+term_now	لائیو، اصل وقت میں
+term_every_s	ہر %1$s سیکنڈ بعد
+term_by_hand	صرف جب میں پھر لوڈ کروں
+term_file	لاگ فائل: %1$s MB
+term_important	PC اس میں صرف اہم لائنیں لکھتا ہے
+term_no_file	PC کوئی لاگ فائل نہیں لکھتا، یہ اس کی ونڈو کی لائنیں ہیں
+term_copied	لائنیں کاپی ہوئیں: %1$s
+# v2.5.0
+back	پیچھے
+allow	اجازت دیں
+pair_again	یہ ایپ بالکل نئے سرے سے بنائی گئی ہے۔ براہِ کرم اپنا PC ایک بار اور جوڑیں: PC پر سیٹنگز → فون ریموٹ کھولیں اور QR کوڈ اسکین کریں۔ PC پر سب کچھ ویسا ہی رہتا ہے۔
+upd_title	ایپ اپ ڈیٹس
+upd_auto	خود انسٹال کرے (تجویز کردہ)
+upd_load	ڈاؤن لوڈ کرے، پھر پوچھے
+upd_tell	صرف بتائے
+upd_off	بند
+upd_new	ورژن %1$s آ گیا ہے
+upd_current	ایپ تازہ ترین ہے
+upd_checked	آخری بار دیکھا: %1$s
+upd_look	ابھی دیکھیں
+upd_looking	نیا ورژن تلاش ہو رہا ہے…
+upd_get	ڈاؤن لوڈ اور انسٹال کریں
+upd_loading	ڈاؤن لوڈ ہو رہا ہے… %1$s
+upd_ready	ڈاؤن لوڈ ہو کر جانچا گیا
+upd_install	ابھی انسٹال کریں
+upd_installing	انسٹال ہو رہا ہے… ایپ ایک لمحے کے لیے بند ہوتی ہے۔
+upd_skip	یہ ورژن چھوڑ دیں
+upd_allow	تاکہ ایپ خود اپ ڈیٹ ہو سکے، اسے ایک بار ایپس انسٹال کرنے کی اجازت دیں۔
+upd_silent	اس کے بعد Android نہیں پوچھتا۔
+upd_asks	یہ Android ورژن اب بھی ہر اپ ڈیٹ سے پہلے پوچھتا ہے۔
+upd_tap	ورژن %1$s ڈاؤن لوڈ ہو گیا۔ انسٹال کرنے کے لیے چھوئیں۔
+upd_done	ایپ خود ورژن %1$s پر اپ ڈیٹ ہو گئی۔
+upd_every	دیکھے ہر
+upd_wifi	صرف Wi-Fi پر ڈاؤن لوڈ کرے
+upd_when	خود انسٹال کرے
+upd_unused	جیسے ہی آپ ایپ استعمال نہ کر رہے ہوں
+upd_night	رات کو، 2 سے 5 بجے تک
+upd_charging	صرف چارجنگ کے دوران انسٹال کرے
+upd_tell_after	اپ ڈیٹ کے بعد بتائے
+upd_err_net	GitHub سے ابھی رابطہ نہیں ہو رہا۔
+upd_err_file	ڈاؤن لوڈ شدہ فائل اصلی نہیں یا خراب ہے۔ اسے حذف کر دیا گیا۔
+upd_err_space	اپ ڈیٹ کے لیے کافی خالی جگہ نہیں۔
+upd_err_install	Android نے اپ ڈیٹ انسٹال نہیں کی۔ %1$s
+upd_iphone	iPhone کمپیوٹر سے آئی ایپ کو خود اپ ڈیٹ نہیں ہونے دیتا۔ فائل اپنے کمپیوٹر پر لوڈ کریں اور اسی طرح انسٹال کریں جیسے پہلی بار کی تھی، مثلاً Sideloadly سے۔ آپ کے جوڑے گئے PCs رہتے ہیں۔
+upd_file	فائل لیں
+upd_tell_new	نئے ایپ ورژن کا بتائے
+back_btn	v%1$s پر ڈاؤن گریڈ کریں …
+back_head	واقعی v%1$s سے واپس v%2$s پر جائیں؟
+back_looking	GitHub پر v%1$s تلاش ہو رہا ہے …
+back_next	جاری رکھیں
+back_updates	ڈاؤن گریڈ کے بعد خودکار اپ ڈیٹس
+back_updates_stay	بند، مگر نئے ورژن کا بتائے
+back_updates_quiet	بند، اور نئے ورژن بھی نہ تلاش کرے
+back_updates_keep	ویسی ہی رہیں (ایپ فوراً پھر اوپر جا سکتی ہے)
+back_data	ممکن ہے یہ پرانا ورژن نئی سیٹنگز نہ جانتا ہو۔ وہ کچھ نظر انداز کر سکتا ہے، غلط قدریں دکھا سکتا ہے یا ٹھیک سے شروع نہیں ہو سکتا۔
+back_swap	ایپ v%1$s لاتی ہے اور خود کو اس سے بدل دیتی ہے۔ آپ کے جوڑے گئے PCs، سیٹنگز اور پیغامات رہتے ہیں۔ اس دوران ایپ بند ہو جاتی ہے۔
+back_note	اس سے پہلے ایپ آپ کی سیٹنگز لکھ لیتی ہے۔ جب آپ v%1$s یا اس سے نئے پر واپس آئیں تو وہ سب بھر دیتی ہے جو پرانے ورژن نے گرا دیا۔
+back_gone	Android، v%1$s کو اس ایپ کی جگہ نہیں لینے دیتا: یہ صرف v%2$s سے ممکن ہے۔ پہلے ایپ ان انسٹال کرنی ہو گی۔ اس سے اس فون پر اس کا سارا ڈیٹا حذف ہو جاتا ہے: جوڑے گئے PCs، سیٹنگز اور پیغامات۔
+back_again	اس کے بعد ہر PC کو اس کے QR کوڈ سے پھر جوڑیں۔ خود PC پر کچھ نہیں بدلتا: اس کی گیمز، کھیل کے اوقات اور سیٹنگز رہتی ہیں۔
+back_climb	اگر آپ v%1$s کو ایپس انسٹال کرنے دیں تو وہ خود کو پھر اپ ڈیٹ کر لیتا ہے۔ اسی پر رہنے کے لیے وہاں ”ایپ اپ ڈیٹس“ کو ”بند“ کریں۔
+back_missing	GitHub پر v%1$s کی کوئی مکمل Android فائل نہیں۔
+back_ready	v%1$s: تین قدم باقی
+back_step_file	جانچی ہوئی فائل %1$s اس فون کے ”Downloads“ فولڈر میں ہے۔ ایپ کے جانے پر بھی وہیں رہتی ہے۔
+back_step_web	آپ کا براؤزر فائل %1$s لا رہا ہے۔ انتظار کریں جب تک وہ پوری نہ آ جائے۔
+back_step_remove	نیچے والے بٹن سے ایپ ان انسٹال کریں۔ پہلے قدم 3 پڑھ لیں: یہ صفحہ ایپ کے ساتھ ہی غائب ہو جاتا ہے۔
+back_step_open	اپنے فون کی فائلز ایپ کھولیں، ”Downloads“ میں جائیں، فائل کو چھوئیں اور انسٹال کی اجازت دیں۔ پھر اپنے PCs دوبارہ جوڑیں۔
+back_remove	ایپ ان انسٹال کریں
+back_retry	پھر کوشش کریں
+back_done	ایپ واپس ورژن %1$s پر ہے۔
+notify_blocked	Android اس ایپ کی اطلاعات روک رہا ہے۔ براہِ کرم فون کی سیٹنگز میں اجازت دیں۔
+live_update	لائیو پیش رفت
+live_update_hint	گیمز چلنے کے دوران اسٹیٹس بار اور لاک اسکرین پر دکھاتا ہے کہ PC کہاں تک پہنچا۔ بند: صرف ”فوراً بتائے“ والا چھوٹا خاموش پیغام رہتا ہے۔
+wallpaper	وال پیپر کے رنگ
+scheme_system	فون جیسی
+d_rank_known	Steam گنتا ہے
+d_rank_learning	%1$d گیمز چھوڑ دی گئی ہیں جنہیں Steam ابھی جان رہا ہے۔
+name_title	اس ڈیوائس کا نام
+name_auto	خودکار: سیٹنگز والا نام، ورنہ ماڈل
+name_model	ہمیشہ ماڈل
+name_own	میرا اپنا نام
+name_maker	ماڈل سے پہلے کمپنی کا نام دکھائے
+name_maker_off	ابھی اس سے کچھ نہیں بدلتا، کیونکہ ماڈل نہیں دکھایا جا رہا۔
+name_hint	PC اس ڈیوائس کو فہرست میں اسی نام سے دکھاتا ہے۔ PC پر دیا گیا نام پہلے آتا ہے۔
+name_sys	سیٹنگز والا نام
+name_none	ابھی معلوم نہیں
+name_why	Apple ایپس کو اصل نام کی بجائے صرف "iPhone" بتاتا ہے۔ البتہ Shortcuts ایپ اسے پڑھ کر آگے دے سکتی ہے۔ اسے خود تازہ رکھنے کے لیے Shortcuts میں ایک آٹومیشن بنائیں: App، یہ ایپ، Is Opened، Run Immediately، پھر یہ شارٹ کٹ۔
+name_step1	نیا شارٹ کٹ بنائیں (نیچے والا بٹن)۔
+name_step2	ایکشن "Get Device Details" شامل کریں اور "Device Name" چنیں۔
+name_step3	اس کے نیچے اس ایپ کا ایکشن ”اس ڈیوائس کا نام مقرر کریں“ شامل کریں اور اس کے خانے میں ڈیوائس کا نام ڈالیں۔
+name_step4	ایک بار چلانے والا بٹن دبائیں۔ ہو گیا۔
+name_open	Shortcuts کھولیں
+name_forget	یہ نام بھول جائیں
+in_name	اس ڈیوائس کا نام مقرر کریں
+in_name_text	پچھلے ایکشن سے اس ڈیوائس کا نام لیتا ہے، تاکہ PC صرف "iPhone" نہ دکھائے۔
+in_name_is	نام
+in_name_sum	اس ڈیوائس کا نام %1$s رکھیں
+rv_button	سال کا جائزہ
+rv_title	ملازم کی فائل %s
+rv_year	سال:
+rv_file	ملازم کی فائل
+rv_name	نام
+rv_name_value	آپ کا PC
+rv_dept	شعبہ
+rv_dept_value	رات کی شفٹ
+rv_since	فائل میں درج، از
+rv_hours_big	%s گھنٹے
+rv_hours_sub	کھیل کا وقت آئیڈل کیا، تمام گیمز ملا کر
+rv_clock_sub	%s گھنٹوں میں جو واقعی گزرے
+rv_note_none	اس سال کا کوئی رن ریکارڈ نہیں۔
+rv_note_since	گھنٹے %s سے گنے جاتے ہیں۔ اس سے پہلے ایپ ریکارڈ نہیں رکھتی تھی، اس لیے کچھ جوڑا نہیں گیا۔
+rv_note_log	سب سے پرانے رن لاگ سے آئے ہیں۔
+rv_tab_card	حاضری کارڈ
+rv_tab_shift	شفٹیں
+rv_tab_duty	ڈیوٹیاں
+rv_tab_medal	اعزازات
+rv_tab_letter	سرٹیفکیٹ
+rv_card_less	کم گھنٹے
+rv_card_more	زیادہ
+rv_card_none	کوئی ریکارڈ نہیں
+rv_best_day	سب سے مصروف دن
+rv_day_hours	%2$s کو %1$s گھنٹے
+rv_days_worked	ڈیوٹی کے دن
+rv_shift_hint	دن کے وقت کے حساب سے جمع کیے گئے گھنٹے
+rv_most	ایک ساتھ سب سے زیادہ گیمز
+rv_factor	ہر اصل گھنٹے پر گھنٹے
+rv_longest	بغیر وقفے کی سب سے لمبی شفٹ
+rv_games	ڈیوٹی پر گیمز
+rv_game_n	گیم %s
+rv_unlocked	اچیومنٹس ان لاک ہوئیں
+rv_unlock_games	اتنی گیمز میں
+rv_unlock_day	بہترین دن
+rv_unlock_value	%2$s کو %1$s
+rv_unlock_read	تاریخیں Steam سے، %2$s میں سے %1$s گیمز کی پڑھی گئیں۔
+rv_free	مفت پیکیج شامل کیے
+rv_letter_title	تجربے کا سرٹیفکیٹ
+rv_l_start	آپ کے PC نے %1$s سے %2$s تک ہمارے رات کی شفٹ کے شعبے میں کام کیا۔
+rv_l_hours	اس دوران اس نے %1$s گھنٹے کام کیا، حالانکہ گھڑی پر صرف %2$s گھنٹے گزرے۔ ہم نے نہ پوچھنا ہی مناسب سمجھا۔
+rv_l_most	اس نے ایک ساتھ %s گیمز تک سنبھالیں اور کھیلی ایک بھی نہیں۔
+rv_l_long	بغیر وقفے کی اس کی سب سے لمبی شفٹ %s گھنٹے چلی۔ مزدور یونین کو مطلع کر دیا گیا ہے۔
+rv_l_unlocked	فائل میں %s اچیومنٹس درج ہیں۔ کمائیں کس نے، یہ ہمارا شعبہ نہیں۔
+rv_l_free	چلتے چلتے %s مفت پیکیج بھی گھر لے آیا۔ پیسے کبھی نہیں دیے، اور شکایت کسی نے نہیں کی۔
+rv_l_end	اس نے ہمیشہ ہمارے مکمل اطمینان کے مطابق کام کیا اور بہت خاموش رہا، پنکھے کو چھوڑ کر۔
+rv_sign	انتظامیہ (اس وقت سو رہی تھی)
+rv_stamp	توسیع شدہ
+rv_tab_replay	Steam Replay
+rv_rp_from	گنتی شروع
+rv_rp_hours	تمام گیمز کے گھنٹے
+rv_rp_games	گیمز
+rv_rp_ach	اچیومنٹس
+rv_rp_streak	لگاتار دن
+rv_rp_sessions	بار شروع کیا
+rv_rp_new	نئی گیمز
+rv_rp_months	ہر مہینے کے گھنٹے، Steam کی گنتی
+rv_rp_top	سب سے زیادہ کھیلی گئی گیمز، Steam کی گنتی
+rv_rp_note	Steam 1 جنوری سے 14 دسمبر تک آپ کی تمام ڈیوائسز پر گنتا ہے، آف لائن کھیل اور نجی گیمز کے بغیر۔ ایپ صرف وہ گنتی ہے جو اس نے اس PC پر شروع کیا۔ اسی لیے نمبر مختلف ہیں۔
+rv_rp_loading	Steam سے پوچھا جا رہا ہے …
+rv_rp_signin	Steam آپ کا Replay صرف آپ کو دکھاتا ہے۔ ”Free Packages“ کے صفحے پر Steam میں سائن ان کریں، پھر یہ فائل دوبارہ کھولیں۔ نیچے والا بٹن Replay کو Steam کے اپنے صفحے پر کھولتا ہے۔
+rv_rp_none	Steam اس سال کا کوئی Replay نہیں دیتا۔ یا تو ہے ہی نہیں، یا Steam ایپ کو نہیں دکھاتا۔ نیچے والا بٹن Steam کا اپنا صفحہ کھولتا ہے۔
+rv_rp_network	Steam سے ابھی رابطہ نہیں ہو رہا۔ براہِ کرم بعد میں پھر کوشش کریں۔
+rv_rp_changed	Steam نے ایسا جواب دیا جو ایپ نہیں سمجھتی۔ نیچے والا بٹن Steam کا اپنا صفحہ کھولتا ہے۔
+rv_rp_open	Steam Replay کھولیں
+tw_missing	Steam پر %s کم ہے
+tw_count_app	ایپ میں
+tw_count_steam	Steam پر
+tw_offset	فرق
+tw_since	Steam نے گننا بند کر دیا
+tw_why	ممکنہ وجہ
+tw_why_outage	انٹرنیٹ %1$s سے %2$s تک غائب تھا۔ گیم چلتی رہی، مگر تب سے وہ غالباً Steam تک نہیں پہنچتی۔
+tw_why_one	Steam دوسری گیمز گن رہا ہے مگر اسے نہیں۔ غالباً اس کا Steam سے رابطہ ٹوٹ گیا ہے۔
+tw_why_all	Steam چلتی گیمز میں سے کسی کو نہیں گن رہا۔ یا تو Steam بہت دیر کر رہا ہے، یا PC پر Steam کا رابطہ نہیں۔
+tw_why_ahead	Steam کے پاس ایپ سے زیادہ گھنٹے ہیں۔ کچھ ضائع نہیں ہوا، بس لائبریری پھر لوڈ کرنی ہے۔
+tw_what	حل کیا ہے
+tw_help_auto	ایپ گیم ختم کر کے پھر شروع کرتی ہے اور کم وقت پورا کرتی ہے۔ یہ خود بخود ہوتا ہے۔
+tw_help_you	گیم ایک بار ختم کر کے پھر شروع کریں۔ بٹن یہی کرتا ہے اور کم وقت پورا کرتا ہے۔
+tw_help_ended	گیم پہلے ہی ختم ہو چکی ہے۔ ایپ اسے ٹھیک اتنے وقت کے لیے پھر چلا سکتی ہے جتنا کم ہے۔
+tw_help_tried	%1$s× ٹھیک کیا گیا۔ اب Steam کی اگلی رپورٹ کا انتظار ہے، جس میں %2$s تک لگ سکتے ہیں۔
+tw_help_gave_up	%s کوششوں سے فائدہ نہیں ہوا۔ PC پر Steam پوری طرح بند کریں، پھر چلائیں اور یہاں ایک بار اور کوشش کریں۔
+tw_fix	گیم دوبارہ شروع کریں
+tw_fix_ended	وقت پورا کریں
+tw_fix_all	سب ٹھیک کریں
+tw_never	یہ گیم کبھی نہ جانچیں
+tw_auto	خود ٹھیک کرے
+tw_fixed	حال ہی میں ٹھیک کیا گیا
+tw_fixed_restart	دوبارہ شروع ہوئی
+tw_fixed_time	%s پورا کر رہی ہے
+tw_fixed_ok	Steam پھر گن رہا ہے
+tw_fixed_wait	Steam کا انتظار
+tw_unknown	نہیں جانچی جا سکتیں، Steam کوئی نمبر نہیں دیتا: %s
+tw_wait_hint	Steam دیر سے اور قسطوں میں بتاتا ہے۔ اسی لیے الارم تبھی آتا ہے جب %s تک ایک منٹ بھی نہ بڑھے۔
+tw_check	ابھی جانچیں
+vo_title	صوتی حکم
+vo_say	بولیں کہ PC کیا کرے
+vo_examples	مثال کے طور پر
+vo_ex_start	%1$s شروع کرو
+vo_ex_stop	%1$s روکو
+vo_ex_all	سب کچھ روکو
+vo_ex_part	کھیل کا وقت شروع کرو
+vo_ex_slots	ایک ساتھ 12 گیمز
+vo_ex_open	%1$s دکھاؤ
+vo_ex_status	اور کتنی دیر؟
+vo_speak	بولیں
+vo_again	پھر بولیں
+vo_type	یا لکھیں
+vo_heard	سنا گیا
+vo_listening	سن رہا ہوں …
+vo_slots	ایک ساتھ گیمز: %1$s
+vo_open	%1$s دکھائیں
+vo_unknown	یہ سمجھ نہیں آیا۔
+vo_else	یا آپ کا مطلب تھا
+vo_running	پہلے سے چل رہا ہے۔
+vo_idle	ابھی نہیں چل رہا۔
+vo_excluded	یہ گیم خارج ہے۔ یہ تب تک شروع نہیں ہو گی جب تک آپ PC پر اسے پھر اجازت نہ دیں۔
+vo_go	کر دیں
+vo_in	%1$s s میں چلے گا
+vo_none	اس فون میں آواز کی پہچان نہیں۔ آپ حکم لکھ بھی سکتے ہیں۔
+vo_nothing	کچھ سنائی نہیں دیا۔ براہِ کرم پھر کوشش کریں۔
+vo_denied	ایپ کو مائیکروفون یا آواز کی پہچان کی اجازت نہیں۔ آپ iPhone کی سیٹنگز میں دونوں کی اجازت دے سکتے ہیں، یا حکم لکھ دیں۔
+vo_button	جائزے پر مائیکروفون کا بٹن
+vo_ask	حکم چلنے سے پہلے
+vo_ask_always	ہمیشہ پوچھے
+vo_ask_soon	3 سیکنڈ رکے، پھر چلائے
+vo_ask_unsure	صرف شک ہو تو پوچھے
+vo_ask_hint	اچیومنٹس ان لاک کرنا ہمیشہ پوچھتا ہے، کیونکہ یہ واپس نہیں ہو سکتا۔
+vo_auto	صفحہ کھلتے ہی سننا شروع کرے
+vo_lang	آپ کون سی زبان بولتے ہیں
+vo_lang_app	ایپ جیسی
+vo_local	ممکن ہو تو فون پر ہی پہچانے
+vo_local_hint	پھر آپ کی آواز فون پر ہی رہتی ہے۔ ہو سکتا ہے یہ تھوڑا کم سمجھے، اور زبان وہاں ڈاؤن لوڈ کرنی پڑتی ہے۔
+vo_privacy	سننے کا کام آپ کے فون کی آواز کی پہچان کرتی ہے۔ اس ایپ کو مائیکروفون تک رسائی نہیں: اسے صرف متن ملتا ہے اور وہی آپ کے PC کو بھیجتی ہے۔
+vo_privacy_ios	Apple کی آواز کی پہچان آپ کی آواز کو متن بناتی ہے، iPhone پر یا Apple کے ہاں۔ یہ ایپ کوئی ریکارڈنگ نہیں رکھتی اور صرف متن آپ کے PC کو بھیجتی ہے۔
+vo_mic	جب آپ اپنے PC کے لیے حکم بولتے ہیں تو ایپ سنتی ہے۔ یہ کوئی ریکارڈنگ نہیں رکھتی۔
+vo_speech	آپ کا بولا ہوا حکم متن بنتا ہے، تاکہ آپ کا PC اسے سمجھ سکے۔
+in_voice	صوتی حکم
+in_voice_text	بولیں یا لکھیں کہ PC کیا کرے، مثلاً ”Portal 2 شروع کرو“۔ چلانے سے پہلے یہ پوچھتا ہے۔
+in_voice_say	حکم
+in_voice_ask	PC کیا کرے؟
+in_voice_no	”%1$s“ سمجھ نہیں آیا۔
+say_voice	%1$s کے لیے حکم
+pcset_title	PC کی تمام سیٹنگز
+pcset_sub	PC پروگرام کی سیٹنگز یہیں سے بدلیں
+pcset_search	سیٹنگز میں تلاش کریں
+pcset_none	کوئی سیٹنگ نہیں ملی۔
+pcset_only_pc	صرف PC پر بدلا جا سکتا ہے
+pcset_only_admin	یہ صرف ایڈمن فون بدل سکتے ہیں
+pcset_look	یہ فون یہاں صرف دیکھ سکتا ہے۔ اس کے حقوق PC پر یا ایڈمن فون سے طے ہوتے ہیں۔
+pcset_hidden	صرف ایڈمن فونز کے صفحے: %1$s
+pcset_rest	اس صفحے کے ٹیبل، سائن ان اور بٹن ابھی صرف PC پر ہیں۔
+pcset_long	فون کے لیے بہت لمبا ہے، براہِ کرم PC پر بدلیں
+pcset_set	محفوظ
+pcset_unset	خالی
+pcset_default	تجویز: %1$s
+pcset_back	تجویز استعمال کریں
+pcset_more	ایڈوانسڈ
+pcset_old	اس کے لیے PC پر ورژن 2.9.8 یا نیا چاہیے۔
+pcset_range	%1$s سے %2$s تک
+pcset_save	محفوظ کریں
+pcset_open	ابھی محفوظ نہیں: %1$s
+pcset_open_hint	آپ کے محفوظ کرنے سے پہلے PC پر کچھ نہیں بدلتا۔
+pcset_drop	چھوڑ دیں
+pcset_sure	بدلیں
+pcset_many	اور بھی ہے۔ تلاش میں ایک لفظ بڑھائیں۔
+play_plan	کیا کھیلنا ہے، اور کتنی دیر
+play_plan_sub	کون سی گیمز، کتنے گھنٹے اور کس ترتیب میں
+buy_title	باقی کارڈز خریدیں
+buy_hint	حساب لگاتا ہے کہ آپ کے چنے ہوئے بیج لیول تک ہر کارڈ کے کتنے اور چاہییں، اور Steam کا صفحہ صحیح تعداد بھر کر کھولتا ہے۔ وہاں بٹن آپ خود دباتے ہیں؛ پروگرام کبھی کچھ نہیں خریدتا۔
+buy_load	میرے بیج پڑھیں
+buy_prices	قیمتوں کا حساب لگائیں
+buy_cart	Steam کی ٹوکری میں
+buy_next	اگلا صفحہ کھولیں (%2$s میں سے %1$s)
+buy_col_need	خریدنے ہیں
+buy_col_cost	تقریباً
+buy_col_owned	آپ کے پاس
+buy_sum	موزوں سیٹ: %1$s۔ تجویز: %2$s سیٹ، %3$s کارڈز، تقریباً %4$s۔
+buy_picked	منتخب: %1$s سیٹ، %2$s کارڈز، تقریباً %3$s۔
+buy_never	ابھی نہیں پڑھے گئے۔ پروگرام پہلے آپ کے بیج دیکھتا ہے اور قیمتیں صرف وہاں پوچھتا ہے جہاں آپ چاہیں۔
+buy_reading	کارڈز اور قیمتیں پڑھی جا رہی ہیں: %2$s میں سے %1$s …
+buy_none	ان سیٹنگز سے کوئی سیٹ میل نہیں کھاتا۔
+buy_nothing	ان سیٹوں کے باقی کارڈز اس وقت کوئی نہیں بیچ رہا۔
+buy_confirm	%2$s سیٹوں کے %1$s کارڈز والا Steam صفحہ تقریباً %3$s میں کھولیں؟
+buy_yes	Steam پر کھولیں
+buy_pages	یہ ایک صفحے پر نہیں سماتا۔ %s صفحے ہیں، ایک کے بعد ایک۔
+buy_note	Steam پر قیمتیں دیکھیں اور وہاں بٹن دبائیں۔ Steam خریداری کے آرڈر لگاتا ہے اور آپ کے Steam Wallet میں کافی رقم چاہیے۔ خریدے گئے کارڈز ایک ہفتے تک نہ بیچے جا سکتے ہیں نہ ٹریڈ ہو سکتے ہیں۔ جو آرڈر ابھی کھلے ہیں وہ یہاں نہیں گنے جاتے۔
+buy_opened	Steam براؤزر میں کھلا ہے۔ خریدنا ہے یا نہیں، یہ آپ پر ہے۔
+buy_state_new	قیمت معلوم نہیں
+buy_state_ready	تیار
+buy_state_short	فروخت پر نہیں: %s
+buy_state_opened	%s کو کھولا گیا
+buy_gone	فروخت پر نہیں
+buy_library	پہلے اپنی لائبریری لوڈ کریں: اس کے بغیر آپ کی گیمز کے گھنٹے معلوم نہیں۔
+buy_err_login	Steam Community کو آپ کا لاگ ان نظر نہیں آتا۔ Free Packages ٹیب میں پھر لاگ ان کریں۔
+buy_err_limit	Steam کہتا ہے: بہت زیادہ درخواستیں۔ براہِ کرم بعد میں پھر کوشش کریں۔
+buy_err_offline	Steam سے رابطہ نہیں۔
+buy_err_refused	Steam نے انکار کیا:
+buy_err_unknown	Steam نے کوئی قابلِ استعمال جواب نہیں دیا۔
+buy_waiting	Steam کہتا ہے: بہت زیادہ درخواستیں۔ %s min انتظار، پھر جاری ہوگا۔
+buy_loading	Steam سے پوچھا جا رہا ہے …
+buy_level	لیول
+buy_foil	فوائل کارڈ
+fc_title	دوستوں سے موازنہ
+fc_view_friends	دوست
+fc_view_games	گیم بہ گیم
+fc_load	دوبارہ پڑھیں
+fc_col_total	کل گھنٹے
+fc_col_recent	پچھلے 2 ہفتے
+fc_col_games	گیمز
+fc_col_shared	مشترکہ
+fc_col_ahead	آپ کے مقابلے میں
+fc_col_best	سب سے زیادہ گھنٹے
+fc_me	آپ
+fc_state_private	نجی
+fc_state_no_hours	گھنٹے چھپاتا ہے
+fc_line_place	آپ %2$s میں سے %1$s نمبر پر ہیں۔
+fc_line_above	%1$s آپ سے %2$s آگے ہے۔
+fc_line_below	%1$s آپ سے %2$s پیچھے ہے۔
+fc_line_two	مشترکہ گیمز: %1$s۔ %2$s میں آپ کے گھنٹے زیادہ ہیں، %4$s میں %3$s کے۔
+fc_reading	%2$s میں سے %1$s پڑھا جا رہا ہے …
+fc_done	گھنٹوں والے دوست: %1$s۔ بغیر: %2$s۔
+fc_never	ابھی کچھ نہیں پڑھا گیا۔ ”دوبارہ پڑھیں“ سے شروع ہوتا ہے۔
+fc_err_key	اس کے لیے آپ کی Steam Web API کلید چاہیے (سیٹنگز → اکاؤنٹ)۔
+fc_err_closed	Steam آپ کے دوستوں کی فہرست نہیں دے رہا۔ کیا وہ عوامی ہے، اور کیا Web API کلید درست ہے؟
+fc_why_private	%1$s اپنی گیمز اور گھنٹے سب کو نہیں دکھاتا۔ یہ صرف %1$s خود بدل سکتا ہے، Steam کی رازداری کی سیٹنگز میں۔
+fc_why_no_hours	%s گیمز دکھاتا ہے مگر گھنٹے چھپاتا ہے۔
+fc_by_total	تمام گھنٹے
+fc_by_recent	پچھلے دو ہفتے
+fc_played	صرف وہ گیمز جو دونوں نے کھیلی ہیں
+fc_search	نام سے تلاش کریں
+fc_show_ahead	آپ کے زیادہ ہیں
+fc_show_behind	دوست کے زیادہ ہیں
+fc_phone_note	PC یہ Steam سے پڑھتا ہے، اور Steam اسے سب کو دکھاتا ہے۔ یہ فون صرف دکھاتا ہے، کچھ محفوظ نہیں کرتا۔
+fa_title	اچیومنٹس کا موازنہ
+fa_col_unlocked	ان لاک
+fa_col_perfect	100 %% گیمز
+fa_col_average	اوسط
+fa_col_started	شروع کی ہوئی
+fa_col_best	یہاں بہترین دوست
+fa_col_rare	دنیا بھر میں
+fa_by_unlocked	ان لاک اچیومنٹس
+fa_by_perfect	100 %% والی گیمز
+fa_by_average	اوسط تکمیل
+fa_started	صرف وہ گیمز جو دونوں نے شروع کی ہیں
+fa_line_above	آپ سے عین اوپر: %1$s (+%2$s)۔
+fa_line_below	آپ سے عین نیچے: %1$s (−%2$s)۔
+fa_line_two	مشترکہ گیمز: %1$s۔ %2$s میں آپ کے اچیومنٹس زیادہ ہیں، %4$s میں %3$s کے۔
+fa_done	اچیومنٹس والے دوست: %1$s۔ بغیر: %2$s۔
+fa_why_private	%1$s اپنے اچیومنٹس سب کو نہیں دکھاتا۔ یہ صرف %1$s خود بدل سکتا ہے، Steam کی رازداری کی سیٹنگز میں۔
+fa_yes	ہاں
+fa_loading	اچیومنٹس پڑھے جا رہے ہیں …
+fa_no_achievements	اس گیم میں کوئی اچیومنٹ نہیں۔
+fa_line_game	%1$s اچیومنٹس میں سے آپ کے پاس %2$s اور %3$s کے پاس %4$s ہیں۔ دونوں کے پاس %5$s۔
+fa_mine_closed	Steam آپ کے اپنے نہیں دکھا رہا: کیا آپ کی پروفائل گیمز کے لیے کھلی ہے؟
+fa_has_all	تمام اچیومنٹس
+fa_has_theirs	صرف آپ کے دوست کے پاس ہے
+fa_has_mine	صرف آپ کے پاس ہے
+fa_has_both	دونوں کے پاس ہے
+fa_has_nobody	کسی کے پاس نہیں
+fc_state_new	ابھی نہیں پڑھا گیا
+fc_state_error	نہیں پڑھا جا سکا
+fc_err_limit	Steam کہتا ہے: بہت زیادہ درخواستیں۔ براہِ کرم بعد میں پھر کوشش کریں۔
+fc_err_offline	Steam سے رابطہ نہیں۔
+fc_err_unknown	Steam نے کوئی قابلِ استعمال جواب نہیں دیا۔
+fc_loading	دوستوں کی فہرست لوڈ ہو رہی ہے …
+fc_checked	آخری بار دیکھا: %s
+fc_profile	Steam پروفائل کھولیں
+fc_again	پھر پڑھیں
+fa_secret	(چھپا ہوا اچیومنٹ)
+fleet_role_read	صرف دیکھنا
+fleet_role_control	کنٹرول
+fleet_role_admin	ایڈمن
+fleet_roles	صرف دیکھنا: سب کچھ دیکھتا ہے، کچھ نہیں بدلتا۔ کنٹرول: اس PC پر چیزیں شروع اور بند کرتا ہے۔ ایڈمن: دوسرے فون بھی سنبھال سکتا ہے۔
+fleet_shared	براؤزر یا پرانی ایپ (مشترکہ کوڈ)
+fleet_seen	آخری بار نظر آیا %1$s · %2$s
+fleet_never	ابھی نہیں دیکھا گیا
+fleet_rename	نام بدلیں
+fleet_name	اس فون کا نام
+fleet_remove	سائن آؤٹ
+fleet_remove_ask	%1$s کو سائن آؤٹ کریں؟ یہ فوراً باہر ہو جاتا ہے، باہر سے بھی۔ دوسرے فون رہتے ہیں۔ جوڑنے کا کوڈ بدل جاتا ہے، اس لیے براؤزرز اور پرانی ایپس کو نیا چاہیے۔
+fleet_shared_ask	مشترکہ کوڈ نیا کریں؟ پھر براؤزرز اور پرانی ایپس کو نیا کوڈ چاہیے ہوگا۔ اپنی کلید والے فون رہیں گے۔
+fleet_removed	%1$s سائن آؤٹ ہو گیا۔
+fleet_admin_ask	%1$s کو ایڈمن بنائیں؟ پھر یہ دوسرے فونز کو سائن آؤٹ کر سکتا ہے اور ان کے حقوق بدل سکتا ہے۔
+fleet_way_home	Wi-Fi (گھر پر)
+fleet_way_other	کوئی اور نیٹ ورک
+fleet_add_left	%1$s تک درست۔ ابھی اور کتنے فون آ سکتے ہیں: %2$s۔
+fleet_add_used	فون جوڑ دیا گیا۔ یہ QR کوڈ اب کسی اور کو اندر نہیں آنے دیتا۔
+fleet_add_end	یہ QR کوڈ بے کار کریں
+fleet_out_title	یہ فون سائن آؤٹ کر دیا گیا
+fleet_out_text	%1$s اب اس فون کو اندر نہیں آنے دیتا۔ کچھ خراب نہیں: جب چاہیں پھر جوڑ لیں، یا یہاں سے PC ہٹا دیں۔
+fleet_title	فونز کا انتظام
+fleet_mine	اس فون کے حقوق
+fleet_me	یہ فون
+fleet_add	ایک اور فون جوڑیں
+fleet_add_hint	یہ فون ایک QR کوڈ بناتا ہے جو کسی اور کو اندر آنے دیتا ہے، کہیں سے بھی، آپ کے Cloudflare میل باکس کے ذریعے۔ PC پر کسی کا ہونا ضروری نہیں۔ نئے فون کو آپ بعد میں نیچے کی فہرست میں ایڈمن بنا سکتے ہیں۔
+fleet_add_scan	دوسرے فون پر: یہ ایپ کھولیں، ”PC شامل کریں“ دبائیں اور یہ QR کوڈ اسکین کریں۔ وہ آپ کے پاس نہ ہو تو اسے لنک بھیجیں، جو وہاں پیسٹ ہوتا ہے۔ یہ صرف بھروسے والوں کو دیں، کیونکہ یہ فون کو اندر آنے دیتا ہے۔
+fleet_add_role	نئے فون کے حقوق
+fleet_add_minutes	کتنی دیر درست (منٹ)
+fleet_add_count	اتنے فون آنے دے
+fleet_add_go	QR کوڈ بنائیں
+fleet_add_send	لنک بھیجیں
+d_places	اگلے مقام
+d_place_up	▲ %1$s، %2$s سے
+d_place_down	▼ %1$s، %2$s سے
+d_place_same	%1$s سے کوئی تبدیلی نہیں
+d_place_estimated	آپ کے مقام، گھنٹوں اور اوپر کے کھلاڑیوں سے اندازہ۔ ایک دن کی چڑھائی کے بعد آپ کی اصل چڑھائی گنی جاتی ہے۔
+d_place_measured	%1$s سے آپ کی اصل چڑھائی سے حساب لگایا گیا۔
+d_area_country	ملک
+d_area_region	خطہ
+d_area_world	دنیا
+d_rank_ladder	Steam Ladder، %1$s: اسے آپ کے %2$s معلوم ہیں۔
+d_ladder_ask	Steam Ladder سے پھر پوچھیں
+d_ladder_fresh	Steam Ladder آپ کے گھنٹے %1$s سے پھر پڑھے گا۔
+d_ladder_wait	آپ %1$s پر پھر پوچھ سکتے ہیں۔
+d_ladder_asking	Steam Ladder سے پوچھا جا رہا ہے …
+d_ladder_limit	حد: پچھلے گھنٹے میں %2$s میں سے %1$s درخواستیں۔
+d_ladder_key	Steam Ladder یہ کلید قبول نہیں کرتا۔
+d_ladder_unknown	Steam Ladder اس پروفائل کو نہیں جانتا۔ اسے ایک بار steamladder.com پر کھولیں۔
+d_ladder_throttled	Steam Ladder وقفہ مانگ رہا ہے۔ ایپ بعد میں پھر کوشش کرے گی۔
+d_ladder_network	Steam Ladder سے ابھی رابطہ نہیں ہو رہا۔
+boom_name	خود تباہی موڈ
+boom_warning	خبردار! یہ موڈ آپ کی پوری لائبریری ایک ساتھ شروع کر دیتا ہے!! (آپ کے لیے: %1$s ایپس)
+boom_warning_real	خبردار! یہ موڈ تمام انسٹال شدہ گیمز سچ مچ شروع کر دیتا ہے، سب ایک ساتھ!! (آپ کے لیے: %1$s گیمز)
+boom_warning_both	خبردار! یہ موڈ آپ کی پوری لائبریری ایک ساتھ شروع کر دیتا ہے!! (آپ کے لیے: %1$s ایپس، ان میں سے %2$s سچ مچ)
+boom_real_note	اصلی گیمز ونڈو، گرافکس اور آواز کے ساتھ کھلتی ہیں۔ روکنے پر وہ بند ہوتی ہیں، ضرورت پڑے تو زبردستی: جو پیش رفت محفوظ نہیں وہ گئی۔
+boom_safe_title	اُف، بچ گئے!
+boom_safe_text	آپ یہ موڈ دور سے شروع نہیں کر سکتے۔ آپ کا PC زندہ رہے گا۔
+boom_safe_how	جو واقعی یہ چاہتا ہے وہ PC پر اجازت دے: سیٹنگز → کھیل کا وقت → خود تباہی موڈ۔
+boom_safe_ok	اسے جینے دیں
+boom_text	یہ کوئی مشق نہیں۔ آپ کا کھیل کا وقت شاید محفوظ ہو جائے، مگر PC جم سکتا ہے یا نیلی اسکرین کے ساتھ کریش ہو سکتا ہے۔ شروع کرنے سے پہلے سب کچھ محفوظ کریں اور باقی تمام پروگرام بند کریں۔
+boom_unproven	معلوم ہے کہ Steam ایک ساتھ 32 گیمز گنتا ہے۔ اس سے زیادہ گنتا ہے یا نہیں، ثابت نہیں۔ خارج کی گئی، ادھار لی ہوئی یا قابلِ واپسی گیمز باہر رہتی ہیں۔
+boom_ram	درکار میموری: تقریباً %1$s GB۔ ابھی خالی: %3$s میں سے %2$s GB۔
+boom_wait	”شروع“ %1$s میں کھلے گا۔ یہ وقت سب کچھ محفوظ کرنے میں لگائیں۔
+boom_open	”شروع“ کھل گیا ہے۔ سب کچھ محفوظ کر لیا؟
+boom_go	سب شروع کریں
+boom_stop	خود تباہی ختم کریں
+boom_live	%2$s میں سے %1$s چل رہی ہیں، %3$s ناکام، %4$s GB میموری خالی
+boom_clearing	تیاری ہو رہی ہے: چلتی گیمز بند ہو رہی ہیں، سیٹنگز کا بیک اپ لیا جا رہا ہے …
+boom_stopping	خود تباہی ختم ہو رہی ہے۔ تمام گیمز بند ہو رہی ہیں …
+boom_crash_pc	پچھلی بار PC زندہ نہیں بچا۔
+boom_crash_app	پچھلی بار پروگرام زندہ نہیں بچا۔
+boom_crash_facts	آغاز %1$s، %2$s زندہ رہا، %4$s میں سے زیادہ سے زیادہ %3$s گیمز چلیں، آخر میں خالی میموری: %5$s، آخری شروع ہونے والی گیم: %6$s۔
+boom_seen	سمجھ گیا
+cards_open	ٹریڈنگ کارڈز
+cards_start	فارمنگ شروع کریں
+cards_stop	فارمنگ روکیں
+cards_title	تمام باقی ٹریڈنگ کارڈز جمع کریں
+cards_loading	آپ کا بیج والا صفحہ پڑھا جا رہا ہے …
+cards_stopping	کارڈ فارمنگ رک رہی ہے …
+cards_hint	ہر اس گیم سے گزرتا ہے جس کے ٹریڈنگ کارڈز باقی ہیں، آخری کارڈ کے ساتھ اسے بند کرتا ہے اور اگلی شروع کرتا ہے۔ کئی گیمز ایک ساتھ چلیں تو Steam مشکل ہی سے کارڈ دیتا ہے، اس لیے یہ انہیں ایک کے بعد ایک چلاتا ہے۔
+cards_hold_note	کارڈز جمع ہونے کے دوران کھیل کا وقت اور اچیومنٹس رک جاتے ہیں اور پھر خود جاری ہو جاتے ہیں۔
+cards_state_warm	وارم اپ ہو رہی ہے، %1$s باقی
+cards_state_next	اگلا کارڈ تقریباً %1$s میں
+cards_state_soon	اگلا کارڈ کسی بھی لمحے
+cards_state_wait	انتظار میں
+cards_sum	گیمز: %1$s · ابھی آنے والے کارڈز: %2$s
+cards_sum_time	سب تقریباً %1$s میں مکمل
+cards_sum_now	اس بار آئے: %1$s
+cards_sum_paused	رکا ہوا
+cards_came	آئے ہوئے کارڈز
+cards_came_none	ابھی کوئی کارڈ نہیں آیا۔
+cards_none	کوئی ٹریڈنگ کارڈ باقی نہیں۔
+cards_paused	ٹریڈنگ کارڈز جمع ہونے تک رکا ہوا
+cards_login	PC ابھی براؤزر والے حصے میں Steam پر سائن ان نہیں۔ یہ آپ Free Packages میں کر سکتے ہیں۔
+cards_col_drops	باقی ڈراپ
+pty_title	%1$s پورا!
+pty_joke_0	کام PC نے کیا۔ داد آپ کو ملی۔
+pty_joke_1	بجلی کے بل سے کسی نے نہیں پوچھا کہ وہ اس بارے میں کیا محسوس کرتا ہے۔
+pty_joke_2	کہیں ایک گرافکس کارڈ چھٹی کی درخواست لکھ رہا ہے۔
+pty_line	%1$s پورا ہوا، %2$s
+pty_line_old	%1$s پورا ہوا
+pty_show	تصویر دکھائیں
+pty_window	پورے ہوئے اہداف
+pty_hint	ہر ہدف ایک بار منایا جاتا ہے۔ تصویر اس ڈیوائس پر رہتی ہے جب تک آپ اسے محفوظ یا شیئر نہ کریں۔
+pty_share	تصویر شیئر کریں
+pty_none	ابھی کوئی ہدف پورا نہیں ہوا۔ پہلا جشن ابھی باقی ہے۔
+pty_pic_total	Steam پر کھیل کا کل وقت
+pty_pic_days	بغیر وقفے %1$s
+pty_pic_games	%1$s گیمز کھیلی گئیں
+pty_form_wide	چوڑا
+pty_form_square	مربع
+pty_form_story	کھڑا
+pty_day	1 دن
+pty_days	%1$s دن
+d_chase	پکڑنے کا کیلکولیٹر
+d_chase_pace	میرے روزانہ گھنٹے
+d_chase_still	اگر وہ رک جائیں
+d_chase_same	اگر وہ پہلے کی طرح چلتے رہیں
+d_chase_nonstop	اگر وہ اسے 24/7 چلائیں
+d_chase_passed	پہلے ہی آگے
+d_chase_keeps	کبھی نہیں، فرق وہی رہتا ہے
+d_chase_grows	کبھی نہیں، فرق بڑھ رہا ہے
+d_chase_unknown	رفتار معلوم نہیں
+d_cost	بجلی کی لاگت
+d_cost_today	آج
+d_cost_week	آخری 7 دن
+d_cost_month	اس مہینے
+d_cost_year	اس سال
+d_cost_all	سارا درج شدہ
+d_cost_estimate	%1$s W اور فی kWh %2$s سے اندازہ۔
+d_cost_typical	یہ عام قدریں ہیں، آپ کی نہیں۔ اپنی قدریں سیٹنگز میں درج کریں۔
+d_cost_since	%1$s سے ریکارڈ۔
+d_cost_none	چلنے کا وقت ابھی درج نہیں ہوا۔
+d_cost_around	دن رات چلے تو 30 دن میں تقریباً %1$s بنتے ہیں۔
+d_cost_thousand	کھیل کے 1,000 گھنٹوں کی لاگت تقریباً %1$s ہے۔
+d_cost_extra	جب PC ویسے بھی آن ہوتا، تب صرف %1$s W گنے جاتے ہیں۔
+wg_title	ہوم اسکرین ویجٹ
+wg_hint	ایپ کھولے بغیر ہوم اسکرین پر دکھاتا ہے کہ آپ کا PC کیا کر رہا ہے۔ آپ وہاں خالی جگہ دبا کر رکھ سکتے ہیں، ویجٹس پر جائیں اور SIA Remote تلاش کریں۔
+wg_add	ویجٹ شامل کریں
+wg_one	ویجٹ %1$d
+wg_pc	PC
+wg_all	سب کچھ ایک نظر میں
+wg_main	مرکزی PC
+wg_button	شروع اور روکنے کا بٹن
+wg_button_ach	ویجٹ اچیومنٹس کو صرف روکتا ہے۔ شروع کرنا ایپ میں ہی رہتا ہے، کیونکہ وہاں پہلے پوچھا جاتا ہے۔
+wg_clear	شفافیت
+wg_size	متن کا سائز
+wg_games	زیادہ سے زیادہ گیمز
+wg_order	گیمز کی ترتیب
+wg_order_soon	تقریباً مکمل پہلے
+wg_order_far	کم پیش رفت والی پہلے
+wg_order_pc	PC جیسی
+wg_value	ہر گیم کے ساتھ نمبر
+wg_value_share	فیصد
+wg_value_hours	گھنٹے اور ہدف
+wg_value_left	باقی گھنٹے
+wg_fill	تصویریں پیش رفت کے ساتھ بھریں
+wg_name	PC کا نام
+wg_time	نمبروں کا وقت
+wg_refresh	تازہ کرنے کا بٹن
+wg_now	ابھی تازہ کریں
+wg_tap	چھونے پر کھلے
+wg_tap_page	متعلقہ صفحہ
+wg_tap_home	آغاز کا صفحہ
+wg_every	نئے نمبر لائے
+wg_every_hint	بیٹری بچانے کے لیے Android اسے تھوڑا آگے پیچھے کر سکتا ہے۔ فوری اطلاعات آن ہوں تو ویجٹ ان سے بھی تازہ رہتا ہے۔
+wg_never	صرف چھونے پر
+wg_spare	بیٹری کم ہو تو وقفہ
+wg_off	PC سے رابطہ نہیں
+wg_as_of	%1$s کی صورتحال
+wg_loading	لوڈ ہو رہا ہے …
+wi_closed	ایپ کے ڈیٹا تک رسائی نہیں۔ وجہ دیکھنے کے لیے چھوئیں۔
+wi_like_app	ایپ جیسی
+wi_spare	Low Power Mode میں وقفہ
+wi_how	ہوم اسکرین پر خالی جگہ دبا کر رکھیں، Edit اور پھر Add Widget چھوئیں، اور SIA Remote تلاش کریں۔ بعد میں ویجٹ دبا کر رکھیں اور Edit Widget چنیں: ہر ویجٹ کی اپنی سیٹنگز ہیں۔
+wi_buttons	بٹن ایپ کھولے بغیر چلتے ہیں۔ ویجٹ اچیومنٹس کو صرف روکتا ہے؛ شروع کرنا ایپ میں ہی رہتا ہے، کیونکہ وہاں پہلے پوچھا جاتا ہے۔
+wi_every_hint	ویجٹ آپ کے PC سے خود پوچھتا ہے، ہر 30 منٹ بعد، جب تک آپ کچھ اور نہ چنیں۔ ٹھیک لمحہ iOS طے کرتا ہے۔ ایپ کھلی ہو تو وہ اپنے نمبر آگے دے دیتی ہے۔
+wi_ready	تیار
+wi_unsure	شاید خالی رہے
+ch_title	میسنجر
+ch_hint	PC سے فون پر اور واپس لکھیں، ایک سے ایک یا گروپ میں۔ کسی کو اس کی ضرورت نہیں۔ پھر بھی یہ یہاں ہے۔
+ch_empty	ابھی لکھنے کو کوئی نہیں۔ ایک فون جوڑیں اور وہاں ایک بار میسنجر کھولیں۔
+ch_no_msgs	ابھی یہاں کچھ نہیں۔ کوئی تاریخی بات کہیں۔
+ch_input	پیغام
+ch_send	بھیجیں
+ch_secret	انتہائی خفیہ
+ch_covered	انتہائی خفیہ۔ پڑھنے کے لیے ٹیپ کریں۔
+ch_burn	خود تباہی
+ch_burn_0	کبھی نہیں
+ch_burn_10	10 سیکنڈ
+ch_burn_60	1 منٹ
+ch_burn_3600	1 گھنٹہ
+ch_burn_86400	1 دن
+ch_day_7	7 دن
+ch_day_14	14 دن
+ch_day_30	30 دن
+ch_day_90	90 دن
+ch_day_365	1 سال
+ch_waiting	انتظار میں
+ch_sent	بھیج دیا
+ch_failed	نہیں پہنچا
+ch_read	پڑھ لیا
+ch_group_new	نیا گروپ
+ch_group_name	گروپ کا نام
+ch_group_edit	گروپ میں ترمیم
+ch_group_left	آپ اب اس گروپ میں نہیں ہیں۔
+ch_group_owner	گروپ کو صرف وہی ڈیوائس بدل سکتی ہے جس نے اسے بنایا، یا وہ جس کی سیٹنگز اسی ڈیوائس جیسی ہوں۔
+ch_delete_chat	چیٹ حذف کریں
+ch_delete_chat_ask	اس ڈیوائس پر یہ چیٹ حذف کریں؟ باقیوں کے پاس اپنی رہے گی۔ اس سے آپ گروپ چھوڑ دیتے ہیں۔
+ch_delete_msg	پیغام حذف کریں
+ch_delete_msg_ask	یہ پیغام حذف کریں؟ آپ کا اپنا پیغام دوسری ڈیوائسز سے بھی ہٹ جاتا ہے۔
+ch_copy	کاپی
+ch_you	آپ
+ch_gone	یہ ڈیوائس اب جڑی ہوئی نہیں۔ آپ چیٹ اب بھی پڑھ سکتے ہیں۔
+ch_no_rights	PC اس فون کو لکھنے نہیں دیتا۔
+ch_number	سیکیورٹی نمبر
+ch_number_hint	دونوں ڈیوائسز پر یہ ہندسے ملائیں۔ اگر ایک جیسے ہیں تو بیچ میں کوئی نہیں بیٹھا۔
+ch_number_same	نمبر ایک جیسے ہیں
+ch_unchecked	خفیہ شدہ، نمبر ابھی نہیں ملایا گیا
+ch_checked	خفیہ شدہ اور موازنہ کیا ہوا
+ch_key_new	%1$s نئی کلید دکھا رہا ہے۔ دوبارہ انسٹال کے بعد یہ معمول کی بات ہے، ورنہ مشکوک۔ جب تک آپ متفق نہ ہوں کچھ نہیں بھیجا جاتا۔
+ch_key_accept	نئی کلید قبول کریں
+ch_safe	کیا محفوظ ہے
+ch_safe_1	ہر پیغام بھیجنے والی ڈیوائس پر مہر بند ہوتا ہے اور صرف وصول کرنے والی ڈیوائسز پر کھلتا ہے (HPKE مع X25519 اور AES-256، دستخط Ed25519 سے)۔ نہ Cloudflare اسے پڑھ سکتا ہے، نہ دو فونوں کے بیچ والا PC۔
+ch_safe_2	PC دیکھتا ہے کہ کون کسے کب لکھتا ہے، اور تقریباً کتنا۔ Cloudflare صرف یہ دیکھتا ہے کہ کچھ گزر رہا ہے۔
+ch_safe_3	خطوں کی کلیدیں باقاعدگی سے بدل کر پھینک دی جاتی ہیں۔ آج جو کوئی ریکارڈ کرے گا وہ چند ہفتے بعد نہیں کھل سکے گا، چوری شدہ ڈیوائس سے بھی نہیں۔
+ch_safe_4	محفوظ نہیں: کھلی یا وائرس زدہ ڈیوائس، اسکرین شاٹس، آپ کے کندھے کے پیچھے سے جھانکتا کوئی شخص۔ جب تک آپ سیکیورٹی نمبر نہیں ملاتے، پہلی کلید پر بھروسہ کر لیا جاتا ہے۔ مستقبل کے کوانٹم کمپیوٹر ریکارڈ شدہ خط کھول سکتے ہیں۔
+ch_safe_5	کسی بیرونی ماہر نے اس میسنجر کو نہیں جانچا۔ اصلی میزائل کوڈز کے لیے براہِ کرم سرخ ٹیلی فون ہی استعمال کریں۔
+ch_off_pc	PC پر میسنجر بند ہے۔
+ch_missing	PC میسنجر پیش نہیں کر رہا۔ اسے ورژن 2.5.8 یا نیا، خفیہ کنکشن، اور اپنی سیٹنگز میں آن کیا ہوا میسنجر چاہیے۔
+ch_note_one	نیا پیغام
+ch_note_from	%1$s کا نیا پیغام
+ch_note_many	نئے پیغامات: %1$s
+ch_wipe	تمام پیغامات تباہ کریں
+ch_wipe_ask	اس ڈیوائس کے تمام پیغامات حذف کریں؟ واپسی کا کوئی راستہ نہیں، جاسوسوں کے لیے بھی نہیں۔
+ch_earlier	پہلے کے پیغامات
+chat_note	نئے پیغامات کی اطلاع
+chat_note_off	کوئی نہیں
+chat_note_some	صرف یہ کہ پیغام آیا ہے
+chat_note_name	کس نے لکھا
+chat_note_full	متن بھی
+chat_receipts	دوسروں کو بتائیں کہ میں نے کیا پڑھ لیا
+chat_secret	نئے پیغامات ڈھانپیں (انتہائی خفیہ)
+chat_burn	نئے پیغامات پڑھنے کے بعد خود کو تباہ کر لیتے ہیں
+chat_key_days	نئی خط کلید اتنی مدت بعد
+chat_keep_days	اس ڈیوائس کے پیغامات اتنی مدت بعد حذف کریں
+ch_sync	تمام ڈیوائسز پر ایک جیسی سیٹنگز
+ch_sync_hint	یہاں سیٹنگ بدلیں تو دوسروں پر بھی بدل جائے گی، میسنجر میں بھی اور نیچے چنی ہوئی ہر چیز میں بھی۔ ڈیزائن، رنگ، سائن ان اور فولڈر ہمیشہ ہر ڈیوائس کے اپنے رہتے ہیں۔ آپ کے PC اور اس کے فونوں کے درمیان یہ شروع سے آن ہے (تجویز کردہ)؛ ہر دوسری ڈیوائس آپ سے ایک بار پوچھتی ہے۔ ابتدا میں اس ڈیوائس کی سیٹنگز لاگو ہوتی ہیں جہاں آپ اسے آن کریں۔ ہر جگہ ورژن 2.9.7 چاہیے۔
+ch_sync_ask	”%1$s“ تمام ڈیوائسز پر ایک جیسی سیٹنگز چاہتا ہے۔ اس ڈیوائس کو شامل کریں؟ یہاں کی سیٹنگز بدل سکتی ہیں، مگر ڈیزائن نہیں۔
+ch_sync_new	اس فون کی سیٹنگز اب آپ کے PC جیسی ہیں۔ ڈیزائن اور رنگ یہاں جیسے ہیں ویسے ہی رہیں گے۔
+ch_sync_ok	ٹھیک ہے، رہنے دیں
+ch_sync_undo	واپس لیں اور نکل جائیں
+chat_sync_pick	چنیں کہ کیا شیئر ہو
+chat_sync_pick_sub	اور دیکھیں کہ کون سی ڈیوائسز شامل ہیں
+ch_sync_yes	شامل ہوں
+ch_sync_no	نہیں، شکریہ
+ch_sync_in	شامل ہے
+ch_sync_wait	اس ڈیوائس پر آپ کی ہاں کا انتظار ہے
+ch_sync_out	شامل نہیں
+ch_sync_invite	پوچھیں
+chat_sync_what	میسنجر میں سے شیئر شدہ
+chat_sync_more	باقی سیٹنگز میں سے شیئر شدہ
+ch_sync_more	میسنجر کے علاوہ باقی سیٹنگز بھی اب ہر جگہ ایک جیسی ہو سکتی ہیں، مثلاً تبدیلیوں کی فہرست اور اپ ڈیٹس والی۔ اگر کوئی اور ڈیوائس انہیں پہلے سے شیئر کر رہی ہے تو یہاں اس کی سیٹنگز لاگو ہوں گی۔
+ch_sync_more_yes	باقی سیٹنگز بھی شامل کریں
+ch_sync_need	یہ میسنجر کے ذریعے چلتا ہے۔ ایسا PC کھولیں جس کا میسنجر آن ہو۔
+ch_sync_groups	ہر ڈیوائس سے گروپ بدلیں
+ch_sync_sent	تبدیلی ”%1$s“ کو جائے گی، جہاں گروپ بنا تھا، اور جیسے ہی وہ ڈیوائس اسے پا لے لاگو ہو جائے گی۔
+ch_safe_6	تمام ڈیوائسز پر ایک جیسی سیٹنگز ہوں تو شامل ہونے والی ڈیوائسز ایک دوسرے کو اپنی سیٹنگز بتاتی ہیں، ہر پیغام کی طرح مہر بند۔ خود اس ڈیوائس پر ہاں کیے بغیر کوئی شامل نہیں ہوتا۔ جو شامل ہو وہ دوسروں کی سیٹنگز بھی بدل سکتا ہے، مثلاً پرانے پیغامات کب حذف ہوں۔
+ch_day_1	1 دن
+ch_shut	Keychain ابھی آپ کی چیٹس کی کلید نہیں دے رہا۔ iPhone ان لاک کریں اور ایپ پھر کھولیں۔ کچھ ضائع نہیں ہوا۔
+chat_shots	چیٹس کے اسکرین شاٹس نہیں
+chat_shade	ایپ بدلنے کی اسکرین میں چیٹس ڈھانپے
+net_ask	Android پوچھتا ہے اس سے پہلے کہ کوئی ایپ آپ کے گھر کے نیٹ ورک کی ڈیوائسز تک پہنچے۔ اس اجازت کے بغیر ایپ گھر پر آپ کا PC نہیں ڈھونڈ سکتی۔
+net_state_offline	%s سے انٹرنیٹ نہیں۔ گیمز چلتی رہیں گی۔
+net_good	PC آف لائن تھا، مگر سب خیریت ہے
+net_good_sub	گیمز کو تو پتا بھی نہیں چلا۔
+net_partly	PC آف لائن تھا، اور Steam سے کچھ چھوٹ گیا
+net_partly_sub	Steam نے پلک جھپکی۔ ایپ نے نہیں۔
+net_unsure	PC آف لائن تھا، اور Steam اس پر خاموش ہے
+net_unsure_sub	سب کچھ نہیں جانچا جا سکا۔
+net_off_for	%s سے آف لائن
+net_li_games	جو گیمز چلتی رہیں: %s
+net_li_time_ok	کھیل کا وقت Steam تک پہنچ گیا
+net_li_time_wait	جن کا کھیل کا وقت Steam نے ابھی نہیں بتایا، گیمز: %s
+net_li_time_missing	جو کھیل کا وقت نہیں پہنچا، منٹ: %s
+net_li_time_unsure	جن کا کھیل کا وقت جانچا نہیں جا سکتا، گیمز: %s
+net_li_time_short	کھیل کا وقت ناپنے کے لیے بہت مختصر
+net_li_time_nokey	کھیل کا وقت نہیں جانچا گیا: Steam Web API کلید نہیں
+net_li_ach_ok	جو اچیومنٹس پہنچ گئے: %s
+net_li_ach_wait	راستے میں اچیومنٹس: %s
+net_li_ach_missing	جو اچیومنٹس نہیں پہنچے: %s
+net_li_ach_unsure	جو اچیومنٹس جانچے نہیں جا سکتے: %s
+net_li_catch_up	جو رہ گیا ایپ اسے پورا کر رہی ہے
+net_li_free	Free Packages نے انتظار کیا اور اب جاری ہے
+net_close	ٹھیک ہے
+net_checking	PC آف لائن تھا۔ Steam سے موازنہ ہو رہا ہے …
+net_title	انٹرنیٹ کی بندش
+net_group	انٹرنیٹ اور IP پتے
+net_read	پڑھا ہوا نشان زد کریں
+net_hist	اب تک کی بندشیں
+net_hist_none	ابھی کوئی بندش درج نہیں۔
+net_hist_count	بندشیں
+net_hist_total	کل آف لائن وقت
+net_hist_long	سب سے لمبی
+net_hist_off	PC ابھی کچھ درج نہیں کر رہا۔ سوئچ PC پروگرام کی سیٹنگز میں کیش کے نیچے ہے۔
+net_hist_all	سب دکھائیں
+net_res_good	سب پہنچ گیا
+net_res_partly	کچھ رہ گیا تھا
+net_res_unsure	جانچا نہیں جا سکا
+net_res_checking	ابھی موازنہ ہو رہا ہے
+net_ip_title	IP پتے
+net_ip_pc	PC
+net_ip_phone	یہ فون
+net_ip_wifi	Wi-Fi
+net_ip_lan	نیٹ ورک کیبل
+net_ip_home	گھر کا نیٹ ورک
+net_ip_mobile	موبائل ڈیٹا
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	دوسرا اڈاپٹر
+net_ip_public	انٹرنیٹ پر
+net_ip_hint	”انٹرنیٹ پر“ وہ پتہ ہے جو ویب سائٹیں دیکھتی ہیں۔ VPN کے ساتھ وہ VPN سرور کا ہوتا ہے، آپ کے اپنے کنکشن کا نہیں۔ باقی پتے صرف آپ کے اپنے نیٹ ورک میں ہوتے ہیں۔ چھونے سے پتہ کاپی ہو جاتا ہے۔
+net_ip_none	نہیں ملا
+net_ip_copied	پتہ کاپی ہوا
+net_ip_ask	انٹرنیٹ پر پتہ معلوم کریں (Cloudflare سے پوچھتا ہے)
+net_ip_share	اس فون کے پتے PC پر دکھائیں
+net_old_pc	اس کے لیے PC پروگرام v2.8.5 یا نیا چاہیے۔
+pf_title	کھوئے ہوئے 100 %%
+pf_hint	کوئی ڈویلپر اس گیم میں اچیومنٹس شامل کر دیتا ہے جو آپ نے کب کی مکمل کر لی تھی، اور گیم چپکے سے 100 %% سے نیچے آ جاتی ہے۔ پروگرام آپ کی مکمل گیمز یاد رکھتا ہے، Steam سے موازنہ کرتا ہے اور ایسا ہونے پر بتاتا ہے۔ Web API کلید ہو تو خود Steam سے پوچھا جاتا ہے؛ اس کے بغیر صرف اس PC پر Steam کلائنٹ کی فائلیں پڑھی جاتی ہیں، اس لیے کچھ تبدیلیاں دیر سے نظر آتی ہیں۔
+pf_sum	100 %% پر: %1$s، کھوئے ہوئے: %2$s
+pf_none	کسی گیم نے اپنے 100 %% نہیں کھوئے۔ ڈویلپرز تمیز سے رہ رہے ہیں۔
+pf_never	ابھی نہیں دیکھا گیا۔ پہلی نظر صرف نوٹ کرتی ہے کہ آج کیا 100 %% پر ہے؛ اس کے بعد کی ہر بات بتائی جاتی ہے۔
+pf_look	ابھی دیکھیں
+pf_looking	Steam سے آپ کی مکمل گیمز کا پوچھا جا رہا ہے …
+pf_net	Steam نے جواب نہیں دیا۔ بعد میں پھر کوشش ہوگی۔
+pf_hidden	Steam کوئی ان لاک اچیومنٹ نہیں دکھا رہا۔ کیا پروفائل نجی ہے؟ کچھ نہیں بدلا گیا۔
+pf_unlock	پھر ان لاک کریں
+pf_ask	اچیومنٹس موڈ کے حوالے کریں: %1$s۔ یہ باقی اچیومنٹس Steam پر واقعی ان لاک کرتا ہے، چل رہا ہو تو فوراً، ورنہ جب آپ اسے اگلی بار شروع کریں۔
+pf_what_new	نئے اچیومنٹس
+pf_what_gone	ری سیٹ
+pf_what_old	نگرانی سے پہلے سے باقی
+pf_state_back	%1$s سے پھر 100 %%
+pf_state_free	اچیومنٹس موڈ کے پاس
+pf_state_wait	%1$s تک انتظار
+pf_state_hand	آپ کا انتظار ہے
+pf_checked	آخری بار دیکھا: %1$s
+pf_mute	اس گیم کے بارے میں کوئی پیغام نہیں
+pf_unmute	اس گیم کے بارے میں پھر بتائیں
+pf_muted	خاموش
+hide_title	چھپی ہوئی گیمز
+hide_btn	گیم چھپائیں
+hide_back	پھر دکھائیں
+hide_back_all	سب پھر دکھائیں
+hide_none	کوئی گیم چھپی ہوئی نہیں۔
+hide_count	چھپی ہوئی: %1$d
+hide_hint	یہ گیمز فہرستوں میں نہیں دکھتیں۔ یہ پھر بھی آئیڈل ہوتی اور گنی جاتی ہیں، جب تک آپ کے PC کی سیٹنگز کچھ اور نہ کہیں۔
+nw_title	آپ کی گیمز کی خبریں
+nw_game	اس گیم کی خبریں
+nw_look	ابھی دیکھیں
+nw_read_all	سب کو پڑھا ہوا نشان زد کریں
+nw_unread	صرف نہ پڑھی ہوئی
+nw_stars	صرف ستارے والی گیمز
+nw_all	سب کچھ
+nw_patch	پیچ نوٹس
+nw_news	خبریں
+nw_press	پریس
+nw_web	Steam پر کھولیں
+nw_star	اس گیم کو ستارہ دیں
+nw_unstar	ستارہ ہٹائیں
+nw_mark_read	پڑھا ہوا نشان زد کریں
+nw_mark_unread	نہ پڑھا ہوا نشان زد کریں
+nw_sum	پوسٹس: %1$s، نہ پڑھی ہوئی: %2$s
+nw_progress	اب تک پوچھی گئی گیمز: %2$s میں سے %1$s
+nw_reading	Steam سے پوچھا جا رہا ہے: %2$s میں سے %1$s …
+nw_empty	ابھی یہاں کچھ نہیں۔ بڑی لائبریری میں ہر گیم کے بارے میں ایک بار پوچھنے میں ایک دو دن لگتے ہیں۔ ”ابھی دیکھیں“ ان گیمز سے شروع کرتا ہے جو آپ کھیلتے ہیں۔
+nw_none	Steam کے پاس اس گیم کی کوئی خبر نہیں۔
+nw_loading	متن لوڈ ہو رہا ہے …
+nw_no_text	یہاں اس پوسٹ کا متن نہیں ہے۔ Steam کا صفحہ اسے دکھاتا ہے۔
+nw_cut	پوسٹ اس سے لمبی ہے۔ باقی Steam پر ہے۔
+nw_err_net	Steam تک رسائی نہیں، بعد میں پھر کوشش ہوگی
+nw_err_busy	Steam اس وقت جواب نہیں دے رہا، پروگرام کچھ دیر انتظار کرے گا
+nw_err_changed	Steam کا جواب توقع سے مختلف ہے
+sp_sale	انوینٹری بیچنا
+sp_state	%2$s میں سے %1$s لگ گئیں
+sp_next	اگلی %1$s میں
+sp_rest	وقفے پر، %1$s میں آگے چلے گا
+sp_full	آپ کا انتظار: Steam ایپ میں %1$s پیشکشوں کی تصدیق باقی، %2$s سے کم ہونے پر آگے چلے گا
+sp_held	وقفے پر
+sp_left	تقریباً %1$s باقی
+sp_hold	وقفہ
+sp_go_on	جاری رکھیں
+sp_every	ہر %1$s s میں ایک
+sp_title	رفتار
+iv_title	دوستوں کے لیے پوشیدہ
+iv_show	مجھے ابھی دکھائیں
+iv_hide	مجھے پھر چھپائیں
+iv_unsure	(Steam اس کی تصدیق نہیں کرتا۔)
+iv_st_idle	تیار: کچھ بھی آئیڈل ہوتے ہی آپ کی حالت بدل جائے گی۔
+iv_st_busy	آپ کی حالت بدلی جا رہی ہے …
+iv_st_hidden	آپ کے دوستوں سے چھپا ہوا۔ Steam حالت: %1$s۔
+iv_st_back	پرانی %1$s s میں واپس آتی ہے۔
+iv_st_skip	یہ آئیڈل ختم ہونے تک آپ نظر آئیں گے۔ اس کے بعد آپ کو پھر چھپا دیا جائے گا۔
+iv_why_unknown	Steam آپ کی موجودہ حالت نہیں بتاتا، اس لیے کچھ نہیں چھپایا گیا: اسے کوئی واپس نہ رکھ پاتا۔ بعد کے لیے کوئی مقررہ حالت چنیں۔
+iv_why_refused	Steam نے حالت قبول نہیں کی۔ ہو سکتا ہے دوست گیمز دیکھ لیں۔
+iv_why_open	آپ کی حالت بدلنے کے لیے Steam سے رابطہ نہیں ہو سکا۔ ہو سکتا ہے دوست گیمز دیکھ لیں۔
+iv_why_stuck	آپ کی Steam حالت واپس نہیں ہو سکی۔ براہِ کرم دوستوں کی فہرست میں خود %1$s چنیں۔
+iv_s_invisible	پوشیدہ
+iv_s_offline	آف لائن
+iv_s_online	آن لائن
+iv_s_away	دور
+iv_s_busy	مصروف
+pay_title	ادا شدہ قیمتیں
+pay_hint	Steam سے آپ کی اپنی خریداری کی ہسٹری پڑھتا ہے، تاکہ فی گھنٹہ قیمت اس رقم سے بنے جو آپ نے واقعی دی۔ اس کے لیے ویب لاگ ان چاہیے (sessionid اور steamLoginSecure)۔ پروگرام صرف پڑھتا ہے: کبھی کچھ خریدتا یا واپس نہیں کرتا، اور فہرست اسی PC پر رہتی ہے۔
+pay_never	خریداری کی ہسٹری ابھی نہیں پڑھی گئی۔
+pay_look	خریداری کی ہسٹری پڑھیں
+pay_looking	خریداری کی ہسٹری پڑھی جا رہی ہے …
+pay_sum	%1$s خرچ · %2$s گیمز کی قیمت معلوم
+pay_refunded	%1$s واپس ملے
+pay_per_hour	فی کھیلا گیا گھنٹہ %1$s
+pay_unknown	%1$s نام کسی گیم سے نہیں ملے
+pay_err_login	Steam ویب لاگ ان کو نہیں پہچانتا۔ براہِ کرم سیٹنگز میں پھر سائن ان کریں (sessionid اور steamLoginSecure)۔
+pay_err_page	Steam کا صفحہ توقع سے مختلف ہے۔ اب تک پڑھی گئی خریداریاں رہیں گی۔
+pay_err_net	Steam نے جواب نہیں دیا۔ پروگرام بعد میں پھر کوشش کرے گا۔
+pay_err_other	ویب لاگ ان اس لائبریری سے مختلف Steam اکاؤنٹ کا ہے۔
+pay_refundable	واپسی ممکن
+pay_state_until	ریفنڈ %1$s تک
+pay_state_back	پیسے واپس ملے
+pay_state_unknown	گیم نہیں ملی
+pay_state_none	میری گیم نہیں
+pay_state_extra	%1$s کا اضافی حصہ
+pay_kind_gift	کسی کے لیے تحفہ
+pay_kind_ingame	گیم کے اندر خریدا
+pay_checked	آخری بار دیکھا: %1$s
+pay_phone	تب آپ کی خریداریاں اور ان کی قیمتیں اس PC سے ان فونز تک جاتی ہیں، صرف خفیہ لائن پر۔ ادائیگی کا کوئی ڈیٹا نہ پڑھا جاتا ہے نہ بھیجا جاتا ہے۔
+cw_title	کارڈز کا چوکیدار
+cw_next	اگلی نظر: %1$s
+cw_soon	پہلی نظر چند منٹ میں ہوگی۔
+cw_none_new	پچھلی نظر کے بعد کوئی نیا ٹریڈنگ کارڈ نہیں۔
+cw_why_play	کھیل کا وقت اور اچیومنٹس ختم ہوتے ہی شروع ہوگا۔
+cw_why_schedule	شیڈول کا انتظار۔
+cw_why_refund	انتظار میں: یہ گیمز ابھی واپس ہو سکتی ہیں۔
+cw_why_few	%1$s کارڈز باقی ہونے تک انتظار کرتا ہے۔
+cw_why_stopped	ہاتھ سے روکا گیا: یہ گیمز اس وقت تک آرام کریں گی جب تک نئے کارڈز نہ آئیں یا آپ خود شروع نہ کریں۔
+cw_checked	آخری بار دیکھا: %1$s
+cw_off	بند۔ اسے PC کی سیٹنگز میں، ٹریڈنگ کارڈز کے نیچے آن کر سکتے ہیں۔
+wp_sum	%1$s گیمز، %2$s رعایت پر، %3$s موزوں
+wp_until	%1$s تک
+wp_today	آج: %1$s
+wp_low_ever	اب تک کی سب سے کم قیمت: %1$s
+wp_low_seen	%1$s سے دیکھی گئی سب سے کم قیمت: %2$s
+wp_col_low	سب سے کم
+wp_set	پسند کی قیمت
+wp_most	زیادہ سے زیادہ
+wp_cut	اتنے %% رعایت سے
+wp_at_low	سب سے کم قیمت پر
+wp_mute	اس گیم کے بارے میں کبھی نہ بتائیں
+wp_own_hint	ان میں سے ایک کافی ہے، 0 کا مطلب ہے یہ نہیں گنا جاتا۔ جس گیم کی اپنی پسند کی قیمت ہو وہ تمام گیمز کے قاعدوں پر نہیں چلتی۔
+wp_clear	پسند کی قیمت ہٹائیں
+wp_silent	خاموش
+wp_show_all	سب
+wp_show_sale	رعایت پر
+wp_show_fits	موزوں
+wp_show_own	میری پسند کے ساتھ
+wp_title	وش لسٹ اور رعایت کا الارم
+wp_look	ابھی دیکھیں
+wp_looking	وش لسٹ اور قیمتیں لوڈ ہو رہی ہیں …
+wp_err_net	وش لسٹ لوڈ نہیں ہو سکی (نیٹ ورک؟)۔
+wp_err_empty	وش لسٹ خالی یا نجی ہے – اسے Steam › پروفائل › رازداری میں عوامی کریں، یا Web API کلید درج کریں۔
+wp_err_noid	SteamID64 نہیں ملی – اسے سیٹنگز میں درج کریں۔
+wp_checked	آخری بار دیکھا: %1$s
+wp_phone	فہرست آپ کے PC سے خفیہ رابطے پر آتی ہے، اور فون اس میں سے کچھ نہیں رکھتا۔ کبھی کچھ نہیں خریدا جاتا۔
+sv_title	سیو گیمز
+sv_off	خودکار بیک اپ بند ہیں۔ آپ انہیں PC کی سیٹنگز میں آن کر سکتے ہیں۔
+sv_show_all	سب
+sv_show_auto	خودکار
+sv_show_hand	ہاتھ سے
+sv_count	بیک اپس: %1$s، خودکار: %2$s
+sv_files	فائلیں: %1$s
+sv_none	ابھی کوئی بیک اپ نہیں۔
+sv_one	اس گیم کا ابھی بیک اپ لیں
+sv_now	جو بدلا ہے اس کا بیک اپ لیں
+sv_running	سیو گیمز کا بیک اپ بن رہا ہے …
+sv_waits	آپ کے کوئی گیم کھیلنے کا انتظار ہے۔
+sv_cannot	اس سسٹم پر Steam نہیں بتاتا کہ کون سی گیم چل رہی ہے، اس لیے بیک اپ صرف بٹن سے بنتے ہیں۔
+sv_result	بیک اپ ہوئے: %1$s (%2$s)، بغیر تبدیلی: %3$s
+sv_problems	مسائل: %1$s
+sv_tag_auto	خودکار
+sv_tag_manual	بیک اپ
+sv_tag_before	بحالی سے پہلے
+sv_err_nosteam	Steam فولڈر نہیں ملا۔
+sv_playing	ایک گیم چل رہی ہے۔ اس کی سیو گیمز کا بیک اپ آپ کے کھیلنا بند کرنے پر بنتا ہے۔
+sv_err_failed	بیک اپس پڑھے یا لکھے نہیں جا سکے۔ وجہ PC کے لاگ میں ہے۔
+sv_phone	آپ کے PC سے صرف نام، تاریخیں اور سائز آتے ہیں، ہمیشہ خفیہ رابطے پر، فائل کبھی نہیں۔ بیک اپ واپس لانا خود PC پر ہوتا ہے۔
+sl_title	Steam لیول
+sl_goal	ہدف
+sl_goal_next	اگلا لیول
+sl_goal_ten	اگلی پوری دہائی (نیا شوکیس)
+sl_goal_own	میرا اپنا لیول
+sl_own	میرا ہدف: لیول
+sl_look	ابھی Steam سے پوچھیں
+sl_prices	سستے سیٹ تلاش کریں
+sl_reading	Steam سے آپ کا لیول پوچھا جا رہا ہے …
+sl_now	لیول %1$s · %2$s XP
+sl_left	لیول %2$s تک %1$s XP
+sl_pace	%2$s دن میں +%1$s XP
+sl_when	اس رفتار سے لیول %1$s، %2$s کو
+sl_gives	لیول %1$s کا مطلب: لیول 0 کے مقابلے میں دوستوں کی فہرست میں %2$s مزید جگہیں، شوکیس: %3$s، بوسٹر پیک %4$s %% زیادہ بار۔
+sl_from	%1$s بیجز: کارڈز سے %2$s XP، فوائل کارڈز سے %3$s XP، باقی سب سے %4$s XP
+sl_rare	آپ کا نایاب ترین بیج: %1$s، %2$s لوگوں کے پاس
+sl_need	لیول %1$s کے لیے باقی بیج لیول: %2$s
+sl_reached	لیول %1$s حاصل ہو گیا۔
+sl_plan	فہرست میں: %1$s، ان میں سے %2$s بغیر کچھ خریدے۔ لاگت: %3$s۔ اس سے لیول %4$s بنتا ہے۔
+sl_held	آپ کی خرچ کی حد فہرست یہیں ختم کرتی ہے۔
+sl_opened	سیٹ جن کا Steam صفحہ کھولا گیا: %1$s۔ اگلی خریداری سے پہلے انہیں پھر پڑھا جاتا ہے، تاکہ کچھ دو بار نہ خریدا جائے۔
+sl_unknown	سیٹ جن کی قیمت معلوم نہیں: %1$s۔ ان میں سے کوئی سستا ہو سکتا ہے۔
+sl_first	آپ کے کارڈ ابھی نہیں پڑھے گئے۔ ”سستے سیٹ تلاش کریں“ یہ کر دیتا ہے۔
+sl_login	کارڈز والے راستے کے لیے PC پر Steam کی ویب سائٹ میں آپ کا سائن ان چاہیے (”Free Packages“ ٹیب)۔
+sl_free	کچھ خریدنا نہیں، Steam پر بنائیں
+sl_old	قیمت پرانی ہے
+sl_err_noid	معلوم نہیں کہ یہ کس کا Steam اکاؤنٹ ہے۔ اپنی SteamID64 درج کریں (سیٹنگز → اکاؤنٹ)۔
+sl_err_key	Steam یہ Web API کلید قبول نہیں کرتا۔
+sl_err_net	Steam نے جواب نہیں دیا۔ پروگرام بعد میں پھر کوشش کرتا ہے۔
+sl_err_private	Steam اس اکاؤنٹ کے بیجز نہیں دکھاتا۔ پروفائل عوامی ہونی چاہیے۔
+sl_err_nokey	اس کے لیے آپ کی Steam Web API کلید چاہیے (سیٹنگز → اکاؤنٹ)۔
+ck_title	Steam جانچ
+ck_hint	Steam کبھی کبھی بغیر بتائے اپنے صفحے بدل دیتا ہے، اور پھر اس پروگرام میں کچھ خالی رہ جاتا ہے۔ یہ جانچ Steam سے ہر وہ سوال پوچھتی ہے جو پروگرام کبھی پوچھتا ہے اور بتاتی ہے کہ کون سا جواب بدل گیا۔ یہ صرف پڑھتی ہے: نہ کچھ خریدا جاتا ہے، نہ بیچا، نہ لیا۔
+ck_look	ابھی جانچیں
+ck_copy	رپورٹ کاپی کریں
+ck_running	Steam سے پوچھا جا رہا ہے …
+ck_step	سوال %2$s میں سے %1$s: %3$s
+ck_sum_good	%2$s میں سے %1$s جواب توقع کے مطابق ہیں
+ck_sum_changed	بدل گئے: %1$s
+ck_sum_trouble	قابلِ استعمال جواب کے بغیر: %1$s
+ck_sum_skipped	نہیں پوچھے گئے: %1$s
+ck_col_uses	کسے ضرورت ہے
+ck_col_good	آخری بار ٹھیک
+ck_slow_tag	سست
+ck_s_new	ابھی نہیں پوچھا گیا
+ck_p_price	اسٹور کی قیمتیں
+ck_p_search	مفت گیمز کی تلاش
+ck_p_market	مارکیٹ کی قیمتیں
+ck_p_library	آپ کی گیمز اور ان کے گھنٹے
+ck_p_level	آپ کا لیول اور بیجز
+ck_p_friends	آپ کی دوستوں کی فہرست
+ck_p_history	آپ کی خریداری کی ہسٹری
+ck_p_badges	آپ کا بیج صفحہ، کارڈ ملنے کی معلومات کے ساتھ
+ck_s_ok	توقع کے مطابق
+ck_s_changed	Steam مختلف جواب دے رہا ہے
+ck_s_down	Steam میں خرابی ہے
+ck_w_changed	غالباً Steam نے کچھ بدل دیا ہے۔ جسے یہ جواب چاہیے وہ پروگرام کی اپ ڈیٹ تک خالی رہ سکتا ہے۔ کاپی کی ہوئی رپورٹ ٹھیک کرنے میں مدد دیتی ہے۔
+ck_w_down	خرابی Steam کی طرف ہے۔ خاص طور پر منگل کو Steam اپنے سرورز کی دیکھ بھال کرتا ہے۔
+ck_g_public	سب کے لیے کھلا
+ck_g_key	آپ کی Web API کلید کے ساتھ
+ck_g_login	Steam کی ویب سائٹ پر آپ کے لاگ ان کے ساتھ
+ck_at	آخری بار دیکھا: %1$s
+ck_phone	صفحہ صرف دکھاتا ہے کہ کون سے جواب توقع کے مطابق ہیں، یہ کبھی نہیں کہ ان میں کیا لکھا ہے۔
+sh_title	اسکرین شاٹس
+sh_off	خودکار کاپی بند ہے۔ آپ اسے PC کی سیٹنگز میں آن کر سکتے ہیں۔
+sh_show_all	سب
+sh_show_open	ابھی کاپی نہیں ہوئے
+sh_show_saved	کاپی شدہ
+sh_count	Steam میں: %1$s، کاپی شدہ: %2$s
+sh_kept	Steam میں حذف شدہ، مگر کاپی میں موجود: %1$s
+sh_none	ابھی کوئی اسکرین شاٹ نہیں۔ گیم کے اندر Steam میں F12 سے بنتا ہے۔
+sh_now	نئی تصویریں ابھی کاپی کریں
+sh_running	اسکرین شاٹس کاپی ہو رہے ہیں …
+sh_result	کاپی ہوئے: %1$s (%2$s)
+sh_problems	مسائل: %1$s
+sh_sum	Steam میں اسکرین شاٹس: %1$s، کاپی شدہ: %2$s
+sh_err_nosteam	Steam فولڈر نہیں ملا۔
+sh_err_account	واضح نہیں کہ تصویریں کس Steam اکاؤنٹ کی ہیں۔ براہِ کرم سیٹنگز میں اپنی SteamID درج کریں۔
+sh_on	آپ کا PC نئے اسکرین شاٹس خود کاپی کرتا ہے۔
+sh_err_full	کاپیوں کی ڈرائیو تقریباً بھر گئی ہے، اس لیے مزید کچھ کاپی نہیں ہوتا۔
+sh_err_failed	اسکرین شاٹس کاپی نہیں ہو سکے۔ وجہ PC کے لاگ میں ہے۔
+sh_phone	آپ کے PC سے صرف نام، تعداد، تاریخیں اور سائز آتے ہیں۔ چھوٹی تصویروں کی اجازت PC پر ”فون ریموٹ“ کے نیچے دی جا سکتی ہے۔
+sh_phone_pics	آپ کے PC سے صرف چھوٹی تصویریں آتی ہیں، خفیہ رابطے پر، اور یہ فون انہیں محفوظ نہیں کرتا۔ بڑی تصویریں PC پر رہتی ہیں۔
+sh_no_pics	آپ کا PC تصویریں اپنے پاس رکھتا ہے۔ وہاں ”فون ریموٹ“ کے نیچے چھوٹی تصویروں کی اجازت دے سکتے ہیں۔
+rm_title	جگہ بنائیں
+rm_look	ابھی دیکھیں
+rm_reading	انسٹال شدہ گیمز پڑھی جا رہی ہیں …
+rm_all_drives	تمام ڈرائیوز
+rm_drive	%1$s: %3$s میں سے %2$s خالی
+rm_need	%2$s تک %1$s کم ہے
+rm_fine	کچھ ہٹانے کی ضرورت نہیں، %1$s خالی ہونا چاہیے
+rm_left	بچا کھچا: %1$s
+rm_picks	نشان زدہ گیمز: %1$s (%2$s)
+rm_short	ابھی بھی %1$s کم ہے
+rm_pick	جا سکتی ہے
+rm_never	کبھی تجویز نہ کریں
+rm_again	پھر تجویز کریں
+rm_played	آخری بار واقعی کھیلی
+rm_hours	اپنے گھنٹے
+rm_backup	سیو گیم بیک اپ
+rm_backup_none	کوئی نہیں
+rm_date_lately	پچھلے 2 ہفتوں میں
+rm_date_idled	معلوم نہیں، تب سے آئیڈل ہوئی
+rm_date_none	جہاں تک معلوم ہے، کبھی نہیں
+rm_err_nosteam	Steam فولڈر نہیں ملا۔
+rm_err_stopped	ابھی نہیں دیکھا گیا۔
+rm_show_picks	تجاویز
+rm_show_could	سب کچھ جو جا سکتا ہے
+rm_show_all	تمام انسٹال شدہ گیمز
+rm_keep_tool	رہتی ہے: Steam کو چاہیے
+rm_keep_running	رہتی ہے: چل رہی ہے
+rm_keep_updating	رہتی ہے: اپ ڈیٹ ہو رہی ہے
+rm_keep_never	رہتی ہے: آپ نے کہا تھا
+rm_keep_recent	رہتی ہے: حال ہی میں کھیلی
+rm_keep_fresh	رہتی ہے: نئی، ابھی نہیں آزمائی
+rm_keep_hours	رہتی ہے: بہت سے اپنے گھنٹے
+rm_keep_small	رہتی ہے: اتنی چھوٹی کہ فائدہ نہیں
+rm_on	آپ کا PC اپنی ڈرائیوز پر نظر رکھتا ہے۔
+rm_off	آپ کا PC اپنی ڈرائیوز پر نظر نہیں رکھتا۔ آپ اسے اس کی سیٹنگز میں آن کر سکتے ہیں۔
+rm_err_failed	ڈرائیوز نہیں پڑھی جا سکیں۔ وجہ PC کے لاگ میں ہے۔
+rm_phone	آپ کا PC اپنی ڈرائیوز کے نام اور خالی جگہ بھیجتا ہے، اور ہر گیم کا نام، سائز، اپنے گھنٹے، آخری کھیل اور سیو گیم بیک اپ۔ فولڈر نہیں، اور یہ فون کچھ محفوظ نہیں کرتا۔ گیمز صرف PC پر ان انسٹال ہوتی ہیں، Steam کے ذریعے۔
+dy_title	کھیل ڈائری
+dy_look	اصلی گھنٹوں کا حساب نئے سرے سے لگائیں
+dy_reading	اصلی گھنٹوں کا حساب ہو رہا ہے …
+dy_failed	آپ کی لائبریری کے گھنٹے ابھی موجود نہیں۔ PC پر گیمز کی فہرست لوڈ کریں، پھر دوبارہ دیکھیں۔
+dy_off	ڈائری بند ہے، کچھ نہیں لکھا جا رہا۔
+dy_watch	اس سسٹم پر Steam نہیں بتاتا کہ کون سی گیم چل رہی ہے، اس لیے سیشن لکھے نہیں جا سکتے۔ لائبریری کے اصلی گھنٹے پھر بھی چلتے ہیں۔
+dy_now	ابھی چل رہی: %1$s، %2$s سے (%3$s)
+dy_since	ڈائری %1$s کو شروع ہوئی۔
+dy_empty	اس عرصے میں آپ نے خود کچھ نہیں کھیلا۔
+dy_sum	خود کھیلا: %1$s
+dy_days	کھیل والے دن: %1$s
+dy_most	سب سے لمبا سیشن: %1$s
+dy_before	اس سے پہلے اتنی ہی مدت میں: %1$s
+dy_library	آپ کی پوری لائبریری: Steam کہتا ہے %1$s h، ان میں سے %2$s h آئیڈل ہوئے، واقعی کھیلے ہوئے %3$s h بچتے ہیں۔
+dy_unknown	%1$s سے پہلے کی آئیڈلنگ معلوم نہیں اور کھیلی ہوئی گنی جاتی ہے۔
+dy_sessions	سیشن
+dy_longest	سب سے لمبا سیشن
+dy_last	آخری بار کھیلا
+dy_own	کل اصلی گھنٹے
+dy_idled	اس میں سے آئیڈل
+dy_steam	Steam پر گھنٹے
+dy_played	کھیلا
+dy_period_today	آج
+dy_period_week	7 دن
+dy_period_month	30 دن
+dy_period_year	ایک سال
+dy_period_all	سب
+dy_show_games	گیمز
+dy_show_days	دن
+dy_show_sessions	سیشن
+dy_show_library	لائبریری کے اصلی گھنٹے
+dy_phone	آپ کا PC بھیجتا ہے کہ آپ نے کون سی گیم کب اور کتنی دیر کھیلی، اور آپ کی لائبریری کے گھنٹے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔ سیشن صرف PC پر حذف ہو سکتے ہیں۔
+tr_title	ٹرافی کی الماری
+tr_points	آپ کی پوری لائبریری کے نایاب ترین اچیومنٹس۔ Steam بتاتا ہے کہ ہر ایک کتنے فیصد کھلاڑیوں کے پاس ہے۔ جتنا نایاب، اتنے زیادہ پوائنٹس: 1 پوائنٹ اگر سب کے پاس ہو، 1 %% پر 100 پوائنٹس، 0.1 %% اور اس سے کم پر 1000 پوائنٹس۔
+tr_look	ابھی Steam سے پوچھیں
+tr_reading	Steam سے پوچھا جا رہا ہے …
+tr_progress	Steam سے پوچھا جا رہا ہے: %2$s میں سے %1$s گیمز
+tr_at	%1$s کی صورتحال۔
+tr_never	Steam سے ابھی نہیں پوچھا گیا۔
+tr_sum	اچیومنٹس: %1$s · پوائنٹس: %2$s · گیمز: %3$s · ان میں سے 100 %% پر: %4$s
+tr_first	%1$s تک
+tr_step	%1$s تا %2$s
+tr_left_out	آپشنز کی وجہ سے چھوڑی گئی گیمز: %1$s
+tr_empty	یہاں ابھی کچھ نہیں۔
+tr_own	صرف وہ گیمز جن میں اس پروگرام نے مدد نہیں کی
+tr_own_hint	ہر وہ گیم چھوڑ دیتا ہے جس میں کبھی اچیومنٹس موڈ چلا یا جسے اس نے مکمل کیا، جہاں تک اس پروگرام کو یاد ہے۔
+tr_rare	نایاب (5 %% تک)
+tr_rarest	سب سے نایاب
+tr_col_points	پوائنٹس
+tr_show_rarest	نایاب ترین اچیومنٹس
+tr_show_games	گیمز
+tr_show_news	حال ہی میں شامل ہوئیں
+tr_err_nokey	اس کے لیے آپ کی Steam Web API کلید چاہیے (سیٹنگز → اکاؤنٹ)۔
+tr_err_noid	معلوم نہیں کہ یہ کس کا Steam اکاؤنٹ ہے۔ اپنی SteamID64 درج کریں (سیٹنگز → اکاؤنٹ)۔
+tr_err_nogames	لائبریری ابھی لوڈ نہیں ہوئی۔
+tr_err_key	Steam یہ Web API کلید قبول نہیں کرتا۔
+tr_err_net	Steam نے جواب نہیں دیا۔ پروگرام بعد میں پھر کوشش کرتا ہے۔
+tr_err_limit	Steam سے فی الحال کافی سوال ہو چکے۔ 15 منٹ بعد آگے بڑھ سکتا ہے۔
+tr_err_changed	Steam جواب دیتا ہے، مگر اب نہیں بتاتا کہ اچیومنٹس کتنی نایاب ہیں۔
+tr_err_private	Steam کوئی اچیومنٹ نہیں دکھاتا۔ Steam کی پرائیویسی سیٹنگز میں "Game details" کو Public کریں۔
+tr_phone	آپ کا PC، Steam سے پوچھ کر فہرست بھیجتا ہے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+pl_title	شرم کا ڈھیر
+pl_look	پھر سے حساب لگائیں
+pl_reading	ڈھیر گنا جا رہا ہے …
+pl_failed	آپ کی لائبریری کے گھنٹے ابھی موجود نہیں۔ PC پر گیمز کی فہرست لوڈ کریں، پھر دوبارہ دیکھیں۔
+pl_empty	ڈھیر خالی ہے۔ یا تو آپ فارغ ہو چکے، یا گنتی میں ایمانداری نہیں۔
+pl_sum	ڈھیر میں گیمز: %1$s، باقی وقت: %2$s
+pl_unknown	جن کا وقت معلوم نہیں: %1$s
+pl_pace	ہفتے میں %1$s h کے حساب سے اس میں %2$s لگیں گے
+pl_never	آپ کی موجودہ رفتار سے: کبھی نہیں
+pl_trend	%1$s سے: %2$s گیمز
+pl_share	مکمل: %1$s %%
+pl_no_times	ابھی مکمل کرنے کے کوئی اوقات معلوم نہیں۔ لائبریری کی سیٹنگز میں مفت IGDB کلید درج کریں، یا کسی گیم پر رائٹ کلک کر کے اس کا وقت لکھیں۔
+pl_order	ترتیب: %1$s۔ سیٹنگز میں بدلی جا سکتی ہے۔
+pl_own	اپنے گھنٹے
+pl_need	مکمل کرنے کا وقت
+pl_left	باقی وقت
+pl_played	آخری بار واقعی کھیلی
+pl_mark	حالت مقرر کریں …
+pl_date_lately	پچھلے 2 ہفتوں میں
+pl_date_idled	معلوم نہیں، تب سے آئیڈل ہوئی
+pl_date_none	جہاں تک معلوم ہے، کبھی نہیں
+pl_order_near	سب سے آگے پہنچی ہوئی پہلے
+pl_order_short	سب سے کم وقت باقی پہلے
+pl_order_old	سب سے لمبے انتظار والی پہلے
+pl_order_long	سب سے زیادہ وقت باقی پہلے
+pl_show_next	آگے کیا مکمل کریں
+pl_show_all	تمام گیمز
+pl_state_new	کبھی ہاتھ نہیں لگایا
+pl_state_going	کھیل رہے ہیں
+pl_state_stalled	ادھوری چھوڑی ہوئی
+pl_state_done	مکمل
+pl_state_full	مہارت حاصل
+pl_state_dropped	چھوڑ دی
+pl_state_endless	کبھی ختم نہیں ہوتی
+pl_state_auto	خود طے کرے
+pl_phone	آپ کا PC بھیجتا ہے کہ کن گیمز کو آپ نے کبھی چھوا نہیں یا کبھی مکمل نہیں کیا، اور ان میں کتنا وقت لگے گا۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+dn_title	Steam ڈاؤن لوڈز
+dn_look	ابھی دیکھیں
+dn_failed	Steam کی ڈاؤن لوڈ فائلیں نہیں پڑھی جا سکیں۔
+dn_none	سب کچھ تازہ ترین ہے، Steam کے پاس ڈاؤن لوڈ کرنے کو کچھ نہیں۔
+dn_open	باقی: %1$s
+dn_of	%2$s میں سے %1$s
+dn_left	ابھی %1$s باقی
+dn_off	ڈاؤن لوڈز پر کوئی نظر نہیں رکھ رہا؛ یہ سیٹنگز میں بند ہے۔
+dn_wait	Steam کے ڈاؤن لوڈز کے لیے راستہ دے رہا ہے
+dn_way_on	آئیڈل راستہ دے رہا ہے۔
+dn_way_until	زیادہ سے زیادہ %1$s تک۔
+dn_way_now	ابھی راستہ دیں
+dn_way_stop	آئیڈل جاری رکھیں
+dn_held_now	Steam انتظار کر رہا ہے کیونکہ کچھ چل رہا ہے۔
+dn_rule_yes	گیم چلتے ہوئے Steam ڈاؤن لوڈ کر سکتا ہے۔
+dn_rule_no	گیم چلتے ہوئے Steam ڈاؤن لوڈ نہیں کرتا۔ آپ Steam میں سیٹنگز، ڈاؤن لوڈز کے نیچے اجازت دے سکتے ہیں۔
+dn_rule_hours	اپ ڈیٹس صرف %1$s اور %2$s کے بیچ۔
+dn_rule_limit	Steam میں %1$s تک محدود۔
+dn_done_sum	مکمل: %1$s · کل %2$s · سب سے بڑا: %3$s (%4$s)
+dn_done_none	جب سے یہ فہرست شروع ہوئی، ابھی کچھ مکمل نہیں ہوا۔
+dn_state_running	ڈاؤن لوڈ ہو رہا ہے
+dn_state_unpacking	انسٹال ہو رہا ہے
+dn_state_held	رکا ہوا: کچھ چل رہا ہے
+dn_state_waiting	انتظار میں
+dn_state_paused	Steam میں روکا گیا
+dn_planned	Steam نے %1$s کے لیے طے کیا
+dn_install	نئی
+dn_update	اپ ڈیٹ
+dn_phone	آپ کا PC ان چیزوں کے نام اور سائز بھیجتا ہے جو Steam لوڈ کر رہا ہے یا کر چکا ہے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+go_title	اب خریدی نہیں جا سکتیں
+go_hint	آپ کی وہ گیمز جو Steam اسٹور سے غائب ہو چکی ہیں۔ وہ آپ کے پاس رہتی ہیں اور آپ کھیلتے رہ سکتے ہیں، مگر کوئی اور انہیں وہاں نہیں خرید سکتا۔ Steam نہیں بتاتا کہ یہ کب ہوا، اس لیے تاریخ وہ دن ہے جب اس پروگرام نے یہ دیکھا۔
+go_look	ابھی Steam سے پوچھیں
+go_reading	Steam سے پوچھا جا رہا ہے …
+go_progress	Steam سے پوچھا جا رہا ہے: %2$s میں سے %1$s گیمز
+go_at	%1$s کی صورتحال۔
+go_never	Steam سے ابھی نہیں پوچھا گیا۔
+go_empty	یہاں ابھی کچھ نہیں۔
+go_sum	اب نہیں بکتیں: %2$s میں سے %1$s گیمز۔
+go_waiting	ابھی غائب ہیں، دوسری نظر فیصلہ کرے گی: %1$s۔
+go_since	کب سے
+go_before	%1$s سے پہلے
+go_wish	آپ کی وش لسٹ پر
+go_show_all	سب
+go_show_news	حال ہی میں دیکھا گیا
+go_state_unsold	اب نہیں بکتی
+go_state_page	اسٹور صفحہ غائب
+go_state_region	آپ کے ملک میں نہیں
+go_state_back	پھر سے برائے فروخت
+go_err_nogames	لائبریری ابھی لوڈ نہیں ہوئی۔
+go_err_net	Steam نے جواب نہیں دیا۔ پروگرام بعد میں پھر کوشش کرتا ہے۔
+go_err_limit	Steam سے فی الحال کافی سوال ہو چکے۔ 15 منٹ بعد آگے بڑھ سکتا ہے۔
+go_err_changed	Steam اسٹور ابھی آپ کی گیمز کے بارے میں تقریباً کچھ نہیں بتا رہا، یا کہہ رہا ہے کہ زیادہ تر غائب ہیں۔ غالباً یہ محض ہچکی ہے، اس لیے کچھ درج نہیں کیا گیا۔
+go_phone	آپ کا PC، Steam سے پوچھ کر فہرست بھیجتا ہے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+ad_title	آپ کی گیمز کے DLCs
+ad_hint	دکھاتا ہے کہ آپ کی گیمز کے کون سے DLCs آپ کے پاس نہیں، آج ان کی قیمت کیا ہے اور کون سے رعایت پر ہیں۔ پروگرام کبھی کچھ نہیں خریدتا؛ صرف اسٹور کا صفحہ کھولتا ہے۔
+ad_progress	Steam سے پوچھا جا رہا ہے: %2$s میں سے %1$s گیمز اور DLCs
+ad_sum	باقی DLCs: %2$s گیمز میں %1$s، ان میں سے %3$s رعایت پر۔
+ad_sum_cost	سب ملا کر: %1$s۔
+ad_sum_save	سب ملا کر: %2$s کی بجائے %1$s۔
+ad_unsure	اس PC کو معلوم نہیں کہ کون سے DLCs آپ کے پاس ہیں، کیونکہ Steam کی لائسنسوں والی فہرست موجود نہیں۔ اس لیے فہرست میں کچھ ایسے بھی ہیں جو آپ کے پاس ہیں۔
+ad_show_all	تمام باقی
+ad_show_sale	رعایت پر
+ad_show_free	مفت
+ad_show_news	نیا
+ad_show_games	گیمز
+ad_state_free	مفت
+ad_state_soon	اعلان شدہ
+ad_state_off	خریدا نہیں جا سکتا
+ad_have	%2$s میں سے %1$s
+ad_left	باقی
+ad_err_changed	Steam کا اسٹور اس وقت DLCs کے بارے میں تقریباً کچھ نہیں بتا رہا۔ غالباً یہ ہچکی ہے، اس لیے آخری معلوم فہرست برقرار ہے۔
+ln_title	لانچ آپشنز
+ln_hint	آپ کی تمام گیمز کے Steam لانچ آپشنز ایک فہرست میں، پڑھنے، بدلنے اور واپس لانے کے لیے۔ یہ صرف اسی PC پر ہوتے ہیں، اس لیے نیا PC ان کے بغیر شروع ہوتا ہے۔ Steam بند ہوتے وقت یہ فائل خود لکھتا ہے، اس لیے تبدیلی Steam بند ہونے کا انتظار کرتی ہے۔
+ln_phone	صرف پڑھنے کے لیے: لانچ آپشنز کوئی بھی پروگرام چلا سکتے ہیں، اس لیے وہ صرف PC پر بدلے جاتے ہیں۔ ان میں موجود پاس ورڈ اور کلیدیں چھپا دی جاتی ہیں، چھپی ہوئی گیمز باہر رہتی ہیں۔
+ln_look	پھر پڑھیں
+ln_reading	Steam کی فائل پڑھی جا رہی ہے …
+ln_at	%1$s کی صورتحال۔
+ln_never	Steam کی فائل ابھی نہیں پڑھی گئی۔
+ln_empty	اس فہرست میں کوئی گیم نہیں۔
+ln_sum	%2$s میں سے %1$s گیمز میں لانچ آپشنز ہیں
+ln_waits	تبدیلیاں انتظار میں: %1$s۔ Steam بند ہوتے ہی لکھی جاتی ہیں۔
+ln_waits_hand	تبدیلیاں انتظار میں: %1$s۔ Steam بند کریں، پھر ”ابھی لکھیں“ دبائیں۔
+ln_will	بنے گا: %1$s
+ln_will_none	ہٹا دیا جائے گا
+ln_show_set	لانچ آپشنز والی
+ln_show_planned	انتظار میں
+ln_show_odd	عجیب لگنے والے
+ln_hint_quote	ایک واوین کھلا رہ گیا
+ln_hint_twice	ایک لفظ دو بار لکھا ہے
+ln_hint_command	%%command%% موجود نہیں
+ln_hint_linux	صرف Linux پر چلتا ہے
+ln_err_nosteam	Steam فولڈر نہیں ملا۔
+ln_err_noaccount	اس PC پر ابھی تک کسی نے Steam میں سائن ان نہیں کیا۔
+ln_err_nofile	لانچ آپشنز والی Steam کی فائل موجود نہیں یا پڑھی نہیں جا سکتی۔
+ln_err_changed	Steam کی فائل توقع سے مختلف ہے۔ اسے نہیں چھیڑا گیا۔
+ln_err_write	Steam کی فائل نہیں لکھی جا سکی۔ وہ ویسی ہی ہے، تبدیلی انتظار میں رہے گی۔
+ln_err_running	Steam ابھی چل رہا ہے۔ پہلے اسے بند کریں، ورنہ وہ تبدیلی کو اوور رائٹ کر دے گا۔
+pn_title	کھلاڑیوں کی تعداد
+pn_hint	اس لمحے پوری دنیا میں کتنے لوگ آپ کی گیمز کھیل رہے ہیں۔ Steam صرف موجودہ تعداد بتاتا ہے۔ معمول اور سب سے بڑی تعداد اس پروگرام کے اپنے اندراجات سے آتی ہے، اس لیے ہر دن کے ساتھ بہتر ہوتی ہے۔
+pn_look	ابھی Steam سے پوچھیں
+pn_reading	Steam سے پوچھا جا رہا ہے …
+pn_progress	Steam سے پوچھا جا رہا ہے: %2$s میں سے %1$s گیمز
+pn_at	%1$s کی صورتحال۔
+pn_never	Steam سے ابھی نہیں پوچھا گیا۔
+pn_empty	یہاں ابھی کچھ نہیں۔
+pn_sum	ابھی کھلاڑی: آپ کی %2$s گیمز میں %1$s۔
+pn_sum_empty	گیمز جن میں کوئی ایک بندہ بھی نہیں: %1$s۔
+pn_sum_alone	گیمز جن میں آپ کا PC ہی پوری کمیونٹی ہے: %1$s۔
+pn_waiting	معمول سے بہت مختلف، دوسری نظر فیصلہ کرے گی: %1$s۔
+pn_usual	معمول
+pn_peak	سب سے زیادہ دیکھے گئے
+pn_show_all	سب
+pn_show_news	حال ہی میں دیکھا گیا
+pn_state_crowd	بھیڑ
+pn_state_alive	زندہ
+pn_state_tiny	شاید ہی کوئی
+pn_state_alone	صرف آپ
+pn_state_empty	کوئی نہیں
+pn_state_unknown	Steam اسے نہیں گنتا
+pn_state_wake	جاگ رہی ہے
+pn_state_fall	سونے لگی
+pn_err_nogames	لائبریری ابھی لوڈ نہیں ہوئی۔
+pn_err_net	Steam نے جواب نہیں دیا۔ پروگرام بعد میں پھر کوشش کرتا ہے۔
+pn_err_limit	Steam سے فی الحال کافی سوال ہو چکے۔ 15 منٹ بعد آگے بڑھ سکتا ہے۔
+pn_err_changed	Steam نے ایسا جواب دیا جو یہ پروگرام نہیں سمجھتا۔ بعد میں پھر کوشش کرے گا۔
+pn_phone	آپ کا PC، Steam سے پوچھ کر فہرست بھیجتا ہے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+cf_title	Steam کلاؤڈ میں سیو گیمز
+cf_hint	بہت سی گیمز اپنے سیو Steam کے سرورز پر رکھتی ہیں۔ یہاں آپ دیکھتے ہیں کہ کون سی، کتنی فائلیں اور کتنی بڑی، ان گیمز کی بھی جو انسٹال نہیں۔ پروگرام ان کی کاپیاں اس PC کے ایک فولڈر میں رکھ سکتا ہے۔ یہ صرف پڑھتا ہے: کلاؤڈ میں کچھ بدلا، حذف یا اپ لوڈ نہیں کیا جاتا۔
+cf_sum	کلاؤڈ میں: %1$s گیمز، %2$s فائلیں، %3$s۔ تازہ کاپی والی: %4$s۔
+cf_progress	کاپی ہو رہی ہیں: %2$s میں سے %1$s گیمز۔ %3$s
+cf_now	نئی فائلیں ابھی کاپی کریں
+cf_these	اس گیم کی فائلیں کاپی کریں
+cf_copy	کاپی
+cf_none	ابھی کوئی نہیں
+cf_new	%1$s، اس کے بعد بدلی
+cf_show_all	تمام گیمز
+cf_show_open	تازہ کاپی کے بغیر
+cf_show_absent	انسٹال نہیں
+cf_show_gone	صرف میری کاپیوں میں
+cf_err_page	Steam کا صفحہ توقع سے مختلف نظر آ رہا ہے۔ کچھ نہیں بدلا گیا۔
+cf_err_failed	Steam کلاؤڈ سے کاپی کرتے ہوئے کچھ گڑبڑ ہوئی۔ تفصیل PC کے لاگ میں ہے۔
+cf_phone	فون گیمز کو ان کی فائلوں کی تعداد اور سائز کے ساتھ دیکھتے ہیں، فائلوں کے نام یا مواد کبھی نہیں۔ کاپیاں ہمیشہ PC پر جاتی ہیں۔ چھپی ہوئی گیمز باہر رہتی ہیں۔
+jo_title	گیم نوٹس
+jo_hint	لکھ لیں کہ آپ کہاں رکے، گیم کو ریٹنگ دیں اور بتائیں کہ آپ اس سے فارغ ہیں یا نہیں۔ نوٹ اس پروگرام کے فولڈر میں رہتے ہیں اور Steam کو کبھی نہیں بھیجے جاتے۔
+jo_empty	ابھی کوئی نوٹ نہیں۔ ”سب“ چنیں، کوئی گیم لیں اور پہلا نوٹ لکھیں۔
+jo_sum	نوٹ والی گیمز: %1$s
+jo_sum_rated	ریٹنگ والی: %1$s، اوسط %2$s
+jo_show_noted	نوٹ کے ساتھ
+jo_show_pinned	پن کی ہوئی
+jo_show_rated	ریٹنگ والی
+jo_show_open	مکمل، ابھی ریٹنگ نہیں دی
+jo_text	آپ کہاں رکے؟ آگے کیا کرنا ہے؟
+jo_no_rating	کوئی ریٹنگ نہیں
+jo_pin	اوپر پن کریں
+jo_date	تاریخ ڈالیں
+jo_clear	نوٹ اور ریٹنگ حذف کریں
+jo_letters	%2$s میں سے %1$s حروف
+jo_show_all	سب
+jo_note	نوٹ
+jo_rating	ریٹنگ
+jo_at	بدلا گیا
+jo_state	حالت
+jo_auto	خود طے کرے
+jo_phone	آپ کے نوٹس آپ کے PC پر ہیں۔ یہ فون انہیں دکھاتا ہے اور محفوظ نہیں کرتا۔
+jo_failed	PC نے یہ محفوظ نہیں کیا۔ آپ کا متن ابھی یہیں ہے: نوٹ پھر کھولنے سے پہلے اسے کاپی کر لیں۔
+jo_demo_1	دو پہرے داروں والے پل پر رکا۔ آگے: تہہ خانے میں چابی ڈھونڈنی ہے۔
+jo_demo_2	باس سے پہلے محفوظ کرنا۔ مذاق نہیں کر رہا۔
+jo_demo_3	مکمل۔ اختتام کی کوئی تک نہیں بنتی، بکریاں لاجواب تھیں۔
+os_title	دوسرے اسٹورز کی گیمز
+os_hint	دکھاتا ہے کہ Epic، GOG، Amazon وغیرہ پر آپ کے پاس کیا ہے، اور اس میں سے کیا Steam پر بھی ہے یا آپ وہاں ابھی خریدنا چاہتے ہیں۔ یہ صرف اس PC کے لانچرز کی فائلیں پڑھتا ہے: نہ لاگ ان، نہ انٹرنیٹ، اور وہاں کچھ نہیں بدلا جاتا۔
+os_look	ابھی پھر پڑھیں
+os_reading	لانچرز کی فائلیں پڑھی جا رہی ہیں …
+os_at	%1$s کی صورتحال۔
+os_never	ابھی کچھ نہیں پڑھا گیا۔
+os_failed	پڑھنا ناکام رہا۔ پرانی فہرست رہتی ہے۔
+os_empty	یہاں ابھی کچھ نہیں۔
+os_sum	دوسرے اسٹورز کی %1$s گیمز، ان میں سے %2$s Steam پر بھی، %3$s آپ کی Steam وش لسٹ پر۔
+os_library	آپ کی لائبریری میں
+os_wish	آپ کی وش لسٹ پر
+os_maybe	غالباً %1$s
+os_here	انسٹال شدہ
+os_show_all	سب
+os_show_steam	Steam پر بھی
+os_show_wish	Steam وش لسٹ پر
+os_show_only	صرف دوسرے اسٹورز میں
+os_show_twice	کئی دوسرے اسٹورز میں
+os_show_here	انسٹال شدہ
+os_state_ok	%1$s گیمز
+os_state_missing	اس PC پر نہیں ملا
+os_state_broken	ابھی نہیں پڑھا جا سکتا، پچھلی بار کی %1$s گیمز
+os_phone	آپ کا PC فائلیں پڑھ کر فہرست بھیجتا ہے۔ یہ فون اس میں سے کچھ محفوظ نہیں کرتا۔
+cp_title	آپ کی گیمز کے پروگرام
+cp_hint	ریکارڈنگ، وائس چیٹ، موڈ مینیجر: یہ پروگرام تب شروع ہوتے ہیں جب آپ واقعی کوئی گیم کھیلیں، اور ختم کرنے پر پھر بند ہو جاتے ہیں۔ جو گیمز صرف آئیڈل ہیں وہ نہیں گنی جاتیں۔ صرف وہی بند کیا جاتا ہے جو یہاں سے شروع ہوا ہو۔
+cp_no_watch	اس سسٹم پر Steam نہیں بتاتا کہ کون سی گیم چل رہی ہے، اس لیے خود سے کچھ شروع نہیں ہوتا۔ آپ پروگرام پھر بھی ہاتھ سے شروع کر سکتے ہیں۔
+cp_paused	سیٹنگز میں بند ہے: خود سے کچھ شروع نہیں ہوتا۔
+cp_more	اور %1$s مزید
+cp_games_but	%1$s کے سوا تمام گیمز
+cp_games_none	ابھی کوئی گیم نہیں چنی گئی
+cp_after	%1$s s بعد
+cp_state_running	چل رہا ہے
+cp_state_ready	تیار
+cp_state_off	بند
+cp_when_start	گیم کے ساتھ ہی
+cp_when_stop	گیم کے بعد
+cp_end_leave	کھلا رہنے دیں
+cp_end_close	شائستگی سے بند کریں
+cp_end_force	بند کریں، ضرورت پڑے تو زبردستی
+cp_what_started	شروع ہوا
+cp_what_there	پہلے سے چل رہا تھا
+cp_what_closed	بند ہو گیا
+cp_what_forced	زبردستی بند کیا گیا
+cp_what_stays	بند ہونا نہیں چاہتا تھا
+cp_what_missing	فائل یا فولڈر نہیں ملا
+cp_what_denied	سسٹم اس کی اجازت نہیں دیتا
+cp_what_admin	ایڈمنسٹریٹر کے اختیارات مانگتا ہے
+cp_what_args	شروع کرنے کے آپشنز میں ایک واوین ہے جو کبھی بند نہیں ہوا
+cp_what_broken	شروع نہیں ہوا
+cp_games_all	تمام گیمز
+cp_past	ہسٹری
+cp_state_waiting	انتظار میں
+cp_state_failed	شروع نہیں ہوا
+cp_empty	ابھی کوئی پروگرام نہیں۔ وہ PC پر شامل ہوتے ہیں، ”آپ کی گیمز کے لیے پروگرام“ میں۔
+cp_phone	فائلیں اور فولڈر آپ کے PC پر رہتے ہیں۔ یہ فون کسی پروگرام کو آن یا آف کر سکتا ہے، مگر چلا نہیں سکتا۔
+mo_title	ورکشاپ موڈز
+mo_hint	آپ کے کن موڈز کی اپ ڈیٹ ہے، اور کون سے ورکشاپ سے غائب ہو گئے۔ جب کوئی موڈ وہاں سے غائب ہوتا ہے تو Steam دیر سویر اسے اس PC سے بھی حذف کر دیتا ہے۔ پروگرام پہلے آپ کے موڈز کی کاپیاں ایک فولڈر میں رکھ سکتا ہے۔ وہ صرف وہی کاپی کرتا ہے جو Steam پہلے ہی ڈاؤن لوڈ کر چکا ہے اور Steam کے فولڈرز میں کچھ نہیں بدلتا۔
+mo_sum	اس PC پر: %2$s گیمز کے %1$s موڈز، %3$s۔ ورکشاپ سے غائب: %4$s۔ تازہ کاپی والے: %5$s۔
+mo_progress	کاپی ہو رہے ہیں: %2$s میں سے %1$s موڈز۔ %3$s
+mo_now	نئے موڈز ابھی کاپی کریں
+mo_this	یہ موڈ کاپی کریں
+mo_web	ورکشاپ صفحہ
+mo_none	اس PC پر ورکشاپ کا کوئی موڈ نہیں۔ کچھ پرانی گیمز اپنے موڈز الگ فولڈر میں رکھتی ہیں، اور پروگرام انہیں نہیں دیکھتا۔
+mo_show_all	تمام موڈز
+mo_show_gone	غائب
+mo_show_waits	اپ ڈیٹ ابھی یہاں نہیں
+mo_show_fresh	حال ہی میں اپ ڈیٹ شدہ
+mo_show_since	آپ کے آخری بار کھیلنے کے بعد بدلے
+mo_show_left	صرف میری کاپیوں میں
+mo_state_gone	غائب
+mo_state_unsure	ابھی نہیں مل رہا
+mo_state_lost	غائب، اس PC سے بھی
+mo_state_waits	اپ ڈیٹ موجود ہے، ابھی یہاں نہیں
+mo_state_fresh	حال ہی میں اپ ڈیٹ شدہ
+mo_state_unknown	ابھی نہیں پوچھا گیا
+mo_state_ok	تازہ ترین
+mo_state_left	سبسکرپشن ختم
+mo_err_page	Steam کا جواب توقع سے مختلف ہے۔ کچھ نہیں بدلا گیا۔
+mo_err_doubt	Steam کہتا ہے کہ آپ کے تمام موڈز ایک ساتھ غائب ہو گئے۔ غالباً یہ محض ہچکی ہے، اس لیے فہرست ویسی ہی رہی۔
+mo_err_nosteam	Steam فولڈر نہیں ملا۔
+mo_err_failed	موڈز کاپی کرتے وقت کچھ گڑبڑ ہوئی۔ تفصیل PC کے لاگ میں ہے۔
+mo_phone	فون موڈز کو ان کی حالت اور سائز کے ساتھ دیکھتے ہیں، اس PC کا فولڈر کبھی نہیں۔ کاپیاں ہمیشہ PC پر ہی بنتی ہیں۔ چھپی ہوئی گیمز چھپی رہتی ہیں۔
+road_title	باہر سے فون ریموٹ (بغیر VPN)
+road_hint	گھر پر ایپ PC سے براہِ راست بات کرتی ہے۔ باہر یہ آپ کے اپنے Cloudflare اکاؤنٹ کا میل باکس استعمال کرتی ہے؛ جو اس سے گزرتا ہے اسے صرف یہ فون اور PC پڑھ سکتے ہیں۔
+road_auto	خود چنے (تجویز کردہ)
+road_home	صرف براہِ راست (گھر کا نیٹ ورک یا VPN)
+road_only	صرف میل باکس کے ذریعے
+road_none	PC پر ابھی سیٹ اپ نہیں: سیٹنگز → ”گھر پر اور باہر“۔
+road_ready	یہ فون راستہ جانتا ہے اور گھر سے نکل سکتا ہے۔
+road_direct	براہِ راست جڑا ہوا۔
+road_relay	آپ کے میل باکس کے ذریعے جڑا ہوا۔
+road_offline	میل باکس جواب دیتا ہے، مگر PC نہیں۔ وہ بند ہے یا اس کا انٹرنیٹ نہیں۔
+road_key	PC کا جوڑنے کا کوڈ نیا ہے۔ گھر پر ایپ ایک بار کھولیں یا PC کو پھر جوڑیں۔
+road_limit	آپ کے میل باکس کی مفت روزانہ حد پوری ہو گئی۔ UTC کی آدھی رات کو پھر شروع ہوتی ہے۔
+road_gone	میل باکس موجود نہیں یا نئے سرے سے سیٹ اپ ہوا ہے۔ گھر پر ایپ ایک بار کھولیں، پھر وہ نئے کو جان لے گی۔ یا PC پر ”گھر پر اور باہر“ والا QR کوڈ اسکین کریں۔

@@ -11,7 +11,6 @@ carried the Flutter program for the PC; an installed one is left alone.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import shutil
@@ -20,7 +19,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+import languages
+
 UI_BIN = "sia_setup"
 ARCHES = ("x86_64", "arm64")
 
@@ -32,13 +32,13 @@ def _write_exec(path: Path, text: str) -> None:
 
 SETUP_SH = r"""#!/usr/bin/env bash
 # Steam Idle Automation – Linux Setup (unpacked by the .run file).
-# Next to it: VERSION, ARCH, LANGUAGES, ui/ (Setup window) and python/ (the program) for this computer.
+# Next to it: VERSION, ARCH, LANGUAGES, TEXTS, ui/ (Setup window) and python/ (the program) for this computer.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$(cat "$HERE/VERSION")"
 ARCH="$(cat "$HERE/ARCH")"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
-YES=0; ASKED=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=keep; LANGUAGES=""
+YES=0; ASKED=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; CLOSE=0; ENGINE=""; DESKTOP=keep; LANGUAGES=""; SPEAK=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --yes|-y) YES=1 ;;
@@ -51,6 +51,7 @@ while [ $# -gt 0 ]; do
     --autopilot) AUTOPILOT=1 ;;
     --status) STATUS=1 ;;
     --engine) ENGINE="${2:-}"; [ $# -gt 1 ] && shift ;;
+    --lang) SPEAK="${2:-}"; [ $# -gt 1 ] && shift ;;
     --languages) LANGUAGES="${2:-}"; [ $# -gt 1 ] && shift ;;
     -h|--help)
       echo "Steam Idle Automation $VERSION Setup (this computer: Linux $ARCH)"
@@ -60,6 +61,7 @@ while [ $# -gt 0 ]; do
       echo "  --desktop / --no-desktop  create / remove the desktop shortcut (default: as it is now)"
       echo "  --languages de,fr         which languages, or \"all\" (default: that of the system; English is always there)"
       echo "                            to choose from: $(cut -d'|' -f1 "$HERE/LANGUAGES" | tr '\n' ' ')"
+      echo "  --lang de                 language of this Setup (default: that of the system)"
       echo "  --classic                 simple menu instead of the Setup window"
       exit 0 ;;
     *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
@@ -82,16 +84,6 @@ installed_version() {  # empty = not installed, ? = installed, version unknown
   if [ -s "$APP_DIR/.sia-version" ]; then head -n 1 "$APP_DIR/.sia-version"; else echo "?"; fi
 }
 
-describe() {
-  local old; old="$(installed_version)"
-  case "$old" in
-    "") echo "new install ($VERSION)" ;;
-    "$VERSION") echo "installed $VERSION – reinstall" ;;
-    "?") echo "update (older version) → $VERSION" ;;
-    *) echo "update $old → $VERSION" ;;
-  esac
-}
-
 # ---- languages (v3.6.0): one file for each, LANGUAGES has code|own name|English name|locales ----
 lang_codes() { cut -d'|' -f1 "$HERE/LANGUAGES"; }
 
@@ -104,6 +96,45 @@ system_language() {  # de_AT.UTF-8: is there a de_at, is there a de?
     done < "$HERE/LANGUAGES"
     case "$loc" in *_*) loc="${loc%_*}" ;; *) return 0 ;; esac
   done
+}
+
+# ---- what this Setup says (v3.6.3): TEXTS has code|key|text, English steps in for a missing one ----
+declare -A TEXT=()
+load_texts() {
+  local code key text want="$1"
+  while IFS='|' read -r code key text; do
+    if [ "$code" = "$want" ] || { [ "$code" = en ] && [ -z "${TEXT[$key]+x}" ]; }; then TEXT[$key]="$text"; fi
+  done < "$HERE/TEXTS"
+}
+
+t() {  # t key name=value …: the text, {name} filled in
+  local text="${TEXT[$1]:-$1}" pair; shift
+  for pair in "$@"; do text="${text//"{${pair%%=*}}"/"${pair#*=}"}"; done
+  printf '%b' "$text"
+}
+
+UI_LANG=""
+for code in $(lang_codes); do
+  if [ "$(echo "$code" | tr 'A-Z' 'a-z')" = "$(echo "$SPEAK" | tr 'A-Z_' 'a-z-')" ]; then UI_LANG="$code"; fi
+done
+[ -n "$UI_LANG" ] || UI_LANG="$(system_language)"
+[ -n "$UI_LANG" ] || UI_LANG=en
+load_texts "$UI_LANG"
+
+is_yes() {  # Enter, y, yes, or the word of the language (its first letter is enough)
+  local word="${TEXT[yes]:-yes}" first; first="${word:0:1}"
+  case "$1" in ""|y|Y|yes|Yes|YES|"$word"|"${word,,}"|"$first"|"${first,,}") return 0 ;; esac
+  return 1
+}
+
+describe() {
+  local old; old="$(installed_version)"
+  case "$old" in
+    "") t new version="$VERSION" ;;
+    "$VERSION") t same version="$VERSION" ;;
+    "?") t old version="$VERSION" ;;
+    *) t update old="$old" version="$VERSION" ;;
+  esac
 }
 
 program_language() {  # the one chosen in the program
@@ -149,12 +180,12 @@ ask_languages() {
     done < "$HERE/LANGUAGES"
     # closed or cancelled: the suggestion stays
     answer="$(zenity --list --checklist --separator=, --width 460 --height 560 --title "$NAME Setup" \
-      --text "Which languages should be installed? English is always there." \
-      --column "" --column "Code" --column "Language" --column "" "${rows[@]}" 2>/dev/null)" || return 0
+      --text "$(t which)" \
+      --column "" --column "" --column "$(t language)" --column "" "${rows[@]}" 2>/dev/null)" || return 0
   else
-    echo "Languages (English is always there, others can be added later in the program):"
+    t list; echo
     while IFS='|' read -r code name english _; do printf '  %-6s %s (%s)\n' "$code" "$name" "$english"; done < "$HERE/LANGUAGES"
-    read -r -p "Which ones? \"all\", or codes like de,fr [$LANGUAGES] " answer || answer=""
+    read -r -p "$(t codes) [$LANGUAGES] " answer || answer=""
     [ -n "$answer" ] || return 0
   fi
   LANGUAGES="$(known_languages "$answer")"
@@ -224,7 +255,7 @@ live_begin() {  # true: the window waits, its games run on, nothing has to be cl
     done
     for ((i = 0; i < 450; i++)); do             # up to 90 s: ready? (shown before "heard" goes away)
       if [ -e "$dir/Ready-$pid-$token" ]; then
-        echo "The games of $NAME keep running, its window comes back by itself."
+        t live name="$NAME"; echo
         return 0
       fi
       [ -e "$dir/Heard-$pid-$token" ] && kill -0 "$pid" 2>/dev/null || break
@@ -233,7 +264,7 @@ live_begin() {  # true: the window waits, its games run on, nothing has to be cl
   fi
   rm -f "$dir/request.json.tmp"
   live_end
-  echo "$NAME did not answer, it is closed as before."
+  t no_answer name="$NAME"; echo
   return 1
 }
 trap live_end EXIT
@@ -292,7 +323,7 @@ ui_problems() {  # a missing library (GTK 3) or a too old system shows up as "no
 run_ui() {  # 0 = finished, 10 = cancelled, anything else: the window did not work
   local pid ready="$HERE/ui.ready" a=x64
   [ "$ARCH" = arm64 ] && a=arm64
-  set -- --payload "$HERE" --version "$VERSION" --arch "$a" --ready "$ready"
+  set -- --payload "$HERE" --version "$VERSION" --arch "$a" --ready "$ready" --lang "$UI_LANG"
   [ "$AUTOPILOT" = 1 ] && set -- "$@" --autopilot
   "$UI" "$@" > "$HERE/ui.log" 2>&1 &
   pid=$!
@@ -311,27 +342,26 @@ run_ui() {  # 0 = finished, 10 = cancelled, anything else: the window did not wo
 
 if [ "$AUTOPILOT" = 1 ]; then  # CI: the window installs by itself, no way around it
   if [ "$SCREEN" = 0 ] || [ ! -x "$UI" ] || [ -n "$(ui_problems)" ]; then
-    echo "The Setup window cannot start here."; ui_problems; exit 1
+    t no_window; echo; ui_problems; exit 1
   fi
   run_ui; rc=$?
   cat "$HERE/ui.log"
   exit "$rc"
 fi
 if [ "$YES$CLASSIC$ASKED" = 000 ] && [ "$SCREEN" = 1 ] && [ -x "$UI" ] && [ -z "$(ui_problems)" ]; then
-  echo "Steam Idle Automation $VERSION – opening the Setup window …"
+  echo "Steam Idle Automation $VERSION – $(t opening)"
   run_ui; rc=$?
   case "$rc" in
     0) exit 0 ;;
-    10) echo "Cancelled."; exit 1 ;;
+    10) t cancelled; echo; exit 1 ;;
   esac
-  echo "The Setup window could not be shown, it goes on without it."
+  t goes_on; echo
 fi
 
 # ---- simple questions (zenity or text) and --yes ----
 
 say() {
-  local msg; msg="$(printf '%b' "$1")"
-  if [ "$GUI" = 1 ]; then zenity --info --no-wrap --title "Steam Idle Automation Setup" --text "$msg" || true; else echo "$msg"; fi
+  if [ "$GUI" = 1 ]; then zenity --info --no-wrap --title "Steam Idle Automation Setup" --text "$1" || true; else echo "$1"; fi
 }
 
 echo "Steam Idle Automation $VERSION – Linux $ARCH"
@@ -343,39 +373,38 @@ LANGUAGES="$(known_languages "${LANGUAGES:-$(first_languages $ask)}")"
 if [ "$ask" = ask ]; then
   if [ "$GUI" = 1 ]; then
     zenity --question --title "Steam Idle Automation $VERSION Setup" \
-      --text "Linux $ARCH: $(describe)\n\nInstall Steam Idle Automation now?" || { echo "Cancelled."; exit 1; }
+      --text "Linux $ARCH: $(describe)\n\n$(t now)" || { t cancelled; echo; exit 1; }
   else
-    read -r -p "Install it now? [Y/n] " c || c=n
-    case "${c:-y}" in y|Y|yes) ;; *) echo "Cancelled."; exit 1 ;; esac
+    read -r -p "$(t now) [Y/n] " c || c=n
+    is_yes "$c" || { t cancelled; echo; exit 1; }
   fi
   [ -n "$given" ] || ask_languages
 fi
-echo "Languages: $LANGUAGES"
+echo "$(t win_languages_memo) $LANGUAGES"
 
 ask_close() {
   [ "$YES" = 1 ] && return 0
   if [ "$GUI" = 1 ]; then
-    zenity --question --title "Steam Idle Automation Setup" --text "$NAME is running. Close it now?"
+    zenity --question --title "Steam Idle Automation Setup" --text "$(t close name="$NAME")"
     return $?
   fi
-  read -r -p "$NAME is running. Close it now? [Y/n] " r || return 1
-  case "${r:-y}" in n|N) return 1 ;; esac
-  return 0
+  read -r -p "$(t close name="$NAME") [Y/n] " r || return 1
+  is_yes "$r"
 }
 
 if live_begin; then :
 elif running; then
-  if ! ask_close; then say "Nothing was changed, $NAME is still running."; exit 1; fi
+  if ! ask_close; then say "$(t unchanged name="$NAME")"; exit 1; fi
   close_running
 fi
 if ! bash "$HERE/python/install.sh" || ! echo "$VERSION" > "$APP_DIR/.sia-version"; then
   live_end
-  say "The installation failed."; exit 1
+  say "$(t failed)"; exit 1
 fi
 keep_languages
 set_desktop "$DESKTOP"
 live_end
-say "Steam Idle Automation $VERSION is ready.\n\nStart it from your application menu.\nSettings stay in ~/Documents/Steam Idle Automation."
+say "$(t ready version="$VERSION")"
 """
 
 RUN_HEADER = """#!/bin/sh
@@ -414,7 +443,7 @@ def _unpack_single_dir(tar_gz: Path, dest: Path) -> Path:
 
 def language_list() -> str:
     """v3.6.0: ``code|own name|English name|locales`` for each language of the catalog, for setup.sh."""
-    rows = json.loads((ROOT / "languages" / "catalog.json").read_text(encoding="utf-8"))["languages"]
+    rows = [row for row in languages.catalog() if row["code"] in languages.setup_codes()]
     return "".join("|".join((row["code"], row["name"], row["english"], ",".join(sorted(
         {name.lower().replace("-", "_") for name in row["locales"] if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)
 
@@ -438,6 +467,7 @@ def _arch_payload(version: str, arch: str, python_tar: Path, ui: Path | None, tm
     (stage / "VERSION").write_text(version + "\n", encoding="utf-8")
     (stage / "ARCH").write_text(arch + "\n", encoding="utf-8")
     (stage / "LANGUAGES").write_text(language_list(), encoding="utf-8", newline="\n")
+    (stage / "TEXTS").write_text(languages.terminal_texts(), encoding="utf-8", newline="\n")
     _write_exec(stage / "setup.sh", SETUP_SH)
     out = tmp / f"{arch}.tar.gz"
     with tarfile.open(out, mode="w:gz", compresslevel=9) as tf:
@@ -473,7 +503,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--part", required=True, nargs=3, action="append",
                    metavar=("ARCH", "PYTHON_TAR", "UI"),
                    help="once per processor; UI = the built Setup window, folder or .tar.gz")
-    s.add_argument("--out", default=ROOT / "dist", type=Path)
+    s.add_argument("--out", default=languages.ROOT / "dist", type=Path)
     a = p.parse_args(argv)
     parts = {arch: (Path(py), Path(ui)) for arch, py, ui in a.part}
     print(build_setup(a.version, parts, a.out))

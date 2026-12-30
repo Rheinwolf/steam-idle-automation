@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.6.3] – 2026-12-30
+
+### Nuevo – Cinco idiomas nuevos: indonesio, vietnamita, tailandés, bengalí y urdu
+- **22 idiomas en lugar de 17:** el programa habla ahora también Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. Las aplicaciones para Android y iPhone y la extensión del navegador también, y cada idioma tiene su propio README.
+- **Con un solo clic:** los encuentras en «Ajustes → General → Gestionar idiomas …». Una instalación nueva marca por sí sola el idioma de tu sistema.
+- **El urdu de derecha a izquierda:** ventanas, listas y botones se reflejan, igual que en árabe. Las fuentes para tailandés, bengalí y urdu vienen incluidas, así que ninguna letra acaba como un cuadro vacío. El árabe también gana: las filas de botones empiezan ahora por la derecha y las flechas y lupas ya no tapan el texto.
+- **El instalador habla tu idioma:** la instalación en Windows y Linux ya está en los 22 idiomas, hasta ahora solo en alemán o inglés. La nota de la descarga para Mac también está en todos.
+- **Sin nada a medias:** los cinco idiomas nuevos tienen también la wiki, los registros de cambios y todas las páginas de GitHub. Si algo suena raro, dínoslo; las correcciones son bienvenidas.
+
 ## [3.6.0] – 2026-12-30
 
 ### Nuevo – Cada idioma es un archivo propio

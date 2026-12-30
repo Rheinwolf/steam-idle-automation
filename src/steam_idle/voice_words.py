@@ -1,4 +1,4 @@
-"""What people say to the phone (v3.1.1), in all 17 languages; :mod:`steam_idle.voice` does the understanding.
+"""What people say to the phone (v3.1.1), in all languages of the program; :mod:`steam_idle.voice` does the understanding.
 
 Per language one block, per line one meaning and its phrases, separated by commas. Case, accents and punctuation do not matter.
 ``on`` and ``off`` are verbs that stand around the name ("mach … an"); ``fill`` is what may be left out at both ends;
@@ -317,6 +317,95 @@ reload: लाइब्रेरी फिर से लोड करो, ला
 fill: कृपया, प्लीज़, प्लीज, अभी, गेम, खेल, मेरा, मेरे, मेरी, को, का, की, के, ज़रा, जरा, और, पीसी पर, कंप्यूटर पर, अरे, ठीक है, जमा करना
 not: मत, नहीं, ना
 numbers: एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस, ग्यारह, बारह
+""",
+    "id": """
+start: mulai, mulailah, jalankan, mainkan, luncurkan, nyalakan, aktifkan, hidupkan, lanjutkan, idle
+stop: hentikan, stop, berhenti, matikan, akhiri, tutup, jeda, nonaktifkan, batalkan
+open: tampilkan, buka, lihat, tunjukkan, perlihatkan, ceritakan tentang, detail
+all: semuanya, semua, semua game, seluruhnya, setiap game
+playtime: waktu bermain, waktu main, jam bermain, jam main, idling
+achievements: pencapaian, achievement, achievements, trofi, prestasi
+unlock: buka pencapaian, bukakan, membuka
+free: paket gratis, game gratis, free packages, gratisan, lisensi gratis, klaim
+slots: sekaligus, bersamaan, pada saat yang sama, paralel, serentak, tempat
+around: game, atur, setel, ke, jadi, menjadi, ubah, pakai, jalankan, mulai, mainkan, jumlah, buat
+status: status, apa yang berjalan, apa yang sedang berjalan, berapa lama, berapa lama lagi, sejauh mana, sudah sampai mana, bagaimana kemajuannya, masih berapa lama
+reload: muat ulang pustaka, segarkan pustaka, muat ulang game, perbarui pustaka, muat ulang library
+fill: tolong, hei, hai, oke, ok, sekarang, game, permainan, gameku, dong, ya, coba, bisa, bisakah kamu, untukku, saja, dan, pc, di pc, itu, yang, dengan, kumpulkan
+not: jangan, tidak, bukan, tak
+numbers: satu, dua, tiga, empat, lima, enam, tujuh, delapan, sembilan, sepuluh, sebelas, dua belas
+""",
+    "vi": """
+start: chạy, bắt đầu, khởi động, khởi chạy, cho chạy, bật, treo, chạy tiếp, tiếp tục, chơi
+stop: dừng, dừng lại, ngừng, ngừng lại, ngưng, tắt, kết thúc, tạm dừng, hủy, đóng, thoát
+open: cho xem, cho tôi xem, xem, mở, mở trang, hiện, chi tiết của, thông tin về, đến đâu rồi, tới đâu rồi
+on: cho|chạy, để|chạy
+off: cho|dừng, cho|dừng lại, cho|nghỉ, để|nghỉ
+all: tất cả, mọi thứ, hết, toàn bộ, tất cả game, mọi game, tất cả các game, tất cả mọi thứ
+playtime: thời gian chơi, giờ chơi, số giờ, treo giờ, gom giờ, cày giờ, tính giờ, việc treo
+achievements: thành tựu, mở khóa, các thành tựu, mở khóa thành tựu, việc mở khóa, danh hiệu
+unlock: mở khóa
+free: gói miễn phí, game miễn phí, các gói miễn phí, đồ miễn phí, giấy phép miễn phí, nhận gói miễn phí, nhận game miễn phí, miễn phí
+slots: cùng lúc, cùng một lúc, đồng thời, song song, chỗ
+around: game, trò chơi, trò, đặt, thành, đổi, dùng, chạy, bắt đầu, cho, để, số, số game, treo, lên, xuống
+status: trạng thái, tình hình, đang chạy gì, cái gì đang chạy, có gì đang chạy, đến đâu rồi, tới đâu rồi, bao lâu nữa, còn bao lâu, còn bao lâu nữa, khi nào xong, thế nào rồi
+reload: tải lại thư viện, làm mới thư viện, cập nhật thư viện, tải lại game, tải lại các game, tải lại game của tôi
+fill: làm ơn, vui lòng, này, ê, ok, được rồi, bây giờ, ngay, ngay bây giờ, đi, nhé, nha, giúp, giúp tôi, hãy, bạn, bạn có thể, cho tôi, trò chơi, trò, game, của tôi, và, với, pc, trên pc, máy tính, trên máy tính, nó, cái, các
+not: không, không bao giờ, đừng dừng, đừng ngừng, khoan
+numbers: một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười, mười một, mười hai
+""",
+    "th": """
+start: เริ่ม, เริ่มต้น, เปิด, รัน, เล่น, สตาร์ท, สตาร์ต, ทำต่อ, เล่นต่อ, ปั่น, ปั่นเวลา, เปิดใช้
+stop: หยุด, หยุดเล่น, หยุดพัก, เลิก, ปิด, จบ, พัก, ยกเลิก, ออกจาก, ดับ
+open: แสดง, ขอดู, ดู, โชว์, เปิดดู, บอกเรื่อง, เล่าเรื่อง, รายละเอียดของ, รายละเอียด, ข้อมูลของ
+on: ให้|เริ่ม, ให้|รัน, เอา|ขึ้นมา
+off: ให้|หยุด, ให้|พัก, เอา|ลง
+all: ทุกอย่าง, ทั้งหมด, ทุกเกม, เกมทั้งหมด, ทุกตัว, ให้หมด
+playtime: เวลาเล่น, เวลาเล่นเกม, ชั่วโมงเล่น, ชั่วโมง, การปั่นเวลา, ปั่นชั่วโมง, เก็บชั่วโมง, สะสมชั่วโมง
+achievements: รางวัลความสำเร็จ, ความสำเร็จ, รางวัล, ถ้วยรางวัล, ถ้วย, อะชีฟเมนต์, การปลดล็อก, ปลดล็อกรางวัล
+unlock: ปลดล็อก, ปลดล็อค, ปลด
+free: แพ็กเกจฟรี, แพคเกจฟรี, เกมฟรี, ของฟรี, ฟรีแพ็กเกจ, ไลเซนส์ฟรี, รับของฟรี, รับเกมฟรี
+slots: พร้อมกัน, พร้อม ๆ กัน, ในเวลาเดียวกัน, ขนานกัน, ช่อง, ที่
+around: เกม, ตั้ง, ตั้งเป็น, เป็น, เปลี่ยน, เปลี่ยนเป็น, ใช้, รัน, เริ่ม, เล่น, ให้, จำนวน, จำนวนเกม, ปั่น, ปั่นเวลา
+status: สถานะ, อีกนานไหม, อีกนานแค่ไหน, อีกนานเท่าไร, นานแค่ไหน, อะไรรันอยู่, มีอะไรรันอยู่, เกมอะไรรันอยู่, ถึงไหนแล้ว, ไปถึงไหนแล้ว, เป็นยังไงบ้าง, เหลืออีกเท่าไร, เสร็จเมื่อไร, เมื่อไรจะเสร็จ
+reload: โหลดคลังใหม่, รีเฟรชคลัง, อัปเดตคลัง, โหลดคลัง, โหลดเกมใหม่, โหลดเกมของฉันใหม่, โหลดคลังเกมใหม่
+fill: ช่วย, หน่อย, ที, นะ, ครับ, ค่ะ, คะ, จ้ะ, เฮ้, โอเค, ตอนนี้, เลย, เดี๋ยวนี้, เกม, ของฉัน, ของผม, ให้ฉัน, ให้ผม, ให้หน่อย, แค่, และ, กับ, พีซี, บนพีซี, คอม, มัน, ด้วย, เก็บ, สะสม, โปรด, กรุณา
+not: ไม่, อย่า, ไม่ต้อง, ห้าม, อย่าเพิ่ง
+numbers: หนึ่ง, สอง, สาม, สี่, ห้า, หก, เจ็ด, แปด, เก้า, สิบ, สิบเอ็ด, สิบสอง
+""",
+    "bn": """
+start: শুরু, শুরু করো, শুরু করুন, শুরু কর, চালু, চালু করো, চালু করুন, চালু কর, চালাও, চালান, চালা, চালিয়ে দাও, চালিয়ে দিন, চালু করে দাও, ছাড়ো, আবার শুরু করো, আবার চালু করো, স্টার্ট, স্টার্ট করো, আইডল করো
+stop: থামাও, থামান, থামা, থামিয়ে দাও, থামিয়ে দিন, বন্ধ, বন্ধ করো, বন্ধ করুন, বন্ধ কর, বন্ধ করে দাও, শেষ করো, শেষ করুন, বিরতি দাও, বিরতি দিন, বাতিল করো, স্টপ, স্টপ করো
+open: দেখাও, দেখান, দেখা, খোলো, খুলুন, খোল, আমাকে দেখাও, সম্পর্কে বলো, সম্পর্কে বলুন, বিবরণ, কতদূর, ওপেন করো
+all: সব, সবকিছু, সব কিছু, সবগুলো, সব গেম, প্রতিটি গেম, সমস্ত, সমস্ত গেম, পুরোটা
+playtime: খেলার সময়, খেলার ঘণ্টা, প্লেটাইম, প্লে টাইম, ঘণ্টা জমানো, সময় জমানো, আইডল, আইডলিং
+achievements: অ্যাচিভমেন্ট, অ্যাচিভমেন্টগুলো, এচিভমেন্ট, অর্জন, ট্রফি, ট্রফিগুলো, অ্যাচিভমেন্ট আনলক
+unlock: আনলক, আনলক করো, আনলক করুন, আনলক কর, খুলে দাও
+free: ফ্রি প্যাকেজ, ফ্রি প্যাকেজগুলো, ফ্রি গেম, বিনামূল্যের গেম, বিনামূল্যের প্যাকেজ, ফ্রি জিনিস, ফ্রি লাইসেন্স
+slots: একসঙ্গে, একসাথে, একই সঙ্গে, একই সাথে, একই সময়ে, পাশাপাশি, স্লট, জায়গা
+around: গেম, গেমস, টি, টা, খানা, করো, করুন, কর, ঠিক করো, সেট করো, বদলে, ব্যবহার করো, চালাও, চালান, শুরু করো, চালু করো, খেলো, সংখ্যা, গেমের সংখ্যা
+status: অবস্থা, স্ট্যাটাস, কী চলছে, কি চলছে, এখন কী চলছে, এখন কি চলছে, কতদূর, কত দূর, কতদূর হলো, আর কতক্ষণ, আর কতক্ষণ লাগবে, কতক্ষণ লাগবে, আর কত সময়, কত বাকি, কখন শেষ হবে, কী খবর, কি খবর, কেমন চলছে
+reload: লাইব্রেরি আবার লোড করো, লাইব্রেরি আবার লোড করুন, লাইব্রেরি রিফ্রেশ করো, লাইব্রেরি রিফ্রেশ করুন, লাইব্রেরি আপডেট করো, লাইব্রেরি রিলোড করো, লাইব্রেরি রিলোড, গেম আবার লোড করো, আমার গেম আবার লোড করো, গেমগুলো রিফ্রেশ করো
+fill: দয়া করে, প্লিজ, একটু, এই, হ্যালো, শোনো, ওকে, ঠিক আছে, আচ্ছা, এখন, এখনই, গেম, গেমটি, গেমটা, আমার, আমাকে, আমার জন্য, তুমি কি, আপনি কি, পারবে, পারবেন, তো, শুধু, একটি, একটা, আর, ও, এবং, এর, পিসি, পিসিতে, কম্পিউটার, কম্পিউটারে, এটা, এটি, ওটা, দিয়ে, নিয়ে, দাও, দিন
+not: না, কোরো না, করো না, করবেন না, করবে না, কখনও না, কখনো না
+numbers: এক, দুই, তিন, চার, পাঁচ, ছয়, সাত, আট, নয়, দশ, এগারো, বারো
+""",
+    "ur": """
+start: شروع کرو, شروع کر دو, شروع کریں, شروع, چلاؤ, چلا دو, چلائیں, چالو کرو, چالو کر دو, آن کرو, آن کر دو, لگا دو, جاری رکھو, جاری رکھیں, کھیلو, اسٹارٹ کرو, اسٹارٹ کر دو, اسٹارٹ, آئیڈل کرو
+stop: روکو, روک دو, روکیں, روک دیں, بند کرو, بند کر دو, بند کریں, ختم کرو, ختم کر دو, آف کرو, آف کر دو, وقفہ دو, منسوخ کرو, اسٹاپ کرو, اسٹاپ
+open: دکھاؤ, دکھا دو, دکھائیں, کھولو, کھول دو, کھولیں, کے بارے میں بتاؤ, کی تفصیل, کہاں تک پہنچی, کہاں تک پہنچا
+all: سب کچھ, سب, تمام, ساری, سارے, تمام گیمز, سب گیمز, ساری گیمز, ہر گیم, سبھی
+playtime: کھیل کا وقت, کھیلنے کا وقت, کھیل کے وقت, پلے ٹائم, گھنٹے, آئیڈلنگ, آئیڈل, گھنٹے جمع کرنا, وقت جمع کرنا
+achievements: اچیومنٹس, اچیومنٹ, اچیومینٹس, ٹرافیاں, ٹرافی, کامیابیاں, اچیومنٹس ان لاک کرنا, ان لاک کرنا
+unlock: ان لاک کرو, ان لاک کر دو, ان لاک کریں, ان لاک, انلاک
+free: مفت پیکیج, مفت پیکج, مفت پیکیجز, فری پیکیج, فری پیکجز, مفت گیمز, فری گیمز, مفت چیزیں, مفت لائسنس, مفت لینا, مفت
+slots: ایک ساتھ, ایک وقت میں, ایک ہی وقت میں, بیک وقت, اکٹھی, اکٹھے, جگہیں, سلاٹس
+around: گیمز, گیم, تعداد, مقرر کرو, سیٹ کرو, کر دو, کرو, کریں, بدلو, بدل دو, استعمال کرو, چلاؤ, چلا دو, شروع کرو, رکھو, آئیڈل
+status: اور کتنی دیر, کتنی دیر, کتنی دیر اور, کتنا وقت باقی ہے, کتنا باقی ہے, کیا چل رہا ہے, ابھی کیا چل رہا ہے, کیا ہو رہا ہے, کیا حال ہے, کہاں تک پہنچے, حالت, صورتحال, اسٹیٹس, کب ختم ہو گا, کب مکمل ہو گا
+reload: لائبریری دوبارہ لوڈ کرو, لائبریری پھر لوڈ کرو, لائبریری ری لوڈ کرو, لائبریری تازہ کرو, لائبریری ریفریش کرو, لائبریری اپ ڈیٹ کرو, گیمز دوبارہ لوڈ کرو, میری گیمز دوبارہ لوڈ کرو, گیمز پھر لوڈ کرو
+fill: پلیز, براہ کرم, مہربانی, ذرا, اوکے, اچھا, ٹھیک ہے, سنو, ارے, ابھی, اب, کو, کا, کی, کے, یہ, وہ, والی, گیم, میری, میرے, میرا, مجھے, کیا آپ, کیا تم, سکتے ہو, سکتے ہیں, بس, اور, پی سی, پی سی پر, کمپیوٹر, کمپیوٹر پر, پر, سے, جی
+not: نہیں, نہ, مت, کبھی نہیں, نا
+numbers: ایک, دو, تین, چار, پانچ, چھ, سات, آٹھ, نو, دس, گیارہ, بارہ
 """,
 }
 

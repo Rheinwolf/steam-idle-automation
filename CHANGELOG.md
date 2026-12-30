@@ -1,12 +1,21 @@
 # Changelog
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md)
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG.md) · [ไทย](docs/i18n/th/CHANGELOG.md) · [বাংলা](docs/i18n/bn/CHANGELOG.md) · [اردو](docs/i18n/ur/CHANGELOG.md)
 
 What concerns the desktop app and the phone app together stands here **once**, newest first. What changed in only one of them is in its own change log:
 
 - 🖥️ [Desktop app](CHANGELOG-Python.md)
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
+
+## [3.6.3] – 2026-12-30
+
+### Added – Five new languages: Indonesian, Vietnamese, Thai, Bengali and Urdu
+- **22 languages instead of 17:** the program now also speaks Bahasa Indonesia, Tiếng Việt, ไทย, বাংলা, اردو. So do the apps for Android and iPhone and the browser extension, and each language has its own README.
+- **Fetched with one click:** you find them under “Settings → General → Manage languages …”. A new installation ticks the language of your system by itself.
+- **Urdu from right to left:** windows, lists and buttons are mirrored, as they are for Arabic. Fonts for Thai, Bengali and Urdu come with the program, so no letter ends up as an empty box. Arabic gains from it: rows of buttons now begin on the right, and arrows and magnifying glasses no longer cover the text.
+- **The Setup speaks your language:** installing on Windows and Linux now works in all 22 languages, until now only in German or English. The note in the Mac download is there in every language too.
+- **Nothing left out:** the five new languages also have the wiki, the change logs and every page on GitHub. If a wording sounds odd, tell us; corrections are welcome.
 
 ## [3.6.0] – 2026-12-30
 

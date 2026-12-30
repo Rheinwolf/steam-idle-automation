@@ -20,6 +20,7 @@ object Texts {
         val known = context.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }
         val tag = when (locale.language) {
             "pt" -> "pt-BR"
+            "in" -> "id" // Android's old name for Indonesian
             "zh" -> if (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN"
             else -> locale.language
         }

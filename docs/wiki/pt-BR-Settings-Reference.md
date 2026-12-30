@@ -9,7 +9,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 |---|---|---|
 | `api_key` | vazio | chave da Steam Web API (opcional, 32 caracteres) |
 | `steam_id` | auto | seu SteamID64 de 17 dígitos |
-| `language` | auto | idioma do programa: vazio = idioma do sistema (senão inglês), ou um de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; vale depois de reiniciar (1.4.0) |
+| `language` | auto | idioma do programa: vazio = idioma do sistema (senão inglês), ou um de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; vale depois de reiniciar (1.4.0) |
 | `language_autofetch` | sim | Baixar idiomas que faltam automaticamente. O idioma escolhido, um desatualizado após uma atualização e o de um celular que pedir. Desligado: só quando você mandar. (3.6.0) |
 | `setup_show` | `first` | Mostrar o assistente de configuração: `first` (Só na primeira vez), `always` (A cada início), `never` (Nunca). Ele percorre as configurações mais importantes passo a passo. Nunca abre sozinho ao iniciar com o computador ou após uma atualização. (2.9.1) |
 | `steam_path` | auto | pasta da Steam |
@@ -874,7 +874,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `dl_keep` | 365 | Downloads do Steam – Manter a lista por … dias (0 = para sempre) [0–3650] (3.4.6) |
 | `dl_desktop` | sim | Downloads do Steam – Mensagem neste PC (3.4.6) |
 | `dl_phone` | sim | Downloads do Steam – Mensagem no celular (3.4.6) |
-| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | jogos salvos (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Procurar também os saves deles (recomendado) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Jogos que você mesmo adicionou à Steam (2.5.5) |
 | `savegame_nonsteam_hidden` | true | Também os ocultos na Steam (2.5.5) |

@@ -4,6 +4,12 @@
 
 Якщо версії тут немає, у цій програмі нічого не змінилося.
 
+## [3.6.3] – 2026-12-30
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### Виправлено – Мови залишаються, моди з від'єднаного диска не губляться, програми запускаються надійно

@@ -5,6 +5,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueNotifier;
+
 import 'languages.dart';
 
 /// "de, FR,xx" → {en, de, fr}: only languages this Setup carries, English always (v3.6.0).
@@ -28,7 +30,7 @@ class SetupInfo {
     required this.version,
     required this.arch,
     required this.osName,
-    required this.german,
+    this.language = 'en',
     this.payload = '',
     this.selfTest = false,
     this.autopilot = false,
@@ -40,7 +42,9 @@ class SetupInfo {
   /// `x64` or `arm64` – the build this PC gets.
   final String arch;
   final String osName;
-  final bool german;
+
+  /// Language of the window at the start, one of `languages.dart`.
+  final String language;
   final String payload;
   final bool selfTest;
 
@@ -129,6 +133,9 @@ class InstallEvent {
 abstract class SetupBackend {
   SetupInfo get info;
 
+  /// v3.6.3: what the window speaks; the welcome page switches it.
+  late final ValueNotifier<String> windowLanguage = ValueNotifier(info.language);
+
   /// Looks at the PC: installed versions, folders, running programs.
   Future<List<AppState>> detect();
 
@@ -162,7 +169,7 @@ abstract class SetupBackend {
 /// Pretend PC for previews (web build) and widget tests.
 class DemoBackend extends SetupBackend {
   DemoBackend({SetupInfo? info, this.speed = 1.0, this.fails})
-    : info = info ?? const SetupInfo(version: '1.2.3', arch: 'arm64', osName: 'Windows 11 Pro', german: true);
+    : info = info ?? const SetupInfo(version: '1.2.3', arch: 'arm64', osName: 'Windows 11 Pro', language: 'de');
 
   @override
   final SetupInfo info;

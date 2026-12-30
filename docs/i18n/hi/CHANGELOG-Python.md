@@ -4,6 +4,12 @@
 
 जो संस्करण यहाँ नहीं है, उसमें इस प्रोग्राम में कोई बदलाव नहीं है।
 
+## [3.6.3] – 2026-12-30
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
+
 ## [3.6.2] – 2026-12-30
 
 ### ठीक किया गया – भाषाएँ बनी रहती हैं, निकाली गई ड्राइव के मॉड नहीं खोते, प्रोग्राम भरोसे से शुरू होते हैं
