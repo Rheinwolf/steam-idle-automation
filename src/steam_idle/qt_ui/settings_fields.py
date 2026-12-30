@@ -14,7 +14,7 @@ from typing import Any, Callable, Mapping, Optional
 from .. import config as cfg
 from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
-from .. import addons, bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
+from .. import addons, bundles, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, hidden_games, game_news, gone_games, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..freepackages import STEAM_FREE_HOURLY_LIMIT
@@ -290,6 +290,10 @@ def _trophy_tells(s: Settings) -> bool:
 
 def _gone_tells(s: Settings) -> bool:
     return s.gone_on and s.gone_tell != gone_games.NONE
+
+
+def _players_tells(s: Settings) -> bool:
+    return s.players_on and s.players_tell != players_now.NONE
 
 
 def _addon_tells(s: Settings) -> bool:
@@ -1118,6 +1122,34 @@ GROUPS: tuple[Group, ...] = (
             switch("lo_desktop", "ev_desktop", needs=on("lo_notice")),
         ), advanced=True),
     )),
+    # v3.5.2
+    Group("players", "players_title", "PEOPLE", (
+        Section(items=(
+            Part("players", ("gone_show", "trophy_look")),
+            switch("players_on", hint="players_on_hint"),
+            choice("players_tell", (("none", "gone_tell_none"), ("wake", "players_tell_wake"), ("fall", "players_tell_fall"), ("both", "players_tell_both")), "gone_tell", needs=on("players_on")),
+            choice("players_order", (*_pairs("players_order_", players_now.ORDERS[:3]), ("name", "gone_order_name"), ("hours", "gone_order_hours")), "gone_order"),
+            switch("players_played"),
+        ), hint="players_hint"),
+        Section(items=(
+            number("players_tiny", *players_now.LIMITS["players_tiny"][1:]),
+            number("players_big", *players_now.LIMITS["players_big"][1:], 100),
+            number("players_rise", *players_now.LIMITS["players_rise"][1:], 10),
+            number("players_fall", *players_now.LIMITS["players_fall"][1:], 5),
+            number("players_least", *players_now.LIMITS["players_least"][1:], hint="players_least_hint"),
+            number("players_days", *players_now.LIMITS["players_days"][1:], hint="players_days_hint"),
+            number("players_sure", *players_now.LIMITS["players_sure"][1:], hint="players_sure_hint"),
+            number("players_hours", *players_now.LIMITS["players_hours"][1:], label="trophy_hours", needs=on("players_on")),
+            number("players_batch", *players_now.LIMITS["players_batch"][1:], 10, hint="players_batch_hint", needs=on("players_on")),
+            number("players_pause", *players_now.NUMBERS["players_pause"][1:], 0.5, label="trophy_pause", digits=1),
+            switch("players_tools"),
+            switch("players_family", "pile_family"),
+            Field("players_skip", IDS, "trophy_skip", "trophy_skip_hint", clean=play_detect.parse_ignore_list),
+            number("players_keep", *players_now.LIMITS["players_keep"][1:]),
+            switch("players_desktop", "ev_desktop", needs=_players_tells),
+            switch("players_phone", "ev_phone", needs=_players_tells),
+        ), advanced=True),
+    )),
     # v3.2.4
     Group("news", "gn_title", "DOCUMENT", (
         Section(items=(
@@ -1734,6 +1766,7 @@ GROUPS: tuple[Group, ...] = (
             choice("remote_gone", _pairs("ph_friends_", phones.FRIENDS), "ph_gone", "ph_gone_hint"),
             choice("remote_addons", _pairs("ph_friends_", phones.FRIENDS), "ph_addons", "ph_addons_hint"),
             choice("remote_launch", _pairs("ph_friends_", phones.FRIENDS), "ph_launch", "ph_launch_hint"),
+            choice("remote_players", _pairs("ph_friends_", phones.FRIENDS), "ph_players", "ph_players_hint"),
             choice("remote_steam_check", _pairs("ph_friends_", phones.FRIENDS), "ph_check", "ph_check_hint"),
             choice("remote_paid", _pairs("ph_friends_", phones.FRIENDS), "ph_paid", "ph_paid_hint"),
             switch("remote_phone_note", "ph_note"),
@@ -2222,7 +2255,7 @@ GROUPS: tuple[Group, ...] = (
 AREAS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("set_area_account", ("account", "accounts", "family")),
     ("nav_idle", ("achievements", "rank", "friends", "level", "invisible", "free", "cards", "schedule", "other_device", "events", "giveaways", "releases", "wishes", "news", "tripwire", "net", "steam_check", "power", "cost", "paid", "morning")),
-    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
+    ("set_area_library", ("library", "folders", "save_guard", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "review", "cache", "watch", "sale", "swap", "buy", "editor")),
     ("set_area_program", ("look", "rgb", "program", "updates", "security")),
     ("set_area_access", ("remote", "chat", "same", "push", "outlets", "phone_login", "ai", "browser", "cli")),
 )

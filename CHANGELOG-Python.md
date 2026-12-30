@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.2] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +38 (`tests/test_players.py`, `tests/test_qt_players.py`)
+
 ## [3.5.1] – 2026-12-30
 
 ### Fixed – Launch options stay whole, passwords stay hidden, and no DLC is left out

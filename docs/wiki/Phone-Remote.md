@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## How many people are playing your games right now (3.5.2)
+
+- **On Android and iPhone:** the same list with search and filter, also in the demo. Hidden games stay out.
+- The phone gets the names of your games, how many people are playing them and your own hours. Hidden games stay out.
+
 ## See, change and get back the launch options of all your games (3.5.0)
 
 - **On Android and iPhone, only to read:** a launch option can start any program, so no phone can change one. Passwords and keys in them are blacked out before the PC sends them.

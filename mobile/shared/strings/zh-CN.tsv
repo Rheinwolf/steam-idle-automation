@@ -1654,6 +1654,35 @@ ln_err_nofile	存放启动选项的 Steam 文件不存在或无法读取。
 ln_err_changed	Steam 的文件与预期不同，未做改动。
 ln_err_write	无法写入 Steam 的文件。文件保持原样，修改继续等待。
 ln_err_running	Steam 仍在运行。请先关闭，否则它会覆盖修改。
+pn_title	玩家人数
+pn_hint	此刻全世界有多少人在玩你的游戏。Steam 只提供当前人数。平常人数和最高值来自本程序自己的记录，因此会一天比一天准确。
+pn_look	立即查询 Steam
+pn_reading	正在查询 Steam …
+pn_progress	正在查询 Steam：%1$s / %2$s 个游戏
+pn_at	数据时间：%1$s。
+pn_never	尚未查询 Steam。
+pn_empty	这里还没有内容。
+pn_sum	当前玩家：你的 %2$s 款游戏中共 %1$s 人。
+pn_sum_empty	空无一人的游戏：%1$s 款。
+pn_sum_alone	你的电脑就是整个社区的游戏：%1$s 款。
+pn_waiting	与平常相差很大，等第二次查看确认：%1$s。
+pn_usual	平常
+pn_peak	最高值
+pn_show_all	全部
+pn_show_news	最近发现
+pn_state_crowd	人山人海
+pn_state_alive	有人气
+pn_state_tiny	寥寥无几
+pn_state_alone	只有你
+pn_state_empty	空无一人
+pn_state_unknown	Steam 不统计
+pn_state_wake	正在苏醒
+pn_state_fall	正在沉寂
+pn_err_nogames	游戏库尚未加载。
+pn_err_net	Steam 没有响应。程序稍后会重试。
+pn_err_limit	Steam 暂时收到了太多查询。15 分钟后可以继续。
+pn_err_changed	Steam 的回答本程序无法理解，稍后会再试。
+pn_phone	电脑向 Steam 查询并发来列表。这部手机不会保存。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

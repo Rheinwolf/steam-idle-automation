@@ -288,6 +288,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone nur zum Lesen:** Eine Startoption kann jedes Programm starten, deshalb kann kein Handy eine ändern. Passwörter und Schlüssel darin schwärzt der PC, bevor er sie schickt.
 - Du öffnest sie mit dem Knopf „Startoptionen“ auf der Seite „Statistik“. Steam wird nichts gefragt, alles passiert in einer Datei auf diesem PC.
 
+## 👥 Wie viele Menschen deine Spiele gerade spielen (3.5.2)
+
+- **Ein Blick in jede Lobby:** „Spielerzahlen“ zeigt für deine ganze Bibliothek, wie viele Menschen jedes Spiel in diesem Moment laufen haben, mit Suche, Filter und als CSV-Tabelle.
+- **Von überfüllt bis ausgestorben:** Jedes Spiel verrät, wie lebendig es ist. Spiele ohne eine einzige Seele sind markiert, ebenso die, in denen dein idlender PC die ganze Community ist. Zählt Steam ein Spiel nicht, steht das da und keine Null.
+- **Was üblich ist:** Steam verrät immer nur die aktuelle Zahl. Deshalb notiert das Programm den besten Wert jedes Tages und zeigt nach drei Tagen, ob mehr oder weniger Menschen spielen als sonst, dazu den höchsten Wert, den es gesehen hat.
+- **Wenn ein Spiel aufwacht oder einschläft:** Auf Wunsch bekommst du eine Meldung, am PC, am Handy oder in Discord. Sie zählt erst, wenn ein zweiter Blick Stunden später dasselbe sagt, denn um vier Uhr morgens ist jedes Spiel still. Ab Werk aus.
+- **Auf Android und iPhone:** dieselbe Liste mit Suche und Filter, auch in der Demo. Ausgeblendete Spiele bleiben draußen.
+- Du öffnest sie mit dem Knopf „Spielerzahlen“ auf der Seite „Statistik“. Es braucht weder Schlüssel noch Anmeldung. Steam antwortet je Anfrage nur für ein Spiel, deshalb wird eine große Bibliothek in Häppchen über den Tag verteilt abgefragt; wie oft und wie schnell, bestimmst du.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

@@ -35,7 +35,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping, Optional
 
-from . import account_switch, addons, cache_store, card_log, card_watch, config as cfg, downloads, game_news, gone_games, inventory_log, launch_options, limit_watch, milestones, paid_prices, perfect_games, play_diary, play_history, safe_store, secret_box, shame_pile, shot_guard, steam_check, steam_level, trophies, wish_prices
+from . import account_switch, addons, cache_store, card_log, card_watch, config as cfg, downloads, game_news, gone_games, inventory_log, launch_options, limit_watch, milestones, paid_prices, perfect_games, play_diary, play_history, players_now, safe_store, secret_box, shame_pile, shot_guard, steam_check, steam_level, trophies, wish_prices
 from .debug_log import dlog_info, dlog_warn
 
 if TYPE_CHECKING:
@@ -275,6 +275,7 @@ JSON_RULES: dict[str, Callable[[Any, Any, bool], Any]] = {
     "gone_games.json": gone_games.merge,
     "addons.json": addons.merge,
     "launch_options.json": launch_options.merge,
+    "players_now.json": players_now.merge,
     "tripwire.json": _tripwire,
     "market_watch.json": _watch_list,
     "net_watch.json": lambda a, b, newer: b if newer else a,     # one outage, never half of two

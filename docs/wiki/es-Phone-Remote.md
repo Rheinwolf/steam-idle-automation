@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Cuántas personas juegan ahora mismo a tus juegos (3.5.2)
+
+- **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo. Los juegos ocultos no aparecen.
+- El móvil recibe los nombres de tus juegos, cuántas personas los juegan y tus horas. Los juegos ocultos quedan fuera.
+
 ## Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos (3.5.0)
 
 - **En Android y iPhone, solo para leer:** un parámetro de lanzamiento puede iniciar cualquier programa, así que ningún móvil puede cambiarlos. El PC tacha las contraseñas y claves antes de enviarlos.

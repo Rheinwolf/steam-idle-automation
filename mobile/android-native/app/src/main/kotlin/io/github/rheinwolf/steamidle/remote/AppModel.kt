@@ -88,6 +88,7 @@ import io.github.rheinwolf.steamidle.remote.core.PileAsk
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
+import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
@@ -631,6 +632,10 @@ class AppModel(
     /** The DLCs of the own games, for the phones the PC allows it (v3.4.9). */
     val addonsOn get() = has("addons") && status?.me?.addons == true
     suspend fun addons(ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.addons(ask, offset, limit, opened) }
+
+    /** How many people are playing the own games, for the phones the PC allows it (v3.5.2). */
+    val playersOn get() = has("players") && status?.me?.players == true
+    suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.players(ask, offset, limit, opened) }
 
     /** Steam's launch options, only to read, for the phones the PC allows it (v3.5.0). */
     val launchOn get() = has("launch") && status?.me?.launch == true

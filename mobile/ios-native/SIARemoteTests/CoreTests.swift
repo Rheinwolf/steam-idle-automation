@@ -1588,6 +1588,32 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "launch_look"]); XCTAssertTrue(try page().running)
     }
 
+    // v3.5.2: how many people are playing; nobody, not counted and not known yet are three different things
+    func testHowManyArePlaying() {
+        XCTAssertEqual(PlayersAsk(show: PlayersAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")
+        let items: [JSON] = [["appid": 7, "name": "X", "state": "crowd", "mood": "wake", "n": 300, "usual": 100, "peak": 900, "peak_at": 4, "at": 5, "minutes": 90], ["appid": 8, "state": "empty", "n": 0, "usual": 0], ["appid": 9, "state": "dancing", "mood": "odd"],
+                             ["appid": 7, "state": "wake", "n": 87, "usual": 640, "at": 3]]
+        let p = PlayersPage(["at": 5, "running": true, "done": 3, "todo": 9, "error": "changed", "players": 3_000_000_000, "waiting": 2, "counts": ["all": 3, "crowd": 1, "empty": 1, "unknown": 1, "wake": 1, "news": 4] as JSON, "total": 4, "items": items])
+        XCTAssertTrue(p.running); XCTAssertEqual(p.error, "changed"); XCTAssertEqual([p.done, p.todo, p.players, p.waiting], [3, 9, 3_000_000_000, 2]); XCTAssertEqual(PlayersAsk.shows.map { p.counts[$0] }, [3, 1, 0, 0, 0, 1, 1, 1, 0, 4])
+        XCTAssertEqual(p.items.map(\.state), ["crowd", "empty", "unknown", "wake"]); XCTAssertEqual(p.items.map(\.change), [200, nil, nil, -86]); XCTAssertEqual(p.items.map(\.n), [300, 0, -1, 87]); XCTAssertEqual(p.items[2].mood, ""); XCTAssertEqual(Set(p.items.map(\.id)).count, 4)
+        XCTAssertEqual(PlayersPage([:]).error, ""); XCTAssertEqual(PlayersPage(["error": "new one"]).error, "net"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).players)
+        XCTAssertEqual(Route(url: Route.players.url), .players)
+    }
+
+    func testHowManyArePlayingInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: PlayersAsk = PlayersAsk()) throws -> PlayersPage { PlayersPage(try own.answer("GET", "players?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in PlayersAsk.shows {
+            let p = try page(PlayersAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(p.items.count, p.total); XCTAssertGreaterThan(p.total, 0)
+        }
+        let all = try page()
+        XCTAssertEqual(all.total, PlayersAsk.states.reduce(0) { $0 + (all.counts[$1] ?? 0) }); XCTAssertEqual(all.players, all.items.reduce(0) { $0 + max(0, $1.n) }); XCTAssertEqual(all.items.map(\.n), all.items.map(\.n).sorted(by: >))
+        XCTAssertTrue(try page(PlayersAsk(show: PlayersAsk.news)).items.allSatisfy { $0.news && $0.at > 0 }); XCTAssertEqual(try page(PlayersAsk(words: "GOAT")).items.map(\.name), ["Goat Accountant"])
+        _ = try own.answer("POST", "action", ["action": "players_look"]); XCTAssertTrue(try page().running)
+        _ = try own.answer("POST", "action", ["action": "players_stop"]); XCTAssertFalse(try page().running)
+    }
+
     // v3.4.7: games that can no longer be bought; a day nobody knows stays unknown
     func testWhatIsNoLongerForSale() {
         XCTAssertEqual(GoneAsk(show: GoneAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")

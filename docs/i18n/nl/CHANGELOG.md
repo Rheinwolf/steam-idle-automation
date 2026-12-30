@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.5.2] – 2026-12-30
+
+### Nieuw – Hoeveel mensen jouw games nu spelen
+- **Een blik in elke lobby:** “Spelersaantallen” toont voor je hele bibliotheek hoeveel mensen elke game op dit moment open hebben, met zoeken, een filter en als CSV-tabel.
+- **Van druk tot uitgestorven:** elke game laat zien hoe levend hij is. Games zonder één levende ziel zijn gemarkeerd, en ook die waarin jouw pc de hele community is. Telt Steam een game niet, dan staat dat er in plaats van een nul.
+- **Wat gebruikelijk is:** Steam noemt alleen het huidige aantal. Daarom noteert het programma het beste aantal van elke dag en laat het na drie dagen zien of er meer of minder mensen spelen dan anders, plus het hoogste aantal dat het heeft gezien.
+- **Als een game wakker wordt of in slaap valt:** als je wilt krijg je een melding, op de pc, de telefoon of Discord. Die telt pas als een tweede blik uren later hetzelfde zegt, want om vier uur 's nachts is elke game stil. Standaard uit.
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo. Verborgen games blijven erbuiten.
+- Je opent het met de knop “Spelersaantallen” op de pagina “Statistieken”. Er is geen sleutel of aanmelding nodig. Steam antwoordt per vraag voor één game, dus een grote bibliotheek wordt in kleine porties over de dag verdeeld opgevraagd; hoe vaak en hoe snel bepaal jij.
+
 ## [3.5.0] – 2026-12-30
 
 ### Nieuw – De opstartopties van al je games zien, wijzigen en terughalen

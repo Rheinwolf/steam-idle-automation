@@ -1654,6 +1654,35 @@ ln_err_nofile	Steams Datei mit den Startoptionen fehlt oder lässt sich nicht le
 ln_err_changed	Steams Datei sieht anders aus als erwartet. Sie blieb unberührt.
 ln_err_write	Steams Datei ließ sich nicht schreiben. Sie ist unverändert, die Änderung wartet weiter.
 ln_err_running	Steam läuft noch. Beende es zuerst, sonst überschreibt es die Änderung wieder.
+pn_title	Spielerzahlen
+pn_hint	Wie viele Menschen auf der ganzen Welt deine Spiele in diesem Moment spielen. Steam verrät immer nur die aktuelle Zahl. Was üblich ist und der Höchstwert stammen aus den eigenen Notizen dieses Programms und werden deshalb mit jedem Tag besser.
+pn_look	Jetzt bei Steam nachsehen
+pn_reading	Steam wird gefragt …
+pn_progress	Steam wird gefragt: %1$s von %2$s Spielen
+pn_at	Stand: %1$s.
+pn_never	Steam wurde noch nicht gefragt.
+pn_empty	Hier steht noch nichts.
+pn_sum	Spieler gerade: %1$s in %2$s deiner Spiele.
+pn_sum_empty	Spiele ohne eine Menschenseele: %1$s.
+pn_sum_alone	Spiele, in denen dein PC die ganze Community ist: %1$s.
+pn_waiting	Weit weg vom Üblichen, ein zweiter Blick entscheidet: %1$s.
+pn_usual	Üblich
+pn_peak	Höchstwert
+pn_show_all	Alle
+pn_show_news	Zuletzt bemerkt
+pn_state_crowd	Volles Haus
+pn_state_alive	Lebendig
+pn_state_tiny	Kaum jemand
+pn_state_alone	Nur du
+pn_state_empty	Niemand
+pn_state_unknown	Steam zählt nicht mit
+pn_state_wake	Wacht auf
+pn_state_fall	Schläft ein
+pn_err_nogames	Die Bibliothek ist noch nicht geladen.
+pn_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
+pn_err_limit	Steam hat für den Moment genug Fragen. In 15 Minuten geht es weiter.
+pn_err_changed	Steam hat anders geantwortet, als dieses Programm es versteht. Es versucht es später noch einmal.
+pn_phone	Dein PC fragt Steam und schickt die Liste. Dieses Handy speichert nichts davon.
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

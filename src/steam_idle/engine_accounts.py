@@ -99,7 +99,7 @@ class AccountsMixin:
         return any(self.stop_tools[name][1]() for name in TOOLS if name in self.stop_tools)
 
     def _account_unfinished(self) -> bool:
-        return bool(self.runners or self.loading or self.free.working or self._card_loading or self.wishes.running or self.save_guard.running or self.shot_guard.running or self.level.running or self.trophies.running or self.gone.running or self.addons.running or self.steam_check.running
+        return bool(self.runners or self.loading or self.free.working or self._card_loading or self.wishes.running or self.save_guard.running or self.shot_guard.running or self.level.running or self.trophies.running or self.gone.running or self.addons.running or self.players.running or self.steam_check.running
                     or self._other_busy or self._account_tools() or self._account_waits())
 
     def _accounts_tick(self) -> None:
@@ -234,6 +234,7 @@ class AccountsMixin:
         self.downloads.other_account()
         self.gone.other_account()
         self.addons.other_account()
+        self.players.other_account()
         self.launch.other_account()
         self.level.other_account()
         self.steam_check.other_account()

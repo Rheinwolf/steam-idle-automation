@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.2] – 2026-12-30
+
+### Added – How many people are playing your games right now
+- **A look into every lobby:** “Player numbers” shows for your whole library how many people have each game running at this moment, with a search, a filter and as a CSV table.
+- **From crowded to deserted:** every game says how alive it is. Games without a single soul are marked, and so are those in which your idling PC is the whole community. If Steam does not count a game, it says so instead of showing a zero.
+- **What is usual:** Steam only ever tells the current number. The program therefore notes the best number of each day and, after three days, shows whether more or fewer people are playing than usual, and the highest number it has seen.
+- **When a game wakes up or falls asleep:** if you like, you get a message, on the PC, the phone or Discord. It counts only when a second look some hours later says the same, because at four in the morning every game is quiet. Off unless you switch it on.
+- **On Android and iPhone:** the same list with search and filter, also in the demo. Hidden games stay out.
+- You open it with the button “Player numbers” on the page “Statistics”. Neither a key nor a login is needed. Steam answers for one game per question, so a big library is asked in small portions spread over the day; how often and how fast is up to you.
+
 ## [3.5.0] – 2026-12-30
 
 ### Added – See, change and get back the launch options of all your games

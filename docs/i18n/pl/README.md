@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.4.9 | Zobacz, których DLC brakuje twoim grom i ile kosztują | ✅ |
 | 3.5.0 | Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier | ✅ |
 | 3.5.1 | Opcje uruchamiania pozostają całe, hasła ukryte, a żadnego DLC nie brakuje | ✅ |
+| 3.5.2 | Ile osób gra teraz w twoje gry | ✅ |
 
 ## Społeczność
 

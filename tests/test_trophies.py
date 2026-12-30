@@ -539,7 +539,7 @@ class OldSettingsTest(unittest.TestCase):
     def test_the_steam_check_gets_the_new_question_once(self):
         for data, wanted in (({"sc_probes": ["page", "counts"]}, ["page", "counts", "trophies"]), ({"sc_probes": ["page"]}, ["page"]),
                              ({"sc_probes": ["page", "counts"], "trophy_on": False}, ["page", "counts"]),
-                             ({"sc_probes": ["price", "counts"]}, ["price", "dlcs", "counts", "trophies"]), ({"sc_probes": ["price"], "addon_on": True}, ["price"])):
+                             ({"sc_probes": ["price", "counts"]}, ["price", "dlcs", "players", "counts", "trophies"]), ({"sc_probes": ["price"], "addon_on": True, "players_on": True}, ["price"])):
             with tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / "config.json"
                 path.write_text(json.dumps(data), encoding="utf-8")

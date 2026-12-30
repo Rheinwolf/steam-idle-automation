@@ -1654,6 +1654,35 @@ ln_err_nofile	Il file di Steam con le opzioni di avvio manca o non è leggibile.
 ln_err_changed	Il file di Steam è diverso dal previsto. Non è stato toccato.
 ln_err_write	Impossibile scrivere il file di Steam. È invariato, la modifica resta in attesa.
 ln_err_running	Steam è ancora aperto. Chiudilo prima, altrimenti sovrascriverebbe la modifica.
+pn_title	Numero di giocatori
+pn_hint	Quante persone in tutto il mondo stanno giocando ai tuoi giochi in questo momento. Steam dice solo il numero attuale. Il valore abituale e il massimo vengono dagli appunti di questo programma e quindi migliorano ogni giorno.
+pn_look	Chiedi ora a Steam
+pn_reading	Richiesta a Steam in corso …
+pn_progress	Richiesta a Steam: %1$s giochi su %2$s
+pn_at	Dati del %1$s.
+pn_never	Steam non è ancora stato interrogato.
+pn_empty	Qui non c'è ancora nulla.
+pn_sum	Giocatori in questo momento: %1$s in %2$s dei tuoi giochi.
+pn_sum_empty	Giochi senza anima viva: %1$s.
+pn_sum_alone	Giochi in cui il tuo PC è l'intera community: %1$s.
+pn_waiting	Lontani dal solito, decide un secondo sguardo: %1$s.
+pn_usual	Di solito
+pn_peak	Massimo visto
+pn_show_all	Tutti
+pn_show_news	Notati di recente
+pn_state_crowd	Affollato
+pn_state_alive	Vivo
+pn_state_tiny	Quasi nessuno
+pn_state_alone	Solo tu
+pn_state_empty	Nessuno
+pn_state_unknown	Steam non lo conta
+pn_state_wake	Si risveglia
+pn_state_fall	Si addormenta
+pn_err_nogames	La libreria non è ancora caricata.
+pn_err_net	Steam non ha risposto. Il programma riproverà più tardi.
+pn_err_limit	Steam ha avuto abbastanza richieste per ora. Si può continuare tra 15 minuti.
+pn_err_changed	Steam ha risposto in un modo che questo programma non capisce. Riproverà più tardi.
+pn_phone	Il tuo PC chiede a Steam e invia l'elenco. Questo telefono non salva nulla.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

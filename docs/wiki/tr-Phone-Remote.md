@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Şu anda oyunlarını kaç kişi oynuyor (3.5.2)
+
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var. Gizli oyunlar dışarıda kalır.
+- Telefon oyunlarının adlarını, kaç kişinin oynadığını ve kendi saatlerini alır. Gizli oyunlar dışarıda kalır.
+
 ## Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir (3.5.0)
 
 - **Android ve iPhone'da yalnızca okumak için:** bir başlatma seçeneği herhangi bir programı açabilir, bu yüzden hiçbir telefon onu değiştiremez. Bilgisayar, parolaları ve anahtarları göndermeden önce karartır.

@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, launch_desk, launch_options, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, gone_desk, gone_games, idle_review, launch_desk, launch_options, market, note_bundle, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from steam_idle.game_news_desk import NewsDesk  # noqa: E402
@@ -147,6 +147,7 @@ class FakeBridge:
         self.gone = self._gone()
         self.addons = self._addons()
         self.launch = self._launch()
+        self.players = self._players()
         level = steam_level.Standing(58, 20_100, 91, 9200, 700, 620, 412)                          # v3.3.5: an invented level over the same made-up sets of cards
         self.level = steam_level_desk.LevelDesk(lambda: account, lambda: Translator("en"), SimpleNamespace(get=lambda: self.buy, stop=self.buy.stop), log=self.feed.append, post=lambda fn: fn(),
                                                 changed=lambda: None, name=lambda appid: dict(GAMES).get(appid, ""), owner=lambda _s: ME, fetch=lambda *_: level)
@@ -638,6 +639,22 @@ class FakeBridge:
     def remote_addons(self, ask: dict) -> dict:
         return remote_addons.answer(self.addons, ask)
 
+    def _players(self) -> players_desk.PlayersDesk:
+        """v3.5.2: invented player numbers for these games, with five quiet days before; the rules are those of the program."""
+        now, s = time.time(), Settings(language="en", steam_id=ME, players_pause=0.5, players_sure=0)
+        numbers: dict = {appid: 40 * 3 ** (i % 7) for i, (appid, _name) in enumerate(GAMES)}
+        numbers.update({GAMES[1][0]: 48_211, GAMES[2][0]: 60, GAMES[3][0]: 0, GAMES[4][0]: None, GAMES[5][0]: 1, GAMES[6][0]: 7})
+        book, before = players_now.Book(), {GAMES[1][0]: 12_900, GAMES[2][0]: 640}
+        for back in range(5, 0, -1):
+            for appid, n in numbers.items():
+                book.learn(appid, before.get(appid, n), now - back * 86_400, players_now.options_from(s))
+        players_now.save(Path(self.folder.name) / players_now.FILE, book)
+        return players_desk.PlayersDesk(lambda: s, lambda: Translator("en"), games=lambda: [Game(a, n, 45 * i) for i, (a, n) in enumerate(GAMES)], log=self.feed.append, post=lambda fn: fn(), changed=lambda: None,
+                                        ours=lambda: {GAMES[5][0]}, fetch=numbers.get)
+
+    def remote_players(self, ask: dict) -> dict:
+        return remote_players.answer(self.players, ask)
+
     def _launch(self) -> launch_desk.LaunchDesk:
         """v3.5.0: a made-up file of Steam with a few launch options; it is read by the program itself, and one change waits because Steam "is running"."""
         text = {GAMES[0][0]: "-novid +fps_max 144", GAMES[2][0]: "-windowed -windowed", GAMES[5][0]: "+connect 192.0.2.7 +password hunter2", GAMES[7][0]: "PROTON_LOG=1 %command%"}
@@ -717,6 +734,8 @@ class FakeBridge:
             return self.gone.action(action)
         if action.startswith("addon_"):
             return self.addons.action(action)
+        if action.startswith("players_"):
+            return self.players.action(action)
         if action.startswith("launch_"):
             return self.launch.action(action)
         if action.startswith("pile_"):

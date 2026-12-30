@@ -1013,6 +1013,17 @@ final class AppModel {
     /// `addon_look` or `addon_stop`; the page itself shows what happens.
     func addonDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
 
+    /// How many people are playing the own games, for the phones the PC allows it (v3.5.2).
+    var playersOn: Bool { ping?.canPlayers == true && status?.me?.players == true }
+
+    func players(_ ask: PlayersAsk, offset: Int, limit: Int, opened: Bool) async -> PlayersPage? {
+        guard let pc = current, playersOn, let p = try? await api(pc).players(ask, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `players_look` or `players_stop`; the page itself shows what happens.
+    func playersDo(_ action: String) async -> Bool { await roomAction(action, [:]) }
+
     /// Steam's launch options, only to read, for the phones the PC allows it (v3.5.0).
     var launchOn: Bool { ping?.canLaunch == true && status?.me?.launch == true }
 

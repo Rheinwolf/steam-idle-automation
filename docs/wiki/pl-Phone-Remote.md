@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Ile osób gra teraz w twoje gry (3.5.2)
+
+- **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrem, także w wersji demo. Ukryte gry są pominięte.
+- Telefon dostaje nazwy twoich gier, liczbę grających i twoje godziny. Ukryte gry pozostają poza listą.
+
 ## Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier (3.5.0)
 
 - **Na Androidzie i iPhonie tylko do odczytu:** opcja uruchamiania może włączyć dowolny program, więc żaden telefon nie może jej zmienić. PC zaczernia hasła i klucze, zanim je wyśle.

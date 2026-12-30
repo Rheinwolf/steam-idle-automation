@@ -1654,6 +1654,35 @@ ln_err_nofile	起動オプションの入った Steam のファイルがない�
 ln_err_changed	Steam のファイルが想定と違います。手を加えていません。
 ln_err_write	Steam のファイルに書き込めませんでした。ファイルは元のままで、変更は引き続き待機します。
 ln_err_running	Steam がまだ動いています。先に終了しないと、変更が上書きされます。
+pn_title	プレイヤー数
+pn_hint	あなたのゲームを今この瞬間に世界で何人が遊んでいるか。Steam が教えるのは現在の人数だけです。普段の人数と最高値はこのプログラム自身の記録によるもので、日ごとに正確になります。
+pn_look	今すぐ Steam に問い合わせる
+pn_reading	Steam に問い合わせ中 …
+pn_progress	Steam に問い合わせ中：%2$s 本中 %1$s 本
+pn_at	%1$s 時点。
+pn_never	Steam にはまだ問い合わせていません。
+pn_empty	まだ何もありません。
+pn_sum	現在のプレイヤー: あなたのゲーム %2$s 本で %1$s 人。
+pn_sum_empty	人っ子ひとりいないゲーム: %1$s 本。
+pn_sum_alone	あなたの PC がコミュニティのすべてであるゲーム: %1$s 本。
+pn_waiting	普段と大きく違い、2 回目の確認で決まるもの: %1$s 本。
+pn_usual	普段
+pn_peak	最高値
+pn_show_all	すべて
+pn_show_news	最近の動き
+pn_state_crowd	大にぎわい
+pn_state_alive	活気あり
+pn_state_tiny	ほとんどいない
+pn_state_alone	あなただけ
+pn_state_empty	誰もいない
+pn_state_unknown	Steam は数えていない
+pn_state_wake	目を覚ました
+pn_state_fall	眠りかけ
+pn_err_nogames	ライブラリがまだ読み込まれていません。
+pn_err_net	Steam から応答がありません。あとで再試行します。
+pn_err_limit	Steam への問い合わせが多すぎました。15 分後に続けられます。
+pn_err_changed	Steam の答えをこのプログラムは理解できませんでした。後でもう一度試します。
+pn_phone	PC が Steam に問い合わせて一覧を送ります。このスマホには保存されません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

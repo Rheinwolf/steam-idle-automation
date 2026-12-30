@@ -490,6 +490,8 @@ enum Route: Hashable {
     case addons
     /// Steam's launch options (v3.5.0).
     case launch
+    /// How many people are playing the own games (v3.5.2).
+    case players
     /// The Steam level and the cheapest way to the next one (v3.3.5).
     case level
     /// Does Steam still answer the PC as expected (v3.3.7)?
@@ -535,6 +537,7 @@ enum Route: Hashable {
         case "gone": self = .gone
         case "addons": self = .addons
         case "launch": self = .launch
+        case "players": self = .players
         case "level": self = .level
         case "steamcheck": self = .steamcheck
         case "buy": self = .buy

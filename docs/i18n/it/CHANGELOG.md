@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.5.2] – 2026-12-30
+
+### Novità – Quante persone stanno giocando ai tuoi giochi in questo momento
+- **Uno sguardo in ogni lobby:** «Numero di giocatori» mostra per tutta la tua libreria quante persone hanno aperto ogni gioco in questo momento, con ricerca, filtro e come tabella CSV.
+- **Da affollato a deserto:** ogni gioco dice quanto è vivo. I giochi senza anima viva sono segnati, così come quelli in cui il tuo PC è l'intera comunità. Se Steam non conta un gioco, c'è scritto, al posto di uno zero.
+- **Che cosa è abituale:** Steam dice solo il numero attuale. Perciò il programma annota il numero migliore di ogni giorno e dopo tre giorni mostra se gioca più o meno gente del solito, insieme al massimo che ha visto.
+- **Quando un gioco si risveglia o si addormenta:** se vuoi ricevi un avviso, sul PC, sul telefono o su Discord. Conta solo se un secondo controllo ore dopo dice lo stesso, perché alle quattro del mattino ogni gioco è silenzioso. Spento di fabbrica.
+- **Su Android e iPhone:** lo stesso elenco con ricerca e filtro, anche nella demo. I giochi nascosti restano fuori.
+- Si apre con il pulsante «Numero di giocatori» nella pagina «Statistiche». Non servono né chiave né accesso. Steam risponde per un solo gioco a domanda, quindi una libreria grande viene interrogata a piccole porzioni durante il giorno; quanto spesso e quanto in fretta lo decidi tu.
+
 ## [3.5.0] – 2026-12-30
 
 ### Novità – Vedere, cambiare e recuperare le opzioni di avvio di tutti i tuoi giochi

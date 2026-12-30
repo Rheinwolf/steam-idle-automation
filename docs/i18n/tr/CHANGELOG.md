@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.2] – 2026-12-30
+
+### Yeni – Şu anda oyunlarını kaç kişi oynuyor
+- **Her lobiye bir bakış:** “Oyuncu sayıları”, bütün kütüphanen için her oyunu şu anda kaç kişinin açık tuttuğunu gösterir; arama, filtre ve CSV tablosuyla.
+- **Kalabalıktan ıssıza:** her oyun ne kadar canlı olduğunu söyler. Tek bir kişinin bile olmadığı oyunlar işaretlidir, bilgisayarının tüm topluluğu oluşturduğu oyunlar da. Steam bir oyunu saymıyorsa sıfır yerine bu yazar.
+- **Olağan olan:** Steam yalnızca o anki sayıyı söyler. Bu yüzden program her günün en iyi sayısını not eder ve üç gün sonra her zamankinden çok mu az mı kişinin oynadığını, ayrıca gördüğü en yüksek sayıyı gösterir.
+- **Bir oyun uyandığında veya uykuya daldığında:** istersen bilgisayarda, telefonda veya Discord'da bir bildirim alırsın. Ancak saatler sonraki ikinci bakış da aynısını söylerse sayılır, çünkü sabahın dördünde her oyun sessizdir. Başlangıçta kapalıdır.
+- **Android ve iPhone'da:** arama ve filtreyle aynı liste, demoda da var. Gizli oyunlar dışarıda kalır.
+- “İstatistikler” sayfasındaki “Oyuncu sayıları” düğmesiyle açarsın. Ne anahtar ne de oturum gerekir. Steam her soruda tek bir oyun için yanıt verir, bu yüzden büyük bir kütüphane güne yayılan küçük parçalar hâlinde sorulur; ne sıklıkta ve ne hızda olacağına sen karar verirsin.
+
 ## [3.5.0] – 2026-12-30
 
 ### Yeni – Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir

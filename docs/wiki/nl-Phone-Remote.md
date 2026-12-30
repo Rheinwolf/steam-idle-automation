@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Hoeveel mensen jouw games nu spelen (3.5.2)
+
+- **Op Android en iPhone:** dezelfde lijst met zoeken en filter, ook in de demo. Verborgen games blijven erbuiten.
+- De telefoon krijgt de namen van je games, hoeveel mensen ze spelen en je eigen uren. Verborgen games blijven erbuiten.
+
 ## De opstartopties van al je games zien, wijzigen en terughalen (3.5.0)
 
 - **Op Android en iPhone alleen om te lezen:** een opstartoptie kan elk programma starten, dus geen telefoon kan er een wijzigen. De pc maakt wachtwoorden en sleutels zwart voordat hij ze verstuurt.

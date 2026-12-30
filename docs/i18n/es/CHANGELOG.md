@@ -8,6 +8,16 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.5.2] – 2026-12-30
+
+### Nuevo – Cuántas personas juegan ahora mismo a tus juegos
+- **Un vistazo a cada sala:** «Número de jugadores» muestra para toda tu biblioteca cuántas personas tienen abierto cada juego en este momento, con búsqueda, filtro y como tabla CSV.
+- **De abarrotado a desierto:** cada juego dice lo vivo que está. Los juegos sin un alma están marcados, y también aquellos en los que tu PC es toda la comunidad. Si Steam no cuenta un juego, lo pone así en lugar de un cero.
+- **Lo habitual:** Steam solo dice el número actual. Por eso el programa anota el mejor número de cada día y, tras tres días, muestra si juega más o menos gente de lo normal, además del máximo que ha visto.
+- **Cuando un juego despierta o se duerme:** si quieres, recibes un aviso en el PC, el móvil o Discord. Solo cuenta si una segunda consulta horas después dice lo mismo, porque a las cuatro de la mañana todos los juegos están tranquilos. Desactivado de fábrica.
+- **En Android y iPhone:** la misma lista con búsqueda y filtro, también en la demo. Los juegos ocultos no aparecen.
+- Lo abres con el botón «Número de jugadores» en la página «Estadísticas». No hace falta clave ni inicio de sesión. Steam responde sobre un solo juego por pregunta, así que una biblioteca grande se consulta en pequeñas tandas a lo largo del día; tú decides cada cuánto y a qué ritmo.
+
 ## [3.5.0] – 2026-12-30
 
 ### Nuevo – Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos

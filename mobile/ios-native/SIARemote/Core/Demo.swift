@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "shots", "action:shots_look", "action:shots_save", "room", "action:room_look", "action:room_keep", "diary", "action:diary_look", "trophies", "action:trophy_look", "action:trophy_stop", "pile", "action:pile_look", "action:pile_mark", "downloads", "action:down_look", "action:down_way", "gone", "action:gone_look", "action:gone_stop", "addons", "action:addon_look", "action:addon_stop", "launch", "action:launch_look", "players", "action:players_look", "action:players_stop", "level", "action:level_look", "action:level_prices", "action:level_stop", "steamcheck", "action:check_look", "action:check_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -93,6 +93,7 @@ final class Demo: @unchecked Sendable {
         case "gone": return gone(q)
         case "addons": return addons(q)
         case "launch": return launch(q)
+        case "players": return players(q)
         case "level": return level(q)
         case "steamcheck": return steamCheck()
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
@@ -224,7 +225,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -1016,6 +1017,40 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // how many people are playing the invented games (v3.5.2); n -1 = Steam does not count it
+    private struct Crowd {
+        var i: Int, n: Int, usual: Int, peak: Int, mood = ""
+        var state: String { n < 0 ? PlayersAsk.unknown : n == 0 ? "empty" : n == 1 ? "alone" : n < 20 ? "tiny" : n < 10_000 ? "alive" : "crowd" }
+    }
+    private static let crowds = [
+        Crowd(i: 0, n: 48211, usual: 12900, peak: 51870, mood: "wake"), Crowd(i: 1, n: 3412, usual: 3520, peak: 9120), Crowd(i: 6, n: 2048, usual: 1990, peak: 4310), Crowd(i: 7, n: 1306, usual: 1240, peak: 1822),
+        Crowd(i: 3, n: 212, usual: 198, peak: 3390), Crowd(i: 2, n: 87, usual: 640, peak: 2105, mood: "fall"), Crowd(i: 9, n: 14, usual: 11, peak: 63), Crowd(i: 5, n: 6, usual: 7, peak: 41),
+        Crowd(i: 4, n: 1, usual: 1, peak: 9), Crowd(i: 8, n: 0, usual: 0, peak: 3), Crowd(i: 11, n: 0, usual: 2, peak: 12), Crowd(i: 10, n: -1, usual: -1, peak: 0),
+    ]
+    private var playersAt: Date?
+
+    private func players(_ q: (String) -> String) -> JSON {
+        let all = Self.crowds
+        var lists: [String: [Crowd]] = [PlayersAsk.all: all, PlayersAsk.news: all.filter { !$0.mood.isEmpty }]
+        for state in PlayersAsk.states { lists[state] = all.filter { $0.state == state } }
+        for mood in PlayersAsk.moods { lists[mood] = all.filter { $0.mood == mood } }
+        let show = PlayersAsk.shows.contains(q("show")) ? q("show") : PlayersAsk.all
+        var shown = lists[show] ?? []
+        if !q("q").isEmpty { shown = shown.filter { rows[$0.i].name.localizedCaseInsensitiveContains(q("q")) } }
+        let from = min(max(0, Int(q("offset")) ?? 0), shown.count), since = playersAt.map { Date().timeIntervalSince($0) } ?? 99, at = max(began - 3600, Int(playersAt?.timeIntervalSince1970 ?? 0))
+        var out: JSON = ["ok": true, "at": at, "now": Int(Date().timeIntervalSince1970), "running": since < 3, "error": "", "show": show, "players": all.reduce(0) { $0 + max(0, $1.n) }, "waiting": 1]
+        out["done"] = since < 3 ? Int(Double(all.count) * since / 3) : 0; out["todo"] = since < 3 ? all.count : 0
+        out["counts"] = lists.mapValues(\.count) as JSON; out["total"] = shown.count; out["offset"] = from
+        out["items"] = shown[from...].prefix(max(0, Int(q("limit")) ?? 50)).map { c -> JSON in
+            let g = rows[c.i]
+            var j: JSON = ["appid": g.appid, "name": g.name, "state": show == PlayersAsk.news ? c.mood : c.state, "n": c.n, "usual": c.usual]
+            if show == PlayersAsk.news { j["at"] = began - (c.i + 1) * 7200; return j }
+            j["mood"] = c.mood; j["peak"] = c.peak; j["peak_at"] = c.peak > 0 ? began - 20 * 86_400 : 0; j["at"] = at; j["minutes"] = Int(g.hours * 60)
+            return j
+        }
+        return out
+    }
+
     // Steam's launch options (v3.5.0), of invented games; planned nil = nothing waits, "" = they will be removed
     private struct Started { var i: Int, name: String, text: String, minutes: Int, planned: String? = nil, hints: [String] = [] }
     private static let started = [
@@ -1397,6 +1432,8 @@ final class Demo: @unchecked Sendable {
         case "addon_look": addonsAt = Date()
         case "addon_stop": addonsAt = nil
         case "launch_look": launchAt = Date()
+        case "players_look": playersAt = Date()
+        case "players_stop": playersAt = nil
         case "pile_look": pileAt = Date()
         case "pile_mark": try markPile(body)
         case "down_look": break
