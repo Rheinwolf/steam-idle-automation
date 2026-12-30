@@ -324,6 +324,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da:** aynı liste, arama ve süzgeçlerle, demoda da var. Klasörler asla gönderilmez, gizli oyunlar dışarıda kalır ve hangi telefonların göreceğine sen karar verirsin.
 - “İstatistikler” sayfasındaki “Diğer mağazalardaki oyunlar” düğmesiyle açılır. Yalnızca başlatıcıların bu bilgisayarda tuttuğu dosyalar okunur: oturum açma yok, internet yok ve orada hiçbir şey değiştirilmez. Yüklü olmayan bir başlatıcı atlanır.
 
+## 🤝 Oyunlarınla başlayan ve biten programlar (3.5.8)
+
+- **Yardımcıların seninle gelir:** OBS, Discord, bir mod yöneticisi ya da kendi betiğin sen oynamaya başlayınca kendiliğinden açılır, bitirince kapanır. Oyundan sonra kısa bir bekleme vardır; böylece bir çökme her şeyi kapatmaz.
+- **Her programa kendi planı:** tüm oyunlar, bazıları hariç tümü ya da yalnızca belirli oyunlar için; oyunla birlikte ya da oyundan sonra (yedekleme için iyi); gecikme, başlatma seçenekleri, kendi klasörü ve simge durumunda (Windows).
+- **Kibarca kapatır:** açık bırak, kapanmasını iste ya da gerekirse zorla kapat. Önceden zaten açık olan bir program asla kapatılmaz.
+- **Yalnızca gerçek oyun sayılır:** sadece idle edilen oyunlar hiçbir şey başlatmaz.
+- **Android ve iPhone'da:** hangi programların açık olduğunu ve en son ne olduğunu görürsün, demoda da; her birini etkinleştirip devre dışı bırakabilirsin. Telefon program ekleyemez ya da başlatamaz, dosya ve klasörleri asla görmez.
+- "İstatistikler" sayfasındaki "Oyunların için programlar" düğmesiyle açılır; bir oyunun menüsündeki "Bu oyunla başlat" hızlıca program atar. Yönetici hakkı isteyen bir program başlatılmaz; geçmişte yazar.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

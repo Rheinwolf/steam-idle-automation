@@ -898,6 +898,7 @@ class Settings:
     remote_players: str = "all"           # … and how many people are playing the own games (v3.5.2): all | control | admin | off
     remote_jotter: str = "control"        # … and the own notes about the games (v3.5.5): all | control | admin | off
     remote_shops: str = "all"             # … and the games from other shops (v3.5.6): all | control | admin | off
+    remote_companions: str = "control"    # … and the programs that start with the games (v3.5.8): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1253,6 +1254,15 @@ class Settings:
     shops_apart: list[str] = field(default_factory=list)    # names that only happen to be the same: never compare these games
     shops_desktop: bool = True             # message on the PC
     shops_phone: bool = True               # message on the phone
+    # v3.5.8 programs that start and end with the games (see companions.py); the programs themselves stand in companions.json
+    comp_on: bool = True                   # start and close them by themselves
+    comp_linger: int = 15                  # wait … seconds after the game, 0-600: it may only have crashed
+    comp_grace: int = 10                   # seconds a program gets to close, 1-120
+    comp_keep: int = 100                   # entries in the history, 0-1000
+    comp_tell: str = "trouble"             # message: none | trouble | all
+    comp_never: list[int] = field(default_factory=list)     # these games never start a program
+    comp_desktop: bool = True              # message on the PC
+    comp_phone: bool = False               # message on the phone
     # v3.5.0 Steam's launch options of every game (see launch_options.py)
     lo_on: bool = True                     # look by itself, so options that vanish are noticed
     lo_minutes: int = 60                   # … every … minutes, 5-1440
@@ -2431,8 +2441,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import addons, card_watch, cloud_saves, downloads, friend_status, game_news, giveaways, gone_games, jotter, launch_options, net_watch, other_shops, paid_prices, pc_power, perfect_games, play_diary, players_now, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
-    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **cloud_saves.options_from(settings), **launch_options.options_from(settings), **players_now.options_from(settings), **jotter.options_from(settings), **other_shops.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import addons, card_watch, cloud_saves, companions, downloads, friend_status, game_news, giveaways, gone_games, jotter, launch_options, net_watch, other_shops, paid_prices, pc_power, perfect_games, play_diary, players_now, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
+    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **cloud_saves.options_from(settings), **launch_options.options_from(settings), **players_now.options_from(settings), **jotter.options_from(settings), **companions.options_from(settings), **other_shops.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **card_watch.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.8] – 2026-12-30
+
+### Added – Programs that start and end with your games
+- **Your helpers come along:** OBS, Discord, a mod manager or your own script start by themselves when you begin to play, and close again when you are done. After the game there is a short wait, so a crash does not take everything down.
+- **For every program its own plan:** for all games, all but some, or only certain ones; together with the game or after it (good for a backup); with a delay, start options, its own folder and minimized (Windows).
+- **It closes politely:** leave open, ask to close, or close by force if need be. A program that was already running before is never closed.
+- **Only real play counts:** games that are merely idled start nothing.
+- **On Android and iPhone:** you see which programs are open and what happened last, also in the demo, and can switch each one on or off. A phone can neither add nor start a program, and it never sees a file or folder.
+- You open it with the button “Programs for your games” on the page “Statistics”; “Start with this game” in the menu of a game assigns one quickly. A program that asks for administrator rights is not started; the history says so.
+
 ## [3.5.6] – 2026-12-30
 
 ### Added – Your games from other stores, compared with Steam

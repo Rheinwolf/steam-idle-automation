@@ -71,7 +71,7 @@ E_NOTHING, E_NEWER = "nothing", "newer"                  # connecting: no folder
 _DATA_JSON = ("config", "done", "achievements_done", "claimed_free", "free_watch", "free_live", "free_dlc",
               "eta_stats", "first_seen",
               "event_helper", "own_games", "own_prices", "tripwire", "net_watch", "market_watch", "giveaways", "release_calendar", "news_marks", "own_times", "rank_hunter", "milestones", "perfect_games", "purchases", "keys_redeemed", "card_drops", "card_watch",
-              "licence", "dlc_sets", "ach_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "wish_prices", "steam_level", "steam_check", "shot_guard", "room_guard", "play_diary", "trophies", "shame_pile", "downloads", "gone_games", "addons", "launch_options", "players_now", "cloud_saves", "jotter", "other_shops", "phone_push", "messenger", "messenger_post", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
+              "licence", "dlc_sets", "ach_sets", "market_log", "morning_report", "rgb_restore", "wishlist_alerts", "wish_prices", "steam_level", "steam_check", "shot_guard", "room_guard", "play_diary", "trophies", "shame_pile", "downloads", "gone_games", "addons", "launch_options", "players_now", "cloud_saves", "jotter", "other_shops", "companions", "phone_push", "messenger", "messenger_post", "resume", "remote_tls", "window_python", "window_qt", "window_flutter",
               "update_auto_python", "update_auto_flutter", "update_watch_python", "update_watch_flutter",
               "update_handoff_python", "update_handoff_flutter", "update_leftovers_python",
               "update_leftovers_flutter", "version_back_python", "version_back_flutter", r"play_history_\d{4}")

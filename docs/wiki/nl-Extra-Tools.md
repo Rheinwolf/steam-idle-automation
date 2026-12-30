@@ -324,6 +324,15 @@ Verwijdert lege `shadercache`-mappen en verweesde registersleutels van verwijder
 - **Op Android en iPhone:** dezelfde lijst met zoeken en filters, ook in de demo. Mappen worden nooit verstuurd, verborgen games blijven eruit en jij bepaalt welke telefoons hem zien.
 - Je opent het met de knop “Games uit andere winkels” op de pagina “Statistieken”. Alleen bestanden die de launchers op deze pc bewaren worden gelezen: geen aanmelding, geen internet, en er wordt daar niets veranderd. Een launcher die niet geïnstalleerd is, wordt gewoon overgeslagen.
 
+## 🤝 Programma's die met je games starten en stoppen (3.5.8)
+
+- **Je hulpjes gaan mee:** OBS, Discord, een modmanager of je eigen script starten vanzelf als je begint te spelen en sluiten weer als je klaar bent. Na de game wordt even gewacht, zodat een crash niet meteen alles meesleurt.
+- **Voor elk programma een eigen plan:** voor alle games, alle behalve enkele of alleen bepaalde; samen met de game of erna (handig voor een back-up); met vertraging, startopties, een eigen map en geminimaliseerd (Windows).
+- **Het sluit netjes af:** open laten, vragen om te sluiten of zo nodig forceren. Een programma dat al draaide, wordt nooit gesloten.
+- **Alleen echt spelen telt:** games die alleen geïdled worden, starten niets.
+- **Op Android en iPhone:** je ziet welke programma's open zijn en wat er het laatst gebeurde, ook in de demo, en je kunt elk programma aan- of uitzetten. Een telefoon kan geen programma toevoegen of starten en ziet nooit een bestand of map.
+- Je opent het met de knop "Programma's bij je games" op de pagina "Statistieken"; "Starten met deze game" in het menu van een game koppelt er snel een. Een programma dat beheerdersrechten vraagt, wordt niet gestart; dat staat dan in de geschiedenis.
+
 ## 📔 Een dagboek van wat je echt hebt gespeeld (3.4.1)
 
 - **Zonder het idlen:** Steam telt spelen en idlen bij elkaar op, dus zijn uren zeggen hier weinig. Het dagboek noteert elke game die draait zonder dat dit programma hem heeft gestart, met begin en einde.

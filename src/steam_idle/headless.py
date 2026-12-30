@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, dlc_sets, family, friend_achievements, friend_hours, friend_status, hidden_games, kept, licence, limit_watch, list_start, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -56,6 +56,7 @@ from .launch_desk import LaunchDesk
 from .players_desk import PlayersDesk
 from .jotter_desk import JotterDesk
 from .shops_desk import ShopsDesk
+from .companion_desk import CompanionDesk
 from .steam_level_desk import LevelDesk
 from .perfect_desk import PerfectDesk
 from .real_games import open_link
@@ -323,6 +324,10 @@ class Engine(BoomMixin, RankMixin):
         self.jotter = JotterDesk(
             self, self._jotter_playing, log=self.log, post=self.post, changed=lambda: self._emit("jotter", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, blocked=lambda: getattr(self, "account_busy", False))
+        self._companion_games = play_detect.PlayDetector()
+        self.companions = CompanionDesk(
+            self, self._companion_playing, log=self.log, post=self.post, changed=lambda: self._emit("companions", None),
+            desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone)
         self.shops = ShopsDesk(
             lambda: self.settings, lambda: self.t, games=lambda: self.games,
             log=self.log, post=self.post, changed=lambda: self._emit("shops", None),
@@ -398,6 +403,7 @@ class Engine(BoomMixin, RankMixin):
         self.addons.options_changed()
         self.players.options_changed()
         self.jotter.options_changed()
+        self.companions.options_changed()
         self.shops.options_changed()
         self.launch.options_changed()
         self.cloud.options_changed()
@@ -591,6 +597,11 @@ class Engine(BoomMixin, RankMixin):
         found = self._jotter_games.foreign(self.slot_pool.active_appids())
         return set() if self.boom_phase else found
 
+    def _companion_playing(self) -> Optional[set[int]]:
+        """v3.5.8: the same for the programs; ``None`` while the program destroys itself, then nothing is started or closed."""
+        found = self._companion_games.foreign(self.slot_pool.active_appids())
+        return None if self.boom_phase else found
+
     # -- internet outage (v2.5.1) ----------------------------------------------------------------
     def _net_running(self) -> dict[int, str]:
         return {j.appid: j.name for runner in self.runners.values() if runner.fixed_seconds is None
@@ -712,6 +723,7 @@ class Engine(BoomMixin, RankMixin):
         self.addons.stop()
         self.players.close()
         self.jotter.close()
+        self.companions.close()
         self.shops.stop()
         self.launch.close()
         self.cloud.close()
@@ -785,6 +797,7 @@ class Engine(BoomMixin, RankMixin):
         self.room.tick(now)
         self.diary.tick(now)
         self.jotter.tick(now)
+        self.companions.tick(now)
         if not self._holds("scans"):
             self.shops.tick(now)            # only files of this computer, so also without internet
         self.pile.tick(now)
@@ -1985,6 +1998,10 @@ class Engine(BoomMixin, RankMixin):
         """v3.5.5, any thread: the own notes about the games, see ``remote_jotter``."""
         return remote_jotter.answer(self.jotter, ask)
 
+    def remote_companions(self) -> dict:
+        """v3.5.8, any thread: the programs that start with the games, see ``remote_companions``."""
+        return remote_companions.answer(self.companions)
+
     def remote_shops(self, ask: dict[str, str]) -> dict:
         """v3.5.6, any thread: the games from other shops, see ``remote_shops``."""
         return remote_shops.answer(self.shops, ask)
@@ -2253,6 +2270,8 @@ class Engine(BoomMixin, RankMixin):
             return self.players.action(action)
         if action.startswith("jot_"):           # v3.5.5
             return self.jotter.action(action, body)
+        if action.startswith("comp_"):          # v3.5.8
+            return self.companions.action(action, body)
         if action.startswith("shops_"):         # v3.5.6
             return self.shops.action(action)
         if action.startswith("launch_"):        # v3.5.0

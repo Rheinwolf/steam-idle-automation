@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.5.8] – 2026-12-30
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +55 (`tests/test_companions.py`, `tests/test_qt_companions.py`)
+
 ## [3.5.7] – 2026-12-30
 
 ### Fixed – Notes are never overwritten, and no launcher loses its games

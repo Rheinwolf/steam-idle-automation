@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Des programmes qui démarrent et se ferment avec tes jeux (3.5.8)
+
+- **Sur Android et iPhone :** tu vois quels programmes sont ouverts et ce qui s'est passé en dernier, aussi dans la démo, et tu peux activer ou désactiver chacun. Un téléphone ne peut ni ajouter ni lancer un programme et ne voit jamais de fichier ni de dossier.
+- Le téléphone voit le nom des programmes, s'ils sont ouverts et les derniers événements, jamais un fichier ni un dossier. Un téléphone autorisé à commander peut activer ou désactiver un programme, pas en ajouter ni en lancer.
+
 ## Tes jeux d'autres boutiques, comparés à Steam (3.5.6)
 
 - **Sur Android et iPhone :** la même liste avec recherche et filtres, aussi dans la démo. Aucun dossier n'est envoyé, les jeux masqués n'y sont pas, et tu décides quels téléphones la voient.

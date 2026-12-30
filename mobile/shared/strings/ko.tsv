@@ -1748,6 +1748,38 @@ os_state_ok	게임 %1$s개
 os_state_missing	이 PC에 없음
 os_state_broken	지금은 읽을 수 없음, 지난번의 게임 %1$s개
 os_phone	PC가 파일을 읽고 목록을 보냅니다. 이 휴대폰은 저장하지 않습니다.
+cp_title	게임과 함께 쓰는 프로그램
+cp_hint	녹화, 음성 채팅, 모드 관리자: 실제로 게임을 하면 시작되고 끝나면 닫힙니다. 방치만 하는 게임은 세지 않습니다. 여기서 시작한 것만 닫습니다.
+cp_no_watch	이 시스템에서는 Steam이 어떤 게임이 실행 중인지 알려 주지 않아 자동으로 시작되지 않습니다. 직접 시작할 수는 있습니다.
+cp_paused	설정에서 꺼져 있어 자동으로 시작되지 않습니다.
+cp_more	외 %1$s개
+cp_games_but	%1$s 제외한 모든 게임
+cp_games_none	선택한 게임 없음
+cp_after	%1$s초 뒤
+cp_state_running	실행 중
+cp_state_ready	준비됨
+cp_state_off	꺼짐
+cp_when_start	게임과 함께
+cp_when_stop	게임이 끝난 뒤
+cp_end_leave	열어 두기
+cp_end_close	정상적으로 닫기
+cp_end_force	닫기, 필요하면 강제로
+cp_what_started	시작됨
+cp_what_there	이미 실행 중
+cp_what_closed	닫힘
+cp_what_forced	강제로 닫힘
+cp_what_stays	닫히지 않음
+cp_what_missing	파일이나 폴더 없음
+cp_what_denied	시스템이 허용하지 않음
+cp_what_admin	관리자 권한 필요
+cp_what_args	실행 옵션에 따옴표가 빠졌습니다
+cp_what_broken	시작하지 못함
+cp_games_all	모든 게임
+cp_past	기록
+cp_state_waiting	대기 중
+cp_state_failed	시작하지 못함
+cp_empty	아직 프로그램이 없습니다. PC의 "게임과 함께 쓰는 프로그램"에서 추가합니다.
+cp_phone	파일과 폴더는 PC에 남습니다. 이 휴대폰은 프로그램을 켜고 끌 수 있지만 시작할 수는 없습니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

@@ -324,6 +324,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auf Android und iPhone:** dieselbe Liste mit Suche und Filtern, auch in der Demo. Ordner werden nie geschickt, ausgeblendete Spiele bleiben draußen, und du bestimmst, welche Handys sie sehen.
 - Du öffnest es mit dem Knopf „Spiele aus anderen Läden“ auf der Seite „Statistik“. Gelesen werden nur Dateien, die die Launcher auf diesem PC ablegen: keine Anmeldung, kein Internet, und dort wird nichts verändert. Ein Launcher, der nicht installiert ist, wird einfach übersprungen.
 
+## 🤝 Programme, die mit deinen Spielen starten und enden (3.5.8)
+
+- **Deine Helfer kommen mit:** OBS, Discord, ein Mod-Manager oder dein eigenes Skript starten von selbst, wenn du zu spielen anfängst, und schließen sich wieder, wenn du fertig bist. Nach dem Spiel wird kurz gewartet, damit ein Absturz nicht gleich alles mitreißt.
+- **Für jedes Programm ein eigener Plan:** für alle Spiele, alle außer einigen oder nur bestimmte; zusammen mit dem Spiel oder danach (gut für ein Backup); mit Verzögerung, Startoptionen, eigenem Ordner und minimiert (Windows).
+- **Es schließt höflich:** offen lassen, zum Schließen auffordern oder notfalls erzwingen. Ein Programm, das vorher schon lief, wird nie geschlossen.
+- **Nur echtes Spielen zählt:** Spiele, die bloß geidlet werden, starten nichts.
+- **Auf Android und iPhone:** Du siehst, welche Programme offen sind und was zuletzt passiert ist, auch in der Demo, und kannst jedes an- und ausschalten. Ein Handy kann kein Programm hinzufügen oder starten und sieht nie eine Datei oder einen Ordner.
+- Du öffnest es mit dem Knopf „Programme zu deinen Spielen“ auf der Seite „Statistik“; „Mit diesem Spiel starten“ im Menü eines Spiels ordnet schnell eins zu. Ein Programm, das Administratorrechte verlangt, wird nicht gestartet; im Verlauf steht es dann.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

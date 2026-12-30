@@ -1748,6 +1748,38 @@ os_state_ok	%1$s juegos
 os_state_missing	no encontrado en este PC
 os_state_broken	ahora no se puede leer, %1$s juegos de la última vez
 os_phone	Tu PC lee los archivos y envía la lista. Este móvil no guarda nada.
+cp_title	Programas para tus juegos
+cp_hint	Grabación, chat de voz, gestor de mods: estos programas se inician cuando juegas de verdad y se cierran al terminar. Los juegos que solo están en reposo no cuentan. Solo se cierra lo que se inició desde aquí.
+cp_no_watch	En este sistema Steam no dice qué juego está abierto, así que nada se inicia solo. Aun así puedes iniciar los programas a mano.
+cp_paused	Desactivado en los ajustes: nada se inicia solo.
+cp_more	y %1$s más
+cp_games_but	Todos los juegos menos %1$s
+cp_games_none	Ningún juego elegido
+cp_after	%1$s s después
+cp_state_running	abierto
+cp_state_ready	listo
+cp_state_off	desactivado
+cp_when_start	Junto con el juego
+cp_when_stop	Después del juego
+cp_end_leave	Dejarlo abierto
+cp_end_close	Cerrarlo con cuidado
+cp_end_force	Cerrarlo, a la fuerza si hace falta
+cp_what_started	iniciado
+cp_what_there	ya estaba abierto
+cp_what_closed	cerrado
+cp_what_forced	cerrado a la fuerza
+cp_what_stays	no quiso cerrarse
+cp_what_missing	archivo o carpeta no encontrado
+cp_what_denied	el sistema no lo permite
+cp_what_admin	pide permisos de administrador
+cp_what_args	falta una comilla en las opciones
+cp_what_broken	no se inició
+cp_games_all	Todos los juegos
+cp_past	Historial
+cp_state_waiting	en espera
+cp_state_failed	no se inició
+cp_empty	Aún no hay programas. Se añaden en el PC, en «Programas para tus juegos».
+cp_phone	Archivos y carpetas se quedan en tu PC. Este móvil puede activar o desactivar un programa, pero no iniciarlo.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

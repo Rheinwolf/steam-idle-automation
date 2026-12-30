@@ -1748,6 +1748,38 @@ os_state_ok	%1$s 本
 os_state_missing	この PC にはありません
 os_state_broken	今は読めません。前回の %1$s 本を表示
 os_phone	PC がファイルを読み取って一覧を送ります。このスマホには保存されません。
+cp_title	ゲームと一緒に使うプログラム
+cp_hint	録画、ボイスチャット、MOD マネージャーなど。実際にゲームを始めると起動し、終わると閉じます。放置中のゲームは数えません。閉じるのは、ここから起動したものだけです。
+cp_no_watch	このシステムでは、どのゲームが動いているかを Steam が教えてくれないため、自動では起動しません。手動では起動できます。
+cp_paused	設定でオフになっています。自動では起動しません。
+cp_more	ほか %1$s 本
+cp_games_but	%1$s 以外のすべてのゲーム
+cp_games_none	ゲーム未選択
+cp_after	%1$s 秒後
+cp_state_running	起動中
+cp_state_ready	準備完了
+cp_state_off	オフ
+cp_when_start	ゲームと同時
+cp_when_stop	ゲームのあと
+cp_end_leave	開いたままにする
+cp_end_close	通常どおり閉じる
+cp_end_force	閉じる（必要なら強制終了）
+cp_what_started	起動しました
+cp_what_there	すでに起動していました
+cp_what_closed	閉じました
+cp_what_forced	強制終了しました
+cp_what_stays	閉じられませんでした
+cp_what_missing	ファイルかフォルダーがありません
+cp_what_denied	システムが許可しません
+cp_what_admin	管理者権限が必要です
+cp_what_args	起動オプションの引用符が閉じていません
+cp_what_broken	起動できませんでした
+cp_games_all	すべてのゲーム
+cp_past	履歴
+cp_state_waiting	待機中
+cp_state_failed	起動できませんでした
+cp_empty	まだプログラムがありません。PC の「ゲームと一緒に使うプログラム」で追加します。
+cp_phone	ファイルやフォルダーは PC に残ります。このスマホはオン・オフを切り替えられますが、起動はできません。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

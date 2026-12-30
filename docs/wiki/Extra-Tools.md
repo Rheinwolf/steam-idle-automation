@@ -324,6 +324,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone:** the same list with search and filters, also in the demo. Folders are never sent, hidden games stay out, and you decide which phones may see it.
 - You open it with the button “Games from other stores” on the page “Statistics”. Only files that the launchers keep on this PC are read: no login, no internet, and nothing is changed there. A launcher that is not installed is simply skipped.
 
+## 🤝 Programs that start and end with your games (3.5.8)
+
+- **Your helpers come along:** OBS, Discord, a mod manager or your own script start by themselves when you begin to play, and close again when you are done. After the game there is a short wait, so a crash does not take everything down.
+- **For every program its own plan:** for all games, all but some, or only certain ones; together with the game or after it (good for a backup); with a delay, start options, its own folder and minimized (Windows).
+- **It closes politely:** leave open, ask to close, or close by force if need be. A program that was already running before is never closed.
+- **Only real play counts:** games that are merely idled start nothing.
+- **On Android and iPhone:** you see which programs are open and what happened last, also in the demo, and can switch each one on or off. A phone can neither add nor start a program, and it never sees a file or folder.
+- You open it with the button “Programs for your games” on the page “Statistics”; “Start with this game” in the menu of a game assigns one quickly. A program that asks for administrator rights is not started; the history says so.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Oyunlarınla başlayan ve biten programlar (3.5.8)
+
+- **Android ve iPhone'da:** hangi programların açık olduğunu ve en son ne olduğunu görürsün, demoda da; her birini etkinleştirip devre dışı bırakabilirsin. Telefon program ekleyemez ya da başlatamaz, dosya ve klasörleri asla görmez.
+- Telefon programların adlarını, açık olup olmadıklarını ve son olanları görür, asla dosya ya da klasör görmez. Kontrol izni olan telefonlar bir programı açıp kapatabilir (ayar olarak), ekleyemez ve başlatamaz.
+
 ## Diğer mağazalardaki oyunların, Steam ile karşılaştırılmış (3.5.6)
 
 - **Android ve iPhone'da:** aynı liste, arama ve süzgeçlerle, demoda da var. Klasörler asla gönderilmez, gizli oyunlar dışarıda kalır ve hangi telefonların göreceğine sen karar verirsin.

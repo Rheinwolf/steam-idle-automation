@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Programs that start and end with your games (3.5.8)
+
+- **On Android and iPhone:** you see which programs are open and what happened last, also in the demo, and can switch each one on or off. A phone can neither add nor start a program, and it never sees a file or folder.
+- The phone sees the names of the programs, whether they are open and what happened last, never a file or folder. Phones that may control can switch a program on or off. They can neither add nor start one.
+
 ## Your games from other stores, compared with Steam (3.5.6)
 
 - **On Android and iPhone:** the same list with search and filters, also in the demo. Folders are never sent, hidden games stay out, and you decide which phones may see it.

@@ -1748,6 +1748,38 @@ os_state_ok	%1$s games
 os_state_missing	not found on this PC
 os_state_broken	cannot be read right now, %1$s games from last time
 os_phone	Your PC reads the files and sends the list. This phone saves none of it.
+cp_title	Programs for your games
+cp_hint	Recording, voice chat, a mod manager: these programs start when you really play a game, and close again when you are done. Games that are only idled do not count. Only what was started from here is ever closed.
+cp_no_watch	On this system Steam does not say which game is running, so nothing starts by itself. You can still start the programs by hand.
+cp_paused	Switched off in the settings: nothing starts by itself.
+cp_more	and %1$s more
+cp_games_but	All games but %1$s
+cp_games_none	No game chosen yet
+cp_after	%1$s s later
+cp_state_running	running
+cp_state_ready	ready
+cp_state_off	off
+cp_when_start	Together with the game
+cp_when_stop	After the game
+cp_end_leave	Leave it open
+cp_end_close	Close it politely
+cp_end_force	Close it, by force if need be
+cp_what_started	started
+cp_what_there	was running already
+cp_what_closed	closed
+cp_what_forced	closed by force
+cp_what_stays	did not want to close
+cp_what_missing	file or folder not found
+cp_what_denied	the system does not allow it
+cp_what_admin	wants administrator rights
+cp_what_args	the start options have a quotation mark that is never closed
+cp_what_broken	did not start
+cp_games_all	All games
+cp_past	History
+cp_state_waiting	waiting
+cp_state_failed	did not start
+cp_empty	No programs yet. They are added on the PC, in "Programs for your games".
+cp_phone	Files and folders stay on your PC. This phone can switch a program on or off, but it cannot start one.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

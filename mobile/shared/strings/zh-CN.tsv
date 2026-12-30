@@ -1748,6 +1748,38 @@ os_state_ok	%1$s 个游戏
 os_state_missing	本电脑上未找到
 os_state_broken	暂时无法读取，沿用上次的 %1$s 个游戏
 os_phone	电脑读取文件并发来列表。这部手机不会保存。
+cp_title	随游戏启动的程序
+cp_hint	录制、语音聊天、模组管理器：真正开始玩游戏时启动，玩完后再关闭。只是挂机的游戏不算。只会关闭从这里启动的程序。
+cp_no_watch	在这个系统上，Steam 不会告知正在运行哪个游戏，所以不会自动启动。你仍可手动启动这些程序。
+cp_paused	已在设置中关闭：不会自动启动。
+cp_more	等另外 %1$s 个
+cp_games_but	除 %1$s 外的所有游戏
+cp_games_none	尚未选择游戏
+cp_after	%1$s 秒后
+cp_state_running	正在运行
+cp_state_ready	就绪
+cp_state_off	已关闭
+cp_when_start	与游戏一起
+cp_when_stop	游戏结束后
+cp_end_leave	保持打开
+cp_end_close	礼貌地关闭
+cp_end_force	关闭，必要时强制
+cp_what_started	已启动
+cp_what_there	已在运行
+cp_what_closed	已关闭
+cp_what_forced	已强制关闭
+cp_what_stays	未能关闭
+cp_what_missing	找不到文件或文件夹
+cp_what_denied	系统不允许
+cp_what_admin	需要管理员权限
+cp_what_args	启动选项缺少引号
+cp_what_broken	未能启动
+cp_games_all	所有游戏
+cp_past	历史
+cp_state_waiting	等待中
+cp_state_failed	未能启动
+cp_empty	还没有程序。请在电脑的“随游戏启动的程序”中添加。
+cp_phone	文件和文件夹都留在电脑上。这部手机可以开启或关闭某个程序的自动启动，但不能启动它。
 road_title	外出时的手机遥控（无需 VPN）
 road_hint	在家中，应用直接与电脑通信。外出时使用您自己 Cloudflare 账户中的信箱；只有这部手机和电脑能读取经过它的内容。
 road_auto	自动选择（推荐）

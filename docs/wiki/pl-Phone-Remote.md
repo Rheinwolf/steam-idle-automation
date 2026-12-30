@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Programy, które startują i kończą się z grami (3.5.8)
+
+- **Na Androidzie i iPhonie:** widzisz, które programy są otwarte i co ostatnio się stało, także w wersji demo, i możesz każdy włączyć lub wyłączyć. Telefon nie może dodać ani uruchomić programu i nigdy nie widzi pliku ani folderu.
+- Telefon widzi nazwy programów, czy są otwarte i co się ostatnio działo, nigdy pliku ani folderu. Telefony z prawem sterowania mogą program włączyć lub wyłączyć, ale nie dodać ani uruchomić.
+
 ## Twoje gry z innych sklepów w porównaniu ze Steam (3.5.6)
 
 - **Na Androidzie i iPhonie:** ta sama lista z wyszukiwaniem i filtrami, także w demo. Foldery nigdy nie są wysyłane, ukryte gry pozostają poza listą, a ty decydujesz, które telefony ją widzą.

@@ -155,6 +155,7 @@ class PcTest {
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
         refuses<Refused> { a.players(PlayersAsk()) }; assertFalse(a.status().me?.players == true)
         refuses<Refused> { a.shops(OtherAsk()) }; refuses<Refused> { a.action("shops_look") }; assertFalse(a.status().me?.shops == true)
+        refuses<Refused> { a.companions() }; refuses<Refused> { a.action("comp_set", mapOf("id" to "x", "on" to true)) }; assertFalse(a.status().me?.companions == true)
         refuses<Refused> { a.jotter(JotterAsk()) }; refuses<Refused> { a.action("jot_set", mapOf("appid" to 730, "text" to "x")) }; assertFalse(a.status().me?.jotter == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
         refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
@@ -299,6 +300,17 @@ class PcTest {
         for (show in LaunchAsk.SHOWS) { val p = rest(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
         assertTrue(all.items.any { "••••" in it.text } && all.items.none { "hunter2" in it.text }); assertTrue(all.items.any { it.planned != null })
         a.action("launch_look"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("launch_write") }
+        a.manage("leave")
+    }
+
+    /** v3.5.8: the programs of the PC; a phone switches them, but starts none, and never sees a file. */
+    @Test fun programsForTheGames() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("companions") && a.ping().can("comp_set") && a.status().me?.companions == true)
+        val p = a.companions(); assertTrue(p.loaded && p.auto && p.watch); assertEquals(listOf("Chat", "OBS", "Saves"), p.items.map { it.name }); assertEquals(listOf("but", "all", "only"), p.items.map { it.scope })
+        val obs = p.items[1]; assertEquals("running", obs.state); assertEquals("missing", p.items[0].trouble); assertTrue(p.items[2].after); assertEquals(listOf("started"), p.past.filter { it.name == "OBS" }.map { it.what })
+        a.action("comp_set", mapOf("id" to obs.id, "on" to false)); assertFalse(a.companions().items[1].on); a.action("comp_set", mapOf("id" to obs.id, "on" to true)); assertTrue(a.companions().items[1].on)
+        refuses<Refused> { a.action("comp_set", mapOf("id" to "nobody", "on" to true)) }; refuses<Refused> { a.action("comp_start", mapOf("id" to obs.id)) }
         a.manage("leave")
     }
 

@@ -553,6 +553,7 @@ steam-idle serve playtime
 | 3.5.5 | Suas próprias notas, avaliações e estados para cada jogo | ✅ |
 | 3.5.6 | Seus jogos de outras lojas, comparados com a Steam | ✅ |
 | 3.5.7 | As notas nunca são sobrescritas, e nenhum launcher perde seus jogos | ✅ |
+| 3.5.8 | Programas que começam e terminam com seus jogos | ✅ |
 
 ## Comunidade
 

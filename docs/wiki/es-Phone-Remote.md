@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Programas que empiezan y terminan con tus juegos (3.5.8)
+
+- **En Android y iPhone:** ves qué programas están abiertos y qué pasó por último, también en la demo, y puedes activar o desactivar cada uno. Un móvil no puede añadir ni iniciar programas y nunca ve archivos ni carpetas.
+- El móvil ve los nombres de los programas, si están abiertos y lo último que pasó, nunca un archivo o carpeta. Los móviles que pueden controlar activan o desactivan un programa, pero no añaden ni inician ninguno.
+
 ## Tus juegos de otras tiendas, comparados con Steam (3.5.6)
 
 - **En Android y iPhone:** la misma lista con búsqueda y filtros, también en la demo. Nunca se envían carpetas, los juegos ocultos quedan fuera y tú decides qué móviles la ven.

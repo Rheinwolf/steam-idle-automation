@@ -553,6 +553,7 @@ steam-idle serve playtime
 | 3.5.5 | Własne notatki, oceny i stany dla każdej gry | ✅ |
 | 3.5.6 | Twoje gry z innych sklepów w porównaniu ze Steam | ✅ |
 | 3.5.7 | Notatki nigdy nie są nadpisywane, a żaden launcher nie traci swoich gier | ✅ |
+| 3.5.8 | Programy, które startują i kończą się z grami | ✅ |
 
 ## Społeczność
 

@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Programmi che iniziano e finiscono con i tuoi giochi (3.5.8)
+
+- **Su Android e iPhone:** vedi quali programmi sono aperti e che cosa è successo per ultimo, anche nella demo, e puoi attivare o disattivare ciascuno. Un telefono non può aggiungere né avviare programmi e non vede mai file o cartelle.
+- Il telefono vede i nomi dei programmi, se sono aperti e cosa è successo, mai un file o una cartella. I telefoni che possono comandare attivano o disattivano un programma, ma non ne aggiungono né avviano.
+
 ## I tuoi giochi di altri negozi, confrontati con Steam (3.5.6)
 
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtri, anche nella demo. Le cartelle non vengono mai inviate, i giochi nascosti restano fuori e decidi tu quali telefoni lo vedono.

@@ -324,6 +324,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Su Android e iPhone:** lo stesso elenco con ricerca e filtri, anche nella demo. Le cartelle non vengono mai inviate, i giochi nascosti restano fuori e decidi tu quali telefoni lo vedono.
 - Si apre con il pulsante «Giochi di altri negozi» nella pagina «Statistiche». Vengono letti solo i file che i launcher tengono su questo PC: nessun accesso, niente internet, e lì non si cambia nulla. Un launcher non installato viene semplicemente saltato.
 
+## 🤝 Programmi che iniziano e finiscono con i tuoi giochi (3.5.8)
+
+- **I tuoi aiutanti vengono con te:** OBS, Discord, un gestore di mod o il tuo script si avviano da soli quando inizi a giocare e si chiudono quando hai finito. Dopo il gioco c'è una breve attesa, così un crash non chiude tutto.
+- **Un piano per ogni programma:** per tutti i giochi, tutti tranne alcuni o solo certi; insieme al gioco o dopo (comodo per un backup); con ritardo, opzioni di avvio, una cartella propria e ridotto a icona (Windows).
+- **Chiude con educazione:** lasciarlo aperto, chiedergli di chiudersi o forzarlo se serve. Un programma già aperto prima non viene mai chiuso.
+- **Conta solo il gioco vero:** i giochi soltanto in idle non avviano nulla.
+- **Su Android e iPhone:** vedi quali programmi sono aperti e che cosa è successo per ultimo, anche nella demo, e puoi attivare o disattivare ciascuno. Un telefono non può aggiungere né avviare programmi e non vede mai file o cartelle.
+- Si apre con il pulsante «Programmi per i tuoi giochi» nella pagina «Statistiche»; «Avvia con questo gioco» nel menu di un gioco ne assegna uno rapidamente. Un programma che chiede i diritti di amministratore non viene avviato; la cronologia lo indica.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

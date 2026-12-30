@@ -62,7 +62,7 @@ HERE_ONLY = {
     "catalog": ("catalog_rebuild_btn",), "packages": ("pk_start", "pk_full", "pk_pause", "pk_delete"), "inventory_log": ("il_read_now", "il_load_prices"),
     "market": ("mc_start", "pk_pause", "mc_delete"), "market_history": ("mh_start", "pk_pause", "mh_delete"), "profile_check": ("ach_scan_restart_btn",),
     "pace_templates": ("pace_forget",), "pictures": ("sgdb_get_key", "pic_retry_now"), "store_pictures": ("spic_start", "spic_stop", "spic_delete"),
-    "shot_guard": ("ssg_open", "ssg_pick"), "room": ("room_show",), "diary": ("diary_show",), "trophies": ("trophy_show",), "pile": ("pile_show",), "downloads": ("dl_show", "dl_steam"), "gone": ("gone_show",), "addons": ("gone_show",), "launch": ("lo_show", "lo_bring_back"), "players": ("gone_show",), "cloud": ("gone_show", "ssg_open", "ssg_pick"), "jotter": ("gone_show",), "shops": ("gone_show",),
+    "shot_guard": ("ssg_open", "ssg_pick"), "room": ("room_show",), "diary": ("diary_show",), "trophies": ("trophy_show",), "pile": ("pile_show",), "downloads": ("dl_show", "dl_steam"), "gone": ("gone_show",), "addons": ("gone_show",), "launch": ("lo_show", "lo_bring_back"), "players": ("gone_show",), "cloud": ("gone_show", "ssg_open", "ssg_pick"), "jotter": ("gone_show",), "companions": ("gone_show",), "shops": ("gone_show",),
     "cache_table": ("cache_rule", "cache_delete_btn", "cache_export_btn"), "security": ("transfer_export", "transfer_import"),
 }
 TEXT_MAX = 2000                         # a longer list is edited on the PC

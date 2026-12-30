@@ -644,6 +644,10 @@ class AppModel(
     val shopsOn get() = has("shops") && status?.me?.shops == true
     suspend fun shops(ask: OtherAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.shops(ask, offset, limit, opened) }
 
+    /** The programs that start with the games, for the phones the PC allows it (v3.5.8). */
+    val companionsOn get() = has("companions") && status?.me?.companions == true
+    suspend fun companions() = ask { it.companions() }
+
     /** How many people are playing the own games, for the phones the PC allows it (v3.5.2). */
     val playersOn get() = has("players") && status?.me?.players == true
     suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = ask { it.players(ask, offset, limit, opened) }

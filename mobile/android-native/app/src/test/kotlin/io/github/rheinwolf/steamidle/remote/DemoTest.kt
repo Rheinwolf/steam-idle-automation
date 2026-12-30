@@ -29,6 +29,7 @@ import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
 import io.github.rheinwolf.steamidle.remote.core.OtherAsk
 import io.github.rheinwolf.steamidle.remote.core.OtherPage
+import io.github.rheinwolf.steamidle.remote.core.CompanionPage
 import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
@@ -264,6 +265,19 @@ class DemoTest {
         for (show in LaunchAsk.SHOWS) { val p = page(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.items.all { if (show == LaunchAsk.WAITING) it.planned != null else if (show == LaunchAsk.ODD) it.hints.isNotEmpty() else it.text.isNotEmpty() || it.planned != null }) }
         val all = page(); assertEquals(all.using, all.items.count { it.text.isNotEmpty() }); assertTrue(all.games > all.total && all.items.any { it.planned == "" } && all.items.any { it.text.isEmpty() }); assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name })
         assertEquals(listOf("Goat Accountant"), page(LaunchAsk(words = "GOAT")).items.map { it.name }); assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"launch_look"}""")); assertTrue(page().running)
+    }
+
+    /** v3.5.8: programs that start with the games; a switch stays as it was set, and a hidden game is not named here either. */
+    @Test fun programsForTheGamesInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.companions); assertTrue(api.ping().has("companions") && api.ping().can("comp_set")); assertTrue(api.companions().items.isNotEmpty())
+        suspend fun page() = CompanionPage(own.answer("GET", "companions"))
+        suspend fun set(id: String, on: Boolean) { own.answer("POST", "action", body = JSONObject().put("action", "comp_set").put("id", id).put("on", on)) }
+        val all = page(); assertEquals(5, all.items.size); assertTrue(all.loaded && all.auto && all.watch && all.past.isNotEmpty()); assertEquals(setOf("running", "failed", "off", "ready"), all.items.map { it.state }.toSet())
+        assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name }); assertTrue(all.items.all { it.scope == "all" == it.games.isEmpty() })
+        set("d4d4d4", true); assertEquals("ready", page().items.first { it.id == "d4d4d4" }.state); set("a1a1a1", false); page().items.first { it.id == "a1a1a1" }.let { assertTrue(!it.on && it.state == "running") }
+        val name = page().items.first { it.scope == "but" }.games.first(); val games = own.answer("GET", "games", mapOf("list" to "playtime", "limit" to "200")).getJSONArray("items"); val appid = (0 until games.length()).map(games::getJSONObject).first { it.getString("name") == name }.getInt("appid")
+        own.answer("POST", "action", body = JSONObject().put("action", "game_hide").put("appid", appid)); assertTrue(page().items.none { name in it.games })
     }
 
     /** v3.5.6: games from other shops; every list says the same, and a hidden game is not named here either. */
