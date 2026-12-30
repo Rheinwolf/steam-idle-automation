@@ -1322,7 +1322,7 @@ sv_off	Il backup automatico è disattivato. Puoi attivarlo nelle impostazioni de
 sv_show_all	Tutti
 sv_show_auto	Automatici
 sv_show_hand	A mano
-sv_count	Backup: %1$s, automatici: %2$s
+sv_count	Backup: %1$s, automatici: %2$s
 sv_files	File: %1$s
 sv_none	Non ci sono ancora backup.
 sv_one	Backup di questo gioco ora

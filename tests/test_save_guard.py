@@ -1,6 +1,7 @@
 """Savegames that are backed up by themselves (v3.3.4): when, what stays, the desk and what a phone gets."""
 import os
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -275,6 +276,114 @@ class DeskTest(unittest.TestCase):
                 text = gd.status_text(t, view, True, str)
                 self.assertNotIn("{", text)
                 self.assertNotIn("asv_", text)
+
+
+    # -- v3.3.6 ------------------------------------------------------------------------------------------
+    def test_two_accounts_do_not_push_out_each_other(self):
+        self.s.asv_keep = 1
+        other = self.steam / "userdata/8/100/remote/slot.json"
+        other.parent.mkdir(parents=True)
+        other.write_text("of the sister", encoding="utf-8")
+        self.play(100)
+        self.s.steam_id = str(savegames.STEAMID64_BASE + 8)
+        self.desk.other_account()
+        self.play(100, at=1000)
+        self.assertEqual({b.account for b in savegames.list_backups(self.zips, 100)}, {7, 8})
+        self.s.steam_id = str(savegames.STEAMID64_BASE + 7)
+        self.desk.other_account()
+        self.play(100, at=2000)
+        self.assertEqual((len(self.tags()), self.desk.view.last.same), (2, 1))     # compared with the own one, not with the newest
+
+    def test_taken_off_the_list_while_it_runs_is_not_its_end(self):
+        self.playing = {100}
+        self.desk.tick(0)
+        self.s.asv_scope, self.s.asv_games = "except", [100]
+        self.desk.tick(100)
+        self.desk.tick(200)
+        self.assertIsNone(self.desk._thread)
+        self.assertEqual(self.tags(), [])
+
+    def test_switched_off_in_the_wait(self):
+        self.playing = {100}
+        self.desk.tick(0)
+        self.playing = set()
+        self.desk.tick(100)
+        self.assertTrue(self.desk.pending)
+        self.s.asv_on = False
+        self.desk.options_changed()
+        self.desk.tick(101)
+        self.assertFalse(self.desk.pending)
+
+    def test_one_game_that_fails_does_not_stop_the_others(self):
+        self.s.asv_on = False
+        real = savegames.backup
+
+        def pack(save, *a, **k):
+            if save.appid == 100:
+                raise ValueError("strange name")
+            return real(save, *a, **k)
+        with mock.patch.object(savegames, "backup", pack):
+            self.desk.start()
+            self.run_jobs()
+        self.assertEqual((self.tags(), self.tags(447020), self.desk.view.error, len(self.desk.view.last.problems)), ([], [TAG_MANUAL], "", 1))
+
+    def test_stop_everything_ends_only_a_run_by_hand(self):
+        gate, inside = threading.Event(), threading.Event()
+        real = savegames.backup
+
+        def slow(*a, **k):
+            inside.set()
+            gate.wait(10)
+            return real(*a, **k)
+        with mock.patch.object(savegames, "backup", slow):
+            self.desk.start()
+            self.assertTrue(inside.wait(10) and self.desk.by_hand and self.desk.pending)
+            self.desk.stop()
+            gate.set()
+            self.run_jobs()
+            self.assertEqual(self.desk.view.last.done, 1)       # the file is finished, the next game does not begin
+            self.file.write_text("new", encoding="utf-8")
+            self.desk._begin({100, 447020}, TAG_AUTO)
+            self.assertFalse(self.desk.by_hand)
+            self.desk.stop()
+            self.run_jobs()
+        self.assertFalse(self.desk._stop.is_set())
+
+    def test_without_the_database_complete_ones_stay(self):
+        """The database was there, then it got lost: only the cloud folder is found."""
+        self.s.asv_keep = 1
+        with mock.patch.object(save_tools.SaveTools, "_places", lambda *_a, **_k: []):
+            self.play(100)
+        for i in (1, 2):
+            self.file.write_text(f"part {i}", encoding="utf-8")
+            self.play(100, at=1000 * i)
+        self.assertEqual([b.partial for b in savegames.list_backups(self.zips, 100)], [True, False])
+
+    def test_nothing_is_backed_up_into_a_folder_that_is_being_moved(self):
+        from steam_idle import folder_desk, folder_move
+        later, went, gate = [], [], threading.Event()
+        self.desk.start()
+        self.run_jobs()
+        self.file.write_text("played", encoding="utf-8")
+        desk = folder_desk.Desk(lambda: self.s, lambda _s: None, later.append)
+        desk.target(folder_move.SAVES, str(self.root / "new"))
+        real = folder_move.Mover.copy
+        with mock.patch.object(folder_move.Mover, "copy", lambda *a, **k: gate.wait(5) and real(*a, **k)):
+            desk.start(desk.plan(), went.append)
+            self.assertFalse(self.desk.start())
+            self.play(100)
+            self.assertTrue(self.desk.pending)                  # not forgotten, and the PC stays on for it
+            gate.set()
+            end = time.monotonic() + 10
+            while not later and time.monotonic() < end:
+                time.sleep(0.01)
+        later.pop()()
+        self.assertNotIsInstance(went[0], Exception)
+        self.file.write_text("further", encoding="utf-8")
+        self.desk.tick(300)
+        self.run_jobs()
+        self.assertEqual(sorted(b.tag for b in savegames.list_backups(self.root / "new", 100)), [TAG_AUTO, TAG_MANUAL])
+        self.assertEqual(self.tags(), [])
 
 
 if __name__ == "__main__":

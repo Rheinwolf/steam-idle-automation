@@ -24,6 +24,7 @@ FILE = "wish_prices.json"
 VERSION = 1
 SEEN_DAYS = 30                          # so long the program must have watched before "the lowest price I have seen" is news
 LOW_AGAIN = 7 * 86400.0                 # IsThereAnyDeal is asked about a game once a week, a new low is noticed without it
+ONE_SALE = 15 * 86400.0                 # a lowest price older than this is from another sale
 MAX_CENTS = 1_000_000
 WISH, CUT, NEW, LOW, RULE = REASONS = ("wish", "cut", "new", "low", "rule")      # why a game is reported
 LOW_OFF, LOW_MATCH, LOW_NEW = LOWS = ("off", "match", "new")
@@ -108,6 +109,8 @@ class Book:
     def learn(self, items: Iterable[WishItem], country: str, now: float, other: Optional[Mapping[int, pt.StorePrice]] = None) -> None:
         """Today's prices. ``other``: what the price cache of the program knows already, for games that are new here."""
         if country != self.country:
+            if self.country:                    # what was reported was a price in the other money
+                self.told = {}
             self.country, self.known = country, {}
         items = list(items)
         for item in items:
@@ -119,7 +122,10 @@ class Book:
             low = price_lookup.answer(before, now) if before is not None and before.currency == price.currency else None
             pt.note_seen(price, before)
             fresh = False
-            if price.final and item.on_sale and low is not None and low["lowest"] is not None:
+            wish = self.wishes.get(item.appid)
+            if wish is not None and wish.most and not wish.currency and item.final_text:
+                self.wishes[item.appid] = replace(wish, currency=price.currency)      # wished before any price was known
+            if price.final is not None and item.on_sale and low is not None and low["lowest"] is not None:
                 least = round(low["lowest"] * 100)
                 fresh = price.final < least or old is not None and old.fresh and price.final == least
             self.known[item.appid] = Known(price, old.asked if old is not None else 0.0, fresh)
@@ -135,8 +141,10 @@ class Book:
             k = self.known.get(appid)
             if k is not None:
                 k.asked = now
-                if appid in found:
-                    pt.note_low(k.price, found[appid])
+                low = found.get(appid)
+                if low is not None and pt.note_low(k.price, low) and k.price.final is not None and (
+                        low.cents < k.price.final or low.cents == k.price.final and 0 < low.at < now - ONE_SALE):
+                    k.fresh = False             # it has been as cheap before, only this program did not see it
 
 
 def currency_of(item: WishItem, country: str) -> str:
@@ -171,9 +179,10 @@ def row_of(item: WishItem, known: Optional[Known], wish: Wish, country: str, s: 
 def reason(row: Row, fresh: bool, s: Any, now: float) -> str:
     """Why this game is worth a message today, "" = it is not."""
     item, wish = row.item, row.wish
-    if wish.mute or item.is_free or not item.final_cents:
+    if wish.mute or item.final_cents is None or item.is_free and not item.on_sale:
         return ""
-    at_low = bool(item.on_sale and row.lowest and item.final_cents <= row.lowest
+    # a game that is given away has never been cheaper, whatever is known about it
+    at_low = bool(item.on_sale and not item.final_cents or item.on_sale and row.lowest and item.final_cents <= row.lowest
                   and (row.kind == "ever" or now - row.since >= SEEN_DAYS * 86400))
     if wish.own:
         if wish.most and wish.currency == row.currency and item.final_cents <= wish.most:
@@ -184,7 +193,7 @@ def reason(row: Row, fresh: bool, s: Any, now: float) -> str:
     o = options_from(s)
     if o["wp_scope"] == "own":
         return ""
-    if at_low and (o["wp_low"] == LOW_MATCH or o["wp_low"] == LOW_NEW and fresh):
+    if at_low and (o["wp_low"] == LOW_MATCH or o["wp_low"] == LOW_NEW and (fresh or not item.final_cents)):
         return NEW if fresh else LOW
     return RULE if wishlist.is_deal(item, s.wishlist_min_discount, s.wishlist_max_price) else ""
 

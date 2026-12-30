@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.3.6] – 2026-12-30
+
+### Corregido – La demo muestra sus títulos
+- **Demo en el iPhone:** el cartel de la demo tiene su propia línea y ya no tapa el título de una página.
+- **Partidas guardadas:** en la lista ya no queda un número solo en la línea siguiente (Android e iPhone).
+
 ## [3.3.5] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

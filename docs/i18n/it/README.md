@@ -531,6 +531,7 @@ steam-idle serve playtime
 | 3.3.3 | Prezzi desiderati per la tua lista dei desideri | ✅ |
 | 3.3.4 | I salvataggi si copiano da soli | ✅ |
 | 3.3.5 | Il tuo livello Steam e la via più economica per salire | ✅ |
+| 3.3.6 | Salvataggi più sicuri, correzioni per i prezzi desiderati e il livello Steam | ✅ |
 
 ## Comunità
 

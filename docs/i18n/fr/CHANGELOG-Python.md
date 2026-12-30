@@ -4,6 +4,19 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.6] – 2026-12-30
+
+### Corrigé – Des sauvegardes qui restent sûres
+- **Vérifiée avant de compter :** chaque sauvegarde terminée est relue avant d'être conservée. Une sauvegarde vide ou abîmée ne passe plus pour une vraie, et les fichiers illisibles sont nommés.
+- **Restaurer tout ou rien :** la sauvegarde est d'abord vérifiée, et vos parties ne sont remplacées que lorsque chaque fichier est prêt. Un disque plein ne laisse plus une moitié de partie.
+- **Rangement :** la sauvegarde qui vient d'être faite reste toujours, les incomplètes n'évincent plus les complètes, et deux comptes Steam sur un même PC ne s'évincent plus.
+- **Extinction et déplacement :** le PC ne se met en veille ou ne s'éteint qu'une fois le jeu que vous venez de quitter sauvegardé. Pendant le déplacement du dossier des sauvegardes, les nouvelles attendent.
+- **« Tout arrêter »** termine maintenant aussi une sauvegarde lancée à la main, après le jeu en cours. Une lecture arrêtée de votre niveau Steam ne recommence plus une demi-minute plus tard.
+- **Prix souhaités :** les jeux offerts sont signalés, un souhait fixé avant le premier prix connu garde sa valeur, et après un changement de pays vous êtes de nouveau averti des offres. Les longues listes reçoivent le prix le plus bas de chaque jeu.
+- **Niveau Steam :** si un autre compte est connecté sur le site de Steam, ses cartes ne sont plus mélangées à votre niveau.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

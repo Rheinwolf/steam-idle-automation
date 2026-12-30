@@ -1322,7 +1322,7 @@ sv_off	Automatisches Sichern ist aus. Einschalten kannst du es in den Einstellun
 sv_show_all	Alle
 sv_show_auto	Automatisch
 sv_show_hand	Von Hand
-sv_count	Sicherungen: %1$s, davon automatisch: %2$s
+sv_count	Sicherungen: %1$s, davon automatisch: %2$s
 sv_files	Dateien: %1$s
 sv_none	Es gibt noch keine Sicherungen.
 sv_one	Dieses Spiel jetzt sichern

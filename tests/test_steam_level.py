@@ -336,6 +336,60 @@ class DeskTest(Sets):
         self.assertTrue(self.level.action("level_stop", {})["ok"])
         self.assertFalse(self.level.action("level_x", {})["ok"])
 
+    def test_the_badges_of_somebody_else_do_not_count(self):
+        """Signed in at Steam's website is another account than the one whose level is shown."""
+        self.s = dataclasses.replace(self.s, lv_skip_drops=False, steam_id="76561198000000002")
+        self.ask("20")
+        self.look()
+        self.assertEqual(self.level.plan(hidden_games.TOOLS, 7).lines, ())
+        self.assertFalse(self.level.ask_prices(hidden_games.TOOLS))
+        got = remote_level.answer(self.level, {"goal": "7"})
+        self.assertEqual((got["level"], got["login"], got["items"]), (5, False, []))
+        self.assertFalse(self.level.action("level_prices", {})["ok"])
+        self.s = dataclasses.replace(self.s, steam_id=ME)
+        self.look()
+        self.assertEqual([x.badge.key for x in self.level.plan(hidden_games.TOOLS, 7).lines], ["20"])
+
+    def test_the_old_level_goes_when_the_new_account_cannot_be_asked(self):
+        self.look()
+        self.s = dataclasses.replace(self.s, steam_id="76561198000000002")
+        self.result = sl.LevelError(sl.NET)
+        self.look()
+        self.assertEqual((self.level.view.at, self.level.view.now.level, self.level.view.error), (0, 0, ld.NET))
+
+    def test_a_stopped_look_does_not_come_back_at_once(self):
+        self.s = dataclasses.replace(self.s, lv_on=True)
+        self.level.wake()
+        self.work()
+        gate, asked, inner = threading.Event(), [], self.level._fetch
+        self.level._fetch = lambda *a: asked.append(1) or gate.wait(5) and inner(*a)
+        self.level.tick(0)
+        self.level.tick(ld.FIRST_SECONDS + 1)
+        self.level.stop()
+        gate.set()
+        self.work()
+        for second in range(200, 1000, 10):
+            self.level.tick(second)
+            self.work()
+        self.assertEqual((len(asked), self.level.view.at), (1, 0))
+        self.now += ld.RETRY + 1
+        self.level.tick(1001)
+        self.level.tick(1100)
+        self.work()
+        self.assertEqual(self.level.view.now.level, 5)
+
+    def test_a_phone_that_asks_for_prices_that_are_all_there(self):
+        self.s = dataclasses.replace(self.s, lv_skip_drops=False)
+        self.look()
+        self.ask("10", "20", "30")
+        self.assertEqual(self.level.plan(hidden_games.PHONE).unpriced, ())
+        self.assertTrue(self.level.action("level_prices", {})["ok"])
+        self.desk.join()
+
+    def test_a_goal_with_thousands_of_digits(self):
+        self.look()
+        self.assertEqual(remote_level.answer(self.level, {"goal": "9" * 5000})["goal"], sl.TOP)
+
 
 if __name__ == "__main__":
     unittest.main()

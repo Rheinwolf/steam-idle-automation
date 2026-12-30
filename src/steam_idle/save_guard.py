@@ -63,6 +63,10 @@ class Watch:
 
     def look(self, now: float, running: Iterable[int], o: dict[str, Any]) -> set[int]:
         """Called again and again. What is due stays in ``due`` until ``take``."""
+        for games in (self.playing, self._copied, self._ended):
+            for appid in [a for a in games if not wanted(o, a)]:       # taken off the list while it ran: that is not its end
+                del games[appid]
+        self.due = {a for a in self.due if wanted(o, a)}
         here = {a for a in running if wanted(o, a)}
         for appid in here - self.playing.keys():
             self.playing[appid] = self._copied[appid] = now
@@ -89,20 +93,30 @@ class Watch:
         due, self.due = self.due, set()
         return due
 
+    @property
+    def leaves(self) -> bool:
+        """A game has ended and its copy is still to be made."""
+        return bool(self._ended or self.due)
+
+    @property
+    def idle(self) -> bool:
+        return not (self.playing or self._ended or self.due)
+
     def forget(self) -> None:
         self.playing, self._copied, self._ended, self.due = {}, {}, {}, set()
 
 
 # -- cleaning up -------------------------------------------------------------------------------------------
 def surplus(backups: Iterable[Backup], o: dict[str, Any], now: float) -> list[Backup]:
-    """Automatic backups that are too old or too many. The newest one of every game always stays."""
-    seen: set[int] = set()
+    """Automatic backups that are too old or too many. The newest one of every game and account always stays,
+    and the newest complete one as well."""
+    seen: set[tuple] = set()
     older: list[Backup] = []
     autos = sorted((b for b in backups if b.tag == TAG_AUTO), key=lambda b: b.created, reverse=True)
     for b in autos:
-        if b.appid in seen:
+        if b.group in seen:
             older.append(b)
-        seen.add(b.appid)
+        seen.add(b.group)
     out = [b for b in older if o["asv_days"] and now - b.created > o["asv_days"] * 86400.0]
     if o["asv_total_mb"]:
         gone = {b.path for b in out}
@@ -177,8 +191,9 @@ def rows_of(backups: Iterable[Backup], name: Callable[[int], str]) -> tuple[Row,
                  for a, old in games.items() if a)
 
 
-def newest(root: Path, appid: int) -> Optional[Backup]:
-    return next(iter(savegames.list_backups(root, appid)), None)
+def newest(root: Path, appid: int, account: int) -> Optional[Backup]:
+    """The last backup of this game that belongs to this Steam account."""
+    return next((b for b in savegames.list_backups(root, appid) if b.account == account), None)
 
 
 def moment(stamp: float) -> str:

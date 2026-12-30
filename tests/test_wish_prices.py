@@ -1,9 +1,11 @@
 """Wish prices for the games of the wishlist (v3.3.3): rules, file, messages, the desk and what a phone gets."""
+import dataclasses
 import tempfile
 import threading
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from steam_idle import cache_store, config as cfg, kept, price_target as pt, remote_wishes, wish_desk as wd, wish_prices as wp, wishlist
@@ -327,6 +329,83 @@ class DeskTest(unittest.TestCase):
             text = wd.message(Translator(lang), [(r, False) for r in rows] + [(rows[0], True)])
             self.assertNotIn("{", text)
             self.assertNotIn("wp_", text)
+
+
+    # -- v3.3.6 ------------------------------------------------------------------------------------------
+    def test_a_game_that_is_given_away_is_news(self):
+        self.items = [item(5, 0, 1000, 100, name="Gift")]
+        self.s.wishlist_min_discount, self.s.wishlist_max_price, self.s.wp_low = 0, 0, "new"
+        self.look()
+        self.assertEqual((len(self.pc), self.desk.view.fits), (1, 1))
+        self.desk.set_wish(5, wp.Wish(low=True))
+        self.assertEqual(self.desk.view.fits, 1)
+        self.desk.set_wish(5, wp.Wish(most=300))
+        self.assertEqual(self.desk.view.rows[0].why, wp.WISH)
+        self.items = [item(5, 0, name="Free for all")]
+        self.items[0].is_free = True
+        self.look()
+        self.assertEqual(self.desk.view.fits, 0)
+
+    def test_the_next_person_does_not_wait_an_hour(self):
+        self.look()
+        self.gate.clear()
+        self.assertTrue(self.desk.start(False))
+        late = self.desk._thread
+        self.desk.other_account()
+        self.s.steam_id = "76561198000000099"
+        self.gate.set()
+        late.join(5)
+        for second in range(0, 200, 20):
+            self.desk.tick(1000.0 + second)
+            self.run_jobs()
+        self.assertEqual((self.desk._account, self.desk.view.good), ("76561198000000099", self.now))
+
+    def test_another_country_is_reported_anew(self):
+        self.s.wishlist_country = "DE"
+        self.look()
+        self.s.wishlist_country = "GB"
+        self.items = [item(5, 260, 1000, 74, name="Bargain")]
+        self.items[0].final_text = "£2.60"
+        self.look()
+        self.assertEqual(len(self.pc), 2)
+
+    def test_a_low_from_long_ago_is_no_new_one(self):
+        self.s.itad_key = "K"
+        self.s.wishlist_min_discount, self.s.wishlist_max_price, self.s.wp_low = 0, 0, "new"
+        self.items = [item(5, 1000, name="Bargain")]
+        self.look()
+        self.now += 40 * 86400
+        self.items = [item(5, 250, 1000, 75, name="Bargain")]
+        self.lows = {5: pt.Low(250, self.now - 300 * 86400, "EUR")}
+        self.look()
+        self.assertEqual(self.pc, [])
+
+    def test_a_part_without_an_answer_is_asked_again(self):
+        self.s.itad_key = "K"
+        self.items = [item(a, 900) for a in range(1, 302)]
+        self.lows, asked = {1: pt.Low(500, 1.0, "EUR")}, []
+        inner = self.desk._lows
+        self.desk._lows = lambda ids, s, c: asked.append(list(ids)) or inner(ids, s, c)
+        self.look()
+        self.look()
+        self.assertEqual([len(x) for x in asked], [200, 101, 101])
+
+    def test_a_wish_before_any_price_is_known(self):
+        self.items = [WishItem(5, "Soon"), WishItem(6, "Later", 0, 0, 0, "", "", True)]
+        self.look()
+        self.assertTrue(self.desk.set_wish(5, wp.Wish(most=1000)))
+        self.assertEqual(self.desk.view.rows[-1].wish.currency + self.desk.view.rows[0].wish.currency, "")
+        self.items = [item(5, 900, 1000, 10, name="Soon")]
+        self.items[0].final_text = "$9.00"
+        self.look()
+        self.assertEqual((self.desk.view.rows[0].wish.currency, self.desk.view.rows[0].why), ("USD", wp.WISH))
+
+    def test_a_wish_without_a_currency_keeps_its_price_on_the_phone(self):
+        """The phone fills in a price only in the currency of its page; an empty field would be saved as "no price"."""
+        row = wp.Row(SimpleNamespace(appid=1, display_name="A", final_cents=None, final_text="", original_text="", on_sale=False, discount_pct=0, is_free=False,
+                                     discount_end=0), wish=wp.Wish(500))
+        self.assertEqual(remote_wishes._row(row, "USD")["most_in"], "USD")
+        self.assertEqual(remote_wishes._row(dataclasses.replace(row, wish=wp.Wish(500, "EUR")), "USD")["most_in"], "EUR")
 
 
 if __name__ == "__main__":

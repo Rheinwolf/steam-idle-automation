@@ -4,6 +4,19 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.6] – 2026-12-30
+
+### Düzeltildi – Güvende kalan oyun kayıtları
+- **Önce denetlenir, sonra sayılır:** biten her yedek saklanmadan önce yeniden okunur. Boş veya bozuk olan artık yedek yerine geçmez, okunamayan dosyalar da adıyla bildirilir.
+- **Geri yükleme ya hep ya hiç:** önce yedek denetlenir, kayıtların ancak her dosya hazır olunca değiştirilir. Dolu bir disk artık yarım bir kayıt bırakmaz.
+- **Temizlik:** az önce alınan yedek hep kalır, eksik yedekler artık tam olanların yerini almaz ve bir bilgisayardaki iki Steam hesabı birbirinin yedeklerini silmez.
+- **Kapatma ve taşıma:** bilgisayar ancak az önce oynadığın oyun yedeklenince uyur veya kapanır. Yedek klasörü taşınırken yeni yedekler bekler.
+- **“Her şeyi durdur”** artık elle başlattığın yedeklemeyi de üzerinde olduğu oyundan sonra bitirir. Durdurulan Steam seviyesi sorgusu yarım dakika sonra yeniden başlamaz.
+- **İstek fiyatları:** bedava dağıtılan oyunlar bildirilir, ilk fiyat bilinmeden girilen istek değerini korur ve ülke değişince indirimlerden yeniden haberin olur. Uzun listelerde her oyun en düşük fiyatını alır.
+- **Steam seviyesi:** Steam sitesinde başka bir hesap oturum açmışsa onun kartları artık senin seviyenle karışmaz.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

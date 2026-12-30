@@ -1322,7 +1322,7 @@ sv_off	Automatische back-ups staan uit. Je kunt ze aanzetten in de instellingen 
 sv_show_all	Alle
 sv_show_auto	Automatisch
 sv_show_hand	Met de hand
-sv_count	Back-ups: %1$s, automatisch: %2$s
+sv_count	Back-ups: %1$s, automatisch: %2$s
 sv_files	Bestanden: %1$s
 sv_none	Er zijn nog geen back-ups.
 sv_one	Nu een back-up van deze game

@@ -1322,7 +1322,7 @@ sv_off	Otomatik yedekleme kapalı. PC'nin ayarlarından açabilirsiniz.
 sv_show_all	Hepsi
 sv_show_auto	Otomatik
 sv_show_hand	Elle
-sv_count	Yedek: %1$s, otomatik: %2$s
+sv_count	Yedek: %1$s, otomatik: %2$s
 sv_files	Dosya: %1$s
 sv_none	Henüz yedek yok.
 sv_one	Bu oyunu şimdi yedekle

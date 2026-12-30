@@ -265,7 +265,7 @@ class RegistrySaves(Case):
         saves, _f = self.find()
         self.reg.closed.add(GAME.casefold())
         run = self.tools.back_up([saves["Game In Registry"]])
-        self.assertIn("not complete", run.problems[0])
+        self.assertEqual((run.done, len(run.problems)), (0, 1))         # v3.3.6: an empty ZIP is no backup
         self.reg.closed.clear()
         self.reg.write(GAME, rs.Value("huge", 3, bytes(5000)))
         self.s.savegame_registry_max_kb = 1

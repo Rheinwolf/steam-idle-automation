@@ -24,17 +24,23 @@ v2.5.5: the safety backup holds the registry keys as well, and only keys that th
 game are read or written (see :mod:`reg_saves`). Games that are not from Steam use the same backups.
 
 v3.3.4: backups the program makes by itself (tag ``auto``, see :mod:`save_guard`) are counted apart from the manual ones.
+
+v3.3.6: a file enters a backup only when it was read to its end, and a restore writes only after the whole backup was read
+without an error. Backups that are not complete, and those of another Steam account, never push out complete ones.
 """
 from __future__ import annotations
 
 import json
 import os
+import shutil
+import tempfile
+import threading
 import time
 import zipfile
 import zlib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from typing import Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Optional
 
 from . import reg_saves
 
@@ -46,6 +52,19 @@ TAG_AUTO = "auto"
 TAG_BEFORE_RESTORE = "before-restore"
 # userdata folders that are Steam's own, not a game's saves
 SKIP_APPIDS = {7, 760, 241100}
+SPOOL_BYTES = 32 * 1024 * 1024      # up to here a file waits in memory before it enters the ZIP
+READ_TRIES, READ_PAUSE = 3, 0.3     # a file that changes while it is read is read again
+# what a broken ZIP can raise while it is read
+ZIP_ERRORS = (OSError, zipfile.BadZipFile, zlib.error, EOFError, RuntimeError, ValueError)
+
+_locks: dict[int, Any] = {}
+_locks_lock = threading.Lock()
+
+
+def _lock_of(appid: int) -> Any:
+    """One game is never packed and put back at the same time."""
+    with _locks_lock:
+        return _locks.setdefault(appid, threading.RLock())
 
 
 @dataclass
@@ -59,6 +78,7 @@ class SaveSet:
     name: str = ""
     locations: list = field(default_factory=list)   # ludusavi.Location
     registry: list = field(default_factory=list)    # ludusavi.RegistryKey
+    partial: bool = False         # the other places could not be searched this time
 
     @property
     def source(self) -> str:
@@ -81,6 +101,17 @@ class Backup:
     registry: list = field(default_factory=list)    # [{"n", "key"}]
     has_remote: bool = True
     missed: list = field(default_factory=list)      # what could not be read while backing up
+    account: int = 0
+    partial: bool = False                           # made while not every place could be searched
+
+    @property
+    def whole(self) -> bool:
+        return not self.missed and not self.partial
+
+    @property
+    def group(self) -> tuple[int, int, bool]:
+        """Only backups of one group replace each other."""
+        return self.account, self.appid, self.whole
 
 
 @dataclass
@@ -188,7 +219,7 @@ def _unique(path: Path) -> Path:
         cand = path.with_name(f"{path.stem}-{i}{path.suffix}")
         if not cand.exists():
             return cand
-    return path
+    raise FileExistsError(str(path))
 
 
 def merge(saves: list[SaveSet], found: Iterable, account: int = 0) -> list[SaveSet]:
@@ -214,15 +245,58 @@ def merge(saves: list[SaveSet], found: Iterable, account: int = 0) -> list[SaveS
     return out
 
 
-def _location_files(loc) -> Iterable[tuple[Path, str]]:
+def _listed(root: Path, failed: Callable[[OSError], None]) -> list[Path]:
+    """Every file below ``root``; a folder that cannot be opened is told to ``failed`` instead of being left out silently."""
+    return sorted(Path(base, name) for base, _dirs, names in os.walk(root, onerror=failed)
+                  for name in names if os.path.isfile(os.path.join(base, name)))
+
+
+def _location_files(loc, failed: Callable[[OSError], None] = lambda _exc: None) -> Iterable[tuple[Path, str]]:
     """(file, path inside files/<n>/) for one Ludusavi location."""
     root = Path(loc.path)
     if loc.kind == "file":
         if root.is_file():
             yield root, root.name
         return
-    for p in _iter_files(root):
+    for p in _listed(root, failed):
         yield p, p.relative_to(root).as_posix()
+
+
+class _Unreadable(OSError):
+    """The file itself could not be read; nothing of it is in the ZIP."""
+
+
+def _pack(zf: zipfile.ZipFile, path: Path, name: str) -> int:
+    """Puts one file into the ZIP, all of it or nothing. Its size."""
+    with tempfile.SpooledTemporaryFile(SPOOL_BYTES) as copy:
+        try:
+            name.encode("utf-8")
+            for attempt in range(1, READ_TRIES + 1):
+                before = path.stat()
+                copy.seek(0)
+                copy.truncate()
+                with open(path, "rb") as src:
+                    shutil.copyfileobj(src, copy, 1 << 20)
+                after = path.stat()
+                if (before.st_size, before.st_mtime_ns) == (after.st_size, after.st_mtime_ns):
+                    break
+                if attempt < READ_TRIES:            # the game is writing it at this moment
+                    time.sleep(READ_PAUSE)
+            info = zipfile.ZipInfo.from_file(path, name, strict_timestamps=False)     # a ZIP knows no date before 1980
+        except (OSError, ValueError) as exc:
+            raise _Unreadable(f"{path}: {exc}") from exc
+        info.compress_type, info.file_size = zipfile.ZIP_DEFLATED, copy.tell()
+        copy.seek(0)
+        with zf.open(info, "w") as dst:
+            shutil.copyfileobj(copy, dst, 1 << 20)
+        return info.file_size
+
+
+def _check(zf: zipfile.ZipFile) -> None:
+    """Reads everything once. Raises one of ``ZIP_ERRORS`` when a byte is wrong."""
+    bad = zf.testzip()
+    if bad is not None:
+        raise zipfile.BadZipFile(f"damaged: {bad}")
 
 
 def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int = DEFAULT_KEEP,
@@ -231,6 +305,12 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
     """Pack ``save.path`` (+ its Ludusavi places) into ``dest_root/<appid>/<stamp>.zip``.
 
     What cannot be read is named in ``missed``; a safety backup must be whole, there it raises."""
+    with _lock_of(save.appid):
+        return _backup(save, dest_root, tag, keep, now, max_files, max_bytes, registry, max_reg_bytes)
+
+
+def _backup(save: SaveSet, dest_root: Path, tag: str, keep: int, now: Optional[float], max_files: int, max_bytes: int,
+            registry: bool, max_reg_bytes: int) -> Backup:
     now = time.time() if now is None else now
     if max_files and save.files > max_files:
         raise TooBigError(f"{save.files} files > {max_files}")
@@ -240,6 +320,13 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
     if max_reg_bytes and reg_size > max_reg_bytes:
         raise TooBigError(f"registry: {reg_size} bytes > {max_reg_bytes}")
     strict, missed = tag == TAG_BEFORE_RESTORE, []
+
+    def failed(exc: OSError) -> None:
+        if strict:
+            raise exc
+        if not isinstance(exc, FileNotFoundError):  # deleted since it was found: nothing is missing
+            missed.append(str(exc))
+
     folder = dest_root / str(save.appid)
     folder.mkdir(parents=True, exist_ok=True)
     suffix = "" if tag == TAG_MANUAL else f"-{tag}"
@@ -251,30 +338,25 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
     try:
         with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             if save.path is not None:
-                for p in _iter_files(save.path):
-                    rel = p.relative_to(save.path).as_posix()
-                    zf.write(p, f"remote/{rel}")
-                    files += 1
+                for p in _listed(save.path, failed):
                     try:
-                        size += p.stat().st_size
-                    except OSError:
-                        pass
+                        size += _pack(zf, p, f"remote/{p.relative_to(save.path).as_posix()}")
+                    except _Unreadable:
+                        if strict or p.exists():
+                            raise
+                        continue                    # deleted since the folder was listed
+                    files += 1
             for n, loc in enumerate(save.locations):
                 count = 0
-                for p, rel in _location_files(loc):
+                for p, rel in _location_files(loc, failed):
                     try:
-                        zf.write(p, f"files/{n}/{rel}")
-                    except OSError as exc:
-                        if strict:
-                            raise
-                        missed.append(f"{p}: {exc}")
+                        size += _pack(zf, p, f"files/{n}/{rel}")
+                    except _Unreadable as exc:
+                        if strict or p.exists():
+                            failed(exc)
                         continue
                     count += 1
                     files += 1
-                    try:
-                        size += p.stat().st_size
-                    except OSError:
-                        pass
                 locations.append({"n": n, "portable": loc.portable, "original": loc.path,
                                   "kind": loc.kind, "files": count})
             if registry and save.registry:
@@ -289,6 +371,8 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
                         continue
                     zf.writestr(f"registry/{n}.reg", reg_saves.to_reg(parts))
                     reg_meta.append({"n": n, "key": key.key, "values": sum(len(v) for _k, v in parts)})
+            if not (files or reg_meta or strict):
+                raise OSError(missed[0] if missed else "the files are gone")
             meta = {"appid": save.appid, "name": save.name, "account": save.account, "created": now,
                     "files": files, "size": size, "tag": tag, "tool": "Steam Idle Automation",
                     "remote": save.path is not None}
@@ -296,18 +380,26 @@ def backup(save: SaveSet, dest_root: Path, *, tag: str = TAG_MANUAL, keep: int =
                 meta["locations"] = locations
             if reg_meta:
                 meta["registry"] = reg_meta
+            if missed:
+                meta["missed"] = missed[:20]
+            if save.partial:
+                meta["partial"] = True
             zf.writestr(MANIFEST, json.dumps(meta, indent=1, sort_keys=True))
+        with open(tmp, "rb+") as done:              # really on the disk before an older one may go
+            os.fsync(done.fileno())
+        with zipfile.ZipFile(tmp) as zf:
+            _check(zf)
+        tmp.replace(target)
     except BaseException:
         try:
             tmp.unlink()
         except OSError:
             pass
         raise
-    tmp.replace(target)
     if keep > 0:
-        prune(dest_root, save.appid, keep, TAG_AUTO if tag == TAG_AUTO else TAG_MANUAL)
+        prune(dest_root, save.appid, keep, TAG_AUTO if tag == TAG_AUTO else TAG_MANUAL, made=target)
     return Backup(target, save.appid, now, files, size, tag, save.name, locations, reg_meta,
-                  save.path is not None, missed)
+                  save.path is not None, missed, save.account, save.partial)
 
 
 def _crc(path: Path) -> int:
@@ -318,13 +410,23 @@ def _crc(path: Path) -> int:
     return crc
 
 
+def _counted(places: Iterable[tuple[int, str]]) -> dict[int, tuple[str, int]]:
+    """Two places can have the same portable path (a game in two Steam libraries), so the how-manieth it is belongs to it."""
+    seen: dict[str, int] = {}
+    out = {}
+    for n, portable in places:
+        seen[portable] = seen.get(portable, 0) + 1
+        out[n] = portable, seen[portable]
+    return out
+
+
 def same_as(save: SaveSet, old: Backup, *, registry: bool = True) -> bool:
     """Does ``old`` hold exactly what is on the disk now? Compares contents, so a new date alone is no change.
 
     What cannot be read counts as a change: the backup itself then says what is wrong."""
-    portable = {_loc_n(loc): str(loc.get("portable", "")) for loc in old.locations}
+    places = _counted((_loc_n(loc), str(loc.get("portable", ""))) for loc in old.locations)
     keys = {_loc_n(key): str(key.get("key", "")) for key in old.registry}
-    stored: dict[tuple[str, str], tuple[int, int]] = {}
+    stored: dict[tuple[Any, str], tuple[int, int]] = {}
     texts: dict[str, bytes] = {}
     try:
         with zipfile.ZipFile(old.path) as zf:
@@ -334,14 +436,15 @@ def same_as(save: SaveSet, old: Backup, *, registry: bool = True) -> bool:
                     stored["remote", rest] = info.file_size, info.CRC
                 elif head == "files":
                     n, _, rel = rest.partition("/")
-                    stored[portable.get(int(n), n), rel] = info.file_size, info.CRC
+                    stored[places.get(int(n), n), rel] = info.file_size, info.CRC
                 elif head == "registry":
                     texts[keys.get(int(rest.partition(".")[0]), rest)] = zf.read(info)
-        now: dict[tuple[str, str], Path] = {}
+        now: dict[tuple[Any, str], Path] = {}
         if save.path is not None:
             now.update((("remote", p.relative_to(save.path).as_posix()), p) for p in _iter_files(save.path))
-        for loc in save.locations:
-            now.update(((loc.portable, rel), p) for p, rel in _location_files(loc))
+        here = _counted((n, loc.portable) for n, loc in enumerate(save.locations))
+        for n, loc in enumerate(save.locations):
+            now.update(((here[n], rel), p) for p, rel in _location_files(loc))
         if now.keys() != stored.keys() or any(p.stat().st_size != stored[k][0] for k, p in now.items()):
             return False
         reg = reg_saves.registry() if registry else None
@@ -352,7 +455,7 @@ def same_as(save: SaveSet, old: Backup, *, registry: bool = True) -> bool:
                 if reg_saves.to_reg(reg_saves.sections(reg, key)) != texts[key.key]:
                     return False
         return all(_crc(p) == stored[k][1] for k, p in now.items())
-    except (OSError, ValueError, zipfile.BadZipFile):
+    except ZIP_ERRORS:
         return False
 
 
@@ -360,15 +463,19 @@ def read_backup(path: Path) -> Optional[Backup]:
     try:
         with zipfile.ZipFile(path) as zf:
             meta = json.loads(zf.read(MANIFEST).decode("utf-8"))
-    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+    except (KeyError, *ZIP_ERRORS):
         return None
+    if not isinstance(meta, dict):
+        return None
+    missed = meta.get("missed")
     try:
         locs = [x for x in (meta.get("locations") or []) if isinstance(x, dict)]
         regs = [x for x in (meta.get("registry") or []) if isinstance(x, dict)]
         return Backup(path, int(meta.get("appid", 0)), float(meta.get("created", 0)),
                       int(meta.get("files", 0)), int(meta.get("size", 0)),
                       str(meta.get("tag", TAG_MANUAL)), str(meta.get("name", "")),
-                      locs, regs, bool(meta.get("remote", True)))
+                      locs, regs, bool(meta.get("remote", True)), [str(x) for x in missed] if isinstance(missed, list) else [],
+                      int(meta.get("account") or 0), bool(meta.get("partial", False)))
     except (TypeError, ValueError):
         return None
 
@@ -390,11 +497,15 @@ def list_backups(dest_root: Path, appid: int = 0) -> list[Backup]:
     return found
 
 
-def prune(dest_root: Path, appid: int, keep: int, tag: str = TAG_MANUAL) -> list[Path]:
-    """Delete backups of one game and one kind beyond the newest ``keep``."""
+def prune(dest_root: Path, appid: int, keep: int, tag: str = TAG_MANUAL, made: Optional[Path] = None) -> list[Path]:
+    """Delete backups of one game and one kind beyond the newest ``keep``, counted apart for every Steam account and for those
+    that are not complete. ``made`` is the one just written: it stays even if the clock of the PC went back."""
     removed: list[Path] = []
-    kind = [b for b in list_backups(dest_root, appid) if b.tag == tag]
-    for old in kind[keep:]:
+    seen: dict[tuple, int] = {}
+    for old in sorted((b for b in list_backups(dest_root, appid) if b.tag == tag), key=lambda b: (b.path == made, b.created), reverse=True):
+        seen[old.group] = seen.get(old.group, 0) + 1
+        if seen[old.group] <= keep:
+            continue
         try:
             old.path.unlink()
             removed.append(old.path)
@@ -423,19 +534,58 @@ def _safe_member(name: str) -> Optional[PurePosixPath]:
     return _safe_rel(name, "remote/")
 
 
-def _extract(zf: zipfile.ZipFile, m: zipfile.ZipInfo, out: Path) -> None:
+def _unpack(zf: zipfile.ZipFile, m: zipfile.ZipInfo, out: Path, n: int) -> tuple[Path, Path]:
+    """Writes one file next to its place: (that file, its place). The one that is there stays untouched until then."""
+    out = Path(os.path.realpath(out))               # a link stays a link
     out.parent.mkdir(parents=True, exist_ok=True)
-    with zf.open(m) as src, open(out, "wb") as dst:
-        dst.write(src.read())
-    ts = time.mktime(m.date_time + (0, 0, -1))
+    tmp = out.with_name(f".sia-{os.getpid()}-{n}.part")
     try:
-        os.utime(out, (ts, ts))
-    except (OSError, OverflowError, ValueError):
+        with zf.open(m) as src, open(tmp, "wb") as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        try:
+            if out.exists():
+                shutil.copymode(out, tmp)
+            ts = time.mktime(m.date_time + (0, 0, -1))
+            os.utime(tmp, (ts, ts))
+        except (OSError, OverflowError, ValueError):
+            pass
+    except BaseException:
+        _remove(tmp)
+        raise
+    return tmp, out
+
+
+def _remove(path: Path) -> None:
+    try:
+        path.unlink()
+    except OSError:
         pass
 
 
+def _own_places(item: Backup, places: dict[int, Optional[Path]]) -> None:
+    """Two recorded places can lead to the same folder here (a game in two Steam libraries). Then each goes back to where it came
+    from; what has no place of its own is left out, because an old copy would overwrite the real one."""
+    groups: dict[str, list[tuple[bool, int, Path]]] = {}
+    for loc in item.locations:
+        n = _loc_n(loc)
+        place = places.get(n)
+        if place is None:
+            continue
+        original = str(loc.get("original") or "")
+        known = os.path.isabs(original) and os.path.exists(original)
+        groups.setdefault(os.path.normcase(place), []).append((not known, n, Path(original) if known else place))
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        used: set[str] = set()
+        for _unknown, n, place in sorted(group, key=lambda x: x[:2]):
+            key = os.path.normcase(place)
+            places[n] = None if key in used else place
+            used.add(key)
+
+
 def registry_plan(item: Backup, rules: Iterable[reg_saves.Rule]) -> reg_saves.Plan:
-    """Which registry keys of a backup may be written. Raises ``OSError``, ``BadZipFile`` or ``BadFile``."""
+    """Which registry keys of a backup may be written. Raises one of ``ZIP_ERRORS`` or ``BadFile``."""
     with zipfile.ZipFile(item.path) as zf:
         return reg_saves.plan([zf.read(n) for n in sorted(zf.namelist())
                                if n.startswith("registry/") and n.endswith(".reg")], rules)
@@ -453,13 +603,28 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
     ``rules`` name the registry keys of the game; keys outside of them stay untouched. Nothing at all is
     written while a file of the backup is broken or the safety backup is not complete.
     """
-    rules = list(rules)
+    with _lock_of(item.appid):
+        return _restore(item, target, dest_root, account, now, resolve, registry, list(rules), registry_mode)
+
+
+def _restore(item: Backup, target: Optional[Path], dest_root: Path, account: int, now: Optional[float],
+             resolve: Optional[Callable[[dict], Optional[Path]]], registry: bool, rules: list[reg_saves.Rule],
+             registry_mode: str) -> RestoreResult:
+    try:
+        with zipfile.ZipFile(item.path) as zf:
+            for name in zf.namelist():
+                head = name.partition("/")[0] + "/"
+                if not name.endswith("/") and head in ("remote/", "files/", "registry/") and _safe_rel(name, head) is None:
+                    return RestoreResult(False, detail="unsafe path in backup")
+            _check(zf)
+    except ZIP_ERRORS as exc:
+        return RestoreResult(False, detail=str(exc))
     reg = reg_saves.registry() if registry and item.registry else None
     todo = reg_saves.Plan()
     if registry and item.registry:
         try:
             todo = registry_plan(item, rules)
-        except (OSError, zipfile.BadZipFile, reg_saves.BadFile) as exc:
+        except (*ZIP_ERRORS, reg_saves.BadFile) as exc:
             return RestoreResult(False, detail=f"registry: {exc}")
         if reg is None:
             todo = reg_saves.Plan(refused=[*todo.refused, *(key for key, _values in todo.parts)])
@@ -473,6 +638,7 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
             orig = str(loc.get("original") or "")
             place = Path(orig) if orig and os.path.isabs(orig) else None
         places[n] = place
+    _own_places(item, places)
     safety: Optional[Path] = None
     current = SaveSet(account, item.appid, target if (target is not None and target.is_dir()
                                                       and any(_iter_files(target))) else None, name=item.name)
@@ -487,49 +653,43 @@ def restore(item: Backup, target: Optional[Path], dest_root: Path, *, account: i
     if current.path is not None or current.locations or current.registry:
         try:
             safety = backup(current, dest_root, tag=TAG_BEFORE_RESTORE, keep=0, now=now).path
-        except OSError as exc:
+        except ZIP_ERRORS as exc:
             return RestoreResult(False, detail=f"safety backup failed: {exc}")
     written = skipped = 0
+    ready: list[tuple[Path, Path]] = []             # everything is written next to its place first, so a full disk changes nothing
     try:
         with zipfile.ZipFile(item.path) as zf:
-            infos = zf.infolist()
-            for m in infos:
-                name = m.filename
-                if name.endswith("/") or name == MANIFEST:
-                    continue
-                ok = (_safe_rel(name, "remote/") if name.startswith("remote/") else
-                      _safe_rel(name, "files/") if name.startswith("files/") else
-                      _safe_rel(name, "registry/") if name.startswith("registry/") else True)
-                if ok is None:
-                    return RestoreResult(False, safety_backup=safety, detail="unsafe path in backup")
-            for m in infos:
-                name = m.filename
+            for m in zf.infolist():
+                name, out = m.filename, None
                 if name.endswith("/"):
                     continue
                 if name.startswith("remote/"):
-                    if target is None:
-                        skipped += 1
-                        continue
-                    rel = _safe_rel(name, "remote/")
-                    target.mkdir(parents=True, exist_ok=True)
-                    _extract(zf, m, target.joinpath(*rel.parts))
-                    written += 1
+                    if target is not None:
+                        out = target.joinpath(*_safe_rel(name, "remote/").parts)
                 elif name.startswith("files/"):
                     rel = _safe_rel(name, "files/")
                     if len(rel.parts) < 2 or not rel.parts[0].isdigit():
                         continue
                     n = int(rel.parts[0])
                     place = places.get(n)
-                    if place is None:
-                        skipped += 1
-                        continue
-                    kind = next((str(l.get("kind")) for l in item.locations
-                                 if str(l.get("n")) == str(n)), "dir")
-                    out = place if kind == "file" else place.joinpath(*rel.parts[1:])
-                    _extract(zf, m, out)
-                    written += 1
-    except (OSError, zipfile.BadZipFile) as exc:
+                    if place is not None:
+                        kind = next((str(l.get("kind")) for l in item.locations if str(l.get("n")) == str(n)), "dir")
+                        out = place if kind == "file" else place.joinpath(*rel.parts[1:])
+                else:
+                    continue
+                if out is None:
+                    skipped += 1
+                    continue
+                ready.append(_unpack(zf, m, out, len(ready)))
+        while ready:
+            os.replace(*ready[0])
+            ready.pop(0)
+            written += 1
+    except ZIP_ERRORS as exc:
         return RestoreResult(False, written, safety, str(exc), skipped)
+    finally:
+        for tmp, _out in ready:
+            _remove(tmp)
     done = reg_saves.apply(todo, rules, reg, registry_mode) if reg is not None else reg_saves.Outcome()
     ok = bool(written or done.written or not done.problems)
     return RestoreResult(ok, written, safety, "; ".join(done.problems) if not ok else "", skipped, done.written,

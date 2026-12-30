@@ -531,6 +531,7 @@ steam-idle serve playtime
 | 3.3.3 | Wensprijzen voor je verlanglijst | ✅ |
 | 3.3.4 | Savegames maken vanzelf een back-up | ✅ |
 | 3.3.5 | Je Steam-level en de goedkoopste weg omhoog | ✅ |
+| 3.3.6 | Veiligere savegames, verbeteringen voor wensprijzen en Steam-level | ✅ |
 
 ## Community
 

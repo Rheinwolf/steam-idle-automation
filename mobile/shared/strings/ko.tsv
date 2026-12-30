@@ -1322,7 +1322,7 @@ sv_off	자동 백업이 꺼져 있습니다. PC 설정에서 켤 수 있습니�
 sv_show_all	모두
 sv_show_auto	자동
 sv_show_hand	수동
-sv_count	백업: %1$s, 자동: %2$s
+sv_count	백업: %1$s, 자동: %2$s
 sv_files	파일: %1$s
 sv_none	아직 백업이 없습니다.
 sv_one	이 게임 지금 백업

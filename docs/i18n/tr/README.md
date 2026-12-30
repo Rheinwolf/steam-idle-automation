@@ -531,6 +531,7 @@ steam-idle serve playtime
 | 3.3.3 | İstek listen için istek fiyatları | ✅ |
 | 3.3.4 | Oyun kayıtları kendiliğinden yedeklenir | ✅ |
 | 3.3.5 | Steam seviyen ve yukarı çıkmanın en ucuz yolu | ✅ |
+| 3.3.6 | Daha güvenli oyun kayıtları, istek fiyatları ve Steam seviyesi için düzeltmeler | ✅ |
 
 ## Topluluk
 

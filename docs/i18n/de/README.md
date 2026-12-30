@@ -535,6 +535,7 @@ steam-idle serve playtime
 | 3.3.3 | Wunschpreise für deine Wunschliste | ✅ |
 | 3.3.4 | Spielstände sichern sich von selbst | ✅ |
 | 3.3.5 | Dein Steam-Level und der billigste Weg nach oben | ✅ |
+| 3.3.6 | Sicherere Spielstände, Korrekturen für Wunschpreise und Steam-Level | ✅ |
 
 ## Community
 

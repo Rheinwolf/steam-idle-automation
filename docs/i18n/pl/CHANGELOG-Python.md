@@ -4,6 +4,19 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.6] – 2026-12-30
+
+### Naprawiono – Zapisy, które pozostają bezpieczne
+- **Najpierw sprawdzona, potem liczona:** każda gotowa kopia jest czytana jeszcze raz, zanim zostanie zachowana. Pusta lub uszkodzona nie uchodzi już za kopię, a pliki, których nie dało się odczytać, są wymieniane.
+- **Przywracanie: wszystko albo nic:** najpierw sprawdzana jest kopia, a twoje zapisy są podmieniane dopiero wtedy, gdy gotowy jest każdy plik. Pełny dysk nie zostawia już połowy zapisu.
+- **Porządki:** właśnie zrobiona kopia zawsze zostaje, niepełne nie wypierają już pełnych, a dwa konta Steam na jednym komputerze nie wypierają się nawzajem.
+- **Wyłączanie i przenoszenie:** komputer zasypia lub wyłącza się dopiero, gdy właśnie zakończona gra ma kopię. Gdy folder kopii jest przenoszony, nowe kopie czekają.
+- **„Zatrzymaj wszystko”** kończy teraz także kopię uruchomioną ręcznie, po grze, przy której właśnie jest. Zatrzymane sprawdzanie poziomu Steam nie zaczyna się już od nowa po pół minuty.
+- **Wymarzone ceny:** gry rozdawane za darmo są zgłaszane, życzenie ustawione przed pierwszą znaną ceną zachowuje wartość, a po zmianie kraju znów dowiadujesz się o ofertach. Długie listy życzeń dostają najniższą cenę każdej gry.
+- **Poziom Steam:** jeśli na stronie Steam zalogowane jest inne konto, jego karty nie mieszają się już z twoim poziomem.
+
+- **Tests:** +33 (`tests/test_save_safety.py`, `tests/test_save_guard.py`, `tests/test_wish_prices.py`, `tests/test_steam_level.py`)
+
 ## [3.3.5] – 2026-12-30
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

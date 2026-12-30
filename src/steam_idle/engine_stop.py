@@ -64,7 +64,7 @@ class StopMixin:
                       + int(self.perfect.running) + int(self.paid.running),
             "pictures": int(worker is not None and worker.is_alive()),
             "scans": sum(map(bool, (self.free.scanning, self._cat_running, self._prof_running, self._prices_running,
-                                    self.wishes.running, self.level.running, self.packages.running, self.market.running,
+                                    self.wishes.running, self.level.running, self.save_guard.by_hand, self.packages.running, self.market.running,
                                     self.market_history.running, self.market_watch.running))),
         }
 
@@ -164,6 +164,7 @@ class StopMixin:
         self.market_watch.halt()
         self.wishes.stop()
         self.level.stop()
+        self.save_guard.stop()
 
     # -- stopping and quitting -----------------------------------------------------------------------------
     def begin_quit(self, opts: dict[str, Any]) -> None:

@@ -1322,7 +1322,7 @@ sv_off	O backup automático está desligado. Você pode ligá-lo nas configuraç
 sv_show_all	Todos
 sv_show_auto	Automáticos
 sv_show_hand	À mão
-sv_count	Backups: %1$s, automáticos: %2$s
+sv_count	Backups: %1$s, automáticos: %2$s
 sv_files	Arquivos: %1$s
 sv_none	Ainda não há backups.
 sv_one	Fazer backup deste jogo agora

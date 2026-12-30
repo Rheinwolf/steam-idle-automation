@@ -1322,7 +1322,7 @@ sv_off	自動バックアップはオフです。PC の設定でオンにでき�
 sv_show_all	すべて
 sv_show_auto	自動
 sv_show_hand	手動
-sv_count	バックアップ: %1$s、自動: %2$s
+sv_count	バックアップ: %1$s、自動: %2$s
 sv_files	ファイル: %1$s
 sv_none	バックアップはまだありません。
 sv_one	このゲームを今すぐバックアップ

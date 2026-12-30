@@ -54,7 +54,7 @@ class WishItem:
 
     @property
     def price_text(self) -> str:
-        if self.is_free:
+        if self.is_free or self.final_cents == 0 and not self.final_text:
             return "Free"
         return self.final_text or "–"
 

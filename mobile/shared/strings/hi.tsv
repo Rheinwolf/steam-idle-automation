@@ -1322,7 +1322,7 @@ sv_off	स्वचालित बैकअप बंद है। इसे PC
 sv_show_all	सभी
 sv_show_auto	स्वचालित
 sv_show_hand	हाथ से
-sv_count	बैकअप: %1$s, स्वचालित: %2$s
+sv_count	बैकअप: %1$s, स्वचालित: %2$s
 sv_files	फ़ाइलें: %1$s
 sv_none	अभी कोई बैकअप नहीं है।
 sv_one	इस गेम का अभी बैकअप लें
