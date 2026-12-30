@@ -609,6 +609,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `asv_tell` | `trouble` | Back up savegames automatically – Messages about automatic backups: `trouble` = Only when something went wrong / `all` = After every backup / `none` = Never (3.3.4) |
 | `asv_desktop` | on | Back up savegames automatically – Message on this PC (3.3.4) |
 | `asv_phone` | on | Back up savegames automatically – Message on the phone (3.3.4) |
+| `lv_on` | off | Steam level – Look at my level regularly (3.3.5) |
+| `lv_hours` | 12 | Steam level – Look every (hours) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Steam level – Goal: `next` = The next level / `ten` = The next full ten (new showcase) / `own` = A level of my own (3.3.5) |
+| `lv_own` | 100 | Steam level – My goal: level [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Steam level – Make badges up to this level [1–5] (3.3.5) |
+| `lv_foil` | off | Steam level – Foil badges, too (expensive) (3.3.5) |
+| `lv_skip_drops` | on | Steam level – Leave out games that still drop cards for free (3.3.5) |
+| `lv_step` | 0 | Steam level – Most for one badge level (0 = no limit) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Steam level – Most altogether (0 = no limit) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Steam level – Work out so many sets in one go [1–200] (3.3.5) |
+| `lv_tell` | `up` | Steam level – Tell me: `up` = At every new level / `goal` = Only when my own goal is reached / `none` = Never (3.3.5) |
+| `lv_desktop` | on | Steam level – Message on this PC (3.3.5) |
+| `lv_phone` | on | Steam level – Message on the phone (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | Also look for their saves (recommended) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | Games you added to Steam yourself (2.5.5) |
@@ -802,6 +815,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_paid` (3.3.0) | `admin` | Which phones may see the paid prices: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. What you bought and what it cost then goes from this PC to those phones, only over the encrypted line. No payment data is read or sent. |
 | `remote_wishes` (3.3.3) | `all` | Which phones may see the wishlist: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. The list, its prices and your wishes then go from this PC to those phones, only over the encrypted line. Changing a wish needs a phone that may control. |
 | `remote_saves` (3.3.4) | `all` | Which phones may see the savegame backups: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Only the names of the games and the date and size of the backups go to those phones, never a file. A phone that may control can also start a backup. |
+| `remote_level` (3.3.5) | `all` | Which phones may see the Steam level: `all` = All paired phones / `control` = Only phones with “Control” or “Admin” / `admin` = Only admin phones / `off` = No phone, only this PC. Your level, your XP and the badges of the cheapest way go to those phones. A phone that may control can also have the PC ask Steam again. |
 | `remote_read_log` | on | Phones with “Look only” may see the log |
 | `remote_phone_note` | on | Message on this PC when a phone is paired |
 | `remote_away_days` | 0 | Sign off phones not seen for this many days (0 = never) |
@@ -845,7 +859,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `push_day_max` | 100 | Messages per day at most |
 | `push_click` | on | Tapping a message opens our phone app |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | off | News to Discord, Telegram and more – Send news here (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | What to report: `game` = A game reached its goal, `finished` = Everything finished, `stopped` = Stopped with work left, `standby` = Waiting for new games, `free` = New free packages added, `event` = Steam events (sales, stickers, dates), `check` = Tripwire: watch the playtime, `limit` = All Steam places are taken, `net` = Internet outage, `morning` = Good-morning report, `price` = Price alarm, `giveaway` = Free games at other stores, `release` = Release calendar, `news` = News of your games, `power` = PC sleep, `started` = Something was started, `paid` = Paid prices (3.3.0), `cards` = Card watch (3.3.1), `wish` = Wishlist and deal alarm (3.3.3), `saves` = Back up savegames automatically (3.3.4), `level` = Steam level (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | on | Mention the names of games |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | off | Always arrive without a sound |
 | `out_discord_url` / `out_discord_card` | – / on | Discord: Webhook URL (keep it secret) / As a coloured card instead of plain text |

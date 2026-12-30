@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## Your Steam level and the cheapest way up (3.3.5)
+
+- **On Android and iPhone, too:** the page “Steam level” in the library shows level, goal and list. Phones that may control the PC can have it ask Steam again and look for cheaper sets. On the PC you choose which phones see it.
+- Your level, your XP and the badges of the cheapest way go to those phones. A phone that may control can also have the PC ask Steam again.
+
 ## Savegames backed up by themselves (3.3.4)
 
 - **On Android and iPhone, too:** the page “Savegames” in the library shows which games have backups, from when and how large. Phones that may control the PC can start a backup there. No file ever goes to the phone, and backups are put back only on the PC.

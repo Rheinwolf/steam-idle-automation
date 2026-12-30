@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.3.5] – 2026-12-30
+
+### Yeni – Steam seviyen ve yukarı çıkmanın en ucuz yolu
+- **Neredesin:** Free Packages sekmesindeki “Steam seviyesi” penceresi seviyeni, XP'ni ve ne kadar eksik olduğunu gösterir. XP'nin nereden geldiğini ve daha yüksek bir seviyenin ne kazandırdığını da söyler: arkadaş listesinde daha çok yer, her on seviyede yeni bir vitrin ve daha sık takviye paketi.
+- **En ucuz yol:** Bir sonraki seviyeyi, sonraki tam onluğu ya da kendi seçtiğin bir seviyeyi seç. Program eksik kartları en ucuz olan rozetleri seçer, elindeki kartlarla bedava yapabileceklerinden başlar ve fiyatı toplar.
+- **Kurallar senin:** bir rozet seviyesi için ve hepsi için birer fiyat sınırı, bir rozetin en fazla kaçıncı seviyeye çıkacağı, parlak kartlarla ya da onlarsız. Sana hâlâ kart düşürecek oyunlar, sen istemedikçe dışarıda kalır.
+- **Kendiliğinden hiçbir şey satın alınmaz:** Steam'in kendi sayfası eksik kartlarla açılır ve düğmeye orada sen basarsın. Bir sonraki alımdan önce o set yeniden okunur, böylece hiçbir şey iki kez alınmaz.
+- **Android ve iPhone'da da:** Kitaplıktaki “Steam seviyesi” sayfası seviyeyi, hedefi ve listeyi gösterir. Bilgisayarı yönetebilen telefonlar onun Steam'e yeniden sormasını ve daha ucuz set aramasını sağlayabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
+- Bunun için Steam Web API anahtarın ve herkese açık bir profil gerekir; kartlı yol için Steam'in sitesinde oturum açman da gerekir. İstersen program düzenli olarak bakar ve her yeni seviyeyi haber verir; başlangıçta kapalıdır.
+
 ## [3.3.4] – 2026-12-30
 
 ### Yeni – Oyun kayıtları kendiliğinden yedeklenir

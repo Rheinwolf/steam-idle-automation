@@ -83,6 +83,15 @@ Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido 
 - **Onde fica:** o botão “Comprar cartas que faltam” no inventário, entre as ferramentas gratuitas e na janela *Inventário, insígnias e mercado*. “Para o carrinho no Steam” abre a página do Steam já preenchida; se não couber tudo em uma página, elas vêm uma após a outra.
 - **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o celular abre a página do Steam no navegador, onde você precisa estar conectado.
 
+## 🏅 Seu nível Steam e o caminho mais barato para subir (3.3.5)
+
+- **Onde você está:** a janela “Nível Steam” na aba Free Packages mostra seu nível, seus XP e quantos faltam. Também diz de onde vêm seus XP e o que um nível mais alto traz: mais espaço na lista de amigos, uma nova vitrine a cada dez níveis e pacotes de cartas com mais frequência.
+- **O caminho mais barato:** escolha o próximo nível, a próxima dezena ou um nível seu. O programa escolhe as insígnias cujas cartas que faltam custam menos, começa pelas que você pode criar de graça com as cartas que já tem e soma o preço.
+- **Suas regras:** um limite de preço por nível de insígnia e outro para tudo junto, até onde uma insígnia pode ir, com ou sem cartas brilhantes. Jogos que ainda dão cartas para você ficam de fora, a não ser que você queira incluí-los.
+- **Nada é comprado sozinho:** a página do Steam abre com as cartas que faltam, e é você quem aperta o botão. Antes da próxima compra esse conjunto é lido de novo, para nada ser comprado duas vezes.
+- **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.
+- É preciso ter sua chave da Steam Web API e um perfil público, e para o caminho com cartas seu login no site do Steam. Se quiser, o programa verifica regularmente e avisa a cada novo nível; vem desligado.
+
 ## 💖 Lista de desejos e alarme de ofertas (0.7.5)
 *Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
 

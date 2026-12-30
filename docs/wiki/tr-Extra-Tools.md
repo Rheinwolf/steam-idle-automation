@@ -83,6 +83,15 @@ Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesapl
 - **Nerede:** envanterde, ücretsiz araçların arasında ve *Envanter, rozetler ve pazar* penceresinde “Eksik kartları satın al” düğmesi. “Steam'de sepete” Steam'in sayfasını doldurulmuş olarak açar; hepsi tek sayfaya sığmazsa sayfalar art arda gelir.
 - **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.
 
+## 🏅 Steam seviyen ve yukarı çıkmanın en ucuz yolu (3.3.5)
+
+- **Neredesin:** Free Packages sekmesindeki “Steam seviyesi” penceresi seviyeni, XP'ni ve ne kadar eksik olduğunu gösterir. XP'nin nereden geldiğini ve daha yüksek bir seviyenin ne kazandırdığını da söyler: arkadaş listesinde daha çok yer, her on seviyede yeni bir vitrin ve daha sık takviye paketi.
+- **En ucuz yol:** Bir sonraki seviyeyi, sonraki tam onluğu ya da kendi seçtiğin bir seviyeyi seç. Program eksik kartları en ucuz olan rozetleri seçer, elindeki kartlarla bedava yapabileceklerinden başlar ve fiyatı toplar.
+- **Kurallar senin:** bir rozet seviyesi için ve hepsi için birer fiyat sınırı, bir rozetin en fazla kaçıncı seviyeye çıkacağı, parlak kartlarla ya da onlarsız. Sana hâlâ kart düşürecek oyunlar, sen istemedikçe dışarıda kalır.
+- **Kendiliğinden hiçbir şey satın alınmaz:** Steam'in kendi sayfası eksik kartlarla açılır ve düğmeye orada sen basarsın. Bir sonraki alımdan önce o set yeniden okunur, böylece hiçbir şey iki kez alınmaz.
+- **Android ve iPhone'da da:** Kitaplıktaki “Steam seviyesi” sayfası seviyeyi, hedefi ve listeyi gösterir. Bilgisayarı yönetebilen telefonlar onun Steam'e yeniden sormasını ve daha ucuz set aramasını sağlayabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
+- Bunun için Steam Web API anahtarın ve herkese açık bir profil gerekir; kartlı yol için Steam'in sitesinde oturum açman da gerekir. İstersen program düzenli olarak bakar ve her yeni seviyeyi haber verir; başlangıçta kapalıdır.
+
 ## 💖 İstek listesi ve indirim alarmı (0.7.5)
 Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
 

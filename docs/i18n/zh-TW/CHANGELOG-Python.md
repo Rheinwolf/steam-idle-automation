@@ -4,6 +4,12 @@
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [3.3.5] – 2026-12-30
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
+- **Tests:** +31 (`tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.3.4] – 2026-12-30
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

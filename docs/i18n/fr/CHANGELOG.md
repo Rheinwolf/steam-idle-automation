@@ -8,6 +8,16 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Nouveau – Votre niveau Steam et le chemin le moins cher pour monter
+- **Où vous en êtes :** la fenêtre « Niveau Steam » de l'onglet Free Packages montre votre niveau, vos XP et combien il en manque. Elle dit aussi d'où viennent vos XP et ce qu'apporte un niveau plus élevé : plus de place dans la liste d'amis, une nouvelle vitrine tous les dix niveaux et des paquets de cartes plus souvent.
+- **Le chemin le moins cher :** choisissez le niveau suivant, la prochaine dizaine ou un niveau à vous. Le programme choisit les badges dont les cartes manquantes coûtent le moins, commence par ceux que vous pouvez fabriquer gratuitement avec vos cartes, et additionne le prix.
+- **Vos règles :** une limite de prix par niveau de badge et une pour l'ensemble, le niveau maximal d'un badge, avec ou sans cartes brillantes. Les jeux qui vous donnent encore des cartes sont laissés de côté, sauf si vous les voulez.
+- **Rien ne s'achète tout seul :** la page de Steam s'ouvre avec les cartes manquantes, et c'est vous qui appuyez sur le bouton. Avant l'achat suivant, cette série est relue, pour ne rien acheter deux fois.
+- **Aussi sur Android et iPhone :** la page « Niveau Steam » dans la bibliothèque montre le niveau, l'objectif et la liste. Les téléphones autorisés à piloter le PC peuvent lui faire réinterroger Steam et chercher des séries moins chères. Sur le PC, vous choisissez quels téléphones la voient.
+- Il faut votre clé Steam Web API et un profil public, et pour le chemin par les cartes votre connexion au site de Steam. Si vous le souhaitez, le programme vérifie régulièrement et annonce chaque nouveau niveau ; c'est désactivé au départ.
+
 ## [3.3.4] – 2026-12-30
 
 ### Nouveau – Les sauvegardes de jeu se copient toutes seules

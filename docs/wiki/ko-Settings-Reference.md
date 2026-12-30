@@ -609,6 +609,19 @@
 | `asv_tell` | `trouble` | 세이브 자동 백업 – 자동 백업 알림: `trouble` = 문제가 있을 때만 / `all` = 백업할 때마다 / `none` = 안 함 (3.3.4) |
 | `asv_desktop` | 켜짐 | 세이브 자동 백업 – 이 PC에 메시지 표시 (3.3.4) |
 | `asv_phone` | 켜짐 | 세이브 자동 백업 – 휴대폰에 메시지 표시 (3.3.4) |
+| `lv_on` | 꺼짐 | Steam 레벨 – 내 레벨을 정기적으로 확인 (3.3.5) |
+| `lv_hours` | 12 | Steam 레벨 – 확인 간격(시간) [1–168] (3.3.5) |
+| `lv_goal` | `next` | Steam 레벨 – 목표: `next` = 다음 레벨 / `ten` = 다음 10단위 레벨(새 진열장) / `own` = 직접 정한 레벨 (3.3.5) |
+| `lv_own` | 100 | Steam 레벨 – 내 목표 레벨 [1–5000] (3.3.5) |
+| `lv_badge` | 5 | Steam 레벨 – 배지를 이 레벨까지 만들기 [1–5] (3.3.5) |
+| `lv_foil` | 꺼짐 | Steam 레벨 – 은박 배지도 포함(비쌈) (3.3.5) |
+| `lv_skip_drops` | 켜짐 | Steam 레벨 – 아직 카드가 무료로 나오는 게임 제외 (3.3.5) |
+| `lv_step` | 0 | Steam 레벨 – 배지 레벨 하나에 최대 금액(0 = 제한 없음) [0–1000] (3.3.5) |
+| `lv_budget` | 0 | Steam 레벨 – 전체 최대 금액(0 = 제한 없음) [0–100000] (3.3.5) |
+| `lv_sets` | 10 | Steam 레벨 – 한 번에 계산할 세트 수 [1–200] (3.3.5) |
+| `lv_tell` | `up` | Steam 레벨 – 알림: `up` = 레벨이 오를 때마다 / `goal` = 내 목표에 도달했을 때만 / `none` = 안 함 (3.3.5) |
+| `lv_desktop` | 켜짐 | Steam 레벨 – 이 PC에 메시지 표시 (3.3.5) |
+| `lv_phone` | 켜짐 | Steam 레벨 – 휴대폰에 메시지 표시 (3.3.5) |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 1.3.9) |
 | `savegame_nonsteam` | true | 이 게임들의 세이브도 찾기(권장) (2.5.5) |
 | `savegame_nonsteam_shortcuts` | true | 직접 Steam에 추가한 게임 (2.5.5) |
@@ -802,6 +815,7 @@
 | `remote_paid` (3.3.0) | `admin` | 지불한 가격을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 무엇을 얼마에 샀는지가 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 결제 정보는 읽거나 보내지 않습니다. |
 | `remote_wishes` (3.3.3) | `all` | 찜 목록을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 목록, 가격, 희망이 이 PC에서 해당 휴대폰으로 암호화된 회선으로만 전송됩니다. 희망은 제어할 수 있는 휴대폰만 바꿀 수 있습니다. |
 | `remote_saves` (3.3.4) | `all` | 세이브 백업을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 게임 이름과 백업의 날짜 및 크기만 전송되며 파일은 절대 전송되지 않습니다. 제어할 수 있는 휴대폰은 백업을 시작할 수도 있습니다. |
+| `remote_level` (3.3.5) | `all` | Steam 레벨을 볼 수 있는 휴대폰: `all` = 페어링된 모든 휴대폰 / `control` = "제어" 또는 "관리자" 권한의 휴대폰만 / `admin` = 관리자 휴대폰만 / `off` = 휴대폰 없음, 이 PC만. 해당 휴대폰에는 레벨, XP, 가장 싼 길의 배지가 전송됩니다. 제어할 수 있는 휴대폰은 PC가 Steam에 다시 확인하게 할 수도 있습니다. |
 | `remote_read_log` | 켜짐 | "보기 전용" 휴대폰도 로그를 볼 수 있음 |
 | `remote_phone_note` | 켜짐 | 휴대폰이 페어링되면 이 PC에 알림 |
 | `remote_away_days` | 0 | 이 일수만큼 접속하지 않은 휴대폰 등록 해제(0 = 안 함) |
@@ -845,7 +859,7 @@
 | `push_day_max` | 100 | 하루 최대 메시지 수 |
 | `push_click` | 켜짐 | 메시지를 누르면 우리 휴대폰 앱 열기 |
 | `out_discord_on` / `out_telegram_on` / `out_home_on` / `out_web_on` | 꺼짐 | Discord, Telegram 등으로 알림 – 여기로 알림 보내기 (2.6.0) |
-| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4) |
+| `out_discord_tell` / `out_telegram_tell` / `out_home_tell` / `out_web_tell` | `game, finished, stopped, standby, free, event, check, limit, net, morning, price, giveaway, release, news, power, paid, cards, wish, saves, level` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `event` = Steam 이벤트(할인, 스티커, 일정), `check` = 감시선: 플레이 시간 감시, `limit` = Steam 자리가 모두 찼습니다, `net` = 인터넷 끊김, `morning` = 굿모닝 보고서, `price` = 가격 알림, `giveaway` = 다른 스토어의 무료 게임, `release` = 출시 달력, `news` = 내 게임 소식, `power` = PC 절전, `started` = 무언가 시작됨, `paid` = 지불한 가격 (3.3.0), `cards` = 카드 지킴이 (3.3.1), `wish` = 찜 목록 및 할인 알림 (3.3.3), `saves` = 세이브 자동 백업 (3.3.4), `level` = Steam 레벨 (3.3.5) |
 | `out_discord_names` / `out_telegram_names` / `out_home_names` / `out_web_names` | 켜짐 | 게임 이름 표시 |
 | `out_discord_silent` / `out_telegram_silent` / `out_home_silent` / `out_web_silent` | 꺼짐 | 항상 소리 없이 도착 |
 | `out_discord_url` / `out_discord_card` | – / 켜짐 | Discord: 웹후크 URL(비밀로 유지) / 일반 텍스트 대신 색상 카드로 |

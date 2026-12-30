@@ -32,6 +32,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `purchases.json` (3.3.0) | Your Steam purchases: day, name, price and number of the transaction, and which game you chose for a name. No payment details. It stays on this PC. |
 | `card_watch.json` (3.3.1) | For each Steam account: when the card watch last looked, which games had cards left and which ones you stopped by hand. It stays on this PC. |
 | `wish_prices.json` (3.3.3) | For each Steam account: your wish prices, the lowest prices of the games on your wishlist and which offers you were told about. It stays on this PC. |
+| `steam_level.json` (3.3.5) | For each Steam account: your level, your XP day by day and how many badges you have. It stays on this PC. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |
 | `game_news` / `steam_cache.db` (3.2.4) | titles and first words of the latest posts about your games. Emptied, it fills itself again; read marks and stars stay. |

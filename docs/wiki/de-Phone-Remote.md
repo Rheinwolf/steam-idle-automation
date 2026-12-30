@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Dein Steam-Level und der billigste Weg nach oben (3.3.5)
+
+- **Auch auf Android und iPhone:** Die Seite „Steam-Level“ in der Bibliothek zeigt Level, Ziel und Liste. Handys, die den PC steuern dürfen, können ihn neu bei Steam nachsehen und billigere Sets suchen lassen. Am PC wählst du, welche Handys das sehen.
+- An diese Handys gehen dein Level, deine XP und die Abzeichen des billigsten Weges. Ein Handy, das steuern darf, kann den PC auch neu bei Steam nachsehen lassen.
+
 ## Spielstände sichern sich von selbst (3.3.4)
 
 - **Auch auf Android und iPhone:** Die Seite „Spielstände“ in der Bibliothek zeigt, welche Spiele Sicherungen haben, von wann und wie groß. Handys, die den PC steuern dürfen, können dort eine Sicherung starten. Auf das Handy kommt nie eine Datei, und zurückgespielt wird nur am PC.

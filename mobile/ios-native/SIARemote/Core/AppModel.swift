@@ -880,7 +880,6 @@ final class AppModel {
         return true
     }
 
-    /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
     /// The savegame backups, for the phones the PC allows it (v3.3.4).
     var savesOn: Bool { ping?.canSaves == true && status?.me?.saves == true }
 
@@ -896,6 +895,23 @@ final class AppModel {
         return true
     }
 
+    /// The Steam level and the cheapest way to the next one, for the phones the PC allows it (v3.3.5).
+    var levelOn: Bool { ping?.canLevel == true && status?.me?.level == true }
+
+    func level(_ goal: Int, offset: Int, limit: Int, opened: Bool) async -> LevelPage? {
+        guard let pc = current, levelOn, let p = try? await api(pc).level(goal, offset: offset, limit: limit, opened: opened), openId == pc.id else { return nil }
+        return p
+    }
+
+    /// `look`, `prices` (for `goal`) or `stop`; the page itself shows what happens.
+    func levelDo(_ what: String, goal: Int = 0) async -> Bool {
+        guard let pc = current else { return false }
+        do { _ = try await api(pc).action("level_" + what, goal > 0 ? ["goal": goal] : [:]) } catch let e as ApiError { sorry(e); return false } catch { return false }
+        Haptics.success(prefs)
+        return true
+    }
+
+    /// `friends_load` (everybody, or only `with`) or `friends_stop`, and the same with `friend_ach_`; the page itself shows what happens.
     func tellFriends(_ name: String, with: String) async -> Bool {
         guard let pc = current else { return false }
         do { _ = try await api(pc).action(name, with.isEmpty ? [:] : ["with": with]) } catch let e as ApiError { sorry(e); return false } catch { return false }

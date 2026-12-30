@@ -83,6 +83,15 @@ Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto
 - **Dove si trova:** il pulsante «Compra le carte mancanti» nell'inventario, tra gli strumenti gratuiti e nella finestra *Inventario, medaglie e mercato*. «Nel carrello su Steam» apre la pagina di Steam già compilata; se non entra tutto in una pagina, le pagine arrivano una dopo l'altra.
 - **Anche su Android e iPhone:** «Compra le carte mancanti» nelle statistiche e nella pagina delle carte. Il PC fa i conti, il telefono apre la pagina di Steam nel suo browser, dove devi aver effettuato l'accesso.
 
+## 🏅 Il tuo livello Steam e la via più economica per salire (3.3.5)
+
+- **A che punto sei:** la finestra «Livello Steam» nella scheda Free Packages mostra il tuo livello, i tuoi XP e quanti ne mancano. Dice anche da dove vengono i tuoi XP e cosa porta un livello più alto: più posto nella lista amici, una nuova vetrina ogni dieci livelli e bustine più spesso.
+- **La via più economica:** scegli il prossimo livello, la prossima decina o un livello tuo. Il programma sceglie le medaglie le cui carte mancanti costano meno, parte da quelle che puoi creare gratis con le carte che hai già e somma il prezzo.
+- **Le tue regole:** un limite di prezzo per un livello di medaglia e uno per tutto insieme, fin dove può salire una medaglia, con o senza carte foil. I giochi che ti danno ancora carte restano fuori, a meno che tu non li voglia.
+- **Niente si compra da solo:** si apre la pagina di Steam con le carte mancanti e lì premi tu il pulsante. Prima del prossimo acquisto quel set viene riletto, così nulla si compra due volte.
+- **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.
+- Servono la tua chiave Steam Web API e un profilo pubblico, e per la via con le carte il tuo accesso al sito di Steam. Se vuoi, il programma controlla regolarmente e ti avvisa a ogni nuovo livello; all'inizio è disattivato.
+
 ## 💖 Lista desideri e allarme offerte (0.7.5)
 *Lista desideri …* nella scheda Free Packages: la tua lista con prezzi di oggi, sconti e fine dell'offerta. L'**allarme offerte** controlla ogni N ore (`wishlist_check_hours`) e scrive una riga di log quando un gioco raggiunge lo sconto minimo (`wishlist_min_discount`, predefinito 50 %) o il prezzo massimo (`wishlist_max_price`). Ogni prezzo viene segnalato una volta.
 

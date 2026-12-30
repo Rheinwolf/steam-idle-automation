@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Added – Your Steam level and the cheapest way up
+- **Where you stand:** the window “Steam level” on the Free Packages tab shows your level, your XP and how many are missing. It also says where your XP come from and what a higher level gives you: more room on the friends list, a new showcase every ten levels and booster packs more often.
+- **The cheapest way up:** choose the next level, the next full ten or a level of your own. The program picks the badges whose missing cards cost the least, puts those first that you can make for free with cards you already have, and adds up the price.
+- **Your rules:** a price limit for one badge level and one for everything together, how high a badge may go, with or without foil cards. Games that still drop cards for you are left out unless you want them in.
+- **Nothing is bought by itself:** Steam's own page opens with the missing cards, and you press the button there. Before the next purchase that set is read again, so nothing is bought twice.
+- **On Android and iPhone, too:** the page “Steam level” in the library shows level, goal and list. Phones that may control the PC can have it ask Steam again and look for cheaper sets. On the PC you choose which phones see it.
+- It needs your Steam Web API key and a public profile, and for the way with cards your sign-in at Steam's website. If you like, the program looks regularly and tells you about every new level; that is off until you turn it on.
+
 ## [3.3.4] – 2026-12-30
 
 ### Added – Savegames backed up by themselves

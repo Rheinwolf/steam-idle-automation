@@ -213,6 +213,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** de pagina met ruilkaarten toont wanneer de pc voor het laatst keek, wanneer hij weer kijkt en waarop hij wacht. Alle instellingen staan daar ook.
 
+## Je Steam-level en de goedkoopste weg omhoog (3.3.5)
+
+- **Ook op Android en iPhone:** de pagina “Steam-level” in de bibliotheek toont level, doel en lijst. Telefoons die de pc mogen bedienen, kunnen hem opnieuw bij Steam laten kijken en goedkopere sets laten zoeken. Op de pc kies je welke telefoons dit zien.
+- Je level, je XP en de badges van de goedkoopste weg gaan naar die telefoons. Een telefoon die mag bedienen kan de pc ook opnieuw bij Steam laten kijken.
+
 ## Savegames maken vanzelf een back-up (3.3.4)
 
 - **Ook op Android en iPhone:** de pagina “Savegames” in de bibliotheek laat zien welke spellen back-ups hebben, van wanneer en hoe groot. Telefoons die de pc mogen bedienen, kunnen daar een back-up starten. Er gaat nooit een bestand naar de telefoon, en terugzetten kan alleen op de pc.

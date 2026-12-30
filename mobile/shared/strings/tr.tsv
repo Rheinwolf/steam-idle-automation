@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam klasörü bulunamadı.
 sv_playing	Şu an bir oyun çalışıyor. Bitirince yedeklenir.
 sv_err_failed	Yedekler okunamadı veya yazılamadı. Nedeni PC'deki günlükte.
 sv_phone	Bilgisayarından yalnızca adlar, tarihler ve boyutlar gelir; her zaman şifreli bağlantıyla, asla dosya değil. Yedekleri bilgisayarın kendisinde geri yüklersin.
+sl_title	Steam seviyesi
+sl_goal	Hedef
+sl_goal_next	Bir sonraki seviye
+sl_goal_ten	Sonraki tam onluk (yeni vitrin)
+sl_goal_own	Kendi seçtiğim seviye
+sl_own	Hedefim: seviye
+sl_look	Şimdi Steam'e sor
+sl_prices	Daha ucuz set ara
+sl_reading	Steam'e seviyen soruluyor …
+sl_now	Seviye %1$s · %2$s XP
+sl_left	%2$s. seviyeye %1$s XP kaldı
+sl_pace	%2$s günde +%1$s XP
+sl_when	bu hızla %1$s. seviye: %2$s
+sl_gives	Seviye %1$s: arkadaş listesinde 0. seviyeden %2$s fazla yer, vitrin: %3$s, kart paketleri %%%4$s daha sık.
+sl_from	%1$s rozet: kartlardan %2$s XP, parlak kartlardan %3$s XP, diğer her şeyden %4$s XP
+sl_rare	En nadir rozetin: %1$s, sahip olan %2$s kişi
+sl_need	%1$s. seviye için eksik rozet seviyesi: %2$s
+sl_reached	%1$s. seviyeye ulaşıldı.
+sl_plan	Listede: %1$s, bunların %2$s tanesi satın almadan. Tutar: %3$s. Böylece seviye %4$s.
+sl_held	Liste harcama sınırında bitiyor.
+sl_opened	%1$s set için Steam sayfası açılmıştı. Bir şey iki kez alınmasın diye sonraki alımdan önce yeniden okunurlar.
+sl_unknown	Fiyatı bilinmeyen set: %1$s. Aralarında daha ucuzu olabilir.
+sl_first	Kartların henüz okunmadı. Bunu “Daha ucuz set ara” yapar.
+sl_login	Kartlarla giden yol için PC'de Steam sitesine giriş gerekir (ücretsiz paketler sekmesi).
+sl_free	alınacak bir şey yok, Steam'de yap
+sl_old	fiyat eski
+sl_err_noid	Hangi Steam hesabı olduğu bilinmiyor. SteamID64'ünüzü girin (Ayarlar → Hesap).
+sl_err_key	Steam, Web API anahtarını kabul etmiyor.
+sl_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.
+sl_err_private	Steam bu hesap için rozet göstermiyor. Profil herkese açık olmalı.
+sl_err_nokey	Bunun için Steam Web API anahtarın gerekir (Ayarlar → Hesap).
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

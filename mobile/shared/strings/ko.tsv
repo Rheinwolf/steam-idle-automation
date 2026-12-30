@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam 폴더를 찾지 못했습니다.
 sv_playing	게임이 실행 중입니다. 끝내면 백업합니다.
 sv_err_failed	백업을 읽거나 쓸 수 없습니다. 이유는 PC의 로그에 있습니다.
 sv_phone	PC에서는 이름, 날짜, 크기만 항상 암호화된 연결로 오며 파일은 절대 오지 않습니다. 복원은 PC에서 직접 합니다.
+sl_title	Steam 레벨
+sl_goal	목표
+sl_goal_next	다음 레벨
+sl_goal_ten	다음 10단위 레벨(새 진열장)
+sl_goal_own	직접 정한 레벨
+sl_own	내 목표 레벨
+sl_look	지금 Steam에 확인
+sl_prices	더 싼 세트 찾기
+sl_reading	Steam에 레벨 확인 중 …
+sl_now	레벨 %1$s · %2$s XP
+sl_left	레벨 %2$s까지 %1$s XP
+sl_pace	%2$s일 동안 +%1$s XP
+sl_when	이 속도라면 %2$s에 레벨 %1$s
+sl_gives	레벨 %1$s: 친구 자리가 레벨 0보다 %2$s명 많고, 진열장 %3$s개, 부스터 팩 확률 +%4$s %%.
+sl_from	배지 %1$s개: 카드 %2$s XP, 은박 카드 %3$s XP, 그 외 %4$s XP
+sl_rare	가장 희귀한 배지: %1$s, 보유자 %2$s명
+sl_need	레벨 %1$s까지 부족한 배지 레벨: %2$s
+sl_reached	레벨 %1$s에 도달했습니다.
+sl_plan	목록: %1$s, 그중 구매 없이 %2$s. 비용: %3$s. 완료하면 레벨 %4$s입니다.
+sl_held	지출 한도에서 목록이 끝납니다.
+sl_opened	세트 %1$s개의 Steam 페이지를 열었습니다. 두 번 사지 않도록 다음 구매 전에 다시 읽습니다.
+sl_unknown	가격을 모르는 세트: %1$s. 더 싼 것이 있을 수 있습니다.
+sl_first	아직 카드를 읽지 않았습니다. ‘더 싼 세트 찾기’를 누르세요.
+sl_login	카드로 가는 길에는 PC에서 Steam 웹사이트 로그인이 필요합니다(무료 패키지 탭).
+sl_free	살 것 없음, Steam에서 제작
+sl_old	오래된 가격
+sl_err_noid	어느 Steam 계정인지 알 수 없습니다. SteamID64를 입력하세요(설정 → 계정).
+sl_err_key	Steam이 Web API 키를 받아들이지 않습니다.
+sl_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.
+sl_err_private	Steam이 이 계정의 배지를 보여 주지 않습니다. 프로필이 공개되어 있어야 합니다.
+sl_err_nokey	Steam Web API 키가 필요합니다(설정 → 계정).
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

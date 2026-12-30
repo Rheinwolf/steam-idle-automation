@@ -8,6 +8,16 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Nieuw – Je Steam-level en de goedkoopste weg omhoog
+- **Waar je staat:** het venster “Steam-level” op het tabblad Free Packages toont je level, je XP en hoeveel er nog ontbreken. Het zegt ook waar je XP vandaan komen en wat een hoger level oplevert: meer plek in de vriendenlijst, elke tien levels een nieuwe vitrine en vaker boosterpacks.
+- **De goedkoopste weg omhoog:** kies het volgende level, het volgende tiental of een eigen level. Het programma kiest de badges waarvan de ontbrekende kaarten het minst kosten, begint met die je gratis kunt maken met kaarten die je al hebt, en telt de prijs op.
+- **Jouw regels:** een prijsgrens voor één badgelevel en een voor alles samen, hoe hoog een badge mag worden, met of zonder foilkaarten. Spellen die je nog kaarten geven blijven erbuiten, tenzij je ze erbij wilt.
+- **Er wordt niets vanzelf gekocht:** Steams eigen pagina opent met de ontbrekende kaarten, en daar druk jij op de knop. Vóór de volgende aankoop wordt die set opnieuw gelezen, zodat er niets dubbel wordt gekocht.
+- **Ook op Android en iPhone:** de pagina “Steam-level” in de bibliotheek toont level, doel en lijst. Telefoons die de pc mogen bedienen, kunnen hem opnieuw bij Steam laten kijken en goedkopere sets laten zoeken. Op de pc kies je welke telefoons dit zien.
+- Nodig zijn je Steam Web API-sleutel en een openbaar profiel, en voor de weg met kaarten ook je aanmelding op de website van Steam. Als je wilt, kijkt het programma regelmatig en meldt het elk nieuw level; standaard staat dat uit.
+
 ## [3.3.4] – 2026-12-30
 
 ### Nieuw – Savegames maken vanzelf een back-up

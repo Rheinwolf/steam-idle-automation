@@ -1402,6 +1402,33 @@ final class CoreTests: XCTestCase {
         try await api.action("paid_look"); let busy = try await api.paid(PaidAsk()); XCTAssertTrue(busy.running)
     }
 
+    // v3.3.5: the Steam level and the way to the next one
+    func testTheLevel() {
+        let row: JSON = ["key": "7", "appid": 7, "name": "X", "level": 2, "more": 2, "cost": 120, "pieces": 9, "current": true]
+        let p = LevelPage(["at": 9, "level": 58, "xp": 20100, "into": 300, "span": 600, "error": "boom", "trouble": "odd", "job": "prices", "goal": 60, "need": 9, "steps": 2, "cost": 120, "total": 1, "items": [row] as [JSON]])
+        XCTAssertEqual(p.error, "net"); XCTAssertEqual(p.trouble, "unknown"); XCTAssertEqual(p.left, 300); XCTAssertTrue(p.busy && !p.login); XCTAssertEqual(p.currency, "EUR")
+        XCTAssertEqual(p.items.first?.id, "7"); XCTAssertEqual(p.items.first?.more, 2); XCTAssertEqual(p.items.first?.cents, 120)
+        let none = LevelPage([:]); XCTAssertTrue(none.at == 0 && !none.busy && none.items.isEmpty); XCTAssertEqual(none.error, ""); XCTAssertFalse(Me(["id": "a", "role": "admin"]).level)
+        XCTAssertEqual([57, 60].map(LevelPage.nextTen), [60, 70]); XCTAssertEqual([58, 60, 80].map { LevelPage.kind($0, 57) }, LevelPage.goals); XCTAssertEqual(LevelPage.kind(60, 59), LevelPage.next)
+        XCTAssertEqual([" 80 ", "0", "5001", "x"].map(LevelPage.typed), [80, nil, nil, nil]); XCTAssertEqual(Route(url: Route.level.url), .level)
+        XCTAssertEqual(LevelPage.query(goal: 60, offset: 50, limit: 9, opened: true), "goal=60&open=1&offset=50&limit=9"); XCTAssertEqual(LevelPage.query(goal: 0, offset: 0, limit: 50, opened: false), "offset=0&limit=50")
+    }
+
+    func testTheLevelOfTheDemo() async throws {
+        let api = API(pc: Demo.pc()), me = try await api.status().me, ping = try await api.ping()
+        XCTAssertEqual(me?.level, true); XCTAssertTrue(ping.canLevel && ["look", "prices", "stop"].allSatisfy { ping.can("level_" + $0) })
+        let own = Demo() // the shared one may have an opened set from another test
+        func page(_ goal: Int, limit: Int = 50) throws -> LevelPage { LevelPage(try own.answer("GET", "level?goal=\(goal)&offset=0&limit=\(limit)", nil)) }
+        let near = try page(59), far = try page(60)
+        XCTAssertEqual(near.need, 3); XCTAssertEqual(near.steps, 3); XCTAssertEqual(near.reaches, 59); XCTAssertEqual(far.need, 9); XCTAssertEqual(far.steps, 9); XCTAssertTrue(far.cents > near.cents * 3)
+        for p in [near, far] { XCTAssertEqual(p.items.reduce(0) { $0 + $1.more }, p.steps); XCTAssertEqual(p.items.reduce(0) { $0 + $1.cents }, p.cents) }
+        let done = try page(5); XCTAssertEqual(done.need, 0); XCTAssertEqual(far.unpriced, 1)
+        let one = try page(60, limit: 1); XCTAssertEqual(one.total, far.total); XCTAssertEqual(one.items.count, 1)
+        try await api.action("level_look"); let look = try await api.level(); XCTAssertTrue(look.running)
+        try await api.action("level_prices"); let read = try await api.level(); XCTAssertTrue(read.reading)
+        try await api.action("level_stop"); let idle = try await api.level(); XCTAssertFalse(idle.reading)
+    }
+
     // v3.3.4: the savegame backups of the PC
     func testTheSavegames() {
         XCTAssertEqual(SaveAsk(show: SaveAsk.auto, words: " a&b ").query(offset: 50, limit: 9), "show=auto&q=a%26b&offset=50&limit=9")

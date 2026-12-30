@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam フォルダーが見つかりません。
 sv_playing	ゲームを実行中です。終了するとバックアップします。
 sv_err_failed	バックアップを読み書きできませんでした。理由は PC のログにあります。
 sv_phone	PC から届くのは名前と日時とサイズだけです。常に暗号化された接続を使い、ファイルは決して送られません。復元は PC 本体で行います。
+sl_title	Steam レベル
+sl_goal	目標
+sl_goal_next	次のレベル
+sl_goal_ten	次の 10 の倍数（ショーケース追加）
+sl_goal_own	自分で決めたレベル
+sl_own	自分の目標レベル
+sl_look	今すぐ Steam に確認
+sl_prices	もっと安いセットを探す
+sl_reading	Steam にレベルを確認中 …
+sl_now	レベル %1$s · %2$s XP
+sl_left	レベル %2$s まであと %1$s XP
+sl_pace	%2$s 日間で +%1$s XP
+sl_when	このペースならレベル %1$s は %2$s
+sl_gives	レベル %1$s：フレンド枠がレベル 0 より %2$s 人多く、ショーケース %3$s 個、ブースターパックの確率 +%4$s %%。
+sl_from	バッジ %1$s 個：カード %2$s XP、フォイル %3$s XP、その他 %4$s XP
+sl_rare	一番珍しいバッジ：%1$s（所有者 %2$s 人）
+sl_need	レベル %1$s に足りないバッジレベル：%2$s
+sl_reached	レベル %1$s に到達しています。
+sl_plan	リスト：%1$s（うち購入なし %2$s）。費用：%3$s。これでレベル %4$s です。
+sl_held	設定した上限額でリストが終わっています。
+sl_opened	%1$s セットの Steam ページを開きました。二重に買わないよう、次の購入前に読み直します。
+sl_unknown	価格が不明なセット：%1$s。もっと安いものがあるかもしれません。
+sl_first	カードはまだ読み込まれていません。「もっと安いセットを探す」で読み込みます。
+sl_login	カードを使う道には、PC で Steam サイトへのログインが必要です（無料パッケージのタブ）。
+sl_free	購入不要、Steam で作成
+sl_old	価格が古い
+sl_err_noid	どの Steam アカウントか不明です。SteamID64 を入力してください（設定 → アカウント）。
+sl_err_key	Steam が Web API キーを受け付けません。
+sl_err_net	Steam から応答がありません。あとで再試行します。
+sl_err_private	Steam はこのアカウントのバッジを表示しません。プロフィールを公開にしてください。
+sl_err_nokey	Steam Web API キーが必要です(設定 → アカウント)。
 road_title	外出先でのスマホリモコン（VPN 不要）
 road_hint	自宅ではアプリは PC と直接通信します。外出先ではあなた自身の Cloudflare アカウントの郵便受けを使い、内容を読めるのはこのスマホと PC だけです。
 road_auto	自動で選ぶ（推奨）

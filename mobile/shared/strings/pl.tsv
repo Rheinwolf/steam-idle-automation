@@ -1339,6 +1339,37 @@ sv_err_nosteam	Nie znaleziono folderu Steam.
 sv_playing	Trwa gra. Kopia powstanie, gdy skończysz.
 sv_err_failed	Nie udało się odczytać lub zapisać kopii. Powód podaje dziennik na PC.
 sv_phone	Z komputera przychodzą tylko nazwy, daty i rozmiary, zawsze przez szyfrowane połączenie, nigdy plik. Kopię przywrócisz na samym komputerze.
+sl_title	Poziom Steam
+sl_goal	Cel
+sl_goal_next	Następny poziom
+sl_goal_ten	Następna pełna dziesiątka (nowa gablotka)
+sl_goal_own	Własny poziom
+sl_own	Mój cel: poziom
+sl_look	Zapytaj Steam teraz
+sl_prices	Szukaj tańszych zestawów
+sl_reading	Pytam Steam o twój poziom …
+sl_now	Poziom %1$s · %2$s XP
+sl_left	Jeszcze %1$s XP do poziomu %2$s
+sl_pace	+%1$s XP w %2$s dni
+sl_when	w tym tempie poziom %1$s dnia %2$s
+sl_gives	Poziom %1$s: o %2$s miejsc więcej na liście znajomych niż na poziomie 0, gablotki: %3$s, paczki kart o %4$s %% częściej.
+sl_from	%1$s odznak: %2$s XP z kart, %3$s XP z kart foliowanych, %4$s XP z całej reszty
+sl_rare	Twoja najrzadsza odznaka: %1$s, ma ją %2$s osób
+sl_need	Brakujące poziomy odznak do poziomu %1$s: %2$s
+sl_reached	Poziom %1$s osiągnięty.
+sl_plan	Na liście: %1$s, w tym %2$s bez kupowania. Koszt: %3$s. To daje poziom %4$s.
+sl_held	Lista kończy się na twoim limicie wydatków.
+sl_opened	Strona Steam była już otwarta dla zestawów: %1$s. Przed następnym zakupem zostaną wczytane ponownie, żeby nic nie kupić dwa razy.
+sl_unknown	Zestawy o nieznanej cenie: %1$s. Któryś może być tańszy.
+sl_first	Twoje karty nie zostały jeszcze wczytane. Zrobi to „Szukaj tańszych zestawów”.
+sl_login	Droga przez karty wymaga zalogowania na stronie Steam na PC (karta darmowych pakietów).
+sl_free	nic do kupienia, utwórz na Steam
+sl_old	stara cena
+sl_err_noid	Nie wiadomo, o które konto Steam chodzi. Wpisz swój SteamID64 (Ustawienia → Konto).
+sl_err_key	Steam nie przyjmuje klucza Web API.
+sl_err_net	Steam nie odpowiedział. Program spróbuje później.
+sl_err_private	Steam nie pokazuje odznak tego konta. Profil musi być publiczny.
+sl_err_nokey	Do tego potrzebny jest twój klucz Steam Web API (Ustawienia → Konto).
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

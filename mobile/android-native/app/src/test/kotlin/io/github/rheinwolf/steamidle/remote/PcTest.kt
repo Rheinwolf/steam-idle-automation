@@ -3,6 +3,7 @@ package io.github.rheinwolf.steamidle.remote
 import android.os.Build
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
+import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
@@ -120,6 +121,7 @@ class PcTest {
         refuses<Refused> { a.paid(PaidAsk()) }; assertFalse(a.status().me?.paid == true)
         refuses<Refused> { a.wishes(WishAsk()) }; assertFalse(a.status().me?.wishes == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
+        refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.friends(FriendAsk()) } // names of other people never travel over a line that is not encrypted
         assertFalse(a.status().me?.friends == true)
         a.action("set_playtime_slots", mapOf("value" to 6))
@@ -163,6 +165,17 @@ class PcTest {
         assertEquals(listOf(Wish(2000, "EUR", 0, true)), p.items.map { it.wish }); assertEquals("wish", p.items[0].why); assertEquals(2, p.fits)
         refuses<Refused> { a.action("wish_set", Wish(1).body(1)) }
         a.action("wish_set", Wish().body(r.appid)); assertEquals(0, a.wishes(WishAsk()).own)
+        a.manage("leave")
+    }
+
+    /** v3.3.5: the level, worked out by the program of the PC from an invented account. */
+    @Test fun theLevel() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("level") && a.status().me?.level == true)
+        suspend fun rest(goal: Int = 0): LevelPage { var p = a.level(goal, opened = true); repeat(50) { if (p.busy || p.at == 0L) { delay(200); p = a.level(goal) } }; return p }
+        val p = rest(); assertEquals(58, p.level); assertEquals(59, p.goal); assertEquals(3, p.need); assertEquals(300, p.into); assertEquals(600, p.span); assertEquals("Portal 2", p.rare); assertTrue(p.login)
+        a.action("level_prices", mapOf("goal" to 60)); delay(200); if (rest(60).unpriced > 0) a.action("level_prices", mapOf("goal" to 60))
+        val far = rest(60); assertEquals(9, far.need); assertTrue(far.steps > 0 && far.items.isNotEmpty()); assertEquals(far.cents, far.items.sumOf { it.cents })
         a.manage("leave")
     }
 

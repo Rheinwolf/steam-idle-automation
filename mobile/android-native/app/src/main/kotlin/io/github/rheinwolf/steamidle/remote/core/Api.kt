@@ -172,6 +172,12 @@ class Api(
     suspend fun wishes(ask: WishAsk, offset: Int = 0, limit: Int = 50) = WishPage(call("GET", "wishes", ask.query(offset, limit)))
     /** The savegame backups (PC v3.3.4+). */
     suspend fun saves(ask: SaveAsk, offset: Int = 0, limit: Int = 50) = SavePage(call("GET", "saves", ask.query(offset, limit)))
+    /** The Steam level (PC v3.3.5+). [goal] 0 = as the PC wants it, [opened]: the page has just been opened. */
+    suspend fun level(goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = LevelPage(call("GET", "level", buildMap {
+        if (goal > 0) put("goal", "$goal")
+        if (opened) put("open", "1")
+        put("offset", "$offset"); put("limit", "$limit")
+    }))
     /** News of the own games (PC v3.2.4+): a piece of the list, one whole post, or a mark. */
     suspend fun news(ask: NewsAsk, offset: Int, limit: Int) = NewsPage(call("GET", "news", buildMap {
         put("view", ask.view); put("offset", "$offset"); put("limit", "$limit")

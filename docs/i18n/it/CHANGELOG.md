@@ -8,6 +8,16 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.3.5] – 2026-12-30
+
+### Novità – Il tuo livello Steam e la via più economica per salire
+- **A che punto sei:** la finestra «Livello Steam» nella scheda Free Packages mostra il tuo livello, i tuoi XP e quanti ne mancano. Dice anche da dove vengono i tuoi XP e cosa porta un livello più alto: più posto nella lista amici, una nuova vetrina ogni dieci livelli e bustine più spesso.
+- **La via più economica:** scegli il prossimo livello, la prossima decina o un livello tuo. Il programma sceglie le medaglie le cui carte mancanti costano meno, parte da quelle che puoi creare gratis con le carte che hai già e somma il prezzo.
+- **Le tue regole:** un limite di prezzo per un livello di medaglia e uno per tutto insieme, fin dove può salire una medaglia, con o senza carte foil. I giochi che ti danno ancora carte restano fuori, a meno che tu non li voglia.
+- **Niente si compra da solo:** si apre la pagina di Steam con le carte mancanti e lì premi tu il pulsante. Prima del prossimo acquisto quel set viene riletto, così nulla si compra due volte.
+- **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.
+- Servono la tua chiave Steam Web API e un profilo pubblico, e per la via con le carte il tuo accesso al sito di Steam. Se vuoi, il programma controlla regolarmente e ti avvisa a ogni nuovo livello; all'inizio è disattivato.
+
 ## [3.3.4] – 2026-12-30
 
 ### Novità – I salvataggi si copiano da soli

@@ -64,7 +64,7 @@ final class Demo: @unchecked Sendable {
             return ["ok": true, "app": "python", "version": AppInfo.version, "api": 1, "name": t("ios_demo_pc"), "tls": true,
                     "capabilities": ["details", "review", "news", "pings", "net", "phones", "chat", "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
                                      "action:free_start", "action:free_stop", "action:set_playtime_slots", "action:library_reload", "action:game_toggle", "action:game_hide", "action:game_unhide", "voice", "action:stop_all",
-                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "buy",
+                                     "cards", "action:cards_start", "action:cards_stop", "action:cards_load", "friends", "action:friends_load", "action:friends_stop", "friend_ach", "action:friend_ach_load", "action:friend_ach_stop", "paid", "action:paid_look", "wishes", "action:wish_look", "action:wish_set", "saves", "action:saves_look", "action:saves_all", "action:saves_one", "level", "action:level_look", "action:level_prices", "action:level_stop", "buy",
                                      "action:inv_show", "action:inv_hide", "action:perfect_look", "action:perfect_again", "action:perfect_mute",
                                      "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
                                      "sale", "action:sale_hold", "action:sale_go_on", "action:sale_stop", "action:sale_pace"]]
@@ -84,6 +84,7 @@ final class Demo: @unchecked Sendable {
         case "paid": return paid(q)
         case "wishes": return wishes(q)
         case "saves": return saves(q)
+        case "level": return level(q)
         case "buy": return try method == "POST" ? order(body ?? [:]) : shop(q)
         case "voice": return voice(q("q"))
         case "events": return ["ok": true, "seq": 0, "events": [JSON]()]
@@ -212,7 +213,7 @@ final class Demo: @unchecked Sendable {
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
                 "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
-                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
+                "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "paid": true, "wishes": true, "saves": true, "level": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 
     /// The demo blows nothing up: its library "starts" on paper only, but the timer is the real one.
@@ -572,6 +573,44 @@ final class Demo: @unchecked Sendable {
         return out
     }
 
+    // the Steam level (v3.3.5): an invented one, and the cheapest steps over the same shelf
+    private var levelAt: Date? // Steam was asked; the invented answer takes three seconds
+    private struct DemoStep { let shelf: Int, number: Int, cost: Int, pieces: Int }
+
+    private func level(_ q: (String) -> String) -> JSON {
+        _ = shop { _ in "" } // a reading that is over ends here, too
+        func points(_ level: Int) -> Int { let tens = level / 10; return 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
+        let level = 58, have = 20_100, asked = Int(q("goal")) ?? 0, goal = asked > 0 ? min(asked, LevelPage.top) : LevelPage.nextTen(level), need = max(0, points(goal) - have + 99) / 100
+        var steps: [DemoStep] = []
+        for (i, s) in shelf.enumerated() where offered(s) {
+            for n in 1...(s.target - s.level) {
+                let missing = (0..<s.total).filter { n > s.owned($0) }
+                if missing.contains(where: { !s.sold($0) }) { break }
+                steps.append(DemoStep(shelf: i, number: n, cost: missing.reduce(0) { $0 + s.cents + $1 * 2 }, pieces: missing.count))
+            }
+        }
+        steps = Array(steps.sorted { ($0.cost, $0.number, $0.shelf) < ($1.cost, $1.number, $1.shelf) }.prefix(need))
+        var order: [Int] = []
+        for s in steps where !order.contains(s.shelf) { order.append(s.shelf) }
+        let lines: [JSON] = order.map { i in
+            let s = shelf[i], own = steps.filter { $0.shelf == i }
+            return ["key": key(s), "appid": rows[s.row].appid, "name": rows[s.row].name, "foil": false, "level": s.level, "more": own.count, "cost": own.reduce(0) { $0 + $1.cost }, "pieces": own.reduce(0) { $0 + $1.pieces }, "current": true]
+        }
+        let after = have + 100 * steps.count, now = Date(), from = min(max(0, Int(q("offset")) ?? 0), lines.count), dark = shelf.filter { !$0.foil && (!$0.priced || $0.opened > 0) }.count
+        var reaches = level
+        while reaches < LevelPage.top, points(reaches + 1) <= after { reaches += 1 }
+        var out: JSON = ["ok": true, "at": max(began - 2400, Int(levelAt?.timeIntervalSince1970 ?? 0)), "now": Int(now.timeIntervalSince1970), "running": levelAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": ""]
+        out["level"] = level; out["xp"] = have; out["into"] = have - points(level); out["span"] = points(level + 1) - points(level); out["gained"] = 1500; out["days"] = 24; out["on"] = ""
+        out["goal"] = goal; out["need_xp"] = max(0, points(goal) - have); out["need"] = need; out["steps"] = steps.count; out["free"] = 0; out["cost"] = steps.reduce(0) { $0 + $1.cost }; out["pieces"] = steps.reduce(0) { $0 + $1.pieces }
+        out["short"] = need - steps.count; out["reaches"] = reaches; out["held"] = false; out["unpriced"] = dark; out["opened"] = shelf.filter { $0.opened > 0 }.count
+        out["friends"] = 5 * goal; out["showcases"] = goal / 10; out["booster"] = goal / 10 * 20
+        out["badges"] = 91; out["cards_xp"] = 9200; out["foil_xp"] = 700; out["other_xp"] = have - 9900; out["rare"] = rows[3].name; out["rare_people"] = 412
+        out["login"] = true; out["job"] = shopJob; out["done"] = shopJob.isEmpty ? 0 : Int(now.timeIntervalSince(shopAt) / 0.7); out["of"] = shopJob == "prices" ? shopKeys.count : 0
+        out["wait"] = 0; out["trouble"] = ""; out["cards_at"] = Int(now.timeIntervalSince1970) - 1800; out["currency"] = "EUR"
+        out["total"] = lines.count; out["offset"] = from; out["items"] = Array(lines[from...].prefix(max(0, Int(q("limit")) ?? 50)))
+        return out
+    }
+
     // the savegame backups (v3.3.4): invented games, and nothing is ever written
     private var saveAt: Date? // a backup was asked for; the invented one takes three seconds
     private var saveLast: JSON?
@@ -914,6 +953,9 @@ final class Demo: @unchecked Sendable {
         case "saves_look": break
         case "saves_all": try backUp(900000101)
         case "saves_one": try backUp(J.i(body["appid"]))
+        case "level_look": levelAt = Date()
+        case "level_prices": shopJob = "prices"; shopAt = Date(); shopKeys = Set(shelf.filter { !$0.foil && (!$0.priced || $0.opened > 0) }.map(key))
+        case "level_stop": shopJob = ""
         case "wish_set":
             let appid = J.i(body["appid"])
             guard wished.contains(where: { J.i($0["appid"]) == appid }) else { throw ApiError.server(code: 400, text: "unknown game") }

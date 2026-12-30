@@ -213,6 +213,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** la pagina delle carte dice quando il PC ha guardato, quando guarderà di nuovo e che cosa aspetta. Ci sono anche tutte le impostazioni.
 
+## Il tuo livello Steam e la via più economica per salire (3.3.5)
+
+- **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.
+- A quei telefoni vanno il tuo livello, i tuoi XP e le medaglie della via più economica. Un telefono che può comandare può anche far chiedere di nuovo al PC.
+
 ## I salvataggi si copiano da soli (3.3.4)
 
 - **Anche su Android e iPhone:** la pagina «Salvataggi» nella libreria mostra quali giochi hanno copie, di quando sono e quanto pesano. I telefoni che possono controllare il PC possono avviare lì una copia. Sul telefono non arriva mai alcun file, e il ripristino si fa solo sul PC.

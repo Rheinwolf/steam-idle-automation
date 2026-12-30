@@ -1339,6 +1339,37 @@ sv_err_nosteam	Dossier Steam introuvable.
 sv_playing	Un jeu est en cours. La copie sera faite quand tu arrêteras.
 sv_err_failed	Les copies n'ont pas pu être lues ou écrites. Le journal du PC dit pourquoi.
 sv_phone	Seuls les noms, les dates et les tailles viennent de ton PC, toujours par la liaison chiffrée, jamais un fichier. La restauration se fait sur le PC.
+sl_title	Niveau Steam
+sl_goal	Objectif
+sl_goal_next	Le niveau suivant
+sl_goal_ten	La prochaine dizaine (nouvelle vitrine)
+sl_goal_own	Un niveau à moi
+sl_own	Mon objectif : niveau
+sl_look	Demander à Steam maintenant
+sl_prices	Chercher des séries moins chères
+sl_reading	Demande de votre niveau à Steam …
+sl_now	Niveau %1$s · %2$s XP
+sl_left	Encore %1$s XP jusqu'au niveau %2$s
+sl_pace	+%1$s XP en %2$s jours
+sl_when	à ce rythme, niveau %1$s le %2$s
+sl_gives	Niveau %1$s : %2$s places d'amis de plus qu'au niveau 0, vitrines : %3$s, paquets booster %4$s %% plus souvent.
+sl_from	%1$s badges : %2$s XP des cartes, %3$s XP des cartes brillantes, %4$s XP du reste
+sl_rare	Votre badge le plus rare : %1$s, détenu par %2$s personnes
+sl_need	Niveaux de badge manquants pour le niveau %1$s : %2$s
+sl_reached	Le niveau %1$s est atteint.
+sl_plan	Dans la liste : %1$s, dont %2$s sans rien acheter. Coût : %3$s. Cela donne le niveau %4$s.
+sl_held	La liste s'arrête à votre limite de dépenses.
+sl_opened	Séries dont la page Steam a été ouverte : %1$s. Elles sont relues avant le prochain achat, pour ne rien acheter en double.
+sl_unknown	Séries dont le prix est inconnu : %1$s. L'une d'elles peut être moins chère.
+sl_first	Vos cartes n'ont pas encore été lues. « Chercher des séries moins chères » s'en charge.
+sl_login	Le chemin par les cartes demande votre connexion au site de Steam sur le PC (onglet des paquets gratuits).
+sl_free	rien à acheter, à fabriquer sur Steam
+sl_old	prix ancien
+sl_err_noid	On ne sait pas de quel compte Steam il s'agit. Saisissez votre SteamID64 (Paramètres → Compte).
+sl_err_key	Steam refuse la clé Web API.
+sl_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.
+sl_err_private	Steam n'affiche aucun badge pour ce compte. Le profil doit être public.
+sl_err_nokey	Il faut pour cela votre clé Steam Web API (Paramètres → Compte).
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

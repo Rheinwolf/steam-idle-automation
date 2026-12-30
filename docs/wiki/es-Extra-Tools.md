@@ -83,6 +83,15 @@ Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegid
 - **Dónde está:** el botón «Comprar los cromos que faltan» en el inventario, entre las herramientas gratuitas y en la ventana *Inventario, insignias y mercado*. «A la cesta en Steam» abre la página de Steam ya rellenada; si no cabe todo en una página, van una tras otra.
 - **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
 
+## 🏅 Tu nivel de Steam y el camino más barato para subir (3.3.5)
+
+- **Dónde estás:** la ventana «Nivel de Steam» de la pestaña Free Packages muestra tu nivel, tus XP y cuántos faltan. También dice de dónde vienen tus XP y qué aporta un nivel más alto: más sitio en la lista de amigos, un expositor nuevo cada diez niveles y sobres de cartas más a menudo.
+- **El camino más barato:** elige el siguiente nivel, la próxima decena o un nivel propio. El programa escoge las insignias cuyas cartas que faltan cuestan menos, empieza por las que puedes crear gratis con las cartas que ya tienes y suma el precio.
+- **Tus reglas:** un límite de precio por nivel de insignia y otro para todo junto, hasta qué nivel puede llegar una insignia, con o sin cartas reflectantes. Los juegos que aún te dan cartas quedan fuera, salvo que quieras incluirlos.
+- **Nada se compra solo:** se abre la página de Steam con las cartas que faltan y tú pulsas el botón allí. Antes de la siguiente compra se vuelve a leer ese set, para no comprar nada dos veces.
+- **También en Android y iPhone:** la página «Nivel de Steam» de la biblioteca muestra nivel, objetivo y lista. Los teléfonos que pueden controlar el PC pueden hacer que pregunte de nuevo a Steam y busque sets más baratos. En el PC eliges qué teléfonos la ven.
+- Hace falta tu clave de Steam Web API y un perfil público, y para el camino con cartas tu inicio de sesión en la web de Steam. Si quieres, el programa mira con regularidad y te avisa de cada nivel nuevo; viene desactivado.
+
 ## 💖 Lista de deseados y alarma de ofertas (0.7.5)
 *Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
 

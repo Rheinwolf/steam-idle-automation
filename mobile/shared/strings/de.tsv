@@ -1339,6 +1339,37 @@ sv_err_nosteam	Steam-Ordner nicht gefunden.
 sv_playing	Gerade läuft ein Spiel. Gesichert wird, wenn du aufhörst.
 sv_err_failed	Die Sicherungen konnten nicht gelesen oder geschrieben werden. Warum, steht im Protokoll am PC.
 sv_phone	Vom PC kommen nur Namen, Daten und Größen, immer über die verschlüsselte Leitung, nie eine Datei. Zurückspielen kannst du eine Sicherung nur am PC selbst.
+sl_title	Steam-Level
+sl_goal	Ziel
+sl_goal_next	Das nächste Level
+sl_goal_ten	Der nächste volle Zehner (neue Vitrine)
+sl_goal_own	Ein eigenes Level
+sl_own	Mein Ziel: Level
+sl_look	Jetzt bei Steam nachsehen
+sl_prices	Billigere Sets suchen
+sl_reading	Frage Steam nach deinem Level …
+sl_now	Level %1$s · %2$s XP
+sl_left	Noch %1$s XP bis Level %2$s
+sl_pace	+%1$s XP in %2$s Tagen
+sl_when	in diesem Tempo Level %1$s am %2$s
+sl_gives	Level %1$s heißt: %2$s Plätze mehr in der Freundesliste als mit Level 0, Vitrinen: %3$s, Booster-Packs %4$s %% öfter.
+sl_from	%1$s Abzeichen: %2$s XP aus Karten, %3$s XP aus Glanzkarten, %4$s XP aus allem anderen
+sl_rare	Dein seltenstes Abzeichen: %1$s, das haben nur %2$s Leute
+sl_need	Für Level %1$s fehlende Abzeichen-Stufen: %2$s
+sl_reached	Level %1$s ist erreicht.
+sl_plan	In der Liste: %1$s, davon %2$s ganz ohne Kauf. Kosten: %3$s. Damit bist du Level %4$s.
+sl_held	Hier endet die Liste an deiner Ausgabengrenze.
+sl_opened	Sets, deren Seite bei Steam schon offen war: %1$s. Vor dem nächsten Kauf werden sie neu gelesen, damit nichts doppelt gekauft wird.
+sl_unknown	Sets, deren Preis noch keiner kennt: %1$s. Darunter kann ein billigeres sein.
+sl_first	Deine Karten sind noch nicht eingelesen. Das macht „Billigere Sets suchen“.
+sl_login	Für den Weg über Karten braucht es deine Anmeldung bei Steams Webseite am PC (Gratis-Pakete-Tab).
+sl_free	nichts zu kaufen, bei Steam herstellen
+sl_old	Preis ist alt
+sl_err_noid	Es ist nicht bekannt, um welches Steam-Konto es geht. Trag deine SteamID64 ein (Einstellungen → Konto).
+sl_err_key	Steam nimmt den Web-API-Schlüssel nicht an.
+sl_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.
+sl_err_private	Steam zeigt für dieses Konto keine Abzeichen. Das Profil muss öffentlich sein.
+sl_err_nokey	Dafür braucht es deinen Steam-Web-API-Schlüssel (Einstellungen → Konto).
 road_title	Handy-Fernbedienung unterwegs (ohne VPN)
 road_hint	Zu Hause spricht die App direkt mit dem PC. Unterwegs nimmt sie das Postfach in deinem eigenen Cloudflare-Konto; lesen können nur dieses Handy und der PC, was dort durchgeht.
 road_auto	Selbst wählen (empfohlen)

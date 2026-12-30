@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.NewsAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.Party
 import io.github.rheinwolf.steamidle.remote.core.Invisible
+import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.Wish
@@ -130,6 +131,19 @@ class DemoTest {
         assertEquals(p.unknown, api.paid(PaidAsk(PaidAsk.UNKNOWN)).total); assertEquals(listOf(p.items[2].name), api.paid(PaidAsk(), 2, 1).items.map { it.name })
         assertEquals(listOf(true), api.paid(PaidAsk(words = "rubber")).items.map { it.back })
         api.action("paid_look"); assertTrue(api.paid(PaidAsk()).running)
+    }
+
+    /** v3.3.5: an invented level; a dearer goal takes more steps, and no step costs less than the one before. */
+    @Test fun theLevelOfTheDemo() = runBlocking {
+        val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.level); assertTrue(api.ping().has("level") && listOf("look", "prices", "stop").all { api.ping().can("level_$it") })
+        val own = Demo() // the shared one may have an opened set from another test
+        suspend fun page(goal: Int, limit: Int = 50) = LevelPage(own.answer("GET", "level", mapOf("goal" to "$goal", "limit" to "$limit")))
+        val near = page(59); val far = page(60)
+        assertEquals(3, near.need); assertEquals(3, near.steps); assertEquals(59, near.reaches); assertEquals(9, far.need); assertEquals(9, far.steps); assertTrue(far.cents > near.cents * 3)
+        for (p in listOf(near, far)) { assertEquals(p.steps, p.items.sumOf { it.more }); assertEquals(p.cents, p.items.sumOf { it.cents }) }
+        assertEquals(0, page(5).need); assertEquals(1, far.unpriced); assertEquals(far.total, page(60, 1).total)
+        api.action("level_look"); assertTrue(api.level().running); api.action("level_prices"); assertTrue(api.level().reading); api.action("level_stop"); assertFalse(api.level().reading)
     }
 
     /** v3.3.4: invented backups; one more can be made, and only one at a time. */

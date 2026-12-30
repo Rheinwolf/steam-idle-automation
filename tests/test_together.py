@@ -25,6 +25,7 @@ class Engine(headless.Engine):
         self.paid = mock.Mock()
         self.wishes = mock.Mock()
         self.save_guard = mock.Mock()
+        self.level = mock.Mock()
 
     log = _show = lambda self, *_a: None
 

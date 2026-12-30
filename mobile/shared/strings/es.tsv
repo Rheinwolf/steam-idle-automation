@@ -1339,6 +1339,37 @@ sv_err_nosteam	No se encontró la carpeta de Steam.
 sv_playing	Hay un juego en marcha. La copia se hará cuando termines.
 sv_err_failed	No se pudieron leer o escribir las copias. El registro del PC dice por qué.
 sv_phone	De tu PC solo llegan nombres, fechas y tamaños, siempre por la conexión cifrada, nunca un archivo. Las copias se restauran en el propio PC.
+sl_title	Nivel de Steam
+sl_goal	Objetivo
+sl_goal_next	El siguiente nivel
+sl_goal_ten	La próxima decena (nuevo expositor)
+sl_goal_own	Un nivel propio
+sl_own	Mi objetivo: nivel
+sl_look	Preguntar a Steam ahora
+sl_prices	Buscar sets más baratos
+sl_reading	Preguntando a Steam por tu nivel …
+sl_now	Nivel %1$s · %2$s XP
+sl_left	Faltan %1$s XP para el nivel %2$s
+sl_pace	+%1$s XP en %2$s días
+sl_when	a este ritmo, nivel %1$s el %2$s
+sl_gives	Nivel %1$s: %2$s amigos más que en el nivel 0, expositores: %3$s, paquetes de refuerzo un %4$s %% más a menudo.
+sl_from	%1$s insignias: %2$s XP de cartas, %3$s XP de cartas brillantes, %4$s XP de todo lo demás
+sl_rare	Tu insignia más rara: %1$s, la tienen %2$s personas
+sl_need	Niveles de insignia que faltan para el nivel %1$s: %2$s
+sl_reached	El nivel %1$s está alcanzado.
+sl_plan	En la lista: %1$s, de ellos %2$s sin comprar nada. Coste: %3$s. Con eso, nivel %4$s.
+sl_held	La lista termina en tu límite de gasto.
+sl_opened	Sets cuya página de Steam se abrió: %1$s. Se leen de nuevo antes de la próxima compra para no comprar nada dos veces.
+sl_unknown	Sets sin precio conocido: %1$s. Alguno puede ser más barato.
+sl_first	Tus cartas aún no se han leído. Lo hace «Buscar sets más baratos».
+sl_login	El camino con cartas necesita tu sesión en la web de Steam en el PC (pestaña de paquetes gratis).
+sl_free	nada que comprar, créala en Steam
+sl_old	precio antiguo
+sl_err_noid	No se sabe de qué cuenta de Steam se trata. Introduce tu SteamID64 (Ajustes → Cuenta).
+sl_err_key	Steam no acepta la clave Web API.
+sl_err_net	Steam no respondió. El programa lo intentará más tarde.
+sl_err_private	Steam no muestra insignias de esta cuenta. El perfil debe ser público.
+sl_err_nokey	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

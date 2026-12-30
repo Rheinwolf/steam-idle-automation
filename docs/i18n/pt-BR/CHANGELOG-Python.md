@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.5] – 2026-12-30
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +31 (`tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.3.4] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

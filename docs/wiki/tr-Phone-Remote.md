@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Steam seviyen ve yukarı çıkmanın en ucuz yolu (3.3.5)
+
+- **Android ve iPhone'da da:** Kitaplıktaki “Steam seviyesi” sayfası seviyeyi, hedefi ve listeyi gösterir. Bilgisayarı yönetebilen telefonlar onun Steam'e yeniden sormasını ve daha ucuz set aramasını sağlayabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
+- Bu telefonlara seviyen, XP'n ve en ucuz yolun rozetleri gider. Kontrol edebilen bir telefon PC'nin Steam'e yeniden sormasını da sağlayabilir.
+
 ## Oyun kayıtları kendiliğinden yedeklenir (3.3.4)
 
 - **Android ve iPhone'da da:** Kitaplıktaki “Kayıtlar” sayfası hangi oyunların yedeği olduğunu, tarihini ve boyutunu gösterir. Bilgisayarı yönetebilen telefonlar oradan yedek başlatabilir. Telefona hiçbir zaman dosya gitmez, geri yükleme yalnızca bilgisayarda yapılır.
