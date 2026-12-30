@@ -1628,6 +1628,32 @@ ad_state_off	satışta değil
 ad_have	%1$s / %2$s
 ad_left	Eksik
 ad_err_changed	Steam mağazası şu anda DLC'ler hakkında neredeyse hiçbir şey söylemiyor. Bu büyük olasılıkla geçici bir aksaklık, bu yüzden bilinen son liste kalıyor.
+ln_title	Başlatma seçenekleri
+ln_hint	Tüm oyunlarının Steam başlatma seçenekleri tek listede: oku, değiştir, geri al. Yalnızca bu bilgisayarda dururlar, yani yeni bir bilgisayar onlarsız başlar. Steam bu dosyayı kapanırken kendisi yazar, bu yüzden bir değişiklik Steam kapanana kadar bekler.
+ln_phone	Yalnızca okumak için: bir başlatma seçeneği her programı çalıştırabilir, bu yüzden yalnızca bilgisayarda değiştirilir. Parolalar ve anahtarlar karartılır, gizli oyunlar gönderilmez.
+ln_look	Yeniden oku
+ln_reading	Steam'in dosyası okunuyor …
+ln_at	Durum: %1$s.
+ln_never	Steam'in dosyası henüz okunmadı.
+ln_empty	Bu listede oyun yok.
+ln_sum	%2$s oyundan %1$s tanesinin başlatma seçeneği var
+ln_waits	Bekleyen değişiklik: %1$s. Steam kapanır kapanmaz yazılacak.
+ln_waits_hand	Bekleyen değişiklik: %1$s. Steam'i kapat, sonra “Şimdi yaz”a bas.
+ln_will	olacak: %1$s
+ln_will_none	kaldırılacak
+ln_show_set	Seçeneği olanlar
+ln_show_planned	Bekliyor
+ln_show_odd	Tuhaf görünen
+ln_hint_quote	bir tırnak kapanmamış
+ln_hint_twice	bir sözcük iki kez yazılmış
+ln_hint_command	%%command%% eksik
+ln_hint_linux	yalnızca Linux'ta çalışır
+ln_err_nosteam	Steam klasörü bulunamadı.
+ln_err_noaccount	Bu bilgisayarda henüz kimse Steam'e giriş yapmadı.
+ln_err_nofile	Steam'in başlatma seçenekleri dosyası yok ya da okunamıyor.
+ln_err_changed	Steam'in dosyası beklenenden farklı görünüyor. Dokunulmadı.
+ln_err_write	Steam'in dosyası yazılamadı. Dosya değişmedi, değişiklik beklemeye devam ediyor.
+ln_err_running	Steam hâlâ çalışıyor. Önce kapat, yoksa değişikliğin üzerine yazar.
 road_title	Dışarıdayken telefon kumandası (VPN olmadan)
 road_hint	Uygulama evde bilgisayarla doğrudan konuşur. Dışarıda kendi Cloudflare hesabınızdaki posta kutusunu kullanır; oradan geçenleri yalnızca bu telefon ve bilgisayar okuyabilir.
 road_auto	Kendisi seçsin (önerilir)

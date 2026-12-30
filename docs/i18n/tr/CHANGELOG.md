@@ -8,6 +8,16 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.5.0] – 2026-12-30
+
+### Yeni – Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir
+- **Hepsi tek listede:** Steam, `-novid` gibi başlatma seçeneklerini her oyunun kendi özelliklerinde saklar. “Başlatma seçenekleri” bunları tüm kitaplığın için gösterir, arama ile ve CSV tablosu olarak.
+- **Yalnızca Steam kapalıyken değişir:** Steam kapanırken dosyasını kendisi yazar ve her değişikliği geri alırdı. Bu yüzden bir değişiklik bekler ve Steam kapanır kapanmaz yazılır. Program bunun için Steam'i asla kapatmaz ve önce dosyanın bir kopyasını alır.
+- **Artık hiçbir şey kaybolmaz:** başlatma seçenekleri Steam Cloud'da durmaz. Bu bilgisayardan kaybolurlarsa, örneğin Steam yeniden kurulunca, “Kaybolanları geri getir” onları geri koyar. Program her değişikliği günüyle not eder.
+- **Birçok oyun birden:** bir şey eklemek, bir şey çıkarmak ya da kendi şablonunu kullanmak için birkaç oyun seç. Dalgınlık gibi görünenler işaretlenir: açık kalan tırnak, iki kez yazılmış sözcük, eksik `%command%`.
+- **Android ve iPhone'da yalnızca okumak için:** bir başlatma seçeneği herhangi bir programı açabilir, bu yüzden hiçbir telefon onu değiştiremez. Bilgisayar, parolaları ve anahtarları göndermeden önce karartır.
+- “İstatistikler” sayfasındaki “Başlatma seçenekleri” düğmesiyle açılır. Steam'e hiçbir şey sorulmaz, her şey bu bilgisayardaki tek bir dosyada olur.
+
 ## [3.4.9] – 2026-12-30
 
 ### Yeni – Oyunlarında hangi DLC'lerin eksik olduğunu ve kaça mal olduklarını gör

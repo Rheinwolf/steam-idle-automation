@@ -1564,6 +1564,30 @@ final class CoreTests: XCTestCase {
         _ = try own.answer("POST", "action", ["action": "addon_stop"]); XCTAssertFalse(try page().running)
     }
 
+    // v3.5.0: Steam's launch options; "nothing waits" is not "will be removed", and what a newer PC adds does no harm
+    func testTheLaunchOptions() {
+        XCTAssertEqual(LaunchAsk(show: LaunchAsk.odd, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=odd&q=a%20b&offset=50&limit=9&open=1")
+        let items: [JSON] = [["appid": 7, "name": "X", "text": "-novid", "planned": NSNull(), "minutes": 90, "hints": ["glitter", "twice"]], ["appid": 8, "text": "-a", "planned": ""], ["appid": 9, "planned": "-b"]]
+        let p = LaunchPage(["at": 5, "running": true, "auto": false, "error": "running", "games": 80, "using": 2, "counts": ["set": 3, "planned": 2, "odd": 1] as JSON, "total": 3, "items": items])
+        XCTAssertTrue(p.running && !p.auto); XCTAssertEqual(p.error, "running"); XCTAssertEqual([p.games, p.using, p.total], [80, 2, 3]); XCTAssertEqual(LaunchAsk.shows.map { p.counts[$0] }, [3, 2, 1])
+        XCTAssertEqual(p.items.map(\.planned), [nil, "", "-b"]); XCTAssertEqual(p.items[0].hints, ["twice"]); XCTAssertEqual(p.items[2].text, "")
+        XCTAssertEqual(LaunchPage([:]).error, ""); XCTAssertTrue(LaunchPage([:]).auto); XCTAssertEqual(LaunchPage(["error": "new one"]).error, "nofile"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).launch)
+        XCTAssertEqual(Route(url: Route.launch.url), .launch)
+    }
+
+    func testTheLaunchOptionsInTheDemo() throws {
+        let own = Demo()
+        func page(_ ask: LaunchAsk = LaunchAsk()) throws -> LaunchPage { LaunchPage(try own.answer("GET", "launch?" + ask.query(offset: 0, limit: 200), nil)) }
+        for show in LaunchAsk.shows {
+            let p = try page(LaunchAsk(show: show))
+            XCTAssertEqual(p.total, p.counts[show]); XCTAssertEqual(p.items.count, p.total); XCTAssertGreaterThan(p.total, 0)
+        }
+        let all = try page()
+        XCTAssertEqual(all.using, all.items.filter { !$0.text.isEmpty }.count); XCTAssertGreaterThan(all.games, all.total); XCTAssertTrue(all.items.contains { $0.planned == "" } && all.items.contains { $0.planned == nil })
+        XCTAssertEqual(try page(LaunchAsk(words: "GOAT")).items.map(\.name), ["Goat Accountant"]); XCTAssertFalse(all.running)
+        _ = try own.answer("POST", "action", ["action": "launch_look"]); XCTAssertTrue(try page().running)
+    }
+
     // v3.4.7: games that can no longer be bought; a day nobody knows stays unknown
     func testWhatIsNoLongerForSale() {
         XCTAssertEqual(GoneAsk(show: GoneAsk.news, words: " a b ").query(offset: 50, limit: 9, opened: true), "show=news&q=a%20b&offset=50&limit=9&open=1")

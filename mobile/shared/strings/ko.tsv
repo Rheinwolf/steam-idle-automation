@@ -1628,6 +1628,32 @@ ad_state_off	구매 불가
 ad_have	%1$s / %2$s
 ad_left	없음
 ad_err_changed	Steam 상점이 지금 DLC에 대해 거의 답하지 않습니다. 일시적인 오류일 가능성이 커서 마지막 목록을 그대로 둡니다.
+ln_title	시작 옵션
+ln_hint	모든 게임의 Steam 시작 옵션을 한 목록에서 보고, 바꾸고, 되찾습니다. 이 PC에만 있으므로 새 PC에는 없습니다. Steam은 종료할 때 이 파일을 직접 쓰기 때문에 변경 내용은 Steam이 닫힐 때까지 기다립니다.
+ln_phone	읽기 전용입니다. 시작 옵션은 어떤 프로그램이든 실행할 수 있으므로 PC에서만 바꿉니다. 안에 든 비밀번호와 키는 가려지고 숨긴 게임은 제외됩니다.
+ln_look	다시 읽기
+ln_reading	Steam 파일을 읽는 중 …
+ln_at	기준: %1$s.
+ln_never	Steam 파일을 아직 읽지 않았습니다.
+ln_empty	이 목록에 게임이 없습니다.
+ln_sum	게임 %2$s개 중 %1$s개에 시작 옵션이 있음
+ln_waits	대기 중인 변경: %1$s개. Steam이 닫히면 씁니다.
+ln_waits_hand	대기 중인 변경: %1$s개. Steam을 닫고 ‘지금 쓰기’를 누르세요.
+ln_will	변경 예정: %1$s
+ln_will_none	삭제 예정
+ln_show_set	시작 옵션 있음
+ln_show_planned	대기 중
+ln_show_odd	이상해 보임
+ln_hint_quote	따옴표가 닫히지 않음
+ln_hint_twice	같은 단어가 두 번 있음
+ln_hint_command	%%command%%가 없음
+ln_hint_linux	Linux에서만 작동
+ln_err_nosteam	Steam 폴더를 찾지 못했습니다.
+ln_err_noaccount	이 PC에서 아직 아무도 Steam에 로그인하지 않았습니다.
+ln_err_nofile	시작 옵션이 든 Steam 파일이 없거나 읽을 수 없습니다.
+ln_err_changed	Steam 파일이 예상과 다릅니다. 건드리지 않았습니다.
+ln_err_write	Steam 파일에 쓸 수 없었습니다. 파일은 그대로이며 변경 내용은 계속 기다립니다.
+ln_err_running	Steam이 아직 실행 중입니다. 먼저 닫지 않으면 변경 내용을 덮어씁니다.
 road_title	밖에서 쓰는 휴대폰 리모컨(VPN 없이)
 road_hint	집에서는 앱이 PC와 직접 통신합니다. 밖에서는 내 Cloudflare 계정의 우편함을 쓰며, 그곳을 지나는 내용은 이 휴대폰과 PC만 읽을 수 있습니다.
 road_auto	알아서 선택(권장)

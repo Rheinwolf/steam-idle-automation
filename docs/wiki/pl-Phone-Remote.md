@@ -213,6 +213,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** strona kart pokazuje, kiedy PC ostatnio sprawdzał, kiedy zrobi to znowu i na co czeka. Są tam też wszystkie ustawienia.
 
+## Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier (3.5.0)
+
+- **Na Androidzie i iPhonie tylko do odczytu:** opcja uruchamiania może włączyć dowolny program, więc żaden telefon nie może jej zmienić. PC zaczernia hasła i klucze, zanim je wyśle.
+- Tylko do odczytu: opcja uruchamiania może włączyć dowolny program, więc zmienia się je tylko na komputerze. Hasła i klucze są zamazane, ukryte gry pomijane.
+
 ## Zobacz, których DLC brakuje twoim grom i ile kosztują (3.4.9)
 
 - **Także na Androidzie i iPhonie:** strona „DLC do twoich gier” w bibliotece pokazuje te same listy. Telefon nic z tego nie zapisuje.

@@ -279,6 +279,15 @@ Rimuove cartelle `shadercache` vuote e chiavi di registro orfane di giochi disin
 - **Anche su Android e iPhone:** la pagina “DLC dei tuoi giochi” nella libreria mostra gli stessi elenchi. Il telefono non ne salva nulla.
 - Si apre con il pulsante “DLC dei tuoi giochi” nella pagina “Statistiche”. Serve una richiesta a Steam ogni 200 giochi e ogni 200 DLC, senza chiave e senza accesso. Il programma non compra mai nulla: un doppio clic apre solo la pagina del negozio. Gli elenchi si possono salvare come tabella CSV.
 
+## 🚀 Vedere, cambiare e recuperare le opzioni di avvio di tutti i tuoi giochi (3.5.0)
+
+- **Tutto in un elenco:** Steam nasconde le opzioni di avvio come `-novid` nelle proprietà di ogni singolo gioco. «Opzioni di avvio» le mostra per tutta la tua libreria, con una ricerca e come tabella CSV.
+- **Si cambia solo a Steam chiuso:** Steam scrive da sé il suo file quando si chiude e annullerebbe ogni modifica. Perciò una modifica aspetta e viene scritta appena Steam è chiuso. Il programma non chiude mai Steam per questo e prima fa una copia del file.
+- **Non si perde più nulla:** le opzioni di avvio non sono nello Steam Cloud. Se spariscono da questo PC, per esempio dopo una nuova installazione di Steam, «Recupera quelle perse» le rimette. Il programma annota ogni modifica con il giorno.
+- **Molti giochi insieme:** scegli più giochi per aggiungere qualcosa, togliere qualcosa o usare un tuo modello. Ciò che sembra una svista viene segnalato: una virgoletta aperta, una parola doppia, un `%command%` mancante.
+- **Su Android e iPhone, solo in lettura:** un'opzione di avvio può avviare qualsiasi programma, quindi nessun telefono può cambiarla. Il PC oscura password e chiavi prima di inviarle.
+- La apri con il pulsante «Opzioni di avvio» nella pagina «Statistiche». A Steam non si chiede nulla, tutto avviene in un file di questo PC.
+
 ## 📔 Un diario di ciò che hai giocato davvero (3.4.1)
 
 - **Senza l'idle:** Steam somma gioco e idle, quindi le sue ore qui dicono poco. Il diario annota ogni gioco in esecuzione che non è stato avviato da questo programma, con inizio e fine.

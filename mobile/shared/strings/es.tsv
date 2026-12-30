@@ -1628,6 +1628,32 @@ ad_state_off	no se vende
 ad_have	%1$s de %2$s
 ad_left	Faltan
 ad_err_changed	La tienda de Steam no dice casi nada de los DLC ahora mismo. Seguramente es un fallo pasajero, así que se queda la última lista conocida.
+ln_title	Parámetros de lanzamiento
+ln_hint	Los parámetros de lanzamiento de Steam de todos tus juegos en una lista, para leerlos, cambiarlos y recuperarlos. Solo están en este PC, así que un PC nuevo empieza sin ellos. Steam escribe ese archivo al cerrarse, por eso un cambio espera hasta que Steam esté cerrado.
+ln_phone	Solo para leer: un parámetro puede iniciar cualquier programa, por eso solo se cambian en el PC. Las contraseñas y claves van tachadas, los juegos ocultos quedan fuera.
+ln_look	Leer de nuevo
+ln_reading	Leyendo el archivo de Steam …
+ln_at	Datos del %1$s.
+ln_never	El archivo de Steam aún no se ha leído.
+ln_empty	Ningún juego en esta lista.
+ln_sum	%1$s de %2$s juegos tienen parámetros de lanzamiento
+ln_waits	Cambios en espera: %1$s. Se escribirán en cuanto Steam esté cerrado.
+ln_waits_hand	Cambios en espera: %1$s. Cierra Steam y pulsa «Escribir ahora».
+ln_will	será: %1$s
+ln_will_none	se quitará
+ln_show_set	Con parámetros
+ln_show_planned	En espera
+ln_show_odd	Llamativos
+ln_hint_quote	hay unas comillas sin cerrar
+ln_hint_twice	una palabra aparece dos veces
+ln_hint_command	falta %%command%%
+ln_hint_linux	solo funciona en Linux
+ln_err_nosteam	No se encontró la carpeta de Steam.
+ln_err_noaccount	Nadie ha iniciado sesión en Steam en este PC todavía.
+ln_err_nofile	El archivo de Steam con los parámetros no está o no se puede leer.
+ln_err_changed	El archivo de Steam no es como se esperaba. No se ha tocado.
+ln_err_write	No se pudo escribir el archivo de Steam. Sigue igual y el cambio continúa en espera.
+ln_err_running	Steam sigue abierto. Ciérralo primero o sobrescribiría el cambio.
 road_title	Control remoto fuera de casa (sin VPN)
 road_hint	En casa la app habla directamente con el PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este móvil y el PC pueden leer lo que pasa por él.
 road_auto	Elegir por sí sola (recomendado)

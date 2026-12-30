@@ -1628,6 +1628,32 @@ ad_state_off	non in vendita
 ad_have	%1$s di %2$s
 ad_left	Mancano
 ad_err_changed	Il negozio di Steam ora non dice quasi nulla dei DLC. Molto probabilmente è un singhiozzo, quindi resta l'ultimo elenco noto.
+ln_title	Opzioni di avvio
+ln_hint	Le opzioni di avvio di Steam di tutti i tuoi giochi in un unico elenco, da leggere, modificare e recuperare. Si trovano solo su questo PC, quindi un PC nuovo parte senza. Steam scrive quel file quando si chiude, perciò una modifica aspetta che Steam sia chiuso.
+ln_phone	Solo in lettura: un'opzione di avvio può lanciare qualsiasi programma, quindi si cambiano solo sul PC. Password e chiavi sono oscurate, i giochi nascosti restano fuori.
+ln_look	Rileggi
+ln_reading	Lettura del file di Steam …
+ln_at	Dati del %1$s.
+ln_never	Il file di Steam non è ancora stato letto.
+ln_empty	Nessun gioco in questo elenco.
+ln_sum	%1$s giochi su %2$s hanno opzioni di avvio
+ln_waits	Modifiche in attesa: %1$s. Verranno scritte appena Steam sarà chiuso.
+ln_waits_hand	Modifiche in attesa: %1$s. Chiudi Steam, poi premi «Scrivi ora».
+ln_will	diventerà: %1$s
+ln_will_none	verrà rimosso
+ln_show_set	Con opzioni di avvio
+ln_show_planned	In attesa
+ln_show_odd	Sospetti
+ln_hint_quote	una virgoletta è aperta
+ln_hint_twice	una parola compare due volte
+ln_hint_command	manca %%command%%
+ln_hint_linux	funziona solo su Linux
+ln_err_nosteam	Cartella di Steam non trovata.
+ln_err_noaccount	Nessuno ha ancora effettuato l'accesso a Steam su questo PC.
+ln_err_nofile	Il file di Steam con le opzioni di avvio manca o non è leggibile.
+ln_err_changed	Il file di Steam è diverso dal previsto. Non è stato toccato.
+ln_err_write	Impossibile scrivere il file di Steam. È invariato, la modifica resta in attesa.
+ln_err_running	Steam è ancora aperto. Chiudilo prima, altrimenti sovrascriverebbe la modifica.
 road_title	Telecomando fuori casa (senza VPN)
 road_hint	A casa l'app parla direttamente con il PC. Fuori usa la cassetta postale nel tuo account Cloudflare; solo questo telefono e il PC possono leggere ciò che vi passa.
 road_auto	Scegli da sola (consigliato)

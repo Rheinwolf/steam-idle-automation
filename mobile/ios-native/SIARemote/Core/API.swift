@@ -242,6 +242,10 @@ final class API: @unchecked Sendable {
     func addons(_ ask: AddonAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> AddonPage {
         AddonPage(try await call("GET", "addons?" + ask.query(offset: offset, limit: limit, opened: opened)))
     }
+    /// Steam's launch options (PC v3.5.0+). `opened`: the page has just been opened.
+    func launch(_ ask: LaunchAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LaunchPage {
+        LaunchPage(try await call("GET", "launch?" + ask.query(offset: offset, limit: limit, opened: opened)))
+    }
     /// The Steam level (PC v3.3.5+). `goal` 0 = as the PC wants it, `opened`: the page has just been opened.
     func level(_ goal: Int = 0, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> LevelPage {
         LevelPage(try await call("GET", "level?" + LevelPage.query(goal: goal, offset: offset, limit: limit, opened: opened)))

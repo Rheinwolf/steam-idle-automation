@@ -749,6 +749,18 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `addon_skip` | `[]` | DLCs deiner Spiele – Diese Spiele weglassen. AppIDs von Spielen oder einzelnen DLCs, mit Komma getrennt. Sie zählen weder in der Liste noch in den Summen. (3.4.9) |
 | `addon_desktop` | an | DLCs deiner Spiele – Meldung auf diesem PC (3.4.9) |
 | `addon_phone` | an | DLCs deiner Spiele – Meldung auf dem Handy (3.4.9) |
+| `lo_on` | an | Startoptionen – Von selbst nachsehen. Liest die eine Datei auf diesem PC. Steam wird nichts gefragt. (3.5.0) |
+| `lo_auto` | an | Startoptionen – Änderungen schreiben, sobald Steam zu ist. Aus: Sie warten, bis du „Jetzt schreiben“ drückst. Steam wird dafür nie beendet. (3.5.0) |
+| `lo_notice` | an | Startoptionen – Notieren, was außerhalb dieses Programms geändert wird. Ohne das lässt sich nichts zurückholen, was Steam vergessen hat. (3.5.0) |
+| `lo_order` | `name` | Startoptionen – Reihenfolge der Liste: `name` = Nach Name / `hours` = Meistgespieltes zuerst / `changed` = Zuletzt geändert zuerst (3.5.0) |
+| `lo_minutes` | 60 | Startoptionen – Alle … Minuten nachsehen [5–1440] (3.5.0) |
+| `lo_wait` | 10 | Startoptionen – Nach dem Beenden von Steam … Sekunden warten [0–120] (3.5.0) |
+| `lo_hints` | an | Startoptionen – Sagen, was nach einem Versehen aussieht. Ein offenes Anführungszeichen, ein Wort doppelt, %command% fehlt. Nur Hinweise: Was ein Spiel versteht, weiß es allein. (3.5.0) |
+| `lo_tools` | aus | Startoptionen – Auch, was nicht in deiner Bibliothek ist. Zurückgegebene Spiele und Werkzeuge hinterlassen oft ihre Startoptionen. Steam nennt hier nur ihre Nummer. (3.5.0) |
+| `lo_keep` | 365 | Startoptionen – Änderungen … Tage aufheben (0 = für immer) [0–3650] (3.5.0) |
+| `lo_backups` | 10 | Startoptionen – Kopien von Steams Datei [1–50]. Vor jedem Schreiben entsteht eine. Werden es mehr, geht die älteste. (3.5.0) |
+| `lo_desktop` | an | Startoptionen – Meldung auf diesem PC (3.5.0) |
+| `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | Startoptionen – Als Vorlage merken (3.5.0) |
 | `dl_on` | an | Steam-Downloads – Steams Downloads im Blick behalten. Liest, was Steam auf diesem PC ohnehin aufschreibt, und führt eine Liste über alles Fertige. Steam wird dafür online nichts gefragt. (3.4.6) |
 | `dl_yield` | aus | Steam-Downloads – Idlen macht Platz für Downloads. Nur wenn Steam einen Download zurückhält, weil geidlet wird. Spielzeit, Achievements und Sammelkarten pausieren, bis alles geladen ist, und machen dann von selbst weiter. Wenn du Downloads beim Spielen in Steam erlaubst, brauchst du das nicht. (3.4.6) |
 | `dl_power` | `wait` | Steam-Downloads – Downloads und PC-Schlaf: `off` = Haben nichts miteinander zu tun / `wait` = Der PC bleibt wach, bis alles geladen ist (empfohlen) / `alone` = … und auch Downloads allein dürfen ihn danach ausschalten. Was am Ende passiert, bestimmst du unter „PC-Schlaf“; solange dort nichts gewählt ist, bleibt der PC nur wach. Downloads, die du angehalten hast oder die Steam für später geplant hat, zählen nicht. (3.4.6) |
@@ -970,6 +982,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_pile` (3.4.4) | `all` | Wer den Stapel der Schande sieht: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt die Namen deiner Spiele mit ihrem Stand, deine eigenen Stunden, die Durchspielzeit und wann du zuletzt wirklich gespielt hast. Es kann auch den Stand eines Spiels setzen. |
 | `remote_gone` (3.4.7) | `all` | Nicht mehr käufliche Spiele auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt die Namen dieser Spiele, seit wann sie weg sind und deine Stunden darin, auf Wunsch auch die von deiner Wunschliste. Ausgeblendete Spiele bleiben draußen. |
 | `remote_addons` (3.4.9) | `all` | DLCs deiner Spiele auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt die Namen und Preise der fehlenden DLCs und wie viele DLCs du je Spiel hast. Ausgeblendete Spiele bleiben draußen. |
+| `remote_launch` (3.5.0) | `control` | Startoptionen auf Handys: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Nur zum Lesen: Startoptionen können jedes Programm starten, deshalb ändert man sie nur am PC. Passwörter und Schlüssel darin sind geschwärzt, ausgeblendete Spiele bleiben draußen. |
 | `remote_downloads` (3.4.6) | `all` | Wer Steams Downloads sieht: `all` = Alle gekoppelten Handys / `control` = Nur Handys mit „Steuern“ oder „Admin“ / `admin` = Nur Admin-Handys / `off` = Kein Handy, nur dieser PC. Das Handy bekommt Namen und Größe von allem, was Steam lädt und geladen hat, das Tempo und ob das Idlen Platz macht. Keine Ordner. Ein Handy mit Steuerrecht kann das Idlen Platz machen oder weitergehen lassen. |
 | `remote_read_log` | an | Handys mit „Nur lesen“ dürfen das Protokoll sehen |
 | `remote_phone_note` | an | Meldung an diesem PC, wenn ein Handy gekoppelt wird |

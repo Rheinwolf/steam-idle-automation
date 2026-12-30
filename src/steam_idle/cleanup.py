@@ -241,6 +241,17 @@ def steam_is_running() -> bool:
         return False
 
 
+def steam_is_closed() -> bool:
+    """v3.5.0: True only when the list of programs could be read and Steam is not in it. Never "I do not know"."""
+    try:
+        if sys.platform == "win32":
+            out = subprocess.check_output(["tasklist", "/NH"], creationflags=CREATE_NO_WINDOW, stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", timeout=20).lower()
+            return "svchost.exe" in out and "steam.exe" not in out          # Windows never runs without the first one
+        return subprocess.run(["pgrep", "-x", "steam_osx" if sys.platform == "darwin" else "steam"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5).returncode == 1
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def _linux_steam_command(steam_folder: Optional[Path]) -> Optional[list[str]]:
     if steam_folder is not None and ".var/app/com.valvesoftware.Steam" in str(steam_folder):
         flatpak = shutil.which("flatpak")

@@ -15,6 +15,8 @@ import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
+import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
+import io.github.rheinwolf.steamidle.remote.core.LaunchPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -144,6 +146,7 @@ class PcTest {
         refuses<Refused> { a.downloads() }; assertFalse(a.status().me?.downloads == true)
         refuses<Refused> { a.gone(GoneAsk()) }; assertFalse(a.status().me?.gone == true)
         refuses<Refused> { a.addons(AddonAsk()) }; assertFalse(a.status().me?.addons == true)
+        refuses<Refused> { a.launch(LaunchAsk()) }; assertFalse(a.status().me?.launch == true)
         refuses<Refused> { a.saves(SaveAsk()) }; assertFalse(a.status().me?.saves == true)
         refuses<Refused> { a.level() }; assertFalse(a.status().me?.level == true)
         refuses<Refused> { a.steamCheck() }; assertFalse(a.status().me?.check == true)
@@ -260,6 +263,18 @@ class PcTest {
         for (show in AddonAsk.SHOWS) { val p = rest(AddonAsk(show)); assertEquals(p.count(show), p.total); assertTrue(show, p.total > 0) }
         val games = rest(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); val one = games.first { it.left > 0 }; assertTrue(rest(AddonAsk(game = one.appid)).items.let { dlcs -> dlcs.isNotEmpty() && dlcs.all { it.game == one.name } })
         a.action("addon_look"); a.action("addon_stop"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("addon_buy") }
+        a.manage("leave")
+    }
+
+    /** v3.5.0: Steam's launch options, read from a made-up file of Steam; passwords stay on the PC. */
+    @Test fun theLaunchOptions() = runBlocking {
+        val a = joined("SIA_FAKE_PC_ADMIN").api
+        assertTrue(a.ping().has("launch") && a.status().me?.launch == true)
+        suspend fun rest(ask: LaunchAsk = LaunchAsk(), opened: Boolean = false): LaunchPage { var p = a.launch(ask, opened = opened); repeat(50) { if (p.running) { delay(200); p = a.launch(ask) } }; return p }
+        val all = rest(opened = true); assertTrue(all.at > 0 && all.games > all.total && all.error.isEmpty() && all.auto); assertEquals(all.using, all.items.count { it.text.isNotEmpty() })
+        for (show in LaunchAsk.SHOWS) { val p = rest(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertTrue(p.total > 0) }
+        assertTrue(all.items.any { "••••" in it.text } && all.items.none { "hunter2" in it.text }); assertTrue(all.items.any { it.planned != null })
+        a.action("launch_look"); assertEquals(all.total, rest().total); refuses<Refused> { a.action("launch_write") }
         a.manage("leave")
     }
 

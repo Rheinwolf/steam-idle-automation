@@ -279,6 +279,15 @@ Removes empty `shadercache` folders and orphaned registry keys of uninstalled ga
 - **On Android and iPhone, too:** the page “DLCs of your games” in the library shows the same lists. The phone saves none of it.
 - You open it with the button “DLCs of your games” on the page “Statistics”. It takes one question to Steam for every 200 games and every 200 DLCs, without a key or a login. The program never buys anything: a double click only opens the store page. The lists can be saved as a CSV table.
 
+## 🚀 See, change and get back the launch options of all your games (3.5.0)
+
+- **All in one list:** Steam hides launch options such as `-novid` in the properties of every single game. “Launch options” shows them for your whole library, with a search and as a CSV table.
+- **Changed only while Steam is closed:** Steam writes its file itself when it quits and would undo every change. So a change waits and is written as soon as Steam is closed. The program never closes Steam for it, and it makes a copy of the file first.
+- **Nothing gets lost any more:** launch options are not in the Steam Cloud. If they vanish on this PC, for example after a new installation of Steam, “Bring back what was lost” puts them back. The program notes every change with its day.
+- **Many games at once:** pick several games to add something, take something out or use a template of your own. What looks like a slip is marked: an open quotation mark, a word twice, a missing `%command%`.
+- **On Android and iPhone, only to read:** a launch option can start any program, so no phone can change one. Passwords and keys in them are blacked out before the PC sends them.
+- You open it with the button “Launch options” on the page “Statistics”. Steam is asked nothing, everything happens in one file on this PC.
+
 ## 📔 A diary of what you really played (3.4.1)
 
 - **Without the idling:** Steam adds up playing and idling, so its hours say little here. The diary notes every game that runs without this program having started it, with its beginning and its end.

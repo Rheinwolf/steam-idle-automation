@@ -27,6 +27,8 @@ import io.github.rheinwolf.steamidle.remote.core.GoneAsk
 import io.github.rheinwolf.steamidle.remote.core.AddonAsk
 import io.github.rheinwolf.steamidle.remote.core.GonePage
 import io.github.rheinwolf.steamidle.remote.core.AddonPage
+import io.github.rheinwolf.steamidle.remote.core.LaunchAsk
+import io.github.rheinwolf.steamidle.remote.core.LaunchPage
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.Perfect
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
@@ -231,6 +233,16 @@ class DemoTest {
         val games = page(AddonAsk(AddonAsk.GAMES)).items; assertEquals(all.left, games.count { it.left > 0 }); assertEquals(all.items.count { it.state != "soon" }, games.sumOf { it.left }); assertTrue(games.all { it.have + it.left == it.all && it.percent == 100 * it.have / it.all })
         for (g in games) assertTrue(page(AddonAsk(game = g.appid)).items.all { it.game == g.name }); assertEquals(listOf("Leaves on the Line"), page(AddonAsk(words = "LEAVES")).items.map { it.name })
         assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_look"}""")); assertTrue(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"addon_stop"}""")); assertFalse(page().running)
+    }
+
+    /** v3.5.0: invented launch options; no password in them, and no way to change one. */
+    @Test fun theLaunchOptionsInTheDemo() = runBlocking {
+        val own = Demo(); val api = Api(Demo.pc())
+        assertTrue(api.status().me!!.launch); assertTrue(api.ping().has("launch") && api.ping().can("launch_look") && !api.ping().can("launch_write")); assertTrue(api.launch(LaunchAsk()).items.isNotEmpty())
+        suspend fun page(ask: LaunchAsk = LaunchAsk()) = LaunchPage(own.answer("GET", "launch", ask.query(0, 200)))
+        for (show in LaunchAsk.SHOWS) { val p = page(LaunchAsk(show)); assertEquals(p.count(show), p.total); assertEquals(p.total, p.items.size); assertTrue(p.items.all { if (show == LaunchAsk.WAITING) it.planned != null else if (show == LaunchAsk.ODD) it.hints.isNotEmpty() else it.text.isNotEmpty() || it.planned != null }) }
+        val all = page(); assertEquals(all.using, all.items.count { it.text.isNotEmpty() }); assertTrue(all.games > all.total && all.items.any { it.planned == "" } && all.items.any { it.text.isEmpty() }); assertEquals(all.items.map { it.name }.sorted(), all.items.map { it.name })
+        assertEquals(listOf("Goat Accountant"), page(LaunchAsk(words = "GOAT")).items.map { it.name }); assertFalse(page().running); own.answer("POST", "action", body = JSONObject("""{"action":"launch_look"}""")); assertTrue(page().running)
     }
 
     /** v3.4.7: invented games that can no longer be bought; every list says the same. */

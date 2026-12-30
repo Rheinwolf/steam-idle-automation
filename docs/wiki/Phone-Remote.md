@@ -213,6 +213,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **On Android and iPhone, too:** the trading card page says when the PC last looked, when it looks again and why it is waiting. All settings are there as well.
 
+## See, change and get back the launch options of all your games (3.5.0)
+
+- **On Android and iPhone, only to read:** a launch option can start any program, so no phone can change one. Passwords and keys in them are blacked out before the PC sends them.
+- Only to read: launch options can start any program, so they are changed on the PC alone. Passwords and keys in them are blacked out, hidden games stay out.
+
 ## See which DLCs your games are missing and what they cost (3.4.9)
 
 - **On Android and iPhone, too:** the page “DLCs of your games” in the library shows the same lists. The phone saves none of it.

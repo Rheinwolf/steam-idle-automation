@@ -1628,6 +1628,32 @@ ad_state_off	nie do kupienia
 ad_have	%1$s z %2$s
 ad_left	Brakuje
 ad_err_changed	Sklep Steam nie mówi teraz prawie nic o DLC. To najpewniej chwilowa usterka, więc zostaje ostatnia znana lista.
+ln_title	Opcje uruchamiania
+ln_hint	Opcje uruchamiania Steam wszystkich twoich gier na jednej liście: do czytania, zmiany i odzyskania. Są tylko na tym komputerze, więc nowy komputer zaczyna bez nich. Steam sam zapisuje ten plik przy zamykaniu, dlatego zmiana czeka, aż Steam będzie zamknięty.
+ln_phone	Tylko do odczytu: opcja uruchamiania może włączyć dowolny program, więc zmienia się je tylko na komputerze. Hasła i klucze są zamazane, ukryte gry pomijane.
+ln_look	Wczytaj ponownie
+ln_reading	Czytanie pliku Steam …
+ln_at	Stan na %1$s.
+ln_never	Plik Steam nie został jeszcze odczytany.
+ln_empty	Brak gier na tej liście.
+ln_sum	Gry z opcjami uruchamiania: %1$s z %2$s
+ln_waits	Oczekujące zmiany: %1$s. Zostaną zapisane po zamknięciu Steam.
+ln_waits_hand	Oczekujące zmiany: %1$s. Zamknij Steam i naciśnij „Zapisz teraz”.
+ln_will	będzie: %1$s
+ln_will_none	zostanie usunięte
+ln_show_set	Z opcjami uruchamiania
+ln_show_planned	Czeka
+ln_show_odd	Podejrzane
+ln_hint_quote	niezamknięty cudzysłów
+ln_hint_twice	jedno słowo występuje dwa razy
+ln_hint_command	brakuje %%command%%
+ln_hint_linux	działa tylko w Linuksie
+ln_err_nosteam	Nie znaleziono folderu Steam.
+ln_err_noaccount	Na tym komputerze nikt jeszcze nie zalogował się do Steam.
+ln_err_nofile	Brak pliku Steam z opcjami uruchamiania lub nie da się go odczytać.
+ln_err_changed	Plik Steam wygląda inaczej niż oczekiwano. Nie został ruszony.
+ln_err_write	Nie udało się zapisać pliku Steam. Jest bez zmian, zmiana nadal czeka.
+ln_err_running	Steam nadal działa. Najpierw go zamknij, inaczej nadpisze zmianę.
 road_title	Pilot w telefonie poza domem (bez VPN)
 road_hint	W domu aplikacja łączy się z komputerem bezpośrednio. Poza domem używa skrzynki na Twoim własnym koncie Cloudflare; tylko ten telefon i komputer mogą przeczytać, co przez nią przechodzi.
 road_auto	Wybieraj samodzielnie (zalecane)

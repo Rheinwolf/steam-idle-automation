@@ -749,6 +749,18 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `addon_skip` | `[]` | DLC do twoich gier – Pomijaj te gry. AppID gier lub pojedynczych DLC, oddzielone przecinkami. Nie liczą się ani na liście, ani w sumach. (3.4.9) |
 | `addon_desktop` | wł. | DLC do twoich gier – Wiadomość na tym komputerze (3.4.9) |
 | `addon_phone` | wł. | DLC do twoich gier – Wiadomość na telefonie (3.4.9) |
+| `lo_on` | wł. | Opcje uruchamiania – Sprawdzaj samodzielnie. Czyta ten jeden plik na tym komputerze. Steam nie jest o nic pytany. (3.5.0) |
+| `lo_auto` | wł. | Opcje uruchamiania – Zapisuj zmiany, gdy tylko Steam zostanie zamknięty. Wył.: czekają, aż naciśniesz „Zapisz teraz”. Steam nigdy nie jest w tym celu zamykany. (3.5.0) |
+| `lo_notice` | wł. | Opcje uruchamiania – Notuj, co zmieniono poza tym programem. Bez tego nie da się odzyskać niczego, o czym Steam zapomniał. (3.5.0) |
+| `lo_order` | `name` | Opcje uruchamiania – Kolejność listy: `name` = Według nazwy / `hours` = Najpierw najczęściej grane / `changed` = Ostatnio zmienione najpierw (3.5.0) |
+| `lo_minutes` | 60 | Opcje uruchamiania – Sprawdzaj co … minut [5–1440] (3.5.0) |
+| `lo_wait` | 10 | Opcje uruchamiania – Odczekaj … sekund po zamknięciu Steam [0–120] (3.5.0) |
+| `lo_hints` | wł. | Opcje uruchamiania – Pokaż, co wygląda na pomyłkę. Niezamknięty cudzysłów, podwójne słowo, brak %command%. To tylko wskazówki: co gra rozumie, wie tylko ona. (3.5.0) |
+| `lo_tools` | wył. | Opcje uruchamiania – Także to, czego nie ma w bibliotece. Zwrócone gry i narzędzia często zostawiają swoje opcje. Steam podaje tu tylko ich numer. (3.5.0) |
+| `lo_keep` | 365 | Opcje uruchamiania – Przechowuj zmiany … dni (0 = zawsze) [0–3650] (3.5.0) |
+| `lo_backups` | 10 | Opcje uruchamiania – Kopie pliku Steam [1–50]. Powstaje przed każdym zapisem. Gdy jest ich więcej, znika najstarsza. (3.5.0) |
+| `lo_desktop` | wł. | Opcje uruchamiania – Wiadomość na tym komputerze (3.5.0) |
+| `lo_templates` | `["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"]` | Opcje uruchamiania – Zapisz jako szablon (3.5.0) |
 | `dl_on` | wł. | Pobieranie w Steam – Miej oko na pobieranie w Steam. Czyta to, co Steam i tak zapisuje na tym PC, i prowadzi listę ukończonych pozycji. Steam nie jest o nic pytany przez internet. (3.4.6) |
 | `dl_yield` | wył. | Pobieranie w Steam – Idling ustępuje miejsca pobieraniu. Tylko gdy Steam wstrzymuje pobieranie z powodu idlingu. Czas gry, osiągnięcia i karty wstrzymują się, aż wszystko się pobierze, a potem same ruszają dalej. Jeśli w Steam pozwolisz pobierać podczas gry, nie jest to potrzebne. (3.4.6) |
 | `dl_power` | `wait` | Pobieranie w Steam – Pobieranie a uśpienie PC: `off` = Nie mają ze sobą nic wspólnego / `wait` = PC nie zasypia, aż wszystko się pobierze (zalecane) / `alone` = … a samo pobieranie też może go potem wyłączyć. Co stanie się na końcu, ustalasz w „Uśpienie komputera”; dopóki nic tam nie wybierzesz, PC tylko nie zasypia. Pobierania, które wstrzymałeś lub które Steam zaplanował na później, się nie liczą. (3.4.6) |
@@ -970,6 +982,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_pile` (3.4.4) | `all` | Kto widzi kupkę wstydu: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje nazwy twoich gier z ich stanem, twoje własne godziny, czas przejścia i datę ostatniego prawdziwego grania. Może też ustawić stan gry. |
 | `remote_gone` (3.4.7) | `all` | Gry już nie do kupienia na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje nazwy tych gier, datę ich zniknięcia i twoje godziny, na życzenie także gry z listy życzeń. Ukryte gry są pomijane. |
 | `remote_addons` (3.4.9) | `all` | DLC do twoich gier na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon dostaje nazwy i ceny brakujących DLC oraz liczbę DLC, które masz w każdej grze. Ukryte gry są pomijane. |
+| `remote_launch` (3.5.0) | `control` | Opcje uruchamiania na telefonach: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Tylko do odczytu: opcja uruchamiania może włączyć dowolny program, więc zmienia się je tylko na komputerze. Hasła i klucze są zamazane, ukryte gry pomijane. |
 | `remote_downloads` (3.4.6) | `all` | Kto widzi pobieranie w Steam: `all` = Wszystkie sparowane telefony / `control` = Tylko telefony z rolą „Sterowanie” lub „Admin” / `admin` = Tylko telefony z rolą „Admin” / `off` = Żaden telefon, tylko ten PC. Telefon otrzymuje nazwy i rozmiary tego, co Steam pobiera i pobrał, prędkość oraz informację, czy idling ustępuje miejsca. Żadnych folderów. Telefon z prawem sterowania może kazać idlingowi ustąpić miejsca lub ruszyć dalej. |
 | `remote_read_log` | wł. | Telefony z rolą „Tylko podgląd” widzą dziennik |
 | `remote_phone_note` | wł. | Komunikat na tym komputerze po sparowaniu telefonu |

@@ -279,6 +279,15 @@ Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt deft
 - **Android ve iPhone'da da:** kitaplıktaki “Oyunlarının DLC'leri” sayfası aynı listeleri gösterir. Telefon bunların hiçbirini saklamaz.
 - “İstatistikler” sayfasındaki “Oyunlarının DLC'leri” düğmesiyle açılır. Her 200 oyun ve her 200 DLC için Steam'e bir soru yeter, anahtar ya da giriş gerekmez. Program asla bir şey satın almaz: çift tıklama yalnızca mağaza sayfasını açar. Listeler CSV tablosu olarak kaydedilebilir.
 
+## 🚀 Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir (3.5.0)
+
+- **Hepsi tek listede:** Steam, `-novid` gibi başlatma seçeneklerini her oyunun kendi özelliklerinde saklar. “Başlatma seçenekleri” bunları tüm kitaplığın için gösterir, arama ile ve CSV tablosu olarak.
+- **Yalnızca Steam kapalıyken değişir:** Steam kapanırken dosyasını kendisi yazar ve her değişikliği geri alırdı. Bu yüzden bir değişiklik bekler ve Steam kapanır kapanmaz yazılır. Program bunun için Steam'i asla kapatmaz ve önce dosyanın bir kopyasını alır.
+- **Artık hiçbir şey kaybolmaz:** başlatma seçenekleri Steam Cloud'da durmaz. Bu bilgisayardan kaybolurlarsa, örneğin Steam yeniden kurulunca, “Kaybolanları geri getir” onları geri koyar. Program her değişikliği günüyle not eder.
+- **Birçok oyun birden:** bir şey eklemek, bir şey çıkarmak ya da kendi şablonunu kullanmak için birkaç oyun seç. Dalgınlık gibi görünenler işaretlenir: açık kalan tırnak, iki kez yazılmış sözcük, eksik `%command%`.
+- **Android ve iPhone'da yalnızca okumak için:** bir başlatma seçeneği herhangi bir programı açabilir, bu yüzden hiçbir telefon onu değiştiremez. Bilgisayar, parolaları ve anahtarları göndermeden önce karartır.
+- “İstatistikler” sayfasındaki “Başlatma seçenekleri” düğmesiyle açılır. Steam'e hiçbir şey sorulmaz, her şey bu bilgisayardaki tek bir dosyada olur.
+
 ## 📔 Gerçekten oynadıklarının günlüğü (3.4.1)
 
 - **Idle olmadan:** Steam oynamayı ve idle süresini toplar, bu yüzden saatleri burada pek bir şey söylemez. Günlük, bu programın başlatmadığı her çalışan oyunu başlangıcı ve bitişiyle not eder.

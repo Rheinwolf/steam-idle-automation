@@ -8,6 +8,16 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Added – See, change and get back the launch options of all your games
+- **All in one list:** Steam hides launch options such as `-novid` in the properties of every single game. “Launch options” shows them for your whole library, with a search and as a CSV table.
+- **Changed only while Steam is closed:** Steam writes its file itself when it quits and would undo every change. So a change waits and is written as soon as Steam is closed. The program never closes Steam for it, and it makes a copy of the file first.
+- **Nothing gets lost any more:** launch options are not in the Steam Cloud. If they vanish on this PC, for example after a new installation of Steam, “Bring back what was lost” puts them back. The program notes every change with its day.
+- **Many games at once:** pick several games to add something, take something out or use a template of your own. What looks like a slip is marked: an open quotation mark, a word twice, a missing `%command%`.
+- **On Android and iPhone, only to read:** a launch option can start any program, so no phone can change one. Passwords and keys in them are blacked out before the PC sends them.
+- You open it with the button “Launch options” on the page “Statistics”. Steam is asked nothing, everything happens in one file on this PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Added – See which DLCs your games are missing and what they cost

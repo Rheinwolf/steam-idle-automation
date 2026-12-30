@@ -42,6 +42,7 @@ struct RoutePage: View {
         case .downloads: DownloadsView()
         case .gone: GoneView()
         case .addons: AddonsView()
+        case .launch: LaunchView()
         case .level: LevelView()
         case .steamcheck: SteamCheckView()
         case .friendFeats(let who): OneFriendAchView(who: who)
@@ -364,6 +365,7 @@ private struct LibraryPage: View {
         if model.downloadsOn { PageLink(route: .downloads, title: t("dn_title"), icon: "arrow.down.circle.fill") }
         if model.goneOn { PageLink(route: .gone, title: t("go_title"), icon: "cart.badge.minus") }
         if model.addonsOn { PageLink(route: .addons, title: t("ad_title"), icon: "puzzlepiece.extension") }
+        if model.launchOn { PageLink(route: .launch, title: t("ln_title"), icon: "terminal.fill") }
         if model.friendsOn { PageLink(route: .friends, title: t("fc_title"), icon: "person.2.fill") }
         if model.friendAchOn { PageLink(route: .feats, title: t("fa_title"), icon: "trophy.fill") }
         if model.paidOn { PageLink(route: .paid, title: t("pay_title"), icon: "creditcard.fill") }

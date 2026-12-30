@@ -555,6 +555,7 @@ steam-idle serve playtime
 | 3.4.7 | See which of your games can no longer be bought | ✅ |
 | 3.4.8 | Idling always comes back after a download, and “Stop everything” reaches every question to Steam | ✅ |
 | 3.4.9 | See which DLCs your games are missing and what they cost | ✅ |
+| 3.5.0 | See, change and get back the launch options of all your games | ✅ |
 
 ## For developers
 

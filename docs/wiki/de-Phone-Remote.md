@@ -213,6 +213,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Auch auf Android und iPhone:** Die Seite mit den Sammelkarten zeigt, wann der PC zuletzt nachgeschaut hat, wann er es wieder tut und worauf er wartet. Alle Einstellungen gibt es dort auch.
 
+## Startoptionen aller Spiele sehen, ändern und zurückholen (3.5.0)
+
+- **Auf Android und iPhone nur zum Lesen:** Eine Startoption kann jedes Programm starten, deshalb kann kein Handy eine ändern. Passwörter und Schlüssel darin schwärzt der PC, bevor er sie schickt.
+- Nur zum Lesen: Startoptionen können jedes Programm starten, deshalb ändert man sie nur am PC. Passwörter und Schlüssel darin sind geschwärzt, ausgeblendete Spiele bleiben draußen.
+
 ## Sehen, welche DLCs deinen Spielen fehlen und was sie kosten (3.4.9)
 
 - **Auch auf Android und iPhone:** Die Seite „DLCs deiner Spiele“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon.

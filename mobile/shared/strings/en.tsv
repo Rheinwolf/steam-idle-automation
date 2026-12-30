@@ -1628,6 +1628,32 @@ ad_state_off	cannot be bought
 ad_have	%1$s of %2$s
 ad_left	Missing
 ad_err_changed	Steam's shop says next to nothing about the DLCs right now. That is very likely a hiccup, so the last known list stays.
+ln_title	Launch options
+ln_hint	Steam's launch options of all your games in one list, to read, change and get back. They stand only on this PC, so a new PC starts without them. Steam writes that file itself when it quits, so a change waits until Steam is closed.
+ln_phone	Only to read: launch options can start any program, so they are changed on the PC alone. Passwords and keys in them are blacked out, hidden games stay out.
+ln_look	Read again
+ln_reading	Reading Steam's file …
+ln_at	As of %1$s.
+ln_never	Steam's file has not been read yet.
+ln_empty	No game in this list.
+ln_sum	%1$s of %2$s games have launch options
+ln_waits	Changes waiting: %1$s. They are written as soon as Steam is closed.
+ln_waits_hand	Changes waiting: %1$s. Close Steam, then press “Write now”.
+ln_will	will be: %1$s
+ln_will_none	will be removed
+ln_show_set	With launch options
+ln_show_planned	Waiting
+ln_show_odd	Looks odd
+ln_hint_quote	a quotation mark is open
+ln_hint_twice	a word stands there twice
+ln_hint_command	%%command%% is missing
+ln_hint_linux	only works on Linux
+ln_err_nosteam	Steam folder not found.
+ln_err_noaccount	Nobody has signed in to Steam on this PC yet.
+ln_err_nofile	Steam's file with the launch options is not there or cannot be read.
+ln_err_changed	Steam's file looks different than expected. It was left untouched.
+ln_err_write	Steam's file could not be written. It is unchanged, the change goes on waiting.
+ln_err_running	Steam is still running. Close it first, otherwise it would overwrite the change.
 road_title	Phone remote on the road (without a VPN)
 road_hint	At home the app talks to the PC directly. On the road it uses the mailbox in your own Cloudflare account; only this phone and the PC can read what passes through it.
 road_auto	Choose by itself (recommended)

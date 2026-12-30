@@ -279,6 +279,15 @@ Supprime les dossiers `shadercache` vides et les clés de registre orphelines de
 - **Aussi sur Android et iPhone :** la page « DLC de tes jeux » de la bibliothèque montre les mêmes listes. Le téléphone n'en enregistre rien.
 - Tu l'ouvres avec le bouton « DLC de tes jeux » de la page « Statistiques ». Il faut une question à Steam par 200 jeux et par 200 DLC, sans clé ni connexion. Le programme n'achète jamais rien : un double clic ouvre seulement la page du magasin. Les listes peuvent être enregistrées en tableau CSV.
 
+## 🚀 Voir, modifier et récupérer les options de lancement de tous vos jeux (3.5.0)
+
+- **Tout dans une liste :** Steam cache les options de lancement comme `-novid` dans les propriétés de chaque jeu. « Options de lancement » les montre pour toute votre bibliothèque, avec une recherche et en tableau CSV.
+- **Modifié seulement quand Steam est fermé :** Steam écrit lui-même son fichier en se fermant et annulerait chaque modification. Une modification attend donc et est écrite dès que Steam est fermé. Le programme ne ferme jamais Steam pour cela et fait d'abord une copie du fichier.
+- **Plus rien ne se perd :** les options de lancement ne sont pas dans le Steam Cloud. Si elles disparaissent de ce PC, par exemple après une réinstallation de Steam, « Récupérer ce qui est perdu » les remet. Le programme note chaque modification avec son jour.
+- **Plusieurs jeux à la fois :** choisissez plusieurs jeux pour ajouter quelque chose, retirer quelque chose ou utiliser un modèle à vous. Ce qui ressemble à une erreur est signalé : un guillemet ouvert, un mot en double, un `%command%` manquant.
+- **Sur Android et iPhone, en lecture seule :** une option de lancement peut démarrer n'importe quel programme, donc aucun téléphone ne peut en modifier. Le PC noircit les mots de passe et les clés avant l'envoi.
+- Vous l'ouvrez avec le bouton « Options de lancement » sur la page « Statistiques ». Rien n'est demandé à Steam, tout se passe dans un fichier de ce PC.
+
 ## 📔 Un journal de ce à quoi tu as vraiment joué (3.4.1)
 
 - **Sans l'idle :** Steam additionne le jeu et l'idle, ses heures disent donc peu ici. Le journal note chaque jeu qui tourne sans que ce programme l'ait lancé, avec son début et sa fin.

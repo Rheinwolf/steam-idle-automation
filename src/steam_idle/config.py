@@ -893,6 +893,7 @@ class Settings:
     remote_downloads: str = "all"         # … and what Steam is downloading (v3.4.6): all | control | admin | off
     remote_gone: str = "all"              # … and the games that can no longer be bought (v3.4.7): all | control | admin | off
     remote_addons: str = "all"            # … and the DLCs of the own games (v3.4.9): all | control | admin | off
+    remote_launch: str = "control"        # … and Steam's launch options, to read only (v3.5.0): all | control | admin | off
     remote_friend_achievements: str = "same"    # … and that of the achievements (v3.2.6): same (as the line above) | all | control | admin | off
     remote_relay_admin: bool = True       # admin phones may manage the other phones on the road too
     remote_phone_note: bool = True        # message on this PC when a phone was paired
@@ -1199,6 +1200,19 @@ class Settings:
     addon_pause: float = 2.0               # seconds between two questions, 0.5-30
     addon_desktop: bool = True             # message on the PC
     addon_phone: bool = True               # message on the phone
+    # v3.5.0 Steam's launch options of every game (see launch_options.py)
+    lo_on: bool = True                     # look by itself, so options that vanish are noticed
+    lo_minutes: int = 60                   # … every … minutes, 5-1440
+    lo_auto: bool = True                   # write waiting changes as soon as Steam is closed
+    lo_wait: int = 10                      # … after so many seconds, 0-120
+    lo_notice: bool = True                 # note what is changed outside of this program
+    lo_order: str = "name"                 # name | hours | changed
+    lo_hints: bool = True                  # say what looks like a slip
+    lo_tools: bool = False                 # also what is not in the library
+    lo_templates: list[str] = field(default_factory=lambda: ["-novid -nojoy", "-windowed -noborder", "gamemoderun %command%"])
+    lo_keep: int = 365                     # keep the changes for … days, 0-3650, 0 = for ever
+    lo_backups: int = 10                   # copies of Steam's file, 1-50
+    lo_desktop: bool = True                # message on the PC when options are lost
     # v1.3.9: save places from the open Ludusavi manifest (see ludusavi.py)
     savegame_ludusavi: bool = True         # use the Ludusavi database (downloaded on demand, ~18 MB)
     savegame_ludusavi_scope: str = "library"  # library | installed | cloud (= Steam Cloud folders only)
@@ -2341,8 +2355,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         setattr(settings, key, value)
     for key, value in event_helper.options_from(settings).items():
         setattr(settings, key, value)
-    from . import addons, card_watch, downloads, friend_status, game_news, giveaways, gone_games, net_watch, paid_prices, pc_power, perfect_games, play_diary, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
-    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
+    from . import addons, card_watch, downloads, friend_status, game_news, giveaways, gone_games, launch_options, net_watch, paid_prices, pc_power, perfect_games, play_diary, power_cost, release_calendar, room_guard, save_guard, shame_pile, shot_guard, steam_check, steam_level, tripwire, trophies, wish_prices
+    for key, value in {**wish_prices.options_from(settings), **save_guard.options_from(settings), **shot_guard.options_from(settings), **room_guard.options_from(settings), **play_diary.options_from(settings), **trophies.options_from(settings), **shame_pile.options_from(settings), **downloads.options_from(settings), **gone_games.options_from(settings), **addons.options_from(settings), **launch_options.options_from(settings), **steam_level.options_from(settings), **steam_check.options_from(settings), **giveaways.options_from(settings), **release_calendar.options_from(settings), **game_news.options_from(settings), **tripwire.options_from(settings), **net_watch.options_from(settings),
                        **pc_power.options_from(settings), **friend_status.options_from(settings), **perfect_games.options_from(settings), **paid_prices.options_from(settings), **card_watch.options_from(settings), **power_cost.options_from(settings)}.items():
         setattr(settings, key, value)
     from . import rgb_sync

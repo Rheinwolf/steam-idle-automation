@@ -213,6 +213,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** la page des cartes indique quand le PC a regardé, quand il regardera de nouveau et ce qu'il attend. Tous les réglages y sont aussi.
 
+## Voir, modifier et récupérer les options de lancement de tous vos jeux (3.5.0)
+
+- **Sur Android et iPhone, en lecture seule :** une option de lancement peut démarrer n'importe quel programme, donc aucun téléphone ne peut en modifier. Le PC noircit les mots de passe et les clés avant l'envoi.
+- En lecture seule : une option de lancement peut démarrer n'importe quel programme, on ne les modifie donc que sur le PC. Les mots de passe et clés sont noircis, les jeux masqués restent exclus.
+
 ## Voir quels DLC manquent à tes jeux et combien ils coûtent (3.4.9)
 
 - **Aussi sur Android et iPhone :** la page « DLC de tes jeux » de la bibliothèque montre les mêmes listes. Le téléphone n'en enregistre rien.

@@ -1628,6 +1628,32 @@ ad_state_off	pas en vente
 ad_have	%1$s sur %2$s
 ad_left	Manquants
 ad_err_changed	La boutique Steam ne dit presque rien des DLC en ce moment. C'est très probablement un raté, donc la dernière liste connue reste.
+ln_title	Options de lancement
+ln_hint	Les options de lancement Steam de tous tes jeux dans une seule liste, à lire, modifier et récupérer. Elles ne se trouvent que sur ce PC : un nouveau PC démarre sans elles. Steam écrit ce fichier en se fermant, une modification attend donc que Steam soit fermé.
+ln_phone	En lecture seule : une option de lancement peut démarrer n'importe quel programme, on ne les modifie donc que sur le PC. Les mots de passe et clés sont noircis, les jeux masqués restent exclus.
+ln_look	Relire
+ln_reading	Lecture du fichier de Steam …
+ln_at	État au %1$s.
+ln_never	Le fichier de Steam n'a pas encore été lu.
+ln_empty	Aucun jeu dans cette liste.
+ln_sum	%1$s jeux sur %2$s ont des options de lancement
+ln_waits	Modifications en attente : %1$s. Elles seront écrites dès que Steam sera fermé.
+ln_waits_hand	Modifications en attente : %1$s. Ferme Steam, puis appuie sur « Écrire maintenant ».
+ln_will	deviendra : %1$s
+ln_will_none	sera supprimé
+ln_show_set	Avec options de lancement
+ln_show_planned	En attente
+ln_show_odd	Suspect
+ln_hint_quote	un guillemet n'est pas fermé
+ln_hint_twice	un mot y figure deux fois
+ln_hint_command	%%command%% est absent
+ln_hint_linux	ne fonctionne que sous Linux
+ln_err_nosteam	Dossier Steam introuvable.
+ln_err_noaccount	Personne ne s'est encore connecté à Steam sur ce PC.
+ln_err_nofile	Le fichier de Steam avec les options de lancement est absent ou illisible.
+ln_err_changed	Le fichier de Steam ne ressemble pas à ce qui est attendu. Il n'a pas été touché.
+ln_err_write	Le fichier de Steam n'a pas pu être écrit. Il est inchangé, la modification attend toujours.
+ln_err_running	Steam est encore ouvert. Ferme-le d'abord, sinon il écraserait la modification.
 road_title	Télécommande en déplacement (sans VPN)
 road_hint	À la maison, l'application parle directement au PC. En déplacement, elle passe par la boîte aux lettres de votre propre compte Cloudflare ; seuls ce téléphone et le PC peuvent lire ce qui y passe.
 road_auto	Choisir tout seul (recommandé)

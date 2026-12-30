@@ -279,6 +279,15 @@ Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstalli
 - **Auch auf Android und iPhone:** Die Seite „DLCs deiner Spiele“ in der Bibliothek zeigt dieselben Listen. Das Handy speichert nichts davon.
 - Du öffnest es mit dem Knopf „DLCs deiner Spiele“ auf der Seite „Statistik“. Es braucht eine Anfrage an Steam je 200 Spiele und je 200 DLCs, ohne Schlüssel und ohne Anmeldung. Das Programm kauft nie etwas: Ein Doppelklick öffnet nur die Shopseite. Die Listen lassen sich als CSV-Tabelle speichern.
 
+## 🚀 Startoptionen aller Spiele sehen, ändern und zurückholen (3.5.0)
+
+- **Alle in einer Liste:** Steam versteckt Startoptionen wie `-novid` in den Eigenschaften jedes einzelnen Spiels. „Startoptionen“ zeigt sie für deine ganze Bibliothek, mit Suche und als CSV-Tabelle.
+- **Geändert wird nur, wenn Steam zu ist:** Steam schreibt seine Datei beim Beenden selbst und würde jede Änderung wieder überschreiben. Deshalb wartet eine Änderung und wird geschrieben, sobald Steam zu ist. Das Programm beendet Steam dafür nie und legt vorher eine Kopie der Datei an.
+- **Es geht nichts mehr verloren:** Startoptionen liegen nicht in der Steam Cloud. Verschwinden sie auf diesem PC, zum Beispiel nach einer Neuinstallation von Steam, setzt „Verlorene zurückholen“ sie wieder ein. Das Programm merkt sich jede Änderung mit Tag.
+- **Viele Spiele auf einmal:** Wähle mehrere Spiele aus, um etwas anzuhängen, etwas herauszunehmen oder eine eigene Vorlage zu nehmen. Was nach einem Versehen aussieht, wird markiert: ein offenes Anführungszeichen, ein doppeltes Wort, ein fehlendes `%command%`.
+- **Auf Android und iPhone nur zum Lesen:** Eine Startoption kann jedes Programm starten, deshalb kann kein Handy eine ändern. Passwörter und Schlüssel darin schwärzt der PC, bevor er sie schickt.
+- Du öffnest sie mit dem Knopf „Startoptionen“ auf der Seite „Statistik“. Steam wird nichts gefragt, alles passiert in einer Datei auf diesem PC.
+
 ## 📔 Ein Tagebuch, was du wirklich gespielt hast (3.4.1)
 
 - **Ohne das Idlen:** Steam wirft Spielen und Idlen in einen Topf, deshalb sagen seine Stunden hier wenig. Das Tagebuch notiert jedes Spiel, das läuft, ohne dass dieses Programm es gestartet hat, mit Anfang und Ende.

@@ -213,6 +213,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** Kart sayfası PC'nin en son ne zaman baktığını, ne zaman yeniden bakacağını ve neyi beklediğini gösterir. Tüm ayarlar orada da var.
 
+## Tüm oyunlarının başlatma seçeneklerini gör, değiştir ve geri getir (3.5.0)
+
+- **Android ve iPhone'da yalnızca okumak için:** bir başlatma seçeneği herhangi bir programı açabilir, bu yüzden hiçbir telefon onu değiştiremez. Bilgisayar, parolaları ve anahtarları göndermeden önce karartır.
+- Yalnızca okumak için: bir başlatma seçeneği her programı çalıştırabilir, bu yüzden yalnızca bilgisayarda değiştirilir. Parolalar ve anahtarlar karartılır, gizli oyunlar gönderilmez.
+
 ## Oyunlarında hangi DLC'lerin eksik olduğunu ve kaça mal olduklarını gör (3.4.9)
 
 - **Android ve iPhone'da da:** kitaplıktaki “Oyunlarının DLC'leri” sayfası aynı listeleri gösterir. Telefon bunların hiçbirini saklamaz.

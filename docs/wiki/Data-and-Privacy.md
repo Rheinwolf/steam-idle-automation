@@ -41,6 +41,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by all versions. 
 | `shame_pile.json` (3.4.4) | The states you set by hand and how high the pile was each day, per Steam account. It stays on this PC; paired phones can look at it unless you turn that off. |
 | `gone_games.json` (3.4.7) | What Steam's shop last said about each of your games, since when a game is gone and the latest changes, per Steam account. It stays on this PC; paired phones can look at the list unless you turn that off. |
 | `addons.json` (3.4.9) | The DLCs of your games, their last known prices, which of them you own and which are new, per Steam account. It stays on this PC; paired phones can look at the lists unless you turn that off. |
+| `launch_options.json` (3.5.0) | Steam's launch options as the program last read them, what waits to be written and the changes of the last year, per Steam account. The folder `launch_backups` next to it holds copies of Steam's file from before every write. Both can contain passwords if you put some into a launch option. They stay on this PC. |
 | `downloads.json` (3.4.6) | Which games Steam has downloaded, with size, duration and speed, for a year unless you choose otherwise. It stays on this PC; paired phones can look at it unless you turn that off. |
 | `friend_status.json` (3.2.9) | Your Steam status from before the run, for each Steam account, so that it comes back even after a crash. It stays on this PC. |
 | `card_buy` / `steam_cache.db` (3.2.7) | Your badges, the cards in them and what the missing ones cost on the market. |

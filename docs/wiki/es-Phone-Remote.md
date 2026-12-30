@@ -213,6 +213,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** la página de cromos dice cuándo miró el PC, cuándo volverá a mirar y a qué espera. Todos los ajustes están ahí también.
 
+## Ver, cambiar y recuperar los parámetros de lanzamiento de todos tus juegos (3.5.0)
+
+- **En Android y iPhone, solo para leer:** un parámetro de lanzamiento puede iniciar cualquier programa, así que ningún móvil puede cambiarlos. El PC tacha las contraseñas y claves antes de enviarlos.
+- Solo para leer: un parámetro puede iniciar cualquier programa, por eso solo se cambian en el PC. Las contraseñas y claves van tachadas, los juegos ocultos quedan fuera.
+
 ## Ver qué DLC les faltan a tus juegos y cuánto cuestan (3.4.9)
 
 - **También en Android y iPhone:** la página «DLC de tus juegos» de la biblioteca muestra las mismas listas. El móvil no guarda nada.

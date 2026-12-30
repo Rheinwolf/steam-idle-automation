@@ -279,6 +279,15 @@ Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych g
 - **Także na Androidzie i iPhonie:** strona „DLC do twoich gier” w bibliotece pokazuje te same listy. Telefon nic z tego nie zapisuje.
 - Otwierasz to przyciskiem „DLC do twoich gier” na stronie „Statystyki”. Potrzeba jednego zapytania do Steam na każde 200 gier i każde 200 DLC, bez klucza i bez logowania. Program nigdy niczego nie kupuje: podwójne kliknięcie tylko otwiera stronę sklepu. Listy można zapisać jako tabelę CSV.
 
+## 🚀 Zobacz, zmieniaj i odzyskuj opcje uruchamiania wszystkich swoich gier (3.5.0)
+
+- **Wszystko na jednej liście:** Steam chowa opcje uruchamiania takie jak `-novid` we właściwościach każdej gry z osobna. „Opcje uruchamiania” pokazuje je dla całej biblioteki, z wyszukiwaniem i jako tabelę CSV.
+- **Zmiany tylko przy zamkniętym Steamie:** Steam sam zapisuje swój plik przy zamykaniu i cofnąłby każdą zmianę. Dlatego zmiana czeka i jest zapisywana, gdy tylko Steam jest zamknięty. Program nigdy nie zamyka w tym celu Steama, a przed zapisem robi kopię pliku.
+- **Nic już nie ginie:** opcji uruchamiania nie ma w Steam Cloud. Jeśli znikną z tego PC, na przykład po ponownej instalacji Steama, „Odzyskaj utracone” przywraca je. Program zapisuje każdą zmianę z dniem.
+- **Wiele gier naraz:** zaznacz kilka gier, aby coś dodać, coś usunąć lub użyć własnego szablonu. To, co wygląda na pomyłkę, jest oznaczane: otwarty cudzysłów, powtórzone słowo, brakujące `%command%`.
+- **Na Androidzie i iPhonie tylko do odczytu:** opcja uruchamiania może włączyć dowolny program, więc żaden telefon nie może jej zmienić. PC zaczernia hasła i klucze, zanim je wyśle.
+- Otwierasz ją przyciskiem „Opcje uruchamiania” na stronie „Statystyki”. Steam o nic nie jest pytany, wszystko dzieje się w jednym pliku na tym PC.
+
 ## 📔 Dziennik tego, w co naprawdę grasz (3.4.1)
 
 - **Bez idlingu:** Steam sumuje granie i idling, więc jego godziny niewiele tu mówią. Dziennik zapisuje każdą grę, która działa, choć nie uruchomił jej ten program, wraz z początkiem i końcem.

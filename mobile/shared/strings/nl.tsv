@@ -1628,6 +1628,32 @@ ad_state_off	niet te koop
 ad_have	%1$s van %2$s
 ad_left	Ontbreken
 ad_err_changed	De winkel van Steam zegt nu bijna niets over de DLC's. Dat is vrijwel zeker een hapering, dus de laatst bekende lijst blijft staan.
+ln_title	Opstartopties
+ln_hint	De opstartopties van Steam van al je games in één lijst, om te lezen, te wijzigen en terug te halen. Ze staan alleen op deze pc, dus een nieuwe pc begint zonder. Steam schrijft dat bestand zelf bij het afsluiten, daarom wacht een wijziging tot Steam dicht is.
+ln_phone	Alleen lezen: een opstartoptie kan elk programma starten, dus wijzigen kan alleen op de pc. Wachtwoorden en sleutels zijn zwartgemaakt, verborgen games blijven buiten beeld.
+ln_look	Opnieuw inlezen
+ln_reading	Steams bestand wordt gelezen …
+ln_at	Stand van %1$s.
+ln_never	Steams bestand is nog niet gelezen.
+ln_empty	Geen game in deze lijst.
+ln_sum	%1$s van %2$s games hebben opstartopties
+ln_waits	Wachtende wijzigingen: %1$s. Ze worden geschreven zodra Steam dicht is.
+ln_waits_hand	Wachtende wijzigingen: %1$s. Sluit Steam af en druk dan op ‘Nu schrijven’.
+ln_will	wordt: %1$s
+ln_will_none	wordt verwijderd
+ln_show_set	Met opstartopties
+ln_show_planned	Wacht
+ln_show_odd	Opvallend
+ln_hint_quote	een aanhalingsteken staat open
+ln_hint_twice	een woord staat er dubbel
+ln_hint_command	%%command%% ontbreekt
+ln_hint_linux	werkt alleen op Linux
+ln_err_nosteam	Steam-map niet gevonden.
+ln_err_noaccount	Op deze pc heeft zich nog niemand bij Steam aangemeld.
+ln_err_nofile	Steams bestand met de opstartopties ontbreekt of is niet te lezen.
+ln_err_changed	Steams bestand ziet er anders uit dan verwacht. Het is niet aangeraakt.
+ln_err_write	Steams bestand kon niet worden geschreven. Het is ongewijzigd, de wijziging blijft wachten.
+ln_err_running	Steam draait nog. Sluit het eerst af, anders overschrijft het de wijziging.
 road_title	Afstandsbediening onderweg (zonder VPN)
 road_hint	Thuis praat de app rechtstreeks met de pc. Onderweg gebruikt ze de postbus in je eigen Cloudflare-account; alleen deze telefoon en de pc kunnen lezen wat erdoorheen gaat.
 road_auto	Zelf kiezen (aanbevolen)

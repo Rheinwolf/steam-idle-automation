@@ -8,6 +8,16 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.5.0] – 2026-12-30
+
+### Novo – Ver, mudar e recuperar as opções de inicialização de todos os seus jogos
+- **Tudo em uma lista:** a Steam esconde opções de inicialização como `-novid` nas propriedades de cada jogo. “Opções de inicialização” mostra as da sua biblioteca inteira, com busca e como tabela CSV.
+- **Só muda com a Steam fechada:** a Steam grava o próprio arquivo ao fechar e desfaria qualquer mudança. Por isso uma mudança espera e é gravada assim que a Steam é fechada. O programa nunca fecha a Steam para isso e antes faz uma cópia do arquivo.
+- **Nada mais se perde:** as opções de inicialização não ficam na Steam Cloud. Se sumirem deste PC, por exemplo depois de reinstalar a Steam, “Recuperar o que se perdeu” as coloca de volta. O programa anota cada mudança com o dia.
+- **Muitos jogos de uma vez:** escolha vários jogos para acrescentar algo, tirar algo ou usar um modelo seu. O que parece um deslize é marcado: aspas abertas, uma palavra repetida, um `%command%` que falta.
+- **No Android e no iPhone, só para ler:** uma opção de inicialização pode abrir qualquer programa, então nenhum celular pode mudá-la. O PC oculta senhas e chaves antes de enviar.
+- Você abre com o botão “Opções de inicialização” na página “Estatísticas”. Nada é perguntado à Steam, tudo acontece em um arquivo deste PC.
+
 ## [3.4.9] – 2026-12-30
 
 ### Novo – Ver quais DLCs faltam nos seus jogos e quanto custam

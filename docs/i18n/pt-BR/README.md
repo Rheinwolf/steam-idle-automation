@@ -545,6 +545,7 @@ steam-idle serve playtime
 | 3.4.7 | Ver quais dos seus jogos não dá mais para comprar | ✅ |
 | 3.4.8 | O idle sempre volta depois de um download, e “Parar tudo” alcança cada pergunta ao Steam | ✅ |
 | 3.4.9 | Ver quais DLCs faltam nos seus jogos e quanto custam | ✅ |
+| 3.5.0 | Ver, mudar e recuperar as opções de inicialização de todos os seus jogos | ✅ |
 
 ## Comunidade
 
