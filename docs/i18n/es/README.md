@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Copias de capturas más seguras y una revisión de Steam más discreta | ✅ |
 | 3.4.0 | Qué juegos pueden irse cuando una unidad está llena | ✅ |
 | 3.4.1 | Un diario de lo que jugaste de verdad | ✅ |
+| 3.4.2 | «Hacer sitio» y «Diario de juego» dicen lo mismo, y nada se va sin preguntar | ✅ |
 
 ## Comunidad
 

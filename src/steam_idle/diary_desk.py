@@ -14,6 +14,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import config as cfg, folder_move, hidden_games, play_detect, play_diary as pd, play_history
 from .debug_log import dlog_warn
 from .eta import format_eta_duration
+from .rank_engine import played_now
 from .save_guard_desk import can_watch
 from .save_tools import SaveTools
 
@@ -21,6 +22,8 @@ SAVE_SECONDS = 300.0            # a crash costs no more than this
 ASLEEP_SECONDS = 60.0           # no look for so long: the computer slept, or the program hung
 SHOW_SECONDS = 60.0             # a running game moves the numbers once a minute
 STALE_SECONDS = 600.0           # so long the hours of the library are good enough
+RETRY = 60.0                    # after a failure
+ACCOUNT_SECONDS = 60.0          # whose diary this is may only become known later
 NAMES = 5                       # so many games are named in one message
 RECENT = 8 * pd.DAY             # enough for the break and the daily limit
 
@@ -54,7 +57,7 @@ class DiaryDesk:
         self._account = ""
         self._open: dict[int, int] = {}             # what runs now -> when that began
         self._last = 0.0                            # the look before this one
-        self._next = self._saved = self._shown = 0.0
+        self._next = self._saved = self._shown = self._asked = self._rest = 0.0
         self._dirty = False
         self._break: tuple[int, int] = (0, 0)       # (since, minutes) that a break was asked for
         self._thread: Optional[threading.Thread] = None
@@ -85,6 +88,11 @@ class DiaryDesk:
         self._next = now + play_detect.CHECK_SECONDS
         o, wall = self.options, self._clock()
         self._read()
+        if now - self._asked >= ACCOUNT_SECONDS or now < self._asked:
+            self._asked = now
+            self._whose()
+        if self.view.failed and not self.view.loaded and self.engine.games:
+            self.wake()                             # somebody asked before the library was there
         if not o["diary_on"]:
             self._end_all(o)
             return
@@ -98,6 +106,7 @@ class DiaryDesk:
         if self._dirty and (moved or now - self._saved >= SAVE_SECONDS):
             self._save(o)
             self._saved = now
+            self._publish()                         # maybe without what has become too old
         if moved or self._open and now - self._shown >= SHOW_SECONDS:
             self._shown = now
             self._publish()
@@ -125,6 +134,7 @@ class DiaryDesk:
             self._publish()
         if self._dirty:
             self._save(o)
+            self._publish()
 
     def options_changed(self) -> None:
         o = self.options
@@ -140,7 +150,7 @@ class DiaryDesk:
         """Another person is signed in to Steam now, with a diary of their own."""
         if self._doc is not None and self._dirty and not folder_move.MOVING.is_set():
             self._save(self.options)
-        self._doc, self._account, self._open, self._thread, self._next, self._break = None, "", {}, None, 0.0, (0, 0)
+        self._doc, self._account, self._open, self._thread, self._next, self._break, self._rest = None, "", {}, None, 0.0, (0, 0), 0.0
         self._show(View())
 
     def close(self) -> None:
@@ -155,6 +165,28 @@ class DiaryDesk:
             self._doc = pd.load(self._path())
             self._account = play_history.account_of(self.engine.settings) or play_history.UNKNOWN
             self._publish()
+
+    def _whose(self) -> None:
+        """The SteamID may only become known after the start: what was noted without it belongs to this person."""
+        now = play_history.account_of(self.engine.settings)
+        if not now or now == self._account:
+            return                                  # Steam not being there for a moment changes nothing
+        if self._account != play_history.UNKNOWN:
+            self.other_account()
+            self._read()
+            return
+        old = self._mine()
+        self._account = now
+        new = self._mine()
+        for key, end in old["runs"].items():
+            if end:
+                new["runs"][key], old["runs"][key] = max(end, new["runs"].get(key, end)), 0      # 0: it does not come back from the disk
+        if old["since"]:
+            new["since"] = min(new["since"] or old["since"], old["since"])
+        for key, value in old["told"].items():
+            new["told"][key] = max(value, new["told"].get(key, ""))
+        self._dirty = True
+        self._publish()
 
     def _mine(self) -> dict:
         assert self._doc is not None
@@ -192,11 +224,14 @@ class DiaryDesk:
         """Somebody looks at the diary."""
         if not self._waits:
             self._read()
-        if not self.view.loaded or self._clock() - self.view.looked > STALE_SECONDS:
+        now = self._clock()
+        if now < self._rest <= now + RETRY:
+            return                                  # it has just failed, and a phone asks every other second
+        if not self.view.loaded or not 0 <= now - self.view.looked <= STALE_SECONDS:
             self.start()
 
     def start(self) -> bool:
-        games = list(self.engine.games or [])
+        games = played_now(self.engine)
         if self._thread is not None or self._waits:
             return False
         if not games:                               # nothing to read yet: a phone need not ask again every other second
@@ -208,7 +243,7 @@ class DiaryDesk:
             try:
                 play_history.flush()
                 history = play_history.load(cfg.DATA_DIR, account)
-                answer = {"library": pd.owned(games, history.runs), "loaded": True, "failed": False,
+                answer = {"library": pd.owned(games, history), "loaded": True, "failed": False,
                           "idle_since": min(filter(None, (history.since, history.log_from)), default=0.0)}
             except Exception as exc:  # noqa: BLE001 - the page then shows what it has
                 dlog_warn("diary", f"{exc.__class__.__name__}: {exc}")
@@ -222,8 +257,12 @@ class DiaryDesk:
 
     def _finish(self, thread: threading.Thread, answer: dict[str, Any]) -> None:
         if self._thread is thread:
-            self._thread = None
-            self._show(dataclasses.replace(self.view, running=False, looked=self._clock(), **answer))
+            self._thread, now = None, self._clock()
+            if answer["failed"]:
+                self._rest = now + RETRY
+            else:
+                answer["looked"] = now
+            self._show(dataclasses.replace(self.view, running=False, **answer))
 
     # -- what is said --------------------------------------------------------------------------------
     def _recent(self, wall: float) -> list[pd.Run]:
@@ -294,6 +333,13 @@ class DiaryDesk:
         """Without the hidden games of this place. Any thread."""
         return pd.sessions(self.view.runs, o or self.options, hidden_games.gone(self.engine.settings, place))
 
+    def last_played(self) -> dict[int, int]:
+        """AppID -> when it was closed last, hidden games and those left out of the diary too: nobody sees this, it only counts."""
+        out: dict[int, int] = {}
+        for s in pd.sessions(self.view.runs, {**self.options, "diary_never": []}):
+            out[s.appid] = max(out.get(s.appid, 0), s.end)
+        return out
+
     def summary(self, period: str, place: str) -> pd.Summary:
         view, o = self.view, self.options
         return pd.summary(self.sessions(place, o), period, o, self._clock(), view.since)
@@ -310,6 +356,9 @@ class DiaryDesk:
         """What a phone may ask for: ``diary_look``, the hours of the library anew. It cannot delete anything."""
         if action != "diary_look":
             return {"ok": False, "error": "unknown action"}
+        if not self.engine.games:
+            self.start()
+            return {"ok": False, "error": self.engine.t("diary_failed")}
         if not self.start():
             return {"ok": False, "error": self.engine.t("acc_busy")}
         return {"ok": True, "message": ""}

@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Veiligere kopieën van screenshots en een rustigere Steam-check | ✅ |
 | 3.4.0 | Welke games weg kunnen als een schijf vol is | ✅ |
 | 3.4.1 | Een dagboek van wat je echt hebt gespeeld | ✅ |
+| 3.4.2 | ‘Ruimte maken’ en ‘Speeldagboek’ zeggen hetzelfde, en niets gaat weg zonder vraag | ✅ |
 
 ## Community
 

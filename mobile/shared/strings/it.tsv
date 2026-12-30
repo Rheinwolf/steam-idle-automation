@@ -1444,6 +1444,7 @@ rm_date_lately	nelle ultime 2 settimane
 rm_date_idled	sconosciuto, poi in idle
 rm_date_none	mai, per quanto noto
 rm_err_nosteam	Cartella di Steam non trovata.
+rm_err_stopped	Non ancora controllato.
 rm_show_picks	Proposte
 rm_show_could	Tutto ciò che potrebbe andare
 rm_show_all	Tutti i giochi installati
@@ -1462,6 +1463,7 @@ rm_phone	Il tuo PC invia i nomi dei suoi dischi, lo spazio libero e, per gioco, 
 dy_title	Diario di gioco
 dy_look	Ricalcola le ore reali
 dy_reading	Calcolo delle ore reali …
+dy_failed	Le ore della tua libreria non ci sono ancora. Carica l'elenco dei giochi sul PC, poi guarda di nuovo.
 dy_off	Il diario è disattivato, non viene annotato nulla.
 dy_watch	Su questo sistema Steam non dice quale gioco è in esecuzione, quindi non si possono annotare sessioni. Le ore reali della libreria funzionano comunque.
 dy_now	In corso: %1$s, dalle %2$s (%3$s)

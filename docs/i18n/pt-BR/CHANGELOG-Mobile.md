@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.4.2] – 2026-12-30
+
+### Corrigido – As páginas dizem o que falta
+- **“Diário de jogo” e “Liberar espaço”:** se as horas da biblioteca ainda não chegaram, ou alguém parou a leitura, a página diz isso em vez de esperar para sempre. Um PC que não responde passa a ser consultado só a cada 30 segundos depois de um tempo (Android e iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

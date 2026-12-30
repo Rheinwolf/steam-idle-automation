@@ -1106,6 +1106,18 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                         or action.startswith("friend_ach_") and not server.may_friend_ach(who):
                     self._denied(who, "ph_no_friends", "this phone may not see the comparison with friends")
                     return
+                for start, may, key, plain in (         # v3.4.2: who may not see a page may not press its buttons either
+                        ("paid_", server.may_paid, "ph_no_paid", "this phone may not see what the games have cost"),
+                        ("wish_", server.may_wishes, "ph_no_wishes", "this phone may not see the wishlist"),
+                        ("saves_", server.may_saves, "ph_no_saves", "this phone may not see the savegame backups"),
+                        ("level_", server.may_level, "ph_no_level", "this phone may not see the Steam level"),
+                        ("check_", server.may_check, "ph_no_check", "this phone may not see the Steam check"),
+                        ("shots_", server.may_shots, "ph_no_shots", "this phone may not see the screenshots"),
+                        ("room_", server.may_room, "ph_no_room", "this phone may not see the drives"),
+                        ("diary_", server.may_diary, "ph_no_diary", "this phone may not see the play diary")):
+                    if action.startswith(start) and not may(who):
+                        self._denied(who, key, plain)
+                        return
                 if action.startswith("steam_login"):
                     body = {**body, "encrypted": server.encrypted}      # ours to say, not the phone's
                 if action.startswith("boom_"):

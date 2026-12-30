@@ -199,6 +199,24 @@ _ROWS: dict[str, tuple[str, ...]] = {
         "चुने हुए सत्र ({n}) डायरी से हटाएँ? वे वापस नहीं आएँगे। Steam के अपने घंटे वैसे ही रहेंगे।"),
     "diary_reading": (
         "Working out the real hours …", "Die echten Stunden werden ausgerechnet …", "Calcul des heures réelles …", "Calculando las horas reales …", "Calcolo delle ore reali …", "Calculando as horas reais …", "De echte uren worden berekend …", "Obliczanie prawdziwych godzin …", "Считаются настоящие часы …", "Обчислюються справжні години …", "Gerçek saatler hesaplanıyor …", "実際の時間を計算しています …", "正在计算真实时长……", "正在計算真實時數……", "실제 시간을 계산하는 중 …", "جارٍ حساب الساعات الفعلية …", "असली घंटे गिने जा रहे हैं …"),
+    "diary_failed": (
+        "The hours of your library are not there yet. Load the game list on the PC, then look again.",
+        "Die Stunden deiner Bibliothek sind noch nicht da. Lade am PC die Spieleliste und sieh dann noch einmal nach.",
+        "Les heures de ta bibliothèque ne sont pas encore là. Charge la liste des jeux sur le PC, puis regarde à nouveau.",
+        "Las horas de tu biblioteca aún no están. Carga la lista de juegos en el PC y vuelve a mirar.",
+        "Le ore della tua libreria non ci sono ancora. Carica l'elenco dei giochi sul PC, poi guarda di nuovo.",
+        "As horas da sua biblioteca ainda não chegaram. Carregue a lista de jogos no PC e olhe de novo.",
+        "De uren van je bibliotheek zijn er nog niet. Laad de gamelijst op de pc en kijk dan opnieuw.",
+        "Godzin twojej biblioteki jeszcze nie ma. Wczytaj listę gier na PC i sprawdź ponownie.",
+        "Часов вашей библиотеки пока нет. Загрузите список игр на ПК и посмотрите ещё раз.",
+        "Годин вашої бібліотеки ще немає. Завантажте список ігор на ПК і подивіться ще раз.",
+        "Kütüphanenin saatleri henüz yok. Bilgisayarda oyun listesini yükle, sonra tekrar bak.",
+        "ライブラリの時間がまだありません。PC でゲーム一覧を読み込んでから、もう一度確認してください。",
+        "还没有游戏库的时长。请先在电脑上加载游戏列表，然后再查看。",
+        "還沒有遊戲庫的時數。請先在電腦上載入遊戲清單，然後再查看。",
+        "라이브러리 시간이 아직 없습니다. PC에서 게임 목록을 불러온 뒤 다시 확인하세요.",
+        "ساعات مكتبتك غير متوفرة بعد. حمّل قائمة الألعاب على الحاسوب ثم انظر مرة أخرى.",
+        "आपकी लाइब्रेरी के घंटे अभी नहीं आए हैं। PC पर गेम सूची लोड करें, फिर दोबारा देखें।"),
     "ph_diary": (
         "Who sees the play diary", "Wer das Spieltagebuch sieht", "Qui voit le journal de jeu", "Quién ve el diario de juego", "Chi vede il diario di gioco", "Quem vê o diário de jogo", "Wie het speeldagboek ziet", "Kto widzi dziennik gry", "Кто видит дневник игр", "Хто бачить щоденник ігор", "Oyun günlüğünü kim görür", "プレイ日記を見られる人", "谁能看到游戏日记", "誰能看到遊戲日記", "플레이 일기를 볼 수 있는 사람", "من يرى يوميات اللعب", "खेल डायरी कौन देखता है"),
     "ph_diary_hint": (

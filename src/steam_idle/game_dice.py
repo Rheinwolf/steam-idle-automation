@@ -18,7 +18,7 @@ from typing import Any, Iterable, Mapping, Optional
 
 from . import collection_rules as cr
 from .library import KIND_APP, KIND_FAMILY, KIND_FREE, Game
-from .play_history import History, merge_spans
+from .play_history import History, idled, idled_minutes
 
 ANY = "any"
 NEW, STARTED, FORGOTTEN = "new", "started", "forgotten"
@@ -86,11 +86,10 @@ def own_play(games: Iterable[Game], played: Mapping[int, int], history: History,
     """The games and their "last played" without the time this program idled."""
     out, last = [], dict(played)
     for g in games:
-        spans = merge_spans([*history.runs["idle"].get(g.appid, ()), *history.runs["ach"].get(g.appid, ())])
+        spans = idled(history, g.appid)
         if spans:
-            total = sum(b - a for a, b in spans) / 60
             recent = _overlap(spans, now - FORTNIGHT, now) / 60
-            g = replace(g, playtime_minutes=max(0, round(g.playtime_minutes - total)),
+            g = replace(g, playtime_minutes=g.playtime_minutes - idled_minutes(g.playtime_minutes, spans),
                         recent_minutes=max(0, round(g.recent_minutes - recent)))
             when = last.get(g.appid)
             if when is not None and any(a - IDLE_EDGE <= when <= b + IDLE_EDGE for a, b in spans):

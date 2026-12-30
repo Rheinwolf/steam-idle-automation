@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Cópias de capturas mais seguras e uma verificação do Steam mais discreta | ✅ |
 | 3.4.0 | Quais jogos podem sair quando um disco está cheio | ✅ |
 | 3.4.1 | Um diário do que você jogou de verdade | ✅ |
+| 3.4.2 | “Liberar espaço” e “Diário de jogo” dizem o mesmo, e nada sai sem perguntar | ✅ |
 
 ## Comunidade
 

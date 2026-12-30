@@ -1458,7 +1458,7 @@ final class CoreTests: XCTestCase {
         let p = RoomPage(["on": true, "loaded": true, "error": "boom", "counts": ["picks": 1, "could": 2, "all": 3] as JSON, "drives": drives, "total": 2, "items": items])
         XCTAssertEqual(p.error, "failed"); XCTAssertTrue(p.on && !p.busy); XCTAssertEqual(RoomAsk.shows.map { p.counts[$0] }, [1, 2, 3]); XCTAssertEqual(p.drives[0].short, 40)
         XCTAssertEqual(p.items[0].size, 5_000_000_000); XCTAssertEqual(p.items[0].backup, 0); XCTAssertEqual(p.items[1].minutes, -1); XCTAssertEqual(p.items[1].backup, -1); XCTAssertTrue(p.items[1].never && !p.items[0].never)
-        XCTAssertTrue(RoomPage([:]).busy); XCTAssertFalse(RoomPage(["error": "nosteam"]).busy); XCTAssertFalse(Me(["id": "a", "role": "admin"]).room)
+        XCTAssertTrue(RoomPage([:]).busy); XCTAssertFalse(RoomPage(["error": "nosteam"]).busy); XCTAssertFalse(RoomPage(["error": "stopped"]).busy); XCTAssertEqual(RoomPage(["error": "stopped"]).error, "stopped"); XCTAssertFalse(Me(["id": "a", "role": "admin"]).room)
         XCTAssertEqual(Route(url: Route.room.url), .room)
     }
 

@@ -11,7 +11,7 @@ from steam_idle.i18n_room import LANGS
 KEYS = {"rm_title": "room_tab", "rm_look": "room_look", "rm_reading": "room_reading", "rm_all_drives": "room_all_drives", "rm_drive": "room_drive", "rm_need": "room_need", "rm_fine": "room_fine",
         "rm_left": "room_left", "rm_picks": "room_picks", "rm_short": "room_short", "rm_pick": "room_pick", "rm_never": "room_never_btn", "rm_again": "room_again_btn",
         "rm_played": "room_col_played", "rm_hours": "room_col_hours", "rm_backup": "room_col_backup", "rm_backup_none": "room_backup_none",
-        "rm_date_lately": "room_date_lately", "rm_date_idled": "room_date_idled", "rm_date_none": "room_date_none", "rm_err_nosteam": "save_no_steam",
+        "rm_date_lately": "room_date_lately", "rm_date_idled": "room_date_idled", "rm_date_none": "room_date_none", "rm_err_nosteam": "save_no_steam", "rm_err_stopped": "room_not_read",
         **{f"rm_show_{x}": f"room_show_{x}" for x in ("picks", "could", "all")},
         **{f"rm_keep_{x}": f"room_keep_{x}" for x in ("tool", "running", "updating", "never", "recent", "fresh", "hours", "small")}}
 ORDER = {"rm_drive": ("drive", "free", "total"), "rm_need": ("need", "goal"), "rm_picks": ("n", "size")}

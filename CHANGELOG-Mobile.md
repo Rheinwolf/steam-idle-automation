@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.4.2] – 2026-12-30
+
+### Fixed – The pages say what is missing
+- **“Play diary” and “Make room”:** if the hours of the library are not there yet, or somebody stopped the reading, the page says so instead of waiting for ever. A PC that does not answer is only asked every 30 seconds after a while (Android and iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 No individual changes – see the [shared change log](CHANGELOG.md).

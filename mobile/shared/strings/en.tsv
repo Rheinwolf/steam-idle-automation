@@ -1444,6 +1444,7 @@ rm_date_lately	in the last 2 weeks
 rm_date_idled	not known, idled since
 rm_date_none	never, as far as known
 rm_err_nosteam	Steam folder not found.
+rm_err_stopped	Not looked yet.
 rm_show_picks	Suggestions
 rm_show_could	Everything that could go
 rm_show_all	All installed games
@@ -1462,6 +1463,7 @@ rm_phone	Your PC sends the names of its drives, the free space, and the name, si
 dy_title	Play diary
 dy_look	Work out the real hours anew
 dy_reading	Working out the real hours …
+dy_failed	The hours of your library are not there yet. Load the game list on the PC, then look again.
 dy_off	The diary is switched off, nothing is being noted.
 dy_watch	On this system Steam does not say which game is running, so no sessions can be noted. The real hours of the library work all the same.
 dy_now	Running now: %1$s, since %2$s (%3$s)

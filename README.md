@@ -547,6 +547,7 @@ steam-idle serve playtime
 | 3.3.9 | Safer screenshot copies and a gentler Steam check | ✅ |
 | 3.4.0 | Which games can go when a drive is full | ✅ |
 | 3.4.1 | A diary of what you really played | ✅ |
+| 3.4.2 | “Make room” and “Play diary” say the same, and nothing goes without a question | ✅ |
 
 ## For developers
 

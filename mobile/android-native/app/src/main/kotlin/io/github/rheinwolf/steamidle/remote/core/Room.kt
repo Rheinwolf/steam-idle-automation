@@ -33,7 +33,7 @@ data class RoomRow(val appid: Int, val name: String, val size: Long, val drive: 
 /** One answer: the drives, the counts and one part of the list. [on]: the PC warns by itself, [loaded]: it has read Steam's folders. */
 class RoomPage(j: JSONObject) {
     val on = j.optBoolean("on"); val loaded = j.optBoolean("loaded"); val running = j.optBoolean("running")
-    val error = j.text("error").let { if (it.isEmpty() || it == "nosteam") it else "failed" }
+    val error = j.text("error").let { if (it.isEmpty() || it == "nosteam" || it == "stopped") it else "failed" }
     val drives = j.list("drives").map(::RoomDrive)
     private val counts = j.optJSONObject("counts")
     fun count(show: String) = counts?.optInt(show) ?: 0

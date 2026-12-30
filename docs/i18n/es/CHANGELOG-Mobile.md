@@ -4,6 +4,11 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.4.2] – 2026-12-30
+
+### Corregido – Las páginas dicen qué falta
+- **«Diario de juego» y «Hacer sitio»:** si las horas de la biblioteca aún no están, o alguien detuvo la lectura, la página lo dice en vez de esperar sin fin. A un PC que no responde solo se le pregunta cada 30 segundos pasado un rato (Android e iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

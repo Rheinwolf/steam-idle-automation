@@ -315,7 +315,7 @@ Hidden games and drives the person has left out are not in it, and the phone nev
 
 ```jsonc
 {"on": true,                 // the PC warns by itself when a drive is nearly full
- "loaded": true, "running": false, "error": "",       // "", nosteam or failed
+ "loaded": true, "running": false, "error": "",       // "", nosteam, failed or stopped (3.4.2: somebody pressed "Stop everything"; room_look starts it again, otherwise it tries again after a quarter of an hour)
  "now": 1798700100, "at": 1798700000, "show": "picks", "drive": "",
  "counts": {"picks": 2, "could": 5, "all": 12},       // for this drive, or for all of them
  "drives": [{"name": "D:", "total": 2000381018112, "free": 34037760000, "low": true,

@@ -1444,6 +1444,7 @@ rm_date_lately	ces 2 dernières semaines
 rm_date_idled	inconnu, en idle depuis
 rm_date_none	jamais, à notre connaissance
 rm_err_nosteam	Dossier Steam introuvable.
+rm_err_stopped	Pas encore vérifié.
 rm_show_picks	Propositions
 rm_show_could	Tout ce qui pourrait partir
 rm_show_all	Tous les jeux installés
@@ -1462,6 +1463,7 @@ rm_phone	Ton PC envoie les noms de ses disques, l'espace libre et, par jeu, le n
 dy_title	Journal de jeu
 dy_look	Recalculer les heures réelles
 dy_reading	Calcul des heures réelles …
+dy_failed	Les heures de ta bibliothèque ne sont pas encore là. Charge la liste des jeux sur le PC, puis regarde à nouveau.
 dy_off	Le journal est désactivé, rien n'est noté.
 dy_watch	Sur ce système, Steam ne dit pas quel jeu tourne, aucune session ne peut donc être notée. Les heures réelles de la bibliothèque fonctionnent quand même.
 dy_now	En cours : %1$s, depuis %2$s (%3$s)

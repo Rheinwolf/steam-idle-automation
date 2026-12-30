@@ -145,7 +145,7 @@ class DiaryDialog(ToolDialog):
         rows, name = {"games": (s.games, lambda g: desk.name(g.appid)), "days": (s.days, self.day_names),
                       "sessions": (s.listed, lambda x: desk.name(x.appid)), "library": (library, lambda g: g.name)}[key]
         self.tables[key].set_rows([r for r in rows if not words or all(w in name(r).casefold() for w in words)])
-        self.status.setText(plain(library_text(t, library, desk.view.idle_since) or (t("diary_reading") if desk.view.running else "")))
+        self.status.setText(plain(library_text(t, library, desk.view.idle_since) or (t("diary_reading") if desk.view.running else t("diary_failed") if desk.view.failed else "")))
 
     # -- buttons -------------------------------------------------------------------------------------
     def forget(self) -> None:

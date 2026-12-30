@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.4.2] – 2026-12-30
+
+### Corrigé – Les pages disent ce qui manque
+- **« Journal de jeu » et « Faire de la place » :** si les heures de la bibliothèque ne sont pas encore là, ou si quelqu'un a arrêté la lecture, la page le dit au lieu d'attendre sans fin. Un PC qui ne répond pas n'est plus interrogé que toutes les 30 secondes au bout d'un moment (Android et iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -677,6 +677,7 @@ class CoreTest {
         assertEquals("failed", p.error); assertTrue(p.on && !p.busy); assertEquals(listOf(1, 2, 3), RoomAsk.SHOWS.map(p::count)); assertEquals(40L, p.drives[0].short)
         assertEquals(5_000_000_000L, p.items[0].size); assertEquals(0L, p.items[0].backup); assertEquals(-1, p.items[1].minutes); assertEquals(-1L, p.items[1].backup); assertTrue(p.items[1].never && !p.items[0].never)
         val none = RoomPage(JSONObject("{}")); assertTrue(none.busy && none.items.isEmpty() && !none.on); assertEquals(0, none.count("all")); assertFalse(RoomPage(JSONObject("""{"error":"nosteam"}""")).busy)
+        val stopped = RoomPage(JSONObject("""{"error":"stopped"}""")); assertEquals("stopped", stopped.error); assertFalse(stopped.busy) // v3.4.2: not "reading" for ever
         assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).room)
     }
 

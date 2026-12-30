@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Collection, Iterable, Mapping, Optional
 
 from . import safe_store
-from .play_history import merge_spans
+from .play_history import History, idled, idled_minutes, merge_spans
 
 NONE, WEEK, MONTH = REPORTS = ("none", "week", "month")
 SWITCHES = {"diary_on": True, "diary_desktop": True, "diary_phone": True}
@@ -316,11 +316,8 @@ class Owned:
         return self.total - self.idled
 
 
-def owned(games: Iterable[Any], runs: Mapping[str, Mapping[int, list[tuple[float, float]]]]) -> tuple[Owned, ...]:
+def owned(games: Iterable[Any], history: History) -> tuple[Owned, ...]:
     """Every game Steam counts time for, the ones that were really played first."""
-    out = []
-    for g in games:
-        idled = sum(b - a for a, b in merge_spans([*runs["idle"].get(g.appid, ()), *runs["ach"].get(g.appid, ())])) / 60
-        if g.playtime_minutes > 0:
-            out.append(Owned(g.appid, g.name, g.playtime_minutes, min(g.playtime_minutes, round(idled))))
+    out = [Owned(g.appid, g.name, g.playtime_minutes, idled_minutes(g.playtime_minutes, idled(history, g.appid)))
+           for g in games if g.playtime_minutes > 0]
     return tuple(sorted(out, key=lambda g: (-g.own, -g.total, g.name)))

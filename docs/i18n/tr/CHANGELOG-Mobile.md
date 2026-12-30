@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.4.2] – 2026-12-30
+
+### Düzeltildi – Sayfalar neyin eksik olduğunu söylüyor
+- **“Oyun günlüğü” ve “Yer aç”:** kütüphanenin saatleri henüz yoksa ya da biri okumayı durdurduysa, sayfa sonsuza dek beklemek yerine bunu söylüyor. Yanıt vermeyen bir bilgisayara bir süre sonra yalnızca 30 saniyede bir soruluyor (Android ve iPhone).
+
 ## [3.4.1] – 2026-12-30
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

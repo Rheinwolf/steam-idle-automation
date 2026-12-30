@@ -4,6 +4,18 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.2] – 2026-12-30
+
+### Opgelost – ‘Ruimte maken’ en ‘Speeldagboek’ zeggen hetzelfde, en niets gaat weg zonder vraag
+- **Overal dezelfde echte uren:** ‘Ruimte maken’, ‘Speeldagboek’ en ‘Wat speel ik vandaag?’ trekken het idlen nu op dezelfde manier af. Een game die sinds het laden van de bibliotheek was geïdled had te weinig echte uren, of leek net gespeeld.
+- **Eerst gespeeld, daarna geïdled:** Steam bewaart alleen de laatste datum. ‘Ruimte maken’ vraagt nu aan het dagboek wanneer je echt hebt gespeeld, en zo'n game wordt niet meer als vergeten voorgesteld.
+- **Altijd eerst een vraag:** beide lijsten met geïnstalleerde games vragen het nu voordat ze iets aan Steam geven, ook als er een back-up is. Een onvolledige back-up van savegames telt niet meer. Steam vraagt het daarna nog steeds zelf.
+- **‘Alles stoppen’ blijft gelden:** een open pagina op de telefoon start het lezen niet meer meteen opnieuw. Een lijst ouder dan tien minuten wordt opnieuw gelezen als je kijkt, en een bibliotheek die Steam onder twee namen kent telt één keer.
+- **Het dagboek** vindt je account ook als dat pas later bekend wordt, laat te oude sessies meteen weg en vult zich zodra de bibliotheek is geladen.
+- **Telefoons:** een telefoon die een pagina niet mag zien, kan nu ook de knoppen ervan niet meer gebruiken. Dat geldt voor ‘Ruimte maken’, ‘Speeldagboek’, savegames, screenshots, Steam-level, Steam-check, prijzen en verlanglijst.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

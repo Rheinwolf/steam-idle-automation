@@ -1444,6 +1444,7 @@ rm_date_lately	この 2 週間以内
 rm_date_idled	不明（その後放置）
 rm_date_none	記録なし
 rm_err_nosteam	Steam フォルダーが見つかりません。
+rm_err_stopped	まだ確認していません。
 rm_show_picks	提案
 rm_show_could	消してもよさそうなものすべて
 rm_show_all	インストール済みすべて
@@ -1462,6 +1463,7 @@ rm_phone	PC から届くのは、ドライブの名前と空き容量、ゲー�
 dy_title	プレイ日記
 dy_look	実際の時間を計算し直す
 dy_reading	実際の時間を計算しています …
+dy_failed	ライブラリの時間がまだありません。PC でゲーム一覧を読み込んでから、もう一度確認してください。
 dy_off	日記はオフです。何も記録していません。
 dy_watch	このシステムでは、どのゲームが動いているかを Steam が教えないため、セッションを記録できません。ライブラリの実際の時間は使えます。
 dy_now	プレイ中：%1$s、%2$s から（%3$s）

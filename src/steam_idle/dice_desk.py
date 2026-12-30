@@ -48,6 +48,7 @@ class Desk:
         store = catalog_part.pick(self.known, [g.appid for g in self.steam_games])
         self.extras = Extras(self.s, self.steam_games, folder)
         self._facts = cr.Facts(store={**store, **self.cache}, installed=installed, mine=mine, now=time.time())
+        play_history.flush()            # what was idled a minute ago is not playing either
         self._real = gd.own_play(self.steam_games, self.extras.played,
                                  play_history.load(cfg.DATA_DIR, play_history.account_of(self.s)), time.time())
         self.ready = True

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
+import os
 import re
 import struct
 import sys
@@ -306,14 +307,16 @@ def _vdf_values(text: str, key: str) -> list[str]:
 
 def library_folders(steam: Path) -> list[Path]:
     """All Steam library folders (the main one plus those in libraryfolders.vdf)."""
-    folders = [steam]
+    folders, known = [steam], {os.path.normcase(os.path.realpath(steam))}
     try:
         text = (steam / "steamapps" / "libraryfolders.vdf").read_text(encoding="utf-8", errors="replace")
     except OSError:
         text = ""
     for value in _vdf_values(text, "path"):
         path = Path(value)
-        if path not in folders and (path / "steamapps").is_dir():
+        same = os.path.normcase(os.path.realpath(path))         # v3.4.2: one folder by two names is still one
+        if same not in known and (path / "steamapps").is_dir():
+            known.add(same)
             folders.append(path)
     return folders
 

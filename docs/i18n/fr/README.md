@@ -537,6 +537,7 @@ steam-idle serve playtime
 | 3.3.9 | Copies de captures plus sûres et un contrôle de Steam plus discret | ✅ |
 | 3.4.0 | Quels jeux peuvent partir quand un disque est plein | ✅ |
 | 3.4.1 | Un journal de ce à quoi tu as vraiment joué | ✅ |
+| 3.4.2 | « Faire de la place » et « Journal de jeu » disent la même chose, et rien ne part sans question | ✅ |
 
 ## Communauté
 

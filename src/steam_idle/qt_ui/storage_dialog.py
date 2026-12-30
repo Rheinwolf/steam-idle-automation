@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-import webbrowser
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +17,7 @@ from ..eta import format_eta_duration
 from ..library import find_steam_folder
 from ..scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Selection, is_endless_mode, run_seconds, select_games)
 from .common import add_tabs, ask, in_background, open_path, plain, tell
-from .room_tab import RoomPage
+from .room_tab import RoomPage, let_uninstall
 from .tables import Column, ListTable
 from .tool_dialogs import ToolDialog, show
 
@@ -91,7 +90,7 @@ class StorageDialog(ToolDialog):
             button.setVisible(i == 2)
         if i == 2:
             self.room.refresh()
-            self.win.live.post(self.room.desk.wake)
+            self.win.live.post(lambda: self.room.desk.wake(True))
             if self.room.backups is None:
                 self.win.live.post(self.win.live.engine.save_guard.wake)
 
@@ -164,8 +163,7 @@ class StorageDialog(ToolDialog):
         if self.pages.currentIndex() == 2:
             self.room.uninstall()
             return
-        for app in self.apps.selected():
-            webbrowser.open(f"steam://uninstall/{app.appid}")
+        let_uninstall(self.win, self.apps.selected())
 
     def open_folder(self) -> None:
         if self.pages.currentIndex() == 2:

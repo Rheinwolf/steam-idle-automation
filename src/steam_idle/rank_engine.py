@@ -96,6 +96,19 @@ def live_games(games, session_hours: Mapping, snapshot: Any = None) -> list[Game
             if g.appid in reached else g for g in list(games or [])]
 
 
+def played_now(engine: Any) -> list[Game]:
+    """The library with everything idled since it was loaded, whichever part of the program did it (v3.4.2). Whoever takes the
+    idling off has to start from these hours: the history already knows the last minutes, Steam's answer from hours ago does not."""
+    old = list(engine.games or [])
+    now, reached = old, getattr(engine, "_session_hours", None) or {}
+    for run in list((getattr(engine, "runners", None) or {}).values()):
+        now, reached = live_games(now, reached, run.snapshot()), {}
+    if reached:
+        now = live_games(now, reached)
+    return [dataclasses.replace(b, recent_minutes=b.recent_minutes + b.playtime_minutes - a.playtime_minutes)
+            if b.playtime_minutes > a.playtime_minutes else b for a, b in zip(old, now)]
+
+
 def running_games(games, playing, opts: Mapping, only: Optional[Container[int]] = None) -> int:
     """How many games add to the total right now (hours per hour). ``playing``: the AppIDs that run."""
     kinds = {g.appid: g.kind for g in list(games or [])}

@@ -542,11 +542,11 @@ class FakeBridge:
         engine = SimpleNamespace(settings=s, t=Translator("en"), log=self.feed.append, catalog=None, games=[SimpleNamespace(appid=a, name=n, playtime_minutes=90, recent_minutes=0) for a, n in GAMES], save_guard=self.save_guard)
 
         class Desk(room_desk.RoomDesk):
-            def _work(self, o, games, stop, full):  # noqa: ANN001, ANN202
+            def _work(self, *a):  # noqa: ANN002, ANN202
                 real = room_guard.places
                 room_guard.places = lambda libraries, *_: real(libraries, lambda _p: (1000 * room_guard.GIGA, 969 * room_guard.GIGA, 31 * room_guard.GIGA), lambda _p: Path("/games"))
                 try:
-                    return super()._work(o, games, stop, full)
+                    return super()._work(*a)
                 finally:
                     room_guard.places = real
         return Desk(engine, log=self.feed.append, post=lambda fn: fn(), changed=lambda: None, store=lambda games: setattr(s, "room_never", games))

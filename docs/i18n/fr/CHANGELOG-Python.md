@@ -4,6 +4,18 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.2] – 2026-12-30
+
+### Corrigé – « Faire de la place » et « Journal de jeu » disent la même chose, et rien ne part sans question
+- **Partout les mêmes heures réelles :** « Faire de la place », « Journal de jeu » et « À quoi je joue aujourd'hui ? » retirent maintenant l'idling de la même façon. Un jeu mis en idling depuis le chargement de la bibliothèque avait trop peu d'heures réelles, ou semblait tout juste joué.
+- **Joué d'abord, idling ensuite :** Steam ne garde que la dernière date. « Faire de la place » demande maintenant au journal quand vous avez vraiment joué ; un tel jeu n'est plus proposé comme oublié.
+- **Toujours une question d'abord :** les deux listes de jeux installés demandent avant de transmettre quoi que ce soit à Steam, même s'il y a une copie. Une copie incomplète des sauvegardes ne compte plus. Steam redemande ensuite lui-même.
+- **« Tout arrêter » reste valable :** une page ouverte sur le téléphone ne relance plus aussitôt la lecture. Une liste de plus de dix minutes est relue quand vous la regardez, et une bibliothèque que Steam connaît sous deux noms compte une fois.
+- **Le journal** trouve votre compte même s'il n'est connu que plus tard, retire tout de suite les sessions trop anciennes et se remplit dès que la bibliothèque est chargée.
+- **Téléphones :** un téléphone qui ne peut pas voir une page ne peut plus non plus utiliser ses boutons. Cela vaut pour « Faire de la place », « Journal de jeu », les sauvegardes, les captures, le niveau Steam, le contrôle de Steam, les prix et la liste de souhaits.
+
+- **Tests:** +22 (`tests/test_real_hours_v342.py`, `tests/test_room.py`, `tests/test_diary.py`, `tests/test_qt_room.py`, `tests/test_phone_parity.py`)
+
 ## [3.4.1] – 2026-12-30
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -1444,6 +1444,7 @@ rm_date_lately	nas últimas 2 semanas
 rm_date_idled	desconhecido, em idle desde então
 rm_date_none	nunca, até onde se sabe
 rm_err_nosteam	Pasta da Steam não encontrada.
+rm_err_stopped	Ainda não verificado.
 rm_show_picks	Sugestões
 rm_show_could	Tudo o que poderia sair
 rm_show_all	Todos os jogos instalados
@@ -1462,6 +1463,7 @@ rm_phone	Seu PC envia os nomes dos discos, o espaço livre e, por jogo, nome, ta
 dy_title	Diário de jogo
 dy_look	Recalcular as horas reais
 dy_reading	Calculando as horas reais …
+dy_failed	As horas da sua biblioteca ainda não chegaram. Carregue a lista de jogos no PC e olhe de novo.
 dy_off	O diário está desligado, nada é anotado.
 dy_watch	Neste sistema o Steam não diz qual jogo está aberto, então não dá para anotar sessões. As horas reais da biblioteca funcionam mesmo assim.
 dy_now	Aberto agora: %1$s, desde %2$s (%3$s)
