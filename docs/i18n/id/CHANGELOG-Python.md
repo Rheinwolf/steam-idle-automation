@@ -4,6 +4,12 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.4] – 2026-12-31
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
+
 ## [3.7.3] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

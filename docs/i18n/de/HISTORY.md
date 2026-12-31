@@ -1,8 +1,10 @@
 # Die ganze Geschichte
 
-Von einer Zeile Text zur App für fünf Systeme, in 18 Stationen. Jede einzelne Version steht im [Fahrplan](ROADMAP.md), jedes Detail im [Änderungsprotokoll](CHANGELOG.md).
+> 🌍 [English](../../HISTORY.md) · **Deutsch** · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md)
 
 [← Zurück zur Startseite](README.md)
+
+Von einer Zeile Text zur App für fünf Systeme, in 18 Stationen. Jede einzelne Version steht im [Fahrplan](ROADMAP.md), jedes Detail im [Änderungsprotokoll](CHANGELOG.md).
 
 ## 0.0.1 · Eine einzige Zeile
 
@@ -90,7 +92,7 @@ Zwei PC-Programme zu pflegen ist doppelte Arbeit für dasselbe Ergebnis. An Heil
 
 Eine echte Android-App im Pixel-Look, geschrumpft von 58 auf unter 4 MB. Über Weihnachten ist das eine seltene Richtung. Das Bild zeigt den heutigen Stand mit den Daten der eingebauten Demo.
 
-<img src="../../../docs/history/v2.5.0.webp" alt="Android von Grund auf neu" width="100%">
+<img src="../../../docs/history/de/v2.5.0.webp" alt="Android von Grund auf neu" width="100%">
 
 ## 2.7.8 · Die Browser-Erweiterung
 
@@ -98,7 +100,7 @@ Eine echte Android-App im Pixel-Look, geschrumpft von 58 auf unter 4 MB. Über W
 
 Auf den Steam-Seiten steht jetzt direkt, wie weit ein Spiel ist. Das kleine Fenster startet und stoppt die Spielzeit.
 
-<img src="../../../docs/history/v2.7.8.webp" alt="Die Browser-Erweiterung" width="100%">
+<img src="../../../docs/history/de/v2.7.8.webp" alt="Die Browser-Erweiterung" width="100%">
 
 ## 3.0.6 · Eine Nummer für jede Änderung
 
@@ -114,7 +116,7 @@ Alle Versionen wurden von vorn durchgezählt: Jede Änderung ist eine eigene Ver
 
 Das Programm rechnet aus, wie lange du für alles bräuchtest, was du gekauft und nie gespielt hast. Es zählt nur echte Stunden. Wahrheit kann wehtun.
 
-<img src="../../../docs/history/v3.4.4.webp" alt="Der Stapel der Schande" width="100%">
+<img src="../../../docs/history/de/v3.4.4.webp" alt="Der Stapel der Schande" width="100%">
 
 ## 3.6.1 · Über 1.800 Schriften
 
@@ -130,7 +132,7 @@ Das Programm rechnet aus, wie lange du für alles bräuchtest, was du gekauft un
 
 Freunde ankreuzen, gemeinsame Spiele sehen, und wenn sich niemand einigt, entscheidet das Los.
 
-<img src="../../../docs/history/v3.6.7.webp" alt="Der Spieleabend" width="100%">
+<img src="../../../docs/history/de/v3.6.7.webp" alt="Der Spieleabend" width="100%">
 
 ## 3.6.8 · Der Discord-Server erzählt mit
 

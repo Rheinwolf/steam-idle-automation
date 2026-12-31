@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Gewijzigd – Een nieuwe startpagina op GitHub, in één oogopslag leesbaar
+- **Eén grote afbeelding per functie:** de startpagina op GitHub is in alle talen opnieuw geschreven. Elke functie heeft een korte tekst en één afbeelding die zonder klik leesbaar is. De regels van Steam, aansprakelijkheid en licentie staan samen in één kader bovenaan.
+- **Het hele verhaal:** een eigen pagina vertelt met afbeeldingen hoe één regel tekst dit programma werd. Ook de lijst van alle versies heeft nu een eigen pagina.
+- **Een opgeruimde hoofdmap:** van 34 items naar 18. De oude startbestanden `start.bat` en `start.sh` zijn weg; de kant-en-klare downloads hebben ze niet nodig.
+
 ## [3.7.3] – 2026-12-31
 
 ### Nieuw – Aanmelden bij Steam met de telefoon werkt weer, met een waarschuwing vooraf

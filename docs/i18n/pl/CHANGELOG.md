@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Zmieniono – Nowa strona główna na GitHubie, czytelna od razu
+- **Jeden duży obrazek na funkcję:** strona główna na GitHubie została napisana od nowa we wszystkich językach. Każda funkcja ma krótki tekst i jeden obrazek czytelny bez klikania. Zasady Steam, odpowiedzialność i licencja są razem w ramce na samej górze.
+- **Cała historia:** osobna strona opowiada obrazkami, jak z jednej linijki tekstu powstał ten program. Lista wszystkich wersji też ma teraz własną stronę.
+- **Porządek w głównym folderze:** z 34 pozycji zostało 18. Starych plików startowych `start.bat` i `start.sh` już nie ma; gotowe pliki do pobrania ich nie potrzebują.
+
 ## [3.7.3] – 2026-12-31
 
 ### Nowość – Logowanie do Steam telefonem znów działa, z ostrzeżeniem przed wygaśnięciem

@@ -16,7 +16,7 @@
 | Linux arm64 | 같은 파일의 `arm64` 버전 | |
 | Android | `…-Android.apk` | 휴대폰 앱, [휴대폰 리모컨](ko-Phone-Remote) 참고 |
 | iPhone | `…-iOS-unsigned.ipa` | Sideloadly로 설치 |
-| 소스 코드 | `steam-idle-automation-….zip` | `start.bat` / `./start.sh`로 실행 |
+| 소스 코드 | `steam-idle-automation-….zip` | `PYTHONPATH=src python -m steam_idle.entry`로 실행 |
 | Steam Deck | `…-Steam-Deck.zip` | Decky Loader용 플러그인, 압축을 풀지 마세요. [Steam Deck](ko-Phone-Remote#steam-deck-435) 참고 |
 
 **Setup 아니면 Portable?** Setup = 다른 프로그램처럼 설치되며 시작 메뉴 항목과 제거 프로그램이 있습니다. Portable = 어디에든(USB 메모리에도) 둘 수 있는 단일 파일. 지우면 끝입니다.

@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Changed – A new front page on GitHub, readable at a glance
+- **One large picture per feature:** the front page on GitHub is written anew in every language. Each feature has a short text and one picture that can be read without a click. Steam's rules, liability and the license stand together in one box at the top.
+- **The whole story:** a page of its own tells with pictures how one line of text became this program. The list of all versions has moved to its own page, too.
+- **A tidy main folder:** 34 entries became 18. The old start files `start.bat` and `start.sh` are gone; the finished downloads do not need them.
+
 ## [3.7.3] – 2026-12-31
 
 ### Added – Steam sign-in with the phone works again, with a warning before it ends

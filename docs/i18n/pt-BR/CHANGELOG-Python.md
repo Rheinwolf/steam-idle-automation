@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.4] – 2026-12-31
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
+
 ## [3.7.3] – 2026-12-31
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

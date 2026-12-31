@@ -1,9 +1,13 @@
 <!-- The banner is the heading. Its alternative text keeps the name for search engines and screen readers. An animated WebP can take its place under the same name. -->
 <h1 align="center"><img src="../../../assets/banner.webp" alt="Steam Idle Automation" width="100%"></h1>
 
-<p align="center">🌍 <a href="../../../README.md">English</a> · <b>Deutsch</b> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../it/README.md">Italiano</a> · <a href="../pt-BR/README.md">Português (BR)</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../pl/README.md">Polski</a> · <a href="../ru/README.md">Русский</a> · <a href="../uk/README.md">Українська</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ko/README.md">한국어</a> · <a href="../ar/README.md">العربية</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../th/README.md">ไทย</a> · <a href="../bn/README.md">বাংলা</a> · <a href="../ur/README.md">اردو</a></p>
+<div align="center">
 
-<p align="center">🗣️ <b>Dialekte:</b> <a href="../bar/README.md">Boarisch</a> · <a href="../nds/README.md">Plattdüütsch</a> · <a href="../gsw/README.md">Schwyzerdütsch</a></p>
+🌍 [English](../../../README.md) · **Deutsch** · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
+
+🗣️ [Boarisch](../bar/README.md) · [Plattdüütsch](../nds/README.md) · [Schwyzerdütsch](../gsw/README.md)
+
+</div>
 
 ## Spielzeit sammeln, ohne zu spielen
 
@@ -47,13 +51,15 @@ Dazu kommen Achievements, Gratis-Spiele, Sammelkarten, Statistiken und eine App 
 
 | Dein Gerät | Diese Datei von der [Release-Seite](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) |
 |---|---|
-| **Windows** 10 und 11 | `…-Windows-Setup.exe` |
+| **Windows** 10 · 11 | `…-Windows-Setup.exe` |
 | **Mac** (Apple Silicon) | `…-macOS-Setup.dmg` |
-| **Linux** und Steam Deck | `…-Linux-Setup.run` |
+| **Linux** · Steam Deck | `…-Linux-Setup.run` |
 | **Android** | `…-Android.apk` |
-| **iPhone und iPad** | `…-iOS-unsigned.ipa` |
+| **iPhone · iPad** | `…-iOS-unsigned.ipa` |
 
-Dann Steam starten, das Programm öffnen und **Test (2 Min.)** klicken. Zeigt Steam ein laufendes Spiel, funktioniert alles, und **▶ Start** erledigt den Rest. Dein Steam-Passwort will das Programm nie wissen. [Alle Dateien und Wege](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Installation)
+Dann Steam starten, das Programm öffnen und **Test (2 Min.)** klicken. Zeigt Steam ein laufendes Spiel, funktioniert alles, und **▶ Start** erledigt den Rest. Dein Steam-Passwort will das Programm nie wissen.
+
+📖 [Installation](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Installation)
 
 # Was es kann
 
@@ -63,59 +69,59 @@ Dann Steam starten, das Programm öffnen und **Test (2 Min.)** klicken. Zeigt St
 
 Du bestimmst das Ziel, das Programm arbeitet die Liste ab: feste Stunden, die übliche Durchspielzeit oder so lange, bis sich der Kaufpreis gelohnt hat. Startest du selbst ein Spiel, macht es Platz.
 
-<img src="../../../docs/screenshots/de/playtime.webp" alt="Die Seite Spielzeit: laufende Spiele, Fortschritt und Restzeit" width="100%">
+<img src="../../../docs/screenshots/de/playtime.webp" alt="Spielzeit" width="100%">
 
-[Mehr zur Spielzeit](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Playtime)
+📖 [Spielzeit](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Playtime)
 
 ## 🏆 Achievements
 
 Sieh, was jedem Spiel noch fehlt, und schalte es frei, wenn du das willst. Tempo und Reihenfolge bestimmst du, auf Wunsch so gemächlich wie echte Spieler statt alles in einer Sekunde.
 
-<img src="../../../docs/screenshots/de/achievements.webp" alt="Die Seite Achievements: Fortschritt je Spiel" width="100%">
+<img src="../../../docs/screenshots/de/achievements.webp" alt="Achievements" width="100%">
 
-[Mehr zu Achievements](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Achievements)
+📖 [Achievements](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Achievements)
 
 ## 🎁 Gratis-Spiele und Sammelkarten
 
 Findet kostenlose Steam-Pakete und holt sie im Hintergrund, innerhalb von Steams Limit. Gratis-Spiele bei Epic, GOG und Prime meldet es dir, Sammelkarten holt es auf Wunsch gleich mit.
 
-<img src="../../../docs/screenshots/de/free-packages.webp" alt="Die Seite Free Packages: gefundene Gratis-Pakete" width="100%">
+<img src="../../../docs/screenshots/de/free-packages.webp" alt="Gratis-Spiele und Sammelkarten" width="100%">
 
-[Mehr zu Free Packages](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Free-Packages) · [Karten, Inventar und Markt](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Extra-Tools)
+📖 [Free Packages](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Free-Packages)
 
 ## 📚 Stapel der Schande
 
 Alles, was du gekauft und nie angefasst hast, mit der Zeit, die du zum Durchspielen bräuchtest. Gezählt werden nur echte Stunden, das Idlen ist abgezogen. Schummeln gegen sich selbst wäre auch albern.
 
-<img src="../../../docs/screenshots/de/library.webp" alt="Der Stapel der Schande: Spiele mit Stand, Durchspielzeit und Restzeit" width="100%">
+<img src="../../../docs/screenshots/de/library.webp" alt="Stapel der Schande" width="100%">
 
 ## 🎲 Spieleabend
 
 Hake an, wer heute mitspielt, und du siehst, welche Spiele ihr alle habt, wem was fehlt und was es kostet. Könnt ihr euch nicht einigen, lost das Programm.
 
-<img src="../../../docs/screenshots/de/friends.webp" alt="Der Spieleabend: Freunde ankreuzen, gemeinsame Spiele sehen" width="100%">
+<img src="../../../docs/screenshots/de/friends.webp" alt="Spieleabend" width="100%">
 
 ## 📊 Statistik
 
 Deine gesamte Spielzeit, dein Rang und der Tag, an dem du die nächste Etappe erreichst. Von hier öffnest du auch Jahresrückblick, Spieltagebuch, fehlende DLCs und über ein Dutzend weitere Werkzeuge.
 
-<img src="../../../docs/screenshots/de/statistics.webp" alt="Die Statistikseite mit allen Werkzeugen" width="100%">
+<img src="../../../docs/screenshots/de/statistics.webp" alt="Statistik" width="100%">
 
-[Alle Werkzeuge](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Extra-Tools)
+📖 [Zusatz-Werkzeuge](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Extra-Tools)
 
 ## 📱 Android-App
 
 Vom Sofa aus alles sehen und steuern, zu Hause und unterwegs, verschlüsselt und ohne Konto. Mit Widget, Meldungen und Jahresrückblick; aktualisieren kann sie sich selbst.
 
-<img src="../../../docs/screenshots/de/android.webp" alt="Die Android-App: Übersicht, Listen und Jahresrückblick" width="100%">
+<img src="../../../docs/screenshots/de/android.webp" alt="Android-App" width="100%">
 
-[Mehr zur Handy-App](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Phone-Remote)
+📖 [Handy-Fernbedienung](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Phone-Remote)
 
 ## 🍏 iPhone, iPad und Mac
 
 **iPhone und iPad:** eine eigene App in Apples Glas-Optik mit allem, was die Android-App auch zeigt, dazu Siri und Live-Aktivität. Sie steht nicht im App Store. Du installierst sie mit [Sideloadly](https://sideloadly.io/) und deiner kostenlosen Apple-ID; Apple lässt sie dann jeweils 7 Tage laufen, Sideloadly erneuert sie am PC. Widgets und echte Push-Meldungen bleiben mit einer kostenlosen Apple-ID meist aus.
 
-<img src="../../../docs/screenshots/de/iphone.webp" alt="Die iPhone-App: Bibliothek, Gesamtstunden und Steam-Events" width="100%">
+<img src="../../../docs/screenshots/de/iphone.webp" alt="iPhone, iPad und Mac" width="100%">
 
 **Mac:** dasselbe Programm wie unter Windows, für Macs mit Apple Silicon. Beim ersten Start einmal Rechtsklick und **Öffnen**, weil Apple die App nicht kennt. Welches Spiel du gerade selbst spielst, verrät Steam am Mac nicht, deshalb fehlen dort die Funktionen, die darauf warten.
 
@@ -123,70 +129,66 @@ Vom Sofa aus alles sehen und steuern, zu Hause und unterwegs, verschlüsselt und
 
 Zeigt direkt auf den Steam-Seiten, wie weit ein Spiel ist, was es wert ist und ob es gerade läuft. Starten und stoppen geht von dort auch.
 
-<img src="../../../docs/screenshots/de/browser.webp" alt="Die Browser-Erweiterung mit laufenden Spielen" width="100%">
+<img src="../../../docs/screenshots/de/browser.webp" alt="Browser-Erweiterung" width="100%">
 
 ## 🤖 KI-Assistenten
 
 Frag Claude, ChatGPT oder andere: „Wie weit ist meine Bibliothek?“ Lesen dürfen sie erst, wenn du es einschaltest, steuern nur mit einem zweiten Ja.
 
-<img src="../../../docs/screenshots/de/assistants.webp" alt="Eine Frage an einen KI-Assistenten und seine Antwort" width="100%">
+<img src="../../../docs/screenshots/de/assistants.webp" alt="KI-Assistenten" width="100%">
 
-[Mehr zu KI-Assistenten](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-AI-Assistants) · [Ohne Fenster auf einem Server](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Command-Line-and-Server)
+📖 [KI-Assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-AI-Assistants) · [Kommandozeile & Server-Modus](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Command-Line-and-Server)
 
 ## 🎨 Aussehen
 
 Zehn Designs oder deine eigenen Farben, über 1.800 Schriften, 22 Sprachen und 3 Dialekte. Plattdüütsch inklusive, weil es ging.
 
-<img src="../../../docs/screenshots/de/designs.webp" alt="Die Einstellungen für das Aussehen mit den Designs" width="100%">
+<img src="../../../docs/screenshots/de/designs.webp" alt="Aussehen" width="100%">
 
 ## 🔑 Brauche ich einen API-Key?
 
-Nein. Ohne Key liest das Programm deine Bibliothek direkt aus Steam. Mit dem [kostenlosen Key](https://steamcommunity.com/dev/apikey) kennt es auch die Stunden von deinen anderen Geräten, wenn deine Spieldetails öffentlich sind. [Der Vergleich im Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Getting-Started#mit-oder-ohne-api-key) · [Welche Daten wohin gehen](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Data-and-Privacy)
+Nein. Ohne Key liest das Programm deine Bibliothek direkt aus Steam. Mit dem [kostenlosen Key](https://steamcommunity.com/dev/apikey) kennt es auch die Stunden von deinen anderen Geräten, wenn deine Spieldetails öffentlich sind.
+
+📖 [Mit oder ohne API-Key?](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Getting-Started#mit-oder-ohne-api-key) · [Daten und Datenschutz](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Data-and-Privacy)
 
 # Wie alles anfing
 
 Die erste Version bestand aus genau einer Zeile Text. Das war am 13. Dezember 2026.
 
-**0.0.6 · Das erste richtige Fenster** · noch am selben Tag
+**0.0.6 · Das erste richtige Fenster** · 13. Dezember 2026
 
-<img src="../../../docs/history/v0.0.6.webp" alt="Das Fenster von Version 0.0.6" width="100%">
+<img src="../../../docs/history/v0.0.6.webp" alt="Das erste richtige Fenster" width="100%">
 
 **0.6.5 · Die Handy-App** · 19. Dezember 2026
 
-<img src="../../../docs/history/v0.6.5.webp" alt="PC und Handy, verschlüsselt verbunden" width="100%">
+<img src="../../../docs/history/v0.6.5.webp" alt="Die Handy-App" width="100%">
 
 **1.5.8 · Das neue Fenster** · 22. Dezember 2026
 
-<img src="../../../docs/history/v1.5.8.webp" alt="Eine frühe Vorschau des neuen Fensters" width="100%">
+<img src="../../../docs/history/v1.5.8.webp" alt="Das neue Fenster" width="100%">
 
 **3.6.8 · Der Discord-Server erzählt mit** · 31. Dezember 2026
 
-<img src="../../../docs/history/v3.6.8.webp" alt="Der Discord-Server mit einem Kanal je Sprache" width="100%">
+<img src="../../../docs/history/v3.6.8.webp" alt="Der Discord-Server erzählt mit" width="100%">
 
-**[📜 Die ganze Geschichte mit allen großen Updates und Bildern](HISTORY.md)** · [Jede einzelne Version](ROADMAP.md) · [Änderungsprotokoll](CHANGELOG.md)
+**📜 [Die ganze Geschichte mit allen großen Updates und Bildern](HISTORY.md)** · [Fahrplan](ROADMAP.md) · [Änderungsprotokoll](CHANGELOG.md)
 
 # Community
 
 **[💬 Komm auf den Discord-Server](https://discord.gg/tMVYPW7TgJ)**: Foren für Fragen, Fehler und Wünsche, dazu jedes Update in deiner Sprache.
 
-| Du möchtest … | Hier entlang |
-|---|---|
-| 🐞 einen Fehler melden | [Formular öffnen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) |
-| 💡 eine Idee vorschlagen | [Formular öffnen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) |
-| 🌍 eine Übersetzung verbessern | [Formular öffnen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) |
-| 🗨️ einfach diskutieren | [Diskussion starten](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general) |
-| ❓ Hilfe bekommen | [Häufige Fragen](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-FAQ) · [Hilfe und Kontakt](SUPPORT.md) |
+| 🐞 [Fehler melden](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) | 💡 [Idee vorschlagen](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) | 🌍 [Übersetzung verbessern](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) |
+|---|---|---|
+| 🗨️ [Diskussion starten](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general) | ❓ [FAQ und Fehlerhilfe](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-FAQ) | 🆘 [Hilfe und Kontakt](SUPPORT.md) |
 
 Es gilt der [Verhaltenskodex](CODE_OF_CONDUCT.md). Kurzfassung: Sei nett.
 
 # Für Entwickler
 
-| Thema | Seite |
-|---|---|
-| 🛠️ Mitmachen und Aufbau des Codes | [Anleitung](CONTRIBUTING.md) · [Entwickler-Handbuch](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Developer-Guide) |
-| 🔌 Schnittstellen | [Handy](../../REMOTE_API.md) · [Browser](../../BROWSER_API.md) · [KI-Assistenten (MCP)](../../MCP.md) |
-| 🔒 Sicherheit | [Lücke vertraulich melden](SECURITY.md) · [Code-Signatur](CODE_SIGNING.md) |
-| ♿ Barrierefreiheit | [Stand und Ziele](ACCESSIBILITY.md) |
+| 🛠️ [Mitmachen](CONTRIBUTING.md) | 📘 [Entwickler-Handbuch](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Developer-Guide) | 🔌 [Remote API](../../REMOTE_API.md) |
+|---|---|---|
+| 🧭 [Browser API](../../BROWSER_API.md) | 🤖 [MCP](../../MCP.md) | 🔒 [Sicherheitsrichtlinie](SECURITY.md) |
+| ✍️ [Code-Signatur-Richtlinie](CODE_SIGNING.md) | ♿ [Barrierefreiheit](ACCESSIBILITY.md) | 📖 [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Home) |
 
 # Lizenz
 

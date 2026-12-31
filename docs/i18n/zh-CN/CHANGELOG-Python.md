@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.7.4] – 2026-12-31
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
+
 ## [3.7.3] – 2026-12-31
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

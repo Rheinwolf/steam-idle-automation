@@ -8,6 +8,13 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Thay đổi – Trang chính mới trên GitHub, nhìn qua là hiểu
+- **Mỗi tính năng một hình lớn:** trang chính trên GitHub được viết lại bằng mọi ngôn ngữ. Mỗi tính năng có một đoạn ngắn và một hình đọc được mà không cần bấm. Quy định của Steam, trách nhiệm và giấy phép nằm chung trong một khung trên cùng.
+- **Toàn bộ câu chuyện:** một trang riêng kể bằng hình ảnh việc một dòng chữ đã trở thành chương trình này ra sao. Danh sách mọi phiên bản giờ cũng có trang riêng.
+- **Thư mục chính gọn gàng:** từ 34 mục còn 18. Các tệp khởi động cũ `start.bat` và `start.sh` không còn nữa; các bản tải hoàn chỉnh không cần chúng.
+
 ## [3.7.3] – 2026-12-31
 
 ### Đã thêm – Đăng nhập Steam bằng điện thoại hoạt động trở lại, có báo trước khi hết hạn

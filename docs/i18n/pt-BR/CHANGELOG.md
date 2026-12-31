@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Alterado – Uma nova página inicial no GitHub, legível de relance
+- **Uma imagem grande por função:** a página inicial no GitHub foi reescrita em todos os idiomas. Cada função tem um texto curto e uma imagem que se lê sem clicar. As regras da Steam, a responsabilidade e a licença estão juntas em uma caixa no topo.
+- **A história completa:** uma página própria conta com imagens como uma linha de texto virou este programa. A lista de todas as versões também ganhou uma página própria.
+- **Uma pasta principal arrumada:** de 34 itens para 18. Os antigos arquivos de início `start.bat` e `start.sh` se foram; os downloads prontos não precisam deles.
+
 ## [3.7.3] – 2026-12-31
 
 ### Novo – O login na Steam pelo celular funciona de novo, com aviso antes de expirar

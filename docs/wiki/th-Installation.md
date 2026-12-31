@@ -16,7 +16,7 @@
 | Linux arm64 | เหมือนกันแต่เป็น `arm64` | |
 | Android | `…-Android.apk` | แอปมือถือ ดูที่ [รีโมตมือถือ](th-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | ติดตั้งด้วย Sideloadly |
-| ซอร์สโค้ด | `steam-idle-automation-….zip` | เริ่มด้วย `start.bat` / `./start.sh` |
+| ซอร์สโค้ด | `steam-idle-automation-….zip` | เริ่มด้วย `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | ปลั๊กอินสำหรับ Decky Loader อย่าแตกไฟล์ ดูที่ [Steam Deck](th-Phone-Remote#steam-deck-435) |
 
 **ตัวติดตั้งหรือแบบพกพา?** ตัวติดตั้ง = ติดตั้งเหมือนโปรแกรมทั่วไป มีรายการในเมนูเริ่มและตัวถอนการติดตั้ง แบบพกพา = ไฟล์เดียววางไว้ที่ไหนก็ได้ (ในแฟลชไดรฟ์ก็ได้) ลบแล้วก็หายไป

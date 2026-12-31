@@ -4,6 +4,10 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.7.4] – 2026-12-31
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [3.7.3] – 2026-12-31
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

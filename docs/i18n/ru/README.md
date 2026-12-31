@@ -1,585 +1,199 @@
-# <img src="../../../assets/icon.png" alt="" width="64" align="center"> Steam Idle Automation
+<!-- The banner is the heading. Its alternative text keeps the name for search engines and screen readers. An animated WebP can take its place under the same name. -->
+<h1 align="center"><img src="../../../assets/banner.webp" alt="Steam Idle Automation" width="100%"></h1>
+
+<div align="center">
+
+🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · **Русский** · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
+
+🗣️ [Boarisch](../bar/README.md) · [Plattdüütsch](../nds/README.md) · [Schwyzerdütsch](../gsw/README.md)
+
+</div>
+
+## Копите игровое время, не играя
+
+Эта программа копит игровое время в ваших играх Steam, **до 32 сразу и не запуская ни одной из них**. Вы нажимаете «Старт», идёте за кофе, а библиотека отрабатывает себя сама.
+
+К этому добавляются достижения, бесплатные игры, карточки, статистика и приложение для телефона. Всё в настоящем окне: без терминала, без файлов настроек и без диплома программиста.
+
+**[⬇️ Скачать](#скачать)** · **[🚀 Первые шаги](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Getting-Started)** · **[📖 Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Home)** · **[💬 Discord](https://discord.gg/tMVYPW7TgJ)**
 
 > [!IMPORTANT]
-> **Как создаётся это приложение**
+> **Прочитайте один раз, прежде чем начать**
 >
-> Весь код написан ИИ (Claude). Сам я не написал ни одной строки. Идеи, функции и дизайн мои.
+> **Кто это сделал.** Весь код пишет ИИ (Claude), ни одной строки моей там нет. От меня идеи, функции, дизайн и проверка. Программировать я не умею, но удовольствие получаю огромное. Говорю об этом открыто, чтобы вы сами решили, доверять ли программе. Весь исходный код лежит здесь, проверить его может каждый.
 >
-> Я не умею программировать, но получаю огромное удовольствие от разработки и тестирования этого приложения.
+> **Зачем это нужно.** Многие похожие инструменты состоят в основном из текста, терминала и файлов настроек. Мне хотелось интерфейса, который сразу понятен каждому, с управлением с телефона и всем, что к этому полагается.
 >
-> Зачем оно нужно? Многие похожие инструменты состоят в основном из текста, терминала и файлов настроек. Я хотел настоящий интерфейс, понятный каждому, с управлением с телефона и всем, что к этому прилагается.
+> **Что об этом думает Steam.** Ничего хорошего. Раздел 4 [соглашения подписчика Steam](https://store.steampowered.com/subscriber_agreement/) запрещает автоматические программы и приводит имитацию игрового времени как пример. Поэтому Valve может ограничить или закрыть аккаунт, даже без предупреждения. У отдельных игр могут быть и свои правила. Пользуйтесь программой только со **своим** аккаунтом и **никогда с играми, где есть античит**: там это может закончиться баном. Открытие достижений по умолчанию выключено.
 >
-> **Помощь очень приветствуется!** Нашли ошибку, есть идея или более удачная формулировка? Переводы тоже пишет ИИ, поэтому исправления на вашем языке очень помогают. Напишите мне на [сервере Discord](https://discord.gg/tMVYPW7TgJ) или одним из способов со страницы [Помощь и контакты](SUPPORT.md). Я рад любой поддержке.
+> **Ответственность и лицензия.** Вы пользуетесь программой на свой страх и риск, гарантий нет. Исходный код под [лицензией MIT](../../../LICENSE): его можно использовать, менять и передавать, пока рядом остаётся текст лицензии. Готовая программа для ПК распространяется по GPLv3 из-за оконной библиотеки внутри. Проект не связан с Valve Corporation. Steam и логотип Steam являются товарными знаками Valve Corporation.
 >
-> **🐞 [Сообщить об ошибке](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Предложить идею](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Исправить перевод](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Начать обсуждение](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)**
+> **Помощь очень приветствуется.** Раз я не умею программировать, каждая подсказка ценна вдвойне: ошибка, идея или корявая фраза, ведь переводы тоже пишет ИИ. Все способы собраны в разделе [Сообщество](#сообщество).
 
 <!-- badges:start -->
+[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
+[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/release.yml?branch=main&label=Build&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/release.yml?query=branch%3Amain)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Rheinwolf/steam-idle-automation/tests.yml?branch=main&label=Tests&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/actions/workflows/tests.yml?query=branch%3Amain)
 [![Updated](https://img.shields.io/github/last-commit/Rheinwolf/steam-idle-automation/main?label=Updated&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/commits/main)
-[![Downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
-[![License](https://img.shields.io/github/license/Rheinwolf/steam-idle-automation?label=License&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/blob/main/LICENSE)
-
-[![Languages](https://img.shields.io/badge/Languages-22-blue?logo=googletranslate&logoColor=white)](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/i18n)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android%20%7C%20iOS-8a2be2)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Wiki](https://img.shields.io/badge/Read-wiki-ff69b4?logo=github)](https://github.com/Rheinwolf/steam-idle-automation/wiki)
-
-[![Stable](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?label=Stable&logo=github&color=blue)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Stable: released](https://img.shields.io/github/release-date/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 [![Stable: downloads](https://img.shields.io/github/downloads/Rheinwolf/steam-idle-automation/latest/total?label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
-
 [![Newest build](https://img.shields.io/github/v/release/Rheinwolf/steam-idle-automation?include_prereleases&sort=semver&label=Newest%20build&logo=github&color=orange)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![Newest build: released](https://img.shields.io/github/release-date-pre/Rheinwolf/steam-idle-automation?label=Released&logo=github)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 [![Newest build: downloads](https://img.shields.io/github/downloads-pre/Rheinwolf/steam-idle-automation/latest/total?sort=semver&label=Downloads&logo=github&color=brightgreen)](https://github.com/Rheinwolf/steam-idle-automation/releases)
 <!-- badges:end -->
 
-> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · **Русский** · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
+## Скачать
 
-> ℹ️ Это перевод. Определяющей является английская версия.
-
-Набор инструментов «всё в одном» с графическим интерфейсом для **вашей собственной** библиотеки Steam: накапливает игровое время, открывает достижения в выбранном темпе (по желанию, по умолчанию выключено), забирает бесплатные пакеты Steam и предлагает множество других помощников для Steam – без реального запуска игр, без терминала и без ручного редактирования файлов настроек. Это одна программа для Windows, macOS (Apple Silicon) и Linux, плюс необязательный пульт на телефоне (Android/iOS).
-
-> ✅ **Актуальный релиз ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 и Linux ARM64.** Готовые сборки для всех 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальная/API-библиотека, время игры, достижения (7 порядков), Free Packages с мини-браузером и общая папка `Documents/Steam Idle Automation`.
-
-<!-- tour:start -->
-## 📸 Взгляд изнутри
-
-<a href="../../../docs/screenshots/ru/playtime.webp"><img src="../../../docs/screenshots/ru/playtime.webp" alt="Наигрыш" width="100%"></a>
-
-**Наигрыш:** До 30 игр работают одновременно. Зелёные строки сейчас запущены, полоса показывает, сколько осталось до цели, а плитки сверху подсказывают, когда всё будет готово.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="../../../docs/screenshots/ru/achievements.webp"><img src="../../../docs/screenshots/ru/achievements.webp" alt="Достижения" width="100%"></a><br>
-<b>Достижения</b><br>
-Смотрите, сколько достижений не хватает в каждой игре. Разблокировка по умолчанию выключена; темп и порядок выбираете вы.
-</td>
-<td width="50%" valign="top">
-<a href="../../../docs/screenshots/ru/free-packages.webp"><img src="../../../docs/screenshots/ru/free-packages.webp" alt="Бесплатные пакеты" width="100%"></a><br>
-<b>Бесплатные пакеты</b><br>
-Находит бесплатные пакеты Steam и получает их в фоне, в пределах лимита Steam. Фильтры справа решают, что именно вы получите.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="../../../docs/screenshots/ru/statistics.webp"><img src="../../../docs/screenshots/ru/statistics.webp" alt="Статистика" width="100%"></a><br>
-<b>Статистика</b><br>
-Общий наигрыш с обратным отсчётом до следующего рубежа, ваш ранг и примерная дата, когда вы его достигнете.
-</td>
-<td width="50%" valign="top">
-<a href="../../../docs/screenshots/ru/designs.webp"><img src="../../../docs/screenshots/ru/designs.webp" alt="Оформление" width="100%"></a><br>
-<b>Оформление</b><br>
-Десять готовых вариантов или ваши собственные цвета. Достаточно одного щелчка, и окно сразу меняется.
-</td>
-</tr>
-</table>
-
-<sub>Нажмите на картинку, чтобы увеличить её. Игры и числа на картинках вымышлены.</sub>
-<!-- tour:end -->
-
-## Одна программа для ПК
-
-Steam Idle Automation – это **одна программа** для Windows, macOS и Linux, везде с одинаковым окном.
-
-| | 🐍 **Steam Idle Automation** |
+| Ваше устройство | Этот файл со [страницы выпусков](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) |
 |---|---|
-| Windows | `…-Setup.exe` / `…-Portable.exe` |
-| Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
-| macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
-| Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
-| Журнал изменений | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
+| **Windows** 10 · 11 | `…-Windows-Setup.exe` |
+| **Mac** (Apple Silicon) | `…-macOS-Setup.dmg` |
+| **Linux** · Steam Deck | `…-Linux-Setup.run` |
+| **Android** | `…-Android.apk` |
+| **iPhone · iPad** | `…-iOS-unsigned.ipa` |
 
-Только два файла обновления `…-Python-Tkinter-…-Update.zip` сохраняют старое имя, чтобы версии до 2.7.0 включительно находили своё обновление. Самого Tkinter нет с версии 2.2.8.
+Затем запустите Steam, откройте программу и нажмите **Тест (2 мин)**. Если Steam показывает запущенную игру, всё работает, а **▶ Старт** сделает остальное. Пароль от Steam программа никогда не спрашивает.
 
-**🧩 Один установщик на систему:** Windows `…-Windows-Setup.exe` (анимированный, сам выбирает x64 или ARM64), Linux `…-Linux-Setup.run` (анимированный, сам выбирает x86_64 или ARM64, запуск через `sh <файл>`) и macOS `…-macOS-Setup.dmg`. Все отдельные файлы из таблицы выше (установщики, Portable, пакеты) лежат в `…-All-Files.zip` на странице релиза.
+📖 [Установка](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Installation)
 
-**🎒 Портативно на Linux и Mac:** `…-linux-x86_64-Portable.AppImage` (или `-arm64-`) — это ОДИН файл: сделайте его исполняемым (`chmod +x` или *Свойства → Разрешить запуск*) и запустите двойным щелчком, ничего устанавливать не нужно. На Mac распакуйте `…-macos-arm64-Portable.zip` и запустите `SteamIdleAutomation.app` (в первый раз: правый клик → **Открыть**, так как приложение не подписано Apple).
+# Что она умеет
 
-Программа сама ищет обновления. С версии 1.2.5 она обновляется за секунды без установщика: скачивает `…-Update.zip` в фоне, а **⟳ Update now** заменяет файлы, пока игры продолжают работать.
+<sub>Игры, имена и числа на всех картинках выдуманы.</sub>
 
-**Программа Flutter для ПК прекращена:** её последняя версия – v2.2.8, она остаётся доступна на [отдельной странице](https://github.com/Rheinwolf/steam-idle-automation/releases/tag/v2.2.8). Установленная копия продолжает работать, но больше не получает обновлений. Настройки и прогресс общие: установите программу из этого релиза и продолжайте. Приложения для телефона остаются и входят в каждый релиз.
+## ⏱ Игровое время
 
-## Что он умеет
+Вы задаёте цель, программа проходит по списку: фиксированные часы, обычное время прохождения или пока игра не окупит свою цену. Если вы сами запускаете игру, программа уступает место.
 
-- Загружает всю вашу библиотеку Steam через Steam Web API (`IPlayerService/GetOwnedGames`, включая запускавшиеся free-to-play игры).
-- Для каждой игры запускает невидимый фоновый процесс. Процесс регистрируется в Steam с AppID игры через `steam_api64.dll` (Steamworks Flat API через `ctypes`), поэтому Steam показывает игру как «запущенную» и засчитывает время.
-- **Опционально:** открывает все достижения игры (**по умолчанию выключено**).
-- Держит каждую игру запущенной настраиваемое время (по умолчанию: 12 часов), затем корректно завершает её.
-- До 30 игр одновременно (лимит Steam — 32), настраивается.
-- Пропускает уже обработанные игры (прогресс сохраняется, можно остановиться и продолжить позже), игры сверх лимита часов и список исключений (по умолчанию многопользовательские игры и игры с античитом, например CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege и GTA V).
-- Окно журнала в реальном времени, строка состояния, настройки в `config.json`, запуск двойным щелчком по `start.bat`.
+<img src="../../../docs/screenshots/ru/playtime.webp" alt="Игровое время" width="100%">
 
-## Требования
+📖 [Игровое время](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Playtime)
 
-- Windows 10 или 11
-- [Python 3.10 или новее](https://www.python.org/downloads/) (при установке отметьте **«Add python.exe to PATH»**)
-- Клиент Steam, запущенный и с выполненным входом
-- Ключ Steam Web API и ваш SteamID64 (см. ниже)
-- Копия `steam_api64.dll` (см. ниже — она **не** входит в этот репозиторий, так как принадлежит Valve)
+## 🏆 Достижения
 
-## Локальный режим (без API-ключа) vs Steam Web API-ключ
+Посмотрите, чего не хватает в каждой игре, и откройте это, если хотите. Темп и порядок выбираете вы, при желании так же неспешно, как живые игроки, а не всё за секунду.
 
-| Параметр | ⚡ Только локальный клиент Steam (без ключа) | ✔ Steam Web API-ключ + локальный кэш *(рекомендуется)* |
+<img src="../../../docs/screenshots/ru/achievements.webp" alt="Достижения" width="100%">
+
+📖 [Достижения](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Achievements)
+
+## 🎁 Бесплатные игры и карточки
+
+Находит бесплатные пакеты Steam и забирает их в фоне, в пределах лимита Steam. О бесплатных играх в Epic, GOG и Prime сообщает, а карточки при желании собирает заодно.
+
+<img src="../../../docs/screenshots/ru/free-packages.webp" alt="Бесплатные игры и карточки" width="100%">
+
+📖 [Free Packages](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Free-Packages)
+
+## 📚 Гора позора
+
+Всё, что вы купили и ни разу не тронули, и сколько времени нужно на прохождение. Считаются только настоящие часы, накрутка вычтена. Обманывать самого себя было бы глупо.
+
+<img src="../../../docs/screenshots/ru/library.webp" alt="Гора позора" width="100%">
+
+## 🎲 Игровой вечер
+
+Отметьте, кто сегодня играет, и увидите, какие игры есть у всех, кому чего не хватает и сколько это стоит. Не можете договориться? Программа бросит жребий.
+
+<img src="../../../docs/screenshots/ru/friends.webp" alt="Игровой вечер" width="100%">
+
+## 📊 Статистика
+
+Общее игровое время, ваше место и день, когда вы дойдёте до следующего рубежа. Отсюда открываются и итоги года, игровой дневник, недостающие DLC и ещё больше дюжины инструментов.
+
+<img src="../../../docs/screenshots/ru/statistics.webp" alt="Статистика" width="100%">
+
+📖 [Дополнительные инструменты](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Extra-Tools)
+
+## 📱 Приложение для Android
+
+Всё видно и всем можно управлять с дивана, дома и в дороге, с шифрованием и без аккаунта. С виджетом, уведомлениями и итогами года; обновляться умеет само.
+
+<img src="../../../docs/screenshots/ru/android.webp" alt="Приложение для Android" width="100%">
+
+📖 [Пульт с телефона](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Phone-Remote)
+
+## 🍏 iPhone, iPad и Mac
+
+**iPhone и iPad:** отдельное приложение в стеклянном стиле Apple со всем, что показывает версия для Android, плюс Siri и «Эфир активности». В App Store его нет. Вы ставите его через [Sideloadly](https://sideloadly.io/) со своим бесплатным Apple ID; тогда Apple даёт ему работать по 7 дней, а Sideloadly продлевает его с ПК. Виджеты и настоящие push-уведомления с бесплатным Apple ID чаще всего не работают.
+
+<img src="../../../docs/screenshots/ru/iphone.webp" alt="iPhone, iPad и Mac" width="100%">
+
+**Mac:** та же программа, что и в Windows, для Mac с Apple Silicon. При первом запуске один раз щёлкните правой кнопкой и выберите **Открыть**, потому что Apple не знает это приложение. На Mac Steam не сообщает, во что вы играете сами, поэтому функций, которым это нужно, там нет.
+
+## 🧭 Расширение для браузера
+
+Прямо на страницах Steam показывает, как далеко игра, сколько она стоит и запущена ли сейчас. Запустить и остановить можно оттуда же.
+
+<img src="../../../docs/screenshots/ru/browser.webp" alt="Расширение для браузера" width="100%">
+
+## 🤖 ИИ-ассистенты
+
+Спросите Claude, ChatGPT или другого: «Как дела у моей библиотеки?» Читать они могут, только когда вы это включите, а управлять только после второго «да».
+
+<img src="../../../docs/screenshots/ru/assistants.webp" alt="ИИ-ассистенты" width="100%">
+
+📖 [ИИ-ассистенты (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-AI-Assistants) · [Командная строка и режим сервера](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Command-Line-and-Server)
+
+## 🎨 Внешний вид
+
+Десять тем или свои цвета, больше 1800 шрифтов, 22 языка и 3 диалекта. Включая нижненемецкий, просто потому что можно.
+
+<img src="../../../docs/screenshots/ru/designs.webp" alt="Внешний вид" width="100%">
+
+## 🔑 Нужен ли мне ключ API?
+
+Нет. Без ключа программа читает библиотеку прямо из Steam. С [бесплатным ключом](https://steamcommunity.com/dev/apikey) она знает и часы с других ваших устройств, если сведения об играх открыты.
+
+📖 [С ключом API или без?](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Getting-Started#с-ключом-api-или-без) · [Данные и конфиденциальность](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Data-and-Privacy)
+
+# Как всё начиналось
+
+Первая версия состояла ровно из одной строки текста. Это было 13 декабря 2026 года.
+
+**0.0.6 · Первое настоящее окно** · 13 декабря 2026 г.
+
+<img src="../../../docs/history/v0.0.6.webp" alt="Первое настоящее окно" width="100%">
+
+**0.6.5 · Приложение для телефона** · 19 декабря 2026 г.
+
+<img src="../../../docs/history/v0.6.5.webp" alt="Приложение для телефона" width="100%">
+
+**1.5.8 · Новое окно** · 22 декабря 2026 г.
+
+<img src="../../../docs/history/v1.5.8.webp" alt="Новое окно" width="100%">
+
+**3.6.8 · Сервер Discord тоже рассказывает** · 31 декабря 2026 г.
+
+<img src="../../../docs/history/v3.6.8.webp" alt="Сервер Discord тоже рассказывает" width="100%">
+
+**📜 [Вся история со всеми большими обновлениями и картинками](HISTORY.md)** · [План развития](ROADMAP.md) · [Журнал изменений](CHANGELOG.md)
+
+# Сообщество
+
+**[💬 Заходите на сервер Discord](https://discord.gg/tMVYPW7TgJ)**: форумы для вопросов, ошибок и пожеланий, а ещё каждое обновление на вашем языке.
+
+| 🐞 [Сообщить об ошибке](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) | 💡 [Предложить идею](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) | 🌍 [Исправить перевод](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) |
 |---|---|---|
-| **Настройка** | Не требуется — запускается сразу, аккаунт определяется из `loginusers.vdf` | Бесплатный ключ на <https://steamcommunity.com/dev/apikey> |
-| **Приватный профиль Steam** | ✅ Работает даже при скрытой *Игровой информации* | ❌ Требуется *Игровая информация → Открытый* |
-| **Полнота библиотеки** | Все локально кэшированные игры, бесплатные лицензии, приложения и утилиты (`packageinfo.vdf` / `appinfo.vdf`) | Полный Web API + локальный кэш вместе (ничего не пропущено) |
-| **Точность времени в игре** | Локальное время, синхронизированное на **этом ПК** (`localconfig.vdf`) | ✅ Точное **облачное время** со всех ПК / Steam Deck |
-| **Счётчик достижений заранее** | Только игры из локального кэша `appcache/stats/*.bin` (остальные показывают `?`) | ✅ Точное `открыто / всего` для **каждой** игры (~3 с), автопропуск 100 % |
-| **Фарм часов и достижений** | ✅ 100 % идентично (через запущенный Steam + `steam_api64.dll`) | ✅ 100 % идентично (через запущенный Steam + `steam_api64.dll`) |
+| 🗨️ [Начать обсуждение](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general) | ❓ [FAQ и устранение неполадок](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-FAQ) | 🆘 [Помощь и контакты](SUPPORT.md) |
 
-## Установка (шаг за шагом)
+Действует [кодекс поведения](CODE_OF_CONDUCT.md). Если коротко: будьте добры друг к другу.
 
-1. **Скачайте:** на странице проекта нажмите зелёную кнопку **Code** → **Download ZIP** или скачайте последний ZIP в разделе [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Распакуйте его в любую папку.
-2. **Получите `steam_api64.dll`:** откройте папку библиотеки Steam (например, `C:\Program Files (x86)\Steam\steamapps\common`), найдите `steam_api64.dll` в папке любой установленной игры и **скопируйте** её в папку программы (рядом с `start.bat`).
-3. **Получите API-ключ:** откройте <https://steamcommunity.com/dev/apikey>, войдите, укажите `localhost` в качестве доменного имени, примите условия и нажмите **Зарегистрировать**. Держите ключ в секрете.
-4. **Найдите свой SteamID64:** в клиенте Steam нажмите на своё имя (вверху справа) → **Об аккаунте**. 17-значное число, начинающееся с `7656119…`, и есть ваш SteamID64.
-5. **Запуск:** дважды щёлкните `start.bat`. Введите API-ключ и SteamID64, нажмите **Test (2 min)**, чтобы проверить, что Steam показывает игру запущенной, затем **Show list**, чтобы увидеть, какие игры будут обработаны и сколько это займёт, и наконец **Start**. Окно можно закрыть в любой момент — запущенные игры корректно завершатся, а при следующем запуске работа продолжится с того же места. `test_worker.bat` по-прежнему доступен для быстрой проверки без интерфейса.
+# Для разработчиков
 
-## 📱 Пульт на телефоне (новое в 0.5.7)
-
-Управляйте программой из браузера телефона – без магазина приложений, без аккаунта, без облака.
-
-1. **На ПК:** *Настройки → Пульт на телефоне → Включить*. Появятся QR-код и 8-символьный код сопряжения.
-2. **На телефоне (та же сеть Wi-Fi):** отсканируйте QR-код камерой. При первом запуске Windows спросит про брандмауэр – нажмите *Разрешить доступ*.
-3. **Как приложение:** iPhone: *Поделиться → На экран «Домой»*; Android: *Установить приложение*.
-
-Вы получаете обзор с прогрессом и оставшимся временем, запуск/остановку ⏱ Времени в игре, 🏆 Достижений и 🎁 Free Packages, списки с поиском, отдельные игры одним касанием, число параллельных игр, журнал и уведомления (игра достигла цели, пакеты добавлены, запуск завершён).
-
-- **Вне дома:** установите [Tailscale](https://tailscale.com/) на ПК и телефон и используйте адрес с пометкой *Tailscale* (100.x.x.x).
-- **Безопасность:** по умолчанию выключено. Каждый запрос требует код сопряжения, 10 неверных кодов блокируют адрес на минуту, *Новый код* отключает все телефоны. Достижения запускаются только после подтверждения на телефоне.
-- **Шифрование (новое в 0.7.7):** соединение идёт по HTTPS с сертификатом, который создаёт сам ПК; приложение проверяет его отпечаток из QR-кода, поэтому никто посередине не сможет подслушать или выдать себя за ПК. *Новый сертификат*: *никогда*, *при каждом запуске* или *каждые X дней/недель* – сопряжённые телефоны принимают его сами. Браузер один раз предупреждает о каждом сертификате (самоподписанном); это нормально.
-- **Разработчикам:** API для будущего нативного приложения описан в [docs/REMOTE_API.md](../../REMOTE_API.md).
-
-### 📱 Приложение для Android и iPhone (новое в 0.6.5)
-
-Настоящее приложение вместо страницы в браузере – те же функции, плюс сканер QR, несколько ПК и уведомления в фоне. Своё нативное приложение на каждом телефоне: Kotlin с Material 3 Expressive от Google на Android, SwiftUI с Liquid Glass на iPhone (`mobile/`); каждый релиз содержит его с тем же номером версии, что и программа для ПК.
-
-- **Android:** скачайте `SteamIdleAutomation-vX.Y.Z-Android.apk` из релиза, откройте и один раз разрешите *Установку неизвестных приложений*. Обновления ставятся поверх старой версии.
-- **iPhone:** скачайте `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` и установите через [Sideloadly](https://sideloadly.io/) со своим Apple ID (бесплатно). Apple разрешает таким приложениям работать 7 дней; Sideloadly продлевает их автоматически, пока он запущен на ПК.
-- **Сопряжение:** на ПК включите *Настройки → Пульт на телефоне*, в приложении нажмите *Добавить ПК → Сканировать QR-код*.
-- **Уведомления – прямо из приложения на телефоне (2.3.7):** Приложение на телефоне держит собственную линию с ПК: дома напрямую, в дороге через ваш собственный почтовый ящик. Android показывает для этого небольшое беззвучное уведомление, его можно скрыть. Вы выбираете, о чём сообщать. Для настоящего push нужна платная учётная запись разработчика Apple и ключ в вашем собственном ящике Cloudflare. До тех пор iOS решает, когда приложению можно проверить новости, поэтому сообщение может прийти позже.
-- **Push-сообщения на телефон (1.8.8):** игра достигла цели, всё готово, что-то остановилось, добавлены новые бесплатные пакеты. Теперь сообщение доходит и вне дома, без запущенного приложения. Apple не разрешает push приложениям, установленным через Sideloadly, поэтому сообщения принимает бесплатное приложение *ntfy* (iPhone и Android). Включите, один раз введите личный канал в ntfy и отправьте тест.
-
-## 🤖 ИИ-ассистенты (MCP) (новое в 1.1.0)
-
-Спросите ИИ вместо того, чтобы листать списки: *«Насколько продвинулась моя библиотека?»*, *«Какие 10 игр почти готовы?»*, *«Почему Free Packages на паузе?»*, *«Как работает ценовая цель?»* – а если разрешите, *«Останови время игры»*.
-
-Программа говорит на **MCP** (Model Context Protocol) – открытом стандарте, который понимают Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio и многие другие. Один интерфейс для любого ИИ – никому не нужен свой.
-
-1. *Настройки → ИИ-ассистенты (MCP) → Разрешить ИИ-ассистентов.*
-2. Нажмите **Подключить Claude** → **Открыть расширение в Claude** и подтвердите *Установить* в Claude. Другое ИИ-приложение: **Другие ИИ-приложения…**, выберите его и скопируйте показанный текст.
-3. Окно показывает три лампочки; третья становится зелёной, как только Claude обратился к программе. Спросите Claude: *«Как дела с моей библиотекой Steam?»*
-
-- **Всегда (только чтение):** состояние всех трёх режимов с оставшимся временем · поиск по большим спискам (тысячи игр) по названию, статусу, прогрессу, часам или открытым достижениям · статистика списка · поиск игры везде · журнал (секреты отфильтрованы) · события (проход завершён, цель достигнута, пакеты добавлены) · это руководство на 22 языках.
-- **Только с *Разрешить управление*:** запуск/остановка Времени игры, Достижений и Free Packages · перезагрузка библиотеки · игр одновременно · запуск/остановка одной игры. Для достижений нужно ещё ваше *да* в чате: ИИ обязан сначала спросить.
-- **По умолчанию выключено.** Управление – второй, отдельный переключатель (спрашивает один раз).
-- Слушает **только 127.0.0.1** – ничто в вашей сети или в интернете до него не дотянется.
-- Никогда не выдаёт ключ Steam Web API, cookies входа, код телефона или его секрет. Строки журнала фильтруются.
-- 📖 [Wiki: ИИ-ассистенты (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
-
-## ⌨️ Командная строка и режим сервера (новое в 1.5.5)
-
-Запускайте, останавливайте и отслеживайте всё текстовыми командами или оставьте программу работать без окна, например на домашнем сервере. Steam должен быть там запущен, а вход выполнен. Пользоваться этим может только этот компьютер и ваша учётная запись.
-
-```bash
-steam-idle status
-steam-idle start playtime
-steam-idle serve playtime
-```
-
-- **Образ Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` со Steam и окном в браузере для входа. Входите вы сами. Вход и накрутка в контейнере ещё не проверены с настоящим аккаунтом.
-- 📖 [Wiki: Командная строка и режим сервера](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Command-Line-and-Server)
-
-## План развития
-
-| Версия | Содержание | Статус |
+| 🛠️ [Как помочь проекту](CONTRIBUTING.md) | 📘 [Руководство разработчика](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Developer-Guide) | 🔌 [Remote API](../../REMOTE_API.md) |
 |---|---|---|
-| 0.0.1 | Первый коммит: репозиторий с файлом README | ✅ |
-| 0.0.2 | Каркас проекта, лицензия, документация, переводы | ✅ |
-| 0.0.3 | Исправление: процесс релиза для репозитория SHA-256 | ✅ |
-| 0.0.4 | Фоновый процесс (`steam_api64.dll` через `ctypes`, несколько версий SDK, опциональные достижения) | ✅ |
-| 0.0.5 | Интерфейс Tkinter, загрузка библиотеки, фильтры, очередь, файл прогресса, `start.bat` | ✅ |
-| 0.0.6 | Современный тёмный интерфейс с живым обзором: запущенные игры, оставшееся время, индикаторы прогресса | ✅ |
-| 0.0.7 | Целевое время: каждая игра работает только до небольшого превышения цели, самые короткие первыми | ✅ |
-| 0.0.8 | Режим «Только достижения»: открывать достижения без накрутки времени | ✅ |
-| 0.0.9 | Вся библиотека: бесплатные лицензии, установленные приложения/инструменты, свои AppID, фильтры, общий прогресс | ✅ |
-| 0.1.0 | Полная локальная библиотека Steam (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), автопоиск `steam_api64.dll`, портативный и установочный `.exe` | ✅ |
-| 0.1.1 | Исправление: быстрая проверка релиза Windows в GitHub Actions | ✅ |
-| 0.1.2 | Исправление: достижения с DLL Steam SDK 1.35–1.49 (через ISteamClient) | ✅ |
-| 0.1.3 | Темп достижений (макс. на игру и пауза в сек.) и выбираемая общая папка данных (`Documents\Steam Idle Automation`) | ✅ |
-| 0.1.4 | Полный обзор достижений (`открыто / всего`, полосы прогресса, открытые и завершённые игры, обновление на лету) | ✅ |
-| 0.1.5 | Кнопка «Старт» знает текущий режим, предпросмотр темпа достижений | ✅ |
-| 0.1.6 | Отдельный лимит одновременных игр для достижений (по умолчанию 1), независимо от часов | ✅ |
-| 0.1.7 | Необязательный API-ключ (мгновенный локальный режим Steam + сравнение плюсов/минусов, гибрид при наличии ключа) | ✅ |
-| 0.1.8 | Автоматическая очистка остатков Steam (пустые папки `shadercache` и реестр для неустановленных игр), подсказка в интерфейсе и перезапуск Steam в один клик | ✅ |
-| 0.1.9 | **🎁 Бесплатные пакеты и авто-пайплайн:** подробный поиск и фильтры (ВСЕ / без демо / достижения / импорт SteamDB) → добавление (фоновый цикл 50/час) → обновление → достижения → часы игры | ✅ |
-| 0.2.0 | **🎁 Живой обзор Free Packages и сортировка по числу достижений:** 6-колоночная таблица в реальном времени, `🏆 Больше достижений сначала`, фикс CookieJar, проверка сессии и точное определение кулдауна | ✅ |
-| 0.2.1 | **🎁 Free Packages в Обзоре, перенос настроек и авто-проверка кулдауна:** Компактный раздел внутри Обзора (`⏱` / `🏆` / `🎁`), сессия и конвейер в Настройках, авто-проверка каждые 60 с и перезапуск с самого начала без потерь | ✅ |
-| 0.2.2 | **Общий пул на 32 слота, раздельный старт/стоп, режим `0 = выкл` / бесконечно и живой поток ВСЕХ Free Packages + кэш:** Независимое управление с предупреждением `32/32`, удалена старая галочка в Дополнительно и кэш `free_cache.json` без лимита `x/50` | ✅ |
-| 0.2.3 | **Адаптивный ETA во всех 3 режимах (`eta_stats.json`):** Оставшееся время и дата/время завершения для Времени игры, Достижений и Free Packages (обучается на реальном ритме за часы и дни, постоянно повышая точность) + ETA сканирования | ✅ |
-| 0.2.4 | **Виртуализированные полные таблицы (`VirtualTable`, 60 FPS для 66 000+ строк):** Снят лимит в 450 строк – прокрутка всех Free Packages со столбцом `#` и диапазоном строк + виртуализация таблицы библиотеки и кэш `packageinfo.vdf` | ✅ |
-| 0.2.5 | **Автообновление (старт и в фоне) + Режим ожидания:** Всегда обновляет при старте, периодически (по умолчанию 3 мин) и после Free Packages, оставаясь в **⏸ Standby** в ожидании новых игр до ручной остановки | ✅ |
-| 0.2.6 | **Надёжный 100% сканер Free Packages:** Автопродолжение `HTTP 429` с обратным отсчётом и адаптивной паузой плюс повторы при `5xx` / `IncompleteRead` / пустых страницах для полного сканирования 10 000–66 000+ пакетов | ✅ |
-| 0.2.7 | **Выделение строк + Двойной клик в Steam, Фикс UTF-8 воркера и 100 % скан:** Клик подсвечивает строку, двойной клик открывает Steam; исправлен сбой `cp1252`; детерминированный `Released_DESC` без дубликатов + неблокирующее уведомление сессии | ✅ |
-| 0.2.8 | **Встроенный мини-браузер входа Steam и автопродление 24 ч (`steam_login.py`):** Кнопка `🌐 Steam Login` сама получает `sessionid` + `steamLoginSecure` без F12 + фоновое продление каждые 24 ч | ✅ |
-| 0.2.9 | **Фикс Edge Windows 11 для мини-браузера:** Исправлена ранняя отмена (`--edge-skip-compat-layer-relaunch`), отслеживание по CDP, чистое закрытие `Browser.close` и переход на главную Steam | ✅ |
-| 0.3.0 | **Непрерывное отладочное логирование (`debug_log.py`):** 3 уровня (**Выкл.** / **Только важное** / **Всё подряд** с `worker --debug`, HTTP/CDP/пулом/сбоями) в едином `steam_idle.log` с пустыми строками при каждом перезапуске, скрытием секретов и панелью **📜 Журнал** | ✅ |
-| 0.3.1 | **Безопасный автопропуск после 3 отказов и кликабельный список «Пропущено ↗»:** Автоматически пропускает недоступные/региональные пакеты после 3 подтверждённых отказов вне кулдауна (с ротацией проверок), сохраняет причины в `claimed_free.json` и делает **`X пропущено ↗`** кликабельным под **Добавлено** (фильтр, поиск, Steam и **↻ Повторить**) | ✅ |
-| 0.3.2 | **Всегда видимые, крупные полосы прокрутки:** Мин. высота ползунка 10 % (`virtual_table.py`) для 25 000–100 000+ строк, постоянная ширина ~19 px в контрастном стиле с насечками и постоянный скроллбар в **📜 Журнал** | ✅ |
-| 0.3.3 | **Контекстное меню ПКМ для ручного пропуска:** Правый клик в **🎁 Free Packages** позволяет пропустить/вернуть пакет, открыть Steam или скопировать ID — срабатывает сразу даже в кулдауне и отображается как **👤 Пропущено вручную** в **`X пропущено ↗`** | ✅ |
-| 0.3.4 | **Случайная проверка по всему каталогу против 3+ заблокированных пакетов подряд:** Перед кулдауном после 3× `HTTP 500` проверяет до 2 случайных пакетов из всего списка (без тупика даже при 10+ подряд заблокированных играх; случайные пробы) | ✅ |
-| 0.3.5 | Неудачные случайные проверки возвращаются на прежнее место (без зависших зелёных строк), более понятные цвета таблицы | ✅ |
-| 0.3.6 | Выбор порядка достижений (7 режимов + перемешивание на лету) | ✅ |
-| 0.3.7 | Таблица достижений соответствует очереди запуска 1:1, правый клик «проверить снова» | ✅ |
-| 0.3.8 | Стабильная кроссплатформенная версия: Windows x64, macOS Apple Silicon, Linux x86_64 и ARM64 | ✅ |
-| 0.3.9 | Тёмный заголовок окна Windows, аккуратные выпадающие списки, запуск/добавление отдельных элементов правым кликом | ✅ |
-| 0.4.0 | Free Packages на лету передают новые игры во Время игры и Достижения | ✅ |
-| 0.4.1 | Исправление: закрытие развёрнутого окна больше не кликает по окну позади | ✅ |
-| 0.4.2 | Новая редакция: нативное настольное приложение на Flutter/Dart | ✅ |
-| 0.4.3 | Редакция Flutter: все функции Python-приложения плюс регрессионные тесты | ✅ |
-| 0.4.4 | Редакция Flutter: все настройки, кэш обложек, полный журнал отладки и установщик для Windows | ✅ |
-| 0.4.5 | Free Packages: статистика в реальном времени, настройки сканирования на месте, 8 вариантов сортировки | ✅ |
-| 0.4.6 | Исправлен список Free Packages: достижения, сортировка, причины паузы, названия, AppID и выбор | ✅ |
-| 0.4.7 | Flutter: настройки, которые только сохранялись, теперь действительно работают, контрольные вопросы, «Показать список» и «Проверить сессию» | ✅ |
-| 0.4.8 | Flutter: контекстные меню, полный список пропущенных, пояснения, своя папка данных, порядок сканирования магазина | ✅ |
-| 0.4.9 | Приложение Flutter на английском и немецком с переключателем языка | ✅ |
-| 0.5.0 | Python-приложение: порядок списка Free Packages, вкладки статусов и кликабельные плитки | ✅ |
-| 0.5.1 | Игры, которые отклоняет Steam, пропускаются в прогоне достижений | ✅ |
-| 0.5.2 | Отдельные установщики для Python и Flutter, правильные номера версий | ✅ |
-| 0.5.3 | Python/Tkinter и Flutter/Dart становятся двумя отдельными программами | ✅ |
-| 0.5.4 | Вся библиотека снова находится (новый разделённый кэш appinfo в Steam) | ✅ |
-| 0.5.5 | Порядок времени игры (сначала с наименьшим остатком) и надёжная остановка на цели | ✅ |
-| 0.5.6 | Один список в порядке запуска, вкладки достижений, Flutter Portable одним EXE | ✅ |
-| 0.5.7 | 📱 Пульт на телефоне для обеих программ | ✅ |
-| 0.5.8 | Комбинированный Setup для обеих программ; каждый Setup также обновляет | ✅ |
-| 0.5.9 | Поле поиска в каждом столбце таблицы | ✅ |
-| 0.6.0 | Настоящий лимит бесплатных лицензий Steam, исправление HTTP 403, все 84 кода результата | ✅ |
-| 0.6.1 | Портативные версии для Linux (AppImage) и macOS (ZIP) | ✅ |
-| 0.6.2 | Свои игры из аккаунта Steam, проверка перед добавлением, фильтры игнорируемых/списка желаемого | ✅ |
-| 0.6.3 | Защищённые достижения пропускаются, защита возврата средств | ✅ |
-| 0.6.4 | Cookies входа в Steam в диспетчере учётных данных Windows | ✅ |
-| 0.6.5 | 📱 Мобильное приложение для Android и iPhone | ✅ |
-| 0.6.6 | Free Packages: только раздачи, демо действительно выключены | ✅ |
-| 0.6.7 | Просмотр достижений по игре: открыть или закрыть отдельные достижения | ✅ |
-| 0.6.8 | Естественное получение: сначала самые частые, случайные паузы | ✅ |
-| 0.6.9 | Режим наблюдателя: автоматически забирает временные раздачи | ✅ |
-| 0.7.0 | Очистка бесплатных лицензий | ✅ |
-| 0.7.1 | Фарм коллекционных карточек | ✅ |
-| 0.7.2 | Фарм приостанавливается, пока вы играете сами | ✅ |
-| 0.7.3 | Использует собственный steamclient64.dll Steam | ✅ |
-| 0.7.4 | Активация множества ключей Steam за раз | ✅ |
-| 0.7.5 | Список желаемого и оповещение о скидках | ✅ |
-| 0.7.6 | Место на диске и установки | ✅ |
-| 0.7.7 | Зашифрованный пульт на телефоне (TLS с закреплением сертификата) | ✅ |
-| 0.7.8 | Менеджер сохранений | ✅ |
-| 0.7.9 | Запущенные игры больше не показывают текущий прогон дважды | ✅ |
-| 0.8.0 | Необязательная уборка библиотеки, более умная очистка бесплатных лицензий | ✅ |
-| 0.8.1 | Многоэтапная оценка оставшегося времени, которая учится вашему ритму | ✅ |
-| 0.8.2 | Сертификаты из проверенных библиотек (без своей криптографии) | ✅ |
-| 0.8.3 | Цель фарма «цена за час» | ✅ |
-| 0.8.4 | Проверенные обновления, более безопасный пульт, просмотрен анализ кода | ✅ |
-| 0.8.5 | Панель статистики со стоимостью аккаунта | ✅ |
-| 0.8.6 | Правила сообщества, шаблоны и вики на 17 языках | ✅ |
-| 0.8.7 | Полная вики: 12 страниц на 17 языках | ✅ |
-| 0.8.8 | Вики пока убрана | ✅ |
-| 0.8.9 | Free Packages продолжают работу после обрыва интернета | ✅ |
-| 0.9.0 | Полная вики: 12 страниц на 17 языках | ✅ |
-| 0.9.1 | Автозапуск с ПК, продолжение после перезапуска, оповещение об отключении на телефоне | ✅ |
-| 0.9.2 | Распознаются DLC и моды без основной игры | ✅ |
-| 0.9.3 | Сначала бесплатные основные игры, платные пропускаются, исправлено «Повторить пропущенные» | ✅ |
-| 0.9.4 | Повтор защищённых достижений, диалог перезагрузки Free Packages | ✅ |
-| 0.9.5 | Кэш Free Packages сохраняется читаемо (одна запись на строку) | ✅ |
-| 0.9.6 | Повтор защищённых достижений через меню на отдельной вкладке | ✅ |
-| 0.9.7 | Честные счётчики при поиске, диалоги открываются поверх окна приложения | ✅ |
-| 0.9.8 | Понятная причина для каждой страницы магазина без бесплатной лицензии | ✅ |
-| 0.9.9 | Setup сначала закрывает запущенную программу, сохраняет ярлык на рабочем столе, вид Design Alpha | ✅ |
-| 1.0.0 | Ранний доступ распознаётся, Steam сам решает о лимите активаций | ✅ |
-| 1.0.1 | Setup Design Alpha показывает живой список копируемых файлов | ✅ |
-| 1.0.2 | Устойчивое к сбоям сохранение в обоих приложениях, блокировка релиза | ✅ |
-| 1.0.3 | Пакеты добавляются в том порядке, что показан в списке | ✅ |
-| 1.0.4 | Каждый релиз собирает именно тот коммит, который его запустил | ✅ |
-| 1.0.5 | Больше никаких ложных «сессия истекла» на лимите Steam | ✅ |
-| 1.0.6 | Страница настроек до трёх столбцов на широких экранах | ✅ |
-| 1.0.7 | Общее оставшееся время для всех трёх режимов | ✅ |
-| 1.0.8 | Комбинированная цель, изменение цели на лету во время прогона | ✅ |
-| 1.0.9 | Подсчёт достижений как в профиле Steam (отключаемый) | ✅ |
-| 1.1.0 | 🤖 ИИ-ассистенты (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … могут читать и (по желанию) управлять программой | ✅ |
-| 1.1.1 | «Подключить Claude Desktop» находит новую папку данных Claude | ✅ |
-| 1.1.2 | Продолжает работать рядом с часами (значок в трее с обзором), запоминает окно | ✅ |
-| 1.1.3 | Проверка профиля Steam объяснена в настройках и запускается заново; число в профиле исправлено | ✅ |
-| 1.1.4 | Дорожная карта снова полная, каждый релиз становится развёртыванием на GitHub | ✅ |
-| 1.1.5 | .exe для Windows с собственным загрузчиком и сведениями о файле (издатель Rheinwolf), меньше ложных тревог Defender | ✅ |
-| 1.1.6 | Каждый релиз получает и свой пакет; старые релизы записаны как развёртывания | ✅ |
-| 1.1.7 | Каждый JSON-файл читаемый и отсортирован А–Я / 0–∞, новые записи на своём месте | ✅ |
-| 1.1.8 | Нативные загрузки для Windows ARM64 для обеих программ (Steam-воркер остаётся x64) | ✅ |
-| 1.1.9 | Кэш всего каталога Steam (обновить / пересоздать) и отдельная папка кэша | ✅ |
-| 1.2.0 | Каталог охватывает каждое приложение (демо, DLC, моды …) с данными магазина и окном статистики | ✅ |
-| 1.2.1 | Один общий журнал: общие изменения записываются один раз | ✅ |
-| 1.2.2 | Сопряжение зашифровано средствами Windows, одноразовые коды, ПК находится снова, свой пароль TOTP, стартовый экран приложения | ✅ |
-| 1.2.3 | Исправление Flutter: шифрование старых настроек больше не блокирует config.json | ✅ |
-| 1.2.4 | Один анимированный установщик Windows для обеих программ (x64/ARM64), отдельные файлы в одном ZIP | ✅ |
-| 1.2.5 | Обновление за секунды без установщика: загрузка в фоне, один клик, игры продолжают работать | ✅ |
-| 1.2.6 | Программа Flutter на Linux и macOS, по установщику для Linux (.run) и macOS (.dmg) | ✅ |
-| 1.2.7 | Вход в Steam переживает обновления, закрытие окна входа больше не заклинивает кнопку | ✅ |
-| 1.2.8 | Проверка профиля Steam снова охватывает весь каталог (числа сначала, 429 замедляет) | ✅ |
-| 1.2.9 | Собственная steamclient64.dll от Steam везде по умолчанию (DLL игры = отладочная опция) | ✅ |
-| 1.3.0 | Каждое развёртывание называет свою версию, без пропусков | ✅ |
-| 1.3.1 | Все кэши в одном файле SQLite (steam_cache.db), управление кэшами в настройках | ✅ |
-| 1.3.2 | Полный выпуск 1.3.1 для Windows (тесты Flutter и в Windows) | ✅ |
-| 1.3.3 | Всегда новейший SQLite в обеих программах, версия в управлении кешем | ✅ |
-| 1.3.4 | Управление кэшем в реальном времени и без ошибок, кэш Free Packages со всеми видами | ✅ |
-| 1.3.5 | Предварительный установщик Windows для каждого pull request (проверка до выпуска) | ✅ |
-| 1.3.6 | Шифрование AES-256 всех секретов на каждой системе + пакет переезда (Argon2id) | ✅ |
-| 1.3.7 | Редактор статистики и достижений (изменение значений как в SAM/SGI, резервные копии, 20 параметров) | ✅ |
-| 1.3.8 | Расписания айдла: когда работает каждая функция (правила, по функциям, период) | ✅ |
-| 1.3.9 | Места сохранений вне Steam Cloud из базы Ludusavi | ✅ |
-| 1.4.0 | Интерфейс Python на 17 языках, следует языку системы | ✅ |
-| 1.4.1 | Редактор сохранений (JSON/INI/XML/plist/SQLite/реестр/hex, копия перед каждым изменением, 22 параметра) | ✅ |
-| 1.4.2 | Нативное приложение для iPhone с Liquid Glass (iOS 26), новые значки, 26 настроек оформления | ✅ |
-| 1.4.3 | Интерфейс Flutter на 17 языках, следует языку системы | ✅ |
-| 1.4.4 | Исправление: окно Python зависало на «Проверить обновления» | ✅ |
-| 1.4.5 | Исправление: Free Packages больше не показывает невышедшие игры («Скоро») | ✅ |
-| 1.4.6 | Кэш и каталог Steam в одном месте, проверка профиля больше не начинается заново с библиотеки | ✅ |
-| 1.4.7 | Своя вкладка «Сохранения»: поиск по всей библиотеке, редактирование, копия или открытие в один щелчок; правый щелчок → Редактировать сохранение | ✅ |
-| 1.4.8 | Исправление: колесо мыши прокручивало и окно позади диалога | ✅ |
-| 1.4.9 | Вкладка «Поиск по магазину»: весь каталог Steam, фильтры, шаблоны, скрытие своих игр | ✅ |
-| 1.5.0 | Окно обновления показывает общие изменения; обновление в один клик при установке для всех пользователей | ✅ |
-| 1.5.1 | Free Packages: точный фильтр по оценке, меткам и языку, плейтесты, пауза во время игры | ✅ |
-| 1.5.2 | Айдл на паузе, пока вы играете на другом устройстве (например, Steam Deck) | ✅ |
-| 1.5.3 | Коллекции заполняются сами по правилам (демо, 100 %, жанр, метки, оценка …), с предпросмотром и резервной копией | ✅ |
-| 1.5.4 | Темп открытия как при настоящем прохождении: порядок и паузы по мировым процентам или открытому профилю друга | ✅ |
-| 1.5.5 | Командная строка и режим сервера без окна, а также образ Docker со Steam | ✅ |
-| 1.5.6 | ИИ-ассистенты и в программе Flutter; настоящий плагин Claude в каждом выпуске; окно подключения с лампочками | ✅ |
-| 1.5.7 | Сохранения понятным языком, меню читов для 20 игр, моды из собственного репозитория GitHub (только офлайн-игры) | ✅ |
-| 1.5.8 | Новое окно Python (Qt) с оформлением, бегущим светом и плавной прокруткой; классическое окно остаётся доступным | ✅ |
-| 1.5.9 | Переключение между своими аккаунтами Steam без пароля; у каждого аккаунта свои списки и настройки | ✅ |
-| 1.6.0 | Один анимированный установщик для Linux: обе программы, x86_64 и ARM64 в одном файле | ✅ |
-| 1.6.1 | Карточки, инвентарь и торговая площадка в одном окне: цены, ценность в самоцветах, недостающие карточки, продажа только после вашего «да» | ✅ |
-| 1.6.2 | Помощник по событиям Steam: что распродажа даёт бесплатно, что осталось, даты и напоминания; список рекомендаций по желанию | ✅ |
-| 1.6.3 | Управление скриншотами (копия, восстановление, экспорт, добавление) и файлами Мастерской, включая остатки удалённых игр | ✅ |
-| 1.6.4 | Цель «столько, сколько нужно на прохождение» (IGDB или своё время) со столбцом в библиотеке | ✅ |
-| 1.6.5 | Самые быстрые 100 % в библиотеке, поиск руководства для каждого достижения, диаграмма открытых достижений | ✅ |
-| 1.6.6 | Использовать свободные места достижений для времени игры | ✅ |
-| 1.6.7 | Программа Flutter: доступна сразу после обновления, запущенные игры остаются видны, окно открывается на нужном мониторе | ✅ |
-| 1.6.8 | Недостающие картинки игр из Steam и SteamGridDB, картинки в списке библиотеки Python | ✅ |
-| 1.6.9 | Семья Steam: одолженные игры с владельцем и осторожные правила запуска | ✅ |
-| 1.7.0 | Все новые функции проверены вместе: исправлены общие места, маленькие окна и оставшиеся немецкие тексты | ✅ |
-| 1.7.1 | Окно обновления со всем журналом изменений на вашем языке; незавершённые выпуски пропускаются | ✅ |
-| 1.7.2 | Новое окно: плавная прокрутка, фильтры без ожидания, картинки загружены заранее; игры продолжают работать при смене окна | ✅ |
-| 1.7.3 | Программа установки обновляет, пока игры работают | ✅ |
-| 1.7.4 | По желанию картинки всего магазина Steam заранее: размер измеряется до начала, пауза и продолжение | ✅ |
-| 1.7.5 | Игры без лицензии считаются проверенными, а не остаются вечно открытыми | ✅ |
-| 1.7.6 | Номера строк слева в каждом списке игр, только как ориентир при прокрутке | ✅ |
-| 1.7.7 | Автоматические обновления: выключены, только загрузка или самостоятельная установка, в удобное время и без вопросов Windows | ✅ |
-| 1.7.8 | Картинки магазина снова загружаются после переезда сервера картинок Steam, а ошибки называют настоящую причину | ✅ |
-| 1.7.9 | Новое окно упорядочено и компактно: отдельные пункты меню, настройки по центру, масштаб списков и окна | ✅ |
-| 1.8.0 | Автоматические обновления больше не ждут Free Packages, который затем продолжает с того же места | ✅ |
-| 1.8.1 | Free Packages продолжает работу после обновления, даже если вход в Steam не сохранён | ✅ |
-| 1.8.2 | Игровое время считается один раз: верные часы после обновления, остановки и паузы | ✅ |
-| 1.8.3 | Все папки в одном обзоре: каждая на своём месте, безопасно скопирована и сверена | ✅ |
-| 1.8.4 | Новые бесплатные пакеты приходят напрямую из списка изменений Steam и встают в начало очереди | ✅ |
-| 1.8.5 | Обновления могут сообщать о себе через push вместо поиска; фиксированное время поиска убрано | ✅ |
-| 1.8.6 | После обновления окно возвращается развёрнутым и на свой монитор, даже если было свёрнуто | ✅ |
-| 1.8.7 | Значок у часов на месте, пока программа работает | ✅ |
-| 1.8.8 | Push-сообщения на телефон, даже если приложение закрыто, и сигнал, когда ПК замолчал | ✅ |
-| 1.8.9 | Рынок карточек: самый высокий запрос на покупку, новые цены для своих лотов, создание и открытие наборов карточек, вход в сообщество исправлен | ✅ |
-| 1.9.0 | Время прохождения, Steam Deck и ProtonDB в поиске по магазину и правилах коллекций, шаблоны «Освоено» и «Заброшено» | ✅ |
-| 1.9.1 | Значки показывают, какие недостающие карточки есть у бота SteamCardExchange, со ссылкой (предложения обмена не отправляются) | ✅ |
-| 1.9.2 | Steam Deck: плагин Decky показывает статус айдла в игровом режиме, запускает и останавливает ПК | ✅ |
-| 1.9.3 | Инвентарь как главная страница: фильтр, защита и продажа всего ненужного | ✅ |
-| 1.9.4 | Растяжка: приложение само замечает, если Steam не прибавляет время игры или показывает другие часы | ✅ |
-| 1.9.5 | Охотник за рейтингом на странице статистики: общее время в играх, живой обратный отсчёт до следующей цели, собственное звание | ✅ |
-| 1.9.6 | Каждое утро отчёт на телефон: часы, новые бесплатные игры, достижения и ошибки со вчерашнего дня | ✅ |
-| 1.9.7 | Одна кнопка останавливает всё, вторая ещё и действительно закрывает программу | ✅ |
-| 1.9.8 | Итоги года: личное дело вашего ПК с часами, сменами и характеристикой, только по записанным данным | ✅ |
-| 1.9.9 | Сообщение, когда вы сами запускаете 33-ю игру; фоновая игра может уступить место | ✅ |
-| 2.0.0 | Вход в Steam обновляется вовремя; если он истёк, ждёт только Free Packages | ✅ |
-| 2.0.1 | Охотник за рейтингом и в классическом окне, везде одно общее время, лимит Steam объяснён на вашем языке | ✅ |
-| 2.0.2 | Намного меньше памяти: каталог Steam лежит в RAM один раз, а по желанию – только его активная часть | ✅ |
-| 2.0.3 | Вход в Steam с телефона: одно нажатие открывает приложение Steam, Free Packages продолжает | ✅ |
-| 2.0.4 | Более быстрый запуск программы на Python: сначала окно, обзор и запущенные игры, остальное по очереди | ✅ |
-| 2.0.5 | Приложение для iPhone: каждая карточка и игра открывает страницу, дизайн iOS 27, живая активность, виджеты, Siri; те же страницы на Android | ✅ |
-| 2.0.6 | Приложение для iPhone теперь называется *Idle Remote*, демо без ПК, подготовка к TestFlight и AltStore PAL | ✅ |
-| 2.0.7 | Плавное новое окно программы на Python: темы, страницы и списки реагируют сразу, запущенные игры зелёные | ✅ |
-| 2.0.8 | Плейлисты до 32 любимых игр, которые работают до остановки, и режим только для платных игр | ✅ |
-| 2.0.9 | Подсветка ПК (RGB): клавиатура, мышь и вентиляторы показывают бегущий свет окна | ✅ |
-| 2.1.0 | Список игрового времени с вкладками «Все», «Открытые», «Готовые» и «Пропущенные», всегда в реальном времени | ✅ |
-| 2.1.1 | Поиск дешёвых наборов игр с ценой за новую игру; отмеченные игры вместе попадают в корзину Steam | ✅ |
-| 2.1.2 | Steam Ladder в охотнике за рейтингом: ваше место в мире, регионе и стране и кого вы обгоните следующим | ✅ |
-| 2.1.3 | Перенос папок: полоса всё время движется; окна открываются там, где программа; весь список изменений без интернета | ✅ |
-| 2.1.4 | Одно хранилище картинок для всех окон; игры, список желаемого, инвентарь и цены видны сразу после запуска; все кэши в одной таблице | ✅ |
-| 2.1.5 | Подключение старой папки данных после новой Windows: распознаётся и объединяется, ничего не перезаписывается | ✅ |
-| 2.1.6 | Пульт на телефоне вне дома без VPN: через почтовый ящик в вашем собственном бесплатном аккаунте Cloudflare; Tailscale остаётся вариантом с пошаговой помощью | ✅ |
-| 2.1.7 | Фоновые игры сами уступают место, когда вы запускаете игру, и остаётся 32; больше не 33 игры после обновления | ✅ |
-| 2.1.8 | Достижения во время запуска считаются один раз; время в игре и строка состояния соответствуют открытому виду; классическое окно перерисовывается без рывков | ✅ |
-| 2.1.9 | Каталог пакетов: каждый пакет Steam в базе кэша, свежесть поддерживает список изменений Steam | ✅ |
-| 2.2.0 | Журнал изменений: незавершённые версии помечены, и можно вернуть любую старую | ✅ |
-| 2.2.1 | Таблица на вкладке достижений: библиотека, бесплатные пакеты и все игры Steam, и сколько из этого засчитывает профиль Steam | ✅ |
-| 2.2.2 | Пульт на телефоне: список адресов объясняет роль Cloudflare и показывает, настроен ли он | ✅ |
-| 2.2.3 | Пульт на телефоне: одна карточка для дома и вне дома, постоянный адрес и текущий путь | ✅ |
-| 2.2.4 | Приложение для телефона: открывается сразу на главном ПК, список можно отключить, виден путь подключения | ✅ |
-| 2.2.5 | Новый README: Значки, иконка и изображения | ✅ |
-| 2.2.6 | Приложение для телефона: кнопка «Пинг» с миллисекундами до ПК и обратно, список изменений по нажатию на версию приложения | ✅ |
-| 2.2.7 | Общие места: приостанавливается игра, которая дальше всех от цели, а почти готовая больше не ждёт после перезапуска | ✅ |
-| 2.2.8 | Одно окно у программы для ПК, на Qt; классическое окно и программа Flutter для ПК получают прощальный выпуск | ✅ |
-| 2.2.9 | Одна программа для ПК, часть 1: Программа на Flutter больше не собирается | ✅ |
-| 2.3.0 | Одна программа для ПК, часть 2: Исходный код удалён | ✅ |
-| 2.3.1 | Одна программа для ПК, часть 3: Остальное удалено | ✅ |
-| 2.3.2 | Одна программа для ПК: программа Flutter больше не входит в комплект, приложения для телефона остаются | ✅ |
-| 2.3.3 | История пингов: каждый замер хранится на ПК, в обоих направлениях, и показывается в приложении на телефоне | ✅ |
-| 2.3.4 | Новые изображения в README: Одна программа для ПК | ✅ |
-| 2.3.5 | Обновления на виду: кнопки в заголовке окна, уведомление Windows с отсчётом и карточка, пока окна нет | ✅ |
-| 2.3.6 | Ошибки из повседневной работы: занятые файлы, игры, которым Steam отказывает, и вход на торговую площадку | ✅ |
-| 2.3.7 | Уведомления прямо из приложения на телефоне, без ntfy: на Android сразу, для iPhone подготовлено | ✅ |
-| 2.3.8 | Инвентарь запоминается надолго: содержимое, цены, история цен и по желанию вся торговая площадка Steam | ✅ |
-| 2.3.9 | Окно больше не зависает при открытии списка изменений | ✅ |
-| 2.4.0 | История каждого предмета инвентаря: сколько было, сколько стоило и когда | ✅ |
-| 2.4.1 | Осталось только два названия: приложение для ПК и приложение для телефона | ✅ |
-| 2.4.2 | Окно больше не зависает при загрузке инвентаря; рынок Steam сообщает, чего ждёт | ✅ |
-| 2.4.3 | Все настройки кэша приложения собраны и упорядочены в одном месте | ✅ |
-| 2.4.4 | По желанию история цен каждого предмета на торговой площадке Steam и отдельные интервалы обновления для ваших предметов и всей площадки | ✅ |
-| 2.4.5 | Достижения отсутствующего DLC больше не задерживают работу, а программа показывает, в каком DLC остальное и сколько оно стоит | ✅ |
-| 2.4.6 | Free Packages ищет бесплатные DLC к каждой игре и добавляет их сразу после неё | ✅ |
-| 2.4.7 | Free Packages снова считает верно: больше нет «ещё не загруженных» пакетов, которые уже есть в списке | ✅ |
-| 2.4.8 | Приложение для телефона: журнал как мини-терминал | ✅ |
-| 2.4.9 | Охотник за рейтингом: сравнение только платных игр, часы вживую на iPhone | ✅ |
-| 2.5.0 | Приложение для Android: собрано заново в стиле Pixel | ✅ |
-| 2.5.1 | Обрыв интернета: игры работают дальше, потом приложение сверяется со Steam, а табло на телефоне показывает результат | ✅ |
-| 2.5.2 | Приложение для Android обновляется само, прямо рядом со списком изменений; приложение для iPhone сообщает о новой версии | ✅ |
-| 2.5.3 | Меньше зависаний: Free Packages, инвентарь и статистика больше не задерживают окно | ✅ |
-| 2.5.4 | Темп открытия по настоящим профилям: несколько профилей, просмотр и свой профиль для каждой игры, тихие ночи | ✅ |
-| 2.5.5 | Сохранения игр не из Steam и более надёжные копии сохранений в реестре Windows | ✅ |
-| 2.5.6 | Молниеносный запуск: окно открывается, как только готов обзор, остальные страницы появляются в спокойный момент | ✅ |
-| 2.5.7 | Управление телефонами: список всех сопряжённых телефонов, права для каждого (только просмотр, управление, админ), отключение по одному | ✅ |
-| 2.5.8 | Мессенджер между ПК и телефонами: личные и групповые чаты со сквозным шифрованием | ✅ |
-| 2.5.9 | Наборы достижений с полосами и своей целью; ручное открытие пропускает недоступное | ✅ |
-| 2.6.0 | Сообщения в Discord, Telegram, Home Assistant или на свой адрес, у каждого свой выбор сообщений и кнопка проверки | ✅ |
-| 2.6.1 | Список наблюдения за предметами торговой площадки Steam с ценовым сигналом на ПК и телефоне | ✅ |
-| 2.6.2 | Больше нет редкого сбоя при открытии или закрытии окна | ✅ |
-| 2.6.3 | Приложение для iPhone: мессенджер работает в демо и сообщает, если Связка ключей закрыта | ✅ |
-| 2.6.4 | Показывает бесплатные игры в Epic, GOG и Prime Gaming и сообщает о них, с датой окончания и ссылкой на магазин | ✅ |
-| 2.6.5 | Обмен лишними карточками один к одному с друзьями | ✅ |
-| 2.6.6 | Режим самоуничтожения: вся библиотека одновременно | ✅ |
-| 2.6.7 | Исправлено: Неверные заголовки в настройках | ✅ |
-| 2.6.8 | Итоги года со страницей Steam Replay: числа Steam рядом с числами приложения | ✅ |
-| 2.6.9 | Исправлено: Режим самоуничтожения на Mac | ✅ |
-| 2.7.0 | Исправлено: Одна запись на панели задач и в меню «Пуск» Windows | ✅ |
-| 2.7.1 | Исправлено: Setup больше не сдаётся из-за программы, которая давно завершена | ✅ |
-| 2.7.2 | Подключение телефона откуда угодно: через мобильный интернет и с включённым VPN | ✅ |
-| 2.7.3 | iPhone показывает своё имя, а выбранное число знаков после запятой действует везде | ✅ |
-| 2.7.4 | Журнал на телефоне идёт вживую и любой длины | ✅ |
-| 2.7.5 | Приложение для Android: возврат к старой версии и новое название | ✅ |
-| 2.7.6 | Общее время в игре с точностью до 20 знаков, с делением до аттосекунды | ✅ |
-| 2.7.7 | Итоги года теперь есть и на телефоне | ✅ |
-| 2.7.8 | Расширение для браузера показывает на страницах Steam, как обстоят дела с игрой здесь | ✅ |
-| 2.7.9 | ПК не засыпает во время работы и может уснуть, когда всё готово | ✅ |
-| 2.8.0 | Кубик выбирает из вашей библиотеки, во что сегодня играть | ✅ |
-| 2.8.1 | Календарь показывает, когда выходят игры из вашего списка желаемого | ✅ |
-| 2.8.2 | Приложение для телефона: Android 7.0 снова видит GitHub | ✅ |
-| 2.8.3 | Приложение для телефона: Журнал больше не обрывается при загрузке | ✅ |
-| 2.8.4 | Охотник за рейтингом: простые отсчёты, вторая цель и общее время в днях | ✅ |
-| 2.8.5 | Отмечать обрывы интернета, смотреть их историю и видеть все IP-адреса | ✅ |
-| 2.8.6 | Растяжка: сколько не хватает, почему и как исправить | ✅ |
-| 2.8.7 | Приложение для телефона: Телефоны Android показывают свою модель | ✅ |
-| 2.8.8 | Телефон может подключить ещё один телефон | ✅ |
-| 2.8.9 | Пульт с телефона: всё на одной понятной странице, с одним QR-кодом | ✅ |
-| 2.9.0 | Приложение для Android: демо без ПК, готово для Google Play | ✅ |
-| 2.9.1 | Помощник настройки: шаг за шагом по самым важным настройкам | ✅ |
-| 2.9.2 | Охотник за рейтингом: каждое следующее место, даже далеко за пределами топ-100 | ✅ |
-| 2.9.3 | Приложение для телефона: длинные значения больше не сжимают текст | ✅ |
-| 2.9.4 | Список телефонов: насколько старо обновление безопасности Android? | ✅ |
-| 2.9.5 | Мессенджер: одинаковые настройки на всех устройствах | ✅ |
-| 2.9.6 | Уведомления: одно сообщение вместо 29 и порядок в настройках | ✅ |
-| 2.9.7 | Одинаковые настройки на всех устройствах, не только в мессенджере | ✅ |
-| 2.9.8 | Настройки программы на телефоне | ✅ |
-| 2.9.9 | Приложение для телефона: демо больше не смешивается с вашим настоящим ПК | ✅ |
-| 3.0.0 | Запросить Steam Ladder заново одним касанием, на телефоне и на ПК | ✅ |
-| 3.0.1 | Охотник за рейтингом: места и часы в одном списке, карточки с числами наверху | ✅ |
-| 3.0.2 | Режим самоуничтожения: установленные игры по-настоящему, и ни один телефон его не запустит | ✅ |
-| 3.0.3 | Бесплатные и платные игры по очереди, а первый список выбираете вы | ✅ |
-| 3.0.4 | Все оставшиеся карточки за один проход, с сообщением о каждой новой | ✅ |
-| 3.0.5 | Списки одного размера в каждом режиме и только целые строки | ✅ |
-| 3.0.6 | Один номер для каждого изменения и страница помощи и контактов | ✅ |
-| 3.0.7 | Небольшой праздник, когда общее игровое время достигает цели, на ПК и на телефоне | ✅ |
-| 3.0.8 | Калькулятор обгона для рейтинга по времени в одной игре | ✅ |
-| 3.0.9 | Сколько электричества стоит айдл | ✅ |
-| 3.1.0 | Android: виджет для главного экрана | ✅ |
-| 3.1.1 | Скажите компьютеру, что делать: голосовые команды в приложении для телефона | ✅ |
-| 3.1.2 | Сравнение времени в играх с друзьями из Steam | ✅ |
-| 3.1.3 | iPhone: виджет догоняет Android | ✅ |
-| 3.1.4 | Приложения для Android и iPhone на одном уровне | ✅ |
-| 3.1.5 | Настройки телефона по-новому, с самого начала везде одинаковые | ✅ |
-| 3.1.6 | Кнопка «Сохранить» вместо мгновенных изменений | ✅ |
-| 3.1.7 | Игровое время собирается из блоков на своей странице | ✅ |
-| 3.1.8 | Сообщения о безопасности проверены, уязвимости закрыты | ✅ |
-| 3.1.9 | Исправления планов игрового времени и приложений для телефона | ✅ |
-| 3.2.0 | Потерянные 100 %: пройденные игры, получившие новые достижения | ✅ |
-| 3.2.1 | Сравнение игрового времени с друзьями теперь и на телефоне | ✅ |
-| 3.2.2 | Скрытие отдельных игр во всех списках | ✅ |
-| 3.2.3 | Расширение для браузера: цена и самая низкая цена в магазине | ✅ |
-| 3.2.4 | Новости и списки изменений ваших собственных игр | ✅ |
-| 3.2.5 | Продажа всего инвентаря в своём темпе | ✅ |
-| 3.2.6 | Сравните свои достижения с достижениями друзей из Steam | ✅ |
-| 3.2.7 | Покупка недостающих карточек одним пакетом | ✅ |
-| 3.2.8 | Исправления продажи, друзей, новостей и скрытых игр | ✅ |
-| 3.2.9 | Невидимость для друзей | ✅ |
-| 3.3.0 | Уплаченные цены | ✅ |
-| 3.3.1 | Слежение за карточками | ✅ |
-| 3.3.2 | Исправления слежения за карточками, остановки и смены аккаунта | ✅ |
-| 3.3.3 | Желаемые цены для списка желаемого | ✅ |
-| 3.3.4 | Сохранения копируются сами | ✅ |
-| 3.3.5 | Ваш уровень Steam и самый дешёвый путь наверх | ✅ |
-| 3.3.6 | Более надёжные копии сохранений, исправления желаемых цен и уровня Steam | ✅ |
-| 3.3.7 | Проверка Steam замечает, когда Steam что-то меняет | ✅ |
-| 3.3.8 | Скриншоты сами попадают в вашу папку | ✅ |
-| 3.3.9 | Более надёжные копии скриншотов и более бережная проверка Steam | ✅ |
-| 3.4.0 | Какие игры можно убрать, когда диск заполнен | ✅ |
-| 3.4.1 | Дневник того, во что вы играли на самом деле | ✅ |
-| 3.4.2 | «Освободить место» и «Дневник игр» говорят одно и то же, и ничто не уходит без вопроса | ✅ |
-| 3.4.3 | Витрина с вашими самыми редкими достижениями | ✅ |
-| 3.4.4 | Разобрать гору позора | ✅ |
-| 3.4.5 | «Витрина трофеев» заполняется без режима достижений, а «Гора позора» знает ваш настоящий темп | ✅ |
-| 3.4.6 | Загрузки Steam как на ладони | ✅ |
-| 3.4.7 | Узнать, какие из ваших игр больше нельзя купить | ✅ |
-| 3.4.8 | Айдл всегда возвращается после загрузки, а «Остановить всё» доходит до каждого вопроса к Steam | ✅ |
-| 3.4.9 | Видно, каких DLC не хватает вашим играм и сколько они стоят | ✅ |
-| 3.5.0 | Смотрите, меняйте и возвращайте параметры запуска всех своих игр | ✅ |
-| 3.5.1 | Параметры запуска остаются целыми, пароли скрытыми, и ни одно DLC не потеряно | ✅ |
-| 3.5.2 | Сколько людей играет в твои игры прямо сейчас | ✅ |
-| 3.5.3 | Посмотреть сохранения в своём Steam Cloud и скопировать их на компьютер | ✅ |
-| 3.5.4 | Steam Cloud действительно копируется, а число игроков знает, что обычно | ✅ |
-| 3.5.5 | Свои заметки, оценки и состояние для каждой игры | ✅ |
-| 3.5.6 | Ваши игры из других магазинов в сравнении со Steam | ✅ |
-| 3.5.7 | Заметки больше не затираются, и ни один лаунчер не теряет свои игры | ✅ |
-| 3.5.8 | Программы, которые запускаются и закрываются вместе с играми | ✅ |
-| 3.5.9 | Следите за модами из Мастерской и сохраняйте их | ✅ |
-| 3.6.0 | Каждый язык теперь отдельный файл | ✅ |
-| 3.6.1 | Шрифт на выбор: 60 в комплекте, ещё более 1800 по щелчку | ✅ |
-| 3.6.2 | Языки остаются, моды с отключённого диска не теряются, программы запускаются надёжно | ✅ |
-| 3.6.3 | Пять новых языков: индонезийский, вьетнамский, тайский, бенгальский и урду | ✅ |
-| 3.6.4 | Расширение для браузера: рыночная стоимость на страницах Steam | ✅ |
-| 3.6.5 | Языки и шрифты зависят только от своих папок | ✅ |
-| 3.6.6 | Кубик шрифтов: другой шрифт каждые несколько минут, часов, дней, недель или месяцев | ✅ |
-| 3.6.7 | Игровой вечер с друзьями из Steam | ✅ |
-| 3.6.8 | Тихие обновления сохраняют ярлык на рабочем столе, а неудачная установка сообщает об этом | ✅ |
-| 3.6.9 | Три диалекта: баварский, нижненемецкий и швейцарский немецкий | ✅ |
-| 3.7.0 | Игровой вечер знает новых друзей, браузер спрашивает спокойно, системы на диалекте получают немецкий | ✅ |
-| 3.7.1 | Всё приложение для телефона в реальном времени | ✅ |
-| 3.7.2 | Оба срока на телефоне: для текущих игр и со всеми бесплатными пакетами | ✅ |
-| 3.7.3 | Вход в Steam через телефон снова работает, с предупреждением до его окончания | ✅ |
+| 🧭 [Browser API](../../BROWSER_API.md) | 🤖 [MCP](../../MCP.md) | 🔒 [Политика безопасности](SECURITY.md) |
+| ✍️ [Политика подписи кода](CODE_SIGNING.md) | ♿ [Доступность](ACCESSIBILITY.md) | 📖 [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Home) |
 
-## Сообщество
-
-[Кодекс поведения](CODE_OF_CONDUCT.md) · [Как помочь](CONTRIBUTING.md) · [Политика безопасности](SECURITY.md) · [Подпись кода](CODE_SIGNING.md) · [Доступность](ACCESSIBILITY.md) · [Поддержка](SUPPORT.md) · [Вики](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Home)
-
-## Отказ от ответственности
-
-Этот проект предназначен только для **вашей собственной** учётной записи Steam. Накрутка игрового времени и открытие достижений могут противоречить духу Соглашения подписчика Steam и правилам отдельных игр. Никогда не используйте его с играми, защищёнными античитом. Используйте на свой страх и риск. Проект не связан с Valve Corporation. Steam и логотип Steam являются товарными знаками Valve Corporation.
-
-## Лицензия
+# Лицензия
 
 [MIT](../../../LICENSE) — юридическую силу имеет только английский текст лицензии.
 
 Готовая программа на Python содержит также PySide6 (LGPLv3) и PySide6-Fluent-Widgets (GPLv3), поэтому распространяется на условиях GPLv3. Исходный код в этом репозитории остаётся под MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+
+<sub>Это перевод. Основной считается английская версия.</sub>

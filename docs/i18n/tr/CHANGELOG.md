@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.4] – 2026-12-31
+
+### Değiştirildi – GitHub'da bir bakışta okunan yeni ana sayfa
+- **Her özelliğe bir büyük resim:** GitHub'daki ana sayfa tüm dillerde yeniden yazıldı. Her özelliğin kısa bir metni ve tıklamadan okunabilen bir resmi var. Steam'in kuralları, sorumluluk ve lisans en üstte tek bir kutuda.
+- **Hikâyenin tamamı:** ayrı bir sayfa, bir satır metnin nasıl bu programa dönüştüğünü resimlerle anlatıyor. Tüm sürümlerin listesi de artık kendi sayfasında.
+- **Derli toplu ana klasör:** 34 öğeden 18'e. Eski başlatma dosyaları `start.bat` ve `start.sh` artık yok; hazır indirmelerin onlara ihtiyacı yok.
+
 ## [3.7.3] – 2026-12-31
 
 ### Yeni – Telefonla Steam girişi yeniden çalışıyor, sona ermeden önce uyarıyla

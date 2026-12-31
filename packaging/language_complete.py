@@ -99,11 +99,15 @@ def github(code: str) -> list[str]:
 
 
 def readme(code: str) -> list[str]:
-    """What a dialect has on GitHub: its README, and a line in the README of its language that leads there."""
-    own, page = DOCS / code / "README.md", f"{code}/README.md)"
-    out = [f"docs/i18n/{page[:-1]}: v{v} is missing" for v in sorted(versions(ROOT / "README.md") - versions(own))]
+    """What a dialect has on GitHub: its README with the roadmap, and a line in the README of its language that leads there."""
+    out: list[str] = []
+    for name in ("README.md", "ROADMAP.md"):
+        own = DOCS / code / name
+        out += translated(english(name), own)
+        out += [f"docs/i18n/{code}/{name}: v{v} is missing" for v in sorted(versions(english(name)) - versions(own))]
+    page = f"{code}/README.md)"
     parent = next((row.get("dialect_of") for row in languages.catalog() if row["code"] == code), "") or languages.RESERVE
-    return translated(ROOT / "README.md", own) + out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
+    return out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
 
 
 def pictures(code: str) -> list[str]:
@@ -185,7 +189,7 @@ def discord(code: str) -> list[str]:
 PLACES: dict[str, Callable[[str], list[str]]] = {
     "program": program,                         # languages/<code>.json with the Setups; packaging/setup_languages/<code>.isl if Inno Setup has none
     "github": github,                           # docs/i18n/<code>/: README, change logs and every other page; the rows of languages
-    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and nothing else there
+    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and ROADMAP.md, nothing else there
     "pictures": pictures,                       # docs/screenshots/<code>/ for the README
     "privacy": privacy,                         # docs/PRIVACY-*.md
     "wiki": wiki,                               # docs/wiki/<code>-*.md, the side bar, the start pages, the help for AI assistants

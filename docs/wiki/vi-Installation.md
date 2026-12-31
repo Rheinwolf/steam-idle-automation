@@ -16,7 +16,7 @@ Mở [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) và
 | Linux arm64 | tương tự, với `arm64` | |
 | Android | `…-Android.apk` | ứng dụng điện thoại, xem [Điều khiển từ điện thoại](vi-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | cài bằng Sideloadly |
-| Mã nguồn | `steam-idle-automation-….zip` | khởi động bằng `start.bat` / `./start.sh` |
+| Mã nguồn | `steam-idle-automation-….zip` | khởi động bằng `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | plugin cho Decky Loader, đừng giải nén, xem [Steam Deck](vi-Phone-Remote#steam-deck-435) |
 
 **Setup hay Portable?** Setup = được cài như mọi chương trình khác, có mục trong menu Start và trình gỡ cài đặt. Portable = một tệp bạn đặt đâu cũng được (cả USB); xóa nó là xong.

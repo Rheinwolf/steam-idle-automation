@@ -18,6 +18,10 @@ def block(folder):
     return found[0] if len(found) == 1 else None
 
 
+def pictures_of(page):
+    return [(page.parent / src).resolve() for src in re.findall(r'<img src="([^"]+)"', page.read_text(encoding="utf-8"))]
+
+
 class ReadmeBadgesTest(unittest.TestCase):
     def test_every_language_shows_the_same_badges(self):
         english = block(ROOT)
@@ -48,17 +52,26 @@ class ReadmeBadgesTest(unittest.TestCase):
         self.assertFalse([url for url in stable if "semver" in url or "prerelease" in url])
 
     def test_every_language_has_its_own_pictures(self):
-        scenes = {"playtime", "achievements", "free-packages", "statistics", "designs"}
+        scenes = {"playtime", "achievements", "free-packages", "library", "friends", "statistics", "designs", "android", "iphone", "browser", "assistants"}
         for folder in [ROOT, *TRANSLATIONS]:
             language = "en" if folder == ROOT else folder.name
             with self.subTest(language):
-                text = (folder / "README.md").read_text(encoding="utf-8")
-                pictures = [folder / src for src in re.findall(r'<img src="([^"]+)"', text)]
+                pictures = pictures_of(folder / "README.md")
                 self.assertEqual([p for p in pictures if not p.is_file()], [])
-                self.assertIn(ROOT / "assets" / "icon.png", [p.resolve() for p in pictures])
+                self.assertIn(ROOT / "assets" / "banner.webp", pictures)
                 own = ROOT / "docs" / "screenshots" / language
-                self.assertEqual({p.resolve() for p in pictures if p.suffix == ".webp"},
-                                 {own / f"{scene}.webp" for scene in scenes})
+                self.assertEqual({p for p in pictures if ROOT / "docs" / "screenshots" in p.parents}, {own / f"{scene}.webp" for scene in scenes})
+
+    def test_history_has_the_same_stops_and_pictures_in_every_language(self):
+        def stops(page):
+            return re.findall(r"^## (\d+\.\d+\.\d+) · ", page.read_text(encoding="utf-8"), re.M)
+        english = ROOT / "docs" / "HISTORY.md"
+        self.assertGreater(len(stops(english)), 15)
+        for page in [english, *sorted((ROOT / "docs" / "i18n").glob("*/HISTORY.md"))]:
+            with self.subTest(page=str(page.relative_to(ROOT))):
+                self.assertEqual(stops(page), stops(english))
+                self.assertEqual([p.stem for p in pictures_of(page)], [f"v{stop}" for stop in stops(page)])
+                self.assertEqual([p for p in pictures_of(page) if not p.is_file()], [])
 
 
 if __name__ == "__main__":

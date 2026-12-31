@@ -114,7 +114,7 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     from steam_idle.freepackages import CLAIM_CLAIMING, CLAIM_OK, FreeItem
     from steam_idle.qt_ui import font_use, list_pictures, rank_view, window as qw
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
-    from PySide6.QtGui import QColor
+    from PySide6.QtGui import QColor, QCursor
     names = {FIRST + i: g[0] for i, g in enumerate(GAMES)} | {FIRST + 500 + i: f[0] for i, f in enumerate(FREE)}
     made: dict = {}
 
@@ -144,6 +144,7 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     win = qw.MainWindow(settings, t)
     win.live.post = win.live.ask = win.live.load = lambda *_a, **_k: None
     win.resize(*SIZE)
+    QCursor.setPos(SIZE[0] // 2, SIZE[1] + 40)        # not in the corner, where a mirrored window has its close button
     win.show()
 
     def wait(seconds: float) -> None:

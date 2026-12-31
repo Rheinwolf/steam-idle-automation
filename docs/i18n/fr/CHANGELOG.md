@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Modifié – Une nouvelle page d'accueil sur GitHub, lisible d'un coup d'œil
+- **Une grande image par fonction :** la page d'accueil sur GitHub est réécrite dans toutes les langues. Chaque fonction a un texte court et une image lisible sans clic. Les règles de Steam, la responsabilité et la licence sont réunies dans un encadré tout en haut.
+- **Toute l'histoire :** une page à part raconte en images comment une ligne de texte est devenue ce programme. La liste de toutes les versions a elle aussi sa propre page.
+- **Un dossier principal rangé :** de 34 éléments à 18. Les anciens fichiers de démarrage `start.bat` et `start.sh` ont disparu ; les téléchargements prêts à l'emploi n'en ont pas besoin.
+
 ## [3.7.3] – 2026-12-31
 
 ### Nouveau – La connexion à Steam avec le téléphone fonctionne à nouveau, avec un avertissement avant la fin

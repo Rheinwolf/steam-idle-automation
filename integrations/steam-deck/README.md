@@ -2,7 +2,7 @@
 
 A plugin for [Decky Loader](https://decky.xyz/): shows in Game Mode what Steam Idle Automation is doing on your PC, starts and stops it and tells you when something is finished. The idling itself happens on the PC.
 
-**Install and use:** see the [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/Phone-Remote#steam-deck-435) (22 languages). The ZIP is attached to every [release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest).
+**Install and use:** see the [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/Phone-Remote#steam-deck-192) (22 languages). The ZIP is attached to every [release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest).
 
 **Needs** version 1.2.2 or newer of the PC program with the phone remote switched on. The reason for a pause is shown from 1.9.2 on.
 
