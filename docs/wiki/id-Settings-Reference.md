@@ -91,9 +91,6 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `font_sample_size` | `22` | Font – Teks uji Anda (px) (3.6.6) |
 | `font_sample_list` | `false` | Font – Juga di daftar (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom daftar dan seluruh jendela dalam persen, menu dengan namanya |
-| `qt_list_same` | `true` | Daftar sama tinggi di setiap mode (disarankan) (3.0.5) |
-| `qt_list_where` | `modes` | Daftar mana yang berbagi tinggi: `modes` = Waktu bermain, Pencapaian, Free Packages / `all` = Semua halaman dengan daftar besar (3.0.5) |
-| `qt_list_rows` | `0` | Baris yang ditampilkan paling banyak (0 = sebanyak yang muat), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Langkah zoom pas pada baris utuh (disarankan) (3.0.5) |
 | `qt_zoom_rows` | `1` | Baris lebih banyak atau lebih sedikit per langkah zoom (1 disarankan), 1–5 (3.0.5) |
 | `review_top` | 8 | Kilas balik tahunan: Game di daftar tugas (3–12) (Python, 1.9.8) |

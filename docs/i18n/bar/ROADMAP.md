@@ -383,3 +383,4 @@ A jede Version mid dem, wos's brocht hod. De Oanzlheitn stengan im [Änderungspr
 | 3.7.3 | Steam-Omeidung übers Handy geht wieda, mit Vorwarnung vorm Oblaffa | ✅ |
 | 3.7.4 | A neie Startseitn auf GitHub, auf oan Blick lesbar | ✅ |
 | 3.7.5 | Steam-Level und Sammlkartn findn deine Obzeichn wieda | ✅ |
+| 3.7.6 | Jede Listn fuit as Fensta, wurscht wia groß des is | ✅ |

@@ -91,9 +91,6 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `font_sample_size` | `22` | Czcionki – Twój tekst próbny (px) (3.6.6) |
 | `font_sample_list` | `false` | Czcionki – Także na liście (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): powiększenie list i całego okna w procentach, menu z nazwami |
-| `qt_list_same` | `true` | Listy tej samej wysokości w każdym trybie (zalecane) (3.0.5) |
-| `qt_list_where` | `modes` | Które listy mają wspólną wysokość: `modes` = Czas gry, osiągnięcia, darmowe pakiety / `all` = Wszystkie strony z dużą listą (3.0.5) |
-| `qt_list_rows` | `0` | Najwięcej widocznych wierszy (0 = ile się zmieści), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Kroki powiększenia dopasowują się do całych wierszy (zalecane) (3.0.5) |
 | `qt_zoom_rows` | `1` | Wierszy więcej lub mniej na krok powiększenia (1 zalecane), 1–5 (3.0.5) |
 | `review_top` | 8 | Podsumowanie roku: Gry na liście zadań (3–12) (Python, 1.9.8) |

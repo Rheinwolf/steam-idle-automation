@@ -91,9 +91,6 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `font_sample_size` | `22` | Fontes – Seu texto de teste (px) (3.6.6) |
 | `font_sample_list` | `false` | Fontes – Também na lista (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom das listas e da janela inteira em por cento, menu com os nomes |
-| `qt_list_same` | `true` | Listas da mesma altura em todos os modos (recomendado) (3.0.5) |
-| `qt_list_where` | `modes` | Quais listas compartilham a altura: `modes` = Tempo de jogo, conquistas, pacotes grátis / `all` = Todas as páginas com uma lista grande (3.0.5) |
-| `qt_list_rows` | `0` | Máximo de linhas visíveis (0 = quantas couberem), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Os passos de zoom encaixam em linhas inteiras (recomendado) (3.0.5) |
 | `qt_zoom_rows` | `1` | Linhas a mais ou a menos por passo de zoom (1 recomendado), 1–5 (3.0.5) |
 | `review_top` | 8 | Retrospectiva do ano: Jogos na lista de tarefas (3–12) (Python, 1.9.8) |

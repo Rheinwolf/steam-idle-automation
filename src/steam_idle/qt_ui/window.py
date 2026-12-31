@@ -34,7 +34,7 @@ from .font_dice import FontDice
 from .glow import GlowOverlay
 from .late_pages import LatePages, Slot
 from .list_pictures import Pictures
-from .list_size import MOST_ROWS, SCOPES, ListSizes
+from .list_size import ListSizes
 from .live import ACHIEVEMENTS, PLAYTIME, Live
 from .log_page import LogPage
 from .overview_page import OverviewPage
@@ -150,9 +150,6 @@ class LookSettingsPage(ScrollArea):
         zoom.addSettingCard(card)
         lay.addWidget(zoom)
         size = ExpandGroupSettingCard(FIF.ALIGNMENT, t("qt_list_size"), t("qt_list_size_hint"), body)
-        size.addGroupWidget(self._switch_row(size, "qt_list_same", "qt_list_same"))
-        size.addGroupWidget(self._combo_row(size, "qt_list_where", "qt_list_where", SCOPES))
-        size.addGroupWidget(self._spin_row(size, "qt_list_rows", "qt_list_rows", 0, MOST_ROWS, 0))
         size.addGroupWidget(self._switch_row(size, "qt_zoom_snap", "qt_zoom_snap"))
         size.addGroupWidget(self._spin_row(size, "qt_zoom_rows", "qt_zoom_rows", 1, 5, 1))
         size.addGroupWidget(self._switch_row(size, "qt_scroll_snap", "qt_scroll_snap", on_value="row", off_value="pixel"))
@@ -864,8 +861,6 @@ class MainWindow(FluentWindow):
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows", "qt_scroll_style", "qt_row_cache",
                     "row_numbers"):
             self._pages_look()
-        elif attr in ("qt_list_same", "qt_list_where", "qt_list_rows"):
-            self.sizes.apply()
         elif attr in ("qt_list_zoom", "qt_zoom_snap"):
             self.overview.apply_look()
             for name in ("stats", "chat"):

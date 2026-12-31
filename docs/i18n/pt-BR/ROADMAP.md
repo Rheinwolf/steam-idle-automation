@@ -383,3 +383,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.7.3 | O login na Steam pelo celular funciona de novo, com aviso antes de expirar | ✅ |
 | 3.7.4 | Uma nova página inicial no GitHub, legível de relance | ✅ |
 | 3.7.5 | O nível Steam e as cartas voltam a encontrar suas insígnias | ✅ |
+| 3.7.6 | Cada lista preenche a janela, seja qual for o tamanho | ✅ |

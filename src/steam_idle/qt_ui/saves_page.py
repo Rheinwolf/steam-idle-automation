@@ -273,7 +273,7 @@ class SavesPage(QWidget):
         root.addWidget(self.games, 1)
         root.addWidget(self.backups, 1)
         for made in (self.games, self.backups):
-            win.sizes.add("saves", self, made.room, made.table)
+            win.sizes.add(made.room)
 
         self.bars = {GAMES: QWidget(self), BACKUPS: QWidget(self)}
         for tab, parts in {

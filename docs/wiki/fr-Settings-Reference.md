@@ -91,9 +91,6 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `font_sample_size` | `22` | Polices – Ton texte d'essai (px) (3.6.6) |
 | `font_sample_list` | `false` | Polices – Aussi dans la liste (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9) : zoom des listes et de toute la fenêtre en pour cent, menu avec ses noms |
-| `qt_list_same` | `true` | Listes de même hauteur dans chaque mode (recommandé) (3.0.5) |
-| `qt_list_where` | `modes` | Listes qui partagent la hauteur: `modes` = Temps de jeu, succès, packs gratuits / `all` = Toutes les pages avec une grande liste (3.0.5) |
-| `qt_list_rows` | `0` | Lignes affichées au maximum (0 = autant que possible), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Les crans de zoom s'alignent sur des lignes entières (recommandé) (3.0.5) |
 | `qt_zoom_rows` | `1` | Lignes en plus ou en moins par cran de zoom (1 recommandé), 1–5 (3.0.5) |
 | `review_top` | 8 | Bilan de l’année: Jeux dans la liste des missions (3–12) (Python, 1.9.8) |

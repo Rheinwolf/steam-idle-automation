@@ -91,9 +91,6 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `font_sample_size` | `22` | Lettertypen – Jouw testtekst (px) (3.6.6) |
 | `font_sample_list` | `false` | Lettertypen – Ook in de lijst (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom van de lijsten en van het hele venster in procent, menu met namen |
-| `qt_list_same` | `true` | Lijsten in elke modus even hoog (aanbevolen) (3.0.5) |
-| `qt_list_where` | `modes` | Welke lijsten de hoogte delen: `modes` = Speeltijd, prestaties, gratis pakketten / `all` = Alle pagina's met een grote lijst (3.0.5) |
-| `qt_list_rows` | `0` | Maximaal zichtbare rijen (0 = zoveel als passen), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Zoomstappen klikken vast op hele rijen (aanbevolen) (3.0.5) |
 | `qt_zoom_rows` | `1` | Rijen meer of minder per zoomstap (1 aanbevolen), 1–5 (3.0.5) |
 | `review_top` | 8 | Jaaroverzicht: Spellen op de takenlijst (3–12) (Python, 1.9.8) |

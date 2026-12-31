@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.7.6] – 2026-12-31
+
+### Modificato – Ogni elenco riempie la finestra, qualunque sia la sua dimensione
+- **Basta spazio morto:** ogni grande elenco arriva ora fino al bordo inferiore, in Tempo di gioco, Achievement, Free Packages e in tutte le altre pagine, con qualsiasi dimensione della finestra. Finora la pagina più piena dettava l’altezza alle altre, e sotto restava terra incolta.
+- **Lo zoom resta dentro:** più grande o più piccolo cambia solo righe, testo e immagini. La cornice dell’elenco non si muove. Le righe continuano a non essere mai tagliate.
+- **Tre opzioni in meno:** stessa altezza, quali elenchi la condividono e il numero fisso di righe non ci sono più. I vecchi valori nelle tue impostazioni non fanno più nulla.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

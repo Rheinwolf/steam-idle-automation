@@ -91,9 +91,6 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `font_sample_size` | `22` | Phông chữ – Văn bản thử của bạn (px) (3.6.6) |
 | `font_sample_list` | `false` | Phông chữ – Cả trong danh sách (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): thu phóng danh sách và cả cửa sổ tính bằng phần trăm, menu kèm tên |
-| `qt_list_same` | `true` | Danh sách cao bằng nhau ở mọi chế độ (khuyên dùng) (3.0.5) |
-| `qt_list_where` | `modes` | Những danh sách nào dùng chung chiều cao: `modes` = Thời gian chơi, thành tựu, Free Packages / `all` = Mọi trang có danh sách lớn (3.0.5) |
-| `qt_list_rows` | `0` | Số dòng tối đa được hiện (0 = vừa bao nhiêu hiện bấy nhiêu), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Bước thu phóng bám theo dòng nguyên vẹn (khuyên dùng) (3.0.5) |
 | `qt_zoom_rows` | `1` | Số dòng thêm hoặc bớt mỗi bước thu phóng (khuyên dùng 1), 1–5 (3.0.5) |
 | `review_top` | 8 | Nhìn lại cả năm: Số game trong danh sách trực (3–12) (Python, 1.9.8) |

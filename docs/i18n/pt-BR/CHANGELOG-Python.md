@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.6] – 2026-12-31
+
+### Alterado – Cada lista preenche a janela, seja qual for o tamanho
+- **Chega de espaço morto:** cada lista grande agora vai até a borda inferior, em Tempo de jogo, Conquistas, Free Packages e em todas as outras páginas, em qualquer tamanho de janela. Até agora a página mais cheia ditava a altura das outras, e embaixo sobrava um terreno baldio.
+- **O zoom fica do lado de dentro:** maior ou menor muda só linhas, texto e imagens. A moldura da lista não se mexe. As linhas continuam nunca sendo cortadas.
+- **Três opções a menos:** mesma altura, quais listas a dividem e o número fixo de linhas saíram. Valores antigos nas suas configurações não fazem mais nada.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.6] – 2026-12-31
+
+### Diubah – Setiap daftar memenuhi jendela, berapa pun ukurannya
+- **Tidak ada lagi lahan kosong:** setiap daftar besar kini mencapai tepi bawah, di Waktu bermain, Pencapaian, Free Packages, dan semua halaman lain, pada setiap ukuran jendela. Sebelumnya halaman terpenuh menentukan tinggi yang lain, dan ruang di bawahnya terbengkalai.
+- **Zoom tetap di dalam bingkai:** lebih besar atau lebih kecil hanya mengubah baris, teks, dan gambar. Bingkai daftar tidak bergerak. Baris tetap tidak pernah terpotong.
+- **Berkurang tiga opsi:** tinggi yang sama, daftar mana yang berbagi tinggi, dan jumlah baris tetap sudah dihapus. Nilai lama di pengaturanmu tidak berpengaruh lagi.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

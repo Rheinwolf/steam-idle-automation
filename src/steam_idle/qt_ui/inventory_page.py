@@ -352,7 +352,7 @@ class InventoryPage(QWidget):
         self.table = self.items.table
         root.addWidget(self.stack, 1)
         for made in (self.items, self.games, self.sold):
-            win.sizes.add("inventory", self, made.room, made.table)
+            win.sizes.add(made.room)
 
         self.status = self._caption("")
         root.addWidget(self.status)
