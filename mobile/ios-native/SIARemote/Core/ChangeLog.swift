@@ -31,7 +31,7 @@ enum ChangeLog {
 
     static func path(_ kind: String, _ language: String) -> String {
         let file = files[kind] ?? "CHANGELOG.md"
-        return language == "en" ? file : "docs/i18n/\(language)/\(file)"
+        return language == "en" ? (kind == shared ? "" : "docs/") + file : "docs/i18n/\(language)/\(file)"
     }
 
     // MARK: - versions
@@ -63,7 +63,7 @@ enum ChangeLog {
     /// Without the sentence that only points to the shared log and, unless wanted, without the test lines.
     static func tidy(_ text: String, tests: Bool) -> String {
         text.split(separator: "\n", omittingEmptySubsequences: false).filter { line in
-            let pointer = line.contains("](CHANGELOG.md)") && !(line.first.map { "-# ".contains($0) } ?? false)
+            let pointer = line.contains("CHANGELOG.md)") && !(line.first.map { "-# ".contains($0) } ?? false)
             return !pointer && (tests || !line.hasPrefix("- **") || line.prefixMatch(of: #/- \*\*[^*]{1,30}\*\*\s*[:：]?\s*\+\d/#) == nil)
         }
         .joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)

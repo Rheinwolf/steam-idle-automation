@@ -22,7 +22,7 @@ def main() -> None:
     a.add_argument("--port", type=int, default=18791)
     a.add_argument("apks", nargs="+", metavar="VERSION=APK")
     args = a.parse_args()
-    files = {f"/main/{p.relative_to(ROOT).as_posix()}": p.read_bytes() for where in ("", "docs/i18n/*/") for p in ROOT.glob(where + "CHANGELOG*.md")}
+    files = {f"/main/{p.relative_to(ROOT).as_posix()}": p.read_bytes() for where in ("", "docs/", "docs/i18n/*/") for p in ROOT.glob(where + "CHANGELOG*.md")}
     releases = {}
     apks = {str(p): p for p in (ROOT / "mobile/android-native").rglob("*.apk")}  # it serves no other files
     for version, path in (x.split("=", 1) for x in args.apks):

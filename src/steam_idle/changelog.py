@@ -1,6 +1,6 @@
 """The change log inside the program (v1.7.1): every version, in the language of the program.
 
-The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``). They are
+The change logs lie translated in the repository (``docs/i18n/<language>/CHANGELOG*.md``; English: ``CHANGELOG.md``, the others in ``docs/``). They are
 read from the tag of the version in question, kept in the cache folder (loaded in the background as
 soon as a version is known, :func:`keep`) and put together here: per
 version first what everybody got, then what only this program got. Without a translation the
@@ -64,7 +64,7 @@ class Loaded:
 
 
 def file_path(kind: str, language: str) -> str:
-    return f"docs/i18n/{language}/{FILES[kind]}" if language in LANGUAGES else FILES[kind]
+    return f"docs/i18n/{language}/{FILES[kind]}" if language in LANGUAGES else f"{'' if kind == SHARED else 'docs/'}{FILES[kind]}"
 
 
 # -- read ------------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ def parse(text: str) -> dict[str, tuple[str, str]]:
 def tidy(text: str, tests: bool = False) -> str:
     """Without the sentence that only points to the shared log and, unless wanted, without the test lines."""
     lines = [line for line in text.splitlines()
-             if not ("](CHANGELOG.md)" in line and not line.startswith(("-", "#", " ")))
+             if not ("CHANGELOG.md)" in line and not line.startswith(("-", "#", " ")))
              and (tests or not _TESTS_RE.match(line))]
     kept = "\n".join(lines).strip()
     return _LINK_RE.sub(lambda m: m.group(0) if m.group(2).startswith("https://") else m.group(1), kept)

@@ -159,7 +159,7 @@ def resolve_data_dir(mode: Optional[str] = None, custom_dir: str = "",
 
     * ``documents`` (default): ``Documents\\Steam Idle Automation`` – shared by
       Installer, Portable EXE and source runs alike.
-    * ``local``: next to the executable / ``start.bat`` (falls back to ``documents``
+    * ``local``: next to the executable / ``python -m steam_idle.entry`` (falls back to ``documents``
       if that folder is read-only, e.g. under ``Program Files``).
     * ``appdata``: ``%APPDATA%\\Steam Idle Automation`` (Windows) / ``~/.config/…``.
     * ``custom``: user-picked folder path.

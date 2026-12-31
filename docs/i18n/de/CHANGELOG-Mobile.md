@@ -1,8 +1,12 @@
 # Änderungsprotokoll – SIA: Remote Control (Handy-App, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Deutsch
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Deutsch
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
+
+## [3.7.4] – 2026-12-31
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 
 ## [3.7.3] – 2026-12-31
 

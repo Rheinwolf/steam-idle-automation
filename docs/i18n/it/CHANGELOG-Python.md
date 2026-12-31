@@ -1,8 +1,14 @@
 # Registro delle modifiche – Steam Idle Automation (App desktop)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Italiano
+> 🌍 [English](../../CHANGELOG-Python.md) · Italiano
 
 Una versione assente qui non contiene modifiche a questo programma.
+
+## [3.7.4] – 2026-12-31
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

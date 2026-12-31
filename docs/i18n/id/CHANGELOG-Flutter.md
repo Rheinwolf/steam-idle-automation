@@ -1,6 +1,6 @@
 # Catatan perubahan – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Bahasa Indonesia
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Bahasa Indonesia
 
 Kedua program berbagi satu nomor versi dan datang dalam rilis yang sama. Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 

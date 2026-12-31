@@ -1,8 +1,14 @@
 # บันทึกการเปลี่ยนแปลง – Steam Idle Automation (แอปเดสก์ท็อป)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · ไทย
+> 🌍 [English](../../CHANGELOG-Python.md) · ไทย
 
 เวอร์ชันที่ไม่อยู่ในนี้คือไม่มีการเปลี่ยนแปลงในโปรแกรมนี้
+
+## [3.7.4] – 2026-12-31
+
+ไม่มีการเปลี่ยนแปลงเฉพาะตัว – ดู [บันทึกการเปลี่ยนแปลงร่วม](CHANGELOG.md)
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

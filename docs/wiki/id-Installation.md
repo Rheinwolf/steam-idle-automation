@@ -16,7 +16,7 @@ Buka [Rilis](https://github.com/Rheinwolf/steam-idle-automation/releases) dan un
 | Linux arm64 | sama, dengan `arm64` | |
 | Android | `…-Android.apk` | aplikasi HP, lihat [Remote HP](id-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | pasang dengan Sideloadly |
-| Kode sumber | `steam-idle-automation-….zip` | mulai dengan `start.bat` / `./start.sh` |
+| Kode sumber | `steam-idle-automation-….zip` | mulai dengan `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | plugin untuk Decky Loader, jangan diekstrak, lihat [Steam Deck](id-Phone-Remote#steam-deck-435) |
 
 **Setup atau Portable?** Setup = dipasang seperti program lain, dengan entri menu Start dan penghapus pemasangan. Portable = satu file yang bisa kamu taruh di mana saja (di flashdisk juga); hapus dan selesai.

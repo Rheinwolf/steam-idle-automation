@@ -16,7 +16,7 @@
 | Linux arm64 | वही, `arm64` के साथ | |
 | Android | `…-Android.apk` | फ़ोन ऐप, देखें [फ़ोन रिमोट](hi-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | Sideloadly से इंस्टॉल करें |
-| सोर्स कोड | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` से चलाएँ |
+| सोर्स कोड | `steam-idle-automation-….zip` | `PYTHONPATH=src python -m steam_idle.entry` से चलाएँ |
 | Steam Deck | `…-Steam-Deck.zip` | Decky Loader का प्लगइन, अनज़िप न करें, देखें [Steam Deck](hi-Phone-Remote#steam-deck-435) |
 
 **Setup या Portable?** Setup = किसी भी प्रोग्राम की तरह इंस्टॉल होता है, स्टार्ट मेनू एंट्री और अनइंस्टॉलर के साथ। Portable = एक फ़ाइल जिसे कहीं भी (USB स्टिक पर भी) रख सकते हैं; मिटाइए और ख़त्म।

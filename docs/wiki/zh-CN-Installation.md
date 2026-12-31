@@ -16,7 +16,7 @@
 | Linux arm64 | 同上，带 `arm64` | |
 | Android | `…-Android.apk` | 手机应用，见[手机遥控](zh-CN-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | 用 Sideloadly 安装 |
-| 源代码 | `steam-idle-automation-….zip` | 用 `start.bat` / `./start.sh` 启动 |
+| 源代码 | `steam-idle-automation-….zip` | 用 `PYTHONPATH=src python -m steam_idle.entry` 启动 |
 | Steam Deck | `…-Steam-Deck.zip` | Decky Loader 插件，不要解压，见[Steam Deck](zh-CN-Phone-Remote#steam-deck-435) |
 
 **Setup 还是 Portable？** Setup = 像普通程序一样安装，带开始菜单项和卸载程序。Portable = 一个可以放在任何地方（包括 U 盘）的文件；删掉就没了。

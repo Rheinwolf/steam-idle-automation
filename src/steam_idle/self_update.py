@@ -22,7 +22,7 @@ Three kinds of copies:
   into a temp folder at every start. An all-users installation (Program Files) is locked for normal
   programs: since v1.5.0 the program starts itself once more with admin rights (one Windows
   question), and that helper swaps the files (``--apply-update``).
-* **source** – running from the source code (``start.bat``): no swap, the
+* **source** – running from the source code (``python -m steam_idle.entry``): no swap, the
   release page opens instead.
 """
 

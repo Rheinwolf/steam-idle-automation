@@ -1,6 +1,6 @@
 # تبدیلیاں – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · اردو
+> 🌍 [English](../../CHANGELOG-Flutter.md) · اردو
 
 دونوں پروگراموں کا ورژن نمبر ایک ہے اور وہ ایک ہی ریلیز میں آتے ہیں۔ جو ورژن یہاں نہیں ہے، اس میں اس پروگرام کی کوئی تبدیلی نہیں۔
 

@@ -20,15 +20,15 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 - `<FINGERPRINT>`: SHA-256 of the PC's certificate (DER), base64url without padding (43 characters). The app accepts only this certificate (pinning).
 - `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
 - *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
-- Not in the home network, or is a VPN in the way? With *At home and on the road* the QR code on the PC pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-510).
-- Since 2.5.7 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-495).
+- Not in the home network, or is a VPN in the way? With *At home and on the road* the QR code on the PC pairs through the mailbox, see [Pairing from anywhere](#pairing-from-anywhere-272).
+- Since 2.5.7 the code and the secret only let a phone *in*. The phone then brings a key of its own, which can be taken away from it alone, see [Phones and rights](#phones-and-rights-257).
 
 ## Transport and security
 
 - **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 0.7.7. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
-- On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-459)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
+- On the road use the **mailbox** (see [On the road](#on-the-road-the-mailbox-216)) or **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
 - Every `/api/v1/*` call except `ping` and `cert` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
 - After **10 wrong codes** from one address, that address gets `429` for **60 seconds**.
 - CORS: `/api/` answers `OPTIONS` preflights and sends `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Headers: Authorization, Content-Type`, `Access-Control-Allow-Methods: GET, POST, OPTIONS`. (The code is still required; CORS only lets a client from another origin ask.)
@@ -1277,7 +1277,7 @@ working with the shared code and has the rights of `remote_new_role`.
 | `{"do": "rename", "id", "name"}` | admin | another name; an empty one brings the phone's own back |
 | `{"do": "role", "id", "role"}` | admin | other rights |
 | `{"do": "remove", "id"}` | admin | signs that phone off; the ID `shared` renews the shared code |
-| `{"do": "invite", "role", "minutes", "count"}` (2.8.8) | admin | makes an [invitation](#pairing-from-anywhere-510) for another phone |
+| `{"do": "invite", "role", "minutes", "count"}` (2.8.8) | admin | makes an [invitation](#pairing-from-anywhere-272) for another phone |
 | `{"do": "invite_end"}` (2.8.8) | admin | makes the invitation invalid |
 
 A phone in the list: `{"id", "name", "own_name", "model", "os", "patch", "app", "role", "paired", "seen", "way"}`. `patch` is empty when the phone did not say it. `seen` and `paired`
@@ -1354,7 +1354,7 @@ Errors are `{"ok": false, "error", "code"}` with `invalid` (400), `only_admin` a
 
 The PC is the post office: it hands sealed letters on and cannot open those between two phones. Announced as `chat` in
 `capabilities`, only on an encrypted line and while the messenger is switched on. Every device is one member: the PC has the ID
-`pc`, a phone its ID from [Phones and rights](#phones-and-rights-495). A client with the shared code cannot take part (`403`).
+`pc`, a phone its ID from [Phones and rights](#phones-and-rights-257). A client with the shared code cannot take part (`403`).
 
 | Call | Body | Answer |
 | --- | --- | --- |
@@ -1554,7 +1554,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### The letter
 
-`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 2.5.7 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox. A phone that was never paired can only make a valid letter with an [invitation](#pairing-from-anywhere-510), and only to be paired.
+`0x01 | nonce (12 bytes) | AES-256-GCM ciphertext and tag`. Keys: `HKDF-SHA256(key, salt = SHA-256(pairing secret), info = "sia-relay-v1|up")` for phone → PC, `…|down` for PC → phone. Additional data: `sia-relay-v1|ask` for a question, `sia-relay-v1|answer|` + the nonce of the question for its answer, so an answer cannot be passed off as another one. Since 2.5.7 a phone with a key of its own puts its own secret in the place of the pairing secret, also for finding the PC again and for the proof of `cert`. The pairing secret never travels through the mailbox. A phone that was never paired can only make a valid letter with an [invitation](#pairing-from-anywhere-272), and only to be paired.
 
 ```json
 { "v": 1, "t": 1766500000, "m": "POST", "p": "/api/v1/action", "b": { "action": "playtime_stop" } }
@@ -1565,7 +1565,7 @@ An iPhone sleeps and cannot hold a line. If the owner of the mailbox adds the th
 
 ### Pairing from anywhere (2.7.2)
 
-*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 2.8.8, an [admin phone](#phones-and-rights-495) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
+*Settings → Phone remote → At home and on the road*, `steam-idle relay pair` or, since 2.8.8, an [admin phone](#phones-and-rights-257) makes an **invitation** and shows it as a QR code. It needs a mailbox of version 3.
 
 ```
 https://<mailbox>/#a=<access>&i=<key>

@@ -16,7 +16,7 @@
 | Linux arm64 | aynısı `arm64` ile | |
 | Android | `…-Android.apk` | telefon uygulaması, bkz. [Telefon kumandası](tr-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | Sideloadly ile kurun |
-| Kaynak kod | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` ile başlatın |
+| Kaynak kod | `steam-idle-automation-….zip` | `PYTHONPATH=src python -m steam_idle.entry` ile başlatın |
 | Steam Deck | `…-Steam-Deck.zip` | Decky Loader eklentisi, açmadan kullan, bkz. [Steam Deck](tr-Phone-Remote#steam-deck-435) |
 
 **Setup mı Portable mı?** Setup = her program gibi kurulur, Başlat menüsü kaydı ve kaldırıcı ile. Portable = istediğiniz yere (USB belleğe de) koyabileceğiniz tek dosya; silerseniz gider.

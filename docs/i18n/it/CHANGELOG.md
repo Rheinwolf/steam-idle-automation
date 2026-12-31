@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Modificato – Una nuova pagina iniziale su GitHub, leggibile a colpo d'occhio
+- **Una grande immagine per funzione:** la pagina iniziale su GitHub è riscritta in tutte le lingue. Ogni funzione ha un testo breve e un'immagine leggibile senza clic. Le regole di Steam, la responsabilità e la licenza stanno insieme in un riquadro in alto.
+- **Tutta la storia:** una pagina a parte racconta con immagini come una riga di testo è diventata questo programma. Anche l'elenco di tutte le versioni ha ora una pagina propria.
+- **Una cartella principale in ordine:** da 34 voci a 18. I vecchi file di avvio `start.bat` e `start.sh` non ci sono più; i download pronti non ne hanno bisogno.
+
 ## [3.7.3] – 2026-12-31
 
 ### Novità – L’accesso a Steam con il telefono funziona di nuovo, con un avviso prima della scadenza

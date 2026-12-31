@@ -1,8 +1,14 @@
 # تبدیلیاں – Steam Idle Automation (ڈیسک ٹاپ ایپ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · اردو
+> 🌍 [English](../../CHANGELOG-Python.md) · اردو
 
 جو ورژن یہاں نہیں ہے، اس میں اس پروگرام کی کوئی تبدیلی نہیں۔
+
+## [3.7.4] – 2026-12-31
+
+کوئی الگ تبدیلی نہیں – دیکھیں [تبدیلیوں کی مشترکہ فہرست](CHANGELOG.md)۔
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

@@ -8,7 +8,7 @@
 ; later, it updates the installed program in place. (Until v2.2.8 it also
 ; carried the Flutter program for the PC; an installed one is left alone.)
 ;
-; The look: a separate, animated Setup window (Flutter, installer_ui/) is
+; The look: a separate, animated Setup window (Flutter, packaging/installer_ui/) is
 ; unpacked to the temp folder and started. It shows what is installed, what
 ; gets updated (from which version to which), runs the program Setup and
 ; shows their progress live. When that window cannot start (for example on an
@@ -17,7 +17,7 @@
 ; runs (/VERYSILENT, used by tests and scripts) always use the classic path.
 ;
 ; Compile (the program Setups must already be in ..\dist, the Setup window in
-; ..\installer_ui\build\windows\x64\runner\Release):
+; installer_ui\build\windows\x64\runner\Release):
 ;   iscc /DAppVersion=1.2.4 packaging\installer_combo.iss
 ; Optional: /DPyFilesX64=N /DPyFilesArm64=N
 ; (number of program files, for the percentage on the Installing page).
@@ -28,7 +28,7 @@
 #define Base "SteamIdleAutomation-v" + AppVersion
 #define PySetupX64 Base + "-Setup.exe"
 #define PySetupArm64 Base + "-windows-arm64-Setup.exe"
-#define UiDir "..\installer_ui\build\windows\x64\runner\Release"
+#define UiDir "installer_ui\build\windows\x64\runner\Release"
 #define UiExe "sia_setup.exe"
 
 #ifndef PyFilesX64

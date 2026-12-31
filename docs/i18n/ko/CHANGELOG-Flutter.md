@@ -1,6 +1,6 @@
 # 변경 내역 – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · 한국어
+> 🌍 [English](../../CHANGELOG-Flutter.md) · 한국어
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 

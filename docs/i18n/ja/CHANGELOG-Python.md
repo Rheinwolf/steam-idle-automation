@@ -1,8 +1,14 @@
 # 変更履歴 – Steam Idle Automation (デスクトップアプリ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · 日本語
+> 🌍 [English](../../CHANGELOG-Python.md) · 日本語
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
+
+## [3.7.4] – 2026-12-31
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

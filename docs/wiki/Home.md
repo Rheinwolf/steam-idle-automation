@@ -41,6 +41,6 @@ Steam Idle Automation is **one program** for Windows, macOS and Linux, with the 
 ## More
 - [README](https://github.com/Rheinwolf/steam-idle-automation#readme) – all features in detail
 - [Downloads (latest release)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
-- [Code of Conduct](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CODE_OF_CONDUCT.md) · [Contributing](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md) · [Accessibility](https://github.com/Rheinwolf/steam-idle-automation/blob/main/ACCESSIBILITY.md) · [Support](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md)
+- [Code of Conduct](https://github.com/Rheinwolf/steam-idle-automation/blob/main/.github/CODE_OF_CONDUCT.md) · [Contributing](https://github.com/Rheinwolf/steam-idle-automation/blob/main/.github/CONTRIBUTING.md) · [Security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/.github/SECURITY.md) · [Accessibility](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/ACCESSIBILITY.md) · [Support](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md)
 
 *This wiki is kept in the repository under `docs/wiki/` and published automatically with every change. Current version: see [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*

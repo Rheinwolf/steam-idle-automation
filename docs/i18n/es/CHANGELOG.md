@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Cambiado – Una nueva página principal en GitHub, legible de un vistazo
+- **Una imagen grande por función:** la página principal en GitHub está escrita de nuevo en todos los idiomas. Cada función tiene un texto breve y una imagen que se lee sin hacer clic. Las reglas de Steam, la responsabilidad y la licencia están juntas en un recuadro arriba del todo.
+- **La historia completa:** una página propia cuenta con imágenes cómo una línea de texto se convirtió en este programa. La lista de todas las versiones también tiene ahora su propia página.
+- **Una carpeta principal ordenada:** de 34 elementos a 18. Los antiguos archivos de inicio `start.bat` y `start.sh` ya no están; las descargas listas no los necesitan.
+
 ## [3.7.3] – 2026-12-31
 
 ### Nuevo – El inicio de sesión en Steam con el móvil vuelve a funcionar, con aviso antes de caducar

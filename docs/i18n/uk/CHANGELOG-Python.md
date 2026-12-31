@@ -1,8 +1,14 @@
 # Журнал змін – Steam Idle Automation (Застосунок для ПК)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Українська
+> 🌍 [English](../../CHANGELOG-Python.md) · Українська
 
 Якщо версії тут немає, у цій програмі нічого не змінилося.
+
+## [3.7.4] – 2026-12-31
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

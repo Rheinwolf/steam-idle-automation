@@ -4,9 +4,16 @@
 
 What concerns the desktop app and the phone app together stands here **once**, newest first. What changed in only one of them is in its own change log:
 
-- 🖥️ [Desktop app](CHANGELOG-Python.md)
-- 📱 [Phone app](CHANGELOG-Mobile.md)
-- 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
+- 🖥️ [Desktop app](docs/CHANGELOG-Python.md)
+- 📱 [Phone app](docs/CHANGELOG-Mobile.md)
+- 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
+
+## [3.7.4] – 2026-12-31
+
+### Changed – A new front page on GitHub, readable at a glance
+- **One large picture per feature:** the front page on GitHub is written anew in every language. Each feature has a short text and one picture that can be read without a click. Steam's rules, liability and the license stand together in one box at the top.
+- **The whole story:** a page of its own tells with pictures how one line of text became this program. The list of all versions has moved to its own page, too.
+- **A tidy main folder:** 34 entries became 18. The old start files `start.bat` and `start.sh` are gone; the finished downloads do not need them.
 
 ## [3.7.3] – 2026-12-31
 
@@ -1382,7 +1389,7 @@ What concerns the desktop app and the phone app together stands here **once**, n
 ## [1.4.2] – 2026-12-21
 
 ### Added – New native iPhone app with Liquid Glass
-- **Native iPhone app:** the iPhone remote is now a real SwiftUI app instead of the Flutter build. On iOS 26 it uses Apple's Liquid Glass (glass cards that melt into each other, glass buttons, a tab bar that shrinks while scrolling, a status bar above the tabs); iOS 17 and 18 get frosted glass. Installing it over the old app keeps the paired PCs. Details: [phone app change log](CHANGELOG-Mobile.md).
+- **Native iPhone app:** the iPhone remote is now a real SwiftUI app instead of the Flutter build. On iOS 26 it uses Apple's Liquid Glass (glass cards that melt into each other, glass buttons, a tab bar that shrinks while scrolling, a status bar above the tabs); iOS 17 and 18 get frosted glass. Installing it over the old app keeps the paired PCs. Details: [phone app change log](docs/CHANGELOG-Mobile.md).
 - **New app icon in every look:** light, dark, tinted and the iOS 26 glass icons (clear and tinted), in Apple's Icon Composer format.
 - The PC programs are unchanged. The classic Flutter iPhone build stays in the All-Files ZIP (`-iOS-Flutter-classic.ipa`), Android keeps the Flutter app.
 

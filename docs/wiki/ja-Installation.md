@@ -16,7 +16,7 @@
 | Linux arm64 | 同じものの `arm64` 版 | |
 | Android | `…-Android.apk` | スマホアプリ、[スマホリモコン](ja-Phone-Remote)を参照 |
 | iPhone | `…-iOS-unsigned.ipa` | Sideloadly でインストール |
-| ソースコード | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` で起動 |
+| ソースコード | `steam-idle-automation-….zip` | `PYTHONPATH=src python -m steam_idle.entry` で起動 |
 | Steam Deck | `…-Steam-Deck.zip` | Decky Loader 用プラグイン、展開しないこと。[Steam Deck](ja-Phone-Remote#steam-deck-435)を参照 |
 
 **Setup と Portable どっち？** Setup = 普通のプログラムと同じようにインストールされ、スタートメニュー項目とアンインストーラーが付きます。Portable = どこにでも（USB メモリにも）置ける 1 ファイル。削除すれば消えます。

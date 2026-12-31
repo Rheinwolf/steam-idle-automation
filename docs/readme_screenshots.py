@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
 LANGS = sorted(path.stem for path in (ROOT / "languages").glob("*.json"))
-SCENES = ("playtime", "achievements", "free-packages", "statistics", "designs")
-SIZE, SCALE = (1360, 860), "1.25"
+SCENES = ("playtime", "achievements", "free-packages", "library", "friends", "statistics", "designs")
+SIZE, SCALE = (1180, 940), "1.5"      # a small window: its text is readable at the width of the README, without a click
 FIRST = 7_700_001            # no real AppIDs
 STEAM_ID = "76561190000000000"
 
@@ -114,7 +114,7 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     from steam_idle.freepackages import CLAIM_CLAIMING, CLAIM_OK, FreeItem
     from steam_idle.qt_ui import font_use, list_pictures, rank_view, window as qw
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
-    from PySide6.QtGui import QColor
+    from PySide6.QtGui import QColor, QCursor
     names = {FIRST + i: g[0] for i, g in enumerate(GAMES)} | {FIRST + 500 + i: f[0] for i, f in enumerate(FREE)}
     made: dict = {}
 
@@ -144,6 +144,7 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     win = qw.MainWindow(settings, t)
     win.live.post = win.live.ask = win.live.load = lambda *_a, **_k: None
     win.resize(*SIZE)
+    QCursor.setPos(SIZE[0] // 2, SIZE[1] + 40)        # not in the corner, where a mirrored window has its close button
     win.show()
 
     def wait(seconds: float) -> None:
@@ -182,13 +183,76 @@ def shoot(lang: str, only: tuple[str, ...]) -> None:
     def designs() -> None:
         win.open_settings("look")
 
-    steps = dict(zip(SCENES, (playtime, achievements, free_packages, statistics, designs)))
+    def over(dialog) -> None:
+        dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        opened.append(dialog)
+        dialog.show()
+
+    def library() -> None:
+        """The pile of shame, with made-up times to beat."""
+        from types import SimpleNamespace
+        from steam_idle import beat_times, pile_desk, play_history
+        from steam_idle.beat_times import BeatTime
+        from steam_idle.qt_ui import pile_dialog
+        now = int(time.time())
+        times = {g.appid: BeatTime(main=4.0 + i * 7 % 23, reports=9) for i, g in enumerate(games)}
+        seen = {g.appid: now - 86400 * (2 if i % 5 == 0 else 200 + 40 * i) for i, g in enumerate(games) if g.playtime_minutes}
+        for where, name, value in ((beat_times, "load_cache", lambda _p: times), (pile_desk.PileDesk, "_played", lambda _s: seen),
+                                   (play_history, "load", lambda *_a: SimpleNamespace(runs={"idle": {}, "ach": {}}, since=0, log_from=0)),
+                                   (pile_dialog, "in_background", lambda _o, work, done: done(work())),
+                                   (pile_dialog, "show", over)):
+            mock.patch.object(where, name, value).start()
+        jobs: list = []
+        desk = win.live.engine.pile
+        desk.post = win.live.post = jobs.append
+        pile_dialog.open_pile(win)
+        for _ in range(60):
+            wait(0.03)
+            while jobs:
+                jobs.pop(0)()
+
+    def friends() -> None:
+        """The game night of a made-up group."""
+        from steam_idle import addons, friend_hours as fh
+        from steam_idle.catalog import CatalogApp
+        from steam_idle.qt_ui import night_dialog
+        me, *ids = (str(76561198000000000 + n) for n in range(5))         # as in the tests; no picture shows them
+        shelves = {who: {g.appid: fh.Played((i * 97 + n * 311) % 2900 + 30) for i, g in enumerate(games) if (i + n) % 4 or i % 3 == 0}
+                   for n, who in enumerate((me, *ids))}
+
+        class Client:
+            def __call__(self, _key):
+                return self
+
+            def everyone(self, _me):
+                return [fh.Friend(who, name) for who, name in zip(ids, ("Anna", "Ben", "Carla", "Dario"))]
+
+            def games(self, who, _free, names=False):
+                return shelves[who], {}
+        s = win.settings
+        s.steam_id, s.api_key, s.ng_people, s.ng_sort, s.fc_pause = me, "demo", ids[:3], "played", 0
+        engine = win.live.engine
+        engine.friends.desk = fh.Desk(cfg.CACHE_DIR / fh.DOC_FILE, me, lambda: win.settings, client=Client())
+        desk = engine.night.get()
+        apps = {g.appid: CatalogApp(name=g.name, kind=0 if i % 2 == 0 else 6, free=i % 7 == 3, cats=(1, 38) if i % 3 else (1, 24, 44), rv_pct=70 + i * 11 % 29, rv_count=900)
+                for i, g in enumerate(games)}
+        desk._load = lambda wanted, *_a, **_k: {a: apps[a] for a in wanted if a in apps}
+        desk._ask = lambda wanted, *_a: {a: addons.Offer(addons.PAID, 0, "", 499 + a % 9 * 200, 1999, 50, currency="EUR") for a in wanted}
+        mock.patch.object(night_dialog, "show", over).start()
+        night_dialog.open_night(win)
+        wait(2.5)
+
+    opened: list = []
+    steps = dict(zip(SCENES, (playtime, achievements, free_packages, library, friends, statistics, designs)))
     target = OUT / lang
     target.mkdir(parents=True, exist_ok=True)
     for scene in only:
         steps[scene]()
         wait(1.2)
         image = win.grab().toImage()
+        for dialog in opened:           # its window lies in the middle of the big one
+            dialog.close()
+        opened.clear()
         file = target / f"{scene}.webp"
         if not image.save(str(file), "webp", 82):
             raise SystemExit(f"could not write {file}")

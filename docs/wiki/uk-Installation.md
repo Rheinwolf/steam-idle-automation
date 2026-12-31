@@ -16,7 +16,7 @@
 | Linux arm64 | те саме з `arm64` | |
 | Android | `…-Android.apk` | застосунок для телефона, див. [Пульт з телефона](uk-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | встановлення через Sideloadly |
-| Вихідний код | `steam-idle-automation-….zip` | запуск через `start.bat` / `./start.sh` |
+| Вихідний код | `steam-idle-automation-….zip` | запуск через `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | плагін для Decky Loader, не розпаковувати, див. [Steam Deck](uk-Phone-Remote#steam-deck-435) |
 
 **Setup чи Portable?** Setup = встановлюється як будь-яка програма, з пунктом у меню «Пуск» і деінсталятором. Portable = один файл, який можна покласти куди завгодно (і на флешку); видалили – і його немає.

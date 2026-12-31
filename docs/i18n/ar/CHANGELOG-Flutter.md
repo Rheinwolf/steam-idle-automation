@@ -1,6 +1,6 @@
 # سجل التغييرات – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · العربية
+> 🌍 [English](../../CHANGELOG-Flutter.md) · العربية
 
 يتشارك البرنامجان رقم إصدار واحدًا ويصدران معًا في الإصدار نفسه. الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 

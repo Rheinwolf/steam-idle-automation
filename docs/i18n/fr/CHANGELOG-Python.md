@@ -1,8 +1,14 @@
 # Journal des modifications – Steam Idle Automation (Application de bureau)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Français
+> 🌍 [English](../../CHANGELOG-Python.md) · Français
 
 Une version absente ici ne contient aucune modification de ce programme.
+
+## [3.7.4] – 2026-12-31
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

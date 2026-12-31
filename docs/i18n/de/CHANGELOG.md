@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Geändert – Eine neue Startseite auf GitHub, auf einen Blick lesbar
+- **Je Funktion ein großes Bild:** Die Startseite auf GitHub ist in allen Sprachen neu geschrieben. Jede Funktion hat einen kurzen Text und ein Bild, das ohne Klick lesbar ist. Steams Regeln, Haftung und Lizenz stehen zusammen in einem Kasten ganz oben.
+- **Die ganze Geschichte:** Eine eigene Seite erzählt mit Bildern, wie aus einer Zeile Text dieses Programm wurde. Auch die Liste aller Versionen hat jetzt ihre eigene Seite.
+- **Aufgeräumter Hauptordner:** Aus 34 Einträgen wurden 18. Die alten Startdateien `start.bat` und `start.sh` sind weg; die fertigen Downloads brauchen sie nicht.
+
 ## [3.7.3] – 2026-12-31
 
 ### Neu – Steam-Anmeldung übers Handy geht wieder, mit Vorwarnung vor dem Ablaufen

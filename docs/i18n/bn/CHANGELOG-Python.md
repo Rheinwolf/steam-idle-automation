@@ -1,8 +1,14 @@
 # পরিবর্তনের তালিকা – Steam Idle Automation (ডেস্কটপ অ্যাপ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · বাংলা
+> 🌍 [English](../../CHANGELOG-Python.md) · বাংলা
 
 কোনো সংস্করণ এখানে না থাকলে তাতে এই প্রোগ্রামের কোনো পরিবর্তন নেই।
+
+## [3.7.4] – 2026-12-31
+
+নিজস্ব কোনো পরিবর্তন নেই – দেখুন [যৌথ পরিবর্তনের তালিকা](CHANGELOG.md)।
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

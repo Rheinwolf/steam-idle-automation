@@ -16,7 +16,7 @@ Abre [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) y d
 | Linux arm64 | lo mismo con `arm64` | |
 | Android | `…-Android.apk` | app móvil, ver [Mando desde el móvil](es-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | instalar con Sideloadly |
-| Código fuente | `steam-idle-automation-….zip` | iniciar con `start.bat` / `./start.sh` |
+| Código fuente | `steam-idle-automation-….zip` | iniciar con `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | plugin para Decky Loader, no descomprimir, ver [Steam Deck](es-Phone-Remote#steam-deck-435) |
 
 **¿Setup o Portable?** Setup = se instala como cualquier programa, con entrada en el menú Inicio y desinstalador. Portable = un archivo que puedes poner donde quieras (también en un USB); lo borras y desaparece.

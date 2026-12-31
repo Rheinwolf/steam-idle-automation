@@ -11,6 +11,7 @@ section on Discord (made from ``discord_texts.py`` once the version is out).
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from collections.abc import Callable
@@ -27,6 +28,11 @@ ANDROID = ROOT / "mobile" / "android-native" / "app" / "src" / "main"
 APPLE = ROOT / "mobile" / "ios-native"
 PROSE = 60          # an English line longer than this that stands in a translation word for word was forgotten
 HEAD = re.compile(r"^(?:## \[(\d+\.\d+\.\d+)\]|\| (\d+\.\d+\.\d+) \| .+ \| ✅ \|$)", re.M)      # change logs, the roadmap
+
+
+def english(page: str) -> Path:
+    """The English page to a translated one: some lie in docs/ or .github/, so that the main folder stays short."""
+    return next((p for p in (ROOT / page, ROOT / "docs" / page, ROOT / ".github" / page) if p.is_file()), ROOT / page)
 
 
 def versions(path: Path) -> set[str]:
@@ -82,22 +88,26 @@ def github(code: str) -> list[str]:
     out: list[str] = []
     for page in sorted({p.name for p in DOCS.glob("*/*.md")}):
         own = DOCS / code / page
-        out += translated(ROOT / page, own)
-        out += [f"{own.relative_to(ROOT).as_posix()}: v{v} is missing" for v in sorted(versions(ROOT / page) - versions(own))]
+        out += translated(english(page), own)
+        out += [f"{own.relative_to(ROOT).as_posix()}: v{v} is missing" for v in sorted(versions(english(page)) - versions(own))]
         if page.startswith("CHANGELOG"):
             continue
-        for other in (ROOT / page, *DOCS.glob(f"*/{page}")):        # the row of languages at the top
+        for other in (english(page), *DOCS.glob(f"*/{page}")):        # the row of languages at the top
             if other != own:
-                out += missing(other, f"]({'docs/i18n' if other.parent == ROOT else '..'}/{code}/{page})")
+                out += missing(other, f"]({os.path.relpath(DOCS, other.parent) if other == english(page) else '..'}/{code}/{page})".replace("\\", "/"))
     return out
 
 
 def readme(code: str) -> list[str]:
-    """What a dialect has on GitHub: its README, and a line in the README of its language that leads there."""
-    own, page = DOCS / code / "README.md", f"{code}/README.md)"
-    out = [f"docs/i18n/{page[:-1]}: v{v} is missing" for v in sorted(versions(ROOT / "README.md") - versions(own))]
+    """What a dialect has on GitHub: its README with the roadmap, and a line in the README of its language that leads there."""
+    out: list[str] = []
+    for name in ("README.md", "ROADMAP.md"):
+        own = DOCS / code / name
+        out += translated(english(name), own)
+        out += [f"docs/i18n/{code}/{name}: v{v} is missing" for v in sorted(versions(english(name)) - versions(own))]
+    page = f"{code}/README.md)"
     parent = next((row.get("dialect_of") for row in languages.catalog() if row["code"] == code), "") or languages.RESERVE
-    return translated(ROOT / "README.md", own) + out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
+    return out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
 
 
 def pictures(code: str) -> list[str]:
@@ -179,7 +189,7 @@ def discord(code: str) -> list[str]:
 PLACES: dict[str, Callable[[str], list[str]]] = {
     "program": program,                         # languages/<code>.json with the Setups; packaging/setup_languages/<code>.isl if Inno Setup has none
     "github": github,                           # docs/i18n/<code>/: README, change logs and every other page; the rows of languages
-    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and nothing else there
+    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and ROADMAP.md, nothing else there
     "pictures": pictures,                       # docs/screenshots/<code>/ for the README
     "privacy": privacy,                         # docs/PRIVACY-*.md
     "wiki": wiki,                               # docs/wiki/<code>-*.md, the side bar, the start pages, the help for AI assistants

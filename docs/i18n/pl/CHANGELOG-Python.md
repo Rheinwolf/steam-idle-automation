@@ -1,8 +1,14 @@
 # Dziennik zmian – Steam Idle Automation (Aplikacja na komputer)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Polski
+> 🌍 [English](../../CHANGELOG-Python.md) · Polski
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
+
+## [3.7.4] – 2026-12-31
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VENDOR = ROOT / "third_party" / "sqlite"
+VENDOR = ROOT / "packaging" / "third_party" / "sqlite"
 PINNED = VENDOR / "VERSION.json"
 SITE = "https://sqlite.org/"
 DOWNLOADS = SITE + "download.html"

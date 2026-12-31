@@ -110,7 +110,7 @@ jobs:
         run: packaging/server/smoke.sh steam-idle-server
 
   # v1.3.3 (Tobias): the app always ships the newest SQLite. Red here = sqlite.org has a
-  # newer release – run `python packaging/sqlite_latest.py --update` and commit third_party/sqlite.
+  # newer release – run `python packaging/sqlite_latest.py --update` and commit packaging/third_party/sqlite.
   sqlite-newest:
     name: SQLite is the newest release
     runs-on: ubuntu-latest
@@ -125,7 +125,7 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      - name: Compare third_party/sqlite with sqlite.org
+      - name: Compare packaging/third_party/sqlite with sqlite.org
         run: python3 packaging/sqlite_latest.py --check
 
   mobile-test:
@@ -423,7 +423,7 @@ jobs:
       - name: Animated Setup window – analyze, test, build, start from the Setup (self-test)
         shell: pwsh
         run: |
-          Push-Location installer_ui
+          Push-Location packaging/installer_ui
           flutter pub get
           flutter analyze
           if ($LASTEXITCODE) { throw "flutter analyze failed" }
@@ -487,7 +487,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y python3 python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
           python3 -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r packaging/requirements-qt.txt
           mkdir -p "$RUNNER_TEMP/tools"
           curl -fsSL --retry 4 -o "$RUNNER_TEMP/tools/appimagetool" \
             "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$(uname -m).AppImage"
@@ -548,7 +548,7 @@ jobs:
 
       - name: Animated Setup window for Linux (v1.6.0) – test and build
         shell: bash
-        working-directory: installer_ui
+        working-directory: packaging/installer_ui
         run: |
           flutter pub get
           flutter test test/linux_test.dart
@@ -575,7 +575,7 @@ jobs:
           PY
           python3 packaging/linux_setup.py setup --version 0.0.1 --part $a \
             dist/SteamIdleAutomation-v0.0.1-linux-$a.tar.gz \
-            installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
+            packaging/installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
           # In a clean Ubuntu, like the release job and a user's computer: without the build folder
           # and without the build packages. Both hid errors here that stopped the release (v1.6.0-v1.6.4).
@@ -627,7 +627,7 @@ jobs:
         run: |
           python -c "import platform, sys; print(sys.version, platform.machine()); sys.exit(platform.machine().upper() != 'ARM64')"
           if ($LASTEXITCODE) { throw "Python is not native ARM64" }
-          python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r packaging/requirements-qt.txt
           python packaging/build.py --portable --with-x64-worker --smoke-test
           if ($LASTEXITCODE) { throw "ARM64 build failed" }
           $exe = (Get-ChildItem dist\*-windows-arm64-Portable.exe).FullName

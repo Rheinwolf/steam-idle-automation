@@ -1,6 +1,6 @@
 # Değişiklik günlüğü – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Türkçe
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Türkçe
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 

@@ -8,6 +8,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.4] – 2026-12-31
+
+### Diubah – Halaman utama baru di GitHub, terbaca sekali lihat
+- **Satu gambar besar per fitur:** halaman utama di GitHub ditulis ulang dalam semua bahasa. Setiap fitur punya teks singkat dan satu gambar yang bisa dibaca tanpa klik. Aturan Steam, tanggung jawab, dan lisensi berada bersama dalam satu kotak paling atas.
+- **Kisah lengkap:** satu halaman tersendiri menceritakan dengan gambar bagaimana satu baris teks menjadi program ini. Daftar semua versi kini juga punya halaman sendiri.
+- **Folder utama yang rapi:** dari 34 item menjadi 18. File mulai yang lama, `start.bat` dan `start.sh`, sudah tidak ada; unduhan yang sudah jadi tidak membutuhkannya.
+
 ## [3.7.3] – 2026-12-31
 
 ### Ditambahkan – Login Steam lewat HP berfungsi lagi, dengan peringatan sebelum berakhir

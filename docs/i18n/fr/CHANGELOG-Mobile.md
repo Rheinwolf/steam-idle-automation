@@ -1,8 +1,12 @@
 # Journal des modifications – SIA: Remote Control (app mobile, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Français
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Français
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
+
+## [3.7.4] – 2026-12-31
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 ## [3.7.3] – 2026-12-31
 

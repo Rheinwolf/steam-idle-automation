@@ -1,8 +1,12 @@
 # 更新日志 – SIA: Remote Control（手机应用，Android + iPhone）
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · 简体中文
+> 🌍 [English](../../CHANGELOG-Mobile.md) · 简体中文
 
 手机应用与电脑程序使用相同的版本号，并在每个版本中重新构建。此处缺少的版本表示应用没有变化。
+
+## [3.7.4] – 2026-12-31
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
 ## [3.7.3] – 2026-12-31
 

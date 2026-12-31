@@ -1,8 +1,14 @@
 # Wijzigingslog – Steam Idle Automation (Desktop-app)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
+> 🌍 [English](../../CHANGELOG-Python.md) · Nederlands
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+
+## [3.7.4] – 2026-12-31
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 

@@ -55,7 +55,7 @@ GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
 PLAYTIME_NET = ROOT / "src" / "steam_idle" / "playtime_net.json"
 FONTS = ROOT / "fonts"
 RELAY_WORKER = ROOT / "src" / "steam_idle" / "relay_worker.js"
-QR_LICENSE = ROOT / "third_party" / "qrcodegen" / "LICENSE.md"
+QR_LICENSE = ROOT / "packaging" / "third_party" / "qrcodegen" / "LICENSE.md"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
@@ -295,7 +295,7 @@ def build_x64_worker(version: str) -> Path:
 
 
 def _pinned_sqlite() -> str:
-    return json.loads((ROOT / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))["version"]
+    return json.loads((ROOT / "packaging" / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))["version"]
 
 
 def _use_newest_sqlite_dll() -> None:

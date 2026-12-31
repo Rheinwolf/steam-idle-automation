@@ -16,7 +16,7 @@
 | Linux arm64 | نفسها مع `arm64` | |
 | Android | `…-Android.apk` | تطبيق الهاتف، انظر [التحكم من الهاتف](ar-Phone-Remote) |
 | iPhone | `…-iOS-unsigned.ipa` | ثبّته عبر Sideloadly |
-| الشيفرة المصدرية | `steam-idle-automation-….zip` | شغّل بـ `start.bat` / `./start.sh` |
+| الشيفرة المصدرية | `steam-idle-automation-….zip` | شغّل بـ `PYTHONPATH=src python -m steam_idle.entry` |
 | Steam Deck | `…-Steam-Deck.zip` | إضافة لـ Decky Loader، لا تفك ضغطها، انظر [Steam Deck](ar-Phone-Remote#steam-deck-435) |
 
 **Setup أم Portable؟** Setup = يُثبَّت كأي برنامج، مع اختصار في قائمة ابدأ وأداة إلغاء تثبيت. Portable = ملف واحد تضعه أينما شئت (وعلى ذاكرة USB أيضًا)؛ احذفه فيختفي.

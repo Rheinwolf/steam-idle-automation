@@ -24,6 +24,7 @@ import argparse
 import base64
 import json
 import os
+import posixpath
 import re
 import sys
 import time
@@ -403,6 +404,11 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
 
+def place(folder: str, name: str) -> str:
+    """Where a change log lies: the English ones of the single programs are in docs/."""
+    return folder + name if folder or name == LOGS[0][0] else "docs/" + name
+
+
 @lru_cache(maxsize=None)
 def told(path: Path, version: str) -> list[str]:
     return [line for line in section(read(path), version).splitlines() if line.startswith(("### ", "- ", "  "))]
@@ -426,7 +432,7 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
     """(headline, text) of a version. A translation leaves out the lines that the English one leaves out."""
     headline, parts, before = "", [], []
     for name, label in LOGS:
-        lines, english = told(root / folder / name, version), told(root / name, version)
+        lines, english = told(root / place(folder, name), version), told(root / place("", name), version)
         if [line[:2] for line in lines] != [line[:2] for line in english]:   # a shorter translation (up to v0.3.9)
             heads = [line for line in english if line.startswith("### ")]
             mine = sum(line.startswith("### ") for line in lines)
@@ -448,10 +454,12 @@ def news(version: str, folder: str, repo: str, root: Path = ROOT) -> tuple[str, 
                 line = f"{icon} " + " – ".join(f"**{word}**" for word in (kind, rest) if word) if kind or rest else ""
             if line:
                 found.append(line)
-        parts.append("\n".join(found))
-    # links inside the repository
-    base = f"https://github.com/{repo}/blob/main/{folder}"
-    return headline, re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{m.group(1)})", "\n".join(parts))
+        # links inside the repository
+        base = f"https://github.com/{repo}/blob/main/"
+        here = posixpath.dirname(place(folder, name))
+        parts.append(re.sub(r"\]\((?!https?://)([^)]+)\)", lambda m: f"]({base}{posixpath.normpath(posixpath.join(here, m.group(1)))})",
+                            "\n".join(found)))
+    return headline, "\n".join(parts)
 
 
 def short(text: str, room: int = 600) -> str:
@@ -520,12 +528,12 @@ def embeds(version: str, folder: str, repo: str, root: Path = ROOT, big: bool = 
     body = airy(text, 3 if big else 0) or language.small
     top = bottom = ""
     for name, _ in LOGS:
-        found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / folder / name), re.M)
+        found = re.search(rf"^## \[{re.escape(version)}\] – ((\d{{4}})-(\d\d)-(\d\d))", read(root / place(folder, name)), re.M)
         if found:    # Discord writes the day in the reader's own language
             top = f"<t:{int(datetime(*map(int, found.groups()[1:]), 12, tzinfo=timezone.utc).timestamp())}:D>"
-        if found and told(root / folder / name, version):
+        if found and told(root / place(folder, name), version):
             anchor = f"{version.replace('.', '')}--{found.group(1)}"
-            bottom = f"[{MORE[folder[10:-1]]}](https://github.com/{repo}/blob/main/{folder}{name}#{anchor})"
+            bottom = f"[{MORE[folder[10:-1]]}](https://github.com/{repo}/blob/main/{place(folder, name)}#{anchor})"
             break
     parts = pieces(body)
     color = next((color for icon, color in COLORS.items() if icon in text), BLUE)
@@ -663,7 +671,7 @@ def post_log(discord: Discord, language: Language, channel: str, me: str, versio
     else:
         missing = versions[-last:]
     # the log of a version that is not in this checkout yet waits for the next run
-    known = "".join(read(root / folder / name) for name, _ in LOGS)
+    known = "".join(read(root / place(folder, name)) for name, _ in LOGS)
     for version in sorted(missing, key=number):
         if f"## [{version}]" not in known:
             print(f"::notice::{language.name}: no change log for v{version}")

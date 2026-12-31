@@ -1,6 +1,6 @@
-"""The roadmap in the README (English, its translations and the dialects) must stay complete.
+"""The roadmap (docs/ROADMAP.md, its translations and the dialects; until v3.7.3 in the README) must stay complete.
 
-The READMEs of languages that are not in LANGS may begin with the version that brought them and link to the English roadmap for the rest.
+The roadmaps of languages that are not in LANGS may begin with the version that brought them and link to the English roadmap for the rest.
 
 Tobias asked on 2026-12-20 that the roadmap is always up to date: every
 released version is listed, in every language, and the newest row is the
@@ -12,8 +12,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+ENGLISH = ROOT / "docs" / "ROADMAP.md"
 LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur bar nds gsw".split()
-LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/README.md") if p.parent.name not in LANGS)
+LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/ROADMAP.md") if p.parent.name not in LANGS)
 ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
 
 
@@ -27,7 +28,7 @@ def roadmap(path):
 
 def changelog_versions():
     found = set()
-    for name in ("CHANGELOG.md", "CHANGELOG-Python.md", "CHANGELOG-Flutter.md", "CHANGELOG-Mobile.md"):
+    for name in ("CHANGELOG.md", "docs/CHANGELOG-Python.md", "docs/CHANGELOG-Flutter.md", "docs/CHANGELOG-Mobile.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         found |= set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
     return found
@@ -35,18 +36,17 @@ def changelog_versions():
 
 class RoadmapTest(unittest.TestCase):
     def files(self):
-        return [ROOT / "README.md"] + [ROOT / "docs" / "i18n" / l / "README.md" for l in LANGS]
+        return [ENGLISH] + [ROOT / "docs" / "i18n" / l / "ROADMAP.md" for l in LANGS]
 
     def test_later_languages_list_everything_since_their_first_version(self):
-        english = roadmap(ROOT / "README.md")
-        self.assertIn("\n## Roadmap\n", (ROOT / "README.md").read_text(encoding="utf-8"))
+        english = roadmap(ENGLISH)
         for lang in LATER:
             with self.subTest(lang=lang):
-                path = ROOT / "docs" / "i18n" / lang / "README.md"
+                path = ROOT / "docs" / "i18n" / lang / "ROADMAP.md"
                 rows = roadmap(path)
                 self.assertTrue(rows)
                 self.assertEqual(rows, english[english.index(rows[0]):])
-                self.assertIn("](../../../README.md#roadmap)", path.read_text(encoding="utf-8"))
+                self.assertIn("](../../ROADMAP.md)", path.read_text(encoding="utf-8"))
 
     def test_newest_row_is_the_current_version(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -68,10 +68,16 @@ class RoadmapTest(unittest.TestCase):
                 self.assertEqual(sorted(released - set(roadmap(path)), key=key), [])
 
     def test_translations_list_the_same_versions(self):
-        english = roadmap(ROOT / "README.md")
+        english = roadmap(ENGLISH)
         for lang in LANGS:
             with self.subTest(lang=lang):
-                self.assertEqual(roadmap(ROOT / "docs" / "i18n" / lang / "README.md"), english)
+                self.assertEqual(roadmap(ROOT / "docs" / "i18n" / lang / "ROADMAP.md"), english)
+
+    def test_every_readme_leads_there(self):
+        for path in self.files():
+            readme = ROOT / "README.md" if path == ENGLISH else path.with_name("README.md")
+            with self.subTest(path=str(readme.relative_to(ROOT))):
+                self.assertIn("](docs/ROADMAP.md)" if path == ENGLISH else "](ROADMAP.md)", readme.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

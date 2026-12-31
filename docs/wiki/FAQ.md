@@ -27,7 +27,7 @@ Its last version is v2.2.8 and stays available on [a page of its own](https://gi
 With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.
 
 **I found a bug / a security problem.**
-Bugs: write to us, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
+Bugs: write to us, see [Help and contact](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/.github/SECURITY.md).
 
 **Can I ask Claude, ChatGPT or another AI about the progress?**
 Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).

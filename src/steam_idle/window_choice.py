@@ -15,7 +15,7 @@ import sys
 from . import autostart, config as cfg
 from .debug_log import dlog_error
 
-INSTALL = "pip install -r requirements-qt.txt"
+INSTALL = "pip install -r packaging/requirements-qt.txt"
 
 
 def problem() -> str:

@@ -1,6 +1,6 @@
 # Wijzigingslog – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Nederlands
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Nederlands
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 

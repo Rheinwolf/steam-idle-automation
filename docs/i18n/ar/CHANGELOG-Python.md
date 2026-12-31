@@ -1,8 +1,14 @@
 # سجل التغييرات – Steam Idle Automation (تطبيق سطح المكتب)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · العربية
+> 🌍 [English](../../CHANGELOG-Python.md) · العربية
 
 الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
+
+## [3.7.4] – 2026-12-31
+
+لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
+
+- **Tests:** +2 (`tests/test_readme_badges.py`, `tests/test_roadmap.py`)
 
 ## [3.7.3] – 2026-12-31
 
