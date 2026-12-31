@@ -87,6 +87,12 @@ class FontDice(QObject):
         """Loaded, deleted, or other folders: read the list again next time."""
         self._fonts_at = -LIST_S - 1.0
 
+    def gone(self, families: list[str]) -> None:
+        """These were deleted. One that is in use makes room for the next."""
+        self.fonts_changed()
+        if self.on and set(fsh.clean_names(families)) & set(self.state["now"].values()):
+            self.roll()
+
     # -- the clock -----------------------------------------------------------------------------------
     def _left(self) -> float:
         if self.state.get("language") != self.win.t.language:
@@ -154,7 +160,11 @@ class FontDice(QObject):
     def _listed(self, got: Any) -> None:
         if isinstance(got, Exception):
             self.win.live.engine.log(f"[fonts] {got}")
-            got = []
+            if not self._fonts:         # that says nothing about the fonts: another try soon, and nobody is told that none fits
+                self.busy, self._none_until = False, time.monotonic() + LOOK_S
+                self._plan(LOOK_S)
+                return
+            got = self._fonts
         else:
             self._fonts, self._fonts_at = got, time.monotonic()
             if self._system is None and (self.win.settings.font_shuffle_from != fsh.PROGRAM
@@ -178,7 +188,10 @@ class FontDice(QObject):
             looked += 1
             return looked <= MOST_LOOKED and font_use.has_letters(font, self._letters)
 
-        new = fsh.draw(fonts, fsh.options_from(self.win.settings), language, self.state, good)
+        mine = fs.options_from(self.win.settings)
+        text = mine[fs.TEXT] or fs.clean_family(font_use.USUAL[0])
+        own = {**{role: mine[role] or text for role in (fs.TEXT, fs.TITLE, fs.LIST)}, fs.FIXED: mine[fs.FIXED]}
+        new = fsh.draw(fonts, fsh.options_from(self.win.settings), language, self.state, good, own=own)
         if new is None:
             self._none_until = time.monotonic() + AGAIN_S
             self._plan(LOOK_S)

@@ -142,7 +142,7 @@ class QtReviewTest(unittest.TestCase):
             dlg = self.dialog()
             dlg.pick.setCurrentIndex(dlg.pick.count() - 1)
             dlg.pick.setCurrentIndex(0)
-            self.assertEqual(sorted(asked), [2025, 2026])
+            self.assertEqual(sorted(asked), sorted({2025, 2026, time.localtime().tm_year}))     # the running year is always in the list
             asked.clear()
             self.s.review_steam = False
             dlg = self.dialog()

@@ -462,7 +462,7 @@ def language_list() -> str:
     """v3.6.0: ``code|own name|English name|locales`` for each file in ``languages``, for setup.sh. Dialects are not in it (v3.6.9)."""
     rows = [row for row in languages.catalog() if row["code"] in languages.setup_codes()]
     return "".join("|".join((row["code"], row["name"], row["english"], ",".join(sorted(
-        {name.lower().replace("-", "_") for name in row["locales"] if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)
+        {name.lower().replace("-", "_") for name in languages.setup_locales(row["code"]) if re.fullmatch(r"[A-Za-z_-]+", name)})))) + "\n" for row in rows)
 
 
 def _arch_payload(version: str, arch: str, python_tar: Path, ui: Path | None, tmp: Path) -> Path:

@@ -315,6 +315,11 @@ def setup_texts() -> str:
     return "\n".join([*lines, ""])
 
 
+def setup_locales(code: str) -> list[str]:
+    """What the systems call this language, and its dialects: the Setup asks about none of them, but English would be the wrong answer (v3.7.0)."""
+    return [name for row in catalog() if code in (row["code"], row.get("dialect_of")) for name in row["locales"]]
+
+
 def dart(value: str) -> str:
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$").replace("\n", "\\n") + "'"
 
@@ -326,7 +331,7 @@ def window_texts() -> str:
              "/// Languages written from right to left.",
              "const setupRightToLeft = {" + ", ".join(dart(code) for code in setup_codes() if rows[code].get("right_to_left")) + "};", "",
              "/// Beginnings of the names systems use, the longest first → language.", "const setupLocales = <(String, String)>["]
-    names = [(name.lower().replace("-", "_"), code) for code in setup_codes() for name in rows[code]["locales"]]
+    names = [(name.lower().replace("-", "_"), code) for code in setup_codes() for name in setup_locales(code)]
     lines += [f"  ({dart(name)}, {dart(code)})," for name, code in sorted(names, key=lambda row: -len(row[0]))]
     lines += ["];", "", "/// language → key → text", "const setupTexts = <String, Map<String, String>>{"]
     for code in setup_codes():

@@ -8,6 +8,14 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Đã sửa – Tối chơi game nhận ra bạn mới, trình duyệt hỏi từ tốn, hệ thống dùng phương ngữ nhận tiếng Đức
+- **“Tối chơi game” luôn cập nhật:** bạn bè Steam mới xuất hiện khi bạn tải lại, và tự xuất hiện khi danh sách đã cũ. Nếu Steam từ chối lúc tải lại, các giá đã biết vẫn còn. Bạn cũ không còn chiếm chỗ trong nhóm, và trên điện thoại việc bốc thăm cùng danh sách được sao chép theo đúng tìm kiếm của bạn.
+- **Tiện ích trình duyệt:** mở nhiều trang chợ không còn báo là không kết nối được chương trình. Trong kho đồ và trang huy hiệu, giá trị cũng hiện ra khi Steam tải thêm. Thẻ không ai bán không còn hiện giá 0,00.
+- **Phông chữ ngẫu nhiên:** nếu thư mục phông chữ tạm thời không đọc được, chương trình sớm thử lại thay vì bỏ cuộc một giờ. Nếu bạn xóa phông đang dùng, phông tiếp theo sẽ thay thế. Lần chọn đầu tiên không bao giờ ra phông bạn đang dùng.
+- **Phương ngữ là ngôn ngữ hệ thống:** nếu Windows, Linux hoặc điện thoại đặt tiếng Bayern, tiếng Hạ Đức hoặc tiếng Đức Thụy Sĩ, chương trình, Setup và ứng dụng nay khởi động bằng tiếng Đức thay vì tiếng Anh. Bản thân phương ngữ vẫn do bạn chọn.
+
 ## [3.6.9] – 2026-12-31
 
 ### Đã thêm – Ba phương ngữ: tiếng Bayern, tiếng Hạ Đức và tiếng Đức Thụy Sĩ

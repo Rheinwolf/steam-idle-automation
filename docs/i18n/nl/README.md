@@ -565,6 +565,7 @@ steam-idle serve playtime
 | 3.6.7 | Een spelavond met je Steam-vrienden | ✅ |
 | 3.6.8 | Stille updates behouden de snelkoppeling op het bureaublad, een mislukte Setup zegt het | ✅ |
 | 3.6.9 | Drie dialecten: Beiers, Nederduits en Zwitserduits | ✅ |
+| 3.7.0 | De spelavond kent nieuwe vrienden, de browser vraagt rustig, systemen in een dialect krijgen Duits | ✅ |
 
 ## Community
 

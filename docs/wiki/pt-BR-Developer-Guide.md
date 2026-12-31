@@ -56,7 +56,7 @@ Todos os textos do app de desktop ficam em `languages/<code>.json`, um arquivo p
 1. `python packaging/languages.py new <code> <nome> <nome em inglês>` cria o arquivo com os textos em inglês. A primeira linha diz como o idioma se chama e como os sistemas o chamam; não existe outra lista (3.6.5).
 2. Traduza e deixe como está tudo entre `{chaves}`. `python packaging/languages.py open <code>` mostra o que ainda falta.
 3. `python packaging/languages.py write` e depois `check`. Isso também inclui o idioma nos Setups.
-4. Os apps de celular, a extensão do navegador e este wiki têm textos próprios e podem vir depois.
+4. Os apps de celular, a extensão do navegador, os plugins, este wiki, o README e os registros de alterações também fazem parte. `python packaging/language_complete.py <code>` mostra o que falta; um idioma só sai quando não falta nada. Só um dialeto (`dialect_of`) dispensa wiki, registros de alterações e a pergunta no Setup.
 
 ## Manter esta wiki atualizada
 

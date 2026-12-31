@@ -23,6 +23,7 @@ from . import cache_store, card_buy as cb, card_farming as cf, kept, market as m
 from .debug_log import dlog_debug
 
 ASK_SECONDS = 6.0           # each of the two questions; the extension waits 20 seconds
+WAIT_SECONDS = 5.0          # for another page that is asking right now; then the caches have to do
 AGAIN_SECONDS = 300.0       # a question that failed is not put again before that
 HISTORY_HOURS = 72          # the change over a month is no other one tomorrow
 KEEP_SECONDS = 15.0         # an inventory page asks several times in a row; the list is read once
@@ -213,18 +214,22 @@ class MarketLookup:
         if not self.on:
             return None
         steam_id, currency = self._account()
-        with self._lock:
+        now = self._clock()
+        turn = self._lock.acquire(timeout=WAIT_SECONDS)
+        try:
             price = self._prices([key], currency).get(key)
             hours = self._rules(self.settings())["market_price_hours"]
-            now = self._clock()
-            if price is None or not 0 <= now - price.time < hours * 3600:
+            if turn and (price is None or not 0 <= now - price.time < hours * 3600):
                 fresh = self._ask("price", key, lambda: self.client.price(key, currency))
                 if fresh is not None and fresh.known:
                     price = fresh
                     self._keep_price(key, currency, fresh)
                 elif fresh is not None:
                     self._note(f"price {key}")          # nobody offers it: once in a while is enough
-            short, days = self._history(key, currency)
+            short, days = self._history(key, currency, turn)
+        finally:
+            if turn:
+                self._lock.release()
         walked = {} if price is not None else self._walked([key], currency)
         mine = self._own(steam_id)
         out = self._line(price or walked.get(key), currency, mine.by_key.get(key), mine.count.get(key, 0), key in walked)
@@ -266,11 +271,11 @@ class MarketLookup:
         except (OSError, sqlite3.Error) as exc:
             dlog_debug("browser", f"price not kept: {exc.__class__.__name__}")
 
-    def _history(self, key: str, currency: int) -> tuple[Optional[ph.Short], Optional[ph.History]]:
+    def _history(self, key: str, currency: int, ask: bool = True) -> tuple[Optional[ph.Short], Optional[ph.History]]:
         name = f"{currency}|{key}"
         row = self._entries(ph.CACHE_FILE, ph.SHORT, [name]).get(name)
         fetched = float(mk.to_number(row.get("time"), 0.0)) if row else 0.0
-        if not 0 <= self._clock() - fetched < HISTORY_HOURS * 3600:
+        if ask and not 0 <= self._clock() - fetched < HISTORY_HOURS * 3600:
             fresh = self._ask("history", key, lambda: ph.fetch(self.client, key))
             if fresh is not None:
                 counts_in = fresh.currency or currency
@@ -317,7 +322,8 @@ class MarketLookup:
         if not row.read or badge.level >= row.target:
             return out
         one = desk.row(key, badge.level + 1)
-        assert one is not None
+        if one is None or not one.read:     # the badges are being read anew at this very moment
+            return {**out, "read": False}
         current = desk.current(row)
         out.update(
             asked=round(found.time) if found is not None else 0, current=current,
@@ -328,4 +334,4 @@ class MarketLookup:
 
     @staticmethod
     def _need(row: cb.Row) -> dict[str, Any]:
-        return {"cards": row.pieces, "cost": money(row.cost), "nowhere": row.nowhere}
+        return {"cards": row.pieces, "cost": None if row.pieces and not row.basket else money(row.cost), "nowhere": row.nowhere}

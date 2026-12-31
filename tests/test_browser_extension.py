@@ -74,6 +74,12 @@ class FilesTest(unittest.TestCase):
         page = (SOURCE / "content" / "page.js").read_text(encoding="utf-8")
         self.assertIn('mode: "closed"', page)
 
+    def test_every_value_follows_a_page_that_changes(self):
+        """v3.7.0: Steam's pages load more without a new address; the inventory and the badges were left out."""
+        page = (SOURCE / "content" / "page.js").read_text(encoding="utf-8")
+        line = next(row for row in page.splitlines() if "look(true);" in row and "if (settings" in row)
+        self.assertEqual(set(re.findall(r"settings\.(\w+)", line)), {"lists", "marketSigns", "market", "inventory", "cards"})
+
     def test_zip_for_the_release(self):
         with tempfile.TemporaryDirectory() as folder:
             one = browser_extension.build(Path(folder) / "a", "2.7.8")

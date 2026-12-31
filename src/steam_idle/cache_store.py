@@ -292,6 +292,23 @@ def _reader(folder: Path) -> Optional[sqlite3.Connection]:
                            check_same_thread=False, isolation_level=None)
 
 
+def _beside(folder: Path) -> Optional[sqlite3.Connection]:
+    """A short connection to a database that is there with its tables. v3.7.0: also when the main connection to it is closed just now."""
+    if _memory_only:
+        return None
+    known, path = _folder_key(folder) in _conns, _inside(folder, DB_NAME)
+    if not known and not os.path.isfile(path):
+        return None
+    conn = sqlite3.connect(path, timeout=BUSY_TIMEOUT_MS / 1000, isolation_level=None)
+    if not known:
+        try:
+            conn.execute("SELECT 1 FROM doc_info, docs LIMIT 1").fetchone()
+        except sqlite3.Error:       # only just begun, or not ours: whoever holds the lock puts it right
+            conn.close()
+            return None
+    return conn
+
+
 @contextmanager
 def _reading(folder: Path) -> Iterator[sqlite3.Connection]:
     """A connection to read with, without queueing behind somebody who is writing (v2.3.9).
@@ -301,8 +318,8 @@ def _reading(folder: Path) -> Iterator[sqlite3.Connection]:
     last written completely. Whoever holds the lock reads with the main connection, as before.
     """
     if not _lock.acquire(blocking=False):
-        if not _memory_only and _folder_key(folder) in _conns:      # the file and its tables are there
-            conn = sqlite3.connect(_inside(folder, DB_NAME), timeout=BUSY_TIMEOUT_MS / 1000, isolation_level=None)
+        conn = _beside(folder)
+        if conn is not None:
             try:
                 yield conn
             finally:

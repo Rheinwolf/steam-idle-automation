@@ -61,6 +61,22 @@ class ReadWhileSavingTest(unittest.TestCase):
             self.assertTrue(cache_store.exists(self.path))
             self.assertLess(time.monotonic() - begun, 5)
 
+    def test_nor_when_the_main_connection_is_closed(self):
+        """v3.7.0: somebody closed the databases just before the save began."""
+        cache_store.close_all()
+        begun = time.monotonic()
+        with Busy():
+            self.assertEqual(cache_store.load(self.path)["apps"], self.big)
+            self.assertTrue(cache_store.exists(self.path))
+            self.assertLess(time.monotonic() - begun, 5)
+
+    def test_a_file_without_tables_is_left_to_the_one_with_the_lock(self):
+        (self.dir / "new").mkdir()
+        (self.dir / "new" / cache_store.DB_NAME).touch()
+        self.assertIsNone(cache_store._beside(self.dir / "new"))
+        self.assertIsNone(cache_store._beside(self.dir / "none"))
+        self.assertFalse(cache_store.exists(self.dir / "new" / "prices.json"))
+
     def test_windows_may_spell_the_folder_differently(self):
         """v3.6.2: for a moment the real path came back in its long form, and the read queued behind the save."""
         real, long = os.path.realpath, "\\\\?\\"

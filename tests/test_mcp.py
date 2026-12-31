@@ -231,7 +231,7 @@ class HttpTests(unittest.TestCase):
     def setUp(self):
         self.allowed = False
         self.server = ai_server.AiServer(FakeBridge(), version="9.9.9", control_allowed=lambda: self.allowed,
-                                         max_failures=3, lockout_seconds=0.5)
+                                         max_failures=3, lockout_seconds=600)
         self.port = free_port()
         self.key = ai_server.generate_key()
         self.server.start(self.port, self.key)
@@ -261,7 +261,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(post(self.port, ping, "wrong")[0], 401)
         self.assertEqual(post(self.port, ping, "wrong")[0], 401)
         self.assertEqual(post(self.port, ping, self.key)[0], 429)  # locked even with the right key
-        time.sleep(0.6)
+        self.server._locked_until -= 600        # the time is up; waiting for it was a race on a slow machine
         self.assertEqual(post(self.port, ping, self.key)[0], 200)
 
     def test_foreign_origin_or_host_is_refused(self):

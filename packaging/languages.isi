@@ -95,7 +95,7 @@ begin
   case Index of
     0: Result := 'en|English|English|P09';
     1: Result := 'id|Bahasa Indonesia|Indonesian|P21';
-    2: Result := 'de|Deutsch|German|P07';
+    2: Result := 'de|Deutsch|German|P07,P84';
     3: Result := 'es|Español|Spanish|P0A';
     4: Result := 'fr|Français|French|P0C';
     5: Result := 'it|Italiano|Italian|P10';

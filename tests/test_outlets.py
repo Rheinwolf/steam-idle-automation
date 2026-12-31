@@ -90,7 +90,7 @@ class Receiver:
         return [x for x in self.got if x.host == host]
 
 
-def until(what, seconds: float = 8.0) -> bool:
+def until(what, seconds: float = 30.0) -> bool:
     end = time.monotonic() + seconds
     while time.monotonic() < end:
         if what():

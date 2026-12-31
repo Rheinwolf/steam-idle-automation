@@ -48,8 +48,9 @@ def answer(desk: Optional[gn.Desk], ask: Mapping[str, str], t: Any, has_key: boo
         group, book = desk.people(ids, ""), desk.hours.book
         chosen = {p.id for p in group}
         every = [r for r in desk.rows(group, opts) if r.appid not in gone]
-        rows = gn.shown(every, opts["ng_show"])
-        out.update(people=[{"id": f.id, "name": f.title, "state": book.shelf(f.id).state, "chosen": f.id in chosen} for f in desk.hours.friends()],
+        rows = gn.found(gn.shown(every, opts["ng_show"]), ask.get("q", ""))      # as on the PC: draw and copy what is to be seen
+        friends = {f.id for f in desk.hours.friends()}      # whoever is no friend any more cannot be ticked on the phone either
+        out.update(groups=[{**g, "ids": [i for i in g["ids"] if i in friends] or g["ids"]} for g in opts["ng_groups"]], people=[{"id": f.id, "name": f.title, "state": book.shelf(f.id).state, "chosen": f.id in chosen} for f in desk.hours.friends()],
                    me=group[0].shelf.state, counts=gn.counts(every), left=gn.candidates(group, opts)[1],
                    reading={"running": desk.running, "step": desk.step, "done": desk.done, "total": desk.total,
                             "error": "" if desk.running else desk.error if has_key else "key"})
@@ -58,7 +59,7 @@ def answer(desk: Optional[gn.Desk], ask: Mapping[str, str], t: Any, has_key: boo
             out["drawn"] = item(drawn, t) if drawn is not None else None
         if ask.get("text") == "1":
             out["text"] = gn.invitation(t, [p for p in group if p.counted], rows, opts["ng_names"], lambda cents, currency: cash(t, cents, currency)) if rows else ""
-    return paged(out, [item(r, t) for r in rows], ask)
+    return paged(out, [item(r, t) for r in rows], {**ask, "q": ""})
 
 
 def action(desk: Optional[gn.Desk], name: str, body: Mapping[str, Any], has_key: bool, t: Any,

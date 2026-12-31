@@ -571,6 +571,7 @@ steam-idle serve playtime
 | 3.6.7 | En Speelavend mit dien Steam-Frünnen | ✅ |
 | 3.6.8 | Sinnige Updates laat dat Desktop-Symbol stahn, en Setup, dat nich klappt, seggt dat ok | ✅ |
 | 3.6.9 | Dree Dialekten: Boarisch, Plattdüütsch un Schwyzerdütsch | ✅ |
+| 3.7.0 | De Speelavend kennt nee Frünnen, de Browser fraagt sinnig, Dialekt-Systemen kriegt Düütsch | ✅ |
 
 ## Community
 

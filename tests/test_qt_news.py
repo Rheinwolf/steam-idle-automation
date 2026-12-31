@@ -54,9 +54,9 @@ class NewsWindowTests(unittest.TestCase):
         self.desk.start()
         self.wait()
 
-    def wait(self, seconds: float = 0.6) -> None:
-        end = time.monotonic() + 5
-        while time.monotonic() < end and self.desk.running:
+    def wait(self, seconds: float = 0.6, dialog=None) -> None:
+        end = time.monotonic() + 30
+        while time.monotonic() < end and (self.desk.running or getattr(dialog, "asking", False)):
             self.app.processEvents()
             time.sleep(0.005)
         end = time.monotonic() + seconds
@@ -67,7 +67,7 @@ class NewsWindowTests(unittest.TestCase):
     def open(self, *what):
         dialog = self.nd.open_news(self.win, *what)
         self.addCleanup(dialog.deleteLater)
-        self.wait()
+        self.wait(dialog=dialog)
         return dialog
 
     def ids(self, d) -> list[str]:

@@ -113,6 +113,14 @@ class WhichTest(unittest.TestCase):
         state = fsh.draw([font("Lora")], options(), "en", empty(now={fs.TEXT: "Lora"}, seen=["Lora"]), lambda _f: True)
         self.assertEqual(state["now"][fs.TEXT], "Lora")
 
+    def test_the_first_draw_is_never_ones_own_font(self):
+        for seed in range(30):
+            for parts, role in (("one", fs.TEXT), ("titles", fs.TITLE)):
+                state = fsh.draw(self.fonts, options(font_shuffle_parts=parts), "en", empty(), lambda _f: True, random.Random(seed), own={role: "Inter"})
+                self.assertNotEqual(state["now"][role], "Inter")
+        only = fsh.draw([font("Lora")], options(), "en", empty(), lambda _f: True, own={fs.TEXT: "Lora"})
+        self.assertEqual(only["now"][fs.TEXT], "Lora")
+
     def test_parts(self):
         one = fsh.draw(self.fonts, options(), "en", empty(), lambda _f: True)["now"]
         self.assertEqual((set(one), len(set(one.values()))), ({fs.TEXT, fs.TITLE, fs.LIST}, 1))

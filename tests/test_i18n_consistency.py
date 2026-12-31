@@ -27,7 +27,7 @@ class I18nConsistencyTest(unittest.TestCase):
         self.assertEqual(languages.problems(), [])
 
     def test_dialects(self):
-        """v3.6.9: complete like every language, behind all of them, and never picked by itself."""
+        """v3.6.9: complete like every language, behind all of them, and never picked by itself. v3.7.0: a system in one gets the language it belongs to."""
         rows = languages.catalog()
         dialects = [row for row in rows if row["dialect_of"]]
         self.assertEqual([row["code"] for row in dialects], languages.dialects())
@@ -36,8 +36,9 @@ class I18nConsistencyTest(unittest.TestCase):
         for code, parent in ((row["code"], row["dialect_of"]) for row in dialects):
             with self.subTest(code):
                 self.assertIn(parent, languages.codes())
-                self.assertEqual((i18n.language_from_locale(f"{code}_DE"), i18n.Translator(code).language), ("", code))
+                self.assertEqual((i18n.language_from_locale(f"{code}_DE"), i18n.Translator(code).language), (parent, code))
                 self.assertEqual((language_files.dialect_of(code), i18n.decimal_comma(code)), (parent, i18n.decimal_comma(parent)))
+                self.assertTrue(set(languages.setup_locales(parent)) > {code}, "the Setup would speak English to a system in this dialect")
                 own, whole = (languages.flat(languages.load(c)) for c in (code, parent))
                 self.assertLess(sum(own.get(key) == text for key, text in whole.items()), len(whole) // 5, "is this a translation?")
 

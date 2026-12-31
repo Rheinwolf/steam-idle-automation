@@ -145,7 +145,7 @@ class PcTest {
         var r = a.review(0)
         repeat(20) { if (r.asking) { delay(200); r = a.review(r.year) } }
         assertEquals("ready", r.replay?.state)
-        assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year == r.years.first() && r.sheets.last() == Sheet.Replay)
+        assertTrue(r.days.isNotEmpty() && r.top.isNotEmpty() && r.year in r.years.take(2) && r.sheets.last() == Sheet.Replay) // until 15 January the PC shows the year before
         assertEquals(r.year - 1, a.review(r.year - 1).year)
         refuses<Refused> { a.friendAch(AchAsk()) }; assertFalse(a.status().me?.friendAch == true)
         refuses<Refused> { a.night(NightAsk()) }; assertFalse(a.status().me?.night == true)

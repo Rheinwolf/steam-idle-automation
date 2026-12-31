@@ -565,6 +565,7 @@ steam-idle serve playtime
 | 3.6.7 | Wieczór gier ze znajomymi ze Steam | ✅ |
 | 3.6.8 | Ciche aktualizacje zachowują skrót na pulpicie, a nieudany Setup o tym mówi | ✅ |
 | 3.6.9 | Trzy dialekty: bawarski, dolnoniemiecki i szwajcarski niemiecki | ✅ |
+| 3.7.0 | Wieczór gier zna nowych znajomych, przeglądarka pyta spokojnie, systemy w dialekcie dostają niemiecki | ✅ |
 
 ## Społeczność
 

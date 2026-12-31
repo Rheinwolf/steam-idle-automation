@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Behoben – Der Spieleabend kennt neue Freunde, der Browser fragt gelassen, Dialekt-Systeme bekommen Deutsch
+- **„Spieleabend“ bleibt auf dem Laufenden:** Neue Steam-Freunde tauchen beim Neuladen auf, und von selbst, sobald die Liste alt ist. Sagt Steam beim Neuladen nein, bleiben die bekannten Preise stehen. Ehemalige Freunde belegen keinen Platz in der Gruppe mehr, und am Handy halten sich Auslosung und kopierte Liste an deine Suche.
+- **Browser-Erweiterung:** Mehrere offene Marktseiten melden das Programm nicht mehr als nicht erreichbar. Im Inventar und auf Abzeichen-Seiten kommen die Werte auch nach, wenn Steam etwas nachlädt. Karten, die niemand verkauft, kosten nicht mehr 0,00.
+- **Zufällige Schriften:** Lässt sich ein Schriftordner kurz nicht lesen, versucht es das Programm bald wieder, statt eine Stunde lang aufzugeben. Löschst du die Schrift, die gerade benutzt wird, übernimmt die nächste. Die allererste Ziehung ist nie die Schrift, die du schon hast.
+- **Dialekt als Systemsprache:** Steht Windows, Linux oder dein Handy auf Bairisch, Niederdeutsch oder Schweizerdeutsch, starten Programm, Setup und Apps jetzt auf Deutsch statt auf Englisch. Die Dialekte selbst bleiben deine Wahl.
+
 ## [3.6.9] – 2026-12-31
 
 ### Neu – Drei Dialekte: Boarisch, Plattdüütsch und Schwyzerdütsch

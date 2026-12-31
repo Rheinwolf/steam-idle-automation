@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Fixed – The game night knows new friends, the browser asks calmly, dialect systems get German
+- **“Game night” keeps up:** new Steam friends turn up when you reload, and by themselves once the list is old. If Steam says no while reloading, the known prices stay. Former friends no longer take up a place in the group, and on the phone the draw and the copied list keep to your search.
+- **Browser extension:** several open market pages no longer report the program as unreachable. In the inventory and on badge pages the values also follow when Steam loads more. Cards that nobody sells no longer cost 0.00.
+- **Random fonts:** if a font folder cannot be read for a moment, the program tries again soon instead of giving up for an hour. If you delete the font that is in use, the next one takes over. The very first draw is never the font you already have.
+- **Dialect as system language:** if Windows, Linux or your phone is set to Bavarian, Low German or Swiss German, the program, the Setup and the apps now start in German instead of English. The dialects themselves stay your choice.
+
 ## [3.6.9] – 2026-12-31
 
 ### Added – Three dialects: Bavarian, Low German and Swiss German

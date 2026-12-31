@@ -55,10 +55,10 @@ def register(family: str, files: Iterable[Path]) -> str:
 
 def forget(family: str) -> None:
     """Its files are about to be deleted."""
-    if _known.pop(family, None):
-        for number in _numbers.pop(family, []):
-            if number >= 0:
-                QFontDatabase.removeApplicationFont(number)
+    _known.pop(family, None)
+    for number in _numbers.pop(family, []):         # also of one that could not be read: a try leaves its numbers
+        if number >= 0:
+            QFontDatabase.removeApplicationFont(number)
 
 
 def find(family: str, files: Iterable[str]) -> str:

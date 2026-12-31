@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Opgelost – De spelavond kent nieuwe vrienden, de browser vraagt rustig, systemen in een dialect krijgen Duits
+- **‘Spelavond’ blijft bij:** nieuwe Steam-vrienden verschijnen als je opnieuw laadt, en vanzelf zodra de lijst oud is. Zegt Steam nee tijdens het laden, dan blijven de bekende prijzen staan. Oude vrienden nemen geen plek in de groep meer in, en op de telefoon houden de loting en de gekopieerde lijst zich aan je zoekopdracht.
+- **Browserextensie:** meerdere open marktpagina's melden het programma niet meer als onbereikbaar. In de inventaris en op badgepagina's komen de waarden ook na als Steam meer laadt. Kaarten die niemand verkoopt, kosten niet meer 0,00.
+- **Willekeurige lettertypen:** kan een lettertypemap even niet gelezen worden, dan probeert het programma het gauw opnieuw in plaats van een uur op te geven. Verwijder je het lettertype dat in gebruik is, dan neemt het volgende het over. De allereerste trekking is nooit het lettertype dat je al hebt.
+- **Dialect als systeemtaal:** staat Windows, Linux of je telefoon op Beiers, Nederduits of Zwitserduits, dan starten programma, Setup en apps nu in het Duits in plaats van het Engels. De dialecten zelf blijven jouw keuze.
+
 ## [3.6.9] – 2026-12-31
 
 ### Nieuw – Drie dialecten: Beiers, Nederduits en Zwitserduits

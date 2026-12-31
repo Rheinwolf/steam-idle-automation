@@ -199,9 +199,9 @@ def _arrange(state: _State, languages: dict[str, Language]) -> None:
             languages[code] = Language(**{**language.__dict__, "name": f"{language.name} ({code})"})
     state.known = {code: languages[code] for code in sorted(
         languages, key=lambda c: (c != RESERVE, bool(languages[c].dialect_of), languages[c].name.casefold(), c))}
-    # the longest one first: "zh_tw" before "zh"
-    state.prefixes = sorted(((prefix.lower().replace("-", "_"), code) for code, language in state.known.items()
-                             if not language.dialect_of for prefix in language.locales),
+    # the longest one first: "zh_tw" before "zh". Nobody gets a dialect without asking, but a system in one is no reason for English
+    state.prefixes = sorted(((prefix.lower().replace("-", "_"), language.dialect_of or code) for code, language in state.known.items()
+                             if not language.dialect_of or language.dialect_of in state.known for prefix in language.locales),
                             key=lambda row: (-len(row[0]), row[1] not in state.files))
 
 

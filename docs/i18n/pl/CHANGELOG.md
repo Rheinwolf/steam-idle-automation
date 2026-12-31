@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Naprawiono – Wieczór gier zna nowych znajomych, przeglądarka pyta spokojnie, systemy w dialekcie dostają niemiecki
+- **„Wieczór gier” jest na bieżąco:** nowi znajomi ze Steam pojawiają się po ponownym wczytaniu, a same z siebie, gdy lista jest stara. Jeśli Steam przy tym odmówi, znane ceny zostają. Dawni znajomi nie zajmują już miejsca w grupie, a na telefonie losowanie i skopiowana lista trzymają się wyszukiwania.
+- **Rozszerzenie przeglądarki:** kilka otwartych stron rynku nie zgłasza już, że program jest nieosiągalny. W ekwipunku i na stronach odznak wartości pojawiają się także wtedy, gdy Steam doczytuje resztę. Karty, których nikt nie sprzedaje, nie kosztują już 0,00.
+- **Losowe czcionki:** gdy folderu czcionek przez chwilę nie da się odczytać, program wkrótce próbuje znowu, zamiast poddać się na godzinę. Gdy usuniesz używaną czcionkę, zastąpi ją następna. Pierwsze losowanie nigdy nie daje czcionki, którą już masz.
+- **Dialekt jako język systemu:** jeśli Windows, Linux lub telefon jest ustawiony na bawarski, dolnoniemiecki albo szwajcarski niemiecki, program, instalator i aplikacje startują teraz po niemiecku, a nie po angielsku. Same dialekty nadal wybierasz ty.
+
 ## [3.6.9] – 2026-12-31
 
 ### Nowość – Trzy dialekty: bawarski, dolnoniemiecki i szwajcarski niemiecki

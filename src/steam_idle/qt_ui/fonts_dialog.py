@@ -419,10 +419,10 @@ class FontsDialog(ToolDialog):
                 gone[font.family] = fs.remove(font)
             except OSError as exc:
                 tell(self.win, str(exc), error=True)
-        self.win.font_dice.fonts_changed()
         self.known = [gone.get(f.family, f) for f in self.known]
         self._merge()
         self._changed()
+        self.win.font_dice.gone(list(gone))
 
     # -- own folders ---------------------------------------------------------------------------------
     def folder_menu(self) -> RoundMenu:

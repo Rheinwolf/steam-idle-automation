@@ -287,6 +287,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(L10n.dialects.map(\.code), ["bar", "nds", "gsw"])
         for d in L10n.dialects {
             XCTAssertFalse(L10n.languages.contains(d.code))
+            L10n.setUp(preferred: ["\(d.code)-CH", "fr"], dialect: "")
+            XCTAssertEqual(L10n.language, "de")     // v3.7.0: the language it belongs to, not the next one
             L10n.setUp(preferred: ["fr"], dialect: d.code)
             XCTAssertEqual(L10n.language, d.code); XCTAssertEqual(L10n.known, "de"); XCTAssertEqual(d.of, "de")
             XCTAssertNotEqual(t("dialects_hint"), L10n.load("de", bundle: .main)["dialects_hint"])

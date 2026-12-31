@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Corretto – La serata giochi conosce i nuovi amici, il browser chiede con calma, i sistemi in dialetto ricevono il tedesco
+- **“Serata giochi” resta aggiornata:** i nuovi amici di Steam compaiono quando ricarichi, e da soli quando l'elenco è vecchio. Se Steam rifiuta durante la ricarica, i prezzi noti restano. Gli ex amici non occupano più un posto nel gruppo, e sul telefono il sorteggio e l'elenco copiato seguono la tua ricerca.
+- **Estensione del browser:** più pagine del mercato aperte non segnalano più il programma come irraggiungibile. Nell'inventario e nelle pagine delle medaglie i valori arrivano anche quando Steam carica altro. Le carte che nessuno vende non costano più 0,00.
+- **Caratteri a caso:** se una cartella dei caratteri non si legge per un momento, il programma riprova presto invece di arrendersi per un'ora. Se elimini il carattere in uso, subentra il successivo. La primissima estrazione non è mai il carattere che hai già.
+- **Dialetto come lingua del sistema:** se Windows, Linux o il telefono è impostato su bavarese, basso tedesco o svizzero tedesco, programma, Setup e app ora partono in tedesco e non in inglese. I dialetti restano una tua scelta.
+
 ## [3.6.9] – 2026-12-31
 
 ### Novità – Tre dialetti: bavarese, basso tedesco e svizzero tedesco

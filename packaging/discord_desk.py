@@ -302,6 +302,9 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
     """Who joins picks languages and devices; channels of other languages stay out of the way."""
     roles = {role["name"]: role["id"] for role in discord("GET", f"/guilds/{gid}/roles")}
     there = {prompt["title"]: prompt for prompt in discord("GET", f"/guilds/{gid}/onboarding")["prompts"]}
+    # Discord refuses the whole list for one channel that @everyone (the role with the number of the server) must not see
+    hidden = {channel["id"] for channel in discord("GET", f"/guilds/{gid}/channels")
+              for rule in channel.get("permission_overwrites") or () if rule["id"] == gid and int(rule["deny"]) & VIEW}
 
     def prompt(number: int, title: str, kind: int, required: bool, options: list[dict]) -> dict:
         old = there.get(title, {"id": str(number), "options": []})
@@ -321,7 +324,8 @@ def welcome(discord: Discord, gid: str, places: dict) -> None:
                    ("iPhone", "iPhone", None, "🍏"), ("Tester", "Tester", "I want to try new versions first", "🧪"))]
     discord("PUT", f"/guilds/{gid}/onboarding", {
         "enabled": True, "mode": 1,     # the channels behind the questions count towards what Discord demands
-        "default_channel_ids": [channel for (category, _), channel in places.items() if category == MAIN],
+        "default_channel_ids": [channel for (category, _), channel in places.items()
+                                if category == MAIN and channel not in hidden],
         "prompts": [prompt(1, "🌍 Your language?", 1, True, languages),     # a list, more than 12 do not fit as buttons
                     prompt(2, "What do you use?", 0, False, devices)]})
 

@@ -565,6 +565,7 @@ steam-idle serve playtime
 | 3.6.7 | Una serata giochi con i tuoi amici di Steam | ✅ |
 | 3.6.8 | Gli aggiornamenti silenziosi mantengono il collegamento sul desktop, un Setup fallito lo dice | ✅ |
 | 3.6.9 | Tre dialetti: bavarese, basso tedesco e svizzero tedesco | ✅ |
+| 3.7.0 | La serata giochi conosce i nuovi amici, il browser chiede con calma, i sistemi in dialetto ricevono il tedesco | ✅ |
 
 ## Comunità
 

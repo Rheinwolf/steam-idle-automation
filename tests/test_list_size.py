@@ -66,6 +66,16 @@ class ListSizeTest(unittest.TestCase):
             cls.app.processEvents()
             time.sleep(0.002)
 
+    @classmethod
+    def settled(cls, height):
+        """The height once it has stopped moving. A slow machine is still busy with the change before (Windows: 227 instead of 188)."""
+        end, since, last = time.monotonic() + 10, time.monotonic(), height()
+        while time.monotonic() < end and time.monotonic() - since < 0.4:
+            cls.pump(0.02)
+            if height() != last:
+                since, last = time.monotonic(), height()
+        return last
+
     def table(self, name):
         self.win.open_page(name)
         self.pump()
@@ -169,14 +179,13 @@ class ListSizeTest(unittest.TestCase):
     def test_two_tables_share_the_height_of_one(self):
         page = self.win.overview
         table = self.table("playtime")
-        one = page.stack.height()
+        one = self.settled(page.stack.height)
         low = page.lower or page._make_lower()
         low.model.set_rows(self.rows[:50])
         low.show()
         page.stack.share()
-        self.pump()
         try:
-            self.assertEqual(page.stack.height(), one)
+            self.assertEqual(self.settled(page.stack.height), one)
             self.assertGreater(self.shown(table), 0)
             self.assertGreater(self.shown(low.table), 0)
         finally:

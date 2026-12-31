@@ -575,6 +575,7 @@ steam-idle serve playtime
 | 3.6.7 | A game night with your Steam friends | ✅ |
 | 3.6.8 | Silent updates keep the desktop shortcut, a failed Setup says so | ✅ |
 | 3.6.9 | Three dialects: Bavarian, Low German and Swiss German | ✅ |
+| 3.7.0 | The game night knows new friends, the browser asks calmly, dialect systems get German | ✅ |
 
 ## For developers
 

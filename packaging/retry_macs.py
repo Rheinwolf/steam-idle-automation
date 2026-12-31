@@ -25,7 +25,7 @@ MAX_AGE = timedelta(days=3)
 
 def never_got_a_mac(job: dict) -> bool:
     return (job.get("conclusion") == "cancelled" and not job.get("steps")
-            and any(label.startswith("macos") for label in job.get("labels") or []))
+            and any(label.startswith(("macos", "xcode")) for label in job.get("labels") or []))
 
 
 def worth_a_look(run: dict, now: datetime) -> bool:

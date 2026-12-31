@@ -27,7 +27,7 @@ class DialectTest {
         assertEquals(listOf("bar", "nds", "gsw"), Texts.dialects.keys.toList())
         for ((code, dialect) in Texts.dialects) {
             Texts.load(app, Locale.forLanguageTag(code), "")
-            assertEquals("en", Texts.language)
+            assertEquals("de", Texts.language) // v3.7.0: the language it belongs to, not English
             Texts.load(app, Locale.FRENCH, code)
             assertEquals(code, Texts.language)
             assertEquals("de", dialect.of)
