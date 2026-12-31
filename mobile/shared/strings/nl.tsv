@@ -35,6 +35,9 @@ state_idle	gestopt
 k_active	Actief
 k_open	Open
 k_eta	Resterend
+k_eta_now	Huidige games
+k_eta_all	Met alle gratis pakketten
+k_eta_new	Gratis pakketten die nog komen: ongeveer %1$s.
 k_waiting	Wachtend
 k_claimed	Opgehaald
 k_session	Deze ronde

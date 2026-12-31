@@ -35,6 +35,9 @@ state_idle	중지됨
 k_active	실행 중
 k_open	남음
 k_eta	남은 시간
+k_eta_now	지금 있는 게임
+k_eta_all	무료 패키지 모두 포함
+k_eta_new	앞으로 추가될 무료 패키지: 약 %1$s개.
 k_waiting	대기 중
 k_claimed	받음
 k_session	이번 실행

@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.2] – 2026-12-31
+
+### Yeni – Telefonda iki süre birden: şu anki oyunlar için ve tüm ücretsiz paketlerle
+- **Yarı yol, ama dürüstçe:** Free Packages çalıştığı sürece telefondaki oynama süresi sayfası, Android ve iPhone’da aynı şekilde, her biri kendi yüzdesiyle iki süre gösterir: şu anki oyunlar bitene kadar ve Free Packages’in daha getireceği her şey de bitene kadar. Altında kaç paketin daha geleceği ve hepsinin ne zaman bitmesi beklendiği yazar. Tarayıcı sayfası da bunu gösterir.
+- **Herkes için tek tahmin:** masaüstü uygulaması, telefonlar ve tarayıcı sayfası artık aynı sayılarla hesaplar. Şimdiye kadar telefonlar, Free Packages’in sürekli oyun eklediğini ve başarımların oynama süresinden yer aldığını bilmiyordu.
+
 ## [3.7.1] – 2026-12-31
 
 ### Yeni – Telefon uygulamasının tamamı gerçek zamanlı

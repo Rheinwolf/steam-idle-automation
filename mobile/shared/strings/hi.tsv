@@ -35,6 +35,9 @@ state_idle	रुका हुआ
 k_active	सक्रिय
 k_open	बाकी
 k_eta	बचा समय
+k_eta_now	अभी के गेम
+k_eta_all	सभी मुफ़्त पैकेज के साथ
+k_eta_new	अभी आने वाले मुफ़्त पैकेज: करीब %1$s।
 k_waiting	प्रतीक्षा में
 k_claimed	प्राप्त
 k_session	यह रन

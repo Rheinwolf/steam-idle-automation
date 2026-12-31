@@ -567,6 +567,7 @@ steam-idle serve playtime
 | 3.6.9 | Tre dialetti: bavarese, basso tedesco e svizzero tedesco | ✅ |
 | 3.7.0 | La serata giochi conosce i nuovi amici, il browser chiede con calma, i sistemi in dialetto ricevono il tedesco | ✅ |
 | 3.7.1 | Tutta l'app per telefono in tempo reale | ✅ |
+| 3.7.2 | Entrambi i tempi sul telefono: per i giochi attuali e con tutti i pacchetti gratuiti | ✅ |
 
 ## Comunità
 

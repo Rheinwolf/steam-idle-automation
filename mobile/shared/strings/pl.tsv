@@ -35,6 +35,9 @@ state_idle	zatrzymane
 k_active	Aktywne
 k_open	Otwarte
 k_eta	Pozostało
+k_eta_now	Obecne gry
+k_eta_all	Ze wszystkimi darmowymi pakietami
+k_eta_new	Darmowe pakiety, które jeszcze dojdą: około %1$s.
 k_waiting	Oczekujące
 k_claimed	Odebrane
 k_session	Ta sesja

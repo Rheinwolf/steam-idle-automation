@@ -217,6 +217,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Eén vriend:** tik op een naam om elk spel dat jullie allebei hebben naast elkaar te zien, alles of alleen waar een van jullie voorligt. ‘Opnieuw lezen’ vraagt het via de pc opnieuw aan Steam.
 - **De namen blijven in jouw handen:** ze gaan alleen naar gekoppelde telefoons en alleen over de versleutelde lijn, en de telefoon bewaart er niets van. Op de pc kies je welke telefoons ze mogen zien: allemaal, die met bediening, alleen beheerderstelefoons of geen enkele (`remote_friends`).
 
+## Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten (3.7.2)
+
+- **Halverwege, maar dan eerlijk:** zolang Free Packages draait, toont de pagina Speeltijd op de telefoon twee tijden, elk met een eigen percentage, op Android en iPhone gelijk: tot de huidige games klaar zijn, en tot ook alles klaar is wat Free Packages nog binnenhaalt. Daaronder staat hoeveel pakketten er nog komen en wanneer alles klaar zou moeten zijn. De browserpagina toont het ook.
+- **Eén schatting voor alles:** de desktop-app, de telefoons en de browserpagina rekenen nu met dezelfde cijfers. Tot nu toe wisten de telefoons niet dat Free Packages steeds games toevoegt of dat achievements plaatsen afsnoepen van de speeltijd.
+
 ## Speeltijd bestaat uit blokken, op een eigen pagina (3.1.7)
 
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.

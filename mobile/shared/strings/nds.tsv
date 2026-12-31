@@ -35,6 +35,9 @@ state_idle	stoppt
 k_active	Loopt
 k_open	Apen
 k_eta	Resttied
+k_eta_now	Spelen vun nu
+k_eta_all	Mit all Gratis-Paketen
+k_eta_new	Gratis-Paketen, de noch kaamt: so bi %1$s.
 k_waiting	Töövt
 k_claimed	Haalt
 k_session	Disse Loop

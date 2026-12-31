@@ -217,6 +217,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **One friend:** tap a name to see every game you both own side by side, all of them or only those where one of you is ahead. “Read again” asks Steam anew, through the PC.
 - **Names stay in your hands:** they go only to paired phones and only over the encrypted line, and the phone stores none of it. Which phones may see them is set on the PC: all, those with “Control”, only admin phones or none (`remote_friends`).
 
+## Both times on the phone: for the games you have now, and with all free packages (3.7.2)
+
+- **Halftime, told honestly:** while Free Packages is running, the Playtime page on the phone shows two times, each with its percentage, for Android and iPhone alike: until the games you have now are done, and until everything is done that Free Packages still brings. Below it says how many packages are still to come and when it should all be finished. The browser page shows it too.
+- **One estimate for all:** the desktop app, the phones and the browser page now calculate with the same numbers. Until now the phones did not know that Free Packages keeps adding games, or that achievements take slots away from playtime.
+
 ## Playtime is built from blocks, on its own page (3.1.7)
 
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.

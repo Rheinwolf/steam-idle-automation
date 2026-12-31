@@ -66,13 +66,16 @@ data class Game(
     val running get() = state == "running"
 }
 
+/** [etaAll], [etaAllSub], [coming] and [progressAll] count what Free Packages still brings (v3.7.2); empty while nothing is to come and on an older PC. */
 data class Playtime(
     val running: Boolean, val standby: Boolean, val slots: Int, val active: Int, val open: Int, val done: Int, val total: Int,
     val progress: Float, val eta: String, val etaSub: String, val paused: String,
+    val etaAll: String = "", val etaAllSub: String = "", val coming: Int = 0, val progressAll: Float = 0f,
 ) {
     constructor(j: JSONObject) : this(
         j.optBoolean("running"), j.optBoolean("standby"), j.optInt("slots"), j.optInt("active"), j.optInt("open"), j.optInt("done"),
         j.optInt("total"), (j.num("progress") ?: 0.0).toFloat().coerceIn(0f, 1f), j.text("eta"), j.text("eta_sub"), j.text("paused"),
+        j.text("eta_all"), j.text("eta_all_sub"), j.optInt("coming"), (j.num("progress_all") ?: 0.0).toFloat().coerceIn(0f, 1f),
     )
 }
 

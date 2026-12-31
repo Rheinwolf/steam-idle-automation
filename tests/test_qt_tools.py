@@ -448,6 +448,17 @@ class QtToolsTest(unittest.TestCase):
         self.s.auto_refresh_minutes = 0
         self.assertEqual(self.engine._eta_text("playtime", waiting).sub, self.t("standby_manual_hint"))
 
+    def test_the_phone_gets_both_times(self):
+        """v3.7.2: the window and the phones show the same two times."""
+        from steam_idle.eta import FreeInflow
+        self.assertEqual(self.engine.remote_status()["playtime"]["eta_all"], "")
+        with mock.patch.object(self.engine, "_inflow", lambda: FreeInflow(count=400.0, rate_per_hour=20.0)):
+            phone, window = self.engine.remote_status()["playtime"], self.engine._eta_text("playtime", None)
+        self.assertEqual(phone["eta"], window.value)
+        self.assertIn(phone["eta_all"].lstrip("~"), window.sub)
+        self.assertEqual(phone["coming"], 400)
+        self.assertLess(phone["progress_all"], max(phone["progress"], 0.001))
+
     # -- Claude ----------------------------------------------------------------------------------
     def test_connect_claude(self):
         s, opened = self.s, []

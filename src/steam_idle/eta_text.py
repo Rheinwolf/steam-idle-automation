@@ -1,6 +1,7 @@
 """Remaining time of the overview in words: one mode, and all modes side by side. No window needed."""
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass
 from typing import Any, Callable, Optional
 
@@ -54,6 +55,30 @@ def mode_text(t: Tr, est: EtaEstimate, achievements: bool) -> EtaText:
         lines += _rhythm(t, est)
     title = t("eta_tip_title_ach" if achievements else "eta_tip_title_pt")
     return EtaText(value, sub, "\n".join([title, *lines]) if lines else "")
+
+
+def phone_text(t: Tr, est: EtaEstimate) -> tuple[str, str]:
+    """Value and line below for the phones: only the games of today, see :func:`phone_all` for the others."""
+    if est.endless:
+        return t("endless_label"), t("eta_endless_sub")
+    if est.done or (est.inflow_seconds is not None and not est.stages):     # nothing left but what is still to come
+        return t("eta_done"), ""
+    if est.finish_ts is None:
+        return "–", ""
+    value = ("" if est.confidence == CONF_EXACT else "~") + format_eta_duration(t, est.remaining_seconds)
+    return value, t("eta_finish_at", when=format_eta_finish(t, est.finish_ts))
+
+
+def phone_all(t: Tr, est: EtaEstimate, inflow: Optional[FreeInflow], done: int, total: int) -> dict:
+    """v3.7.2: the same with everything Free Packages still brings; empty texts when nothing is to come.
+
+    A package counts as one game, as in the estimate itself."""
+    if est.inflow_seconds is None or inflow is None:
+        return {"eta_all": "", "eta_all_sub": "", "coming": 0, "progress_all": 0.0}
+    coming = round(inflow.count)
+    return {"eta_all": "~" + format_eta_duration(t, est.inflow_seconds),
+            "eta_all_sub": t("eta_finish_at", when=format_eta_finish(t, time.time() + est.inflow_seconds)),
+            "coming": coming, "progress_all": round(done / max(1, total + coming), 4)}
 
 
 def standby_text(t: Tr, loading: bool, seconds: Optional[float]) -> EtaText:

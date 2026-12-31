@@ -35,6 +35,9 @@ state_idle	arrêté
 k_active	Actifs
 k_open	Restants
 k_eta	Temps restant
+k_eta_now	Jeux actuels
+k_eta_all	Avec tous les paquets gratuits
+k_eta_new	Paquets gratuits encore à venir : environ %1$s.
 k_waiting	En attente
 k_claimed	Obtenus
 k_session	Cette session

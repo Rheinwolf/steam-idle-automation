@@ -45,6 +45,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         private const val BLOCK = 45 // MB for each started game
         private const val SALE = 340 // pieces of the invented sale
         private const val GOAL = 26.0
+        private const val COMING = 3        // free packages that are still to come
         private const val SPEED = 88_000_000L
     }
 
@@ -167,12 +168,13 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "playtime" to j(
                 "running" to playtimeOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else if (wayAt > 0) "downloads" else "", "slots" to slots, "active" to on.size, "open" to rows.size - done, "done" to done, "total" to rows.size,
                 "progress" to done.toDouble() / rows.size, "eta" to "${ceil(rows.sumOf { GOAL - it.hours } / slots).toInt()} h", "eta_sub" to "",
+                "eta_all" to if (freeOn) "~${ceil((rows.sumOf { GOAL - it.hours } + COMING * GOAL) / slots).toInt()} h" else "", "eta_all_sub" to "", "coming" to if (freeOn) COMING else 0, "progress_all" to if (freeOn) done.toDouble() / (rows.size + COMING) else 0.0,
             ),
             "achievements" to j(
                 "running" to achievementsOn, "standby" to false, "paused" to if (cardsAt > 0) "cards" else if (wayAt > 0) "downloads" else "", "slots" to 4, "active" to achievementsOn.n(2), "open_games" to ach.count { it.ach < it.total },
                 "unlocked" to ach.sumOf { it.ach }, "total" to ach.sumOf { it.total }, "eta" to "–", "eta_sub" to "",
             ),
-            "free" to j("running" to freeOn, "available" to true, "waiting" to 3, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
+            "free" to j("running" to freeOn, "available" to true, "waiting" to COMING, "claimed" to 5, "skipped" to 1, "total" to 9, "claimed_session" to 0, "pause_reason" to ""),
             "active" to on.filter { !it.hidden }.map { json(it, on) }, "hidden" to rows.count { it.hidden }, "me" to j("id" to "me", "role" to phones[0].text("role"), "friends" to true, "friend_ach" to true, "night" to true, "paid" to true, "wishes" to true, "saves" to true, "shots" to true, "shot_pics" to true, "room" to true, "diary" to true, "trophies" to true, "pile" to true, "downloads" to true, "gone" to true, "addons" to true, "launch" to true, "players" to true, "cloud" to true, "jotter" to true, "shops" to true, "companions" to true, "mods" to true, "level" to true, "steam_check" to true), "boom" to boom(), "sale" to sale(),
         )
     }

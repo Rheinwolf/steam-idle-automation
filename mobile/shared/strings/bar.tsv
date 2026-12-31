@@ -35,6 +35,9 @@ state_idle	gstoppt
 k_active	Laffa
 k_open	Offn
 k_eta	Restzeit
+k_eta_now	Spui, de du jetz host
+k_eta_all	Mit olle Gratis-Pakete
+k_eta_new	Gratis-Pakete, de no kemman: ungefähr %1$s.
 k_waiting	Wartn
 k_claimed	Ghoit
 k_session	Der Lauf

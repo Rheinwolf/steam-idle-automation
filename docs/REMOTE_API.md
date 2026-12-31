@@ -146,7 +146,8 @@ Announced as `live` in `capabilities`. A client that shows a page does not have 
   "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": "2.4.1", "host": "GAMING-PC", "time": 1766000000,
   "library": {"total": 1532, "loading": false, "source": "Steam Web API"},
   "playtime": {"running": true, "standby": false, "paused": "", "slots": 32, "active": 32, "open": 410,
-               "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…"},
+               "done": 1100, "total": 1510, "progress": 0.73, "eta": "3 d 4 h", "eta_sub": "…",
+               "eta_all": "~38 d 6 h", "eta_all_sub": "…", "coming": 18200, "progress_all": 0.06},
   "achievements": {"running": false, "standby": false, "paused": "", "slots": 4, "active": 0, "open_games": 12,
                    "unlocked": 3400, "total": 5100, "eta": "–", "eta_sub": ""},
   "free": {"running": false, "available": true, "waiting": 0, "claimed": 120, "skipped": 3,
@@ -161,7 +162,10 @@ Announced as `live` in `capabilities`. A client that shows a page does not have 
 `app` is a name to show, `os` the operating system of the PC (both since 2.4.1; before, `app` was `python` as in the
 ping and `os` was missing). To recognise the program use the ping, it does not tell the system because it needs no code.
 
-`eta` and `eta_sub` are already translated into the PC's language; everything else is language-neutral.
+`eta`, `eta_sub`, `eta_all` and `eta_all_sub` are already translated into the PC's language; everything else is language-neutral.
+
+`eta_all`, `eta_all_sub`, `coming`, `progress_all` (3.7.2): the same with everything Free Packages still brings. `eta` counts only the games of now. `coming` = packages still to come; the estimate takes each for one
+game. Without anything to come (Free Packages is off or done) the texts are `""` and the numbers 0; in older versions they are missing.
 
 `paused` (since 1.9.2; missing in older versions) says why a running mode waits: `own_play` (you are playing on the PC),
 `other_device`, `schedule`, `steam` (Steam is closed, server mode only), `cards` (3.0.4: one game collects its trading cards alone), `downloads` (3.4.6: it makes way for Steam's downloads) or `""` when it does not wait.

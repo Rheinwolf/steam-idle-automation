@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Novo – Os dois tempos no celular: para os jogos atuais e com todos os pacotes grátis
+- **Metade do caminho, sem enganação:** enquanto o Free Packages está rodando, a página Tempo de jogo do celular mostra dois tempos, cada um com sua porcentagem, igual no Android e no iPhone: até os jogos atuais terminarem e até terminar também tudo o que o Free Packages ainda vai trazer. Abaixo aparece quantos pacotes ainda vão chegar e quando tudo deve estar pronto. A página do navegador também mostra isso.
+- **Uma estimativa para todos:** o aplicativo de desktop, os celulares e a página do navegador agora calculam com os mesmos números. Até agora os celulares não sabiam que o Free Packages continua adicionando jogos nem que as conquistas tiram vagas do tempo de jogo.
+
 ## [3.7.1] – 2026-12-31
 
 ### Novo – O app de celular inteiro em tempo real

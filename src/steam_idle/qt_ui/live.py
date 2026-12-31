@@ -34,8 +34,7 @@ from ..engine_market_watch import MarketWatchMixin
 from ..engine_packages import PackagesMixin
 from ..engine_pictures import PicturesMixin
 from ..engine_stop import StopMixin
-from ..eta import (achievements_load, estimate_achievements_eta, estimate_playtime_eta, free_load,
-                   playtime_load)
+from ..eta import FreeInflow, achievements_load, free_load, playtime_load
 from ..eta_text import EtaText, inflow_of, mode_text, standby_text, total_text
 from ..event_desk import EventDesk
 from ..free_engine import FreeEngine
@@ -864,9 +863,15 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         return RunState(True, False, len(snap.running), len(snap.pending), slots, snap.waiting_for_games,
                         snap.endless, runner.is_paused)
 
-    def _inflow(self) -> Any:
+    def _inflow(self) -> Optional[FreeInflow]:
         free = self.free
         return inflow_of(free._last_eta, free._open_ach_share, free._open_avg_ach) if free.claiming else None
+
+    def _parallel(self, ach: bool) -> Optional[int]:
+        s = self.settings
+        limit = s.achievements_max_parallel if ach else slot_share.playtime_slots(self.run_settings)
+        others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
+        return min(limit, max(1, slot_share.pool_size(s) - others))
 
     def _eta_text(self, mode: str, snap) -> EtaText:
         s = self.settings
@@ -876,12 +881,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return standby_text(self.t, self.loading, self._next_refresh - time.monotonic()
                                 if s.auto_refresh_minutes > 0 else None)
         ach = mode == ACHIEVEMENTS
-        fn, done, limit = (estimate_achievements_eta, self.ach_done, s.achievements_max_parallel) if ach \
-            else (estimate_playtime_eta, self.done, slot_share.playtime_slots(self.run_settings))
-        others = self.slot_pool.counts()[1].get(MODE_IDLE if ach else MODE_ACHIEVEMENTS, 0)
-        est = fn(self._wanted_games(self.games), done, s if ach else self.run_settings, snap, snap is not None, self.eta_stats,
-                 effective_parallel=min(limit, max(1, slot_share.pool_size(s) - others)), inflow=self._inflow())
-        return mode_text(self.t, est, ach)
+        return mode_text(self.t, self._estimate(ach, snap), ach)
 
     def _total(self, snap_p, snap_a) -> EtaText:
         """Free Packages, achievements and playtime together: the simulation runs at most every 10 seconds."""

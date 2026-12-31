@@ -35,6 +35,9 @@ state_idle	停止中
 k_active	実行中
 k_open	残り
 k_eta	残り時間
+k_eta_now	今あるゲーム
+k_eta_all	無料パッケージをすべて含む
+k_eta_new	これから追加される無料パッケージ：約%1$s
 k_waiting	待機中
 k_claimed	取得済み
 k_session	今回

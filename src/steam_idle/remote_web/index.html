@@ -128,6 +128,7 @@ nav.tabs button.on .ico { filter: none; }
         </div>
         <div class="bar"><i id="ptBar"></i></div>
         <p class="note" id="ptProg"></p>
+        <p class="note" id="ptAll" hidden></p>
         <div class="row2" style="margin-top:12px">
           <button class="btn" id="ptStart" data-t="start">Start</button>
           <button class="btn stop" id="ptStop" data-t="stop">Stop</button>
@@ -234,7 +235,7 @@ nav.tabs button.on .ico { filter: none; }
       claimed: 'Added', thisRun: 'This run', start: '▶ Start', stop: '■ Stop', slotsPt: 'Games at the same time',
       activeNow: 'Running right now', library: 'Library', reload: '↻ Reload library', more: 'Show more', search: 'Search…',
       device: 'This device', homeHint: 'Tip: in Safari tap Share › "Add to Home Screen" – then this remote opens like an app.',
-      logout: 'Disconnect this phone', live: 'Live', standby: 'Standby', idle: 'Ready', paused: 'Paused',
+      logout: 'Disconnect this phone', live: 'Live', standby: 'Standby', idle: 'Ready', withFree: 'With all free packages', paused: 'Paused',
       nothingRunning: 'Nothing is running at the moment.', noItems: 'Nothing here.',
       freeNoSession: 'Not signed in to Steam in the PC app: Free Packages only runs as a demo.',
       done: 'done', of: 'of', hours: 'h', games: 'games', unlocked: 'unlocked',
@@ -264,7 +265,7 @@ nav.tabs button.on .ico { filter: none; }
       claimed: 'Hinzugefügt', thisRun: 'Dieser Lauf', start: '▶ Starten', stop: '■ Stoppen', slotsPt: 'Spiele gleichzeitig',
       activeNow: 'Läuft gerade', library: 'Bibliothek', reload: '↻ Bibliothek neu laden', more: 'Mehr anzeigen', search: 'Suchen…',
       device: 'Dieses Gerät', homeHint: 'Tipp: In Safari auf Teilen › „Zum Home-Bildschirm“ tippen – dann öffnet sich die Fernbedienung wie eine App.',
-      logout: 'Dieses Handy trennen', live: 'Live', standby: 'Standby', idle: 'Bereit', paused: 'Pausiert',
+      logout: 'Dieses Handy trennen', live: 'Live', standby: 'Standby', idle: 'Bereit', withFree: 'Mit allen Gratis-Paketen', paused: 'Pausiert',
       nothingRunning: 'Gerade läuft nichts.', noItems: 'Hier ist nichts.',
       freeNoSession: 'In der PC-App nicht bei Steam angemeldet: Free Packages läuft nur als Demo.',
       done: 'fertig', of: 'von', hours: 'Std', games: 'Spiele', unlocked: 'freigeschaltet',
@@ -381,6 +382,8 @@ nav.tabs button.on .ico { filter: none; }
     tag('ptTag', pt.running, pt.standby);
     $('ptActive').textContent = pt.active; $('ptOpen').textContent = pt.open;
     $('ptEta').textContent = pt.eta || '–'; $('ptEtaSub').textContent = pt.eta_sub || 'ETA';
+    $('ptAll').hidden = !pt.eta_all;
+    $('ptAll').textContent = pt.eta_all ? t('withFree') + ': ' + pt.eta_all + ' · ' + pct(pt.progress_all) + ' · ' + pt.eta_all_sub : '';
     $('ptBar').style.width = w(pt.progress);
     $('ptProg').textContent = pct(pt.progress) + ' · ' + pt.done + ' ' + t('of') + ' ' + pt.total + ' ' + t('done');
     $('ptStart').disabled = !!pt.running; $('ptStop').disabled = !pt.running;

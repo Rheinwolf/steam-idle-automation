@@ -29,8 +29,9 @@ from . import (__version__, account_switch, ach_extras, ai_server, autostart, be
                safe_store, schedule, secret_box, slot_share, steam_state, wishlist)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
-from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
-                  format_eta_finish, load_eta_stats, save_eta_stats)
+from .eta import (EtaEstimate, FreeInflow, estimate_achievements_eta, estimate_playtime_eta, load_eta_stats,
+                  save_eta_stats)
+from .eta_text import phone_all, phone_text
 from .i18n import Translator, steam_language
 from .chat_desk import ChatDesk
 from .engine_boom import BoomMixin
@@ -1876,19 +1877,19 @@ class Engine(BoomMixin, RankMixin):
                 "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
                 "ach_tab": achievement_tab_of(row.state)}
 
-    def _eta(self, ach: bool, snap) -> tuple[str, str]:
-        if self.games is None:
-            return "–", ""
+    def _inflow(self) -> Optional[FreeInflow]:
+        """The games that Free Packages still brings. Only the window has Free Packages."""
+        return None
+
+    def _parallel(self, ach: bool) -> Optional[int]:
+        """How many games this mode can really run at once, ``None``: as many as its setting says."""
+        return None
+
+    def _estimate(self, ach: bool, snap) -> EtaEstimate:
+        """One estimate for the window, the phones and the browser, so that all of them show the same time (v3.7.2)."""
         fn, done = (estimate_achievements_eta, self.ach_done) if ach else (estimate_playtime_eta, self.done)
-        est = fn(self._wanted_games(self.games), done, self.settings if ach else self.run_settings, snap, snap is not None, self.eta_stats)
-        if est.endless:
-            return self.t("endless_label"), self.t("eta_endless_sub")
-        if est.done:
-            return self.t("eta_done"), ""
-        if est.finish_ts is None:
-            return "–", ""
-        value = ("" if est.confidence == CONF_EXACT else "~") + format_eta_duration(self.t, est.remaining_seconds)
-        return value, self.t("eta_finish_at", when=format_eta_finish(self.t, est.finish_ts))
+        return fn(self._wanted_games(self.games), done, self.settings if ach else self.run_settings, snap, snap is not None,
+                  self.eta_stats, effective_parallel=self._parallel(ach), inflow=self._inflow())
 
     def remote_status(self) -> dict:
         pt_view, ach_view, snap_p, snap_a = self._views()
@@ -1900,7 +1901,9 @@ class Engine(BoomMixin, RankMixin):
                   for r in view.rows if r.appid in ids]
         gone = self._gone(snap_p, snap_a)
         active = sorted((g for g in active if g["appid"] not in gone), key=lambda g: -g["progress"])
-        eta_p, eta_a = self._eta(False, snap_p), self._eta(True, snap_a)
+        est_p, est_a = (self._estimate(ach, snap) if self.games is not None else EtaEstimate()
+                        for ach, snap in ((False, snap_p), (True, snap_a)))
+        eta_p, eta_a = phone_text(t, est_p), phone_text(t, est_a)
         return {
             "library": {"total": len(self.games or []), "loading": self.loading,
                         "source": t("remote_source_api") if s.api_key else t("remote_source_local")},
@@ -1908,7 +1911,8 @@ class Engine(BoomMixin, RankMixin):
                 "active": len(run_p) or self._handed_over(PLAYTIME), "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
                 "open": sum(1 for r in pt_view.rows if r.counts and r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
                 "eta": eta_p[0], "eta_sub": eta_p[1], "running": snap_p is not None or self._handed_over(PLAYTIME) > 0, "slots": slot_share.playtime_slots(s),
-                "standby": bool(snap_p and snap_p.waiting_for_games), "paused": self._pause_reason(PLAYTIME)},
+                "standby": bool(snap_p and snap_p.waiting_for_games), "paused": self._pause_reason(PLAYTIME),
+                **phone_all(t, est_p, self._inflow(), pt_view.done, pt_view.counted)},
             "achievements": {
                 "active": len(run_a) or self._handed_over(ACHIEVEMENTS),
                 "open_games": sum(1 for r in ach_view.rows if r.counts and achievement_tab_of(r.state) == ACH_TAB_OPEN),

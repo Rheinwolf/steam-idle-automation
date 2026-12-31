@@ -35,6 +35,9 @@ state_idle	已停止
 k_active	运行中
 k_open	剩余
 k_eta	剩余时间
+k_eta_now	现有游戏
+k_eta_all	包含所有免费游戏包
+k_eta_new	还会到来的免费游戏包：约 %1$s 个。
 k_waiting	等待中
 k_claimed	已领取
 k_session	本次运行

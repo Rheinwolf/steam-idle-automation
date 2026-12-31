@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Nieuw – Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten
+- **Halverwege, maar dan eerlijk:** zolang Free Packages draait, toont de pagina Speeltijd op de telefoon twee tijden, elk met een eigen percentage, op Android en iPhone gelijk: tot de huidige games klaar zijn, en tot ook alles klaar is wat Free Packages nog binnenhaalt. Daaronder staat hoeveel pakketten er nog komen en wanneer alles klaar zou moeten zijn. De browserpagina toont het ook.
+- **Eén schatting voor alles:** de desktop-app, de telefoons en de browserpagina rekenen nu met dezelfde cijfers. Tot nu toe wisten de telefoons niet dat Free Packages steeds games toevoegt of dat achievements plaatsen afsnoepen van de speeltijd.
+
 ## [3.7.1] – 2026-12-31
 
 ### Nieuw – De hele telefoonapp in realtime

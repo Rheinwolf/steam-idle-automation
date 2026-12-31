@@ -217,6 +217,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Un ami :** touchez un nom pour voir côte à côte chaque jeu que vous avez tous les deux, tous ou seulement ceux où l'un de vous est devant. « Relire » interroge de nouveau Steam, par le PC.
 - **Les noms restent entre vos mains :** ils ne vont qu'aux téléphones associés et uniquement par la ligne chiffrée, et le téléphone n'en enregistre rien. Le PC décide quels téléphones peuvent les voir : tous, ceux qui peuvent commander, seulement les téléphones admin ou aucun (`remote_friends`).
 
+## Les deux durées sur le téléphone : pour les jeux actuels et avec tous les paquets gratuits (3.7.2)
+
+- **La mi-temps, honnêtement :** tant que Free Packages tourne, la page Temps de jeu du téléphone affiche deux durées, chacune avec son pourcentage, sur Android comme sur iPhone : jusqu’à ce que les jeux actuels soient terminés, et jusqu’à ce que tout ce que Free Packages apporte encore le soit aussi. En dessous figurent le nombre de paquets encore à venir et la fin prévue de l’ensemble. La page du navigateur l’affiche aussi.
+- **Une seule estimation pour tous :** l’application de bureau, les téléphones et la page du navigateur calculent désormais avec les mêmes chiffres. Jusqu’ici, les téléphones ignoraient que Free Packages ajoute sans cesse des jeux et que les succès prennent des places au temps de jeu.
+
 ## Le temps de jeu se compose de blocs, sur sa propre page (3.1.7)
 
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.

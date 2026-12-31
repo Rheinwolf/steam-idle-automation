@@ -35,6 +35,9 @@ state_idle	detenido
 k_active	Activos
 k_open	Pendientes
 k_eta	Restante
+k_eta_now	Juegos actuales
+k_eta_all	Con todos los paquetes gratis
+k_eta_new	Paquetes gratis que aún faltan por llegar: unos %1$s.
 k_waiting	En espera
 k_claimed	Obtenidos
 k_session	Esta sesión

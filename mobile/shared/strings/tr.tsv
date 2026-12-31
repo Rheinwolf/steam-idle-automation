@@ -35,6 +35,9 @@ state_idle	durduruldu
 k_active	Etkin
 k_open	Açık
 k_eta	Kalan süre
+k_eta_now	Şu anki oyunlar
+k_eta_all	Tüm ücretsiz paketlerle
+k_eta_new	Daha gelecek ücretsiz paketler: yaklaşık %1$s.
 k_waiting	Bekleyen
 k_claimed	Alınan
 k_session	Bu çalışma

@@ -217,6 +217,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **Un amigo:** toca un nombre para ver lado a lado cada juego que tenéis los dos, todos o solo aquellos en los que uno va por delante. «Leer de nuevo» vuelve a preguntar a Steam a través del PC.
 - **Los nombres siguen en tus manos:** solo van a móviles vinculados y solo por la línea cifrada, y el móvil no guarda nada. En el PC eliges qué móviles pueden verlos: todos, los que pueden controlar, solo los de administrador o ninguno (`remote_friends`).
 
+## Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis (3.7.2)
+
+- **El descanso, sin trampa:** mientras Free Packages está en marcha, la página Tiempo de juego del móvil muestra dos tiempos, cada uno con su porcentaje, igual en Android y iPhone: hasta que terminen los juegos actuales y hasta que termine también todo lo que Free Packages aún va a traer. Debajo se ve cuántos paquetes faltan por llegar y cuándo debería estar todo listo. La página del navegador también lo muestra.
+- **Una sola estimación para todos:** la aplicación de escritorio, los móviles y la página del navegador calculan ahora con los mismos números. Hasta ahora los móviles no sabían que Free Packages sigue añadiendo juegos ni que los logros le quitan plazas al tiempo de juego.
+
 ## El tiempo de juego se arma con bloques, en su propia página (3.1.7)
 
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.

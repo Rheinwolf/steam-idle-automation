@@ -217,6 +217,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Jeden znajomy:** dotknij nazwy, aby zobaczyć obok siebie każdą grę, którą macie oboje, wszystkie albo tylko te, w których ktoś z Was prowadzi. „Odczytaj ponownie” pyta Steam jeszcze raz, przez PC.
 - **Nazwy zostają w Twoich rękach:** trafiają tylko na sparowane telefony i tylko szyfrowanym łączem, a telefon niczego z tego nie zapisuje. Na PC wybierasz, które telefony mogą je widzieć: wszystkie, te ze sterowaniem, tylko telefony administratora albo żaden (`remote_friends`).
 
+## Oba czasy na telefonie: dla obecnych gier i ze wszystkimi darmowymi pakietami (3.7.2)
+
+- **Półmetek, ale uczciwie:** dopóki działa Free Packages, strona czasu gry w telefonie pokazuje dwa czasy, każdy ze swoim procentem, tak samo na Androidzie i iPhonie: do ukończenia obecnych gier oraz do ukończenia także wszystkiego, co Free Packages jeszcze dołoży. Pod spodem widać, ile pakietów jeszcze przyjdzie i kiedy całość powinna być gotowa. Pokazuje to też strona w przeglądarce.
+- **Jeden szacunek dla wszystkich:** aplikacja na komputerze, telefony i strona w przeglądarce liczą teraz z tych samych liczb. Dotąd telefony nie wiedziały, że Free Packages ciągle dokłada gry ani że osiągnięcia zabierają miejsca czasowi gry.
+
 ## Czas gry składa się z bloków, na własnej stronie (3.1.7)
 
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.

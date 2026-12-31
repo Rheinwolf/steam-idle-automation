@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Nuevo – Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis
+- **El descanso, sin trampa:** mientras Free Packages está en marcha, la página Tiempo de juego del móvil muestra dos tiempos, cada uno con su porcentaje, igual en Android y iPhone: hasta que terminen los juegos actuales y hasta que termine también todo lo que Free Packages aún va a traer. Debajo se ve cuántos paquetes faltan por llegar y cuándo debería estar todo listo. La página del navegador también lo muestra.
+- **Una sola estimación para todos:** la aplicación de escritorio, los móviles y la página del navegador calculan ahora con los mismos números. Hasta ahora los móviles no sabían que Free Packages sigue añadiendo juegos ni que los logros le quitan plazas al tiempo de juego.
+
 ## [3.7.1] – 2026-12-31
 
 ### Nuevo – Toda la app del móvil en tiempo real

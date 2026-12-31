@@ -573,6 +573,7 @@ steam-idle serve playtime
 | 3.6.9 | Drei Dialekte: Boarisch, Plattdüütsch und Schwyzerdütsch | ✅ |
 | 3.7.0 | Da Spuieabend kennt neie Freind, da Browser frogt staad, Dialekt-Systeme kriagn Deitsch | ✅ |
 | 3.7.1 | De ganze Handy-App in Echtzeit | ✅ |
+| 3.7.2 | Beide Zeitn aufm Handy: fia de Spui vo jetz und mit olle Gratis-Pakete | ✅ |
 
 ## Community
 
