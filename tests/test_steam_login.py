@@ -345,8 +345,8 @@ class SteamLoginTests(unittest.TestCase):
             with mock.patch.object(steam_login.subprocess, "Popen", return_value=Proc()), \
                  mock.patch.object(steam_login, "_cdp_websocket_url", return_value="ws://127.0.0.1:1/devtools/browser/x"), \
                  mock.patch.object(steam_login, "_cdp_fetch_cookies", return_value=[]), \
-                 mock.patch.object(steam_login, "_close_browser", create=True), \
-                 mock.patch.object(steam_login, "find_browser", return_value=exe, create=True), \
+                 mock.patch.object(steam_login, "_close_browser"), \
+                 mock.patch.object(steam_login, "find_chromium_browser", return_value=exe), \
                  mock.patch.object(steam_login, "SIGNED_OUT_SECONDS", 0.3):
                 begin = time.monotonic()
                 res = refresh_steam_cookies_headless(prof)
