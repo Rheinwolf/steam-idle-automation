@@ -579,6 +579,7 @@ steam-idle serve playtime
 | 3.6.9 | Ba phương ngữ: tiếng Bayern, tiếng Hạ Đức và tiếng Đức Thụy Sĩ | ✅ |
 | 3.7.0 | Tối chơi game nhận ra bạn mới, trình duyệt hỏi từ tốn, hệ thống dùng phương ngữ nhận tiếng Đức | ✅ |
 | 3.7.1 | Toàn bộ ứng dụng điện thoại theo thời gian thực | ✅ |
+| 3.7.2 | Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí | ✅ |
 
 ## Dành cho nhà phát triển
 

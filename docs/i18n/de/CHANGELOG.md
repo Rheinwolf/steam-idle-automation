@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Neu – Beide Zeiten am Handy: für die jetzigen Spiele und mit allen Gratis-Paketen
+- **Halbzeit, aber ehrlich:** Solange Free Packages läuft, zeigt die Spielzeit-Seite am Handy zwei Zeiten, jede mit ihrem Prozentwert, auf Android und iPhone gleich: bis die jetzigen Spiele fertig sind, und bis auch alles fertig ist, was Free Packages noch nachlädt. Darunter steht, wie viele Pakete noch kommen und wann alles fertig sein dürfte. Die Browser-Seite zeigt es auch.
+- **Eine Schätzung für alle:** Desktop-App, Handys und Browser-Seite rechnen jetzt mit denselben Zahlen. Bisher wussten die Handys nicht, dass Free Packages ständig Spiele nachlegt oder dass Achievements der Spielzeit Plätze wegnehmen.
+
 ## [3.7.1] – 2026-12-31
 
 ### Neu – Die ganze Handy-App in Echtzeit

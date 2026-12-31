@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Nowość – Oba czasy na telefonie: dla obecnych gier i ze wszystkimi darmowymi pakietami
+- **Półmetek, ale uczciwie:** dopóki działa Free Packages, strona czasu gry w telefonie pokazuje dwa czasy, każdy ze swoim procentem, tak samo na Androidzie i iPhonie: do ukończenia obecnych gier oraz do ukończenia także wszystkiego, co Free Packages jeszcze dołoży. Pod spodem widać, ile pakietów jeszcze przyjdzie i kiedy całość powinna być gotowa. Pokazuje to też strona w przeglądarce.
+- **Jeden szacunek dla wszystkich:** aplikacja na komputerze, telefony i strona w przeglądarce liczą teraz z tych samych liczb. Dotąd telefony nie wiedziały, że Free Packages ciągle dokłada gry ani że osiągnięcia zabierają miejsca czasowi gry.
+
 ## [3.7.1] – 2026-12-31
 
 ### Nowość – Cała aplikacja na telefon na żywo

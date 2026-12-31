@@ -301,6 +301,8 @@ struct Playtime {
     var slots = 0, active = 0, open = 0, done = 0, total = 0
     var progress = 0.0
     var eta = "", etaSub = ""
+    /// With everything Free Packages still brings (v3.7.2); empty while nothing is to come and on an older PC.
+    var etaAll = "", etaAllSub = "", coming = 0, progressAll = 0.0
     /// Why a running mode waits: own_play, other_device, schedule, steam, cards, downloads or "".
     var paused = ""
 }
@@ -402,7 +404,8 @@ struct Status {
         library = Library(total: J.i(lib["total"]), loading: J.b(lib["loading"]), source: J.s(lib["source"]))
         playtime = Playtime(running: J.b(pt["running"]), standby: J.b(pt["standby"]), slots: J.i(pt["slots"]), active: J.i(pt["active"]),
                             open: J.i(pt["open"]), done: J.i(pt["done"]), total: J.i(pt["total"]), progress: J.d(pt["progress"]),
-                            eta: J.s(pt["eta"]), etaSub: J.s(pt["eta_sub"]), paused: J.s(pt["paused"]))
+                            eta: J.s(pt["eta"]), etaSub: J.s(pt["eta_sub"]),
+                            etaAll: J.s(pt["eta_all"]), etaAllSub: J.s(pt["eta_all_sub"]), coming: J.i(pt["coming"]), progressAll: J.d(pt["progress_all"]), paused: J.s(pt["paused"]))
         achievements = Achievements(running: J.b(ach["running"]), standby: J.b(ach["standby"]), slots: J.i(ach["slots"]),
                                     active: J.i(ach["active"]), openGames: J.i(ach["open_games"]), unlocked: J.i(ach["unlocked"]),
                                     total: J.i(ach["total"]), eta: J.s(ach["eta"]), etaSub: J.s(ach["eta_sub"]), paused: J.s(ach["paused"]))

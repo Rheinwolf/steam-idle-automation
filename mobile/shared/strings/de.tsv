@@ -35,6 +35,9 @@ state_idle	gestoppt
 k_active	Laufen
 k_open	Offen
 k_eta	Restzeit
+k_eta_now	Jetzige Spiele
+k_eta_all	Mit allen Gratis-Paketen
+k_eta_new	Gratis-Pakete, die noch kommen: etwa %1$s.
 k_waiting	Wartend
 k_claimed	Geholt
 k_session	Dieser Lauf

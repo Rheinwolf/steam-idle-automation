@@ -35,6 +35,9 @@ state_idle	已停止
 k_active	執行中
 k_open	剩餘
 k_eta	剩餘時間
+k_eta_now	現有遊戲
+k_eta_all	包含所有免費套件
+k_eta_new	還會加入的免費套件：約 %1$s 個。
 k_waiting	等待中
 k_claimed	已領取
 k_session	本次執行

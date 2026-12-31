@@ -27,6 +27,7 @@ import io.github.rheinwolf.steamidle.remote.core.NightAsk
 import io.github.rheinwolf.steamidle.remote.core.NightPage
 import io.github.rheinwolf.steamidle.remote.core.PlayersAsk
 import io.github.rheinwolf.steamidle.remote.core.PlayersPage
+import io.github.rheinwolf.steamidle.remote.core.Playtime
 import io.github.rheinwolf.steamidle.remote.core.JotterAsk
 import io.github.rheinwolf.steamidle.remote.core.JotterPage
 import io.github.rheinwolf.steamidle.remote.core.ModAsk
@@ -562,6 +563,18 @@ class DemoTest {
         assertEquals(0, ask("status").obj("playtime").optInt("active"))
         tell("action", "action" to "playtime_start"); tell("action", "action" to "set_playtime_slots", "value" to 99)
         assertEquals(10, ask("status").obj("playtime").optInt("active")) // two have reached their goal
+    }
+
+    /** v3.7.2: the time for the games of now, and the one with everything Free Packages still brings. */
+    @Test fun bothTimesOfTheLibrary() {
+        fun now() = Playtime(ask("status").obj("playtime"))
+        assertEquals("", now().etaAll) // Free Packages is off: nothing is to come
+        tell("action", "action" to "free_start")
+        val p = now()
+        assertTrue(p.eta.isNotEmpty() && p.etaAll.startsWith("~") && p.etaAll != "~${p.eta}")
+        assertTrue(p.coming > 0 && p.progressAll > 0f && p.progressAll < p.progress)
+        val old = Playtime(JSONObject("""{"eta":"12 h","progress":0.5}""")) // a PC before v3.7.2
+        assertEquals(listOf<Any>("12 h", "", "", 0, 0f), listOf(old.eta, old.etaAll, old.etaAllSub, old.coming, old.progressAll))
     }
 
     @Test fun gamesThatLostTheir100Percent() {

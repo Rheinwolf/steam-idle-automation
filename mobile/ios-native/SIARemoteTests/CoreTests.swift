@@ -309,6 +309,21 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(s.free.available, true)
     }
 
+    /// v3.7.2: the time for the games of now, and the one with everything Free Packages still brings.
+    func testBothTimesOfTheLibrary() async throws {
+        let old = Status(["playtime": ["eta": "12 h", "progress": 0.5] as JSON]).playtime      // a PC before v3.7.2
+        XCTAssertEqual(old.eta, "12 h"); XCTAssertEqual(old.etaAll, ""); XCTAssertEqual(old.coming, 0)
+        let api = API(pc: Demo.pc())
+        try await api.action("free_stop")
+        var p = try await api.status().playtime
+        XCTAssertEqual(p.etaAll, "")                            // Free Packages is off: nothing is to come
+        try await api.action("free_start")
+        p = try await api.status().playtime
+        XCTAssertTrue(p.etaAll.hasPrefix("~")); XCTAssertNotEqual(p.etaAll, "~" + p.eta)
+        XCTAssertGreaterThan(p.coming, 0); XCTAssertGreaterThan(p.progressAll, 0); XCTAssertLessThan(p.progressAll, p.progress)
+        try await api.action("free_stop")
+    }
+
     func testFlutterPairingsDecode() throws {
         let json = #"[{"id":"a1","host":"10.0.0.2","port":8765,"token":"K7QM3XRP","name":"PC","fp":"ab","secret":"s","lastSeq":5,"offlineMinutes":5}]"#
         let list = try JSONDecoder().decode([PC].self, from: Data(json.utf8))

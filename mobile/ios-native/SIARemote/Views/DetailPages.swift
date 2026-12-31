@@ -167,6 +167,14 @@ private struct PlaytimePage: View {
             StartStop(running: pt.running, canStart: model.can("playtime_start"), canStop: model.can("playtime_stop"), what: t("sec_playtime"),
                       onStart: { Task { await model.action("playtime_start") } }, onStop: { Task { await model.action("playtime_stop") } })
             if let why = waitText(pt.paused) { Label(why, systemImage: "pause.circle").font(.footnote).foregroundStyle(Sia.warn) }
+            if !pt.etaAll.isEmpty {
+                DetailCard(title: t("k_eta")) {
+                    FactRow(label: t("k_eta_now"), value: "\(pt.eta.isEmpty ? "–" : pt.eta) · \(Int((pt.progress * 100).rounded())) %")
+                    FactRow(label: t("k_eta_all"), value: "\(pt.etaAll) · \(Int((pt.progressAll * 100).rounded())) %")
+                    Text((t("k_eta_new", pt.coming.formatted()) + "\n" + pt.etaAllSub).trimmingCharacters(in: .whitespacesAndNewlines))
+                        .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
             if model.ping?.canSettings == true {
                 Button { plan = true } label: {
                     Label { VStack(alignment: .leading) { Text(t("play_plan")); Text(t("play_plan_sub")).font(.footnote).foregroundStyle(.secondary) } } icon: { Image(systemName: "slider.horizontal.3") }

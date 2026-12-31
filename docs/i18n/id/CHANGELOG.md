@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Ditambahkan – Kedua waktu di ponsel: untuk game saat ini, dan dengan semua paket gratis
+- **Separuh jalan, tapi jujur:** selama Free Packages berjalan, halaman waktu main di ponsel menampilkan dua waktu, masing-masing dengan persentasenya, sama di Android dan iPhone: sampai game saat ini selesai, dan sampai semua yang masih akan dibawa Free Packages juga selesai. Di bawahnya tertulis berapa paket yang masih akan datang dan kapan semuanya diperkirakan selesai. Halaman browser juga menampilkannya.
+- **Satu perkiraan untuk semua:** aplikasi desktop, ponsel, dan halaman browser kini menghitung dengan angka yang sama. Sebelumnya ponsel tidak tahu bahwa Free Packages terus menambah game, atau bahwa pencapaian mengambil slot dari waktu main.
+
 ## [3.7.1] – 2026-12-31
 
 ### Ditambahkan – Seluruh aplikasi HP dalam waktu nyata

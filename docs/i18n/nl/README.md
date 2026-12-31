@@ -567,6 +567,7 @@ steam-idle serve playtime
 | 3.6.9 | Drie dialecten: Beiers, Nederduits en Zwitserduits | ✅ |
 | 3.7.0 | De spelavond kent nieuwe vrienden, de browser vraagt rustig, systemen in een dialect krijgen Duits | ✅ |
 | 3.7.1 | De hele telefoonapp in realtime | ✅ |
+| 3.7.2 | Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten | ✅ |
 
 ## Community
 

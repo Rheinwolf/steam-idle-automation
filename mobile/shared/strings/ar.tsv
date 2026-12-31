@@ -35,6 +35,9 @@ state_idle	متوقف
 k_active	نشطة
 k_open	متبقية
 k_eta	الوقت المتبقي
+k_eta_now	الألعاب الحالية
+k_eta_all	مع كل الحزم المجانية
+k_eta_new	الحزم المجانية القادمة: نحو %1$s.
 k_waiting	بالانتظار
 k_claimed	تم الحصول عليها
 k_session	هذه الجولة

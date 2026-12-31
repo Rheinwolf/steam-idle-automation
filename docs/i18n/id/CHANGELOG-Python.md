@@ -4,6 +4,12 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.2] – 2026-12-31
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tes:** +4 (`tests/test_eta_text.py`, `tests/test_qt_tools.py`)
+
 ## [3.7.1] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

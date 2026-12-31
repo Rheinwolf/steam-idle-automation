@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.2] – 2026-12-31
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_eta_text.py`, `tests/test_qt_tools.py`)
+
 ## [3.7.1] – 2026-12-31
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

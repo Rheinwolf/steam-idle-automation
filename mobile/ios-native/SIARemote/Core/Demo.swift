@@ -40,6 +40,8 @@ final class Demo: @unchecked Sendable {
     private var last = Date()
     private var saleDone = 41, saleHeld = false, salePause = 10.0, saleAt = Date()
     private static let saleTotal = 340
+    /// Free packages that are still to come.
+    private static let coming = 3
     private lazy var lines: [String] = (0..<180).map { n in
         let g = Demo.games[n % Demo.games.count], f = Demo.clock
         return "\(f.string(from: Date(timeIntervalSinceNow: Double(n - 180) * 40)))  \(g.name): \(n / 60):\(String(format: "%02d", n % 60)):00"
@@ -226,11 +228,13 @@ final class Demo: @unchecked Sendable {
         return ["ok": true, "api": 1, "app": "Desktop app (Windows 11)", "os": "Windows 11", "version": AppInfo.version, "host": t("ios_demo_pc"), "time": Int(Date().timeIntervalSince1970),
                 "library": ["total": rows.count, "loading": false, "source": "Demo"],
                 "playtime": ["running": playtimeOn, "standby": false, "paused": cardsAt != nil ? "cards" : wayAt != nil ? "downloads" : "", "slots": slots, "active": run.count, "open": rows.count - done, "done": done,
-                             "total": rows.count, "progress": Double(done) / Double(rows.count), "eta": "\(Int(left.rounded(.up))) h", "eta_sub": ""] as JSON,
+                             "total": rows.count, "progress": Double(done) / Double(rows.count), "eta": "\(Int(left.rounded(.up))) h", "eta_sub": "",
+                             "eta_all": freeOn ? "~\(Int((left + Double(Demo.coming) * 26 / Double(slots)).rounded(.up))) h" : "", "eta_all_sub": "", "coming": freeOn ? Demo.coming : 0,
+                             "progress_all": freeOn ? Double(done) / Double(rows.count + Demo.coming) : 0.0] as JSON,
                 "achievements": ["running": achievementsOn, "standby": false, "paused": cardsAt != nil ? "cards" : wayAt != nil ? "downloads" : "", "slots": 4, "active": achievementsOn ? 2 : 0,
                                  "open_games": withAch.filter { $0.ach < $0.achTotal }.count, "unlocked": withAch.reduce(0) { $0 + $1.ach },
                                  "total": withAch.reduce(0) { $0 + $1.achTotal }, "eta": "–", "eta_sub": ""] as JSON,
-                "free": ["running": freeOn, "available": true, "waiting": 3, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
+                "free": ["running": freeOn, "available": true, "waiting": Demo.coming, "claimed": 5, "skipped": 1, "total": 9, "claimed_session": 0, "pause_reason": ""] as JSON,
                 "active": run.filter { !rows[$0].hidden }.map { json($0, set) }, "hidden": rows.filter(\.hidden).count, "me": ["id": "me", "role": J.s(phones.first?["role"], "admin"), "friends": true, "friend_ach": true, "night": true, "paid": true, "wishes": true, "saves": true, "shots": true, "shot_pics": true, "room": true, "diary": true, "trophies": true, "pile": true, "downloads": true, "gone": true, "addons": true, "launch": true, "players": true, "cloud": true, "jotter": true, "shops": true, "companions": true, "mods": true, "level": true, "steam_check": true], "boom": boom(), "sale": sale().map { $0 as Any } ?? NSNull()]
     }
 

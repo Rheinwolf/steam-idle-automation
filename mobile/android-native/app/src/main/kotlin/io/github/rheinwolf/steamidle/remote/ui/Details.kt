@@ -92,6 +92,12 @@ fun PlaytimePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     var slots by remember(p.slots) { mutableStateOf(p.slots.toFloat()) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Head(p.progress, p.eta.ifEmpty { "–" }, waitText(p.paused).ifEmpty { p.etaSub.ifEmpty { t("k_eta") } }, c.primaryContainer, c.onPrimaryContainer, c.primary) }
+        if (p.etaAll.isNotEmpty()) item {
+            Block(t("k_eta"), side) {
+                Fact(t("k_eta_now"), "${p.eta.ifEmpty { "–" }} · ${percent(p.progress)}"); Fact(t("k_eta_all"), "${p.etaAll} · ${percent(p.progressAll)}")
+                Note("${t("k_eta_new", number(p.coming))}\n${p.etaAllSub}".trim())
+            }
+        }
         if (m.has("settings")) item { t("play_plan").let { name -> Rows { row(name, t("play_plan_sub"), R.drawable.ic_tune) { open(Page.OptionGroup("run", name)) } } } }
         if (m.can("set_playtime_slots")) item {
             Block(t("slots"), side, "${slots.toInt()}") {

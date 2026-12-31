@@ -4,6 +4,12 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.7.2] – 2026-12-31
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Kiểm thử:** +4 (`tests/test_eta_text.py`, `tests/test_qt_tools.py`)
+
 ## [3.7.1] – 2026-12-31
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

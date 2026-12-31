@@ -35,6 +35,9 @@ state_idle	gstoppt
 k_active	Laufed
 k_open	Offe
 k_eta	Reschtziit
+k_eta_now	Jetzigi Spiel
+k_eta_all	Mit allne Gratis-Pakete
+k_eta_new	Gratis-Pakete, wo no chömed: öppe %1$s.
 k_waiting	Warted
 k_claimed	Gholt
 k_session	De Lauf

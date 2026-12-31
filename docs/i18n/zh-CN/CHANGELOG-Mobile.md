@@ -4,6 +4,12 @@
 
 手机应用与电脑程序使用相同的版本号，并在每个版本中重新构建。此处缺少的版本表示应用没有变化。
 
+## [3.7.2] – 2026-12-31
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.7.1] – 2026-12-31
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

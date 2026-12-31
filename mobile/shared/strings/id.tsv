@@ -35,6 +35,9 @@ state_idle	berhenti
 k_active	Berjalan
 k_open	Belum
 k_eta	Sisa
+k_eta_now	Game saat ini
+k_eta_all	Dengan semua paket gratis
+k_eta_new	Paket gratis yang masih akan datang: sekitar %1$s.
 k_waiting	Menunggu
 k_claimed	Diklaim
 k_session	Putaran ini

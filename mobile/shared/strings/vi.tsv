@@ -35,6 +35,9 @@ state_idle	đã dừng
 k_active	Đang chạy
 k_open	Còn lại
 k_eta	Thời gian còn lại
+k_eta_now	Trò chơi hiện có
+k_eta_all	Gồm mọi gói miễn phí
+k_eta_new	Gói miễn phí sẽ còn đến: khoảng %1$s.
 k_waiting	Đang chờ
 k_claimed	Đã nhận
 k_session	Lượt chạy này

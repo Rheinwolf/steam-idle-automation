@@ -35,6 +35,9 @@ state_idle	থেমে আছে
 k_active	চলছে
 k_open	বাকি
 k_eta	বাকি সময়
+k_eta_now	এখনকার গেম
+k_eta_all	সব ফ্রি প্যাকেজ সহ
+k_eta_new	আরও যত ফ্রি প্যাকেজ আসবে: প্রায় %1$s।
 k_waiting	অপেক্ষায়
 k_claimed	নেওয়া হয়েছে
 k_session	এই চালনা

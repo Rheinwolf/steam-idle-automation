@@ -567,6 +567,7 @@ steam-idle serve playtime
 | 3.6.9 | Tres dialectos: bávaro, bajo alemán y alemán de Suiza | ✅ |
 | 3.7.0 | La noche de juegos conoce a los nuevos amigos, el navegador pregunta con calma, los sistemas en dialecto reciben alemán | ✅ |
 | 3.7.1 | Toda la app del móvil en tiempo real | ✅ |
+| 3.7.2 | Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis | ✅ |
 
 ## Comunidad
 

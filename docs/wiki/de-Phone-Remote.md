@@ -217,6 +217,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Ein Freund:** Tippe auf einen Namen und du siehst jedes gemeinsame Spiel nebeneinander, alle oder nur die, bei denen einer von euch vorn liegt. „Neu lesen“ fragt über den PC bei Steam nach.
 - **Die Namen bleiben in deiner Hand:** Sie gehen nur an gekoppelte Handys und nur über die verschlüsselte Leitung, und das Handy speichert nichts davon. Welche Handys sie sehen dürfen, stellst du am PC ein: alle, die mit „Steuern“, nur Admin-Handys oder keines (`remote_friends`).
 
+## Beide Zeiten am Handy: für die jetzigen Spiele und mit allen Gratis-Paketen (3.7.2)
+
+- **Halbzeit, aber ehrlich:** Solange Free Packages läuft, zeigt die Spielzeit-Seite am Handy zwei Zeiten, jede mit ihrem Prozentwert, auf Android und iPhone gleich: bis die jetzigen Spiele fertig sind, und bis auch alles fertig ist, was Free Packages noch nachlädt. Darunter steht, wie viele Pakete noch kommen und wann alles fertig sein dürfte. Die Browser-Seite zeigt es auch.
+- **Eine Schätzung für alle:** Desktop-App, Handys und Browser-Seite rechnen jetzt mit denselben Zahlen. Bisher wussten die Handys nicht, dass Free Packages ständig Spiele nachlegt oder dass Achievements der Spielzeit Plätze wegnehmen.
+
 ## Spielzeit aus Bausteinen, auf ihrer eigenen Seite (3.1.7)
 
 - **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.

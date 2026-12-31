@@ -35,6 +35,9 @@ state_idle	stopped
 k_active	Running
 k_open	Open
 k_eta	Remaining
+k_eta_now	Games you have now
+k_eta_all	With all free packages
+k_eta_new	Free packages still to come: about %1$s.
 k_waiting	Waiting
 k_claimed	Claimed
 k_session	This run

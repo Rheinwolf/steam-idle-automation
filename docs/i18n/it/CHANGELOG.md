@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Novità – Entrambi i tempi sul telefono: per i giochi attuali e con tutti i pacchetti gratuiti
+- **Metà strada, ma onestamente:** finché Free Packages è in funzione, la pagina Tempo di gioco del telefono mostra due tempi, ciascuno con la sua percentuale, su Android come su iPhone: fino a quando i giochi attuali sono finiti e fino a quando è finito anche tutto ciò che Free Packages deve ancora portare. Sotto c’è scritto quanti pacchetti devono ancora arrivare e quando tutto dovrebbe essere finito. Lo mostra anche la pagina nel browser.
+- **Una sola stima per tutti:** l’app desktop, i telefoni e la pagina nel browser ora calcolano con gli stessi numeri. Finora i telefoni non sapevano che Free Packages continua ad aggiungere giochi, né che gli achievement tolgono posti al tempo di gioco.
+
 ## [3.7.1] – 2026-12-31
 
 ### Novità – Tutta l'app per telefono in tempo reale

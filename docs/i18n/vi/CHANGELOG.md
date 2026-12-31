@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Đã thêm – Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí
+- **Nửa chặng đường, nhưng nói thật:** khi Free Packages đang chạy, trang thời gian chơi trên điện thoại hiển thị hai thời gian, mỗi cái kèm phần trăm riêng, giống nhau trên Android và iPhone: đến khi các trò chơi hiện có xong, và đến khi mọi thứ Free Packages còn mang về cũng xong. Bên dưới ghi còn bao nhiêu gói sẽ đến và khi nào tất cả dự kiến hoàn thành. Trang trên trình duyệt cũng hiển thị điều này.
+- **Một ước tính cho tất cả:** ứng dụng máy tính, điện thoại và trang trên trình duyệt nay tính bằng cùng các con số. Trước đây điện thoại không biết rằng Free Packages liên tục thêm trò chơi, hay thành tựu chiếm chỗ của thời gian chơi.
+
 ## [3.7.1] – 2026-12-31
 
 ### Đã thêm – Toàn bộ ứng dụng điện thoại theo thời gian thực

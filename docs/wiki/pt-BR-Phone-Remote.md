@@ -217,6 +217,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Um amigo:** toque em um nome para ver lado a lado cada jogo que vocês dois têm, todos ou só aqueles em que um está na frente. “Ler de novo” pergunta outra vez ao Steam, pelo PC.
 - **Os nomes continuam nas suas mãos:** eles só vão para celulares pareados e só pela linha criptografada, e o celular não guarda nada. No PC você escolhe quais celulares podem vê-los: todos, os que podem controlar, só os de administrador ou nenhum (`remote_friends`).
 
+## Os dois tempos no celular: para os jogos atuais e com todos os pacotes grátis (3.7.2)
+
+- **Metade do caminho, sem enganação:** enquanto o Free Packages está rodando, a página Tempo de jogo do celular mostra dois tempos, cada um com sua porcentagem, igual no Android e no iPhone: até os jogos atuais terminarem e até terminar também tudo o que o Free Packages ainda vai trazer. Abaixo aparece quantos pacotes ainda vão chegar e quando tudo deve estar pronto. A página do navegador também mostra isso.
+- **Uma estimativa para todos:** o aplicativo de desktop, os celulares e a página do navegador agora calculam com os mesmos números. Até agora os celulares não sabiam que o Free Packages continua adicionando jogos nem que as conquistas tiram vagas do tempo de jogo.
+
 ## O tempo de jogo é montado com blocos, na própria página (3.1.7)
 
 - **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.

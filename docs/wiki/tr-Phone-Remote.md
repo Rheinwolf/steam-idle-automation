@@ -217,6 +217,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Tek arkadaş:** Bir ada dokun, ikinizde de olan her oyunu yan yana gör: hepsini ya da yalnızca birinizin önde olduklarını. “Yeniden oku”, PC üzerinden Steam'e yeniden sorar.
 - **Adlar senin elinde kalır:** Yalnızca eşleştirilmiş telefonlara ve yalnızca şifreli hat üzerinden gider, telefon hiçbirini kaydetmez. Hangi telefonların görebileceğini PC'de seçersin: hepsi, kontrol edebilenler, yalnızca yönetici telefonları ya da hiçbiri (`remote_friends`).
 
+## Telefonda iki süre birden: şu anki oyunlar için ve tüm ücretsiz paketlerle (3.7.2)
+
+- **Yarı yol, ama dürüstçe:** Free Packages çalıştığı sürece telefondaki oynama süresi sayfası, Android ve iPhone’da aynı şekilde, her biri kendi yüzdesiyle iki süre gösterir: şu anki oyunlar bitene kadar ve Free Packages’in daha getireceği her şey de bitene kadar. Altında kaç paketin daha geleceği ve hepsinin ne zaman bitmesi beklendiği yazar. Tarayıcı sayfası da bunu gösterir.
+- **Herkes için tek tahmin:** masaüstü uygulaması, telefonlar ve tarayıcı sayfası artık aynı sayılarla hesaplar. Şimdiye kadar telefonlar, Free Packages’in sürekli oyun eklediğini ve başarımların oynama süresinden yer aldığını bilmiyordu.
+
 ## Oynama süresi kendi sayfasında bloklardan kurulur (3.1.7)
 
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.

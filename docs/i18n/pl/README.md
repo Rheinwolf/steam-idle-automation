@@ -567,6 +567,7 @@ steam-idle serve playtime
 | 3.6.9 | Trzy dialekty: bawarski, dolnoniemiecki i szwajcarski niemiecki | ✅ |
 | 3.7.0 | Wieczór gier zna nowych znajomych, przeglądarka pyta spokojnie, systemy w dialekcie dostają niemiecki | ✅ |
 | 3.7.1 | Cała aplikacja na telefon na żywo | ✅ |
+| 3.7.2 | Oba czasy na telefonie: dla obecnych gier i ze wszystkimi darmowymi pakietami | ✅ |
 
 ## Społeczność
 

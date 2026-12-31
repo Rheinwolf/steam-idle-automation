@@ -217,6 +217,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Un amico:** tocca un nome per vedere fianco a fianco ogni gioco che avete entrambi, tutti o solo quelli in cui uno di voi è avanti. «Leggi di nuovo» chiede ancora a Steam, tramite il PC.
 - **I nomi restano in mano tua:** vanno solo ai telefoni associati e solo sulla linea cifrata, e il telefono non ne salva nulla. Sul PC scegli quali telefoni possono vederli: tutti, quelli che possono comandare, solo i telefoni admin o nessuno (`remote_friends`).
 
+## Entrambi i tempi sul telefono: per i giochi attuali e con tutti i pacchetti gratuiti (3.7.2)
+
+- **Metà strada, ma onestamente:** finché Free Packages è in funzione, la pagina Tempo di gioco del telefono mostra due tempi, ciascuno con la sua percentuale, su Android come su iPhone: fino a quando i giochi attuali sono finiti e fino a quando è finito anche tutto ciò che Free Packages deve ancora portare. Sotto c’è scritto quanti pacchetti devono ancora arrivare e quando tutto dovrebbe essere finito. Lo mostra anche la pagina nel browser.
+- **Una sola stima per tutti:** l’app desktop, i telefoni e la pagina nel browser ora calcolano con gli stessi numeri. Finora i telefoni non sapevano che Free Packages continua ad aggiungere giochi, né che gli achievement tolgono posti al tempo di gioco.
+
 ## Il tempo di gioco si compone di blocchi, sulla sua pagina (3.1.7)
 
 - **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.

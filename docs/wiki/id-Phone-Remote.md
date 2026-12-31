@@ -217,6 +217,11 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 - **Satu teman:** ketuk sebuah nama untuk melihat setiap game yang sama-sama kalian miliki berdampingan, semuanya atau hanya yang salah satu dari kalian unggul. “Baca ulang” bertanya lagi ke Steam, lewat PC.
 - **Nama tetap di tanganmu:** nama hanya pergi ke HP yang disandingkan dan hanya lewat jalur terenkripsi, dan HP tidak menyimpan apa pun dari situ. HP mana yang boleh melihatnya diatur di PC: semua, yang punya “Kendali”, hanya HP admin, atau tidak ada (`remote_friends`).
 
+## Kedua waktu di ponsel: untuk game saat ini, dan dengan semua paket gratis (3.7.2)
+
+- **Separuh jalan, tapi jujur:** selama Free Packages berjalan, halaman waktu main di ponsel menampilkan dua waktu, masing-masing dengan persentasenya, sama di Android dan iPhone: sampai game saat ini selesai, dan sampai semua yang masih akan dibawa Free Packages juga selesai. Di bawahnya tertulis berapa paket yang masih akan datang dan kapan semuanya diperkirakan selesai. Halaman browser juga menampilkannya.
+- **Satu perkiraan untuk semua:** aplikasi desktop, ponsel, dan halaman browser kini menghitung dengan angka yang sama. Sebelumnya ponsel tidak tahu bahwa Free Packages terus menambah game, atau bahwa pencapaian mengambil slot dari waktu main.
+
 ## Waktu bermain disusun dari balok, di halamannya sendiri (3.1.7)
 
 - **Balok, bukan daftar pengaturan yang panjang:** apa yang berjalan, berapa lama, dan dalam urutan apa sekarang diatur di halaman Waktu bermain itu sendiri. Sebuah rencana terdiri dari balok-balok yang berjalan satu demi satu, misalnya: game berbayar sampai 36 hingga 384 jam dulu, lalu setiap game gratis sampai 10 jam. Kamu bisa menyimpan beberapa rencana dan berganti di antaranya.

@@ -217,6 +217,11 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 - **Một người bạn:** chạm vào một cái tên để thấy mọi game cả hai cùng có đặt cạnh nhau, tất cả hoặc chỉ những game mà một trong hai đang dẫn trước. “Đọc lại” hỏi Steam lần nữa, thông qua PC.
 - **Tên nằm trong tay bạn:** chúng chỉ đến các điện thoại đã ghép đôi và chỉ qua đường truyền đã mã hóa, và điện thoại không lưu gì trong số đó. Điện thoại nào được thấy chúng thì đặt trên PC: tất cả, những cái có quyền “Điều khiển”, chỉ điện thoại quản trị hoặc không cái nào (`remote_friends`).
 
+## Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí (3.7.2)
+
+- **Nửa chặng đường, nhưng nói thật:** khi Free Packages đang chạy, trang thời gian chơi trên điện thoại hiển thị hai thời gian, mỗi cái kèm phần trăm riêng, giống nhau trên Android và iPhone: đến khi các trò chơi hiện có xong, và đến khi mọi thứ Free Packages còn mang về cũng xong. Bên dưới ghi còn bao nhiêu gói sẽ đến và khi nào tất cả dự kiến hoàn thành. Trang trên trình duyệt cũng hiển thị điều này.
+- **Một ước tính cho tất cả:** ứng dụng máy tính, điện thoại và trang trên trình duyệt nay tính bằng cùng các con số. Trước đây điện thoại không biết rằng Free Packages liên tục thêm trò chơi, hay thành tựu chiếm chỗ của thời gian chơi.
+
 ## Thời gian chơi được ghép từ các khối, trên trang riêng của nó (3.1.7)
 
 - **Khối thay cho một danh sách cài đặt dài:** cái gì chạy, trong bao lâu và theo thứ tự nào giờ được đặt ngay trên trang Thời gian chơi. Một kế hoạch gồm các khối chạy lần lượt, ví dụ: trước hết game trả phí lên đến 36 đến 384 giờ, rồi mọi game miễn phí lên đến 10 giờ. Bạn có thể giữ nhiều kế hoạch và chuyển qua lại giữa chúng.

@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Nouveau – Les deux durées sur le téléphone : pour les jeux actuels et avec tous les paquets gratuits
+- **La mi-temps, honnêtement :** tant que Free Packages tourne, la page Temps de jeu du téléphone affiche deux durées, chacune avec son pourcentage, sur Android comme sur iPhone : jusqu’à ce que les jeux actuels soient terminés, et jusqu’à ce que tout ce que Free Packages apporte encore le soit aussi. En dessous figurent le nombre de paquets encore à venir et la fin prévue de l’ensemble. La page du navigateur l’affiche aussi.
+- **Une seule estimation pour tous :** l’application de bureau, les téléphones et la page du navigateur calculent désormais avec les mêmes chiffres. Jusqu’ici, les téléphones ignoraient que Free Packages ajoute sans cesse des jeux et que les succès prennent des places au temps de jeu.
+
 ## [3.7.1] – 2026-12-31
 
 ### Nouveau – Toute l'app mobile en temps réel

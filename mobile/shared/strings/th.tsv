@@ -35,6 +35,9 @@ state_idle	หยุดแล้ว
 k_active	รันอยู่
 k_open	ค้างอยู่
 k_eta	เวลาที่เหลือ
+k_eta_now	เกมที่มีตอนนี้
+k_eta_all	รวมแพ็กเกจฟรีทั้งหมด
+k_eta_new	แพ็กเกจฟรีที่ยังจะมา: ประมาณ %1$s
 k_waiting	รออยู่
 k_claimed	รับแล้ว
 k_session	รอบนี้

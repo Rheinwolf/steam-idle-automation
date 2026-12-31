@@ -573,6 +573,7 @@ steam-idle serve playtime
 | 3.6.9 | Dree Dialekten: Boarisch, Plattdüütsch un Schwyzerdütsch | ✅ |
 | 3.7.0 | De Speelavend kennt nee Frünnen, de Browser fraagt sinnig, Dialekt-Systemen kriegt Düütsch | ✅ |
 | 3.7.1 | De hele Handy-App in Echttiet | ✅ |
+| 3.7.2 | Beide Tieden op’t Handy: för de Spelen vun nu un mit all Gratis-Paketen | ✅ |
 
 ## Community
 

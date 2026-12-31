@@ -35,6 +35,9 @@ state_idle	رکا ہوا
 k_active	چل رہی
 k_open	باقی
 k_eta	باقی وقت
+k_eta_now	موجودہ گیمز
+k_eta_all	تمام مفت پیکیجز کے ساتھ
+k_eta_new	مزید آنے والے مفت پیکیجز: تقریباً %1$s۔
 k_waiting	انتظار میں
 k_claimed	لیے گئے
 k_session	یہ رن

@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.2] – 2026-12-31
+
+### Added – Both times on the phone: for the games you have now, and with all free packages
+- **Halftime, told honestly:** while Free Packages is running, the Playtime page on the phone shows two times, each with its percentage, for Android and iPhone alike: until the games you have now are done, and until everything is done that Free Packages still brings. Below it says how many packages are still to come and when it should all be finished. The browser page shows it too.
+- **One estimate for all:** the desktop app, the phones and the browser page now calculate with the same numbers. Until now the phones did not know that Free Packages keeps adding games, or that achievements take slots away from playtime.
+
 ## [3.7.1] – 2026-12-31
 
 ### Added – The whole phone app in real time
