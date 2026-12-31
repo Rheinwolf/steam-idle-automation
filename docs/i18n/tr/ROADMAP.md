@@ -384,3 +384,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.7.4 | GitHub'da bir bakışta okunan yeni ana sayfa | ✅ |
 | 3.7.5 | Steam seviyesi ve kartlar rozetlerini yeniden buluyor | ✅ |
 | 3.7.6 | Boyutu ne olursa olsun her liste pencereyi doldurur | ✅ |
+| 3.7.7 | Tam ekranın görünür bir çıkışı var, ikinci başlatma ikinci bir program açmıyor | ✅ |

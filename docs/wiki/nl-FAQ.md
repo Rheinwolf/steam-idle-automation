@@ -39,6 +39,7 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 
 | Probleem | Oplossing |
 |---|---|
+| Het venster bedekt het hele scherm | **Volledig scherm verlaten** – Terug naar het venster: deze knop, F11, Esc, dubbelklikken op de titelbalk of aan de titelbalk trekken. (3.7.7) |
 | Test toont niets in Steam | Draait Steam en ben je ingelogd? Zelfde Windows-gebruiker? Kijk in het 📜 Logboek. |
 | „Steam init failed” (code 3) | Steam draait niet, of deze game weigert (sommige games). Hij wordt overgeslagen. |
 | „DLL-probleem” (code 2) | Steams `steamclient64.dll` niet gevonden → controleer de Steam-map in de instellingen, of zet `steam_library` op `game` en installeer een kleine Steam-game. |

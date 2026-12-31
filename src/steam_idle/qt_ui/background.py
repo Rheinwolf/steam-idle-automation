@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer
-from PySide6.QtGui import QAction, QColor, QCursor, QGuiApplication, QKeySequence, QPainter, QPen, QShortcut
+from PySide6.QtGui import QAction, QColor, QCursor, QGuiApplication, QPainter, QPen
 from PySide6.QtWidgets import QHBoxLayout, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -23,6 +23,7 @@ from .. import __version__, config as cfg, tray_places, window_memory
 from ..debug_log import dlog_info, dlog_warn
 from ..tray_info import mode_lines, panel_position, summary_line
 from .common import ask, mnemonic_safe, plain, tell
+from .full_screen import FullScreen, normal_rect
 
 STATUS_MS = 3000
 NOTE_ICON_MS = 25_000       # a borrowed icon stays this long for its notification
@@ -188,7 +189,7 @@ class Background(QObject):
         self._retry.timeout.connect(self.sync)
         self._place = QTimer(self, interval=PLACE_MS)
         self._place.timeout.connect(self.check_place)
-        QShortcut(QKeySequence(Qt.Key.Key_F11), win, self.toggle_fullscreen)
+        self.full = FullScreen(win)
         win.installEventFilter(self)
 
     # -- the remembered place ------------------------------------------------------------
@@ -206,6 +207,7 @@ class Background(QObject):
         if saved.state in flag:
             self.win.setWindowState(flag[saved.state])
             self._wanted = (QRect(x, y, w, h), flag[saved.state])
+            self.full.remember(QRect(x, y, w, h), False)
 
     def check_monitor(self) -> None:
         """Shown for the first time: a maximized window must be on the monitor it was left on."""
@@ -225,18 +227,13 @@ class Background(QObject):
         win = self.win
         if not win.settings.remember_window:
             return
-        rect = win.normalGeometry()
-        if not rect.isValid() or rect.isEmpty():
-            rect = win.geometry()
+        rect = self.full.rect if win.isFullScreen() and self.full.rect is not None else normal_rect(win)
         x, y, w, h = rect.getRect()
         mon = window_memory.monitor_of(x, y, w, h, monitors())
         state = "fullscreen" if win.isFullScreen() else "zoomed" if win.isMaximized() else "normal"
         if not window_memory.save(window_file(), window_memory.WindowState(
                 x, y, w, h, state, mon.name if mon else "", [mon.x, mon.y, mon.w, mon.h] if mon else [])):
             dlog_warn("window", "could not save the window position")
-
-    def toggle_fullscreen(self) -> None:
-        self.win.showNormal() if self.win.isFullScreen() else self.win.showFullScreen()
 
     # -- the icon -------------------------------------------------------------------------------
     @staticmethod
@@ -313,7 +310,10 @@ class Background(QObject):
             pct = "" if card["state"] == "off" else f" – {card['fraction'] * 100:.0f} %"
             spec.append((f"{card['title']}: {t('tray_state_' + card['state'])}{pct}", ""))
         on = {c["key"]: c["state"] != "off" for c in cards}
-        spec += [("", ""), (t("tray_show_overview"), "overview"), (t("tray_open"), "open"), ("", "")]
+        spec += [("", ""), (t("tray_show_overview"), "overview"), (t("tray_open"), "open")]
+        if self.win.isFullScreen():
+            spec.append((t("full_leave"), "full_leave"))
+        spec.append(("", ""))
         for mode in ("playtime", "achievements"):
             word = "stop" if on.get(mode) else "start"
             spec.append((t(f"tray_{word}_{mode}"), f"{mode}_{word}"))
@@ -359,6 +359,8 @@ class Background(QObject):
             self.show_window()
         elif action == "overview":
             self.toggle_panel()
+        elif action == "full_leave":
+            self.full.leave("the menu of the icon")
         elif action == "quit":
             self.quit()
         elif action == "font_back":
@@ -424,6 +426,17 @@ class Background(QObject):
         win.activateWindow()
         self.sync()
         QTimer.singleShot(100, self.check_monitor)
+
+    def second_start(self, version: str, by_system: bool) -> None:
+        """Somebody started the program once more; only this window came of it (see one_window.py)."""
+        if by_system:
+            return                      # signing in must not throw a window at anybody
+        self.show_window()
+        self.full.leave("a second start")
+        if version == __version__:
+            tell(self.win, self.t("one_running"))
+        else:
+            tell(self.win, self.t("one_other", new=version, old=__version__), error=True)
 
     def start_quietly(self) -> None:
         """After an autostart: next to the clock if that is in use, else the taskbar."""

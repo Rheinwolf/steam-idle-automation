@@ -384,3 +384,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.7.4 | Nowa strona główna na GitHubie, czytelna od razu | ✅ |
 | 3.7.5 | Poziom Steam i karty znów znajdują twoje odznaki | ✅ |
 | 3.7.6 | Każda lista wypełnia okno, niezależnie od jego rozmiaru | ✅ |
+| 3.7.7 | Pełny ekran ma widoczne wyjście, a drugie uruchomienie nie otwiera drugiego programu | ✅ |

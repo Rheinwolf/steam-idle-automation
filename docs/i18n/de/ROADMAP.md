@@ -384,3 +384,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.7.4 | Eine neue Startseite auf GitHub, auf einen Blick lesbar | ✅ |
 | 3.7.5 | Steam-Level und Sammelkarten finden deine Abzeichen wieder | ✅ |
 | 3.7.6 | Jede Liste füllt das Fenster, egal wie groß es ist | ✅ |
+| 3.7.7 | Vollbild mit sichtbarem Ausgang, und ein zweiter Start öffnet kein zweites Programm | ✅ |

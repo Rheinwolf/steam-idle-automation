@@ -39,6 +39,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 
 | Problem | Lösung |
 |---|---|
+| Das Fenster bedeckt den ganzen Bildschirm | **Vollbild verlassen** – Zurück zum Fenster: dieser Knopf, F11, Esc, ein Doppelklick auf die Titelleiste oder an der Titelleiste ziehen. (3.7.7) |
 | Test zeigt nichts in Steam | Läuft Steam und bist du angemeldet? Gleicher Windows-Benutzer? Im 📜-Protokoll nachsehen. |
 | „Steam init failed“ (Exit-Code 3) | Steam läuft nicht, oder dieses Spiel lehnt ab (manche Spiele). Es wird übersprungen. |
 | „DLL-Problem“ (Exit-Code 2) | Steams `steamclient64.dll` nicht gefunden → Steam-Ordner in den Einstellungen prüfen oder `steam_library` auf `game` stellen und irgendein kleines Steam-Spiel installieren. |

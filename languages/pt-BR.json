@@ -4703,6 +4703,12 @@
       "nb_way_each": "Na hora, um por um (muitas mensagens)",
       "nb_way_every": "Agrupada, em intervalos fixos"
     },
+    "one_window": {
+      "full_leave": "Sair da tela cheia",
+      "full_leave_hint": "Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título.",
+      "one_other": "A v{new} foi iniciada, mas a v{old} ainda está em execução. Feche esta primeiro e inicie a v{new} de novo.",
+      "one_running": "O programa já estava aberto, por isso nenhum segundo foi aberto. Aqui está a janela dele."
+    },
     "other_device": {
       "od_action": "Então:",
       "od_action_notify": "Só escrever no registro",

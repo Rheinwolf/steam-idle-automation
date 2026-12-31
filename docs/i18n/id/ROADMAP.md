@@ -384,3 +384,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 3.7.4 | Halaman utama baru di GitHub, terbaca sekali lihat | ✅ |
 | 3.7.5 | Level Steam dan kartu menemukan lencanamu lagi | ✅ |
 | 3.7.6 | Setiap daftar memenuhi jendela, berapa pun ukurannya | ✅ |
+| 3.7.7 | Layar penuh punya jalan keluar yang terlihat, dan start kedua tidak membuka program kedua | ✅ |

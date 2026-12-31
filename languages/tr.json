@@ -4703,6 +4703,12 @@
       "nb_way_each": "Hemen, her biri ayrı (çok sayıda ileti)",
       "nb_way_every": "Birleşik, sabit aralıklarla"
     },
+    "one_window": {
+      "full_leave": "Tam ekrandan çık",
+      "full_leave_hint": "Pencereye dön: bu düğme, F11, Esc, başlık çubuğuna çift tıklama veya başlık çubuğunu sürükleme.",
+      "one_other": "v{new} başlatıldı ama v{old} hâlâ çalışıyor. Önce bunu kapatın, sonra v{new} sürümünü yeniden başlatın.",
+      "one_running": "Program zaten açıktı, bu yüzden ikincisi açılmadı. İşte penceresi."
+    },
     "other_device": {
       "od_action": "O zaman:",
       "od_action_notify": "Yalnızca günlüğe yaz",

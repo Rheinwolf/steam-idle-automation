@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.7.7] – 2026-12-31
+
+### Corregido – La pantalla completa tiene una salida visible, y un segundo inicio no abre un segundo programa
+- **Una puerta con manilla:** tras F11, el botón de maximizar solo alternaba entre pantalla completa y maximizada. Ahora la barra de título muestra «Salir de pantalla completa». También Esc, un doble clic, el botón de maximizar y arrastrar la barra de título llevan fuera, al tamaño de antes.
+- **Con uno basta:** si el programa ya está abierto, otro inicio trae su ventana al frente en lugar de abrir un segundo programa que inicie los mismos juegos otra vez. Si se está cerrando, el nuevo espera. El registro dice ahora quién lo inició y cómo cambia la ventana.
+- **Ya no encoge:** una ventana cerrada maximizada perdía unos 16 píxeles en cada inicio. Ahora conserva su tamaño.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Cambiado – Cada lista llena la ventana, sea cual sea su tamaño

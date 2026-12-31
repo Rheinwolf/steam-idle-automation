@@ -4703,6 +4703,12 @@
       "nb_way_each": "Langsung, satu per satu (banyak pesan)",
       "nb_way_every": "Digabung, dengan jarak tetap"
     },
+    "one_window": {
+      "full_leave": "Keluar dari layar penuh",
+      "full_leave_hint": "Kembali ke jendela: tombol ini, F11, Esc, klik ganda pada bilah judul, atau tarik bilah judul.",
+      "one_other": "v{new} dijalankan, tetapi v{old} masih berjalan. Tutup dulu yang ini, lalu jalankan v{new} lagi.",
+      "one_running": "Program sudah berjalan, jadi tidak dibuka yang kedua. Ini jendelanya."
+    },
     "other_device": {
       "od_action": "Lalu:",
       "od_action_notify": "Hanya tulis ke log",

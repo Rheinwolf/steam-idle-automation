@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.7] – 2026-12-31
+
+### Corrigé – Le plein écran a une sortie visible, et un deuxième lancement n’ouvre pas de deuxième programme
+- **Une porte avec une poignée :** après F11, le bouton d’agrandissement ne faisait que passer du plein écran à la fenêtre agrandie. La barre de titre affiche maintenant « Quitter le plein écran ». Échap, un double-clic, le bouton d’agrandissement et tirer la barre de titre permettent aussi d’en sortir, à la taille d’avant.
+- **Un seul suffit :** si le programme est déjà ouvert, un nouveau lancement ramène sa fenêtre au premier plan au lieu d’ouvrir un deuxième programme qui lancerait les mêmes jeux une fois de plus. S’il est en train de se fermer, le nouveau attend. Le journal indique désormais qui l’a lancé et comment la fenêtre change.
+- **Plus de rétrécissement :** une fenêtre fermée en mode agrandi perdait environ 16 pixels à chaque lancement. Elle garde maintenant sa taille.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Modifié – Chaque liste remplit la fenêtre, quelle que soit sa taille

@@ -4703,6 +4703,12 @@
       "nb_way_each": "立即，逐条发送（消息很多）",
       "nb_way_every": "合并，按固定间隔"
     },
+    "one_window": {
+      "full_leave": "退出全屏",
+      "full_leave_hint": "返回窗口：点此按钮、按 F11 或 Esc、双击标题栏，或拖动标题栏。",
+      "one_other": "已启动 v{new}，但 v{old} 仍在运行。请先退出当前程序，再重新启动 v{new}。",
+      "one_running": "程序已经在运行，所以没有再打开第二个。这就是它的窗口。"
+    },
     "other_device": {
       "od_action": "然后：",
       "od_action_notify": "仅写入日志",

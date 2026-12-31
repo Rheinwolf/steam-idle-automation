@@ -4703,6 +4703,12 @@
       "nb_way_each": "立即，逐則傳送（訊息很多）",
       "nb_way_every": "合併，按固定間隔"
     },
+    "one_window": {
+      "full_leave": "離開全螢幕",
+      "full_leave_hint": "返回視窗：點此按鈕、按 F11 或 Esc、按兩下標題列，或拖曳標題列。",
+      "one_other": "已啟動 v{new}，但 v{old} 仍在執行。請先結束目前的程式，再重新啟動 v{new}。",
+      "one_running": "程式已經在執行，所以沒有再開啟第二個。這就是它的視窗。"
+    },
     "other_device": {
       "od_action": "然後：",
       "od_action_notify": "僅寫入記錄",

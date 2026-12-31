@@ -4703,6 +4703,12 @@
       "nb_way_each": "Foorts, jeed enkelt (veel Mellen)",
       "nb_way_every": "Bünnelt, in fasten Afstand"
     },
+    "one_window": {
+      "full_leave": "Vullbild verlaten",
+      "full_leave_hint": "Trüch na’t Finster: disse Knoop, F11, Esc, en Dubbelklick op de Titellist oder an de Titellist trecken.",
+      "one_other": "v{new} is start worrn, man v{old} löppt noch. Maak toeerst dit Programm dicht un start v{new} denn nochmal.",
+      "one_running": "Dat Programm leep al, dorüm is keen tweetes opmaakt worrn. Hier is sien Finster."
+    },
     "other_device": {
       "od_action": "Denn:",
       "od_action_notify": "Blots in’t Protokoll schrieven",

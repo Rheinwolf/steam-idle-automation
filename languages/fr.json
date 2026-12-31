@@ -4703,6 +4703,12 @@
       "nb_way_each": "Tout de suite, chacun séparément (beaucoup de messages)",
       "nb_way_every": "Groupé, à intervalle fixe"
     },
+    "one_window": {
+      "full_leave": "Quitter le plein écran",
+      "full_leave_hint": "Revenir à la fenêtre : ce bouton, F11, Échap, un double-clic sur la barre de titre, ou tirez la barre de titre.",
+      "one_other": "v{new} a été lancée, mais v{old} tourne encore. Quittez d’abord celle-ci, puis relancez v{new}.",
+      "one_running": "Le programme était déjà ouvert, aucun deuxième n’a donc été lancé. Voici sa fenêtre."
+    },
     "other_device": {
       "od_action": "Alors :",
       "od_action_notify": "Seulement l'écrire dans le journal",

@@ -39,6 +39,7 @@ Chương trình Python nói 17 ngôn ngữ: Anh, Đức, Pháp, Tây Ban Nha, Ý
 
 | Sự cố | Cách giải quyết |
 |---|---|
+| Cửa sổ che kín cả màn hình | **Thoát toàn màn hình** – Quay lại cửa sổ: nút này, F11, Esc, nhấp đúp vào thanh tiêu đề hoặc kéo thanh tiêu đề. (3.7.7) |
 | Bài thử không hiện gì trong Steam | Steam có đang chạy và đã đăng nhập không? Cùng người dùng Windows chứ? Hãy xem tab 📜 Nhật ký. |
 | "Khởi tạo Steam thất bại" (mã thoát 3) | Steam không chạy, hoặc game này từ chối (một số game). Nó được bỏ qua. |
 | "Vấn đề DLL" (mã thoát 2) | Không tìm thấy `steamclient64.dll` của Steam → kiểm tra thư mục Steam trong Cài đặt, hoặc chuyển `steam_library` sang `game` và cài một game Steam nhỏ bất kỳ. |

@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     from ..config import load_settings
     from ..debug_log import dlog_warn
     from ..i18n import Translator, right_to_left
-    from . import designs, font_use, update_card
+    from . import designs, font_use, one_window, update_card
     from .window import THEMES, MainWindow, apply_font_scale
     from qfluentwidgets import setTheme, setThemeColor       # after .window, which keeps its advert quiet
 
@@ -43,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
         dlog_warn("update", f"no card: {exc}")
         card = None
     update_tools.wait_for_old_version(sys.argv[1:])
+    first = None
+    if SMOKE_TEST not in sys.argv and not folder_move.pending():
+        first = one_window.claim(sys.argv[1:])
+        if first is None:
+            return 0
     version_back.come_back()
     if folder_move.pending():
         from .part_folders import finish_move
@@ -52,6 +57,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         moved_folders = None
     imported = cfg.ensure_data_dir()
+    if first is None and SMOKE_TEST not in sys.argv:    # the folders have just moved, only now the place is known
+        first = one_window.claim(sys.argv[1:])
+        if first is None:
+            return 0
     settings = load_settings()
     cfg.set_cache_dir(settings.cache_dir)
     cfg.set_log_dir(settings.log_dir)
@@ -89,6 +98,9 @@ def main(argv: list[str] | None = None) -> int:
         win.tell_moved(moved_folders)
     app.setQuitOnLastWindowClosed(False)    # hidden next to the clock, the program goes on
     win.left.connect(app.quit)
+    if first is not None:
+        first.closing = lambda: win.closing_down
+        first.rang.connect(lambda version, by_system: win.background.second_start(version, by_system))
     win.start(sys.argv[1:])
     if SMOKE_TEST not in sys.argv:
         from . import guide_dialog
@@ -108,8 +120,12 @@ def main(argv: list[str] | None = None) -> int:
 
         QTimer.singleShot(4000, report)
     code = app.exec()
+    if first is not None:
+        first.shut_door()
     win.live.stop(wait=win.stopper.exit_wait)   # closes the running games cleanly and ends the log session
     cache_store.close_all()
+    if first is not None:
+        first.let_go()
     win.updates.finish()     # the new version or its Setup, if that is why we end
     if SMOKE_TEST in sys.argv:
         print("QT-SMOKE closed", flush=True)

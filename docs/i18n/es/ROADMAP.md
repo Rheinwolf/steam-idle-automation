@@ -384,3 +384,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.7.4 | Una nueva página principal en GitHub, legible de un vistazo | ✅ |
 | 3.7.5 | El nivel de Steam y los cromos vuelven a encontrar tus insignias | ✅ |
 | 3.7.6 | Cada lista llena la ventana, sea cual sea su tamaño | ✅ |
+| 3.7.7 | La pantalla completa tiene una salida visible, y un segundo inicio no abre un segundo programa | ✅ |

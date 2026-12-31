@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.7.7] – 2026-12-31
+
+### Corretto – Lo schermo intero ha un’uscita visibile, e un secondo avvio non apre un secondo programma
+- **Una porta con la maniglia:** dopo F11 il pulsante di ingrandimento passava solo da schermo intero a ingrandita. Ora la barra del titolo mostra «Esci da schermo intero». Anche Esc, un doppio clic, il pulsante di ingrandimento e trascinare la barra del titolo portano fuori, alla dimensione di prima.
+- **Uno basta:** se il programma è già aperto, un altro avvio porta la sua finestra in primo piano invece di aprire un secondo programma che avvia di nuovo gli stessi giochi. Se si sta chiudendo, quello nuovo aspetta. Il log ora dice chi l’ha avviato e come cambia la finestra.
+- **Non si restringe più:** una finestra chiusa ingrandita perdeva circa 16 pixel a ogni avvio. Ora mantiene la sua dimensione.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Modificato – Ogni elenco riempie la finestra, qualunque sia la sua dimensione

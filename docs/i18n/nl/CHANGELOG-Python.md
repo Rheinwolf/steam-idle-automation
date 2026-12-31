@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.7.7] – 2026-12-31
+
+### Opgelost – Volledig scherm heeft een zichtbare uitgang, en een tweede start opent geen tweede programma
+- **Een deur met een klink:** na F11 wisselde de maximaliseerknop alleen tussen volledig scherm en gemaximaliseerd. Nu staat in de titelbalk ‘Volledig scherm verlaten’. Ook Esc, dubbelklikken, de maximaliseerknop en aan de titelbalk trekken leiden naar buiten, terug naar de grootte van daarvoor.
+- **Eén is genoeg:** draait het programma al, dan haalt een nieuwe start zijn venster naar voren in plaats van een tweede programma te openen dat dezelfde games nog eens start. Is het zich net aan het sluiten, dan wacht het nieuwe. In het logboek staat nu wie het heeft gestart en hoe het venster verandert.
+- **Krimpt niet meer:** een venster dat gemaximaliseerd werd gesloten, verloor bij elke start ongeveer 16 pixels. Nu houdt het zijn grootte.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Gewijzigd – Elke lijst vult het venster, hoe groot het ook is

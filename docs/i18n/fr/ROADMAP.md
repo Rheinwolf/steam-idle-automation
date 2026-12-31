@@ -384,3 +384,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.7.4 | Une nouvelle page d'accueil sur GitHub, lisible d'un coup d'œil | ✅ |
 | 3.7.5 | Le niveau Steam et les cartes retrouvent vos badges | ✅ |
 | 3.7.6 | Chaque liste remplit la fenêtre, quelle que soit sa taille | ✅ |
+| 3.7.7 | Le plein écran a une sortie visible, et un deuxième lancement n’ouvre pas de deuxième programme | ✅ |

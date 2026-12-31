@@ -4703,6 +4703,12 @@
       "nb_way_each": "Sofort, jede oanzln (vui Meidunga)",
       "nb_way_every": "Bündlt, in festm Obstand"
     },
+    "one_window": {
+      "full_leave": "Vollbild valassn",
+      "full_leave_hint": "Zruck zum Fensta: der Knopf, F11, Esc, a Doppeklick auf de Titelleistn oda an da Titelleistn ziagn.",
+      "one_other": "v{new} is gstart worn, aba v{old} lafft no. Mach zerst des Programm zua und start v{new} dann no amoi.",
+      "one_running": "Des Programm is scho glaffa, drum is koa zwoats aufgmacht worn. Do is sei Fensta."
+    },
     "other_device": {
       "od_action": "Dann:",
       "od_action_notify": "Bloß ins Protokoll schreibn",
