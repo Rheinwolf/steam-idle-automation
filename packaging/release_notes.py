@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHARED, DESKTOP_LOG, PHONE_LOG = "CHANGELOG.md", "CHANGELOG-Python.md", "CHANGELOG-Mobile.md"
+SHARED, DESKTOP_LOG, PHONE_LOG = "CHANGELOG.md", "docs/CHANGELOG-Python.md", "docs/CHANGELOG-Mobile.md"
 # installed updaters look for the words in the comments (GitHub hides them) and show the whole page without them
 DESKTOP = "## 🖥️ Desktop app (Windows, Linux, macOS) <!-- python -->"
 PHONE = "## 📱 Phone app (Android, iPhone)"
@@ -219,7 +219,7 @@ def downloads(version: str, repo: str) -> str:
 def build(version: str, repo: str, root: Path = ROOT) -> str:
     def read(name: str) -> str:
         text = section((root / name).read_text(encoding="utf-8"), version)
-        return text.replace("](CHANGELOG.md)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)")
+        return re.sub(r"\]\((\.\./)?CHANGELOG\.md\)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)", text)
 
     return page(read(SHARED), read(DESKTOP_LOG), read(PHONE_LOG), [downloads(version, repo)])
 

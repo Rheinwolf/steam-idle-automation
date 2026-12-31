@@ -1,6 +1,6 @@
 # 更新日誌 – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · 繁體中文
+> 🌍 [English](../../CHANGELOG-Flutter.md) · 繁體中文
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 

@@ -582,4 +582,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – केवल अंग्रेज़ी लाइसेंस पाठ ही कानूनी रूप से बाध्यकारी है।
 
-तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+तैयार Python प्रोग्राम में PySide6 (LGPLv3) और PySide6-Fluent-Widgets (GPLv3) भी शामिल हैं, इसलिए वह GPLv3 की शर्तों पर वितरित होता है। इस रिपॉज़िटरी का स्रोत कोड MIT ही रहता है। QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

@@ -1,6 +1,6 @@
 # Catatan perubahan – SIA: Remote Control (aplikasi HP, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Bahasa Indonesia
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Bahasa Indonesia
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 

@@ -1,6 +1,6 @@
 # Değişiklik günlüğü – SIA: Remote Control (telefon uygulaması, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Türkçe
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Türkçe
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 

@@ -1,6 +1,6 @@
 # Changelog – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Flutter.md) · [Français](docs/i18n/fr/CHANGELOG-Flutter.md) · [Español](docs/i18n/es/CHANGELOG-Flutter.md) · [Italiano](docs/i18n/it/CHANGELOG-Flutter.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Flutter.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Flutter.md) · [Polski](docs/i18n/pl/CHANGELOG-Flutter.md) · [Русский](docs/i18n/ru/CHANGELOG-Flutter.md) · [Українська](docs/i18n/uk/CHANGELOG-Flutter.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Flutter.md) · [日本語](docs/i18n/ja/CHANGELOG-Flutter.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Flutter.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Flutter.md) · [한국어](docs/i18n/ko/CHANGELOG-Flutter.md) · [العربية](docs/i18n/ar/CHANGELOG-Flutter.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Flutter.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG-Flutter.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG-Flutter.md) · [ไทย](docs/i18n/th/CHANGELOG-Flutter.md) · [বাংলা](docs/i18n/bn/CHANGELOG-Flutter.md) · [اردو](docs/i18n/ur/CHANGELOG-Flutter.md)
+> 🌍 **Translations:** [Deutsch](i18n/de/CHANGELOG-Flutter.md) · [Français](i18n/fr/CHANGELOG-Flutter.md) · [Español](i18n/es/CHANGELOG-Flutter.md) · [Italiano](i18n/it/CHANGELOG-Flutter.md) · [Português (BR)](i18n/pt-BR/CHANGELOG-Flutter.md) · [Nederlands](i18n/nl/CHANGELOG-Flutter.md) · [Polski](i18n/pl/CHANGELOG-Flutter.md) · [Русский](i18n/ru/CHANGELOG-Flutter.md) · [Українська](i18n/uk/CHANGELOG-Flutter.md) · [Türkçe](i18n/tr/CHANGELOG-Flutter.md) · [日本語](i18n/ja/CHANGELOG-Flutter.md) · [简体中文](i18n/zh-CN/CHANGELOG-Flutter.md) · [繁體中文](i18n/zh-TW/CHANGELOG-Flutter.md) · [한국어](i18n/ko/CHANGELOG-Flutter.md) · [العربية](i18n/ar/CHANGELOG-Flutter.md) · [हिन्दी](i18n/hi/CHANGELOG-Flutter.md) · [Bahasa Indonesia](i18n/id/CHANGELOG-Flutter.md) · [Tiếng Việt](i18n/vi/CHANGELOG-Flutter.md) · [ไทย](i18n/th/CHANGELOG-Flutter.md) · [বাংলা](i18n/bn/CHANGELOG-Flutter.md) · [اردو](i18n/ur/CHANGELOG-Flutter.md)
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
@@ -12,35 +12,35 @@ Both programs share one version number and come in the same release. A version t
 
 ## [2.2.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/slot_share_test.dart`)
 
 ## [2.2.6] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.4] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.3] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.2] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.1] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`flutter_preview/test/ach_reach_test.dart`)
 
 ## [2.2.0] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/version_back_test.dart`)
 
@@ -53,242 +53,242 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.1.8] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
 ## [2.1.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/limit_watch_test.dart`)
 
 ## [2.1.6] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +8 (`flutter_preview/test/remote_relay_test.dart`)
 
 ## [2.1.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +23 (`flutter_preview/test/folder_merge_test.dart`)
 
 ## [2.1.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** `flutter_preview/test/kept_test.dart`, `flutter_preview/test/picture_finder_test.dart`, `flutter_preview/test/store_pictures_test.dart`
 
 ## [2.1.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/folder_move_test.dart`, `flutter_preview/test/changelog_test.dart`)
 
 ## [2.1.2] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.1.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/bundles_test.dart`)
 
 ## [2.0.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`test/playlists_test.dart`)
 
 ## [2.0.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.0.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.0.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`flutter_preview/test/remote_details_test.dart`)
 
 ## [2.0.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.0.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/phone_login_test.dart`)
 
 ## [2.0.2] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`test/cache_store_test.dart`)
 
 ## [2.0.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.0.0] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`test/login_pause_test.dart`)
 
 ## [1.9.9] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`test/limit_watch_test.dart`)
 
 ## [1.9.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`flutter_preview/test/play_history_test.dart`)
 
 ## [1.9.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`flutter_preview/test/stop_all_test.dart`, `free_live_test.dart`, `collections_dialog_test.dart`)
 
 ## [1.9.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`flutter_preview/test/morning_report_test.dart`)
 
 ## [1.9.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +13 (`flutter_preview/test/rank_hunter_test.dart`)
 
 ## [1.9.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`flutter_preview/test/tripwire_test.dart`)
 
 ## [1.9.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +13 (`test/inventory_test.dart`)
 
 ## [1.9.2] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`test/remote_server_test.dart`)
 
 ## [1.9.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`flutter_preview/test/trade_stock_test.dart`)
 
 ## [1.9.0] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +12 (`test/game_facts_test.dart`, `test/collections_dialog_test.dart`, `test/collection_rules_test.dart`)
 
 ## [1.8.9] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +12 (`test/community_login_test.dart`, `test/market_test.dart`)
 
 ## [1.8.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +24 (`flutter_preview/test/phone_push_test.dart`)
 
 ## [1.8.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.8.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/restart_responsive_test.dart`)
 
 ## [1.8.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`flutter_preview/test/update_auto_test.dart`)
 
 ## [1.8.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +25 (`flutter_preview/test/steam_stream_test.dart`, `flutter_preview/test/free_live_test.dart`)
 
 ## [1.8.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +15 (`test/folder_move_test.dart`)
 
 ## [1.8.2] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`flutter_preview/test/playtime_order_test.dart`)
 
 ## [1.8.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.8.0] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`flutter_preview/test/update_auto_test.dart`)
 
 ## [1.7.7] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +18 (`flutter_preview/test/update_auto_test.dart`)
 
 ## [1.7.5] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`flutter_preview/test/licence_test.dart`)
 
 ## [1.7.4] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +16 (`test/store_pictures_test.dart`, `test/store_pictures_card_test.dart`)
 
 ## [1.7.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +6 (`test/setup_live_test.dart`)
 
 ## [1.7.2] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +1 (`flutter_preview/test/other_device_test.dart`)
 
 ## [1.7.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/changelog_test.dart`)
 
 ## [1.7.0] – 2026-12-22
@@ -301,12 +301,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.6.9] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +18 (`flutter_preview/test/family_test.dart`)
 
 ## [1.6.8] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +9 (`flutter_preview/test/picture_finder_test.dart`)
 
 ## [1.6.7] – 2026-12-22
@@ -319,52 +319,52 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.6.6] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +8 (`flutter_preview/test/slot_share_test.dart`, `flutter_preview/test/pairing_v365_test.dart`)
 
 ## [1.6.5] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/ach_extras_test.dart`)
 
 ## [1.6.4] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +8 (`flutter_preview/test/beat_times_test.dart`)
 
 ## [1.6.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +17 (`flutter_preview/test/media_library_test.dart`, `flutter_preview/test/media_dialog_test.dart`)
 
 ## [1.6.2] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/event_helper_test.dart`)
 
 ## [1.6.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/market_test.dart`)
 
 ## [1.6.0] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +3 (`installer_ui/test/linux_test.dart`)
 
 ## [1.5.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +9 (`flutter_preview/test/account_switch_test.dart`)
 
 ## [1.5.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`flutter_preview/test/game_cheats_test.dart`)
 
 ## [1.5.6] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +13 (`flutter_preview/test/mcp_test.dart`)
 
 ## [1.5.4] – 2026-12-21
@@ -375,32 +375,32 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.5.3] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
 
 ## [1.5.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +17 (`flutter_preview/test/other_device_test.dart`)
 
 ## [1.5.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +16 (`flutter_preview/test/free_filter_test.dart`)
 
 ## [1.5.0] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [1.4.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +4 (`flutter_preview/test/save_browser_test.dart`)
 
 ## [1.4.6] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
 
 ## [1.4.3] – 2026-12-21
@@ -413,72 +413,72 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.4.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.4.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +18 (`flutter_preview/test/save_editor_test.dart`)
 
 ## [1.3.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
 ## [1.3.8] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +11 (`test/schedule_test.dart`)
 
 ## [1.3.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +8 (`flutter_preview/test/stats_editor_test.dart`)
 
 ## [1.3.6] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
 
 ## [1.3.5] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.3.4] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +4 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
 
 ## [1.3.3] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +1 (`flutter_preview/test/cache_store_test.dart`)
 
 ## [1.3.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.3.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +10 (`flutter_preview/test/cache_store_test.dart`, `flutter_preview/test/cache_manager_test.dart`)
 
 ## [1.3.0] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.2.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.2.8] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +2 (`test/catalog_test.dart`)
 
 ## [1.2.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.2.6] – 2026-12-20
 
@@ -490,12 +490,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.2.5] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +11 (`test/self_update_test.dart`)
 
 ## [1.2.4] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
 
 ## [1.2.3] – 2026-12-20
@@ -505,16 +505,16 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.2.2] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`test/pairing_v365_test.dart`)
 
 ## [1.2.1] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.2.0] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [1.1.9] – 2026-12-20

@@ -1,6 +1,6 @@
 # 変更履歴 – Steam Idle Automation (デスクトップアプリ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · 日本語
+> 🌍 [English](../../CHANGELOG-Python.md) · 日本語
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
 

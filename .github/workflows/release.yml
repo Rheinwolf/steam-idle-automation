@@ -151,7 +151,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" .
+          docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" -f packaging/Dockerfile .
           docker push "$image:${{ steps.v.outputs.version }}"
           if [ "$(bash packaging/newest_release.sh "v${{ steps.v.outputs.version }}")" = "v${{ steps.v.outputs.version }}" ]; then
             docker push "$image:latest"
@@ -232,7 +232,7 @@ jobs:
         # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r packaging/requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -313,7 +313,7 @@ jobs:
         # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
         shell: pwsh
         run: |
-          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          python -m pip install --upgrade pip wheel cryptography qrcodegen==1.8.0 -r packaging/requirements-qt.txt
           $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
           python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
           if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
@@ -363,7 +363,7 @@ jobs:
 
   build-windows-setup:
     # ONE Windows Setup for both architectures (v1.2.4): it carries the program
-    # Setups built above plus the animated Setup window (installer_ui/, written
+    # Setups built above plus the animated Setup window (packaging/installer_ui/, written
     # with Flutter), picks x64 or ARM64 by itself and installs/updates the program.
     needs: [release, build-windows, build-windows-arm64]
     runs-on: windows-latest
@@ -402,7 +402,7 @@ jobs:
       - name: Build the animated Setup window
         shell: pwsh
         run: |
-          Set-Location installer_ui
+          Set-Location packaging/installer_ui
           flutter pub get
           flutter test
           if ($LASTEXITCODE) { throw "Setup window tests failed" }
@@ -535,7 +535,7 @@ jobs:
           git checkout -q FETCH_HEAD
           # several releases may be built at the same time: the change logs of all of them
           git fetch -q --depth 1 origin main
-          git checkout -q FETCH_HEAD -- CHANGELOG.md CHANGELOG-Python.md CHANGELOG-Flutter.md CHANGELOG-Mobile.md docs/i18n
+          git checkout -q FETCH_HEAD -- CHANGELOG.md docs
       - name: Post every finished version that is not there yet
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -575,7 +575,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y python3 python3-venv python3-pip binutils xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 dpkg-dev
           python3 -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r packaging/requirements-qt.txt
 
       - name: Get appimagetool
         run: |
@@ -622,9 +622,9 @@ jobs:
           a="${{ matrix.tar_arch }}"
           b="$([ "$a" = arm64 ] && echo arm64 || echo x64)"
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
-          (cd installer_ui && flutter pub get && flutter build linux --release --build-name "$v")
+          (cd packaging/installer_ui && flutter pub get && flutter build linux --release --build-name "$v")
           mkdir -p setup-part
-          tar -czf "setup-part/setup-window-$a.tar.gz" -C "installer_ui/build/linux/$b/release/bundle" .
+          tar -czf "setup-part/setup-window-$a.tar.gz" -C "packaging/installer_ui/build/linux/$b/release/bundle" .
           cp "dist/SteamIdleAutomation-v$v-linux-$a.tar.gz" setup-part/
 
       - name: Hand the parts over to build-linux-setup
@@ -638,7 +638,7 @@ jobs:
   build-linux-setup:
     # v1.6.0: ONE Setup .run for Linux, both processors (x86_64 +
     # ARM64, detected by itself) and the animated window of the Windows Setup
-    # (installer_ui/). Without a desktop, or if the window cannot start, the text menu.
+    # (packaging/installer_ui/). Without a desktop, or if the window cannot start, the text menu.
     # The upload comes last, after the file was tried on this machine.
     needs: [release, build-linux]
     runs-on: ubuntu-latest

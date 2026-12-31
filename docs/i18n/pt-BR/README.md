@@ -582,4 +582,4 @@ Este projeto destina-se apenas à **sua própria** conta Steam. Acumular tempo d
 
 [MIT](../../../LICENSE) – apenas o texto em inglês da licença tem validade jurídica.
 
-O programa Python empacotado também contém PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e, por isso, é distribuído sob os termos da GPLv3. O código-fonte deste repositório continua MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+O programa Python empacotado também contém PySide6 (LGPLv3) e PySide6-Fluent-Widgets (GPLv3) e, por isso, é distribuído sob os termos da GPLv3. O código-fonte deste repositório continua MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

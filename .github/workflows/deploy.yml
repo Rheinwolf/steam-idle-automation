@@ -62,7 +62,9 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth 1 origin "refs/tags/v$VERSION"
           git checkout -q FETCH_HEAD
-          if [ ! -f Dockerfile ]; then
+          if [ -f packaging/Dockerfile ]; then
+            cp packaging/Dockerfile Dockerfile    # since v3.7.4
+          elif [ ! -f Dockerfile ]; then
             # The first versions had none. Their package is the source itself (v3.0.6), so that no number is missing.
             printf 'FROM scratch\nCOPY . /steam-idle-automation\n' > Dockerfile
             printf '.git\nDockerfile\n' > .dockerignore

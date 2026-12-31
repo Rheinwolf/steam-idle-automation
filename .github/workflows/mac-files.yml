@@ -164,7 +164,9 @@ jobs:
           brew install python@3.12
           PY="$(brew --prefix python@3.12)/libexec/bin/python3"
           "$PY" -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r requirements-qt.txt
+          list=packaging/requirements-qt.txt    # up to v3.7.3 it lay in the main folder
+          [ -f "$list" ] || list=requirements-qt.txt
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography qrcodegen==1.8.0 -r "$list"
 
       - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip
         run: .venv/bin/python packaging/build.py --smoke-test

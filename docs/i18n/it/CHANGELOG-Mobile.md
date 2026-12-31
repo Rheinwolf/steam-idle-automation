@@ -1,6 +1,6 @@
 # Registro delle modifiche – SIA: Remote Control (app per telefono, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Italiano
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Italiano
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 

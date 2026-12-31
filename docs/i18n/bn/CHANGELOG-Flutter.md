@@ -1,6 +1,6 @@
 # পরিবর্তনের তালিকা – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · বাংলা
+> 🌍 [English](../../CHANGELOG-Flutter.md) · বাংলা
 
 দুটি প্রোগ্রামের সংস্করণ নম্বর একই আর তারা একই রিলিজে আসে। এখানে কোনো সংস্করণ না থাকলে তাতে এই প্রোগ্রামের কোনো বদল নেই।
 

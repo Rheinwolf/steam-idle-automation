@@ -582,4 +582,4 @@ Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama s
 
 [MIT](../../../LICENSE) – yalnızca lisansın İngilizce metni hukuken bağlayıcıdır.
 
-Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+Paketlenmiş Python programı ayrıca PySide6 (LGPLv3) ve PySide6-Fluent-Widgets (GPLv3) içerir ve bu nedenle GPLv3 koşullarıyla dağıtılır. Bu depodaki kaynak kod MIT olarak kalır. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

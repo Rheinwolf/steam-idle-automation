@@ -1,24 +1,24 @@
 # Changelog – SIA: Remote Control (phone app, Android + iPhone)
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Mobile.md) · [Français](docs/i18n/fr/CHANGELOG-Mobile.md) · [Español](docs/i18n/es/CHANGELOG-Mobile.md) · [Italiano](docs/i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Mobile.md) · [Polski](docs/i18n/pl/CHANGELOG-Mobile.md) · [Русский](docs/i18n/ru/CHANGELOG-Mobile.md) · [Українська](docs/i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Mobile.md) · [日本語](docs/i18n/ja/CHANGELOG-Mobile.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](docs/i18n/ko/CHANGELOG-Mobile.md) · [العربية](docs/i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Mobile.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG-Mobile.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG-Mobile.md) · [ไทย](docs/i18n/th/CHANGELOG-Mobile.md) · [বাংলা](docs/i18n/bn/CHANGELOG-Mobile.md) · [اردو](docs/i18n/ur/CHANGELOG-Mobile.md)
+> 🌍 **Translations:** [Deutsch](i18n/de/CHANGELOG-Mobile.md) · [Français](i18n/fr/CHANGELOG-Mobile.md) · [Español](i18n/es/CHANGELOG-Mobile.md) · [Italiano](i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](i18n/nl/CHANGELOG-Mobile.md) · [Polski](i18n/pl/CHANGELOG-Mobile.md) · [Русский](i18n/ru/CHANGELOG-Mobile.md) · [Українська](i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](i18n/tr/CHANGELOG-Mobile.md) · [日本語](i18n/ja/CHANGELOG-Mobile.md) · [简体中文](i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](i18n/ko/CHANGELOG-Mobile.md) · [العربية](i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](i18n/hi/CHANGELOG-Mobile.md) · [Bahasa Indonesia](i18n/id/CHANGELOG-Mobile.md) · [Tiếng Việt](i18n/vi/CHANGELOG-Mobile.md) · [ไทย](i18n/th/CHANGELOG-Mobile.md) · [বাংলা](i18n/bn/CHANGELOG-Mobile.md) · [اردو](i18n/ur/CHANGELOG-Mobile.md)
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
 ## [3.7.3] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`)
 
 ## [3.7.2] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.7.1] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests`)
 
@@ -29,7 +29,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.6.7] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -64,13 +64,13 @@ No individual changes. This version only changes the desktop app.
 
 ## [3.5.9] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.5.8] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -81,13 +81,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.6] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.5.5] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -98,13 +98,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.5.2] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -115,13 +115,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.0] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.4.9] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -132,13 +132,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.7] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.4.6] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -149,13 +149,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.4] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.4.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -166,13 +166,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.1] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.4.0] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -183,13 +183,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.8] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.3.7] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -201,19 +201,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.5] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.3.4] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.3.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
@@ -228,19 +228,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.1] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** `mobile/android-native/app/src/test`, `mobile/ios-native/SIARemoteTests`
 
 ## [3.3.0] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.2.9] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
@@ -255,23 +255,23 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.2.7] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.2.6] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.2.5] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.2.4] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
@@ -281,17 +281,17 @@ No individual changes. This version only changes the desktop app.
 
 ## [3.2.2] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.2.1] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.2.0] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.1.9] – 2026-12-29
 
@@ -308,69 +308,69 @@ No individual changes. This version only changes the desktop app.
 
 ## [3.1.7] – 2026-12-28
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.1.6] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`)
 
 ## [3.1.5] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.1.4] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`tests/test_phone_parity.py`)
 
 ## [3.1.3] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +8 (`mobile/ios-native/SIARemoteTests`)
 
 ## [3.1.2] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.1.1] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`mobile/android-native/…/VoiceTest.kt`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [3.1.0] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`)
 
 ## [3.0.9] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`CoreTest.kt`)
 
 ## [3.0.8] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native`, `mobile/ios-native`)
 
 ## [3.0.7] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [3.0.6] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.0.5] – 2026-12-27
 
@@ -378,17 +378,17 @@ No individual changes. This version only changes the desktop app.
 
 ## [3.0.4] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.0.3] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [3.0.2] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [3.0.1] – 2026-12-27
 
@@ -396,53 +396,53 @@ No individual changes. This version only changes the desktop app.
 
 ## [3.0.0] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.9.9] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.9.8] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.9.7] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
 ## [2.9.6] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.9.5] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests/ChatTests.swift`)
 
 ## [2.9.4] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.9.3] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
 ## [2.9.2] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
@@ -452,7 +452,7 @@ No individual changes. This version only changes the desktop app.
 
 ## [2.9.0] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +9 (`mobile/android-native/app/src/test`)
 
@@ -462,25 +462,25 @@ No individual changes. This version only changes the desktop app.
 
 ## [2.8.8] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.8.7] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
 ## [2.8.6] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.8.5] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
@@ -490,27 +490,27 @@ No individual changes. This version only changes the desktop app.
 
 ## [2.8.3] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.8.2] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`)
 
 ## [2.8.1] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.8.0] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.7.9] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.7.8] – 2026-12-26
 
@@ -518,169 +518,169 @@ No individual changes. This version only changes the desktop app.
 
 ## [2.7.7] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.7.6] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`CoreTest.kt`, `CoreTests.swift`)
 
 ## [2.7.5] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`mobile/android-native/app/src/test`), +2 (`mobile/android-native/tour`)
 
 ## [2.7.4] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.7.3] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.7.2] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.6.6] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.6.4] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.6.3] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.6.0] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.5.8] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +15 (`mobile/android-native/app/src/test`), +13 (`mobile/ios-native/SIARemoteTests`)
 
 ## [2.5.7] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/android-native/app/src/test`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.5.4] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.5.2] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.5.1] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.5.0] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +28 (`mobile/android-native/app/src/test`), +1 (`mobile/android-native/tour`)
 
 ## [2.4.9] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.4.8] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/test/log_terminal_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.4.1] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`mobile/test/remote_app_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.3.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/test/live_test.dart`), +1 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.3.5] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.3.3] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/test/ping_history_test.dart`), +3 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.3.2] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`mobile/test/shared_test.dart`)
 
 ## [2.2.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.6] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`mobile/test/ping_changelog_test.dart`), +6 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.2.4] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/test/overview_test.dart`), +2 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.0.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.0.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [2.0.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`mobile/test/detail_page_test.dart`), +4 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
 ## [1.8.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`mobile/test/push_section_test.dart`, `mobile/test/live_pc_test.dart`, `mobile/ios-native/SIARemoteTests/CoreTests.swift`)
 
@@ -697,7 +697,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ### Added – Start screen, hidden PCs, one-time codes
 - **App settings** (gear icon): choose the start screen – automatic (the PC directly when only one is shown), always the overview, the PC used last, or one fixed PC – and hide PCs from the overview (they stay paired and keep notifying).
-- **One-time codes** and **finding a PC at a new address** – see the [shared change log](CHANGELOG.md). On the iPhone, finding a moved PC needs Apple's multicast permission, which sideloaded apps do not get; type the new address there.
+- **One-time codes** and **finding a PC at a new address** – see the [shared change log](../CHANGELOG.md). On the iPhone, finding a moved PC needs Apple's multicast permission, which sideloaded apps do not get; type the new address there.
 - **Tests:** +3 (`app_prefs_test.dart`), +2 with the fake PC (`live_pc_test.dart`), 30 in total.
 
 ## [0.9.1] – 2026-12-19

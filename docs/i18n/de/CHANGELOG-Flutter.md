@@ -1,6 +1,6 @@
 # Änderungsprotokoll – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Deutsch
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Deutsch
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 

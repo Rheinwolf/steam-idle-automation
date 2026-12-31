@@ -584,6 +584,6 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – النص الإنجليزي للترخيص هو وحده الملزم قانونيًا.
 
-يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+يحتوي برنامج Python الجاهز أيضًا على PySide6 ‏(LGPLv3) وPySide6-Fluent-Widgets ‏(GPLv3)، ولذلك يُوزَّع وفق شروط GPLv3. تبقى الشيفرة المصدرية في هذا المستودع برخصة MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
 
 </div>

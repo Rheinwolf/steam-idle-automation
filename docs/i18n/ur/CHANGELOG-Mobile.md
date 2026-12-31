@@ -1,6 +1,6 @@
 # تبدیلیاں – SIA: Remote Control (فون ایپ، Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · اردو
+> 🌍 [English](../../CHANGELOG-Mobile.md) · اردو
 
 فون ایپ کا ورژن نمبر PC کے پروگراموں والا ہی ہے، اور وہ ہر ریلیز پر نئے سرے سے بنتی ہے۔ جو ورژن یہاں نہیں ہے، اس میں ایپ کی کوئی تبدیلی نہیں۔
 

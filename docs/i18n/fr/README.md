@@ -582,4 +582,4 @@ Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourne
 
 [MIT](../../../LICENSE) – seul le texte anglais de la licence a valeur juridique.
 
-Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+Le programme Python prêt à l'emploi contient aussi PySide6 (LGPLv3) et PySide6-Fluent-Widgets (GPLv3) ; il est donc distribué selon les termes de la GPLv3. Le code source de ce dépôt reste sous MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

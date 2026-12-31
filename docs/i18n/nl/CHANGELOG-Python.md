@@ -1,6 +1,6 @@
 # Wijzigingslog – Steam Idle Automation (Desktop-app)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Nederlands
+> 🌍 [English](../../CHANGELOG-Python.md) · Nederlands
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 

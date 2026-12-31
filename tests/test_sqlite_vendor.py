@@ -14,7 +14,7 @@ import sqlite_latest  # noqa: E402
 
 class SqliteVendorTests(unittest.TestCase):
     def test_pinned_version(self) -> None:
-        pinned = json.loads((ROOT / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))
+        pinned = json.loads((ROOT / "packaging" / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))
         self.assertRegex(pinned["version"], r"^3\.\d+\.\d+$")
         self.assertEqual(sorted(pinned["files"]), ["dll-arm64", "dll-x64"])
         for entry in pinned["files"].values():

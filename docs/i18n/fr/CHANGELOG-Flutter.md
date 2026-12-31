@@ -1,6 +1,6 @@
 # Journal des modifications – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Français
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Français
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 

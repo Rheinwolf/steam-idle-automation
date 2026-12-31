@@ -1,6 +1,6 @@
 # Code signing policy
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CODE_SIGNING.md) · [Français](docs/i18n/fr/CODE_SIGNING.md) · [Español](docs/i18n/es/CODE_SIGNING.md) · [Italiano](docs/i18n/it/CODE_SIGNING.md) · [Português (BR)](docs/i18n/pt-BR/CODE_SIGNING.md) · [Nederlands](docs/i18n/nl/CODE_SIGNING.md) · [Polski](docs/i18n/pl/CODE_SIGNING.md) · [Русский](docs/i18n/ru/CODE_SIGNING.md) · [Українська](docs/i18n/uk/CODE_SIGNING.md) · [Türkçe](docs/i18n/tr/CODE_SIGNING.md) · [日本語](docs/i18n/ja/CODE_SIGNING.md) · [简体中文](docs/i18n/zh-CN/CODE_SIGNING.md) · [繁體中文](docs/i18n/zh-TW/CODE_SIGNING.md) · [한국어](docs/i18n/ko/CODE_SIGNING.md) · [العربية](docs/i18n/ar/CODE_SIGNING.md) · [हिन्दी](docs/i18n/hi/CODE_SIGNING.md) · [Bahasa Indonesia](docs/i18n/id/CODE_SIGNING.md) · [Tiếng Việt](docs/i18n/vi/CODE_SIGNING.md) · [ไทย](docs/i18n/th/CODE_SIGNING.md) · [বাংলা](docs/i18n/bn/CODE_SIGNING.md) · [اردو](docs/i18n/ur/CODE_SIGNING.md)
+> 🌍 **Translations:** [Deutsch](i18n/de/CODE_SIGNING.md) · [Français](i18n/fr/CODE_SIGNING.md) · [Español](i18n/es/CODE_SIGNING.md) · [Italiano](i18n/it/CODE_SIGNING.md) · [Português (BR)](i18n/pt-BR/CODE_SIGNING.md) · [Nederlands](i18n/nl/CODE_SIGNING.md) · [Polski](i18n/pl/CODE_SIGNING.md) · [Русский](i18n/ru/CODE_SIGNING.md) · [Українська](i18n/uk/CODE_SIGNING.md) · [Türkçe](i18n/tr/CODE_SIGNING.md) · [日本語](i18n/ja/CODE_SIGNING.md) · [简体中文](i18n/zh-CN/CODE_SIGNING.md) · [繁體中文](i18n/zh-TW/CODE_SIGNING.md) · [한국어](i18n/ko/CODE_SIGNING.md) · [العربية](i18n/ar/CODE_SIGNING.md) · [हिन्दी](i18n/hi/CODE_SIGNING.md) · [Bahasa Indonesia](i18n/id/CODE_SIGNING.md) · [Tiếng Việt](i18n/vi/CODE_SIGNING.md) · [ไทย](i18n/th/CODE_SIGNING.md) · [বাংলা](i18n/bn/CODE_SIGNING.md) · [اردو](i18n/ur/CODE_SIGNING.md)
 
 **Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).**
 
@@ -22,4 +22,4 @@ This program will not transfer any information to other networked systems unless
 
 ## Report a problem
 
-Found a signed file that does something it should not? Please follow the [security policy](SECURITY.md).
+Found a signed file that does something it should not? Please follow the [security policy](../.github/SECURITY.md).

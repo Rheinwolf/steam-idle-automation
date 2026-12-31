@@ -608,4 +608,4 @@ Dự án này chỉ dành để dùng với tài khoản Steam **của chính b�
 
 [MIT](../../../LICENSE) – các bản dịch của README này được cung cấp cho tiện; bản tiếng Anh là bản có giá trị.
 
-Chương trình Python đóng gói còn chứa PySide6 (LGPLv3) và PySide6-Fluent-Widgets (GPLv3), vì vậy được phân phối theo các điều khoản của GPLv3. Mã nguồn trong kho mã này vẫn là MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+Chương trình Python đóng gói còn chứa PySide6 (LGPLv3) và PySide6-Fluent-Widgets (GPLv3), vì vậy được phân phối theo các điều khoản của GPLv3. Mã nguồn trong kho mã này vẫn là MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

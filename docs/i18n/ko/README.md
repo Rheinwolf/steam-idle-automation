@@ -582,4 +582,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.
 
-패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+패키지로 제공되는 Python 프로그램에는 PySide6 (LGPLv3)와 PySide6-Fluent-Widgets (GPLv3)도 포함되어 있어 GPLv3 조건으로 배포됩니다. 이 저장소의 소스 코드는 계속 MIT입니다. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

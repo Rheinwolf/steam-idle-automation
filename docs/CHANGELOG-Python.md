@@ -1,24 +1,24 @@
 # Changelog – Steam Idle Automation (Desktop app)
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Python.md) · [Français](docs/i18n/fr/CHANGELOG-Python.md) · [Español](docs/i18n/es/CHANGELOG-Python.md) · [Italiano](docs/i18n/it/CHANGELOG-Python.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Python.md) · [Polski](docs/i18n/pl/CHANGELOG-Python.md) · [Русский](docs/i18n/ru/CHANGELOG-Python.md) · [Українська](docs/i18n/uk/CHANGELOG-Python.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Python.md) · [日本語](docs/i18n/ja/CHANGELOG-Python.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Python.md) · [한국어](docs/i18n/ko/CHANGELOG-Python.md) · [العربية](docs/i18n/ar/CHANGELOG-Python.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Python.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG-Python.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG-Python.md) · [ไทย](docs/i18n/th/CHANGELOG-Python.md) · [বাংলা](docs/i18n/bn/CHANGELOG-Python.md) · [اردو](docs/i18n/ur/CHANGELOG-Python.md)
+> 🌍 **Translations:** [Deutsch](i18n/de/CHANGELOG-Python.md) · [Français](i18n/fr/CHANGELOG-Python.md) · [Español](i18n/es/CHANGELOG-Python.md) · [Italiano](i18n/it/CHANGELOG-Python.md) · [Português (BR)](i18n/pt-BR/CHANGELOG-Python.md) · [Nederlands](i18n/nl/CHANGELOG-Python.md) · [Polski](i18n/pl/CHANGELOG-Python.md) · [Русский](i18n/ru/CHANGELOG-Python.md) · [Українська](i18n/uk/CHANGELOG-Python.md) · [Türkçe](i18n/tr/CHANGELOG-Python.md) · [日本語](i18n/ja/CHANGELOG-Python.md) · [简体中文](i18n/zh-CN/CHANGELOG-Python.md) · [繁體中文](i18n/zh-TW/CHANGELOG-Python.md) · [한국어](i18n/ko/CHANGELOG-Python.md) · [العربية](i18n/ar/CHANGELOG-Python.md) · [हिन्दी](i18n/hi/CHANGELOG-Python.md) · [Bahasa Indonesia](i18n/id/CHANGELOG-Python.md) · [Tiếng Việt](i18n/vi/CHANGELOG-Python.md) · [ไทย](i18n/th/CHANGELOG-Python.md) · [বাংলা](i18n/bn/CHANGELOG-Python.md) · [اردو](i18n/ur/CHANGELOG-Python.md)
 
 A version that is missing here contains no changes to this program.
 
 ## [3.7.3] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`tests/test_phone_login.py`, `tests/test_login_pause.py`, `tests/test_steam_login.py`)
 
 ## [3.7.2] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_eta_text.py`, `tests/test_qt_tools.py`)
 
 ## [3.7.1] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_remote_live.py`)
 
@@ -32,7 +32,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.6.7] – 2026-12-31
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +31 (`tests/test_game_night.py`, `tests/test_qt_night.py`)
 
@@ -72,7 +72,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.6.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_qt_rtl.py`, `tests/test_language_complete.py`, `tests/test_combo_installer.py`, `tests/test_desktop_setups.py`, `tests/test_roadmap.py`)
 
@@ -100,19 +100,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.6.0] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_language_store.py`, `tests/test_qt_languages.py`, `tests/test_desktop_setups.py`, `tests/test_combo_installer.py`)
 
 ## [3.5.9] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +57 (`tests/test_mods.py`, `tests/test_qt_mods.py`)
 
 ## [3.5.8] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +55 (`tests/test_companions.py`, `tests/test_qt_companions.py`)
 
@@ -130,13 +130,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.6] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_other_shops.py`, `tests/test_qt_shops.py`)
 
 ## [3.5.5] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_jotter.py`, `tests/test_qt_jotter.py`)
 
@@ -155,13 +155,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +47 (`tests/test_cloud.py`, `tests/test_qt_cloud.py`)
 
 ## [3.5.2] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +38 (`tests/test_players.py`, `tests/test_qt_players.py`)
 
@@ -180,13 +180,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.5.0] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +40 (`tests/test_launch.py`, `tests/test_qt_launch.py`)
 
 ## [3.4.9] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_addons.py`, `tests/test_qt_addons.py`)
 
@@ -204,13 +204,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.7] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_gone.py`, `tests/test_qt_gone.py`)
 
 ## [3.4.6] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +50 (`tests/test_downloads.py`, `tests/test_qt_downloads.py`)
 
@@ -228,13 +228,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.4] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_pile.py`, `tests/test_qt_pile.py`)
 
 ## [3.4.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +28 (`tests/test_trophies.py`, `tests/test_qt_trophies.py`)
 
@@ -252,13 +252,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.4.1] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +38 (`tests/test_diary.py`, `tests/test_qt_diary.py`)
 
 ## [3.4.0] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_room.py`, `tests/test_qt_room.py`)
 
@@ -276,13 +276,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.8] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_shot_guard.py`, `tests/test_qt_shot_guard.py`)
 
 ## [3.3.7] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_steam_check.py`, `tests/test_qt_steam_check.py`)
 
@@ -301,19 +301,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.5] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +31 (`tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
 
 ## [3.3.4] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +25 (`tests/test_save_guard.py`, `tests/test_qt_save_guard.py`)
 
 ## [3.3.3] – 2026-12-30
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_wish_prices.py`, `tests/test_qt_wish_prices.py`)
 
@@ -330,19 +330,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.3.1] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +20 (`tests/test_card_watch.py`, `tests/test_qt_card_watch.py`)
 
 ## [3.3.0] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_paid_prices.py`, `tests/test_qt_paid.py`)
 
 ## [3.2.9] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_friend_status.py`)
 
@@ -367,13 +367,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.2.6] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +54 (`tests/test_friend_achievements.py`, `tests/test_qt_friend_achievements.py`, `tests/test_remote_friend_ach.py`)
 
 ## [3.2.4] – 2026-12-29
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_game_news.py`, `tests/test_game_news_desk.py`, `tests/test_qt_news.py`)
 
@@ -410,37 +410,37 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.1.2] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_friend_hours.py`, `tests/test_qt_friends.py`)
 
 ## [3.1.1] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +21 (`tests`)
 
 ## [3.0.9] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_power_cost.py`)
 
 ## [3.0.8] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +31 (`tests`)
 
 ## [3.0.7] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +52 (`tests`)
 
 ## [3.0.6] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_count_versions.py`)
 
@@ -455,19 +455,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.0.4] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_card_farming.py`, `tests/test_engine_extras.py`, `tests/test_qt_free.py`)
 
 ## [3.0.3] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +35 (`tests`)
 
 ## [3.0.2] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_real_games.py`), +4 (`tests/test_qt_boom.py`)
 
@@ -482,43 +482,43 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [3.0.0] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +11 (`tests`)
 
 ## [2.9.8] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_remote_settings.py`), +2 (`tests/test_qt_settings.py`)
 
 ## [2.9.7] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`)
 
 ## [2.9.6] – 2026-12-27
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_note_bundle.py`)
 
 ## [2.9.5] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +14 (`tests/test_chat_sync.py`), +1 (`tests/test_chat_desk.py`), +1 (`tests/test_qt_chat.py`)
 
 ## [2.9.4] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_phones.py`)
 
 ## [2.9.2] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_rank_places.py`), +1 (`tests/test_qt_rank.py`)
 
@@ -532,7 +532,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.9.0] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
@@ -545,19 +545,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.8.8] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +2 (`tests/test_phones.py`)
 
 ## [2.8.6] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +10 (`tests/test_tripwire.py`)
 
 ## [2.8.5] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +24 (`tests/test_net_history.py`)
 
@@ -571,19 +571,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.8.1] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +34 (`tests/test_release_calendar.py`, `tests/test_release_calendar_window.py`)
 
 ## [2.8.0] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +32 (`tests/test_game_dice.py`, `tests/test_qt_dice.py`)
 
 ## [2.7.9] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +44 (`tests/test_pc_power.py`)
 
@@ -599,31 +599,31 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.7.7] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_remote_review.py`)
 
 ## [2.7.6] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_rank_digits.py`)
 
 ## [2.7.4] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_log_feed.py`, `tests/test_remote_relay.py`)
 
 ## [2.7.3] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +1 (`tests/test_remote_server.py`)
 
 ## [2.7.2] – 2026-12-26
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_phones.py`)
 
@@ -669,7 +669,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.6.6] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +31 (`tests/test_self_destruct.py`, `tests/test_qt_boom.py`)
 
@@ -683,7 +683,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.6.4] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_giveaways.py`, `tests/test_giveaways_window.py`)
 
@@ -705,7 +705,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.6.0] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +35 (`tests/test_outlets.py`, `tests/test_outlets_windows.py`)
 
@@ -721,19 +721,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.5.8] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +41 (`tests/test_chat.py`, `tests/test_chat_desk.py`, `tests/test_chat_texts.py`, `tests/test_qt_chat.py`)
 
 ## [2.5.7] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +23 (`tests/test_phones.py`)
 
 ## [2.5.6] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_qt_late_pages.py`)
 
@@ -749,7 +749,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.5.4] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_pace_templates.py`)
 
@@ -765,19 +765,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.5.1] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_net_watch.py`)
 
 ## [2.4.9] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_rank_hunter.py`, `tests/test_remote_details.py`), +1 (`tests/test_qt_rank.py`)
 
 ## [2.4.8] – 2026-12-25
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_log_feed.py`)
 
@@ -865,7 +865,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.3.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +3 (`tests/test_remote_relay.py`, `tests/test_remote_server.py`), +1 (`tests/test_phone_texts.py`)
 
@@ -880,19 +880,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.3.5] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_qt_update_seen.py`)
 
 ## [2.3.3] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +12 (`tests/test_ping_history.py`)
 
 ## [2.3.2] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.8] – 2026-12-24
 
@@ -904,13 +904,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.2.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_slot_share.py`)
 
 ## [2.2.6] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.4] – 2026-12-24
 
@@ -920,21 +920,21 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.2.3] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.2] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [2.2.1] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_ach_reach.py`)
 
 ## [2.2.0] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_version_back.py`, `tests/test_qt_background.py`)
 
@@ -947,49 +947,49 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.1.8] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_live_hours.py`, `tests/test_calm_window.py`)
 
 ## [2.1.7] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_limit_watch.py`)
 
 ## [2.1.6] – 2026-12-24
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_remote_relay.py`, `tests/test_relay_setup.py`, `tests/test_relay_windows.py`)
 
 ## [2.1.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_folder_merge.py`, `tests/test_folder_connect_tk.py`, `tests/test_qt_settings.py`)
 
 ## [2.1.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** `tests/test_kept.py`, `tests/test_store_pictures.py`, `tests/test_pictures.py`, `tests/test_cache_manager.py`
 
 ## [2.1.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +8 (`tests/test_dialog_place_and_counts.py`, `tests/test_changelog.py`, `tests/test_folder_move.py`)
 
 ## [2.1.2] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
 ## [2.1.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_bundles.py`, `tests/test_cart.py`, `tests/test_bundles_tab.py`)
 
@@ -1012,7 +1012,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.0.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +28 (`tests/test_playlists.py`, `tests/test_qt_playlists.py`)
 
@@ -1026,13 +1026,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.0.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_apple_connect.py`)
 
 ## [2.0.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +7 (`tests/test_remote_details.py`)
 
@@ -1047,7 +1047,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.0.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +22 (`tests/test_phone_login.py`, `tests/test_phone_login_windows.py`)
 
@@ -1064,7 +1064,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [2.0.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +16 (`tests/test_rank_ui.py`, `tests/test_qt_rank.py`)
 
@@ -1076,7 +1076,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.9.9] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +11 (`tests/test_limit_watch.py`)
 
@@ -1090,43 +1090,43 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.9.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_stop_all.py`, `tests/test_qt_stop_all.py`)
 
 ## [1.9.6] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +18 (`tests/test_morning_report.py`, `tests/test_morning_windows.py`, `tests/test_qt_morning.py`)
 
 ## [1.9.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +26 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
 ## [1.9.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +17 (`tests/test_tripwire.py`)
 
 ## [1.9.3] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_inventory.py`, `tests/test_qt_inventory.py`, `tests/test_inventory_tab.py`)
 
 ## [1.9.2] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +38 (`tests/test_steam_deck.py`, `tests/test_remote_server.py`, `tests/test_release_workflow.py`)
 
 ## [1.9.1] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +15 (`tests/test_trade_stock.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
@@ -1138,19 +1138,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.8.9] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +21 (`tests/test_community_login.py`, `tests/test_market.py`, `tests/test_market_window.py`, `tests/test_qt_market.py`)
 
 ## [1.8.8] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +30 (`tests/test_phone_push.py`, `tests/test_push_windows.py`, `tests/test_remote_server.py`)
 
 ## [1.8.7] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +5 (`tests/test_window_tray.py`, `tests/test_qt_background.py`)
 
@@ -1163,19 +1163,19 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.8.5] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_update_auto.py`)
 
 ## [1.8.4] – 2026-12-23
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +40 (`tests/test_steam_stream.py`, `tests/test_free_live.py`, `tests/test_free_engine.py`, `tests/test_cache_store.py`, `tests/test_engine_catalog.py`)
 
 ## [1.8.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +29 (`tests/test_folder_move.py`, `tests/test_qt_settings.py`)
 
@@ -1187,13 +1187,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.8.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_steam_login.py`, `tests/test_restart_responsive.py`, `tests/test_qt_free.py`)
 
 ## [1.8.0] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +9 (`tests/test_free_engine.py`, `tests/test_self_update.py`, `tests/test_update_auto.py`, `tests/test_qt_background.py`, `tests/test_restart_responsive.py`)
 
@@ -1208,13 +1208,13 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.7.8] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +6 (`tests/test_store_pictures.py`)
 
 ## [1.7.7] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +27 (`tests/test_update_auto.py`, `tests/test_qt_background.py`)
 
@@ -1228,18 +1228,18 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.7.5] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +13 (`tests/test_licence.py`)
 
 ## [1.7.4] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +38 (`tests/test_store_pictures.py`, `tests/test_store_pictures_ui.py`)
 
 ## [1.7.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +15 (`tests/test_setup_live.py`, `tests/test_desktop_setups.py`, `tests/test_qt_background.py`)
 
 ## [1.7.2] – 2026-12-22
@@ -1254,7 +1254,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.7.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +14 (`tests/test_changelog.py`, `tests/test_qt_background.py`)
 
 ## [1.7.0] – 2026-12-22
@@ -1267,52 +1267,52 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.6.9] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +28 (`tests/test_family.py`, `tests/test_qt_family.py`)
 
 ## [1.6.8] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +22 (`tests/test_pictures.py`, `tests/test_qt_pictures.py`, `tests/test_remote_server.py`)
 
 ## [1.6.6] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +20 (`tests/test_slot_share.py`)
 
 ## [1.6.5] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +16 (`tests/test_ach_extras.py`)
 
 ## [1.6.4] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +20 (`tests/test_beat_times.py`, `tests/test_qt_tools.py`)
 
 ## [1.6.3] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +27 (`tests/test_media_library.py`, `tests/test_qt_media.py`)
 
 ## [1.6.2] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +35 (`tests/test_event_helper.py`, `tests/test_event_desk.py`, `tests/test_event_windows.py`)
 
 ## [1.6.1] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +24 (`tests/test_market.py`, `tests/test_qt_market.py`, `tests/test_market_window.py`)
 
 ## [1.6.0] – 2026-12-22
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
 ## [1.5.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
 ## [1.5.8] – 2026-12-22
@@ -1328,7 +1328,7 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.5.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [1.5.6] – 2026-12-21
@@ -1350,27 +1350,27 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.5.4] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +20 (`tests/test_unlock_pacing.py`)
 
 ## [1.5.3] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +13 (`tests/test_collection_rules.py`)
 
 ## [1.5.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +28 (`tests/test_other_device.py`)
 
 ## [1.5.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [1.5.0] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [1.4.8] – 2026-12-21
@@ -1381,12 +1381,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.4.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
 ## [1.4.6] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +8 (`tests/test_cache_central_v389.py`)
 
 ## [1.4.4] – 2026-12-21
@@ -1398,11 +1398,11 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.4.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.4.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +22 (`tests/test_save_editor.py`)
 
 ## [1.4.0] – 2026-12-21
@@ -1416,96 +1416,96 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 ## [1.3.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +12 (`tests/test_ludusavi.py`)
 
 ## [1.3.8] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +18 (`tests/test_schedule.py`)
 
 ## [1.3.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +18 (`tests/test_stats_editor.py`)
 
 ## [1.3.6] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
 
 ## [1.3.5] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +2 (`tests/test_preview_setup.py`)
 
 ## [1.3.4] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
 ## [1.3.3] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
 
 ## [1.3.2] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 
 ## [1.3.1] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
 
 ## [1.3.0] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +1 (`tests/test_release_workflow.py`)
 
 ## [1.2.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +1 (`tests/test_steamclient.py`)
 
 ## [1.2.8] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +3 (`tests/test_catalog.py`)
 
 ## [1.2.7] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +2 (`tests/test_steam_login.py`)
 
 ## [1.2.6] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +4 (`tests/test_desktop_setups.py`)
 
 ## [1.2.5] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +18 (`tests/test_self_update.py`)
 
 ## [1.2.4] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
 
 ## [1.2.2] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +19 (`tests/test_pairing_v365.py`)
 
 ## [1.2.1] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +3 (`tests/test_changelog_shared.py`)
 
 ## [1.2.0] – 2026-12-20
 
-No individual changes – see the [shared change log](CHANGELOG.md).
+No individual changes – see the [shared change log](../CHANGELOG.md).
 - **Tests:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [1.1.9] – 2026-12-20

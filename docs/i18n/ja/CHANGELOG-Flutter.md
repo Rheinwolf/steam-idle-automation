@@ -1,6 +1,6 @@
 # 変更履歴 – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · 日本語
+> 🌍 [English](../../CHANGELOG-Flutter.md) · 日本語
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 

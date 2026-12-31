@@ -28,13 +28,17 @@ def key(v):
 
 
 class SharedChangelogTest(unittest.TestCase):
+    def log(self, base, name):
+        """The English logs of the single programs lie in docs/ (v3.7.4)."""
+        return ROOT / "docs" / name if base == ROOT and name != "CHANGELOG.md" else base / name
+
     def bases(self):
         return [ROOT] + [ROOT / "docs" / "i18n" / l for l in LANGS]
 
     def test_no_bullet_twice_in_python_and_flutter(self):
         for base in self.bases():
-            py = sections(base / "CHANGELOG-Python.md")
-            fl = sections(base / "CHANGELOG-Flutter.md")
+            py = sections(self.log(base, "CHANGELOG-Python.md"))
+            fl = sections(self.log(base, "CHANGELOG-Flutter.md"))
             for version in py.keys() & fl.keys():
                 if key(version) < FIRST:
                     continue
@@ -44,7 +48,7 @@ class SharedChangelogTest(unittest.TestCase):
     def test_every_version_stands_only_once(self):
         """v1.5.1: merging main into a waiting branch can double a section without a conflict."""
         for base in self.bases():
-            for path in sorted(base.glob("CHANGELOG*.md")):
+            for path in sorted([*base.glob("CHANGELOG*.md"), *((ROOT / "docs").glob("CHANGELOG*.md") if base == ROOT else ())]):
                 found = re.findall(r"^## \[([^\]]+)\]", path.read_text(encoding="utf-8"), re.M)
                 with self.subTest(path=str(path.relative_to(ROOT))):
                     self.assertEqual(sorted({v for v in found if found.count(v) > 1}), [])
@@ -53,8 +57,8 @@ class SharedChangelogTest(unittest.TestCase):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         for base in self.bases():
             with self.subTest(base=str(base.relative_to(ROOT))):
-                shared = sections(base / "CHANGELOG.md")
-                app = [sections(base / n).get(version, "") for n in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md")]
+                shared = sections(self.log(base, "CHANGELOG.md"))
+                app = [sections(self.log(base, n)).get(version, "") for n in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md")]
                 self.assertTrue(version in shared or any(bullets(a) for a in app),
                                 f"{version}: nothing in CHANGELOG.md and no own changes in the app change logs")
 
@@ -64,19 +68,19 @@ class SharedChangelogTest(unittest.TestCase):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         for base in self.bases():
             with self.subTest(base=str(base.relative_to(ROOT))):
-                self.assertTrue(any(version in sections(base / n) for n in ("CHANGELOG.md", "CHANGELOG-Mobile.md")),
+                self.assertTrue(any(version in sections(self.log(base, n)) for n in ("CHANGELOG.md", "CHANGELOG-Mobile.md")),
                                 f"{version}: a line in CHANGELOG-Mobile.md is missing (a version only for the desktop app needs one too)")
 
     def test_the_flutter_log_is_closed(self):
         for base in self.bases():
             with self.subTest(base=str(base.relative_to(ROOT))):
-                self.assertEqual(max(sections(base / "CHANGELOG-Flutter.md"), key=key), "2.2.8")
+                self.assertEqual(max(sections(self.log(base, "CHANGELOG-Flutter.md")), key=key), "2.2.8")
 
     def test_shared_bullets_not_repeated_in_app_logs(self):
         for base in self.bases():
-            shared = sections(base / "CHANGELOG.md")
+            shared = sections(self.log(base, "CHANGELOG.md"))
             for name in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md"):
-                app = sections(base / name)
+                app = sections(self.log(base, name))
                 for version, body in shared.items():
                     with self.subTest(base=str(base.relative_to(ROOT)), log=name, version=version):
                         self.assertEqual(bullets(body) & bullets(app.get(version, "")), set())

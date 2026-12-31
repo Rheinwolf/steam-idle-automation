@@ -7,7 +7,7 @@
 - **Straight on GitHub:** 🐞 [Report a bug](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=bug.yml) · 💡 [Suggest an idea](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=idea.yml) · 🌍 [Fix a translation](https://github.com/Rheinwolf/steam-idle-automation-feedback/issues/new?template=translation.yml) · 💬 [Start a discussion](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general). You need a free GitHub account.
 - **Questions, problems and ideas:** write to [support@rheinwolf.net](mailto:support@rheinwolf.net).
 - **Chat:** the [Discord server](https://discord.gg/tMVYPW7TgJ) has a forum for questions, for errors and for wishes.
-- **Security problems:** please report them privately, see [SECURITY.md](SECURITY.md).
+- **Security problems:** please report them privately, see [SECURITY.md](.github/SECURITY.md).
 
 ## Before you ask
 - Update to the latest release.

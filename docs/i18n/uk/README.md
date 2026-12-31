@@ -582,4 +582,4 @@ steam-idle serve playtime
 
 [MIT](../../../LICENSE) — юридичну силу має лише англійський текст ліцензії.
 
-Готова програма на Python містить також PySide6 (LGPLv3) і PySide6-Fluent-Widgets (GPLv3), тому поширюється на умовах GPLv3. Вихідний код у цьому репозиторії лишається під MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+Готова програма на Python містить також PySide6 (LGPLv3) і PySide6-Fluent-Widgets (GPLv3), тому поширюється на умовах GPLv3. Вихідний код у цьому репозиторії лишається під MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

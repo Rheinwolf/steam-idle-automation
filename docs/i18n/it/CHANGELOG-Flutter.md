@@ -1,6 +1,6 @@
 # Registro delle modifiche – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Italiano
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Italiano
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 

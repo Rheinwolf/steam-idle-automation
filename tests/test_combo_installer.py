@@ -145,7 +145,7 @@ class SetupLanguagesTest(unittest.TestCase):
                 self.assertEqual(languages.setup_text(), self.rows)
 
     def test_the_choice_gets_through(self):
-        ui = ROOT / "installer_ui" / "lib"
+        ui = ROOT / "packaging" / "installer_ui" / "lib"
         self.assertIn("' --languages \"' + LanguageList()", self.combo)
         self.assertIn("argValue(args, 'languages')", (ui / "platform_io.dart").read_text(encoding="utf-8"))
         self.assertIn("'/SIALANGS=${languages.join(',')}'", (ui / "backend_io.dart").read_text(encoding="utf-8"))
@@ -254,7 +254,7 @@ class WindowsSetupTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.combo = (PACK / "installer_combo.iss").read_text(encoding="utf-8")
-        cls.ui = (ROOT / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
+        cls.ui = (ROOT / "packaging" / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
 
     def test_picks_the_architecture_itself(self):
         self.assertIn("ArchitecturesAllowed=x64compatible or arm64", self.combo)
@@ -272,7 +272,7 @@ class WindowsSetupTest(unittest.TestCase):
         self.assertIn("if not WizardSilent then", self.combo)
         self.assertIn("Result := (Code = UiDone) or (Code = UiCancelled) or (Code = UiFailed);", self.combo)
         self.assertIn("UiCancelled = 10;", self.combo)
-        self.assertIn("quit(10)", (ROOT / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8"))
+        self.assertIn("quit(10)", (ROOT / "packaging" / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8"))
 
     def test_a_silent_update_looks_at_the_desktop(self):
         """v3.6.8: nobody can tick the box in a silent run; tests.yml tries it on a real Windows."""
@@ -286,7 +286,7 @@ class WindowsSetupTest(unittest.TestCase):
 
     def test_a_failure_reaches_the_exit_code(self):
         self.assertRegex(self.combo, r"function GetCustomSetupExitCode: Integer;\nbegin\n  Result := InstallCode;")
-        app = (ROOT / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8")
+        app = (ROOT / "packaging" / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8")
         self.assertIn("UiFailed = 3;", self.combo)
         self.assertIn("(r) => r.phase != Phase.done) ? 3 : 0", app)
 

@@ -42,12 +42,12 @@ SHARED = ROOT / "packaging" / "phone_shared.json"
 STRINGS = ROOT / "mobile" / "shared" / "strings"
 DIALECTS = STRINGS / "dialects.txt"
 SETUP = ROOT / "packaging" / "languages.isi"
-WINDOW = ROOT / "installer_ui" / "lib" / "languages.dart"
+WINDOW = ROOT / "packaging" / "installer_ui" / "lib" / "languages.dart"
 # v3.6.3: the area "setup" speaks for both Setups: setup_win_* in the classic Windows wizard, setup_sh_* in the
 # terminal and in simple Linux dialogs, setup_mac_* in the README of the Mac image, everything else in the animated window
 SETUP_AREA = "setup"
 SETUP_TEXTS = ROOT / "packaging" / "setup_texts.isi"
-WINDOW_TEXTS = ROOT / "installer_ui" / "lib" / "texts.dart"
+WINDOW_TEXTS = ROOT / "packaging" / "installer_ui" / "lib" / "texts.dart"
 # The wizard's own sentences ("Welcome to the … Setup Wizard"). Inno Setup brings those languages along; for the
 # others there is packaging/setup_languages/<code>.isl.
 WIZARD = ROOT / "packaging" / "setup_languages"

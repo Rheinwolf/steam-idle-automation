@@ -1,6 +1,6 @@
 # 변경 기록 – SIA: Remote Control (휴대폰 앱, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · 한국어
+> 🌍 [English](../../CHANGELOG-Mobile.md) · 한국어
 
 휴대폰 앱은 PC 프로그램과 같은 버전 번호를 쓰며 릴리스마다 새로 빌드됩니다. 여기에 없는 버전은 앱에 변경 사항이 없습니다.
 

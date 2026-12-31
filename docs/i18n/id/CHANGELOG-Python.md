@@ -1,6 +1,6 @@
 # Catatan perubahan – Steam Idle Automation (Aplikasi desktop)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Bahasa Indonesia
+> 🌍 [English](../../CHANGELOG-Python.md) · Bahasa Indonesia
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 

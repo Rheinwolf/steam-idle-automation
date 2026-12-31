@@ -1,6 +1,6 @@
 # تبدیلیاں – Steam Idle Automation (ڈیسک ٹاپ ایپ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · اردو
+> 🌍 [English](../../CHANGELOG-Python.md) · اردو
 
 جو ورژن یہاں نہیں ہے، اس میں اس پروگرام کی کوئی تبدیلی نہیں۔
 

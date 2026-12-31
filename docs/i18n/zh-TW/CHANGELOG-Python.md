@@ -1,6 +1,6 @@
 # 更新日誌 – Steam Idle Automation (桌面應用程式)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · 繁體中文
+> 🌍 [English](../../CHANGELOG-Python.md) · 繁體中文
 
 此處缺少的版本表示該程式在該版本中沒有變更。
 

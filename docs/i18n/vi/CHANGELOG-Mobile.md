@@ -1,6 +1,6 @@
 # Nhật ký thay đổi – SIA: Remote Control (ứng dụng điện thoại, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Tiếng Việt
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Tiếng Việt
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 

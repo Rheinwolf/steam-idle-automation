@@ -608,4 +608,4 @@ python packaging\build.py         # builds Portable .exe and Setup.exe (requires
 
 [MIT](../../../LICENSE) – এই README-র অনুবাদ দেওয়া হয়েছে সুবিধার জন্য; ইংরেজি সংস্করণটিই চূড়ান্ত।
 
-তৈরি Python প্রোগ্রামে PySide6 (LGPLv3) ও PySide6-Fluent-Widgets (GPLv3)-ও আছে, তাই তা GPLv3-এর শর্তে দেওয়া হয়। এই রিপোজিটরির সোর্স কোড MIT-ই থাকে। QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT)। RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)।
+তৈরি Python প্রোগ্রামে PySide6 (LGPLv3) ও PySide6-Fluent-Widgets (GPLv3)-ও আছে, তাই তা GPLv3-এর শর্তে দেওয়া হয়। এই রিপোজিটরির সোর্স কোড MIT-ই থাকে। QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT)। RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)।

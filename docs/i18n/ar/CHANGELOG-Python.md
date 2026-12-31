@@ -1,6 +1,6 @@
 # سجل التغييرات – Steam Idle Automation (تطبيق سطح المكتب)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · العربية
+> 🌍 [English](../../CHANGELOG-Python.md) · العربية
 
 الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 

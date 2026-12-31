@@ -1,6 +1,6 @@
 # Nhật ký thay đổi – Steam Idle Automation (Flutter/Dart)
 
-> 🌍 [English](../../../CHANGELOG-Flutter.md) · Tiếng Việt
+> 🌍 [English](../../CHANGELOG-Flutter.md) · Tiếng Việt
 
 Cả hai chương trình dùng chung một số phiên bản và có mặt trong cùng một bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 

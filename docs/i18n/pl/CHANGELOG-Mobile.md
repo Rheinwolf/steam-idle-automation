@@ -1,6 +1,6 @@
 # Dziennik zmian – SIA: Remote Control (aplikacja na telefon, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Polski
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Polski
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 

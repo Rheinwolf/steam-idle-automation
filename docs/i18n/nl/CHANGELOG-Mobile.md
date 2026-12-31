@@ -1,6 +1,6 @@
 # Wijzigingslogboek – SIA: Remote Control (telefoon-app, Android + iPhone)
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · Nederlands
+> 🌍 [English](../../CHANGELOG-Mobile.md) · Nederlands
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 

@@ -196,7 +196,7 @@ class SharedNamesTest(unittest.TestCase):
     def test_same_names_everywhere(self):
         isi = (ROOT / "packaging" / "close_running.isi").read_text(encoding="utf-8")
         linux = (ROOT / "packaging" / "linux_setup.py").read_text(encoding="utf-8")
-        window = (ROOT / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
+        window = (ROOT / "packaging" / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
         self.assertIn(setup_live.REQUEST_NAME, isi)
         self.assertIn(setup_live.LIVE_DIR_SUFFIX, linux)
         for text in (isi, window):

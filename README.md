@@ -86,7 +86,7 @@ Steam Idle Automation is **one program** for Windows, macOS and Linux, with the 
 | Windows ARM64 | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` |
 | macOS | `…-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` |
 | Linux | `…-linux-….tar.gz` / `.deb` / `-Portable.AppImage` |
-| Change log | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](CHANGELOG-Python.md) |
+| Change log | [CHANGELOG.md](CHANGELOG.md) · [CHANGELOG-Python.md](docs/CHANGELOG-Python.md) |
 
 Only the two update files `…-Python-Tkinter-…-Update.zip` still have the old name inside, so that versions up to 2.7.0 find their update. Tkinter itself has been gone since 2.2.8.
 
@@ -596,7 +596,7 @@ The worker prints `STATUS starting|achievements|running|finished|stopped|error` 
 
 ## Community
 
-[Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Code signing policy](CODE_SIGNING.md) · [Accessibility](ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+[Code of Conduct](.github/CODE_OF_CONDUCT.md) · [Contributing](.github/CONTRIBUTING.md) · [Security policy](.github/SECURITY.md) · [Code signing policy](docs/CODE_SIGNING.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
 ## Disclaimer
 
@@ -606,4 +606,4 @@ This project is meant for use with **your own** Steam account only. Idling playt
 
 [MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.
 
-The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+The packaged Python program also contains PySide6 (LGPLv3) and PySide6-Fluent-Widgets (GPLv3) and is therefore passed on under the terms of the GPLv3. The source code in this repository stays MIT. QR: [qrcodegen](packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

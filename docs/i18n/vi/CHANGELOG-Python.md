@@ -1,6 +1,6 @@
 # Nhật ký thay đổi – Steam Idle Automation (Ứng dụng máy tính)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Tiếng Việt
+> 🌍 [English](../../CHANGELOG-Python.md) · Tiếng Việt
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 

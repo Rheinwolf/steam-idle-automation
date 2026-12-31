@@ -1,6 +1,6 @@
 # Dziennik zmian – Steam Idle Automation (Aplikacja na komputer)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Polski
+> 🌍 [English](../../CHANGELOG-Python.md) · Polski
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 

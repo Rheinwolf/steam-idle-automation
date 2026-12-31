@@ -1,6 +1,6 @@
 # Registro de cambios – Steam Idle Automation (Aplicación de escritorio)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Español
+> 🌍 [English](../../CHANGELOG-Python.md) · Español
 
 Una versión que falta aquí no contiene cambios en este programa.
 

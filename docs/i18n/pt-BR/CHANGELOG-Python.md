@@ -1,6 +1,6 @@
 # Registro de alterações – Steam Idle Automation (App para computador)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Português (BR)
+> 🌍 [English](../../CHANGELOG-Python.md) · Português (BR)
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 

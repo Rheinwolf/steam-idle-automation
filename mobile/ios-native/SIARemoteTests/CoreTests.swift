@@ -1125,7 +1125,7 @@ final class CoreTests: XCTestCase {
         final class Web { var files: [String: String] = [:]; var down = false; var asked: [(String, String)] = [] }
         let web = Web(), file = FileManager.default.temporaryDirectory.appendingPathComponent("cl-\(UUID().uuidString).json")
         defer { try? FileManager.default.removeItem(at: file) }
-        web.files = ["docs/i18n/de/CHANGELOG.md": "## [1.0.2]\n\n- neu\n", "CHANGELOG-Mobile.md": "## [1.0.1]\n\n- phone\n"]
+        web.files = ["docs/i18n/de/CHANGELOG.md": "## [1.0.2]\n\n- neu\n", "docs/CHANGELOG-Mobile.md": "## [1.0.1]\n\n- phone\n"]
         let loader = LogLoader(file: file, fetch: { url, tag in
             web.asked.append((url, tag))
             if web.down { throw URLError(.notConnectedToInternet) }

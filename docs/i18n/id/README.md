@@ -608,4 +608,4 @@ Proyek ini hanya untuk dipakai dengan akun Steam **milikmu sendiri**. Mengumpulk
 
 [MIT](../../../LICENSE) – terjemahan README ini disediakan untuk kemudahan; versi bahasa Inggris yang berlaku.
 
-Program Python dalam paket juga berisi PySide6 (LGPLv3) dan PySide6-Fluent-Widgets (GPLv3), dan karena itu disebarkan dengan ketentuan GPLv3. Kode sumber di repositori ini tetap MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+Program Python dalam paket juga berisi PySide6 (LGPLv3) dan PySide6-Fluent-Widgets (GPLv3), dan karena itu disebarkan dengan ketentuan GPLv3. Kode sumber di repositori ini tetap MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

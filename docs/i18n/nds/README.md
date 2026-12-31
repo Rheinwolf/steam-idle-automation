@@ -588,4 +588,4 @@ Dit Projekt is blots dorför dacht, dat du dat mit **dien egen** Steam-Konto bru
 
 [MIT](../../../LICENSE) – de Lizenztext gellt vör’t Recht blots op Engelsch.
 
-In dat fardige Python-Programm steekt ok noch PySide6 (LGPLv3) un PySide6-Fluent-Widgets (GPLv3), un dorüm warrt dat na de Bedingungen vun de GPLv3 wiedergeven. De Bornkood in dit Repository blifft MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+In dat fardige Python-Programm steekt ok noch PySide6 (LGPLv3) un PySide6-Fluent-Widgets (GPLv3), un dorüm warrt dat na de Bedingungen vun de GPLv3 wiedergeven. De Bornkood in dit Repository blifft MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

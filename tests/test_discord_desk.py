@@ -353,7 +353,7 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual([p["id"] for p in self.server.posts[channel]], first)
 
     def test_every_change_log_of_the_project_fits(self):
-        text = "".join((ROOT / n).read_text(encoding="utf-8") for n, _ in desk.LOGS)
+        text = "".join((ROOT / desk.place("", n)).read_text(encoding="utf-8") for n, _ in desk.LOGS)
         versions = set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
         self.assertGreater(len(versions), 200)
         for version in versions:
@@ -406,7 +406,7 @@ class DiscordDeskTest(unittest.TestCase):
         for language in LANGUAGES:
             source = {}
             for name, _ in desk.LOGS:
-                for part in (ROOT / language.folder / name).read_text(encoding="utf-8").split("\n## [")[1:]:
+                for part in (ROOT / desk.place(language.folder, name)).read_text(encoding="utf-8").split("\n## [")[1:]:
                     source[part.split("]")[0]] = source.get(part.split("]")[0], "") + bare(part)
             for version, original in source.items():
                 text = re.sub(r"\]\([^)]*\)", "]", desk.airy(desk.news(version, language.folder, "o/r")[1]))

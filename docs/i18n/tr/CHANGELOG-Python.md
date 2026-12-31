@@ -1,6 +1,6 @@
 # Değişiklik günlüğü – Steam Idle Automation (Masaüstü uygulaması)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
+> 🌍 [English](../../CHANGELOG-Python.md) · Türkçe
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 

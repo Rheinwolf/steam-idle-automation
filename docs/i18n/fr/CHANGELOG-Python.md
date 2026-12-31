@@ -1,6 +1,6 @@
 # Journal des modifications – Steam Idle Automation (Application de bureau)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · Français
+> 🌍 [English](../../CHANGELOG-Python.md) · Français
 
 Une version absente ici ne contient aucune modification de ce programme.
 

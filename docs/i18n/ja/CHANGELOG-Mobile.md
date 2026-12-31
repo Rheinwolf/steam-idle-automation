@@ -1,6 +1,6 @@
 # 変更履歴 – SIA: Remote Control（スマホアプリ、Android + iPhone）
 
-> 🌍 [English](../../../CHANGELOG-Mobile.md) · 日本語
+> 🌍 [English](../../CHANGELOG-Mobile.md) · 日本語
 
 スマホアプリは PC 版と同じバージョン番号を持ち、リリースごとにビルドし直されます。ここにないバージョンでは、アプリに変更はありません。
 

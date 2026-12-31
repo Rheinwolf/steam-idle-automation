@@ -31,10 +31,11 @@ class ReleaseNotesTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
+        (self.root / "docs").mkdir()
         self.write("CHANGELOG.md", "### Added – X\n- **New:** thing, see [log](CHANGELOG.md)")
-        self.write("CHANGELOG-Python.md", "No individual changes – see the [shared change log](CHANGELOG.md).\n- **Tests:** +3")
-        self.write("CHANGELOG-Flutter.md", "### Fixed – Y\n- **Own:** see [log](CHANGELOG.md)\n- **Tests:** +1")
-        (self.root / "CHANGELOG-Mobile.md").write_text("# C\n\n## [0.3.8]\n\nold\n", encoding="utf-8")
+        self.write("docs/CHANGELOG-Python.md", "No individual changes – see the [shared change log](../CHANGELOG.md).\n- **Tests:** +3")
+        self.write("docs/CHANGELOG-Flutter.md", "### Fixed – Y\n- **Own:** see [log](CHANGELOG.md)\n- **Tests:** +1")
+        (self.root / "docs" / "CHANGELOG-Mobile.md").write_text("# C\n\n## [0.3.8]\n\nold\n", encoding="utf-8")
 
     def write(self, name, text):
         (self.root / name).write_text(f"# C\n\n## [1.2.3] – x\n\n{text}\n\n## [1.2.2] – x\n\nolder\n", encoding="utf-8")
@@ -65,14 +66,14 @@ class ReleaseNotesTest(unittest.TestCase):
 
     def test_only_the_desktop_app_changed(self):
         self.write("CHANGELOG.md", "")
-        self.write("CHANGELOG-Python.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +2")
+        self.write("docs/CHANGELOG-Python.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +2")
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertTrue(text.startswith(f"{release_notes.DESKTOP}\n\n### Fixed – Z\n- **Mine:** a\n\n🧪 **Tests:** +2\n\n"
                                         f"{release_notes.PHONE}\n\n{release_notes.NOTHING_NEW}\n\n## ⬇️"))
 
     def test_only_the_phone_app_changed(self):
         self.write("CHANGELOG.md", "")
-        self.write("CHANGELOG-Mobile.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +5")
+        self.write("docs/CHANGELOG-Mobile.md", "### Fixed – Z\n- **Mine:** a\n\n- **Tests:** +5")
         text = release_notes.build("1.2.3", "o/r", self.root)
         self.assertTrue(text.startswith(f"{release_notes.DESKTOP}\n\n{release_notes.NOTHING_NEW}\n\n🧪 **Tests:** +3\n\n"
                                         f"{release_notes.PHONE_ONLY}\n\n### Fixed – Z\n- **Mine:** a\n\n🧪 **Tests:** +5\n"))

@@ -588,4 +588,4 @@ Das Projekt isch nume für **dis eigene** Steam-Konto tänkt. Spielziit-Idling u
 
 [MIT](../../../LICENSE) – de Lizänztext isch nume uf Änglisch rächtsverbindlich.
 
-S fertig Python-Programm enthaltet usserdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird drum zu de Bedingige vo de GPLv3 wiitergää. De Quellcode i dem Repository bliibt MIT. QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).
+S fertig Python-Programm enthaltet usserdem PySide6 (LGPLv3) und PySide6-Fluent-Widgets (GPLv3) und wird drum zu de Bedingige vo de GPLv3 wiitergää. De Quellcode i dem Repository bliibt MIT. QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT). RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT).

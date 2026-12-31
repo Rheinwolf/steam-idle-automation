@@ -275,7 +275,7 @@ def unpack(data: bytes, target: Path) -> Path:
 
 def news(version: str, text: str | None = None) -> str:
     """What changed in the phone app, from its English change log, without Markdown."""
-    text = (ROOT / "CHANGELOG-Mobile.md").read_text(encoding="utf-8") if text is None else text
+    text = (ROOT / "docs" / "CHANGELOG-Mobile.md").read_text(encoding="utf-8") if text is None else text
     part = re.search(rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     lines = [re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line).replace("**", "").replace("`", "") for line in (part[1] if part else "").splitlines()]
     out = "\n".join(re.sub(r"^#+ ", "", re.sub(r"^- ", "• ", line)) for line in lines if line.strip())

@@ -1,6 +1,6 @@
 # পরিবর্তনের তালিকা – Steam Idle Automation (ডেস্কটপ অ্যাপ)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · বাংলা
+> 🌍 [English](../../CHANGELOG-Python.md) · বাংলা
 
 কোনো সংস্করণ এখানে না থাকলে তাতে এই প্রোগ্রামের কোনো পরিবর্তন নেই।
 

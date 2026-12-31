@@ -1,6 +1,6 @@
 # บันทึกการเปลี่ยนแปลง – Steam Idle Automation (แอปเดสก์ท็อป)
 
-> 🌍 [English](../../../CHANGELOG-Python.md) · ไทย
+> 🌍 [English](../../CHANGELOG-Python.md) · ไทย
 
 เวอร์ชันที่ไม่อยู่ในนี้คือไม่มีการเปลี่ยนแปลงในโปรแกรมนี้
 

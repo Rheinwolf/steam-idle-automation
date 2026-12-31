@@ -608,4 +608,4 @@ python packaging\build.py         # builds Portable .exe and Setup.exe (requires
 
 [MIT](../../../LICENSE) – คำแปลของ README นี้มีไว้เพื่อความสะดวก; ฉบับภาษาอังกฤษคือฉบับที่ใช้อ้างอิง
 
-โปรแกรม Python แบบสำเร็จรูปมี PySide6 (LGPLv3) และ PySide6-Fluent-Widgets (GPLv3) อยู่ด้วย จึงเผยแพร่ต่อภายใต้เงื่อนไขของ GPLv3 ซอร์สโค้ดใน repository นี้ยังเป็น MIT QR: [qrcodegen](../../../third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT) RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)
+โปรแกรม Python แบบสำเร็จรูปมี PySide6 (LGPLv3) และ PySide6-Fluent-Widgets (GPLv3) อยู่ด้วย จึงเผยแพร่ต่อภายใต้เงื่อนไขของ GPLv3 ซอร์สโค้ดใน repository นี้ยังเป็น MIT QR: [qrcodegen](../../../packaging/third_party/qrcodegen/LICENSE.md) (Project Nayuki, MIT) RGB: [PyWinRT](https://github.com/pywinrt/pywinrt) (MIT)

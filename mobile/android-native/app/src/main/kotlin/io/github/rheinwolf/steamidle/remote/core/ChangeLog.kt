@@ -45,7 +45,7 @@ object ChangeLogs {
 
     /** A dialect has no change logs of its own: those of its language. */
     fun path(kind: String, language: String) =
-        (Texts.dialects[language]?.of ?: language).let { if (it in languages) "docs/i18n/$it/${files[kind]}" else files.getValue(kind) }
+        (Texts.dialects[language]?.of ?: language).let { if (it in languages) "docs/i18n/$it/${files[kind]}" else (if (kind == "shared") "" else "docs/") + files.getValue(kind) }
 
     /** Who a part concerns, '' = says nothing. */
     fun title(kind: String, version: String): String = when (kind) {
@@ -70,7 +70,7 @@ object ChangeLogs {
 
     /** Without the sentence that only points to the shared log and, unless wanted, without the test lines. */
     fun tidy(text: String, tests: Boolean = false): String = text.lines()
-        .filter { !("](CHANGELOG.md)" in it && it.firstOrNull() !in setOf('-', '#', ' ')) && (tests || !testLine.containsMatchIn(it)) }
+        .filter { !("CHANGELOG.md)" in it && it.firstOrNull() !in setOf('-', '#', ' ')) && (tests || !testLine.containsMatchIn(it)) }
         .joinToString("\n").trim()
         .replace(link) { if (it.groupValues[2].startsWith("https://")) it.value else it.groupValues[1] }
 
