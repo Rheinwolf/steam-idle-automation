@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Added – Steam sign-in with the phone works again, with a warning before it ends
+- **Steam wants to see it with its own eyes:** the Steam app no longer accepts a sign-in link that another app opens, it insists on scanning. So the PC now shows the QR code large in front of everything, and the phone app leads to Steam's scanner, on Android and iPhone alike. If the Steam app is on a second device, the phone can show the code itself.
+- **Warned before the lights go out:** if the sign-in can no longer renew itself, for example after a new Windows, the PC and the phone say so while it still works, with the hours that are left. Until now it simply stopped a day later. Both can be switched off.
+
 ## [3.7.2] – 2026-12-31
 
 ### Added – Both times on the phone: for the games you have now, and with all free packages

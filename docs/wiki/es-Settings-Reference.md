@@ -1171,6 +1171,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `phone_login` (2.0.3) | sí | Inicio de sesión en Steam con el móvil: Permitir iniciar sesión con el móvil |
 | `phone_login_keep` | sí | Guardar este inicio de sesión cifrado y renovarlo solo |
 | `phone_login_notify` | sí | Avisar al móvil cuando haga falta iniciar sesión |
+| `phone_login_screen` | sí | Mostrar el código QR en la pantalla del PC |
+| `phone_login_warn` | sí | Avisar pronto cuando el inicio de sesión ya no pueda renovarse solo |
 | `phone_login_minutes` | 5 | Esperar la confirmación (minutos) (1–30) |
 | `phone_login_name` | – | Nombre que Steam muestra para este PC (vacío = automático) |
 | `morning_enabled` (1.9.6) | sí | Informe de buenos días: Enviar el informe |

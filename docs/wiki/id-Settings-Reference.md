@@ -1171,6 +1171,8 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `phone_login` (2.0.3) | aktif | Masuk ke Steam dengan HP: Izinkan masuk dengan HP |
 | `phone_login_keep` | aktif | Simpan login ini terenkripsi dan perbarui secara otomatis |
 | `phone_login_notify` | aktif | Beri tahu HP kalau perlu masuk lagi |
+| `phone_login_screen` | aktif | Tampilkan kode QR di layar PC |
+| `phone_login_warn` | aktif | Peringatkan lebih awal kalau login tidak bisa lagi diperbarui otomatis |
 | `phone_login_minutes` | 5 | Tunggu persetujuan (menit) (1–30) |
 | `phone_login_name` | – | Nama yang ditampilkan Steam untuk PC ini (kosong = otomatis) |
 | `morning_enabled` (1.9.6) | aktif | Laporan selamat pagi: Kirim laporan |

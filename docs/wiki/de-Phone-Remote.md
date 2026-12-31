@@ -222,6 +222,11 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Halbzeit, aber ehrlich:** Solange Free Packages läuft, zeigt die Spielzeit-Seite am Handy zwei Zeiten, jede mit ihrem Prozentwert, auf Android und iPhone gleich: bis die jetzigen Spiele fertig sind, und bis auch alles fertig ist, was Free Packages noch nachlädt. Darunter steht, wie viele Pakete noch kommen und wann alles fertig sein dürfte. Die Browser-Seite zeigt es auch.
 - **Eine Schätzung für alle:** Desktop-App, Handys und Browser-Seite rechnen jetzt mit denselben Zahlen. Bisher wussten die Handys nicht, dass Free Packages ständig Spiele nachlegt oder dass Achievements der Spielzeit Plätze wegnehmen.
 
+## Steam-Anmeldung übers Handy geht wieder, mit Vorwarnung vor dem Ablaufen (3.7.3)
+
+- **Steam will es mit eigenen Augen sehen:** Die Steam-App nimmt keinen Anmelde-Link mehr an, den eine andere App öffnet, sie besteht aufs Scannen. Darum zeigt der PC den QR-Code jetzt groß im Vordergrund, und die Handy-App führt zum Scanner von Steam, auf Android und iPhone gleich. Ist die Steam-App auf einem zweiten Gerät, kann das Handy den Code auch selbst zeigen.
+- **Gewarnt, bevor das Licht ausgeht:** Kann sich die Anmeldung nicht mehr selbst erneuern, etwa nach einem neuen Windows, sagen PC und Handy Bescheid, solange sie noch gilt, samt den verbleibenden Stunden. Bisher blieb sie einen Tag später einfach stehen. Beides lässt sich abschalten.
+
 ## Spielzeit aus Bausteinen, auf ihrer eigenen Seite (3.1.7)
 
 - **Blöcke statt einer langen Einstellungsliste:** Was läuft, wie lange und in welcher Reihenfolge, stellst du jetzt direkt auf der Spielzeit-Seite ein. Ein Plan besteht aus Blöcken, die nacheinander laufen, zum Beispiel: erst gekaufte Spiele auf 36 bis 384 Stunden, dann alle Gratis-Spiele bis 10 Stunden. Du kannst mehrere Pläne behalten und zwischen ihnen wechseln.
@@ -476,9 +481,9 @@ Jeden Morgen eine kurze Meldung: wie viele Stunden seit dem letzten Bericht dazu
 
 ## Steam-Anmeldung übers Handy (2.0.3)
 
-Braucht Free Packages eine neue Anmeldung, öffnet ein Tipp in der Handy-App die offizielle Steam-App und du bestätigst dort. Kein Passwort läuft durch dieses Programm. Braucht die verschlüsselte Handy-Fernbedienung.
+Braucht Free Packages eine neue Anmeldung, startet ein Tipp in der Handy-App sie. Der PC zeigt einen QR-Code, du scannst ihn mit der offiziellen Steam-App und bestätigst dort. Kein Passwort läuft durch dieses Programm. Braucht die verschlüsselte Handy-Fernbedienung.
 
-- **Ein Tipp statt einem Gang zum PC:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp öffnet die offizielle Steam-App, du bestätigst dort, und Free Packages macht da weiter, wo es stehen geblieben ist.
+- **Am Handy starten, am PC scannen:** Ist die Steam-Anmeldung abgelaufen, zeigt die Handy-App, welcher PC fragt. Ein Tipp, und dieser PC zeigt einen QR-Code. Du scannst und bestätigst ihn in der offiziellen Steam-App, und Free Packages macht da weiter, wo es stehen geblieben ist.
 - **Dein Passwort bleibt bei Steam:** Es läuft nie durch dieses Programm. Der Link geht nur über die verschlüsselte Verbindung ans Handy, nie über ntfy und nie ins Protokoll. Bestätige nur, wenn du gerade selbst getippt hast.
 - **Erneuert sich selbst:** Der PC merkt sich die bestätigte Anmeldung verschlüsselt mit AES-256 und erneuert sie ohne Browser. Das lässt sich abschalten. Einstellbar sind auch die Meldung ans Handy, die Wartezeit und der Name, den Steam anzeigt.
 - **Ehrlich gesagt:** Den Link bei Steam zu holen wurde echt getestet. Alles nach der Bestätigung lief bisher nur gegen ein nachgebautes Steam.

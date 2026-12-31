@@ -4,6 +4,12 @@
 
 ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [3.7.3] – 2026-12-31
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+
+- **Tests:** +6 (`tests/test_phone_login.py`, `tests/test_login_pause.py`, `tests/test_steam_login.py`)
+
 ## [3.7.2] – 2026-12-31
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。

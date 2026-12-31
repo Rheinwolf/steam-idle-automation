@@ -313,13 +313,17 @@ login_title	فون سے Steam سائن ان
 login_plain	فون سے سائن ان صرف خفیہ رابطے پر چلتا ہے۔ PC پر فون ریموٹ کی خفیہ کاری آن کریں۔
 login_needed	”%1$s“ Steam سے سائن آؤٹ ہے اور مفت پیکیج انتظار میں ہیں۔
 login_none	”%1$s“ Steam میں سائن ان نہیں۔
-login_open	Steam ایپ میں منظور کریں
-login_again	Steam ایپ پھر کھولیں
+login_open	Steam میں سائن ان کریں
+login_again	Steam ایپ کھولیں
 login_renew	Steam سائن ان تازہ کریں
 login_starting	PC، Steam سے پوچھ رہا ہے …
-login_wait	Steam ایپ میں آپ کی منظوری کا انتظار ہے …
+login_wait	اسکین کا انتظار ہے …
 login_check	Steam ڈیوائس ”%1$s“ دکھاتا ہے۔ صرف تب منظور کریں جب آپ نے خود ابھی یہاں دبایا ہو۔
-login_scanned	Steam ایپ میں کھل گیا۔ اب وہاں منظور کریں۔
+login_scanned	اسکین ہو گیا۔ اب Steam ایپ میں منظور کریں۔
+login_pc	آپ کا پی سی ایک QR کوڈ دکھا رہا ہے۔ بٹن دبائیں، Steam ایپ اپنا اسکینر کھولے گی۔ اسے پی سی کی اسکرین کی طرف کریں اور منظور کریں۔
+login_here	کوڈ یہاں دکھائیں
+login_here_hint	Steam صرف کسی دوسری اسکرین سے اسکین کیا گیا کوڈ قبول کرتا ہے۔ یہ تب کام آتا ہے جب Steam ایپ دوسرے فون یا ٹیبلٹ پر ہو۔
+login_ends	”%1$s“ اپنا Steam سائن ان اب خود تازہ نہیں کر سکتا۔ یہ تقریباً %2$s گھنٹے اور چلے گا۔ بہتر ہے ابھی دوبارہ سائن ان کریں۔
 login_finishing	منظور ہو گیا۔ PC سائن ان کر رہا ہے …
 login_done	ہو گیا، ”%1$s“ پھر Steam میں سائن ان ہے۔
 login_offline	PC کا ابھی Steam سے رابطہ نہیں ہو رہا، کوشش جاری ہے۔

@@ -33,10 +33,10 @@ data class WhenTo(val way: String, val quiet: Int, val most: Int, val every: Int
     constructor(j: JSONObject) : this(j.text("way"), j.optInt("quiet_minutes", 5), j.optInt("max_minutes", 60), j.optInt("every_minutes", 60), j.optInt("hour", 18))
 }
 
-/** The Steam sign-in the PC hands to this phone. [url] is empty until Steam has answered. */
-data class LoginInfo(val state: String = "idle", val url: String = "", val device: String = "", val text: String = "") {
+/** The Steam sign-in the PC hands to this phone. [url] is empty until Steam has answered; [screen] = the PC shows the code itself (v3.7.3). */
+data class LoginInfo(val state: String = "idle", val url: String = "", val device: String = "", val text: String = "", val screen: Boolean = false) {
     constructor(j: JSONObject) : this(
-        j.text("state").ifEmpty { "idle" }, j.text("url").takeIf { steam.matches(it) }.orEmpty(), j.text("device"), j.text("text"),
+        j.text("state").ifEmpty { "idle" }, j.text("url").takeIf { steam.matches(it) }.orEmpty(), j.text("device"), j.text("text"), j.optBoolean("screen"),
     )
     val busy get() = state !in setOf("idle", "done", "failed")
     private companion object { val steam = Regex("^https://s\\.team/q/\\d{1,4}/\\d{1,20}$") } // only ever Steam's own sign-in
@@ -89,15 +89,20 @@ data class Achievements(
     val progress get() = if (total > 0) unlocked.toFloat() / total else 0f
 }
 
-/** [login]: '' (older PC), off, ok, none, needed or running */
+/** [login]: '' (older PC), off, ok, none, needed or running. [loginEnds]: when a sign-in ends that cannot renew itself any more, 0 = all is well (v3.7.3). */
 data class Free(
     val running: Boolean, val available: Boolean, val waiting: Int, val claimed: Int, val skipped: Int, val total: Int, val session: Int,
-    val pause: String, val pauseUntil: Long, val login: String,
+    val pause: String, val pauseUntil: Long, val login: String, val loginEnds: Long = 0,
 ) {
     constructor(j: JSONObject) : this(
         j.optBoolean("running"), j.optBoolean("available", true), j.optInt("waiting"), j.optInt("claimed"), j.optInt("skipped"),
-        j.optInt("total"), j.optInt("claimed_session"), j.text("pause_reason"), j.optLong("pause_until"), j.text("login"),
+        j.optInt("total"), j.optInt("claimed_session"), j.text("pause_reason"), j.optLong("pause_until"), j.text("login"), j.optLong("login_ends"),
     )
+    /** Hours until then, at least 1; 0 = nothing to warn about. */
+    fun endsIn(now: Long = System.currentTimeMillis()): Int {
+        val left = loginEnds - now / 1000.0
+        return if (loginEnds > 0 && left > 0 && login == "ok") maxOf(1, Math.round(left / 3600).toInt()) else 0
+    }
 }
 
 /** One line of the check list after an outage: [mark] is ok, waiting, missing, unsure or info, [key] the name of its text. */

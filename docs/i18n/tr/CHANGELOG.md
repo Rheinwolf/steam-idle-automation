@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.3] – 2026-12-31
+
+### Yeni – Telefonla Steam girişi yeniden çalışıyor, sona ermeden önce uyarıyla
+- **Steam kendi gözleriyle görmek istiyor:** Steam uygulaması artık başka bir uygulamanın açtığı giriş bağlantısını kabul etmiyor, taramakta ısrar ediyor. Bu yüzden bilgisayar QR kodunu artık her şeyin önünde büyük gösteriyor, telefon uygulaması da Steam’in tarayıcısına götürüyor; Android ve iPhone’da aynı şekilde. Steam uygulaması ikinci bir cihazdaysa telefon kodu kendisi de gösterebilir.
+- **Işıklar sönmeden önce uyarı:** giriş artık kendiliğinden yenilenemiyorsa, örneğin yeni bir Windows’tan sonra, bilgisayar ve telefon bunu giriş hâlâ geçerliyken, kalan saatlerle birlikte söyler. Şimdiye kadar bir gün sonra öylece duruyordu. İkisi de kapatılabilir.
+
 ## [3.7.2] – 2026-12-31
 
 ### Yeni – Telefonda iki süre birden: şu anki oyunlar için ve tüm ücretsiz paketlerle

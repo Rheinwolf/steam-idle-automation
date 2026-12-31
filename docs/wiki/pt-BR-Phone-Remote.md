@@ -222,6 +222,11 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Metade do caminho, sem enganação:** enquanto o Free Packages está rodando, a página Tempo de jogo do celular mostra dois tempos, cada um com sua porcentagem, igual no Android e no iPhone: até os jogos atuais terminarem e até terminar também tudo o que o Free Packages ainda vai trazer. Abaixo aparece quantos pacotes ainda vão chegar e quando tudo deve estar pronto. A página do navegador também mostra isso.
 - **Uma estimativa para todos:** o aplicativo de desktop, os celulares e a página do navegador agora calculam com os mesmos números. Até agora os celulares não sabiam que o Free Packages continua adicionando jogos nem que as conquistas tiram vagas do tempo de jogo.
 
+## O login na Steam pelo celular funciona de novo, com aviso antes de expirar (3.7.3)
+
+- **A Steam quer ver com os próprios olhos:** o app da Steam não aceita mais um link de login aberto por outro app, ele exige a leitura do código. Por isso o PC agora mostra o código QR grande na frente de tudo, e o app do celular leva ao leitor da Steam, igual no Android e no iPhone. Se o app da Steam estiver em um segundo aparelho, o próprio celular pode mostrar o código.
+- **Avisado antes de a luz apagar:** se o login não consegue mais se renovar sozinho, por exemplo depois de um Windows novo, o PC e o celular avisam enquanto ele ainda vale, com as horas que restam. Até agora ele simplesmente parava um dia depois. As duas coisas podem ser desligadas.
+
 ## O tempo de jogo é montado com blocos, na própria página (3.1.7)
 
 - **Blocos em vez de uma longa lista de configurações:** o que roda, por quanto tempo e em que ordem agora se escolhe na própria página Tempo de jogo. Um plano é feito de blocos que rodam um depois do outro, por exemplo: primeiro os jogos pagos até 36 a 384 horas, depois todos os gratuitos até 10 horas. Você pode guardar vários planos e alternar entre eles.
@@ -476,9 +481,9 @@ Uma mensagem curta toda manhã: horas somadas desde o último relatório, novos 
 
 ## Login na Steam pelo celular (2.0.3)
 
-Quando o Free Packages precisa de um novo login, um toque no app do celular abre o app oficial da Steam e você confirma lá. Nenhuma senha passa por este programa. Precisa do controle remoto criptografado.
+Quando o Free Packages precisa de um novo login, um toque no app do celular o inicia. O PC mostra um código QR, você o escaneia com o app oficial da Steam e confirma lá. Nenhuma senha passa por este programa. Precisa do controle remoto criptografado.
 
-- **Um toque em vez de ir até o PC:** Quando o login na Steam expira, o app do celular mostra qual PC está pedindo. Um toque abre o app oficial da Steam, você confirma lá e o Free Packages continua de onde parou.
+- **Começar no celular, escanear no PC:** quando o login na Steam expira, o app do celular mostra qual PC está pedindo. Um toque e esse PC mostra um código QR, você o escaneia e confirma no app oficial da Steam, e o Free Packages continua de onde parou.
 - **Sua senha fica com a Steam:** Ela nunca passa por este programa. O link só trafega pela conexão criptografada até o celular, nunca pelo ntfy nem para o registro. Confirme apenas se você mesmo acabou de tocar.
 - **Renova-se sozinho:** O PC guarda o login confirmado criptografado com AES-256 e o renova sem navegador. Dá para desativar. Também se ajustam o aviso ao celular, o tempo de espera e o nome que a Steam mostra.
 - **Com sinceridade:** Pedir o link à Steam foi testado de verdade. Tudo depois da confirmação só foi testado até agora com uma Steam simulada.

@@ -222,6 +222,11 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Metà strada, ma onestamente:** finché Free Packages è in funzione, la pagina Tempo di gioco del telefono mostra due tempi, ciascuno con la sua percentuale, su Android come su iPhone: fino a quando i giochi attuali sono finiti e fino a quando è finito anche tutto ciò che Free Packages deve ancora portare. Sotto c’è scritto quanti pacchetti devono ancora arrivare e quando tutto dovrebbe essere finito. Lo mostra anche la pagina nel browser.
 - **Una sola stima per tutti:** l’app desktop, i telefoni e la pagina nel browser ora calcolano con gli stessi numeri. Finora i telefoni non sapevano che Free Packages continua ad aggiungere giochi, né che gli achievement tolgono posti al tempo di gioco.
 
+## L’accesso a Steam con il telefono funziona di nuovo, con un avviso prima della scadenza (3.7.3)
+
+- **Steam vuole vederlo con i propri occhi:** l’app di Steam non accetta più un link di accesso aperto da un’altra app, pretende la scansione. Perciò il PC ora mostra il codice QR in grande davanti a tutto, e l’app del telefono porta allo scanner di Steam, su Android come su iPhone. Se l’app di Steam è su un secondo dispositivo, il telefono può mostrare il codice da solo.
+- **Avvisati prima che si spenga la luce:** se l’accesso non può più rinnovarsi da solo, per esempio dopo un nuovo Windows, PC e telefono lo dicono finché è ancora valido, con le ore rimaste. Finora si fermava semplicemente un giorno dopo. Entrambi si possono disattivare.
+
 ## Il tempo di gioco si compone di blocchi, sulla sua pagina (3.1.7)
 
 - **Blocchi invece di un lungo elenco di impostazioni:** che cosa gira, per quanto e in quale ordine si sceglie ora direttamente nella pagina Tempo di gioco. Un piano è fatto di blocchi che girano uno dopo l'altro, per esempio: prima i giochi a pagamento fino a 36-384 ore, poi tutti quelli gratuiti fino a 10 ore. Puoi tenere più piani e passare dall'uno all'altro.
@@ -476,9 +481,9 @@ Un breve messaggio ogni mattina: ore aggiunte dall'ultimo rapporto, nuovi giochi
 
 ## Accesso a Steam con il telefono (2.0.3)
 
-Quando Free Packages ha bisogno di un nuovo accesso, un tocco nell'app del telefono apre l'app ufficiale di Steam e confermi lì. Nessuna password passa da questo programma. Richiede il telecomando cifrato.
+Quando Free Packages ha bisogno di un nuovo accesso, un tocco nell'app del telefono lo avvia. Il PC mostra un codice QR, lo scansioni con l'app ufficiale di Steam e confermi lì. Nessuna password passa da questo programma. Richiede il telecomando cifrato.
 
-- **Un tocco invece di andare al PC:** Quando l'accesso a Steam è scaduto, l'app del telefono mostra quale PC lo chiede. Un tocco apre l'app ufficiale di Steam, confermi lì e Free Packages riprende da dove si era fermato.
+- **Avviare sul telefono, scansionare al PC:** quando l’accesso a Steam è scaduto, l’app del telefono mostra quale PC lo chiede. Un tocco e quel PC mostra un codice QR, lo scansioni e confermi nell’app ufficiale di Steam, e Free Packages riprende da dove si era fermato.
 - **La password resta a Steam:** Non passa mai da questo programma. Il link viaggia solo sulla connessione cifrata verso il telefono, mai tramite ntfy e mai nel registro. Conferma solo se hai appena toccato tu.
 - **Si rinnova da solo:** Il PC conserva l'accesso confermato cifrato con AES-256 e lo rinnova senza browser. Si può disattivare. Si regolano anche l'avviso al telefono, il tempo di attesa e il nome mostrato da Steam.
 - **In tutta onestà:** La richiesta del link a Steam è stata provata davvero. Tutto ciò che segue la conferma è stato provato finora solo con uno Steam simulato.

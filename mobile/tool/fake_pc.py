@@ -252,7 +252,7 @@ class FakeBridge:
                              "unlocked": 340, "total": 510, "eta": "–", "eta_sub": ""},
             "free": {"running": self.free, "available": True, "waiting": 12, "claimed": 120, "skipped": 3,
                      "total": 135, "claimed_session": 4 if self.free else 0, "pause_reason": "", "pause_until": None,
-                     "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed")},
+                     "login": "running" if self.login == "code" else ("ok" if self.signed_in else "needed"), "login_ends": 0},
             "active": active, "tripwire": self._tripwire(), "steam_events": self._events(), "net": self._net(), "boom": self._boom(),
             "sale": self._sale(),
         }
@@ -496,7 +496,7 @@ class FakeBridge:
         busy = self.login == "code"
         return {"enabled": True, "encrypted": encrypted, "login": "running" if busy else "needed", "state": self.login,
                 "url": "https://s.team/q/1/1234567890" if busy and encrypted else "",  # leads nowhere
-                "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "text": ""}
+                "device": "Steam Idle Automation (FAKE-PC)", "seconds_left": 300 if busy else 0, "screen": True, "text": ""}
 
     def remote_friends(self, ask: dict) -> dict:
         return remote_friends.answer(self.friends, ask)

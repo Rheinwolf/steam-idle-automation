@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | Oyun gecesi yeni arkadaşları tanıyor, tarayıcı sakin soruyor, lehçedeki sistemler Almanca alıyor | ✅ |
 | 3.7.1 | Telefon uygulamasının tamamı gerçek zamanlı | ✅ |
 | 3.7.2 | Telefonda iki süre birden: şu anki oyunlar için ve tüm ücretsiz paketlerle | ✅ |
+| 3.7.3 | Telefonla Steam girişi yeniden çalışıyor, sona ermeden önce uyarıyla | ✅ |
 
 ## Topluluk
 

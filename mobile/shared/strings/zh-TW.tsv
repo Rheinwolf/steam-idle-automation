@@ -227,13 +227,17 @@ login_title	用手機登入 Steam
 login_plain	手機登入只能透過加密連線進行。請在電腦上開啟手機遙控的加密。
 login_needed	「%1$s」已登出 Steam，Free Packages 正在等待。
 login_none	「%1$s」未登入 Steam。
-login_open	在 Steam 應用程式中確認
-login_again	再次開啟 Steam 應用程式
+login_open	登入 Steam
+login_again	開啟 Steam 應用程式
 login_renew	更新 Steam 登入
 login_starting	電腦正在向 Steam 請求…
-login_wait	正在等待你在 Steam 應用程式中確認…
+login_wait	正在等待掃描…
 login_check	Steam 會顯示裝置「%1$s」。僅當剛才是你本人點按時才確認。
-login_scanned	已在 Steam 應用程式中開啟，請在那裡確認。
+login_scanned	已掃描，請在 Steam 應用程式中確認。
+login_pc	你的電腦正在顯示 QR Code。點按按鈕，Steam 應用程式會開啟掃描器。將它對準電腦螢幕並確認。
+login_here	在此顯示 QR Code
+login_here_hint	Steam 只接受從另一個螢幕掃描的 QR Code。當 Steam 應用程式在第二支手機或平板上時，這很有用。
+login_ends	「%1$s」已無法自行續期 Steam 登入，大約還能維持 %2$s 小時。建議現在重新登入。
 login_finishing	已確認。電腦正在登入…
 login_done	完成，「%1$s」已重新登入 Steam。
 login_offline	電腦目前無法連線到 Steam，正在繼續嘗試。

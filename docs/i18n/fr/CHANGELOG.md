@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Nouveau – La connexion à Steam avec le téléphone fonctionne à nouveau, avec un avertissement avant la fin
+- **Steam veut le voir de ses propres yeux :** l’application Steam n’accepte plus un lien de connexion ouvert par une autre application, elle exige un scan. Le PC affiche donc maintenant le code QR en grand au premier plan, et l’application du téléphone mène au scanner de Steam, sur Android comme sur iPhone. Si l’application Steam est sur un deuxième appareil, le téléphone peut afficher le code lui-même.
+- **Prévenu avant la panne de lumière :** si la connexion ne peut plus se renouveler seule, par exemple après un nouveau Windows, le PC et le téléphone le disent tant qu’elle est encore valable, avec les heures restantes. Jusqu’ici, elle s’arrêtait simplement un jour plus tard. Les deux se désactivent.
+
 ## [3.7.2] – 2026-12-31
 
 ### Nouveau – Les deux durées sur le téléphone : pour les jeux actuels et avec tous les paquets gratuits

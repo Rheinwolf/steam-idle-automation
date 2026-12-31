@@ -1171,6 +1171,8 @@
 | `phone_login` (2.0.3) | 开 | 用手机登录 Steam： 允许用手机登录 |
 | `phone_login_keep` | 开 | 加密保存此登录并自动续期 |
 | `phone_login_notify` | 开 | 需要登录时通知手机 |
+| `phone_login_screen` | 开 | 在电脑屏幕上显示二维码 |
+| `phone_login_warn` | 开 | 登录无法再自动续期时提前提醒 |
 | `phone_login_minutes` | 5 | 等待确认（分钟） (1–30) |
 | `phone_login_name` | – | Steam 中显示的本机名称（留空 = 自动） |
 | `morning_enabled` (1.9.6) | 开 | 早安报告: 发送报告 |

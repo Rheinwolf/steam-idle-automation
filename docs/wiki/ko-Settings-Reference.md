@@ -1171,6 +1171,8 @@
 | `phone_login` (2.0.3) | 켜짐 | 휴대폰으로 Steam 로그인: 휴대폰 로그인 허용 |
 | `phone_login_keep` | 켜짐 | 이 로그인을 암호화해 저장하고 자동으로 갱신 |
 | `phone_login_notify` | 켜짐 | 로그인이 필요하면 휴대폰에 알리기 |
+| `phone_login_screen` | 켜짐 | QR 코드를 PC 화면에 표시 |
+| `phone_login_warn` | 켜짐 | 로그인이 더 이상 자동으로 갱신되지 않으면 미리 알리기 |
 | `phone_login_minutes` | 5 | 승인 대기 시간(분) (1–30) |
 | `phone_login_name` | – | Steam에 표시되는 이 PC의 이름(비우면 자동) |
 | `morning_enabled` (1.9.6) | 켜짐 | 굿모닝 보고서: 보고서 보내기 |

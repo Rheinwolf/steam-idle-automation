@@ -1793,6 +1793,8 @@ class Settings:
     phone_login: bool = True               # the phone remote may start a sign-in (encrypted line only)
     phone_login_keep: bool = True          # keep it encrypted and renew the daily cookies without asking
     phone_login_notify: bool = True        # tell the phone when Free Packages needs a sign-in
+    phone_login_screen: bool = True        # v3.7.3: the PC shows the QR code large; Steam only takes one scanned from a screen
+    phone_login_warn: bool = True          # v3.7.3: say so hours before the end when the sign-in cannot renew itself any more
     phone_login_minutes: int = 5           # wait for the approval, 1-30
     phone_login_name: str = ""             # name of this PC in the Steam app ("" = program + computer name)
     # v1.9.4 tripwire: Steam counts no playtime, or other hours than the app shows (see tripwire.py)

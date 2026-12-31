@@ -1171,6 +1171,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `phone_login` (2.0.3) | sì | Accesso a Steam con il telefono: Consenti l'accesso con il telefono |
 | `phone_login_keep` | sì | Conserva questo accesso cifrato e rinnovalo da solo |
 | `phone_login_notify` | sì | Avvisa il telefono quando serve un accesso |
+| `phone_login_screen` | sì | Mostra il codice QR sullo schermo del PC |
+| `phone_login_warn` | sì | Avvisa per tempo quando l'accesso non può più rinnovarsi da solo |
 | `phone_login_minutes` | 5 | Attesa della conferma (minuti) (1–30) |
 | `phone_login_name` | – | Nome che Steam mostra per questo PC (vuoto = automatico) |
 | `morning_enabled` (1.9.6) | sì | Rapporto del buongiorno: Invia il rapporto |

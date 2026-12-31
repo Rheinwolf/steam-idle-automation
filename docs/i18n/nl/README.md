@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | De spelavond kent nieuwe vrienden, de browser vraagt rustig, systemen in een dialect krijgen Duits | ✅ |
 | 3.7.1 | De hele telefoonapp in realtime | ✅ |
 | 3.7.2 | Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten | ✅ |
+| 3.7.3 | Aanmelden bij Steam met de telefoon werkt weer, met een waarschuwing vooraf | ✅ |
 
 ## Community
 

@@ -313,13 +313,17 @@ login_title	Đăng nhập Steam bằng điện thoại
 login_plain	Đăng nhập bằng điện thoại chỉ hoạt động qua kết nối mã hóa. Hãy bật mã hóa cho điều khiển từ điện thoại trên PC.
 login_needed	“%1$s” đã bị đăng xuất khỏi Steam và Free Packages đang chờ.
 login_none	“%1$s” chưa đăng nhập Steam.
-login_open	Phê duyệt trong ứng dụng Steam
-login_again	Mở lại ứng dụng Steam
+login_open	Đăng nhập Steam
+login_again	Mở ứng dụng Steam
 login_renew	Gia hạn đăng nhập Steam
 login_starting	PC đang hỏi Steam …
-login_wait	Đang chờ bạn phê duyệt trong ứng dụng Steam …
+login_wait	Đang chờ quét mã …
 login_check	Steam hiện thiết bị “%1$s”. Chỉ phê duyệt nếu chính bạn vừa chạm ở đây.
-login_scanned	Đã mở trong ứng dụng Steam. Giờ hãy phê duyệt ở đó.
+login_scanned	Đã quét. Giờ hãy phê duyệt trong ứng dụng Steam.
+login_pc	PC của bạn đang hiện mã QR. Chạm vào nút, ứng dụng Steam sẽ mở trình quét. Hướng nó vào màn hình PC rồi phê duyệt.
+login_here	Hiện mã ở đây
+login_here_hint	Steam chỉ chấp nhận mã được quét từ một màn hình khác. Cách này hữu ích khi ứng dụng Steam nằm trên điện thoại hoặc máy tính bảng thứ hai.
+login_ends	“%1$s” không thể tự gia hạn đăng nhập Steam nữa. Còn khoảng %2$s giờ. Tốt nhất hãy đăng nhập lại ngay.
 login_finishing	Đã phê duyệt. PC đang đăng nhập …
 login_done	Xong, “%1$s” đã đăng nhập lại Steam.
 login_offline	PC hiện không liên lạc được với Steam và tiếp tục thử.

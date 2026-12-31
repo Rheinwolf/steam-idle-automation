@@ -1171,6 +1171,8 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `phone_login` (2.0.3) | bật | Đăng nhập Steam bằng điện thoại: Cho phép đăng nhập bằng điện thoại |
 | `phone_login_keep` | bật | Lưu mã hóa lần đăng nhập này và tự gia hạn |
 | `phone_login_notify` | bật | Báo cho điện thoại khi cần đăng nhập |
+| `phone_login_screen` | bật | Hiện mã QR trên màn hình PC |
+| `phone_login_warn` | bật | Báo sớm khi đăng nhập không thể tự gia hạn nữa |
 | `phone_login_minutes` | 5 | Chờ phê duyệt (phút) (1–30) |
 | `phone_login_name` | – | Tên Steam hiện cho PC này (trống = tự động) |
 | `morning_enabled` (1.9.6) | bật | Báo cáo chào buổi sáng: Gửi báo cáo |

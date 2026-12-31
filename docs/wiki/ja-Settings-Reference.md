@@ -1171,6 +1171,8 @@
 | `phone_login` (2.0.3) | オン | スマホで Steam にサインイン： スマホでのサインインを許可 |
 | `phone_login_keep` | オン | このサインインを暗号化して保存し、自動で更新する |
 | `phone_login_notify` | オン | サインインが必要なときにスマホへ知らせる |
+| `phone_login_screen` | オン | QR コードを PC の画面に表示する |
+| `phone_login_warn` | オン | サインインが自動で更新できなくなったら早めに知らせる |
 | `phone_login_minutes` | 5 | 承認を待つ時間（分） (1–30) |
 | `phone_login_name` | – | Steam に表示されるこの PC の名前（空欄 = 自動） |
 | `morning_enabled` (1.9.6) | オン | おはようレポート: レポートを送る |

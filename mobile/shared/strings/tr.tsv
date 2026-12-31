@@ -227,13 +227,17 @@ login_title	Telefonla Steam girişi
 login_plain	Telefonla giriş yalnızca şifreli bağlantıda çalışır. Bilgisayarda telefon kumandasının şifrelemesini açın.
 login_needed	“%1$s” Steam oturumunu kapatmış durumda, Free Packages bekliyor.
 login_none	“%1$s” Steam'e giriş yapmamış.
-login_open	Steam uygulamasında onayla
-login_again	Steam uygulamasını yeniden aç
+login_open	Steam'e giriş yap
+login_again	Steam uygulamasını aç
 login_renew	Steam girişini yenile
 login_starting	Bilgisayar Steam'e soruyor…
-login_wait	Steam uygulamasındaki onayınız bekleniyor…
+login_wait	Tarama bekleniyor…
 login_check	Steam “%1$s” cihazını gösterir. Yalnızca buraya az önce kendiniz dokunduysanız onaylayın.
-login_scanned	Steam uygulamasında açıldı. Şimdi orada onaylayın.
+login_scanned	Tarandı. Şimdi Steam uygulamasında onaylayın.
+login_pc	Bilgisayarınız bir QR kodu gösteriyor. Düğmeye dokunun, Steam uygulaması tarayıcısını açar. Bilgisayar ekranına tutun ve onaylayın.
+login_here	Kodu burada göster
+login_here_hint	Steam yalnızca başka bir ekrandan taranan kodu kabul eder. Steam uygulaması ikinci bir telefonda veya tablette ise işe yarar.
+login_ends	“%1$s” Steam girişini artık kendisi yenileyemiyor. Yaklaşık %2$s saat daha geçerli. En iyisi şimdi yeniden giriş yapmak.
 login_finishing	Onaylandı. Bilgisayar giriş yapıyor…
 login_done	Tamam, “%1$s” yeniden Steam'e giriş yaptı.
 login_offline	Bilgisayar şu anda Steam'e ulaşamıyor ve denemeye devam ediyor.

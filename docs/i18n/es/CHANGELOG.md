@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Nuevo – El inicio de sesión en Steam con el móvil vuelve a funcionar, con aviso antes de caducar
+- **Steam quiere verlo con sus propios ojos:** la app de Steam ya no acepta un enlace de inicio de sesión abierto por otra app, insiste en escanear. Por eso el PC muestra ahora el código QR en grande por delante de todo, y la app del móvil lleva al escáner de Steam, igual en Android y iPhone. Si la app de Steam está en un segundo dispositivo, el móvil puede mostrar el código él mismo.
+- **Avisado antes de que se apague la luz:** si el inicio de sesión ya no puede renovarse solo, por ejemplo tras un Windows nuevo, el PC y el móvil lo dicen mientras aún vale, con las horas que quedan. Hasta ahora simplemente se paraba un día después. Ambas cosas se pueden desactivar.
+
 ## [3.7.2] – 2026-12-31
 
 ### Nuevo – Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis

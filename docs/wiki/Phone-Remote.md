@@ -222,6 +222,11 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Halftime, told honestly:** while Free Packages is running, the Playtime page on the phone shows two times, each with its percentage, for Android and iPhone alike: until the games you have now are done, and until everything is done that Free Packages still brings. Below it says how many packages are still to come and when it should all be finished. The browser page shows it too.
 - **One estimate for all:** the desktop app, the phones and the browser page now calculate with the same numbers. Until now the phones did not know that Free Packages keeps adding games, or that achievements take slots away from playtime.
 
+## Steam sign-in with the phone works again, with a warning before it ends (3.7.3)
+
+- **Steam wants to see it with its own eyes:** the Steam app no longer accepts a sign-in link that another app opens, it insists on scanning. So the PC now shows the QR code large in front of everything, and the phone app leads to Steam's scanner, on Android and iPhone alike. If the Steam app is on a second device, the phone can show the code itself.
+- **Warned before the lights go out:** if the sign-in can no longer renew itself, for example after a new Windows, the PC and the phone say so while it still works, with the hours that are left. Until now it simply stopped a day later. Both can be switched off.
+
 ## Playtime is built from blocks, on its own page (3.1.7)
 
 - **Blocks instead of a long list of settings:** what runs, for how long and in which order is now set on the Playtime page itself. A plan is made of blocks that run one after the other, for example: paid games up to 36 to 384 hours first, then every free game up to 10 hours. You can keep several plans and switch between them.
@@ -476,9 +481,9 @@ A short message every morning: how many hours came in since the last report, new
 
 ## Steam sign-in with the phone (2.0.3)
 
-When Free Packages needs a new sign-in, one tap in the phone app opens the official Steam app and you approve there. No password passes through this program. Needs the encrypted phone remote.
+When Free Packages needs a new sign-in, one tap in the phone app starts it. The PC shows a QR code, you scan it with the official Steam app and approve there. No password passes through this program. Needs the encrypted phone remote.
 
-- **One tap instead of a walk to the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap opens the official Steam app, you approve there, and Free Packages goes on where it stopped.
+- **Start on the phone, scan at the PC:** when Steam's sign-in has run out, the phone app shows which PC is asking. One tap and that PC shows a QR code, you scan and approve it in the official Steam app, and Free Packages goes on where it stopped.
 - **Your password stays with Steam:** it never passes through this program. The link travels only over the encrypted connection to your phone, never through ntfy and never into the log. Only approve when you have just tapped yourself.
 - **Renews itself:** the PC keeps the approved sign-in encrypted with AES-256 and renews it without a browser. You can switch that off, and also set the message to the phone, the waiting time and the name Steam shows.
 - **Honest note:** asking Steam for the link was tested for real. Everything after the approval has so far only been tested with a simulated Steam.

@@ -222,6 +222,11 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Półmetek, ale uczciwie:** dopóki działa Free Packages, strona czasu gry w telefonie pokazuje dwa czasy, każdy ze swoim procentem, tak samo na Androidzie i iPhonie: do ukończenia obecnych gier oraz do ukończenia także wszystkiego, co Free Packages jeszcze dołoży. Pod spodem widać, ile pakietów jeszcze przyjdzie i kiedy całość powinna być gotowa. Pokazuje to też strona w przeglądarce.
 - **Jeden szacunek dla wszystkich:** aplikacja na komputerze, telefony i strona w przeglądarce liczą teraz z tych samych liczb. Dotąd telefony nie wiedziały, że Free Packages ciągle dokłada gry ani że osiągnięcia zabierają miejsca czasowi gry.
 
+## Logowanie do Steam telefonem znów działa, z ostrzeżeniem przed wygaśnięciem (3.7.3)
+
+- **Steam chce to zobaczyć na własne oczy:** aplikacja Steam nie przyjmuje już linku logowania otwartego przez inną aplikację, upiera się przy skanowaniu. Dlatego komputer pokazuje teraz duży kod QR na pierwszym planie, a aplikacja na telefonie prowadzi do skanera Steam, tak samo na Androidzie i iPhonie. Jeśli aplikacja Steam jest na drugim urządzeniu, telefon może sam pokazać kod.
+- **Ostrzeżenie, zanim zgaśnie światło:** jeśli logowanie nie może się już samo odnowić, na przykład po nowym Windowsie, komputer i telefon mówią o tym, dopóki jeszcze działa, wraz z liczbą pozostałych godzin. Dotąd po prostu zatrzymywało się dzień później. Jedno i drugie można wyłączyć.
+
 ## Czas gry składa się z bloków, na własnej stronie (3.1.7)
 
 - **Bloki zamiast długiej listy ustawień:** co działa, jak długo i w jakiej kolejności, ustawiasz teraz na samej stronie Czas gry. Plan składa się z bloków, które działają po kolei, na przykład: najpierw płatne gry do 36–384 godzin, potem wszystkie darmowe do 10 godzin. Możesz zachować kilka planów i przełączać się między nimi.
@@ -476,9 +481,9 @@ Krótka wiadomość każdego ranka: ile godzin przybyło od ostatniego raportu, 
 
 ## Logowanie do Steam przez telefon (2.0.3)
 
-Gdy Free Packages potrzebuje nowego logowania, jedno dotknięcie w aplikacji na telefonie otwiera oficjalną aplikację Steam i tam potwierdzasz. Żadne hasło nie przechodzi przez ten program. Wymaga szyfrowanego pilota.
+Gdy Free Packages potrzebuje nowego logowania, zaczyna je jedno dotknięcie w aplikacji na telefonie. Komputer pokazuje kod QR, skanujesz go oficjalną aplikacją Steam i tam potwierdzasz. Żadne hasło nie przechodzi przez ten program. Wymaga szyfrowanego pilota.
 
-- **Jedno dotknięcie zamiast spaceru do komputera:** Gdy logowanie do Steam wygaśnie, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie otwiera oficjalną aplikację Steam, tam potwierdzasz, a Free Packages działa dalej od miejsca, w którym stanęło.
+- **Start na telefonie, skan przy komputerze:** gdy logowanie do Steam wygasło, aplikacja na telefonie pokazuje, który komputer o nie prosi. Jedno dotknięcie i ten komputer pokazuje kod QR, skanujesz go i potwierdzasz w oficjalnej aplikacji Steam, a Free Packages rusza dalej tam, gdzie przerwał.
 - **Hasło zostaje w Steam:** Nigdy nie przechodzi przez ten program. Link trafia na telefon tylko szyfrowanym połączeniem, nigdy przez ntfy ani do dziennika. Potwierdzaj tylko wtedy, gdy przed chwilą sam dotknąłeś przycisku.
 - **Odnawia się samo:** Komputer przechowuje potwierdzone logowanie zaszyfrowane AES-256 i odnawia je bez przeglądarki. Można to wyłączyć. Da się też ustawić powiadomienie na telefon, czas oczekiwania i nazwę pokazywaną przez Steam.
 - **Szczerze mówiąc:** Pobieranie linku ze Steam sprawdzono naprawdę. Wszystko po potwierdzeniu przetestowano dotąd tylko na symulowanym Steam.

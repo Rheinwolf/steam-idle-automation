@@ -580,6 +580,7 @@ steam-idle serve playtime
 | 3.7.0 | Malam game mengenal teman baru, browser bertanya dengan tenang, sistem berdialek mendapat bahasa Jerman | ✅ |
 | 3.7.1 | Seluruh aplikasi HP dalam waktu nyata | ✅ |
 | 3.7.2 | Kedua waktu di ponsel: untuk game saat ini, dan dengan semua paket gratis | ✅ |
+| 3.7.3 | Login Steam lewat HP berfungsi lagi, dengan peringatan sebelum berakhir | ✅ |
 
 ## Untuk pengembang
 

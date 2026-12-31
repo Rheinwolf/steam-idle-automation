@@ -222,6 +222,11 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 - **El descanso, sin trampa:** mientras Free Packages está en marcha, la página Tiempo de juego del móvil muestra dos tiempos, cada uno con su porcentaje, igual en Android y iPhone: hasta que terminen los juegos actuales y hasta que termine también todo lo que Free Packages aún va a traer. Debajo se ve cuántos paquetes faltan por llegar y cuándo debería estar todo listo. La página del navegador también lo muestra.
 - **Una sola estimación para todos:** la aplicación de escritorio, los móviles y la página del navegador calculan ahora con los mismos números. Hasta ahora los móviles no sabían que Free Packages sigue añadiendo juegos ni que los logros le quitan plazas al tiempo de juego.
 
+## El inicio de sesión en Steam con el móvil vuelve a funcionar, con aviso antes de caducar (3.7.3)
+
+- **Steam quiere verlo con sus propios ojos:** la app de Steam ya no acepta un enlace de inicio de sesión abierto por otra app, insiste en escanear. Por eso el PC muestra ahora el código QR en grande por delante de todo, y la app del móvil lleva al escáner de Steam, igual en Android y iPhone. Si la app de Steam está en un segundo dispositivo, el móvil puede mostrar el código él mismo.
+- **Avisado antes de que se apague la luz:** si el inicio de sesión ya no puede renovarse solo, por ejemplo tras un Windows nuevo, el PC y el móvil lo dicen mientras aún vale, con las horas que quedan. Hasta ahora simplemente se paraba un día después. Ambas cosas se pueden desactivar.
+
 ## El tiempo de juego se arma con bloques, en su propia página (3.1.7)
 
 - **Bloques en lugar de una larga lista de ajustes:** qué se ejecuta, cuánto tiempo y en qué orden se elige ahora en la propia página Tiempo de juego. Un plan se compone de bloques que van uno tras otro, por ejemplo: primero los juegos de pago hasta entre 36 y 384 horas, luego todos los gratuitos hasta 10 horas. Puedes guardar varios planes y cambiar entre ellos.
@@ -476,9 +481,9 @@ Un mensaje breve cada mañana: horas sumadas desde el último informe, nuevos ju
 
 ## Inicio de sesión en Steam con el móvil (2.0.3)
 
-Cuando Free Packages necesita un nuevo inicio de sesión, un toque en la app del móvil abre la app oficial de Steam y allí lo confirmas. Ninguna contraseña pasa por este programa. Requiere el control remoto cifrado.
+Cuando Free Packages necesita un nuevo inicio de sesión, un toque en la app del móvil lo empieza. El PC muestra un código QR, lo escaneas con la app oficial de Steam y confirmas allí. Ninguna contraseña pasa por este programa. Requiere el control remoto cifrado.
 
-- **Un toque en vez de ir al PC:** Cuando caduca la sesión de Steam, la app del móvil muestra qué PC la pide. Un toque abre la app oficial de Steam, lo confirmas allí y Free Packages sigue donde se quedó.
+- **Empezar en el móvil, escanear en el PC:** cuando el inicio de sesión en Steam ha caducado, la app del móvil muestra qué PC lo pide. Un toque y ese PC muestra un código QR, lo escaneas y confirmas en la app oficial de Steam, y Free Packages sigue donde se quedó.
 - **Tu contraseña se queda en Steam:** Nunca pasa por este programa. El enlace solo viaja por la conexión cifrada hasta el móvil, nunca por ntfy ni al registro. Confirma solo si acabas de tocar tú mismo.
 - **Se renueva sola:** El PC guarda la sesión confirmada cifrada con AES-256 y la renueva sin navegador. Se puede desactivar. También se ajustan el aviso al móvil, el tiempo de espera y el nombre que muestra Steam.
 - **Con sinceridad:** Pedir el enlace a Steam se probó de verdad. Todo lo posterior a la confirmación solo se ha probado con un Steam simulado.

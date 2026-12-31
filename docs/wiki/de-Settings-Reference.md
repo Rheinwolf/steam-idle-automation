@@ -1171,6 +1171,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `phone_login` (2.0.3) | an | Steam-Anmeldung übers Handy: Anmelden übers Handy erlauben |
 | `phone_login_keep` | an | Diese Anmeldung verschlüsselt merken und selbst erneuern |
 | `phone_login_notify` | an | Dem Handy Bescheid geben, wenn eine Anmeldung nötig ist |
+| `phone_login_screen` | an | QR-Code auf dem Bildschirm des PCs zeigen |
+| `phone_login_warn` | an | Früh warnen, wenn sich die Anmeldung nicht mehr selbst erneuern kann |
 | `phone_login_minutes` | 5 | Auf die Bestätigung warten (Minuten) (1–30) |
 | `phone_login_name` | – | Name, den Steam für diesen PC zeigt (leer = automatisch) |
 | `morning_enabled` (1.9.6) | an | Guten-Morgen-Bericht: Bericht schicken |

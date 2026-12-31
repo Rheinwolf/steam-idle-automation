@@ -227,13 +227,17 @@ login_title	スマホで Steam にサインイン
 login_plain	スマホでのサインインは暗号化された接続でのみ使えます。PC でスマホリモコンの暗号化をオンにしてください。
 login_needed	「%1$s」が Steam からサインアウトされ、Free Packages が待機しています。
 login_none	「%1$s」は Steam にサインインしていません。
-login_open	Steam アプリで承認
-login_again	Steam アプリをもう一度開く
+login_open	Steam にサインイン
+login_again	Steam アプリを開く
 login_renew	Steam のサインインを更新
 login_starting	PC が Steam に問い合わせています…
-login_wait	Steam アプリでの承認を待っています…
+login_wait	スキャンを待っています…
 login_check	Steam には端末「%1$s」と表示されます。今ここをご自身でタップした場合にだけ承認してください。
-login_scanned	Steam アプリで開きました。そこで承認してください。
+login_scanned	スキャンしました。Steam アプリで承認してください。
+login_pc	PC に QR コードが表示されています。ボタンをタップすると Steam アプリのスキャナーが開きます。PC の画面に向けて承認してください。
+login_here	コードをここに表示
+login_here_hint	Steam は別の画面からスキャンしたコードだけを受け付けます。Steam アプリが 2 台目のスマホやタブレットにあるときに便利です。
+login_ends	「%1$s」は Steam のサインインを自動で更新できなくなりました。残りは約 %2$s 時間です。今のうちにサインインし直すのがおすすめです。
 login_finishing	承認されました。PC がサインインしています…
 login_done	完了しました。「%1$s」は再び Steam にサインインしています。
 login_offline	PC は現在 Steam に接続できず、再試行を続けています。

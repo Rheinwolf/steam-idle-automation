@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Neu – Steam-Anmeldung übers Handy geht wieder, mit Vorwarnung vor dem Ablaufen
+- **Steam will es mit eigenen Augen sehen:** Die Steam-App nimmt keinen Anmelde-Link mehr an, den eine andere App öffnet, sie besteht aufs Scannen. Darum zeigt der PC den QR-Code jetzt groß im Vordergrund, und die Handy-App führt zum Scanner von Steam, auf Android und iPhone gleich. Ist die Steam-App auf einem zweiten Gerät, kann das Handy den Code auch selbst zeigen.
+- **Gewarnt, bevor das Licht ausgeht:** Kann sich die Anmeldung nicht mehr selbst erneuern, etwa nach einem neuen Windows, sagen PC und Handy Bescheid, solange sie noch gilt, samt den verbleibenden Stunden. Bisher blieb sie einen Tag später einfach stehen. Beides lässt sich abschalten.
+
 ## [3.7.2] – 2026-12-31
 
 ### Neu – Beide Zeiten am Handy: für die jetzigen Spiele und mit allen Gratis-Paketen

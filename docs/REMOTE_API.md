@@ -152,7 +152,7 @@ Announced as `live` in `capabilities`. A client that shows a page does not have 
                    "unlocked": 3400, "total": 5100, "eta": "–", "eta_sub": ""},
   "free": {"running": false, "available": true, "waiting": 0, "claimed": 120, "skipped": 3,
            "total": 123, "claimed_session": 0, "pause_reason": "", "pause_until": null,
-           "login": "ok"},
+           "login": "ok", "login_ends": 0},
   "active": [{"appid": 440, "name": "Team Fortress 2", "mode": "playtime", "state": "running",
               "hours": 25.4, "target_hours": 26.0, "progress": 0.97,
               "ach_unlocked": 0, "ach_total": -1, "ach_tab": "open"}]
@@ -1044,16 +1044,18 @@ Announced as `push` in `capabilities` (1.8.8). A phone app installed with Sidelo
 
 ### `GET /api/v1/steam_login`
 
-Announced as `steam_login` in `capabilities` (2.0.3). The PC starts Steam's own QR sign-in and hands its link to the phone, which opens it in the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
+Announced as `steam_login` in `capabilities` (2.0.3). The PC starts Steam's own QR sign-in, shows its code on the screen (3.7.3) and hands its link to the phone. The user scans the code with the official Steam app. After the approval there the PC gets the login from Steam itself; nothing goes back through the phone.
 
 ```json
 {"enabled": true, "encrypted": true, "login": "running", "state": "code", "url": "https://s.team/q/1/1234567890",
- "device": "Steam Idle Automation (GAMING-PC)", "seconds_left": 287, "text": ""}
+ "device": "Steam Idle Automation (GAMING-PC)", "seconds_left": 287, "screen": true, "text": ""}
 ```
 
 - `login` is also in `status.free.login`: `off` (switched off, or the server mode), `ok`, `none` (not signed in), `needed` (Free Packages is waiting for it) or `running`.
-- `state`: `idle`, `starting`, `code` (waiting for the approval), `scanned`, `offline` (the PC cannot reach Steam and keeps trying), `finishing`, `done` or `failed`. `text` then holds the result in the language of the PC program.
-- `url` changes about every 20 seconds, so ask every 2 seconds. Without encryption it stays empty and starting is refused. Open it only if it matches `https://s.team/q/<number>/<number>`, and only in the Steam app, never in a browser.
+- `status.free.login_ends` (3.7.3): a time stamp when the sign-in works but can no longer renew itself, so a new one is needed by then; 0 = all is well. Missing in older versions.
+- `screen` (3.7.3): the PC shows the code itself. The Steam app refuses a sign-in link another app opens and starts its own scanner instead, so send the user to the PC's screen. `false` or missing: draw `url` as a QR code, for a Steam app on a second device.
+- `state`: `idle`, `starting`, `code` (waiting for the scan), `scanned`, `offline` (the PC cannot reach Steam and keeps trying), `finishing`, `done` or `failed`. `text` then holds the result in the language of the PC program.
+- `url` changes about every 20 seconds, so ask every 2 seconds. Without encryption it stays empty and starting is refused. Use it only if it matches `https://s.team/q/<number>/<number>`, and only in the Steam app, never in a browser.
 - `device` is the name the Steam app shows. Show it, so that nobody approves a sign-in somebody else has started.
 - Actions: `steam_login_start`, `steam_login_cancel`.
 - The link is never written to the log and never sent as an event or through ntfy. When a sign-in is needed, the phone only gets a `notice` without a link.
