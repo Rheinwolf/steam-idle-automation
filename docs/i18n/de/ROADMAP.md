@@ -382,3 +382,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.7.2 | Beide Zeiten am Handy: für die jetzigen Spiele und mit allen Gratis-Paketen | ✅ |
 | 3.7.3 | Steam-Anmeldung übers Handy geht wieder, mit Vorwarnung vor dem Ablaufen | ✅ |
 | 3.7.4 | Eine neue Startseite auf GitHub, auf einen Blick lesbar | ✅ |
+| 3.7.5 | Steam-Level und Sammelkarten finden deine Abzeichen wieder | ✅ |

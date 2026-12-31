@@ -786,6 +786,7 @@ buy_err_limit	Steam 提示：請求過多。請稍後再試。
 buy_err_offline	無法連線到 Steam。
 buy_err_refused	Steam 已拒絕：
 buy_err_unknown	Steam 沒有給出可用的回覆。
+buy_err_changed	Steam：頁面已改變，此版本無法讀取
 buy_waiting	Steam 提示：請求過多。等待 %s 分鐘後繼續。
 buy_loading	正在詢問 Steam …
 buy_level	等級
@@ -1377,6 +1378,14 @@ sl_first	尚未讀取您的卡片。點選「尋找更便宜的套卡」即可�
 sl_login	卡片方案需要在電腦上登入 Steam 網站（免費套件分頁）。
 sl_free	無需購買，在 Steam 製作
 sl_old	價格已舊
+sl_ask	目前還不知道任何價格。「尋找更便宜的套卡」會去查詢。
+sl_none	現在沒有只差卡片的徽章。已完成的徽章（最高等級，通常為 5）無法再升級。一款有交換卡片的新遊戲會打開新的途徑。
+sl_out_dear	超過您每級徽章的上限：%1$s。
+sl_out_drops	因這些遊戲仍會免費掉落卡片而排除：%1$s。請先取得這些卡片，或在設定中關閉「排除仍會免費掉落卡片的遊戲」。
+sl_out_foil	閃亮徽章，已在設定中關閉：%1$s。
+sl_out_level	被您在設定中的等級上限擋下：%1$s。
+sl_out_sale	目前販售中的卡片不足：%1$s。請稍後再看。
+sl_out_skipped	由您自己排除：%1$s。
 sl_err_noid	不清楚是哪個 Steam 帳戶。請填寫您的 SteamID64（設定 → 帳戶）。
 sl_err_key	Steam 不接受該 Web API 金鑰。
 sl_err_net	Steam 沒有回應。程式稍後會重試。

@@ -786,6 +786,7 @@ buy_err_limit	Steam 提示：请求过多。请稍后再试。
 buy_err_offline	无法连接 Steam。
 buy_err_refused	Steam 已拒绝：
 buy_err_unknown	Steam 没有给出可用的答复。
+buy_err_changed	Steam：页面已改变，此版本无法读取
 buy_waiting	Steam 提示：请求过多。等待 %s 分钟后继续。
 buy_loading	正在询问 Steam …
 buy_level	等级
@@ -1377,6 +1378,14 @@ sl_first	尚未读取您的卡牌。点击“查找更便宜的套牌”即可�
 sl_login	卡牌方案需要在电脑上登录 Steam 网站（免费礼包标签页）。
 sl_free	无需购买，在 Steam 制作
 sl_old	价格已旧
+sl_ask	目前还不知道任何价格。“查找更便宜的套牌”会去查询。
+sl_none	现在没有只差卡牌的徽章。已完成的徽章（最高等级，通常为 5）无法再升级。一款带集换式卡牌的新游戏会打开新的途径。
+sl_out_dear	超过您每级徽章的上限：%1$s。
+sl_out_drops	因这些游戏仍会免费掉落卡牌而排除：%1$s。请先获取这些卡牌，或在设置中关闭“排除仍会免费掉落卡牌的游戏”。
+sl_out_foil	闪亮徽章，已在设置中关闭：%1$s。
+sl_out_level	被您在设置中的等级上限拦下：%1$s。
+sl_out_sale	目前在售卡牌不足：%1$s。请稍后再看。
+sl_out_skipped	由您自己排除：%1$s。
 sl_err_noid	不清楚是哪个 Steam 帐户。请填写您的 SteamID64（设置 → 帐户）。
 sl_err_key	Steam 不接受该 Web API 密钥。
 sl_err_net	Steam 没有响应。程序稍后会重试。

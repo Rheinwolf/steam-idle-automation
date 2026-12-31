@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Corretto – Il livello Steam e le carte ritrovano le tue medaglie
+- **Steam aveva spostato i mobili:** Steam ha rifatto la pagina delle medaglie e da allora il programma non ne trovava più nemmeno una. Il livello Steam, la raccolta di carte, le carte mancanti e «Controllo carte» la leggono di nuovo, nell’app desktop e nell’app per telefono. Dopo l’aggiornamento premi una volta «Cerca set più economici» nella finestra «Livello Steam».
+- **Basta liste vuote senza una parola:** se la strada verso il prossimo livello non offre nulla, l’app desktop e l’app per telefono ora dicono perché e che cosa aiuta, per esempio perché le tue medaglie sono complete o perché alcuni giochi danno ancora carte gratis. Se Steam rifà di nuovo la pagina, dicono anche questo.
+- **Nomi invece di numeri:** la tua medaglia più rara mostra il nome anche quando viene da un evento, non solo «App» e un numero.
+
 ## [3.7.4] – 2026-12-31
 
 ### Modificato – Una nuova pagina iniziale su GitHub, leggibile a colpo d'occhio

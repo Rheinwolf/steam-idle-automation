@@ -38,7 +38,7 @@ class BuyList(j: JSONObject) {
     /** The keys of every set there is, null while [seen] is only a part of them. A set that is complete leaves the list, and nobody could take its tick away any more. */
     fun whole(words: String, seen: List<BuySet>): List<String>? = if (busy || error.isNotEmpty() || at == 0L || words.isNotBlank() || seen.size < rows) null else seen.map { it.key }
 
-    private companion object { val errors = setOf("login", "limit", "offline", "refused", "unknown") }
+    private companion object { val errors = setOf("login", "limit", "offline", "refused", "unknown", "changed") }
 }
 
 /** One of Steam's pages with the right numbers filled in. */

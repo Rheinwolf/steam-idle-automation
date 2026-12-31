@@ -287,7 +287,12 @@ class LevelDesk:
     def rare(self, place: str) -> str:
         """The name of the game whose badge the fewest people have, "" = none or hidden."""
         appid = self.view.now.rare
-        return self.name(appid) if appid and appid not in hidden_games.gone(self._settings(), place) else ""
+        if not appid or appid in hidden_games.gone(self._settings(), place):
+            return ""
+        name, desk = self.name(appid), self.deck()
+        if name == f"App {appid}":              # the badge of an event belongs to no game of the library (v3.7.5)
+            name = desk.book.names.get(appid, "") if desk is not None else ""
+        return name
 
     def ask_prices(self, place: str, wanted: int = 0, keys: Iterable[str] = ()) -> bool:
         """Reads the next sets nobody has asked the price of, or these. Without a list of badges that comes first."""

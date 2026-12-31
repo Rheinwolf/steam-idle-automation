@@ -91,6 +91,7 @@ Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwi
 - **Nic nie kupuje się samo:** otwiera się strona Steam z brakującymi kartami, a przycisk naciskasz tam ty. Przed następnym zakupem ten zestaw jest czytany na nowo, żeby nic nie zostało kupione dwa razy.
 - **Także na Androidzie i iPhonie:** strona „Poziom Steam” w bibliotece pokazuje poziom, cel i listę. Telefony, które mogą sterować komputerem, mogą kazać mu ponownie zapytać Steam i poszukać tańszych zestawów. Na komputerze wybierasz, które telefony to widzą.
 - Potrzebny jest twój klucz Steam Web API i publiczny profil, a do drogi przez karty także logowanie na stronie Steam. Jeśli chcesz, program sprawdza regularnie i zgłasza każdy nowy poziom; domyślnie jest to wyłączone.
+- **Koniec z pustą listą bez słowa (3.7.5):** jeśli na drodze do następnego poziomu nic nie ma, aplikacja na komputer i aplikacja na telefon mówią teraz dlaczego i co pomaga, na przykład dlatego, że twoje odznaki są ukończone albo gry wciąż dają darmowe karty. Jeśli Steam znów przebuduje stronę, też to powiedzą.
 
 ## 🩺 Kontrola Steam zauważa, gdy Steam coś zmieni (3.3.7)
 

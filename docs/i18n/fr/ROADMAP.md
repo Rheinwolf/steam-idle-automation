@@ -382,3 +382,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.7.2 | Les deux durées sur le téléphone : pour les jeux actuels et avec tous les paquets gratuits | ✅ |
 | 3.7.3 | La connexion à Steam avec le téléphone fonctionne à nouveau, avec un avertissement avant la fin | ✅ |
 | 3.7.4 | Une nouvelle page d'accueil sur GitHub, lisible d'un coup d'œil | ✅ |
+| 3.7.5 | Le niveau Steam et les cartes retrouvent vos badges | ✅ |

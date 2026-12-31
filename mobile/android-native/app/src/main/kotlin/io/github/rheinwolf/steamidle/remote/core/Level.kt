@@ -23,13 +23,17 @@ class LevelPage(j: JSONObject) {
     val trouble = j.text("trouble").let { if (it.isEmpty() || it in troubles) it else "unknown" }
     val cardsAt = j.optLong("cards_at"); val currency = j.text("currency").ifEmpty { "EUR" }
     val total = j.optInt("total"); val offset = j.optInt("offset"); val items = j.list("items").map(::LevelRow)
+    /** Reasons and how many badges each holds back, null = the PC is too old to say. */
+    val out: List<Pair<String, Int>>? = j.optJSONObject("out")?.let { o -> OUT.map { it to o.optInt(it) }.filter { it.second > 0 } }
     val left get() = maxOf(0, span - into)
     val reading get() = job.isNotEmpty()
     /** The PC is still at it: ask again soon. */
     val busy get() = running || reading
 
     companion object {
-        private val errors = setOf("nokey", "noid", "key", "net", "private"); private val troubles = setOf("login", "limit", "offline", "refused", "unknown")
+        private val errors = setOf("nokey", "noid", "key", "net", "private"); private val troubles = setOf("login", "limit", "offline", "refused", "unknown", "changed")
+        /** Why a badge is left out of the list (PC v3.7.5), as the PC sorts them. */
+        val OUT = listOf("drops", "foil", "level", "skipped", "dear", "sale")
         const val NEXT = "next"; const val TEN = "ten"; const val OWN = "own"; val GOALS = listOf(NEXT, TEN, OWN); const val TOP = 5000
 
         /** The next level that ends in 0. */

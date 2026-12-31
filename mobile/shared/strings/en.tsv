@@ -786,6 +786,7 @@ buy_err_limit	Steam says: too many requests. Please try again later.
 buy_err_offline	No connection to Steam.
 buy_err_refused	Steam refused:
 buy_err_unknown	Steam did not give a usable answer.
+buy_err_changed	Steam: the page looks different now, this version cannot read it
 buy_waiting	Steam says: too many requests. Waiting %s min, then it goes on.
 buy_loading	Asking Steam …
 buy_level	Level
@@ -1377,6 +1378,14 @@ sl_first	Your cards have not been read yet. “Look for cheaper sets” does tha
 sl_login	The way with cards needs your sign-in at Steam's website on the PC (Free Packages tab).
 sl_free	nothing to buy, make it at Steam
 sl_old	price is old
+sl_ask	No prices are known yet. “Look for cheaper sets” fetches them.
+sl_none	Right now there is no badge that only lacks cards. Finished badges (the highest level, mostly 5) cannot go any further. A new game with trading cards opens a new way.
+sl_out_dear	Dearer than your limit for one badge level: %1$s.
+sl_out_drops	Left out because these games still drop free cards: %1$s. Farm those first, or switch off “Leave out games that still drop cards for free” in the settings.
+sl_out_foil	Foil badges, switched off in the settings: %1$s.
+sl_out_level	Ended by your own badge level limit in the settings: %1$s.
+sl_out_sale	Not enough of their cards are for sale right now: %1$s. Look again later.
+sl_out_skipped	Left out by you: %1$s.
 sl_err_noid	It is not known whose Steam account this is. Enter your SteamID64 (Settings → Account).
 sl_err_key	Steam does not accept the Web API key.
 sl_err_net	Steam did not answer. The program tries again later.

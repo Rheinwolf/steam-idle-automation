@@ -786,6 +786,7 @@ buy_err_limit	Steam sogt: z'vui Ofrong. Bittschön späta no amoi probiern.
 buy_err_offline	Koa Vabindung zu Steam.
 buy_err_refused	Steam hod obglehnt:
 buy_err_unknown	Steam hod koa brauchbare Antwort gebn.
+buy_err_changed	Steam: De Seitn schaugt jetz anders aus, de Version ko's ned lesn
 buy_waiting	Steam sogt: z'vui Ofrong. I wart %s Min., dann geht's weida.
 buy_loading	Frog Steam …
 buy_level	Stufn
@@ -1377,6 +1378,14 @@ sl_first	Deine Kartn san no ned eiglesn. Des macht „Billigane Sets suacha“.
 sl_login	Fia den Weg üba Kartn braucht's dei Omeidung bei Steams Webseitn am PC (Gratis-Pakete-Tab).
 sl_free	nix zum Kaffa, bei Steam herstelln
 sl_old	Preis is oid
+sl_ask	No san koane Preis bekannt. „Billigane Sets suacha“ hoit s'.
+sl_none	Grod gibt's koa Obzeichn, dem grod no Kartn fehln. Fertige Obzeichn (de hechste Stufn, moast 5) genga ned weida. A neis Spui mit Sammlkartn macht an neia Weg auf.
+sl_out_dear	Teira ois dei Grenz fia oa Obzeichn-Stufn: %1$s.
+sl_out_drops	Auslassn, wei de Spui no gratis Kartn hergebn: %1$s. Hoi da de zerscht, oda schoit „Spui auslassn, de no gratis Kartn hergebn“ in de Eistellunga aus.
+sl_out_foil	Glanzobzeichn, in de Eistellunga ausgschoit: %1$s.
+sl_out_level	Vo deina eignan Stufn-Grenz in de Eistellunga aufghoitn: %1$s.
+sl_out_sale	Do wern grod ned gnua Kartn vakafft: %1$s. Schaug spada no amoi nach.
+sl_out_skipped	Vo dia säiba auslassn: %1$s.
 sl_err_noid	Es is ned bekannt, um wejchs Steam-Konto's geht. Trog dei SteamID64 ei (Einstellunga → Konto).
 sl_err_key	Steam nimmt den Web-API-Schlüssl ned o.
 sl_err_net	Steam hod ned gantwort. Des Programm probiert's späta no amoi.

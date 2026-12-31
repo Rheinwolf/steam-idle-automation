@@ -703,6 +703,9 @@ class CoreTest {
         val none = LevelPage(JSONObject("{}")); assertTrue(none.at == 0L && !none.busy && none.items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).level)
         assertEquals(listOf(60, 70), listOf(57, 60).map(LevelPage::ten)); assertEquals(LevelPage.GOALS, listOf(58, 60, 80).map { LevelPage.kind(it, 57) }); assertEquals("next", LevelPage.kind(60, 59))
         assertEquals(listOf(80, null, null, null), listOf(" 80 ", "0", "5001", "x").map(LevelPage::typed))
+        // v3.7.5: why the list is short or empty. An older PC does not say
+        val why = LevelPage(JSONObject("""{"trouble":"changed","out":{"sale":2,"drops":12,"foil":0,"news":4}}""")); assertEquals("changed", why.trouble)
+        assertEquals(listOf("drops" to 12, "sale" to 2), why.out); assertEquals(null, p.out); assertEquals("changed", BuyList(JSONObject("""{"error":"changed"}""")).error)
     }
 
     /** v3.4.0: room on full drives. An unknown reason keeps a game, and what is unknown is not zero. */

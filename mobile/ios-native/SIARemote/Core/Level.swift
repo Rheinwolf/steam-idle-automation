@@ -12,15 +12,21 @@ struct LevelRow: Equatable, Identifiable {
     }
 }
 
+struct LevelReason: Equatable { var why: String, count: Int }
+
 /// One answer: the level, the way to `goal` and one part of the list. `at` 0 = Steam has never been asked, `cardsAt` 0 = the badges have never been read.
 struct LevelPage: Equatable {
     static let next = "next", ten = "ten", own = "own", goals = [next, ten, own], top = 5000
-    private static let errors = ["", "nokey", "noid", "key", "net", "private"], troubles = ["", "login", "limit", "offline", "refused", "unknown"]
+    private static let errors = ["", "nokey", "noid", "key", "net", "private"], troubles = ["", "login", "limit", "offline", "refused", "unknown", "changed"]
+    /// Why a badge is left out of the list (PC v3.7.5), as the PC sorts them.
+    private static let reasons = ["drops", "foil", "level", "skipped", "dear", "sale"]
 
     var at = 0, running = false, error = "", level = 0, xp = 0, into = 0, span = 100, gained = 0, days = 0, on = ""
     var goal = 0, need = 0, steps = 0, free = 0, cents = 0, reaches = 0, held = false, unpriced = 0, opened = 0
     var friends = 0, showcases = 0, booster = 0, badges = 0, cardsXp = 0, foilXp = 0, otherXp = 0, rare = "", rarePeople = 0
     var login = false, job = "", done = 0, of = 0, wait = 0, trouble = "", cardsAt = 0, currency = "EUR"
+    /// Reasons and how many badges each holds back, nil = the PC is too old to say.
+    var out: [LevelReason]?
     var total = 0, offset = 0, items: [LevelRow] = []
 
     init(_ j: JSON) {
@@ -34,6 +40,7 @@ struct LevelPage: Equatable {
         login = J.b(j["login"]); job = J.s(j["job"]); done = J.i(j["done"]); of = J.i(j["of"]); wait = J.i(j["wait"]); trouble = Self.troubles.contains(why) ? why : "unknown"
         cardsAt = J.i(j["cards_at"]); currency = J.s(j["currency"], "EUR")
         if currency.isEmpty { currency = "EUR" }
+        if let o = j["out"] as? JSON { out = Self.reasons.map { LevelReason(why: $0, count: J.i(o[$0])) }.filter { $0.count > 0 } }
         total = J.i(j["total"]); offset = J.i(j["offset"]); items = J.ml(j["items"]).map(LevelRow.init)
     }
 

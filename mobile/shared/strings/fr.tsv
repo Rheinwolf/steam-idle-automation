@@ -786,6 +786,7 @@ buy_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
 buy_err_offline	Pas de connexion à Steam.
 buy_err_refused	Steam a refusé :
 buy_err_unknown	Steam n'a pas donné de réponse exploitable.
+buy_err_changed	Steam : la page a changé, cette version ne peut pas la lire
 buy_waiting	Steam signale : trop de requêtes. Attente de %s min, puis reprise.
 buy_loading	Interrogation de Steam …
 buy_level	Niveau
@@ -1377,6 +1378,14 @@ sl_first	Vos cartes n'ont pas encore été lues. « Chercher des séries moins c
 sl_login	Le chemin par les cartes demande votre connexion au site de Steam sur le PC (onglet des paquets gratuits).
 sl_free	rien à acheter, à fabriquer sur Steam
 sl_old	prix ancien
+sl_ask	Aucun prix n'est encore connu. « Chercher des séries moins chères » les récupère.
+sl_none	En ce moment, aucun badge n'attend plus que des cartes. Les badges terminés (niveau maximal, le plus souvent 5) ne vont pas plus loin. Un nouveau jeu à cartes ouvre une nouvelle voie.
+sl_out_dear	Plus chers que votre limite pour un niveau de badge : %1$s.
+sl_out_drops	Écartés parce que ces jeux donnent encore des cartes gratuites : %1$s. Récupérez-les d'abord, ou désactivez « Écarter les jeux qui donnent encore des cartes gratuites » dans les paramètres.
+sl_out_foil	Badges brillants, désactivés dans les paramètres : %1$s.
+sl_out_level	Arrêtés par votre propre limite de niveau dans les paramètres : %1$s.
+sl_out_sale	Pas assez de leurs cartes en vente en ce moment : %1$s. Revenez voir plus tard.
+sl_out_skipped	Écartés par vous-même : %1$s.
 sl_err_noid	On ne sait pas de quel compte Steam il s'agit. Saisissez votre SteamID64 (Paramètres → Compte).
 sl_err_key	Steam refuse la clé Web API.
 sl_err_net	Steam n'a pas répondu. Le programme réessaiera plus tard.

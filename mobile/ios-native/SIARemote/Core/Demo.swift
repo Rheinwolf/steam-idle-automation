@@ -680,6 +680,7 @@ final class Demo: @unchecked Sendable {
         out["level"] = level; out["xp"] = have; out["into"] = have - points(level); out["span"] = points(level + 1) - points(level); out["gained"] = 1500; out["days"] = 24; out["on"] = ""
         out["goal"] = goal; out["need_xp"] = max(0, points(goal) - have); out["need"] = need; out["steps"] = steps.count; out["free"] = 0; out["cost"] = steps.reduce(0) { $0 + $1.cost }; out["pieces"] = steps.reduce(0) { $0 + $1.pieces }
         out["short"] = need - steps.count; out["reaches"] = reaches; out["held"] = false; out["unpriced"] = dark; out["opened"] = shelf.filter { $0.opened > 0 }.count
+        out["out"] = (need > steps.count ? ["foil": shelf.filter(\.foil).count] : [:]) as JSON
         out["friends"] = 5 * goal; out["showcases"] = goal / 10; out["booster"] = goal / 10 * 20
         out["badges"] = 91; out["cards_xp"] = 9200; out["foil_xp"] = 700; out["other_xp"] = have - 9900; out["rare"] = rows[3].name; out["rare_people"] = 412
         out["login"] = true; out["job"] = shopJob; out["done"] = shopJob.isEmpty ? 0 : Int(now.timeIntervalSince(shopAt) / 0.7); out["of"] = shopJob == "prices" ? shopKeys.count : 0

@@ -27,7 +27,7 @@ from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, cookies, show
 SOON_MS = 200
 ORDER_TEXTS = {cb.FEWEST: "buy_order_fewest", cb.CHEAP: "buy_order_cheap", cb.PLAYED: "cards_order_most_played", cb.NAME: "buy_order_name"}
 ERRORS = {"login": "mk_err_login", "limit": "mk_err_limit", "offline": "mk_err_offline", "refused": "mk_err_refused",
-          "unknown": "mk_err_unknown"}
+          "unknown": "mk_err_unknown", "changed": "mk_err_changed"}
 
 
 def day(when: float) -> str:

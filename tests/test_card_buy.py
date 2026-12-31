@@ -137,6 +137,19 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(self.desk.load())
         self.desk.join()
 
+    def test_no_badges_at_all_are_asked_for_again_after_a_start(self):
+        self.steam.list = []
+        self.load()
+        self.assertTrue(self.desk.fresh)
+        self.assertFalse(self.open().fresh)         # v3.7.5: an older version kept "none" although it could not read the page
+
+    def test_a_page_nobody_can_read_keeps_what_is_known(self):
+        self.load()
+        self.now += 90 * 86400
+        self.steam.fail["badges"] = mk.MarketError("changed")
+        self.load()
+        self.assertEqual((self.desk.error, len(self.desk.book.badges), self.desk.fresh), ("changed", 5, False))
+
     def ask(self, *keys: str) -> None:
         self.assertTrue(self.desk.ask_prices(keys))
         self.desk.join()

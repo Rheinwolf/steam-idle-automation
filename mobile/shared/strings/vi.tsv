@@ -786,6 +786,7 @@ buy_err_limit	Steam nói: quá nhiều yêu cầu. Vui lòng thử lại sau.
 buy_err_offline	Không có kết nối tới Steam.
 buy_err_refused	Steam từ chối:
 buy_err_unknown	Steam không cho câu trả lời dùng được.
+buy_err_changed	Steam: trang giờ trông khác rồi, phiên bản này không đọc được
 buy_waiting	Steam nói: quá nhiều yêu cầu. Chờ %s phút rồi chạy tiếp.
 buy_loading	Đang hỏi Steam …
 buy_level	Cấp
@@ -1377,6 +1378,14 @@ sl_first	Thẻ của bạn chưa được đọc. “Tìm bộ rẻ hơn” làm
 sl_login	Con đường bằng thẻ cần bạn đăng nhập trang web Steam trên PC (tab Free Packages).
 sl_free	không cần mua gì, hãy chế tạo ở Steam
 sl_old	giá đã cũ
+sl_ask	Chưa biết giá nào cả. “Tìm bộ rẻ hơn” sẽ lấy giá.
+sl_none	Hiện không có huy hiệu nào chỉ còn thiếu thẻ. Huy hiệu đã xong (cấp cao nhất, thường là 5) không lên thêm được. Một game mới có thẻ sưu tầm sẽ mở ra lối đi mới.
+sl_out_dear	Đắt hơn giới hạn của bạn cho một cấp huy hiệu: %1$s.
+sl_out_drops	Bỏ qua vì các game này vẫn còn rớt thẻ miễn phí: %1$s. Hãy lấy số thẻ đó trước, hoặc tắt “Bỏ qua game vẫn còn rớt thẻ miễn phí” trong cài đặt.
+sl_out_foil	Huy hiệu ánh kim, đã tắt trong cài đặt: %1$s.
+sl_out_level	Dừng lại vì giới hạn cấp của chính bạn trong cài đặt: %1$s.
+sl_out_sale	Hiện không đủ thẻ được bán: %1$s. Hãy xem lại sau.
+sl_out_skipped	Do bạn tự bỏ qua: %1$s.
 sl_err_noid	Không biết tài khoản Steam này là của ai. Hãy nhập SteamID64 của bạn (Cài đặt → Tài khoản).
 sl_err_key	Steam không chấp nhận khóa Web API.
 sl_err_net	Steam không trả lời. Chương trình sẽ thử lại sau.

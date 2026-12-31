@@ -8,6 +8,13 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Đã sửa – Cấp độ Steam và thẻ lại tìm thấy huy hiệu của bạn
+- **Steam đã kê lại đồ đạc:** Steam làm lại trang huy hiệu, và từ đó chương trình không tìm thấy một huy hiệu nào trên đó. Cấp độ Steam, thu thập thẻ, thẻ còn thiếu và “Lính canh thẻ” nay đọc lại được trang này, trong ứng dụng máy tính và trong ứng dụng điện thoại. Sau khi cập nhật, hãy nhấn “Tìm bộ rẻ hơn” một lần trong cửa sổ “Cấp độ Steam”.
+- **Không còn danh sách trống mà chẳng nói một lời:** nếu đường lên cấp tiếp theo không có gì, ứng dụng máy tính và ứng dụng điện thoại giờ nói rõ vì sao và điều gì giúp được, ví dụ vì huy hiệu của bạn đã hoàn thành hoặc vì game vẫn còn rơi thẻ miễn phí. Nếu Steam lại làm lại trang, chúng cũng nói điều đó.
+- **Tên thay cho số:** huy hiệu hiếm nhất của bạn giờ hiện tên cả khi là huy hiệu sự kiện, không chỉ “App” và một con số.
+
 ## [3.7.4] – 2026-12-31
 
 ### Thay đổi – Trang chính mới trên GitHub, nhìn qua là hiểu

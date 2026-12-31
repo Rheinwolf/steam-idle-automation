@@ -91,6 +91,7 @@ Works out how many of each card you still need up to the badge level you chose, 
 - **Nothing is bought by itself:** Steam's own page opens with the missing cards, and you press the button there. Before the next purchase that set is read again, so nothing is bought twice.
 - **On Android and iPhone, too:** the page “Steam level” in the library shows level, goal and list. Phones that may control the PC can have it ask Steam again and look for cheaper sets. On the PC you choose which phones see it.
 - It needs your Steam Web API key and a public profile, and for the way with cards your sign-in at Steam's website. If you like, the program looks regularly and tells you about every new level; that is off until you turn it on.
+- **No more empty list without a word (3.7.5):** if the way to the next level offers nothing, the desktop app and the phone app now say why and what helps, for example because your badges are finished or because games still drop free cards. If Steam rebuilds the page again, they say that too.
 
 ## 🩺 The Steam check notices when Steam changes something (3.3.7)
 

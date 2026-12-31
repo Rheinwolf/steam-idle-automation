@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Opgelost – Steam-level en ruilkaarten vinden je badges weer
+- **Steam had de meubels verzet:** Steam heeft zijn badgepagina verbouwd en sindsdien vond het programma er geen enkele badge meer op. Het Steam-level, kaarten verzamelen, ontbrekende kaarten en ‘Kaartenwacht’ lezen de pagina weer, in de desktop-app en in de telefoon-app. Klik na de update één keer op ‘Goedkopere sets zoeken’ in het venster ‘Steam-level’.
+- **Geen lege lijst zonder een woord meer:** valt er op weg naar het volgende level niets te halen, dan zeggen de desktop-app en de telefoon-app nu waarom en wat helpt, bijvoorbeeld omdat je badges af zijn of omdat games nog gratis kaarten geven. Verbouwt Steam de pagina opnieuw, dan zeggen ze dat ook.
+- **Namen in plaats van nummers:** je zeldzaamste badge toont nu ook bij evenementbadges zijn naam, niet alleen ‘App’ en een nummer.
+
 ## [3.7.4] – 2026-12-31
 
 ### Gewijzigd – Een nieuwe startpagina op GitHub, in één oogopslag leesbaar

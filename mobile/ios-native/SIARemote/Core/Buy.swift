@@ -39,7 +39,7 @@ struct BuyList {
     init(_ j: JSON) {
         job = J.s(j["job"]); done = J.i(j["done"]); total = J.i(j["total"]); wait = J.i(j["wait"]); at = J.i(j["at"]); currency = J.s(j["currency"], "EUR")
         let why = J.s(j["error"])
-        error = ["", "login", "limit", "offline", "refused", "unknown"].contains(why) ? why : "unknown"
+        error = ["", "login", "limit", "offline", "refused", "unknown", "changed"].contains(why) ? why : "unknown"
         sets = J.i(j["sets"]); library = J.b(j["library"], true); suggest = BuySum(J.m(j["suggest"]))
         rows = J.i(j["rows"]); items = J.ml(j["items"]).map(BuySet.init); set = (j["set"] as? JSON).map(BuySet.init); cards = J.ml(j["cards"]).map(BuyCard.init)
     }

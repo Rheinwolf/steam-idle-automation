@@ -786,6 +786,7 @@ buy_err_limit	Steam bilang: terlalu banyak permintaan. Silakan coba lagi nanti.
 buy_err_offline	Tidak ada koneksi ke Steam.
 buy_err_refused	Steam menolak:
 buy_err_unknown	Steam tidak memberi jawaban yang bisa dipakai.
+buy_err_changed	Steam: halamannya sekarang terlihat berbeda, versi ini tidak bisa membacanya
 buy_waiting	Steam bilang: terlalu banyak permintaan. Menunggu %s menit, lalu lanjut.
 buy_loading	Bertanya ke Steam …
 buy_level	Level
@@ -1377,6 +1378,14 @@ sl_first	Kartumu belum pernah dibaca. “Cari set lebih murah” melakukannya.
 sl_login	Cara dengan kartu butuh login-mu di situs Steam di PC (tab Free Packages).
 sl_free	tidak ada yang perlu dibeli, buat di Steam
 sl_old	harga sudah lama
+sl_ask	Belum ada harga yang diketahui. “Cari set lebih murah” akan mengambilnya.
+sl_none	Saat ini tidak ada lencana yang hanya kurang kartu. Lencana yang selesai (level tertinggi, biasanya 5) tidak bisa naik lagi. Game baru dengan kartu koleksi membuka jalan baru.
+sl_out_dear	Lebih mahal dari batasmu untuk satu level lencana: %1$s.
+sl_out_drops	Dilewati karena game ini masih memberi kartu gratis: %1$s. Ambil itu dulu, atau matikan “Lewati game yang masih memberi kartu gratis” di pengaturan.
+sl_out_foil	Lencana foil, dimatikan di pengaturan: %1$s.
+sl_out_level	Dihentikan oleh batas levelmu sendiri di pengaturan: %1$s.
+sl_out_sale	Kartunya yang dijual sekarang tidak cukup: %1$s. Lihat lagi nanti.
+sl_out_skipped	Kamu lewati sendiri: %1$s.
 sl_err_noid	Tidak diketahui ini akun Steam milik siapa. Masukkan SteamID64-mu (Pengaturan → Akun).
 sl_err_key	Steam tidak menerima kunci Web API.
 sl_err_net	Steam tidak menjawab. Program mencoba lagi nanti.

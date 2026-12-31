@@ -786,6 +786,7 @@ buy_err_limit	Steamの応答：リクエストが多すぎます。後でもう�
 buy_err_offline	Steamに接続できません。
 buy_err_refused	Steamが拒否しました：
 buy_err_unknown	Steamから使える応答がありませんでした。
+buy_err_changed	Steam: ページが変わったため、このバージョンでは読み取れません
 buy_waiting	Steamの応答：リクエストが多すぎます。%s分待ってから続けます。
 buy_loading	Steamに問い合わせ中 …
 buy_level	レベル
@@ -1377,6 +1378,14 @@ sl_first	カードはまだ読み込まれていません。「もっと安い�
 sl_login	カードを使う道には、PC で Steam サイトへのログインが必要です（無料パッケージのタブ）。
 sl_free	購入不要、Steam で作成
 sl_old	価格が古い
+sl_ask	価格はまだ分かっていません。「もっと安いセットを探す」で取得します。
+sl_none	今のところ、カードだけが足りないバッジはありません。完成したバッジ（最高レベル、たいてい 5）はこれ以上上がりません。トレーディングカード対応の新しいゲームが新しい道を開きます。
+sl_out_dear	バッジ 1 レベルの上限額を超えるもの：%1$s。
+sl_out_drops	まだ無料でカードが出るゲームのため除外：%1$s。先にそれを集めるか、設定で「まだ無料でカードが出るゲームを除く」をオフにしてください。
+sl_out_foil	キラバッジ（設定でオフ）：%1$s。
+sl_out_level	設定した自分のレベル上限で止まっているもの：%1$s。
+sl_out_sale	今は販売中のカードが足りないもの：%1$s。後でもう一度確認してください。
+sl_out_skipped	自分で除外したもの：%1$s。
 sl_err_noid	どの Steam アカウントか不明です。SteamID64 を入力してください（設定 → アカウント）。
 sl_err_key	Steam が Web API キーを受け付けません。
 sl_err_net	Steam から応答がありません。あとで再試行します。

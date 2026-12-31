@@ -6,12 +6,14 @@ import tempfile
 import threading
 import time
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
 from steam_idle import cache_store, card_buy as cb, card_farming as cf, config as cfg, steam_level as sl
 from steam_idle.config import Settings
 from steam_idle.i18n import LANGUAGE_NAMES, Translator
+from steam_idle.market import MarketError
 
 from test_card_buy import ME, Fake
 
@@ -169,6 +171,28 @@ class QtLevelTest(unittest.TestCase):
         self.assertIn("Level 5", d.head.text())
         self.assertIn("needs your sign-in at Steam's website", d.sum.text())
         self.assertFalse(d.price_btn.isEnabled() or d.cart_btn.isEnabled())
+
+    def test_an_empty_list_says_why(self):
+        """v3.7.5: an empty table without a word looked like a broken program."""
+        self.desk.load(), self.desk.join()
+        d = self.dialog()
+        self.assertIn("No prices are known yet.", d.sum.text())
+        self.desk.book.badges = {k: replace(b, level=5) for k, b in self.desk.book.badges.items() if not b.foil}
+        d.refresh()
+        self.assertEqual(d.table.model.rows(), [])
+        self.assertIn("Right now there is no badge that only lacks cards.", d.sum.text())
+        self.desk.book.badges = {k: replace(b, level=0, drops=2) for k, b in self.desk.book.badges.items()}
+        self.win.settings.lv_skip_drops = True
+        d.refresh()
+        self.assertIn(f"still drop free cards: {len(self.desk.book.badges)}.", d.sum.text())
+        self.assertNotIn("there is no badge", d.sum.text())
+
+    def test_steams_new_page_is_named_as_the_reason(self):
+        self.steam.badges = mock.Mock(side_effect=MarketError("changed"))
+        d = self.dialog()
+        d.price_btn.click()
+        self.settle(d)
+        self.assertIn("the page looks different now", d.status.text())
 
     def test_the_button_and_the_settings(self):
         dialog = self.mod.open_level(self.win)

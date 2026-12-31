@@ -30,6 +30,7 @@ DAYS_KEPT = 400
 PACE_DAYS = 30              # the XP of so many days make the pace
 PACE_LEAST = 7              # … once there are so many
 NEXT, TEN, OWN = GOALS = ("next", "ten", "own")
+DROPS, FOIL, LEVEL, SKIPPED, DEAR, SALE = OUT = ("drops", "foil", "level", "skipped", "dear", "sale")      # why a badge is not in the list
 UP, AT_GOAL, NONE = TELL = ("up", "goal", "none")
 KEY, NET, PRIVATE = "key", "net", "private"
 
@@ -294,6 +295,12 @@ class Plan:
     unpriced: tuple[str, ...] = ()      # sets whose prices nobody has asked for, the most promising first
     held: bool = False          # the budget ended it
     opened: tuple[str, ...] = ()        # Steam's page was opened for these and nobody has read them again: what was bought is not known
+    out: Mapping[str, int] = field(default_factory=dict)        # one of OUT: how many badges are left out for it. Hidden games are not counted
+
+    @property
+    def why(self) -> tuple[tuple[str, int], ...]:
+        """What to say when the list is shorter than the way: reasons and how many badges each of them holds back."""
+        return () if self.short <= 0 or self.held else tuple((k, self.out[k]) for k in OUT if self.out.get(k))
 
     @property
     def short(self) -> int:
@@ -334,16 +341,26 @@ def make_plan(standing: Standing, goal: int, desk: Optional[cb.Desk], o: Mapping
     need = -(-need_xp // BADGE_XP)
     possible: list[Step] = []
     open_sets: list[Badge] = []
+    out: dict[str, int] = {}
     book = desk.book if desk is not None else None
     if book is not None:
         book.look_again()
         for badge in list(book.badges.values()):
             top = min(o["lv_badge"], cb.TOP_LEVEL[badge.foil])
-            if badge.level >= top or badge.appid in gone:
+            if badge.appid in gone:
+                continue
+            if badge.level >= top:
+                if badge.level < cb.TOP_LEVEL[badge.foil]:      # only the person's own limit ends it here
+                    out[LEVEL] = out.get(LEVEL, 0) + 1
                 continue
             found, known = steps_of(badge, book.sets.get(badge.key), book.offers, top)
-            pays = not (badge.appid in skip or badge.foil and not o["lv_foil"] or badge.drops and o["lv_skip_drops"])
-            possible += [s for s in found if not s.cost or pays and (not o["lv_step"] or s.cost <= round(o["lv_step"] * 100))]
+            why = SKIPPED if badge.appid in skip else FOIL if badge.foil and not o["lv_foil"] else DROPS if badge.drops and o["lv_skip_drops"] else ""
+            pays = not why
+            own = [s for s in found if not s.cost or pays and (not o["lv_step"] or s.cost <= round(o["lv_step"] * 100))]
+            possible += own
+            if not own and (why or known):
+                why = why or (DEAR if found else SALE)
+                out[why] = out.get(why, 0) + 1
             if not known and pays:
                 open_sets.append(badge)
     possible.sort(key=lambda s: (s.cost, s.badge.name.casefold(), s.badge.key, s.number))
@@ -362,7 +379,7 @@ def make_plan(standing: Standing, goal: int, desk: Optional[cb.Desk], o: Mapping
     waiting = tuple(b.key for b in open_sets if book is not None and b.key in book.opened and b.key in book.sets and not book.sets[b.key].time)
     open_sets.sort(key=lambda b: (b.key not in waiting, b.missing, b.total, b.name.casefold(), b.key))
     return Plan(standing.level, goal, need_xp, need, lines, len(taken), sum(not s.cost for s in taken), spent, sum(s.pieces for s in taken),
-                max(standing.level, level_at(standing.xp + BADGE_XP * len(taken))), tuple(b.key for b in open_sets), held, waiting)
+                max(standing.level, level_at(standing.xp + BADGE_XP * len(taken))), tuple(b.key for b in open_sets), held, waiting, out)
 
 
 def _row(desk: cb.Desk, badge: Badge, count: int) -> Optional[cb.Row]:

@@ -786,6 +786,7 @@ buy_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
 buy_err_offline	Brak połączenia ze Steam.
 buy_err_refused	Steam odmówił:
 buy_err_unknown	Steam nie dał użytecznej odpowiedzi.
+buy_err_changed	Steam: strona się zmieniła, ta wersja nie potrafi jej odczytać
 buy_waiting	Steam zgłasza: zbyt wiele zapytań. Czekam %s min, potem kontynuuję.
 buy_loading	Pytam Steam …
 buy_level	Poziom
@@ -1377,6 +1378,14 @@ sl_first	Twoje karty nie zostały jeszcze wczytane. Zrobi to „Szukaj tańszych
 sl_login	Droga przez karty wymaga zalogowania na stronie Steam na PC (karta darmowych pakietów).
 sl_free	nic do kupienia, utwórz na Steam
 sl_old	stara cena
+sl_ask	Nie są jeszcze znane żadne ceny. „Szukaj tańszych zestawów” je pobierze.
+sl_none	W tej chwili nie ma odznaki, której brakuje tylko kart. Ukończone odznaki (najwyższy poziom, zwykle 5) nie rosną dalej. Nowa gra z kartami otwiera nową drogę.
+sl_out_dear	Droższe niż twój limit na jeden poziom odznaki: %1$s.
+sl_out_drops	Pominięte, bo z tych gier wciąż wypadają darmowe karty: %1$s. Zdobądź najpierw te albo wyłącz „Pomijaj gry, z których wciąż wypadają darmowe karty” w ustawieniach.
+sl_out_foil	Odznaki foliowane, wyłączone w ustawieniach: %1$s.
+sl_out_level	Zatrzymane przez twój własny limit poziomu w ustawieniach: %1$s.
+sl_out_sale	Za mało ich kart jest teraz na sprzedaż: %1$s. Zajrzyj ponownie później.
+sl_out_skipped	Pominięte przez ciebie: %1$s.
 sl_err_noid	Nie wiadomo, o które konto Steam chodzi. Wpisz swój SteamID64 (Ustawienia → Konto).
 sl_err_key	Steam nie przyjmuje klucza Web API.
 sl_err_net	Steam nie odpowiedział. Program spróbuje później.

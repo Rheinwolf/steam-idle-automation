@@ -718,6 +718,7 @@ Announced as `level` in `capabilities`. Only over an encrypted line and only whi
  "steps": 9, "free": 2, "cost": 889, "pieces": 61,         // what the list holds: badge levels, those without buying, price in cents, cards
  "short": 0, "reaches": 60, "held": false,                 // still missing after the list, the level it leads to, true = the price limit ends it
  "unpriced": 1, "opened": 0,                               // sets without a price, sets whose page at Steam was opened and not read again
+ "out": {"drops": 12, "foil": 3},                          // 3.7.5: why the list is shorter than the way, see below; {} = it is not, or the price limit ends it
  "friends": 300, "showcases": 6, "booster": 120,           // what the goal gives; booster packs in % more often
  "badges": 91, "cards_xp": 9200, "foil_xp": 700, "other_xp": 10200, "rare": "Portal 2", "rare_people": 412,
  "login": true,              // the PC is signed in at Steam's website; without it there is no list
@@ -728,6 +729,10 @@ Announced as `level` in `capabilities`. Only over an encrypted line and only whi
 ```
 
 `key` names the set for `/api/v1/buy`. `more` = how many levels this badge goes up, `cost` 0 = the cards are already there, `current` = its prices are young enough to buy by them.
+
+`out` (3.7.5) counts the badges that are left out, one reason each: `drops` (the game still drops free cards), `foil`, `level` (the person's own badge level limit), `skipped`
+(left out by hand), `dear` (over the limit for one level), `sale` (not enough cards for sale). Hidden games are not counted. An older PC leaves `out` out.
+`trouble` (here) and `error` (in `/api/v1/buy`) can be `changed` since 3.7.5: Steam's page looks different and this version cannot read it. An older app shows that as `unknown`.
 
 ### `GET /api/v1/saves` (3.3.4)
 

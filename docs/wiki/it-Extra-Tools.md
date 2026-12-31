@@ -91,6 +91,7 @@ Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto
 - **Niente si compra da solo:** si apre la pagina di Steam con le carte mancanti e lì premi tu il pulsante. Prima del prossimo acquisto quel set viene riletto, così nulla si compra due volte.
 - **Anche su Android e iPhone:** la pagina «Livello Steam» nella libreria mostra livello, obiettivo ed elenco. I telefoni che possono controllare il PC possono fargli chiedere di nuovo a Steam e cercare set più economici. Sul PC scegli quali telefoni la vedono.
 - Servono la tua chiave Steam Web API e un profilo pubblico, e per la via con le carte il tuo accesso al sito di Steam. Se vuoi, il programma controlla regolarmente e ti avvisa a ogni nuovo livello; all'inizio è disattivato.
+- **Basta liste vuote senza una parola (3.7.5):** se la strada verso il prossimo livello non offre nulla, l’app desktop e l’app per telefono ora dicono perché e che cosa aiuta, per esempio perché le tue medaglie sono complete o perché alcuni giochi danno ancora carte gratis. Se Steam rifà di nuovo la pagina, dicono anche questo.
 
 ## 🩺 Il controllo di Steam nota quando Steam cambia qualcosa (3.3.7)
 

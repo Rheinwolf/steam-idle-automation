@@ -32,7 +32,7 @@ def answer(desk: LevelDesk, ask: Mapping[str, str]) -> dict[str, Any]:
     out = {"at": int(view.at), "now": int(time.time()), "running": view.running or soon, "error": view.error, "level": now.level, "xp": now.xp,
            "into": max(0, now.xp - base), "span": sl.xp_for(now.level + 1) - base, "gained": view.gained, "days": view.days,
            "goal": plan.goal, "need_xp": plan.need_xp, "need": plan.need, "steps": plan.steps, "free": plan.free, "cost": plan.cost, "pieces": plan.pieces,
-           "short": plan.short, "reaches": plan.reaches, "held": plan.held, "unpriced": len(plan.unpriced), "opened": len(plan.opened), "on": desk.reached_on(plan.goal),
+           "short": plan.short, "reaches": plan.reaches, "held": plan.held, "unpriced": len(plan.unpriced), "opened": len(plan.opened), "out": dict(plan.why), "on": desk.reached_on(plan.goal),
            "friends": sl.friends_at(plan.goal), "showcases": sl.showcases_at(plan.goal), "booster": sl.booster_at(plan.goal),
            "badges": now.badges, "cards_xp": now.cards_xp, "foil_xp": now.foil_xp, "other_xp": now.other_xp,
            "rare": desk.rare(hidden_games.PHONE), "rare_people": now.rare_people,

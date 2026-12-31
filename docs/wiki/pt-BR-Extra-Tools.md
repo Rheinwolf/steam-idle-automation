@@ -91,6 +91,7 @@ Calcula quantas de cada carta ainda faltam até o nível de insígnia escolhido 
 - **Nada é comprado sozinho:** a página do Steam abre com as cartas que faltam, e é você quem aperta o botão. Antes da próxima compra esse conjunto é lido de novo, para nada ser comprado duas vezes.
 - **Também no Android e no iPhone:** a página “Nível Steam” na biblioteca mostra nível, meta e lista. Celulares que podem controlar o PC podem fazer com que ele pergunte de novo ao Steam e procure conjuntos mais baratos. No PC você escolhe quais celulares veem a página.
 - É preciso ter sua chave da Steam Web API e um perfil público, e para o caminho com cartas seu login no site do Steam. Se quiser, o programa verifica regularmente e avisa a cada novo nível; vem desligado.
+- **Chega de lista vazia sem uma palavra (3.7.5):** se o caminho até o próximo nível não oferece nada, o aplicativo para computador e o aplicativo para celular agora dizem por quê e o que ajuda, por exemplo porque suas insígnias estão completas ou porque há jogos que ainda soltam cartas grátis. Se a Steam refizer a página de novo, eles também avisam.
 
 ## 🩺 A verificação do Steam percebe quando o Steam muda algo (3.3.7)
 

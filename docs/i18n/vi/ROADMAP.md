@@ -382,3 +382,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.7.2 | Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí | ✅ |
 | 3.7.3 | Đăng nhập Steam bằng điện thoại hoạt động trở lại, có báo trước khi hết hạn | ✅ |
 | 3.7.4 | Trang chính mới trên GitHub, nhìn qua là hiểu | ✅ |
+| 3.7.5 | Cấp độ Steam và thẻ lại tìm thấy huy hiệu của bạn | ✅ |

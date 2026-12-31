@@ -382,3 +382,4 @@ Jeedeen Version mit dat, wat se bröcht hett. De Enkelheiten staht in't [Ännerp
 | 3.7.2 | Beide Tieden op’t Handy: för de Spelen vun nu un mit all Gratis-Paketen | ✅ |
 | 3.7.3 | Steam-Anmellen över’t Handy geiht wedder, mit Vörwohrschoen vör dat Aflopen | ✅ |
 | 3.7.4 | En ne'e Startsiet op GitHub, op een Blick to lesen | ✅ |
+| 3.7.5 | Steam-Level un Sammelkoorten finnt dien Afteken wedder | ✅ |

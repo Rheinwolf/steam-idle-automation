@@ -786,6 +786,7 @@ buy_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
 buy_err_offline	Sem conexão com o Steam.
 buy_err_refused	O Steam recusou:
 buy_err_unknown	O Steam não deu uma resposta utilizável.
+buy_err_changed	Steam: a página mudou e esta versão não consegue lê-la
 buy_waiting	O Steam diz: solicitações demais. Aguardando %s min, depois continua.
 buy_loading	Consultando o Steam …
 buy_level	Nível
@@ -1377,6 +1378,14 @@ sl_first	Suas cartas ainda não foram lidas. “Procurar conjuntos mais baratos�
 sl_login	O caminho com cartas precisa do seu login no site do Steam no PC (aba de pacotes grátis).
 sl_free	nada a comprar, crie no Steam
 sl_old	preço antigo
+sl_ask	Nenhum preço é conhecido ainda. “Procurar conjuntos mais baratos” busca os preços.
+sl_none	No momento não há insígnia à qual só faltem cartas. Insígnias prontas (nível máximo, quase sempre 5) não sobem mais. Um jogo novo com cartas abre um novo caminho.
+sl_out_dear	Mais caras que o seu limite por nível de insígnia: %1$s.
+sl_out_drops	Deixadas de fora porque esses jogos ainda dão cartas de graça: %1$s. Pegue essas primeiro ou desligue “Deixar de fora jogos que ainda dão cartas de graça” nas configurações.
+sl_out_foil	Insígnias brilhantes, desligadas nas configurações: %1$s.
+sl_out_level	Paradas pelo seu próprio limite de nível nas configurações: %1$s.
+sl_out_sale	Não há cartas suficientes à venda agora: %1$s. Olhe de novo mais tarde.
+sl_out_skipped	Deixadas de fora por você: %1$s.
 sl_err_noid	Não se sabe de qual conta Steam se trata. Informe seu SteamID64 (Configurações → Conta).
 sl_err_key	O Steam não aceita a chave Web API.
 sl_err_net	O Steam não respondeu. O programa tenta de novo mais tarde.

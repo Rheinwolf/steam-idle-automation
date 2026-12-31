@@ -786,6 +786,7 @@ buy_err_limit	Steam mäldet: z vil Aafrage. Bitte spöter namal probiere.
 buy_err_offline	Kei Verbindig zu Steam.
 buy_err_refused	Steam hät abglehnt:
 buy_err_unknown	Steam hät kei bruuchbari Antwort ggää.
+buy_err_changed	Steam: D Siite gseet jetzt anders us, die Version chan si nöd läse
 buy_waiting	Steam mäldet: z vil Aafrage. Ich warte %s Min., dänn gaat s wiiter.
 buy_loading	Frög Steam …
 buy_level	Stufe
@@ -1377,6 +1378,14 @@ sl_first	Dini Charte sind no nöd iigläse. Das macht „Billigeri Sets sueche�
 sl_login	Für de Wäg über Charte bruuchts dini Aamäldig bi de Websiite vo Steam am PC (Gratis-Pakete-Register).
 sl_free	nüt z chaufe, bi Steam herstelle
 sl_old	Priis isch alt
+sl_ask	No sind kei Priis bekannt. „Billigeri Sets sueche“ holt si.
+sl_none	Grad gits keis Abzeiche, wo nur no Charte fähled. Fertigi Abzeiche (höchschti Stufe, meischtens 5) gönd nöd wiiter. Es neus Spiel mit Sammelcharte macht en neue Wäg uf.
+sl_out_dear	Tüürer als dini Gränze für en Abzeiche-Stufe: %1$s.
+sl_out_drops	Usglaa, will die Spiel no gratis Charte abgänd: %1$s. Hol der die zerscht, oder schalt „Spiel uslaa, wo no gratis Charte abgänd“ i de Iistellige us.
+sl_out_foil	Glanzabzeiche, i de Iistellige usgschalte: %1$s.
+sl_out_level	Vo dinere eigete Stufe-Gränze i de Iistellige gstoppt: %1$s.
+sl_out_sale	Devo wärded grad nöd gnueg Charte verchauft: %1$s. Lueg spöter nomal.
+sl_out_skipped	Vo dir sälber usglaa: %1$s.
 sl_err_noid	Es isch nöd bekannt, um welles Steam-Konto s gaat. Träg dini SteamID64 ii (Iistellige → Konto).
 sl_err_key	Steam nimmt de Web-API-Schlüssel nöd aa.
 sl_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.

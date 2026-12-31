@@ -382,3 +382,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.7.2 | Os dois tempos no celular: para os jogos atuais e com todos os pacotes grátis | ✅ |
 | 3.7.3 | O login na Steam pelo celular funciona de novo, com aviso antes de expirar | ✅ |
 | 3.7.4 | Uma nova página inicial no GitHub, legível de relance | ✅ |
+| 3.7.5 | O nível Steam e as cartas voltam a encontrar suas insígnias | ✅ |

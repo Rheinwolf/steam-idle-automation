@@ -309,6 +309,8 @@ class ExtrasMixin:
             try:
                 games = cf.fetch_card_games(session, steamid)
                 error = "" if games is not None else self.t("cards_auth")
+            except cf.PageChanged:
+                error = self.t("cards_error", error=self.t("mk_err_changed"))
             except Exception as exc:  # noqa: BLE001 - shown in the window
                 error = self.t("cards_error", error=str(exc) or exc.__class__.__name__)
 
@@ -372,7 +374,7 @@ class ExtrasMixin:
             cf.EV_STARTED: lambda g: t("cards_started_one", name=g.name, drops=g.drops),
             cf.EV_FINISHED: lambda g: t("cards_finished_one", name=g.name),
             cf.EV_AUTH: lambda: t("cards_auth"),
-            cf.EV_ERROR: lambda text: t("cards_error", error=text),
+            cf.EV_ERROR: lambda text: t("cards_error", error=t("mk_err_changed") if text == cf.CHANGED else text),
             cf.EV_SKIPPED: lambda g, hours: t("cards_skipped", name=g.name, hours=f"{hours:.0f}"),
             cf.EV_DONE: lambda: self._cards_done_text(watch),
         }
