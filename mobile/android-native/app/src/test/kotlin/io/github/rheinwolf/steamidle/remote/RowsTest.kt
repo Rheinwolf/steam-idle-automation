@@ -61,8 +61,8 @@ class RowsTest {
 
     @Test fun everySettingInEveryLanguage() {
         val m = AppModel(store(temp.root))
-        val languages = rule.activity.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }
-        assertEquals(22, languages.size)
+        val languages = rule.activity.assets.list("strings").orEmpty().filter { it.endsWith(".tsv") }.map { it.removeSuffix(".tsv") }
+        assertEquals(25, languages.size) // 22 and three dialects (v3.6.9), which are picked by hand
         var now by mutableStateOf("en" to Page.Settings as Page)
         Texts.load(rule.activity, Locale.ENGLISH)
         rule.setContent {
@@ -72,7 +72,7 @@ class RowsTest {
         }
         val bad = ArrayList<String>()
         for (language in languages) for (page in listOf(Page.Settings, Page.ChatSettings, Page.Same)) {
-            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language to page }
+            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language), if (language in Texts.dialects) language else ""); now = language to page }
             assertEquals(language, Texts.language)
             if (page == Page.Settings) for (n in 0..1) rule.onAllNodes(hasText(t("ios_advanced")) and hasClickAction())[n].performClick() // the voice commands and the updates
             for (i in 0..6) { // every value of every choice
@@ -105,7 +105,7 @@ class RowsTest {
         }
         val bad = ArrayList<String>()
         for (language in rule.activity.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }) {
-            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language)); now = language }
+            rule.runOnIdle { Texts.load(rule.activity, Locale.forLanguageTag(language), if (language in Texts.dialects) language else ""); now = language }
             rule.onNodeWithText(t("ios_advanced")).performClick()
             for (i in 0..5) {
                 fun <T> List<T>.at() = this[i % size]

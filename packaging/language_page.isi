@@ -11,11 +11,13 @@
 ; 4) a new installation: the language of Windows, and the one in settings left from an earlier installation
 ;
 ; A language left out can be fetched later in the program (Settings > Language).
+; Dialects (v3.6.9) are not on the page: they come along, except one that was removed in the program.
 ; Needs: close_running.isi, languages.isi, setup_texts.isi, #define LanguageKey "{xxxxxxxx-...}_is1" (as UninstallKey).
 
 [Code]
 var
   LanguagePage: TInputOptionWizardPage;
+  DialectsRemoved: String;
 
 { Part 0 = code, 1 = own name, 2 = English name, 3 = what Windows calls it }
 function LanguagePart(Index, Part: Integer): String;
@@ -118,6 +120,32 @@ begin
   Result := not LanguageWanted(Code);
 end;
 
+{ Dialects the installed program knows (its offers.json) and whose file is gone: somebody removed them.
+  Without the folder (before v3.6.0) nothing was removed. }
+function FindRemovedDialects(const Dir: String): String;
+var
+  Raw: AnsiString;
+  Rest, Code: String;
+  P: Integer;
+begin
+  Result := '';
+  if (Dir = '') or not FileExists(Dir + 'languages\en.json') then exit;
+  if not LoadStringFromFile(Dir + '_internal\languages\offers.json', Raw) then exit;
+  Rest := Dialects;
+  while Rest <> '' do begin
+    P := Pos(',', Rest);
+    Code := Copy(Rest, 1, P - 1);
+    Delete(Rest, 1, P);
+    if (Pos('"code": "' + Code + '"', String(Raw)) > 0) and not FileExists(Dir + 'languages\' + Code + '.json') then
+      Result := Result + Code + ',';
+  end;
+end;
+
+function DialectWanted(const Code: String): Boolean;
+begin
+  Result := not LanguageInList(Code, DialectsRemoved);
+end;
+
 { 'en,de': only codes this Setup knows, so it is safe on a command line. }
 function LanguageList(): String;
 var
@@ -153,6 +181,7 @@ var
 begin
   Start := LanguageStart();
   Log('SIA-LANGUAGES: ' + Start);
+  DialectsRemoved := FindRemovedDialects(SiaInstallDir('{#LanguageKey}'));     { now: later offers.json is the new one }
   Page := CreateInputOptionPage(wpSelectDir, CustomMessage('LanguagesTitle'), CustomMessage('LanguagesHint'),
                                 CustomMessage('LanguagesText'), False, True);
   for I := 0 to LanguageCount - 1 do begin

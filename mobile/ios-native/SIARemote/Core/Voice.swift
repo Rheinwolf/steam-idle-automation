@@ -75,7 +75,7 @@ enum Voice {
     static func language(_ p: AppPrefs) -> String { languages.contains { $0.app == p.voiceLang } ? p.voiceLang : L10n.language }
     /// With the country of the phone, if it speaks this language: `de-AT` stays Austrian.
     static func spoken(_ p: AppPrefs, phone: String = Locale.preferredLanguages.first ?? "") -> String {
-        let lang = language(p), parts = phone.split(separator: "-")
+        let lang = L10n.parent(language(p)), parts = phone.split(separator: "-")
         if parts.count == 2, parts[0] == lang, parts[1].count == 2 { return phone }
         return languages.first { $0.app == lang }?.speech ?? "en-US"
     }

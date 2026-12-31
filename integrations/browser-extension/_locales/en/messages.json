@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Signs only from this amount on"
+ },
+ "o_dialect": {
+  "message": "Dialects"
  }
 }

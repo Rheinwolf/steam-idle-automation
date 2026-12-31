@@ -19,7 +19,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import ach_extras as ax, hidden_games
 from ..i18n import decimal_comma
 from ..library import detect_local_steam_id, find_steam_folder
-from .common import in_background, mnemonic_safe, plain
+from .common import in_background, locale_of, mnemonic_safe, plain
 from .tables import Column
 from .tool_dialogs import AMBER, GREEN, RED, ToolDialog, show
 
@@ -226,7 +226,7 @@ class DayChart(QWidget):
 
     def __init__(self, language: str, parent=None) -> None:
         super().__init__(parent)
-        self.locale_ = QLocale(language.replace("-", "_"))
+        self.locale_ = locale_of(language)
         self.bars: list[tuple[_dt.date, int]] = []
         self.group, self.log = "day", False
         self.text = lambda n: str(n)            # what stands at the lines; v3.4.1 shows hours

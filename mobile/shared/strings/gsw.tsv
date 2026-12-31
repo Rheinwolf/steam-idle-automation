@@ -1,0 +1,1875 @@
+app_name	SIA: Remote Control
+pcs_title	Dini PCs
+pcs_empty	No kein PC kopplet. Mach am PC Iistellige → Handy-Färnbedienig uf, schalt si ii und scann de QR-Code.
+add_pc	PC dezuetue
+pair_title	PC kopple
+pair_scan	QR-Code scanne
+pair_or_manual	…oder vo Hand iigää
+pair_link	Link vom PC (http://…/?t=…)
+pair_host	Adrässe (IP oder Name)
+pair_port	Port
+pair_code	Kopplingscode
+pair_connect	Verbinde
+pair_checking	Prüefe…
+pair_tailscale	Isch das Handy nöd im WLAN vom PC oder staat es VPN im Wäg? Mach am PC Iistellige → Handy-Färnbedienig → „Dihei und underwägs“ uf und scann de QR-Code det. Defür bruuchts s Poschtfach i dim Cloudflare-Konto. Mit Tailscale uf beidne Grät gaat au d 100.x-Adrässe vom PC.
+err_offline	PC nöd erreichbar. Isch er aa und im gliiche Netz? Underwägs bruuchts s Poschtfach oder Tailscale.
+err_vpn	De PC antwortet nöd, und uf dem Handy isch es VPN aktiv. Es VPN versperrt hüüfig de Wäg zum PC im eigene WLAN. Das hilft: Wähl am PC „Dihei und underwägs“ und scann de QR-Code det, oder erlaub i de VPN-App Verbindige im lokale Netz (LAN), oder schalt s VPN zum Kopple churz us. Au es VPN uf em PC chan tschuld sii.
+err_invite	De QR-Code gilt nüme. Mach am PC en neue.
+err_auth	Falsche Kopplingscode. Bitte de PC neu kopple.
+err_locked	Z vil falschi Codes. Wart e Minute und probier s namal.
+err_api	De PC redt e neueri Färnbedienigs-Version. Bitte aktualisier die App.
+err_server	De PC antwortet: %1$s
+err_link	Das gseet nöd nach eme Kopplings-Link oder enere Adrässe us.
+err_scan	De Scanner isch nöd verfüegbar. Gib de Link oder de Code vo Hand ii.
+tab_home	Übersicht
+tab_lists	Lischte
+tab_log	Protokoll
+tab_settings	Iistellige
+sec_playtime	Spielziit
+sec_achievements	Erfölg
+sec_free	Gratis-Pakete
+sec_library	Bibliothek
+state_live	lauft
+state_standby	Standby
+state_idle	gstoppt
+k_active	Laufed
+k_open	Offe
+k_eta	Reschtziit
+k_waiting	Warted
+k_claimed	Gholt
+k_session	De Lauf
+progress_done	%1$d %% · %2$d vo %3$d fertig
+ach_progress	%1$d / %2$d freigschaltet
+start	Start
+stop	Stopp
+reload_library	Bibliothek neu lade
+lib_titles	%1$d Titel
+lib_loading	ladt…
+lib_source	Quelle: %1$s
+free_no_session	De Steam-Login isch am PC no nöd iigrichtet.
+free_pause_until	bis %1$s
+active_title	Lauft grad
+nothing_running	Grad lauft nüt.
+ach_confirm_title	Erfölg freischalte?
+ach_confirm_text	Das schaltet ächti Erfölg i dim Steam-Konto frei. Das laat sich nöd rückgängig mache.
+ach_confirm_ok	Freischalte
+cancel	Abbräche
+f_all	Alli
+f_running	Laufend
+f_open	Offe
+f_done	Fertig
+f_checked	Prüeft
+f_skipped	Übersprunge
+f_waiting	Warted
+f_claimed	Gholt
+f_cooldown	Abchüele
+search_hint	Name oder App-ID
+load_more	Meh lade
+list_count	%1$d Iiträg
+st_running	lauft
+st_queued	wartet
+st_done	fertig
+st_excluded	usgschlosse
+st_waiting	am Warte
+st_claiming	wird gholt
+st_cooldown	Abchüele
+st_claimed	gholt
+st_skipped	übersprunge
+hours_of	%1$s / %2$s Std.
+hours	%1$s Std.
+ach_of	%1$d / %2$d Erfölg
+slots	Spiel gliichziitig
+notifications	Mäldige
+notifications_text	Fröget de PC öppe alli 15 Minute ab und mäldet, wänn öppis fertig wird oder stoppt.
+forget_pc	De PC entferne
+forget_confirm	%1$s vo dem Handy entferne? Du chasch en jederziit neu kopple.
+remove	Entferne
+offline_banner	Verbindig wägg – probiere s wiiter…
+sent	Gsändet
+game_toggle	Das Spiel starte oder stoppe
+about	Info
+app_version	App-Version %1$s · Färnbedienigs-API v1
+pc_program	PC-Programm
+app_desktop	Desktop-App
+app_phone	Handy-App
+n_channel	PC-Aktivität
+n_started	%1$s gstartet
+n_finished	%1$s fertig – nüt meh z tue
+n_stopped	%1$s gstoppt, es isch no öppis übrig
+n_standby	%1$s wartet uf neui Spiel
+n_game_finished	%1$s hät sis Ziil erreicht
+n_free_claimed	%1$d neui Gratis-Pakete dezuetaa
+n_free_many	%1$d neui Gratis-Pakete sind da 💸
+n_games_many	%1$d Spiel händ ires Ziil erreicht 🎮
+nt_direct	Diräkt vo dim PC i die App, du bruuchsch kei anderi.
+nt_what	Über was wotsch öppis ghöre?
+nt_free	Neui Gratis-Pakete
+nt_game	Es Spiel hät sis Ziil erreicht
+nt_done	Alles fertig, nüt meh z tue
+nt_stopped	Gstoppt, obwohl no öppis übrig isch
+nt_standby	Wartet uf neui Spiel
+nt_started	Öppis isch gstartet worde
+nt_news	Susch no öppis vom PC: Steam-Events, Priis, Internet-Usfäll …
+nt_when_hint	Für neui Gratis-Pakete und fertigi Spiel. Bündlet heisst: ei Mäldig, zum Biispil „29 neui Gratis-Pakete sind da 💸“. Gilt für alli Handys a dem PC; alles andere chunnt sofort.
+nt_other_android	Uf Android bruuchsch das nöd: Die App mäldet alles sälber. ntfy isch nume für alli, wo d Mäldige ohni die App wänd.
+nt_other_ios	Uf em iPhone nume nötig, wänn Mäldige sofort choo müend: iOS laat die App nume ab und zue naaluege.
+nt_when	Wänn söll d Mäldig choo?
+nt_way_calm	Bündlet, sobald nüt Neus meh dezuechunnt (empfole)
+nt_way_every	Bündlet, i feschtem Abstand
+nt_way_daily	Bündlet, eimal am Tag
+nt_way_each	Sofort, jedes einzeln (vil Mäldige)
+nt_quiet	Nüt Neus sit (Minute)
+nt_max	Aber höchschtens warte (Minute)
+nt_every	Abstand (Minute)
+nt_hour	Am wie vili (0–23)
+err_cert	S Zertifikat vom PC passt nöd zum QR-Code. Bitte de aktuell QR-Code am PC neu scanne.
+conn_cert	De PC zeigt es neus Zertifikat, wo das Handy nöd prüefe chan. Bitte de PC neu kopple (PC dezuetue).
+fp_title	Fingerabdruck vergliiche
+fp_text	De PC zeigt sin Fingerabdruck under Iistellige → Handy-Färnbedienig. Nume wiitermache, wänn er gnau so aafangt:
+fp_ok	Gliich – verbinde
+enc_on	Verschlüsslet
+enc_off	Nöd verschlüsslet (am PC „Verschlüssle“ iischalte)
+offline_alarm_text	Alarm, wänn de PC offline gaat: Er hät vorher gantwortet und isch dänn nüme erreichbar (Stromusfall, Absturz, Neustart dur Windows-Update).
+offline_after	Alarm nach
+minutes_n	%1$d Min.
+n_offline	Sit %1$d Minute nöd erreichbar – lauft de PC no?
+n_back	Wider erreichbar
+n_channel_offline	PC-Offline-Alarm
+settings_title	App-Iistellige
+start_title	Startbildschirm
+start_hint	Mit wellere Siite d App startet.
+start_auto	Automatisch – diräkt de PC, wänn d App nume eine aazeigt
+start_overview	Immer d PC-Übersicht
+start_last	De zletscht bruucht PC
+start_pc	%1$s diräkt uftue
+ov_show	PC-Übersicht aazeige
+ov_hint	Usgschaltet gaat d App immer diräkt mit dim Haupt-PC uf, und de Pfiil obe links verschwindet. Dini andere PCs und „PC dezuetue“ stönd dänn im Register „Iistellige“.
+main_pc	Haupt-PC
+via_home	Heimnetz
+via_direct	Diräkt
+via_now	Verbunde über: %1$s
+shown_title	PCs i de Übersicht
+shown_hint	Usbländeti PCs bliibed kopplet und mälded sich wiiter.
+hidden_show	%1$d usbländeti PCs zeige
+hidden_hide	Wider usblände
+ios_recommended	(empfole)
+ios_stop_confirm	%1$s würkli stoppe?
+ios_design	Design
+ios_design_hint	So gseet d App us. Nüt isch vorggää – di empfolene Wärt sind nume markiert.
+ios_advanced	Erwiiteret
+ios_look	Darstellig
+ios_look_auto	Automatisch
+ios_look_glass	Liquid Glass
+ios_look_material	Milchglas
+ios_look_solid	Feschti Charte
+ios_look_glass_note	Liquid Glass bruucht iOS 26. Das iPhone hät iOS %1$s, drum wird Milchglas bruucht.
+ios_glass_variant	Glas
+ios_glass_regular	Normal
+ios_glass_clear	Klar
+ios_tint	Glas i de Statusfarb iifärbe
+ios_accent	Akzäntfarb
+ios_acc_steam	Steam-Blau
+ios_acc_purple	Lila
+ios_acc_green	Grüen
+ios_acc_orange	Orange
+ios_acc_pink	Pink
+ios_acc_teal	Türkis
+ios_background	Hindergrund
+ios_bg_aurora	Animierts Polarliecht
+ios_bg_gradient	Ruige Verlauf
+ios_bg_art	Bild vo eme laufende Spiel
+ios_bg_plain	Eifarbig
+ios_scheme	Erschiinigsbild
+ios_scheme_dark	Dunkel
+ios_scheme_light	Häll
+ios_scheme_system	Wie s iPhone
+ios_haptics	Vibration bim Tippe
+ios_interactive	Glas reagiert uf Berüerig
+ios_morph	Verschmelzendi Glas-Animatione
+ios_radius	Eggeradius
+ios_spacing	Abstand zwüsched Charte
+ios_bg_speed	Tämpo vo de Hindergrund-Animation
+ios_tab_minimize	Tab-Leiste bim Scrolle verchliinere (iOS 26)
+ios_accessory	Statusleiste über de Tabs (iOS 26)
+ios_covers	Spielbilder zeige
+ios_progress	Fortschrittsaazeig
+ios_progress_ring	Ring
+ios_progress_bar	Balke
+ios_refresh	Aktualisiere alli
+ios_seconds_n	%1$d s
+ios_log_lines	Protokollziile
+ios_log_size	Schriftgrössi im Protokoll
+ios_confirm_stop	Vor em Stoppe fröge
+ios_reset_design	Design uf d Empfelig zruggsetze
+ios_preview	Vorschau
+ios_done	Fertig
+d_store	Store-Siite
+d_share	Store-Link teile
+notify_blocked_ios	iOS blockiert d Mitteilige vo dere App. Bitte erlaub si i de Iistellige.
+d_old_pc	Din PC lauft no mit Version %1$s. Nach eme Update gsehsch da alli Details.
+d_done_of	%1$d vo %2$d fertig
+d_of_n	vo %1$s
+d_games	Spiel
+d_games_n	%1$d Spiel
+d_hours	Gsamtstunde
+d_tripwire	Stolperdraat
+d_events	Steam-Events
+d_wait_own	Wartet: du spilsch grad sälber
+d_wait_device	Wartet: dis Konto spilt uf eme andere Grät
+d_wait_schedule	Wartet uf de Ziitplan
+d_wait_steam	Wartet uf Steam
+d_tw_ok	Steam zellt richtig (%1$d Spiel prüeft)
+d_tw_bad	Steam zellt weniger als erwartet
+d_tw_no_key	Bruucht en Steam-Web-API-Key am PC
+d_tw_error	Steam hät bi de letschte Prüefig nöd gantwortet
+d_tw_wait	Di erscht Prüefig lauft no
+d_tw_off	Usgschaltet
+d_tw_idle	Prüeft, sobald Spiel laufed
+d_tw_hint	De PC vergliicht sini eigeni Uhr mit de Spielziit, wo Steam mäldet. Laufed di beide usenand, gsehsch es da.
+d_ev_items	%1$d vo %2$d Gägeständ gsammlet
+d_ev_none	Grad kein Event
+d_ev_dates	Termin
+d_rate	%1$d Stunde Spielziit pro Stund
+d_schedule	Ziitplan
+d_sched_on	Erlaubt bis
+d_sched_off	Pause bis
+d_stats	Statistik
+d_perfect	Komplett gschafft
+d_started	Aagfange
+d_ach_avg	Durschnitt
+d_played_sub	%1$s gspilt, %2$s nie gstartet
+d_buckets	Spiel nach Spielziit
+d_buckets_unit	Gspilti Stunde
+d_nonstop	Am Stuck gspilt
+d_days_n	%1$s Täg
+d_two_weeks	Letschti zwei Wuche
+d_avg	Durschnitt pro Spiel
+d_value	Wärt vo de Bibliothek
+d_regular	Normalpriis
+d_now	Priis hüt
+d_lowest	Tüüfschte Priis
+d_shame	Nie gspilt
+d_per_hour	Priis pro Stund
+d_at_goal	Spiel am Priisziil
+d_top	Am meischte gspilt
+d_closest	Churz vor em Priisziil
+d_worst	Tüürschti Stunde
+d_more	Meh zeige
+d_less	Weniger zeige
+d_per_day	öppe %1$s Stunde am Tag
+d_goals	Nächschti Ziil
+d_rank_all	Gsamt
+d_rank_paid	Nume zalti Spiel
+d_rank_now	%1$d Spiel zelled grad mit
+d_checked	Letschti Prüefig
+d_goal	Ziil
+d_left	No
+d_price	Priis
+d_paid	Du häsch zalt
+d_zero_at	Priisziil erreicht bi
+d_length	Durespilziit
+d_beat_main	Hauptgschicht
+d_beat_extra	Gschicht und Extras
+d_beat_full	Alles
+d_own	Din eigene Wärt
+d_proton_native	Lauft nativ
+d_proton_platinum	Platin
+d_proton_gold	Gold
+d_proton_silver	Silber
+d_proton_bronze	Bronze
+d_proton_borked	Lauft nöd
+d_reports	%1$d Bricht vo Spiler
+d_kind_free	Gratis-Spiel
+d_kind_app	Programm
+d_kind_family	Us de Familie
+d_protected	%1$d sind vo Steam gschützt und laand sich nöd freischalte
+d_ach_all	Alli
+d_ach_got	Gschafft
+d_ach_open	Offe
+d_ach_hidden	Versteckte Erfolg
+d_ach_none	Da git s kei Erfölg
+d_tap_reveal	Aatippe zum Ufdecke
+ios_app_name	SIA: Remote Control
+ios_not_valve	Keis offiziells Produkt vo Valve. Steam isch e Marke vo de Valve Corporation.
+ios_what_title	Was die App macht
+ios_what_text	Das isch d Färnbedienig für s gratis Programm Steam Idle Automation uf dim eigene PC. S Programm laat Steam Spielziit für dini Spiel zelle, ohni dass öpper si spilt, chan Erfölg freischalte und Gratis-Spiel abhole. Die App zeigt, was es grad macht, und startet oder stoppt s.
+ios_terms_text	D Regle vo Steam erlaubed settigi Automatik nöd. Steam chan dis Konto iischränke. Du bruuchsch si uf eigeni Gfaar.
+ios_demo_start	Demo usprobiere
+ios_demo_hint	Zeigt alli Siite mit eme usdänkte PC und erfundene Spiel. Nüt gaat a Steam oder a en ächte PC, und e Sekunde zellt als e Minute.
+ios_demo_banner	Demo · erfundeni Date
+ios_demo_pc	Demo-PC
+ios_demo_done	Erlediget (nume i de Demo)
+ios_privacy	Dateschutzerchlärig
+ios_source	Quellcode uf GitHub
+login_title	Steam-Aamäldig über s Handy
+login_plain	S Aamälde über s Handy gaat nume über di verschlüsslet Verbindig. Schalt am PC d Verschlüsslig vo de Handy-Färnbedienig ii.
+login_needed	„%1$s“ isch bi Steam abgmäldet und Free Packages wartet.
+login_none	„%1$s“ isch nöd bi Steam aagmäldet.
+login_open	I de Steam-App bestätige
+login_again	Steam-App namal uftue
+login_renew	Steam-Aamäldig erneuere
+login_starting	De PC fröget bi Steam naa …
+login_wait	Warte uf dini Bestätigung i de Steam-App …
+login_check	Steam zeigt s Grät „%1$s“. Bestätig nume, wänn du grad sälber da tippt häsch.
+login_scanned	I de Steam-App ufgmacht. Jetzt det bestätige.
+login_finishing	Bestätiget. De PC mäldet sich aa …
+login_done	Gschafft, „%1$s“ isch wider bi Steam aagmäldet.
+login_offline	De PC erreicht Steam grad nöd und probiert s wiiter.
+login_noapp	D Steam-App isch nöd ufgange. Installier si, mäld dich det aa und tipp namal.
+lv_title	Sperrbildschirm, Dynamic Island
+lv_on	Live-Aktivität zeige, solang de PC lauft
+lv_button	Stopp-Chnopf
+lv_clock	Laufendi Uhr vom nächschte Spiel
+lv_hint	Si startet, wänn du i d App luegsch, und bliibt bis zu acht Stunde. D Uhr zellt vo elei. Di übrige Zaale ziend naa, wänn iOS d App naaluege laat, meischtens es paarmal pro Stund.
+lv_sentence	%1$s staat bi %2$d Prozänt, %3$d vo %4$d Spiel sind fertig.
+lv_left	No öppe %1$s.
+lv_nothing	Grad lauft nüt.
+lv_stop	Alles stoppe
+lv_old	Stand %1$s
+ios_haptic_strength	Sterchi vo de Vibration
+w_title	Fortschritt
+w_text	Wie wiit din PC isch und welli Spiel laufed.
+w_choice	Was aazeigt wird
+w_covers	Cover zeige
+w_open_once	Mach d App eimal uf, dänn füllt sich s Widget.
+w_no_group	Die Kopie vo de App isch ohni gmeinsams Fach für App und Widgets signiert worde, es Widget bliibt drum wahrschiinlich läär. Das isch bi Sideloadly mit gratis Apple-ID normal. Mit AltStore oder SideStore installiert sött s Fach da sii, über TestFlight isch es das immer. Live-Aktivität, Siri und Kontrollzentrum gönd trotzdem.
+w_group_ok	Widgets sind parat: Heb e freii Stell uf em Home-Bildschirm druckt und suech nach dere App.
+in_part	Beriich
+in_on	Aa
+in_no_pc	No isch kein PC kopplet. Mach zerscht d App uf und kopple din PC.
+in_stop_all	Alles stoppe
+in_stop_all_text	Stoppt Spielziit, Erfölg und Gratis-Pakete am PC.
+in_switch_playtime	Spielziit aa oder us
+in_switch_free	Gratis-Pakete aa oder us
+in_start	Starte
+in_start_text	Startet Spielziit, Erfölg oder Gratis-Pakete am PC.
+in_start_sum	%1$s starte
+in_stop	Stoppe
+in_stop_text	Stoppt Spielziit, Erfölg oder Gratis-Pakete am PC.
+in_stop_sum	%1$s stoppe
+in_status	Wie wiit isch min PC?
+in_status_text	Seit, wie vil gschafft isch, was lauft und wie lang s no duuret.
+in_slots	Aazahl gliichziitigi Spiel setze
+in_slots_text	Änderet, wie vil Spiel gliichziitig Spielziit sammled.
+in_number	Aazahl
+in_game	Spiel
+in_open_game	Spiel uftue
+in_open_game_text	Macht d Siite vo eme Spiel i de App uf.
+in_start_playtime	Spielziit starte
+in_stop_playtime	Spielziit stoppe
+say_status	Wie wiit isch %1$s
+say_status2	Status vo %1$s
+say_start	Start d Spielziit mit %1$s
+say_start2	Start %1$s
+say_stop	Stopp d Spielziit mit %1$s
+say_stop_all	Stopp alles mit %1$s
+say_stop_all2	Stopp %1$s
+say_game	Mach es Spiel i %1$s uf
+# v2.2.6
+ping_title	Ping zum PC
+ping_go	Ping!
+ping_hint	Drucke, warte, und scho gsehsch, wie vil Millisekunde din PC für d Antwort bruucht.
+ping_wait	Underwägs …
+ping_none	Kei Antwort. De PC isch us, schlaft oder stellt sich tot.
+ping_avg	Durschnitt us %1$s
+ping_history	Letschti Mässige
+ping_best	Schnällschti
+ping_mean	Durschnitt
+ping_slowest	Langsamschti
+ping_what	Was wird gmässe?
+ping_what_text	De ganz Wäg: S Handy lüütet bim PC aa, beidi einiged sich uf d Verschlüsslig, s PC-Programm antwortet, und d Antwort chunnt zrugg. Gnau de Wäg nimmt jede Tipp i dere App. En Ping i eme Spiel isch chliiner, will det d Leitig scho staat.
+ping_far_text	Grad lauft s über dis Poschtfach bi Cloudflare. De PC haltet det ane ständig e Leitig offe, de Brief chunnt also sofort dure und liit nöd umenand. D Ziit gaat für de Umwäg druf, und es VPN uf Handy oder PC hänkt no eine dra.
+ping_options	Optione
+ping_count	Mässige pro Druck
+ping_jokes	Luschtigi Kommentär
+ping_j1	Schnäller als en Augeblick. Hocksch uf em PC?
+ping_j2	Sehr zügig. De PC hät offesichtlich Langwiili ghaa.
+ping_j3	Guet. Öppe so lang bruucht en Mänsch zum Verschrecke.
+ping_j4	Gaat klar. S Signal hät d Panoramastraass gnoo.
+ping_j5	Zääch. Nöimed schnuuft grad e Brieftuube dure.
+ping_j6	Autsch. D Brieftuube isch gstorbe, mir schicked d Erbe.
+cl_title	Was isch neu
+cl_installed	uf dem Handy
+cl_on_pc	uf em PC
+cl_offline	GitHub isch grad nöd erreichbar. Du gsehsch, was das Handy scho hät.
+cl_nothing	I dere Version hät sich nume a de Desktop-App öppis gänderet.
+cl_others	Au d Desktop-App zeige
+cl_tests	Au d Tescht-Ziile zeige
+cl_search	Änderige duresueche
+cl_new	neu
+cl_preview	Vorschau
+cl_loading	Änderigsprotokoll wird glade…
+cl_english	En Teil isch grad nöd i dinere Spraach verfüegbar und staat drum uf Änglisch da.
+cl_empty	Nüt gfunde.
+# v2.3.3
+ping_up	Handy zu PC
+ping_down	PC zu Handy
+ping_dir	Richtig
+ping_dir_both	Beidi
+ping_period	Ziitruum
+ping_day	24 Stunde
+ping_week	7 Täg
+ping_everything	Alles
+ping_both	Au vom PC zum Handy mässe
+ping_both_text	Beidi Zaale sind Hii- und Rückwäg. Di erscht stoppt s Handy. Di zweit stoppt de PC: Er rüert em Handy en Ball zue und wartet, bis er zruggchunnt. Für en einzelne Wäg müessted zwei Uhre uf d Millisekunde gliich gaa, und das tüend si nie.
+ping_kept	Uf em PC gspeicheret: %1$s
+ping_list	Einzelni Mässige
+ping_empty	I dem Ziitruum no nüt gmässe.
+ping_off	De PC schriibt grad nüt mit. Das isch i sine Iistellige usgschaltet.
+push_title	En andere Wäg: d App ntfy
+push_hint	Chunnt au aa, wänn d Handy-App zue isch oder du underwägs bisch. Di gratis App ntfy zeigt d Mäldige aa. Si laufed über dene iren Server, wo si chan läse und d Internetadrässe vo dem PC gseht.
+push_enable	Mäldige ufs Handy schicke
+push_topic	Private Kanal (gheim bhalte wie es Passwort)
+push_copy	Kanal kopiere
+push_test	Tescht schicke
+push_step1	1. Di gratis App ntfy hole.
+push_step2	2. De Kanal kopiere, i ntfy uf + tippe und iifüege.
+push_step3	3. En Tescht schicke.
+push_get	ntfy hole
+push_open	Kanal i ntfy uftue
+push_copied	Kanal kopiert
+push_plain	De Kanal isch gheim und wird nume über di verschlüsslet Verbindig aazeigt. Schalt am PC d Verschlüsslig ii oder lis en det ab.
+push_twice	Di eigene Mäldige vo dere App für de PC sind jetzt us, demit nüt doppelt chunnt.
+push_own_text	Mäldet, wänn öppis fertig wird oder stoppt.
+push_own_ios	Mäldet, wänn öppis fertig wird oder stoppt. iOS entscheidet, wänn die App dörf naaluege, drum chan d Mäldig spöter choo. Sofort gaat s erscht, wänn d App de Push-Zuegang vo Apple hät.
+push_own_on	ntfy isch us. Die App mäldet sich wider sälber.
+push_double	ntfy isch au no aa, drum chunnt alles doppelt.
+push_live	Sofort mälde
+push_live_hint	D App haltet e Leitig zum PC offe. Android zeigt defür e chliini stummi Mäldig, wo du i de Systemiistellige vo dere App chasch usblände. Ohni das lueget d App nume öppe alli 15 Minute naa.
+push_live_road	Au underwägs, über dis Poschtfach
+push_live_every	Underwägs ohni offeni Leitig naaluege alli
+push_live_awake	Prozässor wach halte (am sicherschte, bruucht meh Akku)
+push_battery	Android kappt d Leitig villicht, zum Akku spare, vor allem z Nacht. Erlaub dere App en Usnaam, demit Mäldige sofort chömed.
+push_battery_allow	Usnaam erlaube
+push_line	Offeni Leitig zum PC
+push_line_on	Lost zue: %1$s
+push_line_wait	Nöd erreichbar: %1$s
+term_way	Wäg zum PC: %1$s
+term_sealed	Verschlüsslig: %1$s
+term_unsealed	keini
+term_answer	De PC hät nach %1$s ms gantwortet
+term_found	Ziile uf em PC: %1$s, lade %2$s
+term_done	Ziile glade: %1$s i %2$s s
+term_failed	Nöd glade: %1$s
+term_gone	Abriss bim Lade: %1$s
+term_back	Verbindig wider da, es gaat nach Ziile %1$s wiiter
+term_go_on	Wiiterlade
+term_live	live
+term_reload	Neu lade
+term_pause	Nüme mitlaufe
+term_resume	Zur neuschte Ziile
+term_copy	Protokoll kopiere
+term_title	Protokoll als Terminal
+term_replay	Lade und dureruusche
+term_once	Eimal pro Bsuech bim PC
+term_always	Jedes Mal bim Uftue
+term_speed	Tämpo
+term_slow	Zum Mitläse
+term_normal	Ruuschend
+term_fast	Matrix
+term_instant	Sofort, ohni Show
+term_color	Farbe
+term_green	Hacker-Grüen
+term_amber	Bernstei wie 1983
+term_white	Wiiss
+term_app	Farb vo de App
+term_wrap	Langi Ziile umbräche
+term_all	Alli
+term_all_long	Alles us de Logdatei
+term_source	Gläse wird
+term_src_file	Di ganz Logdatei
+term_src_app	Nume d Ziile im Programmfänschter
+term_new	Neui Ziile
+term_now	Live, i Ächtziit
+term_every_s	Alli %1$s Sekunde
+term_by_hand	Nume, wänn ich neu lade
+term_file	Logdatei: %1$s MB
+term_important	De PC schriibt nume wichtigi Ziile ine
+term_no_file	De PC schriibt kei Logdatei, das sind d Ziile us sim Fänschter
+term_copied	Ziile kopiert: %1$s
+# v2.5.0
+back	Zrugg
+allow	Erlaube
+pair_again	Die App isch vo Grund uf neu baut worde. Bitte kopple din PC eimal neu: Mach am PC Iistellige → Handy-Färnbedienig uf und scann de QR-Code. Am PC bliibt alles, wie s isch.
+upd_title	App-Updates
+upd_auto	Vo sälber installiere (empfole)
+upd_load	Lade, dänn fröge
+upd_tell	Nume Bscheid säge
+upd_off	Us
+upd_new	Version %1$s isch da
+upd_current	D App isch aktuell
+upd_checked	Zletscht nachegluegt: %1$s
+upd_look	Jetzt naaluege
+upd_looking	Sueche nach enere neue Version …
+upd_get	Lade und installiere
+upd_loading	Ladt … %1$s
+upd_ready	Glade und prüeft
+upd_install	Jetzt installiere
+upd_installing	Installiert … D App gaat churz zue.
+upd_skip	Die Version überspringe
+upd_allow	Demit sich d App sälber chan aktualisiere, erlaub ere eimal, Apps z installiere.
+upd_silent	Nachher fröget Android nüme.
+upd_asks	Die Android-Version fröget trotzdem vor jedem Update.
+upd_tap	Version %1$s isch glade. Tipp, zum si installiere.
+upd_done	D App hät sich uf Version %1$s aktualisiert.
+upd_every	Naaluege alli
+upd_wifi	Nume im WLAN lade
+upd_when	Vo sälber installiere
+upd_unused	Sobald du d App nöd bruuchsch
+upd_night	Z Nacht vo 2 bis 5 Uhr
+upd_charging	Nume bim Lade vom Akku installiere
+upd_tell_after	Nach eme Update Bscheid säge
+upd_err_net	GitHub isch grad nöd erreichbar.
+upd_err_file	Di glade Datei isch nöd ächt oder beschädiget. Si isch glöscht worde.
+upd_err_space	Für s Update isch nöd gnueg Speicher frei.
+upd_err_install	Android hät s Update nöd installiert. %1$s
+upd_iphone	Es iPhone laat nöd zue, dass sich en App vom Computer sälber aktualisiert. Lad d Datei am Computer und installier si wie bim erschte Mal, zum Biispil mit Sideloadly. Dini kopplete PCs bliibed.
+upd_file	Datei hole
+upd_tell_new	Neui App-Versione mälde
+back_btn	Downgrade uf v%1$s …
+back_head	Würkli vo v%1$s uf v%2$s zrugg?
+back_looking	Sueche v%1$s uf GitHub …
+back_next	Wiiter
+back_updates	Automatischi Updates nach eme Downgrade
+back_updates_stay	Us, aber über neui Versione Bscheid gää
+back_updates_quiet	Us, und au nöd nach neue Versione sueche
+back_updates_keep	So laa, wie si sind (holt villicht sofort wider di neuscht Version)
+back_data	Die alt Version kännt neueri Iistellige villicht nöd. Si chan mängi übergaa, Falschs aazeige oder nöd richtig starte.
+back_swap	D App ladt v%1$s und ersetzt sich demit sälber. Dini kopplete PCs, Iistellige und Nachrichte bliibed. Debii gaat d App zue.
+back_note	Vorher schriibt sich d App dini Iistellige uf. Chunnsch zu v%1$s oder neuer zrugg, ergänzt si alles, was di alt Version vergässe hät.
+back_gone	Android laat v%1$s nöd über die App installiere, das gaat erscht ab v%2$s. D App mues vorher deinstalliert werde. Das löscht ALLI iri Date uf dem Handy: koppleti PCs, Iistellige und Nachrichte.
+back_again	Nachher kopplisch jede PC neu mit sim QR-Code. Am PC sälber änderet sich nüt: Spiel, Spielziite und Iistellige det bliibed.
+back_climb	v%1$s aktualisiert sich wider sälber, sobald du ere erlaubsch, Apps z installiere. Wotsch det bliibe, stell i ere „App-Updates“ uf „Us“.
+back_missing	Uf GitHub git s kei fertigi Android-Datei vo v%1$s.
+back_ready	v%1$s: no drüü Schritt
+back_step_file	Di prüeft Datei %1$s liit im Ordner „Downloads“ vo dem Handy. Si bliibt det, wänn d App wägg isch.
+back_step_web	Din Browser ladt d Datei %1$s. Wart, bis si vollständig da isch.
+back_step_remove	Deinstallier d App mit em Chnopf une. Lis vorher Schritt 3, will die Siite verschwindet zäme mit de App.
+back_step_open	Mach d Dateie-App vo dim Handy uf, gang zu „Downloads“, tipp uf d Datei und erlaub d Installation. Kopple nachher dini PCs neu.
+back_remove	App deinstalliere
+back_retry	Namal probiere
+back_done	D App isch zrugg uf Version %1$s.
+notify_blocked	Android blockiert d Mitteilige vo dere App. Bitte erlaub si i de Iistellige vom Handy.
+live_update	Fortschritt live
+live_update_hint	Zeigt i de Statusleiste und uf em Sperrbildschirm, wie wiit de PC isch, solang Spiel laufed. Us: Es bliibt nume di chlii stumm Mäldig vo „Sofort mälde“.
+wallpaper	Farbe vom Hindergrundbild
+scheme_system	Wie s Handy
+d_rank_known	Zellt für Steam
+d_rank_learning	%1$d Spiel, wo Steam no lernt känne, zelled da nöd mit.
+name_title	Name vo dem Grät
+name_auto	Automatisch: Name us de Iistellige, susch s Modäll
+name_model	Immer s Modäll
+name_own	Eigene Name
+name_maker	Härsteller vor em Modäll aazeige
+name_maker_off	Änderet grad nüt, will nöd s Modäll aazeigt wird.
+name_hint	So staat das Grät i de Lischte am PC. En Name, wo am PC vergää worde isch, gaat vor.
+name_sys	Name us de Iistellige
+name_none	no unbekannt
+name_why	Apple verraatet Apps statt em ächte Name nume „iPhone“. D App Kurzbefehle dörf en aber läse und wiitergää. Demit er vo sälber aktuell bliibt, leg i Kurzbefehle en Automation aa: App, die App, Wird geöffnet, Sofort ausführen, dänn de Churzbefähl.
+name_step1	Neue Churzbefähl aalegge (Chnopf une).
+name_step2	Aktion „Gerätedetails abrufen“ dezuetue und „Gerätename“ wähle.
+name_step3	Drunder „Name vo dem Grät übernää“ us dere App dezuetue und de Grätname is Fäld setze.
+name_step4	Eimal uf Abspile tippe. Fertig.
+name_open	Kurzbefehle uftue
+name_forget	De Name vergässe
+in_name	Name vo dem Grät übernää
+in_name_text	Übernimmt de Name vo dem Grät us de Aktion devor, demit am PC nöd nume „iPhone“ staat.
+in_name_is	Name
+in_name_sum	Das Grät %1$s nänne
+rv_button	Jahresrückblick
+rv_title	Personalakte %s
+rv_year	Jahr:
+rv_file	PERSONALAKTE
+rv_name	Name
+rv_name_value	Din PC
+rv_dept	Abteilig
+rv_dept_value	Nachtschicht
+rv_since	Aktekundig sit
+rv_hours_big	%s Stunde
+rv_hours_sub	Spielziit gsammlet, alli Spiel zäme
+rv_clock_sub	i %s würkli vergangene Stunde
+rv_note_none	Für das Jahr sind kei Läuf ufzeichnet.
+rv_note_since	D Stunde zelled ab em %s. Vorher hät d App nüt ufzeichnet, drum chunnt au nüt dezue.
+rv_note_log	Di eltischte Läuf stammed us em Protokoll.
+rv_tab_card	Stämpelcharte
+rv_tab_shift	Schichte
+rv_tab_duty	Iisätz
+rv_tab_medal	Ehrige
+rv_tab_letter	Zügnis
+rv_card_less	wenig
+rv_card_more	vil
+rv_card_none	kei Ufzeichnig
+rv_best_day	Fliissigschte Tag
+rv_day_hours	%1$s Stunde am %2$s
+rv_days_worked	Täg im Dienscht
+rv_shift_hint	Gsammleti Stunde nach Uhrziit
+rv_most	Meischti Spiel gliichziitig
+rv_factor	Stunde pro ächti Stund
+rv_longest	Längschti Schicht ohni Pause
+rv_games	Spiel im Iisatz
+rv_game_n	Spiel %s
+rv_unlocked	Achievements freigschaltet
+rv_unlock_games	I Spiel
+rv_unlock_day	Beschte Tag
+rv_unlock_value	%1$s am %2$s
+rv_unlock_read	Date vo Steam, gläse für %1$s vo %2$s Spiel.
+rv_free	Gratis-Pakete abgholt
+rv_letter_title	Arbetszügnis
+rv_l_start	Din PC isch vom %1$s bis zum %2$s i öisere Abteilig Nachtschicht tätig gsi.
+rv_l_hours	I dere Ziit hät er %1$s Stunde gleischtet, obwohl nume %2$s Stunde vergange sind. Wie er das macht, hämmer lieber nöd gfröget.
+rv_l_most	Er hät bis zu %s Spiel gliichziitig betreut und keis einzigs devo gspilt.
+rv_l_long	Sini längscht Schicht ohni Pause hät %s Stunde duuret. De Betriebsraat isch informiert.
+rv_l_unlocked	I de Akte stönd %s Achievements. Wer si verdient hät, isch nöd öisi Abteilig.
+rv_l_free	Näbedbii hät er %s Gratis-Pakete mit heignoo. Zalt hät er nie, beschwert hät sich niemer.
+rv_l_end	Er hät allewiil zu öisere vollschte Zfrideheit gschaffet und isch debii sehr liisli gsi, vom Lüfter abgsee.
+rv_sign	D Gschäftsleitig (hät derwiile gschlafe)
+rv_stamp	VERLÄNGERET
+rv_tab_replay	Steam Replay
+rv_rp_from	Zellt ab
+rv_rp_hours	Stunde vo allne Spiel
+rv_rp_games	Spiel
+rv_rp_ach	Achievements
+rv_rp_streak	Täg am Stuck
+rv_rp_sessions	Mal gstartet
+rv_rp_new	Neui Spiel
+rv_rp_months	Stunde pro Monet, vo Steam zellt
+rv_rp_top	Meischtgspilt, vo Steam zellt
+rv_rp_note	Steam zellt vom 1. Januar bis zum 14. Dezember uf allne dine Grät, ohni Offline-Ziit und privati Spiel. D App zellt nume, was si uf dem PC gstartet hät. Drum sind d Zaale nöd gliich.
+rv_rp_loading	Steam wird gfröget …
+rv_rp_signin	Steam zeigt din Replay nume dir sälber. Mäld dich uf de Siite „Free Packages“ bi Steam aa und mach d Akte nachher neu uf. De Chnopf une macht de Replay uf de Siite vo Steam uf.
+rv_rp_none	Steam liferet für das Jahr kein Replay. Entweder git s dä gar nöd, oder Steam zeigt en de App nöd. De Chnopf une macht d Siite vo Steam uf.
+rv_rp_network	Steam isch grad nöd erreichbar. Bitte probier s spöter namal.
+rv_rp_changed	Steam hät anders gantwortet, als d App s kännt. De Chnopf une macht d Siite vo Steam uf.
+rv_rp_open	Steam Replay uftue
+tw_missing	Bi Steam fähled %s
+tw_count_app	I de App
+tw_count_steam	Bi Steam
+tw_offset	Versatz
+tw_since	Steam zellt nüme sit
+tw_why	Wahrschiinlichi Ursach
+tw_why_outage	S Internet isch vo %1$s bis %2$s wägg gsi. S Spiel isch wiitergloffe, erreicht Steam sithär aber wahrschiinlich nüme.
+tw_why_one	Steam zellt di andere Spiel, nume das nöd. Wahrschiinlich hät s d Verbindig zu Steam verlore.
+tw_why_all	Steam zellt grad keis vo de laufende Spiel. Entweder isch Steam sehr spaat dra, oder Steam am PC hät kei Verbindig.
+tw_why_ahead	Steam hät meh, als d App zeigt. Es fählt nüt, d Bibliothek mues nume neu glade werde.
+tw_what	Was hilft
+tw_help_auto	D App beändet s Spiel, startet s neu und holt di fählend Ziit naa. Das macht si vo sälber.
+tw_help_you	S Spiel eimal beände und neu starte. De Chnopf macht das und holt di fählend Ziit naa.
+tw_help_ended	S Spiel isch scho beändet. D App chan s namal gnau so lang laufe laa, wie Ziit fählt.
+tw_help_tried	%1$s× gflickt. Jetzt wartet d App uf di nächscht Mäldig vo Steam, das chan bis zu %2$s duure.
+tw_help_gave_up	%s Versüech händ nöd ghulfe. Steam am PC ganz beände, neu starte und s dänn da namal probiere.
+tw_fix	Spiel neu starte
+tw_fix_ended	Ziit naahole
+tw_fix_all	Alli flicke
+tw_never	Das Spiel nie prüefe
+tw_auto	Vo sälber flicke
+tw_fixed	Zletscht gflickt
+tw_fixed_restart	neu gstartet
+tw_fixed_time	holt %s naa
+tw_fixed_ok	Steam zellt wider
+tw_fixed_wait	wartet uf Steam
+tw_unknown	Nöd prüefbar, Steam nännt kei Zahl: %s
+tw_wait_hint	Steam mäldet verspöötet und i Schüb. Drum chunnt en Alarm erscht nach %s ohni neui Minute.
+tw_check	Jetzt prüefe
+vo_title	Spraachbefähl
+vo_say	Säg, was de PC mache söll
+vo_examples	Zum Biispil
+vo_ex_start	Start %1$s
+vo_ex_stop	Stopp %1$s
+vo_ex_all	Stopp alles
+vo_ex_part	Start d Spielziit
+vo_ex_slots	12 Spiel gliichziitig
+vo_ex_open	Zeig mer %1$s
+vo_ex_status	Wie lang no?
+vo_speak	Rede
+vo_again	Namal rede
+vo_type	Oder iitippe
+vo_heard	Ghört
+vo_listening	Ich lose zue …
+vo_slots	Spiel gliichziitig: %1$s
+vo_open	%1$s aazeige
+vo_unknown	Das han ich nöd verstande.
+vo_else	Oder häsch gmeint
+vo_running	Lauft scho.
+vo_idle	Lauft grad nöd.
+vo_excluded	Das Spiel isch usgschlosse. Es startet erscht, wänn du s am PC wider erlaubsch.
+vo_go	Usfüere
+vo_in	Startet i %1$s s
+vo_none	Das Handy hät kei Spraacherkännig. Du chasch de Befähl iitippe.
+vo_nothing	Ich han nüt ghört. Probier s namal.
+vo_denied	D App dörf s Mikrofon oder d Spraacherkännig nöd bruuche. Beides chasch i de iPhone-Iistellige erlaube, oder du tippsch de Befähl ii.
+vo_button	Mikrofon-Chnopf i de Übersicht
+vo_ask	Bevor en Befähl lauft
+vo_ask_always	Immer fröge
+vo_ask_soon	3 Sekunde warte, dänn usfüere
+vo_ask_unsure	Nume fröge, wänn unsicher
+vo_ask_hint	Bim Freischalte vo Erfölg wird immer gfröget, will das laat sich nöd rückgängig mache.
+vo_auto	Bim Uftue sofort zuelose
+vo_lang	Spraach, wo du redsch
+vo_lang_app	Wie d App
+vo_local	Wänn möglich uf em Handy erkänne
+vo_local_hint	Dänn bliibt dini Stimm uf em Handy. Es verstaat villicht echli weniger, und d Spraach mues det glade sii.
+vo_privacy	Zuelose tuet d Spraacherkännig vo dim Handy. Die App hät kein Zuegriff uf s Mikrofon: Si überchunnt nume de Text und schickt en a din PC.
+vo_privacy_ios	D Spraacherkännig vo Apple macht us dinere Stimm Text, uf em iPhone oder bi Apple. Die App bhaltet kei Ufnaam und schickt nume de Text a din PC.
+vo_mic	D App lost zue, während du en Befähl für din PC seisch. Si bhaltet kei Ufnaam.
+vo_speech	Din gredte Befähl wird zu Text, demit din PC en verstaat.
+in_voice	Spraachbefähl
+in_voice_text	Säg oder tipp, was de PC mache söll, zum Biispil „Start Portal 2“. Vor em Usfüere wird gfröget.
+in_voice_say	Befähl
+in_voice_ask	Was söll de PC mache?
+in_voice_no	„%1$s“ han ich nöd verstande.
+say_voice	Befähl für %1$s
+pcset_title	Alli PC-Iistellige
+pcset_sub	D Iistellige vom PC-Programm vo da us ändere
+pcset_search	Iistellige duresueche
+pcset_none	Kei Iistellig gfunde.
+pcset_only_pc	Nume am PC änderbar
+pcset_only_admin	Nume Admin-Handys dörfed das ändere
+pcset_look	Das Handy dörf da nume läse. Sini Rächt leit de PC oder es Admin-Handy fescht.
+pcset_hidden	Siite nume für Admin-Handys: %1$s
+pcset_rest	Tabälle, Aamäldige und Chnöpf vo dere Siite git s no nume am PC.
+pcset_long	Z lang für s Handy, bitte am PC ändere
+pcset_set	Hinderleit
+pcset_unset	Läär
+pcset_default	Empfole: %1$s
+pcset_back	Empfelig nää
+pcset_more	Erwiiteret
+pcset_old	Defür bruucht de PC Version 2.9.8 oder neuer.
+pcset_range	Vo %1$s bis %2$s
+pcset_save	Speichere
+pcset_open	No nöd gspeicheret: %1$s
+pcset_open_hint	Bis zum Speichere änderet sich am PC nüt.
+pcset_drop	Verwärfe
+pcset_sure	Ändere
+pcset_many	Es git no meh. Ergänz es Wort i de Suechi.
+play_plan	Was wie lang laufe söll
+play_plan_sub	Welli Spiel, wie vil Stunde und i wellere Reihefolg
+buy_title	Fählendi Charte chaufe
+buy_hint	Rächnet us, wie vil vo jedere Charte dir bis zum gwählte Abzeiche-Level no fähled, und macht d Siite vo Steam mit de richtige Stuckzaale uf. De Chnopf det drucksch du sälber; s Programm chauft nie öppis.
+buy_load	Mini Abzeiche iiläse
+buy_prices	Priis usrächne
+buy_cart	Bi Steam i de Chorb
+buy_next	Nächschti Siite uftue (%1$s vo %2$s)
+buy_col_need	Z chaufe
+buy_col_cost	Öppe
+buy_col_owned	Du häsch
+buy_sum	Passendi Sets: %1$s. Vorschlag: %2$s Sets, %3$s Charte, öppe %4$s.
+buy_picked	Usgwählt: %1$s Sets, %2$s Charte, öppe %3$s.
+buy_never	No nöd iigläse. S Programm lueget zerscht dini Abzeiche aa und fröget nume det nach Priis, wo du wotsch.
+buy_reading	Lise Charte und Priis: %1$s vo %2$s …
+buy_none	Keis Set passt zu dene Iistellige.
+buy_nothing	Di fählende Charte vo dene Sets verchauft grad niemer.
+buy_confirm	D Siite vo Steam mit %1$s Charte us %2$s Sets für öppe %3$s uftue?
+buy_yes	Bi Steam uftue
+buy_pages	Das passt nöd uf ei Siite. Es git %s Siite, eini nach de andere.
+buy_note	Prüef bi Steam d Priis und druck det de Chnopf. Steam leit Chaufufträg aa und bruucht gnueg Guethabe im Steam-Konto. Gchaufti Charte chasch e Wuche lang nöd verchaufe oder tuusche. No offeni Chaufufträg sind da nöd mitzellt.
+buy_opened	Steam isch im Browser offe. Öb du chaufsch, entscheidisch du.
+buy_state_new	Priis unbekannt
+buy_state_ready	parat
+buy_state_short	nöd im Aagebot: %s
+buy_state_opened	ufgmacht am %s
+buy_gone	nöd im Aagebot
+buy_library	Bitte zerscht dini Bibliothek lade: Ohni si sind d Stunde vo dine Spiel unbekannt.
+buy_err_login	D Steam Community gseht din Login nöd. Mäld dich im Gratis-Pakete-Tab neu aa.
+buy_err_limit	Steam mäldet: z vil Aafrage. Bitte spöter namal probiere.
+buy_err_offline	Kei Verbindig zu Steam.
+buy_err_refused	Steam hät abglehnt:
+buy_err_unknown	Steam hät kei bruuchbari Antwort ggää.
+buy_waiting	Steam mäldet: z vil Aafrage. Ich warte %s Min., dänn gaat s wiiter.
+buy_loading	Frög Steam …
+buy_level	Stufe
+buy_foil	Glanzcharte
+fc_title	Mit Fründe vergliiche
+fc_view_friends	Fründe
+fc_view_games	Spiel für Spiel
+fc_load	Neu iiläse
+fc_col_total	Gsamtstunde
+fc_col_recent	Letschti 2 Wuche
+fc_col_games	Spiel
+fc_col_shared	Gmeinsam
+fc_col_ahead	Vergliche mit dir
+fc_col_best	Meischti Stunde
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	versteckt d Stunde
+fc_line_place	Du bisch uf Platz %1$s vo %2$s.
+fc_line_above	%1$s liit %2$s vor dir.
+fc_line_below	%1$s liit %2$s hinder dir.
+fc_line_two	Gmeinsami Spiel: %1$s. Meh Stunde häsch du i %2$s, %3$s i %4$s.
+fc_reading	Lise %1$s vo %2$s …
+fc_done	Fründe mit Stunde: %1$s. Ohni: %2$s.
+fc_never	No nüt gläse. „Neu iiläse“ startet s.
+fc_err_key	Defür bruucht s din Steam-Web-API-Schlüssel (Iistellige → Konto).
+fc_err_closed	Steam git dini Fründeslischte nöd use. Isch si öffentlich und de Web-API-Schlüssel richtig?
+fc_why_private	%1$s zeigt Spiel und Stunde nöd allne. Ändere chan das nume %1$s sälber, i de Privatsphäre-Iistellige vo Steam.
+fc_why_no_hours	%s zeigt d Spiel, versteckt aber d Stunde.
+fc_by_total	alli Stunde
+fc_by_recent	di letschte zwei Wuche
+fc_played	Nume Spiel, wo beidi gspilt händ
+fc_search	Nach Näme sueche
+fc_show_ahead	Du häsch meh
+fc_show_behind	De ander hät meh
+fc_phone_note	De PC list das bi Steam, und Steam zeigt s allne. Das Handy zeigt s nume aa und speicheret nüt devo.
+fa_title	Achievements vergliiche
+fa_col_unlocked	Freigschaltet
+fa_col_perfect	100-%%-Spiel
+fa_col_average	Schnitt
+fa_col_started	Aagfange
+fa_col_best	Beschte Fründ da
+fa_col_rare	Wältwiit
+fa_by_unlocked	freigschalteti Achievements
+fa_by_perfect	Spiel mit 100 %%
+fa_by_average	durchschnittliche Fortschritt
+fa_started	Nume Spiel, wo beidi aagfange händ
+fa_line_above	Grad über dir: %1$s (+%2$s).
+fa_line_below	Grad under dir: %1$s (−%2$s).
+fa_line_two	Gmeinsami Spiel: %1$s. Meh Achievements häsch du i %2$s, %3$s i %4$s.
+fa_done	Fründe mit Achievements: %1$s. Ohni: %2$s.
+fa_why_private	%1$s zeigt d Achievements nöd allne. Ändere chan das nume %1$s sälber, i de Privatsphäre-Iistellige vo Steam.
+fa_yes	ja
+fa_loading	Lise d Achievements …
+fa_no_achievements	Das Spiel hät kei Achievements.
+fa_line_game	Vo %1$s Achievements häsch du %2$s und %3$s hät %4$s. Beidi händ %5$s.
+fa_mine_closed	Dini eigene zeigt Steam nöd: Isch dis Profil für Spiel offe?
+fa_has_all	alli Achievements
+fa_has_theirs	hät nume din Fründ
+fa_has_mine	häsch nume du
+fa_has_both	händ beidi
+fa_has_nobody	hät kein
+fc_state_new	no nöd gläse
+fc_state_error	nöd läsbar
+fc_err_limit	Steam mäldet: z vil Aafrage. Bitte spöter namal probiere.
+fc_err_offline	Kei Verbindig zu Steam.
+fc_err_unknown	Steam hät kei bruuchbari Antwort ggää.
+fc_loading	Lade d Fründeslischte …
+fc_checked	Zletscht nachegluegt: %s
+fc_profile	Steam-Profil uftue
+fc_again	Neu läse
+fa_secret	(versteckts Achievement)
+fleet_role_read	Nume läse
+fleet_role_control	Stüüre
+fleet_role_admin	Admin
+fleet_roles	Nume läse: gseht alles, änderet nüt. Stüüre: startet und stoppt Sache uf dem PC. Admin: dörf zuesätzlich di andere Handys verwalte.
+fleet_shared	Browser oder älteri App (gmeinsame Code)
+fleet_seen	Zletscht gsee %1$s · %2$s
+fleet_never	No nöd gsee
+fleet_rename	Umbenänne
+fleet_name	Name vo dem Handy
+fleet_remove	Abmälde
+fleet_remove_ask	%1$s abmälde? Es isch sofort dusse, au underwägs. Di andere Handys bliibed. De Kopplingscode wird neu, Browser und älteri Apps bruuched also de neu.
+fleet_shared_ask	De gmeinsam Code erneuere? Browser und älteri Apps bruuched dänn de neu. Handys mit eigenem Schlüssel bliibed.
+fleet_removed	%1$s isch abgmäldet.
+fleet_admin_ask	%1$s zum Admin mache? Es dörf dänn anderi Handys abmälde und iri Rächt ändere.
+fleet_way_home	WLAN (dihei)
+fleet_way_other	es anders Netz
+fleet_add_left	Gültig bis %1$s. So vil Handys laat er no ine: %2$s.
+fleet_add_used	S Handy isch kopplet. De QR-Code laat niemer meh ine.
+fleet_add_end	QR-Code ungültig mache
+fleet_out_title	Das Handy isch abgmäldet worde
+fleet_out_text	%1$s laat das Handy nüme ine. Kaputt isch nüt: Kopple s neu, wänn du magsch, oder entfern de PC da.
+fleet_title	Handys verwalte
+fleet_mine	Rächt vo dem Handy
+fleet_me	das Handy
+fleet_add	Wiiters Handy kopple
+fleet_add_hint	Das Handy macht en QR-Code, wo es wiiters inelaat, vo überall über dis Cloudflare-Poschtfach. Am PC mues niemer hocke. Zum Admin machsch s neu Handy bi Bedarf nachher une i de Lischte.
+fleet_add_scan	Am andere Handy: die App uftue, uf „PC dezuetue“ tippe und de QR-Code scanne. Liit s nöd näbed dir, schick em de Link, wo det iigfüegt wird. Gib en nume Lüüt, wo du vertrausch, will er laat es Handy ine.
+fleet_add_role	Rächt vom neue Handy
+fleet_add_minutes	Gültig für (Minute)
+fleet_add_count	So vil Handys laat er ine
+fleet_add_go	QR-Code mache
+fleet_add_send	Link schicke
+d_places	Nächschti Plätz
+d_place_up	▲ %1$s sit %2$s
+d_place_down	▼ %1$s sit %2$s
+d_place_same	unveränderet sit %1$s
+d_place_estimated	Gschätzt us dim Platz, dine Stunde und de Spiler a de Spitze. Sobald du en Tag lang ufeklätteret bisch, zellt dis ächte Tämpo.
+d_place_measured	Usgrächnet us dim ächte Ufstiig sit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Wält
+d_rank_ladder	Steam Ladder am %1$s: kännt %2$s vo dir.
+d_ladder_ask	Steam Ladder neu abfröge
+d_ladder_fresh	Neui Stunde list Steam Ladder erscht ab %1$s wider ii.
+d_ladder_wait	Abfröge gaat wider ab %1$s.
+d_ladder_asking	Steam Ladder wird gfröget …
+d_ladder_limit	Limit: %1$s vo %2$s Aafrage i de letschte Stund.
+d_ladder_key	Steam Ladder nimmt de Schlüssel nöd aa.
+d_ladder_unknown	Steam Ladder kännt das Profil nöd. Mach s eimal uf steamladder.com uf.
+d_ladder_throttled	Steam Ladder bittet um e Pause. D App probiert s spöter namal.
+d_ladder_network	Steam Ladder isch grad nöd erreichbar.
+boom_name	Sälbschtzerstörigsmodus
+boom_warning	ACHTIG! De Modus startet dini GANZ BIBLIOTHEK GLIICHZIITIG!! (Bi dir: %1$s Apps)
+boom_warning_real	ACHTIG! De Modus startet ALLI INSTALLIERTE SPIEL IN ÄCHT, ALLI GLIICHZIITIG!! (Bi dir: %1$s Spiel)
+boom_warning_both	ACHTIG! De Modus startet dini GANZ BIBLIOTHEK GLIICHZIITIG!! (Bi dir: %1$s Apps, devo %2$s IN ÄCHT)
+boom_real_note	Ächti Spiel gönd mit Fänschter, Grafik und Ton uf. Bim Stoppe werded si zuegmacht, im Notfall mit Gwalt: Nöd gspeicherete Fortschritt isch wägg.
+boom_safe_title	Puh, Glück ghaa!
+boom_safe_text	Du chasch de Modus nöd us de Färni starte. Din PC läbt wiiter.
+boom_safe_how	Wer s würkli wott, mues es am PC erlaube: Iistellige → Spielziit → Sälbschtzerstörigsmodus.
+boom_safe_ok	Läbe laa
+boom_text	Das isch kein Simulator. Dini Spielziit bliibt villicht erhalte, aber de PC chan iifrüüre oder mit eme Bluescreen abstürze. Speicher alles und mach alli andere Programm zue, BEVOR du startisch.
+boom_unproven	Bekannt isch, dass Steam 32 Spiel gliichziitig zellt. Öb s meh zellt, isch nöd bewise. Usgschlosseni, usglehnti Spiel und settigi, wo me no chan zruggää, bliibed dusse.
+boom_ram	Nötige Arbetsspeicher: öppe %1$s GB. Grad frei: %2$s vo %3$s GB.
+boom_wait	„Starte“ wird i %1$s freigää. Nutz d Ziit und speicher alles.
+boom_open	„Starte“ isch freigää. Isch würkli alles gspeicheret?
+boom_go	Alles starte
+boom_stop	Sälbschtzerstörig beände
+boom_live	%1$s vo %2$s laufed, %3$s gschiiteret, %4$s GB Arbetsspeicher frei
+boom_clearing	Vorbereitig: Laufendi Spiel höred uf, Iistellige werded gsicheret …
+boom_stopping	D Sälbschtzerstörig hört uf. Alli Spiel zuemache …
+boom_crash_pc	Bim letschte Mal hät de PC nöd überläbt.
+boom_crash_app	Bim letschte Mal hät s Programm nöd überläbt.
+boom_crash_facts	Start %1$s, duregha %2$s, bis zu %3$s vo %4$s Spiel sind gloffe, zletscht freie Arbetsspeicher: %5$s, zletscht gstartet: %6$s.
+boom_seen	Verstande
+cards_open	Sammelcharte
+cards_start	Farme starte
+cards_stop	Farme stoppe
+cards_title	Alli offene Sammelcharte hole
+cards_loading	Lise dini Abzeiche-Siite …
+cards_stopping	Charte-Farme wird gstoppt …
+cards_hint	Schafft alli Spiel ab, wo no Sammelcharte offe händ, macht jedes mit sinere letschte Charte zue und startet s nächschte. Solang mehreri Spiel laufed, rückt Steam chuum Charte use, drum chunnt eis nach em andere draa.
+cards_hold_note	Spielziit und Achievements mached Pause, solang Charte gsammlet werded, und laufed nachher vo sälber wiiter.
+cards_state_warm	lauft sich warm, no %1$s
+cards_state_next	nächschti Charte i öppe %1$s
+cards_state_soon	nächschti Charte jede Momänt
+cards_state_wait	wartet
+cards_sum	Spiel: %1$s · Charte offe: %2$s
+cards_sum_time	alles fertig i öppe %1$s
+cards_sum_now	i dem Lauf aacho: %1$s
+cards_sum_paused	pausiert
+cards_came	Aachoni Charte
+cards_came_none	No isch kei Charte aacho.
+cards_none	Kei Sammelcharte offe.
+cards_paused	Pausiert, solang Sammelcharte gholt werded
+cards_login	De PC isch no nöd bi Steam im Web aagmäldet. Das gaat under Gratis-Pakete.
+cards_col_drops	Drops übrig
+pty_title	%1$s gschafft!
+pty_joke_0	De PC hät gschaffet. De Ruem überchunnsch du.
+pty_joke_1	D Stromrächnig isch dezue nöd befragt worde.
+pty_joke_2	Nöimed git grad e Grafikcharte es Feriegsuech ii.
+pty_line	%1$s erreicht am %2$s
+pty_line_old	%1$s erreicht
+pty_show	Bild zeige
+pty_window	Erreichti Ziil
+pty_hint	Jedes Ziil wird gnau eimal gfiiret. S Bild bliibt uf dem Grät, bis du s speicherisch oder teilsch.
+pty_share	Bild teile
+pty_none	No kei Ziil erreicht. Di erscht Fiir chunnt no.
+pty_pic_total	Gsamtspielziit uf Steam
+pty_pic_days	%1$s am Stuck
+pty_pic_games	%1$s Spiel gspilt
+pty_form_wide	breit
+pty_form_square	quadratisch
+pty_form_story	hochkant
+pty_day	1 Tag
+pty_days	%1$s Täg
+d_chase	Ufholrächner
+d_chase_pace	Mini Stunde am Tag
+d_chase_still	Wänn er ufhört
+d_chase_same	Wänn er so wiitermacht
+d_chase_nonstop	Wänn er 24/7 lauft
+d_chase_passed	scho überholt
+d_chase_keeps	nie, de Abstand bliibt
+d_chase_grows	nie, de Abstand wachst
+d_chase_unknown	Tämpo unbekannt
+d_cost	Stromchöschte
+d_cost_today	Hüt
+d_cost_week	Letschti 7 Täg
+d_cost_month	De Monet
+d_cost_year	Das Jahr
+d_cost_all	Alles Erfasste
+d_cost_estimate	Gschätzt mit %1$s W und %2$s pro kWh.
+d_cost_typical	Das sind typischi Wärt, nöd dini. Träg dini eigene i de Iistellige ii.
+d_cost_since	Erfasst sit %1$s.
+d_cost_none	No kei Laufziit erfasst.
+d_cost_around	Tag und Nacht wäred das öppe %1$s i 30 Täg.
+d_cost_thousand	1.000 Spielstunde choschted öppe %1$s.
+d_cost_extra	Solang de PC sowieso aa wär, zelled nume %1$s W.
+wg_title	Widget für de Startbildschirm
+wg_hint	Zeigt uf em Startbildschirm, was din PC grad macht, ohni d App ufztue. Du chasch det au e freii Stell druckt hebe, uf Widgets tippe und nach SIA Remote sueche.
+wg_add	Widget dezuetue
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Alles uf ein Blick
+wg_main	Haupt-PC
+wg_button	Chnopf zum Starte und Stoppe
+wg_button_ach	Erfölg chan s Widget nume stoppe. Gstartet werded si i de App, will si vorher naafröget.
+wg_clear	Duresichtigkeit
+wg_size	Schriftgrössi
+wg_games	Höchschtens so vil Spiel
+wg_order	Reihefolg vo de Spiel
+wg_order_soon	Fascht fertigi zerscht
+wg_order_far	Wenig Fortschritt zerscht
+wg_order_pc	Wie am PC
+wg_value	Zahl näbed jedem Spiel
+wg_value_share	Prozänt
+wg_value_hours	Stunde und Ziil
+wg_value_left	Stunde übrig
+wg_fill	Cover fülled sich mit em Fortschritt
+wg_name	Name vom PC
+wg_time	Uhrziit vo de Zaale
+wg_refresh	Chnopf zum Aktualisiere
+wg_now	Jetzt aktualisiere
+wg_tap	Aatippe macht uf
+wg_tap_page	Di passend Siite
+wg_tap_home	D Startsiite
+wg_every	Neui Zaale hole
+wg_every_hint	Android verschiebt das mängisch echli, zum Akku spare. Sind Sofort-Mäldige aa, halted au si s Widget aktuell.
+wg_never	Nume bim Aatippe
+wg_spare	Pause bi schwachem Akku
+wg_off	PC nöd erreichbar
+wg_as_of	Stand: %1$s
+wg_loading	Wird glade …
+wi_closed	Kein Zuegriff uf d Date vo de App. Aatippe zeigt de Grund.
+wi_like_app	Wie d App
+wi_spare	Pause im Stromsparmodus
+wi_how	Heb e freii Stell uf em Home-Bildschirm druckt, tipp uf Bearbeiten, dänn uf Widget hinzufügen, und suech nach SIA Remote. Spöter s Widget druckt hebe und „Widget bearbeiten“ wähle: Jedes Widget hät eigeni Iistellige.
+wi_buttons	D Chnöpf gönd, ohni d App ufztue. Erfölg chan s Widget nume stoppe. Gstartet werded si i de App, will si vorher naafröget.
+wi_every_hint	S Widget fröget din PC sälber, alli 30 Minute oder wie du s iistellsch. De gnau Momänt beschtimmt iOS. Isch d App offe, git si iri Zaale wiiter.
+wi_ready	Parat
+wi_unsure	Bliibt evtl. läär
+ch_title	Messenger
+ch_hint	Vom PC as Handy schriibe und zrugg, einzeln oder als Gruppe. Bruucht kein Mänsch. Isch trotzdem da.
+ch_empty	No niemer da. Kopple es Handy und mach det eimal de Messenger uf.
+ch_no_msgs	No nüt da. Säg öppis Historisches.
+ch_input	Nachricht
+ch_send	Sände
+ch_secret	Sträng gheim
+ch_covered	Sträng gheim. Aatippe zum Läse.
+ch_burn	Sälbschtzerstörig
+ch_burn_0	Nie
+ch_burn_10	10 Sekunde
+ch_burn_60	1 Minute
+ch_burn_3600	1 Stund
+ch_burn_86400	1 Tag
+ch_day_7	7 Täg
+ch_day_14	14 Täg
+ch_day_30	30 Täg
+ch_day_90	90 Täg
+ch_day_365	1 Jahr
+ch_waiting	Wartet
+ch_sent	Gsändet
+ch_failed	Nöd zuegstellt
+ch_read	Gläse
+ch_group_new	Neui Gruppe
+ch_group_name	Name vo de Gruppe
+ch_group_edit	Gruppe bearbeite
+ch_group_left	Du bisch nüme i dere Gruppe.
+ch_group_owner	Ändere chan d Gruppe nume das Grät, wo si aagleit hät, oder eis, wo di gliiche Iistellige mit em teilt.
+ch_delete_chat	Chat lösche
+ch_delete_chat_ask	De Chat uf dem Grät lösche? Di andere bhalted ire. E Gruppe verlaasch demit.
+ch_delete_msg	Nachricht lösche
+ch_delete_msg_ask	Die Nachricht lösche? En eigeni verschwindet au bi de andere.
+ch_copy	Kopiere
+ch_you	Du
+ch_gone	Das Grät isch nüme kopplet. Läse gaat no.
+ch_no_rights	De PC laat das Handy nöd schriibe.
+ch_number	Sicherheitsnummere
+ch_number_hint	Vergliich die Ziffere uf beidne Grät. Sind si gliich, sitzt niemer dezwüsched.
+ch_number_same	D Nummere sind gliich
+ch_unchecked	Verschlüsslet, Nummere no nöd vergliche
+ch_checked	Verschlüsslet und vergliche
+ch_key_new	%1$s zeigt en neue Schlüssel. Nach enere Neuinstallation isch das normal, susch verdächtig. Bis du zuestimmsch, gaat nüt use.
+ch_key_accept	Neue Schlüssel aanää
+ch_safe	Was gschützt isch
+ch_safe_1	Jedi Nachricht wird uf em Grät vom Absänder versiglet und gaat nume bim Empfänger wider uf (HPKE mit X25519 und AES-256, underschribe mit Ed25519). Mitläse chan weder Cloudflare no, zwüsched zwei Handys, de PC i de Mitti.
+ch_safe_2	De PC gseht, wer wem wänn schriibt und öppe wie vil. Cloudflare gseht nume, dass öppis verbiichunnt.
+ch_safe_3	D Briefschlüssel werded regelmässig ersetzt und furtgworfe. Was hüt öpper mitschniidt, gaat nach es paar Wuche nüme uf, au nöd mit eme gstolene Grät.
+ch_safe_4	Nöd gschützt: es entsperrts oder verseuchts Grät, Screenshots, Lüüt, wo dir über d Schultere lueged. Bis du d Sicherheitsnummere vergliichsch, gilt de erscht Schlüssel uf Vertraue. Künftigi Quantecomputer chönnted mitgschnitteni Brief uftue.
+ch_safe_5	Kein externe Fachmaa hät de Messenger prüeft. Für ächti Atomcodes bitte wiiter s rot Telefon bruuche.
+ch_off_pc	De Messenger isch am PC usgschaltet.
+ch_missing	De PC bütet de Messenger nöd aa. Er bruucht Version 2.5.8 oder neuer, e verschlüssleti Verbindig und de iigschaltet Messenger i de Iistellige.
+ch_note_one	Neui Nachricht
+ch_note_from	Neui Nachricht vo %1$s
+ch_note_many	Neui Nachrichte: %1$s
+ch_wipe	Alli Nachrichte vernichte
+ch_wipe_ask	Alli Nachrichte uf dem Grät lösche? Es git keis Zrugg, au nöd für Spion.
+ch_earlier	Früeneri Nachrichte
+chat_note	Mäldig bi neue Nachrichte
+chat_note_off	Kei
+chat_note_some	Nume dass eini da isch
+chat_note_name	Wer schriibt
+chat_note_full	Au de Text
+chat_receipts	De andere zeige, was ich gläse han
+chat_secret	Neui Nachrichte verdecke (sträng gheim)
+chat_burn	Neui Nachrichte zerstöred sich nach em Läse
+chat_key_days	Neue Briefschlüssel nach
+chat_keep_days	Nachrichte uf dem Grät lösche nach
+ch_sync	Gliichi Iistellige uf allne Grät
+ch_sync_hint	Änderisch da en Iistellig, änderet si sich au uf de andere: im Messenger und bi allem, wo du une uswählsch. Design, Farbe, Aamäldige und Ordner bliibed immer bi jedem Grät. Zwüsched dim PC und sine Handys isch das ab Wärch aa (empfole), jedes andere Grät fröget dich eimal. Am Aafang gälted d Iistellige vo dem Grät, wo du das druf iischaltisch. Bruucht überall Version 2.9.7.
+ch_sync_ask	„%1$s“ wett uf allne Grät di gliiche Iistellige. Mit dem Grät mitmache? D Iistellige da chönd sich debii ändere, s Design nöd.
+ch_sync_new	Das Handy hät jetzt di gliiche Iistellige wie din PC. Design und Farbe bliibed da, wie si sind.
+ch_sync_ok	Guet, so laa
+ch_sync_undo	Rückgängig, nöd mitmache
+chat_sync_pick	Uswähle, was teilt wird
+chat_sync_pick_sub	Und luege, welli Grät mitmached
+ch_sync_yes	Mitmache
+ch_sync_no	Nei, merci
+ch_sync_in	Macht mit
+ch_sync_wait	Wartet det uf dis Ja
+ch_sync_out	Macht nöd mit
+ch_sync_invite	Fröge
+chat_sync_what	Us em Messenger teilt
+chat_sync_more	Us de übrige Iistellige teilt
+ch_sync_more	Näbed em Messenger chönd jetzt au di übrige Iistellige überall gliich sii, zum Biispiel die für de Änderigsverlauf und d Updates. Teilt si scho es anders Grät, gälted da dem sini Iistellige.
+ch_sync_more_yes	Übrigi Iistellige dezuenää
+ch_sync_need	Das lauft über de Messenger. Mach en PC uf, wo de Messenger iigschaltet hät.
+ch_sync_groups	Gruppe vo jedem Grät us ändere
+ch_sync_sent	D Änderig gaat a „%1$s“, wo d Gruppe aagleit worde isch, und gilt, sobald si det aachunnt.
+ch_safe_6	Bi gliiche Iistellige uf allne Grät säged sich di beteiligte Grät iri Iistellige, versiglet wie jedi Nachricht. Ohni es Ja uf em Grät sälber macht keis mit. Wer mitmacht, chan aber au für di andere öppis ändere, zum Biispiel, wänn alti Nachrichte glöscht werded.
+ch_day_1	1 Tag
+ch_shut	De Schlüsselbund git de Schlüssel zu dine Chats grad nöd use. Entsperr s iPhone und mach d App namal uf. Verlore isch nüt.
+chat_shots	Kei Screenshots vo Chats
+chat_shade	Chats i de App-Übersicht verdecke
+net_ask	Android fröget naa, bevor en App Grät i dim Heimnetz dörf erreiche. Ohni die Erlaubnis findt d App din PC dihei nöd.
+net_state_offline	Sit %s kei Internet. D Spiel laufed wiiter.
+net_good	De PC isch offline gsi, aber alles guet
+net_good_sub	D Spiel händ nöd emal öppis gmerkt.
+net_partly	De PC isch offline gsi, und Steam hät öppis verpasst
+net_partly_sub	Steam hät blinzlet. D App nöd.
+net_unsure	De PC isch offline gsi, und Steam seit nüt dezue
+net_unsure_sub	Nöd alles hät sich la naaprüefe.
+net_off_for	%s offline
+net_li_games	Spiel sind wiitergloffe: %s
+net_li_time_ok	Spielziit isch bi Steam aachoo
+net_li_time_wait	Spielziit, wo Steam no nöd gmäldet hät, Spiel: %s
+net_li_time_missing	Spielziit, wo nöd aachoo isch, Minute: %s
+net_li_time_unsure	Spielziit nöd nachprüefbar, Spiel: %s
+net_li_time_short	Z churz, zum d Spielziit naamässe
+net_li_time_nokey	Spielziit nöd prüeft: kein Steam-Web-API-Schlüssel
+net_li_ach_ok	Achievements aachoo: %s
+net_li_ach_wait	Achievements no underwägs: %s
+net_li_ach_missing	Achievements nöd aachoo: %s
+net_li_ach_unsure	Achievements nöd nachprüefbar: %s
+net_li_catch_up	Was fählt, holt d App naa
+net_li_free	Free Packages hät gwartet und macht wiiter
+net_close	Alles klar
+net_checking	De PC isch offline gsi. Verglich mit Steam lauft …
+net_title	Internet-Usfall
+net_group	Internet und IP-Adrässe
+net_read	Als gläse markiere
+net_hist	Bisherigi Usfäll
+net_hist_none	No kein Usfall ufgschribe.
+net_hist_count	Usfäll
+net_hist_total	Zäme offline
+net_hist_long	Längschte Usfall
+net_hist_off	De PC schriibt grad nüt uf. De Schalter findsch im PC-Programm i de Iistellige under Cache.
+net_hist_all	Alli zeige
+net_res_good	alles aachoo
+net_res_partly	öppis hät gfählt
+net_res_unsure	nöd nachprüefbar
+net_res_checking	wird no vergliche
+net_ip_title	IP-Adrässe
+net_ip_pc	PC
+net_ip_phone	Das Handy
+net_ip_wifi	WLAN
+net_ip_lan	Netzwärchkabel
+net_ip_home	Heimnetz
+net_ip_mobile	Mobilfunk
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Andere Adapter
+net_ip_public	Im Internet
+net_ip_hint	„Im Internet“ isch d Adrässe, wo Websiite gsehnd. Mit eme VPN ghört si em VPN-Server und nöd em eigene Aaschluss. Di andere Adrässe gälted nume im eigene Netz. Aatippe kopiert en Adrässe.
+net_ip_none	nöd gfunde
+net_ip_copied	Adrässe kopiert
+net_ip_ask	Adrässe im Internet usefinde (fröget Cloudflare)
+net_ip_share	Adrässe vo dem Handy am PC zeige
+net_old_pc	Defür bruuchts s PC-Programm v2.8.5 oder neuer.
+pf_title	Verloreni 100 %%
+pf_hint	En Entwickler liferet Achievements naa, und es lengscht fertigs Spiel gheit still und liisli under 100 %%. S Programm merkt sich dini perfekte Spiel, vergliicht si mit Steam und seit dir Bscheid. Mit eme Web-API-Key wird Steam diräkt gfröget; ohni Key werded nume d Dateie vom Steam-Client uf dem PC gläse, dänn fallt mängi Änderig erscht spaat uf.
+pf_sum	Mit 100 %%: %1$s, verlore: %2$s
+pf_none	Kei Spiel hät sini 100 %% verlore. D Entwickler tüend aaständig.
+pf_never	No nöd nachegluegt. Bim erschte Mal merkt sich s Programm nume, was hüt 100 %% hät; alles nachher wird gmäldet.
+pf_look	Jetzt naaluege
+pf_looking	Fröge Steam nach dine perfekte Spiel …
+pf_net	Steam hät nöd gantwortet. Spöter namal.
+pf_hidden	Steam zeigt gar kei freigschalteti Achievements. Isch s Profil privat? Es isch nüt veränderet worde.
+pf_unlock	Wider freischalte
+pf_ask	Em Erfolg-Modus übergää: %1$s. Er schaltet di fählende Achievements würkli bi Steam frei, sofort, wänn er lauft, susch bim nächschte Start.
+pf_what_new	Neui Achievements
+pf_what_gone	Zruggsetzt
+pf_what_old	Scho vorher offe
+pf_state_back	Wider 100 %% sit %1$s
+pf_state_free	Bim Erfolg-Modus
+pf_state_wait	Wartet bis %1$s
+pf_state_hand	Wartet uf dich
+pf_checked	Zletscht nachegluegt: %1$s
+pf_mute	Zu dem Spiel nüt meh mälde
+pf_unmute	Das Spiel wider mälde
+pf_muted	stumm
+hide_title	Usbländeti Spiel
+hide_btn	Spiel usblände
+hide_back	Wider iiblände
+hide_back_all	Alli wider iiblände
+hide_none	Es isch kei Spiel usbländet.
+hide_count	Usbländet: %1$d
+hide_hint	Die Spiel fähled i de Lischte. Si laufed und zelled trotzdem wiiter, solang i de PC-Iistellige nüt anders staat.
+nw_title	Neuigkeite vo dine Spiel
+nw_game	Neuigkeite zu dem Spiel
+nw_look	Jetzt naaluege
+nw_read_all	Alles als gläse markiere
+nw_unread	Nume Ungläsnigs
+nw_stars	Nume Spiel mit Stärn
+nw_all	Alles
+nw_patch	Patchnotes
+nw_news	Neuigkeite
+nw_press	Prässe
+nw_web	Uf Steam uftue
+nw_star	Dem Spiel en Stärn gää
+nw_unstar	Stärn wäggnää
+nw_mark_read	Als gläse markiere
+nw_mark_unread	Als ungläse markiere
+nw_sum	Biiträg: %1$s, ungläse: %2$s
+nw_progress	Bis jetzt gfrögeti Spiel: %1$s vo %2$s
+nw_reading	Frög Steam: %1$s vo %2$s …
+nw_empty	Da isch no nüt. E grossi Bibliothek bruucht ein bis zwei Täg, bis jedes Spiel eimal draa gsi isch. „Jetzt naaluege“ fangt mit de Spiel aa, wo du spilsch.
+nw_none	Steam hät kei Neuigkeite zu dem Spiel.
+nw_loading	Lade de Text …
+nw_no_text	Zu dem Biitrag git s da kein Text. D Siite uf Steam zeigt en.
+nw_cut	De Biitrag isch länger. De Rescht staat uf Steam.
+nw_err_net	Steam isch nöd erreichbar, neue Versuech folgt
+nw_err_busy	Steam git grad kei Uskunft, s Programm wartet en Wiili
+nw_err_changed	Steam git en anderi Antwort als erwartet
+sp_sale	Inventar verchaufe
+sp_state	%1$s vo %2$s iigstellt
+sp_next	nächschts i %1$s
+sp_rest	macht Pause, wiiter i %1$s
+sp_full	wartet uf dich: %1$s Aagebot i de Steam-App bestätige, wiiter gaat s under %2$s
+sp_held	pausiert
+sp_left	no öppe %1$s
+sp_hold	Pausiere
+sp_go_on	Wiiter
+sp_every	eis alli %1$s s
+sp_title	Tämpo
+iv_title	Für Fründe unsichtbar
+iv_show	Jetzt zeige
+iv_hide	Wider verstecke
+iv_unsure	(Steam bestätiget s nöd.)
+iv_st_idle	Parat: Din Status wächslet, sobald öppis idlet.
+iv_st_busy	Din Status wird grad gänderet …
+iv_st_hidden	Vor dine Fründe versteckt. Steam-Status: %1$s.
+iv_st_back	De alt chunnt i %1$s s zrugg.
+iv_st_skip	Du wirsch zeigt, bis de Lauf verbii isch. Bim nächschte wirsch wider versteckt.
+iv_why_unknown	Steam verraatet din jetzige Status nöd, also isch nüt versteckt worde: Niemer chönnt en zrugghole. Wähl für nachher en feschte Status.
+iv_why_refused	Steam hät de Status nöd übernoo. Dini Fründe gsehnd d Spiel villicht.
+iv_why_open	Steam isch nöd erreichbar gsi, zum din Status ändere. Dini Fründe gsehnd d Spiel villicht.
+iv_why_stuck	Din Steam-Status hät sich nöd la zruggstelle. Wähl i de Fründeslischte bitte sälber %1$s.
+iv_s_invisible	Unsichtbar
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Nöd da
+iv_s_busy	Beschäftiget
+pay_title	Zalti Priis
+pay_hint	List dini eigeti Chaufhistorie bi Steam, demit de Priis pro Stund mit dem rächnet, was du würkli zalt häsch. Defür bruuchts de Web-Login (sessionid und steamLoginSecure). S Programm list nume: Es chauft nüt, git nüt zrugg, und d Lischte bliibt uf dem PC.
+pay_never	D Chaufhistorie isch no nöd iigläse worde.
+pay_look	Chaufhistorie iiläse
+pay_looking	Chaufhistorie wird gläse …
+pay_sum	%1$s usggää · Priis bekannt bi %2$s Spiel
+pay_refunded	%1$s zruggzalt
+pay_per_hour	%1$s pro gspilti Stund
+pay_unknown	%1$s Näme keim Spiel zuegordnet
+pay_err_login	Steam erkännt de Web-Login nöd. Bitte i de Iistellige neu aamälde (sessionid und steamLoginSecure).
+pay_err_page	D Siite vo Steam gseet anders us als erwartet. Di bis jetzt gläsene Chäuf bliibed erhalte.
+pay_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.
+pay_err_other	De Web-Login ghört zu eme andere Steam-Konto als die Bibliothek.
+pay_refundable	Rückgab möglich
+pay_state_until	Rückgab bis %1$s
+pay_state_back	Zruggzalt
+pay_state_unknown	Spiel nöd gfunde
+pay_state_none	Kei Spiel vo mir
+pay_state_extra	Extra zu %1$s
+pay_kind_gift	Gschänk für öpper
+pay_kind_ingame	Im Spiel kauft
+pay_checked	Zletscht nachegluegt: %1$s
+pay_phone	Was du kauft häsch und was es koschtet hät, gaat dänn vo dem PC a die Handys, nume über di verschlüsslet Leitig. Zaligsdate werded weder gläse no gschickt.
+cw_title	Chartewächter
+cw_next	Nächschte Blick: %1$s
+cw_soon	De erscht Blick chunnt i es paar Minute.
+cw_none_new	Sit em letschte Blick kei neui Sammelcharte.
+cw_why_play	Startet, sobald Spielziit und Achievements fertig sind.
+cw_why_schedule	Wartet uf de Ziitplan.
+cw_why_refund	Wartet: Die Spiel chan me no zruggää.
+cw_why_few	Wartet, bis %1$s Charte offe sind.
+cw_why_stopped	Vo Hand gstoppt: Die Spiel händ Pause, bis neui Charte dezuechömed oder du sälber startisch.
+cw_checked	Zletscht nachegluegt: %1$s
+cw_off	Us. Iischalte chasch en i de Iistellige vom PC, under Sammelcharte.
+wp_sum	%1$s Spiel, %2$s im Aagebot, %3$s passed
+wp_until	bis %1$s
+wp_today	Hüt: %1$s
+wp_low_ever	Tüüfschtpriis vo allne Ziite: %1$s
+wp_low_seen	Tüüfschtpriis, gsee sit %1$s: %2$s
+wp_col_low	Tüüfschtpriis
+wp_set	Wunschpriis
+wp_most	Höchschtens
+wp_cut	Ab dem Rabatt i %%
+wp_at_low	Bim Tüüfschtpriis
+wp_mute	Zu dem Spiel nie öppis mälde
+wp_own_hint	Eis devo langet, 0 heisst: zellt nöd. Es Spiel mit eigenem Wunsch folgt nüme de Regle für alli Spiel.
+wp_clear	Wunsch entferne
+wp_silent	stumm
+wp_show_all	Alli
+wp_show_sale	Im Aagebot
+wp_show_fits	Passt
+wp_show_own	Mit Wunsch
+wp_title	Wunschlischte und Aagebots-Alarm
+wp_look	Jetzt prüefe
+wp_looking	lade Wunschlischte und Priis …
+wp_err_net	Wunschlischte hät nöd chöne glade werde (Netzwärch?).
+wp_err_empty	Wunschlischte isch läär oder privat – i Steam › Profil › Privatsphäre öffentlich stelle oder en Web-API-Key iiträge.
+wp_err_noid	Kei SteamID64 gfunde – bitte i de Iistellige iiträge.
+wp_checked	Zletscht nachegluegt: %1$s
+wp_phone	D Lischte chunnt vo dim PC, immer über di verschlüsslet Leitig. S Handy speicheret nüt devo. Kauft wird nie öppis.
+sv_title	Spielständ
+sv_off	S automatisch Sichere isch us. Iischalte chasch es i de Iistellige vom PC.
+sv_show_all	Alli
+sv_show_auto	Automatisch
+sv_show_hand	Vo Hand
+sv_count	Sicherige: %1$s, devo automatisch: %2$s
+sv_files	Dateie: %1$s
+sv_none	Es git no kei Sicherige.
+sv_one	Das Spiel jetzt sichere
+sv_now	Gänderets jetzt sichere
+sv_running	Spielständ werded gsicheret …
+sv_waits	Wartet druf, dass du öppis spilsch.
+sv_cannot	Uf dem System verraatet Steam nöd, welles Spiel lauft. Gsicheret wird da nume über de Chnopf.
+sv_result	Gsicheret: %1$s (%2$s), unveränderet: %3$s
+sv_problems	Problem: %1$s
+sv_tag_auto	Automatisch
+sv_tag_manual	Sicherig
+sv_tag_before	Vor Zruggspile
+sv_err_nosteam	Steam-Ordner nöd gfunde.
+sv_playing	Grad lauft es Spiel. Gsicheret wird, wänn du ufhörsch.
+sv_err_failed	D Sicherige händ nöd chöne gläse oder gschribe werde. Warum, staat im Protokoll am PC.
+sv_phone	Vom PC chömed nume Näme, Date und Grössene, immer über di verschlüsslet Leitig, nie e Datei. Zruggspile chasch e Sicherig nume am PC sälber.
+sl_title	Steam-Level
+sl_goal	Ziil
+sl_goal_next	S nächscht Level
+sl_goal_ten	De nächscht voll Zähner (neui Vitrine)
+sl_goal_own	Es eigets Level
+sl_own	Mis Ziil: Level
+sl_look	Jetzt bi Steam naaluege
+sl_prices	Billigeri Sets sueche
+sl_reading	Fröge Steam nach dim Level …
+sl_now	Level %1$s · %2$s XP
+sl_left	No %1$s XP bis Level %2$s
+sl_pace	+%1$s XP i %2$s Täg
+sl_when	bi dem Tämpo Level %1$s am %2$s
+sl_gives	Level %1$s heisst: %2$s Plätz meh i de Fründeslischte als mit Level 0, Vitrine: %3$s, Booster-Packs %4$s %% hüüfiger.
+sl_from	%1$s Abzeiche: %2$s XP us Charte, %3$s XP us Glanzcharte, %4$s XP us allem andere
+sl_rare	Dis sältenschts Abzeiche: %1$s, das händ nume %2$s Lüüt
+sl_need	Für Level %1$s fählendi Abzeiche-Stufe: %2$s
+sl_reached	Level %1$s isch erreicht.
+sl_plan	I de Lischte: %1$s, devo %2$s ganz ohni Chauf. Chöschte: %3$s. Demit bisch Level %4$s.
+sl_held	Da hört d Lischte a dinere Usgabegränze uf.
+sl_opened	Sets, wo iri Siite bi Steam scho offe gsi isch: %1$s. Vor em nächschte Chauf werded si neu gläse, demit nüt doppelt kauft wird.
+sl_unknown	Sets, wo iri Priis no niemer kännt: %1$s. Drunder chan es billigers sii.
+sl_first	Dini Charte sind no nöd iigläse. Das macht „Billigeri Sets sueche“.
+sl_login	Für de Wäg über Charte bruuchts dini Aamäldig bi de Websiite vo Steam am PC (Gratis-Pakete-Register).
+sl_free	nüt z chaufe, bi Steam herstelle
+sl_old	Priis isch alt
+sl_err_noid	Es isch nöd bekannt, um welles Steam-Konto s gaat. Träg dini SteamID64 ii (Iistellige → Konto).
+sl_err_key	Steam nimmt de Web-API-Schlüssel nöd aa.
+sl_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.
+sl_err_private	Steam zeigt für das Konto kei Abzeiche. S Profil mues öffentlich sii.
+sl_err_nokey	Defür bruucht s din Steam-Web-API-Schlüssel (Iistellige → Konto).
+ck_title	Steam-Check
+ck_hint	Steam baut sini Siite mängisch um, ohni öppis z säge, und dänn bliibt i dem Programm öppis läär. De Check stellt Steam jedi Frag, wo s Programm susch au stellt, und seit dir, welli Antwort anders worde isch. Er list nume: Es wird nüt kauft, verchauft oder abgholt.
+ck_look	Jetzt prüefe
+ck_copy	Bricht kopiere
+ck_running	Steam wird gfröget …
+ck_step	Frag %1$s vo %2$s: %3$s
+ck_sum_good	%1$s vo %2$s Antworte sind wie erwartet
+ck_sum_changed	anders worde: %1$s
+ck_sum_trouble	ohni bruuchbari Antwort: %1$s
+ck_sum_skipped	nöd gfröget: %1$s
+ck_col_uses	Wer das bruucht
+ck_col_good	Zletscht i Ornig
+ck_slow_tag	langsam
+ck_s_new	No nöd gfröget
+ck_p_price	Priis im Shop
+ck_p_search	Suechi nach Gratis-Spiel
+ck_p_market	Priis uf em Märt
+ck_p_library	Dini Spiel mit Stunde
+ck_p_level	Dis Level und dini Abzeiche
+ck_p_friends	Dini Fründeslischte
+ck_p_history	Din Chaufverlauf
+ck_p_badges	Dini Abzeichesiite mit Charte
+ck_s_ok	Wie erwartet
+ck_s_changed	Steam antwortet anders
+ck_s_down	Steam hät e Störig
+ck_w_changed	Steam hät wahrschiinlich öppis umbaut. Was die Antwort bruucht, bliibt villicht läär, bis es es Update vom Programm git. De kopiert Bricht hilft bim Flicke.
+ck_w_down	De Fähler liit bi Steam. Vor allem am Ziischtig macht Steam Wartig a de Server.
+ck_g_public	Für jede offe
+ck_g_key	Mit dim Web-API-Key
+ck_g_login	Mit dinere Aamäldig uf de Websiite vo Steam
+ck_at	Zletscht nachegluegt: %1$s
+ck_phone	D Siite zeigt nume, welli Antworte wie erwartet sind, nie, was drin staat.
+sh_title	Screenshots
+sh_off	S automatisch Kopiere isch us. Iischalte chasch es i de Iistellige vom PC.
+sh_show_all	Alli
+sh_show_open	No nöd kopiert
+sh_show_saved	Kopiert
+sh_count	I Steam: %1$s, devo kopiert: %2$s
+sh_kept	I Steam glöscht, aber no als Kopie da: %1$s
+sh_none	Es git no kei Screenshots. I eme Spiel macht Steam mit F12 eine.
+sh_now	Neui Bilder jetzt kopiere
+sh_running	Screenshots werded kopiert …
+sh_result	Kopiert: %1$s (%2$s)
+sh_problems	Problem: %1$s
+sh_sum	Screenshots i Steam: %1$s, devo kopiert: %2$s
+sh_err_nosteam	Steam-Ordner nöd gfunde.
+sh_err_account	Es isch nöd klar, zu wellem Steam-Konto d Bilder ghöred. Bitte träg dini SteamID i de Iistellige ii.
+sh_on	Din PC kopiert neui Screenshots vo sälber.
+sh_err_full	S Laufwärch für d Kopie isch fascht voll, drum wird nüt meh kopiert.
+sh_err_failed	D Screenshots händ nöd chöne kopiert werde. Warum, staat im Protokoll am PC.
+sh_phone	Vom PC chömed nume Näme, Aazahl, Datum und Grössi. Chliini Vorschaubilder chasch am PC under „Handy-Färnbedienig“ erlaube.
+sh_phone_pics	Vom PC chömed nume chliini Vorschaubilder, über di verschlüsslet Leitig, und das Handy speicheret si nöd. Di grosse bliibed am PC.
+sh_no_pics	Din PC bhaltet d Bilder für sich. Chliini Vorschaubilder chasch det under „Handy-Färnbedienig“ erlaube.
+rm_title	Platz schaffe
+rm_look	Jetzt naaluege
+rm_reading	Installierti Spiel werded gläse …
+rm_all_drives	Alli Laufwärch
+rm_drive	%1$s: %2$s frei vo %3$s
+rm_need	%1$s fähled bis %2$s
+rm_fine	nüt mues wägg, %1$s sölled frei sii
+rm_left	Reschte: %1$s
+rm_picks	markierti Spiel: %1$s (%2$s)
+rm_short	das sind immer no %1$s z wenig
+rm_pick	Chönnt wägg
+rm_never	Nie vorschlaa
+rm_again	Wider vorschlaa
+rm_played	Zletscht würkli gspilt
+rm_hours	Eigeni Stunde
+rm_backup	Spielstand-Backup
+rm_backup_none	keis
+rm_date_lately	i de letschte 2 Wuche
+rm_date_idled	unbekannt, sithär gidlet
+rm_date_none	nie, sowiit bekannt
+rm_err_nosteam	Steam-Ordner nöd gfunde.
+rm_err_stopped	No nöd nachegluegt.
+rm_show_picks	Vorschlääg
+rm_show_could	Alles, was wägg chönnt
+rm_show_all	Alli installierte Spiel
+rm_keep_tool	Bliibt: Steam bruucht s
+rm_keep_running	Bliibt: lauft grad
+rm_keep_updating	Bliibt: wird aktualisiert
+rm_keep_never	Bliibt: du wotsch es so
+rm_keep_recent	Bliibt: vor Churzem gspilt
+rm_keep_fresh	Bliibt: neu, no nöd probiert
+rm_keep_hours	Bliibt: vil eigeni Stunde
+rm_keep_small	Bliibt: z chlii, bringt nüt
+rm_on	Din PC beobachtet sini Laufwärch.
+rm_off	Din PC beobachtet sini Laufwärch nöd. Das laat sich i sine Iistellige iischalte.
+rm_err_failed	D Laufwärch händ sich nöd la läse. Warum, staat im Protokoll am PC.
+rm_phone	Din PC schickt d Näme vo sine Laufwärch, de frei Platz und pro Spiel Name, Grössi, eigeni Stunde, letschts Spile und Spielstand-Backup. Kei Ordner, und das Handy speicheret nüt devo. Deinstalliert wird nume am PC, und zwar vo Steam.
+dy_title	Spieltagebuech
+dy_look	Ächti Stunde neu usrächne
+dy_reading	Di ächte Stunde werded usgrächnet …
+dy_failed	D Stunde vo dinere Bibliothek sind no nöd da. Lad am PC d Spiellischte und lueg dänn namal nache.
+dy_off	S Tagebuech isch usgschaltet, es wird nüt mitgschribe.
+dy_watch	Uf dem System verraatet Steam nöd, welles Spiel lauft, drum laand sich kei Sitzige mitschriibe. Di ächte Stunde vo de Bibliothek gönd trotzdem.
+dy_now	Lauft grad: %1$s, sit %2$s Uhr (%3$s)
+dy_since	S Tagebuech lauft sit %1$s.
+dy_empty	I dere Ziit nüt sälber gspilt.
+dy_sum	Sälber gspilt: %1$s
+dy_days	Täg mit Spile: %1$s
+dy_most	längschti Sitzig: %1$s
+dy_before	im gliiche Ziitruum devor: %1$s
+dy_library	Dini ganz Bibliothek: Steam seit %1$s h, devo sind %2$s h gidlet, übrig bliibed %3$s h würkli gspilt.
+dy_unknown	Idle vor em %1$s isch nöd bekannt und zellt als gspilt.
+dy_sessions	Sitzige
+dy_longest	Längschti Sitzig
+dy_last	Zletscht gspilt
+dy_own	Ächti Stunde gsamt
+dy_idled	Devo gidlet
+dy_steam	Stunde bi Steam
+dy_played	Gspilt
+dy_period_today	Hüt
+dy_period_week	7 Täg
+dy_period_month	30 Täg
+dy_period_year	Es Jahr
+dy_period_all	Alles
+dy_show_games	Spiel
+dy_show_days	Täg
+dy_show_sessions	Sitzige
+dy_show_library	Ächti Stunde vo de Bibliothek
+dy_phone	Din PC schickt, wänn du welles Spiel wie lang gspilt häsch, und d Stunde vo dinere Bibliothek. Das Handy speicheret nüt devo. Lösche chasch Sitzige nume am PC.
+tr_title	Trophäeschrank
+tr_points	Di sältenschte Achievements vo dinere ganze Bibliothek. Steam seit, wie vil Prozänt vo allne Spiler jedes devo händ. Je sältener, deschto meh Pünkt: 1 Punkt, wänn s jede hät, 100 Pünkt bi 1 %%, 1000 Pünkt ab 0,1 %% abwärts.
+tr_look	Jetzt bi Steam naaluege
+tr_reading	Steam wird gfröget …
+tr_progress	Steam wird gfröget: %1$s vo %2$s Spiel
+tr_at	Stand: %1$s.
+tr_never	Steam isch no nöd gfröget worde.
+tr_sum	Achievements: %1$s · Pünkt: %2$s · Spiel: %3$s · devo uf 100 %%: %4$s
+tr_first	bis %1$s
+tr_step	%1$s bis %2$s
+tr_left_out	Dur d Optione wägglaani Spiel: %1$s
+tr_empty	Da staat no nüt.
+tr_own	Nume Spiel ohni Hilf vo dem Programm
+tr_own_hint	Laat jedes Spiel wägg, wo de Achievements-Modus je drin gloffe isch oder won er abgschlosse hät, sowiit sich s Programm erinneret.
+tr_rare	Sälte (bis 5 %%)
+tr_rarest	S sältenschte
+tr_col_points	Pünkt
+tr_show_rarest	Sältenschti Achievements
+tr_show_games	Spiel
+tr_show_news	Zletscht dezuechoo
+tr_err_nokey	Defür bruucht s din Steam-Web-API-Schlüssel (Iistellige → Konto).
+tr_err_noid	Es isch nöd bekannt, um welles Steam-Konto s gaat. Träg dini SteamID64 ii (Iistellige → Konto).
+tr_err_nogames	D Bibliothek isch no nöd glade.
+tr_err_key	Steam nimmt de Web-API-Schlüssel nöd aa.
+tr_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.
+tr_err_limit	Steam hät für de Momänt gnueg Frage. I 15 Minute gaat s wiiter.
+tr_err_changed	Steam antwortet, seit aber nüme, wie sälte d Achievements sind.
+tr_err_private	Steam zeigt kei Achievements. Stell "Spieldetails" i dine Steam-Privatsphäre-Iistellige uf öffentlich.
+tr_phone	Din PC fröget Steam und schickt d Lischte. Das Handy speicheret nüt devo.
+pl_title	Stapel vo de Schand
+pl_look	Neu usrächne
+pl_reading	De Stapel wird zellt …
+pl_failed	D Stunde vo dinere Bibliothek sind no nöd da. Lad am PC d Spiellischte und lueg dänn namal nache.
+pl_empty	De Stapel isch läär. Entweder bisch fertig, oder du zellsch nöd ehrlich.
+pl_sum	Spiel uf em Stapel: %1$s, Reschtziit: %2$s
+pl_unknown	ohni bekannti Ziit: %1$s
+pl_pace	bi %1$s h pro Wuche duuret das %2$s
+pl_never	bi dim jetzige Tämpo: nie
+pl_trend	sit %1$s: %2$s Spiel
+pl_share	Gschafft: %1$s %%
+pl_no_times	No sind kei Durespilziite bekannt. Träg i de Iistellige vo de Bibliothek en gratis IGDB-Schlüssel ii, oder tipp d Ziit per Rächtsklick uf es Spiel sälber ii.
+pl_order	Reihefolg: %1$s. Ändere chasch si i de Iistellige.
+pl_own	Eigeni Stunde
+pl_need	Durespilziit
+pl_left	Reschtziit
+pl_played	Zletscht würkli gspilt
+pl_mark	Stand setze …
+pl_date_lately	i de letschte 2 Wuche
+pl_date_idled	unbekannt, sithär gidlet
+pl_date_none	nie, sowiit bekannt
+pl_order_near	Am wiitischte gspilt zerscht
+pl_order_short	Am schnällschte fertig zerscht
+pl_order_old	Am längschte am Warte zerscht
+pl_order_long	Gröschti Bröcke zerscht
+pl_show_next	Was als Nächschts durespile
+pl_show_all	Alli Spiel
+pl_state_new	Nie aaglanget
+pl_state_going	Spil ich grad
+pl_state_stalled	Liggeblibe
+pl_state_done	Duregspilt
+pl_state_full	Gmeischteret
+pl_state_dropped	Ufggää
+pl_state_endless	Hört nie uf
+pl_state_auto	Automatisch beschtimme
+pl_phone	Din PC schickt, welli Spiel du nie aaglanget oder nie fertig gspilt häsch und wie lang si duure würded. Das Handy speicheret nüt devo.
+dn_title	Steam-Downloads
+dn_look	Jetzt naaluege
+dn_failed	D Download-Dateie vo Steam händ sich nöd la läse.
+dn_none	Alles aktuell, Steam hät nüt z lade.
+dn_open	Offe: %1$s
+dn_of	%1$s vo %2$s
+dn_left	no %1$s
+dn_off	Niemer bhaltet d Downloads im Aug; das isch i de Iistellige usgschaltet.
+dn_wait	Macht Platz für d Downloads vo Steam
+dn_way_on	S Idle macht Platz.
+dn_way_until	Spöteschtens bis %1$s Uhr.
+dn_way_now	Jetzt Platz mache
+dn_way_stop	Wiiter idle
+dn_held_now	Steam wartet, will öppis lauft.
+dn_rule_yes	Steam dörf lade, während es Spiel lauft.
+dn_rule_no	Steam ladt nöd, während es Spiel lauft. Erlaube chasch es i Steam under Iistellige, Downloads.
+dn_rule_hours	Updates nume zwüsched %1$s und %2$s Uhr.
+dn_rule_limit	I Steam uf %1$s begränzt.
+dn_done_sum	Fertig: %1$s · %2$s insgsamt · am gröschte: %3$s (%4$s)
+dn_done_none	Sit em Aafang vo dere Lischte isch no nüt fertig worde.
+dn_state_running	Ladt
+dn_state_unpacking	Wird installiert
+dn_state_held	Zruggghalte: Es lauft öppis
+dn_state_waiting	Wartet
+dn_state_paused	I Steam aaghalte
+dn_planned	Vo Steam planet für %1$s
+dn_install	Neu
+dn_update	Update
+dn_phone	Din PC schickt d Näme und Grössene vo dem, was Steam ladt und glade hät. Das Handy speicheret nüt devo.
+go_title	Nüme z chaufe
+go_hint	Spiel vo dir, wo us em Shop vo Steam verschwunde sind. Du bhaltisch si und chasch wiiterspile, aber susch chan si det niemer meh chaufe. Steam seit nöd, wänn das gsi isch. S Datum isch drum de Tag, wo s dem Programm ufgfalle isch.
+go_look	Jetzt bi Steam naaluege
+go_reading	Steam wird gfröget …
+go_progress	Steam wird gfröget: %1$s vo %2$s Spiel
+go_at	Stand: %1$s.
+go_never	Steam isch no nöd gfröget worde.
+go_empty	Da staat no nüt.
+go_sum	Nüme z chaufe: %1$s vo %2$s Spiel.
+go_waiting	Fähled grad, en zweite Blick entscheidet: %1$s.
+go_since	Sit
+go_before	vor em %1$s
+go_wish	uf dinere Wunschlischte
+go_show_all	Alli
+go_show_news	Zletscht bemerkt
+go_state_unsold	Nüme im Verchauf
+go_state_page	Shopsiite wägg
+go_state_region	Nöd i dim Land
+go_state_back	Wider z chaufe
+go_err_nogames	D Bibliothek isch no nöd glade.
+go_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.
+go_err_limit	Steam hät für de Momänt gnueg Frage. I 15 Minute gaat s wiiter.
+go_err_changed	De Shop vo Steam seit grad fascht nüt zu dine Spiel oder dass di meischte wägg sind. Das isch zimli sicher en Ussetzer, drum isch nüt vermerkt worde.
+go_phone	Din PC fröget Steam und schickt d Lischte. Das Handy speicheret nüt devo.
+ad_title	DLCs vo dine Spiel
+ad_hint	Zeigt, welli DLCs dine Spiel fähled, was si hüt choschted und welli im Aagebot sind. S Programm chauft nie öppis, es macht nume d Shopsiite uf.
+ad_progress	Steam wird gfröget: %1$s vo %2$s Spiel und DLCs
+ad_sum	Fählendi DLCs: %1$s i %2$s Spiel, devo %3$s im Aagebot.
+ad_sum_cost	Alli zäme: %1$s.
+ad_sum_save	Alli zäme: %1$s statt %2$s.
+ad_unsure	De PC weiss nöd, welli DLCs dir ghöred, will d Lizänzlischte vo Steam fählt. Drum stönd au welli i de Lischte, wo du scho häsch.
+ad_show_all	Alli fählende
+ad_show_sale	Im Aagebot
+ad_show_free	Gratis
+ad_show_news	Neu
+ad_show_games	Spiel
+ad_state_free	gratis
+ad_state_soon	aakündiget
+ad_state_off	nöd z chaufe
+ad_have	%1$s vo %2$s
+ad_left	Fähled
+ad_err_changed	De Shop vo Steam seit grad fascht nüt zu de DLCs. Das isch sehr wahrschiinlich en Ussetzer, drum bliibt di letscht bekannti Lischte staa.
+ln_title	Startoptione
+ln_hint	D Startoptione vo Steam für alli dini Spiel i einere Lischte, zum Läse, Ändere und Zrugghole. Si stönd nume uf dem PC, en neue PC fangt also ohni si aa. Steam schriibt die Datei bim Beände sälber, drum wartet en Änderig, bis Steam zue isch.
+ln_phone	Nume zum Läse: Startoptione chönd jedes Programm starte, drum änderet me si nume am PC. Passwörter und Schlüssel drin sind gschwärzt, usbländeti Spiel bliibed dusse.
+ln_look	Neu iiläse
+ln_reading	D Datei vo Steam wird gläse …
+ln_at	Stand: %1$s.
+ln_never	D Datei vo Steam isch no nöd gläse worde.
+ln_empty	Kei Spiel i dere Lischte.
+ln_sum	%1$s vo %2$s Spiel händ Startoptione
+ln_waits	Wartendi Änderige: %1$s. Si werded gschribe, sobald Steam zue isch.
+ln_waits_hand	Wartendi Änderige: %1$s. Beänd Steam und druck dänn „Jetzt schriibe“.
+ln_will	wird zu: %1$s
+ln_will_none	wird entfernt
+ln_show_set	Mit Startoptione
+ln_show_planned	Wartet
+ln_show_odd	Uffällig
+ln_hint_quote	es Aafüerigszeiche isch offe
+ln_hint_twice	es Wort staat doppelt da
+ln_hint_command	%%command%% fählt
+ln_hint_linux	würkt nume under Linux
+ln_err_nosteam	Steam-Ordner nöd gfunde.
+ln_err_noaccount	A dem PC hät sich no niemer bi Steam aagmäldet.
+ln_err_nofile	D Datei vo Steam mit de Startoptione fählt oder laat sich nöd läse.
+ln_err_changed	D Datei vo Steam gseet anders us als erwartet. Si isch nöd aaglanget worde.
+ln_err_write	D Datei vo Steam hät sich nöd la schriibe. Si isch unveränderet, d Änderig wartet wiiter.
+ln_err_running	Steam lauft no. Beänd s zerscht, susch überschriibt s d Änderig wider.
+pn_title	Spilerzaale
+pn_hint	Wie vil Mänsche uf de ganze Wält dini Spiel i dem Momänt spiled. Steam verraatet immer nume di aktuell Zahl. Was üeblich isch und de Höchschtwärt chömed us de eigene Notize vo dem Programm und werded drum mit jedem Tag besser.
+pn_look	Jetzt bi Steam naaluege
+pn_reading	Steam wird gfröget …
+pn_progress	Steam wird gfröget: %1$s vo %2$s Spiel
+pn_at	Stand: %1$s.
+pn_never	Steam isch no nöd gfröget worde.
+pn_empty	Da staat no nüt.
+pn_sum	Spiler grad: %1$s i %2$s vo dine Spiel.
+pn_sum_empty	Spiel ohni ei Mänscheseel: %1$s.
+pn_sum_alone	Spiel, wo din PC di ganz Community isch: %1$s.
+pn_waiting	Wiit wägg vom Üebliche, en zweite Blick entscheidet: %1$s.
+pn_usual	Üeblich
+pn_peak	Höchschtwärt
+pn_show_all	Alli
+pn_show_news	Zletscht bemerkt
+pn_state_crowd	Volls Huus
+pn_state_alive	Läbig
+pn_state_tiny	Chuum öpper
+pn_state_alone	Nume du
+pn_state_empty	Niemer
+pn_state_unknown	Steam zellt nöd mit
+pn_state_wake	Wachet uf
+pn_state_fall	Schlaft ii
+pn_err_nogames	D Bibliothek isch no nöd glade.
+pn_err_net	Steam hät nöd gantwortet. S Programm probiert s spöter namal.
+pn_err_limit	Steam hät für de Momänt gnueg Frage. I 15 Minute gaat s wiiter.
+pn_err_changed	Steam hät anders gantwortet, als das Programm s verstaat. Es probiert s spöter namal.
+pn_phone	Din PC fröget Steam und schickt d Lischte. Das Handy speicheret nüt devo.
+cf_title	Spielständ i de Steam-Cloud
+cf_hint	Vil Spiel legged iri Spielständ uf de Server vo Steam ab. Da gsehsch, um welli s gaat, wie vil Dateie und wie gross, au bi Spiel, wo du nöd installiert häsch. S Programm chan Kopie devo i en Ordner uf dem PC legge. Es list nume: I de Cloud wird nüt gänderet, glöscht oder ufeglade.
+cf_sum	I de Cloud: %1$s Spiel, %2$s Dateie, %3$s. Mit aktueller Kopie: %4$s.
+cf_progress	Wird kopiert: %1$s vo %2$s Spiel. %3$s
+cf_now	Neui Dateie jetzt kopiere
+cf_these	Dateie vo dem Spiel kopiere
+cf_copy	Kopie
+cf_none	no kei
+cf_new	%1$s, sithär gänderet
+cf_show_all	Alli Spiel
+cf_show_open	Ohni aktuelli Kopie
+cf_show_absent	Nöd installiert
+cf_show_gone	Nume no i mine Kopie
+cf_err_page	D Siite vo Steam gseht anders us als erwartet. S isch nüt veränderet worde.
+cf_err_failed	Bim Kopiere us de Steam-Cloud isch öppis schiefgange. Einzelheite stönd im Protokoll am PC.
+cf_phone	Handys gsehnd d Spiel mit Aazahl und Grössi vo de Dateie, nie Dateinäme oder Inhält. D Kopie landed immer uf em PC. Usblendeti Spiel bliibed dusse.
+jo_title	Merkzäddel
+jo_hint	Schriib uf, wo du ufghört häsch, gib em Spiel e Note und säg, öb du demit fertig bisch. D Notize bliibed im Ordner vo dem Programm und gönd nie a Steam.
+jo_empty	No kei Notize. Wähl „Alli“, suech dir es Spiel us und schriib di erscht.
+jo_sum	Spiel mit Notiz: %1$s
+jo_sum_rated	benotet: %1$s, im Schnitt %2$s
+jo_show_noted	Mit Notiz
+jo_show_pinned	Aagheftet
+jo_show_rated	Mit Note
+jo_show_open	Fertig, no ohni Note
+jo_text	Wo häsch ufghört? Was wotsch als Nächschts mache?
+jo_no_rating	Kei Note
+jo_pin	Obe aahefte
+jo_date	Datum iifüege
+jo_clear	Notiz und Note lösche
+jo_letters	%1$s vo %2$s Zeiche
+jo_show_all	Alli
+jo_note	Notiz
+jo_rating	Note
+jo_at	Gänderet
+jo_state	Stand
+jo_auto	Automatisch beschtimme
+jo_phone	Dini Notize liged uf dim PC. Das Handy zeigt si und speicheret nüt devo.
+jo_failed	De PC hät das nöd gspeicheret. Din Text staat no da: Kopier en, bevor du d Notiz neu uftuesch.
+jo_demo_1	Ufghört a de Brugg mit de zwei Wache. Als Nächschts: de Schlüssel im Chäller sueche.
+jo_demo_2	Vor em Boss speichere. Würkli.
+jo_demo_3	Duregspilt. S Änd macht kein Sinn, aber d Geisse: super.
+os_title	Spiel us andere Läde
+os_hint	Zeigt, was dir bi Epic, GOG, Amazon und andere ghört, und was devo du au uf Steam häsch oder det no wotsch chaufe. Gläse werded nume d Dateie vo de Launcher uf dem PC: kei Aamäldig, kei Internet, und det wird nüt veränderet.
+os_look	Jetzt neu iiläse
+os_reading	D Dateie vo de Launcher werded gläse …
+os_at	Stand: %1$s.
+os_never	Es isch no nüt iigläse worde.
+os_failed	S Iiläse isch fehlgschlage. Di alt Lischte bliibt.
+os_empty	Da staat no nüt.
+os_sum	%1$s Spiel us andere Läde, %2$s devo au uf Steam, %3$s uf dinere Steam-Wunschlischte.
+os_library	i dinere Bibliothek
+os_wish	uf dinere Wunschlischte
+os_maybe	wohl %1$s
+os_here	Installiert
+os_show_all	Alli
+os_show_steam	Au uf Steam
+os_show_wish	Uf de Steam-Wunschlischte
+os_show_only	Nume i andere Läde
+os_show_twice	I mehrere andere Läde
+os_show_here	Installiert
+os_state_ok	%1$s Spiel
+os_state_missing	uf dem PC nöd gfunde
+os_state_broken	grad nöd läsbar, %1$s Spiel vom letschte Mal
+os_phone	Din PC list d Dateie und schickt d Lischte. Das Handy speicheret nüt devo.
+cp_title	Programm zu dine Spiel
+cp_hint	Ufnaam, Spraachchat, Mod-Manager: Die Programm started, wänn du würkli spilsch, und gönd wider zue, wänn du fertig bisch. Spiel, wo nume gidlet werded, zelled nöd. Zuegmacht wird nume, was vo da gstartet worde isch.
+cp_no_watch	Uf dem System verraatet Steam nöd, welles Spiel lauft, drum startet nüt vo elei. Vo Hand chasch d Programm trotzdem starte.
+cp_paused	I de Iistellige usgschaltet: Es startet nüt vo elei.
+cp_more	und %1$s wiiteri
+cp_games_but	Alli Spiel usser %1$s
+cp_games_none	No keis Spiel gwählt
+cp_after	%1$s s spöter
+cp_state_running	lauft
+cp_state_ready	parat
+cp_state_off	us
+cp_when_start	Zäme mit em Spiel
+cp_when_stop	Nach em Spiel
+cp_end_leave	Offe laa
+cp_end_close	Höflich zuemache
+cp_end_force	Zuemache, im Notfall erzwinge
+cp_what_started	gstartet
+cp_what_there	isch scho gloffe
+cp_what_closed	zuegmacht
+cp_what_forced	mit Gwalt zuegmacht
+cp_what_stays	hät nöd wele zuegaa
+cp_what_missing	Datei oder Ordner nöd gfunde
+cp_what_denied	s System erlaubt s nöd
+cp_what_admin	verlangt Administratorrächt
+cp_what_args	i de Startoptione fählt es Aafüehrigszeiche
+cp_what_broken	isch nöd ufgange
+cp_games_all	Alli Spiel
+cp_past	Verlauf
+cp_state_waiting	wartet
+cp_state_failed	isch nöd ufgange
+cp_empty	No kei Programm. Dezuetaa werded si am PC under „Programm zu dine Spiel“.
+cp_phone	Dateie und Ordner bliibed uf dim PC. Das Handy chan es Programm aa- und usschalte, aber keis starte.
+mo_title	Workshop-Mods
+mo_hint	Welli vo dine Mods es Update händ und welli us em Workshop verschwunde sind. Verschwindet det en Mod, löscht Steam en früener oder spöter au vo dem PC. S Programm chan vorher Kopie vo dine Mods i en Ordner legge. Es kopiert nume, was Steam scho abeglade hät, und änderet nüt i de Ordner vo Steam.
+mo_sum	Uf dem PC: %1$s Mods für %2$s Spiel, %3$s. Us em Workshop verschwunde: %4$s. Mit aktueller Kopie: %5$s.
+mo_progress	Wird kopiert: %1$s vo %2$s Mods. %3$s
+mo_now	Neui Mods jetzt kopiere
+mo_this	De Mod kopiere
+mo_web	Workshop-Siite
+mo_none	Uf dem PC liged kei Mods us em Workshop. Mängi älteri Spiel legged iri i en eigene Ordner, die gseht s Programm nöd.
+mo_show_all	Alli Mods
+mo_show_gone	Verschwunde
+mo_show_waits	Update no nöd da
+mo_show_fresh	Früsch aktualisiert
+mo_show_since	Sit em letschte Spile gänderet
+mo_show_left	Nume no i mine Kopie
+mo_state_gone	verschwunde
+mo_state_unsure	grad nöd z finde
+mo_state_lost	verschwunde, au vo dem PC
+mo_state_waits	Update da, bi dir no nöd
+mo_state_fresh	früsch aktualisiert
+mo_state_unknown	no nöd gfröget
+mo_state_ok	aktuell
+mo_state_left	nüme abonniert
+mo_err_page	D Antwort vo Steam gseet anders us als erwartet. Es isch nüt veränderet worde.
+mo_err_doubt	Steam behauptet, alli dini Mods seged uf ein Schlag verschwunde. Das isch zimli sicher en Ussetzer, drum bliibt d Lischte, wie si gsi isch.
+mo_err_nosteam	Steam-Ordner nöd gfunde.
+mo_err_failed	Bim Kopiere vo de Mods isch öppis schief gange. Einzelheite stönd im Protokoll am PC.
+mo_phone	Handys gsehnd d Mods mit Stand und Grössi, nie en Ordner vo dem PC. D Kopie landed immer uf em PC. Usbländeti Spiel bliibed usbländet.
+road_title	Handy-Färnbedienig underwägs (ohni VPN)
+road_hint	Dihei redt d App diräkt mit em PC. Underwägs nimmt si s Poschtfach i dim eigene Cloudflare-Konto; läse chönd nume das Handy und de PC, was det duregaat.
+road_auto	Sälber wähle (empfole)
+road_home	Nume diräkt (Heimnetz oder VPN)
+road_only	Nume über s Poschtfach
+road_none	Am PC no nöd iigrichtet: Iistellige → „Dihei und underwägs“.
+road_ready	Das Handy kännt de Wäg und dörf us em Huus.
+road_direct	Diräkt verbunde.
+road_relay	Über dis Poschtfach verbunde.
+road_offline	S Poschtfach antwortet, de PC aber nöd. Er isch us oder hät kei Internet.
+road_key	De PC hät en neue Kopplingscode. Mach d App eimal dihei uf oder kopple de PC neu.
+road_limit	S gratis Tageslimit vo dim Poschtfach isch ufbruucht. Um Mitternacht (UTC) gaat s wiiter.
+road_gone	S Poschtfach isch wägg oder neu iigrichtet worde. Mach d App eimal dihei uf, dänn kännt si s neu. Oder scann am PC de QR-Code „Dihei und underwägs“.
+ng_title	Spieläbig
+ng_hint	Hak aa, wer hüt mitspilt, und d Lischte zeigt, was ihr alli händ. D App gseht nume, was Steam allne zeigt, und de Shop fröget si nach Spiel, nie nach Persone.
+ng_who	Wer spilt mit?
+ng_groups	Gspeichereti Gruppe
+ng_save	Gruppe speichere
+ng_save_name	Name vo de Gruppe
+ng_forget	Gruppe lösche
+ng_find	Fründ sueche
+ng_pick_one	Hak mindeschtens ein Fründ aa.
+ng_full	Meh als %s Fründe uf eimal gönd nöd.
+ng_unknown	Steam zeigt d Spiel vo %s nöd. Die Lüüt zelled da nöd mit, susch müesst d App raate.
+ng_kind	Was es chan
+ng_show	Wer s hät
+ng_played	Bis jetzt gspilt
+ng_sort	Reihefolg
+ng_no_max	Steam verraatet nöd, wie vil Lüüt in es Spiel passed. En Blick uf d Shopsiite chläärt das, bevor s alli installiert händ.
+ng_state_all	Alli händ s
+ng_state_share	Eis Exemplar langet
+ng_lacks	Fählt: %s
+ng_free_game	gratis
+ng_sum	Alli händ s: %1$s. Eis Exemplar langet: %2$s. Öpperem fählt s: %3$s.
+ng_left	Spiel, wo wäg de Gränze i de Iistellige wägglaa worde sind: %s.
+ng_reading_store	Fröge de Shop nach Spiel: %1$s vo %2$s …
+ng_reading_prices	Fröge de Shop nach Priise: %1$s vo %2$s …
+ng_draw	Spiel uslose
+ng_drawn	Hüt z Abig: %s.
+ng_copy	Als Text kopiere
+ng_copied	D Lischte liit i de Zwüschedablaag. Füeg si i öie Chat ii.
+ng_phone	Din PC liist das bi Steam, und Steam zeigt s allne. Das Handy speicheret nüt devo. Nume gspeichereti Gruppe bliibed, und die ligged uf em PC.
+ng_col_hours	Stunde zäme
+ng_col_reviews	Bewärtige
+ng_kind_any	Alli Mehrspiler-Spiel
+ng_kind_online	Online
+ng_kind_coop	Zäme (Koop)
+ng_kind_versus	Gägenand
+ng_kind_couch	Uf eim Sofa
+ng_kind_lan	Im lokale Netzwärk
+ng_show_any	Alles, was gaat
+ng_show_all	Alli händ s
+ng_show_share	Eis Exemplar langet
+ng_show_buy	Öpperem fählt s
+ng_played_any	Neu und bekannt
+ng_played_new	Neu für alli
+ng_played_known	Alli kännd s
+ng_sort_played	Meischti Stunde zäme
+ng_sort_fresh	Chuum Gspilts zerscht
+ng_sort_liked	Beschti Bewärtige zerscht
+ng_sort_name	Nach Name
+ng_sort_price	Günschtigschts zerscht
+ng_me	mir
+dialect	Dialäkt
+dialects	Dialäkt
+dialects_hint	En chliine Spass am Rand. S Programm schlaat si nie vo sälber vor.

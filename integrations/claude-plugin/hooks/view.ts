@@ -1,5 +1,5 @@
 import type { Options, Status } from '../types'
-import { languageOf, WORDS, type Words } from './texts.ts'
+import { DIALECT_OF, languageOf, WORDS, type Words } from './texts.ts'
 
 /** The recommended values. */
 export const DEFAULTS: Options = {
@@ -22,7 +22,7 @@ export function lineFor(status: Status | null, options: Options, remembered?: st
     if (!options.closed) return null
     return { color: status.state === 'off' ? 'inactive' : 'warning', title: w[status.state], parts: [] }
   }
-  const num = (n: number | undefined) => new Intl.NumberFormat(lang).format(n ?? 0)
+  const num = (n: number | undefined) => new Intl.NumberFormat(DIALECT_OF[lang] ?? lang).format(n ?? 0)
   const fill = (text: string, n: number | undefined) => text.replace('{n}', num(n))
   const { playtime: p, achievements: a, free: f } = status
   const parts: string[] = []

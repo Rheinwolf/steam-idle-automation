@@ -11,7 +11,7 @@ struct PublicAddress: Equatable {
     var ip: String, country = ""
 
     /// The country in the language of the app, "" when nobody knows it.
-    var countryName: String { country.isEmpty ? "" : Locale(identifier: L10n.language).localizedString(forRegionCode: country) ?? country }
+    var countryName: String { country.isEmpty ? "" : Locale(identifier: L10n.known).localizedString(forRegionCode: country) ?? country }
 }
 
 /// Which addresses this phone has (v2.8.5). The same rules as `own_addresses.py` of the PC program and `Addresses.kt` of the Android app.

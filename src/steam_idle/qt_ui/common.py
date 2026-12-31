@@ -8,7 +8,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QUrl, Signal
+from PySide6.QtCore import QEvent, QLocale, QObject, QPoint, QRect, Qt, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPixmap
 from PySide6.QtWidgets import QWidget
 
@@ -16,12 +16,17 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import (DoubleSpinBox, FlowLayout, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit,
                                 RadioButton, SpinBox, SubtitleLabel)
 
-from .. import qr
+from .. import language_files, qr
 from ..config import Settings
 from ..plain_text import plain
 from . import font_use, scrolling
 from .designs import LIST_ZOOM, UI_ZOOM  # noqa: F401 - the pages take them from here
 
+
+
+def locale_of(language: str) -> QLocale:
+    """How dates and numbers are written. A dialect writes them like its language, also where Qt does not know it (Bavarian)."""
+    return QLocale((language_files.dialect_of(language) or language).replace("-", "_"))
 
 
 def mnemonic_safe(text: str) -> str:

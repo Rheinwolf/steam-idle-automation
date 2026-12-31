@@ -8,6 +8,13 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Đã thêm – Ba phương ngữ: tiếng Bayern, tiếng Hạ Đức và tiếng Đức Thụy Sĩ
+- **Treo game như trên đồng cỏ Alps:** chương trình giờ còn nói được Boarisch, Plattdüütsch, Schwyzerdütsch. Ứng dụng cho Android và iPhone, tiện ích trình duyệt và plugin Claude cũng vậy, và mỗi phương ngữ có README riêng.
+- **Ở một góc riêng:** bạn tìm thấy chúng trong “Ngôn ngữ”, nhóm “Phương ngữ”. Bộ cài đặt không hỏi về chúng và không ai bị gợi ý. Số và ngày hiển thị như tiếng Đức; wiki và nhật ký thay đổi vẫn bằng tiếng Đức.
+- **Vui thôi, nhưng cảnh báo thì không đùa:** mọi điều liên quan đến tài khoản, tiền bạc hay bản lưu game của bạn được viết rõ ràng như bản tiếng Đức. Chưa có người bản ngữ nào đọc soát, nên hãy báo cho chúng tôi nếu có chỗ nghe lạ.
+
 ## [3.6.7] – 2026-12-31
 
 ### Đã thêm – Tối chơi game cùng bạn bè trên Steam

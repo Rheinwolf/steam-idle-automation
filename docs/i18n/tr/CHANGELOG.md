@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.6.9] – 2026-12-31
+
+### Yeni – Üç lehçe: Bavyera Almancası, Aşağı Almanca ve İsviçre Almancası
+- **Alp yaylasındaymış gibi:** program artık Boarisch, Plattdüütsch, Schwyzerdütsch da konuşuyor. Android ve iPhone uygulamaları, tarayıcı uzantısı ve Claude eklentisi de öyle; her lehçenin kendi README dosyası var.
+- **Kendi köşelerinde:** onları “Diller” altında, “Lehçeler” grubunda bulursun. Setup bunları sormaz ve kimseye önerilmez. Sayılar ve tarihler Almancadaki gibidir; wiki ve değişiklik günlükleri Almanca kalır.
+- **Eğlence var, ama uyarılarda yok:** hesabını, paranı veya kayıtlı oyunlarını ilgilendiren her şey Almancadaki kadar açık yazıldı. Metinleri henüz ana dili konuşan biri okumadı; tuhaf gelen bir şey olursa bize yaz.
+
 ## [3.6.7] – 2026-12-31
 
 ### Yeni – Steam arkadaşlarınla oyun gecesi

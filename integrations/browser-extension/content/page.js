@@ -2,10 +2,12 @@
 // It reads only which game a page or a picture is about.
 (() => {
   const api = globalThis.browser ?? chrome;
-  const t = (key, ...more) => api.i18n.getMessage(key, more);
+  let dialect = null;             // its texts, sent along with the settings: no browser speaks one
+  const t = (key, ...more) => dialect?.texts[key]?.replace("$1", () => more[0] ?? "") ?? api.i18n.getMessage(key, more);
+  const language = () => dialect?.of ?? api.i18n.getUILanguage();       // for numbers and dates
   const ERRORS = { offline: "offline", key: "e_key", locked: "e_locked", control_off: "e_control", excluded: "e_excluded", unknown_game: "e_unknown" };
   const errorText = (error) => t(ERRORS[error] ?? "e_failed");      // lib/core.js has the same; a script in a page cannot import it
-  const number = (value, digits = 1) => new Intl.NumberFormat(api.i18n.getUILanguage(), { maximumFractionDigits: digits }).format(value);
+  const number = (value, digits = 1) => new Intl.NumberFormat(language(), { maximumFractionDigits: digits }).format(value);
 
   const store = location.hostname === "store.steampowered.com";
   const page = store ? /^\/app\/(\d+)/ : /^\/(?:app|games)\/(\d+)|^\/(?:id|profiles)\/[^/]+\/gamecards\/(\d+)/;
@@ -22,7 +24,7 @@
   let priceAt = 0;                // when that was asked, 0 = not yet
 
   const market = globalThis.siaMarket({ t, make, send, number, day: (seconds) => day(seconds), settings: () => settings,
-    redraw: () => drawBox(last), language: api.i18n.getUILanguage() });
+    redraw: () => drawBox(last), language });
 
   /** Null = the extension was reloaded or removed: this copy of the script is an orphan and stays quiet. */
   async function send(message) {
@@ -70,7 +72,7 @@
     const host = make("sia-box");
     const root = host.attachShadow({ mode: "closed" });     // the page cannot reach the button
     root.append(make("style", CSS), make("section"));
-    host.dir = t("dir");
+    host.dir = dialect ? "ltr" : t("dir");
     return { host, section: root.lastChild, note: "", sure: 0, busy: false, drawn: "" };
   }
 
@@ -88,9 +90,9 @@
   const STATES = { running: "running", queued: "waiting", done: "done", excluded: "excluded" };
   const FREE = { waiting: "free_wait", claiming: "free_wait", claimed: "free_done" };
 
-  const money = (value) => new Intl.NumberFormat(api.i18n.getUILanguage(), { style: "currency", currency: price.currency }).format(value);
+  const money = (value) => new Intl.NumberFormat(language(), { style: "currency", currency: price.currency }).format(value);
   /** \u2068 instead of \u2066: an Arabic date brings its own direction marks, forcing it left to right would jumble it. */
-  const day = (seconds) => `\u2068${new Intl.DateTimeFormat(api.i18n.getUILanguage(), { dateStyle: "medium" }).format(1000 * seconds)}\u2069`;
+  const day = (seconds) => `\u2068${new Intl.DateTimeFormat(language(), { dateStyle: "medium" }).format(1000 * seconds)}\u2069`;
   /** Only against the lowest price Steam ever asked. What this program has merely seen so far proves nothing. */
   const isLow = () => price.lowest_kind === "ever" && price.current <= price.lowest * (1 + settings.priceNear / 100) + 0.001;
 
@@ -294,6 +296,7 @@
         const answer = await send({ type: "games", appids: part });
         if (!answer) return;
         settings = answer.settings ?? settings;
+        dialect = answer.settings ? answer.dialect : dialect;
         last = answer.ok ? answer : { ...last, ok: false, error: answer.error };
         if (!answer.ok) break;
         for (const id of part) known.set(id, answer.games[id] ?? null);
@@ -337,6 +340,7 @@
     const first = await send({ type: "games", appids: appid ? [appid] : [] });
     if (!first) return;
     settings = first.settings;
+    dialect = first.dialect;
     observer.observe(document.body, { childList: true, subtree: true });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
     await look();

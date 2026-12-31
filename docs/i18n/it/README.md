@@ -564,6 +564,7 @@ steam-idle serve playtime
 | 3.6.6 | Il dado dei caratteri: un altro carattere ogni pochi minuti, ore, giorni, settimane o mesi | ✅ |
 | 3.6.7 | Una serata giochi con i tuoi amici di Steam | ✅ |
 | 3.6.8 | Gli aggiornamenti silenziosi mantengono il collegamento sul desktop, un Setup fallito lo dice | ✅ |
+| 3.6.9 | Tre dialetti: bavarese, basso tedesco e svizzero tedesco | ✅ |
 
 ## Comunità
 

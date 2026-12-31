@@ -1117,6 +1117,156 @@ PC کیا کرے؟
 ”{0}“ سمجھ نہیں آیا۔
 {0} کے لیے حکم
 """,
+    "bar": """
+Sprochbefehl
+Sog, wos der PC doa soi
+Zum Beispui
+Start {0}
+Stopp {0}
+Stopp ois
+Start de Spuizeit
+12 Spui gleichzeitig
+Zoag ma {0}
+Wia lang no?
+Redn
+No amoi redn
+Oda eitippn
+Ghört
+I hör zua …
+Spui gleichzeitig: {0}
+{0} ozoagn
+Des hob i ned vastandn.
+Oda host gmoant
+Lafft scho.
+Lafft grod ned.
+Des Spui is ausgschlossn. Es start erst, wennst as am PC wieda erlaubst.
+Ausführn
+Start in {0} s
+Des Handy hod koa Sprocherkennung. Du kannst den Befehl eitippn.
+I hob nix ghört. Probier's no amoi.
+De App derf des Mikrofon oda de Sprocherkennung ned hernehma. Boads kannst in de iPhone-Einstellunga erlaubn, oda du tippst den Befehl ei.
+Mikrofon-Knopf in da Übasicht
+Bevor a Befehl lafft
+Oiwei frogn
+3 Sekundn wartn, dann ausführn
+Bloß frogn, wenn's unsicha is
+Beim Freischoitn vo Erfolge werd oiwei gfrogt, wei ma des ned rückgängig macha ko.
+Beim Aufmacha sofort zuahörn
+Sproch, de'st redst
+Wia de App
+Wenn's geht auf'm Handy dakenna
+Dann bleibt dei Stimm auf'm Handy. Es vasteht vielleicht a bissl weniga, und de Sproch muaß dort gladn sei.
+Zuahörn duat de Sprocherkennung vo deim Handy. De App hod koan Zuagriff auf des Mikrofon: Sie kriagt bloß den Text und schickt'n an dein PC.
+Apples Sprocherkennung macht aus deina Stimm Text, auf'm iPhone oda bei Apple. De App bhoit koa Aufnahm und schickt bloß den Text an dein PC.
+De App hört zua, während'st an Befehl fia dein PC sogst. Sie bhoit koa Aufnahm.
+Dei gsprochna Befehl werd zu Text, damit'n dei PC vasteht.
+Sprochbefehl
+Sog oda tipp, wos der PC doa soi, zum Beispui „Start Portal 2“. Vor'm Ausführn werd gfrogt.
+Befehl
+Wos soi der PC doa?
+„{0}“ hob i ned vastandn.
+Befehl fia {0}
+""",
+    "nds": """
+Spraakbefehl
+Segg, wat de PC doon schall
+To’n Bispeel
+Start {0}
+Stopp {0}
+Stopp allens
+Start de Speeltied
+12 Spelen togliek
+Wies mi {0}
+Wo lang noch?
+Snacken
+Nochmal snacken
+Oder intippen
+Höört
+Ik höör to …
+Spelen togliek: {0}
+{0} wiesen
+Dat heff ik nich verstahn.
+Oder meenst du
+Löppt al.
+Löppt jüst nich.
+Dit Speel is utslaten. Dat start’t eerst, wenn du dat an’n PC wedder verlöövst.
+Maken
+Start’t in {0} s
+Dit Handy hett keen Spraakerkennen. Du kannst den Befehl intippen.
+Ik heff nix höört. Versöök dat nochmal.
+De App dröff dat Mikrofon oder dat Spraakerkennen nich bruken. Beides kannst du in de iPhone-Instellungen verlöven, oder du tippst den Befehl in.
+Mikrofon-Knoop in de Översicht
+Ehrdat en Befehl löppt
+Jümmer fragen
+3 Sekunnen töven, denn maken
+Blots fragen, wenn nich seker
+Bi’t Freeschalten vun Achievements warrt jümmer fraagt, denn dat lett sik nich trüchdreihen.
+Bi’t Opmaken foorts tohören
+Spraak, de du snackst
+As de App
+Wenn’t geiht, op dat Handy erkennen
+Denn blifft dien Stimm op dat Handy. Dat versteiht villicht en beten weniger, un de Spraak mutt dor laadt ween.
+Tohören deit dat Spraakerkennen vun dien Handy. Disse App hett keen Togriep op dat Mikrofon: Se kriggt blots den Text un schickt em an dien PC.
+Dat Spraakerkennen vun Apple maakt ut dien Stimm Text, op dat iPhone oder bi Apple. Disse App behöllt keen Opnahm un schickt blots den Text an dien PC.
+De App höört to, wieldes du en Befehl för dien PC seggst. Se behöllt keen Opnahm.
+Dien snackten Befehl warrt to Text, dormit dien PC em versteiht.
+Spraakbefehl
+Segg oder tipp, wat de PC doon schall, to’n Bispeel „Start Portal 2“. Vör dat Maken warrt fraagt.
+Befehl
+Wat schall de PC doon?
+„{0}“ heff ik nich verstahn.
+Befehl för {0}
+""",
+    "gsw": """
+Spraachbefähl
+Säg, was de PC mache söll
+Zum Biispil
+Start {0}
+Stopp {0}
+Stopp alles
+Start d Spielziit
+12 Spiel gliichziitig
+Zeig mer {0}
+Wie lang no?
+Rede
+Namal rede
+Oder iitippe
+Ghört
+Ich lose zue …
+Spiel gliichziitig: {0}
+{0} aazeige
+Das han ich nöd verstande.
+Oder häsch gmeint
+Lauft scho.
+Lauft grad nöd.
+Das Spiel isch usgschlosse. Es startet erscht, wänn du s am PC wider erlaubsch.
+Usfüere
+Startet i {0} s
+Das Handy hät kei Spraacherkännig. Du chasch de Befähl iitippe.
+Ich han nüt ghört. Probier s namal.
+D App dörf s Mikrofon oder d Spraacherkännig nöd bruuche. Beides chasch i de iPhone-Iistellige erlaube, oder du tippsch de Befähl ii.
+Mikrofon-Chnopf i de Übersicht
+Bevor en Befähl lauft
+Immer fröge
+3 Sekunde warte, dänn usfüere
+Nume fröge, wänn unsicher
+Bim Freischalte vo Erfölg wird immer gfröget, will das laat sich nöd rückgängig mache.
+Bim Uftue sofort zuelose
+Spraach, wo du redsch
+Wie d App
+Wänn möglich uf em Handy erkänne
+Dänn bliibt dini Stimm uf em Handy. Es verstaat villicht echli weniger, und d Spraach mues det glade sii.
+Zuelose tuet d Spraacherkännig vo dim Handy. Die App hät kein Zuegriff uf s Mikrofon: Si überchunnt nume de Text und schickt en a din PC.
+D Spraacherkännig vo Apple macht us dinere Stimm Text, uf em iPhone oder bi Apple. Die App bhaltet kei Ufnaam und schickt nume de Text a din PC.
+D App lost zue, während du en Befähl für din PC seisch. Si bhaltet kei Ufnaam.
+Din gredte Befähl wird zu Text, demit din PC en verstaat.
+Spraachbefähl
+Säg oder tipp, was de PC mache söll, zum Biispil „Start Portal 2“. Vor em Usfüere wird gfröget.
+Befähl
+Was söll de PC mache?
+„{0}“ han ich nöd verstande.
+Befähl für {0}
+""",
 }
 
 

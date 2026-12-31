@@ -5,16 +5,37 @@ import Foundation
 /// Placeholders like on the PC: `%1$s`, `%2$d`; `%%` is a literal percent sign.
 enum L10n {
     static let languages = ["ar", "bn", "de", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
+    /// Dialects (v3.6.9) by code: the language each belongs to, which fills its gaps, and its name in itself. The iPhone does not know
+    /// them and never suggests one: they have a list of their own in the settings.
+    private(set) static var dialects: [(code: String, of: String, name: String)] = []
     private(set) static var language = "en"
+    /// What a dialect belongs to, else the language itself: for numbers, dates and the speech recognition.
+    static var known: String { parent(language) }
+    static func parent(_ lang: String) -> String { dialects.first { $0.code == lang }?.of ?? lang }
+    /// The dialect that was picked in the settings, "" = the language of the phone. The widgets hear of it through `WidgetShare`.
+    static var dialect: String {
+        get { UserDefaults.standard.string(forKey: "dialect") ?? "" }
+        set { UserDefaults.standard.set(newValue, forKey: "dialect"); setUp() }
+    }
     private static var tables: [String: [String: String]] = [:]
     private static let lock = NSLock()
 
     /// Picks the language from the phone's preferred languages (or [preferred] in tests).
-    static func setUp(preferred: [String] = Locale.preferredLanguages, bundle: Bundle = .main) {
+    static func setUp(preferred: [String] = Locale.preferredLanguages, dialect: String? = nil, bundle: Bundle = .main) {
+        let wish = dialect ?? Self.dialect
         lock.lock(); defer { lock.unlock() }
-        language = pick(preferred)
-        tables["en"] = load("en", bundle: bundle)
-        if language != "en" { tables[language] = load(language, bundle: bundle) }
+        dialects = loadDialects(bundle)
+        language = dialects.contains { $0.code == wish } ? wish : pick(preferred)
+        for lang in Set(["en", parent(language), language]) { tables[lang] = load(lang, bundle: bundle) }
+    }
+
+    private static func loadDialects(_ bundle: Bundle) -> [(code: String, of: String, name: String)] {
+        let url = bundle.url(forResource: "dialects", withExtension: "txt", subdirectory: "strings") ?? bundle.url(forResource: "dialects", withExtension: "txt")
+        guard let url, let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        return text.split(separator: "\n").compactMap { line in
+            let part = line.split(separator: "\t").map(String.init)
+            return part.count == 3 ? (part[0], part[1], part[2]) : nil
+        }
     }
 
     static func pick(_ preferred: [String]) -> String {
@@ -53,7 +74,7 @@ enum L10n {
 
     static func text(_ key: String) -> String {
         lock.lock(); defer { lock.unlock() }
-        return tables[language]?[key] ?? tables["en"]?[key] ?? key
+        return tables[language]?[key] ?? tables[parent(language)]?[key] ?? tables["en"]?[key] ?? key
     }
 
     /// Fills `%1$s` / `%1$d` (and the short `%s` / `%d`) with [args].

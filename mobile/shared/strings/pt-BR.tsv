@@ -1870,3 +1870,6 @@ ng_sort_liked	Melhores análises primeiro
 ng_sort_name	Por nome
 ng_sort_price	Os mais baratos primeiro
 ng_me	mim
+dialect	Dialeto
+dialects	Dialetos
+dialects_hint	Uma brincadeira à parte. O programa nunca os sugere sozinho.

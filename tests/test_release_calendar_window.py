@@ -34,7 +34,8 @@ class Folder(unittest.TestCase):
         self.addCleanup(blocked.stop)
         m = rc.Memory(Path(tmp.name) / rc.STATE_FILE)
         m.steam_id, m.checked, m.good, m.wished = "1", time.time(), time.time(), 4
-        year_end = dt.datetime(dt.date.today().year, 12, 31, 8, tzinfo=dt.timezone.utc).timestamp()
+        # The year of tomorrow: on 31 December the end of this year would come before "tomorrow".
+        year_end = dt.datetime((dt.date.today() + dt.timedelta(days=1)).year, 12, 31, 8, tzinfo=dt.timezone.utc).timestamp()
         for e in (rc.Entry(11, "Close & near", rc.DAY, noon(1)), rc.Entry(12, "Same day", rc.DAY, noon(1), early=True),
                   rc.Entry(13, "This year", rc.YEAR, year_end), rc.Entry(14, "Out", rc.DAY, noon(-2), coming=False)):
             m.entries[e.appid] = e
@@ -90,9 +91,9 @@ class WindowTests(Folder):
         dialog.fill_month()
         self.assertEqual([r.entry.name for r in grid.days[tomorrow]], ["Close & near", "Same day"])
         self.assertIn("Same day", grid.accessibleName())
+        self.assertIn("This year", dialog.rough.text())
         dialog.month = rd.month_of(dt.date.today())
         dialog.fill_month()
-        self.assertIn("This year", dialog.rough.text())
         grid.resize(900, 500)
         self.assertFalse(grid.grab().isNull())
         everything = [r for _spot, rows in grid._spots for r in rows]

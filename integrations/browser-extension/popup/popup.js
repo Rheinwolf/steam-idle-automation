@@ -1,7 +1,7 @@
 import { errorText } from "../lib/core.js";
-import { api, byId, send, t, translate, upright } from "../lib/page.js";
+import { api, byId, language, send, t, translate, upright } from "../lib/page.js";
 
-const number = (value) => new Intl.NumberFormat(api.i18n.getUILanguage(), { maximumFractionDigits: 1 }).format(value);
+const number = (value) => new Intl.NumberFormat(language(), { maximumFractionDigits: 1 }).format(value);
 let busy = false;
 
 function say(error) {
@@ -76,6 +76,6 @@ byId("reload").addEventListener("click", () => act("library_reload"));
 byId("disconnect").addEventListener("click", async () => { await send({ type: "disconnect" }); await look(); say(""); });
 byId("settings").addEventListener("click", () => { api.runtime.openOptionsPage(); window.close(); });
 
-translate();
+translate((await send({ type: "settings" })).settings);
 await look();
 setInterval(() => { if (!busy && byId("door").hidden) look(); }, 5000);

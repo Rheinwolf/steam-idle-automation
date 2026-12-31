@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Segni solo a partire da questo importo"
+ },
+ "o_dialect": {
+  "message": "Dialetti"
  }
 }

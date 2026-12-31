@@ -86,6 +86,7 @@ class DiceTest(Base):
 
     def test_another_font_and_ones_own_choice_stays_written(self):
         self.win.set_option("qt_font", "Lora")
+        self.dice.state["seen"] = ["Lora"]      # the first draw may be one's own font by chance; what has been there comes last
         self.on()
         self.assertEqual(self.s.qt_font, "Lora")
         self.assertEqual(self.first(), self.use.find(self.dice.names[0], []))

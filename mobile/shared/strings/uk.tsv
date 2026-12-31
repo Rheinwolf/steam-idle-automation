@@ -1870,3 +1870,6 @@ ng_sort_liked	Спершу з найкращими відгуками
 ng_sort_name	За назвою
 ng_sort_price	Спершу найдешевші
 ng_me	я
+dialect	Діалект
+dialects	Діалекти
+dialects_hint	Маленька забавка. Програма ніколи не пропонує їх сама.

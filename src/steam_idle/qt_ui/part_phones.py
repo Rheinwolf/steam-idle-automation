@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import phones
 from ..remote_relay import way_name
-from .common import ask, plain, tell
+from .common import ask, locale_of, plain, tell
 from .part_base import Part
 
 
@@ -35,7 +35,7 @@ class NameDialog(MessageBoxBase):
 class PhonesPart(Part):
     def build(self) -> None:
         self.list = self.win.live.engine.phones
-        self.locale_ = QLocale(self.t.language.replace("-", "_"))
+        self.locale_ = locale_of(self.t.language)
         self.place = QWidget(self)
         self.grid = QGridLayout(self.place)
         self.grid.setContentsMargins(0, 0, 0, 0)

@@ -1047,7 +1047,7 @@ final class Demo: @unchecked Sendable {
     private var addonsAt: Date?
 
     private func addons(_ q: (String) -> String) -> JSON {
-        func cents(_ v: Int) -> String { v > 0 ? String(format: "%.2f €", locale: Locale(identifier: L10n.language), Double(v) / 100) : "" }
+        func cents(_ v: Int) -> String { v > 0 ? String(format: "%.2f €", locale: Locale(identifier: L10n.known), Double(v) / 100) : "" }
         func sum(_ rows: [Extra], _ what: KeyPath<Extra, Int>) -> Int { rows.reduce(0) { $0 + $1[keyPath: what] } }
         let extras = Self.extras, games = Self.extraGames, only = (Int(q("game")) ?? 0) - 900000400, words = q("q")
         let lists: [String: [Extra]] = [AddonAsk.all: extras, AddonAsk.sale: extras.filter { $0.full > $0.price }, AddonAsk.free: extras.filter { $0.state == "free" }, AddonAsk.news: extras.filter { $0.news > 0 }.sorted { $0.news < $1.news }]
@@ -1212,7 +1212,7 @@ final class Demo: @unchecked Sendable {
         }
         let done = cloudDone
         func fresh(_ g: Stored) -> Bool { g.gone || done[g.i] != nil || g.copied >= 0 && !g.changed }
-        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.language), Double(kb) / 1024) : "\(kb) KB" }
+        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.known), Double(kb) / 1024) : "\(kb) KB" }
         let here = Self.stored.filter { !$0.gone }
         let lists: [String: [Stored]] = [CloudAsk.all: here, CloudAsk.open: here.filter { !fresh($0) }, CloudAsk.absent: here.filter { !$0.here }, CloudAsk.gone: Self.stored.filter(\.gone)]
         let show = CloudAsk.shows.contains(q("show")) ? q("show") : CloudAsk.all, at = copying ? min(cloudGames.count - 1, Int(since / Self.cloudPace)) : 0
@@ -1257,7 +1257,7 @@ final class Demo: @unchecked Sendable {
         }
         let done = modsDone
         func copy(_ x: Mod) -> String { done[x.i] != nil ? "good" : x.copied < 0 ? "none" : x.old ? "old" : "good" }
-        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.language), Double(kb) / 1024) : "\(kb) KB" }
+        func room(_ kb: Int) -> String { kb >= 1024 ? String(format: "%.1f MB", locale: Locale(identifier: L10n.known), Double(kb) / 1024) : "\(kb) KB" }
         let all = Self.mods.filter { $0.state != ModAsk.left }, here = Self.mods.filter(\.here)
         var lists: [String: [Mod]] = [ModAsk.all: all, ModAsk.since: all.filter(\.since), ModAsk.open: here.filter { copy($0) != "good" }]
         for key in [ModAsk.gone, ModAsk.waits, ModAsk.fresh, ModAsk.left] { lists[key] = Self.mods.filter { $0.state == key } }

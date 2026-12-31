@@ -1870,3 +1870,6 @@ ng_sort_liked	评价最好的在前
 ng_sort_name	按名称
 ng_sort_price	最便宜的在前
 ng_me	我
+dialect	方言
+dialects	方言
+dialects_hint	只是一点小乐趣。程序绝不会主动推荐它们。

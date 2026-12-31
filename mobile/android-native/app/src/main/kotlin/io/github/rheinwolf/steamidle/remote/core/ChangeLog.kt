@@ -43,7 +43,9 @@ object ChangeLogs {
     private val heading = Regex("^(#{1,6}) +(.*)$")
     private val item = Regex("^\\s*[-*] +(.*)$")
 
-    fun path(kind: String, language: String) = if (language in languages) "docs/i18n/$language/${files[kind]}" else files.getValue(kind)
+    /** A dialect has no change logs of its own: those of its language. */
+    fun path(kind: String, language: String) =
+        (Texts.dialects[language]?.of ?: language).let { if (it in languages) "docs/i18n/$it/${files[kind]}" else files.getValue(kind) }
 
     /** Who a part concerns, '' = says nothing. */
     fun title(kind: String, version: String): String = when (kind) {

@@ -312,6 +312,16 @@ struct AppSettingsView: View {
                 } header: { Text(t("ios_design")) } footer: { Text(t("ios_design_hint")) }
                 .listRowBackground(RowBackground())
 
+                if !L10n.dialects.isEmpty {
+                    Section {
+                        Picker(t("dialect"), selection: Binding(get: { L10n.dialects.contains { $0.code == model.dialect } ? model.dialect : "" }, set: { model.dialect = $0 })) {
+                            Text(t("ios_scheme_system")).tag("")
+                            ForEach(L10n.dialects, id: \.code) { Text($0.name).tag($0.code) }
+                        }
+                    } header: { Text(t("dialects")) } footer: { Text(t("dialects_hint")) }
+                    .listRowBackground(RowBackground())
+                }
+
                 Section {
                     DisclosureGroup(t("ios_advanced"), isExpanded: $advanced) {
                         slider(t("ios_haptic_strength"), \.hapticStrength, 0.3...1, 0.1, r.hapticStrength, "%.1f")

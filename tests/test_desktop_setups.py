@@ -314,7 +314,7 @@ class MacSetupNamesTest(unittest.TestCase):
     def test_the_readme_in_the_dmg_names_the_app(self):
         text = macos_setup.readme("9.9.9")
         self.assertIn("Drag SteamIdleAutomation.app into", text)
-        for language in languages.catalog():                      # v3.6.3
+        for language in (row for row in languages.catalog() if row["code"] in languages.setup_codes()):      # v3.6.3
             self.assertIn(f"--- {language['name']} ---", text)
 
     def test_release_ships_desktop_setups(self):

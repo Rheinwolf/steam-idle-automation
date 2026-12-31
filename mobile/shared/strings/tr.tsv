@@ -1870,3 +1870,6 @@ ng_sort_liked	Önce en iyi incelemeler
 ng_sort_name	Ada göre
 ng_sort_price	Önce en ucuz
 ng_me	ben
+dialect	Lehçe
+dialects	Lehçeler
+dialects_hint	İşin küçük eğlencesi. Program bunları asla kendiliğinden önermez.

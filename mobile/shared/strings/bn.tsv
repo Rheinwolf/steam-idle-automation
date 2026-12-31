@@ -1870,3 +1870,6 @@ ng_sort_liked	সেরা রিভিউ আগে
 ng_sort_name	নাম অনুযায়ী
 ng_sort_price	সবচেয়ে সস্তা আগে
 ng_me	আমি
+dialect	উপভাষা
+dialects	উপভাষা
+dialects_hint	একটু মজা মাত্র। প্রোগ্রাম নিজে থেকে কখনো এগুলোর পরামর্শ দেয় না।

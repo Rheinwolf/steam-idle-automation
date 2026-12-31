@@ -5,6 +5,7 @@ package io.github.rheinwolf.steamidle.remote.ui
 import android.os.Build
 import android.provider.Settings
 import android.content.Intent
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,9 +45,11 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Pairing
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
+import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.ThisPhone
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Watching
+import io.github.rheinwolf.steamidle.remote.watch.Widgets
 import io.github.rheinwolf.steamidle.remote.watch.mayNotify
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -110,6 +113,15 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 choice(t("ios_scheme"), p.scheme, listOf("system" to t("scheme_system"), "light" to t("ios_scheme_light"), "dark" to t("ios_scheme_dark"))) { put(p.copy(scheme = it)) }
                 if (Build.VERSION.SDK_INT >= 31) switch(t("wallpaper"), p.wallpaper) { put(p.copy(wallpaper = it)) }
                 switch(t("ios_covers"), p.covers) { put(p.copy(covers = it)) }
+            }
+        }
+        if (Texts.dialects.isNotEmpty()) item {
+            val activity = LocalActivity.current
+            Rows(t("dialects")) {
+                note(t("dialects_hint"))
+                choice(t("dialect"), if (Texts.language in Texts.dialects) Texts.language else "", listOf("" to t("scheme_system")) + Texts.dialects.map { (code, d) -> code to d.name }) {
+                    Texts.speak(context, it); Widgets.sync(context); activity?.recreate()
+                }
             }
         }
         item { WidgetRows() }

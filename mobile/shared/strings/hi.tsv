@@ -1870,3 +1870,6 @@ ng_sort_liked	सबसे अच्छी समीक्षाएँ पहल
 ng_sort_name	नाम से
 ng_sort_price	सबसे सस्ते पहले
 ng_me	मैं
+dialect	बोली
+dialects	बोलियाँ
+dialects_hint	बस थोड़ी-सी मस्ती। प्रोग्राम इन्हें अपने आप कभी नहीं सुझाता।

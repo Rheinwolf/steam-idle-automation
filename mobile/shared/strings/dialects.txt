@@ -1,0 +1,3 @@
+bar	de	Boarisch
+nds	de	Plattdüütsch
+gsw	de	Schwyzerdütsch

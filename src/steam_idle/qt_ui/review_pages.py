@@ -16,6 +16,7 @@ from PySide6.QtGui import (QBrush, QColor, QFont, QFontMetricsF, QLinearGradient
 
 from .. import steam_replay
 from ..idle_review import Review
+from .common import locale_of
 
 W, H = 1200.0, 760.0
 PAGES = ("card", "shift", "duty", "medal", "letter", "replay")
@@ -47,7 +48,7 @@ def pages(opts: Mapping) -> tuple[str, ...]:
 class Artist:
     def __init__(self, p: QPainter, t: Tr, review: Review, opts: Mapping) -> None:
         self.p, self.t, self.r, self.opts = p, t, review, opts
-        self.loc = QLocale(t.language)
+        self.loc = locale_of(t.language)
 
     # -- small tools
     def num(self, value: float, digits: int = 0) -> str:

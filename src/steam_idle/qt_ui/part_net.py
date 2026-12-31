@@ -15,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from ..eta import format_eta_duration
 from ..remote_relay import way_name
-from .common import ask, in_background, tell
+from .common import ask, in_background, locale_of, tell
 from .part_base import Part
 
 LOOK_EVERY = 60.0           # seconds between two looks at the addresses while the page is open
@@ -27,7 +27,7 @@ def country_name(t, code: str) -> str:
     land = QLocale.codeToTerritory(code) if code else QLocale.Country.AnyTerritory
     if land == QLocale.Country.AnyTerritory:
         return code
-    own = QLocale(t.language.replace("-", "_"))
+    own = locale_of(t.language)
     return own.nativeTerritoryName() if own.territory() == land else QLocale.territoryToString(land)
 
 
@@ -57,7 +57,7 @@ class NetHistoryPart(Part):
 
     def build(self) -> None:
         self.book, self.open = self.win.live.engine.net_history, False
-        self.locale_ = QLocale(self.t.language.replace("-", "_"))
+        self.locale_ = locale_of(self.t.language)
         self.sums = BodyLabel("", self)
         self.sums.setWordWrap(True)
         self.lay.addWidget(self.sums)
@@ -103,7 +103,7 @@ class NetAddresses(Part):
 
     def build(self) -> None:
         self.book, self.phones = self.win.live.engine.net_history, self.win.live.engine.phones
-        self.locale_ = QLocale(self.t.language.replace("-", "_"))
+        self.locale_ = locale_of(self.t.language)
         self.place = QWidget(self)
         self.grid = QGridLayout(self.place)
         self.grid.setContentsMargins(0, 0, 0, 0)

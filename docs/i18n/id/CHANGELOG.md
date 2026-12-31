@@ -8,6 +8,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Ditambahkan – Tiga dialek: Bavaria, Jerman Hilir, dan Jerman Swiss
+- **Idle seperti di padang rumput Alpen:** program kini juga berbicara Boarisch, Plattdüütsch, Schwyzerdütsch. Begitu pula aplikasi untuk Android dan iPhone, ekstensi browser, dan plugin Claude, dan setiap dialek punya README sendiri.
+- **Di pojok mereka sendiri:** kamu menemukannya di “Bahasa” dalam grup “Dialek”. Setup tidak menanyakannya, dan tidak ada yang mendapat saran dialek. Angka dan tanggal tampil seperti dalam bahasa Jerman; wiki dan catatan perubahan tetap berbahasa Jerman.
+- **Boleh bercanda, tapi tidak untuk peringatan:** semua yang menyangkut akun, uang, atau simpanan game kamu ditulis sejelas versi Jermannya. Belum ada penutur asli yang memeriksa teksnya, jadi beri tahu kami kalau ada yang terdengar aneh.
+
 ## [3.6.7] – 2026-12-31
 
 ### Ditambahkan – Malam game bersama teman-teman Steam-mu

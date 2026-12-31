@@ -90,6 +90,7 @@ struct RootView: View {
                 Toast(text: toast).padding(.bottom, 96).zIndex(10)
             }
         }
+        .id(model.dialect) // every text is read anew
         .overlay { if phase != .active && p.chatShade && model.chatting { ChatShade() } }
         .animation(.spring(duration: 0.45), value: model.openId)
         .environment(\.design, design)

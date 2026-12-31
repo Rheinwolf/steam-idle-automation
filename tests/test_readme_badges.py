@@ -32,7 +32,8 @@ class ReadmeBadgesTest(unittest.TestCase):
                 self.assertTrue(BADGE.fullmatch(line))
 
     def test_number_of_languages(self):
-        self.assertIn(f"/badge/Languages-{len(TRANSLATIONS) + 1}-", block(ROOT))
+        dialects = [p for p in TRANSLATIONS if '"dialect_of"' in (ROOT / "languages" / f"{p.name}.json").read_text(encoding="utf-8")]      # not counted
+        self.assertIn(f"/badge/Languages-{len(TRANSLATIONS) - len(dialects) + 1}-", block(ROOT))
 
     def test_named_workflows_exist(self):
         names = set(re.findall(r"[/]([\w-]+\.yml)", block(ROOT)))

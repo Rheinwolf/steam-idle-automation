@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "이 금액부터만 표시"
+ },
+ "o_dialect": {
+  "message": "방언"
  }
 }

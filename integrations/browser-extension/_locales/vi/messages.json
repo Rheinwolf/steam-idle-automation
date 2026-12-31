@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Chỉ hiện dấu từ số tiền này"
+ },
+ "o_dialect": {
+  "message": "Phương ngữ"
  }
 }

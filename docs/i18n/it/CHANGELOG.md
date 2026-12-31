@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Novità – Tre dialetti: bavarese, basso tedesco e svizzero tedesco
+- **Idle come in malga:** il programma ora parla anche Boarisch, Plattdüütsch, Schwyzerdütsch. Lo fanno anche le app per Android e iPhone, l'estensione del browser e il plugin di Claude, e ogni dialetto ha il suo README.
+- **In un angolo tutto loro:** li trovi in «Lingue», nel gruppo «Dialetti». Il Setup non li chiede e a nessuno ne viene suggerito uno. Numeri e date si scrivono come in tedesco; il wiki e i registri delle modifiche restano in tedesco.
+- **Per ridere, ma non con gli avvisi:** tutto ciò che riguarda il tuo account, i tuoi soldi o i tuoi salvataggi è scritto con la stessa chiarezza del tedesco. Nessun madrelingua ha ancora riletto i testi, quindi facci sapere se qualcosa suona strano.
+
 ## [3.6.7] – 2026-12-31
 
 ### Novità – Una serata giochi con i tuoi amici di Steam

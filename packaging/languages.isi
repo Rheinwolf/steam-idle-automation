@@ -26,6 +26,10 @@ Source: "..\dist\SteamIdleAutomation\languages\ja.json"; DestDir: "{app}\languag
 Source: "..\dist\SteamIdleAutomation\languages\zh-CN.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('zh-CN')
 Source: "..\dist\SteamIdleAutomation\languages\zh-TW.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('zh-TW')
 Source: "..\dist\SteamIdleAutomation\languages\ko.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ko')
+; Dialects: nobody is asked, and only one that was removed in the program stays away
+Source: "..\dist\SteamIdleAutomation\languages\bar.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: DialectWanted('bar')
+Source: "..\dist\SteamIdleAutomation\languages\nds.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: DialectWanted('nds')
+Source: "..\dist\SteamIdleAutomation\languages\gsw.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: DialectWanted('gsw')
 
 [InstallDelete]
 Type: files; Name: "{app}\languages\id.json"; Check: LanguageUnwanted('id')
@@ -73,6 +77,9 @@ Type: files; Name: "{app}\languages\ja.json"
 Type: files; Name: "{app}\languages\zh-CN.json"
 Type: files; Name: "{app}\languages\zh-TW.json"
 Type: files; Name: "{app}\languages\ko.json"
+Type: files; Name: "{app}\languages\bar.json"
+Type: files; Name: "{app}\languages\nds.json"
+Type: files; Name: "{app}\languages\gsw.json"
 Type: files; Name: "{app}\languages\*.fetched.json"
 Type: dirifempty; Name: "{app}\languages"
 #endif
@@ -80,6 +87,7 @@ Type: dirifempty; Name: "{app}\languages"
 [Code]
 const
   LanguageCount = 22;
+  Dialects = 'bar,nds,gsw,';
 
 { code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }
 function LanguageRow(Index: Integer): String;

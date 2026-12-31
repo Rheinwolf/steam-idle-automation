@@ -17,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 StrongBodyLabel, ToolButton, getFont, isDarkTheme, themeColor)
 
 from .. import release_calendar as rc
-from .common import add_tabs, mnemonic_safe, plain, tell
+from .common import add_tabs, locale_of, mnemonic_safe, plain, tell
 from .tables import Column
 from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, show
 
@@ -35,7 +35,7 @@ class Words:
 
     def __init__(self, t) -> None:
         self.t, self.language = t, t.language
-        self.locale = QLocale(t.language.replace("-", "_"))
+        self.locale = locale_of(t.language)
 
     def month(self, day: dt.date) -> str:
         """``January 2027``"""

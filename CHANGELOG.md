@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.6.9] – 2026-12-31
+
+### Added – Three dialects: Bavarian, Low German and Swiss German
+- **Idle like up on the alpine pasture:** the program now also speaks Boarisch, Plattdüütsch, Schwyzerdütsch. So do the apps for Android and iPhone, the browser extension and the Claude plugin, and each dialect has its own README.
+- **In a corner of their own:** you find them under “Languages” in the group “Dialects”. The Setup does not ask about them, and nobody gets one suggested. Numbers and dates look as in German; the wiki and the change logs stay in German.
+- **Fun, but not with warnings:** whatever concerns your account, your money or your save games is worded just as clearly as in German. No native speaker has proofread the texts yet, so tell us when something sounds odd.
+
 ## [3.6.7] – 2026-12-31
 
 ### Added – A game night with your Steam friends

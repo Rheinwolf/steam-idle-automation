@@ -1870,3 +1870,6 @@ ng_sort_liked	Beste recensies eerst
 ng_sort_name	Op naam
 ng_sort_price	Goedkoopste eerst
 ng_me	mij
+dialect	Dialect
+dialects	Dialecten
+dialects_hint	Een beetje plezier tussendoor. Het programma stelt ze nooit uit zichzelf voor.

@@ -1870,3 +1870,6 @@ ng_sort_liked	Ulasan terbaik dulu
 ng_sort_name	Menurut nama
 ng_sort_price	Termurah dulu
 ng_me	aku
+dialect	Dialek
+dialects	Dialek
+dialects_hint	Sekadar hiburan kecil. Program tidak pernah menyarankannya sendiri.

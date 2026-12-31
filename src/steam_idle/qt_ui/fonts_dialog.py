@@ -22,7 +22,7 @@ from .. import config as cfg, font_files as ff, font_shuffle as fsh, font_store 
 from ..cache_manager import describe_bytes
 from ..i18n import TEXTS
 from . import font_use
-from .common import IntBox, ask, guard_wheel, in_background, mnemonic_safe, open_path, plain, tell
+from .common import IntBox, ask, guard_wheel, in_background, locale_of, mnemonic_safe, open_path, plain, tell
 from .font_dice import BACK_KEY
 from .tables import Column, ListTable
 from .tool_dialogs import ToolDialog, show
@@ -353,7 +353,7 @@ class FontsDialog(ToolDialog):
             box.blockSignals(False)
         for box in (self.every, self.unit, self.pool, self.next_btn, self.back_btn):
             box.setEnabled(s.font_shuffle)
-        when = QLocale(self.language).toString(QDateTime.fromSecsSinceEpoch(int(dice.next_time())), QLocale.FormatType.ShortFormat)
+        when = locale_of(self.language).toString(QDateTime.fromSecsSinceEpoch(int(dice.next_time())), QLocale.FormatType.ShortFormat)
         self.now.setText(self.t("fonts_shuffle_state", name=", ".join(dice.names), time=when) if dice.names else "")
         if self.source.currentIndex() > len(fs.SOURCES):        # only favourites are listed, and one more or less is one now
             keys = {f.key for f in self.picked()}

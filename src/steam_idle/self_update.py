@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import os
 import re
 import secrets
@@ -204,12 +205,32 @@ def unwanted_languages(new_root: Path, folder: Path) -> list[str]:
     """Language files of the new version that this program folder does not have, because somebody left them out.
 
     A folder from before v3.6.0 has no ``languages`` yet: it gets all of them, so nobody loses a language.
+    A dialect that is new in this version comes along (v3.6.9): the Setup does not ask about them.
     """
     new, here = new_root / language_files.FOLDER, folder / language_files.FOLDER
     if not new.is_dir() or not here.is_dir():
         return []
+    known = _offered(folder)
     return [f"{language_files.FOLDER}/{path.name}" for path in sorted(new.glob("*.json"))
-            if path.stem != language_files.RESERVE and not (here / path.name).exists()]
+            if path.stem != language_files.RESERVE and not (here / path.name).exists() and (path.stem in known or not _is_dialect(path))]
+
+
+def _offered(folder: Path) -> set[str]:
+    """The languages that the program in ``folder`` knows, installed or not."""
+    for inside in (folder / "_internal", folder):
+        try:
+            rows = json.loads((inside / language_files.FOLDER / language_files.OFFERS).read_text(encoding="utf-8"))["languages"]
+            return {str(row["code"]) for row in rows}
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return set()
+
+
+def _is_dialect(path: Path) -> bool:
+    try:
+        return bool(language_files.language_of(path.stem, language_files.head(path)).dialect_of)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 def swap_tree(new_root: Path, folder: Path, keep: tuple[str, ...] = ("installed.flag",),

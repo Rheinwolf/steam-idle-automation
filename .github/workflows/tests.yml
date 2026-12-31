@@ -385,22 +385,29 @@ jobs:
           if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
           Write-Host "OK: desktop shortcut kept when ticked, removed when unticked."
           # v3.6.0: one file per language. The runner speaks English, nothing else was ticked so far.
-          function Languages { (Get-ChildItem (Join-Path $dir "languages") -Filter *.json | ForEach-Object BaseName | Sort-Object) -join "," }
+          # v3.6.9: the dialects always come along, nobody is asked about them; they are counted on their own.
+          $dialects = @(Get-ChildItem languages -Filter *.json | Where-Object { (Get-Content $_ -Raw) -match '"dialect_of"' } | ForEach-Object BaseName | Sort-Object)
+          function Dialects { @($dialects | Where-Object { Test-Path (Join-Path $dir "languages\$_.json") }) -join "," }
+          function Languages { (Get-ChildItem (Join-Path $dir "languages") -Filter *.json | ForEach-Object BaseName | Where-Object { $_ -notin $dialects } | Sort-Object) -join "," }
           function Update([string[]]$more) {
             $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru -ArgumentList (@('/VERYSILENT','/SUPPRESSMSGBOXES') + $more)
             if ($p.ExitCode) { throw "Setup (languages) exit code $($p.ExitCode)" }
           }
           if ((Languages) -ne "en") { throw "a new installation in English brought $(Languages)" }
+          if ((Dialects) -ne ($dialects -join ",")) { throw "a new installation, but the dialects are: $(Dialects)" }
           Update '/SIALANGS=de,zh-TW,nonsense'
           if ((Languages) -ne "de,en,zh-TW") { throw "chosen: de, zh-TW, there: $(Languages)" }
           Update
           if ((Languages) -ne "de,en,zh-TW") { throw "the update changed the languages: $(Languages)" }
           Update '/SIALANGS=fr'
           if ((Languages) -ne "en,fr") { throw "chosen: fr, there: $(Languages)" }
+          Remove-Item (Join-Path $dir "languages\$($dialects[0]).json")     # removed in the program: stays away
+          Update
+          if ((Dialects) -ne (($dialects | Select-Object -Skip 1) -join ",")) { throw "one dialect was removed, after the update there are: $(Dialects)" }
           Remove-Item -Recurse (Join-Path $dir "languages")   # as before v3.6.0: all of them were inside the program
           Update
           $all = (Get-ChildItem languages -Filter *.json).Count
-          if ((Languages).Split(",").Count -ne $all) { throw "the first update took a language away: $(Languages)" }
+          if ((Languages).Split(",").Count + (Dialects).Split(",").Count -ne $all) { throw "the first update took a language away: $(Languages)" }
           Write-Host "OK: the Setup installs the chosen languages, an update keeps them, nobody loses one."
 
       - name: A silent update keeps the desktop shortcut, a failed one says so

@@ -58,7 +58,7 @@ def _table(lang: str) -> _Table:
     names = {n for t in tables for n in t} - {"on", "off", "numbers"}
     around = [(verb, *(plain(x) for x in pair.split("|"))) for t in tables for key, verb in (("on", "start"), ("off", "stop"))
               for pair in t.get(key, ())]
-    numbers = {plain(w): i for t in reversed(tables) for i, w in enumerate(t["numbers"], 1)}
+    numbers = {plain(w): i for t in reversed(tables) for i, same in enumerate(t["numbers"], 1) for w in same.split("|")}
     return _Table({n: phrases(n) for n in names}, tuple(sorted(around, key=lambda a: -len(a[1] + a[2]))), numbers)
 
 

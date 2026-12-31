@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Marcas solo a partir de este importe"
+ },
+ "o_dialect": {
+  "message": "Dialectos"
  }
 }

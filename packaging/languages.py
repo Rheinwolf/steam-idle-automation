@@ -12,6 +12,9 @@ A new language: ``new``, translate, ``write``, ``check``. No code. The first lin
 is so ``decimal_comma`` (1,5) and ``right_to_left``.
 What else a language needs before it counts as complete (GitHub, wiki, phones, …): ``language_complete.py``.
 
+A dialect (v3.6.9) also says ``dialect_of``: "de". It stands behind all languages and in a list of its own, nothing suggests it, the Setup does not
+ask about it and always brings it along, and a text it lacks is shown in that language before it is shown in English.
+
 ``phone_shared.json`` names the texts that the phone apps have in common with the PC. ``write`` puts them into
 ``mobile/shared/strings/*.tsv``; afterwards run ``gen_mobile_strings.py``.
 """
@@ -37,6 +40,7 @@ FOLDER = ROOT / "languages"
 SOURCE = ROOT / "src" / "steam_idle"
 SHARED = ROOT / "packaging" / "phone_shared.json"
 STRINGS = ROOT / "mobile" / "shared" / "strings"
+DIALECTS = STRINGS / "dialects.txt"
 SETUP = ROOT / "packaging" / "languages.isi"
 WINDOW = ROOT / "installer_ui" / "lib" / "languages.dart"
 # v3.6.3: the area "setup" speaks for both Setups: setup_win_* in the classic Windows wizard, setup_sh_* in the
@@ -53,7 +57,7 @@ INNO_HAS = {"ar": "Arabic", "bg": "Bulgarian", "ca": "Catalan", "cs": "Czech", "
             "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sv": "Swedish", "ta": "Tamil", "th": "Thai", "tr": "Turkish",
             "uk": "Ukrainian"}
 RESERVE = "en"
-FACTS = ("name", "english", "locales", "steam", "decimal_comma", "right_to_left", "scripts")
+FACTS = ("name", "english", "locales", "steam", "decimal_comma", "right_to_left", "scripts", "dialect_of")
 Areas = dict[str, dict[str, str]]
 
 
@@ -75,12 +79,12 @@ def files() -> list[Path]:
 
 
 def catalog() -> list[dict]:
-    """What the files say about themselves, in the order of the settings: English first, then by name."""
+    """What the files say about themselves, in the order of the settings: English first, then by name, the dialects behind all others."""
     rows = []
     for path in files():
         language = lf.language_of(path.stem, lf.head(path))
         rows.append({"code": path.stem, **{fact: getattr(language, fact) for fact in FACTS}})
-    return sorted(rows, key=lambda row: (row["code"] != RESERVE, row["name"].casefold(), row["code"]))
+    return sorted(rows, key=lambda row: (row["code"] != RESERVE, bool(row["dialect_of"]), row["name"].casefold(), row["code"]))
 
 
 def codes() -> list[str]:
@@ -88,13 +92,17 @@ def codes() -> list[str]:
 
 
 def areas_of(code: str) -> set[str]:
-    """The areas a language must have to count as complete: every one that English has."""
-    return set(load(RESERVE))
+    """The areas a language must have to count as complete: every one that English has. The Setups do not speak dialects (v3.6.9)."""
+    return set(load(RESERVE)) - ({SETUP_AREA} if code in dialects() else set())
 
 
 def setup_codes() -> list[str]:
-    """The languages the Setups speak and offer."""
+    """The languages the Setups speak and offer. Dialects are a small joke: they come along without a question (v3.6.9)."""
     return [code for code in codes() if SETUP_AREA in areas_of(code)]
+
+
+def dialects() -> list[str]:
+    return [row["code"] for row in catalog() if row.get("dialect_of")]
 
 
 def load(code: str) -> Areas:
@@ -138,6 +146,8 @@ def problems() -> list[str]:
         about = lf.head(path)
         out += [f"{path.stem}: the first line does not say its {fact}" for fact in ("name", "english", "locales", "steam") if not about.get(fact)]
         out += [f"{path.stem}: {fact} in the first line means nothing" for fact in about if fact not in FACTS]
+    whole = {row["code"] for row in rows if not row["dialect_of"]}
+    out += [f"{row['code']}: dialect_of names no language" for row in rows if row["dialect_of"] and row["dialect_of"] not in whole]
     base = load(RESERVE)
     english = flat(base)
     for code in codes():
@@ -224,6 +234,11 @@ def phone_files() -> dict[Path, str]:
     return out
 
 
+def phone_dialects() -> str:
+    """``dialects.txt``: code, the language it belongs to and its name. The phone apps offer them in a list of their own."""
+    return "".join(f"{row['code']}\t{row['dialect_of']}\t{row['name']}\n" for row in catalog() if row["dialect_of"] and (STRINGS / f"{row['code']}.tsv").is_file())
+
+
 # -- the Windows Setup --------------------------------------------------------------
 
 def windows_ids(code: str) -> list[str]:
@@ -242,7 +257,7 @@ def windows_ids(code: str) -> list[str]:
 
 def setup_text() -> str:
     """``languages.isi``: the list of languages for the Setup."""
-    rows = [row for row in catalog() if row["code"] in setup_codes()]
+    rows, spoken = [row for row in catalog() if row["code"] in setup_codes()], dialects()
     # A section first: the file is included right after [Code], where a comment line would be read as Pascal.
     lines = ["[Setup]", "; Written by packaging/languages.py from the files in languages/. Do not edit, run: python packaging/languages.py write", "",
              "; installer.iss copies the files, installer_combo.iss only needs the list",
@@ -250,13 +265,16 @@ def setup_text() -> str:
     source = r"..\dist\SteamIdleAutomation\languages"
     lines += [f"Source: \"{source}\\{row['code']}.json\"; DestDir: \"{{app}}\\languages\"; Flags: ignoreversion; Check: LanguageWanted('{row['code']}')"
               for row in rows]
+    if spoken:
+        lines += ["; Dialects: nobody is asked, and only one that was removed in the program stays away",
+                  *(f"Source: \"{source}\\{code}.json\"; DestDir: \"{{app}}\\languages\"; Flags: ignoreversion; Check: DialectWanted('{code}')" for code in spoken)]
     lines += ["", "[InstallDelete]"]
     lines += [f"Type: files; Name: \"{{app}}\\languages\\{row['code']}.json\"; Check: LanguageUnwanted('{row['code']}')"
               for row in rows if row["code"] != RESERVE]
     # what somebody put there themselves stays; the program or an update may have brought a file the Setup does not know of
-    lines += ["", "[UninstallDelete]", *(f"Type: files; Name: \"{{app}}\\languages\\{row['code']}.json\"" for row in rows),
+    lines += ["", "[UninstallDelete]", *(f"Type: files; Name: \"{{app}}\\languages\\{code}.json\"" for code in [*(row["code"] for row in rows), *spoken]),
               "Type: files; Name: \"{app}\\languages\\*.fetched.json\"", "Type: dirifempty; Name: \"{app}\\languages\""]
-    lines += ["#endif", "", "[Code]", "const", f"  LanguageCount = {len(rows)};", "",
+    lines += ["#endif", "", "[Code]", "const", f"  LanguageCount = {len(rows)};", f"  Dialects = '{''.join(code + ',' for code in spoken)}';", "",
               "{ code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }",
               "function LanguageRow(Index: Integer): String;", "begin", "  case Index of"]
     for i, row in enumerate(rows):
@@ -350,6 +368,8 @@ def offers(version: str) -> str:
 def stale() -> list[str]:
     """Generated files that do not fit the language files any more."""
     out = [path.name for path, text in phone_files().items() if path.read_text(encoding="utf-8") != text]
+    if (DIALECTS.read_text(encoding="utf-8") if DIALECTS.is_file() else "") != phone_dialects():
+        out.append(DIALECTS.name)
     out += [path.name for path, text in setup_files().items() if not path.is_file() or path.read_text(encoding="utf-8-sig") != text]
     return out
 
@@ -363,6 +383,7 @@ def write() -> None:
         save(code, load(code))
     for path, text in phone_files().items():
         _write(path, text)
+    _write(DIALECTS, phone_dialects())
     for path, text in setup_files().items():
         path.write_text(text, encoding="utf-8-sig" if path.suffix == ".isi" else "utf-8", newline="\n")
 
@@ -386,7 +407,11 @@ def main(argv: list[str]) -> int:
         save(code, load(RESERVE), {"name": name, "english": english, "locales": [code.lower(), english.lower()], "steam": english.lower()})
         print(f"languages/{code}.json: look at its first line, then translate")
     elif what == "put" and len(argv) == 2:
-        put_into(below(ROOT, argv[1]), set(codes()))
+        # the stand-ins in tests.yml: the files next to the program, and inside it what it knows of (v3.6.9)
+        folder = put_into(below(ROOT, argv[1]), set(codes()))
+        inside = folder.parent / "_internal" / lf.FOLDER
+        inside.mkdir(parents=True, exist_ok=True)
+        (inside / lf.OFFERS).write_text(offers("0.0.1"), encoding="utf-8", newline="\n")
     elif what == "open" and len(argv) == 2:
         print("\n".join(still_english(argv[1])))
     else:

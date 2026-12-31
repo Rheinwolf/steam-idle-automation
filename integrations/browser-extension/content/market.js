@@ -23,7 +23,7 @@ globalThis.siaMarket = ({ t, make, send, number, day, settings, redraw, language
   let quiet = 0;                  // the program did not answer: do not ask at every little change of the page
   let busy = false;
 
-  const money = (value, unit = currency) => new Intl.NumberFormat(language, { style: "currency", currency: unit }).format(value);
+  const money = (value, unit = currency) => new Intl.NumberFormat(language(), { style: "currency", currency: unit }).format(value);
   const ltr = (text) => `\u2066${text}\u2069`;
   const percent = (value) => ltr(`${value > 0 ? "+" : value < 0 ? "−" : ""}${number(Math.abs(value), 0)} %`);
 

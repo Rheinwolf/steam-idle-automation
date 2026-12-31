@@ -13,7 +13,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import BodyLabel, CaptionLabel, FluentIcon as FIF, StrongBodyLabel
 
 from ..eta import format_eta_duration
-from .common import tell
+from .common import locale_of, tell
 from .part_base import Part
 
 FEW = 5         # open problems shown at once; "Repair all" takes every one
@@ -22,7 +22,7 @@ FEW = 5         # open problems shown at once; "Repair all" takes every one
 class Tripwire(Part):
     def build(self) -> None:
         self.desk = self.win.live.engine.tripwire
-        self.locale_ = QLocale(self.t.language.replace("-", "_"))
+        self.locale_ = locale_of(self.t.language)
         self.head = StrongBodyLabel("", self)
         self.head.setWordWrap(True)
         self.lay.addWidget(self.head)

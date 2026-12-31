@@ -295,5 +295,8 @@
  },
  "o_market_from": {
   "message": "Znaczniki dopiero od tej kwoty"
+ },
+ "o_dialect": {
+  "message": "Dialekty"
  }
 }
