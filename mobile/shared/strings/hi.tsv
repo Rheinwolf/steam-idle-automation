@@ -195,6 +195,11 @@ ios_covers	गेम कवर दिखाएँ
 ios_progress	प्रगति प्रदर्शन
 ios_progress_ring	वलय
 ios_progress_bar	पट्टी
+now_title	रीयल टाइम में अपडेट
+now_on	हमेशा
+now_home	केवल सीधे रास्ते पर
+now_off	बंद
+now_hint	PC हर बदलाव तुरंत भेजता है, ज़्यादा से ज़्यादा हर सेकंड एक बार। अगर PC का प्रोग्राम या आपकी डाक पेटी अभी अपडेट नहीं है, तो ऐप इसकी जगह नीचे दिए अंतराल पर पूछता है।
 ios_refresh	हर इतने में ताज़ा करें
 ios_seconds_n	%1$d से.
 ios_log_lines	लॉग पंक्तियाँ

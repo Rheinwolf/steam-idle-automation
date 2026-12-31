@@ -32,9 +32,10 @@ import SwiftUI
     /// Asks when the page opens or wants something else, soon again while the PC works, else every half minute: a game may end while the page is open.
     func follow(_ model: AppModel, _ ask: ShotAsk) async {
         if !ask.words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        let pulse = Pulse()
         while !Task.isCancelled, model.shotsOn {
-            let p = await load(model, ask)
-            try? await Task.sleep(for: .milliseconds(p?.busy == false ? 30_000 : model.reach == .cloudflare ? 6000 : 2000))
+            let p = await pulse.next { await load(model, ask) }
+            await pulse.rest(p?.busy == false ? 30_000 : model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

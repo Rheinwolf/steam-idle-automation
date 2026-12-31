@@ -53,9 +53,11 @@ private func priceText(_ r: WishRow) -> String { r.free ? t("d_kind_free") : r.t
     /// Asks when the page opens or wants something else, and again and again while the PC looks.
     func follow(_ model: AppModel, _ ask: WishAsk) async {
         if !ask.words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        let pulse = Pulse()
         while !Task.isCancelled, model.wishesOn {
-            if let p = await load(model, ask), !p.running { return }
-            try? await Task.sleep(for: .milliseconds(model.reach == .cloudflare ? 6000 : 2000))
+            let p = await pulse.next { await load(model, ask) }
+            if let p, !p.running, !pulse.follows { return }
+            await pulse.rest(model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

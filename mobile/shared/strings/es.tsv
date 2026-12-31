@@ -195,6 +195,11 @@ ios_covers	Mostrar portadas de juegos
 ios_progress	Indicador de progreso
 ios_progress_ring	Anillo
 ios_progress_bar	Barra
+now_title	Actualizar en tiempo real
+now_on	Siempre
+now_home	Solo por la vía directa
+now_off	Desactivado
+now_hint	El PC envía cada cambio al momento, como máximo una vez por segundo. Si el programa del PC o tu buzón aún no están al día, la app pregunta con el intervalo de abajo.
 ios_refresh	Actualizar cada
 ios_seconds_n	%1$d s
 ios_log_lines	Líneas del registro

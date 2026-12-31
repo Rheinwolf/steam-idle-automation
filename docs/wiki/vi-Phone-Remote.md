@@ -198,6 +198,14 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 
 - **Cả trên Android và iPhone:** “So sánh thành tựu” trên trang thống kê của ứng dụng và trên trang của mỗi game: bảng xếp hạng, một người bạn và mọi thành tựu của một game kèm ngày. Trên PC, bạn quyết định điện thoại nào được xem (`remote_friend_achievements`): như với số giờ, tất cả, những cái có “Điều khiển”, chỉ điện thoại quản trị hoặc không cái nào. Trên đường đi nó được mã hóa, và điện thoại không lưu gì trong số đó.
 
+## Toàn bộ ứng dụng điện thoại theo thời gian thực (3.7.1)
+
+- **Chuyện gì xảy ra trên PC, điện thoại thấy ngay:** mọi trang hiển thị nội dung từ PC của bạn đều tự cập nhật, tối đa mỗi giây một lần. Điều này áp dụng cho trang tổng quan, các danh sách, thống kê, lượt tải xuống và mọi trang khác. Trước đây mỗi trang cứ vài giây lại hỏi một lần.
+- **Chỉ gửi phần thay đổi:** PC chờ đến khi có gì đó khác đi rồi chỉ gửi đúng phần đó. Khi không có gì xảy ra thì gần như không gửi gì.
+- **Ra ngoài cũng miễn phí:** qua hộp thư Cloudflare của bạn, ứng dụng giờ giữ một đường dây mở trong lúc bạn đang xem. Cloudflare tính hai mươi tin nhắn trên đó là một yêu cầu. PC cũng tự đếm: sau nhiều giờ trong một ngày, nó gửi thưa hơn, cứ 5 giây rồi 30 giây một lần, để hạn mức miễn phí đủ dùng.
+- **Thiết lập hộp thư thêm một lần:** đường dây mở cần phiên bản mới của hộp thư. PC sẽ nhắc bạn, chỉ mất vài cú nhấp và không phải ghép nối lại điện thoại nào. Cho đến lúc đó, khi ra ngoài ứng dụng vẫn hỏi vài giây một lần như trước.
+- **Android và iPhone:** cả hai ứng dụng đều làm được. Trong phần cài đặt của ứng dụng, “Cập nhật theo thời gian thực” có các lựa chọn “Luôn luôn”, “Chỉ khi kết nối trực tiếp” và “Tắt”. Tính năng này chưa được thử trên iPhone thật.
+
 ## Tối chơi game cùng bạn bè trên Steam (3.6.7)
 
 - **Trên Android và iPhone:** cùng những nhóm, bộ lọc và bốc thăm đó, có cả trong bản demo. Bạn quyết định trên PC điện thoại nào được xem (`remote_night`): như với số giờ, tất cả, máy có quyền “Điều khiển”, chỉ điện thoại quản trị hoặc không máy nào. Tên được truyền mã hóa, và điện thoại không lưu lại gì.

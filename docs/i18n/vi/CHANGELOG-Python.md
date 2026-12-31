@@ -4,6 +4,12 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.7.1] – 2026-12-31
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Kiểm thử:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Đã sửa – Cập nhật im lặng giữ lại lối tắt trên màn hình nền, bộ cài đặt thất bại sẽ báo rõ

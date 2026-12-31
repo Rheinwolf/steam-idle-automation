@@ -195,6 +195,11 @@ ios_covers	Pokazuj okładki gier
 ios_progress	Wskaźnik postępu
 ios_progress_ring	Pierścień
 ios_progress_bar	Pasek
+now_title	Aktualizacja na żywo
+now_on	Zawsze
+now_home	Tylko drogą bezpośrednią
+now_off	Wyłączona
+now_hint	PC od razu wysyła każdą zmianę, najwyżej raz na sekundę. Jeśli program na PC lub Twoja skrzynka nie są jeszcze aktualne, aplikacja pyta w odstępie podanym poniżej.
 ios_refresh	Odświeżaj co
 ios_seconds_n	%1$d s
 ios_log_lines	Wiersze dziennika

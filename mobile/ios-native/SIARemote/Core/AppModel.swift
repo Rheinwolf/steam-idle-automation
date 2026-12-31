@@ -147,6 +147,7 @@ final class AppModel {
         if p.liveActivity != prefs.liveActivity { LiveKeeper.reset() }
         prefs = p
         Roads.shared.mode = p.road
+        Live.mode = p.realtime
         store.savePrefs(p)
         ChatVault.shared.tune(p)
         pushLater()
@@ -660,6 +661,7 @@ final class AppModel {
                 let before = prefs
                 prefs = prefs.sharing(p, since: prefs)
                 Roads.shared.mode = prefs.road
+                Live.mode = prefs.realtime
                 if prefs.liveActivity != before.liveActivity { LiveKeeper.reset() }
                 pushLater()
             }
@@ -674,7 +676,7 @@ final class AppModel {
     func followChat() async {
         var waited = 99
         while !Task.isCancelled {
-            if chatOn, waited >= (chatting ? (reach == .cloudflare ? 8 : 3) : 30), UIApplication.shared.applicationState == .active {
+            if chatOn, waited >= (chatting ? (reach == .cloudflare && !detailsFollow ? 8 : 3) : 30), UIApplication.shared.applicationState == .active {
                 await syncChat()
                 waited = 0
             }
@@ -759,15 +761,20 @@ final class AppModel {
         while !Task.isCancelled {
             let soon = details?.cards.map { $0.loading || $0.stopping } == true || Date.now.timeIntervalSince(cardsPressed) < 10
             try? await Task.sleep(for: .seconds(soon ? 2 : 30))
-            if !Task.isCancelled { await loadDetails() }
+            if !Task.isCancelled, !detailsFollow { await loadDetails() }
         }
     }
 
+    /// The open page gets every change of the details by itself (v3.7.1).
+    @ObservationIgnored private(set) var detailsFollow = false
+
     /// Once a minute while a page is open; in between the hours count on by themselves.
     func followDetails() async {
+        let pulse = Pulse()
         while !Task.isCancelled {
-            await loadDetails()
-            try? await Task.sleep(for: .seconds(60))
+            await pulse.next { await loadDetails() }
+            detailsFollow = pulse.follows
+            await pulse.rest(60_000)
         }
     }
 
@@ -1426,6 +1433,17 @@ final class AppModel {
             listFailed = page.items.isEmpty
         } catch { if token == listToken { listFailed = true } }
         if token == listToken { listLoading = false }
+    }
+
+    /// The list again as it is now, however far somebody has scrolled (v3.7.1). Whatever else asks for it goes first.
+    func freshList() async {
+        guard let pc = current, !listLoading, !items.isEmpty else { return }
+        let token = listToken, limit = min(200, max(50, items.count)), (l, f, q) = (list, filter, query)
+        guard let page = try? await api(pc).games(l, filter: f, query: q.trimmingCharacters(in: .whitespaces), offset: 0, limit: limit),
+              token == listToken, l == list, f == filter, q == query, openId == pc.id else { return }
+        let new = Set(page.items.map(\.id))
+        items = Array((page.items + items.dropFirst(limit).filter { !new.contains($0.id) }).prefix(page.total))
+        total = page.total
     }
 
     /// The log tab comes up: runs through once per visit to the PC, or every time.

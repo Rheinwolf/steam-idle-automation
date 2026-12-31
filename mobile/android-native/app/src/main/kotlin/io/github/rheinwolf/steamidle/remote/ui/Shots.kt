@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Shot
 import io.github.rheinwolf.steamidle.remote.core.ShotAlbum
@@ -99,7 +100,8 @@ fun ShotsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     LaunchedEffect(table, ask, table.round, m.shotsOn) {
         if (m.shotsOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (true) delay(if (table.load(ask)?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            val pulse = Pulse()
+            while (true) { val got = pulse.next { table.load(ask) }; pulse.rest(if (got?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) }
         }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {

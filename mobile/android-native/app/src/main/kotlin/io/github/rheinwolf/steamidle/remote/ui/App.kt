@@ -74,6 +74,7 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.AchPerson
 import io.github.rheinwolf.steamidle.remote.core.FriendRow
 import io.github.rheinwolf.steamidle.remote.core.NewsPost
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Sheet
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -175,12 +176,13 @@ fun App(m: AppModel, start: Page = Page.Home) {
     LaunchedEffect(m.loaded) {
         if (m.loaded) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             m.resume()
-            while (true) { m.refresh(); delay(m.prefs.refreshSeconds * 1000L) }
+            val pulse = Pulse()
+            while (true) { pulse.next { m.refresh() }; pulse.rest(m.prefs.refreshSeconds * 1000L) }
         }
     }
     LaunchedEffect(m.openId, m.chatOn, m.chat) {
         if (m.chatOn && m.chat != null) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) { m.syncChat(); withTimeoutOrNull(30_000) { delay(if (m.reach == Reach.Cloudflare) 8000 else 3000); snapshotFlow { m.chatting }.first { it } } }
+            while (true) { m.syncChat(); withTimeoutOrNull(30_000) { delay(if (m.reach == Reach.Cloudflare && !m.detailsFollow) 8000 else 3000); snapshotFlow { m.chatting }.first { it } } }
         }
     }
     val notes = remember { SnackbarHostState() }
@@ -202,7 +204,16 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
     val away = if (m.openId == null) null else if (stack.size == 1 && page != Page.Home) ({ stack[0] = Page.Home }) else m.backTo
     BackHandler(stack.size > 1 || away != null) { if (stack.size > 1) back() else away?.invoke() }
     LaunchedEffect(m.jump) { m.jump?.let { m.jump = null; if (page != it) open(it) } }
-    LaunchedEffect(page) { if (page in fresh) while (true) { if (System.currentTimeMillis() - m.read > 20_000) m.loadDetails(); delay(60_000) } }
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(page) {
+        if (page in fresh) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val pulse = Pulse()
+            while (true) {
+                val young = 20_000 - (System.currentTimeMillis() - m.read)
+                if (pulse.follows || young <= 0) { pulse.next { m.loadDetails() }; m.detailsFollow = pulse.follows; pulse.rest(60_000) } else delay(young)
+            }
+        }
+    }
     LaunchedEffect(m.wantedChat) { // from a notification
         val id = m.wantedChat ?: return@LaunchedEffect
         m.wantedChat = null

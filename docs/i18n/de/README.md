@@ -572,6 +572,7 @@ steam-idle serve playtime
 | 3.6.8 | Stille Updates behalten das Desktop-Symbol, ein gescheitertes Setup sagt es auch | ✅ |
 | 3.6.9 | Drei Dialekte: Boarisch, Plattdüütsch und Schwyzerdütsch | ✅ |
 | 3.7.0 | Der Spieleabend kennt neue Freunde, der Browser fragt gelassen, Dialekt-Systeme bekommen Deutsch | ✅ |
+| 3.7.1 | Die ganze Handy-App in Echtzeit | ✅ |
 
 ## Community
 

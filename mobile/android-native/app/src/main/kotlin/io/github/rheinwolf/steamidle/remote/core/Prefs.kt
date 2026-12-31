@@ -37,7 +37,8 @@ data class Prefs(
     /** what it is about, and what else is on it (v3.1.4): the stop button and the running clock of the next game */
     val livePlaytime: Boolean = true, val liveAchievements: Boolean = true, val liveFree: Boolean = false,
     val liveButton: Boolean = true, val liveClock: Boolean = true,
-    /** new numbers every so many seconds while the app is open; ask before anything is stopped; feel a tap */
+    /** live pages (v3.7.1): `on`, `home` (only on the direct way) or `off` = new numbers every so many seconds while the app is open; ask before anything is stopped; feel a tap */
+    val realtime: String = "on",
     val refreshSeconds: Int = 3, val confirmStop: Boolean = false, val haptics: Boolean = true,
     /** `system`, `light` or `dark`; [wallpaper]: colours from the phone's wallpaper, else Google's blue */
     val scheme: String = "system", val wallpaper: Boolean = true,
@@ -82,7 +83,7 @@ data class Prefs(
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
         .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
         .put("liveUpdate", liveUpdate).put("livePlaytime", livePlaytime).put("liveAchievements", liveAchievements).put("liveFree", liveFree)
-        .put("liveButton", liveButton).put("liveClock", liveClock).put("refreshSeconds", refreshSeconds).put("confirmStop", confirmStop).put("haptics", haptics)
+        .put("liveButton", liveButton).put("liveClock", liveClock).put("realtime", realtime).put("refreshSeconds", refreshSeconds).put("confirmStop", confirmStop).put("haptics", haptics)
         .put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
         .put("chatNote", chatNote).put("chatReceipts", chatReceipts).put("chatSecret", chatSecret).put("chatBurn", chatBurn)
         .put("chatKeyDays", chatKeyDays).put("chatKeepDays", chatKeepDays).put("chatShots", chatShots).put("chatShade", chatShade)
@@ -184,6 +185,7 @@ data class Prefs(
                 flag("update_charging", { it.updateCharging }) { copy(updateCharging = it) },
                 flag("update_told", { it.updateTellAfter }) { copy(updateTellAfter = it) },
                 pick("update_back", Back.choices, { it.updateBack }) { copy(updateBack = it) },
+                pick("app_live", listOf("on", "home", "off"), { it.realtime }) { copy(realtime = it) },
                 pick("app_refresh", paces, { it.refreshSeconds }) { copy(refreshSeconds = it) },
                 flag("app_confirm", { it.confirmStop }) { copy(confirmStop = it) },
                 pick("app_rank", rankViews, { it.rankView }) { copy(rankView = it) },
@@ -246,6 +248,7 @@ data class Prefs(
                 notifyNews = j.optBoolean("notifyNews", true),
                 liveUpdate = j.optBoolean("liveUpdate", true), livePlaytime = j.optBoolean("livePlaytime", true), liveAchievements = j.optBoolean("liveAchievements", true),
                 liveFree = j.optBoolean("liveFree"), liveButton = j.optBoolean("liveButton", true), liveClock = j.optBoolean("liveClock", true),
+                realtime = one(j.text("realtime"), setOf("home", "off"), "on"),
                 refreshSeconds = j.optInt("refreshSeconds", 3).coerceIn(1, 60), confirmStop = j.optBoolean("confirmStop"), haptics = j.optBoolean("haptics", true),
                 scheme = one(j.text("scheme"), setOf("light", "dark"), "system"), wallpaper = j.optBoolean("wallpaper", true), covers = j.optBoolean("covers", true),
                 chatNote = one(j.text("chatNote"), chatNotes, "name"), chatReceipts = j.optBoolean("chatReceipts", true), chatSecret = j.optBoolean("chatSecret"),

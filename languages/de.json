@@ -5862,7 +5862,7 @@
       "rl_actions": "Auch unterwegs steuern (aus: nur schauen)",
       "rl_addr_ask": "Eine andere Adresse in den QR-Code nehmen?\n\nJetzt: {old}\nNeu: {new}\n\nBereits gekoppelte Handys sind davon nicht betroffen. Die neue Adresse gilt für Handys, die den QR-Code ab jetzt scannen.",
       "rl_addr_title": "Adresse im QR-Code (bleibt fest):",
-      "rl_box_old": "Dein Postfach ist noch die ältere Version. Damit Meldungen auch unterwegs sofort ankommen, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.",
+      "rl_box_old": "Dein Postfach ist noch die ältere Version. Damit die Handy-App auch unterwegs in Echtzeit läuft, füge bitte noch einmal ein Token ein und klicke auf „Einrichten“. Die Handys bleiben gekoppelt.",
       "rl_by_hand": "Ohne Kamera in der App eintippen: {address} · Code {code}",
       "rl_done": "Fertig. Scanne jetzt einmal den QR-Code mit deinem Handy. Danach wechselt es von selbst: zu Hause dein WLAN, unterwegs dein Postfach. Bei schon gekoppelten Handys reicht es, die App einmal zu Hause zu öffnen.",
       "rl_err_gone": "Das Postfach ist weg oder hat einen anderen Schlüssel. Bitte richte es neu ein.",

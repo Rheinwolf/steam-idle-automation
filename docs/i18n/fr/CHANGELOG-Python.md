@@ -4,6 +4,12 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.1] – 2026-12-31
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Corrigé – Les mises à jour silencieuses gardent le raccourci du bureau, un échec du Setup est signalé

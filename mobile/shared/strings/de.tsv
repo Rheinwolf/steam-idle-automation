@@ -195,6 +195,11 @@ ios_covers	Spielbilder zeigen
 ios_progress	Fortschrittsanzeige
 ios_progress_ring	Ring
 ios_progress_bar	Balken
+now_title	In Echtzeit aktualisieren
+now_on	Immer
+now_home	Nur auf dem direkten Weg
+now_off	Aus
+now_hint	Der PC schickt jede Änderung sofort, höchstens einmal pro Sekunde. Ist das Programm am PC oder dein Postfach noch nicht auf dem neuesten Stand, fragt die App stattdessen im Abstand darunter nach.
 ios_refresh	Aktualisieren alle
 ios_seconds_n	%1$d s
 ios_log_lines	Protokollzeilen

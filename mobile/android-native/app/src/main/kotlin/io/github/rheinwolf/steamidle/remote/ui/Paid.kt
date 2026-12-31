@@ -35,6 +35,7 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.PaidAsk
 import io.github.rheinwolf.steamidle.remote.core.PaidPage
 import io.github.rheinwolf.steamidle.remote.core.PaidRow
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
@@ -89,7 +90,8 @@ fun PaidPricesPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     LaunchedEffect(table, ask, table.round, m.paidOn) {
         if (m.paidOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (table.load(ask)?.running != false) delay(if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            val pulse = Pulse()
+            while (pulse.next { table.load(ask) }?.running != false || pulse.follows) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else 2000)
         }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {

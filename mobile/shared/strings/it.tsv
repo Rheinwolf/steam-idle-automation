@@ -195,6 +195,11 @@ ios_covers	Mostra copertine dei giochi
 ios_progress	Indicatore di avanzamento
 ios_progress_ring	Anello
 ios_progress_bar	Barra
+now_title	Aggiornamenti in tempo reale
+now_on	Sempre
+now_home	Solo per la via diretta
+now_off	No
+now_hint	Il PC invia subito ogni modifica, al massimo una volta al secondo. Se il programma sul PC o la tua cassetta postale non sono ancora aggiornati, l’app chiede con l’intervallo qui sotto.
 ios_refresh	Aggiorna ogni
 ios_seconds_n	%1$d s
 ios_log_lines	Righe del registro

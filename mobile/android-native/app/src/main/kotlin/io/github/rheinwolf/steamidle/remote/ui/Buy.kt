@@ -44,6 +44,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.BuySet
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.joined
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -93,7 +94,8 @@ private fun asking(m: AppModel, words: String = "", key: String = ""): Sets {
     LaunchedEffect(sets, words, sets.round, m.buyOn, m.basketBusy, m.basketAt) {
         if (m.buyOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (words.isNotEmpty()) delay(250) // still typing
-            while (sets.load(words)?.busy != false || m.basketBusy) delay(if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            val pulse = Pulse()
+            while (pulse.next { sets.load(words) }?.busy != false || pulse.follows || m.basketBusy) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else 2000)
         }
     }
     return sets

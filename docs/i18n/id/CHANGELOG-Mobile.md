@@ -4,6 +4,12 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.7.1] – 2026-12-31
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tes:** +6 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Diperbaiki – Hanya Setup aplikasi desktop

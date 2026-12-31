@@ -8,6 +8,15 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Nieuw – De hele telefoonapp in realtime
+- **Wat er op de pc gebeurt, staat meteen op je telefoon:** elke pagina die iets van je pc toont, loopt vanzelf mee, tot één keer per seconde. Dat geldt voor het overzicht, de lijsten, de statistieken, de downloads en alle andere. Tot nu toe vroeg elke pagina om de paar seconden opnieuw.
+- **Alleen wijzigingen gaan op reis:** de pc wacht tot er iets anders is en stuurt dan alleen dat deel. Zolang er niets gebeurt, wordt er bijna niets verstuurd.
+- **Ook onderweg gratis:** via je Cloudflare-postbus houdt de app nu een lijn open zolang je kijkt. Cloudflare telt twintig berichten daarop als één verzoek. De pc telt zelf ook mee: na vele uren op één dag stuurt hij minder vaak, om de 5 en later om de 30 seconden, zodat de gratis limiet genoeg is.
+- **Stel je postbus nog één keer in:** de open lijn heeft de nieuwe versie ervan nodig. De pc meldt het, het zijn een paar klikken, en geen telefoon hoeft opnieuw gekoppeld te worden. Tot die tijd vraagt de app onderweg om de paar seconden, net als voorheen.
+- **Android en iPhone:** beide apps kunnen het. In de instellingen van de app biedt ‘Realtime bijwerken’ de keuze uit ‘Altijd’, ‘Alleen via de directe weg’ en ‘Uit’. Op een echte iPhone is het nog niet geprobeerd.
+
 ## [3.7.0] – 2026-12-31
 
 ### Opgelost – De spelavond kent nieuwe vrienden, de browser vraagt rustig, systemen in een dialect krijgen Duits

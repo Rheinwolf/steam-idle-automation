@@ -5862,7 +5862,7 @@
       "rl_actions": "Kendalikan juga saat di luar rumah (mati: hanya melihat)",
       "rl_addr_ask": "Pasang alamat lain di kode QR?\n\nSekarang: {old}\nBaru: {new}\n\nHP yang sudah disandingkan tidak terpengaruh. Alamat baru berlaku untuk HP yang memindai kode QR mulai sekarang.",
       "rl_addr_title": "Alamat di kode QR (tetap):",
-      "rl_box_old": "Kotak suratmu masih versi lama. Supaya pesan langsung sampai ke HP saat di luar rumah, silakan tempel token sekali lagi dan klik \"Siapkan\". HP-nya tetap disandingkan.",
+      "rl_box_old": "Kotak suratmu masih versi lama. Supaya aplikasi HP berjalan dalam waktu nyata juga di luar rumah, silakan tempel token sekali lagi dan klik \"Siapkan\". HP-nya tetap disandingkan.",
       "rl_by_hand": "Tanpa kamera, ketik di aplikasi: {address} · kode {code}",
       "rl_done": "Selesai. Sekarang pindai kode QR sekali dengan HP-mu. Setelah itu HP berpindah sendiri: Wi-Fi-mu di rumah, kotak suratmu di luar. HP yang sudah disandingkan hanya perlu membuka aplikasi sekali di rumah.",
       "rl_err_gone": "Kotak suratnya hilang atau punya kunci lain. Silakan siapkan lagi.",

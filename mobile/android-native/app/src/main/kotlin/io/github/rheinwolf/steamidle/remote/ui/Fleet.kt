@@ -29,7 +29,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -53,7 +52,6 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Paired
 import io.github.rheinwolf.steamidle.remote.core.t
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private fun way(name: String) = when (name) { "tailscale" -> "Tailscale"; "cloudflare" -> "Cloudflare"; "home" -> t("fleet_way_home"); else -> t("fleet_way_other") }
@@ -69,7 +67,7 @@ fun FleetPage(m: AppModel, padding: PaddingValues) {
     val scope = rememberCoroutineScope()
     var wish by remember { mutableStateOf<Wish?>(null) }
     var renaming by remember { mutableStateOf<Paired?>(null) }
-    LaunchedEffect(m.openId, m.status?.me?.role) { while (true) { m.loadFleet(); delay(if (m.fleet?.invite?.waiting == true) 3_000 else 10_000) } }
+    Follow(m.openId, m.status?.me?.role, millis = { if (m.fleet?.invite?.waiting == true) 3_000 else 10_000 }) { m.loadFleet() }
     fun act(what: String, p: Paired, vararg more: Pair<String, String>) { scope.launch { m.manage(what, p, *more) } }
     wish?.let { w ->
         AlertDialog(

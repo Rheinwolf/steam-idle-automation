@@ -35,9 +35,9 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.CheckPage
 import io.github.rheinwolf.steamidle.remote.core.CheckRow
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.t
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val side = Modifier.padding(horizontal = 16.dp)
@@ -60,7 +60,8 @@ fun SteamCheckPage(m: AppModel, padding: PaddingValues) {
     fun tell(what: String, more: Map<String, Any> = emptyMap()) { scope.launch { if (m.command("check_$what", more, quiet = true)) round++ } }
     LaunchedEffect(m.openId, round, m.checkOn) {
         if (m.checkOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) { m.steamCheck()?.let { p = it }; delay(if (p?.running == false) 60_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) }
+            val pulse = Pulse()
+            while (true) { pulse.next { m.steamCheck() }?.let { p = it }; pulse.rest(if (p?.running == false) 60_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) }
         }
     }
     val page = p

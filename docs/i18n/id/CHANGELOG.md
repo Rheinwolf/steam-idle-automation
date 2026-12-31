@@ -8,6 +8,15 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Ditambahkan – Seluruh aplikasi HP dalam waktu nyata
+- **Yang terjadi di PC langsung ada di HP:** setiap halaman yang menampilkan sesuatu dari PC-mu ikut berjalan sendiri, sampai sekali per detik. Ini berlaku untuk ringkasan, daftar, statistik, unduhan, dan semua halaman lain. Sebelumnya setiap halaman bertanya lagi setiap beberapa detik.
+- **Hanya perubahan yang dikirim:** PC menunggu sampai ada yang berbeda, lalu hanya mengirim bagian itu. Selama tidak terjadi apa-apa, hampir tidak ada yang dikirim.
+- **Di luar rumah juga gratis:** lewat kotak surat Cloudflare-mu, aplikasi kini membiarkan satu jalur terbuka selama kamu melihatnya. Cloudflare menghitung dua puluh pesan di jalur itu sebagai satu permintaan. PC juga ikut menghitung: setelah berjam-jam dalam satu hari ia mengirim lebih jarang, setiap 5 lalu setiap 30 detik, supaya batas gratisnya cukup.
+- **Siapkan kotak suratmu sekali lagi:** jalur terbuka memerlukan versi barunya. PC akan memberi tahu, cukup beberapa klik, dan tidak ada HP yang perlu dipasangkan ulang. Sampai saat itu, di luar rumah aplikasi bertanya setiap beberapa detik seperti sebelumnya.
+- **Android dan iPhone:** kedua aplikasi bisa melakukannya. Di pengaturan aplikasi, “Pembaruan waktu nyata” menawarkan “Selalu”, “Hanya lewat jalur langsung”, dan “Mati”. Belum dicoba di iPhone sungguhan.
+
 ## [3.7.0] – 2026-12-31
 
 ### Diperbaiki – Malam game mengenal teman baru, browser bertanya dengan tenang, sistem berdialek mendapat bahasa Jerman

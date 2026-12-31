@@ -5862,7 +5862,7 @@
       "rl_actions": "Controlar também fora de casa (desligado: só olhar)",
       "rl_addr_ask": "Colocar outro endereço no QR code?\n\nAgora: {old}\nNovo: {new}\n\nOs celulares já pareados não são afetados. O novo endereço vale para os celulares que escanearem o QR code a partir de agora.",
       "rl_addr_title": "Endereço no QR code (fica fixo):",
-      "rl_box_old": "Sua caixa postal ainda é a versão antiga. Para os avisos chegarem na hora também fora de casa, cole um token mais uma vez e clique em \"Configurar\". Os celulares continuam pareados.",
+      "rl_box_old": "Sua caixa postal ainda é a versão antiga. Para o app do celular funcionar em tempo real também fora de casa, cole um token mais uma vez e clique em \"Configurar\". Os celulares continuam pareados.",
       "rl_by_hand": "Sem câmera, digite no app: {address} · código {code}",
       "rl_done": "Pronto. Agora escaneie uma vez o QR code com seu celular. Depois ele troca de caminho sozinho: seu Wi-Fi em casa, sua caixa postal fora. Nos celulares já pareados, basta abrir o app uma vez em casa.",
       "rl_err_gone": "A caixa postal sumiu ou tem outra chave. Configure-a de novo.",

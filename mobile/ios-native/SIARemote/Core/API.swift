@@ -450,12 +450,28 @@ final class API: @unchecked Sendable {
     /// Directly, or through the letter box when the PC does not answer (docs/REMOTE_API.md, "On the road").
     private func call(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true) async throws -> JSON {
         let roads = Roads.shared, mode = roads.mode
-        guard let relay, !secret.isEmpty, mode != "home" else { return try await near(method, path, body: body, auth: auth) }
+        let live = method == "GET" && !Demo.handles(baseURL) ? Live.now : nil, page = "\(secret)|\(baseURL)|\(path)"
+        func near() async throws -> JSON {
+            guard let live else { return try await self.near(method, path, body: body, auth: auth) }
+            return try await live.through(page, wait: Live.home) { try await self.near(method, Live.path(path, known: $0, wait: $1), body: body, auth: auth, wait: $1) }
+        }
+        guard let relay, !secret.isEmpty, mode != "home" else { return try await near() }
+        func far() async throws -> JSON {
+            guard let live, Live.mode != "home" else { return try await self.far(relay, method, path, body, await Tunnel.ready(relay)) }
+            let line = await Tunnel.of(relay)
+            return try await live.through(page, wait: line == nil ? 0 : Live.road) { known, wait in
+                do {
+                    return try await self.far(relay, method, Live.path(path, known: known, wait: wait), body, line, wait)
+                } catch ApiError.road("net") where line != nil && !Task.isCancelled {
+                    return try await self.far(relay, method, Live.path(path, known: known, wait: 0), body) // the open line broke: ask once without it before anybody sees that
+                }
+            }
+        }
         let known = roads.way(secret)
         if mode == "only" || known?.far == true {
             if mode != "only", known?.fresh == false { Task { await self.lookNear() } }
             do {
-                return try await far(relay, method, path, body)
+                return try await far()
             } catch ApiError.road(let code) {
                 roads.set(secret, far: nil) // look again next time
                 throw ApiError.road(code)
@@ -464,7 +480,7 @@ final class API: @unchecked Sendable {
         // Before a command it has to be sure who answers: a command is never sent twice.
         if known?.fresh != true, await !knock() {
             do {
-                let got = try await far(relay, method, path, body)
+                let got = try await far()
                 roads.set(secret, far: true)
                 return got
             } catch ApiError.server(let code, let text) {
@@ -473,13 +489,13 @@ final class API: @unchecked Sendable {
             }
         }
         do {
-            return try await near(method, path, body: body, auth: auth)
+            return try await near()
         } catch let e as ApiError {
             switch e {
             case .offline, .cert:
                 roads.set(secret, far: nil)
                 if method != "GET" { throw e }
-                let got = try await far(relay, method, path, body)
+                let got = try await far()
                 roads.set(secret, far: true)
                 return got
             default: throw e
@@ -501,9 +517,9 @@ final class API: @unchecked Sendable {
         Roads.shared.endLook(secret)
     }
 
-    private func far(_ relay: RelayWay, _ method: String, _ path: String, _ body: JSON?) async throws -> JSON {
+    private func far(_ relay: RelayWay, _ method: String, _ path: String, _ body: JSON?, _ line: Tunnel? = nil, _ wait: Int = 0) async throws -> JSON {
         let code: Int, json: JSON
-        do { (code, json) = try await relay.call(pairSecret: secret, method, path, body: body) } catch ApiError.road("out") { throw signedOut() }
+        do { (code, json) = try await relay.call(pairSecret: secret, method, path, body: body, line: line, wait: wait) } catch ApiError.road("out") { throw signedOut() }
         if code == 401 && J.b(json["signed_out"]) { throw signedOut() }
         let err = J.s(json["error"])
         if code == 429 { throw ApiError.locked }
@@ -514,8 +530,8 @@ final class API: @unchecked Sendable {
         return json
     }
 
-    private func near(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true) async throws -> JSON {
-        func go() async throws -> JSON { try await callPinned(method, path, body: body, auth: auth) }
+    private func near(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, wait: Int = 0) async throws -> JSON {
+        func go() async throws -> JSON { try await callPinned(method, path, body: body, auth: auth, timeout: 12 + Double(wait)) }
         do {
             return try await go()
         } catch ApiError.auth(let serverTime, let otp) {
@@ -559,7 +575,7 @@ final class API: @unchecked Sendable {
             guard !secret.isEmpty, baseURL.hasPrefix("https") else { throw ApiError.cert(seen: seen) }
             let fp = try await renewPin(seen)
             learn { $0.fp = fp }
-            return try await once(method, path, body: body, auth: auth).0
+            return try await once(method, path, body: body, auth: auth, timeout: timeout).0
         }
     }
 
@@ -584,7 +600,7 @@ final class API: @unchecked Sendable {
         let delegate = PinDelegate(expected: pc.fp, trustAny: trustAny)
         let cfg = URLSessionConfiguration.ephemeral
         cfg.timeoutIntervalForRequest = timeout
-        cfg.timeoutIntervalForResource = 20
+        cfg.timeoutIntervalForResource = max(20, timeout + 8)
         cfg.waitsForConnectivity = false
         let session = URLSession(configuration: cfg, delegate: delegate, delegateQueue: nil)
         defer { session.finishTasksAndInvalidate() }

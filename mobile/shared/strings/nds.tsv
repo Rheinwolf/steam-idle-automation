@@ -195,6 +195,11 @@ ios_covers	Speelbiller wiesen
 ios_progress	Vörankamen wiesen as
 ios_progress_ring	Ring
 ios_progress_bar	Balken
+now_title	In Echttiet opfrischen
+now_on	Jümmers
+now_home	Blots op den direkten Weg
+now_off	Ut
+now_hint	De PC schickt elke Ännern forts, höchstens eenmal de Sekunn. Is dat Programm an’n PC oder dien Postfack noch nich op’n ne’esten Stand, fraagt de App in’n Afstand dorünner na.
 ios_refresh	Opfrischen all
 ios_seconds_n	%1$d s
 ios_log_lines	Protokollregen

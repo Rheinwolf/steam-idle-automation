@@ -198,6 +198,14 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Także na Androidzie i iPhonie:** „Porównaj osiągnięcia” na stronie statystyk aplikacji i na stronie każdej gry: ranking, jeden znajomy i każde osiągnięcie w grze z datą. Na PC decydujesz, które telefony mogą to widzieć (`remote_friend_achievements`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Po drodze wszystko jest szyfrowane, a telefon niczego nie zapisuje.
 
+## Cała aplikacja na telefon na żywo (3.7.1)
+
+- **To, co dzieje się na PC, od razu widać na telefonie:** każda strona, która pokazuje coś z Twojego PC, sama nadąża, nawet raz na sekundę. Dotyczy to przeglądu, list, statystyk, pobierania i wszystkich pozostałych. Dotąd każda strona pytała od nowa co kilka sekund.
+- **Podróżują tylko zmiany:** PC czeka, aż coś będzie inne, i wysyła wtedy tylko tę część. Dopóki nic się nie dzieje, prawie nic nie jest wysyłane.
+- **W drodze też za darmo:** przez Twoją skrzynkę Cloudflare aplikacja trzyma teraz otwartą linię, dopóki na nią patrzysz. Cloudflare liczy na niej dwadzieścia wiadomości jako jedno żądanie. PC też liczy: po wielu godzinach jednego dnia wysyła rzadziej, co 5, a później co 30 sekund, żeby darmowy limit wystarczył.
+- **Skonfiguruj skrzynkę jeszcze raz:** otwarta linia potrzebuje jej nowej wersji. PC da Ci znać, to kilka kliknięć, i żadnego telefonu nie trzeba parować od nowa. Do tego czasu w drodze aplikacja pyta co kilka sekund, jak dotąd.
+- **Android i iPhone:** potrafią to obie aplikacje. W ustawieniach aplikacji „Aktualizacja na żywo” ma do wyboru „Zawsze”, „Tylko drogą bezpośrednią” i „Wyłączona”. Na prawdziwym iPhonie jeszcze tego nie wypróbowano.
+
 ## Wieczór gier ze znajomymi ze Steam (3.6.7)
 
 - **Na Androidzie i iPhonie:** te same grupy, filtry i losowanie, także w wersji demo. Na PC decydujesz, które telefony mogą to widzieć (`remote_night`): jak przy godzinach, wszystkie, te ze „Sterowaniem”, tylko telefony administratora albo żaden. Imiona podróżują zaszyfrowane, a telefon nic z tego nie zapisuje.

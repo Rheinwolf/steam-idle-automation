@@ -4,6 +4,12 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.7.1] – 2026-12-31
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +6 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Corretto – Solo il Setup dell'app desktop

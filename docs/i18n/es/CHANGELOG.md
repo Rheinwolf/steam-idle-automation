@@ -8,6 +8,15 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Nuevo – Toda la app del móvil en tiempo real
+- **Lo que pasa en el PC está al momento en el móvil:** cada página que muestra algo de tu PC se actualiza sola, hasta una vez por segundo. Vale para el resumen, las listas, las estadísticas, las descargas y todas las demás. Hasta ahora cada página volvía a preguntar cada pocos segundos.
+- **Solo viajan los cambios:** el PC espera a que algo sea distinto y entonces envía solo esa parte. Mientras no pasa nada, casi no se envía nada.
+- **Gratis también fuera de casa:** a través de tu buzón de Cloudflare la app mantiene ahora una línea abierta mientras la miras. Cloudflare cuenta veinte mensajes en ella como una petición. El PC también lleva la cuenta: tras muchas horas en un mismo día envía con menos frecuencia, cada 5 y después cada 30 segundos, para que el límite gratuito alcance.
+- **Configura el buzón una vez más:** la línea abierta necesita su nueva versión. El PC te avisa, son unos pocos clics y no hay que volver a vincular ningún móvil. Hasta entonces, fuera de casa la app pregunta cada pocos segundos como antes.
+- **Android e iPhone:** las dos apps saben hacerlo. En los ajustes de la app, «Actualizar en tiempo real» ofrece «Siempre», «Solo por la vía directa» y «Desactivado». Todavía no se ha probado en un iPhone real.
+
 ## [3.7.0] – 2026-12-31
 
 ### Corregido – La noche de juegos conoce a los nuevos amigos, el navegador pregunta con calma, los sistemas en dialecto reciben alemán

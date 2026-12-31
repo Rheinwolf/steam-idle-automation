@@ -566,6 +566,7 @@ steam-idle serve playtime
 | 3.6.8 | Atualizações silenciosas mantêm o atalho da área de trabalho, e um Setup que falha avisa | ✅ |
 | 3.6.9 | Três dialetos: bávaro, baixo-alemão e alemão suíço | ✅ |
 | 3.7.0 | A noite de jogos conhece os novos amigos, o navegador pergunta com calma, sistemas em dialeto recebem alemão | ✅ |
+| 3.7.1 | O app de celular inteiro em tempo real | ✅ |
 
 ## Comunidade
 

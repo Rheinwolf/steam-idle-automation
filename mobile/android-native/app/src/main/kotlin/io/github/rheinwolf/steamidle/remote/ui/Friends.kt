@@ -48,6 +48,7 @@ import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendGame
 import io.github.rheinwolf.steamidle.remote.core.FriendPage
 import io.github.rheinwolf.steamidle.remote.core.FriendRow
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.joined
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -94,7 +95,8 @@ private fun asking(m: AppModel, ask: FriendAsk): Table {
     LaunchedEffect(table, ask, table.round, m.friendsOn) {
         if (m.friendsOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (table.load(ask)?.reading?.running != false) delay(if (m.reach == Reach.Cloudflare) 6000 else 2500)
+            val pulse = Pulse()
+            while (pulse.next { table.load(ask) }?.reading?.running != false || pulse.follows) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else 2500)
         }
     }
     return table

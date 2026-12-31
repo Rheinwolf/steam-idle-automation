@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.7.1] – 2026-12-31
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Corregido – Las actualizaciones silenciosas conservan el acceso directo y un Setup fallido lo dice

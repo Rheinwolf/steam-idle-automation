@@ -5862,7 +5862,7 @@
       "rl_actions": "Steruj także poza domem (wyłączone: tylko podgląd)",
       "rl_addr_ask": "Umieścić inny adres w kodzie QR?\n\nTeraz: {old}\nNowy: {new}\n\nNie dotyczy to już sparowanych telefonów. Nowy adres obowiązuje dla telefonów, które od teraz zeskanują kod QR.",
       "rl_addr_title": "Adres w kodzie QR (pozostaje stały):",
-      "rl_box_old": "Twoja skrzynka to jeszcze starsza wersja. Aby wiadomości docierały od razu także poza domem, wklej jeszcze raz token i kliknij „Skonfiguruj”. Telefony pozostają sparowane.",
+      "rl_box_old": "Twoja skrzynka to jeszcze starsza wersja. Aby aplikacja na telefonie działała na żywo także poza domem, wklej jeszcze raz token i kliknij „Skonfiguruj”. Telefony pozostają sparowane.",
       "rl_by_hand": "Bez aparatu wpisz w aplikacji: {address} · kod {code}",
       "rl_done": "Gotowe. Teraz zeskanuj raz kod QR telefonem. Potem sam zmienia drogę: w domu Twoje Wi-Fi, poza domem Twoja skrzynka. Na już sparowanych telefonach wystarczy raz otworzyć aplikację w domu.",
       "rl_err_gone": "Skrzynka zniknęła lub ma inny klucz. Skonfiguruj ją ponownie.",

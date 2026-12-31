@@ -195,6 +195,11 @@ ios_covers	গেমের কভার দেখান
 ios_progress	অগ্রগতি দেখানোর ধরন
 ios_progress_ring	রিং
 ios_progress_bar	বার
+now_title	রিয়েল টাইমে আপডেট
+now_on	সবসময়
+now_home	শুধু সরাসরি পথে
+now_off	বন্ধ
+now_hint	PC প্রতিটি পরিবর্তন সঙ্গে সঙ্গে পাঠায়, সেকেন্ডে সর্বোচ্চ একবার। PC-র প্রোগ্রাম বা আপনার ডাকবাক্স এখনো হালনাগাদ না হলে অ্যাপ নিচের বিরতিতে জিজ্ঞেস করে।
 ios_refresh	রিফ্রেশ প্রতি
 ios_seconds_n	%1$d সে.
 ios_log_lines	লগের লাইন

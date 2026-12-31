@@ -38,10 +38,11 @@ import SwiftUI
     func follow(_ model: AppModel, _ ask: NightAsk) async {
         if !ask.words.isEmpty || ask.with != nil { try? await Task.sleep(for: .milliseconds(300)) } // still typing, or ticking one friend after the other
         var missed = 0
+        let pulse = Pulse()
         while !Task.isCancelled, model.nightOn {
-            let p = await load(model, ask)
+            let p = await pulse.next { await load(model, ask) }
             missed = p == nil ? missed + 1 : 0 // a PC that does not answer is not asked every other second for ever
-            try? await Task.sleep(for: .milliseconds(p?.running == false || missed >= 10 ? 30_000 : model.reach == .cloudflare ? 6000 : 2000))
+            await pulse.rest(p?.running == false || missed >= 10 ? 30_000 : model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

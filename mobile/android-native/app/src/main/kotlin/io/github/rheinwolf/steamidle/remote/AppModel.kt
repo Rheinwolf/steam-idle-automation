@@ -515,7 +515,10 @@ class AppModel(
         if (goal.at > (prefs.partySeen[id] ?: 0)) set(prefs.copy(partySeen = prefs.partySeen + (id to goal.at)), sync = false)
     }
 
-    suspend fun loadDetails() { 
+    /** The open page gets every change of the details by itself (v3.7.1). */
+    var detailsFollow = false
+
+    suspend fun loadDetails() {
         val got = ask { it.details() } ?: return
         val all = got.optJSONObject("rank")
         read = System.currentTimeMillis()
@@ -543,7 +546,7 @@ class AppModel(
         while (true) {
             val soon = cards?.run { loading || stopping } == true || System.currentTimeMillis() - cardsPressed < 10_000
             delay(if (soon) 2_000 else 30_000)
-            loadDetails()
+            if (!detailsFollow) loadDetails()
         }
     }
 
@@ -917,6 +920,16 @@ class AppModel(
             total = n
             items = (if (offset == 0) page else items + page).distinctBy { it.appid }
         }
+    }
+
+    /** The list again as it is now, however far somebody has scrolled (v3.7.1). */
+    suspend fun freshList() {
+        listJob?.join()
+        val asked = Triple(list, filter, query); val limit = if (rule) 200 else items.size.coerceIn(50, 200)
+        val (n, page) = ask { it.games(list, filter, if (rule) "" else query.trim(), 0, limit) } ?: return
+        if (asked != Triple(list, filter, query) || listJob?.isActive == true) return
+        total = n
+        items = (page + items.drop(limit)).take(n).distinctBy { it.appid }
     }
 
     // ---- hidden games (v3.2.2) ----

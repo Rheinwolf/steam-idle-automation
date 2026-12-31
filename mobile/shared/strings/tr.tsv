@@ -195,6 +195,11 @@ ios_covers	Oyun kapaklarını göster
 ios_progress	İlerleme göstergesi
 ios_progress_ring	Halka
 ios_progress_bar	Çubuk
+now_title	Gerçek zamanlı güncelleme
+now_on	Her zaman
+now_home	Yalnızca doğrudan yolda
+now_off	Kapalı
+now_hint	PC her değişikliği hemen, en fazla saniyede bir kez gönderir. PC’deki program veya posta kutunuz henüz güncel değilse uygulama aşağıdaki aralıkla sorar.
 ios_refresh	Yenileme aralığı
 ios_seconds_n	%1$d sn
 ios_log_lines	Günlük satırları

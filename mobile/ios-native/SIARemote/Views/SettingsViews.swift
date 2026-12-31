@@ -334,6 +334,8 @@ struct AppSettingsView: View {
                         toggle(t("ios_accessory"), \.statusAccessory)
                         toggle(t("ios_covers"), \.showCovers)
                         picker(t("ios_progress"), \.progressStyle, [("ring", t("ios_progress_ring")), ("bar", t("ios_progress_bar"))], r.progressStyle)
+                        picker(t("now_title"), \.realtime, [("on", t("now_on")), ("home", t("now_home")), ("off", t("now_off"))], r.realtime)
+                        Text(t("now_hint")).font(.footnote).foregroundStyle(.secondary)
                         stepper(t("ios_refresh"), \.refreshSeconds, 1...60, r.refreshSeconds) { t("ios_seconds_n", $0) }
                         toggle(t("ios_confirm_stop"), \.confirmStop)
                         Button(t("ios_reset_design"), role: .destructive) {

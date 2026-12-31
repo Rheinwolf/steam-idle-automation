@@ -51,6 +51,8 @@ struct AppPrefs: Codable, Equatable {
     var progressStyle = "ring"
 
     // ---- behaviour ----
+    /// `on`, `home` (live only on the direct way) or `off` (every `refreshSeconds`).
+    var realtime = "on"
     var refreshSeconds = 3
     /// Lines of the log to load (v2.7.4: `logChoices`, 0 = everything), from the `file` or only what the `app` shows
     var logLines = 500
@@ -167,6 +169,7 @@ struct AppPrefs: Codable, Equatable {
         statusAccessory = v(.statusAccessory, d.statusAccessory)
         backgroundSpeed = min(3, max(0.25, v(.backgroundSpeed, d.backgroundSpeed)))
         showCovers = v(.showCovers, d.showCovers); progressStyle = v(.progressStyle, d.progressStyle)
+        realtime = ["on", "home", "off"].contains(v(.realtime, d.realtime)) ? v(.realtime, d.realtime) : "on"
         refreshSeconds = min(60, max(1, v(.refreshSeconds, d.refreshSeconds)))
         let wanted = v(.logLines, d.logLines) // until v2.7.3 any number from 20 to 1000
         logLines = wanted <= 0 ? 0 : Self.logChoices.first { $0 >= wanted } ?? 5000
@@ -256,6 +259,7 @@ struct AppPrefs: Codable, Equatable {
         all += [.pick("ping_count", \.pingCount, [1, 3, 5, 10]), .flag("ping_jokes", \.pingJokes), .flag("ping_both", \.pingBoth)]
         all += [.pick("ping_dir", \.pingDir, ["both", "up", "down"]), .pick("ping_period", \.pingPeriod, ["day", "week", "all"])]
         all += [.flag("net_ask", \.netIpAsk), .flag("net_share", \.netIpShare), .flag("news_others", \.logOthers), .flag("news_tests", \.logTests)]
+        all += [.pick("app_live", \.realtime, ["on", "home", "off"])]
         all += [.pick("app_refresh", \.refreshSeconds, Array(1...60)), .flag("app_confirm", \.confirmStop), .pick("app_rank", \.rankView, rankViews), .flag("app_tell", \.updateTell), .flag("app_maker", \.nameMaker)]
         all += [.flag("voice_button", \.voiceButton), .pick("voice_ask", \.voiceAsk, Voice.asks), .flag("voice_auto", \.voiceAuto), .flag("voice_local", \.voiceLocal)]
         all.append(Common(name: "voice_lang", get: { $0.voiceLang.lowercased() }, set: { p, text in // no capitals on the way

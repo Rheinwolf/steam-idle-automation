@@ -5862,7 +5862,7 @@
       "rl_actions": "Comandare anche fuori casa (disattivato: solo guardare)",
       "rl_addr_ask": "Mettere un altro indirizzo nel codice QR?\n\nOra: {old}\nNuovo: {new}\n\nI telefoni già associati non sono interessati. Il nuovo indirizzo vale per i telefoni che scansionano il codice QR da adesso.",
       "rl_addr_title": "Indirizzo nel codice QR (resta fisso):",
-      "rl_box_old": "La tua cassetta postale è ancora la versione precedente. Perché i messaggi arrivino subito anche fuori casa, incolla di nuovo un token e fai clic su «Configura». I telefoni restano associati.",
+      "rl_box_old": "La tua cassetta postale è ancora la versione precedente. Perché l'app per telefono funzioni in tempo reale anche fuori casa, incolla di nuovo un token e fai clic su «Configura». I telefoni restano associati.",
       "rl_by_hand": "Senza fotocamera, digita nell'app: {address} · codice {code}",
       "rl_done": "Fatto. Ora scansiona una volta il codice QR con il telefono. Poi cambia strada da solo: il tuo Wi-Fi a casa, la tua cassetta postale fuori. Per i telefoni già associati basta aprire l'app una volta a casa.",
       "rl_err_gone": "La cassetta postale non c'è più o ha un'altra chiave. Configurala di nuovo.",

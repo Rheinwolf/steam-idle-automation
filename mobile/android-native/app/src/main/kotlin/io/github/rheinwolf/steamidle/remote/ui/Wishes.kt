@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.Wish
@@ -106,7 +107,8 @@ fun WishesPage(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, ask, table.round, m.wishesOn) {
         if (m.wishesOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (table.load(ask)?.running != false) delay(if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            val pulse = Pulse()
+            while (pulse.next { table.load(ask) }?.running != false || pulse.follows) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else 2000)
         }
     }
     one?.let { r -> OneWish(r, p?.currency ?: r.currency, m.can("wish_set"), !m.demo, { one = null }) { w -> one = null; scope.launch { table.set(r.appid, w) } } }

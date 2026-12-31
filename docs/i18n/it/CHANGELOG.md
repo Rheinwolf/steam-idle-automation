@@ -8,6 +8,15 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Novità – Tutta l'app per telefono in tempo reale
+- **Quello che succede sul PC è subito sul telefono:** ogni pagina che mostra qualcosa del tuo PC si aggiorna da sola, fino a una volta al secondo. Vale per la panoramica, gli elenchi, le statistiche, i download e tutte le altre. Finora ogni pagina chiedeva di nuovo ogni pochi secondi.
+- **Viaggiano solo le modifiche:** il PC aspetta che qualcosa sia diverso e poi invia soltanto quella parte. Finché non succede nulla, non si invia quasi niente.
+- **Gratis anche fuori casa:** attraverso la tua cassetta postale Cloudflare l'app tiene ora aperta una linea finché la guardi. Cloudflare vi conta venti messaggi come una richiesta. Anche il PC tiene il conto: dopo molte ore nello stesso giorno invia più di rado, ogni 5 e poi ogni 30 secondi, così il limite gratuito basta.
+- **Configura di nuovo la cassetta postale, una volta:** la linea aperta ha bisogno della sua nuova versione. Il PC ti avvisa, bastano pochi clic e nessun telefono va associato di nuovo. Fino ad allora, fuori casa l'app chiede ogni pochi secondi come prima.
+- **Android e iPhone:** entrambe le app lo sanno fare. Nelle impostazioni dell'app, «Aggiornamenti in tempo reale» offre «Sempre», «Solo per la via diretta» e «No». Su un vero iPhone non è ancora stato provato.
+
 ## [3.7.0] – 2026-12-31
 
 ### Corretto – La serata giochi conosce i nuovi amici, il browser chiede con calma, i sistemi in dialetto ricevono il tedesco

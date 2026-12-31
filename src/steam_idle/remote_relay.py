@@ -49,14 +49,18 @@ from . import phones as ph
 from .steam_login import encode_ws_frame
 from .steam_stream import StreamError, WebSocketLine
 
-RELAY_VERSION = 3                       # VERSION in relay_worker.js
+RELAY_VERSION = 4                       # VERSION in relay_worker.js
 WINDOW = 120                            # seconds a letter is good for
 MAX_ANSWER = 900_000
 PING_SECONDS = 30.0
 SILENT_SECONDS = 75.0
 RETRY_FIRST, RETRY_LAST = 2.0, 60.0
 REPLACED_PAUSE = 120.0                  # another program holds the line: do not fight over it
-AT_ONCE = 16                            # letters answered at the same time; a phone that shows the log holds one
+AT_ONCE = 48                            # letters answered at the same time; a phone that is being looked at holds two or three
+# v3.7.1: messages on the line in one UTC day -> seconds between two answers of a live page. Cloudflare gives 100,000
+# free requests a day and counts twenty messages as one. It does not say whether the free limit counts that way too, so
+# this holds even if every message were a whole request.
+PACES = ((70_000, 30.0), (50_000, 5.0), (0, 1.0))
 API = "/api/v1/"
 OLD_BOX_SECONDS = 10.0                  # a box that has not said its version by then is of v2.1.6 to v2.3.6
 IN_USE = 90                             # seconds: a phone that asked this lately is connected
@@ -215,6 +219,9 @@ def ask_home(home: Home, method: str, path: str, body: Any = None, timeout: floa
                    else "SIA-OTP " + remote_tls.otp_code(home.pair_secret), "X-SIA-Way": "cloudflare"}
         if data is not None:
             headers["Content-Type"] = "application/json"
+        waits = re.search(r"[?&]wait=(\d{1,3})(?:&|$)", path)
+        if waits and line.timeout is not None:      # it may be told to wait for news (v3.7.1)
+            line.timeout += int(waits[1])
         line.request(method, path, body=data, headers=headers)
         answer = line.getresponse()
         raw = answer.read(MAX_ANSWER + 1)
@@ -389,6 +396,7 @@ class RelayLine(WebSocketLine):
             raise RelayError(_http_code(int(code[1])) if code else "net", str(exc)) from exc
         except OSError as exc:
             raise RelayError("net", type(exc).__name__) from exc
+        self.count: Callable[[], None] = lambda: None       # called for every message that counts at Cloudflare
         self._wake_in, self._wake_out = socket.socketpair()
         self._wake_in.setblocking(False)
         self._out: collections.deque[tuple[bytes, int]] = collections.deque()
@@ -432,6 +440,7 @@ class RelayLine(WebSocketLine):
                 while self._out:
                     frame, kind = self._out.popleft()
                     self._sock.sendall(encode_ws_frame(frame, opcode=kind))
+                    self.count()
                 now = time.monotonic()
                 if now >= ping_at:
                     self._sock.sendall(encode_ws_frame(b"ping"))
@@ -457,6 +466,7 @@ class RelayLine(WebSocketLine):
                     parts += data
                     if first & 0x80:
                         whole, parts = parts, b""
+                        self.count()        # the box got it from a phone first
                         on_letter(whole)
         except (StreamError, OSError, ValueError) as exc:
             raise RelayError("net", type(exc).__name__) from exc
@@ -490,6 +500,7 @@ class Relay:
         self._busy = threading.BoundedSemaphore(AT_ONCE)
         self._testing = False
         self._tested = ""                   # what the last test said
+        self._day, self._sent = 0, 0        # messages of this UTC day, see PACES
         self._rung: tuple[Any, int] = (None, 0)     # news up to here is known at the box
         self._listed: tuple[Any, Any] = (None, None)    # the box knows this list of phones
 
@@ -507,10 +518,22 @@ class Relay:
                 self._stop = threading.Event()
                 self._thread = threading.Thread(target=self._work, args=(*wanted, self._stop), name="phone-relay", daemon=True)
                 self._thread.start()
+        server = self._server()
+        if server is not None:
+            server.road_pace = self.pace()
         self._list()
         self._ring()
         while self._notes:
             self._log(self._notes.popleft())
+
+    def _count(self) -> None:
+        day = int(time.time() // 86400)     # Cloudflare's day begins at 00:00 UTC
+        self._day, self._sent = day, self._sent + 1 if day == self._day else 1
+
+    def pace(self) -> float:
+        """Seconds between two answers of a live page on the road (v3.7.1)."""
+        sent = self._sent if self._day == int(time.time() // 86400) else 0
+        return next(pace for most, pace in PACES if sent >= most)
 
     def _options(self) -> dict[str, Any]:
         s = self._settings()
@@ -744,6 +767,7 @@ class Relay:
             line, begin = None, time.monotonic()
             try:
                 line = self._line(url, access)
+                line.count = self._count
                 with self._lock:
                     if stop.is_set():
                         return

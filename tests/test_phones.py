@@ -608,7 +608,7 @@ class RoadTest(unittest.TestCase):
         before = phone.ask("GET", "status")[1]["me"]["road"]
         self.assertTrue(before)
         self.relay.close()
-        self.box.version = 3
+        self.box.version = rr.RELAY_VERSION
         self.on()
         self.assertEqual(self.call(phone, "GET", "status")[0], 200)     # the old key still opens the renewed box …
         self.assertNotEqual(phone.ask("GET", "status")[1]["me"]["road"], before)

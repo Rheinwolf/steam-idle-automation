@@ -51,6 +51,7 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.NightAsk
 import io.github.rheinwolf.steamidle.remote.core.NightGame
 import io.github.rheinwolf.steamidle.remote.core.NightPage
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.joined
 import io.github.rheinwolf.steamidle.remote.core.t
@@ -111,11 +112,11 @@ fun NightScreen(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     LaunchedEffect(table, ask, table.round, m.nightOn) {
         if (m.nightOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty() || ask.with != null) delay(300) // still typing, or ticking one friend after the other
-            var missed = 0
+            var missed = 0; val pulse = Pulse()
             while (true) {
-                val got = table.load(ask)
+                val got = pulse.next { table.load(ask) }
                 missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
-                delay(if (got?.running == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+                pulse.rest(if (got?.running == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
             }
         }
     }

@@ -50,9 +50,11 @@ private func stateText(_ r: BuySet) -> String {
     /// Asks when the page opens or wants something else, and again and again while the PC reads.
     func follow(_ model: AppModel, _ words: String, key: String = "") async {
         if !words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        let pulse = Pulse()
         while !Task.isCancelled, model.buyOn {
-            if let p = await load(model, words, key: key), !p.busy, !model.basketBusy { return }
-            try? await Task.sleep(for: .milliseconds(model.reach == .cloudflare ? 6000 : 2000))
+            let p = await pulse.next { await load(model, words, key: key) }
+            if let p, !p.busy, !model.basketBusy, !pulse.follows { return }
+            await pulse.rest(model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

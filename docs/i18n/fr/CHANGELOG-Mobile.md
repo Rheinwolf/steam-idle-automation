@@ -4,6 +4,12 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.7.1] – 2026-12-31
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
+- **Tests:** +6 (`mobile/android-native/app/src/test`), +4 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Corrigé – Seulement le Setup de l'application de bureau

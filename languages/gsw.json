@@ -5862,7 +5862,7 @@
       "rl_actions": "Au underwägs stüüre (us: nume luege)",
       "rl_addr_ask": "En anderi Adrässe i de QR-Code nää?\n\nJetzt: {old}\nNeu: {new}\n\nScho koppleti Handys betrifft das nöd. Di neu Adrässe gilt für Handys, wo de QR-Code ab jetzt scanned.",
       "rl_addr_title": "Adrässe im QR-Code (bliibt fescht):",
-      "rl_box_old": "Dis Poschtfach isch no di älter Version. Demit Mäldige au underwägs sofort aachömed, füeg bitte namal en Token ii und klick uf „Iirichte“. D Handys bliibed kopplet.",
+      "rl_box_old": "Dis Poschtfach isch no di älter Version. Demit d Handy-App au underwägs i Echtzyt lauft, füeg bitte namal en Token ii und klick uf „Iirichte“. D Handys bliibed kopplet.",
       "rl_by_hand": "Ohni Kamera i de App iitippe: {address} · Code {code}",
       "rl_done": "Fertig. Scann jetzt eimal de QR-Code mit dim Handy. Nachher wächslet s vo sälber: dihei dis WLAN, underwägs dis Poschtfach. Bi scho kopplete Handys langet s, d App eimal dihei ufztue.",
       "rl_err_gone": "S Poschtfach isch wägg oder hät en andere Schlüssel. Bitte richt s neu ii.",

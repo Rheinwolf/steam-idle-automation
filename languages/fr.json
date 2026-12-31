@@ -5862,7 +5862,7 @@
       "rl_actions": "Commander aussi en déplacement (désactivé : regarder seulement)",
       "rl_addr_ask": "Mettre une autre adresse dans le QR code ?\n\nActuelle : {old}\nNouvelle : {new}\n\nLes téléphones déjà associés ne sont pas concernés. La nouvelle adresse vaut pour les téléphones qui scannent le QR code à partir de maintenant.",
       "rl_addr_title": "Adresse dans le QR code (reste fixe) :",
-      "rl_box_old": "Votre boîte aux lettres est encore l'ancienne version. Pour que les messages arrivent aussitôt en déplacement, collez encore une fois un jeton et cliquez sur « Configurer ». Les téléphones restent associés.",
+      "rl_box_old": "Votre boîte aux lettres est encore l'ancienne version. Pour que l'app mobile fonctionne aussi en temps réel en déplacement, collez encore une fois un jeton et cliquez sur « Configurer ». Les téléphones restent associés.",
       "rl_by_hand": "Sans appareil photo, saisissez dans l'application : {address} · code {code}",
       "rl_done": "Terminé. Scannez maintenant une fois le QR code avec votre téléphone. Ensuite il change de chemin tout seul : votre Wi-Fi à la maison, votre boîte aux lettres en déplacement. Pour les téléphones déjà associés, il suffit d'ouvrir l'application une fois à la maison.",
       "rl_err_gone": "La boîte aux lettres a disparu ou a une autre clé. Configurez-la de nouveau.",

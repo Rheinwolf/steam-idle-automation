@@ -8,8 +8,11 @@
 //   GET  /pc      WebSocket of the PC        message = id (16 bytes) + letter
 //                                       text "ring a,b" = there is news of these kinds (v2.3.7), never what they
 //                                       say; "ring a,b to n,m" = only for these phones; "phones {"ok": [names],
-//                                       "out": [names]}" = who may come in; the box says "v3" at the start
+//                                       "out": [names]}" = who may come in; the box says "v4" at the start
 //   GET  /phone   WebSocket of a phone      only says "ring", "pc:1" and "pc:0" (the PC's line is there or gone)
+//   GET  /live    WebSocket of a phone that is being looked at (v3.7.1): message = tag (8 bytes) + letter, the answer
+//                 is tag + 1 byte (0 = letter, 1 = wrong key, 2 = the PC is not there) + letter; also "pc:1", "pc:0".
+//                 Twenty such messages count as one request, a letter to /call counts as a whole one
 //   POST /call    letter of a phone          PC's answer = id (16 bytes) + 1 byte (0 = letter, 1 = wrong key) + letter
 //   POST /device  an iPhone that wants Apple's push: {"id", "token", "texts": {kind: text}}, no texts = forget it
 //   GET  /health  {"relay": 1, "version": n, "pc": true|false, "push": true|false}
@@ -23,12 +26,13 @@
 // asks the PC's list: a phone that was signed off gets 410. ACCESS is the one key all phones shared up to v2.5.6.
 import { DurableObject } from "cloudflare:workers";
 
-const VERSION = 3;
+const VERSION = 4;
 const MAX_CALL = 16 * 1024;          // letters of a phone are small
 const MAX_ANSWER = 1000 * 1024;
 const WAIT_MS = 20000;
 const MAX_OPEN = 32;                 // calls that wait for the PC at the same time
 const MAX_PHONES = 32;                // phones that listen; one more and the oldest has to go
+const MAX_LIVE = 32;                   // the same for phones that are being looked at
 const MAX_DEVICE = 4 * 1024;
 const MAX_DEVICES = 32;
 const MAX_LIST = 80;                 // names in one list of the PC
@@ -60,16 +64,17 @@ async function whoIs(request, env) {
   text.set(raw.subarray(0, 8), start.length);
   const proof = new Uint8Array(await crypto.subtle.sign("HMAC", pc, text)).slice(0, 24);
   if (!(await same(raw.slice(8), proof))) return "";
-  return [...raw.subarray(0, 8)].map((n) => n.toString(16).padStart(2, "0")).join("");
+  return hex(raw.subarray(0, 8));
 }
 
 const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+const hex = (bytes) => [...bytes].map((n) => n.toString(16).padStart(2, "0")).join("");
 const canPush = (env) => Boolean(env.APNS_KEY && env.APNS_KEY_ID && env.APNS_TEAM_ID);
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const known = { "/pc": "GET", "/phone": "GET", "/call": "POST", "/device": "POST", "/health": "GET" }[pathname];
+    const known = { "/pc": "GET", "/phone": "GET", "/live": "GET", "/call": "POST", "/device": "POST", "/health": "GET" }[pathname];
     const who = known === request.method ? await whoIs(request, env) : "";
     if (!who || (pathname === "/pc" && who !== "pc")) return new Response(null, { status: 404, headers: HEADERS });
     if (pathname === "/call" && Number(request.headers.get("Content-Length") || 0) > MAX_CALL) return say(413, "too_large");
@@ -115,14 +120,18 @@ export class RelayBox extends DurableObject {
     if (!names("ok") || !names("out")) return;
     const { ok, out } = got;
     await this.ctx.storage.put("phones", { ok, out });
-    for (const ws of this.ctx.getWebSockets("phone")) if (!ok.includes(this.about(ws).who)) ws.close(4003, "signed out");
+    for (const ws of this.phones()) if (!ok.includes(this.about(ws).who)) ws.close(4003, "signed out");
     for (const [name, { who }] of await this.ctx.storage.list({ prefix: "device:" })) {
       if (!ok.includes(who || "legacy")) await this.ctx.storage.delete(name);     // Apple does not ring there any more
     }
   }
 
+  phones() {
+    return [...this.ctx.getWebSockets("phone"), ...this.ctx.getWebSockets("live")];
+  }
+
   tell(word, to = null) {
-    for (const ws of this.ctx.getWebSockets("phone")) {
+    for (const ws of word === "ring" ? this.ctx.getWebSockets("phone") : this.phones()) {
       if (to && !to.includes(this.about(ws).who)) continue;
       try {
         ws.send(word);
@@ -137,6 +146,7 @@ export class RelayBox extends DurableObject {
     const no = await this.refuse(who);
     if (no) return no;
     if (pathname === "/phone") return this.listen(request, who);
+    if (pathname === "/live") return this.listen(request, who, "live", MAX_LIVE);
     if (pathname === "/call") return this.call(request);
     if (pathname === "/device") return this.device(request, who);
     return Response.json({ relay: 1, version: VERSION, pc: Boolean(this.line()), push: canPush(this.env) }, { headers: HEADERS });
@@ -153,15 +163,16 @@ export class RelayBox extends DurableObject {
   }
 
   // A phone that listens costs nothing while nothing happens: the object sleeps, the line stays.
-  listen(request, who) {
+  listen(request, who, kind = "phone", most = MAX_PHONES) {
     if ((request.headers.get("Upgrade") || "").toLowerCase() !== "websocket") return say(426, "websocket");
-    const open = this.ctx.getWebSockets("phone").filter((ws) => ws.readyState === WebSocket.OPEN);
+    const open = this.ctx.getWebSockets(kind).filter((ws) => ws.readyState === WebSocket.OPEN);
     const since = (ws) => this.about(ws).since;
     open.sort((a, b) => since(a) - since(b));
-    for (const old of open.slice(0, Math.max(0, open.length + 1 - MAX_PHONES))) old.close(4002, "too many");
+    for (const old of open.slice(0, Math.max(0, open.length + 1 - most))) old.close(4002, "too many");
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server, ["phone"]);
-    server.serializeAttachment({ since: Date.now(), who });
+    const name = hex(crypto.getRandomValues(new Uint8Array(8)));
+    this.ctx.acceptWebSocket(server, [kind, "name:" + name]);
+    server.serializeAttachment({ since: Date.now(), who, name });
     server.send(this.line() ? "pc:1" : "pc:0");
     return new Response(null, { status: 101, webSocket: client });
   }
@@ -196,7 +207,26 @@ export class RelayBox extends DurableObject {
     }
   }
 
+  // A letter over an open line. Nothing waits here for the answer, so the object may sleep in between; the name of the
+  // line travels in front of the letter and comes back with it.
+  carry(ws, message) {
+    if (typeof message === "string" || message.byteLength < 9 || message.byteLength > 8 + MAX_CALL) return;
+    const letter = new Uint8Array(message);
+    const frame = new Uint8Array(8 + letter.length);
+    frame.set(this.about(ws).name.match(/../g).map((n) => parseInt(n, 16)));
+    frame.set(letter, 8);
+    try {
+      this.line().send(frame);
+    } catch {
+      const no = new Uint8Array(9);
+      no.set(letter.subarray(0, 8));
+      no[8] = 2;
+      ws.send(no);
+    }
+  }
+
   async webSocketMessage(line, message) {
+    if (this.ctx.getTags(line).includes("live")) return this.carry(line, message);
     if (!this.ctx.getTags(line).includes("pc")) return;       // a phone has nothing to say here
     if (typeof message === "string" && message.startsWith("phones ")) return this.list(message.slice(7));
     if (typeof message === "string" && /^ring( |$)/.test(message)) {
@@ -207,7 +237,13 @@ export class RelayBox extends DurableObject {
     }
     if (typeof message === "string" || message.byteLength < 17 || message.byteLength > MAX_ANSWER) return;
     const got = new Uint8Array(message);
-    this.waiting.get(got.slice(0, 16).join())?.done(got);
+    const call = this.waiting.get(got.slice(0, 16).join());
+    if (call) return call.done(got);
+    for (const ws of this.ctx.getWebSockets("name:" + hex(got.subarray(0, 8)))) {
+      try {
+        ws.send(got.slice(8));
+      } catch {}                       // it is just leaving
+    }
   }
 
   // An iPhone sleeps and cannot listen, so Apple rings there. It says beforehand which kinds of news it wants

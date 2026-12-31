@@ -35,6 +35,7 @@ import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.LoadDone
 import io.github.rheinwolf.steamidle.remote.core.LoadItem
 import io.github.rheinwolf.steamidle.remote.core.LoadPage
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.sizeText
 import io.github.rheinwolf.steamidle.remote.core.speedText
@@ -92,11 +93,11 @@ fun DownloadsScreen(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, words, table.round, m.downloadsOn) {
         if (m.downloadsOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (words.isNotEmpty()) delay(250) // still typing
-            var missed = 0
+            var missed = 0; val pulse = Pulse()
             while (true) {
-                val got = table.load(words)
+                val got = pulse.next { table.load(words) }
                 missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
-                delay(if (missed >= 10) 30_000L else (got?.soon ?: 2) * if (m.reach == Reach.Cloudflare) 2000L else 1000L)
+                pulse.rest(if (missed >= 10) 30_000L else (got?.soon ?: 2) * if (m.reach == Reach.Cloudflare) 2000L else 1000L)
             }
         }
     }

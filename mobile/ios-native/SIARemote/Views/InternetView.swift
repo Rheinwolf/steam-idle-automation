@@ -25,7 +25,7 @@ struct InternetPage: View {
                 Text(t("net_old_pc")).font(.subheadline).foregroundStyle(Color.soft)
             }
         }
-        .task(id: Ask(version: model.ping?.version, all: all)) { await model.loadNet(all ? Self.most : Self.few) }
+        .task(id: Ask(version: model.ping?.version, all: all)) { await Pulse.follow { await model.loadNet(all ? Self.most : Self.few) } }
         Text(t("net_ip_hint")).font(.footnote).foregroundStyle(Color.soft).padding(.horizontal, 16).frame(maxWidth: .infinity, alignment: .leading)
         if let book { history(book) }
         DetailCard(title: t("tab_settings")) {

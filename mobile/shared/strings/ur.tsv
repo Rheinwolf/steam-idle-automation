@@ -195,6 +195,11 @@ ios_covers	گیمز کی تصویریں دکھائیں
 ios_progress	پیش رفت کا انداز
 ios_progress_ring	دائرہ
 ios_progress_bar	پٹی
+now_title	فوری اپ ڈیٹ
+now_on	ہمیشہ
+now_home	صرف براہِ راست راستے پر
+now_off	بند
+now_hint	PC ہر تبدیلی فوراً بھیجتا ہے، زیادہ سے زیادہ ہر سیکنڈ ایک بار۔ اگر PC کا پروگرام یا آپ کا میل باکس ابھی تازہ ترین نہیں، تو ایپ نیچے دیے گئے وقفے سے پوچھتی ہے۔
 ios_refresh	تازہ کریں ہر
 ios_seconds_n	%1$d s
 ios_log_lines	لاگ کی لائنیں

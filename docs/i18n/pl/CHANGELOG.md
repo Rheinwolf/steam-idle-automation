@@ -8,6 +8,15 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Nowość – Cała aplikacja na telefon na żywo
+- **To, co dzieje się na PC, od razu widać na telefonie:** każda strona, która pokazuje coś z Twojego PC, sama nadąża, nawet raz na sekundę. Dotyczy to przeglądu, list, statystyk, pobierania i wszystkich pozostałych. Dotąd każda strona pytała od nowa co kilka sekund.
+- **Podróżują tylko zmiany:** PC czeka, aż coś będzie inne, i wysyła wtedy tylko tę część. Dopóki nic się nie dzieje, prawie nic nie jest wysyłane.
+- **W drodze też za darmo:** przez Twoją skrzynkę Cloudflare aplikacja trzyma teraz otwartą linię, dopóki na nią patrzysz. Cloudflare liczy na niej dwadzieścia wiadomości jako jedno żądanie. PC też liczy: po wielu godzinach jednego dnia wysyła rzadziej, co 5, a później co 30 sekund, żeby darmowy limit wystarczył.
+- **Skonfiguruj skrzynkę jeszcze raz:** otwarta linia potrzebuje jej nowej wersji. PC da Ci znać, to kilka kliknięć, i żadnego telefonu nie trzeba parować od nowa. Do tego czasu w drodze aplikacja pyta co kilka sekund, jak dotąd.
+- **Android i iPhone:** potrafią to obie aplikacje. W ustawieniach aplikacji „Aktualizacja na żywo” ma do wyboru „Zawsze”, „Tylko drogą bezpośrednią” i „Wyłączona”. Na prawdziwym iPhonie jeszcze tego nie wypróbowano.
+
 ## [3.7.0] – 2026-12-31
 
 ### Naprawiono – Wieczór gier zna nowych znajomych, przeglądarka pyta spokojnie, systemy w dialekcie dostają niemiecki

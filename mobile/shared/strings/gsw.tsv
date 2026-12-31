@@ -195,6 +195,11 @@ ios_covers	Spielbilder zeige
 ios_progress	Fortschrittsaazeig
 ios_progress_ring	Ring
 ios_progress_bar	Balke
+now_title	I Echtzyt aktualisiere
+now_on	Immer
+now_home	Nur uf em direkte Wäg
+now_off	Us
+now_hint	De PC schickt jedi Änderig sofort, höchschtens eimal pro Sekunde. Isch s Programm am PC oder dis Postfach no nöd uf em neuschte Stand, fragt d App stattdesse im Abstand drunder nah.
 ios_refresh	Aktualisiere alli
 ios_seconds_n	%1$d s
 ios_log_lines	Protokollziile

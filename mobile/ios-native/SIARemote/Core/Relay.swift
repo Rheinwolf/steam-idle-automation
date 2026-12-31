@@ -116,14 +116,16 @@ private final class NoRedirect: NSObject, URLSessionTaskDelegate, @unchecked Sen
 
 extension RelayWay {
     /// Asks the PC through its box: status and content, as at home. Corrects a wrong clock once.
-    func call(pairSecret: String, _ method: String, _ path: String, body: JSON?) async throws -> (Int, JSON) {
+    /// `line`: the open one, if there is one; the PC may take `wait` seconds.
+    func call(pairSecret: String, _ method: String, _ path: String, body: JSON?, line: Tunnel? = nil, wait: Int = 0) async throws -> (Int, JSON) {
         guard let keys = Letter.keys(key, pairSecret: pairSecret), let target = URL(string: url + "/call") else { throw ApiError.road("key") }
         for attempt in 0... {
             let now = Int(Date().timeIntervalSince1970)
             var content: JSON = ["v": 1, "t": now + ApiMemory.shared.offset(url), "m": method, "p": "/api/v1/" + path]
             if let body { content["b"] = body }
             let letter = try Letter.seal(keys.up, content, bound: Letter.ask)
-            let raw = try await post(target, letter)
+            let raw: Data
+            if let line { raw = try await line.post(letter, patience: Double(wait) + 22) } else { raw = try await post(target, letter) }
             guard let got = Letter.open(keys.down, raw, bound: Letter.replyTo(letter)) else { throw ApiError.road("key") }
             let status = J.i(got["s"])
             if status == 408, attempt == 0, got["t"] != nil {

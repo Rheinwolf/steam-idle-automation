@@ -72,9 +72,10 @@ struct SteamCheckView: View {
 
     /// Asks when the page opens, soon again while the PC works, else every minute.
     private func follow() async {
+        let pulse = Pulse()
         while !Task.isCancelled, model.checkOn {
-            await load()
-            try? await Task.sleep(for: .milliseconds(page?.running == false ? 60_000 : model.reach == .cloudflare ? 6000 : 2000))
+            await pulse.next { await load() }
+            await pulse.rest(page?.running == false ? 60_000 : model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

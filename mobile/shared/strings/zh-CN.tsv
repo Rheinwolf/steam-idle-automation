@@ -195,6 +195,11 @@ ios_covers	显示游戏封面
 ios_progress	进度显示
 ios_progress_ring	圆环
 ios_progress_bar	进度条
+now_title	实时更新
+now_on	始终
+now_home	仅直接连接时
+now_off	关闭
+now_hint	电脑会立即发送每个变化，最多每秒一次。如果电脑上的程序或您的信箱还不是最新版本，应用会改为按下面的间隔询问。
 ios_refresh	刷新间隔
 ios_seconds_n	%1$d 秒
 ios_log_lines	日志行数

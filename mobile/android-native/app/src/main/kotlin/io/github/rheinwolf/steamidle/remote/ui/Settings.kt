@@ -128,6 +128,8 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         item { val shares = shares(m); Rows { same(shares, open) } }
         item {
             Rows(t("ios_advanced")) {
+                choice(t("now_title"), p.realtime, listOf("on", "home", "off").map { it to t("now_$it") }) { put(p.copy(realtime = it)) }
+                note(t("now_hint"))
                 slider(t("ios_refresh"), p.refreshSeconds.toFloat(), 1f..60f, 1f, { t("ios_seconds_n", it.toInt()) }) { put(p.copy(refreshSeconds = it.toInt())) }
                 switch(t("ios_confirm_stop"), p.confirmStop) { put(p.copy(confirmStop = it)) }
                 switch(t("ios_haptics"), p.haptics) { put(p.copy(haptics = it)) }
