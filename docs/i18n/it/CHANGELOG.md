@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Modificato – Un nuovo banner: un nodo infinito in filo d’acciaio
+- **Filo invece dell’arcobaleno:** la pagina iniziale su GitHub ha un nuovo banner. Un nodo infinito in filo d’acciaio brilla dall’interno, e il nome del programma è intrecciato con lo stesso filo. L’immagine è stata calcolata in 3D, raggio di luce per raggio di luce.
+- **La frase sotto parla la tua lingua:** «32 giochi insieme. Zero fatica» faceva parte dell’immagine ed era sempre in inglese. Ora è testo ed è tradotta in ogni pagina iniziale. L’icona dell’app resta com’è.
+
 ## [3.7.5] – 2026-12-31
 
 ### Corretto – Il livello Steam e le carte ritrovano le tue medaglie

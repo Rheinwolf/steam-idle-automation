@@ -4,6 +4,10 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.7.8] – 2027-01-01
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 Keine eigenen Änderungen. Diese Version ändert nur die Desktop-App.

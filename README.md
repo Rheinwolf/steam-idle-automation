@@ -1,6 +1,8 @@
 <!-- The banner is the heading. Its alternative text keeps the name for search engines and screen readers. An animated WebP can take its place under the same name. -->
 <h1 align="center"><img src="assets/banner.webp" alt="Steam Idle Automation" width="100%"></h1>
 
+<p align="center"><b>32 games at once. Zero effort.</b></p>
+
 <div align="center">
 
 🌍 **English** · [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Italiano](docs/i18n/it/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Nederlands](docs/i18n/nl/README.md) · [Polski](docs/i18n/pl/README.md) · [Русский](docs/i18n/ru/README.md) · [Українська](docs/i18n/uk/README.md) · [Türkçe](docs/i18n/tr/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [한국어](docs/i18n/ko/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md) · [Bahasa Indonesia](docs/i18n/id/README.md) · [Tiếng Việt](docs/i18n/vi/README.md) · [ไทย](docs/i18n/th/README.md) · [বাংলা](docs/i18n/bn/README.md) · [اردو](docs/i18n/ur/README.md)

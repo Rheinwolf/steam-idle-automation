@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Gewijzigd – Een nieuwe banner: een eindeloze knoop van staaldraad
+- **Draad in plaats van regenboog:** de startpagina op GitHub heeft een nieuwe banner. Een eindeloze knoop van staaldraad gloeit van binnenuit, en de naam van het programma is van dezelfde draad gevlochten. Het beeld is in 3D berekend, lichtstraal voor lichtstraal.
+- **De zin eronder spreekt jouw taal:** ‘32 games tegelijk. Nul moeite’ zat eerst in het beeld en was altijd Engels. Nu is het tekst en op elke startpagina vertaald. Het app-pictogram blijft zoals het is.
+
 ## [3.7.5] – 2026-12-31
 
 ### Opgelost – Steam-level en ruilkaarten vinden je badges weer

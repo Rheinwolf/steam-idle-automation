@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Alterado – Um novo banner: um nó sem fim de fio de aço
+- **Fio em vez de arco-íris:** a página inicial no GitHub tem um novo banner. Um nó sem fim de fio de aço brilha por dentro, e o nome do programa é trançado com o mesmo fio. A imagem foi calculada em 3D, raio de luz por raio de luz.
+- **A frase embaixo fala a sua língua:** “32 jogos de uma vez. Esforço zero” fazia parte da imagem e estava sempre em inglês. Agora é texto e está traduzida em cada página inicial. O ícone do aplicativo continua como está.
+
 ## [3.7.5] – 2026-12-31
 
 ### Corrigido – O nível Steam e as cartas voltam a encontrar suas insígnias

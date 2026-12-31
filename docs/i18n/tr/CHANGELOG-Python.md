@@ -4,6 +4,10 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.7.8] – 2027-01-01
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [3.7.7] – 2026-12-31
 
 ### Düzeltildi – Tam ekranın görünür bir çıkışı var, ikinci başlatma ikinci bir program açmıyor

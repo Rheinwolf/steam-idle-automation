@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Diubah – Banner baru: simpul tanpa ujung dari kawat baja
+- **Kawat, bukan pelangi:** halaman utama di GitHub punya banner baru. Simpul tanpa ujung dari kawat baja menyala dari dalam, dan nama program dianyam dari kawat yang sama. Gambarnya dihitung dalam 3D, sinar demi sinar.
+- **Kalimat di bawahnya memakai bahasamu:** “32 game sekaligus. Tanpa repot” dulu bagian dari gambar dan selalu berbahasa Inggris. Kini berupa teks dan diterjemahkan di setiap halaman utama. Ikon aplikasi tetap seperti semula.
+
 ## [3.7.5] – 2026-12-31
 
 ### Diperbaiki – Level Steam dan kartu menemukan lencanamu lagi

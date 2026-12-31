@@ -385,3 +385,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.7.5 | Cấp độ Steam và thẻ lại tìm thấy huy hiệu của bạn | ✅ |
 | 3.7.6 | Mọi danh sách đều lấp đầy cửa sổ, dù cửa sổ lớn hay nhỏ | ✅ |
 | 3.7.7 | Toàn màn hình có lối ra nhìn thấy được, và khởi động lần hai không mở chương trình thứ hai | ✅ |
+| 3.7.8 | Banner mới: nút thắt vô tận bằng dây thép | ✅ |

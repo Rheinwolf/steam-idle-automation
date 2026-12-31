@@ -4,6 +4,10 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.7.8] – 2027-01-01
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Opgelost – Volledig scherm heeft een zichtbare uitgang, en een tweede start opent geen tweede programma

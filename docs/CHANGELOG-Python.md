@@ -4,6 +4,10 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.7.8] – 2027-01-01
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Fixed – Full screen has a visible way out, and a second start opens no second program

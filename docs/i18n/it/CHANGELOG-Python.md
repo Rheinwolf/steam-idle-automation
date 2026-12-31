@@ -4,6 +4,10 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.7.8] – 2027-01-01
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Corretto – Lo schermo intero ha un’uscita visibile, e un secondo avvio non apre un secondo programma

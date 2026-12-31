@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Thay đổi – Banner mới: nút thắt vô tận bằng dây thép
+- **Dây thép thay cho cầu vồng:** trang chính trên GitHub có banner mới. Một nút thắt vô tận bằng dây thép rực sáng từ bên trong, và tên chương trình được bện từ chính loại dây đó. Hình ảnh được tính toán trong 3D, từng tia sáng một.
+- **Câu bên dưới nói ngôn ngữ của bạn:** “32 game cùng lúc. Không tốn công” trước đây nằm trong hình và luôn là tiếng Anh. Giờ nó là chữ và được dịch trên mọi trang chính. Biểu tượng ứng dụng vẫn giữ nguyên.
+
 ## [3.7.5] – 2026-12-31
 
 ### Đã sửa – Cấp độ Steam và thẻ lại tìm thấy huy hiệu của bạn

@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.8] – 2027-01-01
+
+### Değiştirildi – Yeni bir afiş: çelik telden sonsuz bir düğüm
+- **Gökkuşağı yerine tel:** GitHub’daki ana sayfanın yeni bir afişi var. Çelik telden sonsuz bir düğüm içten içe parlıyor ve programın adı aynı telden örülmüş. Görsel 3B olarak, ışık ışınlarını tek tek izleyerek hesaplandı.
+- **Altındaki cümle senin dilini konuşuyor:** “Aynı anda 32 oyun. Sıfır çaba” eskiden görselin parçasıydı ve hep İngilizceydi. Artık metin ve her ana sayfada çevrilmiş durumda. Uygulama simgesi olduğu gibi kalıyor.
+
 ## [3.7.5] – 2026-12-31
 
 ### Düzeltildi – Steam seviyesi ve kartlar rozetlerini yeniden buluyor
