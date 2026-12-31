@@ -227,13 +227,17 @@ login_title	휴대폰으로 Steam 로그인
 login_plain	휴대폰 로그인은 암호화된 연결에서만 됩니다. PC에서 휴대폰 리모컨 암호화를 켜세요.
 login_needed	‘%1$s’이(가) Steam에서 로그아웃되어 Free Packages가 기다리고 있습니다.
 login_none	‘%1$s’은(는) Steam에 로그인되어 있지 않습니다.
-login_open	Steam 앱에서 승인
-login_again	Steam 앱 다시 열기
+login_open	Steam에 로그인
+login_again	Steam 앱 열기
 login_renew	Steam 로그인 갱신
 login_starting	PC가 Steam에 요청하는 중…
-login_wait	Steam 앱에서 승인하기를 기다리는 중…
+login_wait	스캔을 기다리는 중…
 login_check	Steam에 기기 ‘%1$s’이(가) 표시됩니다. 방금 직접 누른 경우에만 승인하세요.
-login_scanned	Steam 앱에서 열렸습니다. 이제 거기서 승인하세요.
+login_scanned	스캔했습니다. 이제 Steam 앱에서 승인하세요.
+login_pc	PC에 QR 코드가 표시되어 있습니다. 버튼을 누르면 Steam 앱의 스캐너가 열립니다. PC 화면에 대고 승인하세요.
+login_here	여기에 코드 표시
+login_here_hint	Steam은 다른 화면에서 스캔한 코드만 받습니다. Steam 앱이 다른 휴대폰이나 태블릿에 있을 때 유용합니다.
+login_ends	‘%1$s’이(가) Steam 로그인을 더 이상 스스로 갱신하지 못합니다. 약 %2$s시간 남았습니다. 지금 다시 로그인하는 것이 좋습니다.
 login_finishing	승인되었습니다. PC가 로그인하는 중…
 login_done	완료되었습니다. ‘%1$s’이(가) 다시 Steam에 로그인되었습니다.
 login_offline	PC가 지금 Steam에 연결할 수 없어 계속 시도합니다.

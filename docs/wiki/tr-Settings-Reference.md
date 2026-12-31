@@ -1171,6 +1171,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `phone_login` (2.0.3) | açık | Telefonla Steam girişi: Telefonla girişe izin ver |
 | `phone_login_keep` | açık | Bu girişi şifreli sakla ve kendiliğinden yenile |
 | `phone_login_notify` | açık | Giriş gerektiğinde telefona haber ver |
+| `phone_login_screen` | açık | QR kodunu bilgisayar ekranında göster |
+| `phone_login_warn` | açık | Giriş artık kendiliğinden yenilenemiyorsa erkenden uyar |
 | `phone_login_minutes` | 5 | Onayı bekle (dakika) (1–30) |
 | `phone_login_name` | – | Steam'in bu bilgisayar için gösterdiği ad (boş = otomatik) |
 | `morning_enabled` (1.9.6) | açık | Günaydın raporu: Raporu gönder |

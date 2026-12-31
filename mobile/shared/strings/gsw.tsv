@@ -313,13 +313,17 @@ login_title	Steam-Aamäldig über s Handy
 login_plain	S Aamälde über s Handy gaat nume über di verschlüsslet Verbindig. Schalt am PC d Verschlüsslig vo de Handy-Färnbedienig ii.
 login_needed	„%1$s“ isch bi Steam abgmäldet und Free Packages wartet.
 login_none	„%1$s“ isch nöd bi Steam aagmäldet.
-login_open	I de Steam-App bestätige
-login_again	Steam-App namal uftue
+login_open	Bi Steam aamälde
+login_again	Steam-App uftue
 login_renew	Steam-Aamäldig erneuere
 login_starting	De PC fröget bi Steam naa …
-login_wait	Warte uf dini Bestätigung i de Steam-App …
+login_wait	Warte uf de Scan …
 login_check	Steam zeigt s Grät „%1$s“. Bestätig nume, wänn du grad sälber da tippt häsch.
-login_scanned	I de Steam-App ufgmacht. Jetzt det bestätige.
+login_scanned	Gscannt. Jetzt i de Steam-App bestätige.
+login_pc	Din PC zeigt en QR-Code. Tipp uf de Chnopf, d Steam-App tuet ihre Scanner uf. Heb en uf de Bildschirm vom PC und bestätig.
+login_here	Code da zeige
+login_here_hint	Steam nimmt nume en Code aa, wo vomene andere Bildschirm gscannt wird. Das hilft, wänn d Steam-App uf emene zweite Handy oder Tablet isch.
+login_ends	„%1$s“ cha sini Steam-Aamäldig nüme sälber erneuere. Si hebt no öppe %2$s h. Mäld dich am beschte jetzt neu aa.
 login_finishing	Bestätiget. De PC mäldet sich aa …
 login_done	Gschafft, „%1$s“ isch wider bi Steam aagmäldet.
 login_offline	De PC erreicht Steam grad nöd und probiert s wiiter.

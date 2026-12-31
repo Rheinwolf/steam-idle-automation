@@ -5,6 +5,7 @@ import importlib.util
 import os
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -82,6 +83,33 @@ class QtTest(Base):
         self.assertTrue(engine.remote_action(pl.START, {"encrypted": True})["ok"])
         self.until(lambda: engine.remote_steam_login(True)["state"] == "done" and s.free_sessionid, step)
         self.assertEqual(s.free_steam_login_secure, SECURE)
+
+        # v3.7.3: the PC shows the code while the phone waits for the scan
+        go = threading.Event()
+        self.addCleanup(go.set)
+
+        def slow(name, *, on_event, stop_event, **kw):
+            on_event(qr.QrEvent(qr.PHASE_CODE, "https://s.team/q/1/2"))
+            self.turn = lambda url: on_event(qr.QrEvent(qr.PHASE_CODE, url))
+            self.scan = lambda: on_event(qr.QrEvent(qr.PHASE_SCANNED))
+            go.wait(8)
+            return qr.QrLoginResult(ok=False, reason="cancelled", cancelled=True)
+        engine.phone_login._login = slow
+        self.assertTrue(engine.remote_action(pl.START, {"encrypted": True})["ok"])
+        self.until(lambda: win.login_code.dialog is not None and not win.login_code.dialog.code.pixmap().isNull(), step)
+        dialog = win.login_code.dialog
+        self.assertTrue(dialog.isVisible())
+        self.assertTrue(dialog.isWindow())
+        first = dialog.code.pixmap().toImage()
+        if os.environ.get("SIA_SHOT"):
+            dialog.grab().save(os.environ["SIA_SHOT"])
+        self.turn("https://s.team/q/1/3")
+        self.until(lambda: dialog.code.pixmap().toImage() != first, step)
+        self.scan()
+        self.until(lambda: dialog.code.pixmap().isNull() and bool(dialog.state.text()), step)
+        dialog.stop.click()
+        self.until(lambda: win.login_code.dialog is None and not engine.phone_login.busy, step)
+        go.set()
 
 
 if __name__ == "__main__":

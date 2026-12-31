@@ -64,6 +64,16 @@ class LoginCaptureResult:
     remembered: bool = True         # False: "Remember me" was not ticked, no quiet renewal possible
 
 
+SIGNED_OUT = "signed_out"           # the saved sign-in is gone; anything else can work at the next try
+SIGNED_OUT_SECONDS = 6.0            # that long the profile gets to load its cookies
+renewable: Optional[bool] = None    # v3.7.3: can the login renew itself? None = nobody has looked yet
+
+
+def set_renewable(value: Optional[bool]) -> None:
+    global renewable
+    renewable = value
+
+
 def find_chromium_browser(extra_paths: Optional[Iterable[Path]] = None) -> Optional[Path]:
     """Locate Microsoft Edge, Chrome, Brave, or Chromium for the Mini-Browser window."""
     candidates: list[Path] = list(extra_paths or [])
@@ -425,6 +435,7 @@ def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
 def clear_login_profile(profile_dir: Path) -> bool:
     """Remove the isolated Mini-Browser profile directory (signs out saved Steam login)."""
     community_login.forget()
+    set_renewable(None)
     _cleanup_stale_profile_processes(profile_dir)
     if not profile_dir.exists():
         dlog_debug("login", f"clear_login_profile: directory does not exist ({profile_dir})")
@@ -556,6 +567,7 @@ def capture_steam_login(
         deadline = time.monotonic() + max(5.0, float(timeout_seconds))
         last_failed_pair: tuple[str, str] = ("", ignore_expired_token.strip())
         last_verify_at = 0.0
+        empty_since: Optional[float] = None
         last_cookie_sig: Optional[tuple[int, bool, bool]] = None
         cdp_miss_streak = 0
         no_page_streak = 0
@@ -590,6 +602,14 @@ def capture_steam_login(
                         f"store sign-in {'yes' if login_sec else 'no'}",
                     )
                     last_cookie_sig = sig
+                if headless:                # nothing here that Steam could turn into a login: no use waiting
+                    if login_sec or login_is_remembered(cookies):
+                        empty_since = None
+                    elif empty_since is None:
+                        empty_since = time.monotonic()
+                    elif time.monotonic() - empty_since >= SIGNED_OUT_SECONDS:
+                        dlog_info("login", "The Mini-Browser profile is not signed in (any more): sign in once under Free Packages.")
+                        return LoginCaptureResult(ok=False, reason=SIGNED_OUT)
                 if login_sec:
                     now = time.monotonic()
                     pair = (sid, login_sec)
@@ -611,6 +631,7 @@ def capture_steam_login(
                                     qr_login.drop_other_token(profile_dir, login_sec)
                                 remembered = login_is_remembered(_cdp_fetch_cookies(ws_url, timeout=3.0) or cookies)
                                 dlog_info("login", f"sign-in kept for quiet renewal: {'yes' if remembered else 'no'}")
+                                set_renewable(remembered)
                                 return LoginCaptureResult(
                                     ok=True,
                                     sessionid=final_sid,
@@ -629,8 +650,6 @@ def capture_steam_login(
             dlog_info("login", "Mini-Browser login cancelled via stop_event.")
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
         dlog_warn("login", f"Mini-Browser login timed out after {timeout_seconds:.0f}s (headless={headless}).")
-        if headless and last_cookie_sig is not None and not last_cookie_sig[2]:
-            dlog_info("login", "The Mini-Browser profile is not signed in (any more): sign in once under Free Packages.")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
         try:
@@ -671,16 +690,23 @@ def refresh_steam_cookies_headless(
         if kept is not None and kept.ok:
             if kept.community_secure:
                 community_login.remember(kept.community_secure)
+            set_renewable(True)
             return LoginCaptureResult(ok=True, sessionid=kept.sessionid, steam_login_secure=kept.steam_login_secure,
                                       account_name=kept.account_name, community_secure=kept.community_secure)
         if kept is not None and not any((profile_dir / name).exists() for name in ("Local State", "Default")):
+            if kept.reason in (qr_login.ERR_DENIED, qr_login.ERR_EXPIRED):
+                set_renewable(False)
             return LoginCaptureResult(ok=False, reason=kept.reason)     # the Mini-Browser was never used here
-        return capture_steam_login(
+        res = capture_steam_login(
             profile_dir,
             headless=True,
             timeout_seconds=timeout_seconds,
             ignore_expired_token=ignore_expired_token,
             stop_event=stop_event,
         )
+        # A sign-in from the phone that only had a bad moment is still there.
+        if res.reason == SIGNED_OUT and (kept is None or kept.reason in (qr_login.ERR_DENIED, qr_login.ERR_EXPIRED)):
+            set_renewable(False)
+        return res
     finally:
         _refresh_lock.release()

@@ -1171,6 +1171,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `phone_login` (2.0.3) | wł. | Logowanie do Steam przez telefon: Zezwalaj na logowanie przez telefon |
 | `phone_login_keep` | wł. | Zapamiętaj to logowanie w postaci zaszyfrowanej i odnawiaj je samo |
 | `phone_login_notify` | wł. | Powiadom telefon, gdy potrzebne jest logowanie |
+| `phone_login_screen` | wł. | Pokazuj kod QR na ekranie komputera |
+| `phone_login_warn` | wł. | Ostrzegaj wcześnie, gdy logowanie nie może się już samo odnowić |
 | `phone_login_minutes` | 5 | Czekaj na potwierdzenie (minuty) (1–30) |
 | `phone_login_name` | – | Nazwa tego komputera pokazywana przez Steam (puste = automatycznie) |
 | `morning_enabled` (1.9.6) | wł. | Poranny raport: Wysyłaj raport |

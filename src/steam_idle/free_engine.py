@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_dlc, free_filter as ff, free_live, free_watch, play_detect, safe_store
+from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_dlc, free_filter as ff, free_live, free_watch, play_detect, safe_store, steam_login
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -103,12 +103,14 @@ class FreeEngine(ClaimMixin):
                  catalog_source: Callable[[], Optional[catalog.SteamCatalog]] = lambda: None,
                  take_apps: Callable[[dict[int, dict]], None] = lambda _items: None,
                  login_needed: Callable[[], None] = lambda: None,
+                 login_ends: Callable[[int], None] = lambda _hours: None,
                  take_packages: Callable[..., None] = lambda *_news: None,
                  open_link: Callable[[str], Any] = lambda _url: None) -> None:
         self.settings = settings
         self._tr, self.log, self._emit = tr, log, emit
         self._games, self._active_appids = games, active_appids
         self._hand_over, self._new_login, self._login_needed = claimed, new_login, login_needed
+        self._login_ends = login_ends               # v3.7.3: cannot renew itself any more, so many hours are left
         self._eta_stats, self._catalog, self._open_link = eta_stats, catalog_source, open_link
         self.net_gone: Callable[[], bool] = lambda: False       # v2.5.1: the engine knows the internet is gone
         self.closed = threading.Event()
@@ -270,6 +272,7 @@ class FreeEngine(ClaimMixin):
         """The files belong to another account now: forget what was only known about the last one."""
         with self._lock:
             self.states, self.imported = {}, []
+        steam_login.set_renewable(None)
         self._userdata = None
         self.forget_owned()
         self.watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)

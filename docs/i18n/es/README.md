@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | La noche de juegos conoce a los nuevos amigos, el navegador pregunta con calma, los sistemas en dialecto reciben alemán | ✅ |
 | 3.7.1 | Toda la app del móvil en tiempo real | ✅ |
 | 3.7.2 | Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis | ✅ |
+| 3.7.3 | El inicio de sesión en Steam con el móvil vuelve a funcionar, con aviso antes de caducar | ✅ |
 
 ## Comunidad
 

@@ -320,6 +320,39 @@ class SteamLoginTests(unittest.TestCase):
             self.assertFalse(res.ok)
             self.assertTrue(res.cancelled)
 
+    def test_saved_sign_in_that_is_gone_says_so_soon(self) -> None:
+        """v3.7.3: after a new Windows the profile is empty; 41 tries waited in vain and nobody was told."""
+        self.addCleanup(steam_login.set_renewable, None)
+
+        class Proc:
+            pid, returncode = 1, None
+
+            def poll(self):
+                return None
+
+            def terminate(self):
+                pass
+
+            kill = terminate
+
+            def wait(self, timeout=None):
+                return 0
+
+        with tempfile.TemporaryDirectory() as tmp:
+            prof, exe = Path(tmp) / "steam_login_profile", Path(tmp) / "msedge.exe"
+            prof.mkdir()
+            exe.write_text("x")
+            with mock.patch.object(steam_login.subprocess, "Popen", return_value=Proc()), \
+                 mock.patch.object(steam_login, "_cdp_websocket_url", return_value="ws://127.0.0.1:1/devtools/browser/x"), \
+                 mock.patch.object(steam_login, "_cdp_fetch_cookies", return_value=[]), \
+                 mock.patch.object(steam_login, "_close_browser"), \
+                 mock.patch.object(steam_login, "find_chromium_browser", return_value=exe), \
+                 mock.patch.object(steam_login, "SIGNED_OUT_SECONDS", 0.3):
+                begin = time.monotonic()
+                res = refresh_steam_cookies_headless(prof)
+        self.assertEqual((res.ok, res.reason, steam_login.renewable), (False, steam_login.SIGNED_OUT, False))
+        self.assertLess(time.monotonic() - begin, 15)
+
 
 if __name__ == "__main__":
     unittest.main()

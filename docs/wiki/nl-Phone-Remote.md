@@ -222,6 +222,11 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Halverwege, maar dan eerlijk:** zolang Free Packages draait, toont de pagina Speeltijd op de telefoon twee tijden, elk met een eigen percentage, op Android en iPhone gelijk: tot de huidige games klaar zijn, en tot ook alles klaar is wat Free Packages nog binnenhaalt. Daaronder staat hoeveel pakketten er nog komen en wanneer alles klaar zou moeten zijn. De browserpagina toont het ook.
 - **Eén schatting voor alles:** de desktop-app, de telefoons en de browserpagina rekenen nu met dezelfde cijfers. Tot nu toe wisten de telefoons niet dat Free Packages steeds games toevoegt of dat achievements plaatsen afsnoepen van de speeltijd.
 
+## Aanmelden bij Steam met de telefoon werkt weer, met een waarschuwing vooraf (3.7.3)
+
+- **Steam wil het met eigen ogen zien:** de Steam-app accepteert geen aanmeldlink meer die een andere app opent, hij staat op scannen. Daarom toont de pc de QR-code nu groot op de voorgrond en brengt de telefoonapp je naar de scanner van Steam, op Android en iPhone gelijk. Staat de Steam-app op een tweede apparaat, dan kan de telefoon de code zelf tonen.
+- **Gewaarschuwd voordat het licht uitgaat:** kan de aanmelding zichzelf niet meer vernieuwen, bijvoorbeeld na een nieuwe Windows, dan melden pc en telefoon dat zolang ze nog geldt, met het aantal resterende uren. Tot nu toe stopte ze gewoon een dag later. Beide zijn uit te schakelen.
+
 ## Speeltijd bestaat uit blokken, op een eigen pagina (3.1.7)
 
 - **Blokken in plaats van een lange lijst instellingen:** wat er draait, hoe lang en in welke volgorde stel je nu in op de speeltijdpagina zelf. Een plan bestaat uit blokken die na elkaar draaien, bijvoorbeeld: eerst betaalde games tot 36 à 384 uur, daarna alle gratis games tot 10 uur. Je kunt meerdere plannen bewaren en ertussen wisselen.
@@ -476,9 +481,9 @@ Elke ochtend een kort bericht: hoeveel uren erbij kwamen sinds het vorige rappor
 
 ## Bij Steam aanmelden met de telefoon (2.0.3)
 
-Als Free Packages een nieuwe aanmelding nodig heeft, opent één tik in de telefoonapp de officiële Steam-app en bevestig je daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
+Als Free Packages een nieuwe aanmelding nodig heeft, start één tik in de telefoonapp die. De pc toont een QR-code, je scant hem met de officiële Steam-app en bevestigt daar. Er gaat geen wachtwoord door dit programma. Vereist de versleutelde afstandsbediening.
 
-- **Eén tik in plaats van naar de pc lopen:** Als de Steam-aanmelding is verlopen, toont de telefoonapp welke pc erom vraagt. Eén tik opent de officiële Steam-app, je bevestigt daar en Free Packages gaat verder waar het stopte.
+- **Starten op de telefoon, scannen bij de pc:** is de Steam-aanmelding verlopen, dan toont de telefoonapp welke pc erom vraagt. Eén tik en die pc toont een QR-code, je scant en bevestigt hem in de officiële Steam-app, en Free Packages gaat verder waar het was gebleven.
 - **Je wachtwoord blijft bij Steam:** Het gaat nooit door dit programma. De link gaat alleen via de versleutelde verbinding naar je telefoon, nooit via ntfy en nooit in het logboek. Bevestig alleen als je net zelf hebt getikt.
 - **Vernieuwt zichzelf:** De pc bewaart de bevestigde aanmelding versleuteld met AES-256 en vernieuwt die zonder browser. Dat kan uit. Ook de melding naar de telefoon, de wachttijd en de naam die Steam toont zijn instelbaar.
 - **Eerlijk gezegd:** Het opvragen van de link bij Steam is echt getest. Alles na de bevestiging is tot nu toe alleen met een nagebootste Steam getest.

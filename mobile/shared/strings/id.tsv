@@ -313,13 +313,17 @@ login_title	Masuk ke Steam dengan HP
 login_plain	Masuk dengan HP hanya berfungsi lewat koneksi terenkripsi. Aktifkan enkripsi untuk remote HP di PC.
 login_needed	“%1$s” keluar dari Steam dan Free Packages menunggu.
 login_none	“%1$s” belum masuk ke Steam.
-login_open	Setujui di aplikasi Steam
-login_again	Buka lagi aplikasi Steam
+login_open	Masuk ke Steam
+login_again	Buka aplikasi Steam
 login_renew	Perbarui login Steam
 login_starting	PC sedang bertanya ke Steam …
-login_wait	Menunggu persetujuanmu di aplikasi Steam …
+login_wait	Menunggu pemindaian …
 login_check	Steam menampilkan perangkat “%1$s”. Setujui hanya kalau kamu sendiri baru saja mengetuk di sini.
-login_scanned	Dibuka di aplikasi Steam. Sekarang setujui di sana.
+login_scanned	Sudah dipindai. Sekarang setujui di aplikasi Steam.
+login_pc	PC-mu menampilkan kode QR. Ketuk tombolnya, aplikasi Steam membuka pemindainya. Arahkan ke layar PC lalu setujui.
+login_here	Tampilkan kode di sini
+login_here_hint	Steam hanya menerima kode yang dipindai dari layar lain. Ini berguna kalau aplikasi Steam ada di HP kedua atau tablet.
+login_ends	“%1$s” tidak bisa lagi memperbarui login Steam-nya sendiri. Login bertahan sekitar %2$s jam lagi. Sebaiknya masuk lagi sekarang.
 login_finishing	Disetujui. PC sedang masuk …
 login_done	Selesai, “%1$s” sudah masuk lagi ke Steam.
 login_offline	PC sekarang tidak bisa menjangkau Steam dan terus mencoba.

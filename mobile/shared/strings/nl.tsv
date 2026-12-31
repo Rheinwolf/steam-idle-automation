@@ -227,13 +227,17 @@ login_title	Bij Steam aanmelden met de telefoon
 login_plain	Aanmelden met de telefoon werkt alleen via de versleutelde verbinding. Zet op de pc de versleuteling van de afstandsbediening aan.
 login_needed	‘%1$s’ is afgemeld bij Steam en Free Packages wacht.
 login_none	‘%1$s’ is niet bij Steam aangemeld.
-login_open	Bevestigen in de Steam-app
-login_again	Steam-app opnieuw openen
+login_open	Aanmelden bij Steam
+login_again	Steam-app openen
 login_renew	Steam-aanmelding vernieuwen
 login_starting	De pc vraagt het aan Steam …
-login_wait	Wachten op je bevestiging in de Steam-app …
+login_wait	Wachten op de scan …
 login_check	Steam toont het apparaat ‘%1$s’. Bevestig alleen als je hier net zelf hebt getikt.
-login_scanned	Geopend in de Steam-app. Bevestig het nu daar.
+login_scanned	Gescand. Bevestig het nu in de Steam-app.
+login_pc	Je pc toont een QR-code. Tik op de knop, de Steam-app opent zijn scanner. Richt hem op het scherm van de pc en bevestig.
+login_here	Code hier tonen
+login_here_hint	Steam accepteert alleen een code die van een ander scherm is gescand. Handig als de Steam-app op een tweede telefoon of tablet staat.
+login_ends	‘%1$s’ kan zijn Steam-aanmelding niet meer zelf vernieuwen. Ze duurt nog ongeveer %2$s uur. Meld je het beste nu opnieuw aan.
 login_finishing	Bevestigd. De pc meldt zich aan …
 login_done	Klaar, ‘%1$s’ is weer bij Steam aangemeld.
 login_offline	De pc kan Steam nu niet bereiken en blijft het proberen.

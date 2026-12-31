@@ -222,6 +222,11 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Yarı yol, ama dürüstçe:** Free Packages çalıştığı sürece telefondaki oynama süresi sayfası, Android ve iPhone’da aynı şekilde, her biri kendi yüzdesiyle iki süre gösterir: şu anki oyunlar bitene kadar ve Free Packages’in daha getireceği her şey de bitene kadar. Altında kaç paketin daha geleceği ve hepsinin ne zaman bitmesi beklendiği yazar. Tarayıcı sayfası da bunu gösterir.
 - **Herkes için tek tahmin:** masaüstü uygulaması, telefonlar ve tarayıcı sayfası artık aynı sayılarla hesaplar. Şimdiye kadar telefonlar, Free Packages’in sürekli oyun eklediğini ve başarımların oynama süresinden yer aldığını bilmiyordu.
 
+## Telefonla Steam girişi yeniden çalışıyor, sona ermeden önce uyarıyla (3.7.3)
+
+- **Steam kendi gözleriyle görmek istiyor:** Steam uygulaması artık başka bir uygulamanın açtığı giriş bağlantısını kabul etmiyor, taramakta ısrar ediyor. Bu yüzden bilgisayar QR kodunu artık her şeyin önünde büyük gösteriyor, telefon uygulaması da Steam’in tarayıcısına götürüyor; Android ve iPhone’da aynı şekilde. Steam uygulaması ikinci bir cihazdaysa telefon kodu kendisi de gösterebilir.
+- **Işıklar sönmeden önce uyarı:** giriş artık kendiliğinden yenilenemiyorsa, örneğin yeni bir Windows’tan sonra, bilgisayar ve telefon bunu giriş hâlâ geçerliyken, kalan saatlerle birlikte söyler. Şimdiye kadar bir gün sonra öylece duruyordu. İkisi de kapatılabilir.
+
 ## Oynama süresi kendi sayfasında bloklardan kurulur (3.1.7)
 
 - **Uzun ayar listesi yerine bloklar:** neyin, ne kadar ve hangi sırayla çalışacağını artık doğrudan Oynama süresi sayfasında belirlersiniz. Bir plan art arda çalışan bloklardan oluşur, örneğin: önce ücretli oyunlar 36 ile 384 saat arasına, sonra tüm ücretsiz oyunlar 10 saate kadar. Birden çok plan saklayabilir ve aralarında geçiş yapabilirsiniz.
@@ -476,9 +481,9 @@ Her sabah kısa bir mesaj: son rapordan beri eklenen saatler, yeni ücretsiz oyu
 
 ## Telefonla Steam girişi (2.0.3)
 
-Free Packages yeni bir giriş istediğinde telefon uygulamasında tek dokunuş resmi Steam uygulamasını açar ve orada onaylarsınız. Bu programdan hiçbir parola geçmez. Şifreli telefon kumandası gerekir.
+Free Packages yeni bir giriş istediğinde telefon uygulamasında tek dokunuş bunu başlatır. Bilgisayar bir QR kodu gösterir, resmi Steam uygulamasıyla tarar ve orada onaylarsınız. Bu programdan hiçbir parola geçmez. Şifreli telefon kumandası gerekir.
 
-- **Bilgisayara gitmek yerine tek dokunuş:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuş resmi Steam uygulamasını açar, orada onaylarsınız ve Free Packages kaldığı yerden devam eder.
+- **Telefonda başlat, bilgisayarda tara:** Steam girişinin süresi dolduğunda telefon uygulaması hangi bilgisayarın istediğini gösterir. Tek dokunuşla o bilgisayar bir QR kodu gösterir, resmi Steam uygulamasında tarayıp onaylarsınız ve Free Packages kaldığı yerden devam eder.
 - **Parolanız Steam'de kalır:** Bu programdan asla geçmez. Bağlantı telefona yalnızca şifreli bağlantıyla gider, asla ntfy üzerinden veya günlüğe gitmez. Yalnızca az önce kendiniz dokunduysanız onaylayın.
 - **Kendini yeniler:** Bilgisayar onaylanan girişi AES-256 ile şifreli saklar ve tarayıcı olmadan yeniler. Bu kapatılabilir. Telefona bildirim, bekleme süresi ve Steam'in gösterdiği ad da ayarlanabilir.
 - **Dürüst olmak gerekirse:** Steam'den bağlantı alma gerçekten test edildi. Onaydan sonraki her şey şimdiye kadar yalnızca taklit bir Steam ile test edildi.

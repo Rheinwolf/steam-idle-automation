@@ -227,13 +227,17 @@ login_title	Inicio de sesión en Steam con el móvil
 login_plain	El inicio de sesión con el móvil solo funciona por la conexión cifrada. Activa el cifrado del control remoto en el PC.
 login_needed	«%1$s» no tiene sesión en Steam y Free Packages está esperando.
 login_none	«%1$s» no tiene sesión en Steam.
-login_open	Confirmar en la app de Steam
-login_again	Abrir de nuevo la app de Steam
+login_open	Iniciar sesión en Steam
+login_again	Abrir la app de Steam
 login_renew	Renovar el inicio de sesión en Steam
 login_starting	El PC está consultando a Steam…
-login_wait	Esperando tu confirmación en la app de Steam…
+login_wait	Esperando el escaneo…
 login_check	Steam muestra el dispositivo «%1$s». Confirma solo si acabas de tocar aquí tú mismo.
-login_scanned	Abierto en la app de Steam. Ahora confírmalo allí.
+login_scanned	Escaneado. Ahora confírmalo en la app de Steam.
+login_pc	Tu PC muestra un código QR. Toca el botón y la app de Steam abrirá su escáner. Apunta a la pantalla del PC y confirma.
+login_here	Mostrar el código aquí
+login_here_hint	Steam solo acepta un código escaneado de otra pantalla. Sirve si la app de Steam está en un segundo móvil o en una tableta.
+login_ends	«%1$s» ya no puede renovar solo su sesión de Steam. Dura unas %2$s h más. Lo mejor es iniciar sesión de nuevo ahora.
 login_finishing	Confirmado. El PC está iniciando sesión…
 login_done	Listo, «%1$s» vuelve a tener sesión en Steam.
 login_offline	El PC no logra contactar con Steam y sigue intentándolo.

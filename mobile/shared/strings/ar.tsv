@@ -227,13 +227,17 @@ login_title	تسجيل الدخول إلى Steam بالهاتف
 login_plain	لا يعمل تسجيل الدخول بالهاتف إلا عبر الاتصال المشفّر. فعّل تشفير التحكم بالهاتف على الحاسوب.
 login_needed	الحاسوب «%1$s» غير مسجّل في Steam وFree Packages ينتظر.
 login_none	الحاسوب «%1$s» غير مسجّل في Steam.
-login_open	التأكيد في تطبيق Steam
-login_again	فتح تطبيق Steam مجددًا
+login_open	تسجيل الدخول إلى Steam
+login_again	فتح تطبيق Steam
 login_renew	تجديد تسجيل الدخول إلى Steam
 login_starting	الحاسوب يسأل Steam…
-login_wait	بانتظار تأكيدك في تطبيق Steam…
+login_wait	بانتظار المسح…
 login_check	يعرض Steam الجهاز «%1$s». أكّد فقط إن كنت أنت من لمس هنا للتو.
-login_scanned	فُتح في تطبيق Steam. أكّد هناك الآن.
+login_scanned	تم المسح. أكّد الآن في تطبيق Steam.
+login_pc	يعرض حاسوبك رمز QR. المس الزر ليفتح تطبيق Steam ماسحه، ثم وجّهه نحو شاشة الحاسوب وأكّد.
+login_here	عرض الرمز هنا
+login_here_hint	لا يقبل Steam إلا رمزًا ممسوحًا من شاشة أخرى. يفيد هذا عندما يكون تطبيق Steam على هاتف أو جهاز لوحي ثانٍ.
+login_ends	لم يعد «%1$s» قادرًا على تجديد تسجيل دخوله إلى Steam تلقائيًا. يبقى صالحًا نحو %2$s ساعة. الأفضل أن تسجّل الدخول الآن من جديد.
 login_finishing	تم التأكيد. الحاسوب يسجّل الدخول…
 login_done	تم، الحاسوب «%1$s» مسجّل في Steam من جديد.
 login_offline	لا يستطيع الحاسوب الوصول إلى Steam الآن ويواصل المحاولة.

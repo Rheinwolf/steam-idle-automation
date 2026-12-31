@@ -222,6 +222,11 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 - **Nửa chặng đường, nhưng nói thật:** khi Free Packages đang chạy, trang thời gian chơi trên điện thoại hiển thị hai thời gian, mỗi cái kèm phần trăm riêng, giống nhau trên Android và iPhone: đến khi các trò chơi hiện có xong, và đến khi mọi thứ Free Packages còn mang về cũng xong. Bên dưới ghi còn bao nhiêu gói sẽ đến và khi nào tất cả dự kiến hoàn thành. Trang trên trình duyệt cũng hiển thị điều này.
 - **Một ước tính cho tất cả:** ứng dụng máy tính, điện thoại và trang trên trình duyệt nay tính bằng cùng các con số. Trước đây điện thoại không biết rằng Free Packages liên tục thêm trò chơi, hay thành tựu chiếm chỗ của thời gian chơi.
 
+## Đăng nhập Steam bằng điện thoại hoạt động trở lại, có báo trước khi hết hạn (3.7.3)
+
+- **Steam muốn tận mắt nhìn thấy:** ứng dụng Steam không còn chấp nhận liên kết đăng nhập do ứng dụng khác mở, nó nhất định đòi quét mã. Vì vậy PC nay hiện mã QR lớn trước mọi thứ, và ứng dụng điện thoại dẫn đến trình quét của Steam, giống nhau trên Android và iPhone. Nếu ứng dụng Steam nằm trên thiết bị thứ hai, điện thoại cũng có thể tự hiện mã.
+- **Báo trước khi đèn tắt:** nếu đăng nhập không thể tự gia hạn nữa, chẳng hạn sau khi cài Windows mới, PC và điện thoại sẽ nói ngay khi nó còn hiệu lực, kèm số giờ còn lại. Trước đây nó cứ thế dừng lại sau một ngày. Cả hai đều tắt được.
+
 ## Thời gian chơi được ghép từ các khối, trên trang riêng của nó (3.1.7)
 
 - **Khối thay cho một danh sách cài đặt dài:** cái gì chạy, trong bao lâu và theo thứ tự nào giờ được đặt ngay trên trang Thời gian chơi. Một kế hoạch gồm các khối chạy lần lượt, ví dụ: trước hết game trả phí lên đến 36 đến 384 giờ, rồi mọi game miễn phí lên đến 10 giờ. Bạn có thể giữ nhiều kế hoạch và chuyển qua lại giữa chúng.
@@ -476,9 +481,9 @@ Một thông báo ngắn mỗi sáng: thêm được bao nhiêu giờ từ báo 
 
 ## Đăng nhập Steam bằng điện thoại (2.0.3)
 
-Khi Free Packages cần đăng nhập lại, một lần chạm trong ứng dụng điện thoại sẽ mở ứng dụng Steam chính thức và bạn phê duyệt ở đó. Không mật khẩu nào đi qua chương trình này. Cần điều khiển từ điện thoại có mã hóa.
+Khi Free Packages cần đăng nhập lại, một lần chạm trong ứng dụng điện thoại sẽ bắt đầu. PC hiện mã QR, bạn quét bằng ứng dụng Steam chính thức và phê duyệt ở đó. Không mật khẩu nào đi qua chương trình này. Cần điều khiển từ điện thoại có mã hóa.
 
-- **Một cú chạm thay vì đi bộ tới PC:** khi lần đăng nhập Steam đã hết hạn, ứng dụng điện thoại cho biết PC nào đang hỏi. Một cú chạm mở ứng dụng Steam chính thức, bạn chấp thuận ở đó, và Free Packages chạy tiếp từ chỗ dừng.
+- **Bắt đầu trên điện thoại, quét ở PC:** khi đăng nhập Steam đã hết hạn, ứng dụng điện thoại cho biết PC nào đang hỏi. Một lần chạm và PC đó hiện mã QR, bạn quét và phê duyệt trong ứng dụng Steam chính thức, rồi Free Packages tiếp tục từ chỗ đã dừng.
 - **Mật khẩu của bạn ở lại với Steam:** nó không bao giờ đi qua chương trình này. Liên kết chỉ đi qua kết nối đã mã hóa tới điện thoại của bạn, không bao giờ qua ntfy và không bao giờ vào nhật ký. Chỉ chấp thuận khi chính bạn vừa chạm.
 - **Tự gia hạn:** PC giữ lần đăng nhập đã chấp thuận, mã hóa bằng AES-256, và gia hạn nó không cần trình duyệt. Bạn có thể tắt việc đó, và cũng đặt được thông báo tới điện thoại, thời gian chờ và tên mà Steam hiện ra.
 - **Nói thật:** việc hỏi Steam lấy liên kết đã được thử thật. Mọi thứ sau khi chấp thuận đến giờ mới chỉ được thử với một Steam mô phỏng.

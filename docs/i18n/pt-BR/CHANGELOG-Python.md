@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.3] – 2026-12-31
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
+- **Tests:** +6 (`tests/test_phone_login.py`, `tests/test_login_pause.py`, `tests/test_steam_login.py`)
+
 ## [3.7.2] – 2026-12-31
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

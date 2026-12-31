@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Nowość – Logowanie do Steam telefonem znów działa, z ostrzeżeniem przed wygaśnięciem
+- **Steam chce to zobaczyć na własne oczy:** aplikacja Steam nie przyjmuje już linku logowania otwartego przez inną aplikację, upiera się przy skanowaniu. Dlatego komputer pokazuje teraz duży kod QR na pierwszym planie, a aplikacja na telefonie prowadzi do skanera Steam, tak samo na Androidzie i iPhonie. Jeśli aplikacja Steam jest na drugim urządzeniu, telefon może sam pokazać kod.
+- **Ostrzeżenie, zanim zgaśnie światło:** jeśli logowanie nie może się już samo odnowić, na przykład po nowym Windowsie, komputer i telefon mówią o tym, dopóki jeszcze działa, wraz z liczbą pozostałych godzin. Dotąd po prostu zatrzymywało się dzień później. Jedno i drugie można wyłączyć.
+
 ## [3.7.2] – 2026-12-31
 
 ### Nowość – Oba czasy na telefonie: dla obecnych gier i ze wszystkimi darmowymi pakietami

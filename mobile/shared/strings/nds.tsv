@@ -313,13 +313,17 @@ login_title	Steam-Anmellen över’t Handy
 login_plain	Dat Anmellen över’t Handy geiht blots över de verslötelte Verbinnen. Maak an’n PC dat Verslöteln vun de Handy-Feernbedenen an.
 login_needed	„%1$s“ is bi Steam afmellt un Free Packages töövt.
 login_none	„%1$s“ is nich bi Steam anmellt.
-login_open	In de Steam-App bestätigen
-login_again	Steam-App nochmal opmaken
+login_open	Bi Steam anmellen
+login_again	Steam-App opmaken
 login_renew	Steam-Anmellen nieg maken
 login_starting	De PC fraagt bi Steam na …
-login_wait	Tööv op dien Bestätigen in de Steam-App …
+login_wait	Tööv op den Scan …
 login_check	Steam wiest den Apparaat „%1$s“. Bestätig blots, wenn du jüst sülvst hier tippt hest.
-login_scanned	In de Steam-App opmaakt. Nu dor bestätigen.
+login_scanned	Scannt. Nu in de Steam-App bestätigen.
+login_pc	Dien PC wiest en QR-Code. Tipp op den Knoop, de Steam-App maakt ehren Scanner op. Holl em op den Bildschirm vun’n PC un bestätig.
+login_here	Code hier wiesen
+login_here_hint	Steam nimmt blots en Code an, de vun en annern Bildschirm scannt warrt. Dat helpt, wenn de Steam-App op en tweed Handy oder Tablet is.
+login_ends	„%1$s“ kann sien Steam-Anmellen nich mehr sülvst opfrischen. Dat höllt noch so %2$s h. Mell di an’n besten nu nieg an.
 login_finishing	Bestätigt. De PC mellt sik an …
 login_done	Schafft, „%1$s“ is wedder bi Steam anmellt.
 login_offline	De PC kriggt Steam jüst nich to faten un versöcht dat wieder.

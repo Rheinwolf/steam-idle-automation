@@ -146,6 +146,7 @@ private struct InviteSection: View {
 /// Dark on white in every theme, with the white border that cameras want.
 struct QRCodeView: View {
     let text: String
+    var label = "fleet_add"
 
     static func picture(_ text: String) -> CGImage? {
         let filter = CIFilter.qrCodeGenerator()
@@ -159,7 +160,7 @@ struct QRCodeView: View {
         if let picture = Self.picture(text) {
             Image(decorative: picture, scale: 1).interpolation(.none).resizable().scaledToFit()
                 .padding(16).background(.white, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .accessibilityElement().accessibilityLabel(t("fleet_add"))
+                .accessibilityElement().accessibilityLabel(t(label))
         }
     }
 }

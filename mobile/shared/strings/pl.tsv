@@ -227,13 +227,17 @@ login_title	Logowanie do Steam przez telefon
 login_plain	Logowanie przez telefon działa tylko przez szyfrowane połączenie. Włącz szyfrowanie pilota na komputerze.
 login_needed	„%1$s” jest wylogowany ze Steam, a Free Packages czeka.
 login_none	„%1$s” nie jest zalogowany do Steam.
-login_open	Potwierdź w aplikacji Steam
-login_again	Otwórz aplikację Steam ponownie
+login_open	Zaloguj się do Steam
+login_again	Otwórz aplikację Steam
 login_renew	Odnów logowanie do Steam
 login_starting	Komputer pyta Steam…
-login_wait	Oczekiwanie na potwierdzenie w aplikacji Steam…
+login_wait	Oczekiwanie na zeskanowanie…
 login_check	Steam pokazuje urządzenie „%1$s”. Potwierdź tylko wtedy, jeśli to Twoje dotknięcie sprzed chwili.
-login_scanned	Otwarto w aplikacji Steam. Teraz potwierdź tam.
+login_scanned	Zeskanowano. Teraz potwierdź w aplikacji Steam.
+login_pc	Twój komputer pokazuje kod QR. Dotknij przycisku, a aplikacja Steam otworzy skaner. Skieruj go na ekran komputera i potwierdź.
+login_here	Pokaż kod tutaj
+login_here_hint	Steam przyjmuje tylko kod zeskanowany z innego ekranu. Przydaje się, gdy aplikacja Steam jest na drugim telefonie lub tablecie.
+login_ends	„%1$s” nie może już samodzielnie odnowić logowania do Steam. Potrwa ono jeszcze około %2$s godz. Najlepiej zaloguj się teraz ponownie.
 login_finishing	Potwierdzono. Komputer się loguje…
 login_done	Gotowe, „%1$s” znów jest zalogowany do Steam.
 login_offline	Komputer nie może teraz połączyć się ze Steam i próbuje dalej.

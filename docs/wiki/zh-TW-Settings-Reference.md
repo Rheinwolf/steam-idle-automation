@@ -1171,6 +1171,8 @@
 | `phone_login` (2.0.3) | 開 | 用手機登入 Steam： 允許用手機登入 |
 | `phone_login_keep` | 開 | 加密保存此登入並自動續期 |
 | `phone_login_notify` | 開 | 需要登入時通知手機 |
+| `phone_login_screen` | 開 | 在電腦螢幕上顯示 QR Code |
+| `phone_login_warn` | 開 | 登入無法再自動續期時提前提醒 |
 | `phone_login_minutes` | 5 | 等待確認（分鐘） (1–30) |
 | `phone_login_name` | – | Steam 中顯示的本機名稱（留空 = 自動） |
 | `morning_enabled` (1.9.6) | 開 | 早安報告: 傳送報告 |

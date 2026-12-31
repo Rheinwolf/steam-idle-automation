@@ -68,3 +68,40 @@ class EarlyRenewal:
             return False
         self._tried, self._at = secure, now
         return True
+
+
+LOOK_AFTER_SECONDS = 10 * 60.0      # after the start; by then the program has settled
+
+
+def ends_for_good(secure: str, renewable: Optional[bool], now: Optional[float] = None) -> int:
+    """When the login of today ends without a new one (a time stamp); 0 = it renews itself, or nobody knows."""
+    left = seconds_left(secure, now) if secure and renewable is False else None
+    return int((time.time() if now is None else now) + left) if left is not None and left > 0 else 0
+
+
+class EndWarning:
+    """v3.7.3: a login that cannot renew itself is told about while it still works, once for each.
+
+    After a new Windows the login of the day came along in the transfer file, the saved sign-in did not:
+    it is bound to the old Windows. Everything went on for a day and then stood still.
+    """
+
+    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
+        self._clock, self._since = clock, clock()
+        self._told, self._looked = "", False
+
+    def due(self, secure: str, renewable: Optional[bool], now: Optional[float] = None) -> int:
+        """Hours that are left when it is time to say so, else 0."""
+        now = time.time() if now is None else now
+        ends = ends_for_good(secure, renewable, now)
+        if not ends or secure == self._told:
+            return 0
+        self._told = secure
+        return max(1, round((ends - now) / 3600))
+
+    def look(self, secure: str, renewable: Optional[bool]) -> bool:
+        """True once: nobody has found out yet whether the saved sign-in still works."""
+        if self._looked or not secure or renewable is not None or self._clock() - self._since < LOOK_AFTER_SECONDS:
+            return False
+        self._looked = True
+        return True

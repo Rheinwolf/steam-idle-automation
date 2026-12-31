@@ -107,6 +107,12 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(LoginInfo(["state": "failed"]).busy)
         XCTAssertEqual(Status(["free": ["login": "needed"]]).free.login, "needed")
         XCTAssertEqual(Status([:]).free.login, "")
+        // v3.7.3: the code is on the PC's screen; a sign-in that cannot renew itself says when it ends
+        XCTAssertFalse(p.screen)
+        XCTAssertTrue(LoginInfo(["screen": true]).screen)
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        func hours(_ login: String, _ ends: Int) -> Int { Status(["free": ["login": login, "login_ends": ends]]).free.endsIn(now) }
+        XCTAssertEqual([hours("ok", 1_010_800), hours("ok", 1_000_060), hours("ok", 999_000), hours("ok", 0), hours("needed", 1_010_800)], [3, 1, 0, 0, 0])
     }
 
     // v2.1.6: the same sealed letters as in the PC program and the Android app

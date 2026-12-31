@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | La soirée jeux connaît les nouveaux amis, le navigateur patiente, un système en dialecte passe à l'allemand | ✅ |
 | 3.7.1 | Toute l'app mobile en temps réel | ✅ |
 | 3.7.2 | Les deux durées sur le téléphone : pour les jeux actuels et avec tous les paquets gratuits | ✅ |
+| 3.7.3 | La connexion à Steam avec le téléphone fonctionne à nouveau, avec un avertissement avant la fin | ✅ |
 
 ## Communauté
 

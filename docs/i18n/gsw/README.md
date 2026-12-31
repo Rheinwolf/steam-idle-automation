@@ -574,6 +574,7 @@ steam-idle serve playtime
 | 3.7.0 | De Spielabig kennt neui Fründe, de Browser fragt gmüetlich, Dialäkt-Syschtem überchömed Dütsch | ✅ |
 | 3.7.1 | Di ganzi Handy-App i Echtzyt | ✅ |
 | 3.7.2 | Beidi Zyte uf em Handy: für di jetzige Spiel und mit allne Gratis-Pakete | ✅ |
+| 3.7.3 | Steam-Aamäldig übers Handy gaht wieder, mit Vorwarnig vor em Ablaufe | ✅ |
 
 ## Community
 

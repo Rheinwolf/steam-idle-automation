@@ -234,11 +234,13 @@ struct WhenTo: Equatable {
 struct LoginInfo: Equatable {
     var login = "", state = "idle", device = "", text = ""
     var url: URL? = nil
+    /// v3.7.3: the PC shows the code on its own screen. Steam only takes a code scanned from a screen, never a tapped link.
+    var screen = false
     var busy: Bool { !["idle", "done", "failed"].contains(state) }
 
     init() {}
     init(_ j: JSON) {
-        login = J.s(j["login"]); state = J.s(j["state"], "idle"); device = J.s(j["device"]); text = J.s(j["text"])
+        login = J.s(j["login"]); state = J.s(j["state"], "idle"); device = J.s(j["device"]); text = J.s(j["text"]); screen = J.b(j["screen"])
         let link = J.s(j["url"])
         // only ever Steam's own sign-in
         if link.range(of: #"\Ahttps://s\.team/q/[0-9]{1,4}/[0-9]{1,20}\z"#, options: .regularExpression) != nil { url = URL(string: link) }
@@ -321,6 +323,13 @@ struct Free {
     var pauseUntil: Int? = nil
     /// v2.0.3: "" (older PC), off, ok, none, needed or running.
     var login = ""
+    /// v3.7.3: when a sign-in ends that can no longer renew itself (seconds since 1970); 0 = all is well.
+    var loginEnds = 0
+    /// Full hours until then, at least 1; 0 = nothing to warn about.
+    func endsIn(_ now: Date = .now) -> Int {
+        let left = Double(loginEnds) - now.timeIntervalSince1970
+        return loginEnds > 0 && left > 0 && login == "ok" ? max(1, Int((left / 3600).rounded())) : 0
+    }
 }
 
 /// One row of a list: a playtime/achievements game or a free package.
@@ -412,7 +421,7 @@ struct Status {
         free = Free(running: J.b(fr["running"]), available: J.b(fr["available"], true), waiting: J.i(fr["waiting"]),
                     claimed: J.i(fr["claimed"]), skipped: J.i(fr["skipped"]), total: J.i(fr["total"]),
                     claimedSession: J.i(fr["claimed_session"]), pauseReason: J.s(fr["pause_reason"]),
-                    pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue, login: J.s(fr["login"]))
+                    pauseUntil: (fr["pause_until"] as? NSNumber)?.intValue, login: J.s(fr["login"]), loginEnds: J.i(fr["login_ends"]))
         active = J.ml(j["active"]).map(Game.init)
         lists = J.m(j["lists"]); hidden = J.i(j["hidden"])
         tripwire = (j["tripwire"] as? JSON).map(Tripwire.init)

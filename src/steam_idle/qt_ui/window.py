@@ -26,6 +26,7 @@ from ..library import Game
 from . import achievements_dialog, designs, font_use, part_languages, quick_styles, scrolling
 from .background import Background
 from .boom import BoomBar
+from .phone_login_dialog import CodeWatch
 from .power_dialog import PowerWatch
 from .common import (LIST_ZOOM, UI_ZOOM, IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, list_zoom, mnemonic_safe,
                      plain, tell)
@@ -452,6 +453,7 @@ class MainWindow(FluentWindow):
         self.stopper = StopButtons(self)
         self.boom = BoomBar(self)
         self.power = PowerWatch(self)
+        self.login_code = CodeWatch(self)
         self.title_buttons = TitleButtons(self)
         self.font_dice = FontDice(self)
         self._bg_pixmap: Optional[QPixmap] = None

@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Ditambahkan – Login Steam lewat HP berfungsi lagi, dengan peringatan sebelum berakhir
+- **Steam ingin melihat dengan mata sendiri:** aplikasi Steam tidak lagi menerima tautan login yang dibuka aplikasi lain, ia bersikeras untuk memindai. Karena itu PC kini menampilkan kode QR besar di depan semuanya, dan aplikasi HP mengantar ke pemindai Steam, sama di Android dan iPhone. Kalau aplikasi Steam ada di perangkat kedua, HP juga bisa menampilkan kodenya sendiri.
+- **Diperingatkan sebelum lampu padam:** kalau login tidak bisa lagi diperbarui otomatis, misalnya setelah Windows baru, PC dan HP memberi tahu selagi masih berlaku, lengkap dengan sisa jamnya. Selama ini login berhenti begitu saja sehari kemudian. Keduanya bisa dimatikan.
+
 ## [3.7.2] – 2026-12-31
 
 ### Ditambahkan – Kedua waktu di ponsel: untuk game saat ini, dan dengan semua paket gratis

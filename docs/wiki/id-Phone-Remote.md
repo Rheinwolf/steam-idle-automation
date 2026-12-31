@@ -222,6 +222,11 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 - **Separuh jalan, tapi jujur:** selama Free Packages berjalan, halaman waktu main di ponsel menampilkan dua waktu, masing-masing dengan persentasenya, sama di Android dan iPhone: sampai game saat ini selesai, dan sampai semua yang masih akan dibawa Free Packages juga selesai. Di bawahnya tertulis berapa paket yang masih akan datang dan kapan semuanya diperkirakan selesai. Halaman browser juga menampilkannya.
 - **Satu perkiraan untuk semua:** aplikasi desktop, ponsel, dan halaman browser kini menghitung dengan angka yang sama. Sebelumnya ponsel tidak tahu bahwa Free Packages terus menambah game, atau bahwa pencapaian mengambil slot dari waktu main.
 
+## Login Steam lewat HP berfungsi lagi, dengan peringatan sebelum berakhir (3.7.3)
+
+- **Steam ingin melihat dengan mata sendiri:** aplikasi Steam tidak lagi menerima tautan login yang dibuka aplikasi lain, ia bersikeras untuk memindai. Karena itu PC kini menampilkan kode QR besar di depan semuanya, dan aplikasi HP mengantar ke pemindai Steam, sama di Android dan iPhone. Kalau aplikasi Steam ada di perangkat kedua, HP juga bisa menampilkan kodenya sendiri.
+- **Diperingatkan sebelum lampu padam:** kalau login tidak bisa lagi diperbarui otomatis, misalnya setelah Windows baru, PC dan HP memberi tahu selagi masih berlaku, lengkap dengan sisa jamnya. Selama ini login berhenti begitu saja sehari kemudian. Keduanya bisa dimatikan.
+
 ## Waktu bermain disusun dari balok, di halamannya sendiri (3.1.7)
 
 - **Balok, bukan daftar pengaturan yang panjang:** apa yang berjalan, berapa lama, dan dalam urutan apa sekarang diatur di halaman Waktu bermain itu sendiri. Sebuah rencana terdiri dari balok-balok yang berjalan satu demi satu, misalnya: game berbayar sampai 36 hingga 384 jam dulu, lalu setiap game gratis sampai 10 jam. Kamu bisa menyimpan beberapa rencana dan berganti di antaranya.
@@ -476,9 +481,9 @@ Pesan singkat setiap pagi: berapa jam yang masuk sejak laporan terakhir, game gr
 
 ## Masuk ke Steam dengan HP (2.0.3)
 
-Kalau Free Packages perlu login baru, satu ketukan di aplikasi HP membuka aplikasi Steam resmi dan kamu menyetujuinya di sana. Tidak ada kata sandi yang lewat program ini. Butuh remote HP terenkripsi.
+Kalau Free Packages perlu login baru, satu ketukan di aplikasi HP memulainya. PC menampilkan kode QR, kamu memindainya dengan aplikasi Steam resmi dan menyetujuinya di sana. Tidak ada kata sandi yang lewat program ini. Butuh remote HP terenkripsi.
 
-- **Satu ketukan, bukan jalan ke PC:** saat login Steam habis masa berlakunya, aplikasi HP menunjukkan PC mana yang bertanya. Satu ketukan membuka aplikasi Steam resmi, kamu menyetujuinya di sana, dan Free Packages lanjut dari tempat berhentinya.
+- **Mulai di HP, pindai di PC:** saat login Steam sudah berakhir, aplikasi HP menunjukkan PC mana yang meminta. Satu ketukan dan PC itu menampilkan kode QR, kamu memindai dan menyetujuinya di aplikasi Steam resmi, lalu Free Packages melanjutkan dari tempat terakhir.
 - **Kata sandimu tetap di Steam:** kata sandi tidak pernah melewati program ini. Tautannya hanya berjalan lewat koneksi terenkripsi ke HP-mu, tidak pernah lewat ntfy dan tidak pernah masuk ke log. Setujui hanya kalau kamu sendiri yang baru saja mengetuk.
 - **Memperbarui dirinya sendiri:** PC menyimpan login yang disetujui dengan enkripsi AES-256 dan memperbaruinya tanpa browser. Kamu bisa mematikannya, dan juga mengatur pemberitahuan ke HP, waktu tunggu, dan nama yang ditampilkan Steam.
 - **Catatan jujur:** meminta tautannya ke Steam sudah diuji sungguhan. Semua yang terjadi setelah persetujuan sejauh ini hanya diuji dengan Steam simulasi.

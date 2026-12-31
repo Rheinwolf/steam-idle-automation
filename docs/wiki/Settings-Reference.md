@@ -1171,6 +1171,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `phone_login` (2.0.3) | on | Steam sign-in with the phone: Allow signing in with the phone |
 | `phone_login_keep` | on | Keep this sign-in encrypted and renew it by itself |
 | `phone_login_notify` | on | Tell the phone when a sign-in is needed |
+| `phone_login_screen` | on | Show the QR code on the PC's screen |
+| `phone_login_warn` | on | Warn early when the sign-in can no longer renew itself |
 | `phone_login_minutes` | 5 | Wait for the approval (minutes) (1–30) |
 | `phone_login_name` | – | Name Steam shows for this PC (empty = automatic) |
 | `morning_enabled` (1.9.6) | on | Good-morning report: Send the report |

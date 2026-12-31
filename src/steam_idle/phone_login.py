@@ -1,8 +1,11 @@
 """The Steam sign-in handed to the phone (v2.0.3): what the phone remote may ask for and what it is told.
 
 The PC starts Steam's own QR sign-in (:mod:`qr_login`). The phone app fetches the address of the code over the
-encrypted pairing, opens it in the official Steam app and the user approves there; the PC receives the login
-directly from Steam. The address goes nowhere else: not into the log, not into an event, not to ntfy.
+encrypted pairing; the PC receives the login directly from Steam. The address goes nowhere else: not into the log,
+not into an event, not to ntfy.
+
+v3.7.3: the Steam app no longer takes an address another app opens ("please scan the QR code again"), it wants a code
+in front of its camera. So the PC shows the code on its own screen and the phone app sends its user there.
 """
 from __future__ import annotations
 
@@ -10,13 +13,14 @@ import threading
 import time
 import urllib.parse
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Callable, NamedTuple, Optional
 
-from . import community_login, qr_login
+from . import community_login, login_pause, qr_login, steam_login
 from .debug_log import dlog_warn
 
 START, CANCEL = "steam_login_start", "steam_login_cancel"
-SWITCHES = {"phone_login": True, "phone_login_keep": True, "phone_login_notify": True}
+SWITCHES = {"phone_login": True, "phone_login_keep": True, "phone_login_notify": True, "phone_login_screen": True,
+            "phone_login_warn": True}
 MINUTES = (qr_login.TIMEOUT_MINUTES_DEFAULT, qr_login.TIMEOUT_MINUTES_MIN, qr_login.TIMEOUT_MINUTES_MAX)
 
 IDLE, STARTING, DONE, FAILED = "idle", "starting", "done", "failed"
@@ -40,10 +44,19 @@ def cookie_alive(secure: str, now: float) -> bool:
     return bool(secure) and (not ends or ends > now)
 
 
+class View(NamedTuple):
+    """For the window with the code on this PC."""
+    phase: str
+    url: str
+    device: str
+    left: int       # seconds
+
+
 class PhoneLogin:
     """``take(sessionid, secure, account name)`` puts a new login into the settings and ``post`` runs it where that is allowed;
     ``waiting()`` = Free Packages stands still for want of a login; ``blocked()`` = nothing may start now;
-    ``tell(title, text)`` = a short message to the phone."""
+    ``tell(title, text)`` = a short message to the phone, ``warn(title, text)`` = one on this PC;
+    ``show(True/False)`` opens or closes the window with the code, ``None`` = there is no screen."""
 
     def __init__(self, settings: Callable[[], Any], tr: Callable[[], Callable[..., str]],
                  take: Callable[[str, str, str], None], *, folder: Callable[[], Path],
@@ -51,10 +64,12 @@ class PhoneLogin:
                  post: Callable[[Callable[[], None]], None] = lambda fn: fn(),
                  tell: Callable[[str, str], None] = lambda _title, _text: None,
                  waiting: Callable[[], bool] = lambda: False, blocked: Callable[[], bool] = lambda: False,
+                 warn: Callable[[str, str], None] = lambda _title, _text: None,
+                 show: Optional[Callable[[bool], None]] = None,
                  login: Callable[..., qr_login.QrLoginResult] = qr_login.run_qr_login,
                  clock: Callable[[], float] = time.time) -> None:
         self._settings, self._tr, self._take, self._folder = settings, tr, take, folder
-        self._log, self._post, self._tell = log, post, tell
+        self._log, self._post, self._tell, self._warn, self._show = log, post, tell, warn, show
         self._waiting, self._blocked, self._login, self._clock = waiting, blocked, login, clock
         self._lock = threading.Lock()
         self._stop = threading.Event()
@@ -78,6 +93,23 @@ class PhoneLogin:
             return NEEDED
         return OK if s.free_sessionid and cookie_alive(s.free_steam_login_secure, self._clock()) else NONE
 
+    @property
+    def screen(self) -> bool:
+        """Does this PC show the code?"""
+        return self._show is not None and bool(self._settings().phone_login_screen)
+
+    def view(self) -> Optional[View]:
+        """What the window shows; ``None`` = nothing to show (any more)."""
+        with self._lock:
+            if not self.busy or not self.screen:
+                return None
+            return View(self._phase, self._url, self._name, max(0, int(self._until - self._clock())))
+
+    def ends(self) -> int:
+        """For ``status.free.login_ends``: the login works and ends at this time without a new one; 0 = all is well."""
+        s = self._settings()
+        return login_pause.ends_for_good(s.free_steam_login_secure, steam_login.renewable, self._clock()) if s.free_sessionid else 0
+
     def answer(self, encrypted: bool) -> dict:
         """``GET /api/v1/steam_login``. The address of the code only ever travels over the encrypted line."""
         s, t = self._settings(), self._tr()
@@ -87,7 +119,7 @@ class PhoneLogin:
                     "state": self._phase, "url": self._url if encrypted and busy else "",
                     "device": self._name if busy else qr_login.device_name(s.phone_login_name),
                     "seconds_left": max(0, int(self._until - self._clock())) if busy else 0,
-                    "text": self._text if encrypted else t("pl_plain")}
+                    "screen": self.screen, "text": self._text if encrypted else t("pl_plain")}
 
     def action(self, name: str, encrypted: bool) -> Optional[dict]:
         """``None`` = not an action of this module."""
@@ -121,6 +153,11 @@ class PhoneLogin:
         self.thread = threading.Thread(target=self._work, args=(run, stop, self._name, minutes), name="phone-login",
                                        daemon=True)
         self.thread.start()
+        self._window()
+
+    def _window(self) -> None:
+        if self._show is not None:
+            self._show(self.view() is not None)
 
     def _event(self, run: int, event: qr_login.QrEvent) -> None:
         with self._lock:
@@ -145,9 +182,10 @@ class PhoneLogin:
             return
         if res.ok:
             if self._settings().phone_login_keep:
-                qr_login.save_token(self._folder(), res.refresh_token)
+                steam_login.set_renewable(qr_login.save_token(self._folder(), res.refresh_token) or None)
             else:
                 qr_login.drop_token(self._folder())
+                steam_login.set_renewable(None)
             if res.community_secure:
                 community_login.remember(res.community_secure)
             self._take(res.sessionid, res.steam_login_secure, res.account_name)
@@ -157,6 +195,7 @@ class PhoneLogin:
         with self._lock:
             self._phase = DONE if res.ok else IDLE if res.cancelled else FAILED
             self._url, self._text = "", "" if res.cancelled else text
+        self._window()
         if not res.cancelled:
             self._log(text)
 
@@ -168,6 +207,7 @@ class PhoneLogin:
             self._stop.set()
             self._run += 1
             self._phase, self._url, self._text = IDLE, "", ""
+        self._window()
         self._log(self._tr()("pl_cancelled"))
 
     # -- news from the program -----------------------------------------------------------------------
@@ -177,8 +217,20 @@ class PhoneLogin:
         if s.phone_login and s.phone_login_notify:
             self._tell(t("pl_need_title"), t("pl_need_text"))
 
+    def ends_soon(self, hours: int) -> None:
+        """The login cannot renew itself any more but still works: time to say so."""
+        s, t = self._settings(), self._tr()
+        if not s.phone_login_warn:
+            return
+        title, text = t("pl_end_title"), t("pl_end_text", hours=hours)
+        self._log(f"{title}: {text}")
+        self._warn(title, text)
+        if s.phone_login and s.phone_login_notify:
+            self._tell(title, text)
+
     def options_changed(self) -> None:
         s = self._settings()
+        self._window()
         if not s.phone_login:
             self.stop()
         if not (s.phone_login and s.phone_login_keep):

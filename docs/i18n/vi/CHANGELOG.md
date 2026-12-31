@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Đã thêm – Đăng nhập Steam bằng điện thoại hoạt động trở lại, có báo trước khi hết hạn
+- **Steam muốn tận mắt nhìn thấy:** ứng dụng Steam không còn chấp nhận liên kết đăng nhập do ứng dụng khác mở, nó nhất định đòi quét mã. Vì vậy PC nay hiện mã QR lớn trước mọi thứ, và ứng dụng điện thoại dẫn đến trình quét của Steam, giống nhau trên Android và iPhone. Nếu ứng dụng Steam nằm trên thiết bị thứ hai, điện thoại cũng có thể tự hiện mã.
+- **Báo trước khi đèn tắt:** nếu đăng nhập không thể tự gia hạn nữa, chẳng hạn sau khi cài Windows mới, PC và điện thoại sẽ nói ngay khi nó còn hiệu lực, kèm số giờ còn lại. Trước đây nó cứ thế dừng lại sau một ngày. Cả hai đều tắt được.
+
 ## [3.7.2] – 2026-12-31
 
 ### Đã thêm – Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí

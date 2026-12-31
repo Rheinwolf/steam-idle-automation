@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems
+from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems, steam_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
@@ -52,6 +52,7 @@ class ClaimMixin:
         self._claim_thread: Optional[threading.Thread] = None
         self._run: Optional[ClaimRun] = None
         self._early_renewal = login_pause.EarlyRenewal()
+        self._end_warning = login_pause.EndWarning()
         self._live: Optional[ClaimedHistory] = None     # the history a running claimer works with
         self._single_keys: set[str] = set()
         self.gate = ff.PlayGate()
@@ -129,11 +130,20 @@ class ClaimMixin:
     def _renew_login_early(self) -> None:
         """Some hours before the web login ends: a fresh one in the background, nothing has to pause (v2.0.0)."""
         s, old = self.settings, self.settings.free_steam_login_secure
-        if self.held or self.rests() or window_open.is_set() or not self.saved_login() or not self._early_renewal.due(old):
+        if self.held:
+            return
+        hours = self._end_warning.due(old, steam_login.renewable)
+        if hours:
+            self._login_ends(hours)
+        if self.rests() or window_open.is_set() or not self.saved_login():
+            return
+        # Once per start as well: a login that came along to a new PC says nothing until it is over (v3.7.3).
+        look = self._end_warning.look(old, steam_login.renewable)
+        if not self._early_renewal.due(old) and not look:
             return
 
         def work() -> None:
-            dlog_info("login", "the Steam login ends soon - renewing it from the Mini-Browser profile")
+            dlog_info("login", "renewing the Steam login from the saved sign-in")
             res = refresh_steam_cookies_headless(cfg.LOGIN_PROFILE_DIR, stop_event=self.closed, timeout_seconds=22.0,
                                                  ignore_expired_token=old)
             if not res.ok or self.held or s.free_steam_login_secure != old:

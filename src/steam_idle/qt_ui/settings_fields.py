@@ -2075,7 +2075,9 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(
             switch("phone_login", "pl_enable"),
             switch("phone_login_keep", "pl_keep", needs=on("phone_login")),
+            switch("phone_login_screen", "pl_screen", needs=on("phone_login")),
             switch("phone_login_notify", "pl_notify", needs=on("phone_login")),
+            switch("phone_login_warn", "pl_warn"),
         ), hint="pln_hint"),
         Section(items=(
             number("phone_login_minutes", *phone_login.MINUTES[1:], 1, "pl_minutes", needs=on("phone_login")),

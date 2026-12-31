@@ -132,6 +132,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.phone_login = PhoneLogin(
             lambda: self.settings, lambda: self.t, lambda sid, secure, _user: self._emit("free_login", (sid, secure)),
             folder=lambda: cfg.LOGIN_PROFILE_DIR, log=self.log, post=self.post, tell=self._phone_note,
+            warn=lambda title, text: self._emit("event_note", (title, text)), show=lambda on: self._emit("login_code", on),
             waiting=lambda: self.free.status.waits_for_login, blocked=lambda: self.account_busy)
         self.free = FreeEngine(
             settings, tr=lambda: self.t, log=self._show, emit=lambda kind, data: self._emit("free_" + kind, data),
@@ -141,6 +142,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             catalog_source=lambda: self.catalog,
             take_apps=lambda items: self.post(lambda: self.take_live_apps(items)),
             login_needed=lambda: self.post(self.phone_login.needed),
+            login_ends=lambda hours: self.phone_login.ends_soon(hours),
             take_packages=lambda *news: self.packages.take(*news), open_link=webbrowser.open)
         self.free.net_gone = lambda: self.net.offline
         self._extras_init()
@@ -340,7 +342,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
 
     def remote_status(self) -> dict:
         desk = self.sale_desk()
-        return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state()},
+        return {**super().remote_status(), "free": {**self.free.remote_status(), "login": self.phone_login.state(), "login_ends": self.phone_login.ends()},
                 "steam_events": self.steam_events.status(), "sale": desk.sale_state() if desk is not None else None}
 
     def remote_snapshot(self, appid: int = 0) -> remote_details.Snapshot:
@@ -993,6 +995,7 @@ class Live(QObject):
     tripwire = Signal(object)         # the tripwire has checked
     chat = Signal(object)             # the messenger moved; number of new messages
     rgb = Signal(object)              # the PC lighting has another state
+    login_code = Signal(bool)         # a phone wants to sign in: show the QR code, or close its window again
     login_wanted = Signal(object)     # the start has come to the sign-in
     morning = Signal(object)         # a finished preview, or None: something about the report changed
     event_note = Signal(str, str)     # title, text for the tray bubble
@@ -1019,7 +1022,7 @@ class Live(QObject):
                  "event_note": self.event_note, "desktop_note": self.desktop_note}[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
-                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "tags": self.tags,
+                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "login_wanted": self.login_wanted, "login_code": self.login_code, "tags": self.tags,
                  "catalog": self.catalog, "store_pictures": self.store_pictures, "packages": self.packages, "market": self.market,
                  "market_history": self.market_history, "market_watch": self.market_watch, "ludusavi": self.ludusavi, "account": self.account, "events": self.events, "giveaways": self.giveaways, "releases": self.releases, "news": self.news, "party": self.party, "milestones": self.milestones, "perfect": self.perfect, "paid": self.paid, "wishes": self.wishes, "save_guard": self.save_guard, "shot_guard": self.shot_guard, "room": self.room, "diary": self.diary, "trophies": self.trophies, "pile": self.pile, "downloads": self.downloads, "gone": self.gone, "addons": self.addons, "launch": self.launch, "players": self.players, "cloud": self.cloud, "mods": self.mods, "jotter": self.jotter, "companions": self.companions, "shops": self.shops, "level": self.level, "steam_check": self.steam_check,
                  "tripwire": self.tripwire, "net": self.net, "morning": self.morning, "rgb": self.rgb,

@@ -578,6 +578,7 @@ steam-idle serve playtime
 | 3.7.0 | The game night knows new friends, the browser asks calmly, dialect systems get German | ✅ |
 | 3.7.1 | The whole phone app in real time | ✅ |
 | 3.7.2 | Both times on the phone: for the games you have now, and with all free packages | ✅ |
+| 3.7.3 | Steam sign-in with the phone works again, with a warning before it ends | ✅ |
 
 ## For developers
 

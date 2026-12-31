@@ -1,13 +1,14 @@
 import SwiftUI
 import UIKit
 
-/// v2.0.3: signs the PC in to Steam. One tap here, one in the Steam app; the PC gets the login by itself.
+/// v2.0.3: signs the PC in to Steam; the PC gets the login by itself.
+/// v3.7.3: Steam only takes a code scanned from another screen, so the PC shows it and this app leads there.
 struct SteamLoginView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
     @State private var info: LoginInfo?
     @State private var mine = false
-    @State private var wantOpen = false
+    @State private var here = false
     @State private var watching = false
     @State private var round = 0
 
@@ -39,11 +40,24 @@ struct SteamLoginView: View {
             Label(t("login_title"), systemImage: "key.fill").font(.subheadline.weight(.semibold))
             Text(progress(i.state)).font(.footnote).foregroundStyle(.secondary)
             if let url = i.url {
-                note(t("login_check", i.device), "desktopcomputer", Sia.warn)
-                Button { open(url) } label: {
-                    Label(t(mine ? "login_again" : "login_open"), systemImage: "checkmark.shield").frame(maxWidth: .infinity)
+                let shown = here || !i.screen       // a PC that shows nothing leaves it to the phone
+                if i.state == "code" {
+                    if i.screen { Text(t("login_pc")).font(.callout) }
+                    if shown {
+                        QRCodeView(text: url.absoluteString, label: "login_title").frame(maxWidth: 260).frame(maxWidth: .infinity)
+                        Text(t("login_here_hint")).font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
-                .siaButton(d, tint: d.accent)
+                note(t("login_check", i.device), "desktopcomputer", Sia.warn)
+                if i.screen || i.state != "code" {
+                    Button { open(url) } label: {
+                        Label(t("login_again"), systemImage: "qrcode.viewfinder").frame(maxWidth: .infinity)
+                    }
+                    .siaButton(d, tint: d.accent)
+                }
+                if i.state == "code", !shown {
+                    Button { here = true } label: { Label(t("login_here"), systemImage: "qrcode").frame(maxWidth: .infinity) }.siaButton(d)
+                }
             }
             if i.state != "finishing" {
                 Button { cancel() } label: { Text(t("cancel")).frame(maxWidth: .infinity) }.siaButton(d)
@@ -53,18 +67,21 @@ struct SteamLoginView: View {
 
     @ViewBuilder private func idle(_ login: String) -> some View {
         let name = model.current?.name ?? ""
+        let ends = model.status?.free.endsIn() ?? 0
         VStack(alignment: .leading, spacing: 8) {
             if mine, info?.state == "done" {
                 note(t("login_done", name), "checkmark.circle.fill", Sia.ok)
             } else if login == "needed" || login == "none" {
                 note(t(login == "needed" ? "login_needed" : "login_none", name), "person.crop.circle.badge.exclamationmark", Sia.warn)
+            } else if ends > 0 {
+                note(t("login_ends", name, ends.formatted()), "clock.badge.exclamationmark", Sia.warn)
             }
             if mine, let i = info, i.state == "failed", !i.text.isEmpty { note(i.text, "xmark.circle", Sia.bad) }
             if login != "running" {
                 Button { start() } label: {
                     Label(t(login == "ok" ? "login_renew" : "login_open"), systemImage: "key").frame(maxWidth: .infinity)
                 }
-                .siaButton(d, tint: login == "ok" ? nil : d.accent)
+                .siaButton(d, tint: login == "ok" && ends == 0 ? nil : d.accent)
             }
         }
     }
@@ -88,33 +105,30 @@ struct SteamLoginView: View {
         guard let got = await model.steamLogin() else { return true }
         info = got
         guard got.busy else {
-            wantOpen = false
             if got.state == "done" { await model.refresh() }
             return false
         }
-        if wantOpen, let url = got.url { wantOpen = false; open(url) }
         return true
     }
 
     private func start() {
-        mine = true; wantOpen = true
+        mine = true; here = false
         var first = LoginInfo()
         first.state = "starting"
         info = first
         Task {
-            if await model.steamLoginAction("steam_login_start") { watching = true; round += 1 } else { info = nil; wantOpen = false }
+            if await model.steamLoginAction("steam_login_start") { watching = true; round += 1 } else { info = nil }
         }
     }
 
     private func cancel() {
-        wantOpen = false
         Task {
             _ = await model.steamLoginAction("steam_login_cancel")
             _ = await ask()
         }
     }
 
-    /// Only the Steam app may get the link: in Safari it would lead to nothing useful.
+    /// Only the Steam app may get the link: it answers with its own scanner. In Safari it would lead to nothing useful.
     private func open(_ url: URL) {
         UIApplication.shared.open(url, options: [.universalLinksOnly: true]) { ok in
             if !ok { Task { @MainActor in model.show(t("login_noapp")) } }

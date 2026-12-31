@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | Wieczór gier zna nowych znajomych, przeglądarka pyta spokojnie, systemy w dialekcie dostają niemiecki | ✅ |
 | 3.7.1 | Cała aplikacja na telefon na żywo | ✅ |
 | 3.7.2 | Oba czasy na telefonie: dla obecnych gier i ze wszystkimi darmowymi pakietami | ✅ |
+| 3.7.3 | Logowanie do Steam telefonem znów działa, z ostrzeżeniem przed wygaśnięciem | ✅ |
 
 ## Społeczność
 

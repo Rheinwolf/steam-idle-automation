@@ -87,6 +87,26 @@ class EarlyTests(unittest.TestCase):
         self.assertEqual([renewal.due(over, now + s) for s in (0, 3600, 6 * 3600)], [True, False, True])
 
 
+class EndWarningTests(unittest.TestCase):
+    """v3.7.3: a login that cannot renew itself is told about while it still works."""
+
+    def test_once_for_each_login(self) -> None:
+        now, w = time.time(), login_pause.EndWarning()
+        one, two = cookie(5 * 3600, now), cookie(9 * 3600, now)
+        self.assertEqual([w.due(one, None, now), w.due(one, True, now), w.due("", False, now)], [0, 0, 0])
+        self.assertEqual([w.due(one, False, now), w.due(one, False, now), w.due(two, False, now)], [5, 0, 9])
+        self.assertEqual(login_pause.EndWarning().due(cookie(-5, now), False, now), 0, "it is over: the pause tells about that")
+        self.assertEqual(login_pause.EndWarning().due(cookie(60, now), False, now), 1)
+
+    def test_looks_once_after_the_start(self) -> None:
+        clock = [0.0]
+        w = login_pause.EndWarning(lambda: clock[0])
+        self.assertFalse(w.look("x", None), "not right at the start")
+        clock[0] = login_pause.LOOK_AFTER_SECONDS
+        self.assertFalse(w.look("", None) or w.look("x", True) or w.look("x", False))
+        self.assertEqual([w.look("x", None), w.look("x", None)], [True, False])
+
+
 class BrowserEndTests(unittest.TestCase):
     """Before v2.0.0 the Mini-Browser was ended before it had saved the sign-in."""
 

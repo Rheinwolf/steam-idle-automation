@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Novità – L’accesso a Steam con il telefono funziona di nuovo, con un avviso prima della scadenza
+- **Steam vuole vederlo con i propri occhi:** l’app di Steam non accetta più un link di accesso aperto da un’altra app, pretende la scansione. Perciò il PC ora mostra il codice QR in grande davanti a tutto, e l’app del telefono porta allo scanner di Steam, su Android come su iPhone. Se l’app di Steam è su un secondo dispositivo, il telefono può mostrare il codice da solo.
+- **Avvisati prima che si spenga la luce:** se l’accesso non può più rinnovarsi da solo, per esempio dopo un nuovo Windows, PC e telefono lo dicono finché è ancora valido, con le ore rimaste. Finora si fermava semplicemente un giorno dopo. Entrambi si possono disattivare.
+
 ## [3.7.2] – 2026-12-31
 
 ### Novità – Entrambi i tempi sul telefono: per i giochi attuali e con tutti i pacchetti gratuiti

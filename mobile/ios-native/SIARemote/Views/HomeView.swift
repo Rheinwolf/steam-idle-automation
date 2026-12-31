@@ -18,8 +18,8 @@ struct HomeView: View {
                     if let b = st.boom { BoomNews(boom: b) }
                     if let s = st.sale { SaleCard(sale: s) }
                     Hero(status: st)
-                    // v2.0.3: only while the PC is signed out; else it waits on the page of Free Packages
-                    if st.free.login == "needed" || st.free.login == "running" { DetailCard(title: "") { SteamLoginView().id(model.openId) } }
+                    // v2.0.3: only while the PC is signed out or soon will be; else it waits on the page of Free Packages
+                    if st.free.login == "needed" || st.free.login == "running" || st.free.endsIn() > 0 { DetailCard(title: "") { SteamLoginView().id(model.openId) } }
                     // No GlassGroup here: it draws all its glass in one layer on top and would bury the round buttons.
                     cards(st)
                 } else {

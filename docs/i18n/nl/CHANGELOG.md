@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Nieuw – Aanmelden bij Steam met de telefoon werkt weer, met een waarschuwing vooraf
+- **Steam wil het met eigen ogen zien:** de Steam-app accepteert geen aanmeldlink meer die een andere app opent, hij staat op scannen. Daarom toont de pc de QR-code nu groot op de voorgrond en brengt de telefoonapp je naar de scanner van Steam, op Android en iPhone gelijk. Staat de Steam-app op een tweede apparaat, dan kan de telefoon de code zelf tonen.
+- **Gewaarschuwd voordat het licht uitgaat:** kan de aanmelding zichzelf niet meer vernieuwen, bijvoorbeeld na een nieuwe Windows, dan melden pc en telefoon dat zolang ze nog geldt, met het aantal resterende uren. Tot nu toe stopte ze gewoon een dag later. Beide zijn uit te schakelen.
+
 ## [3.7.2] – 2026-12-31
 
 ### Nieuw – Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten

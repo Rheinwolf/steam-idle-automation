@@ -227,13 +227,17 @@ login_title	Accesso a Steam con il telefono
 login_plain	L'accesso con il telefono funziona solo con la connessione cifrata. Attiva la cifratura del telecomando sul PC.
 login_needed	"%1$s" non è connesso a Steam e Free Packages è in attesa.
 login_none	"%1$s" non è connesso a Steam.
-login_open	Conferma nell'app di Steam
-login_again	Riapri l'app di Steam
+login_open	Accedi a Steam
+login_again	Apri l'app di Steam
 login_renew	Rinnova l'accesso a Steam
 login_starting	Il PC sta chiedendo a Steam…
-login_wait	In attesa della tua conferma nell'app di Steam…
+login_wait	In attesa della scansione…
 login_check	Steam mostra il dispositivo "%1$s". Conferma solo se hai appena toccato qui di persona.
-login_scanned	Aperto nell'app di Steam. Ora conferma lì.
+login_scanned	Scansionato. Ora conferma nell'app di Steam.
+login_pc	Il tuo PC mostra un codice QR. Tocca il pulsante, l'app di Steam apre il suo scanner. Puntalo sullo schermo del PC e conferma.
+login_here	Mostra il codice qui
+login_here_hint	Steam accetta solo un codice scansionato da un altro schermo. È utile se l'app di Steam è su un secondo telefono o tablet.
+login_ends	"%1$s" non può più rinnovare da solo l'accesso a Steam. Dura ancora circa %2$s h. Meglio accedere di nuovo adesso.
 login_finishing	Confermato. Il PC sta accedendo…
 login_done	Fatto, "%1$s" è di nuovo connesso a Steam.
 login_offline	Il PC non riesce a raggiungere Steam e continua a provare.

@@ -313,13 +313,17 @@ login_title	Steam-Omeidung übas Handy
 login_plain	Des Omeidn übas Handy geht bloß üba de verschlüsslte Vabindung. Schoit am PC de Verschlüsslung vo da Handy-Fernbedienung ei.
 login_needed	„%1$s“ is bei Steam obgmeidt und Free Packages wart.
 login_none	„%1$s“ is ned bei Steam ogmeidt.
-login_open	In da Steam-App bestätign
-login_again	Steam-App no amoi aufmacha
+login_open	Bei Steam omeidn
+login_again	Steam-App aufmacha
 login_renew	Steam-Omeidung daneian
 login_starting	Der PC frogt bei Steam noch …
-login_wait	Wart auf dei Bestätigung in da Steam-App …
+login_wait	Wart aufn Scan …
 login_check	Steam zoagt des Gerät „%1$s“. Bestätig bloß, wennst grod selba do tippt host.
-login_scanned	In da Steam-App aufgmacht. Jetz dort bestätign.
+login_scanned	Gscannt. Jetz in da Steam-App bestätign.
+login_pc	Dei PC zoagt an QR-Code. Tipp aufn Knopf, d'Steam-App macht ihrn Scanner auf. Hoit'n aufn Buidschirm vom PC und bestätig.
+login_here	Code do zoagn
+login_here_hint	Steam nimmt bloß an Code, der vo am andan Buidschirm gscannt werd. Des huift, wenn d'Steam-App auf am zwoatn Handy oda Tablet is.
+login_ends	„%1$s“ ko sei Steam-Omeidung nimma selba daneian. Sie hoit no so %2$s h. Meid di am bestn jetz nei o.
 login_finishing	Bestätigt. Der PC meidt si o …
 login_done	Gschafft, „%1$s“ is wieda bei Steam ogmeidt.
 login_offline	Der PC dareicht Steam grod ned und probiert's weida.

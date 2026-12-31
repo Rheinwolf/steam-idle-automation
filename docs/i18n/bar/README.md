@@ -574,6 +574,7 @@ steam-idle serve playtime
 | 3.7.0 | Da Spuieabend kennt neie Freind, da Browser frogt staad, Dialekt-Systeme kriagn Deitsch | ✅ |
 | 3.7.1 | De ganze Handy-App in Echtzeit | ✅ |
 | 3.7.2 | Beide Zeitn aufm Handy: fia de Spui vo jetz und mit olle Gratis-Pakete | ✅ |
+| 3.7.3 | Steam-Omeidung übers Handy geht wieda, mit Vorwarnung vorm Oblaffa | ✅ |
 
 ## Community
 

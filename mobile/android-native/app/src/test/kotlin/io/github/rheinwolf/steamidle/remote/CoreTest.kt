@@ -73,6 +73,7 @@ import io.github.rheinwolf.steamidle.remote.core.LogTerminal
 import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.Refused
 import io.github.rheinwolf.steamidle.remote.core.WrongCode
+import io.github.rheinwolf.steamidle.remote.core.Free
 import io.github.rheinwolf.steamidle.remote.core.LoginInfo
 import io.github.rheinwolf.steamidle.remote.core.Option
 import io.github.rheinwolf.steamidle.remote.core.Pairing
@@ -464,6 +465,12 @@ class CoreTest {
         fun url(u: String) = LoginInfo(JSONObject().put("state", "code").put("url", u)).url
         assertEquals("https://s.team/q/1/1234567890", url("https://s.team/q/1/1234567890"))
         for (bad in listOf("https://s.team.evil/q/1/1", "http://s.team/q/1/1", "https://s.team/q/1/1?x")) assertEquals("", url(bad))
+        assertEquals(listOf(true, false), listOf(LoginInfo(JSONObject().put("screen", true)).screen, LoginInfo(JSONObject()).screen))
+    }
+
+    @Test fun signInThatCannotRenewItselfSaysWhenItEnds() {
+        fun hours(login: String, ends: Long) = Free(JSONObject().put("login", login).put("login_ends", ends)).endsIn(1_000_000_000L)
+        assertEquals(listOf(3, 1, 0, 0, 0), listOf(hours("ok", 1_010_800), hours("ok", 1_000_060), hours("ok", 999_000), hours("ok", 0), hours("needed", 1_010_800)))
     }
 
     /** A PC with a log that grows; it waits like the real one when [patient]. */

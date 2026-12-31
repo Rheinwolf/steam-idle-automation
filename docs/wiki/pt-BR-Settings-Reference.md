@@ -1171,6 +1171,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `phone_login` (2.0.3) | sim | Login na Steam pelo celular: Permitir login pelo celular |
 | `phone_login_keep` | sim | Guardar este login criptografado e renová-lo sozinho |
 | `phone_login_notify` | sim | Avisar o celular quando for preciso fazer login |
+| `phone_login_screen` | sim | Mostrar o código QR na tela do PC |
+| `phone_login_warn` | sim | Avisar cedo quando o login não puder mais se renovar sozinho |
 | `phone_login_minutes` | 5 | Esperar pela confirmação (minutos) (1–30) |
 | `phone_login_name` | – | Nome que a Steam mostra para este PC (vazio = automático) |
 | `morning_enabled` (1.9.6) | sim | Relatório de bom dia: Enviar o relatório |

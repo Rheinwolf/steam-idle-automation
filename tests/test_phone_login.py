@@ -186,13 +186,16 @@ class Rig:
         self.log: list[str] = []
         self.told: list[tuple] = []
         self.taken: list[tuple] = []
+        self.warned: list[tuple] = []
+        self.shown: list[bool] = []
         self.wait = self.block = False
         self.go = threading.Event()
         self.result = qr.QrLoginResult(ok=True, sessionid="sid", steam_login_secure=f"{ME}%7C%7Cx",
                                        account_name="Tester", refresh_token=token())
         self.login = pl.PhoneLogin(lambda: self.s, lambda: i18n.Translator("en"), lambda *a: self.taken.append(a),
                                    folder=lambda: folder, log=self.log.append, tell=lambda *a: self.told.append(a),
-                                   waiting=lambda: self.wait, blocked=lambda: self.block, login=self.steam)
+                                   waiting=lambda: self.wait, blocked=lambda: self.block, login=self.steam,
+                                   warn=lambda *note: self.warned.append(note), show=self.shown.append)
 
     def steam(self, name, *, stop_event, on_event, **_kw):
         on_event(qr.QrEvent(qr.PHASE_CODE, URL))
@@ -216,6 +219,7 @@ class PhoneTests(unittest.TestCase):
         self.dir = Path(tmp.name) / "p"
         self.rig = Rig(self.dir)
         self.addCleanup(self.rig.go.set)
+        self.addCleanup(steam_login.set_renewable, None)
 
     def test_one_tap(self) -> None:
         r = self.rig
@@ -298,6 +302,49 @@ class PhoneTests(unittest.TestCase):
         r.s.phone_login_notify = False
         r.login.needed()
         self.assertEqual(len(r.told), 1)
+
+    def test_code_on_the_screen_of_the_pc(self) -> None:
+        """v3.7.3: Steam only takes a code scanned from a screen."""
+        r = self.rig
+        self.assertIsNone(r.login.view())
+        r.login.action(pl.START, True)
+        self.assertTrue(r.until("code")["screen"])
+        self.assertEqual(r.login.view()[:3], ("code", URL, "Desk"))
+        self.assertEqual(r.shown, [True])
+        r.s.phone_login_screen = False              # switched off meanwhile: the window goes, the sign-in stays
+        r.login.options_changed()
+        self.assertEqual((r.shown, r.login.view(), r.login.answer(True)["screen"], r.login.busy), ([True, False], None, False, True))
+        r.s.phone_login_screen = True
+        r.login.action(pl.CANCEL, True)
+        self.assertEqual((r.shown[-1], r.login.view()), (False, None))
+        self.assertFalse([x for x in r.shown if not isinstance(x, bool)], "the address must not travel with a signal")
+
+    def test_a_pc_without_a_screen_leaves_it_to_the_phone(self) -> None:
+        self.rig.login._show = None
+        self.rig.login.action(pl.START, True)
+        self.assertFalse(self.rig.until("code")["screen"])
+        self.assertIsNone(self.rig.login.view())
+        self.rig.login.action(pl.CANCEL, True)
+
+    def test_end_of_a_login_that_cannot_renew_itself(self) -> None:
+        r = self.rig
+        r.s.free_sessionid, r.s.free_steam_login_secure = "x", f"{ME}%7C%7C{token()}"
+        self.assertEqual(r.login.ends(), 0, "nobody has looked yet")
+        steam_login.set_renewable(False)
+        self.assertEqual(r.login.ends(), 4_000_000_000)
+        r.login.ends_soon(5)
+        self.assertEqual((len(r.warned), len(r.told)), (1, 1))
+        self.assertIn("5", r.warned[0][1])
+        r.s.phone_login_notify = False
+        r.login.ends_soon(5)
+        r.s.phone_login_warn = False
+        r.login.ends_soon(5)
+        self.assertEqual((len(r.warned), len(r.told)), (2, 1))
+        r.go.set()
+        r.login.action(pl.START, True)
+        r.until("done")
+        self.assertIs(steam_login.renewable, True)
+        self.assertEqual(r.login.ends(), 0)
 
     def test_state(self) -> None:
         r = self.rig

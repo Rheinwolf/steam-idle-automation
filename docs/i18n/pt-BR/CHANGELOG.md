@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.3] – 2026-12-31
+
+### Novo – O login na Steam pelo celular funciona de novo, com aviso antes de expirar
+- **A Steam quer ver com os próprios olhos:** o app da Steam não aceita mais um link de login aberto por outro app, ele exige a leitura do código. Por isso o PC agora mostra o código QR grande na frente de tudo, e o app do celular leva ao leitor da Steam, igual no Android e no iPhone. Se o app da Steam estiver em um segundo aparelho, o próprio celular pode mostrar o código.
+- **Avisado antes de a luz apagar:** se o login não consegue mais se renovar sozinho, por exemplo depois de um Windows novo, o PC e o celular avisam enquanto ele ainda vale, com as horas que restam. Até agora ele simplesmente parava um dia depois. As duas coisas podem ser desligadas.
+
 ## [3.7.2] – 2026-12-31
 
 ### Novo – Os dois tempos no celular: para os jogos atuais e com todos os pacotes grátis

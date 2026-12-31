@@ -147,13 +147,13 @@ private fun InviteRows(i: Invitation, make: (String, Int, Int) -> Unit, end: () 
 
 /** Dark on white in every theme, with the white border that cameras want. */
 @Composable
-fun QrCode(text: String, modifier: Modifier = Modifier) {
+fun QrCode(text: String, modifier: Modifier = Modifier, label: String = "fleet_add") {
     val picture = remember(text) {
         val code = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0, mapOf(EncodeHintType.MARGIN to 4))
         val dots = IntArray(code.width * code.height) { if (code[it % code.width, it / code.width]) 0xFF000000.toInt() else 0xFFFFFFFF.toInt() }
         Bitmap.createBitmap(dots, code.width, code.height, Bitmap.Config.ARGB_8888).asImageBitmap()
     }
-    Image(picture, t("fleet_add"), modifier.aspectRatio(1f).clip(MaterialTheme.shapes.large), filterQuality = FilterQuality.None)
+    Image(picture, t(label), modifier.aspectRatio(1f).clip(MaterialTheme.shapes.large), filterQuality = FilterQuality.None)
 }
 
 /** Somebody signed this phone off. No alarm: it says so and offers both ways out. */

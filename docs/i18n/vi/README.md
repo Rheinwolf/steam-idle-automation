@@ -580,6 +580,7 @@ steam-idle serve playtime
 | 3.7.0 | Tối chơi game nhận ra bạn mới, trình duyệt hỏi từ tốn, hệ thống dùng phương ngữ nhận tiếng Đức | ✅ |
 | 3.7.1 | Toàn bộ ứng dụng điện thoại theo thời gian thực | ✅ |
 | 3.7.2 | Cả hai thời gian trên điện thoại: cho trò chơi hiện có, và gồm mọi gói miễn phí | ✅ |
+| 3.7.3 | Đăng nhập Steam bằng điện thoại hoạt động trở lại, có báo trước khi hết hạn | ✅ |
 
 ## Dành cho nhà phát triển
 

@@ -1171,6 +1171,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `phone_login` (2.0.3) | aan | Bij Steam aanmelden met de telefoon: Aanmelden met de telefoon toestaan |
 | `phone_login_keep` | aan | Deze aanmelding versleuteld bewaren en zelf vernieuwen |
 | `phone_login_notify` | aan | De telefoon laten weten wanneer aanmelden nodig is |
+| `phone_login_screen` | aan | De QR-code op het scherm van de pc tonen |
+| `phone_login_warn` | aan | Vroeg waarschuwen als de aanmelding zichzelf niet meer kan vernieuwen |
 | `phone_login_minutes` | 5 | Op de bevestiging wachten (minuten) (1–30) |
 | `phone_login_name` | – | Naam die Steam voor deze pc toont (leeg = automatisch) |
 | `morning_enabled` (1.9.6) | aan | Goedemorgenrapport: Rapport versturen |

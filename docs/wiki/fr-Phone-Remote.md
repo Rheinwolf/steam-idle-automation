@@ -222,6 +222,11 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **La mi-temps, honnêtement :** tant que Free Packages tourne, la page Temps de jeu du téléphone affiche deux durées, chacune avec son pourcentage, sur Android comme sur iPhone : jusqu’à ce que les jeux actuels soient terminés, et jusqu’à ce que tout ce que Free Packages apporte encore le soit aussi. En dessous figurent le nombre de paquets encore à venir et la fin prévue de l’ensemble. La page du navigateur l’affiche aussi.
 - **Une seule estimation pour tous :** l’application de bureau, les téléphones et la page du navigateur calculent désormais avec les mêmes chiffres. Jusqu’ici, les téléphones ignoraient que Free Packages ajoute sans cesse des jeux et que les succès prennent des places au temps de jeu.
 
+## La connexion à Steam avec le téléphone fonctionne à nouveau, avec un avertissement avant la fin (3.7.3)
+
+- **Steam veut le voir de ses propres yeux :** l’application Steam n’accepte plus un lien de connexion ouvert par une autre application, elle exige un scan. Le PC affiche donc maintenant le code QR en grand au premier plan, et l’application du téléphone mène au scanner de Steam, sur Android comme sur iPhone. Si l’application Steam est sur un deuxième appareil, le téléphone peut afficher le code lui-même.
+- **Prévenu avant la panne de lumière :** si la connexion ne peut plus se renouveler seule, par exemple après un nouveau Windows, le PC et le téléphone le disent tant qu’elle est encore valable, avec les heures restantes. Jusqu’ici, elle s’arrêtait simplement un jour plus tard. Les deux se désactivent.
+
 ## Le temps de jeu se compose de blocs, sur sa propre page (3.1.7)
 
 - **Des blocs au lieu d'une longue liste de réglages :** ce qui tourne, combien de temps et dans quel ordre se règle maintenant sur la page Temps de jeu elle-même. Un plan se compose de blocs qui passent l'un après l'autre, par exemple : d'abord les jeux payants jusqu'à 36 à 384 heures, puis tous les jeux gratuits jusqu'à 10 heures. Vous pouvez garder plusieurs plans et passer de l'un à l'autre.
@@ -476,9 +481,9 @@ Un court message chaque matin : heures gagnées depuis le dernier rapport, nouve
 
 ## Connexion à Steam avec le téléphone (2.0.3)
 
-Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone ouvre l'application officielle Steam, où vous confirmez. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.
+Quand Free Packages a besoin d'une nouvelle connexion, un appui dans l'application du téléphone la lance. Le PC affiche un code QR, vous le scannez avec l'application officielle Steam et confirmez là-bas. Aucun mot de passe ne passe par ce programme. Nécessite la télécommande chiffrée.
 
-- **Un appui au lieu d'aller au PC:** Quand la connexion à Steam a expiré, l'application du téléphone montre quel PC la demande. Un appui ouvre l'application officielle Steam, vous confirmez, et Free Packages reprend là où il s'était arrêté.
+- **Lancer sur le téléphone, scanner au PC :** quand la connexion à Steam a expiré, l’application du téléphone montre quel PC la demande. Un appui et ce PC affiche un code QR, vous le scannez et confirmez dans l’application officielle Steam, et Free Packages reprend là où il s’était arrêté.
 - **Votre mot de passe reste chez Steam:** Il ne passe jamais par ce programme. Le lien ne circule que par la connexion chiffrée vers le téléphone, jamais par ntfy ni dans le journal. Ne confirmez que si vous venez d'appuyer vous-même.
 - **Se renouvelle toute seule:** Le PC conserve la connexion confirmée, chiffrée en AES-256, et la renouvelle sans navigateur. Cela peut être désactivé. Le message au téléphone, le temps d'attente et le nom affiché par Steam sont aussi réglables.
 - **En toute franchise:** L'obtention du lien auprès de Steam a été testée pour de vrai. Tout ce qui suit la confirmation n'a été testé qu'avec un Steam simulé.

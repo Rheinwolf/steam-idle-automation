@@ -313,13 +313,17 @@ login_title	Steam-Anmeldung übers Handy
 login_plain	Das Anmelden übers Handy geht nur über die verschlüsselte Verbindung. Schalte am PC die Verschlüsselung der Handy-Fernbedienung ein.
 login_needed	„%1$s“ ist bei Steam abgemeldet und Free Packages wartet.
 login_none	„%1$s“ ist nicht bei Steam angemeldet.
-login_open	In der Steam-App bestätigen
-login_again	Steam-App noch einmal öffnen
+login_open	Bei Steam anmelden
+login_again	Steam-App öffnen
 login_renew	Steam-Anmeldung erneuern
 login_starting	Der PC fragt bei Steam nach …
-login_wait	Warte auf deine Bestätigung in der Steam-App …
+login_wait	Warte auf den Scan …
 login_check	Steam zeigt das Gerät „%1$s“. Bestätige nur, wenn du gerade selbst hier getippt hast.
-login_scanned	In der Steam-App geöffnet. Jetzt dort bestätigen.
+login_scanned	Gescannt. Jetzt in der Steam-App bestätigen.
+login_pc	Dein PC zeigt einen QR-Code. Tippe auf den Knopf, die Steam-App öffnet ihren Scanner. Halte ihn auf den Bildschirm des PCs und bestätige.
+login_here	Code hier zeigen
+login_here_hint	Steam nimmt nur einen Code an, der von einem anderen Bildschirm gescannt wird. Das hilft, wenn die Steam-App auf einem zweiten Handy oder Tablet ist.
+login_ends	„%1$s“ kann seine Steam-Anmeldung nicht mehr selbst erneuern. Sie hält noch rund %2$s h. Melde dich am besten jetzt neu an.
 login_finishing	Bestätigt. Der PC meldet sich an …
 login_done	Geschafft, „%1$s“ ist wieder bei Steam angemeldet.
 login_offline	Der PC erreicht Steam gerade nicht und versucht es weiter.

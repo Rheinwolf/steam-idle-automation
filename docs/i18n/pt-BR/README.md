@@ -568,6 +568,7 @@ steam-idle serve playtime
 | 3.7.0 | A noite de jogos conhece os novos amigos, o navegador pergunta com calma, sistemas em dialeto recebem alemão | ✅ |
 | 3.7.1 | O app de celular inteiro em tempo real | ✅ |
 | 3.7.2 | Os dois tempos no celular: para os jogos atuais e com todos os pacotes grátis | ✅ |
+| 3.7.3 | O login na Steam pelo celular funciona de novo, com aviso antes de expirar | ✅ |
 
 ## Comunidade
 
