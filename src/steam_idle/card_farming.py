@@ -45,11 +45,12 @@ GAME_URL = "https://steamcommunity.com/profiles/{steamid}/gamecards/{appid}/?l=e
 QUICK_GAMES = 4             # the page of a single game is only read while so few of them run
 PACE_MINUTES = 30.0         # about one card in half an hour, until there are times of our own
 
-_ROW_SPLIT_RE = re.compile(r'<div class="badge_row[ "]')
+# v3.7.5: Steam puts other attributes in front of the class now, so only the class counts, wherever it stands
+_ROW_SPLIT_RE = re.compile(r'<div\s(?:[^<>]*\s)?class="(?:[^"<>]*\s)?badge_row[\s"]')
 _APPID_RE = re.compile(r'/gamecards/(\d+)/?(\?[^"\']*)?["\']')
 _DROPS_RE = re.compile(r'(\d[\d,.]*)\s+card drops?\s+remaining', re.I)
 _NO_DROPS_RE = re.compile(r'No card drops remaining', re.I)
-_TITLE_RE = re.compile(r'<div class="badge_title">\s*(.*?)(?:&nbsp;|<span|</div>)', re.S)
+_TITLE_RE = re.compile(r'<div\s(?:[^<>]*\s)?class="(?:[^"<>]*\s)?badge_title[\s"][^<>]*>\s*(.*?)(?:&nbsp;|<span|</div>)', re.S)
 _HOURS_RE = re.compile(r'([\d,.]+)\s+hrs? on record', re.I)
 _PAGE_RE = re.compile(r'class="pagelink"[^>]*>\s*(\d+)\s*<')
 _LOGIN_RE = re.compile(r'g_steamID\s*=\s*false|/login/home|id="loginForm"', re.I)
@@ -76,6 +77,34 @@ def _number(text: str) -> float:
     return float(text.replace(",", "")) if text else 0.0
 
 
+CHANGED = "changed"         # the text of the error, the programs say it in their own words
+
+
+class PageChanged(Exception):
+    """Steam's badges page is there, but nothing on it can be read. That is not the same as "no badges" (v3.7.5)."""
+
+
+def check_badges_page(page: str) -> None:
+    """Raises :class:`PageChanged` when the page links to badges and not one of their rows is found."""
+    if "/gamecards/" in (page or "") and not _ROW_SPLIT_RE.search(page):
+        raise PageChanged(CHANGED)
+
+
+def _title(chunk: str) -> str:
+    found = _TITLE_RE.search(chunk)
+    return html.unescape(re.sub(r"<[^>]+>", "", found.group(1))).strip() if found else ""
+
+
+def badge_names(page: str) -> dict[int, str]:
+    """AppID and name of every badge of a game or an event, also of those that are finished."""
+    out: dict[int, str] = {}
+    for chunk in _ROW_SPLIT_RE.split(page or "")[1:]:
+        app, name = _APPID_RE.search(chunk), _title(chunk)
+        if app and name:
+            out.setdefault(int(app[1]), name)
+    return out
+
+
 def parse_badges_page(page: str) -> list[CardGame]:
     """Games on one badges page that show a card-drop counter (0 included)."""
     games: list[CardGame] = []
@@ -94,8 +123,7 @@ def parse_badges_page(page: str) -> list[CardGame]:
             drops = 0
         else:
             continue
-        title_m = _TITLE_RE.search(chunk)
-        name = html.unescape(re.sub(r"<[^>]+>", "", title_m.group(1))).strip() if title_m else ""
+        name = _title(chunk)
         hours_m = _HOURS_RE.search(chunk)
         games.append(CardGame(appid, name or f"App {appid}", drops, _number(hours_m.group(1)) if hours_m else 0.0))
         seen.add(appid)
@@ -108,7 +136,7 @@ class SetCard:
     owned: int
 
 
-_CARD_SPLIT_RE = re.compile(r'<div class="badge_card_set_card\b')
+_CARD_SPLIT_RE = re.compile(r'<div\s(?:[^<>]*\s)?class="(?:[^"<>]*\s)?badge_card_set_card\b')
 _CARD_TEXT_RE = re.compile(
     r'class="badge_card_set_text(?!_)[^"]*"[^>]*>\s*(?:<div class="badge_card_set_text_qty"[^>]*>\s*\((\d+)\)\s*</div>)?'
     r'\s*(.*?)\s*</div>', re.S)
@@ -284,6 +312,7 @@ def fetch_card_games(session: SteamWebSession, steamid: int,
             return None
         if page_no == 1:
             pages = page_count(page)
+        check_badges_page(page)
         for g in parse_badges_page(page):
             if g.appid not in seen:
                 seen.add(g.appid)

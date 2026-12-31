@@ -91,6 +91,7 @@ Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegid
 - **Nada se compra solo:** se abre la página de Steam con las cartas que faltan y tú pulsas el botón allí. Antes de la siguiente compra se vuelve a leer ese set, para no comprar nada dos veces.
 - **También en Android y iPhone:** la página «Nivel de Steam» de la biblioteca muestra nivel, objetivo y lista. Los teléfonos que pueden controlar el PC pueden hacer que pregunte de nuevo a Steam y busque sets más baratos. En el PC eliges qué teléfonos la ven.
 - Hace falta tu clave de Steam Web API y un perfil público, y para el camino con cartas tu inicio de sesión en la web de Steam. Si quieres, el programa mira con regularidad y te avisa de cada nivel nuevo; viene desactivado.
+- **Se acabó la lista vacía sin una palabra (3.7.5):** si el camino al siguiente nivel no ofrece nada, la aplicación de escritorio y la aplicación móvil dicen ahora por qué y qué ayuda, por ejemplo porque tus insignias están terminadas o porque hay juegos que aún sueltan cromos gratis. Si Steam vuelve a rehacer la página, también lo dicen.
 
 ## 🩺 La comprobación de Steam nota cuando Steam cambia algo (3.3.7)
 

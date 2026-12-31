@@ -91,6 +91,7 @@ Calcule combien d'exemplaires de chaque carte il vous manque jusqu'au niveau de 
 - **Rien ne s'achète tout seul :** la page de Steam s'ouvre avec les cartes manquantes, et c'est vous qui appuyez sur le bouton. Avant l'achat suivant, cette série est relue, pour ne rien acheter deux fois.
 - **Aussi sur Android et iPhone :** la page « Niveau Steam » dans la bibliothèque montre le niveau, l'objectif et la liste. Les téléphones autorisés à piloter le PC peuvent lui faire réinterroger Steam et chercher des séries moins chères. Sur le PC, vous choisissez quels téléphones la voient.
 - Il faut votre clé Steam Web API et un profil public, et pour le chemin par les cartes votre connexion au site de Steam. Si vous le souhaitez, le programme vérifie régulièrement et annonce chaque nouveau niveau ; c'est désactivé au départ.
+- **Plus de liste vide sans un mot (3.7.5):** si le chemin vers le niveau suivant n’offre rien, l’application de bureau et l’application mobile disent maintenant pourquoi et ce qui aide, par exemple parce que vos badges sont terminés ou que des jeux donnent encore des cartes gratuites. Si Steam refait encore la page, elles le disent aussi.
 
 ## 🩺 Le contrôle Steam remarque quand Steam change quelque chose (3.3.7)
 

@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Fixed – Steam level and trading cards find your badges again
+- **Steam had moved the furniture:** the desktop app and the phone app find your badges again, after Steam rebuilt its badges page and not a single one could be read. That goes for the Steam level, card farming, missing cards and “Card watch”. After the update, click “Look for cheaper sets” once in the “Steam level” window.
+- **No more empty list without a word:** if the way to the next level offers nothing, the desktop app and the phone app now say why and what helps, for example because your badges are finished or because games still drop free cards. If Steam rebuilds the page again, they say that too.
+- **Names instead of numbers:** your rarest badge now shows its name for event badges as well, not just “App” and a number.
+
 ## [3.7.4] – 2026-12-31
 
 ### Changed – A new front page on GitHub, readable at a glance

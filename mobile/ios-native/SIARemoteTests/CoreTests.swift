@@ -1472,6 +1472,9 @@ final class CoreTests: XCTestCase {
         let none = LevelPage([:]); XCTAssertTrue(none.at == 0 && !none.busy && none.items.isEmpty); XCTAssertEqual(none.error, ""); XCTAssertFalse(Me(["id": "a", "role": "admin"]).level)
         XCTAssertEqual([57, 60].map(LevelPage.nextTen), [60, 70]); XCTAssertEqual([58, 60, 80].map { LevelPage.kind($0, 57) }, LevelPage.goals); XCTAssertEqual(LevelPage.kind(60, 59), LevelPage.next)
         XCTAssertEqual([" 80 ", "0", "5001", "x"].map(LevelPage.typed), [80, nil, nil, nil]); XCTAssertEqual(Route(url: Route.level.url), .level)
+        // v3.7.5: why the list is short or empty. An older PC does not say
+        let why = LevelPage(["trouble": "changed", "out": ["sale": 2, "drops": 12, "foil": 0, "news": 4] as JSON]); XCTAssertEqual(why.trouble, "changed")
+        XCTAssertEqual(why.out, [LevelReason(why: "drops", count: 12), LevelReason(why: "sale", count: 2)]); XCTAssertNil(p.out)
         XCTAssertEqual(LevelPage.query(goal: 60, offset: 50, limit: 9, opened: true), "goal=60&open=1&offset=50&limit=9"); XCTAssertEqual(LevelPage.query(goal: 0, offset: 0, limit: 50, opened: false), "offset=0&limit=50")
     }
 

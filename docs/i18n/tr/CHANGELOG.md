@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.5] – 2026-12-31
+
+### Düzeltildi – Steam seviyesi ve kartlar rozetlerini yeniden buluyor
+- **Steam mobilyaların yerini değiştirmişti:** Steam rozet sayfasını yeniledi ve o günden beri program orada tek bir rozet bile bulamıyordu. Steam seviyesi, kart toplama, eksik kartlar ve “Kart nöbetçisi” sayfayı yeniden okuyor, hem masaüstü uygulamasında hem telefon uygulamasında. Güncellemeden sonra “Steam seviyesi” penceresinde bir kez “Daha ucuz set ara” düğmesine tıkla.
+- **Tek söz etmeyen boş liste yok artık:** sonraki seviyeye giden yolda bir şey yoksa masaüstü uygulaması ve telefon uygulaması artık nedenini ve neyin işe yarayacağını söylüyor, örneğin rozetlerin tamamlandığı ya da oyunlar hâlâ ücretsiz kart verdiği için. Steam sayfayı yine değiştirirse bunu da söylüyorlar.
+- **Numara yerine isim:** en nadir rozetin artık etkinlik rozetlerinde de adını gösteriyor, yalnızca “App” ve bir numara değil.
+
 ## [3.7.4] – 2026-12-31
 
 ### Değiştirildi – GitHub'da bir bakışta okunan yeni ana sayfa

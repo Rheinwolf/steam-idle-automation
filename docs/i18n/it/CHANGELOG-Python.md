@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.7.5] – 2026-12-31
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_card_farming.py`, `tests/test_card_buy.py`, `tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.7.4] – 2026-12-31
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

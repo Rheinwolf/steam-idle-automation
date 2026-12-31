@@ -4,6 +4,12 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.5] – 2026-12-31
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tes:** +9 (`tests/test_card_farming.py`, `tests/test_card_buy.py`, `tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.7.4] – 2026-12-31
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

@@ -1374,6 +1374,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "ok" to true, "at" to maxOf(began - 2400, levelAt / 1000), "now" to now, "running" to (clock() - levelAt < 3000), "error" to "", "level" to level, "xp" to have, "into" to have - xp(level), "span" to xp(level + 1) - xp(level),
             "gained" to 1500, "days" to 24, "on" to "", "goal" to goal, "need_xp" to maxOf(0, xp(goal) - have), "need" to need, "steps" to steps.size, "free" to 0, "cost" to steps.sumOf { it.cost }, "pieces" to steps.sumOf { it.pieces },
             "short" to need - steps.size, "reaches" to (level..LevelPage.TOP).last { xp(it) <= after }, "held" to false, "unpriced" to shelf.count { !it.foil && (!it.priced || it.opened > 0) }, "opened" to shelf.count { it.opened > 0 },
+            "out" to if (need > steps.size) j("foil" to shelf.count { it.foil }) else j(),
             "friends" to 5 * goal, "showcases" to goal / 10, "booster" to goal / 10 * 20, "badges" to 91, "cards_xp" to 9200, "foil_xp" to 700, "other_xp" to have - 9900, "rare" to rows[3].name, "rare_people" to 412,
             "login" to true, "job" to job, "done" to if (job.isEmpty()) 0 else ((clock() - shopAt) / 700).toInt(), "of" to if (job == "prices") shopKeys.size else 0, "wait" to 0, "trouble" to "", "cards_at" to now - 1800, "currency" to "EUR",
             "total" to lines.size, "offset" to offset, "items" to lines.drop(offset).take(limit),

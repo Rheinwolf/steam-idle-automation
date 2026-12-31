@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Corrigido – O nível Steam e as cartas voltam a encontrar suas insígnias
+- **A Steam tinha mudado os móveis de lugar:** a Steam refez a página de insígnias e, desde então, o programa não encontrava mais nenhuma. O nível Steam, a coleta de cartas, as cartas que faltam e “Vigia de cartas” voltam a ler a página, no aplicativo para computador e no aplicativo para celular. Depois da atualização, clique uma vez em “Procurar conjuntos mais baratos” na janela “Nível Steam”.
+- **Chega de lista vazia sem uma palavra:** se o caminho até o próximo nível não oferece nada, o aplicativo para computador e o aplicativo para celular agora dizem por quê e o que ajuda, por exemplo porque suas insígnias estão completas ou porque há jogos que ainda soltam cartas grátis. Se a Steam refizer a página de novo, eles também avisam.
+- **Nomes em vez de números:** sua insígnia mais rara mostra o nome também quando é de um evento, e não só “App” e um número.
+
 ## [3.7.4] – 2026-12-31
 
 ### Alterado – Uma nova página inicial no GitHub, legível de relance

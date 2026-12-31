@@ -91,6 +91,7 @@ Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level no
 - **Gekauft wird nichts von selbst:** Es öffnet sich Steams eigene Seite mit den fehlenden Karten, und den Knopf dort drückst du. Vor dem nächsten Kauf wird dieses Set neu gelesen, damit nichts doppelt gekauft wird.
 - **Auch auf Android und iPhone:** Die Seite „Steam-Level“ in der Bibliothek zeigt Level, Ziel und Liste. Handys, die den PC steuern dürfen, können ihn neu bei Steam nachsehen und billigere Sets suchen lassen. Am PC wählst du, welche Handys das sehen.
 - Dafür braucht es deinen Steam-Web-API-Schlüssel und ein öffentliches Profil, für den Weg über Karten auch deine Anmeldung bei Steams Webseite. Auf Wunsch sieht das Programm regelmäßig nach und meldet jedes neue Level; das ist aus, bis du es einschaltest.
+- **Keine leere Liste ohne ein Wort mehr (3.7.5):** Gibt es auf dem Weg zum nächsten Level nichts zu holen, sagen Desktop-App und Handy-App jetzt, warum, und was hilft, zum Beispiel weil deine Abzeichen fertig sind oder Spiele noch gratis Karten abwerfen. Baut Steam die Seite noch einmal um, sagen sie auch das.
 
 ## 🩺 Der Steam-Check merkt, wenn Steam etwas umbaut (3.3.7)
 

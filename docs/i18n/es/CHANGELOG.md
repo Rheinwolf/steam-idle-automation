@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Corregido – El nivel de Steam y los cromos vuelven a encontrar tus insignias
+- **Steam había movido los muebles:** Steam rehízo su página de insignias y desde entonces el programa no encontraba ni una sola. El nivel de Steam, la recogida de cromos, los cromos que faltan y «Vigilancia de cromos» vuelven a leerla, en la aplicación de escritorio y en la aplicación móvil. Tras la actualización, pulsa una vez «Buscar sets más baratos» en la ventana «Nivel de Steam».
+- **Se acabó la lista vacía sin una palabra:** si el camino al siguiente nivel no ofrece nada, la aplicación de escritorio y la aplicación móvil dicen ahora por qué y qué ayuda, por ejemplo porque tus insignias están terminadas o porque hay juegos que aún sueltan cromos gratis. Si Steam vuelve a rehacer la página, también lo dicen.
+- **Nombres en vez de números:** tu insignia más rara muestra su nombre también si es de un evento, y no solo «App» y un número.
+
 ## [3.7.4] – 2026-12-31
 
 ### Cambiado – Una nueva página principal en GitHub, legible de un vistazo

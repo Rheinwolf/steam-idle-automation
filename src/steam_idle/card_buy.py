@@ -176,6 +176,7 @@ class Book:
             return raw[name] if isinstance(raw.get(name), dict) else {}
         self.badges_time = float(mk.to_number(raw.get("badges_time"), 0.0))
         self.badges: dict[str, mk.Badge] = {}
+        self.names = {int(k): str(v) for k, v in part("names").items() if str(k).isdigit()}
         self.sets: dict[str, CardSet] = {}
         self.offers: dict[str, Offers] = {}
         self.opened = {str(k): float(mk.to_number(v, 0.0)) for k, v in part("opened").items()}
@@ -185,6 +186,8 @@ class Book:
             except TypeError:
                 continue
             self.badges[badge.key] = badge
+        if not self.badges:         # v3.7.5: "none at all" was mostly a page that could not be read, so Steam is asked again
+            self.badges_time = 0.0
         for key, row in part("sets").items():
             try:
                 self.sets[key] = CardSet(tuple(Card(str(n), int(have), str(h), bool(gone)) for n, have, h, gone in row["cards"]),
@@ -205,6 +208,7 @@ class Book:
     def save(self) -> None:
         cache_store.save(self.path, {
             "steam_id": self.steam_id, "badges_time": self.badges_time, "opened": dict(self.opened),
+            "names": {str(k): v for k, v in dict(self.names).items()},
             "badges": {k: dict(b.__dict__) for k, b in dict(self.badges).items()},
             "sets": {k: {"level": s.level, "time": s.time, "cards": [[c.name, c.owned, c.hash_name, c.gone] for c in s.cards]}
                      for k, s in dict(self.sets).items()},
@@ -526,7 +530,7 @@ class Desk:
             except Stopped:
                 pass
             except mk.MarketError as exc:
-                self.error = exc.code if exc.code in ("login", "limit", "offline", "refused") else "unknown"
+                self.error = exc.code if exc.code in ("login", "limit", "offline", "refused", "changed") else "unknown"
                 dlog_warn("card_buy", f"{job}: {exc.code}")
             except Exception as exc:  # noqa: BLE001 - a broken answer must not leave the page waiting for ever
                 self.error = "unknown"
@@ -580,6 +584,7 @@ class Desk:
                 book.sets[b.key] = replace(book.sets[b.key], time=0.0)      # there are other cards now
         book.badges = {b.key: b for b in found}
         book.badges_time = self._clock()
+        book.names = dict(getattr(self.client, "badge_names", {}))
         book.sets = {k: s for k, s in book.sets.items() if k in book.badges}
         self._save()
 

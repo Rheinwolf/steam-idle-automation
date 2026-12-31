@@ -382,3 +382,4 @@ Jedi Version mit dem, was si bracht hät. D Einzelheite stönd im [Änderigsprot
 | 3.7.2 | Beidi Zyte uf em Handy: für di jetzige Spiel und mit allne Gratis-Pakete | ✅ |
 | 3.7.3 | Steam-Aamäldig übers Handy gaht wieder, mit Vorwarnig vor em Ablaufe | ✅ |
 | 3.7.4 | E neui Startsiite uf GitHub, uf ein Blick läsbar | ✅ |
+| 3.7.5 | Steam-Level und Sammelcharte finded dini Abzeiche wider | ✅ |

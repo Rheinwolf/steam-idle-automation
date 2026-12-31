@@ -91,6 +91,7 @@ Tính xem mỗi loại thẻ bạn còn cần bao nhiêu để đạt cấp huy 
 - **Không gì tự được mua:** trang của chính Steam mở ra với các thẻ còn thiếu, và bạn bấm nút ở đó. Trước lần mua tiếp theo, bộ đó được đọc lại, nên không gì bị mua hai lần.
 - **Cả trên Android và iPhone:** trang “Cấp độ Steam” trong thư viện hiện cấp độ, mục tiêu và danh sách. Điện thoại được phép điều khiển PC có thể bảo nó hỏi lại Steam và tìm bộ rẻ hơn. Trên PC, bạn chọn điện thoại nào được xem.
 - Nó cần khóa Steam Web API của bạn và hồ sơ công khai, còn cách dùng thẻ thì cần bạn đăng nhập trên website của Steam. Nếu muốn, chương trình xem đều đặn và báo cho bạn mỗi cấp mới; việc đó tắt cho đến khi bạn bật.
+- **Không còn danh sách trống mà chẳng nói một lời (3.7.5):** nếu đường lên cấp tiếp theo không có gì, ứng dụng máy tính và ứng dụng điện thoại giờ nói rõ vì sao và điều gì giúp được, ví dụ vì huy hiệu của bạn đã hoàn thành hoặc vì game vẫn còn rơi thẻ miễn phí. Nếu Steam lại làm lại trang, chúng cũng nói điều đó.
 
 ## 🩺 Kiểm tra Steam nhận ra khi Steam thay đổi gì đó (3.3.7)
 

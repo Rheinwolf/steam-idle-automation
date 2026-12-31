@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Behoben – Steam-Level und Sammelkarten finden deine Abzeichen wieder
+- **Steam hatte die Möbel umgestellt:** Steam hat seine Abzeichen-Seite umgebaut, und seitdem fand das Programm darauf kein einziges Abzeichen mehr. Steam-Level, Karten sammeln, fehlende Karten und „Kartenwächter“ lesen sie wieder, in der Desktop-App und in der Handy-App. Klick nach dem Update im Fenster „Steam-Level“ einmal auf „Billigere Sets suchen“.
+- **Keine leere Liste ohne ein Wort mehr:** Gibt es auf dem Weg zum nächsten Level nichts zu holen, sagen Desktop-App und Handy-App jetzt, warum, und was hilft, zum Beispiel weil deine Abzeichen fertig sind oder Spiele noch gratis Karten abwerfen. Baut Steam die Seite noch einmal um, sagen sie auch das.
+- **Namen statt Nummern:** Dein seltenstes Abzeichen zeigt jetzt auch bei Event-Abzeichen seinen Namen, nicht nur „App“ und eine Nummer.
+
 ## [3.7.4] – 2026-12-31
 
 ### Geändert – Eine neue Startseite auf GitHub, auf einen Blick lesbar

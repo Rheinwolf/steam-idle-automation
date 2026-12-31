@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Corrigé – Le niveau Steam et les cartes retrouvent vos badges
+- **Steam avait déplacé les meubles :** Steam a refait sa page des badges, et depuis le programme n’y trouvait plus un seul badge. Le niveau Steam, la récolte de cartes, les cartes manquantes et « Veille des cartes » la lisent de nouveau, dans l’application de bureau et dans l’application mobile. Après la mise à jour, cliquez une fois sur « Chercher des séries moins chères » dans la fenêtre « Niveau Steam ».
+- **Plus de liste vide sans un mot :** si le chemin vers le niveau suivant n’offre rien, l’application de bureau et l’application mobile disent maintenant pourquoi et ce qui aide, par exemple parce que vos badges sont terminés ou que des jeux donnent encore des cartes gratuites. Si Steam refait encore la page, elles le disent aussi.
+- **Des noms au lieu de numéros :** votre badge le plus rare affiche son nom aussi pour les badges d’événement, et non plus « App » suivi d’un numéro.
+
 ## [3.7.4] – 2026-12-31
 
 ### Modifié – Une nouvelle page d'accueil sur GitHub, lisible d'un coup d'œil

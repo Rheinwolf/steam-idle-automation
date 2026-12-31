@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.7.5] – 2026-12-31
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
+- **Tests:** +9 (`tests/test_card_farming.py`, `tests/test_card_buy.py`, `tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.7.4] – 2026-12-31
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

@@ -382,3 +382,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.7.2 | Beide tijden op de telefoon: voor de huidige games en met alle gratis pakketten | ✅ |
 | 3.7.3 | Aanmelden bij Steam met de telefoon werkt weer, met een waarschuwing vooraf | ✅ |
 | 3.7.4 | Een nieuwe startpagina op GitHub, in één oogopslag leesbaar | ✅ |
+| 3.7.5 | Steam-level en ruilkaarten vinden je badges weer | ✅ |

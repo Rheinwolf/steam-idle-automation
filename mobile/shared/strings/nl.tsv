@@ -786,6 +786,7 @@ buy_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
 buy_err_offline	Geen verbinding met Steam.
 buy_err_refused	Steam weigerde:
 buy_err_unknown	Steam gaf geen bruikbaar antwoord.
+buy_err_changed	Steam: de pagina is veranderd, deze versie kan hem niet lezen
 buy_waiting	Steam meldt: te veel verzoeken. Ik wacht %s min., daarna gaat het verder.
 buy_loading	Steam wordt gevraagd …
 buy_level	Niveau
@@ -1377,6 +1378,14 @@ sl_first	Je kaarten zijn nog niet gelezen. Dat doet “Goedkopere sets zoeken”
 sl_login	Voor de weg met kaarten moet je op de pc bij de website van Steam zijn aangemeld (tabblad gratis pakketten).
 sl_free	niets te kopen, maak hem bij Steam
 sl_old	prijs is oud
+sl_ask	Er zijn nog geen prijzen bekend. ‘Goedkopere sets zoeken’ haalt ze op.
+sl_none	Er is nu geen badge die alleen nog kaarten mist. Voltooide badges (hoogste level, meestal 5) gaan niet verder. Een nieuwe game met ruilkaarten opent een nieuwe weg.
+sl_out_dear	Duurder dan je grens voor één badgelevel: %1$s.
+sl_out_drops	Overgeslagen omdat deze games nog gratis kaarten geven: %1$s. Haal die eerst, of zet ‘Games overslaan die nog gratis kaarten geven’ uit in de instellingen.
+sl_out_foil	Glansbadges, uitgeschakeld in de instellingen: %1$s.
+sl_out_level	Gestopt door je eigen levelgrens in de instellingen: %1$s.
+sl_out_sale	Er zijn nu niet genoeg kaarten van te koop: %1$s. Kijk later nog eens.
+sl_out_skipped	Door jou overgeslagen: %1$s.
 sl_err_noid	Het is niet bekend om welk Steam-account het gaat. Vul je SteamID64 in (Instellingen → Account).
 sl_err_key	Steam accepteert de Web API-sleutel niet.
 sl_err_net	Steam heeft niet geantwoord. Het programma probeert het later opnieuw.

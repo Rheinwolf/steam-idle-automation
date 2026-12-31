@@ -58,7 +58,8 @@ func levelPlan(_ p: LevelPage) -> [String] {
     if p.need == 0 { return [t("sl_reached", p.goal.formatted())] }
     var out = [t("sl_need", p.goal.formatted(), p.need.formatted())]
     if p.steps > 0 { out.append(t("sl_plan", p.steps.formatted(), p.free.formatted(), fmtMoney(Double(p.cents) / 100, p.currency), p.reaches.formatted())) }
-    if !p.login { out.append(t("sl_login")) } else if p.cardsAt == 0 { out.append(t("sl_first")) } else if p.held { out.append(t("sl_held")) }
+    if !p.login { out.append(t("sl_login")) } else if p.cardsAt == 0 { out.append(t("sl_first")) } else if p.held { out.append(t("sl_held")) } else if p.steps == 0, let why = p.out, p.unpriced > 0 || why.isEmpty { out.append(t(p.unpriced > 0 ? "sl_ask" : "sl_none")) }
+    if p.login { out += (p.out ?? []).map { t("sl_out_\($0.why)", $0.count.formatted()) } }
     if p.opened > 0 { out.append(t("sl_opened", p.opened.formatted())) }
     if p.unpriced > 0 { out.append(t("sl_unknown", p.unpriced.formatted())) }
     return out

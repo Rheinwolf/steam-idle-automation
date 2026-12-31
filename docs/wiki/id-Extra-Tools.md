@@ -91,6 +91,7 @@ Menghitung berapa lembar tiap kartu yang masih kamu butuhkan sampai level lencan
 - **Tidak ada yang dibeli sendiri:** halaman Steam sendiri terbuka dengan kartu yang kurang, dan kamu yang menekan tombolnya di sana. Sebelum pembelian berikutnya set itu dibaca lagi, jadi tidak ada yang dibeli dua kali.
 - **Juga di Android dan iPhone:** halaman “Level Steam” di pustaka menampilkan level, target, dan daftarnya. HP yang boleh mengendalikan PC bisa menyuruhnya bertanya lagi ke Steam dan mencari set yang lebih murah. Di PC kamu memilih HP mana yang boleh melihatnya.
 - Ini butuh kunci Steam Web API-mu dan profil publik, dan untuk cara dengan kartu juga login-mu di situs web Steam. Kalau kamu mau, program memeriksa secara teratur dan memberitahumu tentang setiap level baru; itu mati sampai kamu mengaktifkannya.
+- **Tidak ada lagi daftar kosong tanpa sepatah kata (3.7.5):** jika jalan ke level berikutnya tidak menawarkan apa pun, aplikasi desktop dan aplikasi ponsel kini mengatakan alasannya dan apa yang membantu, misalnya karena lencanamu sudah selesai atau karena game masih memberi kartu gratis. Jika Steam merombak halamannya lagi, itu juga dikatakan.
 
 ## 🩺 Pemeriksaan Steam menyadari saat Steam mengubah sesuatu (3.3.7)
 

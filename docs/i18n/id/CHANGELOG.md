@@ -8,6 +8,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Diperbaiki – Level Steam dan kartu menemukan lencanamu lagi
+- **Steam memindahkan perabotnya:** Steam merombak halaman lencananya, dan sejak itu program tidak menemukan satu lencana pun di sana. Level Steam, pengumpulan kartu, kartu yang kurang, dan “Penjaga kartu” membacanya lagi, di aplikasi desktop dan di aplikasi ponsel. Setelah pembaruan, klik “Cari set lebih murah” satu kali di jendela “Level Steam”.
+- **Tidak ada lagi daftar kosong tanpa sepatah kata:** jika jalan ke level berikutnya tidak menawarkan apa pun, aplikasi desktop dan aplikasi ponsel kini mengatakan alasannya dan apa yang membantu, misalnya karena lencanamu sudah selesai atau karena game masih memberi kartu gratis. Jika Steam merombak halamannya lagi, itu juga dikatakan.
+- **Nama, bukan nomor:** lencanamu yang paling langka kini menampilkan namanya juga untuk lencana acara, bukan hanya “App” dan sebuah nomor.
+
 ## [3.7.4] – 2026-12-31
 
 ### Diubah – Halaman utama baru di GitHub, terbaca sekali lihat

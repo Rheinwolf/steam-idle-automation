@@ -786,6 +786,7 @@ buy_err_limit	Steam dice: troppe richieste. Riprova più tardi.
 buy_err_offline	Nessuna connessione a Steam.
 buy_err_refused	Steam ha rifiutato:
 buy_err_unknown	Steam non ha dato una risposta utilizzabile.
+buy_err_changed	Steam: la pagina è cambiata, questa versione non riesce a leggerla
 buy_waiting	Steam dice: troppe richieste. Attendo %s min, poi continuo.
 buy_loading	Chiedo a Steam …
 buy_level	Livello
@@ -1377,6 +1378,14 @@ sl_first	Le tue carte non sono ancora state lette. Lo fa “Cerca set più econo
 sl_login	La via con le carte richiede l'accesso al sito di Steam sul PC (scheda dei pacchetti gratuiti).
 sl_free	niente da comprare, creala su Steam
 sl_old	prezzo vecchio
+sl_ask	Non si conosce ancora nessun prezzo. «Cerca set più economici» li recupera.
+sl_none	Al momento non c'è nessuna medaglia a cui manchino solo carte. Le medaglie finite (livello massimo, quasi sempre 5) non salgono oltre. Un nuovo gioco con carte apre una nuova strada.
+sl_out_dear	Più care del tuo limite per un livello di medaglia: %1$s.
+sl_out_drops	Escluse perché questi giochi danno ancora carte gratis: %1$s. Prendi prima quelle, oppure disattiva «Escludi i giochi che danno ancora carte gratis» nelle impostazioni.
+sl_out_foil	Medaglie foil, disattivate nelle impostazioni: %1$s.
+sl_out_level	Fermate dal tuo limite di livello nelle impostazioni: %1$s.
+sl_out_sale	Al momento non sono in vendita abbastanza carte: %1$s. Riprova più tardi.
+sl_out_skipped	Escluse da te: %1$s.
 sl_err_noid	Non si sa di quale account Steam si tratti. Inserisci il tuo SteamID64 (Impostazioni → Account).
 sl_err_key	Steam non accetta la chiave Web API.
 sl_err_net	Steam non ha risposto. Il programma riproverà più tardi.

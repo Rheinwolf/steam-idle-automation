@@ -786,6 +786,7 @@ buy_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
 buy_err_offline	Steam'e bağlantı yok.
 buy_err_refused	Steam reddetti:
 buy_err_unknown	Steam kullanılabilir bir yanıt vermedi.
+buy_err_changed	Steam: sayfa değişmiş, bu sürüm okuyamıyor
 buy_waiting	Steam diyor ki: çok fazla istek. %s dk bekleniyor, sonra devam edilecek.
 buy_loading	Steam'e soruluyor …
 buy_level	Seviye
@@ -1377,6 +1378,14 @@ sl_first	Kartların henüz okunmadı. Bunu “Daha ucuz set ara” yapar.
 sl_login	Kartlarla giden yol için PC'de Steam sitesine giriş gerekir (ücretsiz paketler sekmesi).
 sl_free	alınacak bir şey yok, Steam'de yap
 sl_old	fiyat eski
+sl_ask	Henüz hiçbir fiyat bilinmiyor. “Daha ucuz set ara” fiyatları getirir.
+sl_none	Şu anda yalnızca kartı eksik olan bir rozet yok. Tamamlanan rozetler (en yüksek seviye, çoğunlukla 5) daha ileri gitmez. Takas kartlı yeni bir oyun yeni bir yol açar.
+sl_out_dear	Bir rozet seviyesi için sınırından pahalı: %1$s.
+sl_out_drops	Bu oyunlar hâlâ ücretsiz kart düşürdüğü için atlandı: %1$s. Önce onları topla ya da ayarlarda “Hâlâ ücretsiz kart düşüren oyunları atla” seçeneğini kapat.
+sl_out_foil	Parlak rozetler, ayarlarda kapalı: %1$s.
+sl_out_level	Ayarlardaki kendi seviye sınırının durdurdukları: %1$s.
+sl_out_sale	Şu anda satışta yeterince kartı olmayanlar: %1$s. Daha sonra yeniden bak.
+sl_out_skipped	Senin atladıkların: %1$s.
 sl_err_noid	Hangi Steam hesabı olduğu bilinmiyor. SteamID64'ünüzü girin (Ayarlar → Hesap).
 sl_err_key	Steam, Web API anahtarını kabul etmiyor.
 sl_err_net	Steam yanıt vermedi. Program daha sonra yeniden dener.

@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import cache_store, safe_store, sale_pace
-from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, _TITLE_RE, SetCard, looks_logged_out,  # noqa: F401
+from .card_farming import (BADGES_URL, MAX_PAGES, _APPID_RE, _ROW_SPLIT_RE, PageChanged, SetCard, _title, badge_names, check_badges_page, looks_logged_out,  # noqa: F401
                            page_count, parse_card_set)
 from .freepackages import USER_AGENT
 
@@ -638,8 +638,7 @@ def parse_badge_sets(page: str) -> list[Badge]:
         cards, ready = _SET_RE.search(chunk), "badge_craft_button" in chunk
         if not cards and not ready:
             continue
-        title, level, left = _TITLE_RE.search(chunk), _LEVEL_RE.search(chunk), _LEFT_RE.search(chunk)
-        name = html.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip() if title else ""
+        name, level, left = _title(chunk), _LEVEL_RE.search(chunk), _LEFT_RE.search(chunk)
         badge = Badge(int(app[1]), name or f"App {app[1]}", "border=1" in (app[2] or ""), int(level[1]) if level else 0,
                       int(cards[1]) if cards else 0, int(cards[2]) if cards else 0, ready, int(left[1]) if left else 0)
         out.setdefault(badge.key, badge)
@@ -846,7 +845,7 @@ def plan_boosters(chosen: Iterable[Booster], purse: GemPurse, opts: Mapping[str,
 
 # -- requests ------------------------------------------------------------------------------------
 class MarketError(Exception):
-    """``code``: login | limit | refused | unknown | private | offline | currency | cooldown;
+    """``code``: login | limit | refused | unknown | changed | private | offline | currency | cooldown;
     ``detail`` is Steam's own text."""
 
     def __init__(self, code: str, detail: str = "") -> None:
@@ -865,6 +864,7 @@ class MarketClient:
     def __init__(self, session: Any, steamid: int, opener: Optional[Callable[..., Any]] = None) -> None:
         self.session, self.steamid = session, int(steamid)
         self._open = opener or session.open
+        self.badge_names: dict[int, str] = {}       # of all badges the last reading came across, also finished ones
 
     def _send(self, path: str, query: Optional[Mapping[str, Any]] = None, form: Optional[Mapping[str, Any]] = None,
               referer: str = "", body: Optional[Mapping[str, Any]] = None, extra: Optional[Mapping[str, str]] = None,
@@ -964,6 +964,11 @@ class MarketClient:
             if looks_logged_out(page, url):
                 raise MarketError("login")
             pages = page_count(page) if page_no == 1 else pages
+            try:
+                check_badges_page(page)
+            except PageChanged:
+                raise MarketError("changed") from None
+            self.badge_names.update(badge_names(page))
             for badge in parse_badge_sets(page):
                 out.setdefault(badge.key, badge)
             page_no += 1

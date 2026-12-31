@@ -4,6 +4,12 @@
 
 जो संस्करण यहाँ नहीं है, उसमें इस प्रोग्राम में कोई बदलाव नहीं है।
 
+## [3.7.5] – 2026-12-31
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+
+- **Tests:** +9 (`tests/test_card_farming.py`, `tests/test_card_buy.py`, `tests/test_steam_level.py`, `tests/test_qt_steam_level.py`)
+
 ## [3.7.4] – 2026-12-31
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

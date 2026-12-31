@@ -786,6 +786,7 @@ buy_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
 buy_err_offline	Sin conexión con Steam.
 buy_err_refused	Steam lo ha rechazado:
 buy_err_unknown	Steam no ha dado una respuesta útil.
+buy_err_changed	Steam: la página ha cambiado y esta versión no puede leerla
 buy_waiting	Steam dice: demasiadas solicitudes. Espero %s min y sigo.
 buy_loading	Preguntando a Steam …
 buy_level	Nivel
@@ -1377,6 +1378,14 @@ sl_first	Tus cartas aún no se han leído. Lo hace «Buscar sets más baratos».
 sl_login	El camino con cartas necesita tu sesión en la web de Steam en el PC (pestaña de paquetes gratis).
 sl_free	nada que comprar, créala en Steam
 sl_old	precio antiguo
+sl_ask	Aún no se conoce ningún precio. «Buscar sets más baratos» los consulta.
+sl_none	Ahora mismo no hay ninguna insignia a la que solo le falten cromos. Las insignias terminadas (nivel máximo, casi siempre 5) no suben más. Un juego nuevo con cromos abre un nuevo camino.
+sl_out_dear	Más caras que tu límite por nivel de insignia: %1$s.
+sl_out_drops	Omitidas porque esos juegos aún dan cromos gratis: %1$s. Consíguelos primero o desactiva «Omitir juegos que aún dan cromos gratis» en los ajustes.
+sl_out_foil	Insignias reflectantes, desactivadas en los ajustes: %1$s.
+sl_out_level	Detenidas por tu propio límite de nivel en los ajustes: %1$s.
+sl_out_sale	Ahora no se venden suficientes cromos de estas: %1$s. Vuelve a mirar más tarde.
+sl_out_skipped	Omitidas por ti: %1$s.
 sl_err_noid	No se sabe de qué cuenta de Steam se trata. Introduce tu SteamID64 (Ajustes → Cuenta).
 sl_err_key	Steam no acepta la clave Web API.
 sl_err_net	Steam no respondió. El programa lo intentará más tarde.

@@ -382,3 +382,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.7.2 | Both times on the phone: for the games you have now, and with all free packages | ✅ |
 | 3.7.3 | Steam sign-in with the phone works again, with a warning before it ends | ✅ |
 | 3.7.4 | A new front page on GitHub, readable at a glance | ✅ |
+| 3.7.5 | Steam level and trading cards find your badges again | ✅ |

@@ -382,3 +382,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.7.2 | Los dos tiempos en el móvil: para los juegos actuales y con todos los paquetes gratis | ✅ |
 | 3.7.3 | El inicio de sesión en Steam con el móvil vuelve a funcionar, con aviso antes de caducar | ✅ |
 | 3.7.4 | Una nueva página principal en GitHub, legible de un vistazo | ✅ |
+| 3.7.5 | El nivel de Steam y los cromos vuelven a encontrar tus insignias | ✅ |

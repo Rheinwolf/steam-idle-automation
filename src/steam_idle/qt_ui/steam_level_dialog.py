@@ -88,6 +88,10 @@ def plan_text(t, desk: LevelDesk, plan: sl.Plan) -> str:
         out.append(t("lv_first"))
     elif plan.held:
         out.append(t("lv_held"))
+    elif not plan.steps and (plan.unpriced or not plan.why):
+        out.append(t("lv_ask" if plan.unpriced else "lv_none"))
+    if cards is not None:
+        out += [t("lv_out_" + why, n=n) for why, n in plan.why]
     if plan.opened:
         out.append(t("lv_opened", n=len(plan.opened)))
     if plan.unpriced:

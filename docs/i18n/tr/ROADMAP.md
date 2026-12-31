@@ -382,3 +382,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.7.2 | Telefonda iki süre birden: şu anki oyunlar için ve tüm ücretsiz paketlerle | ✅ |
 | 3.7.3 | Telefonla Steam girişi yeniden çalışıyor, sona ermeden önce uyarıyla | ✅ |
 | 3.7.4 | GitHub'da bir bakışta okunan yeni ana sayfa | ✅ |
+| 3.7.5 | Steam seviyesi ve kartlar rozetlerini yeniden buluyor | ✅ |

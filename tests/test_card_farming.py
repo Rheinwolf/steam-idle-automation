@@ -2,6 +2,7 @@ import io
 import json
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -48,6 +49,11 @@ PAGE2 = """
 """
 
 
+def new_rows(page: str) -> str:
+    """v3.7.5: the same page as Steam builds it since December 2026. Other attributes stand in front of the class."""
+    return page.replace('<div class="badge_row is_link">', '<div id="badge_gamebadge_400_1_0" data-panel="{&quot;clickOnActivate&quot;:&quot;firstChild&quot;}" role="button" class="badge_row is_link">')
+
+
 class _Resp(io.BytesIO):
     def __init__(self, body: str, url: str = "https://steamcommunity.com/x"):
         super().__init__(body.encode())
@@ -76,6 +82,34 @@ class ParseTests(unittest.TestCase):
                          [(400, "Team & Fortress", 3, 12.5), (730, "Done Game", 0, 0.0)])
         self.assertEqual(cf.page_count(PAGE1), 2)
         self.assertEqual(cf.parse_badges_page(PAGE2)[0].hours, 1234.5)
+
+    def test_the_rows_are_found_whatever_stands_in_front_of_the_class(self):
+        self.assertIn("data-panel", new_rows(PAGE1))
+        self.assertEqual(cf.parse_badges_page(new_rows(PAGE1)), cf.parse_badges_page(PAGE1))
+        for tag in ('<div class="is_link badge_row">', "<div\n class=\"badge_row\" id=\"x\">"):
+            self.assertEqual(len(cf.parse_badges_page(PAGE1.replace('<div class="badge_row is_link">', tag))), 2, tag)
+        inner = '<div class="badge_row_inner"><a href="/gamecards/400/"></a>3 card drops remaining</div>'
+        self.assertEqual(cf.parse_badges_page(inner), [])
+        self.assertEqual(cf.badge_names(new_rows(PAGE1)), {400: "Team & Fortress", 570: "Foil Row", 730: "Done Game"})
+        self.assertLess(self._seconds("<div " * 60_000 + '<div class="' * 60_000 + "a class=" * 60_000), 5.0)
+
+    @staticmethod
+    def _seconds(page: str) -> float:
+        began = time.perf_counter()
+        cf.parse_badges_page(page)
+        return time.perf_counter() - began
+
+    def test_a_page_that_cannot_be_read_is_not_an_empty_one(self):
+        odd = PAGE2.replace("badge_row is_link", "BadgeRow_x7")
+        for page in (odd, PAGE1 + odd):         # the second one still has rows
+            opener = lambda _req, timeout, page=page: _Resp(page)  # noqa: E731
+            if page is odd:
+                with self.assertRaises(cf.PageChanged):
+                    cf.fetch_card_games(cf.CommunitySession("sid", LOGIN), STEAMID, opener=opener)
+            else:
+                self.assertTrue(cf.fetch_card_games(cf.CommunitySession("sid", LOGIN), STEAMID, opener=opener))
+        nobody = '<script>g_steamID = "76561198000000001";</script><div class="badges_sheet"></div>'
+        self.assertEqual(cf.fetch_card_games(cf.CommunitySession("sid", LOGIN), STEAMID, opener=lambda _req, timeout: _Resp(nobody)), [])
 
     def test_with_drops_sorts_and_excludes(self):
         games = cf.parse_badges_page(PAGE1) + cf.parse_badges_page(PAGE2)

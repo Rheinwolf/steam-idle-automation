@@ -786,6 +786,7 @@ buy_err_limit	Steam mellt: to veel Anfragen. Bitte later nochmal versöken.
 buy_err_offline	Keen Verbinnen to Steam.
 buy_err_refused	Steam hett aflehnt:
 buy_err_unknown	Steam hett keen bruukbor Antwoort geven.
+buy_err_changed	Steam: De Siet süht nu anners ut, disse Version kann se nich lesen
 buy_waiting	Steam mellt: to veel Anfragen. Ik tööv %s Min., denn geiht dat wieder.
 buy_loading	Fraag Steam …
 buy_level	Stoop
@@ -1377,6 +1378,14 @@ sl_first	Dien Koorten sünd noch nich inleest. Dat maakt „Billigere Sets söke
 sl_login	För den Weg över Koorten bruukt dat dien Anmellen bi Steam sien Websiet an’n PC (Gratis-Paketen-Tab).
 sl_free	nix to köpen, bi Steam maken
 sl_old	Pries is oolt
+sl_ask	Noch sünd keen Priesen bekannt. „Billigere Sets söken“ haalt se.
+sl_none	Jüst gifft dat keen Afteken, dat blots noch Koorten fehlt. Ferdige Afteken (hööchste Stoop, mehrst 5) gaht nich wieder. En nee Speel mit Sammelkoorten maakt en nee Weg op.
+sl_out_dear	Dürer as dien Grenz för een Aftekenstoop: %1$s.
+sl_out_drops	Utlaten, wieldat disse Spelen noch Koorten för ümsünst afsmiet: %1$s. Haal di de toeerst, oder schalt „Spelen utlaten, de noch Koorten för ümsünst afsmiet“ in de Instellungen ut.
+sl_out_foil	Glanzafteken, in de Instellungen utschalt: %1$s.
+sl_out_level	Vun dien egen Stoopgrenz in de Instellungen anholen: %1$s.
+sl_out_sale	Dor warrt jüst nich noog Koorten vun verköfft: %1$s. Kiek later noch mal.
+sl_out_skipped	Vun di sülvst utlaten: %1$s.
 sl_err_noid	Dat is nich bekannt, üm wölk Steam-Konto dat geiht. Dreeg dien SteamID64 in (Instellungen → Konto).
 sl_err_key	Steam nimmt den Web-API-Slötel nich an.
 sl_err_net	Steam hett nich antert. Dat Programm versöcht dat later nochmal.

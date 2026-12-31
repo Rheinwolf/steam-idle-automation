@@ -786,6 +786,7 @@ buy_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuch
 buy_err_offline	Keine Verbindung zu Steam.
 buy_err_refused	Steam hat abgelehnt:
 buy_err_unknown	Steam hat keine brauchbare Antwort gegeben.
+buy_err_changed	Steam: Die Seite sieht jetzt anders aus, diese Version kann sie nicht lesen
 buy_waiting	Steam meldet: zu viele Anfragen. Ich warte %s Min., dann geht es weiter.
 buy_loading	Frage Steam …
 buy_level	Stufe
@@ -1377,6 +1378,14 @@ sl_first	Deine Karten sind noch nicht eingelesen. Das macht „Billigere Sets su
 sl_login	Für den Weg über Karten braucht es deine Anmeldung bei Steams Webseite am PC (Gratis-Pakete-Tab).
 sl_free	nichts zu kaufen, bei Steam herstellen
 sl_old	Preis ist alt
+sl_ask	Noch sind keine Preise bekannt. „Billigere Sets suchen“ holt sie.
+sl_none	Gerade gibt es kein Abzeichen, dem nur noch Karten fehlen. Fertige Abzeichen (höchste Stufe, meist 5) gehen nicht weiter. Ein neues Spiel mit Sammelkarten öffnet einen neuen Weg.
+sl_out_dear	Teurer als deine Grenze für eine Abzeichen-Stufe: %1$s.
+sl_out_drops	Ausgelassen, weil diese Spiele noch gratis Karten abwerfen: %1$s. Hol dir die zuerst, oder schalte „Spiele auslassen, die noch gratis Karten abwerfen“ in den Einstellungen aus.
+sl_out_foil	Glanzabzeichen, in den Einstellungen ausgeschaltet: %1$s.
+sl_out_level	Von deiner eigenen Stufen-Grenze in den Einstellungen gestoppt: %1$s.
+sl_out_sale	Davon werden gerade nicht genug Karten verkauft: %1$s. Schau später noch einmal nach.
+sl_out_skipped	Von dir selbst ausgelassen: %1$s.
 sl_err_noid	Es ist nicht bekannt, um welches Steam-Konto es geht. Trag deine SteamID64 ein (Einstellungen → Konto).
 sl_err_key	Steam nimmt den Web-API-Schlüssel nicht an.
 sl_err_net	Steam hat nicht geantwortet. Das Programm versucht es später noch einmal.

@@ -786,6 +786,7 @@ buy_err_limit	Steam 응답: 요청이 너무 많습니다. 나중에 다시 시�
 buy_err_offline	Steam에 연결할 수 없습니다.
 buy_err_refused	Steam이 거부했습니다:
 buy_err_unknown	Steam이 쓸 수 있는 응답을 주지 않았습니다.
+buy_err_changed	Steam: 페이지가 바뀌어 이 버전에서는 읽을 수 없음
 buy_waiting	Steam 응답: 요청이 너무 많습니다. %s분 기다린 뒤 계속합니다.
 buy_loading	Steam에 문의 중 …
 buy_level	레벨
@@ -1377,6 +1378,14 @@ sl_first	아직 카드를 읽지 않았습니다. ‘더 싼 세트 찾기’를
 sl_login	카드로 가는 길에는 PC에서 Steam 웹사이트 로그인이 필요합니다(무료 패키지 탭).
 sl_free	살 것 없음, Steam에서 제작
 sl_old	오래된 가격
+sl_ask	아직 알려진 가격이 없습니다. ‘더 싼 세트 찾기’로 가져옵니다.
+sl_none	지금은 카드만 모자란 배지가 없습니다. 완성된 배지(최고 레벨, 대개 5)는 더 올라가지 않습니다. 트레이딩 카드가 있는 새 게임이 새 길을 엽니다.
+sl_out_dear	배지 레벨 하나의 한도보다 비쌈: %1$s.
+sl_out_drops	아직 카드가 무료로 나오는 게임이라 제외됨: %1$s. 먼저 그 카드를 받거나 설정에서 ‘아직 카드가 무료로 나오는 게임 제외’를 끄세요.
+sl_out_foil	은박 배지, 설정에서 꺼짐: %1$s.
+sl_out_level	설정한 내 레벨 한도에서 멈춤: %1$s.
+sl_out_sale	지금 판매 중인 카드가 부족함: %1$s. 나중에 다시 확인하세요.
+sl_out_skipped	직접 제외함: %1$s.
 sl_err_noid	어느 Steam 계정인지 알 수 없습니다. SteamID64를 입력하세요(설정 → 계정).
 sl_err_key	Steam이 Web API 키를 받아들이지 않습니다.
 sl_err_net	Steam이 응답하지 않았습니다. 나중에 다시 시도합니다.

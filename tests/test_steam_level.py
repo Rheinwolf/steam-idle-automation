@@ -178,6 +178,20 @@ class PlanTest(Sets):
         self.assertEqual([(x.key, x.count) for x in self.plan(lv_badge=1).lines], [("10", 1)])
         self.assertEqual([x.key for x in sl.make_plan(sl.Standing(), 9, self.desk, options()).lines], ["10"])       # Twenty still drops cards
 
+    def test_a_short_list_says_why(self):
+        self.assertEqual(self.plan().why, (("foil", 1),))               # nothing was asked yet: those sets are "unpriced"
+        self.assertEqual(self.plan(goal=0).why, ())
+        self.ask("10", "20")
+        self.assertEqual(self.plan(lv_step=0.05).why, (("foil", 1), ("dear", 2)))
+        self.assertEqual(self.plan(skip={10}).why, (("skipped", 2),))
+        self.assertEqual(self.plan(gone={10, 20, 30}).why, ())          # hidden games are never mentioned
+        self.assertEqual(self.plan(lv_badge=3, lv_foil=True).why, (("level", 1),))
+        self.assertEqual(self.plan(lv_budget=0.75).why, ())             # the price limit has its own words
+        drops = sl.make_plan(sl.Standing(), 10, self.desk, options())
+        self.assertEqual(drops.why, (("drops", 1), ("foil", 1)))
+        self.desk.book.sets["20"] = dataclasses.replace(self.desk.book.sets["20"], cards=(cb.Card("Gone", 0, "", True),))
+        self.assertIn(("sale", 1), self.plan().why)
+
     def test_a_full_set_costs_nothing(self):
         self.steam.list.append(mk.Badge(50, "Full", False, 0, 5, 5, ready=True))
         self.desk.load()
@@ -319,6 +333,22 @@ class DeskTest(Sets):
         self.s = dataclasses.replace(self.s, hidden_games=[10, 20])
         hidden = remote_level.answer(self.level, {"goal": "7"})
         self.assertEqual((hidden["rare"], hidden["rare_people"], hidden["items"]), ("", 0, []))
+
+    def test_the_badge_of_an_event_gets_its_name_from_steams_page(self):
+        self.look()
+        self.level.name = lambda appid: f"App {appid}"
+        self.assertEqual(self.level.rare(hidden_games.TOOLS), "")       # better no line than a bare number
+        self.steam.badge_names = {10: "Winter Sale"}
+        self.desk.load()
+        self.desk.join()
+        self.assertEqual(self.level.rare(hidden_games.TOOLS), "Winter Sale")
+        self.assertEqual(cb.Book(self.desk.book.path, ME).names, {10: "Winter Sale"})
+        self.assertEqual(remote_level.answer(self.level, {})["rare"], "Winter Sale")
+
+    def test_the_phone_hears_why_the_list_is_short(self):
+        self.look()
+        self.assertEqual(remote_level.answer(self.level, {"goal": "20"})["out"], {"drops": 1, "foil": 1})
+        self.assertEqual(remote_level.answer(self.level, {"goal": "5"})["out"], {})
 
     def test_the_first_answer_says_that_steam_is_asked(self):
         first = remote_level.answer(self.level, {"open": "1"})

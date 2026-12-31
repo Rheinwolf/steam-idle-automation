@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.5] – 2026-12-31
+
+### Naprawiono – Poziom Steam i karty znów znajdują twoje odznaki
+- **Steam poprzestawiał meble:** Steam przebudował stronę odznak i od tego czasu program nie znajdował na niej ani jednej. Poziom Steam, zbieranie kart, brakujące karty i „Strażnik kart” znów ją czytają, w aplikacji na komputer i w aplikacji na telefon. Po aktualizacji kliknij raz „Szukaj tańszych zestawów” w oknie „Poziom Steam”.
+- **Koniec z pustą listą bez słowa:** jeśli na drodze do następnego poziomu nic nie ma, aplikacja na komputer i aplikacja na telefon mówią teraz dlaczego i co pomaga, na przykład dlatego, że twoje odznaki są ukończone albo gry wciąż dają darmowe karty. Jeśli Steam znów przebuduje stronę, też to powiedzą.
+- **Nazwy zamiast numerów:** najrzadsza odznaka pokazuje teraz nazwę także wtedy, gdy pochodzi z wydarzenia, a nie tylko „App” i numer.
+
 ## [3.7.4] – 2026-12-31
 
 ### Zmieniono – Nowa strona główna na GitHubie, czytelna od razu

@@ -91,6 +91,7 @@ Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en ope
 - **Er wordt niets vanzelf gekocht:** Steams eigen pagina opent met de ontbrekende kaarten, en daar druk jij op de knop. Vóór de volgende aankoop wordt die set opnieuw gelezen, zodat er niets dubbel wordt gekocht.
 - **Ook op Android en iPhone:** de pagina “Steam-level” in de bibliotheek toont level, doel en lijst. Telefoons die de pc mogen bedienen, kunnen hem opnieuw bij Steam laten kijken en goedkopere sets laten zoeken. Op de pc kies je welke telefoons dit zien.
 - Nodig zijn je Steam Web API-sleutel en een openbaar profiel, en voor de weg met kaarten ook je aanmelding op de website van Steam. Als je wilt, kijkt het programma regelmatig en meldt het elk nieuw level; standaard staat dat uit.
+- **Geen lege lijst zonder een woord meer (3.7.5):** valt er op weg naar het volgende level niets te halen, dan zeggen de desktop-app en de telefoon-app nu waarom en wat helpt, bijvoorbeeld omdat je badges af zijn of omdat games nog gratis kaarten geven. Verbouwt Steam de pagina opnieuw, dan zeggen ze dat ook.
 
 ## 🩺 De Steam-controle merkt het als Steam iets verandert (3.3.7)
 

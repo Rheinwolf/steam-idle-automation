@@ -87,7 +87,9 @@ fun levelPlan(p: LevelPage): List<String> = when {
     else -> listOfNotNull(
         t("sl_need", number(p.goal), number(p.need)),
         if (p.steps > 0) t("sl_plan", number(p.steps), number(p.free), money(p.cents / 100.0, p.currency), number(p.reaches)) else null,
-        if (!p.login) t("sl_login") else if (p.cardsAt == 0L) t("sl_first") else if (p.held) t("sl_held") else null,
+        if (!p.login) t("sl_login") else if (p.cardsAt == 0L) t("sl_first") else if (p.held) t("sl_held")
+        else if (p.steps == 0 && p.out != null && (p.unpriced > 0 || p.out.isEmpty())) t(if (p.unpriced > 0) "sl_ask" else "sl_none") else null,
+        *(if (p.login) p.out.orEmpty() else emptyList()).map { (why, n) -> t("sl_out_$why", number(n)) }.toTypedArray(),
         if (p.opened > 0) t("sl_opened", number(p.opened)) else null,
         if (p.unpriced > 0) t("sl_unknown", number(p.unpriced)) else null,
     )

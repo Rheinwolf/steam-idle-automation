@@ -91,6 +91,7 @@ Seçtiğiniz rozet seviyesine kadar her karttan kaç tane eksik olduğunu hesapl
 - **Kendiliğinden hiçbir şey satın alınmaz:** Steam'in kendi sayfası eksik kartlarla açılır ve düğmeye orada sen basarsın. Bir sonraki alımdan önce o set yeniden okunur, böylece hiçbir şey iki kez alınmaz.
 - **Android ve iPhone'da da:** Kitaplıktaki “Steam seviyesi” sayfası seviyeyi, hedefi ve listeyi gösterir. Bilgisayarı yönetebilen telefonlar onun Steam'e yeniden sormasını ve daha ucuz set aramasını sağlayabilir. Hangi telefonların göreceğini bilgisayarda seçersin.
 - Bunun için Steam Web API anahtarın ve herkese açık bir profil gerekir; kartlı yol için Steam'in sitesinde oturum açman da gerekir. İstersen program düzenli olarak bakar ve her yeni seviyeyi haber verir; başlangıçta kapalıdır.
+- **Tek söz etmeyen boş liste yok artık (3.7.5):** sonraki seviyeye giden yolda bir şey yoksa masaüstü uygulaması ve telefon uygulaması artık nedenini ve neyin işe yarayacağını söylüyor, örneğin rozetlerin tamamlandığı ya da oyunlar hâlâ ücretsiz kart verdiği için. Steam sayfayı yine değiştirirse bunu da söylüyorlar.
 
 ## 🩺 Steam denetimi, Steam bir şeyi değiştirince fark eder (3.3.7)
 
