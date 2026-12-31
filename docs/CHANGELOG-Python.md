@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.7.6] – 2026-12-31
+
+### Changed – Every list fills the window, whatever its size
+- **No more dead space:** every large list now goes down to the bottom edge, in Playtime, Achievements, Free Packages and on all other pages, in every window size. Until now the fullest page set the height for the others, and below them lay fallow land.
+- **The zoom stays inside:** larger or smaller only changes rows, text and pictures. The frame of the list does not move. Rows are still never cut in half.
+- **Three options less:** same height, which lists share it and a fixed number of rows are gone. Old values in your settings no longer do anything.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

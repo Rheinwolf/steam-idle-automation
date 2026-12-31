@@ -91,9 +91,6 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `font_sample_size` | `22` | Caratteri – Il tuo testo di prova (px) (3.6.6) |
 | `font_sample_list` | `false` | Caratteri – Anche nell'elenco (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): zoom degli elenchi e di tutta la finestra in percento, menu con i nomi |
-| `qt_list_same` | `true` | Elenchi della stessa altezza in ogni modalità (consigliato) (3.0.5) |
-| `qt_list_where` | `modes` | Quali elenchi condividono l'altezza: `modes` = Tempo di gioco, achievement, pacchetti gratuiti / `all` = Tutte le pagine con un elenco grande (3.0.5) |
-| `qt_list_rows` | `0` | Righe mostrate al massimo (0 = quante ne entrano), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Gli scatti dello zoom si allineano a righe intere (consigliato) (3.0.5) |
 | `qt_zoom_rows` | `1` | Righe in più o in meno per scatto di zoom (1 consigliato), 1–5 (3.0.5) |
 | `review_top` | 8 | Riepilogo dell’anno: Giochi nell’elenco degli incarichi (3–12) (Python, 1.9.8) |

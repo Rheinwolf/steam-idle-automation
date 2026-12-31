@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.7.6] – 2026-12-31
+
+### Thay đổi – Mọi danh sách đều lấp đầy cửa sổ, dù cửa sổ lớn hay nhỏ
+- **Không còn đất bỏ hoang:** mọi danh sách lớn giờ kéo dài đến mép dưới, ở Thời gian chơi, Thành tựu, Free Packages và mọi trang khác, với mọi kích thước cửa sổ. Trước đây trang đầy nhất quyết định chiều cao của các trang còn lại, và phần bên dưới bị bỏ trống.
+- **Thu phóng nằm trong khung:** lớn hơn hay nhỏ hơn chỉ thay đổi dòng, chữ và hình. Khung danh sách không xê dịch. Các dòng vẫn không bao giờ bị cắt đôi.
+- **Bớt ba tùy chọn:** cùng chiều cao, danh sách nào dùng chung và số dòng cố định đã bị bỏ. Giá trị cũ trong cài đặt của bạn không còn tác dụng.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

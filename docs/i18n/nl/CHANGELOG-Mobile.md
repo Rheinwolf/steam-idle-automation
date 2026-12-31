@@ -4,6 +4,10 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.7.6] – 2026-12-31
+
+Geen eigen wijzigingen. Deze versie verandert alleen de desktop-app.
+
 ## [3.7.5] – 2026-12-31
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

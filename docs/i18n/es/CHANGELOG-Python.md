@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.7.6] – 2026-12-31
+
+### Cambiado – Cada lista llena la ventana, sea cual sea su tamaño
+- **Se acabó el espacio muerto:** cada lista grande llega ahora hasta el borde inferior, en Tiempo de juego, Logros, Free Packages y en todas las demás páginas, con cualquier tamaño de ventana. Hasta ahora la página más llena fijaba la altura de las demás, y debajo quedaba un solar vacío.
+- **El zoom se queda dentro:** más grande o más pequeño solo cambia filas, texto e imágenes. El marco de la lista no se mueve. Las filas siguen sin cortarse nunca.
+- **Tres opciones menos:** la misma altura, qué listas la comparten y el número fijo de filas han desaparecido. Los valores antiguos de tus ajustes ya no hacen nada.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

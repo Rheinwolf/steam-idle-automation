@@ -2180,12 +2180,8 @@ class Settings:
     font_sample_size: int = 22              # … in pixels (8–72)
     font_sample_list: bool = False          # … also in every line of the list
     qt_list_zoom: int = 115                 # v1.7.9: size of the lists in percent, rows, text and pictures (70–250)
-    qt_list_same: bool = True               # v3.0.5: the lists have one height in every mode
-    qt_list_where: str = "modes"            # which ones: modes = Playtime, Achievements, Free Packages · all = every page
-    qt_list_rows: int = 0                   # rows they show at most (0 = as many as fit, up to 200)
     qt_zoom_snap: bool = True               # whole rows only, and every zoom step shows exactly some more or fewer
     qt_zoom_rows: int = 1                   # how many rows one zoom step is (1–5)
-    qt_list_seen: dict = field(default_factory=dict)    # found out by the window: what each page needs around its list
     qt_ui_zoom: int = 100                   # v1.7.9: size of the whole window in percent, after a restart (80–200)
     # v2.3.5: updates in plain sight
     qt_title_update: bool = True            # box "Check for updates" / "Update to vX" in the title bar

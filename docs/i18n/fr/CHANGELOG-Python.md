@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.6] – 2026-12-31
+
+### Modifié – Chaque liste remplit la fenêtre, quelle que soit sa taille
+- **Fini l’espace perdu :** chaque grande liste descend maintenant jusqu’au bord inférieur, dans Temps de jeu, Succès, Free Packages et sur toutes les autres pages, quelle que soit la taille de la fenêtre. Jusqu’ici, la page la plus remplie fixait la hauteur des autres, et le bas restait en friche.
+- **Le zoom reste dans le cadre :** plus grand ou plus petit ne change que les lignes, le texte et les images. Le cadre de la liste ne bouge pas. Les lignes ne sont toujours jamais coupées.
+- **Trois options de moins :** la même hauteur, les listes qui la partagent et le nombre fixe de lignes ont disparu. Les anciennes valeurs de vos réglages n’ont plus d’effet.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

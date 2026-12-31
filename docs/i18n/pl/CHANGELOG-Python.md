@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.6] – 2026-12-31
+
+### Zmieniono – Każda lista wypełnia okno, niezależnie od jego rozmiaru
+- **Koniec z martwą przestrzenią:** każda duża lista sięga teraz do dolnej krawędzi, w Czasie gry, Osiągnięciach, Free Packages i na wszystkich innych stronach, przy każdym rozmiarze okna. Dotąd najpełniejsza strona narzucała wysokość pozostałym, a niżej leżał ugór.
+- **Powiększenie zostaje w ramie:** większe lub mniejsze zmienia tylko wiersze, tekst i obrazki. Rama listy się nie rusza. Wiersze nadal nigdy nie są ucięte.
+- **Trzy opcje mniej:** ta sama wysokość, wybór list, które ją dzielą, i stała liczba wierszy zniknęły. Stare wartości w ustawieniach już nic nie robią.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

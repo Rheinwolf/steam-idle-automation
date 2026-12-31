@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.7.6] – 2026-12-31
+
+### Gewijzigd – Elke lijst vult het venster, hoe groot het ook is
+- **Geen dode ruimte meer:** elke grote lijst loopt nu door tot de onderrand, in Speeltijd, Achievements, Free Packages en op alle andere pagina’s, bij elke venstergrootte. Tot nu toe bepaalde de volste pagina de hoogte van de andere, en daaronder lag het land braak.
+- **De zoom blijft binnen het kader:** groter of kleiner verandert alleen rijen, tekst en afbeeldingen. Het kader van de lijst beweegt niet. Rijen worden nog steeds nooit half afgesneden.
+- **Drie opties minder:** dezelfde hoogte, welke lijsten die delen en het vaste aantal rijen zijn weg. Oude waarden in je instellingen doen niets meer.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

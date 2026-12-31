@@ -1,41 +1,44 @@
-"""Lists of one size in every mode, and never a row cut in half (v3.0.5).
+"""Lists that fill their page in every window, and never a row cut in half (v3.0.5, always full since v3.7.6).
 
-A :class:`Room` takes the place a table had in its page. It gives the table exactly the height of whole rows,
-so a list always begins and ends with a complete one. :class:`ListSizes` knows how much each page needs for
-everything around its list and gives all of them the height that the fullest page has left.
+A :class:`Room` takes the place a table has in its page. Its frame always goes to the edges of that place. The
+table inside gets exactly the height of whole rows, so what is left over is a narrow strip within the frame.
+The zoom changes the rows, never the frame. :class:`ListSizes` finds the zoom steps that leave hardly any strip.
 
-Analogy: books of different thickness on one shelf. The board is set once, for the tallest one.
+Analogy: a picture frame screwed to the wall. The zoom swaps the picture in it, the frame stays where it is.
 """
 from __future__ import annotations
 
-from typing import Any, Callable, Optional
+import contextlib
+import io
+from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, QSize, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, QRectF, QSize, QTimer
+from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QSizePolicy, QWidget
+
+with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
+    from qfluentwidgets import isDarkTheme, setCustomStyleSheet
 
 from ..config import Settings
 from .common import LIST_ZOOM, clamp, list_row, list_zoom
 
-MODES = ("playtime", "achievements", "free")
-SCOPES = ("modes", "all")
-SIZES_KEPT = 6              # window sizes remembered per page
-MOST_ROWS = 200
+RADIUS = 8                  # corners of the frame
+OWN_FRAME = f"QTableView[isBorderVisible=true] {{ border-color: transparent; border-radius: {RADIUS}px }}"
 
 
 class Room(QWidget):
-    """Holds one widget at its top edge. What the widget does not need stays empty below it."""
-    resized = Signal()
+    """Holds one widget and fills all the place it is given. Around a table it draws the frame."""
 
     def __init__(self, parent: QWidget, child: QWidget, table: Optional[Any] = None) -> None:
         """``table``: the child is a table and ends with a whole row."""
         super().__init__(parent)
         self.child, self.table = child, table
-        self.limit: Optional[Callable[[], int]] = None      # greatest height, asked on every placing
         self.whole = True
         child.setParent(self)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         if table is not None:
             table.room = self
+            setCustomStyleSheet(table, OWN_FRAME, OWN_FRAME)        # its own frame would end with the last whole row
             self._again = QTimer(self, singleShot=True, interval=0)     # the header has another height now
             self._again.timeout.connect(self.place)
             table.viewport().installEventFilter(self)
@@ -64,8 +67,6 @@ class Room(QWidget):
     def place(self) -> None:
         for _again in range(2):             # a new height can bring or take a scroll bar at the bottom
             height = self.height()
-            if self.limit is not None:
-                height = min(height, self.limit())
             if self.table is not None and self.whole:
                 rows = (height - self.frame()) // self.row()
                 if rows > 0:
@@ -74,14 +75,18 @@ class Room(QWidget):
             if self.table is None or not self._cut():
                 break
 
-    def showEvent(self, e) -> None:  # noqa: N802
-        super().showEvent(e)
-        self.resized.emit()         # a page that got its size while it was hidden
-
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
         self.place()
-        self.resized.emit()
+
+    def paintEvent(self, _e) -> None:  # noqa: N802
+        if self.table is None:
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(QColor(255, 255, 255, 21) if isDarkTheme() else QColor(0, 0, 0, 15))     # as QFluentWidgets has it
+        painter.drawRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), RADIUS, RADIUS)
+        painter.end()
 
 
 def look(s: Settings, table: Any) -> None:
@@ -92,93 +97,31 @@ def look(s: Settings, table: Any) -> None:
         room.place()
 
 
-class Place:
-    """One list of one page. ``key`` names the page, for the overview the mode it shows."""
-
-    def __init__(self, key: Callable[[], str], page: QWidget, room: Room, table: Any) -> None:
-        self.key, self.page, self.room, self.table = key, page, room, table
-
-
 class ListSizes(QObject):
+    """The large lists of the pages, for the zoom."""
+
     def __init__(self, win: Any) -> None:
         super().__init__(win)
         self.win = win
-        self.places: list[Place] = []
-        self._soon = QTimer(self, singleShot=True, interval=0)
-        self._soon.timeout.connect(self.measure)
+        self.rooms: list[Room] = []
 
-    def add(self, key: Callable[[], str] | str, page: QWidget, room: Room, table: Any) -> None:
-        place = Place(key if callable(key) else lambda: key, page, room, table)
-        room.limit = lambda: self.limit(place)
-        room.resized.connect(self._soon.start)
-        self.places.append(place)
+    def add(self, room: Room) -> None:
+        """``room`` is the one around the table itself."""
+        self.rooms.append(room)
 
-    def later(self) -> None:
-        self._soon.start()
-
-    # -- what each page needs besides its list ----------------------------------------------------
-    def _together(self, key: str) -> bool:
-        s = self.win.settings
-        return bool(s.qt_list_same) and (key in MODES or s.qt_list_where == "all")
-
-    @staticmethod
-    def _nearest(seen: Any, page: QWidget) -> int:
-        """Of the sizes this page was seen in, the one most like today's."""
-        best = min((entry for entry in seen if isinstance(entry, list) and len(entry) == 3),
-                   key=lambda e: abs(e[0] - page.width()) + abs(e[1] - page.height()), default=None)
-        return int(best[2]) if best else 0
-
-    def measure(self) -> None:
-        """Remember it for the page in view, then give every list its height."""
-        seen = self.win.settings.qt_list_seen
-        for place in self.places:
-            page, room = place.page, place.room
-            if not room.isVisible() or page.height() <= 0:
-                continue
-            around = page.height() - room.height()
-            known = seen.get(place.key())
-            known = [e for e in known if isinstance(e, list) and len(e) == 3] if isinstance(known, list) else []
-            size = [page.width() // 40 * 40, page.height() // 40 * 40]
-            if [*size, around] in known:
-                continue
-            known = [e for e in known if e[:2] != size][-(SIZES_KEPT - 1):]
-            self.win.set_option("qt_list_seen", {**seen, place.key(): [*known, [*size, around]]})
-            seen = self.win.settings.qt_list_seen
-        self.apply()
-
-    def apply(self) -> None:
-        for place in self.places:
-            place.room.place()
-
-    def limit(self, place: Place) -> int:
-        s, page = self.win.settings, place.page
-        height, key = place.room.height(), place.key()
-        if self._together(key):
-            around = max((self._nearest(entries, page) for other, entries in s.qt_list_seen.items()
-                          if self._together(other) and isinstance(entries, list)), default=0)
-            least = place.table.room.frame() + place.table.room.row()       # never less than one row
-            height = min(height, max(least, page.height() - around))
-            most = clamp(s.qt_list_rows, 0, MOST_ROWS, 0)
-            if most:
-                height = min(height, place.table.room.frame() + most * place.table.room.row())
-        return height
-
-    # -- zoom steps that fit ------------------------------------------------------------------------
-    def in_view(self) -> Optional[Place]:
-        return next((p for p in self.places if p.room.isVisible()), self.places[0] if self.places else None)
+    def in_view(self) -> Optional[Room]:
+        return next((r for r in self.rooms if r.isVisible()), self.rooms[0] if self.rooms else None)
 
     def next_zoom(self, step: int) -> Optional[int]:
         """The zoom that shows ``step`` steps fewer (larger rows) or more rows, filling the list as far as it goes.
         None: there is no list to go by."""
-        s, place = self.win.settings, self.in_view()
-        if place is None or place.room.height() <= 0:
+        s, room = self.win.settings, self.in_view()
+        if room is None or room.height() <= 0:
             return None
-        now, room = list_zoom(s), place.table.room
-        most, s_rows = min(place.room.height(), self._height(place)), clamp(s.qt_zoom_rows, 1, 5, 1)
-        frame = room.frame()
+        now, s_rows, space = list_zoom(s), clamp(s.qt_zoom_rows, 1, 5, 1), room.height() - room.frame()
 
         def rows(zoom: int) -> int:
-            return max(1, (most - frame) // list_row(s, zoom))
+            return max(1, space // list_row(s, zoom))
 
         low, high, _usual = LIST_ZOOM
         if step > 0:
@@ -188,12 +131,3 @@ class ListSizes(QObject):
         goal = rows(now) + s_rows
         fits = [z for z in range(low, now) if rows(z) >= goal]
         return max(fits, default=low)
-
-    def _height(self, place: Place) -> int:
-        """Height of the list without the number of rows somebody chose."""
-        s, chosen = self.win.settings, self.win.settings.qt_list_rows
-        s.qt_list_rows = 0
-        try:
-            return self.limit(place)
-        finally:
-            s.qt_list_rows = chosen

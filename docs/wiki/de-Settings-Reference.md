@@ -91,9 +91,6 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `font_sample_size` | `22` | Schriften – Dein Testtext (px) (3.6.6) |
 | `font_sample_list` | `false` | Schriften – Auch in der Liste (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): Zoom der Listen und des ganzen Fensters in Prozent, Menü mit Namen |
-| `qt_list_same` | `true` | Listen in jedem Modus gleich hoch (empfohlen) (3.0.5) |
-| `qt_list_where` | `modes` | Welche Listen sich die Höhe teilen: `modes` = Spielzeit, Achievements, Free Packages / `all` = Alle Seiten mit großer Liste (3.0.5) |
-| `qt_list_rows` | `0` | Höchstens so viele Zeilen zeigen (0 = so viele passen), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Zoomstufen rasten auf ganze Zeilen ein (empfohlen) (3.0.5) |
 | `qt_zoom_rows` | `1` | Zeilen mehr oder weniger je Zoomstufe (1 empfohlen), 1–5 (3.0.5) |
 | `review_top` | 8 | Jahresrückblick: Spiele auf der Einsatzliste (3–12) (Python, 1.9.8) |

@@ -91,9 +91,6 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `font_sample_size` | `22` | Yazı tipleri – Deneme metnin (px) (3.6.6) |
 | `font_sample_list` | `false` | Yazı tipleri – Listede de (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9): listelerin ve tüm pencerenin yüzde olarak yakınlaştırması, adlı menü |
-| `qt_list_same` | `true` | Listeler her modda aynı yükseklikte (önerilir) (3.0.5) |
-| `qt_list_where` | `modes` | Hangi listeler aynı yüksekliği paylaşsın: `modes` = Oynama süresi, başarımlar, ücretsiz paketler / `all` = Büyük listesi olan tüm sayfalar (3.0.5) |
-| `qt_list_rows` | `0` | En fazla gösterilen satır (0 = sığdığı kadar), 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | Yakınlaştırma adımları tam satırlara oturur (önerilir) (3.0.5) |
 | `qt_zoom_rows` | `1` | Yakınlaştırma adımı başına satır farkı (1 önerilir), 1–5 (3.0.5) |
 | `review_top` | 8 | Yılın özeti: Görev listesindeki oyunlar (3–12) (Python, 1.9.8) |

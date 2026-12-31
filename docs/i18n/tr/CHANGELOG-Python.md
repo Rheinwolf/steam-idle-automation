@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.7.6] – 2026-12-31
+
+### Değiştirildi – Boyutu ne olursa olsun her liste pencereyi doldurur
+- **Artık ölü alan yok:** her büyük liste artık alt kenara kadar iner; Oynama süresi, Başarımlar, Free Packages ve diğer tüm sayfalarda, her pencere boyutunda. Şimdiye kadar en dolu sayfa diğerlerinin yüksekliğini belirliyor, altları nadasa kalıyordu.
+- **Yakınlaştırma çerçevenin içinde kalır:** büyütmek veya küçültmek yalnızca satırları, metni ve resimleri değiştirir. Listenin çerçevesi yerinden oynamaz. Satırlar yine asla yarım kesilmez.
+- **Üç seçenek eksildi:** aynı yükseklik, bunu hangi listelerin paylaştığı ve sabit satır sayısı kaldırıldı. Ayarlarındaki eski değerlerin artık bir etkisi yok.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

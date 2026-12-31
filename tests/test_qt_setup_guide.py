@@ -59,7 +59,7 @@ class GuideTest(unittest.TestCase):
             time.sleep(0.005)
 
     def values(self):
-        return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen", "qt_list_seen")}     # measured, not chosen
+        return {k: v for k, v in vars(self.s).items() if k not in ("steam_id", "setup_seen")}
 
     def test_the_hours_go_into_the_plan(self):
         """v3.1.7: the hours belong to the first block of the plan, and they count at once."""

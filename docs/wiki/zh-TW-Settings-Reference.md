@@ -91,9 +91,6 @@
 | `font_sample_size` | `22` | 字型 – 你的試寫文字 (px) (3.6.6) |
 | `font_sample_list` | `false` | 字型 – 清單中也顯示 (3.6.6) |
 | `qt_list_zoom`, `qt_ui_zoom`, `qt_nav_open` | 115, 100, true | Python (1.7.9)：清單和整個視窗的縮放百分比、帶名稱的選單 |
-| `qt_list_same` | `true` | 所有模式的清單高度相同（建議） (3.0.5) |
-| `qt_list_where` | `modes` | 哪些清單共用高度: `modes` = 遊戲時間、成就、免費套件 / `all` = 所有含大型清單的頁面 (3.0.5) |
-| `qt_list_rows` | `0` | 最多顯示的列數（0 = 能放多少放多少）, 0–200 (3.0.5) |
 | `qt_zoom_snap` | `true` | 縮放級距對齊整列（建議） (3.0.5) |
 | `qt_zoom_rows` | `1` | 每級縮放增減的列數（建議 1）, 1–5 (3.0.5) |
 | `review_top` | 8 | 年度回顧: 任務清單中的遊戲數 (3–12) (Python, 1.9.8) |

@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.7.6] – 2026-12-31
+
+### Geändert – Jede Liste füllt das Fenster, egal wie groß es ist
+- **Kein Brachland mehr:** Jede große Liste reicht jetzt bis zum unteren Rand, in Spielzeit, Achievements, Free Packages und auf allen anderen Seiten, bei jeder Fenstergröße. Bisher gab die vollste Seite die Höhe für alle vor, und darunter lag der Platz brach.
+- **Der Zoom bleibt im Rahmen:** Größer oder kleiner ändert nur Zeilen, Text und Bilder. Der Rahmen der Liste bewegt sich nicht. Halb abgeschnittene Zeilen gibt es weiterhin nicht.
+- **Drei Optionen weniger:** Gleiche Höhe, welche Listen sie teilen und die feste Zeilenzahl sind weg. Alte Werte in deinen Einstellungen bewirken nichts mehr.
+- **Tests:** +2, −4 (`tests/test_list_size.py`)
+
 ## [3.7.5] – 2026-12-31
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
