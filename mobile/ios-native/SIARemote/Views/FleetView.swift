@@ -56,7 +56,10 @@ struct FleetView: View {
             }
         }
         .presentationBackground(.ultraThinMaterial)
-        .task { while !Task.isCancelled { await model.loadFleet(); try? await Task.sleep(for: .seconds(model.fleet?.invite?.waiting == true ? 3 : 10)) } }
+        .task {
+            let pulse = Pulse()
+            while !Task.isCancelled { await pulse.next { await model.loadFleet() }; await pulse.rest(model.fleet?.invite?.waiting == true ? 3000 : 10_000) }
+        }
         .onChange(of: model.conn) { _, now in if now == .out { dismiss() } }
     }
 

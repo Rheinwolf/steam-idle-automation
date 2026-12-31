@@ -198,6 +198,14 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** «Comparar logros» en la página de estadísticas de la aplicación y en la página de cada juego: la clasificación, un amigo y cada logro de un juego con su fecha. En el PC decides qué móviles pueden verlo (`remote_friend_achievements`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Va cifrado por el camino y el móvil no guarda nada.
 
+## Toda la app del móvil en tiempo real (3.7.1)
+
+- **Lo que pasa en el PC está al momento en el móvil:** cada página que muestra algo de tu PC se actualiza sola, hasta una vez por segundo. Vale para el resumen, las listas, las estadísticas, las descargas y todas las demás. Hasta ahora cada página volvía a preguntar cada pocos segundos.
+- **Solo viajan los cambios:** el PC espera a que algo sea distinto y entonces envía solo esa parte. Mientras no pasa nada, casi no se envía nada.
+- **Gratis también fuera de casa:** a través de tu buzón de Cloudflare la app mantiene ahora una línea abierta mientras la miras. Cloudflare cuenta veinte mensajes en ella como una petición. El PC también lleva la cuenta: tras muchas horas en un mismo día envía con menos frecuencia, cada 5 y después cada 30 segundos, para que el límite gratuito alcance.
+- **Configura el buzón una vez más:** la línea abierta necesita su nueva versión. El PC te avisa, son unos pocos clics y no hay que volver a vincular ningún móvil. Hasta entonces, fuera de casa la app pregunta cada pocos segundos como antes.
+- **Android e iPhone:** las dos apps saben hacerlo. En los ajustes de la app, «Actualizar en tiempo real» ofrece «Siempre», «Solo por la vía directa» y «Desactivado». Todavía no se ha probado en un iPhone real.
+
 ## Una noche de juegos con tus amigos de Steam (3.6.7)
 
 - **En Android y iPhone:** los mismos grupos, filtros y sorteo, también en la demo. En el PC decides qué móviles pueden verlo (`remote_night`): como con las horas, todos, los que tienen «Control», solo los de administrador o ninguno. Los nombres viajan cifrados y el móvil no guarda nada.

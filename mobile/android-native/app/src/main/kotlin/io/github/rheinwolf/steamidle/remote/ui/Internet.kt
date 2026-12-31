@@ -39,7 +39,7 @@ fun InternetPage(m: AppModel, padding: PaddingValues) {
     val context = LocalContext.current; val scope = rememberCoroutineScope()
     var all by remember { mutableStateOf(false) }
     val kept = m.has("net"); val book = m.netBook; val p = m.prefs
-    LaunchedEffect(m.ping, all) { m.loadNet(if (all) ALL else FEW) }
+    Follow(m.ping, all) { m.loadNet(if (all) ALL else FEW) }
     LaunchedEffect(m.ping, p.netIpAsk) { m.lookAtAddresses(); if (p.netIpShare) m.tellAddresses(now = true) }
 
     fun RowsScope.address(title: String, ip: String, more: String = "") = row(title, listOf(ip, more).filter { it.isNotEmpty() }.joinToString(" · "), end = R.drawable.ic_content_copy) {

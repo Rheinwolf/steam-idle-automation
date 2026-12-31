@@ -50,9 +50,11 @@ private func since(_ at: Int?) -> String {
     /// Asks when the page opens or wants something else, and again and again while the PC reads.
     func follow(_ model: AppModel, _ ask: AchAsk) async {
         if !ask.words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
+        let pulse = Pulse()
         while !Task.isCancelled, model.friendAchOn {
-            if let p = await load(model, ask), !p.reading.running, !p.loading { return }
-            try? await Task.sleep(for: .milliseconds(model.reach == .cloudflare ? 6000 : ask.view == AchAsk.game ? 1200 : 2500))
+            let p = await pulse.next { await load(model, ask) }
+            if let p, !p.reading.running, !p.loading, !pulse.follows { return }
+            await pulse.rest(model.reach == .cloudflare ? 6000 : ask.view == AchAsk.game ? 1200 : 2500)
         }
     }
 

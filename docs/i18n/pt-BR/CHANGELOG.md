@@ -8,6 +8,15 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Novo – O app de celular inteiro em tempo real
+- **O que acontece no PC aparece na hora no celular:** cada página que mostra algo do seu PC acompanha sozinha, até uma vez por segundo. Isso vale para a visão geral, as listas, as estatísticas, os downloads e todas as outras. Até agora cada página perguntava de novo a cada poucos segundos.
+- **Só as mudanças viajam:** o PC espera até algo ficar diferente e então envia só essa parte. Enquanto nada acontece, quase nada é enviado.
+- **De graça também fora de casa:** pela sua caixa postal da Cloudflare, o app agora mantém uma linha aberta enquanto você olha. A Cloudflare conta vinte mensagens nela como uma requisição. O PC também faz a conta: depois de muitas horas no mesmo dia ele envia com menos frequência, a cada 5 e depois a cada 30 segundos, para o limite gratuito bastar.
+- **Configure a caixa postal mais uma vez:** a linha aberta precisa da nova versão dela. O PC avisa, são poucos cliques e nenhum celular precisa ser pareado de novo. Até lá, fora de casa o app pergunta a cada poucos segundos, como antes.
+- **Android e iPhone:** os dois apps sabem fazer isso. Nas configurações do app, “Atualizar em tempo real” oferece “Sempre”, “Só pelo caminho direto” e “Desativado”. Ainda não foi testado em um iPhone de verdade.
+
 ## [3.7.0] – 2026-12-31
 
 ### Corrigido – A noite de jogos conhece os novos amigos, o navegador pergunta com calma, sistemas em dialeto recebem alemão

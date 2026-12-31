@@ -5862,7 +5862,7 @@
       "rl_actions": "Aa untawegs steuan (aus: bloß schaugn)",
       "rl_addr_ask": "A andere Adress in'n QR-Code nehma?\n\nJetz: {old}\nNei: {new}\n\nHandys, de scho koppelt san, betrifft des ned. De neie Adress gilt fia Handys, de den QR-Code ob jetz scannen.",
       "rl_addr_title": "Adress im QR-Code (bleibt fest):",
-      "rl_box_old": "Dei Postfach is no de äitane Version. Damit Meidunga aa untawegs sofort okemman, füg bittschön no amoi an Token ei und klick auf „Eirichtn“. De Handys bleibn koppelt.",
+      "rl_box_old": "Dei Postfach is no de äitane Version. Damit de Handy-App aa untawegs in Echtzeit lafft, füg bittschön no amoi an Token ei und klick auf „Eirichtn“. De Handys bleibn koppelt.",
       "rl_by_hand": "Ohne Kamera in da App eitippn: {address} · Code {code}",
       "rl_done": "Fertig. Scann jetz oamoi den QR-Code mid deim Handy. Danoch wechslt's vo selba: dahoam dei WLAN, untawegs dei Postfach. Bei Handys, de scho koppelt san, reicht's, de App oamoi dahoam aufzummacha.",
       "rl_err_gone": "Des Postfach is weg oda hod an andern Schlüssl. Bittschön richt's nei ei.",

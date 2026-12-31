@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.7.1] – 2026-12-31
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Fixed – Silent updates keep the desktop shortcut, a failed Setup says so

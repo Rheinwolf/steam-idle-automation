@@ -40,10 +40,10 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.LevelPage
 import io.github.rheinwolf.steamidle.remote.core.LevelRow
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.joined
 import io.github.rheinwolf.steamidle.remote.core.t
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val side = Modifier.padding(horizontal = 16.dp)
@@ -102,7 +102,8 @@ fun LevelScreen(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(table, goal, table.round, m.levelOn) {
         if (m.levelOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) delay(if (table.load(goal)?.busy == false) 60_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            val pulse = Pulse()
+            while (true) { val got = pulse.next { table.load(goal) }; pulse.rest(if (got?.busy == false) 60_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) }
         }
     }
     if (typing) OwnGoal(p?.goal ?: 100, { typing = false }) { typing = false; goal = it }

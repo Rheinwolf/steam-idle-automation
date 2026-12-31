@@ -195,6 +195,11 @@ ios_covers	顯示遊戲封面
 ios_progress	進度顯示
 ios_progress_ring	圓環
 ios_progress_bar	進度條
+now_title	即時更新
+now_on	一律
+now_home	僅直接連線時
+now_off	關閉
+now_hint	電腦會立即傳送每個變化，最多每秒一次。如果電腦上的程式或您的信箱還不是最新版本，應用程式會改為按下面的間隔詢問。
 ios_refresh	更新間隔
 ios_seconds_n	%1$d 秒
 ios_log_lines	日誌行數

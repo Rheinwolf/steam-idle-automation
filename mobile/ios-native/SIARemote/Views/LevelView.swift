@@ -30,9 +30,10 @@ import SwiftUI
 
     /// Asks when the page opens or wants another goal, soon again while the PC works, else every minute.
     func follow(_ model: AppModel, _ goal: Int) async {
+        let pulse = Pulse()
         while !Task.isCancelled, model.levelOn {
-            let p = await load(model, goal)
-            try? await Task.sleep(for: .milliseconds(p?.busy == false ? 60_000 : model.reach == .cloudflare ? 6000 : 2000))
+            let p = await pulse.next { await load(model, goal) }
+            await pulse.rest(p?.busy == false ? 60_000 : model.reach == .cloudflare ? 6000 : 2000)
         }
     }
 

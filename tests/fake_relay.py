@@ -28,13 +28,15 @@ class FakeRelay(ThreadingHTTPServer):
         self.pc_key, self.phone_key = access, rr.phone_access(access)
         self.line = None
         self.phones: list = []
+        self.live: dict = {}                # name of the line -> phone that is being looked at (v3.7.1)
+        self.count = {"call": 0, "phone": 0, "live": 0, "message": 0}     # what Cloudflare would count
         self.known: dict = {}               # the list of the PC: ok, out (v2.5.7)
         self.rings: list[str] = []
         self.lock = threading.Lock()
         self.waiting: dict[bytes, tuple[threading.Event, list[bytes]]] = {}
         self.letters: list[bytes] = []      # what Cloudflare would see
         self.wait = 5.0
-        self.version = rr.RELAY_VERSION      # 1 = the box before v2.3.7, 2 = before v2.5.7
+        self.version = rr.RELAY_VERSION      # 1 = the box before v2.3.7, 2 = before v2.5.7, 3 = before v3.7.1
         self.url = f"http://127.0.0.1:{self.server_port}"
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
 
@@ -51,7 +53,7 @@ class FakeRelay(ThreadingHTTPServer):
         return raw[:8].hex() if self.version > 2 and hmac.compare_digest(raw[8:], proof) else ""
 
     def tell(self, word: bytes, to=None) -> None:
-        for phone in list(self.phones):
+        for phone in [*self.phones, *(self.live.values() if word != b"ring" else ())]:
             if to is not None and phone.who not in to:
                 continue
             try:
@@ -68,7 +70,7 @@ class FakeRelay(ThreadingHTTPServer):
 
     def stop(self) -> None:
         line, self.line = self.line, None
-        for line in [line, *self.phones]:
+        for line in [line, *self.phones, *self.live.values()]:
             if line is None:
                 continue
             try:
@@ -103,7 +105,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         box = self.server
-        if self.path not in ("/health", "/pc", "/phone") or (self.path == "/phone" and box.version < 2):
+        if self.path not in ("/health", "/pc", "/phone", "/live") or box.version < {"/phone": 2, "/live": 4}.get(self.path, 1):
             self._say(404)
         elif not self._may(self.path == "/pc"):
             pass
@@ -111,6 +113,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._say(200, json.dumps({"relay": 1, "version": box.version, "pc": box.line is not None}).encode())
         elif self.path == "/pc":
             self._line()
+        elif self.path == "/live":
+            self._live()
         else:
             self._phone()
 
@@ -122,6 +126,7 @@ class _Handler(BaseHTTPRequestHandler):
         if not self._may():
             return None
         box.letters.append(letter)
+        box.count["call"] += 1
         line, name, got = box.line, os.urandom(16), []
         if line is None:
             return self._say(503, b'{"error":"pc_offline"}')
@@ -162,8 +167,31 @@ class _Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError):
             pass
 
+    def _live(self) -> None:
+        """Letters over an open line, the same as ``carry`` in the worker."""
+        box, name = self.server, os.urandom(8)
+        self._shake()
+        box.live[name] = self
+        box.count["live"] += 1
+        try:
+            box.send(self, b"pc:1" if box.line else b"pc:0", 0x1)
+            for data in self._frames():
+                if len(data) < 9:
+                    continue
+                box.letters.append(data[8:])
+                box.count["message"] += 1
+                if box.line is None:
+                    box.send(self, data[:8] + b"\x02", 0x2)
+                else:
+                    box.send(box.line, name + data, 0x2)
+        except OSError:
+            pass
+        finally:
+            box.live.pop(name, None)
+
     def _phone(self) -> None:
         box = self.server
+        box.count["phone"] += 1
         self._shake()
         box.phones.append(self)
         try:
@@ -186,6 +214,7 @@ class _Handler(BaseHTTPRequestHandler):
             box.send(self, b"v%d" % box.version, 0x1)
         box.tell(b"pc:1")
         for data in self._frames():
+            box.count["message"] += 1
             if data.split(b" ")[0] == b"ring":
                 box.rings.append(data.decode())
                 if box.version > 1:
@@ -197,6 +226,14 @@ class _Handler(BaseHTTPRequestHandler):
                     if phone.who not in (*box.known["ok"], "pc"):
                         box.send(phone, (4003).to_bytes(2, "big") + b"signed out", 0x8)
                         box.phones.remove(phone)
+                for phone in list(box.live.values()):
+                    if phone.who not in (*box.known["ok"], "pc"):
+                        box.send(phone, (4003).to_bytes(2, "big") + b"signed out", 0x8)
+            elif data[:8] in box.live:
+                try:
+                    box.send(box.live[data[:8]], data[8:], 0x2)
+                except (KeyError, OSError):
+                    pass
             elif data[:16] in box.waiting:
                 event, got = box.waiting[data[:16]]
                 got.append(data[16:])

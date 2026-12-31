@@ -5862,7 +5862,7 @@
       "rl_actions": "Ok ünnerwegens stüern (ut: blots kieken)",
       "rl_addr_ask": "En anner Adress in den QR-Code nehmen?\n\nNu: {old}\nNieg: {new}\n\nHandys, de al koppelt sünd, geiht dat nix an. De niege Adress gellt för Handys, de den QR-Code vun nu af scannt.",
       "rl_addr_title": "Adress in’n QR-Code (blifft fast):",
-      "rl_box_old": "Dien Postfack is noch de öllere Version. Dormit Mellen ok ünnerwegens foorts ankaamt, föög bitte nochmal en Token in un klick op „Inrichten“. De Handys blievt koppelt.",
+      "rl_box_old": "Dien Postfack is noch de öllere Version. Dormit de Handy-App ok ünnerwegens in Echttiet löppt, föög bitte nochmal en Token in un klick op „Inrichten“. De Handys blievt koppelt.",
       "rl_by_hand": "Ahn Kamera in de App intippen: {address} · Code {code}",
       "rl_done": "Fardig. Scann nu eenmal den QR-Code mit dien Handy. Dorna wesselt dat vun sülvst: tohuus dien WLAN, ünnerwegens dien Postfack. Bi Handys, de al koppelt sünd, langt dat, de App eenmal tohuus optomaken.",
       "rl_err_gone": "Dat Postfack is weg oder hett en annern Slötel. Bitte richt dat nieg in.",

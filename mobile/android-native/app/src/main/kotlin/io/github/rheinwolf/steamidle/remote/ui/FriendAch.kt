@@ -50,6 +50,7 @@ import io.github.rheinwolf.steamidle.remote.core.AchLine
 import io.github.rheinwolf.steamidle.remote.core.AchPage
 import io.github.rheinwolf.steamidle.remote.core.AchPerson
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.joined
@@ -107,7 +108,8 @@ private fun asking(m: AppModel, ask: AchAsk): AchTable {
     LaunchedEffect(table, ask, table.round, m.friendAchOn) {
         if (m.friendAchOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (table.load(ask)?.let { it.reading.running || it.loading } != false) delay(if (m.reach == Reach.Cloudflare) 6000 else if (ask.view == AchAsk.GAME) 1200 else 2500)
+            val pulse = Pulse()
+            while (pulse.next { table.load(ask) }?.let { it.reading.running || it.loading } != false || pulse.follows) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else if (ask.view == AchAsk.GAME) 1200 else 2500)
         }
     }
     return table

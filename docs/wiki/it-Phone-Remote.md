@@ -198,6 +198,14 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Anche su Android e iPhone:** «Confronta gli obiettivi» nella pagina delle statistiche dell'app e nella pagina di ogni gioco: la classifica, un amico e ogni achievement di un gioco con la data. Sul PC decidi quali telefoni possono vederlo (`remote_friend_achievements`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. In viaggio è cifrato e il telefono non salva nulla.
 
+## Tutta l'app per telefono in tempo reale (3.7.1)
+
+- **Quello che succede sul PC è subito sul telefono:** ogni pagina che mostra qualcosa del tuo PC si aggiorna da sola, fino a una volta al secondo. Vale per la panoramica, gli elenchi, le statistiche, i download e tutte le altre. Finora ogni pagina chiedeva di nuovo ogni pochi secondi.
+- **Viaggiano solo le modifiche:** il PC aspetta che qualcosa sia diverso e poi invia soltanto quella parte. Finché non succede nulla, non si invia quasi niente.
+- **Gratis anche fuori casa:** attraverso la tua cassetta postale Cloudflare l'app tiene ora aperta una linea finché la guardi. Cloudflare vi conta venti messaggi come una richiesta. Anche il PC tiene il conto: dopo molte ore nello stesso giorno invia più di rado, ogni 5 e poi ogni 30 secondi, così il limite gratuito basta.
+- **Configura di nuovo la cassetta postale, una volta:** la linea aperta ha bisogno della sua nuova versione. Il PC ti avvisa, bastano pochi clic e nessun telefono va associato di nuovo. Fino ad allora, fuori casa l'app chiede ogni pochi secondi come prima.
+- **Android e iPhone:** entrambe le app lo sanno fare. Nelle impostazioni dell'app, «Aggiornamenti in tempo reale» offre «Sempre», «Solo per la via diretta» e «No». Su un vero iPhone non è ancora stato provato.
+
 ## Una serata giochi con i tuoi amici di Steam (3.6.7)
 
 - **Su Android e iPhone:** gli stessi gruppi, filtri ed estrazione, anche nella demo. Sul PC decidi quali telefoni possono vederla (`remote_night`): come per le ore, tutti, quelli con «Controllo», solo i telefoni amministratore o nessuno. I nomi viaggiano cifrati e il telefono non ne salva nulla.

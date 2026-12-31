@@ -4,6 +4,12 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.1] – 2026-12-31
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Naprawiono – Ciche aktualizacje zachowują skrót na pulpicie, a nieudany Setup o tym mówi

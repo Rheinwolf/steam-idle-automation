@@ -195,6 +195,11 @@ ios_covers	게임 표지 표시
 ios_progress	진행률 표시
 ios_progress_ring	링
 ios_progress_bar	막대
+now_title	실시간 업데이트
+now_on	항상
+now_home	직접 연결일 때만
+now_off	끔
+now_hint	PC가 바뀐 내용을 바로 보냅니다(최대 1초에 한 번). PC 프로그램이나 우편함이 아직 최신이 아니면 앱이 아래 간격으로 대신 물어봅니다.
 ios_refresh	새로 고침 간격
 ios_seconds_n	%1$d초
 ios_log_lines	로그 줄 수

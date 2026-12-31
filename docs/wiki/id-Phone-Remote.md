@@ -198,6 +198,14 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 
 - **Juga di Android dan iPhone:** “Bandingkan pencapaian” di halaman statistik aplikasi dan di halaman setiap game: peringkat, satu teman, dan setiap pencapaian sebuah game dengan tanggalnya. Kamu memutuskan di PC HP mana yang boleh melihatnya (`remote_friend_achievements`): seperti untuk jam, semua, yang punya “Kendali”, hanya HP admin, atau tidak ada. Selama perjalanan datanya terenkripsi, dan HP tidak menyimpan apa pun dari situ.
 
+## Seluruh aplikasi HP dalam waktu nyata (3.7.1)
+
+- **Yang terjadi di PC langsung ada di HP:** setiap halaman yang menampilkan sesuatu dari PC-mu ikut berjalan sendiri, sampai sekali per detik. Ini berlaku untuk ringkasan, daftar, statistik, unduhan, dan semua halaman lain. Sebelumnya setiap halaman bertanya lagi setiap beberapa detik.
+- **Hanya perubahan yang dikirim:** PC menunggu sampai ada yang berbeda, lalu hanya mengirim bagian itu. Selama tidak terjadi apa-apa, hampir tidak ada yang dikirim.
+- **Di luar rumah juga gratis:** lewat kotak surat Cloudflare-mu, aplikasi kini membiarkan satu jalur terbuka selama kamu melihatnya. Cloudflare menghitung dua puluh pesan di jalur itu sebagai satu permintaan. PC juga ikut menghitung: setelah berjam-jam dalam satu hari ia mengirim lebih jarang, setiap 5 lalu setiap 30 detik, supaya batas gratisnya cukup.
+- **Siapkan kotak suratmu sekali lagi:** jalur terbuka memerlukan versi barunya. PC akan memberi tahu, cukup beberapa klik, dan tidak ada HP yang perlu dipasangkan ulang. Sampai saat itu, di luar rumah aplikasi bertanya setiap beberapa detik seperti sebelumnya.
+- **Android dan iPhone:** kedua aplikasi bisa melakukannya. Di pengaturan aplikasi, “Pembaruan waktu nyata” menawarkan “Selalu”, “Hanya lewat jalur langsung”, dan “Mati”. Belum dicoba di iPhone sungguhan.
+
 ## Malam game bersama teman-teman Steam-mu (3.6.7)
 
 - **Di Android dan iPhone:** grup, filter, dan undian yang sama, juga di demo. Di PC kamu menentukan HP mana yang boleh melihatnya (`remote_night`): sama seperti untuk jam, semua, yang punya “Kontrol”, hanya HP admin, atau tidak ada. Nama dikirim terenkripsi, dan HP tidak menyimpan apa pun.

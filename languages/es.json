@@ -5862,7 +5862,7 @@
       "rl_actions": "Controlar también fuera de casa (desactivado: solo mirar)",
       "rl_addr_ask": "¿Poner otra dirección en el código QR?\n\nAhora: {old}\nNueva: {new}\n\nLos móviles ya vinculados no se ven afectados. La nueva dirección vale para los móviles que escaneen el código QR a partir de ahora.",
       "rl_addr_title": "Dirección en el código QR (queda fija):",
-      "rl_box_old": "Tu buzón es todavía la versión anterior. Para que los avisos lleguen al instante fuera de casa, pega otra vez un token y pulsa «Configurar». Los móviles siguen vinculados.",
+      "rl_box_old": "Tu buzón es todavía la versión anterior. Para que la app del móvil funcione en tiempo real también fuera de casa, pega otra vez un token y pulsa «Configurar». Los móviles siguen vinculados.",
       "rl_by_hand": "Sin cámara, escribe en la app: {address} · código {code}",
       "rl_done": "Listo. Escanea ahora una vez el código QR con tu móvil. Después cambia de camino por sí solo: tu Wi-Fi en casa, tu buzón fuera. En los móviles ya vinculados basta con abrir la app una vez en casa.",
       "rl_err_gone": "El buzón ya no existe o tiene otra clave. Configúralo de nuevo.",

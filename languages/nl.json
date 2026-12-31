@@ -5862,7 +5862,7 @@
       "rl_actions": "Ook onderweg bedienen (uit: alleen kijken)",
       "rl_addr_ask": "Een ander adres in de QR-code zetten?\n\nNu: {old}\nNieuw: {new}\n\nTelefoons die al gekoppeld zijn, merken hier niets van. Het nieuwe adres geldt voor telefoons die de QR-code vanaf nu scannen.",
       "rl_addr_title": "Adres in de QR-code (blijft vast):",
-      "rl_box_old": "Je postbus is nog de oudere versie. Plak nog één keer een token en klik op \"Instellen\", zodat berichten ook onderweg meteen aankomen. De telefoons blijven gekoppeld.",
+      "rl_box_old": "Je postbus is nog de oudere versie. Plak nog één keer een token en klik op \"Instellen\", zodat de telefoonapp ook onderweg in realtime werkt. De telefoons blijven gekoppeld.",
       "rl_by_hand": "Zonder camera, typ in de app: {address} · code {code}",
       "rl_done": "Klaar. Scan nu één keer de QR-code met je telefoon. Daarna wisselt hij vanzelf: thuis je wifi, onderweg je postbus. Bij telefoons die al gekoppeld zijn, hoef je de app alleen één keer thuis te openen.",
       "rl_err_gone": "De postbus is weg of heeft een andere sleutel. Stel hem opnieuw in.",

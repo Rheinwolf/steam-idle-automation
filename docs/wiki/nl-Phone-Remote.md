@@ -198,6 +198,14 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 
 - **Ook op Android en iPhone:** ‘Achievements vergelijken’ op de statistiekpagina van de app en op de pagina van elk spel: de ranglijst, één vriend en elke prestatie van een spel met datum. Op de pc bepaal je welke telefoons het mogen zien (`remote_friend_achievements`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. Onderweg is het versleuteld en de telefoon bewaart er niets van.
 
+## De hele telefoonapp in realtime (3.7.1)
+
+- **Wat er op de pc gebeurt, staat meteen op je telefoon:** elke pagina die iets van je pc toont, loopt vanzelf mee, tot één keer per seconde. Dat geldt voor het overzicht, de lijsten, de statistieken, de downloads en alle andere. Tot nu toe vroeg elke pagina om de paar seconden opnieuw.
+- **Alleen wijzigingen gaan op reis:** de pc wacht tot er iets anders is en stuurt dan alleen dat deel. Zolang er niets gebeurt, wordt er bijna niets verstuurd.
+- **Ook onderweg gratis:** via je Cloudflare-postbus houdt de app nu een lijn open zolang je kijkt. Cloudflare telt twintig berichten daarop als één verzoek. De pc telt zelf ook mee: na vele uren op één dag stuurt hij minder vaak, om de 5 en later om de 30 seconden, zodat de gratis limiet genoeg is.
+- **Stel je postbus nog één keer in:** de open lijn heeft de nieuwe versie ervan nodig. De pc meldt het, het zijn een paar klikken, en geen telefoon hoeft opnieuw gekoppeld te worden. Tot die tijd vraagt de app onderweg om de paar seconden, net als voorheen.
+- **Android en iPhone:** beide apps kunnen het. In de instellingen van de app biedt ‘Realtime bijwerken’ de keuze uit ‘Altijd’, ‘Alleen via de directe weg’ en ‘Uit’. Op een echte iPhone is het nog niet geprobeerd.
+
 ## Een spelavond met je Steam-vrienden (3.6.7)
 
 - **Op Android en iPhone:** dezelfde groepen, filters en loting, ook in de demo. Op de pc bepaal je welke telefoons het mogen zien (`remote_night`): zoals bij de uren, alle, die met ‘Bedienen’, alleen beheerderstelefoons of geen. De namen reizen versleuteld en de telefoon bewaart er niets van.

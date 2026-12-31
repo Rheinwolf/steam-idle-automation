@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.7.1] – 2026-12-31
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +11 (`tests/test_remote_live.py`)
+
 ## [3.6.8] – 2026-12-31
 
 ### Opgelost – Stille updates behouden de snelkoppeling op het bureaublad, een mislukte Setup zegt het

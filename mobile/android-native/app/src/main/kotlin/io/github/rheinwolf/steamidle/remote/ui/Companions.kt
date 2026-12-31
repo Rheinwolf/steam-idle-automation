@@ -21,9 +21,9 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.core.Companion
 import io.github.rheinwolf.steamidle.remote.core.CompanionPage
 import io.github.rheinwolf.steamidle.remote.core.CompanionPast
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.t
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val side = Modifier.padding(horizontal = 16.dp)
@@ -50,12 +50,12 @@ fun CompanionsScreen(m: AppModel, padding: PaddingValues) {
     val scope = rememberCoroutineScope(); val owner = LocalLifecycleOwner.current
     LaunchedEffect(m.openId, round, m.companionsOn) {
         if (m.companionsOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            var missed = 0
+            var missed = 0; val pulse = Pulse()
             while (true) {
-                val got = m.companions()
+                val got = pulse.next { m.companions() }
                 if (got != null) page = got
                 missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
-                delay(if (missed >= 10) 30_000 else if (got?.loaded == false) 1000 else if (m.reach == Reach.Cloudflare) 10_000 else 5000)
+                pulse.rest(if (missed >= 10) 30_000 else if (got?.loaded == false) 1000 else if (m.reach == Reach.Cloudflare) 10_000 else 5000)
             }
         }
     }

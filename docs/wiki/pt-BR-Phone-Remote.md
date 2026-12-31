@@ -198,6 +198,14 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Também no Android e no iPhone:** “Comparar conquistas” na página de estatísticas do aplicativo e na página de cada jogo: o ranking, um amigo e cada conquista de um jogo com a data. No PC você decide quais celulares podem ver (`remote_friend_achievements`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. No caminho tudo é criptografado, e o celular não guarda nada.
 
+## O app de celular inteiro em tempo real (3.7.1)
+
+- **O que acontece no PC aparece na hora no celular:** cada página que mostra algo do seu PC acompanha sozinha, até uma vez por segundo. Isso vale para a visão geral, as listas, as estatísticas, os downloads e todas as outras. Até agora cada página perguntava de novo a cada poucos segundos.
+- **Só as mudanças viajam:** o PC espera até algo ficar diferente e então envia só essa parte. Enquanto nada acontece, quase nada é enviado.
+- **De graça também fora de casa:** pela sua caixa postal da Cloudflare, o app agora mantém uma linha aberta enquanto você olha. A Cloudflare conta vinte mensagens nela como uma requisição. O PC também faz a conta: depois de muitas horas no mesmo dia ele envia com menos frequência, a cada 5 e depois a cada 30 segundos, para o limite gratuito bastar.
+- **Configure a caixa postal mais uma vez:** a linha aberta precisa da nova versão dela. O PC avisa, são poucos cliques e nenhum celular precisa ser pareado de novo. Até lá, fora de casa o app pergunta a cada poucos segundos, como antes.
+- **Android e iPhone:** os dois apps sabem fazer isso. Nas configurações do app, “Atualizar em tempo real” oferece “Sempre”, “Só pelo caminho direto” e “Desativado”. Ainda não foi testado em um iPhone de verdade.
+
 ## Uma noite de jogos com seus amigos da Steam (3.6.7)
 
 - **No Android e no iPhone:** os mesmos grupos, filtros e sorteio, também na demonstração. No PC você decide quais celulares podem ver (`remote_night`): como nas horas, todos, os com “Controle”, só os de administrador ou nenhum. Os nomes viajam criptografados, e o celular não guarda nada disso.

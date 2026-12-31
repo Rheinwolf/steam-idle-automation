@@ -8,6 +8,15 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Added – The whole phone app in real time
+- **What happens on the PC is on the phone right away:** every page that shows something from your PC follows along by itself, up to once a second. That goes for the overview, the lists, the statistics, the downloads and all the others. Until now each page asked again every few seconds.
+- **Only what changed travels:** the PC waits until something is different and then sends just that part. While nothing happens, almost nothing is sent.
+- **Free on the road, too:** through your Cloudflare mailbox the app now keeps one line open while you look at it. Cloudflare counts twenty messages on it as one request. The PC counts along as well: after many hours in one day it sends less often, every 5 and later every 30 seconds, so that the free limit lasts.
+- **Set up your mailbox once more:** the open line needs its new version. The PC tells you, it takes a few clicks, and no phone has to be paired again. Until then the app asks every few seconds on the road, as before.
+- **Android and iPhone:** both apps can do it. In the app's settings, “Real-time updates” offers “Always”, “Only on the direct way” and “Off”. It has not been tried on a real iPhone yet.
+
 ## [3.7.0] – 2026-12-31
 
 ### Fixed – The game night knows new friends, the browser asks calmly, dialect systems get German

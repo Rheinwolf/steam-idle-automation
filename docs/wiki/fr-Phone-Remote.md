@@ -198,6 +198,14 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** « Comparer les succès » sur la page de statistiques de l'application et sur la page de chaque jeu : le classement, un ami et chaque succès d'un jeu avec sa date. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_friend_achievements`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Le trajet est chiffré et le téléphone n'en enregistre rien.
 
+## Toute l'app mobile en temps réel (3.7.1)
+
+- **Ce qui se passe sur le PC s'affiche aussitôt sur le téléphone :** chaque page qui montre quelque chose de votre PC suit toute seule, jusqu'à une fois par seconde. Cela vaut pour l'aperçu, les listes, les statistiques, les téléchargements et toutes les autres. Jusqu'ici, chaque page redemandait toutes les quelques secondes.
+- **Seuls les changements voyagent :** le PC attend que quelque chose soit différent, puis n'envoie que cette partie. Tant qu'il ne se passe rien, presque rien n'est envoyé.
+- **Gratuit en déplacement aussi :** par votre boîte aux lettres Cloudflare, l'app garde maintenant une ligne ouverte tant que vous la regardez. Cloudflare y compte vingt messages comme une seule requête. Le PC compte aussi de son côté : après de longues heures dans une même journée, il envoie moins souvent, toutes les 5 puis toutes les 30 secondes, pour que la limite gratuite suffise.
+- **Configurez la boîte aux lettres une fois de plus :** la ligne ouverte a besoin de sa nouvelle version. Le PC vous prévient, il suffit de quelques clics, et aucun téléphone n'est à associer de nouveau. D'ici là, en déplacement, l'app redemande toutes les quelques secondes comme avant.
+- **Android et iPhone :** les deux apps savent le faire. Dans les réglages de l'app, « Mises à jour en temps réel » propose « Toujours », « Seulement par la voie directe » et « Désactivé ». Ce n'est pas encore essayé sur un vrai iPhone.
+
 ## Une soirée jeux avec vos amis Steam (3.6.7)
 
 - **Sur Android et iPhone :** les mêmes groupes, filtres et tirage au sort, aussi dans la démo. Vous décidez sur le PC quels téléphones peuvent le voir (`remote_night`) : comme pour les heures, tous, ceux avec « Contrôle », seulement les téléphones administrateurs ou aucun. Les noms voyagent chiffrés et le téléphone n'en enregistre rien.

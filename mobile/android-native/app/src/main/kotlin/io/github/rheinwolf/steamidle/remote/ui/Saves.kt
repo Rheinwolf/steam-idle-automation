@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.SavePage
@@ -89,7 +90,8 @@ fun SavesPage(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, ask, table.round, m.savesOn) {
         if (m.savesOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            while (true) delay(if (table.load(ask)?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) // a game may end while the page is open
+            val pulse = Pulse()
+            while (true) { val got = pulse.next { table.load(ask) }; pulse.rest(if (got?.busy == false) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) } // a game may end while the page is open
         }
     }
     one?.let { r -> OneSave(r, m.can("saves_one") && p?.running == false, { one = null }) { one = null; scope.launch { table.one(r.appid) } } }

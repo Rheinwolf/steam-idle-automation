@@ -5862,7 +5862,7 @@
       "rl_actions": "Control on the road too (off: only look)",
       "rl_addr_ask": "Put another address into the QR code?\n\nNow: {old}\nNew: {new}\n\nPhones that are already paired are not affected. The new address counts for phones that scan the QR code from now on.",
       "rl_addr_title": "Address in the QR code (stays fixed):",
-      "rl_box_old": "Your mailbox is still the older version. So that messages reach the phone at once on the road, please paste a token once more and click \"Set up\". The phones stay paired.",
+      "rl_box_old": "Your mailbox is still the older version. So that the phone app runs in real time on the road, too, please paste a token once more and click \"Set up\". The phones stay paired.",
       "rl_by_hand": "Without a camera, type into the app: {address} · code {code}",
       "rl_done": "Done. Now scan the QR code once with your phone. After that it switches by itself: your Wi-Fi at home, your mailbox on the road. Phones that are already paired only need to open the app once at home.",
       "rl_err_gone": "The mailbox is gone or has another key. Please set it up again.",

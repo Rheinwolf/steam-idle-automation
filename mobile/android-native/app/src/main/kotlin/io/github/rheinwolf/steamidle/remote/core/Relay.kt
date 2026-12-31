@@ -107,14 +107,14 @@ object Relay {
         return answer.body
     }
 
-    /** Asks the PC through its box: HTTP status and content, as at home. Corrects a wrong clock once. */
-    suspend fun call(way: RelayWay, secret: String, method: String, path: String, body: JSONObject?, clock: Long, onClock: (Long) -> Unit): Pair<Int, JSONObject> {
+    /** Asks the PC through its box: HTTP status and content, as at home. Corrects a wrong clock once. [line]: the open one, if there is one; the PC may take [wait] seconds. */
+    suspend fun call(way: RelayWay, secret: String, method: String, path: String, body: JSONObject?, clock: Long, line: Tunnel? = null, wait: Int = 0, onClock: (Long) -> Unit): Pair<Int, JSONObject> {
         val keys = RelayKeys(way.key, secret)
         var offset = clock
         for (again in listOf(true, false)) {
             val content = JSONObject().put("v", 1).put("t", now() + offset).put("m", method).put("p", path).putOpt("b", body)
             val letter = Letter.seal(keys.up, content.toString(), Letter.ask)
-            val got = Letter.open(keys.down, post(way, letter), Letter.replyTo(letter))
+            val got = Letter.open(keys.down, line?.post(letter, (wait + 22) * 1000L) ?: post(way, letter), Letter.replyTo(letter))
             val status = got.optInt("s")
             if (status == 408 && again && got.has("t")) {
                 offset = got.optLong("t") - now()

@@ -5862,7 +5862,7 @@
       "rl_actions": "Dışarıdayken de kumanda et (kapalı: yalnızca bak)",
       "rl_addr_ask": "QR koduna başka bir adres konulsun mu?\n\nŞimdi: {old}\nYeni: {new}\n\nZaten eşleştirilmiş telefonlar bundan etkilenmez. Yeni adres, QR kodunu bundan sonra tarayan telefonlar için geçerlidir.",
       "rl_addr_title": "QR kodundaki adres (sabit kalır):",
-      "rl_box_old": "Posta kutunuz hâlâ eski sürüm. İletilerin dışarıdayken de hemen ulaşması için bir kez daha belirteç yapıştırıp \"Kur\" düğmesine basın. Telefonlar eşleşmiş kalır.",
+      "rl_box_old": "Posta kutunuz hâlâ eski sürüm. Telefon uygulamasının dışarıdayken de gerçek zamanlı çalışması için bir kez daha belirteç yapıştırıp \"Kur\" düğmesine basın. Telefonlar eşleşmiş kalır.",
       "rl_by_hand": "Kamera olmadan uygulamaya yazın: {address} · kod {code}",
       "rl_done": "Tamam. Şimdi QR kodunu telefonunuzla bir kez tarayın. Sonra yolu kendisi değiştirir: evde Wi-Fi, dışarıda posta kutunuz. Zaten eşleştirilmiş telefonlarda uygulamayı evde bir kez açmak yeterlidir.",
       "rl_err_gone": "Posta kutusu yok ya da anahtarı farklı. Lütfen yeniden kurun.",

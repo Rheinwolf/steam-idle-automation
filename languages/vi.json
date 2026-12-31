@@ -5862,7 +5862,7 @@
       "rl_actions": "Điều khiển cả khi ra ngoài (tắt: chỉ xem)",
       "rl_addr_ask": "Đưa địa chỉ khác vào mã QR?\n\nHiện tại: {old}\nMới: {new}\n\nĐiện thoại đã ghép đôi không bị ảnh hưởng. Địa chỉ mới áp dụng cho điện thoại quét mã QR từ bây giờ.",
       "rl_addr_title": "Địa chỉ trong mã QR (giữ cố định):",
-      "rl_box_old": "Hộp thư của bạn vẫn là phiên bản cũ. Để thông báo tới điện thoại ngay khi ra ngoài, vui lòng dán token một lần nữa và bấm \"Thiết lập\". Các điện thoại vẫn được ghép đôi.",
+      "rl_box_old": "Hộp thư của bạn vẫn là phiên bản cũ. Để ứng dụng điện thoại chạy theo thời gian thực cả khi ra ngoài, vui lòng dán token một lần nữa và bấm \"Thiết lập\". Các điện thoại vẫn được ghép đôi.",
       "rl_by_hand": "Không có camera thì gõ vào ứng dụng: {address} · mã {code}",
       "rl_done": "Xong. Giờ hãy quét mã QR một lần bằng điện thoại. Sau đó nó tự chuyển: ở nhà thì Wi-Fi của bạn, ra ngoài thì hộp thư của bạn. Điện thoại đã ghép đôi chỉ cần mở ứng dụng một lần ở nhà.",
       "rl_err_gone": "Hộp thư đã mất hoặc có khóa khác. Vui lòng thiết lập lại.",

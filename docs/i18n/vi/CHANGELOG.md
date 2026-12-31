@@ -8,6 +8,15 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Đã thêm – Toàn bộ ứng dụng điện thoại theo thời gian thực
+- **Chuyện gì xảy ra trên PC, điện thoại thấy ngay:** mọi trang hiển thị nội dung từ PC của bạn đều tự cập nhật, tối đa mỗi giây một lần. Điều này áp dụng cho trang tổng quan, các danh sách, thống kê, lượt tải xuống và mọi trang khác. Trước đây mỗi trang cứ vài giây lại hỏi một lần.
+- **Chỉ gửi phần thay đổi:** PC chờ đến khi có gì đó khác đi rồi chỉ gửi đúng phần đó. Khi không có gì xảy ra thì gần như không gửi gì.
+- **Ra ngoài cũng miễn phí:** qua hộp thư Cloudflare của bạn, ứng dụng giờ giữ một đường dây mở trong lúc bạn đang xem. Cloudflare tính hai mươi tin nhắn trên đó là một yêu cầu. PC cũng tự đếm: sau nhiều giờ trong một ngày, nó gửi thưa hơn, cứ 5 giây rồi 30 giây một lần, để hạn mức miễn phí đủ dùng.
+- **Thiết lập hộp thư thêm một lần:** đường dây mở cần phiên bản mới của hộp thư. PC sẽ nhắc bạn, chỉ mất vài cú nhấp và không phải ghép nối lại điện thoại nào. Cho đến lúc đó, khi ra ngoài ứng dụng vẫn hỏi vài giây một lần như trước.
+- **Android và iPhone:** cả hai ứng dụng đều làm được. Trong phần cài đặt của ứng dụng, “Cập nhật theo thời gian thực” có các lựa chọn “Luôn luôn”, “Chỉ khi kết nối trực tiếp” và “Tắt”. Tính năng này chưa được thử trên iPhone thật.
+
 ## [3.7.0] – 2026-12-31
 
 ### Đã sửa – Tối chơi game nhận ra bạn mới, trình duyệt hỏi từ tốn, hệ thống dùng phương ngữ nhận tiếng Đức

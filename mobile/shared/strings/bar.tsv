@@ -195,6 +195,11 @@ ios_covers	Spuibuidl zoagn
 ios_progress	Fortschrittsozeig
 ios_progress_ring	Ring
 ios_progress_bar	Boikn
+now_title	In Echtzeit auffrischn
+now_on	Oiwei
+now_home	Grod aufm direktn Weg
+now_off	Aus
+now_hint	Da PC schickt jede Änderung glei, höchstens oamoi in da Sekund. Is as Programm am PC oder dei Postfach no ned aufm neiestn Stand, frogt de App stattdessn im Abstand drunter nach.
 ios_refresh	Auffrischn olle
 ios_seconds_n	%1$d s
 ios_log_lines	Protokollzeiln

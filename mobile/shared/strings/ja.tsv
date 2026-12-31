@@ -195,6 +195,11 @@ ios_covers	ゲーム画像を表示
 ios_progress	進捗の表示
 ios_progress_ring	リング
 ios_progress_bar	バー
+now_title	リアルタイム更新
+now_on	常に
+now_home	直接つながるときだけ
+now_off	オフ
+now_hint	PC は変化があるとすぐに送ります（最大で 1 秒に 1 回）。PC のプログラムや郵便受けがまだ最新でない場合、アプリは下の間隔で問い合わせます。
 ios_refresh	更新間隔
 ios_seconds_n	%1$d 秒
 ios_log_lines	ログの行数

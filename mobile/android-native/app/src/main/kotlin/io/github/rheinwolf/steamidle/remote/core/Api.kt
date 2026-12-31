@@ -5,6 +5,7 @@ import io.github.rheinwolf.steamidle.remote.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -77,7 +78,7 @@ class Api(
         /** `auto`, `home` (never through the mailbox) or `only` (never directly). */
         @Volatile var roadMode = "auto"
         /** What the user chose about the way and the name of this phone. */
-        fun use(p: Prefs) { roadMode = p.road; ThisPhone.use(p) }
+        fun use(p: Prefs) { roadMode = p.road; Live.mode = p.realtime; ThisPhone.use(p) }
         private const val WAY_FOR = 60_000L
         private const val SEARCH_PAUSE = 60_000L
         private val ways = ConcurrentHashMap<String, Way>()
@@ -98,7 +99,7 @@ class Api(
         }
 
         /** The phone may be in another network now: look again. */
-        fun forgetWays() = ways.clear()
+        fun forgetWays() { ways.clear(); Tunnel.closeAll() }
         internal fun forgetAnswers() = came.clear()
 
         /** Looks at the PC's certificate, only for showing it to the user before pairing. */
@@ -338,9 +339,23 @@ class Api(
     private suspend fun call(method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, auth: Boolean = true, wait: Int = 0): JSONObject {
         if (pc.demo) return withContext(Dispatchers.Default) { Demo.one.answer(method, path, query, body, wait) }
         val way = pc.relay
-        suspend fun near() = near(method, path, query, body, auth, wait)
+        val live = if (method == "GET") currentCoroutineContext()[Live] else null
+        val page = "$secret|${pc.base}|$path|$query"
+        suspend fun near() = if (live == null) near(method, path, query, body, auth, wait)
+            else live.through(page, Live.HOME) { near(method, path, query + it, body, auth, it.getValue("wait").toInt()) }
         if (way == null || secret.isEmpty() || roadMode == "home") return near()
-        suspend fun far() = far(way, method, path, query, body)
+        suspend fun far(): JSONObject {
+            if (live == null || Live.mode == "home") return far(way, method, path, query, body, Tunnel.ready(way), wait)
+            val line = Tunnel.of(way)
+            return live.through(page, if (line != null) Live.ROAD else 0) {
+                try {
+                    far(way, method, path, query + it, body, line, it.getValue("wait").toInt())
+                } catch (e: RoadError) {
+                    if (line == null || e.code != "net") throw e
+                    far(way, method, path, query + it + ("wait" to "0"), body) // the open line broke: ask once without it before anybody sees that
+                }
+            }
+        }
         val known = ways[secret]
         if (roadMode == "only" || known?.far == true) {
             if (roadMode != "only" && !fresh(known)) beside.launch { lookNear() }
@@ -412,11 +427,11 @@ class Api(
         }
     }
 
-    private suspend fun far(way: RelayWay, method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null): JSONObject {
+    private suspend fun far(way: RelayWay, method: String, path: String, query: Map<String, String> = emptyMap(), body: JSONObject? = null, line: Tunnel? = null, wait: Int = 0): JSONObject {
         val url = "http://x/api/v1/$path".toHttpUrl().newBuilder().apply { query.forEach { (k, v) -> addQueryParameter(k, v) } }.build()
         val full = url.encodedPath + (url.encodedQuery?.let { "?$it" } ?: "")
         val (code, json) = try {
-            Relay.call(way, secret, method, full, body, clocks[way.url] ?: 0) { clocks[way.url] = it }
+            Relay.call(way, secret, method, full, body, clocks[way.url] ?: 0, line, wait) { clocks[way.url] = it }
         } catch (e: RelayError) {
             if (e.code == "out") signedOut()
             throw RoadError(e.code)

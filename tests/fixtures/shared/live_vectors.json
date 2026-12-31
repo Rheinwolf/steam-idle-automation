@@ -1,0 +1,6 @@
+[
+  {"name": "the first answer", "have": {}, "answer": {"rev": "a~1", "live": 1.0, "part": {"a": 1, "time": 5}, "drop": [], "all": true}, "want": {"a": 1, "time": 5}},
+  {"name": "nothing new", "have": {"a": 1, "time": 5}, "answer": {"rev": "a~1", "live": 1.0, "part": {}, "drop": [], "all": false}, "want": {"a": 1, "time": 5}},
+  {"name": "one field changed, one went", "have": {"a": {"x": 1}, "b": [1], "c": "z", "time": 5}, "answer": {"rev": "a~2.b~1", "live": 1.0, "part": {"a": {"y": 2}, "time": 6}, "drop": ["c"], "all": false}, "want": {"a": {"y": 2}, "b": [1], "time": 6}},
+  {"name": "everything again", "have": {"a": 1, "b": 2}, "answer": {"rev": "*~3", "live": 5.0, "part": {"a": 3}, "drop": [], "all": true}, "want": {"a": 3}}
+]

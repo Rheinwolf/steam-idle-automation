@@ -44,6 +44,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption). `?phone=<id>` (2.5.7): the proof is made with that phone's secret |
 | GET | `/api/v1/pairing` | ✔ | `{"fingerprint", "secret"}` – for a phone paired by typing the address |
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
+| GET | `/api/v1/<page>?…&known=<rev>&wait=S` (3.7.1) | ✔ | the same page, but only what changed, as soon as it changes ([live pages](#live-pages-known-and-wait-371)) |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
 | GET | `/api/v1/log?page=1&n=25&after=N` (2.4.8) | ✔ | the log in numbered pieces, `src` and `wait` since 2.7.4 (see below) |
@@ -104,6 +105,30 @@ Announced as `log_page` in `capabilities` (2.4.8). Every line has a number that 
 - `n` may be up to 5000. A piece can hold fewer lines than asked for, because an answer has to fit into a letter: always go on from `to`.
 - When an answer stays away while you load, ask again from the same `to`, with a smaller `n` and growing pauses. Nothing is lost by that: the numbers stay the same as long as `run` does.
 - `wait=S` (at most 12 seconds) together with `after=<end>`: the PC answers as soon as the next line is written, or after `S` seconds with an empty list. This also works through the mailbox. If an empty answer comes back at once, the PC did not wait (an older one, or 16 requests are waiting already): then ask every few seconds instead. Through the mailbox leave some time between two questions, because a free Cloudflare account has a daily limit.
+
+### Live pages: `known` and `wait` (3.7.1)
+
+Announced as `live` in `capabilities`. A client that shows a page does not have to ask every few seconds: it says what it has, the PC waits until its answer is a different one, and then sends only the fields that changed.
+
+`known=<rev>` and `wait=<seconds>` can be added to `status`, `details`, `games`, `game`, `friends`, `friend_ach`, `night`, `paid`, `wishes`, `level`, `shots`, `room`, `diary`, `trophies`, `gone`, `players`, `jotter`, `companions`, `shops`, `addons`, `launch`, `cloud`, `mods`, `pile`, `downloads`, `steamcheck`, `saves`, `news`, `buy`, `net` and `phones` (always `GET`), beside whatever the page takes anyway. The answer is wrapped:
+
+```json
+{"rev": "active~1f0c9a2b.free~77ab01d3.playtime~c04d11e8", "live": 1.0,
+ "part": {"time": 1766000003, "playtime": {"running": true, "active": 31}}, "drop": ["sale"], "all": false}
+```
+
+- Begin with `known=0`. The PC answers at once with everything (`"all": true`).
+- After that send the last `rev` back as `known`, unchanged and URL-encoded. Its form is nobody's business: it may change with any version.
+- Put `part` over what you have, field by field at the top of the answer, and remove the fields named in `drop`. A field always comes whole. With `"all": true` throw away what you have first.
+- `wait` is the longest wait in seconds, at most 50. If nothing has changed by then, the answer has the old `rev` and only the clocks (`time`, `now`). Clocks travel with every answer but are never news themselves, so let seconds and countdowns run on by yourself.
+- `wait=0` answers at once. That is right for the first question after opening a page, also with a `rev` from before.
+- `live` is the pace in seconds: the PC does not answer a waiting question sooner than that. It is 1 on the direct way. On the road it grows when a day gets busy (see below), and the client should not ask faster either.
+- Use a read timeout longer than `wait`. The phone apps wait 15 seconds on the direct way and 45 on the road.
+- A new waiting question of the same phone for the same page ends the older one. If a phone loses a right or is signed off while it waits, the PC notices that too.
+- At most 40 questions wait at the same time. One more is answered the old way, without `rev`. An older PC does the same. So: **no `rev` in the answer = a normal answer; ask again after a pause, as before 3.7.1.**
+- Questions that start something or fetch something once (`open`, `again`, `roll`, `text`, `id`) are answered at once and in full.
+
+`tests/fixtures/shared/live_vectors.json` holds the shared test cases of the PC and both apps.
 
 ### `GET /api/v1/ping`
 
@@ -1372,7 +1397,7 @@ letter is sealed like a message. Two more kinds of content, both with the time `
   `note_standby`, `note_free`, `note_start`, `note_news`, `road_way`, `log_lines`, `log_source`, `log_every`, `log_replay`, `log_speed`,
   `ping_count`, `ping_jokes`, `ping_both`, `ping_dir`, `ping_period`, `net_share`, `app_maker`, `voice_button`, `voice_ask`, `voice_lang`
   (lower case: `pt-br`), `voice_auto`, `voice_local` (3.1.1), and since 3.1.4 also
-  `island_*` (what the live progress shows), `app_refresh`, `app_confirm`, `app_rank`. Android: `line_*`, the other `update_*`.
+  `island_*` (what the live progress shows), `app_refresh`, `app_confirm`, `app_rank`, since 3.7.1 `app_live` (`on`, `home` = only on the direct way, `off`). Android: `line_*`, the other `update_*`.
   iPhone: `app_tell`. Never shared: design, colours, sizes, the name of a device, what belongs to
   one PC, folders, and anything secret.
 - **Asked once more** (2.9.7): a device that agreed when there was only the messenger treats names with an underscore like settings it keeps
@@ -1408,7 +1433,7 @@ Both phone apps in `mobile/` follow these steps (`android-native`: `core/`, `App
 
 1. Scan the QR code → host, port, code (and `fp`, `s`). Call `ping` over HTTPS with the pinned fingerprint, check `api == 1`.
 2. Store host, port and code securely; several PCs are fine.
-3. Poll `status` every few seconds while visible; `events` in the background for notifications.
+3. Follow `status` with [`known` and `wait`](#live-pages-known-and-wait-371) while visible, or poll it every few seconds if there is no `rev`; `events` in the background for notifications.
 4. Show buttons only for actions listed in `capabilities`.
 5. Ask the user before `achievements_start` and send `confirm: true`.
 
@@ -1482,10 +1507,28 @@ The mailbox can check that by itself, and the PC tells it which names are signed
 | `GET /pc` | PC | WebSocket; text `ping` is answered with `pong`. A new PC connection replaces the old one (close code `4001`) |
 | `POST /call` | phone | one letter in the body, the PC's letter as the answer |
 | `GET /phone` (version 2) | phone | WebSocket that only listens: `pc:1` / `pc:0` (is the PC connected?) and `ring` (there is news). At most 16 phones; the oldest line is closed with `4002` |
+| `GET /live` (version 4) | phone | WebSocket for a page somebody is looking at, see below. At most 32; the oldest line is closed with `4002` |
 | `POST /device` (version 2) | iPhone | registers for Apple's push, see below |
-| `GET /health` | both | `{"relay": 1, "version": 3, "pc": true, "push": false}`; `push`: Apple's key is there |
+| `GET /health` | both | `{"relay": 1, "version": 4, "pc": true, "push": false}`; `push`: Apple's key is there |
 
 All with `Authorization: Bearer <access>`. Answers: `404` wrong or missing access, `410` this phone was signed off (version 3), `409` the PC cannot open the letter, `413` too large, `429` daily limit, `503` PC not connected, `504` PC did not answer in time. Phones follow no redirects.
+
+### An open line for live pages (version 4 of the mailbox, 3.7.1)
+
+`/call` costs one of the 100,000 requests a free Cloudflare account has per day, every time. A question every second would use up most of them. Over `/live` letters travel as WebSocket messages instead. Cloudflare counts twenty incoming ones as one request and outgoing ones not at all.
+
+| Direction | Message | Meaning |
+| --- | --- | --- |
+| phone → mailbox | tag (8 bytes) + letter | a question; the phone picks the tag |
+| mailbox → phone | tag (8 bytes) + 1 byte + letter | the answer. The byte: `0` a letter follows, `1` the PC cannot open the letter, `2` the PC is not connected |
+| mailbox → phone | text `pc:1`, `pc:0` | the PC's line is there, or gone |
+| both | text `ping` → `pong` | is the line alive? This does not wake the mailbox |
+
+- The letters are the same as for `/call`, sealed in the same way. A phone needs one line for all its questions.
+- The apps open it when a page is shown on the road, and hang up after 30 seconds without a question.
+- If the line breaks, a `GET` is asked once more through `/call`, without waiting. A `POST` is not.
+- A mailbox of version 1 to 3 answers `404`. The phone then uses `/call` and does not wait for news; the PC asks its user to set the mailbox up once more. The keys stay, no phone has to be paired again.
+- **The PC keeps an eye on the limit.** It counts the messages of the day (UTC, as Cloudflare does) and slows live pages down: 1 second between two answers, 5 seconds from 50,000 messages on, 30 seconds from 70,000 on. Cloudflare's page does not say whether the free limit counts twenty messages as one as well, so these numbers hold even if it does not.
 
 ### News on the road (version 2 of the mailbox, 2.3.7)
 
@@ -1545,3 +1588,4 @@ POST /api/v1/phones
 1. The way that worked last counts for 60 seconds.
 2. Otherwise it knocks at the PC directly (`ping`, 2.5 s). If the PC answers, the call goes directly, else through the mailbox. While the mailbox is in use, the app looks for the direct way in the background.
 3. A `GET` that fails directly is asked again through the mailbox. A `POST` is **never** sent twice.
+4. In the mailbox a live page goes over the open line (`/live`), everything else over it as well if it is open, else through `/call` (3.7.1).

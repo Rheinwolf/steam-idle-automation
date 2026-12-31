@@ -195,6 +195,11 @@ ios_covers	Spelafbeeldingen tonen
 ios_progress	Voortgangsweergave
 ios_progress_ring	Ring
 ios_progress_bar	Balk
+now_title	Realtime bijwerken
+now_on	Altijd
+now_home	Alleen via de directe weg
+now_off	Uit
+now_hint	De pc stuurt elke wijziging meteen, hooguit één keer per seconde. Is het programma op de pc of je postbus nog niet bijgewerkt, dan vraagt de app met de tussenpoos hieronder.
 ios_refresh	Verversen elke
 ios_seconds_n	%1$d s
 ios_log_lines	Logregels

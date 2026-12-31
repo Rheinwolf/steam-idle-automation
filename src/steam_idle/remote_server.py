@@ -17,6 +17,7 @@ import hmac
 import json
 import re
 import secrets
+import select
 import socket
 import ssl
 import sys
@@ -27,7 +28,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import hidden_games, log_feed, net_history, os_name, ping_history, remote_details, remote_review, remote_settings, remote_tls, voice
+from . import hidden_games, log_feed, net_history, os_name, ping_history, remote_details, remote_live, remote_review, remote_settings, remote_tls, voice
 from . import phones as ph
 
 API_VERSION = 1
@@ -35,7 +36,7 @@ APP_NAME = "Desktop app"
 # What a client (the web page today, a native app later) may rely on. Bump
 # API_VERSION only for breaking changes; new features go into CAPABILITIES.
 CAPABILITIES = (
-    "status", "games", "log", "events",
+    "status", "games", "log", "events", "live",
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
     "action:game_toggle", "action:game_hide", "action:game_unhide", "otp", "discover",
@@ -477,6 +478,9 @@ class RemoteServer:
         self._failures: dict[str, int] = {}
         self._locked_until: dict[str, float] = {}
         self.feed = feed or EventFeed()
+        self.live_waiters = threading.BoundedSemaphore(remote_live.WAITERS)
+        self.live_turn: dict[tuple[str, str], object] = {}      # the newest question of a phone for a page; the one before it ends
+        self.road_pace = remote_live.PACE       # the way through the mailbox has a daily limit, ``remote_relay`` says how fast it may be
         self.log_waiters = threading.BoundedSemaphore(LOG_WAITERS)
         self._watch_stop = threading.Event()
         self._watch_thread: Optional[threading.Thread] = None
@@ -770,6 +774,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
         protocol_version = "HTTP/1.1"
         server_version = "SteamIdleRemote"
         ends = False  # True = the body of this request was not read, so nothing may follow on this connection
+        caught: Optional[list[tuple[int, Any]]] = None      # answers stay here while a live page is looked at
         timeout = 30  # also bounds the TLS handshake
 
         def log_message(self, *_args: Any) -> None:  # keep the console quiet
@@ -795,6 +800,9 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self.wfile.write(body)
 
         def _json(self, status: int, obj: Any) -> None:
+            if self.caught is not None:
+                self.caught.append((status, obj))
+                return
             self._send(status, json.dumps(obj).encode("utf-8"), "application/json; charset=utf-8")
 
         def do_GET(self) -> None:  # noqa: N802
@@ -956,10 +964,56 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
             else:
                 self._json(*server.bridge.remote_chat(who.id, method, what, self._body(length) if method == "POST" else {}))
 
-        def _api(self, method: str, endpoint: str, query: dict) -> None:
-            def q(name: str, default: str = "") -> str:
-                return (query.get(name) or [default])[0]
+        def _gone(self) -> bool:
+            """Whether the phone has hung up: it has nothing more to say, so a line with something to read is a closed one."""
+            try:
+                return bool(select.select([self.connection], [], [], 0)[0])
+            except (OSError, ValueError):
+                return True
 
+        def _follow(self, endpoint: str, query: dict, ip: str, who: ph.Who, way: str) -> bool:
+            """v3.7.1: a live page, see ``remote_live``. False = no place to wait, it is answered as always."""
+            wait = min(remote_live.WAIT_MAX, max(0, _int((query.get("wait") or ["0"])[0], 0)))
+            known = (query.get("known") or ["0"])[0]
+            if any(k in query for k in remote_live.ONCE):
+                known, wait = "0", 0
+            if not server.live_waiters.acquire(blocking=False):
+                return False
+            turn, mine = (who.id, endpoint), object()
+            if who.id and wait:
+                server.live_turn[turn] = mine
+            asker = [who]
+
+            def alive() -> bool:
+                return server.running and not (who.id and wait and server.live_turn.get(turn) is not mine) and not self._gone()
+
+            def look() -> tuple[int, Any]:
+                if who.id and server.phones is not None:
+                    now = server.phones.who(who.id)         # its rights may have changed while it waited
+                    if now is None:
+                        return -1, None
+                    asker[0] = now
+                self.caught = []
+                try:
+                    self._answer("GET", endpoint, query, ip, asker[0], way)
+                    return self.caught[0]
+                finally:
+                    self.caught = None
+
+            try:
+                status, answer = remote_live.follow(look, known, wait, server.road_pace if way else remote_live.PACE, alive)
+            finally:
+                server.live_waiters.release()
+                if server.live_turn.get(turn) is mine:
+                    server.live_turn.pop(turn, None)
+            server.note_phone(ip, who.id, way)
+            if status == -1:
+                self._wrong(True)           # signed off while it waited
+            else:
+                self._json(status, answer)
+            return True
+
+        def _api(self, method: str, endpoint: str, query: dict) -> None:
             ip = self.client_address[0]
             status, who, signed_out = server.check_auth(ip, self.headers.get("Authorization", ""))
             if status == 429:
@@ -970,6 +1024,14 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 return
             way = self.headers.get("X-SIA-Way", "") if ip.startswith("127.") else ""      # only the letter box says it
             server.note_phone(ip, who.id, way)
+            if method == "GET" and "known" in query and endpoint in remote_live.PAGES and self._follow(endpoint, query, ip, who, way):
+                return
+            self._answer(method, endpoint, query, ip, who, way)
+
+        def _answer(self, method: str, endpoint: str, query: dict, ip: str, who: ph.Who, way: str) -> None:
+            def q(name: str, default: str = "") -> str:
+                return (query.get(name) or [default])[0]
+
             bridge = server.bridge
             if endpoint == "phones" and server.phones is not None:
                 self._phones(method, who, server.phones)

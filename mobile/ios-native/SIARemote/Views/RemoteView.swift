@@ -74,11 +74,10 @@ struct RemoteView: View {
         default: break
         }
         #endif
+        let pulse = Pulse()
         while !Task.isCancelled {
-            if phase == .active {
-                await model.refresh()
-            }
-            try? await Task.sleep(for: .seconds(max(1, model.prefs.refreshSeconds)))
+            if phase == .active { await pulse.next { await model.refresh() } } else { try? await Task.sleep(for: .seconds(1)) }
+            await pulse.rest(max(1, model.prefs.refreshSeconds) * 1000)
         }
     }
 
@@ -221,5 +220,6 @@ struct ListsView: View {
         .searchable(text: Binding(get: { model.query }, set: { model.setQuery($0) }), prompt: t("search_hint"))
         .refreshable { model.reloadList() }
         .onAppear { if model.items.isEmpty { model.openLists() } }
+        .task(id: "\(model.openId ?? "")|\(model.list)|\(model.filter)|\(model.query)") { await Pulse.follow { await model.freshList() } }
     }
 }

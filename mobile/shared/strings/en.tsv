@@ -195,6 +195,11 @@ ios_covers	Show game covers
 ios_progress	Progress display
 ios_progress_ring	Ring
 ios_progress_bar	Bar
+now_title	Real-time updates
+now_on	Always
+now_home	Only on the direct way
+now_off	Off
+now_hint	The PC sends every change right away, at most once a second. If the PC program or your mailbox is not up to date yet, the app asks at the interval below instead.
 ios_refresh	Refresh every
 ios_seconds_n	%1$d s
 ios_log_lines	Log lines

@@ -69,7 +69,8 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
     var hidden by rememberSaveable { mutableStateOf<Boolean?>(null) } // what the person did here, until the PC says it itself
     val work = rememberCoroutineScope()
     val live = m.status?.active?.firstOrNull { it.appid == page.appid && it.mode != "achievements" }
-    LaunchedEffect(page.appid, live?.state) { m.game(page.appid)?.let { info = it; hidden = null }; m.achievements(page.appid)?.let { list = it } }
+    Follow(page.appid, live?.state) { m.game(page.appid)?.let { info = it; hidden = null } }
+    LaunchedEffect(page.appid, live?.state) { m.achievements(page.appid)?.let { list = it } }
     val row = live ?: info?.optJSONObject("playtime")?.let(::Game) ?: Game(page.appid, page.name)
     val c = MaterialTheme.colorScheme
     val links = LocalUriHandler.current; val context = LocalContext.current

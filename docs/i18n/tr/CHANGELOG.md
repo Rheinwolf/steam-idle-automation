@@ -8,6 +8,15 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.1] – 2026-12-31
+
+### Yeni – Telefon uygulamasının tamamı gerçek zamanlı
+- **PC'de olan biten hemen telefonda:** PC'nizden bir şey gösteren her sayfa kendiliğinden güncellenir, saniyede bir keze kadar. Bu, genel bakış, listeler, istatistikler, indirmeler ve diğer tüm sayfalar için geçerlidir. Şimdiye kadar her sayfa birkaç saniyede bir yeniden soruyordu.
+- **Yalnızca değişenler gönderilir:** PC bir şey değişene kadar bekler, sonra yalnızca o kısmı gönderir. Hiçbir şey olmadığı sürece neredeyse hiçbir şey gönderilmez.
+- **Yolda da ücretsiz:** uygulama, siz ona baktığınız sürece Cloudflare posta kutunuz üzerinden artık bir hattı açık tutar. Cloudflare bu hattaki yirmi mesajı bir istek sayar. PC de sayar: bir gün içinde uzun saatlerden sonra daha seyrek gönderir, 5 saniyede bir, sonra 30 saniyede bir; böylece ücretsiz sınır yeter.
+- **Posta kutunuzu bir kez daha kurun:** açık hat, kutunun yeni sürümünü gerektirir. PC size haber verir, birkaç tıklama yeter ve hiçbir telefonun yeniden eşleştirilmesi gerekmez. O zamana kadar uygulama yolda eskisi gibi birkaç saniyede bir sorar.
+- **Android ve iPhone:** iki uygulama da bunu yapabilir. Uygulamanın ayarlarında “Gerçek zamanlı güncelleme” için “Her zaman”, “Yalnızca doğrudan yolda” ve “Kapalı” seçenekleri vardır. Gerçek bir iPhone'da henüz denenmedi.
+
 ## [3.7.0] – 2026-12-31
 
 ### Düzeltildi – Oyun gecesi yeni arkadaşları tanıyor, tarayıcı sakin soruyor, lehçedeki sistemler Almanca alıyor

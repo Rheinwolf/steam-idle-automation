@@ -195,6 +195,11 @@ ios_covers	Hiện ảnh bìa game
 ios_progress	Kiểu hiện tiến độ
 ios_progress_ring	Vòng tròn
 ios_progress_bar	Thanh
+now_title	Cập nhật theo thời gian thực
+now_on	Luôn luôn
+now_home	Chỉ khi kết nối trực tiếp
+now_off	Tắt
+now_hint	PC gửi ngay mọi thay đổi, nhiều nhất mỗi giây một lần. Nếu chương trình trên PC hoặc hộp thư của bạn chưa được cập nhật, ứng dụng sẽ hỏi theo khoảng thời gian bên dưới.
 ios_refresh	Làm mới mỗi
 ios_seconds_n	%1$d s
 ios_log_lines	Số dòng nhật ký

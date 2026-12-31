@@ -572,6 +572,7 @@ steam-idle serve playtime
 | 3.6.8 | Stilli Updates bhalted s Desktop-Symbol, es gschiiterets Setup seit s au | ✅ |
 | 3.6.9 | Drü Dialäkt: Boarisch, Plattdüütsch und Schwyzerdütsch | ✅ |
 | 3.7.0 | De Spielabig kennt neui Fründe, de Browser fragt gmüetlich, Dialäkt-Syschtem überchömed Dütsch | ✅ |
+| 3.7.1 | Di ganzi Handy-App i Echtzyt | ✅ |
 
 ## Community
 

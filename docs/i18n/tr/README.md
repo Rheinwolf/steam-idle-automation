@@ -566,6 +566,7 @@ steam-idle serve playtime
 | 3.6.8 | Sessiz güncellemeler masaüstü kısayolunu korur, başarısız Setup bunu söyler | ✅ |
 | 3.6.9 | Üç lehçe: Bavyera Almancası, Aşağı Almanca ve İsviçre Almancası | ✅ |
 | 3.7.0 | Oyun gecesi yeni arkadaşları tanıyor, tarayıcı sakin soruyor, lehçedeki sistemler Almanca alıyor | ✅ |
+| 3.7.1 | Telefon uygulamasının tamamı gerçek zamanlı | ✅ |
 
 ## Topluluk
 

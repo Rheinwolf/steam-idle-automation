@@ -33,10 +33,11 @@ import SwiftUI
     func follow(_ model: AppModel, _ words: String) async {
         if !words.isEmpty { try? await Task.sleep(for: .milliseconds(250)) } // still typing
         var missed = 0
+        let pulse = Pulse()
         while !Task.isCancelled, model.downloadsOn {
-            let p = await load(model, words)
+            let p = await pulse.next { await load(model, words) }
             missed = p == nil ? missed + 1 : 0 // a PC that does not answer is not asked every other second for ever
-            try? await Task.sleep(for: .milliseconds(missed >= 10 ? 30_000 : (p?.soon ?? 2) * (model.reach == .cloudflare ? 2000 : 1000)))
+            await pulse.rest(missed >= 10 ? 30_000 : (p?.soon ?? 2) * (model.reach == .cloudflare ? 2000 : 1000))
         }
     }
 

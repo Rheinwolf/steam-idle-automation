@@ -195,6 +195,11 @@ ios_covers	Tampilkan sampul game
 ios_progress	Tampilan kemajuan
 ios_progress_ring	Cincin
 ios_progress_bar	Batang
+now_title	Pembaruan waktu nyata
+now_on	Selalu
+now_home	Hanya lewat jalur langsung
+now_off	Mati
+now_hint	PC langsung mengirim setiap perubahan, paling sering sekali per detik. Jika program di PC atau kotak suratmu belum terbaru, aplikasi bertanya dengan jeda di bawah ini.
 ios_refresh	Segarkan setiap
 ios_seconds_n	%1$d dtk
 ios_log_lines	Baris log

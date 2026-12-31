@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
+import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.RoomAsk
 import io.github.rheinwolf.steamidle.remote.core.RoomDrive
@@ -98,11 +99,11 @@ fun RoomScreen(m: AppModel, padding: PaddingValues) {
     LaunchedEffect(table, ask, table.round, m.roomOn) {
         if (m.roomOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (ask.words.isNotEmpty()) delay(250) // still typing
-            var missed = 0
+            var missed = 0; val pulse = Pulse()
             while (true) {
-                val got = table.load(ask)
+                val got = pulse.next { table.load(ask) }
                 missed = if (got == null) missed + 1 else 0 // a PC that does not answer is not asked every other second for ever
-                delay(if (got?.busy == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
+                pulse.rest(if (got?.busy == false || missed >= 10) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000)
             }
         }
     }

@@ -48,7 +48,10 @@ struct GamePageView: View {
             }
         }
         .refreshable { await load() }
-        .task(id: "\(appid)-\(model.ping?.canDetails == true)") { await load() }
+        .task(id: "\(appid)-\(model.ping?.canDetails == true)") {
+            list = await model.achievementList(appid) ?? list
+        }
+        .task(id: "\(appid)-\(model.ping?.canDetails == true)") { await Pulse.follow { game = await model.gameDetails(appid) ?? game } }
         .onChange(of: live == nil) { _, _ in Task { game = await model.gameDetails(appid) ?? game } }
     }
 

@@ -43,12 +43,13 @@ struct CompanionsView: View {
 
     private func follow() async {
         var missed = 0
+        let pulse = Pulse()
         while !Task.isCancelled, model.companionsOn {
-            let got = await model.companions()
+            let got = await pulse.next { await model.companions() }
             if Task.isCancelled { return }
             if let got { page = got }
             missed = got == nil ? missed + 1 : 0 // a PC that does not answer is not asked every other second for ever
-            try? await Task.sleep(for: .milliseconds(missed >= 10 ? 30_000 : got?.loaded == false ? 1000 : model.reach == .cloudflare ? 10_000 : 5000))
+            await pulse.rest(missed >= 10 ? 30_000 : got?.loaded == false ? 1000 : model.reach == .cloudflare ? 10_000 : 5000)
         }
     }
 

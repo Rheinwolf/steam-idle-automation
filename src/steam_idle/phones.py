@@ -336,6 +336,12 @@ class Phones:
     def shared(self) -> Who:
         return Who("", self.role_of_shared())
 
+    def who(self, ident: str) -> Optional[Who]:
+        """The phone as it is now, None = it was signed off."""
+        with self._lock:
+            phone = self._find(ident)
+        return Who(phone["id"], phone["role"], phone["alias"] or phone["name"]) if phone is not None else None
+
     def check(self, ident: str, code: str) -> tuple[Optional[Who], bool]:
         """(who, False) = fine, (None, True) = it is that phone, but it was signed off, (None, False) = wrong."""
         with self._lock:

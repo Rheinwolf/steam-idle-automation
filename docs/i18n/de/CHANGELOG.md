@@ -8,6 +8,15 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.1] – 2026-12-31
+
+### Neu – Die ganze Handy-App in Echtzeit
+- **Was am PC passiert, steht sofort am Handy:** Jede Seite, die etwas von deinem PC zeigt, läuft von selbst mit, bis zu einmal pro Sekunde. Das gilt für die Übersicht, die Listen, die Statistik, die Downloads und alle anderen. Bisher fragte jede Seite alle paar Sekunden neu nach.
+- **Nur Änderungen reisen:** Der PC wartet, bis etwas anders ist, und schickt dann nur diesen Teil. Solange nichts passiert, wird fast nichts gesendet.
+- **Auch unterwegs kostenlos:** Über dein Cloudflare-Postfach hält die App jetzt eine Leitung offen, solange du hinschaust. Cloudflare zählt zwanzig Nachrichten darauf als eine Anfrage. Der PC zählt außerdem selbst mit: Nach vielen Stunden an einem Tag schickt er seltener, alle 5 und später alle 30 Sekunden, damit das Gratis-Limit reicht.
+- **Postfach einmal neu einrichten:** Die offene Leitung braucht dessen neue Version. Der PC sagt dir Bescheid, es sind ein paar Klicks, und kein Handy muss neu gekoppelt werden. Bis dahin fragt die App unterwegs wie bisher alle paar Sekunden nach.
+- **Android und iPhone:** Beide Apps können es. In den Einstellungen der App bietet „In Echtzeit aktualisieren“ die Wahl zwischen „Immer“, „Nur auf dem direkten Weg“ und „Aus“. Auf einem echten iPhone ist es noch nicht ausprobiert.
+
 ## [3.7.0] – 2026-12-31
 
 ### Behoben – Der Spieleabend kennt neue Freunde, der Browser fragt gelassen, Dialekt-Systeme bekommen Deutsch
