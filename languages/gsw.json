@@ -4703,6 +4703,12 @@
       "nb_way_each": "Sofort, jedes einzeln (vil Mäldige)",
       "nb_way_every": "Bündlet, i feschtem Abstand"
     },
+    "one_window": {
+      "full_leave": "Vollbild verlaa",
+      "full_leave_hint": "Zrugg zum Fänschter: dä Chnopf, F11, Esc, en Doppelklick uf d Titelleischte oder a de Titelleischte zie.",
+      "one_other": "v{new} isch gstartet worde, aber v{old} lauft no. Mach zerscht das Programm zue und start v{new} dänn nomal.",
+      "one_running": "S Programm isch scho gloffe, drum isch keis zweits ufgmacht worde. Da isch sis Fänschter."
+    },
     "other_device": {
       "od_action": "Dänn:",
       "od_action_notify": "Nume is Protokoll schriibe",

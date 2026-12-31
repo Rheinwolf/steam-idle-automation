@@ -1,6 +1,6 @@
-"""Two boxes in the title bar (v2.3.5): look for an update, and the change log.
+"""The boxes in the title bar: look for an update and the change log (v2.3.5), and the way out of full screen (v3.7.7).
 
-The first one always says how things stand: look -> looking -> "Update to vX" -> loading -> the countdown.
+The one for updates always says how things stand: look -> looking -> "Update to vX" -> loading -> the countdown.
 """
 from __future__ import annotations
 
@@ -27,13 +27,16 @@ class TitleButtons(QObject):
         self.look = PushButton(FIF.SYNC, "", bar)
         self.update = PrimaryPushButton(FIF.UPDATE, "", bar)      # the same box as soon as there is a version
         self.log = PushButton(FIF.HISTORY, "", bar)
-        self.texts = {self.log: plain(self.t("tb_log"))}
+        self.leave = PrimaryPushButton(FIF.BACK_TO_WINDOW, "", bar)
+        self.leave.hide()
+        self.texts = {self.log: plain(self.t("tb_log")), self.leave: plain(self.t("full_leave"))}
+        self.leave.clicked.connect(lambda: win.background.full.leave("the button"))
         self.look.clicked.connect(lambda: self.updates.check(manual=True))
         self.update.clicked.connect(self._go)
         self.log.clicked.connect(lambda: self.updates.show_log())
         at = bar.hBoxLayout.indexOf(bar.titleLabel) + 1
         bar.hBoxLayout.insertSpacing(at, 16)
-        for n, button in enumerate((self.look, self.update, self.log)):
+        for n, button in enumerate((self.leave, self.look, self.update, self.log)):
             button.setFixedHeight(HEIGHT)
             button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
             bar.hBoxLayout.insertWidget(at + 1 + 2 * n, button, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -62,17 +65,18 @@ class TitleButtons(QObject):
         self.update.setVisible(bool(s.qt_title_update and version))
         self.update.setEnabled(not u.busy)
         self.log.setVisible(s.qt_title_log)
+        self.leave.setVisible(self.win.isFullScreen())
         self.fit()
 
     def fit(self) -> None:
         """Without room for the words only the icons stay; the words are in the hint then."""
         bar = self.win.titleBar
-        shown = [b for b in (self.look, self.update, self.log) if not b.isHidden()]
+        shown = [b for b in (self.leave, self.look, self.update, self.log) if not b.isHidden()]
         for button in shown:
             text = self.texts[button]
             if button.text() != mnemonic_safe(text):
                 button.setText(mnemonic_safe(text))
-            button.setToolTip(text)
+            button.setToolTip(plain(self.t("full_leave_hint")) if button is self.leave else text)
             button.setMinimumWidth(0)
             button.setMaximumWidth(16777215)
         window = sum(b.width() for b in (bar.minBtn, bar.maxBtn, bar.closeBtn))

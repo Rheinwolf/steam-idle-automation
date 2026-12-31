@@ -384,3 +384,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.7.4 | Una nuova pagina iniziale su GitHub, leggibile a colpo d'occhio | ✅ |
 | 3.7.5 | Il livello Steam e le carte ritrovano le tue medaglie | ✅ |
 | 3.7.6 | Ogni elenco riempie la finestra, qualunque sia la sua dimensione | ✅ |
+| 3.7.7 | Lo schermo intero ha un’uscita visibile, e un secondo avvio non apre un secondo programma | ✅ |

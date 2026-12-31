@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.7] – 2026-12-31
+
+### Diperbaiki – Layar penuh punya jalan keluar yang terlihat, dan start kedua tidak membuka program kedua
+- **Pintu dengan gagang:** setelah F11, tombol maksimalkan hanya berganti antara layar penuh dan jendela maksimal. Kini bilah judul menampilkan “Keluar dari layar penuh”. Esc, klik ganda, tombol maksimalkan, dan menarik bilah judul juga membawa keluar, kembali ke ukuran sebelumnya.
+- **Satu sudah cukup:** kalau program sudah berjalan, start berikutnya memunculkan jendelanya ke depan, bukan membuka program kedua yang menjalankan game yang sama sekali lagi. Kalau program itu sedang ditutup, yang baru menunggu. Log kini mencatat siapa yang memulainya dan bagaimana jendela berubah.
+- **Tidak menyusut lagi:** jendela yang ditutup saat dimaksimalkan kehilangan sekitar 16 piksel setiap kali program dimulai. Kini ukurannya tetap.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Diubah – Setiap daftar memenuhi jendela, berapa pun ukurannya

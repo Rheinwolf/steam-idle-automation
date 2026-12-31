@@ -110,8 +110,13 @@ class SweepTest(unittest.TestCase):
                 mock.patch("steam_idle.config.set_cache_dir"), mock.patch("steam_idle.config.set_log_dir"), \
                 mock.patch("steam_idle.folder_move.pending", return_value=False), \
                 mock.patch("steam_idle.version_back.come_back"), \
-                mock.patch("steam_idle.update_tools.wait_for_old_version"):
+                mock.patch("steam_idle.update_tools.wait_for_old_version"), \
+                mock.patch("steam_idle.qt_ui.one_window.claim") as claim:
             self.assertEqual(main.main(["x"]), 0)
+            claim.return_value.let_go.assert_called_once_with()
+            claim.return_value = None           # another one is open already: no second window
+            with mock.patch.object(window, "MainWindow", side_effect=AssertionError):
+                self.assertEqual(main.main(["x"]), 0)
         self.assertEqual(seen, {"building": False, "open": False, "ending": False})
 
 

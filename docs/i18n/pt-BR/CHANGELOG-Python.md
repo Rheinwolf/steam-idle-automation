@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.7] – 2026-12-31
+
+### Corrigido – A tela cheia tem uma saída visível, e um segundo início não abre um segundo programa
+- **Uma porta com maçaneta:** depois de F11, o botão de maximizar só alternava entre tela cheia e maximizada. Agora a barra de título mostra “Sair da tela cheia”. Esc, um clique duplo, o botão de maximizar e arrastar a barra de título também levam para fora, ao tamanho de antes.
+- **Um é o bastante:** se o programa já está aberto, outro início traz a janela dele para a frente, em vez de abrir um segundo programa que inicia os mesmos jogos outra vez. Se ele está fechando, o novo espera. O log agora diz quem o iniciou e como a janela muda.
+- **Sem encolher:** uma janela fechada maximizada perdia cerca de 16 pixels a cada início. Agora ela mantém o tamanho.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Alterado – Cada lista preenche a janela, seja qual for o tamanho

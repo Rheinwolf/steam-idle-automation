@@ -4703,6 +4703,12 @@
       "nb_way_each": "Od razu, każde osobno (dużo powiadomień)",
       "nb_way_every": "Zbiorczo, w stałych odstępach"
     },
+    "one_window": {
+      "full_leave": "Wyjdź z pełnego ekranu",
+      "full_leave_hint": "Powrót do okna: ten przycisk, F11, Esc, dwukrotne kliknięcie paska tytułu albo przeciągnięcie paska tytułu.",
+      "one_other": "Uruchomiono v{new}, ale v{old} nadal działa. Najpierw zamknij ten program, a potem ponownie uruchom v{new}.",
+      "one_running": "Program był już uruchomiony, dlatego nie otwarto drugiego. Oto jego okno."
+    },
     "other_device": {
       "od_action": "Wtedy:",
       "od_action_notify": "Tylko zapisz w dzienniku",

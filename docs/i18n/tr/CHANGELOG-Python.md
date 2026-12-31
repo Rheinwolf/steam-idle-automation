@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.7.7] – 2026-12-31
+
+### Düzeltildi – Tam ekranın görünür bir çıkışı var, ikinci başlatma ikinci bir program açmıyor
+- **Kolu olan bir kapı:** F11’den sonra büyütme düğmesi yalnızca tam ekran ile büyütülmüş pencere arasında geçiş yapıyordu. Artık başlık çubuğunda “Tam ekrandan çık” var. Esc, çift tıklama, büyütme düğmesi ve başlık çubuğunu sürüklemek de dışarı çıkarır, önceki boyuta döndürür.
+- **Bir tane yeter:** program zaten çalışıyorsa yeni bir başlatma, aynı oyunları bir kez daha başlatan ikinci bir program açmak yerine onun penceresini öne getirir. O sırada kapanıyorsa yenisi bekler. Günlükte artık onu kimin başlattığı ve pencerenin nasıl değiştiği yazıyor.
+- **Artık küçülmüyor:** büyütülmüş hâlde kapatılan pencere her başlatmada yaklaşık 16 piksel kaybediyordu. Artık boyutunu koruyor.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Değiştirildi – Boyutu ne olursa olsun her liste pencereyi doldurur

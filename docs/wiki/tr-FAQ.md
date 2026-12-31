@@ -39,6 +39,7 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 
 | Sorun | Çözüm |
 |---|---|
+| Pencere tüm ekranı kaplıyor | **Tam ekrandan çık** – Pencereye dön: bu düğme, F11, Esc, başlık çubuğuna çift tıklama veya başlık çubuğunu sürükleme. (3.7.7) |
 | Test Steam'de hiçbir şey göstermiyor | Steam açık ve oturum açılmış mı? Aynı Windows kullanıcısı mı? 📜 Günlük sekmesine bakın. |
 | "Steam init failed" (çıkış kodu 3) | Steam çalışmıyor veya bu oyun reddediyor (bazı oyunlar). Atlanır. |
 | "DLL sorunu" (çıkış kodu 2) | Steam'in `steamclient64.dll` dosyası bulunamadı → ayarlardaki Steam klasörünü kontrol edin ya da `steam_library` ayarını `game` yapıp küçük bir Steam oyunu kurun. |

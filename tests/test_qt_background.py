@@ -440,6 +440,41 @@ class WindowTest(unittest.TestCase):
         third.background.restore_window()
         self.assertEqual(third.width(), min(1360, third.screen().availableSize().width()))
 
+    def test_full_screen_shows_its_way_out(self):
+        boxes, bg = self.win.title_buttons, self.win.background
+        self.win.setGeometry(40, 30, 1000, 640)
+        self.spin()
+        size = self.win.width(), self.win.height()      # Windows needs a few pixels more for its content
+        self.assertTrue(boxes.leave.isHidden())
+        bg.full.toggle("F11")
+        self.spin(0.3)
+        self.assertFalse(boxes.leave.isHidden())
+        self.assertIn("full_leave", [action for _text, action in bg.menu_spec()])
+        bg.save_window()
+        saved = window_memory.load(self.bg.window_file())
+        self.assertEqual((saved.state, saved.w, saved.h), ("fullscreen", *size))
+        boxes.leave.click()
+        self.spin(0.3)
+        self.assertEqual((self.win.isFullScreen(), self.win.width(), self.win.height()), (False, *size))
+        self.assertTrue(boxes.leave.isHidden())
+        self.assertNotIn("full_leave", [action for _text, action in bg.menu_spec()])
+
+    def test_second_start_brings_this_window_to_the_front(self):
+        bg, told = self.win.background, []
+        with mock.patch.object(self.bg, "tell", lambda _w, text, **_k: told.append(text)):
+            self.assertTrue(bg.hide_window())
+            bg.second_start(__version__, True)          # signing in: stays where it is
+            self.assertTrue(bg.hidden)
+            bg.second_start(__version__, False)
+            self.assertTrue(self.win.isVisible())
+            bg.full.toggle("F11")
+            self.spin(0.3)
+            bg.second_start("99.0.0", False)
+            self.spin(0.3)
+        self.assertFalse(self.win.isFullScreen())
+        self.assertEqual(len(told), 2)
+        self.assertIn("99.0.0", told[1])
+
     def test_maximized_window_returns_to_its_monitor(self):
         bg, rect = self.win.background, QRect(3000, 100, 900, 600)
         far = SimpleNamespace(geometry=lambda: QRect(2560, 0, 1920, 1080), name=lambda: "second")

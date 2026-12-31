@@ -39,6 +39,7 @@ Program Python berbicara 17 bahasa: Inggris, Jerman, Prancis, Spanyol, Italia, P
 
 | Masalah | Solusi |
 |---|---|
+| Jendela menutupi seluruh layar | **Keluar dari layar penuh** – Kembali ke jendela: tombol ini, F11, Esc, klik ganda pada bilah judul, atau tarik bilah judul. (3.7.7) |
 | Tes tidak menampilkan apa pun di Steam | Apakah Steam berjalan dan sudah masuk? Pengguna Windows yang sama? Lihat di tab 📜 Log. |
 | "Steam init failed" (kode keluar 3) | Steam tidak berjalan, atau game ini menolaknya (beberapa game). Game itu dilewati. |
 | "DLL problem" (kode keluar 2) | `steamclient64.dll` milik Steam tidak ditemukan → periksa folder Steam di Pengaturan, atau ubah `steam_library` ke `game` dan pasang game Steam kecil apa saja. |

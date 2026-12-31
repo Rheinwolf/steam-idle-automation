@@ -39,6 +39,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 | Problema | Solução |
 |---|---|
+| A janela cobre a tela inteira | **Sair da tela cheia** – Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título. (3.7.7) |
 | O teste não mostra nada na Steam | A Steam está aberta e logada? Mesmo usuário do Windows? Veja a aba 📜 Registro. |
 | «Steam init failed» (código 3) | A Steam não está aberta, ou este jogo recusa (alguns jogos). Ele é pulado. |
 | «Problema de DLL» (código 2) | `steamclient64.dll` da Steam não encontrado → confira a pasta da Steam nas configurações, ou coloque `steam_library` em `game` e instale algum jogo pequeno da Steam. |

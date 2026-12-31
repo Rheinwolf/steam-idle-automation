@@ -4703,6 +4703,12 @@
       "nb_way_each": "Subito, uno per uno (molti messaggi)",
       "nb_way_every": "Raggruppato, a intervalli fissi"
     },
+    "one_window": {
+      "full_leave": "Esci da schermo intero",
+      "full_leave_hint": "Torna alla finestra: questo pulsante, F11, Esc, doppio clic sulla barra del titolo o trascina la barra del titolo.",
+      "one_other": "È stata avviata la v{new}, ma la v{old} è ancora in esecuzione. Chiudi prima questa, poi avvia di nuovo la v{new}.",
+      "one_running": "Il programma era già aperto, quindi non ne è stato aperto un secondo. Ecco la sua finestra."
+    },
     "other_device": {
       "od_action": "Allora:",
       "od_action_notify": "Scrivilo solo nel registro",

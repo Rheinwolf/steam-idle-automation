@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.7.7] – 2026-12-31
+
+### Đã sửa – Toàn màn hình có lối ra nhìn thấy được, và khởi động lần hai không mở chương trình thứ hai
+- **Cánh cửa có tay nắm:** sau F11, nút phóng to chỉ chuyển qua lại giữa toàn màn hình và cửa sổ phóng to. Giờ thanh tiêu đề hiện “Thoát toàn màn hình”. Esc, nhấp đúp, nút phóng to và kéo thanh tiêu đề cũng đưa ra ngoài, về kích thước trước đó.
+- **Một là đủ:** nếu chương trình đang chạy, lần khởi động nữa sẽ đưa cửa sổ của nó lên trước thay vì mở chương trình thứ hai khởi động lại đúng các game đó. Nếu nó đang đóng, chương trình mới sẽ chờ. Nhật ký giờ ghi rõ ai đã khởi động nó và cửa sổ thay đổi thế nào.
+- **Không còn co lại:** cửa sổ đóng khi đang phóng to bị mất khoảng 16 pixel sau mỗi lần khởi động. Giờ nó giữ nguyên kích thước.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Thay đổi – Mọi danh sách đều lấp đầy cửa sổ, dù cửa sổ lớn hay nhỏ

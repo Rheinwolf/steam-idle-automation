@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.7] – 2026-12-31
+
+### Naprawiono – Pełny ekran ma widoczne wyjście, a drugie uruchomienie nie otwiera drugiego programu
+- **Drzwi z klamką:** po F11 przycisk maksymalizacji przełączał tylko między pełnym ekranem a oknem zmaksymalizowanym. Teraz na pasku tytułu jest „Wyjdź z pełnego ekranu”. Na zewnątrz prowadzą też Esc, dwukrotne kliknięcie, przycisk maksymalizacji i przeciągnięcie paska tytułu, z powrotem do poprzedniego rozmiaru.
+- **Jeden wystarczy:** jeśli program już działa, kolejne uruchomienie pokazuje jego okno na wierzchu, zamiast otwierać drugi program, który jeszcze raz uruchomi te same gry. Jeśli właśnie się zamyka, nowy czeka. W logu jest teraz, kto go uruchomił i jak zmienia się okno.
+- **Koniec kurczenia się:** okno zamknięte jako zmaksymalizowane traciło przy każdym uruchomieniu około 16 pikseli. Teraz zachowuje rozmiar.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Zmieniono – Każda lista wypełnia okno, niezależnie od jego rozmiaru

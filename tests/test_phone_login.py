@@ -218,6 +218,7 @@ class PhoneTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.dir = Path(tmp.name) / "p"
         self.rig = Rig(self.dir)
+        self.addCleanup(lambda: self.rig.login.thread and self.rig.login.thread.join(10))     # after go.set, before the folder goes
         self.addCleanup(self.rig.go.set)
         self.addCleanup(steam_login.set_renewable, None)
 
@@ -396,6 +397,7 @@ class ServerTests(unittest.TestCase):
             finally:
                 rig.go.set()
                 server.stop()
+                rig.login.thread.join(10)       # it still writes into the folder that goes away now
 
 
 if __name__ == "__main__":

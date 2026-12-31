@@ -384,3 +384,4 @@ Jedi Version mit dem, was si bracht hät. D Einzelheite stönd im [Änderigsprot
 | 3.7.4 | E neui Startsiite uf GitHub, uf ein Blick läsbar | ✅ |
 | 3.7.5 | Steam-Level und Sammelcharte finded dini Abzeiche wider | ✅ |
 | 3.7.6 | Jedi Liste füllt s Fänschter, egal wie gross es isch | ✅ |
+| 3.7.7 | Vollbild mit emene Usgang, wo mer gseht, und en zweite Start macht keis zweits Programm uf | ✅ |

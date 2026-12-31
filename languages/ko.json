@@ -4703,6 +4703,12 @@
       "nb_way_each": "바로, 하나씩(알림이 많음)",
       "nb_way_every": "묶어서, 일정한 간격으로"
     },
+    "one_window": {
+      "full_leave": "전체 화면 나가기",
+      "full_leave_hint": "창으로 돌아가기: 이 버튼, F11, Esc, 제목 표시줄 두 번 클릭 또는 제목 표시줄 끌기.",
+      "one_other": "v{new}을(를) 시작했지만 v{old}이(가) 아직 실행 중입니다. 먼저 이 프로그램을 종료한 다음 v{new}을(를) 다시 시작하세요.",
+      "one_running": "프로그램이 이미 실행 중이어서 두 번째는 열지 않았습니다. 여기 그 창이 있습니다."
+    },
     "other_device": {
       "od_action": "그러면:",
       "od_action_notify": "로그에만 기록",

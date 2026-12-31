@@ -4703,6 +4703,12 @@
       "nb_way_each": "Sofort, jedes einzeln (viele Meldungen)",
       "nb_way_every": "Gebündelt, in festem Abstand"
     },
+    "one_window": {
+      "full_leave": "Vollbild verlassen",
+      "full_leave_hint": "Zurück zum Fenster: dieser Knopf, F11, Esc, ein Doppelklick auf die Titelleiste oder an der Titelleiste ziehen.",
+      "one_other": "v{new} wurde gestartet, aber v{old} läuft noch. Beende zuerst dieses Programm und starte v{new} dann noch einmal.",
+      "one_running": "Das Programm lief schon, deshalb wurde kein zweites geöffnet. Hier ist sein Fenster."
+    },
     "other_device": {
       "od_action": "Dann:",
       "od_action_notify": "Nur ins Protokoll schreiben",

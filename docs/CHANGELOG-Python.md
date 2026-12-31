@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.7.7] – 2026-12-31
+
+### Fixed – Full screen has a visible way out, and a second start opens no second program
+- **A door with a handle:** after F11 the maximize button only switched between full screen and maximized. Now the title bar shows “Leave full screen”. Esc, a double click, the maximize button and pulling the title bar lead out as well, back to the size from before.
+- **One is enough:** if the program is already running, another start brings its window to the front instead of opening a second program that starts the same games once more. If it is just closing, the new one waits. The log now says who started it and how the window changes.
+- **No more shrinking:** a window that was closed while maximized lost about 16 pixels with every start. It now keeps its size.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Changed – Every list fills the window, whatever its size

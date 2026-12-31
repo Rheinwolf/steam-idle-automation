@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
 import sys
 import time
 from typing import Optional
@@ -21,7 +22,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import __version__, autostart, control, folder_desk, font_store, handoff, plans, playlists, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
-from ..debug_log import dlog_debug
+from ..debug_log import dlog_debug, dlog_info
 from ..library import Game
 from . import achievements_dialog, designs, font_use, part_languages, quick_styles, scrolling
 from .background import Background
@@ -691,6 +692,7 @@ class MainWindow(FluentWindow):
             if self.settings.update_tell_after and updater.is_newer(__version__, baton.version_from or "0"):
                 QTimer.singleShot(2500, lambda: self.updates.tell_installed(baton.version_from or "?"))
         by_system = autostart.started_by_autostart(argv)
+        dlog_info("app", f"process {os.getpid()} started by process {os.getppid()} with: {' '.join(argv) or 'no options'}")
         if by_system:
             live.post(live.engine.resume_after_sign_in)
         if by_system and self.settings.autostart_minimized:
@@ -981,6 +983,10 @@ class MainWindow(FluentWindow):
         self.live.stop()   # main() waits until every game is closed properly
         super().closeEvent(e)
         self.left.emit()
+
+    @property
+    def closing_down(self) -> bool:
+        return self._leaving or self.stopper.quitting
 
     def leave(self, *, ask_first: bool = True) -> None:
         """End the program, whatever the X would do."""

@@ -4703,6 +4703,12 @@
       "nb_way_each": "Meteen, elk apart (veel meldingen)",
       "nb_way_every": "Gebundeld, met een vaste tussentijd"
     },
+    "one_window": {
+      "full_leave": "Volledig scherm verlaten",
+      "full_leave_hint": "Terug naar het venster: deze knop, F11, Esc, dubbelklikken op de titelbalk of aan de titelbalk trekken.",
+      "one_other": "v{new} is gestart, maar v{old} draait nog. Sluit eerst dit programma af en start v{new} daarna opnieuw.",
+      "one_running": "Het programma was al open, daarom is er geen tweede geopend. Hier is het venster."
+    },
     "other_device": {
       "od_action": "Dan:",
       "od_action_notify": "Alleen in het logboek schrijven",

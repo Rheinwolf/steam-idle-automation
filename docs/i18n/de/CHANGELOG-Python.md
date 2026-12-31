@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.7.7] – 2026-12-31
+
+### Behoben – Vollbild mit sichtbarem Ausgang, und ein zweiter Start öffnet kein zweites Programm
+- **Eine Tür mit Klinke:** Nach F11 wechselte der Maximieren-Knopf nur zwischen Vollbild und maximiert. Jetzt steht in der Titelleiste „Vollbild verlassen“. Auch Esc, ein Doppelklick, der Maximieren-Knopf und Ziehen an der Titelleiste führen hinaus, zurück zur Größe von vorher.
+- **Eins reicht:** Läuft das Programm schon, holt ein weiterer Start sein Fenster nach vorn, statt ein zweites Programm zu öffnen, das dieselben Spiele noch einmal startet. Schließt es sich gerade, wartet das neue. Im Log steht jetzt, wer es gestartet hat und wie sich das Fenster ändert.
+- **Kein Eingehen mehr:** Ein maximiert geschlossenes Fenster verlor bei jedem Start rund 16 Pixel, wie ein Pulli in der Kochwäsche. Jetzt behält es seine Größe.
+- **Tests:** +19 (`tests/test_full_screen.py`, `tests/test_one_window.py`, `tests/test_qt_background.py`)
+
 ## [3.7.6] – 2026-12-31
 
 ### Geändert – Jede Liste füllt das Fenster, egal wie groß es ist

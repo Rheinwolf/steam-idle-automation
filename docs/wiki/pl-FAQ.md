@@ -39,6 +39,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 
 | Problem | Rozwiązanie |
 |---|---|
+| Okno zakrywa cały ekran | **Wyjdź z pełnego ekranu** – Powrót do okna: ten przycisk, F11, Esc, dwukrotne kliknięcie paska tytułu albo przeciągnięcie paska tytułu. (3.7.7) |
 | Test nic nie pokazuje w Steam | Czy Steam działa i jesteś zalogowany? Ten sam użytkownik Windows? Zajrzyj do zakładki 📜 Dziennik. |
 | „Steam init failed” (kod 3) | Steam nie działa albo ta gra odmawia (niektóre gry). Zostaje pominięta. |
 | „Problem z DLL” (kod 2) | Nie znaleziono `steamclient64.dll` Steam → sprawdź folder Steam w ustawieniach albo ustaw `steam_library` na `game` i zainstaluj jakąś małą grę Steam. |

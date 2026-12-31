@@ -4703,6 +4703,12 @@
       "nb_way_each": "At once, every single one (many messages)",
       "nb_way_every": "Combined, at a fixed interval"
     },
+    "one_window": {
+      "full_leave": "Leave full screen",
+      "full_leave_hint": "Back to the window: this button, F11, Esc, a double click on the title bar, or pull the title bar.",
+      "one_other": "v{new} was started, but v{old} is still running. Quit this one first, then start v{new} again.",
+      "one_running": "The program was already running, so no second one was opened. Here is its window."
+    },
     "other_device": {
       "od_action": "Then:",
       "od_action_notify": "Only write it into the log",

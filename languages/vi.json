@@ -4703,6 +4703,12 @@
       "nb_way_each": "Ngay lập tức, từng cái một (nhiều thông báo)",
       "nb_way_every": "Gộp lại, theo khoảng cách cố định"
     },
+    "one_window": {
+      "full_leave": "Thoát toàn màn hình",
+      "full_leave_hint": "Quay lại cửa sổ: nút này, F11, Esc, nhấp đúp vào thanh tiêu đề hoặc kéo thanh tiêu đề.",
+      "one_other": "v{new} đã được khởi động nhưng v{old} vẫn đang chạy. Hãy thoát chương trình này trước rồi khởi động lại v{new}.",
+      "one_running": "Chương trình đã chạy sẵn nên không mở thêm cái thứ hai. Đây là cửa sổ của nó."
+    },
     "other_device": {
       "od_action": "Khi đó:",
       "od_action_notify": "Chỉ ghi vào nhật ký",
