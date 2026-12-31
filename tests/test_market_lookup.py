@@ -4,11 +4,13 @@ from __future__ import annotations
 import io
 import json
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 from steam_idle import cache_store, card_buy as cb, card_farming as cf, kept, market as mk, market_catalog as mc, market_lookup as ml, price_history as ph
 from steam_idle.config import Settings
@@ -99,6 +101,19 @@ class LookupTest(unittest.TestCase):
         self.web.error = 0
         self.assertEqual(self.look.thing(753, CARD)["price"], 2.0)
 
+    def test_a_second_page_does_not_wait_for_the_first(self):
+        """v3.7.0: Steam is slow with one page, the next one says what the caches know instead of "offline"."""
+        self.look._lock.acquire()
+        self.addCleanup(self.look._lock.release)
+        got = []
+        with mock.patch.object(ml, "WAIT_SECONDS", 0.05):
+            thread = threading.Thread(target=lambda: got.append(self.look.thing(753, CARD)), daemon=True)
+            thread.start()
+            thread.join(5)
+        self.assertEqual([g["price"] for g in got], [1.15])
+        self.assertEqual(self.web.calls, [])
+        self.assertLess(ml.WAIT_SECONDS + 2 * ml.ASK_SECONDS, 20, "the extension waits that long")
+
     def test_what_nobody_offers_is_not_asked_again_and_again(self):
         self.web.price = {"success": False}
         for _ in range(4):
@@ -147,6 +162,27 @@ class LookupTest(unittest.TestCase):
         self.assertTrue(self.look.cards(999)["looked"])
         got = self.look.cards(10, False, "opened")
         self.assertEqual((got["current"], got["pages"]), (False, []), "bought or not, it is read again before the next time")
+
+    def test_the_badges_change_while_the_browser_asks(self):
+        """v3.7.0: the program renews its list between two looks at it."""
+        self.begin()
+        self.look.cards(10, False, "read")
+        self.desk.join()
+        real, seen = self.desk.row, []
+
+        def row(key, level):
+            seen.append(key)
+            return real(key, level) if len(seen) == 1 else None
+        self.desk.row = row
+        got = self.look.cards(10)
+        self.assertEqual((got["known"], got["read"], "next" in got), (True, False, False))
+
+    def test_nobody_sells_any_of_them_is_not_free(self):
+        self.begin()
+        self.look.cards(10, False, "read")
+        self.desk.join()
+        self.desk.book.offers = {n: cb.replace(o, levels=()) for n, o in self.desk.book.offers.items()}
+        self.assertEqual(self.look.cards(10)["next"], {"cards": 5, "cost": None, "nowhere": 5})
 
     def test_the_foil_badge_has_one_level(self):
         self.begin()

@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Corregido – La noche de juegos conoce a los nuevos amigos, el navegador pregunta con calma, los sistemas en dialecto reciben alemán
+- **«Noche de juegos» se mantiene al día:** los nuevos amigos de Steam aparecen al recargar, y solos cuando la lista es antigua. Si Steam dice que no al recargar, los precios conocidos se quedan. Los antiguos amigos ya no ocupan sitio en el grupo, y en el móvil el sorteo y la lista copiada respetan tu búsqueda.
+- **Extensión del navegador:** varias páginas del mercado abiertas ya no dan el programa por inaccesible. En el inventario y en las páginas de insignias los valores también aparecen cuando Steam carga más. Las cartas que nadie vende ya no cuestan 0,00.
+- **Fuentes al azar:** si una carpeta de fuentes no se puede leer un momento, el programa lo intenta pronto de nuevo en vez de rendirse una hora. Si borras la fuente en uso, la siguiente toma el relevo. El primer sorteo nunca da la fuente que ya tienes.
+- **Dialecto como idioma del sistema:** si Windows, Linux o tu móvil está en bávaro, bajo alemán o alemán suizo, el programa, el Setup y las apps arrancan ahora en alemán y no en inglés. Los dialectos siguen siendo elección tuya.
+
 ## [3.6.9] – 2026-12-31
 
 ### Nuevo – Tres dialectos: bávaro, bajo alemán y alemán de Suiza

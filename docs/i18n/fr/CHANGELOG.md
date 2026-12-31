@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Corrigé – La soirée jeux connaît les nouveaux amis, le navigateur patiente, un système en dialecte passe à l'allemand
+- **« Soirée jeux » reste à jour :** les nouveaux amis Steam apparaissent quand vous rechargez, et tout seuls dès que la liste est ancienne. Si Steam refuse pendant le rechargement, les prix connus restent. Les anciens amis ne prennent plus de place dans le groupe, et sur le téléphone le tirage et la liste copiée respectent votre recherche.
+- **Extension de navigateur :** plusieurs pages du marché ouvertes n'annoncent plus le programme comme injoignable. Dans l'inventaire et sur les pages de badges, les valeurs suivent aussi quand Steam charge la suite. Les cartes que personne ne vend ne coûtent plus 0,00.
+- **Polices au hasard :** si un dossier de polices est illisible un instant, le programme réessaie bientôt au lieu d'abandonner pendant une heure. Si vous supprimez la police utilisée, la suivante prend le relais. Le tout premier tirage n'est jamais la police que vous avez déjà.
+- **Dialecte comme langue du système :** si Windows, Linux ou votre téléphone est réglé sur le bavarois, le bas allemand ou le suisse allemand, le programme, le Setup et les apps démarrent maintenant en allemand et non en anglais. Les dialectes eux-mêmes restent votre choix.
+
 ## [3.6.9] – 2026-12-31
 
 ### Nouveau – Trois dialectes : bavarois, bas allemand et suisse allemand

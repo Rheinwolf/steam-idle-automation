@@ -86,7 +86,6 @@ class DiceTest(Base):
 
     def test_another_font_and_ones_own_choice_stays_written(self):
         self.win.set_option("qt_font", "Lora")
-        self.dice.state["seen"] = ["Lora"]      # the first draw may be one's own font by chance; what has been there comes last
         self.on()
         self.assertEqual(self.s.qt_font, "Lora")
         self.assertEqual(self.first(), self.use.find(self.dice.names[0], []))
@@ -178,6 +177,28 @@ class DiceTest(Base):
             self.assertIsNotNone(bar)
             self.dice.tick()
             self.assertIs(self.dice.bar, bar)
+
+    def test_a_folder_that_cannot_be_read_says_nothing_about_the_fonts(self):
+        """v3.7.0: it said that no font fits and gave up for an hour."""
+        self.dice.begin()
+        with mock.patch.object(self.module, "in_background", lambda _w, _work, done: done(OSError("away"))):
+            self.win.set_option("font_shuffle", True)
+            self.dice.tick()
+        self.assertEqual((self.dice.bar, self.dice.busy, self.dice.names), (None, False, []))
+        self.assertLessEqual(self.dice._none_until - time.monotonic(), self.module.LOOK_S)
+        self.assertTrue(self.dice._timer.isActive())
+        self.dice._none_until = 0.0
+        self.dice.tick()
+        self.assertTrue(self.dice.names)
+
+    def test_a_deleted_font_makes_room_for_the_next(self):
+        self.on()
+        before = self.dice.names
+        self.dice.gone(["Some Other Font"])
+        self.assertEqual(self.dice.names, before)
+        self.dice.gone(before)
+        self.assertTrue(self.dice.names)
+        self.assertNotEqual(self.dice.names, before)
 
     def test_a_broken_or_missing_font_is_passed_over(self):
         folder = self.root / "mine"

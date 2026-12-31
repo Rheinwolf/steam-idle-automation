@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Corrigido – A noite de jogos conhece os novos amigos, o navegador pergunta com calma, sistemas em dialeto recebem alemão
+- **“Noite de jogos” fica em dia:** novos amigos do Steam aparecem ao recarregar, e sozinhos quando a lista está velha. Se o Steam recusar durante a recarga, os preços conhecidos ficam. Ex-amigos não ocupam mais lugar no grupo, e no celular o sorteio e a lista copiada seguem a sua busca.
+- **Extensão do navegador:** várias páginas do mercado abertas não dizem mais que o programa está inacessível. No inventário e nas páginas de insígnias os valores também aparecem quando o Steam carrega mais. Cartas que ninguém vende não custam mais 0,00.
+- **Fontes aleatórias:** se uma pasta de fontes não puder ser lida por um momento, o programa tenta de novo logo, em vez de desistir por uma hora. Se você excluir a fonte em uso, a próxima assume. O primeiro sorteio nunca traz a fonte que você já usa.
+- **Dialeto como idioma do sistema:** se o Windows, o Linux ou o celular estiver em bávaro, baixo-alemão ou alemão suíço, o programa, o Setup e os apps agora abrem em alemão e não em inglês. Os dialetos continuam sendo escolha sua.
+
 ## [3.6.9] – 2026-12-31
 
 ### Novo – Três dialetos: bávaro, baixo-alemão e alemão suíço

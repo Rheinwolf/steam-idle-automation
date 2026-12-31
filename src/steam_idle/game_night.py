@@ -319,18 +319,18 @@ class Desk(fh.Reader):
         with self._lock:
             return [a for a in candidates(people, opts)[0] if a not in self._apps or not self._young(self._apps[a][0], opts)]
 
-    def _unpriced(self, people: Sequence[Person], opts: Mapping[str, Any]) -> list[int]:
+    def _unpriced(self, people: Sequence[Person], opts: Mapping[str, Any], everything: bool = False) -> list[int]:
         """Games with a gap; every filter may still change, so none of them counts here."""
         wide = {**opts, "ng_kind": ANY, "ng_played": ANY, "ng_reviews": 0, "ng_price": 0}
-        rows = self.rows(people, wide)
+        rows = picks(people, self.facts()[0], {}, dict(self.hours.book.names), wide) if everything else self.rows(people, wide)
         with self._lock:
             return [r.appid for r in rows if r.missing and not r.free
-                    and (r.appid not in self._offers or not self._young(self._offers[r.appid][0], opts))]
+                    and (everything or r.appid not in self._offers or not self._young(self._offers[r.appid][0], opts))]
 
     def fresh(self, ids: Iterable[str]) -> bool:
         """Nothing is missing for this group."""
         opts, group = self.options, self.people(ids, "")
-        if not self.hours.book.friends_time or any(not self.hours.known(p.id) for p in group):
+        if not self.hours.young(self.hours.book.friends_time) or any(not self.hours.known(p.id) for p in group):
             return False
         return len(group) < 2 or not self._todo(group, opts) and self._priced in ("", self._country()) and not self._unpriced(group, opts)
 
@@ -360,9 +360,10 @@ class Desk(fh.Reader):
                 return False
         ids = (hours.me, *only)
         wanted = ids if everything else tuple(i for i in ids if not hours.known(i))
-        if wanted or not hours.book.friends_time:
+        whom = everything or not hours.young(hours.book.friends_time)       # who has become a friend since?
+        if wanted or whom:
             self.total = len(wanted)
-            hours.start(everything, wanted or (hours.me,))
+            hours.start(everything, wanted or (hours.me,), whom)
             while hours.running:
                 self.done = hours.done
                 self.changed()
@@ -392,11 +393,11 @@ class Desk(fh.Reader):
 
     def _read_prices(self, group: Sequence[Person], opts: Mapping[str, Any], everything: bool) -> None:
         country = self._country()
-        if everything or country != self._priced:
+        if country != self._priced:
             with self._lock:
                 self._offers.clear()
             self._priced = country
-        ids = self._unpriced(group, opts)
+        ids = self._unpriced(group, opts, everything)       # what is known stays until Steam has answered
         self.step, self.done, self.total = PRICES, 0, len(ids)
         self.changed()
         language = steam_language(getattr(self._settings(), "language", ""))

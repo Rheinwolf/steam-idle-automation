@@ -565,6 +565,7 @@ steam-idle serve playtime
 | 3.6.7 | Une soirée jeux avec vos amis Steam | ✅ |
 | 3.6.8 | Les mises à jour silencieuses gardent le raccourci du bureau, un échec du Setup est signalé | ✅ |
 | 3.6.9 | Trois dialectes : bavarois, bas allemand et suisse allemand | ✅ |
+| 3.7.0 | La soirée jeux connaît les nouveaux amis, le navigateur patiente, un système en dialecte passe à l'allemand | ✅ |
 
 ## Communauté
 

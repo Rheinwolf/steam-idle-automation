@@ -8,6 +8,14 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.0] – 2026-12-31
+
+### Diperbaiki – Malam game mengenal teman baru, browser bertanya dengan tenang, sistem berdialek mendapat bahasa Jerman
+- **“Malam game” selalu terkini:** teman Steam baru muncul saat dimuat ulang, dan dengan sendirinya bila daftarnya sudah lama. Jika Steam menolak saat memuat ulang, harga yang sudah diketahui tetap ada. Mantan teman tidak lagi memakan tempat di grup, dan di HP undian serta daftar yang disalin mengikuti pencarianmu.
+- **Ekstensi browser:** beberapa halaman pasar yang terbuka tidak lagi melaporkan program tidak terjangkau. Di inventaris dan halaman lencana, nilainya juga menyusul saat Steam memuat lebih banyak. Kartu yang tidak dijual siapa pun tidak lagi berharga 0,00.
+- **Font acak:** jika folder font sesaat tidak bisa dibaca, program segera mencoba lagi dan tidak menyerah selama satu jam. Jika kamu menghapus font yang sedang dipakai, font berikutnya menggantikannya. Undian pertama tidak pernah jatuh pada font yang sudah kamu pakai.
+- **Dialek sebagai bahasa sistem:** jika Windows, Linux, atau HP-mu diatur ke bahasa Bavaria, Jerman Hilir, atau Jerman Swiss, program, Setup, dan aplikasi kini mulai dalam bahasa Jerman, bukan Inggris. Dialeknya sendiri tetap pilihanmu.
+
 ## [3.6.9] – 2026-12-31
 
 ### Ditambahkan – Tiga dialek: Bavaria, Jerman Hilir, dan Jerman Swiss

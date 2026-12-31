@@ -577,6 +577,7 @@ steam-idle serve playtime
 | 3.6.7 | Malam game bersama teman-teman Steam-mu | ✅ |
 | 3.6.8 | Pembaruan senyap mempertahankan pintasan desktop, Setup yang gagal mengatakannya | ✅ |
 | 3.6.9 | Tiga dialek: Bavaria, Jerman Hilir, dan Jerman Swiss | ✅ |
+| 3.7.0 | Malam game mengenal teman baru, browser bertanya dengan tenang, sistem berdialek mendapat bahasa Jerman | ✅ |
 
 ## Untuk pengembang
 

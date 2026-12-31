@@ -199,6 +199,37 @@ class DeskTests(DeskBase):
         self.read(ANNA)
         self.assertEqual(len(self.shop), 2)
 
+    def test_new_friends_turn_up(self) -> None:
+        """v3.7.0: the list of friends was read once and never again by this window."""
+        self.read(ANNA)
+        self.steam.people = [fh.Friend(ANNA, "Anna"), fh.Friend(DORA, "Dora")]
+        self.steam.shelves[DORA] = played(a10=1)
+        self.read(ANNA, everything=True)
+        self.assertEqual([f.name for f in self.hours.friends()], ["Anna", "Dora"])
+        self.steam.people = [fh.Friend(ANNA, "Anna")]
+        self.assertTrue(self.desk.fresh((ANNA,)))
+        self.now += (self.hours.options["fc_hours"] + 1) * 3600
+        self.hours.start(False, (ANNA,))                # the comparison reads one friend, that is no reason to ask for the list
+        self.hours.join()
+        self.assertEqual(len(self.hours.friends()), 2)
+        self.assertFalse(self.desk.fresh((ANNA,)))
+        self.read(ANNA)
+        self.assertEqual([f.name for f in self.hours.friends()], ["Anna"])
+
+    def test_known_prices_outlive_a_closed_shop(self) -> None:
+        self.read(ANNA)
+        real = self.desk._ask
+
+        def limit(*_a):
+            raise ShopError(addons.LIMIT)
+        self.desk._ask = limit
+        self.read(ANNA, everything=True)
+        price = {r.appid: r.price for r in self.desk.rows(self.desk.people((ANNA,), ""))}
+        self.assertEqual((self.desk.error, price[60]), ("limit", 4000))
+        self.desk._ask, before = real, len(self.prices)
+        self.read(ANNA, everything=True)
+        self.assertEqual(self.prices[before:], [([20, 40, 60], "DE")], "reload asks about all of them again")
+
     def test_no_key_and_a_closed_shop_are_told(self) -> None:
         self.settings.api_key = ""
         self.read(ANNA)
@@ -275,6 +306,20 @@ class PhoneTests(DeskBase):
         self.assertIsNone(self.ask()["drawn"])
         self.assertTrue(self.ask(text="1")["text"].startswith("Game night with Anna:"))
         self.assertNotIn("text", self.ask())
+
+    def test_draw_and_text_keep_to_the_search(self) -> None:
+        self.read(ANNA)
+        for _ in range(5):
+            self.assertEqual(self.ask(roll="1", q="six")["drawn"]["appid"], 60)
+        text = self.ask(text="1", q="six")["text"]
+        self.assertTrue("Sixty" in text and "Forty" not in text, text)
+        got = self.ask(roll="1", text="1", q="nothing like this")
+        self.assertEqual((got["drawn"], got["text"], got["total"]), (None, "", 0))
+
+    def test_a_group_with_a_former_friend_can_be_ticked(self) -> None:
+        self.read(ANNA)
+        self.settings.ng_groups = [{"name": "Gang", "ids": [ANNA, DORA]}, {"name": "Gone", "ids": [DORA]}]
+        self.assertEqual([g["ids"] for g in self.ask()["groups"]], [[ANNA], [DORA]])
 
     def test_opening_reads_what_is_missing(self) -> None:
         self.ask(open="1")

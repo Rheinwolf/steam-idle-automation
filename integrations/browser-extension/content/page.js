@@ -323,7 +323,7 @@
     soon = setTimeout(() => {
       soon = 0;
       if (box && !box.host.hidden) putBox();
-      if (settings.lists || settings.marketSigns || settings.market) look(true);
+      if (settings.lists || settings.marketSigns || settings.market || settings.inventory || settings.cards) look(true);
     }, 700);
   });
 

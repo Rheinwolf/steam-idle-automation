@@ -1,8 +1,8 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import type { Status } from '../types'
-import { languageOf, WORDS } from '../hooks/texts.ts'
-import { change, DEFAULTS, lineFor, readOptions } from '../hooks/view.ts'
+import { DIALECT_OF, languageOf, WORDS } from '../hooks/texts.ts'
+import { change, DEFAULTS, lineFor, readOptions, wordsFor } from '../hooks/view.ts'
 
 const RUNNING: Status = {
   state: 'running', language: 'de',
@@ -42,14 +42,22 @@ test('the line goes on through closing and updating the program', async ($, on) 
   expect(await text('desktop')).toContain('geladen und läuft')
 })
 
-test('all 22 languages have every word', () => {
-  expect(Object.keys(WORDS).length).toBe(22)
+test('all 22 languages and the dialects have every word', () => {
+  expect(Object.keys(WORDS).length).toBe(22 + Object.keys(DIALECT_OF).length)
   for (const words of Object.values(WORDS)) {
     for (const word of Object.values(words)) expect(word.length > 0).toBe(true)
     expect(words.now).toContain('{n}')
     expect(words.claimed).toContain('{n}')
   }
   expect(['de-AT', 'zh-Hant-HK', 'pt_PT', 'xx', undefined].map(languageOf)).toEqual(['de', 'zh-TW', 'pt-BR', 'en', 'en'])
+})
+
+test('a dialect only for who asks for one', () => {
+  for (const [dialect, language] of Object.entries(DIALECT_OF)) {
+    expect(wordsFor({ state: 'closed', locale: `${dialect}-DE` }, DEFAULTS)[1]).toBe(language)
+    expect(wordsFor({ state: 'closed', locale: 'fr-FR' }, DEFAULTS, dialect)[1]).toBe(dialect)
+    expect(wordsFor({ state: 'closed' }, { ...DEFAULTS, language: dialect })[1]).toBe(dialect)
+  }
 })
 
 test('options', () => {

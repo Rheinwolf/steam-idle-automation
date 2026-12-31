@@ -218,6 +218,14 @@ class DiscordDeskTest(unittest.TestCase):
                           "help", "bugs", "ideas"])
         self.assertEqual(len(devices["options"]), 4)
 
+    def test_a_room_that_was_hidden_by_hand_stays_out_of_the_choice(self):
+        self.quiet(desk.furnish)
+        room = self.server.room(desk.MAIN, "community-updates")
+        room["permission_overwrites"] = [{"id": "1", "type": 0, "allow": "0", "deny": str(desk.VIEW)}]
+        self.quiet(desk.furnish)        # the server in the test refuses it as the real one does
+        self.assertNotIn(room["id"], self.server.onboarding["default_channel_ids"])
+        self.assertEqual(len(self.server.onboarding["default_channel_ids"]), 9)
+
     def test_the_english_group_moves_into_the_shared_area(self):
         """27 December 2026: English was a group of its own."""
         self.quiet(desk.furnish)

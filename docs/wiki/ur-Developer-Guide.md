@@ -56,7 +56,7 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 1. `python packaging/languages.py new <code> <نام> <انگریزی نام>` انگریزی متن والی فائل بناتا ہے۔ اس کی پہلی سطر زبان کا نام اور سسٹموں میں اس کا نام بتاتی ہے؛ کوئی اور فہرست نہیں (3.6.5)۔
 2. اس کا ترجمہ کریں اور `{curly brackets}` میں جو کچھ ہے اسے ویسا ہی رہنے دیں۔ `python packaging/languages.py open <code>` دکھاتا ہے کہ ابھی کیا باقی ہے۔
 3. `python packaging/languages.py write` اور پھر `check`۔ اس سے زبان Setups میں بھی شامل ہو جاتی ہے۔
-4. فون ایپس، براؤزر ایکسٹینشن اور اس وکی کے اپنے متن ہیں اور وہ بعد میں آ سکتے ہیں۔
+4. فون ایپس، براؤزر ایکسٹینشن، پلگ اِن، یہ وکی، README اور تبدیلیوں کی فہرستیں بھی اس میں شامل ہیں۔ `python packaging/language_complete.py <code>` دکھاتا ہے کہ کیا باقی ہے؛ زبان تبھی جاری ہوتی ہے جب کچھ باقی نہ ہو۔ صرف بولی (`dialect_of`) کو وکی، تبدیلیوں کی فہرستوں اور Setup کے سوال کی ضرورت نہیں۔
 
 ## اس وکی کو تازہ رکھنا
 

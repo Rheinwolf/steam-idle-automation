@@ -49,6 +49,7 @@ enum L10n {
                 return traditional ? "zh-TW" : "zh-CN"
             }
             if languages.contains(lang) { return lang }
+            if parent(lang) != lang { return parent(lang) }    // a phone in a dialect gets the language it belongs to, not English
         }
         return "en"
     }

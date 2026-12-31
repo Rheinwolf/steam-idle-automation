@@ -56,7 +56,7 @@ Masaüstü uygulamasının bütün metinleri `languages/<code>.json` içindedir;
 1. `python packaging/languages.py new <code> <ad> <İngilizce ad>` İngilizce metinlerle dosyayı oluşturur. İlk satırı dilin adını ve sistemlerin ona ne dediğini söyler; başka liste yoktur (3.6.5).
 2. Çevir ve `{süslü parantez}` içindeki her şeyi olduğu gibi bırak. `python packaging/languages.py open <code>` neyin eksik olduğunu gösterir.
 3. `python packaging/languages.py write`, ardından `check`. Bu, dili kurulumlara da ekler.
-4. Telefon uygulamalarının, tarayıcı eklentisinin ve bu wikinin kendi metinleri vardır; sonradan gelebilirler.
+4. Telefon uygulamaları, tarayıcı eklentisi, eklentiler, bu wiki, README ve değişiklik günlükleri de buna dahildir. `python packaging/language_complete.py <code>` eksikleri gösterir; bir dil ancak hiçbir eksik kalmayınca yayımlanır. Yalnızca bir lehçe (`dialect_of`) wiki, değişiklik günlükleri ve Setup'taki soru olmadan olur.
 
 ## Bu wiki'yi güncel tutmak
 

@@ -150,8 +150,9 @@ def order(fonts: Iterable[fs.Font], seen: Iterable[str], current: str, fair: boo
 
 
 def draw(fonts: Iterable[fs.Font], options: Mapping[str, Any], language: str, state: Mapping[str, Any], good: Callable[[fs.Font], bool],
-         rng: Optional[random.Random] = None, now: Optional[float] = None) -> Optional[dict[str, Any]]:
-    """The next state, or ``None`` when no font fits. ``good`` has a close look at a font: is it readable, does it have every letter?"""
+         rng: Optional[random.Random] = None, now: Optional[float] = None, own: Mapping[str, str] = {}) -> Optional[dict[str, Any]]:
+    """The next state, or ``None`` when no font fits. ``good`` has a close look at a font: is it readable, does it have every letter?
+    ``own`` = what each part has without the shuffle: drawn first of all, one's own font would look as if nothing had happened."""
     may = pool(fonts, options, language)
     seen, before = list(state["seen"]), state["now"]
     fair = options["font_shuffle_fair"]
@@ -164,7 +165,7 @@ def draw(fonts: Iterable[fs.Font], options: Mapping[str, Any], language: str, st
     for role in roles:
         fixed = role == fs.FIXED
         taken = {f.family for f in chosen.values()}
-        for font in order((f for f in may if (f.kind == fs.MONO) == fixed or parts != MIXED), seen, before.get(role, ""), fair, rng):
+        for font in order((f for f in may if (f.kind == fs.MONO) == fixed or parts != MIXED), seen, before.get(role) or own.get(role, ""), fair, rng):
             if font.family in taken:
                 continue
             if font.key not in looked:

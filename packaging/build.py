@@ -30,6 +30,7 @@ import stat
 import subprocess
 import sys
 import tarfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -761,6 +762,7 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
         _smoke_qt_window(label, exe, extra_env)
         _smoke_mcp(label, exe, extra_env)
         _smoke_cli(label, exe, extra_env)
+        _smoke_bare(label, exe, extra_env)
 
 
 def _smoke_cli(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
@@ -807,7 +809,7 @@ def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = 
     print(f"Smoke test OK: {label} (self-check: {proc.stdout.strip()})")
 
 
-def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = None, turns: int = 10) -> None:
     """Open the Qt window for a few seconds; fails when a GPU rendering library got loaded (overlays)."""
     import tempfile
     cmd = [str(exe), "--qt-smoke-test"]
@@ -821,13 +823,45 @@ def _smoke_qt_window(label: str, exe: Path, extra_env: dict[str, str] | None = N
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         env = dict(os.environ, PYTHONIOENCODING="utf-8", **(extra_env or {}))
         env.update(dict.fromkeys(("HOME", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME"), tmp))  # an empty data folder
-        for turn in range(10 if os.environ.get("CI") else 1):    # a crash does not come every time (v2.2.8: 10, was 3)
+        for turn in range(turns if os.environ.get("CI") else 1):    # a crash does not come every time (v2.2.8: 10, was 3)
             proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                   timeout=180)
             if proc.returncode != 0 or "QT-SMOKE gpu=none" not in proc.stdout or "QT-SMOKE closed" not in proc.stdout:
                 raise RuntimeError(f"Qt window failed for {label} (start {turn + 1}): exit={proc.returncode}, "
                                    f"stdout={proc.stdout[-2000:]!r}, stderr={proc.stderr[-6000:]!r}")
     print(f"Smoke test OK: {label} (Qt window: {next(x for x in proc.stdout.splitlines() if 'QT-SMOKE' in x)})")
+
+
+def _smoke_bare(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+    """v3.7.0: languages and fonts are optional. The window has to open with both folders empty, and with neither of them there."""
+    folders = [exe.parent / name for name in ("languages", "fonts")]
+    if not all(folder.is_dir() for folder in folders):      # one single file: they are inside
+        return
+    aside = [folder.with_name(folder.name + ".aside") for folder in folders]
+    try:
+        for folder, away in zip(folders, aside):
+            _rename(folder, away)
+        for state in ("empty", "missing"):
+            for folder in folders:
+                folder.mkdir() if state == "empty" else folder.rmdir()
+            _smoke_qt_window(f"{label}, languages and fonts {state}", exe, extra_env, turns=2)
+    finally:
+        for folder, away in zip(folders, aside):
+            if away.is_dir():
+                shutil.rmtree(folder, ignore_errors=True)
+                _rename(away, folder)
+
+
+def _rename(old: Path, new: Path) -> None:
+    """Windows: the virus scanner may still be looking at a folder that was just in use."""
+    for turn in range(20):
+        try:
+            old.rename(new)
+            return
+        except OSError:
+            if turn == 19:
+                raise
+            time.sleep(0.5)
 
 
 def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:

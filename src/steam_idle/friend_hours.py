@@ -382,6 +382,14 @@ class Desk(Reader):
         self.book = Book(path, steam_id)
         self._settings, self._live, self._client, self._clock = settings, live, client, clock
         self._rules = mk.Cleaned(options_from, DEFAULTS)
+        self._list_too = False
+
+    def start(self, everything: bool = False, only: Iterable[str] = (), friends: bool = False) -> bool:
+        """``friends``: ask who the friends are as well, although only some of them are read."""
+        if self.running:
+            return False
+        self._list_too = friends
+        return super().start(everything, only)
 
     @property
     def options(self) -> dict[str, Any]:
@@ -425,7 +433,7 @@ class Desk(Reader):
         client = self._client(key)
         if book.free != opts["fc_free"]:        # two ways of counting must not stand side by side
             book.free, book.shelves = opts["fc_free"], {}
-        if not book.friends_time or not only and (everything or not self.young(book.friends_time)):
+        if not book.friends_time or self._list_too or not only and (everything or not self.young(book.friends_time)):
             book.friends = {f.id: f for f in client.everyone(self.me)}
             book.shelves = {i: s for i, s in book.shelves.items() if i in book.friends or i == self.me}
             book.friends_time = self._clock()

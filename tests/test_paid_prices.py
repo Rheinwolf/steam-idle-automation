@@ -4,6 +4,8 @@ from __future__ import annotations
 import io
 import json
 import tempfile
+import threading
+import time
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -229,11 +231,13 @@ class DeskTest(unittest.TestCase):
                         history=history, prices=lambda _s, ids: {a: self.store[a] for a in ids if a in self.store}, login=lambda _s: self.login, clock=lambda: self.now)
 
     def wait(self) -> None:
-        for _ in range(100):
-            if self.desk._thread is None:
+        """Until the thread has ended: the desk lets go of it before it passes on the news."""
+        end = time.monotonic() + 60
+        while time.monotonic() < end:
+            running = [t for t in threading.enumerate() if t.name == "paid-prices"]
+            if not running:
                 return
-            thread = self.desk._thread
-            thread.join(5)
+            running[0].join(5)
         self.fail("still running")
 
     def look(self) -> None:

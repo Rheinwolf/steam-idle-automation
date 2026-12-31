@@ -10,7 +10,9 @@ const SWITCHES = ['closed', 'playtime', 'achievements', 'free', 'eta'] as const
 export type Line = { color: 'success' | 'warning' | 'inactive'; title: string; parts: string[] }
 
 export function wordsFor(status: Status | null, options: Options, remembered?: string): [Words, string] {
-  const lang = languageOf(options.language !== 'auto' ? options.language : (status?.language ?? remembered ?? status?.locale))
+  const wish = options.language !== 'auto' ? options.language : (status?.language ?? remembered)
+  const system = languageOf(status?.locale)
+  const lang = wish ? languageOf(wish) : DIALECT_OF[system] ?? system // nobody gets a dialect without asking
   return [WORDS[lang]!, lang]
 }
 

@@ -30,7 +30,7 @@ object Texts {
             lines.mapNotNull { l -> l.split('\t', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
         }
         val known = context.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }
-        val tag = when (locale.language) {
+        val phone = when (locale.language) {
             "pt" -> "pt-BR"
             "in" -> "id" // Android's old name for Indonesian
             "zh" -> if (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN"
@@ -39,9 +39,10 @@ object Texts {
         dialects = if ("dialects.txt" !in known) emptyMap() else context.assets.open("strings/dialects.txt").bufferedReader().useLines { lines ->
             lines.map { it.split('\t') }.filter { it.size == 3 && it[0] in known }.associate { (code, of, name) -> code to Dialect(name, of) }
         }
+        val tag = dialects[phone]?.of ?: phone // a phone in a dialect gets the language it belongs to, not English
         val spoken = dialects[dialect]
         english = read("en")
-        language = if (spoken != null) dialect else if (tag in known && tag !in dialects) tag else "en"
+        language = if (spoken != null) dialect else if (tag in known) tag else "en"
         own = if (language == "en") english else read(language)
         parent = if (spoken != null) read(spoken.of) else emptyMap()
         // numbers and dates as in that language: no phone knows how a dialect writes them

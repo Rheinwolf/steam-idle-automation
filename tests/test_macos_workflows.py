@@ -44,6 +44,10 @@ class MacWorkflowTest(unittest.TestCase):
     def test_only_jobs_without_a_mac_are_started_again(self) -> None:
         job = {"conclusion": "cancelled", "steps": [], "labels": ["macos-latest"]}
         self.assertTrue(retry_macs.never_got_a_mac(job))
+        used = set(re.findall(r"runs-on: ((?:macos|xcode)\S*)", "".join(p.read_text(encoding="utf-8") for p in FLOWS.glob("*.yml"))))
+        self.assertTrue(any(label.startswith("xcode") for label in used))
+        for label in used:                              # v3.7.0: the Macs with a newer Xcode have a name of their own
+            self.assertTrue(retry_macs.never_got_a_mac({**job, "labels": [label]}), label)
         self.assertFalse(retry_macs.never_got_a_mac({**job, "conclusion": "failure", "steps": [{}]}))
         self.assertFalse(retry_macs.never_got_a_mac({**job, "steps": [{}]}))
         self.assertFalse(retry_macs.never_got_a_mac({**job, "labels": ["ubuntu-latest"]}))

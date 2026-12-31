@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.0] – 2026-12-31
+
+### Düzeltildi – Oyun gecesi yeni arkadaşları tanıyor, tarayıcı sakin soruyor, lehçedeki sistemler Almanca alıyor
+- **“Oyun gecesi” güncel kalıyor:** yeni Steam arkadaşların yeniden yükleyince, liste eskiyince de kendiliğinden görünür. Steam bu sırada hayır derse bilinen fiyatlar kalır. Eski arkadaşlar artık grupta yer tutmaz; telefonda kura ve kopyalanan liste aramana uyar.
+- **Tarayıcı eklentisi:** birkaç açık pazar sayfası artık programı ulaşılamaz diye bildirmez. Envanterde ve rozet sayfalarında Steam devamını yüklediğinde de değerler gelir. Kimsenin satmadığı kartlar artık 0,00 tutmaz.
+- **Rastgele yazı tipleri:** bir yazı tipi klasörü kısa süre okunamazsa program bir saat vazgeçmek yerine az sonra yeniden dener. Kullanılan yazı tipini silersen yerine sıradaki geçer. İlk çekilişte zaten kullandığın yazı tipi asla çıkmaz.
+- **Sistem dili lehçeyse:** Windows, Linux veya telefonun Bavyera lehçesi, Aşağı Almanca ya da İsviçre Almancası ise program, Setup ve uygulamalar artık İngilizce değil Almanca açılır. Lehçeleri seçmek yine sana kalır.
+
 ## [3.6.9] – 2026-12-31
 
 ### Yeni – Üç lehçe: Bavyera Almancası, Aşağı Almanca ve İsviçre Almancası

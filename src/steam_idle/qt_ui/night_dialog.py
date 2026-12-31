@@ -178,9 +178,14 @@ class NightDialog(ToolDialog):
     def ticked(self) -> list[str]:
         return self.opts["ng_people"]
 
+    def _friends(self, ids: list[str]) -> list[str]:
+        """Without those who are no friends any more; all of them while nobody is known yet."""
+        friends = {f.id for f in self.desk.hours.friends()}
+        return [i for i in ids if i in friends or not friends]
+
     def choose(self, ids: list[str]) -> None:
-        """Another group: shown at once, read a moment later."""
-        self.win.set_option("ng_people", gn.clean_people(ids))
+        """Another group: shown at once, read a moment later. Whoever is no friend any more takes nobody's place."""
+        self.win.set_option("ng_people", gn.clean_people(self._friends(ids)))
         self.drawn.hide()
         self.fill()
         if self.opts["ng_open"]:
@@ -192,7 +197,7 @@ class NightDialog(ToolDialog):
             item.setCheckState(Qt.CheckState.Unchecked if item.checkState() == Qt.CheckState.Checked else Qt.CheckState.Checked)
 
     def _ticked(self, item: QListWidgetItem) -> None:
-        ids, who, on = self.ticked(), item.data(ID), item.checkState() == Qt.CheckState.Checked
+        ids, who, on = self._friends(self.ticked()), item.data(ID), item.checkState() == Qt.CheckState.Checked
         if on == (who in ids):
             return
         if on and len(ids) >= gn.MOST_PEOPLE:
@@ -213,8 +218,8 @@ class NightDialog(ToolDialog):
 
     def current_group(self) -> str:
         """Name of the saved group that is ticked right now, "" = none."""
-        ids = set(self.ticked())
-        return next((g["name"] for g in self.opts["ng_groups"] if ids and set(g["ids"]) == ids), "")
+        ids = set(self._friends(self.ticked()))
+        return next((g["name"] for g in self.opts["ng_groups"] if ids and set(self._friends(g["ids"])) == ids), "")
 
     def save_group(self) -> None:
         t = self.t

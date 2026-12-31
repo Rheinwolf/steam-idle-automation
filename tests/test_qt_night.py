@@ -117,6 +117,20 @@ class NightWindowTests(unittest.TestCase):
         d.forget_group()
         self.assertEqual((self.win.settings.ng_groups, d.groups.count()), ([], 1))
 
+    def test_former_friends_take_nobodys_place(self) -> None:
+        """v3.7.0: they counted for the limit without being seen, and their groups could not be ticked any more."""
+        gone = [str(int(ME) + 1000 + i) for i in range(gn.MOST_PEOPLE)]
+        self.win.settings.ng_groups = [{"name": "Gang", "ids": [ANNA, gone[0]]}]
+        self.win.settings.ng_people = [*gone]
+        d = self.open()
+        with mock.patch.object(self.nd, "tell") as tell:
+            self.tick(d, "Anna")
+            self.tick(d, "Ben")
+            tell.assert_not_called()
+        self.assertEqual(set(self.win.settings.ng_people) - set(gone), {ANNA, BEN})
+        self.tick(d, "Ben")
+        self.assertEqual(d.current_group(), "Gang")
+
     def test_draw_copy_and_skip(self) -> None:
         self.win.settings.ng_people = [ANNA]
         self.win.settings.ng_show = "all"
