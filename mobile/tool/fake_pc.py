@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import io
 import json
 import socket
@@ -338,11 +339,12 @@ class FakeBridge:
     def remote_review(self, year: int) -> dict:
         """v2.7.7: 32 games since the summer, with a break; the real program turns them into the numbers."""
         now, this = time.time(), time.localtime().tm_year
-        years = [this, this - 1]
-        year = year if year in years else this
+        full = idle_review.season(datetime.date.today()) or this      # as in the real program: until 15 January the year before
+        years = sorted({this, full, full - 1}, reverse=True)
+        year = year if year in years else full
         past, opts = play_history.History(names=dict(GAMES)), dict(idle_review.DEFAULTS)
         times: dict = {}
-        if year == this:
+        if year == full:
             for day in range(1, 160):
                 if day % 17 in (3, 4) or 60 < day < 75:
                     continue
