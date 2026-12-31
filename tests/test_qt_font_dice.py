@@ -185,7 +185,8 @@ class DiceTest(Base):
             self.win.set_option("font_shuffle", True)
             self.dice.tick()
         self.assertEqual((self.dice.bar, self.dice.busy, self.dice.names), (None, False, []))
-        self.assertLessEqual(self.dice._none_until - time.monotonic(), self.module.LOOK_S)
+        # A minute, not an hour. The second on top is for the rounding: (now + 60) - now can be 60.00000000000006.
+        self.assertLess(self.dice._none_until - time.monotonic(), self.module.LOOK_S + 1)
         self.assertTrue(self.dice._timer.isActive())
         self.dice._none_until = 0.0
         self.dice.tick()
