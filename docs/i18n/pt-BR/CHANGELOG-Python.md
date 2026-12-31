@@ -4,6 +4,10 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.8] – 2027-01-01
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Corrigido – A tela cheia tem uma saída visível, e um segundo início não abre um segundo programa

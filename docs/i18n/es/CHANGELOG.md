@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Cambiado – Un nuevo banner: un nudo sin fin de alambre de acero
+- **Alambre en vez de arcoíris:** la página principal en GitHub tiene un nuevo banner. Un nudo sin fin de alambre de acero brilla desde dentro, y el nombre del programa está trenzado con el mismo alambre. La imagen se calculó en 3D, rayo de luz a rayo de luz.
+- **La frase de debajo habla tu idioma:** «32 juegos a la vez. Cero esfuerzo» formaba parte de la imagen y siempre estaba en inglés. Ahora es texto y está traducida en cada página principal. El icono de la aplicación sigue igual.
+
 ## [3.7.5] – 2026-12-31
 
 ### Corregido – El nivel de Steam y los cromos vuelven a encontrar tus insignias

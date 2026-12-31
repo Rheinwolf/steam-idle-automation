@@ -4,6 +4,10 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.7.8] – 2027-01-01
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Behoben – Vollbild mit sichtbarem Ausgang, und ein zweiter Start öffnet kein zweites Programm

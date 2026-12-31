@@ -4,6 +4,10 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.8] – 2027-01-01
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Corrigé – Le plein écran a une sortie visible, et un deuxième lancement n’ouvre pas de deuxième programme

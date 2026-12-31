@@ -385,3 +385,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.7.5 | O nível Steam e as cartas voltam a encontrar suas insígnias | ✅ |
 | 3.7.6 | Cada lista preenche a janela, seja qual for o tamanho | ✅ |
 | 3.7.7 | A tela cheia tem uma saída visível, e um segundo início não abre um segundo programa | ✅ |
+| 3.7.8 | Um novo banner: um nó sem fim de fio de aço | ✅ |

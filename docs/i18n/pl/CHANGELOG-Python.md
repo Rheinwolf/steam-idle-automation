@@ -4,6 +4,10 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.8] – 2027-01-01
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Naprawiono – Pełny ekran ma widoczne wyjście, a drugie uruchomienie nie otwiera drugiego programu

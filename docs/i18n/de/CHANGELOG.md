@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Geändert – Ein neues Banner: ein Endlosknoten aus Stahldraht
+- **Draht statt Regenbogen:** Die Startseite auf GitHub hat ein neues Banner. Ein Endlosknoten aus Stahldraht glüht von innen, und der Name des Programms ist aus demselben Draht geflochten. Das Bild ist in 3D berechnet, Lichtstrahl für Lichtstrahl.
+- **Der Spruch darunter spricht deine Sprache:** „32 Spiele gleichzeitig. Null Aufwand“ steckte bisher im Bild und war immer Englisch. Jetzt ist er Text und auf jeder Startseite übersetzt. Das App-Symbol bleibt, wie es ist.
+
 ## [3.7.5] – 2026-12-31
 
 ### Behoben – Steam-Level und Sammelkarten finden deine Abzeichen wieder

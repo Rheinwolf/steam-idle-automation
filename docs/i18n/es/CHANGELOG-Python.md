@@ -4,6 +4,10 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.7.8] – 2027-01-01
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Corregido – La pantalla completa tiene una salida visible, y un segundo inicio no abre un segundo programa

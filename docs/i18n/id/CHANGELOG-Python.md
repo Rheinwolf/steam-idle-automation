@@ -4,6 +4,10 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.7.8] – 2027-01-01
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-31
 
 ### Diperbaiki – Layar penuh punya jalan keluar yang terlihat, dan start kedua tidak membuka program kedua

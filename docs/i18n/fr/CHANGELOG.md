@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Modifié – Une nouvelle bannière : un nœud sans fin en fil d’acier
+- **Du fil au lieu de l’arc-en-ciel :** la page d’accueil sur GitHub a une nouvelle bannière. Un nœud sans fin en fil d’acier rougeoie de l’intérieur, et le nom du programme est tressé avec le même fil. L’image a été calculée en 3D, rayon de lumière après rayon de lumière.
+- **La phrase en dessous parle votre langue :** « 32 jeux à la fois. Zéro effort » faisait partie de l’image et restait toujours en anglais. C’est maintenant du texte, traduit sur chaque page d’accueil. L’icône de l’application ne change pas.
+
 ## [3.7.5] – 2026-12-31
 
 ### Corrigé – Le niveau Steam et les cartes retrouvent vos badges

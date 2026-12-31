@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.8] – 2027-01-01
+
+### Changed – A new banner: an endless knot of steel wire
+- **Wire instead of rainbow:** the front page on GitHub has a new banner. An endless knot of steel wire glows from within, and the name of the program is braided from the same wire. The picture was calculated in 3D, light ray by light ray.
+- **The line below it speaks your language:** “32 games at once. Zero effort” used to be part of the picture and always English. Now it is text and translated on every front page. The app icon stays as it is.
+
 ## [3.7.5] – 2026-12-31
 
 ### Fixed – Steam level and trading cards find your badges again
