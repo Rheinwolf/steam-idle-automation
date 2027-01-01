@@ -112,7 +112,7 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 
 - **Powiedz albo wpisz:** przycisk mikrofonu w przeglądzie otwiera stronę. Działają „Uruchom Portal 2”, „Zatrzymaj wszystko” i „12 gier jednocześnie”, a komputer znajdzie grę nawet wtedy, gdy nazwa została zrozumiana tylko w połowie.
 - **Najpierw pokazuje, potem wykonuje:** widzisz, co zostało usłyszane i co zrobiłby komputer, a wykona to dopiero twoje dotknięcie. Jeśli chcesz, polecenie rusza po 3 sekundach albo pyta tylko w razie wątpliwości. Odblokowanie osiągnięć zawsze wymaga osobnego dotknięcia.
-- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 29 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
+- **Bez nowej usługi i bez kosztów:** słucha rozpoznawanie mowy w telefonie, a zdanie rozumie twój komputer, w 30 językach. Aplikacja na Androida nie ma dostępu do mikrofonu; iPhone pyta raz.
 - **iPhone: także z Siri i Skrótami:** „Polecenie dla GAMING-PC” pyta o zdanie, powtarza, co zrozumiała aplikacja, i dopiero wtedy to wykonuje.
 
 ## Aplikacja na Androida: zbudowana od nowa w stylu Pixela (2.5.0)

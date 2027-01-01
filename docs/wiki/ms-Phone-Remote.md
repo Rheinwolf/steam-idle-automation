@@ -112,7 +112,7 @@ Ikon roda gear dalam aplikasi: **Skrin awal** – automatik (terus ke PC jika ha
 
 - **Ucapkan atau taip:** butang mikrofon di ringkasan membuka halamannya. “Mula Portal 2”, “Hentikan semuanya”, dan “12 permainan sekali gus” berfungsi, dan PC menemui permainannya walaupun namanya hanya setengah difahami.
 - **Dipaparkan dahulu, baru dijalankan:** anda melihat apa yang didengar dan apa yang akan dilakukan PC, dan hanya ketikan anda yang menjalankannya. Jika anda mahu, arahannya berjalan selepas 3 saat atau hanya bertanya semasa ragu. Membuka pencapaian selalu perlu ketikannya sendiri.
-- **Tanpa perkhidmatan baru, tanpa kos:** pengenalan suara telefon yang mendengarkan, PC anda yang memahami ayatnya, dalam 29 bahasa. Aplikasi Android tidak mendapat akses ke mikrofon; iPhone bertanya sekali.
+- **Tanpa perkhidmatan baru, tanpa kos:** pengenalan suara telefon yang mendengarkan, PC anda yang memahami ayatnya, dalam 30 bahasa. Aplikasi Android tidak mendapat akses ke mikrofon; iPhone bertanya sekali.
 - **iPhone: juga dengan Siri dan Pintasan:** “Arahan untuk GAMING-PC” bertanya tentang ayatnya, mengulang apa yang difahami, kemudian melakukannya.
 
 ## Aplikasi Android: dibina semula dari dasar dengan paparan Pixel (2.5.0)

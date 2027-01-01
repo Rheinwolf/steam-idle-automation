@@ -19,6 +19,7 @@ Name: "sv"; MessagesFile: "compiler:Default.isl,compiler:Languages\Swedish.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
 Name: "cs"; MessagesFile: "compiler:Default.isl,compiler:Languages\Czech.isl"
+Name: "el"; MessagesFile: "compiler:Default.isl,setup_languages\el.isl"
 Name: "ru"; MessagesFile: "compiler:Default.isl,compiler:Languages\Russian.isl"
 Name: "uk"; MessagesFile: "compiler:Default.isl,compiler:Languages\Ukrainian.isl"
 Name: "ur"; MessagesFile: "compiler:Default.isl,setup_languages\ur.isl"
@@ -555,6 +556,35 @@ cs.UpdateLine=Aktualizovat %1 → %2
 cs.UpdateReady=Nainstalovaný program se aktualizuje ve své současné složce. Vaše nastavení i postup zůstanou, jak jsou.
 cs.UpdateSame=Přeinstalovat %1
 cs.UpdateTasksLabel=Zaškrtnuto: zástupce na ploše zůstane (nebo se vytvoří). Nezaškrtnuto: odebere se.
+el.SetupCode=el
+el.DesignCopied=Αντιγράφηκαν %1 αρχεία
+el.DesignCopiedOne=Αντιγράφηκε 1 αρχείο
+el.Failed=Το %1 δεν μπόρεσε να εγκατασταθεί (κωδικός %2).%n%nΛεπτομέρειες: %3
+el.Installing=Εγκατάσταση του %1 …
+el.KeepDesktopIcon=Διατήρηση της συντόμευσης στην επιφάνεια εργασίας
+el.LanguagesHint=Ποιες γλώσσες να γνωρίζει το πρόγραμμα;
+el.LanguagesMemo=Γλώσσες:
+el.LanguagesText=Η γλώσσα των Windows σας είναι τσεκαρισμένη. Τα αγγλικά υπάρχουν πάντα. Τις άλλες μπορείτε να τις προσθέσετε αργότερα στις ρυθμίσεις του προγράμματος.
+el.LanguagesTitle=Γλώσσες
+el.LaunchPython=Έναρξη του Steam Idle Automation
+el.MemoArch=Έκδοση για αυτόν τον υπολογιστή: %1
+el.MemoFolder=φάκελος
+el.MemoIconAdd=Συντόμευση επιφάνειας εργασίας: θα δημιουργηθεί
+el.MemoIconKeep=Συντόμευση επιφάνειας εργασίας: μένει
+el.MemoIconRemove=Συντόμευση επιφάνειας εργασίας: θα αφαιρεθεί
+el.MemoNew=νέα εγκατάσταση
+el.MemoSame=επανεγκατάσταση %1
+el.MemoTitle=Πρόγραμμα:
+el.MemoUpdate=ενημέρωση %1 → %2
+el.SiaRunningAsk=Το %1 τρέχει αυτή τη στιγμή.%n%nΓια να το ενημερώσει, το Setup πρέπει πρώτα να το κλείσει. Παιχνίδια που είναι τώρα σε idling σταματούν· οι ρυθμίσεις και η πρόοδός σας μένουν αποθηκευμένες.%n%nΚλείσιμο τώρα και συνέχεια;
+el.SiaRunningCancelled=Το Setup ακυρώθηκε. Δεν άλλαξε τίποτα.
+el.SiaRunningFailed=Το %1 δεν μπόρεσε να κλείσει.%n%nΚλείστε το μόνοι σας και ξεκινήστε ξανά το Setup.
+el.UpdateCaption=Ενημέρωση
+el.UpdateFolder=Φάκελος:
+el.UpdateLine=Ενημέρωση %1 → %2
+el.UpdateReady=Το εγκατεστημένο πρόγραμμα θα ενημερωθεί στον τωρινό του φάκελο. Οι ρυθμίσεις και η πρόοδός σας μένουν όπως είναι.
+el.UpdateSame=Επανεγκατάσταση %1
+el.UpdateTasksLabel=Με τικ: η συντόμευση στην επιφάνεια εργασίας μένει (ή δημιουργείται). Χωρίς τικ: αφαιρείται.
 ru.SetupCode=ru
 ru.DesignCopied=Скопировано файлов: %1
 ru.DesignCopiedOne=Скопирован 1 файл

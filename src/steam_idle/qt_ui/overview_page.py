@@ -22,6 +22,7 @@ from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, hidden_
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
+from ..plain_text import capitals
 from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
@@ -581,7 +582,7 @@ class OverviewPage(QWidget):
         self.state_label.setText(self._state_text())
         self.reload_btn.setEnabled(not (snap and snap.loading))
         achievements = self.mode == ACHIEVEMENTS
-        self.card_done.title.setText(t("card_done_ach" if achievements else "card_done").upper())
+        self.card_done.title.setText(capitals(t("card_done_ach" if achievements else "card_done")))
         view = snap.view if snap else None
         if view is None or not view.rows:
             for card in self.cards:

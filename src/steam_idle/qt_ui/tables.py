@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import column_filter
 from ..config import Settings
+from ..plain_text import capitals
 from . import font_use, list_size, scrolling
 from .common import LIST_ZOOM, apply_scrolling, list_text_percent, list_zoom, plain, size_rows
 from .fast_table import FastTable
@@ -168,7 +169,7 @@ class StatCard(SimpleCardWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(16, 10, 16, 10)
         lay.setSpacing(2)
-        self.title = CaptionLabel(title.upper(), self)
+        self.title = CaptionLabel(capitals(title), self)
         self.value = TitleLabel("–", self)
         self.sub = CaptionLabel("", self)
         for w in (self.title, self.value, self.sub):

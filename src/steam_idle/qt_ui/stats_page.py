@@ -20,6 +20,7 @@ from .. import hidden_games, plans, price_target, stats_dashboard
 from ..i18n import decimal_comma
 from ..library import KIND_FAMILY, KIND_FREE
 from ..paid_desk import cash
+from ..plain_text import capitals
 from . import font_use
 from .click_away import ClickAway
 from .common import apply_scrolling, flow_row, in_background, list_text_percent, mnemonic_safe, plain, size_rows
@@ -58,7 +59,7 @@ class NumberCard(SimpleCardWidget):
         self.value = SubtitleLabel("–", self)
         self.sub = CaptionLabel("", self)
         self.sub.setWordWrap(True)
-        lay.addWidget(CaptionLabel(title.upper(), self))
+        lay.addWidget(CaptionLabel(capitals(title), self))
         lay.addWidget(self.value)
         lay.addWidget(self.sub)
         lay.addStretch(1)
