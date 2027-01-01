@@ -34,7 +34,7 @@ data class MdLine(val kind: String, val spans: List<Pair<String, String>>)
 /** Reads the project's change logs. Same rules as `src/steam_idle/changelog.py`, checked against `tests/fixtures/shared/changelog.json`. */
 object ChangeLogs {
     val files = linkedMapOf("shared" to "CHANGELOG.md", "python" to "CHANGELOG-Python.md", "flutter" to "CHANGELOG-Flutter.md", "mobile" to "CHANGELOG-Mobile.md")
-    private val languages = setOf("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el")
+    private val languages = setOf("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el", "bg")
     private val head = Regex("^## \\[(\\d{1,9}\\.\\d{1,9}\\.\\d{1,9})](.*)$")
     private val date = Regex("\\d{4}-\\d{2}-\\d{2}")
     private val testLine = Regex("^- \\*\\*[^*]{1,30}\\*\\*\\s*[:：]?\\s*\\+\\d")

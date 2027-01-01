@@ -20,6 +20,7 @@ Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
 Name: "cs"; MessagesFile: "compiler:Default.isl,compiler:Languages\Czech.isl"
 Name: "el"; MessagesFile: "compiler:Default.isl,setup_languages\el.isl"
+Name: "bg"; MessagesFile: "compiler:Default.isl,compiler:Languages\Bulgarian.isl"
 Name: "ru"; MessagesFile: "compiler:Default.isl,compiler:Languages\Russian.isl"
 Name: "uk"; MessagesFile: "compiler:Default.isl,compiler:Languages\Ukrainian.isl"
 Name: "ur"; MessagesFile: "compiler:Default.isl,setup_languages\ur.isl"
@@ -585,6 +586,35 @@ el.UpdateLine=Ενημέρωση %1 → %2
 el.UpdateReady=Το εγκατεστημένο πρόγραμμα θα ενημερωθεί στον τωρινό του φάκελο. Οι ρυθμίσεις και η πρόοδός σας μένουν όπως είναι.
 el.UpdateSame=Επανεγκατάσταση %1
 el.UpdateTasksLabel=Με τικ: η συντόμευση στην επιφάνεια εργασίας μένει (ή δημιουργείται). Χωρίς τικ: αφαιρείται.
+bg.SetupCode=bg
+bg.DesignCopied=Копирани са %1 файла
+bg.DesignCopiedOne=Копиран е 1 файл
+bg.Failed=%1 не можа да се инсталира (код %2).%n%nПодробности: %3
+bg.Installing=Инсталира се %1 …
+bg.KeepDesktopIcon=Запазване на прекия път на работния плот
+bg.LanguagesHint=Кои езици да знае програмата?
+bg.LanguagesMemo=Езици:
+bg.LanguagesText=Езикът на Вашия Windows е отметнат. Английският винаги го има. Другите можете да добавите по-късно в настройките на програмата.
+bg.LanguagesTitle=Езици
+bg.LaunchPython=Пускане на Steam Idle Automation
+bg.MemoArch=Издание за този компютър: %1
+bg.MemoFolder=папка
+bg.MemoIconAdd=Пряк път на работния плот: ще бъде създаден
+bg.MemoIconKeep=Пряк път на работния плот: остава
+bg.MemoIconRemove=Пряк път на работния плот: ще бъде премахнат
+bg.MemoNew=ново инсталиране
+bg.MemoSame=преинсталиране на %1
+bg.MemoTitle=Програма:
+bg.MemoUpdate=обновяване %1 → %2
+bg.SiaRunningAsk=%1 работи в момента.%n%nЗа да я обнови, програмата за инсталиране трябва първо да я затвори. Игрите, които сега трупат часове, спират; настройките и напредъкът Ви остават запазени.%n%nЗатваряне сега и продължаване?
+bg.SiaRunningCancelled=Инсталирането е отказано. Нищо не е променено.
+bg.SiaRunningFailed=%1 не можа да се затвори.%n%nМоля, затворете я сами и пуснете програмата за инсталиране отново.
+bg.UpdateCaption=Обновление
+bg.UpdateFolder=Папка:
+bg.UpdateLine=Обновяване %1 → %2
+bg.UpdateReady=Инсталираната програма ще се обнови в сегашната си папка. Настройките и напредъкът Ви остават каквито са.
+bg.UpdateSame=Преинсталиране на %1
+bg.UpdateTasksLabel=Отметнато: прекият път на работния плот остава (или се създава). Неотметнато: премахва се.
 ru.SetupCode=ru
 ru.DesignCopied=Скопировано файлов: %1
 ru.DesignCopiedOne=Скопирован 1 файл

@@ -112,7 +112,7 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 
 - **Say it or type it:** a microphone button on the overview opens the page. “Start Portal 2”, “Stop everything” and “12 games at once” work, and the PC finds the game even if the name was only half understood.
 - **First shown, then run:** you see what was heard and what the PC would do, and only your tap runs it. If you like, it runs after 3 seconds or only asks when unsure. Unlocking achievements always needs its own tap.
-- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 30 languages. The Android app gets no access to the microphone; the iPhone asks once.
+- **No new service, no costs:** the speech recognition of the phone listens, your PC understands the sentence, in 31 languages. The Android app gets no access to the microphone; the iPhone asks once.
 - **iPhone: also with Siri and Shortcuts:** “Command for GAMING-PC” asks for the sentence, repeats what it understood and then does it.
 
 ## Android app: rebuilt from the ground up in the Pixel look (2.5.0)

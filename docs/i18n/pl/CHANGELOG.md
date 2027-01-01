@@ -8,6 +8,11 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.9.3] – 2027-01-01
+
+### Nowość – Nowy język: bułgarski
+- **Kompletny od pierwszego dnia:** aplikacja na komputer, oba instalatory, obie aplikacje na telefon z poleceniami głosowymi, rozszerzenie przeglądarki, wtyczki, strona główna, wiki i każdy stary dziennik zmian. Liczba języków: 31.
+
 ## [3.9.2] – 2027-01-01
 
 ### Nowość – Nowy język: grecki

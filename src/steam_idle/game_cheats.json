@@ -693,6 +693,7 @@
       "ro": "🎮 Cheat-uri și text clar",
       "sv": "🎮 Fusk och klartext",
       "el": "🎮 Cheat και απλό κείμενο",
+      "bg": "🎮 Чийтове и ясен текст",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -728,6 +729,7 @@
       "ro": "Valori din salvări și cheat-uri",
       "sv": "Sparfilsvärden och fusk",
       "el": "Τιμές αποθηκεύσεων και cheat",
+      "bg": "Стойности в записите и чийтове",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -763,6 +765,7 @@
       "ro": "Schimbă salvările în cuvinte clare și caută cheat-urile pe care le are chiar jocul. Doar jocuri single-player offline.",
       "sv": "Ändra sparfiler i klartext och slå upp fusken som spelet själv har. Bara enspelarspel offline.",
       "el": "Αλλάξτε αποθηκεύσεις με απλά λόγια και δείτε τα cheat που έχει το ίδιο το παιχνίδι. Μόνο παιχνίδια ενός παίκτη εκτός σύνδεσης.",
+      "bg": "Променяйте записите с ясни думи и вижте чийтовете, които самата игра има. Само игри за един играч извън линия.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -798,6 +801,7 @@
       "ro": "Caută joc …",
       "sv": "Sök spel …",
       "el": "Αναζήτηση παιχνιδιού …",
+      "bg": "Търсене на игра …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -833,6 +837,7 @@
       "ro": "Doar jocurile mele",
       "sv": "Bara mina spel",
       "el": "Μόνο τα παιχνίδια μου",
+      "bg": "Само моите игри",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -868,6 +873,7 @@
       "ro": "Salvare",
       "sv": "Sparfil",
       "el": "Αποθήκευση παιχνιδιού",
+      "bg": "Запис",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -903,6 +909,7 @@
       "ro": "Pe acest PC nu s-a găsit nicio salvare. Pornește jocul o dată și salvează.",
       "sv": "Ingen sparfil hittades på den här datorn. Starta spelet en gång och spara.",
       "el": "Δεν βρέθηκε αποθήκευση σε αυτόν τον υπολογιστή. Ξεκινήστε το παιχνίδι μία φορά και αποθηκεύστε.",
+      "bg": "На този компютър няма намерен запис. Пуснете играта веднъж и запазете.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -938,6 +945,7 @@
       "ro": "Se caută salvări …",
       "sv": "Letar efter sparfiler …",
       "el": "Αναζήτηση αποθηκεύσεων …",
+      "bg": "Търсят се записи …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -973,6 +981,7 @@
       "ro": "Alege un joc în stânga.",
       "sv": "Välj ett spel till vänster.",
       "el": "Επιλέξτε ένα παιχνίδι αριστερά.",
+      "bg": "Изберете игра отляво.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -1008,6 +1017,7 @@
       "ro": "Valori",
       "sv": "Värden",
       "el": "Τιμές",
+      "bg": "Стойности",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -1043,6 +1053,7 @@
       "ro": "Cheat-uri gata făcute",
       "sv": "Färdiga fusk",
       "el": "Έτοιμα cheat",
+      "bg": "Готови чийтове",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1078,6 +1089,7 @@
       "ro": "Cheat-uri incluse în joc",
       "sv": "Fusk inbyggda i spelet",
       "el": "Cheat ενσωματωμένα στο παιχνίδι",
+      "bg": "Чийтове, вградени в играта",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1113,6 +1125,7 @@
       "ro": "Introdu asta",
       "sv": "Skriv in det här",
       "el": "Γράψτε αυτό",
+      "bg": "Въведете това",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1148,6 +1161,7 @@
       "ro": "Ce face",
       "sv": "Vad det gör",
       "el": "Τι κάνει",
+      "bg": "Какво прави",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1183,6 +1197,7 @@
       "ro": "Unde",
       "sv": "Var",
       "el": "Πού",
+      "bg": "Къде",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1218,6 +1233,7 @@
       "ro": "Copiază",
       "sv": "Kopiera",
       "el": "Αντιγραφή",
+      "bg": "Копиране",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1253,6 +1269,7 @@
       "ro": "Copiat: {code}",
       "sv": "Kopierat: {code}",
       "el": "Αντιγράφηκε: {code}",
+      "bg": "Копирано: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1288,6 +1305,7 @@
       "ro": "Pune o salvare gata făcută …",
       "sv": "Sätt in färdig sparfil …",
       "el": "Εισαγωγή έτοιμης αποθήκευσης …",
+      "bg": "Поставяне на готов запис …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1323,6 +1341,7 @@
       "ro": "Înlocuiești „{file}” cu fișierul ales? Întâi se face o copie a salvării tale actuale.",
       "sv": "Ersätta ”{file}” med den valda filen? Din nuvarande sparfil säkerhetskopieras först.",
       "el": "Αντικατάσταση του «{file}» με το επιλεγμένο αρχείο; Πρώτα δημιουργείται αντίγραφο ασφαλείας της τωρινής αποθήκευσης.",
+      "bg": "Замяна на „{file}“ с избрания файл? Първо се прави резервно копие на сегашния Ви запис.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1358,6 +1377,7 @@
       "ro": "Salvarea a fost pusă. Cea veche este în copiile de siguranță.",
       "sv": "Sparfilen är insatt. Din gamla finns bland säkerhetskopiorna.",
       "el": "Η αποθήκευση μπήκε. Η παλιά σας είναι στα αντίγραφα ασφαλείας.",
+      "bg": "Записът е поставен. Старият Ви е в резервните копия.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1393,6 +1413,7 @@
       "ro": "Salvează modificările",
       "sv": "Spara ändringar",
       "el": "Αποθήκευση αλλαγών",
+      "bg": "Запазване на промените",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1428,6 +1449,7 @@
       "ro": "Anulează",
       "sv": "Ångra",
       "el": "Αναίρεση",
+      "bg": "Отмяна",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1463,6 +1485,7 @@
       "ro": "Ultima copie de siguranță a fost restaurată.",
       "sv": "Den senaste säkerhetskopian återställdes.",
       "el": "Έγινε επαναφορά του τελευταίου αντιγράφου ασφαλείας.",
+      "bg": "Последното резервно копие е възстановено.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1498,6 +1521,7 @@
       "ro": "Încă nu există copie de siguranță pentru această salvare.",
       "sv": "Det finns ingen säkerhetskopia av den här sparfilen än.",
       "el": "Δεν υπάρχει ακόμη αντίγραφο ασφαλείας αυτής της αποθήκευσης.",
+      "bg": "Още няма резервно копие на този запис.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1533,6 +1557,7 @@
       "ro": "Vedere pentru experți",
       "sv": "Expertvy",
       "el": "Προβολή για ειδικούς",
+      "bg": "Експертен изглед",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1568,6 +1593,7 @@
       "ro": "Reîncarcă",
       "sv": "Läs in igen",
       "el": "Νέα φόρτωση",
+      "bg": "Презареждане",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1603,6 +1629,7 @@
       "ro": "Modificări nesalvate: {n}",
       "sv": "Osparade ändringar: {n}",
       "el": "Μη αποθηκευμένες αλλαγές: {n}",
+      "bg": "Незапазени промени: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1638,6 +1665,7 @@
       "ro": "Renunți la modificările nesalvate?",
       "sv": "Kasta de osparade ändringarna?",
       "el": "Απόρριψη των μη αποθηκευμένων αλλαγών;",
+      "bg": "Отхвърляне на незапазените промени?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1673,6 +1701,7 @@
       "ro": "Scrii aceste modificări în salvare?",
       "sv": "Skriva de här ändringarna till sparfilen?",
       "el": "Εγγραφή αυτών των αλλαγών στην αποθήκευση;",
+      "bg": "Записване на тези промени в записа?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1708,6 +1737,7 @@
       "ro": "Salvat. Salvarea veche a fost copiată.",
       "sv": "Sparat. Den gamla sparfilen säkerhetskopierades.",
       "el": "Αποθηκεύτηκε. Από την παλιά αποθήκευση έγινε αντίγραφο ασφαλείας.",
+      "bg": "Запазено. На стария запис е направено резервно копие.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1743,6 +1773,7 @@
       "ro": "Blocat: acest joc se joacă online. Salvările modificate ți-ar putea aduce blocarea contului.",
       "sv": "Låst: det här spelet spelas online. Ändrade sparfiler kan få ditt konto avstängt.",
       "el": "Κλειδωμένο: αυτό το παιχνίδι παίζεται σε σύνδεση. Αλλαγμένες αποθηκεύσεις μπορεί να οδηγήσουν σε αποκλεισμό του λογαριασμού σας.",
+      "bg": "Заключено: тази игра се играе онлайн. Променени записи биха могли да доведат до забрана на акаунта Ви.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1778,6 +1809,7 @@
       "ro": "Blocat: acest joc vine cu software antitrișare.",
       "sv": "Låst: det här spelet kommer med fuskskydd.",
       "el": "Κλειδωμένο: αυτό το παιχνίδι έχει λογισμικό anti-cheat.",
+      "bg": "Заключено: тази игра идва със софтуер срещу измами.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1813,6 +1845,7 @@
       "ro": "Jocul rulează. Închide-l întâi.",
       "sv": "Spelet körs. Avsluta det först.",
       "el": "Το παιχνίδι τρέχει. Κλείστε το πρώτα.",
+      "bg": "Играта работи. Моля, първо излезте от нея.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1848,6 +1881,7 @@
       "ro": "Introdu un număr între {min} și {max}.",
       "sv": "Ange ett tal från {min} till {max}.",
       "el": "Γράψτε έναν αριθμό από {min} έως {max}.",
+      "bg": "Моля, въведете число от {min} до {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -1883,6 +1917,7 @@
       "ro": "Această salvare nu poate fi arătată în cuvinte clare: {error}",
       "sv": "Den här sparfilen kan inte visas i klartext: {error}",
       "el": "Αυτή η αποθήκευση δεν μπορεί να εμφανιστεί με απλά λόγια: {error}",
+      "bg": "Този запис не може да се покаже с ясни думи: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -1918,6 +1953,7 @@
       "ro": "Verificarea de după scriere a eșuat. Salvarea ta veche a fost pusă la loc.",
       "sv": "Kontrollen efter skrivningen misslyckades. Din gamla sparfil lades tillbaka.",
       "el": "Ο έλεγχος μετά την εγγραφή απέτυχε. Επανήλθε η παλιά σας αποθήκευση.",
+      "bg": "Проверката след записването не мина. Старият Ви запис е върнат.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -1953,6 +1989,7 @@
       "ro": "Jocul a schimbat între timp acest fișier. Reîncarcă te rog.",
       "sv": "Spelet har ändrat den här filen under tiden. Läs in igen.",
       "el": "Το παιχνίδι άλλαξε στο μεταξύ αυτό το αρχείο. Φορτώστε το ξανά.",
+      "bg": "Междувременно играта е променила този файл. Моля, презаредете.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -1988,6 +2025,7 @@
       "ro": "Dacă Steam Cloud întreabă la următoarea pornire, alege fișierele locale.",
       "sv": "Om Steam Cloud frågar vid nästa start, välj de lokala filerna.",
       "el": "Αν το Steam Cloud ρωτήσει στην επόμενη έναρξη, επιλέξτε τα τοπικά αρχεία.",
+      "bg": "Ако Steam Cloud пита при следващото пускане, изберете локалните файлове.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -2023,6 +2061,7 @@
       "ro": "Neîncercat încă în jocul pornit. Dacă ceva arată greșit, folosește Anulează.",
       "sv": "Inte provat i spelet medan det körs än. Ser något fel ut, använd Ångra.",
       "el": "Δεν δοκιμάστηκε ακόμη στο παιχνίδι που τρέχει. Αν κάτι φαίνεται λάθος, χρησιμοποιήστε την Αναίρεση.",
+      "bg": "Още не е изпробвано в работещата игра. Ако нещо изглежда нередно, ползвайте „Отмяна“.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -2058,6 +2097,7 @@
       "ro": "Propune un joc",
       "sv": "Föreslå ett spel",
       "el": "Πρόταση παιχνιδιού",
+      "bg": "Предлагане на игра",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -2093,6 +2133,7 @@
       "ro": "Nu a mers: {error}",
       "sv": "Det fungerade inte: {error}",
       "el": "Δεν πέτυχε: {error}",
+      "bg": "Това не се получи: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -2128,6 +2169,7 @@
       "ro": "Max",
       "sv": "Max",
       "el": "Μέγ.",
+      "bg": "Макс.",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -2163,6 +2205,7 @@
       "ro": "Avansat",
       "sv": "Avancerat",
       "el": "Για προχωρημένους",
+      "bg": "Разширени",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -2198,6 +2241,7 @@
       "ro": "„Editează salvarea” deschide întâi această vedere când jocul este recunoscut",
       "sv": "”Redigera sparfil” öppnar den här vyn först när spelet stöds",
       "el": "Το «Επεξεργασία αποθήκευσης» ανοίγει πρώτα αυτή την προβολή όταν το παιχνίδι υποστηρίζεται",
+      "bg": "„Редактиране на запис“ първо отваря този изглед, когато играта се поддържа",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2233,6 +2277,7 @@
       "ro": "Arată modificările și întreabă înainte de scriere",
       "sv": "Lista ändringarna och fråga innan de skrivs",
       "el": "Εμφάνιση των αλλαγών και ερώτηση πριν από την εγγραφή",
+      "bg": "Показване на промените и питане преди записване",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2268,6 +2313,7 @@
       "ro": "Citește din nou fișierul după scriere și compară-l",
       "sv": "Läs filen igen efter skrivningen och jämför den",
       "el": "Νέα ανάγνωση του αρχείου μετά την εγγραφή και σύγκριση",
+      "bg": "Ново прочитане на файла след записването и сравняване",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2303,6 +2349,7 @@
       "ro": "Permite doar valori pe care jocul le suportă",
       "sv": "Tillåt bara värden som spelet klarar",
       "el": "Να επιτρέπονται μόνο τιμές που αντέχει το παιχνίδι",
+      "bg": "Допускане само на стойности, с които играта се справя",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2338,6 +2385,7 @@
       "ro": "Nu scrie cât timp rulează jocul",
       "sv": "Skriv inte medan spelet körs",
       "el": "Καμία εγγραφή όσο τρέχει το παιχνίδι",
+      "bg": "Без записване, докато играта работи",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2373,6 +2421,7 @@
       "ro": "Scrie numerele mari cu separatori",
       "sv": "Skriv stora tal med avgränsare",
       "el": "Μεγάλοι αριθμοί με διαχωριστικά",
+      "bg": "Изписване на големите числа с разделители",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2408,6 +2457,7 @@
       "ro": "Descrieri de jocuri proprii (fișier JSON)",
       "sv": "Egna spelbeskrivningar (JSON-fil)",
       "el": "Δικές μου περιγραφές παιχνιδιών (αρχείο JSON)",
+      "bg": "Собствени описания на игри (файл JSON)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2443,6 +2493,7 @@
       "ro": "Alege …",
       "sv": "Välj …",
       "el": "Επιλογή …",
+      "bg": "Избиране …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2478,6 +2529,7 @@
       "ro": "Sărit din fișierul tău: {error}",
       "sv": "Överhoppat från din egen fil: {error}",
       "el": "Παραλείφθηκε από το δικό σας αρχείο: {error}",
+      "bg": "Прескочено от собствения Ви файл: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2513,6 +2565,7 @@
       "ro": "Bani",
       "sv": "Pengar",
       "el": "Χρήματα",
+      "bg": "Пари",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2548,6 +2601,7 @@
       "ro": "Puncte de experiență",
       "sv": "Erfarenhetspoäng",
       "el": "Πόντοι εμπειρίας",
+      "bg": "Точки опит",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2583,6 +2637,7 @@
       "ro": "Abilitate: mărfuri periculoase (ADR)",
       "sv": "Färdighet: farligt gods (ADR)",
       "el": "Δεξιότητα: επικίνδυνα εμπορεύματα (ADR)",
+      "bg": "Умение: опасни товари (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2618,6 +2673,7 @@
       "ro": "Abilitate: distanțe lungi",
       "sv": "Färdighet: långdistans",
       "el": "Δεξιότητα: μεγάλες αποστάσεις",
+      "bg": "Умение: дълги разстояния",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2653,6 +2709,7 @@
       "ro": "Abilitate: marfă de mare valoare",
       "sv": "Färdighet: värdefull last",
       "el": "Δεξιότητα: φορτίο υψηλής αξίας",
+      "bg": "Умение: ценни товари",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2688,6 +2745,7 @@
       "ro": "Abilitate: marfă fragilă",
       "sv": "Färdighet: ömtålig last",
       "el": "Δεξιότητα: εύθραυστο φορτίο",
+      "bg": "Умение: чупливи товари",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2723,6 +2781,7 @@
       "ro": "Abilitate: livrare la timp",
       "sv": "Färdighet: brådskande leverans",
       "el": "Δεξιότητα: επείγουσα παράδοση",
+      "bg": "Умение: спешни доставки",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2758,6 +2817,7 @@
       "ro": "Abilitate: condus economic",
       "sv": "Färdighet: sparsam körning",
       "el": "Δεξιότητα: οικονομική οδήγηση",
+      "bg": "Умение: икономично шофиране",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -2793,6 +2853,7 @@
       "ro": "Prăjituri în bancă",
       "sv": "Kakor på banken",
       "el": "Μπισκότα στην τράπεζα",
+      "bg": "Бисквитки в банката",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -2828,6 +2889,7 @@
       "ro": "Fulgi cerești",
       "sv": "Himmelska chips",
       "el": "Ουράνια τσιπς",
+      "bg": "Небесни чипове",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -2863,6 +2925,7 @@
       "ro": "Bulgări de zahăr",
       "sv": "Sockerklumpar",
       "el": "Κύβοι ζάχαρης",
+      "bg": "Бучки захар",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -2898,6 +2961,7 @@
       "ro": "Sfere de mana",
       "sv": "Manaklot",
       "el": "Σφαίρες μάνα",
+      "bg": "Сфери мана",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -2933,6 +2997,7 @@
       "ro": "Focuri trase",
       "sv": "Avlossade skott",
       "el": "Πυροβολισμοί",
+      "bg": "Произведени изстрели",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -2968,6 +3033,7 @@
       "ro": "Cartușe ejectate",
       "sv": "Utkastade hylsor",
       "el": "Κάλυκες που εκτινάχθηκαν",
+      "bg": "Изхвърлени гилзи",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -3003,6 +3069,7 @@
       "ro": "Uși sparte cu piciorul",
       "sv": "Insparkade dörrar",
       "el": "Πόρτες που έσπασαν με κλοτσιά",
+      "bg": "Изритани врати",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -3038,6 +3105,7 @@
       "ro": "Țigări fumate",
       "sv": "Rökta cigaretter",
       "el": "Τσιγάρα που καπνίστηκαν",
+      "bg": "Изпушени цигари",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -3073,6 +3141,7 @@
       "ro": "Runde câștigate",
       "sv": "Vunna rundor",
       "el": "Γύροι που κερδήθηκαν",
+      "bg": "Спечелени рундове",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -3108,6 +3177,7 @@
       "ro": "Bere băută (ml)",
       "sv": "Drucken öl (ml)",
       "el": "Μπίρα που ήπιατε (ml)",
+      "bg": "Изпита бира (мл)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -3143,6 +3213,7 @@
       "ro": "Câștig total",
       "sv": "Total vinst",
       "el": "Συνολικά κέρδη",
+      "bg": "Обща печалба",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -3178,6 +3249,7 @@
       "ro": "{what}: +{x}",
       "sv": "{what}: +{x}",
       "el": "{what}: +{x}",
+      "bg": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -3213,6 +3285,7 @@
       "ro": "Toate abilitățile de condus la maximum",
       "sv": "Alla körfärdigheter på max",
       "el": "Όλες οι δεξιότητες οδήγησης στο μέγιστο",
+      "bg": "Всички шофьорски умения на максимум",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -3248,6 +3321,7 @@
       "ro": "Repară complet camionul, remorca și marfa",
       "sv": "Reparera lastbil, släp och last helt",
       "el": "Πλήρης επισκευή φορτηγού, ρυμουλκούμενου και φορτίου",
+      "bg": "Пълен ремонт на камиона, ремаркето и товара",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -3283,6 +3357,7 @@
       "ro": "Umple rezervorul",
       "sv": "Fyll tanken",
       "el": "Γέμισμα του ρεζερβουάρ",
+      "bg": "Пълнене на резервоара",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -3318,6 +3393,7 @@
       "ro": "Potul brutarului: de 1.000 de ori mai multe prăjituri și 100 de bulgări de zahăr",
       "sv": "Bagarens jackpot: 1 000 gånger fler kakor och 100 sockerklumpar",
       "el": "Τζακ ποτ του φούρναρη: 1.000 φορές τα μπισκότα και 100 κύβοι ζάχαρης",
+      "bg": "Джакпотът на пекаря: 1000 пъти повече бисквитки и 100 бучки захар",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -3353,6 +3429,7 @@
       "ro": "Viață, armură și muniție la maximum",
       "sv": "Full hälsa, rustning och ammunition",
       "el": "Πλήρης υγεία, πανοπλία και πυρομαχικά",
+      "bg": "Пълно здраве, броня и муниции",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -3388,6 +3465,7 @@
       "ro": "Viață și armură la maximum",
       "sv": "Full hälsa och rustning",
       "el": "Πλήρης υγεία και πανοπλία",
+      "bg": "Пълно здраве и броня",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -3423,6 +3501,7 @@
       "ro": "Set de arme 1 (simplu)",
       "sv": "Vapenuppsättning 1 (enkel)",
       "el": "Σετ όπλων 1 (απλό)",
+      "bg": "Комплект оръжия 1 (прост)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -3458,6 +3537,7 @@
       "ro": "Set de arme 2 (mai bun)",
       "sv": "Vapenuppsättning 2 (bättre)",
       "el": "Σετ όπλων 2 (καλύτερο)",
+      "bg": "Комплект оръжия 2 (по-добър)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -3493,6 +3573,7 @@
       "ro": "Elimină nivelul de urmărire",
       "sv": "Tar bort efterlysningsnivån",
       "el": "Αφαιρεί το επίπεδο καταζήτησης",
+      "bg": "Премахва нивото на издирване",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -3528,6 +3609,7 @@
       "ro": "Crește nivelul de urmărire",
       "sv": "Höjer efterlysningsnivån",
       "el": "Ανεβάζει το επίπεδο καταζήτησης",
+      "bg": "Повишава нивото на издирване",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -3563,6 +3645,7 @@
       "ro": "Schimbă vremea",
       "sv": "Byter väder",
       "el": "Αλλάζει τον καιρό",
+      "bg": "Сменя времето",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3598,6 +3681,7 @@
       "ro": "Aduce un elicopter",
       "sv": "Skapar en helikopter",
       "el": "Εμφανίζει ένα ελικόπτερο",
+      "bg": "Създава хеликоптер",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3633,6 +3717,7 @@
       "ro": "+{x} bani",
       "sv": "+{x} pengar",
       "el": "+{x} χρήματα",
+      "bg": "+{x} пари",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -3668,6 +3753,7 @@
       "ro": "Deblochează toate clădirile-recompensă",
       "sv": "Låser upp alla belöningsbyggnader",
       "el": "Ξεκλειδώνει όλα τα κτίρια επιβράβευσης",
+      "bg": "Отключва всички сгради награди",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -3703,6 +3789,7 @@
       "ro": "Clădirile nu au nevoie de curent",
       "sv": "Byggnader behöver ingen el",
       "el": "Τα κτίρια δεν χρειάζονται ρεύμα",
+      "bg": "Сградите не се нуждаят от ток",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -3738,6 +3825,7 @@
       "ro": "Clădirile nu au nevoie de apă",
       "sv": "Byggnader behöver inget vatten",
       "el": "Τα κτίρια δεν χρειάζονται νερό",
+      "bg": "Сградите не се нуждаят от вода",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -3773,6 +3861,7 @@
       "ro": "Invincibil",
       "sv": "Oövervinnerlig",
       "el": "Άτρωτος",
+      "bg": "Неуязвимост",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -3808,6 +3897,7 @@
       "ro": "Zbor prin pereți (introdu din nou ca să oprești)",
       "sv": "Flyg genom väggar (skriv in igen för att stänga av)",
       "el": "Πτήση μέσα από τοίχους (γράψτε το ξανά για απενεργοποίηση)",
+      "bg": "Летене през стени (въведете отново, за да го изключите)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -3843,6 +3933,7 @@
       "ro": "Adaugă 1.000 de aur; numărul de la final este suma",
       "sv": "Ger 1 000 guld; talet på slutet är mängden",
       "el": "Προσθέτει 1.000 χρυσά· ο αριθμός στο τέλος είναι το ποσό",
+      "bg": "Добавя 1000 злато; числото накрая е количеството",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -3878,6 +3969,7 @@
       "ro": "Adaugă 1.000 de capace; numărul de la final este suma",
       "sv": "Ger 1 000 kapsyler; talet på slutet är mängden",
       "el": "Προσθέτει 1.000 καπάκια μπουκαλιών· ο αριθμός στο τέλος είναι το ποσό",
+      "bg": "Добавя 1000 капачки; числото накрая е количеството",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -3913,6 +4005,7 @@
       "ro": "Toate armele și muniția",
       "sv": "Alla vapen och all ammunition",
       "el": "Όλα τα όπλα και τα πυρομαχικά",
+      "bg": "Всички оръжия и муниции",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -3948,6 +4041,7 @@
       "ro": "Deblochează alte cheat-uri: ține Shift și dă clic pe un Sim sau un obiect",
       "sv": "Låser upp fler fusk: håll ned Skift och klicka på en sim eller ett föremål",
       "el": "Ξεκλειδώνει κι άλλα cheat: κρατήστε Shift και κάντε κλικ σε ένα Sim ή αντικείμενο",
+      "bg": "Отключва още чийтове: задръжте Shift и щракнете върху сим или предмет",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -3983,6 +4077,7 @@
       "ro": "Pornește consola pentru dezvoltatori",
       "sv": "Slår på utvecklarkonsolen",
       "el": "Ενεργοποιεί την κονσόλα προγραμματιστή",
+      "bg": "Включва конзолата за разработчици",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -4018,6 +4113,7 @@
       "ro": "Permite cheat-uri; introdu asta întâi",
       "sv": "Tillåter fusk; skriv in det här först",
       "el": "Επιτρέπει cheat· γράψτε το πρώτο",
+      "bg": "Позволява чийтове; първо въведете това",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -4053,6 +4149,7 @@
       "ro": "Mută camera în oraș; apoi Ctrl+F9 aduce camionul acolo",
       "sv": "Flyttar kameran till staden; Ctrl+F9 tar sedan dit lastbilen",
       "el": "Μετακινεί την κάμερα στην πόλη· το Ctrl+F9 φέρνει μετά εκεί το φορτηγό",
+      "bg": "Мести камерата до града; после Ctrl+F9 докарва камиона там",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -4088,6 +4185,7 @@
       "ro": "Setează ora din zi, aici ora 12",
       "sv": "Ställer in tiden på dygnet, här klockan 12",
       "el": "Ορίζει την ώρα της μέρας, εδώ 12",
+      "bg": "Задава часа от деня, тук 12 часа",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -4123,6 +4221,7 @@
       "ro": "Vreme bună",
       "sv": "Fint väder",
       "el": "Καλός καιρός",
+      "bg": "Хубаво време",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -4158,6 +4257,7 @@
       "ro": "Viteza jocului, aici dublă; 1 este normal",
       "sv": "Spelets hastighet, här dubbel; 1 är normalt",
       "el": "Ταχύτητα παιχνιδιού, εδώ διπλή· το 1 είναι κανονική",
+      "bg": "Скорост на играта, тук двойна; 1 е нормална",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -4193,6 +4293,7 @@
       "ro": "Deblochează: {x}",
       "sv": "Låser upp: {x}",
       "el": "Ξεκλειδώνει: {x}",
+      "bg": "Отключва: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -4228,6 +4329,7 @@
       "ro": "Nu se poate dezvolta niciun leac",
       "sv": "Inget botemedel kan utvecklas",
       "el": "Δεν μπορεί να αναπτυχθεί καμία θεραπεία",
+      "bg": "Не може да се разработи лек",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -4263,6 +4365,7 @@
       "ro": "Guvernele nu observă niciodată molima",
       "sv": "Regeringarna märker aldrig pesten",
       "el": "Οι κυβερνήσεις δεν αντιλαμβάνονται ποτέ την επιδημία",
+      "bg": "Правителствата никога не забелязват чумата",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -4298,6 +4401,7 @@
       "ro": "Puncte ADN nelimitate",
       "sv": "Obegränsat med DNA-poäng",
       "el": "Απεριόριστοι πόντοι DNA",
+      "bg": "Неограничени ДНК точки",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -4333,6 +4437,7 @@
       "ro": "Avans: molima se dezvoltă mai repede",
       "sv": "Försprång: pesten utvecklas snabbare",
       "el": "Προβάδισμα: η επιδημία εξελίσσεται πιο γρήγορα",
+      "bg": "Преднина: чумата се развива по-бързо",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -4368,6 +4473,7 @@
       "ro": "Amestecă abilitățile din arborele evoluției",
       "sv": "Byter plats på förmågorna i evolutionsträdet",
       "el": "Ανακατεύει τις ικανότητες στο δέντρο εξέλιξης",
+      "bg": "Размества способностите в дървото на еволюцията",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -4403,6 +4509,7 @@
       "ro": "Începe cu 5 evoluții aleatorii",
       "sv": "Startar med 5 slumpvisa evolutioner",
       "el": "Ξεκινά με 5 τυχαίες εξελίξεις",
+      "bg": "Започва с 5 случайни еволюции",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -4438,6 +4545,7 @@
       "ro": "Începe în două țări deodată",
       "sv": "Startar i två länder samtidigt",
       "el": "Ξεκινά σε δύο χώρες ταυτόχρονα",
+      "bg": "Започва в две държави едновременно",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -4473,6 +4581,7 @@
       "ro": "Deschide meniul de depanare (doar versiunea web)",
       "sv": "Öppnar felsökningsmenyn (bara webbversionen)",
       "el": "Ανοίγει το μενού debug (μόνο στην έκδοση ιστού)",
+      "bg": "Отваря менюто за отстраняване на грешки (само в уеб версията)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -4508,6 +4617,7 @@
       "ro": "Consolă",
       "sv": "Konsol",
       "el": "Κονσόλα",
+      "bg": "Конзола",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -4543,6 +4653,7 @@
       "ro": "Steam: clic dreapta pe joc → Proprietăți → Opțiuni de lansare",
       "sv": "Steam: högerklicka på spelet → Egenskaper → Startalternativ",
       "el": "Steam: δεξί κλικ στο παιχνίδι → Ιδιότητες → Επιλογές εκκίνησης",
+      "bg": "Steam: десен бутон върху играта → „Свойства“ → „Опции за стартиране“",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -4578,6 +4689,7 @@
       "ro": "În config.cfg din folderul „Euro Truck Simulator 2” sau „American Truck Simulator” din documentele tale",
       "sv": "I config.cfg i mappen ”Euro Truck Simulator 2” eller ”American Truck Simulator” bland dina dokument",
       "el": "Στο config.cfg, στον φάκελο «Euro Truck Simulator 2» ή «American Truck Simulator» στα έγγραφά σας",
+      "bg": "В config.cfg в папката „Euro Truck Simulator 2“ или „American Truck Simulator“ в документите Ви",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -4613,6 +4725,7 @@
       "ro": "Formează pe telefonul din joc",
       "sv": "Ring på telefonen i spelet",
       "el": "Καλέστε από το τηλέφωνο μέσα στο παιχνίδι",
+      "bg": "Набиране на телефона в играта",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -4648,6 +4761,7 @@
       "ro": "Fereastra de cheat-uri: {keys}",
       "sv": "Fuskfönster: {keys}",
       "el": "Παράθυρο cheat: {keys}",
+      "bg": "Прозорец за чийтове: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -4683,6 +4797,7 @@
       "ro": "Consolă: {keys}",
       "sv": "Konsol: {keys}",
       "el": "Κονσόλα: {keys}",
+      "bg": "Конзола: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -4718,6 +4833,7 @@
       "ro": "Seiful (de la 10 monede)",
       "sv": "The Vault (från 10 user coins)",
       "el": "The Vault (από 10 νομίσματα χρήστη)",
+      "bg": "The Vault (от 10 потребителски монети)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -4753,6 +4869,7 @@
       "ro": "Seiful secretelor (de la 50 de diamante)",
       "sv": "Vault of Secrets (från 50 diamanter)",
       "el": "Vault of Secrets (από 50 διαμάντια)",
+      "bg": "Vault of Secrets (от 50 диаманта)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -4788,6 +4905,7 @@
       "ro": "Camera timpului",
       "sv": "Chamber of Time",
       "el": "Chamber of Time",
+      "bg": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -4823,6 +4941,7 @@
       "ro": "Alegerea cheat-urilor la începerea unui joc nou",
       "sv": "Fuskval när ett nytt spel startas",
       "el": "Επιλογή cheat στην αρχή νέου παιχνιδιού",
+      "bg": "Избор на чийтове при започване на нова игра",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -4858,6 +4977,7 @@
       "ro": "Adaugă la sfârșitul numelui brutăriei",
       "sv": "Lägg till det i slutet av bageriets namn",
       "el": "Προσθέστε το στο τέλος του ονόματος του φούρνου",
+      "bg": "Добавете го в края на името на пекарната",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -4893,6 +5013,7 @@
       "ro": "Cheat-urile opresc realizările.",
       "sv": "Fusk stänger av prestationer.",
       "el": "Τα cheat απενεργοποιούν τα επιτεύγματα.",
+      "bg": "Чийтовете изключват постиженията.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -4928,6 +5049,7 @@
       "ro": "Închide jocul înainte să schimbi o salvare, apoi încarcă exact acea salvare.",
       "sv": "Avsluta spelet innan du ändrar en sparfil, och läs sedan in just den sparfilen.",
       "el": "Κλείστε το παιχνίδι πριν αλλάξετε μια αποθήκευση, και μετά φορτώστε ακριβώς αυτή την αποθήκευση.",
+      "bg": "Излезте от играта, преди да промените запис, после заредете точно този запис.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -4963,6 +5085,7 @@
       "ro": "Primele patru se deblochează dacă învingi cu fiecare tip de molimă pe Normal, celelalte pe Mega Brutal. Fără scoruri și realizări când folosești cheat-uri.",
       "sv": "De fyra första låses upp genom att vinna med varje pesttyp på Normal, de andra på Mega Brutal. Inga poäng eller prestationer med fusk.",
       "el": "Τα πρώτα τέσσερα ξεκλειδώνονται με νίκη με κάθε είδος επιδημίας στο Normal, τα άλλα στο Mega Brutal. Χωρίς σκορ ή επιτεύγματα με cheat.",
+      "bg": "Първите четири се отключват с победа с всеки вид чума на Normal, другите на Mega Brutal. С чийтове няма резултати и постижения.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -4998,6 +5121,7 @@
       "ro": "Se pot schimba doar sferele. Stelele, lunile și demonii sunt comparați online, așa că rămân neatinși.",
       "sv": "Bara klot kan ändras. Stjärnor, månar och demoner jämförs online, så de lämnas orörda.",
       "el": "Αλλάζουν μόνο οι σφαίρες. Αστέρια, φεγγάρια και δαίμονες συγκρίνονται σε σύνδεση, οπότε μένουν ανέγγιχτα.",
+      "bg": "Могат да се променят само сферите. Звездите, луните и демоните се сравняват онлайн, затова остават недокоснати.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -5033,6 +5157,7 @@
       "ro": "Valorile din această salvare nu sunt descifrate încă. Poți pune în schimb o salvare gata făcută de pe internet, de exemplu cu tot echipamentul.",
       "sv": "Värdena i den här sparfilen är inte avkodade än. Du kan i stället sätta in en färdig sparfil från internet, till exempel med all utrustning.",
       "el": "Οι τιμές σε αυτή την αποθήκευση δεν έχουν αποκωδικοποιηθεί ακόμη. Μπορείτε αντί γι’ αυτό να βάλετε μια έτοιμη αποθήκευση από το διαδίκτυο, για παράδειγμα με όλο τον εξοπλισμό.",
+      "bg": "Стойностите в този запис още не са разшифровани. Вместо това можете да поставите готов запис от интернет, например с цялата екипировка.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -5068,6 +5193,7 @@
       "ro": "Salvează o dată propriul joc, apoi înlocuiește-l cu o salvare gata făcută. Fișierul care se termină în 00 este salvarea automată.",
       "sv": "Spara ditt eget spel en gång först och ersätt det sedan med en färdig sparfil. Filen som slutar på 00 är autosparningen.",
       "el": "Αποθηκεύστε πρώτα μία φορά το δικό σας παιχνίδι, και μετά αντικαταστήστε το με μια έτοιμη αποθήκευση. Το αρχείο που τελειώνει σε 00 είναι η αυτόματη αποθήκευση.",
+      "bg": "Първо запазете веднъж собствената си игра, после я заменете с готов запис. Файлът, който завършва на 00, е автоматичният запис.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -5103,6 +5229,7 @@
       "ro": "Acest joc nu are cheat-uri proprii. Există doar trainere de la terți, pe care această aplicație nu le oferă.",
       "sv": "Det här spelet har inga egna fusk. Det finns bara trainers från tredje part, som den här appen inte erbjuder.",
       "el": "Αυτό το παιχνίδι δεν έχει δικά του cheat. Υπάρχουν μόνο trainer από τρίτους, που αυτή η εφαρμογή δεν προσφέρει.",
+      "bg": "Тази игра няма собствени чийтове. Има само тренери от трети страни, които това приложение не предлага.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -5138,6 +5265,7 @@
       "ro": "Unele coduri blochează anumite realizări până încarci din nou o salvare.",
       "sv": "Vissa koder blockerar enskilda prestationer tills du läser in en sparfil igen.",
       "el": "Μερικοί κωδικοί αποκλείουν επιμέρους επιτεύγματα μέχρι να φορτώσετε ξανά μια αποθήκευση.",
+      "bg": "Някои кодове блокират отделни постижения, докато не заредите отново запис.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -5173,6 +5301,7 @@
       "ro": "Deschiderea meniului de depanare aduce realizarea din umbră „Cheated cookies taste awful”.",
       "sv": "Att öppna felsökningsmenyn ger skuggprestationen ”Cheated cookies taste awful”.",
       "el": "Το άνοιγμα του μενού debug δίνει το σκιώδες επίτευγμα «Cheated cookies taste awful».",
+      "bg": "Отварянето на менюто за отстраняване на грешки носи скритото постижение „Cheated cookies taste awful“.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -5208,6 +5337,7 @@
       "ro": "Mod",
       "sv": "Mod",
       "el": "Mod",
+      "bg": "Модификация",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -5243,6 +5373,7 @@
       "ro": "Instalat: versiunea {v}",
       "sv": "Installerad: version {v}",
       "el": "Εγκατεστημένο: έκδοση {v}",
+      "bg": "Инсталирана: версия {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -5278,6 +5409,7 @@
       "ro": "Neinstalat",
       "sv": "Inte installerad",
       "el": "Μη εγκατεστημένο",
+      "bg": "Не е инсталирана",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -5313,6 +5445,7 @@
       "ro": "Cea mai nouă versiune: {v}",
       "sv": "Nyaste versionen: {v}",
       "el": "Νεότερη έκδοση: {v}",
+      "bg": "Най-нова версия: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -5348,6 +5481,7 @@
       "ro": "Instalează modul",
       "sv": "Installera modden",
       "el": "Εγκατάσταση mod",
+      "bg": "Инсталиране на модификацията",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -5383,6 +5517,7 @@
       "ro": "Actualizează modul",
       "sv": "Uppdatera modden",
       "el": "Ενημέρωση mod",
+      "bg": "Обновяване на модификацията",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -5418,6 +5553,7 @@
       "ro": "Elimină modul",
       "sv": "Ta bort modden",
       "el": "Αφαίρεση mod",
+      "bg": "Премахване на модификацията",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -5453,6 +5589,7 @@
       "ro": "Pagina proiectului",
       "sv": "Projektsida",
       "el": "Σελίδα έργου",
+      "bg": "Страница на проекта",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -5488,6 +5625,7 @@
       "ro": "Descarci „{name}” {v} de pe GitHub ({repo}) și îl instalezi în joc?",
       "sv": "Hämta ”{name}” {v} från GitHub ({repo}) och installera den i spelet?",
       "el": "Λήψη του «{name}» {v} από το GitHub ({repo}) και εγκατάσταση στο παιχνίδι;",
+      "bg": "Изтегляне на „{name}“ {v} от GitHub ({repo}) и инсталиране в играта?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -5523,6 +5661,7 @@
       "ro": "Elimini „{name}” din joc?",
       "sv": "Ta bort ”{name}” från spelet?",
       "el": "Αφαίρεση του «{name}» από το παιχνίδι;",
+      "bg": "Премахване на „{name}“ от играта?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -5558,6 +5697,7 @@
       "ro": "Instalat. Pornește jocul și apasă {key}.",
       "sv": "Installerad. Starta spelet och tryck på {key}.",
       "el": "Εγκαταστάθηκε. Ξεκινήστε το παιχνίδι και πατήστε {key}.",
+      "bg": "Инсталирана. Пуснете играта и натиснете {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -5593,6 +5733,7 @@
       "ro": "Modul a fost eliminat.",
       "sv": "Modden togs bort.",
       "el": "Το mod αφαιρέθηκε.",
+      "bg": "Модификацията е премахната.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -5628,6 +5769,7 @@
       "ro": "Folderul jocului nu a fost găsit. Este jocul instalat?",
       "sv": "Spelmappen hittades inte. Är spelet installerat?",
       "el": "Ο φάκελος του παιχνιδιού δεν βρέθηκε. Είναι εγκατεστημένο το παιχνίδι;",
+      "bg": "Папката на играта не е намерена. Инсталирана ли е играта?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -5663,6 +5805,7 @@
       "ro": "Acest mod poate fi instalat doar pe Windows.",
       "sv": "Den här modden kan bara installeras i Windows.",
       "el": "Αυτό το mod εγκαθίσταται μόνο σε Windows.",
+      "bg": "Тази модификация може да се инсталира само на Windows.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -5698,6 +5841,7 @@
       "ro": "Așteaptă puțin …",
       "sv": "Vänta …",
       "el": "Περιμένετε …",
+      "bg": "Моля, изчакайте …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -5733,6 +5877,7 @@
       "ro": "Caută pe GitHub versiuni noi ale modurilor când se deschide un joc",
       "sv": "Leta efter nya moddversioner på GitHub när ett spel öppnas",
       "el": "Αναζήτηση νέων εκδόσεων mod στο GitHub όταν ανοίγει ένα παιχνίδι",
+      "bg": "Търсене на нови версии на модификациите в GitHub при отваряне на игра",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -5768,6 +5913,7 @@
       "ro": "Meniu de mod cu ajutor de memorare, cheat-uri, reguli proprii și grafică până la 8K. Rundele cu cheat-uri nu contează nici pentru clasament, nici pentru realizări.",
       "sv": "Moddmeny med minneshjälp, fusk, egna regler och grafik upp till 8K. Omgångar med fusk räknas varken för topplistan eller för prestationer.",
       "el": "Μενού mod με βοήθημα μνήμης, cheat, δικούς σας κανόνες και γραφικά έως 8K. Παρτίδες με cheat δεν μετρούν ούτε για την κατάταξη ούτε για επιτεύγματα.",
+      "bg": "Меню на модификацията с помощ за паметта, чийтове, собствени правила и графика до 8K. Игрите с чийтове не се броят нито за класацията, нито за постижения.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

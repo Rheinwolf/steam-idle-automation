@@ -8,6 +8,11 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 - 📱 [Telefonappen](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andra datorprogrammet, avslutat med v2.2.8
 
+## [3.9.3] – 2027-01-01
+
+### Tillagt – Nytt språk: bulgariska
+- **Komplett från första dagen:** datorappen, båda Setup-filerna, båda telefonapparna med sina röstkommandon, webbläsartillägget, insticksprogrammen, förstasidan, wikin och alla gamla ändringsloggar. Nu finns det 31 språk.
+
 ## [3.9.2] – 2027-01-01
 
 ### Tillagt – Nytt språk: grekiska

@@ -9,7 +9,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 |---|---|---|
 | `api_key` | tomt | Steam Web API-nyckel (valfri, 32 tecken) |
 | `steam_id` | auto | ditt 17-siffriga SteamID64 |
-| `language` | auto | programmets språk: tomt = systemets språk (annars engelska), eller ett av `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el`; gäller efter en omstart (1.4.0) |
+| `language` | auto | programmets språk: tomt = systemets språk (annars engelska), eller ett av `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg`; gäller efter en omstart (1.4.0) |
 | `language_autofetch` | på | Hämta saknade språk automatiskt. Det valda språket, ett som är föråldrat efter en uppdatering och språket på en telefon som frågar. Utan detta bara när du säger till. (3.6.0) |
 | `setup_show` | `first` | Visa installationsguiden: `first` (Bara första gången), `always` (Vid varje start), `never` (Aldrig). Den går igenom de viktigaste inställningarna steg för steg. Efter en start tillsammans med datorn eller en uppdatering öppnas den aldrig av sig själv. (2.9.1) |
 | `steam_path` | auto | Steam-mapp |

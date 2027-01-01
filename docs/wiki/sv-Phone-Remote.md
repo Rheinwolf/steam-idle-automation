@@ -112,7 +112,7 @@ Kugghjulet i appen: **Startskärm** – automatisk (direkt till datorn när bara
 
 - **Säg det eller skriv det:** en mikrofonknapp på översikten öppnar sidan. ”Starta Portal 2”, ”Stoppa allt” och ”12 spel samtidigt” fungerar, och datorn hittar spelet även om namnet bara uppfattades till hälften.
 - **Visas först, körs sedan:** du ser vad som hördes och vad datorn skulle göra, och först ditt tryck kör det. Om du vill körs det efter 3 sekunder eller frågar bara vid osäkerhet. Att låsa upp prestationer kräver alltid ett eget tryck.
-- **Ingen ny tjänst, inga kostnader:** telefonens taligenkänning lyssnar, din dator förstår meningen, på 30 språk. Android-appen får ingen åtkomst till mikrofonen; iPhonen frågar en gång.
+- **Ingen ny tjänst, inga kostnader:** telefonens taligenkänning lyssnar, din dator förstår meningen, på 31 språk. Android-appen får ingen åtkomst till mikrofonen; iPhonen frågar en gång.
 - **iPhone: även med Siri och Genvägar:** ”Kommando till GAMING-PC” frågar efter meningen, upprepar vad den förstod och gör det sedan.
 
 ## Android-appen: byggd på nytt från grunden i Pixel-utseende (2.5.0)
