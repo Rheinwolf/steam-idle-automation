@@ -4,6 +4,10 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [3.9.1] – 2027-01-01
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
 ## [3.9.0] – 2027-01-01
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

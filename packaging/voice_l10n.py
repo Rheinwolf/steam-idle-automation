@@ -1567,6 +1567,56 @@ Ce să facă PC-ul?
 Nu am înțeles „{0}”.
 Comandă pentru {0}
 """,
+    "sv": """
+Röstkommando
+Säg vad datorn ska göra
+Till exempel
+Starta {0}
+Stoppa {0}
+Stoppa allt
+Starta speltiden
+12 spel samtidigt
+Visa {0}
+Hur länge till?
+Tala
+Tala igen
+Eller skriv det
+Hört
+Jag lyssnar …
+Spel samtidigt: {0}
+Visa {0}
+Jag förstod inte det.
+Eller menade du
+Körs redan.
+Körs inte just nu.
+Det här spelet är undantaget. Det startar inte förrän du tillåter det igen på datorn.
+Gör det
+Körs om {0} s
+Den här telefonen har ingen taligenkänning. Du kan skriva kommandot i stället.
+Jag hörde inget. Försök igen.
+Appen får inte använda mikrofonen eller taligenkänningen. Du kan tillåta båda i iPhonens inställningar, eller skriva kommandot.
+Mikrofonknapp på översikten
+Innan ett kommando körs
+Fråga alltid
+Vänta 3 sekunder, kör sedan
+Fråga bara vid osäkerhet
+Upplåsning av prestationer frågar alltid, eftersom det inte går att ångra.
+Lyssna direkt när sidan öppnas
+Språk du talar
+Som appen
+Känn igen på telefonen om det går
+Då stannar din röst på telefonen. Den förstår kanske lite mindre, och språket måste hämtas dit.
+Telefonens taligenkänning sköter lyssnandet. Den här appen har ingen åtkomst till mikrofonen: den får bara texten och skickar den till din dator.
+Apples taligenkänning gör om din röst till text, på iPhonen eller hos Apple. Den här appen sparar ingen inspelning och skickar bara texten till din dator.
+Appen lyssnar medan du säger ett kommando till din dator. Den sparar ingen inspelning.
+Ditt talade kommando blir text, så att din dator kan förstå det.
+Röstkommando
+Säg eller skriv vad datorn ska göra, till exempel ”Starta Portal 2”. Den frågar innan det körs.
+Kommando
+Vad ska datorn göra?
+Jag förstod inte ”{0}”.
+Kommando till {0}
+""",
 }
 
 

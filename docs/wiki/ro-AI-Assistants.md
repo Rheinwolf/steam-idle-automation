@@ -41,7 +41,7 @@ Site-urile din cloud (chatgpt.com, gemini.google.com) nu pot ajunge direct la PC
 
 ## Ce poate face AI-ul
 
-**Mereu (doar citire):** starea tuturor celor trei moduri cu timpul rămas · căutare în listele mari (mii de jocuri) după nume, stare, progres, ore sau realizări rămase · statistica unei liste · găsirea unui joc peste tot · jurnalul (secretele filtrate) · evenimente (rulare terminată, țintă atinsă, pachete adăugate) · acest manual în 28 de limbi.
+**Mereu (doar citire):** starea tuturor celor trei moduri cu timpul rămas · căutare în listele mari (mii de jocuri) după nume, stare, progres, ore sau realizări rămase · statistica unei liste · găsirea unui joc peste tot · jurnalul (secretele filtrate) · evenimente (rulare terminată, țintă atinsă, pachete adăugate) · acest manual în 29 de limbi.
 
 **Doar cu *Permite controlul*:** pornește/oprește Timp de joc, Realizări și Pachete gratuite · reîncarcă biblioteca · jocuri simultane · pornește/oprește un singur joc. Realizările cer în plus un *da* de la tine în chat: AI-ul trebuie să întrebe întâi.
 

@@ -4,6 +4,10 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [3.9.1] – 2027-01-01
+
+Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).
+
 ## [3.9.0] – 2027-01-01
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

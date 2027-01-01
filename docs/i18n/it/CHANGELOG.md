@@ -8,6 +8,11 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.9.1] – 2027-01-01
+
+### Novità – Nuova lingua: svedese
+- **Completa dal primo giorno:** l’app desktop, i due programmi di installazione, le due app per telefono con i comandi vocali, l’estensione del browser, i plugin, la pagina iniziale, il wiki e ogni vecchio registro delle modifiche. Così le lingue sono 29.
+
 ## [3.9.0] – 2027-01-01
 
 ### Novità – Nuova lingua: rumeno

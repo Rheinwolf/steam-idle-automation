@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	Dina datorer
+pcs_empty	Ingen dator kopplad än. Öppna Inställningar → Telefonfjärrkontroll på datorn, slå på den och skanna QR-koden.
+add_pc	Lägg till dator
+pair_title	Koppla en dator
+pair_scan	Skanna QR-kod
+pair_or_manual	…eller skriv in det för hand
+pair_link	Länk från datorn (http://…/?t=…)
+pair_host	Adress (IP eller namn)
+pair_port	Port
+pair_code	Kopplingskod
+pair_connect	Anslut
+pair_checking	Kontrollerar…
+pair_tailscale	Är telefonen inte på datorns wifi, eller är ett VPN i vägen? Öppna Inställningar → Telefonfjärrkontroll → ”Hemma och på språng” på datorn och skanna QR-koden där. Det kräver brevlådan i ditt Cloudflare-konto. Med Tailscale på båda enheterna fungerar även datorns 100.x-adress.
+err_offline	Datorn går inte att nå. Är den på och i samma nätverk? På språng behövs brevlådan eller Tailscale.
+err_vpn	Datorn svarar inte, och ett VPN är aktivt på den här telefonen. VPN blockerar ofta vägen till datorn i ditt eget wifi. Det som hjälper: välj ”Hemma och på språng” på datorn och skanna QR-koden där, eller tillåt anslutningar i det lokala nätverket (LAN) i VPN-appen, eller pausa VPN:et medan du kopplar. Ett VPN på datorn kan också vara orsaken.
+err_invite	Den här QR-koden gäller inte längre. Skapa en ny på datorn.
+err_auth	Fel kopplingskod. Koppla datorn igen.
+err_locked	För många felaktiga koder. Vänta en minut och försök igen.
+err_api	Den här datorn talar en nyare fjärrversion. Uppdatera den här appen.
+err_server	Datorn svarade: %1$s
+err_link	Det ser inte ut som en kopplingslänk eller adress.
+err_scan	Skannern är inte tillgänglig. Skriv in länken eller koden för hand.
+tab_home	Översikt
+tab_lists	Listor
+tab_log	Logg
+tab_settings	Inställningar
+sec_playtime	Speltid
+sec_achievements	Prestationer
+sec_free	Gratispaket
+sec_library	Bibliotek
+state_live	körs
+state_standby	standby
+state_idle	stoppat
+k_active	Körs
+k_open	Öppna
+k_eta	Återstår
+k_eta_now	Spel du har nu
+k_eta_all	Med alla gratispaket
+k_eta_new	Gratispaket som återstår: ungefär %1$s.
+k_waiting	Väntar
+k_claimed	Inlösta
+k_session	Den här körningen
+progress_done	%1$d %% · %2$d av %3$d klara
+ach_progress	%1$d / %2$d upplåsta
+start	Starta
+stop	Stoppa
+reload_library	Läs in biblioteket igen
+lib_titles	%1$d titlar
+lib_loading	läser in…
+lib_source	Källa: %1$s
+free_no_session	Steam-inloggningen är inte inställd på datorn än.
+free_pause_until	till %1$s
+active_title	Körs nu
+nothing_running	Inget körs just nu.
+ach_confirm_title	Låsa upp prestationer?
+ach_confirm_text	Det här låser upp riktiga prestationer på ditt Steam-konto. Det går inte att ångra.
+ach_confirm_ok	Lås upp
+cancel	Avbryt
+f_all	Alla
+f_running	Körs
+f_open	Öppna
+f_done	Klara
+f_checked	Kontrollerade
+f_skipped	Överhoppade
+f_waiting	Väntar
+f_claimed	Inlösta
+f_cooldown	Väntetid
+search_hint	Namn eller app-ID
+load_more	Läs in fler
+list_count	%1$d poster
+st_running	körs
+st_queued	i kö
+st_done	klart
+st_excluded	undantaget
+st_waiting	väntar
+st_claiming	löses in
+st_cooldown	väntetid
+st_claimed	inlöst
+st_skipped	överhoppat
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d prestationer
+slots	Spel samtidigt
+notifications	Aviseringar
+notifications_text	Kontrollerar den här datorn ungefär var 15:e minut och säger till när något blir färdigt eller stannar.
+forget_pc	Ta bort den här datorn
+forget_confirm	Ta bort %1$s från den här telefonen? Du kan koppla den igen när som helst.
+remove	Ta bort
+offline_banner	Anslutningen bröts – försöker igen…
+sent	Skickat
+game_toggle	Starta eller stoppa det här spelet
+about	Om
+app_version	Appversion %1$s · fjärr-API v1
+pc_program	PC-program
+app_desktop	Datorapp
+app_phone	Telefonapp
+n_channel	Datorns aktivitet
+n_started	%1$s startat
+n_finished	%1$s färdigt – inget kvar att göra
+n_stopped	%1$s stoppat med arbete kvar
+n_standby	%1$s väntar på nya spel
+n_game_finished	%1$s har nått sitt mål
+n_free_claimed	%1$d nya gratispaket tillagda
+n_free_many	%1$d nya gratispaket är här 💸
+n_games_many	%1$d spel har nått sitt mål 🎮
+nt_direct	Direkt från datorn till den här appen, du behöver ingen annan app.
+nt_what	Vad vill du höra om?
+nt_free	Nya gratispaket
+nt_game	Ett spel har nått sitt mål
+nt_done	Allt färdigt, inget kvar att göra
+nt_stopped	Stoppat trots att något är kvar
+nt_standby	Väntar på nya spel
+nt_started	Något startades
+nt_news	Andra nyheter från datorn: Steam-evenemang, priser, internetavbrott …
+nt_when_hint	För nya gratispaket och klara spel. Samlat betyder ett meddelande, till exempel ”29 nya gratispaket är här 💸”. Gäller för alla telefoner till den här datorn; alla andra nyheter kommer direkt.
+nt_other_android	Du behöver inte det här på Android: den här appen säger till om allt själv. ntfy är bara för dem som vill ha meddelandena utan den här appen.
+nt_other_ios	Behövs bara på iPhone om meddelanden måste komma direkt: iOS låter den här appen titta bara då och då.
+nt_when	När ska meddelandet komma?
+nt_way_calm	Samlat, så snart inget nytt kommer in (rekommenderas)
+nt_way_every	Samlat, med fast mellanrum
+nt_way_daily	Samlat, en gång om dagen
+nt_way_each	Direkt, vart och ett (många meddelanden)
+nt_quiet	Inget nytt på (minuter)
+nt_max	Men vänta inte längre än (minuter)
+nt_every	Mellanrum (minuter)
+nt_hour	Den här timmen (0–23)
+err_cert	Datorns certifikat stämmer inte med QR-koden. Skanna den aktuella QR-koden på datorn igen.
+conn_cert	Datorn visar ett nytt certifikat som den här telefonen inte kan verifiera. Koppla datorn igen (Lägg till dator).
+fp_title	Jämför fingeravtrycket
+fp_text	Datorn visar sitt fingeravtryck under Inställningar → Telefonfjärrkontroll. Fortsätt bara om det börjar likadant:
+fp_ok	Samma – anslut
+enc_on	Krypterat
+enc_off	Inte krypterat (slå på ”Kryptera” på datorn)
+offline_alarm_text	Larm när den här datorn försvinner: den svarade förut och går sedan inte att nå (strömavbrott, krasch, omstart av Windows Update).
+offline_after	Larma efter
+minutes_n	%1$d min
+n_offline	Gick inte att nå på %1$d minuter – är datorn fortfarande på?
+n_back	Går att nå igen
+n_channel_offline	Larm när datorn är offline
+settings_title	Appinställningar
+start_title	Startskärm
+start_hint	Vilken skärm appen öppnas med.
+start_auto	Automatiskt – datorn direkt när bara en visas
+start_overview	Alltid översikten över datorer
+start_last	Den senast använda datorn
+start_pc	Öppna %1$s direkt
+ov_show	Visa översikten över datorer
+ov_hint	När den är avstängd öppnas appen alltid med din huvuddator och pilen uppe till vänster försvinner. Dina andra datorer och ”Lägg till dator” finns då på fliken Inställningar.
+main_pc	Huvuddator
+via_home	Hemnätverk
+via_direct	Direkt
+via_now	Ansluten via: %1$s
+shown_title	Datorer i översikten
+shown_hint	Dolda datorer förblir kopplade och fortsätter skicka aviseringar.
+hidden_show	Visa %1$d dolda datorer
+hidden_hide	Dölj dem igen
+ios_recommended	(rekommenderas)
+ios_stop_confirm	Verkligen stoppa %1$s?
+ios_design	Design
+ios_design_hint	Hur appen ser ut. Inget är tvingande: de rekommenderade värdena är bara markerade.
+ios_advanced	Avancerat
+ios_look	Utseende
+ios_look_auto	Automatiskt
+ios_look_glass	Liquid Glass
+ios_look_material	Frostat glas
+ios_look_solid	Hela kort
+ios_look_glass_note	Liquid Glass kräver iOS 26. Den här iPhonen kör iOS %1$s, så frostat glas används.
+ios_glass_variant	Glas
+ios_glass_regular	Normalt
+ios_glass_clear	Klart
+ios_tint	Tona glaset med statusfärgen
+ios_accent	Accentfärg
+ios_acc_steam	Steam-blå
+ios_acc_purple	Lila
+ios_acc_green	Grön
+ios_acc_orange	Orange
+ios_acc_pink	Rosa
+ios_acc_teal	Turkos
+ios_background	Bakgrund
+ios_bg_aurora	Animerat norrsken
+ios_bg_gradient	Stilla övergång
+ios_bg_art	Bilden till ett spel som körs
+ios_bg_plain	Enfärgad
+ios_scheme	Ljust eller mörkt
+ios_scheme_dark	Mörkt
+ios_scheme_light	Ljust
+ios_scheme_system	Som iPhonen
+ios_haptics	Vibrera vid tryck
+ios_interactive	Glaset reagerar på beröring
+ios_morph	Glasanimationer som smälter samman
+ios_radius	Hörnradie
+ios_spacing	Avstånd mellan korten
+ios_bg_speed	Bakgrundsanimationens hastighet
+ios_tab_minimize	Krymp flikfältet vid rullning (iOS 26)
+ios_accessory	Statusfält ovanför flikarna (iOS 26)
+ios_covers	Visa spelbilder
+ios_progress	Visning av framsteg
+ios_progress_ring	Ring
+ios_progress_bar	Stapel
+now_title	Uppdatera i realtid
+now_on	Alltid
+now_home	Bara på den direkta vägen
+now_off	Av
+now_hint	Datorn skickar varje ändring direkt, högst en gång i sekunden. Om PC-programmet eller din brevlåda inte är uppdaterade än frågar appen i stället med mellanrummet nedan.
+ios_refresh	Uppdatera med mellanrum på
+ios_seconds_n	%1$d s
+ios_log_lines	Loggrader
+ios_log_size	Loggens textstorlek
+ios_confirm_stop	Fråga före stopp
+ios_reset_design	Återställ designen till rekommenderat
+ios_preview	Förhandsvisning
+ios_done	Klar
+d_store	Butikssida
+d_share	Dela butikslänken
+notify_blocked_ios	iOS blockerar den här appens aviseringar. Tillåt dem i Inställningar.
+d_old_pc	Din dator kör fortfarande version %1$s. Uppdatera den för att se alla detaljer här.
+d_done_of	%1$d av %2$d klara
+d_of_n	av %1$s
+d_games	spel
+d_games_n	%1$d spel
+d_hours	Timmar totalt
+d_tripwire	Snubbeltråd
+d_events	Steam-evenemang
+d_wait_own	Väntar: du spelar själv
+d_wait_device	Väntar: ditt konto spelar på en annan enhet
+d_wait_schedule	Väntar på schemat
+d_wait_steam	Väntar på Steam
+d_tw_ok	Steam räknar rätt (%1$d spel kontrollerade)
+d_tw_bad	Steam räknar mindre än väntat
+d_tw_no_key	Kräver en Steam Web API-nyckel på datorn
+d_tw_error	Steam svarade inte på den senaste kontrollen
+d_tw_wait	Den första kontrollen pågår fortfarande
+d_tw_off	Avstängt
+d_tw_idle	Kontrollerar så snart spel körs
+d_tw_hint	Datorn jämför sin egen klocka med speltiden som Steam rapporterar. Glider de isär ser du det här.
+d_ev_items	%1$d av %2$d föremål insamlade
+d_ev_none	Inget evenemang just nu
+d_ev_dates	Datum
+d_rate	%1$d timmars speltid varje timme
+d_schedule	Schema
+d_sched_on	Tillåtet till
+d_sched_off	Pausat till
+d_stats	Statistik
+d_perfect	Fullbordade spel
+d_started	Påbörjade
+d_ach_avg	Genomsnitt
+d_played_sub	%1$s spelade, %2$s aldrig startade
+d_buckets	Spel efter speltid
+d_buckets_unit	Spelade timmar
+d_nonstop	Spelat i ett sträck
+d_days_n	%1$s dagar
+d_two_weeks	Senaste två veckorna
+d_avg	Genomsnitt per spel
+d_value	Bibliotekets värde
+d_regular	Ordinarie pris
+d_now	Priset i dag
+d_lowest	Lägsta priset någonsin
+d_shame	Aldrig spelade
+d_per_hour	Pris per timme
+d_at_goal	Spel vid ditt prismål
+d_top	Mest spelade
+d_closest	Nära prismålet
+d_worst	Dyrast per timme
+d_more	Visa mer
+d_less	Visa mindre
+d_per_day	ungefär %1$s timmar om dagen
+d_goals	Nästa mål
+d_rank_all	Allt
+d_rank_paid	Bara köpta spel
+d_rank_now	%1$d spel bidrar till det just nu
+d_checked	Senaste kontrollen
+d_goal	Mål
+d_left	Kvar
+d_price	Pris
+d_paid	Du betalade
+d_zero_at	Prismålet nås vid
+d_length	Genomspelningstid
+d_beat_main	Huvudberättelse
+d_beat_extra	Berättelse och extra
+d_beat_full	Allt
+d_own	Ditt eget värde
+d_proton_native	Körs nativt
+d_proton_platinum	Platina
+d_proton_gold	Guld
+d_proton_silver	Silver
+d_proton_bronze	Brons
+d_proton_borked	Fungerar inte
+d_reports	%1$d rapporter från spelare
+d_kind_free	Gratisspel
+d_kind_app	Program
+d_kind_family	Från din familj
+d_protected	%1$d skyddas av Steam och kan inte låsas upp
+d_ach_all	Alla
+d_ach_got	Upplåsta
+d_ach_open	Öppna
+d_ach_hidden	Dold prestation
+d_ach_none	Inga prestationer här
+d_tap_reveal	Tryck för att visa
+ios_app_name	SIA: Remote Control
+ios_not_valve	Ingen officiell produkt från Valve. Steam är ett varumärke som tillhör Valve Corporation.
+ios_what_title	Vad den här appen gör
+ios_what_text	Det här är fjärrkontrollen till gratisprogrammet Steam Idle Automation på din egen dator. Programmet får Steam att räkna speltid för dina spel utan att någon spelar dem, kan låsa upp prestationer och kan lösa in gratisspel. Den här appen visar vad det gör och startar eller stoppar det.
+ios_terms_text	Steams regler tillåter inte den här sortens automatisering. Steam kan begränsa ditt konto. Du använder den på egen risk.
+ios_demo_start	Prova demon
+ios_demo_hint	Visar varje sida med en påhittad dator och påhittade spel. Inget skickas till Steam eller till en riktig dator, och en sekund räknas som en minut.
+ios_demo_banner	Demo · påhittade uppgifter
+ios_demo_pc	Demodator
+ios_demo_done	Klart (bara i demon)
+ios_privacy	Integritetspolicy
+ios_source	Källkoden på GitHub
+login_title	Steam-inloggning med telefonen
+login_plain	Inloggning med telefonen fungerar bara via den krypterade anslutningen. Slå på krypteringen för telefonfjärrkontrollen på datorn.
+login_needed	”%1$s” är utloggad från Steam och Free Packages väntar.
+login_none	”%1$s” är inte inloggad på Steam.
+login_open	Logga in på Steam
+login_again	Öppna Steam-appen
+login_renew	Förnya Steam-inloggningen
+login_starting	Datorn frågar Steam …
+login_wait	Väntar på skanningen …
+login_check	Steam visar enheten ”%1$s”. Godkänn bara om du själv just har tryckt här.
+login_scanned	Skannat. Godkänn det nu i Steam-appen.
+login_pc	Din dator visar en QR-kod. Tryck på knappen så öppnar Steam-appen sin skanner. Rikta den mot datorns skärm och godkänn.
+login_here	Visa koden här
+login_here_hint	Steam godtar bara en kod som skannas från en annan skärm. Det här hjälper när Steam-appen finns på en andra telefon eller surfplatta.
+login_ends	”%1$s” kan inte längre förnya sin Steam-inloggning själv. Den varar ungefär %2$s h till. Logga helst in igen nu.
+login_finishing	Godkänt. Datorn loggar in …
+login_done	Klart, ”%1$s” är inloggad på Steam igen.
+login_offline	Datorn når inte Steam just nu och fortsätter försöka.
+login_noapp	Steam-appen öppnades inte. Installera den, logga in där och tryck igen.
+lv_title	Låsskärm och Dynamic Island
+lv_on	Visa en liveaktivitet medan datorn kör
+lv_button	Stoppknapp
+lv_clock	Löpande klocka för nästa spel
+lv_hint	Den startar när du tittar i appen och stannar i upp till åtta timmar. Klockan räknar av sig själv; de andra siffrorna följer när iOS låter appen kontrollera, oftast några gånger i timmen.
+lv_sentence	%1$s är på %2$d procent, %3$d av %4$d spel är klara.
+lv_left	Ungefär %1$s kvar.
+lv_nothing	Inget körs just nu.
+lv_stop	Stoppa allt
+lv_old	Läget %1$s
+ios_haptic_strength	Vibrationens styrka
+w_title	Framsteg
+w_text	Hur långt datorn har kommit och vilka spel som körs.
+w_choice	Vad som visas
+w_covers	Visa omslag
+w_open_once	Öppna appen en gång för att fylla widgeten.
+w_no_group	Den här kopian av appen signerades utan en låda som appen och dess widgetar delar, så en widget förblir troligen tom. Det är vanligt med Sideloadly och ett gratis Apple-ID. En kopia installerad med AltStore eller SideStore bör ha lådan, en från TestFlight har den alltid. Liveaktivitet, Siri och Kontrollcenter fungerar ändå.
+w_group_ok	Widgetarna är redo: håll på en ledig plats på hemskärmen och leta efter den här appen.
+in_part	Område
+in_on	På
+in_no_pc	Ingen dator är kopplad än. Öppna appen och koppla en först.
+in_stop_all	Stoppa allt
+in_stop_all_text	Stoppar speltid, prestationer och gratispaket på datorn.
+in_switch_playtime	Speltid på eller av
+in_switch_free	Gratispaket på eller av
+in_start	Starta
+in_start_text	Startar speltid, prestationer eller gratispaket på datorn.
+in_start_sum	Starta %1$s
+in_stop	Stoppa
+in_stop_text	Stoppar speltid, prestationer eller gratispaket på datorn.
+in_stop_sum	Stoppa %1$s
+in_status	Hur långt har min dator kommit?
+in_status_text	Berättar hur mycket som är klart, vad som körs och hur lång tid det fortfarande tar.
+in_slots	Ställ in antal spel samtidigt
+in_slots_text	Ändrar hur många spel som samlar speltid samtidigt.
+in_number	Antal
+in_game	Spel
+in_open_game	Öppna spel
+in_open_game_text	Öppnar ett spels sida i appen.
+in_start_playtime	Starta speltid
+in_stop_playtime	Stoppa speltid
+say_status	Hur långt har %1$s kommit
+say_status2	Status för %1$s
+say_start	Starta speltiden med %1$s
+say_start2	Starta %1$s
+say_stop	Stoppa speltiden med %1$s
+say_stop_all	Stoppa allt med %1$s
+say_stop_all2	Stoppa %1$s
+say_game	Öppna ett spel i %1$s
+# v2.2.6
+ping_title	Ping till datorn
+ping_go	Ping!
+ping_hint	Tryck, vänta och se hur många millisekunder din dator behöver för att svara.
+ping_wait	På väg …
+ping_none	Inget svar. Datorn är av, sover eller spelar död.
+ping_avg	Genomsnitt av %1$s
+ping_history	Senaste mätningarna
+ping_best	Snabbast
+ping_mean	Genomsnitt
+ping_slowest	Långsammast
+ping_what	Vad mäts?
+ping_what_text	Hela resan: telefonen ringer upp datorn, båda kommer överens om krypteringen, PC-programmet svarar och svaret kommer tillbaka. Varje tryck i den här appen gör samma resa. En ping i ett spel är mindre eftersom linjen dit redan är öppen.
+ping_far_text	Just nu går det via din brevlåda hos Cloudflare. Datorn håller en linje öppen dit, så brevet lämnas vidare direkt och blir inte liggande. Tiden går åt till omvägen, och ett VPN på telefonen eller datorn lägger till en till.
+ping_options	Alternativ
+ping_count	Mätningar per tryck
+ping_jokes	Roliga kommentarer
+ping_j1	Snabbare än en blinkning. Sitter du på datorn?
+ping_j2	Mycket snabbt. Datorn hade uppenbarligen tråkigt.
+ping_j3	Bra. Ungefär så länge en människa behöver för att hoppa till.
+ping_j4	Helt okej. Signalen tog den natursköna vägen.
+ping_j5	Långsamt. Någonstans hämtar en brevduva andan.
+ping_j6	Aj. Duvan har dött, vi skickar arvingarna.
+cl_title	Vad är nytt
+cl_installed	på den här telefonen
+cl_on_pc	på datorn
+cl_offline	GitHub går inte att nå just nu. Du ser det som telefonen redan har.
+cl_nothing	Bara datorappen ändrades i den här versionen.
+cl_others	Visa även datorappen
+cl_tests	Visa även testraderna
+cl_search	Sök i ändringsloggen
+cl_new	ny
+cl_preview	Förhandsvisning
+cl_loading	Hämtar ändringsloggen…
+cl_english	En del av den finns inte på ditt språk just nu och visas på engelska.
+cl_empty	Inget hittades.
+# v2.3.3
+ping_up	Telefon till dator
+ping_down	Dator till telefon
+ping_dir	Riktning
+ping_dir_both	Båda
+ping_period	Period
+ping_day	24 timmar
+ping_week	7 dagar
+ping_everything	Allt
+ping_both	Mät även från datorn till telefonen
+ping_both_text	Båda siffrorna gäller fram och tillbaka. Den första tas av telefonen. Den andra tas av datorn: den kastar en boll till telefonen och väntar tills den kommer tillbaka. Tiden för bara ena vägen skulle kräva två klockor som går lika på millisekunden, och det gör de aldrig.
+ping_kept	Sparat på datorn: %1$s
+ping_list	Enskilda mätningar
+ping_empty	Inget uppmätt under den här perioden än.
+ping_off	Datorn skriver inte ner något för tillfället. Det är avstängt i dess inställningar.
+push_title	Ett annat sätt: appen ntfy
+push_hint	Når telefonen även när telefonappen är stängd eller du är hemifrån. Gratisappen ntfy visar meddelandena. De passerar dess server, som kan läsa dem och ser den här datorns internetadress.
+push_enable	Skicka meddelanden till telefonen
+push_topic	Privat kanal (håll den hemlig som ett lösenord)
+push_copy	Kopiera kanalen
+push_test	Skicka ett test
+push_step1	1. Skaffa gratisappen ntfy.
+push_step2	2. Kopiera kanalen, tryck på + i ntfy och klistra in den.
+push_step3	3. Skicka ett test.
+push_get	Skaffa ntfy
+push_open	Öppna kanalen i ntfy
+push_copied	Kanalen kopierad
+push_plain	Kanalen är hemlig och visas bara via den krypterade anslutningen. Slå på krypteringen på datorn eller läs kanalen där.
+push_twice	Appens egna aviseringar för den här datorn stängdes av så att inget kommer dubbelt.
+push_own_text	Meddelar när något blir färdigt eller stannar.
+push_own_ios	Meddelar när något blir färdigt eller stannar. iOS bestämmer när den här appen får titta, så meddelandet kan dröja. Direkt fungerar bara när appen har Apples push-åtkomst.
+push_own_on	ntfy är av. Den här appen meddelar sig själv igen.
+push_double	ntfy är också påslaget, så samma nyhet kommer två gånger.
+push_live	Meddela direkt
+push_live_hint	Appen håller en linje till datorn öppen. Android visar ett litet tyst meddelande för det, som du kan dölja i systeminställningarna för den här appen. Utan det tittar appen bara ungefär var 15:e minut.
+push_live_road	Även på språng, via din brevlåda
+push_live_every	På språng utan öppen linje, titta med mellanrum på
+push_live_awake	Håll processorn vaken (säkrast, drar mer batteri)
+push_battery	Android kan bryta linjen för att spara batteri, framför allt på natten. Ge den här appen ett undantag så att meddelanden kommer direkt.
+push_battery_allow	Tillåt undantag
+push_line	Öppen linje till datorn
+push_line_on	Lyssnar på %1$s
+push_line_wait	Går inte att nå: %1$s
+term_way	Väg till datorn: %1$s
+term_sealed	Kryptering: %1$s
+term_unsealed	ingen
+term_answer	Datorn svarade efter %1$s ms
+term_found	Rader på datorn: %1$s, läser in %2$s
+term_done	Rader inlästa: %1$s på %2$s s
+term_failed	Inte inlästa: %1$s
+term_gone	Avbrott under inläsningen: %1$s
+term_back	Anslutningen är tillbaka, fortsätter efter rad %1$s
+term_go_on	Fortsätt läsa in
+term_live	live
+term_reload	Läs in igen
+term_pause	Sluta följa
+term_resume	Till den nyaste raden
+term_copy	Kopiera loggen
+term_title	Loggen som en terminal
+term_replay	Läs in och rusa igenom
+term_once	En gång per besök hos datorn
+term_always	Varje gång loggen öppnas
+term_speed	Hastighet
+term_slow	Läsbart
+term_normal	Rusande
+term_fast	Matrix
+term_instant	Direkt, ingen show
+term_color	Färger
+term_green	Hackergrönt
+term_amber	Bärnsten som 1983
+term_white	Vitt
+term_app	Appens färg
+term_wrap	Radbryt långa rader
+term_all	Alla
+term_all_long	Allt i loggfilen
+term_source	Läs från
+term_src_file	Hela loggfilen
+term_src_app	Bara raderna i programfönstret
+term_new	Nya rader
+term_now	Live, i realtid
+term_every_s	Med %1$s sekunders mellanrum
+term_by_hand	Bara när jag läser in igen
+term_file	Loggfil: %1$s MB
+term_important	Datorn skriver bara viktiga rader i den
+term_no_file	Datorn skriver ingen loggfil, det här är raderna i dess fönster
+term_copied	Rader kopierade: %1$s
+# v2.5.0
+back	Tillbaka
+allow	Tillåt
+pair_again	Den här appen har byggts om från grunden. Koppla din dator en gång till: öppna Inställningar → Telefonfjärrkontroll på datorn och skanna QR-koden. Allt på datorn förblir som det är.
+upd_title	Appuppdateringar
+upd_auto	Installera av sig självt (rekommenderas)
+upd_load	Hämta, fråga sedan
+upd_tell	Säg bara till
+upd_off	Av
+upd_new	Version %1$s är här
+upd_current	Appen är uppdaterad
+upd_checked	Tittade senast: %1$s
+upd_look	Titta nu
+upd_looking	Letar efter en ny version…
+upd_get	Hämta och installera
+upd_loading	Hämtar… %1$s
+upd_ready	Hämtad och kontrollerad
+upd_install	Installera nu
+upd_installing	Installerar… Appen stängs en kort stund.
+upd_skip	Hoppa över den här versionen
+upd_allow	För att appen ska kunna uppdatera sig själv, tillåt den en gång att installera appar.
+upd_silent	Därefter frågar Android inte längre.
+upd_asks	Den här Android-versionen frågar fortfarande före varje uppdatering.
+upd_tap	Version %1$s är hämtad. Tryck för att installera den.
+upd_done	Appen uppdaterade sig själv till version %1$s.
+upd_every	Titta med mellanrum på
+upd_wifi	Hämta bara på wifi
+upd_when	Installera av sig självt
+upd_unused	Så snart du inte använder appen
+upd_night	På natten, från klockan 2 till 5
+upd_charging	Installera bara under laddning
+upd_tell_after	Säg till efter en uppdatering
+upd_err_net	GitHub går inte att nå just nu.
+upd_err_file	Den hämtade filen är inte äkta eller är skadad. Den raderades.
+upd_err_space	Det finns inte tillräckligt med ledigt utrymme för uppdateringen.
+upd_err_install	Android installerade inte uppdateringen. %1$s
+upd_iphone	En iPhone låter inte en app från datorn uppdatera sig själv. Hämta filen på din dator och installera den som du gjorde första gången, till exempel med Sideloadly. Dina kopplade datorer blir kvar.
+upd_file	Hämta filen
+upd_tell_new	Säg till om nya appversioner
+back_btn	Nedgradera till v%1$s …
+back_head	Verkligen gå tillbaka från v%1$s till v%2$s?
+back_looking	Letar efter v%1$s på GitHub …
+back_next	Fortsätt
+back_updates	Automatiska uppdateringar efter en nedgradering
+back_updates_stay	Av, men säg fortfarande till om nya versioner
+back_updates_quiet	Av, och leta inte efter nya versioner
+back_updates_keep	Lämna dem som de är (kan genast dra upp appen igen)
+back_data	Den här gamla versionen kanske inte känner till nyare inställningar. Den kan strunta i några, visa fel värden eller inte starta ordentligt.
+back_swap	Appen hämtar v%1$s och ersätter sig själv med den. Dina kopplade datorer, inställningar och meddelanden blir kvar. Appen stängs under tiden.
+back_note	Innan dess skriver appen upp dina inställningar. När du återvänder till v%1$s eller nyare fyller den i det som den gamla versionen tappade.
+back_gone	Android låter inte v%1$s ersätta den här appen: det går bara från v%2$s. Appen måste avinstalleras först. Det raderar ALLA dess data på den här telefonen: kopplade datorer, inställningar och meddelanden.
+back_again	Efteråt kopplar du varje dator igen med dess QR-kod. Inget ändras på själva datorn: dess spel, speltider och inställningar blir kvar.
+back_climb	v%1$s uppdaterar sig själv igen om du låter den installera appar. För att stanna på den ställer du in ”Appuppdateringar” på ”Av” där.
+back_missing	GitHub har ingen färdig Android-fil för v%1$s.
+back_ready	v%1$s: tre steg kvar
+back_step_file	Den kontrollerade filen %1$s ligger i telefonens mapp ”Downloads”. Den blir kvar där när appen försvinner.
+back_step_web	Din webbläsare hämtar filen %1$s. Vänta tills hela finns där.
+back_step_remove	Avinstallera appen med knappen nedan. Läs steg 3 först: den här sidan försvinner tillsammans med appen.
+back_step_open	Öppna telefonens filapp, gå till ”Downloads”, tryck på filen och tillåt installationen. Koppla sedan dina datorer igen.
+back_remove	Avinstallera appen
+back_retry	Försök igen
+back_done	Appen är tillbaka på version %1$s.
+notify_blocked	Android blockerar den här appens aviseringar. Tillåt dem i telefonens inställningar.
+live_update	Framsteg live
+live_update_hint	Visar i statusfältet och på låsskärmen hur långt datorn har kommit medan spel körs. Av: bara det lilla tysta meddelandet från ”Meddela direkt” blir kvar.
+wallpaper	Färger från bakgrundsbilden
+scheme_system	Som telefonen
+d_rank_known	Steam räknar
+d_rank_learning	%1$d spel som Steam fortfarande håller på att lära känna är utelämnade.
+name_title	Den här enhetens namn
+name_auto	Automatiskt: namnet från Inställningar, annars modellen
+name_model	Alltid modellen
+name_own	Mitt eget namn
+name_maker	Visa tillverkaren före modellen
+name_maker_off	Ändrar ingenting för tillfället, eftersom modellen inte visas.
+name_hint	Så här listar datorn den här enheten. Ett namn som angetts på datorn går först.
+name_sys	Namn från Inställningar
+name_none	inte känt än
+name_why	Apple säger bara ”iPhone” till appar i stället för det riktiga namnet. Appen Genvägar får däremot läsa det och lämna över det. För att hålla det aktuellt av sig självt skapar du en automatisering i Genvägar: App, den här appen, Öppnas, Kör omedelbart, sedan den här genvägen.
+name_step1	Skapa en ny genväg (knappen nedan).
+name_step2	Lägg till åtgärden ”Hämta enhetsinformation” och välj ”Enhetsnamn”.
+name_step3	Lägg därunder till ”Ange den här enhetens namn” från den här appen och lägg enhetsnamnet i dess fält.
+name_step4	Tryck på Spela en gång. Klart.
+name_open	Öppna Genvägar
+name_forget	Glöm det här namnet
+in_name	Ange den här enhetens namn
+in_name_text	Tar den här enhetens namn från åtgärden före, så att datorn inte bara visar ”iPhone”.
+in_name_is	Namn
+in_name_sum	Döp den här enheten till %1$s
+rv_button	Årsöversikt
+rv_title	Personalakt %s
+rv_year	År:
+rv_file	PERSONALAKT
+rv_name	Namn
+rv_name_value	Din dator
+rv_dept	Avdelning
+rv_dept_value	Nattskift
+rv_since	I akten sedan
+rv_hours_big	%s timmar
+rv_hours_sub	speltid idlad, alla spel tillsammans
+rv_clock_sub	på %s timmar som verkligen gick
+rv_note_none	Inga körningar registrerade för det här året.
+rv_note_since	Timmarna räknas från %s. Appen förde inga anteckningar innan dess, så inget läggs till.
+rv_note_log	De äldsta körningarna kommer från loggen.
+rv_tab_card	Stämpelkort
+rv_tab_shift	Skift
+rv_tab_duty	Uppdrag
+rv_tab_medal	Utmärkelser
+rv_tab_letter	Intyg
+rv_card_less	få timmar
+rv_card_more	många
+rv_card_none	inga uppgifter
+rv_best_day	Flitigaste dagen
+rv_day_hours	%1$s timmar den %2$s
+rv_days_worked	Dagar i tjänst
+rv_shift_hint	Insamlade timmar efter tid på dygnet
+rv_most	Flest spel samtidigt
+rv_factor	Timmar per verklig timme
+rv_longest	Längsta skiftet utan rast
+rv_games	Spel i tjänst
+rv_game_n	Spel %s
+rv_unlocked	upplåsta prestationer
+rv_unlock_games	I spel
+rv_unlock_day	Bästa dagen
+rv_unlock_value	%1$s den %2$s
+rv_unlock_read	Datum från Steam, lästa för %1$s av %2$s spel.
+rv_free	Gratispaket inlösta
+rv_letter_title	Arbetsintyg
+rv_l_start	Din dator arbetade på vår nattskiftsavdelning från %1$s till %2$s.
+rv_l_hours	På den tiden gjorde den %1$s timmar, trots att bara %2$s timmar gick. Vi valde att inte fråga hur.
+rv_l_most	Den tog hand om upp till %s spel samtidigt och spelade inget av dem.
+rv_l_long	Dess längsta skift utan rast varade i %s timmar. Facket har underrättats.
+rv_l_unlocked	Akten upptar %s prestationer. Vem som förtjänade dem är inte vår avdelning.
+rv_l_free	Längs vägen tog den hem %s gratispaket. Den betalade aldrig, och ingen klagade.
+rv_l_end	Den arbetade alltid till vår fulla belåtenhet och var mycket tyst, bortsett från fläkten.
+rv_sign	Ledningen (sov vid tillfället)
+rv_stamp	FÖRLÄNGD
+rv_tab_replay	Steam Replay
+rv_rp_from	Räknat från
+rv_rp_hours	Alla spels timmar
+rv_rp_games	Spel
+rv_rp_ach	Prestationer
+rv_rp_streak	Dagar i rad
+rv_rp_sessions	Antal starter
+rv_rp_new	Nya spel
+rv_rp_months	Timmar per månad, räknade av Steam
+rv_rp_top	Mest spelade spel, räknade av Steam
+rv_rp_note	Steam räknar från den 1 januari till den 14 december på alla dina enheter, utan offlinespel och privata spel. Appen räknar bara det den startade på den här datorn. Det är därför siffrorna skiljer sig.
+rv_rp_loading	Frågar Steam …
+rv_rp_signin	Steam visar bara din Replay för dig. Logga in på Steam på sidan ”Free Packages” och öppna sedan den här akten igen. Knappen nedan öppnar din Replay på Steams egen sida.
+rv_rp_none	Steam ger ingen Replay för det här året. Antingen finns det ingen, eller så visar Steam den inte för appen. Knappen nedan öppnar Steams egen sida.
+rv_rp_network	Steam går inte att nå just nu. Försök igen senare.
+rv_rp_changed	Steam svarade på ett sätt som appen inte förstår. Knappen nedan öppnar Steams egen sida.
+rv_rp_open	Öppna Steam Replay
+tw_missing	Hos Steam saknas %s
+tw_count_app	I appen
+tw_count_steam	Hos Steam
+tw_offset	Avvikelse
+tw_since	Steam slutade räkna
+tw_why	Trolig orsak
+tw_why_outage	Internet var borta från %1$s till %2$s. Spelet fortsatte köra, men sedan dess når det troligen inte längre Steam.
+tw_why_one	Steam räknar de andra spelen, men inte det här. Det har troligen tappat anslutningen till Steam.
+tw_why_all	Steam räknar inget av spelen som körs. Antingen är Steam mycket sent, eller så har Steam på datorn ingen anslutning.
+tw_why_ahead	Steam har mer än appen visar. Inget är förlorat, biblioteket behöver bara läsas in igen.
+tw_what	Vad som hjälper
+tw_help_auto	Appen avslutar spelet, startar det igen och kör ikapp den saknade tiden. Det gör den av sig själv.
+tw_help_you	Avsluta spelet och starta det igen en gång. Knappen gör det och kör ikapp den saknade tiden.
+tw_help_ended	Spelet har redan avslutats. Appen kan låta det köra igen exakt den saknade tiden.
+tw_help_tried	Reparerat %1$s×. Nu väntar den på nästa rapport från Steam, vilket kan ta upp till %2$s.
+tw_help_gave_up	%s försök hjälpte inte. Avsluta Steam helt på datorn, starta det igen och försök sedan en gång till här.
+tw_fix	Starta om spelet
+tw_fix_ended	Kör ikapp tiden
+tw_fix_all	Reparera alla
+tw_never	Kontrollera aldrig det här spelet
+tw_auto	Reparera av sig självt
+tw_fixed	Nyligen reparerat
+tw_fixed_restart	omstartat
+tw_fixed_time	kör ikapp %s
+tw_fixed_ok	Steam räknar igen
+tw_fixed_wait	väntar på Steam
+tw_unknown	Kan inte kontrolleras, Steam ger ingen siffra: %s
+tw_wait_hint	Steam rapporterar sent och i steg. Därför kommer ett larm först efter %s utan en ny minut.
+tw_check	Kontrollera nu
+vo_title	Röstkommando
+vo_say	Säg vad datorn ska göra
+vo_examples	Till exempel
+vo_ex_start	Starta %1$s
+vo_ex_stop	Stoppa %1$s
+vo_ex_all	Stoppa allt
+vo_ex_part	Starta speltiden
+vo_ex_slots	12 spel samtidigt
+vo_ex_open	Visa %1$s
+vo_ex_status	Hur länge till?
+vo_speak	Tala
+vo_again	Tala igen
+vo_type	Eller skriv det
+vo_heard	Hört
+vo_listening	Jag lyssnar …
+vo_slots	Spel samtidigt: %1$s
+vo_open	Visa %1$s
+vo_unknown	Jag förstod inte det.
+vo_else	Eller menade du
+vo_running	Körs redan.
+vo_idle	Körs inte just nu.
+vo_excluded	Det här spelet är undantaget. Det startar inte förrän du tillåter det igen på datorn.
+vo_go	Gör det
+vo_in	Körs om %1$s s
+vo_none	Den här telefonen har ingen taligenkänning. Du kan skriva kommandot i stället.
+vo_nothing	Jag hörde inget. Försök igen.
+vo_denied	Appen får inte använda mikrofonen eller taligenkänningen. Du kan tillåta båda i iPhonens inställningar, eller skriva kommandot.
+vo_button	Mikrofonknapp på översikten
+vo_ask	Innan ett kommando körs
+vo_ask_always	Fråga alltid
+vo_ask_soon	Vänta 3 sekunder, kör sedan
+vo_ask_unsure	Fråga bara vid osäkerhet
+vo_ask_hint	Upplåsning av prestationer frågar alltid, eftersom det inte går att ångra.
+vo_auto	Lyssna direkt när sidan öppnas
+vo_lang	Språk du talar
+vo_lang_app	Som appen
+vo_local	Känn igen på telefonen om det går
+vo_local_hint	Då stannar din röst på telefonen. Den förstår kanske lite mindre, och språket måste hämtas dit.
+vo_privacy	Telefonens taligenkänning sköter lyssnandet. Den här appen har ingen åtkomst till mikrofonen: den får bara texten och skickar den till din dator.
+vo_privacy_ios	Apples taligenkänning gör om din röst till text, på iPhonen eller hos Apple. Den här appen sparar ingen inspelning och skickar bara texten till din dator.
+vo_mic	Appen lyssnar medan du säger ett kommando till din dator. Den sparar ingen inspelning.
+vo_speech	Ditt talade kommando blir text, så att din dator kan förstå det.
+in_voice	Röstkommando
+in_voice_text	Säg eller skriv vad datorn ska göra, till exempel ”Starta Portal 2”. Den frågar innan det körs.
+in_voice_say	Kommando
+in_voice_ask	Vad ska datorn göra?
+in_voice_no	Jag förstod inte ”%1$s”.
+say_voice	Kommando till %1$s
+pcset_title	Alla datorns inställningar
+pcset_sub	Ändra PC-programmets inställningar härifrån
+pcset_search	Sök i inställningarna
+pcset_none	Ingen inställning hittades.
+pcset_only_pc	Går bara att ändra på datorn
+pcset_only_admin	Bara administratörstelefoner får ändra detta
+pcset_look	Den här telefonen får bara titta här. Dess rättigheter ställs in på datorn eller av en administratörstelefon.
+pcset_hidden	Sidor bara för administratörstelefoner: %1$s
+pcset_rest	Den här sidans tabeller, inloggningar och knappar finns fortfarande bara på datorn.
+pcset_long	För långt för telefonen, ändra det på datorn
+pcset_set	Sparat
+pcset_unset	Tomt
+pcset_default	Rekommenderat: %1$s
+pcset_back	Använd rekommendationen
+pcset_more	Avancerat
+pcset_old	Datorn behöver version 2.9.8 eller nyare för det här.
+pcset_range	Från %1$s till %2$s
+pcset_save	Spara
+pcset_open	Inte sparat än: %1$s
+pcset_open_hint	Inget ändras på datorn innan du sparar.
+pcset_drop	Kasta
+pcset_sure	Ändra det
+pcset_many	Det finns mer. Lägg till ett ord i sökningen.
+play_plan	Vad som körs, och hur länge
+play_plan_sub	Vilka spel, hur många timmar och i vilken ordning
+buy_title	Köp kort som saknas
+buy_hint	Räknar ut hur många av varje kort du fortfarande behöver upp till den märkesnivå du valt och öppnar Steams sida med rätt antal ifyllt. Du trycker på knappen där själv; programmet köper aldrig något.
+buy_load	Läs in mina märken
+buy_prices	Räkna ut priser
+buy_cart	I korgen hos Steam
+buy_next	Öppna nästa sida (%1$s av %2$s)
+buy_col_need	Att köpa
+buy_col_cost	Ungefär
+buy_col_owned	Du har
+buy_sum	Set som passar: %1$s. Förslag: %2$s set, %3$s kort, ungefär %4$s.
+buy_picked	Valt: %1$s set, %2$s kort, ungefär %3$s.
+buy_never	Inte inläst än. Programmet tittar på dina märken först och frågar bara efter priser där du vill ha dem.
+buy_reading	Läser kort och priser: %1$s av %2$s …
+buy_none	Inget set passar de här inställningarna.
+buy_nothing	Ingen säljer just nu de kort som saknas i de här seten.
+buy_confirm	Öppna Steams sida med %1$s kort från %2$s set för ungefär %3$s?
+buy_yes	Öppna hos Steam
+buy_pages	Det är mer än vad som ryms på en sida. Det finns %s sidor, en i taget.
+buy_note	Kontrollera priserna hos Steam och tryck på knappen där. Steam lägger köporder och behöver tillräckligt med pengar i din Steam-plånbok. Kort du köper kan inte säljas eller bytas på en vecka. Köporder som fortfarande är öppna räknas inte med här.
+buy_opened	Steam är öppet i webbläsaren. Om du köper är upp till dig.
+buy_state_new	priset okänt
+buy_state_ready	klart
+buy_state_short	inte till salu: %s
+buy_state_opened	öppnat %s
+buy_gone	inte till salu
+buy_library	Läs in ditt bibliotek först: utan det är timmarna i dina spel okända.
+buy_err_login	Steams gemenskap ser inte din inloggning. Logga in igen på fliken Free Packages.
+buy_err_limit	Steam säger: för många förfrågningar. Försök igen senare.
+buy_err_offline	Ingen anslutning till Steam.
+buy_err_refused	Steam nekade:
+buy_err_unknown	Steam gav inget användbart svar.
+buy_err_changed	Steam: sidan ser annorlunda ut nu, den här versionen kan inte läsa den
+buy_waiting	Steam säger: för många förfrågningar. Väntar %s min, sedan fortsätter det.
+buy_loading	Frågar Steam …
+buy_level	Nivå
+buy_foil	Foliekort
+fc_title	Jämför med vänner
+fc_view_friends	Vänner
+fc_view_games	Spel för spel
+fc_load	Läs igen
+fc_col_total	Timmar totalt
+fc_col_recent	Senaste 2 veckorna
+fc_col_games	Spel
+fc_col_shared	Gemensamt
+fc_col_ahead	Jämfört med dig
+fc_col_best	Flest timmar
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	döljer timmarna
+fc_line_place	Du är på plats %1$s av %2$s.
+fc_line_above	%1$s ligger %2$s före dig.
+fc_line_below	%1$s ligger %2$s efter dig.
+fc_line_two	Gemensamma spel: %1$s. Du har fler timmar i %2$s, %3$s i %4$s.
+fc_reading	Läser %1$s av %2$s …
+fc_done	Vänner med timmar: %1$s. Utan: %2$s.
+fc_never	Ingenting har lästs än. ”Läs igen” sätter i gång det.
+fc_err_key	Det här behöver din Steam Web API-nyckel (Inställningar → Konto).
+fc_err_closed	Steam lämnar inte ut din vänlista. Är den offentlig, och är Web API-nyckeln rätt?
+fc_why_private	%1$s visar inte spel och timmar för alla. Bara %1$s kan ändra det, i Steams sekretessinställningar.
+fc_why_no_hours	%s visar spelen men döljer timmarna.
+fc_by_total	alla timmar
+fc_by_recent	de senaste två veckorna
+fc_played	Bara spel som båda har spelat
+fc_search	Sök efter namn
+fc_show_ahead	Du har mer
+fc_show_behind	Vännen har mer
+fc_phone_note	Datorn läser det här från Steam, och Steam visar det för alla. Den här telefonen visar det bara och sparar inget av det.
+fa_title	Jämför prestationer
+fa_col_unlocked	Upplåst
+fa_col_perfect	100 %%-spel
+fa_col_average	Genomsnitt
+fa_col_started	Påbörjade
+fa_col_best	Bästa vännen här
+fa_col_rare	I hela världen
+fa_by_unlocked	upplåsta prestationer
+fa_by_perfect	spel på 100 %%
+fa_by_average	genomsnittligt framsteg
+fa_started	Bara spel som båda har börjat på
+fa_line_above	Närmast ovanför dig: %1$s (+%2$s).
+fa_line_below	Närmast under dig: %1$s (−%2$s).
+fa_line_two	Gemensamma spel: %1$s. Du har fler prestationer i %2$s, %3$s i %4$s.
+fa_done	Vänner med prestationer: %1$s. Utan: %2$s.
+fa_why_private	%1$s visar inte prestationer för alla. Bara %1$s kan ändra det, i Steams sekretessinställningar.
+fa_yes	ja
+fa_loading	Läser prestationerna …
+fa_no_achievements	Det här spelet har inga prestationer.
+fa_line_game	Av %1$s prestationer har du %2$s och %3$s har %4$s. Båda har %5$s.
+fa_mine_closed	Steam visar inte dina egna: är din profil öppen för spel?
+fa_has_all	alla prestationer
+fa_has_theirs	bara din vän har den
+fa_has_mine	bara du har den
+fa_has_both	båda har den
+fa_has_nobody	ingen har den
+fc_state_new	inte läst än
+fc_state_error	gick inte att läsa
+fc_err_limit	Steam säger: för många förfrågningar. Försök igen senare.
+fc_err_offline	Ingen anslutning till Steam.
+fc_err_unknown	Steam gav inget användbart svar.
+fc_loading	Läser in vänlistan …
+fc_checked	Senast kontrollerat: %s
+fc_profile	Öppna Steam-profilen
+fc_again	Läs igen
+fa_secret	(dold prestation)
+fleet_role_read	Bara titta
+fleet_role_control	Styra
+fleet_role_admin	Administratör
+fleet_roles	Bara titta: ser allt, ändrar inget. Styra: startar och stoppar saker på den här datorn. Administratör: får även hantera de andra telefonerna.
+fleet_shared	Webbläsare eller äldre app (delad kod)
+fleet_seen	Senast sedd %1$s · %2$s
+fleet_never	Inte sedd än
+fleet_rename	Byt namn
+fleet_name	Den här telefonens namn
+fleet_remove	Logga ut
+fleet_remove_ask	Logga ut %1$s? Den är ute direkt, även på språng. De andra telefonerna blir kvar. Kopplingskoden ändras, så webbläsare och äldre appar behöver den nya.
+fleet_shared_ask	Förnya den delade koden? Webbläsare och äldre appar behöver då den nya. Telefoner med egen nyckel blir kvar.
+fleet_removed	%1$s är utloggad.
+fleet_admin_ask	Göra %1$s till administratör? Den får då logga ut andra telefoner och ändra deras rättigheter.
+fleet_way_home	Wifi (hemma)
+fleet_way_other	ett annat nätverk
+fleet_add_left	Gäller till %1$s. Telefoner den fortfarande släpper in: %2$s.
+fleet_add_used	Telefonen är kopplad. Den här QR-koden släpper inte in någon mer.
+fleet_add_end	Gör den här QR-koden ogiltig
+fleet_out_title	Den här telefonen loggades ut
+fleet_out_text	%1$s släpper inte längre in den här telefonen. Inget är trasigt: koppla den igen när du vill, eller ta bort datorn här.
+fleet_title	Hantera telefoner
+fleet_mine	Den här telefonens rättigheter
+fleet_me	den här telefonen
+fleet_add	Koppla en telefon till
+fleet_add_hint	Den här telefonen skapar en QR-kod som släpper in en annan, var den än är, via din Cloudflare-brevlåda. Ingen behöver vara vid datorn. Du kan göra den nya telefonen till administratör efteråt, i listan nedan.
+fleet_add_scan	På den andra telefonen: öppna den här appen, tryck på ”Lägg till dator” och skanna den här QR-koden. Om den inte är bredvid dig skickar du länken, som klistras in där. Ge den bara till personer du litar på, eftersom den släpper in en telefon.
+fleet_add_role	Den nya telefonens rättigheter
+fleet_add_minutes	Gäller i (minuter)
+fleet_add_count	Telefoner den släpper in
+fleet_add_go	Skapa QR-kod
+fleet_add_send	Skicka länken
+d_places	Nästa platser
+d_place_up	▲ %1$s sedan %2$s
+d_place_down	▼ %1$s sedan %2$s
+d_place_same	oförändrat sedan %1$s
+d_place_estimated	Uppskattat från din plats, dina timmar och spelarna i toppen. Så snart du har klättrat i en dag räknas din verkliga klättring.
+d_place_measured	Räknat från din verkliga klättring sedan %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Världen
+d_rank_ladder	Steam Ladder %1$s: där är %2$s av dina kända.
+d_ladder_ask	Fråga Steam Ladder igen
+d_ladder_fresh	Steam Ladder läser dina timmar igen från %1$s.
+d_ladder_wait	Du kan fråga igen %1$s.
+d_ladder_asking	Frågar Steam Ladder …
+d_ladder_limit	Gräns: %1$s av %2$s förfrågningar den senaste timmen.
+d_ladder_key	Steam Ladder godtar inte nyckeln.
+d_ladder_unknown	Steam Ladder känner inte till den här profilen. Öppna den en gång på steamladder.com.
+d_ladder_throttled	Steam Ladder ber om en paus. Appen försöker igen senare.
+d_ladder_network	Steam Ladder går inte att nå just nu.
+boom_name	Självförstöringsläge
+boom_warning	VARNING! Det här läget startar HELA DITT BIBLIOTEK PÅ EN GÅNG!! (För dig: %1$s appar)
+boom_warning_real	VARNING! Det här läget STARTAR VERKLIGEN ALLA INSTALLERADE SPEL, ALLA PÅ EN GÅNG!! (För dig: %1$s spel)
+boom_warning_both	VARNING! Det här läget startar HELA DITT BIBLIOTEK PÅ EN GÅNG!! (För dig: %1$s appar, %2$s av dem PÅ RIKTIGT)
+boom_real_note	Riktiga spel öppnas med fönster, grafik och ljud. Att stoppa stänger dem, med våld om det behövs: framsteg som inte sparats går förlorade.
+boom_safe_title	Puh, vilken tur!
+boom_safe_text	Du kan inte starta det här läget på avstånd. Datorn lever vidare.
+boom_safe_how	Den som verkligen vill det måste tillåta det vid datorn: Inställningar → Speltid → Självförstöringsläge.
+boom_safe_ok	Låt den leva
+boom_text	Det här är ingen övning. Speltiden sparas kanske, men datorn kan frysa eller krascha med blåskärm. Spara allt och stäng alla andra program INNAN du startar.
+boom_unproven	Det är känt att Steam räknar 32 spel samtidigt. Om det räknar fler är inte bevisat. Spel du har undantagit, lånat eller fortfarande kan få återbetalade hålls utanför.
+boom_ram	Minne som behövs: ungefär %1$s GB. Ledigt just nu: %2$s av %3$s GB.
+boom_wait	”Starta” låses upp om %1$s. Använd tiden till att spara allt.
+boom_open	”Starta” är upplåst. Är allt sparat?
+boom_go	Starta allt
+boom_stop	Avsluta självförstöringen
+boom_live	%1$s av %2$s igång, %3$s misslyckades, %4$s GB ledigt minne
+boom_clearing	Gör klart: spel som körs avslutas, inställningar säkerhetskopieras …
+boom_stopping	Självförstöringen avslutas. Alla spel stängs …
+boom_crash_pc	Förra gången överlevde inte datorn.
+boom_crash_app	Förra gången överlevde inte programmet.
+boom_crash_facts	Start %1$s, överlevde %2$s, upp till %3$s av %4$s spel igång, ledigt minne på slutet: %5$s, senast startade spel: %6$s.
+boom_seen	Jag förstår
+cards_open	Samlarkort
+cards_start	Starta insamlingen
+cards_stop	Stoppa insamlingen
+cards_title	Samla in alla öppna samlarkort
+cards_loading	Läser din märkessida …
+cards_stopping	Kortinsamlingen stoppas …
+cards_hint	Går igenom alla spel som fortfarande har öppna samlarkort, stänger varje spel med dess sista kort och startar nästa. Steam delar knappt ut några kort medan flera spel körs, så rundan spelar dem ett i taget.
+cards_hold_note	Speltid och Prestationer pausar medan korten samlas in och fortsätter sedan av sig själva.
+cards_state_warm	värmer upp, %1$s kvar
+cards_state_next	nästa kort om ungefär %1$s
+cards_state_soon	nästa kort när som helst
+cards_state_wait	väntar
+cards_sum	Spel: %1$s · kort kvar att få: %2$s
+cards_sum_time	allt klart om ungefär %1$s
+cards_sum_now	kom under den här körningen: %1$s
+cards_sum_paused	pausat
+cards_came	Kort som kommit
+cards_came_none	Inget kort har kommit än.
+cards_none	Inga öppna samlarkort.
+cards_paused	Pausat medan samlarkort samlas in
+cards_login	Datorn är inte inloggad på Steam i webbläsardelen än. Det kan du göra under Free Packages.
+cards_col_drops	Kort kvar
+pty_title	%1$s nått!
+pty_joke_0	Datorn gjorde jobbet. Du får äran.
+pty_joke_1	Ingen frågade elräkningen hur den känner inför det här.
+pty_joke_2	Någonstans ber ett grafikkort om en ledig dag.
+pty_line	%1$s nått %2$s
+pty_line_old	%1$s nått
+pty_show	Visa bilden
+pty_window	Uppnådda mål
+pty_hint	Varje mål firas en gång. Bilden stannar på den här enheten tills du sparar eller delar den.
+pty_share	Dela bilden
+pty_none	Inget mål nått än. Den första festen återstår.
+pty_pic_total	Total speltid på Steam
+pty_pic_days	%1$s utan avbrott
+pty_pic_games	%1$s spelade spel
+pty_form_wide	bred
+pty_form_square	kvadratisk
+pty_form_story	stående
+pty_day	1 dag
+pty_days	%1$s dagar
+d_chase	Ikappräknare
+d_chase_pace	Mina timmar per dag
+d_chase_still	Om det upphör
+d_chase_same	Om det fortsätter som förut
+d_chase_nonstop	Om det körs dygnet runt
+d_chase_passed	redan passerad
+d_chase_keeps	aldrig, avståndet består
+d_chase_grows	aldrig, avståndet växer
+d_chase_unknown	okänd takt
+d_cost	Elkostnad
+d_cost_today	I dag
+d_cost_week	Senaste 7 dagarna
+d_cost_month	Den här månaden
+d_cost_year	Det här året
+d_cost_all	Allt registrerat
+d_cost_estimate	Uppskattat med %1$s W och %2$s per kWh.
+d_cost_typical	Det här är typiska värden, inte dina. Ange dina egna i inställningarna.
+d_cost_since	Registrerat sedan %1$s.
+d_cost_none	Ingen tid registrerad än.
+d_cost_around	Dygnet runt vore det ungefär %1$s på 30 dagar.
+d_cost_thousand	1 000 speltimmar kostar ungefär %1$s.
+d_cost_extra	Medan datorn ändå skulle vara på räknas bara %1$s W.
+wg_title	Widget för startskärmen
+wg_hint	Visar på startskärmen vad din dator gör, utan att du öppnar appen. Du kan också hålla på en ledig plats där, trycka på Widgetar och leta efter SIA Remote.
+wg_add	Lägg till en widget
+wg_one	Widget %1$d
+wg_pc	Dator
+wg_all	Allt i en överblick
+wg_main	Huvuddator
+wg_button	Knapp för att starta och stoppa
+wg_button_ach	Widgeten kan bara stoppa prestationer. Att starta dem går bara i appen, eftersom den frågar först där.
+wg_clear	Genomskinlighet
+wg_size	Textstorlek
+wg_games	Högst så många spel
+wg_order	Ordning på spelen
+wg_order_soon	Nästan klara först
+wg_order_far	Minst framsteg först
+wg_order_pc	Som på datorn
+wg_value	Siffra bredvid varje spel
+wg_value_share	Procent
+wg_value_hours	Timmar och mål
+wg_value_left	Timmar kvar
+wg_fill	Omslagen fylls med framstegen
+wg_name	Datorns namn
+wg_time	Siffrornas klockslag
+wg_refresh	Knapp för att uppdatera
+wg_now	Uppdatera nu
+wg_tap	Ett tryck öppnar
+wg_tap_page	Den passande sidan
+wg_tap_home	Startsidan
+wg_every	Hämta nya siffror
+wg_every_hint	Android kan skjuta lite på det här för att spara batteri. Med direkta aviseringar påslagna hålls widgeten aktuell även av dem.
+wg_never	Bara vid tryck
+wg_spare	Pausa när batteriet är lågt
+wg_off	Datorn går inte att nå
+wg_as_of	Läget %1$s
+wg_loading	Läser in …
+wi_closed	Ingen åtkomst till appens data. Tryck för att se varför.
+wi_like_app	Som appen
+wi_spare	Pausa i strömsparläge
+wi_how	Håll på en ledig plats på hemskärmen, tryck på Redigera och sedan Lägg till widget, och leta efter SIA Remote. Håll senare på widgeten och välj Redigera widget: varje widget har egna inställningar.
+wi_buttons	Knapparna fungerar utan att appen öppnas. Widgeten kan bara stoppa prestationer; att starta dem går bara i appen, eftersom den frågar först där.
+wi_every_hint	Widgeten frågar din dator av sig själv, var 30:e minut om du inte väljer något annat. iOS bestämmer det exakta ögonblicket. Medan appen är öppen lämnar den sina siffror vidare.
+wi_ready	Redo
+wi_unsure	Kan förbli tom
+ch_title	Messenger
+ch_hint	Skriv från datorn till telefonerna och tillbaka, en mot en eller i grupp. Ingen behöver det. Det finns ändå.
+ch_empty	Ingen att skriva till än. Parkoppla en telefon och öppna meddelandena där en gång.
+ch_no_msgs	Ingenting här än. Säg något historiskt.
+ch_input	Meddelande
+ch_send	Skicka
+ch_secret	Topphemligt
+ch_covered	Topphemligt. Tryck för att läsa.
+ch_burn	Självförstöring
+ch_burn_0	Aldrig
+ch_burn_10	10 sekunder
+ch_burn_60	1 minut
+ch_burn_3600	1 timme
+ch_burn_86400	1 dag
+ch_day_7	7 dagar
+ch_day_14	14 dagar
+ch_day_30	30 dagar
+ch_day_90	90 dagar
+ch_day_365	1 år
+ch_waiting	Väntar
+ch_sent	Skickat
+ch_failed	Inte levererat
+ch_read	Läst
+ch_group_new	Ny grupp
+ch_group_name	Gruppnamn
+ch_group_edit	Redigera grupp
+ch_group_left	Du är inte längre med i den här gruppen.
+ch_group_owner	Bara enheten som skapade gruppen kan ändra den, eller en som har samma inställningar som den enheten.
+ch_delete_chat	Radera chatt
+ch_delete_chat_ask	Radera den här chatten på den här enheten? De andra behåller sina. Du lämnar en grupp på det här sättet.
+ch_delete_msg	Radera meddelande
+ch_delete_msg_ask	Radera det här meddelandet? Ett av dina egna försvinner från de andra enheterna också.
+ch_copy	Kopiera
+ch_you	Du
+ch_gone	Den här enheten är inte längre parkopplad. Du kan fortfarande läsa chatten.
+ch_no_rights	Datorn låter inte den här telefonen skriva.
+ch_number	Säkerhetsnummer
+ch_number_hint	Jämför de här siffrorna på båda enheterna. Om de är likadana sitter ingen däremellan.
+ch_number_same	Siffrorna är likadana
+ch_unchecked	Krypterat, numret inte jämfört än
+ch_checked	Krypterat och jämfört
+ch_key_new	%1$s visar en ny nyckel. Efter en ominstallation är det normalt, annars är det misstänkt. Ingenting skickas förrän du går med på det.
+ch_key_accept	Godta ny nyckel
+ch_safe	Vad som är skyddat
+ch_safe_1	Varje meddelande förseglas på enheten som skickar och öppnas bara på dem som tar emot (HPKE med X25519 och AES-256, signerat med Ed25519). Varken Cloudflare kan läsa det eller, mellan två telefoner, datorn i mitten.
+ch_safe_2	Datorn ser vem som skriver till vem och när, och ungefär hur mycket. Cloudflare ser bara att något passerar.
+ch_safe_3	Brevnycklar byts regelbundet och kastas. Det någon spelar in i dag går inte att öppna om några veckor, inte ens med en stulen enhet.
+ch_safe_4	Inte skyddat: en olåst eller smittad enhet, skärmbilder, någon som tittar över axeln. Tills du jämför säkerhetsnumret tas den första nyckeln på förtroende. Framtida kvantdatorer skulle kunna öppna inspelade brev.
+ch_safe_5	Ingen utomstående expert har granskat Messenger. För riktiga avfyrningskoder ber vi dig fortsätta använda den röda telefonen.
+ch_off_pc	Messenger är avstängt på datorn.
+ch_missing	Datorn erbjuder inte Messenger. Den behöver version 2.5.8 eller nyare, en krypterad anslutning och att Messenger är påslaget i inställningarna.
+ch_note_one	Nytt meddelande
+ch_note_from	Nytt meddelande från %1$s
+ch_note_many	Nya meddelanden: %1$s
+ch_wipe	Förstör alla meddelanden
+ch_wipe_ask	Radera alla meddelanden på den här enheten? Det finns ingen väg tillbaka, inte ens för spioner.
+ch_earlier	Tidigare meddelanden
+chat_note	Avisering om nya meddelanden
+chat_note_off	Ingen
+chat_note_some	Bara att det finns ett
+chat_note_name	Vem som skrev
+chat_note_full	Texten också
+chat_receipts	Tala om för de andra vad jag har läst
+chat_secret	Täck över nya meddelanden (topphemligt)
+chat_burn	Nya meddelanden förstör sig själva efter läsning
+chat_key_days	Ny brevnyckel efter
+chat_keep_days	Radera meddelanden på den här enheten efter
+ch_sync	Samma inställningar på alla enheter
+ch_sync_hint	Ändra en inställning här så ändras den på de andra också, i Messenger och i allt du väljer nedan. Design, färger, inloggningar och mappar stannar alltid på varje enhet. Mellan datorn och dess telefoner är det här på från början (rekommenderas); alla andra enheter frågar dig en gång. Till att börja med gäller inställningarna på enheten där du slår på det. Kräver version 2.9.7 överallt.
+ch_sync_ask	”%1$s” vill ha samma inställningar på alla enheter. Ska den här enheten vara med? Inställningarna här kan ändras, men inte designen.
+ch_sync_new	Den här telefonen har nu samma inställningar som datorn. Design och färger förblir som de är här.
+ch_sync_ok	Bra, behåll det
+ch_sync_undo	Ångra och lämna
+chat_sync_pick	Välj vad som delas
+chat_sync_pick_sub	Och se vilka enheter som är med
+ch_sync_yes	Gå med
+ch_sync_no	Nej tack
+ch_sync_in	Är med
+ch_sync_wait	Väntar på ditt ja på den enheten
+ch_sync_out	Är inte med
+ch_sync_invite	Fråga
+chat_sync_what	Delas från Messenger
+chat_sync_more	Delas från de övriga inställningarna
+ch_sync_more	Utöver Messenger kan nu även de andra inställningarna vara likadana överallt, till exempel de för ändringsloggen och uppdateringarna. Om en annan enhet redan delar dem gäller dess inställningar här.
+ch_sync_more_yes	Ta med de övriga inställningarna
+ch_sync_need	Det här går via Messenger. Öppna en dator där Messenger är påslaget.
+ch_sync_groups	Ändra grupper från alla enheter
+ch_sync_sent	Ändringen skickas till ”%1$s”, där gruppen skapades, och gäller så snart den enheten har fått den.
+ch_safe_6	Med samma inställningar på alla enheter berättar de som är med sina inställningar för varandra, förseglade som varje meddelande. Ingen är med utan ett ja på själva enheten. Den som är med kan också ändra inställningar för de andra, till exempel när gamla meddelanden raderas.
+ch_day_1	1 dag
+ch_shut	Nyckelringen lämnar inte ut nyckeln till dina chattar just nu. Lås upp iPhonen och öppna appen igen. Inget är förlorat.
+chat_shots	Inga skärmbilder av chattar
+chat_shade	Täck över chattar i appväxlaren
+net_ask	Android frågar innan en app får nå enheter i ditt hemnätverk. Utan den behörigheten hittar appen inte din dator hemma.
+net_state_offline	Inget internet på %s. Spelen fortsätter köra.
+net_good	Datorn var offline, men allt är bra
+net_good_sub	Spelen märkte inte ens något.
+net_partly	Datorn var offline, och Steam missade något
+net_partly_sub	Steam blinkade. Det gjorde inte appen.
+net_unsure	Datorn var offline, och Steam tiger om det
+net_unsure_sub	Allt gick inte att kontrollera.
+net_off_for	Offline i %s
+net_li_games	Spel som fortsatte köra: %s
+net_li_time_ok	Speltiden kom fram till Steam
+net_li_time_wait	Speltid som Steam inte har rapporterat än, spel: %s
+net_li_time_missing	Speltid som inte kom fram, minuter: %s
+net_li_time_unsure	Speltid som inte går att kontrollera, spel: %s
+net_li_time_short	För kort för att mäta speltiden
+net_li_time_nokey	Speltiden inte kontrollerad: ingen Steam Web API-nyckel
+net_li_ach_ok	Prestationer som kom fram: %s
+net_li_ach_wait	Prestationer som fortfarande är på väg: %s
+net_li_ach_missing	Prestationer som inte kom fram: %s
+net_li_ach_unsure	Prestationer som inte går att kontrollera: %s
+net_li_catch_up	Appen tar igen det som saknas
+net_li_free	Free Packages väntade och fortsätter
+net_close	Okej
+net_checking	Datorn var offline. Jämför med Steam …
+net_title	Internetavbrott
+net_group	Internet och IP-adresser
+net_read	Markera som läst
+net_hist	Avbrott hittills
+net_hist_none	Inget avbrott antecknat än.
+net_hist_count	Avbrott
+net_hist_total	Offline totalt
+net_hist_long	Längsta
+net_hist_off	Datorn antecknar ingenting för tillfället. Omkopplaren finns i datorprogrammets inställningar under Cache.
+net_hist_all	Visa alla
+net_res_good	allt kom fram
+net_res_partly	något saknades
+net_res_unsure	kunde inte kontrolleras
+net_res_checking	jämförs fortfarande
+net_ip_title	IP-adresser
+net_ip_pc	Dator
+net_ip_phone	Den här telefonen
+net_ip_wifi	Wifi
+net_ip_lan	Nätverkskabel
+net_ip_home	Hemnätverk
+net_ip_mobile	Mobildata
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Annat nätverkskort
+net_ip_public	På internet
+net_ip_hint	”På internet” är adressen som webbplatser ser. Med ett VPN hör den till VPN-servern, inte till den egna anslutningen. De andra adresserna finns bara i det egna nätverket. Ett tryck kopierar en adress.
+net_ip_none	hittades inte
+net_ip_copied	Adressen kopierad
+net_ip_ask	Slå upp adressen på internet (frågar Cloudflare)
+net_ip_share	Visa den här telefonens adresser på datorn
+net_old_pc	Datorprogrammet behöver v2.8.5 eller nyare för det här.
+pf_title	Förlorade 100 %%
+pf_hint	En utvecklare lägger till prestationer i ett spel du blev klar med för länge sedan, och spelet sjunker tyst under 100 %%. Programmet minns dina perfekta spel, jämför dem med Steam och säger till när det händer. Med en Web API-nyckel tillfrågas Steam självt; utan läses bara Steam-klientens filer på den här datorn, så vissa ändringar dyker upp sent.
+pf_sum	På 100 %%: %1$s, förlorade: %2$s
+pf_none	Inget spel har förlorat sina 100 %%. Utvecklarna sköter sig.
+pf_never	Inte tittat än. Den första titten noterar bara vad som är på 100 %% i dag; allt därefter rapporteras.
+pf_look	Titta nu
+pf_looking	Frågar Steam om dina perfekta spel …
+pf_net	Steam svarade inte. Försöker igen senare.
+pf_hidden	Steam visar inga upplåsta prestationer alls. Är profilen privat? Ingenting ändrades.
+pf_unlock	Lås upp igen
+pf_ask	Lämna över till prestationsläget: %1$s. Det låser verkligen upp de saknade prestationerna på Steam, direkt om det körs, annars nästa gång du startar det.
+pf_what_new	Nya prestationer
+pf_what_gone	Återställt
+pf_what_old	Öppen sedan före bevakningen
+pf_state_back	100 %% igen sedan %1$s
+pf_state_free	Med prestationsläget
+pf_state_wait	Väntar till %1$s
+pf_state_hand	Väntar på dig
+pf_checked	Tittade senast: %1$s
+pf_mute	Inga meddelanden om det här spelet
+pf_unmute	Säg till om det här spelet igen
+pf_muted	tystat
+hide_title	Dolda spel
+hide_btn	Dölj spelet
+hide_back	Visa igen
+hide_back_all	Visa alla igen
+hide_none	Inget spel är dolt.
+hide_count	Dolda: %1$d
+hide_hint	De här spelen saknas i listorna. De idlar och räknas ändå, om inte datorns inställningar säger något annat.
+nw_title	Nyheter om dina spel
+nw_game	Nyheter om det här spelet
+nw_look	Titta nu
+nw_read_all	Markera alla som lästa
+nw_unread	Bara olästa
+nw_stars	Bara spel med stjärna
+nw_all	Allt
+nw_patch	Uppdateringsinformation
+nw_news	Nyheter
+nw_press	Press
+nw_web	Öppna på Steam
+nw_star	Ge det här spelet en stjärna
+nw_unstar	Ta bort stjärnan
+nw_mark_read	Markera som läst
+nw_mark_unread	Markera som oläst
+nw_sum	Inlägg: %1$s, olästa: %2$s
+nw_progress	Spel tillfrågade hittills: %1$s av %2$s
+nw_reading	Frågar Steam: %1$s av %2$s …
+nw_empty	Ingenting här än. Ett stort bibliotek behöver en dag eller två innan varje spel har tillfrågats en gång. ”Titta nu” börjar med spelen du spelar.
+nw_none	Steam har inga nyheter om det här spelet.
+nw_loading	Läser in texten …
+nw_no_text	Det finns ingen text till det här inlägget här. Sidan på Steam visar den.
+nw_cut	Inlägget är längre. Resten finns på Steam.
+nw_err_net	Steam går inte att nå, försöker igen senare
+nw_err_busy	Steam ger inget svar just nu, programmet väntar ett tag
+nw_err_changed	Steam svarar annorlunda än väntat
+sp_sale	Sälja förrådet
+sp_state	%1$s av %2$s annonserade
+sp_next	nästa om %1$s
+sp_rest	tar en paus, fortsätter om %1$s
+sp_full	väntar på dig: %1$s annonser att bekräfta i Steam-appen, fortsätter under %2$s
+sp_held	pausat
+sp_left	ungefär %1$s kvar
+sp_hold	Pausa
+sp_go_on	Fortsätt
+sp_every	en var %1$s:e s
+sp_title	Fart
+iv_title	Osynlig för vänner
+iv_show	Visa mig nu
+iv_hide	Dölj mig igen
+iv_unsure	(Steam bekräftar det inte.)
+iv_st_idle	Redo: din status ändras så snart något idlas.
+iv_st_busy	Din status ändras …
+iv_st_hidden	Dold för dina vänner. Steam-status: %1$s.
+iv_st_back	Den gamla kommer tillbaka om %1$s s.
+iv_st_skip	Du visas tills den här körningen är över. Därefter döljs du igen.
+iv_why_unknown	Steam berättar inte din nuvarande status, så ingenting doldes: ingen hade kunnat ställa tillbaka den. Välj en fast status för efteråt.
+iv_why_refused	Steam tog inte emot statusen. Dina vänner kan se spelen.
+iv_why_open	Steam gick inte att nå för att ändra din status. Dina vänner kan se spelen.
+iv_why_stuck	Din Steam-status gick inte att återställa. Välj %1$s själv i vänlistan.
+iv_s_invisible	Osynlig
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Borta
+iv_s_busy	Upptagen
+pay_title	Betalda priser
+pay_hint	Läser din egen köphistorik från Steam, så att priset per timme räknas med vad du verkligen betalade. Det behöver webbinloggningen (sessionid och steamLoginSecure). Programmet läser bara: det köper eller återlämnar aldrig något, och listan stannar på den här datorn.
+pay_never	Köphistoriken har inte lästs än.
+pay_look	Läs köphistoriken
+pay_looking	Läser köphistoriken …
+pay_sum	%1$s spenderat · priset känt för %2$s spel
+pay_refunded	%1$s återbetalt
+pay_per_hour	%1$s per spelad timme
+pay_unknown	%1$s namn utan matchande spel
+pay_err_login	Steam känner inte igen webbinloggningen. Logga in igen under Inställningar (sessionid och steamLoginSecure).
+pay_err_page	Steams sida ser annorlunda ut än väntat. De köp som lästs hittills finns kvar.
+pay_err_net	Steam svarade inte. Programmet försöker igen senare.
+pay_err_other	Webbinloggningen hör till ett annat Steam-konto än det här biblioteket.
+pay_refundable	Kan återbetalas
+pay_state_until	Återbetalning till %1$s
+pay_state_back	Återbetalt
+pay_state_unknown	Spelet hittades inte
+pay_state_none	Inget av mina spel
+pay_state_extra	Tillägg till %1$s
+pay_kind_gift	Gåva till någon
+pay_kind_ingame	Köpt inuti ett spel
+pay_checked	Tittade senast: %1$s
+pay_phone	Vad du köpte och vad det kostade går då från den här datorn till de telefonerna, bara via den krypterade linjen. Inga betalningsuppgifter läses eller skickas.
+cw_title	Kortvakt
+cw_next	Nästa titt: %1$s
+cw_soon	Första titten kommer om några minuter.
+cw_none_new	Inga nya samlarkort sedan förra titten.
+cw_why_play	Startar så snart speltid och prestationer är klara.
+cw_why_schedule	Väntar på schemat.
+cw_why_refund	Väntar: de här spelen kan fortfarande återbetalas.
+cw_why_few	Väntar tills %1$s kort är öppna.
+cw_why_stopped	Stoppat för hand: de här spelen vilar tills det kommer fler kort eller tills du startar dem själv.
+cw_checked	Tittade senast: %1$s
+cw_off	Av. Du kan slå på den i inställningarna på datorn, under samlarkort.
+wp_sum	%1$s spel, %2$s på rea, %3$s passar
+wp_until	till %1$s
+wp_today	I dag: %1$s
+wp_low_ever	Lägsta priset någonsin: %1$s
+wp_low_seen	Lägsta priset som setts sedan %1$s: %2$s
+wp_col_low	Lägsta
+wp_set	Önskepris
+wp_most	Högst
+wp_cut	Från den här rabatten i %%
+wp_at_low	Till sitt lägsta pris
+wp_mute	Säg aldrig till om det här spelet
+wp_own_hint	Ett av dessa räcker, 0 betyder att det inte räknas. Ett spel med en egen önskning följer inte längre reglerna för alla spel.
+wp_clear	Ta bort önskningen
+wp_silent	tyst
+wp_show_all	Alla
+wp_show_sale	På rea
+wp_show_fits	Passar
+wp_show_own	Med min önskning
+wp_title	Önskelista och realarm
+wp_look	Kontrollera nu
+wp_looking	läser in önskelista och priser …
+wp_err_net	Önskelistan kunde inte läsas in (nätverket?).
+wp_err_empty	Önskelistan är tom eller privat – gör den offentlig i Steam › Profil › Sekretess eller ange en Web API-nyckel.
+wp_err_noid	Inget SteamID64 hittades – ange det i Inställningar.
+wp_checked	Tittade senast: %1$s
+wp_phone	Listan kommer från din dator via den krypterade linjen, och telefonen behåller inget av den. Inget köps någonsin.
+sv_title	Sparfiler
+sv_off	Automatiska säkerhetskopior är avstängda. Du kan slå på dem i datorns inställningar.
+sv_show_all	Alla
+sv_show_auto	Automatiskt
+sv_show_hand	För hand
+sv_count	Säkerhetskopior: %1$s, automatiska: %2$s
+sv_files	Filer: %1$s
+sv_none	Det finns inga säkerhetskopior än.
+sv_one	Säkerhetskopiera det här spelet nu
+sv_now	Säkerhetskopiera det som har ändrats
+sv_running	Säkerhetskopierar sparfiler …
+sv_waits	Väntar på att du ska spela något.
+sv_cannot	På det här systemet säger Steam inte vilket spel som körs, så säkerhetskopior görs bara med knappen.
+sv_result	Säkerhetskopierat: %1$s (%2$s), oförändrat: %3$s
+sv_problems	problem: %1$s
+sv_tag_auto	Automatiskt
+sv_tag_manual	Säkerhetskopia
+sv_tag_before	Före återställning
+sv_err_nosteam	Steam-mappen hittades inte.
+sv_playing	Ett spel körs. Dess sparfiler säkerhetskopieras när du slutar spela.
+sv_err_failed	Säkerhetskopiorna gick inte att läsa eller skriva. Loggen på datorn säger varför.
+sv_phone	Bara namn, datum och storlekar kommer från din dator, alltid via den krypterade linjen, aldrig en fil. Du lägger tillbaka en säkerhetskopia på själva datorn.
+sl_title	Steam-nivå
+sl_goal	Mål
+sl_goal_next	Nästa nivå
+sl_goal_ten	Nästa jämna tiotal (ny monter)
+sl_goal_own	En egen nivå
+sl_own	Mitt mål: nivå
+sl_look	Fråga Steam nu
+sl_prices	Leta efter billigare set
+sl_reading	Frågar Steam om din nivå …
+sl_now	Nivå %1$s · %2$s XP
+sl_left	%1$s XP till nivå %2$s
+sl_pace	+%1$s XP på %2$s dagar
+sl_when	i den här takten nivå %1$s den %2$s
+sl_gives	Nivå %1$s innebär: %2$s fler platser i vänlistan än på nivå 0, montrar: %3$s, boosterpaket %4$s %% oftare.
+sl_from	%1$s märken: %2$s XP från kort, %3$s XP från foliekort, %4$s XP från allt annat
+sl_rare	Ditt mest sällsynta märke: %1$s, ägs av %2$s personer
+sl_need	Märkesnivåer som saknas till nivå %1$s: %2$s
+sl_reached	Nivå %1$s är nådd.
+sl_plan	I listan: %1$s, varav %2$s utan att köpa något. Kostnad: %3$s. Det ger nivå %4$s.
+sl_held	Din utgiftsgräns avslutar listan här.
+sl_opened	Set vars sida hos Steam har öppnats: %1$s. De läses igen före nästa köp, så inget köps dubbelt.
+sl_unknown	Set utan känt pris: %1$s. Ett av dem kan vara billigare.
+sl_first	Dina kort har inte lästs än. ”Leta efter billigare set” gör det.
+sl_login	Vägen med kort behöver din inloggning på Steams webbplats på datorn (fliken Free Packages).
+sl_free	inget att köpa, skapa det hos Steam
+sl_old	priset är gammalt
+sl_ask	Inga priser är kända än. ”Leta efter billigare set” hämtar dem.
+sl_none	Just nu finns det inget märke som bara saknar kort. Färdiga märken (den högsta nivån, oftast 5) kan inte komma längre. Ett nytt spel med samlarkort öppnar en ny väg.
+sl_out_dear	Dyrare än din gräns för en märkesnivå: %1$s.
+sl_out_drops	Utelämnade eftersom de här spelen fortfarande ger gratis kort: %1$s. Samla in dem först, eller stäng av ”Utelämna spel som fortfarande ger kort gratis” i inställningarna.
+sl_out_foil	Foliemärken, avstängda i inställningarna: %1$s.
+sl_out_level	Slut på grund av din egen märkesgräns i inställningarna: %1$s.
+sl_out_sale	Inte tillräckligt många av deras kort är till salu just nu: %1$s. Titta igen senare.
+sl_out_skipped	Utelämnade av dig: %1$s.
+sl_err_noid	Det är inte känt vems Steam-konto det här är. Ange ditt SteamID64 (Inställningar → Konto).
+sl_err_key	Steam godtar inte Web API-nyckeln.
+sl_err_net	Steam svarade inte. Programmet försöker igen senare.
+sl_err_private	Steam visar inga märken för det här kontot. Profilen måste vara offentlig.
+sl_err_nokey	Det här behöver din Steam Web API-nyckel (Inställningar → Konto).
+ck_title	Steam-kontroll
+ck_hint	Steam bygger ibland om sina sidor utan ett ord, och då förblir något i det här programmet tomt. Kontrollen ställer varje fråga till Steam som programmet någonsin ställer och säger vilket svar som har ändrats. Den läser bara: inget köps, säljs eller löses in.
+ck_look	Kontrollera nu
+ck_copy	Kopiera rapporten
+ck_running	Steam tillfrågas …
+ck_step	Fråga %1$s av %2$s: %3$s
+ck_sum_good	%1$s av %2$s svar är som väntat
+ck_sum_changed	annorlunda: %1$s
+ck_sum_trouble	utan användbart svar: %1$s
+ck_sum_skipped	inte tillfrågade: %1$s
+ck_col_uses	Vad som behöver det
+ck_col_good	Senast i ordning
+ck_slow_tag	långsamt
+ck_s_new	Inte tillfrågat än
+ck_p_price	Priser i butiken
+ck_p_search	Sökning efter gratisspel
+ck_p_market	Priser på marknaden
+ck_p_library	Dina spel och deras timmar
+ck_p_level	Din nivå och dina märken
+ck_p_friends	Din vänlista
+ck_p_history	Din köphistorik
+ck_p_badges	Din märkessida med kort kvar
+ck_s_ok	Som väntat
+ck_s_changed	Steam svarar annorlunda
+ck_s_down	Steam har ett fel
+ck_w_changed	Steam har troligen byggt om något. Det som behöver det här svaret kan förbli tomt tills programmet uppdateras. Den kopierade rapporten hjälper till att laga det.
+ck_w_down	Felet ligger hos Steam. Särskilt på tisdagar underhåller Steam sina servrar.
+ck_g_public	Öppet för alla
+ck_g_key	Med din Web API-nyckel
+ck_g_login	Med din inloggning på Steams webbplats
+ck_at	Tittade senast: %1$s
+ck_phone	Sidan visar bara vilka svar som är som väntat, aldrig vad som står i dem.
+sh_title	Skärmbilder
+sh_off	Automatisk kopiering är avstängd. Du kan slå på den i datorns inställningar.
+sh_show_all	Alla
+sh_show_open	Inte kopierade än
+sh_show_saved	Kopierade
+sh_count	I Steam: %1$s, kopierade: %2$s
+sh_kept	Raderade i Steam, men finns kvar som kopia: %1$s
+sh_none	Det finns inga skärmbilder än. I ett spel tar Steam en med F12.
+sh_now	Kopiera nya bilder nu
+sh_running	Kopierar skärmbilder …
+sh_result	Kopierat: %1$s (%2$s)
+sh_problems	problem: %1$s
+sh_sum	Skärmbilder i Steam: %1$s, kopierade: %2$s
+sh_err_nosteam	Steam-mappen hittades inte.
+sh_err_account	Det är oklart vilket Steam-konto bilderna hör till. Ange ditt SteamID i inställningarna.
+sh_on	Din dator kopierar nya skärmbilder av sig själv.
+sh_err_full	Enheten för kopiorna är nästan full, så inget mer kopieras.
+sh_err_failed	Skärmbilderna gick inte att kopiera. Loggen på datorn säger varför.
+sh_phone	Bara namn, antal, datum och storlekar kommer från din dator. Små bilder kan tillåtas på datorn, under ”Telefonfjärrkontroll”.
+sh_phone_pics	Bara små bilder kommer från din dator, via den krypterade linjen, och telefonen sparar dem inte. De stora stannar på datorn.
+sh_no_pics	Din dator behåller bilderna för sig själv. Du kan tillåta små där, under ”Telefonfjärrkontroll”.
+rm_title	Frigör utrymme
+rm_look	Titta nu
+rm_reading	Läser de installerade spelen …
+rm_all_drives	Alla enheter
+rm_drive	%1$s: %2$s ledigt av %3$s
+rm_need	%1$s saknas till %2$s
+rm_fine	inget behöver bort, %1$s bör vara ledigt
+rm_left	rester: %1$s
+rm_picks	markerade spel: %1$s (%2$s)
+rm_short	det är fortfarande %1$s för lite
+rm_pick	Kan gå
+rm_never	Föreslå aldrig
+rm_again	Föreslå igen
+rm_played	Verkligen spelat senast
+rm_hours	Egna timmar
+rm_backup	Säkerhetskopia av sparfiler
+rm_backup_none	ingen
+rm_date_lately	under de senaste 2 veckorna
+rm_date_idled	okänt, idlat sedan dess
+rm_date_none	aldrig, såvitt känt
+rm_err_nosteam	Steam-mappen hittades inte.
+rm_err_stopped	Inte tittat än.
+rm_show_picks	Förslag
+rm_show_could	Allt som kan gå
+rm_show_all	Alla installerade spel
+rm_keep_tool	Får vara kvar: Steam behöver det
+rm_keep_running	Får vara kvar: körs
+rm_keep_updating	Får vara kvar: uppdateras
+rm_keep_never	Får vara kvar: du sa så
+rm_keep_recent	Får vara kvar: spelat nyligen
+rm_keep_fresh	Får vara kvar: nytt, inte prövat än
+rm_keep_hours	Får vara kvar: många egna timmar
+rm_keep_small	Får vara kvar: för litet för att hjälpa
+rm_on	Din dator bevakar sina enheter.
+rm_off	Din dator bevakar inte sina enheter. Du kan slå på det i dess inställningar.
+rm_err_failed	Enheterna gick inte att läsa. Loggen på datorn säger varför.
+rm_phone	Din dator skickar sina enheters namn, det lediga utrymmet och för varje spel namn, storlek, egna timmar, senaste spelande och säkerhetskopia av sparfilerna. Inga mappar, och telefonen sparar inget av det. Spel avinstalleras bara vid datorn, av Steam.
+dy_title	Speldagbok
+dy_look	Räkna ut de riktiga timmarna på nytt
+dy_reading	Räknar ut de riktiga timmarna …
+dy_failed	Timmarna i ditt bibliotek finns inte här än. Läs in spellistan på datorn och titta sedan igen.
+dy_off	Dagboken är avstängd, ingenting antecknas.
+dy_watch	På det här systemet talar Steam inte om vilket spel som körs, så inga spelpass kan antecknas. Bibliotekets riktiga timmar fungerar ändå.
+dy_now	Körs nu: %1$s, sedan %2$s (%3$s)
+dy_since	Dagboken började den %1$s.
+dy_empty	Inget du spelat själv under den här tiden.
+dy_sum	Själv spelat: %1$s
+dy_days	dagar med spelande: %1$s
+dy_most	längsta spelpasset: %1$s
+dy_before	samma tid innan: %1$s
+dy_library	Hela ditt bibliotek: Steam säger %1$s h, varav %2$s h idlades, %3$s h återstår som verkligen spelade.
+dy_unknown	Idlande före %1$s är inte känt och räknas som spelat.
+dy_sessions	Spelpass
+dy_longest	Längsta spelpasset
+dy_last	Senast spelat
+dy_own	Riktiga timmar totalt
+dy_idled	Varav idlat
+dy_steam	Timmar hos Steam
+dy_played	Spelat
+dy_period_today	I dag
+dy_period_week	7 dagar
+dy_period_month	30 dagar
+dy_period_year	Ett år
+dy_period_all	Allt
+dy_show_games	Spel
+dy_show_days	Dagar
+dy_show_sessions	Spelpass
+dy_show_library	Bibliotekets riktiga timmar
+dy_phone	Din dator skickar när du spelade vilket spel och hur länge, och bibliotekets timmar. Telefonen sparar inget av det. Spelpass går bara att radera på datorn.
+tr_title	Troféskåp
+tr_points	De mest sällsynta prestationerna i hela ditt bibliotek. Steam säger hur många procent av alla spelare som har var och en. Ju mer sällsynt, desto fler poäng: 1 poäng om alla har den, 100 poäng vid 1 %%, 1000 poäng från 0,1 %% och nedåt.
+tr_look	Fråga Steam nu
+tr_reading	Steam tillfrågas …
+tr_progress	Steam tillfrågas: %1$s av %2$s spel
+tr_at	Läget %1$s.
+tr_never	Steam har inte tillfrågats än.
+tr_sum	Prestationer: %1$s · poäng: %2$s · spel: %3$s · varav på 100 %%: %4$s
+tr_first	upp till %1$s
+tr_step	%1$s till %2$s
+tr_left_out	Spel utelämnade av alternativen: %1$s
+tr_empty	Här finns inget än.
+tr_own	Bara spel utan det här programmets hjälp
+tr_own_hint	Utelämnar varje spel där prestationsläget någonsin har körts eller som det har blivit klart med, såvitt programmet minns.
+tr_rare	Sällsynta (upp till 5 %%)
+tr_rarest	Den mest sällsynta
+tr_col_points	Poäng
+tr_show_rarest	Mest sällsynta prestationerna
+tr_show_games	Spel
+tr_show_news	Nyligen tillkomna
+tr_err_nokey	Det här behöver din Steam Web API-nyckel (Inställningar → Konto).
+tr_err_noid	Det är inte känt vems Steam-konto det här är. Ange ditt SteamID64 (Inställningar → Konto).
+tr_err_nogames	Biblioteket har inte lästs in än.
+tr_err_key	Steam godtar inte Web API-nyckeln.
+tr_err_net	Steam svarade inte. Programmet försöker igen senare.
+tr_err_limit	Steam har fått nog av frågor för tillfället. Det kan fortsätta om 15 minuter.
+tr_err_changed	Steam svarar, men säger inte längre hur sällsynta prestationerna är.
+tr_err_private	Steam visar inga prestationer. Ställ in ”Speldetaljer” på Offentlig i dina sekretessinställningar hos Steam.
+tr_phone	Din dator frågar Steam och skickar listan. Telefonen sparar inget av den.
+pl_title	Skamhögen
+pl_look	Räkna ut på nytt
+pl_reading	Högen räknas …
+pl_failed	Timmarna i ditt bibliotek finns inte här än. Läs in spellistan på datorn och titta sedan igen.
+pl_empty	Högen är tom. Antingen är du klar, eller så räknar du inte ärligt.
+pl_sum	Spel i högen: %1$s, tid kvar: %2$s
+pl_unknown	utan känd tid: %1$s
+pl_pace	med %1$s h i veckan tar det %2$s
+pl_never	i din nuvarande takt: aldrig
+pl_trend	sedan %1$s: %2$s spel
+pl_share	Klart: %1$s %%
+pl_no_times	Inga genomspelningstider är kända än. Ange en IGDB-nyckel (gratis) i bibliotekets inställningar, eller högerklicka på ett spel för att skriva in dess tid.
+pl_order	Ordning: %1$s. Den går att ändra i inställningarna.
+pl_own	Egna timmar
+pl_need	Genomspelningstid
+pl_left	Tid kvar
+pl_played	Verkligen spelat senast
+pl_mark	Ange läge …
+pl_date_lately	under de senaste 2 veckorna
+pl_date_idled	okänt, idlat sedan dess
+pl_date_none	aldrig, såvitt känt
+pl_order_near	Längst kommen först
+pl_order_short	Minst tid kvar först
+pl_order_old	Den som väntat längst först
+pl_order_long	Mest tid kvar först
+pl_show_next	Vad du kan spela klart härnäst
+pl_show_all	Alla spel
+pl_state_new	Aldrig rört
+pl_state_going	Spelar just nu
+pl_state_stalled	Lämnat liggande
+pl_state_done	Genomspelat
+pl_state_full	Bemästrat
+pl_state_dropped	Nedlagt
+pl_state_endless	Tar aldrig slut
+pl_state_auto	Bestäm automatiskt
+pl_phone	Din dator skickar vilka spel du aldrig har rört eller aldrig blivit klar med, och hur lång tid de skulle ta. Telefonen sparar inget av det.
+dn_title	Steam-hämtningar
+dn_look	Titta nu
+dn_failed	Steams hämtningsfiler kunde inte läsas.
+dn_none	Allt är aktuellt, Steam har inget att hämta.
+dn_open	Öppna: %1$s
+dn_of	%1$s av %2$s
+dn_left	%1$s till
+dn_off	Ingen håller ett öga på hämtningarna; det är avstängt i inställningarna.
+dn_wait	Lämnar plats för Steams hämtningar
+dn_way_on	Idlandet lämnar plats.
+dn_way_until	Senast till %1$s.
+dn_way_now	Lämna plats nu
+dn_way_stop	Fortsätt idla
+dn_held_now	Steam väntar eftersom något körs.
+dn_rule_yes	Steam får hämta medan ett spel körs.
+dn_rule_no	Steam hämtar inte medan ett spel körs. Du kan tillåta det i Steam under Inställningar, Hämtningar.
+dn_rule_hours	Uppdaterar bara mellan %1$s och %2$s.
+dn_rule_limit	Begränsat till %1$s i Steam.
+dn_done_sum	Klara: %1$s · %2$s totalt · den största: %3$s (%4$s)
+dn_done_none	Ingenting har blivit klart än sedan den här listan började.
+dn_state_running	Hämtar
+dn_state_unpacking	Installeras
+dn_state_held	Hålls tillbaka: något körs
+dn_state_waiting	Väntar
+dn_state_paused	Pausad i Steam
+dn_planned	Planerat av Steam till %1$s
+dn_install	Ny
+dn_update	Uppdatering
+dn_phone	Din dator skickar namn och storlek på det som Steam hämtar och har hämtat. Telefonen sparar inget av det.
+go_title	Inte längre till salu
+go_hint	Spel du äger som har försvunnit ur Steams butik. Du behåller dem och kan fortsätta spela, men ingen annan kan köpa dem där längre. Steam talar inte om när det hände, så datumet är dagen då det här programmet märkte det.
+go_look	Fråga Steam nu
+go_reading	Steam tillfrågas …
+go_progress	Steam tillfrågas: %1$s av %2$s spel
+go_at	Läget %1$s.
+go_never	Steam har inte tillfrågats än.
+go_empty	Här finns inget än.
+go_sum	Inte längre till salu: %1$s av %2$s spel.
+go_waiting	Saknas just nu, en andra titt avgör: %1$s.
+go_since	Sedan
+go_before	före %1$s
+go_wish	på din önskelista
+go_show_all	Alla
+go_show_news	Märkt nyligen
+go_state_unsold	Säljs inte längre
+go_state_page	Butikssidan borta
+go_state_region	Inte i ditt land
+go_state_back	Till salu igen
+go_err_nogames	Biblioteket har inte lästs in än.
+go_err_net	Steam svarade inte. Programmet försöker igen senare.
+go_err_limit	Steam har fått nog av frågor för tillfället. Det kan fortsätta om 15 minuter.
+go_err_changed	Steams butik säger nästan ingenting om dina spel just nu, eller att de flesta är borta. Det är högst sannolikt en hicka, så inget antecknades.
+go_phone	Din dator frågar Steam och skickar listan. Telefonen sparar inget av den.
+ad_title	DLC till dina spel
+ad_hint	Visar vilka DLC dina spel saknar, vad de kostar i dag och vilka som är på rea. Programmet köper aldrig något; det öppnar bara butikssidan.
+ad_progress	Steam tillfrågas: %1$s av %2$s spel och DLC
+ad_sum	DLC som saknas: %1$s i %2$s spel, varav %3$s på rea.
+ad_sum_cost	Alla tillsammans: %1$s.
+ad_sum_save	Alla tillsammans: %1$s i stället för %2$s.
+ad_unsure	Den här datorn vet inte vilka DLC du äger, eftersom Steams lista över licenser saknas. Därför nämner listan även några som du har.
+ad_show_all	Alla som saknas
+ad_show_sale	På rea
+ad_show_free	Gratis
+ad_show_news	Nya
+ad_show_games	Spel
+ad_state_free	gratis
+ad_state_soon	annonserad
+ad_state_off	går inte att köpa
+ad_have	%1$s av %2$s
+ad_left	Saknas
+ad_err_changed	Steams butik säger nästan ingenting om DLC just nu. Det är högst troligt en hicka, så den senast kända listan får stå kvar.
+ln_title	Startalternativ
+ln_hint	Steams startalternativ för alla dina spel i en lista, att läsa, ändra och få tillbaka. De finns bara på den här datorn, så en ny dator börjar utan dem. Steam skriver själv den filen när det avslutas, därför väntar en ändring tills Steam är stängt.
+ln_phone	Bara för läsning: startalternativ kan starta vilket program som helst, så de ändras bara på datorn. Lösenord och nycklar i dem svärtas över, dolda spel utelämnas.
+ln_look	Läs igen
+ln_reading	Läser Steams fil …
+ln_at	Läget %1$s.
+ln_never	Steams fil har inte lästs än.
+ln_empty	Inget spel i den här listan.
+ln_sum	%1$s av %2$s spel har startalternativ
+ln_waits	Ändringar som väntar: %1$s. De skrivs så snart Steam är stängt.
+ln_waits_hand	Ändringar som väntar: %1$s. Stäng Steam och tryck sedan på ”Skriv nu”.
+ln_will	blir: %1$s
+ln_will_none	tas bort
+ln_show_set	Med startalternativ
+ln_show_planned	Väntar
+ln_show_odd	Ser konstigt ut
+ln_hint_quote	ett citattecken är öppet
+ln_hint_twice	ett ord står där två gånger
+ln_hint_command	%%command%% saknas
+ln_hint_linux	fungerar bara på Linux
+ln_err_nosteam	Steam-mappen hittades inte.
+ln_err_noaccount	Ingen har loggat in på Steam på den här datorn än.
+ln_err_nofile	Steams fil med startalternativen finns inte eller går inte att läsa.
+ln_err_changed	Steams fil ser annorlunda ut än väntat. Den lämnades orörd.
+ln_err_write	Steams fil kunde inte skrivas. Den är oförändrad, ändringen fortsätter vänta.
+ln_err_running	Steam körs fortfarande. Stäng det först, annars skulle det skriva över ändringen.
+pn_title	Spelarantal
+pn_hint	Hur många i hela världen som spelar dina spel i detta ögonblick. Steam anger bara den aktuella siffran. Vad som är vanligt och den högsta siffran kommer från programmets egna anteckningar, så de blir bättre för varje dag.
+pn_look	Fråga Steam nu
+pn_reading	Steam tillfrågas …
+pn_progress	Steam tillfrågas: %1$s av %2$s spel
+pn_at	Läget %1$s.
+pn_never	Steam har inte tillfrågats än.
+pn_empty	Här finns inget än.
+pn_sum	Spelare just nu: %1$s i %2$s av dina spel.
+pn_sum_empty	Spel utan en enda själ: %1$s.
+pn_sum_alone	Spel där din dator är hela gemenskapen: %1$s.
+pn_waiting	Långt från det vanliga, en andra titt avgör: %1$s.
+pn_usual	Vanligt
+pn_peak	Högst sett
+pn_show_all	Alla
+pn_show_news	Märkt nyligen
+pn_state_crowd	Fullt hus
+pn_state_alive	Levande
+pn_state_tiny	Nästan ingen
+pn_state_alone	Bara du
+pn_state_empty	Ingen
+pn_state_unknown	Steam räknar det inte
+pn_state_wake	Vaknar
+pn_state_fall	Somnar in
+pn_err_nogames	Biblioteket har inte lästs in än.
+pn_err_net	Steam svarade inte. Programmet försöker igen senare.
+pn_err_limit	Steam har fått nog av frågor för tillfället. Det kan fortsätta om 15 minuter.
+pn_err_changed	Steam svarade på ett sätt som det här programmet inte förstår. Det försöker igen senare.
+pn_phone	Din dator frågar Steam och skickar listan. Telefonen sparar inget av den.
+cf_title	Sparfiler i Steam Cloud
+cf_hint	Många spel har sina sparfiler på Steams servrar. Här ser du vilka, hur många filer och hur stora, även för spel som inte är installerade. Programmet kan lägga kopior av dem i en mapp på den här datorn. Det läser bara: ingenting i molnet ändras, raderas eller laddas upp.
+cf_sum	I molnet: %1$s spel, %2$s filer, %3$s. Med en aktuell kopia: %4$s.
+cf_progress	Kopierar: %1$s av %2$s spel. %3$s
+cf_now	Kopiera nya filer nu
+cf_these	Kopiera filerna för det här spelet
+cf_copy	Kopia
+cf_none	inga än
+cf_new	%1$s, ändrat sedan dess
+cf_show_all	Alla spel
+cf_show_open	Utan aktuell kopia
+cf_show_absent	Inte installerade
+cf_show_gone	Bara i mina kopior
+cf_err_page	Steams sida ser annorlunda ut än väntat. Ingenting ändrades.
+cf_err_failed	Något gick fel vid kopieringen från Steam Cloud. Loggen på datorn har detaljerna.
+cf_phone	Telefoner ser spelen med antalet filer och deras storlek, aldrig filnamn eller innehåll. Kopiorna hamnar alltid på datorn. Dolda spel hålls utanför.
+jo_title	Spelanteckningar
+jo_hint	Skriv upp var du slutade, betygsätt spelet och ange om du är klar med det. Anteckningarna stannar i programmets mapp och skickas aldrig till Steam.
+jo_empty	Inga anteckningar än. Välj ”Alla”, välj ett spel och skriv den första.
+jo_sum	Spel med en anteckning: %1$s
+jo_sum_rated	betygsatta: %1$s, i genomsnitt %2$s
+jo_show_noted	Med anteckning
+jo_show_pinned	Fästa
+jo_show_rated	Betygsatta
+jo_show_open	Klara, inte betygsatta än
+jo_text	Var slutade du? Vad vill du göra härnäst?
+jo_no_rating	Inget betyg
+jo_pin	Fäst högst upp
+jo_date	Infoga datum
+jo_clear	Radera anteckning och betyg
+jo_letters	%1$s av %2$s tecken
+jo_show_all	Alla
+jo_note	Anteckning
+jo_rating	Betyg
+jo_at	Ändrad
+jo_state	Läge
+jo_auto	Bestäm automatiskt
+jo_phone	Dina anteckningar finns på din dator. Telefonen visar dem och sparar ingen av dem.
+jo_failed	Datorn sparade inte det här. Din text finns kvar här: kopiera den innan du öppnar anteckningen igen.
+jo_demo_1	Slutade vid bron med de två vakterna. Härnäst: hitta nyckeln i källaren.
+jo_demo_2	Spara före bossen. Jag menar det.
+jo_demo_3	Klart. Slutet är obegripligt, getterna var fantastiska.
+os_title	Spel från andra butiker
+os_hint	Visar vad du äger hos Epic, GOG, Amazon och andra, och vad av det du även har på Steam eller fortfarande vill köpa där. Den läser bara startprogrammens filer på den här datorn: ingen inloggning, inget internet, och inget ändras där.
+os_look	Läs igen nu
+os_reading	Startprogrammens filer läses …
+os_at	Läget %1$s.
+os_never	Inget har lästs än.
+os_failed	Läsningen misslyckades. Den gamla listan blir kvar.
+os_empty	Här finns inget än.
+os_sum	%1$s spel från andra butiker, varav %2$s även på Steam, %3$s på din Steam-önskelista.
+os_library	i ditt bibliotek
+os_wish	på din önskelista
+os_maybe	troligen %1$s
+os_here	Installerat
+os_show_all	Alla
+os_show_steam	Även på Steam
+os_show_wish	På Steam-önskelistan
+os_show_only	Bara i andra butiker
+os_show_twice	I flera andra butiker
+os_show_here	Installerade
+os_state_ok	%1$s spel
+os_state_missing	hittades inte på den här datorn
+os_state_broken	går inte att läsa just nu, %1$s spel från förra gången
+os_phone	Din dator läser filerna och skickar listan. Telefonen sparar inget av den.
+cp_title	Program för dina spel
+cp_hint	Inspelning, röstchatt, en moddhanterare: de här programmen startar när du verkligen spelar ett spel och stängs igen när du är klar. Spel som bara idlas räknas inte. Bara det som startades härifrån stängs någonsin.
+cp_no_watch	På det här systemet talar Steam inte om vilket spel som körs, så ingenting startar av sig självt. Du kan fortfarande starta programmen för hand.
+cp_paused	Avstängt i inställningarna: ingenting startar av sig självt.
+cp_more	och %1$s till
+cp_games_but	Alla spel utom %1$s
+cp_games_none	Inget spel valt än
+cp_after	%1$s s senare
+cp_state_running	körs
+cp_state_ready	redo
+cp_state_off	av
+cp_when_start	Tillsammans med spelet
+cp_when_stop	Efter spelet
+cp_end_leave	Låt det vara öppet
+cp_end_close	Stäng det artigt
+cp_end_force	Stäng det, med våld om det behövs
+cp_what_started	startat
+cp_what_there	kördes redan
+cp_what_closed	stängt
+cp_what_forced	stängt med våld
+cp_what_stays	ville inte stängas
+cp_what_missing	filen eller mappen hittades inte
+cp_what_denied	systemet tillåter det inte
+cp_what_admin	kräver administratörsrättigheter
+cp_what_args	startalternativen har ett citattecken som aldrig avslutas
+cp_what_broken	startade inte
+cp_games_all	Alla spel
+cp_past	Historik
+cp_state_waiting	väntar
+cp_state_failed	startade inte
+cp_empty	Inga program än. De läggs till på datorn, i ”Program till dina spel”.
+cp_phone	Filer och mappar stannar på din dator. Telefonen kan slå på eller av ett program, men den kan inte starta något.
+mo_title	Workshop-moddar
+mo_hint	Vilka av dina moddar som har en uppdatering och vilka som har försvunnit från Workshop. När en mod försvinner där raderar Steam den förr eller senare även från den här datorn. Programmet kan lägga kopior av dina moddar i en mapp först. Det kopierar bara det Steam redan har hämtat och ändrar ingenting i Steams mappar.
+mo_sum	På den här datorn: %1$s moddar till %2$s spel, %3$s. Försvunna från Workshop: %4$s. Med en aktuell kopia: %5$s.
+mo_progress	Kopierar: %1$s av %2$s moddar. %3$s
+mo_now	Kopiera nya moddar nu
+mo_this	Kopiera den här modden
+mo_web	Workshop-sidan
+mo_none	Inga moddar från Workshop på den här datorn. En del äldre spel har sina i en egen mapp, och dem ser programmet inte.
+mo_show_all	Alla moddar
+mo_show_gone	Försvunna
+mo_show_waits	Uppdateringen inte här än
+mo_show_fresh	Nyligen uppdaterade
+mo_show_since	Ändrade sedan du senast spelade
+mo_show_left	Bara i mina kopior
+mo_state_gone	försvunnen
+mo_state_unsure	går inte att hitta just nu
+mo_state_lost	försvunnen, även från den här datorn
+mo_state_waits	uppdatering finns där, inte här än
+mo_state_fresh	nyligen uppdaterad
+mo_state_unknown	inte tillfrågad än
+mo_state_ok	aktuell
+mo_state_left	ingen prenumeration längre
+mo_err_page	Steams svar ser annorlunda ut än väntat. Ingenting ändrades.
+mo_err_doubt	Steam säger att alla dina moddar har försvunnit på en gång. Det är högst sannolikt en hicka, så listan förblev som den var.
+mo_err_nosteam	Steam-mappen hittades inte.
+mo_err_failed	Något gick fel när moddarna kopierades. Detaljer finns i loggen på datorn.
+mo_phone	Telefoner ser moddarna med läge och storlek, aldrig en mapp på den här datorn. Kopior hamnar alltid på datorn. Dolda spel förblir dolda.
+road_title	Telefonfjärrkontroll på språng (utan VPN)
+road_hint	Hemma talar appen direkt med datorn. På språng använder den brevlådan i ditt eget Cloudflare-konto; bara den här telefonen och datorn kan läsa det som passerar den.
+road_auto	Välj själv (rekommenderas)
+road_home	Bara direkt (hemnätverk eller VPN)
+road_only	Bara via brevlådan
+road_none	Inte inställt på datorn än: Inställningar → ”Hemma och på språng”.
+road_ready	Den här telefonen kan vägen och får lämna huset.
+road_direct	Ansluten direkt.
+road_relay	Ansluten via din brevlåda.
+road_offline	Brevlådan svarar, men inte datorn. Den är avstängd eller saknar internet.
+road_key	Datorn har en ny kopplingskod. Öppna appen en gång hemma eller koppla datorn igen.
+road_limit	Din brevlådas kostnadsfria dagsgräns är slut. Den börjar om vid midnatt UTC.
+road_gone	Brevlådan är borta eller har ställts in på nytt. Öppna appen en gång hemma, sedan känner den till den nya. Eller skanna QR-koden ”Hemma och på språng” på datorn.
+ng_title	Spelkväll
+ng_hint	Bocka för vilka som spelar i kväll, så visar listan vad ni alla har. Appen ser bara det som Steam visar för alla, och den frågar butiken om spel, aldrig om människor.
+ng_who	Vilka spelar?
+ng_groups	Sparade grupper
+ng_save	Spara grupp
+ng_save_name	Gruppens namn
+ng_forget	Radera grupp
+ng_find	Hitta en vän
+ng_pick_one	Bocka för minst en vän.
+ng_full	Fler än %s vänner på en gång går inte.
+ng_unknown	Steam visar inte spelen för %s. De räknas inte här, eftersom appen bara skulle gissa.
+ng_kind	Vad det kan
+ng_show	Vem som har det
+ng_played	Spelat hittills
+ng_sort	Ordning
+ng_no_max	Steam talar inte om hur många som får plats i ett spel. En titt på butikssidan visar det innan alla har installerat det.
+ng_state_all	Alla har det
+ng_state_share	Ett exemplar räcker
+ng_lacks	Saknas för: %s
+ng_free_game	gratis
+ng_sum	Alla har det: %1$s. Ett exemplar räcker: %2$s. Någon saknar det: %3$s.
+ng_left	Utelämnade på grund av gränsen i inställningarna: %s spel.
+ng_reading_store	Frågar butiken om spel: %1$s av %2$s …
+ng_reading_prices	Frågar butiken om priser: %1$s av %2$s …
+ng_draw	Lotta fram ett spel
+ng_drawn	I kväll: %s.
+ng_copy	Kopiera som text
+ng_copied	Listan ligger i urklipp. Klistra in den i din chatt.
+ng_phone	Datorn läser det här från Steam, som visar det för alla. Den här telefonen sparar inget av det, bara sparade grupper finns kvar, och de ligger på datorn.
+ng_col_hours	Timmar tillsammans
+ng_col_reviews	Recensioner
+ng_kind_any	Alla flerspelarspel
+ng_kind_online	Online
+ng_kind_coop	Tillsammans (co-op)
+ng_kind_versus	Mot varandra
+ng_kind_couch	I samma soffa
+ng_kind_lan	I ett lokalt nätverk
+ng_show_any	Allt som fungerar
+ng_show_all	Alla har det
+ng_show_share	Ett exemplar räcker
+ng_show_buy	Någon saknar det
+ng_played_any	Nya och kända
+ng_played_new	Nytt för alla
+ng_played_known	Alla känner till det
+ng_sort_played	Flest timmar tillsammans
+ng_sort_fresh	Knappt spelade först
+ng_sort_liked	Bästa recensionerna först
+ng_sort_name	Efter namn
+ng_sort_price	Billigast först
+ng_me	mig
+dialect	Dialekt
+dialects	Dialekter
+dialects_hint	Lite skoj vid sidan av. Programmet föreslår dem aldrig av sig självt.

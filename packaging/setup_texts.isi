@@ -15,6 +15,7 @@ Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "ro"; MessagesFile: "compiler:Default.isl,setup_languages\ro.isl"
+Name: "sv"; MessagesFile: "compiler:Default.isl,compiler:Languages\Swedish.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
 Name: "cs"; MessagesFile: "compiler:Default.isl,compiler:Languages\Czech.isl"
@@ -438,6 +439,35 @@ ro.UpdateLine=Actualizează %1 → %2
 ro.UpdateReady=Programul instalat va fi actualizat în folderul lui actual. Setările și progresul tău rămân așa cum sunt.
 ro.UpdateSame=Reinstalează %1
 ro.UpdateTasksLabel=Bifat: scurtătura de pe desktop rămâne (sau este creată). Nebifat: este eliminată.
+sv.SetupCode=sv
+sv.DesignCopied=%1 filer kopierade
+sv.DesignCopiedOne=1 fil kopierad
+sv.Failed=%1 gick inte att installera (kod %2).%n%nDetaljer: %3
+sv.Installing=Installerar %1 …
+sv.KeepDesktopIcon=Behåll genvägen på skrivbordet
+sv.LanguagesHint=Vilka språk ska programmet kunna?
+sv.LanguagesMemo=Språk:
+sv.LanguagesText=Språket i ditt Windows är förbockat. Engelska finns alltid. Du kan lägga till de andra senare i programmets inställningar.
+sv.LanguagesTitle=Språk
+sv.LaunchPython=Starta Steam Idle Automation
+sv.MemoArch=Version för den här datorn: %1
+sv.MemoFolder=mapp
+sv.MemoIconAdd=Genväg på skrivbordet: skapas
+sv.MemoIconKeep=Genväg på skrivbordet: blir kvar
+sv.MemoIconRemove=Genväg på skrivbordet: tas bort
+sv.MemoNew=ny installation
+sv.MemoSame=installera om %1
+sv.MemoTitle=Program:
+sv.MemoUpdate=uppdatera %1 → %2
+sv.SiaRunningAsk=%1 körs just nu.%n%nFör att uppdatera det måste Setup först stänga det. Spel som idlas just nu stoppas; dina inställningar och framsteg förblir sparade.%n%nStänga det nu och fortsätta?
+sv.SiaRunningCancelled=Setup avbröts. Inget ändrades.
+sv.SiaRunningFailed=%1 gick inte att stänga.%n%nStäng det själv och starta Setup igen.
+sv.UpdateCaption=Uppdatering
+sv.UpdateFolder=Mapp:
+sv.UpdateLine=Uppdatera %1 → %2
+sv.UpdateReady=Det installerade programmet uppdateras i sin nuvarande mapp. Dina inställningar och framsteg förblir som de är.
+sv.UpdateSame=Installera om %1
+sv.UpdateTasksLabel=Ikryssat: genvägen på skrivbordet blir kvar (eller skapas). Inte ikryssat: den tas bort.
 vi.SetupCode=vi
 vi.DesignCopied=Đã chép %1 tệp
 vi.DesignCopiedOne=Đã chép 1 tệp

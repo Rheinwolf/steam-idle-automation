@@ -8,7 +8,7 @@ from typing import Any
 
 FILE_NAME = "settings.json"
 LANGUAGES = ("auto", "en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko",
-             "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "bar", "nds", "gsw")
+             "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "bar", "nds", "gsw")
 # name: (default, allowed) – a tuple of values, a (min, max) range of numbers or bool
 PREFS: dict[str, tuple[Any, Any]] = {
     "language": ("auto", LANGUAGES),
