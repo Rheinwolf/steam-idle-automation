@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "A Steam oldalain megmutatja, mit tud egy játékról a PC-den futó Steam Idle Automation, és elindítja vagy leállítja."
+ },
+ "running": {
+  "message": "Fut"
+ },
+ "waiting": {
+  "message": "Vár"
+ },
+ "done": {
+  "message": "Cél elérve"
+ },
+ "excluded": {
+  "message": "Kihagyva"
+ },
+ "hours": {
+  "message": "Óra"
+ },
+ "ach": {
+  "message": "Teljesítmények"
+ },
+ "start": {
+  "message": "Indítás"
+ },
+ "stop": {
+  "message": "Leállítás"
+ },
+ "free_wait": {
+  "message": "Az ingyenes listádon, még nincs hozzáadva"
+ },
+ "free_done": {
+  "message": "Az ingyenes listádon át hozzáadva"
+ },
+ "not_linked": {
+  "message": "Még nincs csatlakozás. Kattints a bővítmény ikonjára a böngésző tetején."
+ },
+ "offline": {
+  "message": "A program nem válaszol. Nyitva van, és a beállításaiban be van kapcsolva a böngészőbővítmény?"
+ },
+ "e_key": {
+  "message": "Rossz a kulcs. Másold ki újra a csatlakozási kódot a programból."
+ },
+ "e_locked": {
+  "message": "Túl sok rossz kulcs. Várj egy percet."
+ },
+ "e_control": {
+  "message": "A program csak nézni engedi a bővítményt. Ezt a beállításaiban módosíthatod."
+ },
+ "e_excluded": {
+  "message": "Ezt a játékot kihagytad a programban."
+ },
+ "e_unknown": {
+  "message": "A program könyvtárában nincs meg ez a játék."
+ },
+ "e_failed": {
+  "message": "Ez nem sikerült. A program naplója többet mond."
+ },
+ "e_code": {
+  "message": "Ez nem csatlakozási kód. Így néz ki: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "A böngésző nem engedélyezte a kapcsolatot. Nyomd meg újra a „Csatlakozás” gombot, és egyezz bele."
+ },
+ "code": {
+  "message": "Csatlakozási kód"
+ },
+ "code_help": {
+  "message": "A programban: Beállítások, „Böngészőbővítmény”, „Másolás”."
+ },
+ "connect": {
+  "message": "Csatlakozás"
+ },
+ "disconnect": {
+  "message": "Leválasztás"
+ },
+ "connected": {
+  "message": "Kapcsolódva a(z) $1 verzióhoz"
+ },
+ "playtime": {
+  "message": "Játékidő"
+ },
+ "start_all": {
+  "message": "Mind indítása"
+ },
+ "stop_all": {
+  "message": "Mind leállítása"
+ },
+ "active": {
+  "message": "Most fut"
+ },
+ "none": {
+  "message": "Semmi sem fut."
+ },
+ "eta": {
+  "message": "Kész ennyi múlva"
+ },
+ "reload": {
+  "message": "Könyvtár újratöltése"
+ },
+ "settings": {
+  "message": "Beállítások"
+ },
+ "o_where": {
+  "message": "Hol"
+ },
+ "o_store": {
+  "message": "A játékok áruházi oldalain"
+ },
+ "o_community": {
+  "message": "A közösségi és játékkártya-oldalakon"
+ },
+ "o_lists": {
+  "message": "Kis jelek a képeken, a listákban és a keresésben"
+ },
+ "o_what": {
+  "message": "Mi látszódjon"
+ },
+ "o_progress": {
+  "message": "Folyamatjelző sáv"
+ },
+ "o_button": {
+  "message": "Gomb az indításhoz és leállításhoz"
+ },
+ "o_free": {
+  "message": "Hogy a játék rajta van-e az ingyenes listán"
+ },
+ "o_adv": {
+  "message": "Speciális"
+ },
+ "o_place": {
+  "message": "A doboz helye"
+ },
+ "p_page": {
+  "message": "Az oldalon"
+ },
+ "p_right": {
+  "message": "Jobb alsó sarok"
+ },
+ "p_left": {
+  "message": "Bal alsó sarok"
+ },
+ "o_hide_done": {
+  "message": "A doboz elrejtése, ha megvan a cél"
+ },
+ "o_confirm": {
+  "message": "Kérdezzen rá a leállítás előtt"
+ },
+ "o_refresh": {
+  "message": "A program megkérdezése ennyi másodpercenként"
+ },
+ "o_badge": {
+  "message": "Szám az ikonon"
+ },
+ "b_running": {
+  "message": "Futó játékok"
+ },
+ "b_open": {
+  "message": "Még nyitott játékok"
+ },
+ "b_off": {
+  "message": "Nincs"
+ },
+ "o_signs": {
+  "message": "Jelek a listákban ezekhez"
+ },
+ "s_all": {
+  "message": "Minden játék"
+ },
+ "s_open": {
+  "message": "A még nem kész játékok"
+ },
+ "sure": {
+  "message": "Tényleg leállítod?"
+ },
+ "paused": {
+  "message": "Szünetel"
+ },
+ "saved": {
+  "message": "Elmentve"
+ },
+ "price": {
+  "message": "Ár"
+ },
+ "low_ever": {
+  "message": "Legalacsonyabb ár"
+ },
+ "low_seen": {
+  "message": "Az itt látott legalacsonyabb ár $1 óta"
+ },
+ "low_now": {
+  "message": "Most a legalacsonyabb árán kapható"
+ },
+ "above": {
+  "message": "$1 a legalacsonyabb ár fölött"
+ },
+ "o_price": {
+  "message": "Ár és legalacsonyabb ár az áruházban"
+ },
+ "o_price_owned": {
+  "message": "Árak a már meglévő játékokhoz is"
+ },
+ "o_price_near": {
+  "message": "Kiemelés a legalacsonyabb ár fölött legfeljebb ennyi %-ig"
+ },
+ "m_price": {
+  "message": "A piacon"
+ },
+ "m_net": {
+  "message": "A díjak után ezt kapod"
+ },
+ "m_owned": {
+  "message": "Neked van"
+ },
+ "m_month": {
+  "message": "Az utolsó 30 nap"
+ },
+ "m_year": {
+  "message": "Az elmúlt év"
+ },
+ "m_range": {
+  "message": "Ártartomány az elmúlt évben"
+ },
+ "m_sold": {
+  "message": "Eladva 24 óra alatt"
+ },
+ "m_pieces": {
+  "message": "Tárgyak a raktáradban"
+ },
+ "m_worth": {
+  "message": "Érték a díjak után"
+ },
+ "m_unpriced": {
+  "message": "Ár nélküli tárgyak"
+ },
+ "c_reading": {
+  "message": "A program beolvassa a kártyákat …"
+ },
+ "c_wait": {
+  "message": "A Steam szünetet kér. Folytatás $1 perc múlva."
+ },
+ "c_limit": {
+  "message": "A Steam szünetet kér. Próbáld újra néhány perc múlva."
+ },
+ "c_login": {
+  "message": "A program nincs bejelentkezve a Steam weboldalára."
+ },
+ "c_none": {
+  "message": "A Steam ehhez a játékhoz nem sorol fel kártyás kitűzőt."
+ },
+ "c_read": {
+  "message": "Kártyaárak lekérése"
+ },
+ "c_next": {
+  "message": "Hiányzik a(z) $1. szinthez"
+ },
+ "c_all": {
+  "message": "semmi, minden kártyád megvan"
+ },
+ "c_full": {
+  "message": "Hiányzik a(z) $1. szintig"
+ },
+ "c_nowhere": {
+  "message": "Kártyák, amelyeket most senki sem árul"
+ },
+ "c_list": {
+  "message": "Hiányzó kártyák"
+ },
+ "c_open": {
+  "message": "A Steam vásárlási oldalának megnyitása"
+ },
+ "o_market": {
+  "message": "A megnyitott oldalú tárgy piaci értéke"
+ },
+ "o_market_signs": {
+  "message": "Kis jelek az értékkel a piaci és raktári tárgyakon"
+ },
+ "o_inventory": {
+  "message": "A raktárad értéke a raktároldalon"
+ },
+ "o_cards": {
+  "message": "A hiányzó kártyák ára a kitűzőoldalakon"
+ },
+ "o_market_amount": {
+  "message": "A jeleken lévő összeg"
+ },
+ "a_net": {
+  "message": "Amit a díjak után kapsz"
+ },
+ "a_price": {
+  "message": "Amit a vevő fizet"
+ },
+ "o_market_from": {
+  "message": "Jelek csak ettől az összegtől"
+ },
+ "o_dialect": {
+  "message": "Nyelvjárások"
+ }
+}

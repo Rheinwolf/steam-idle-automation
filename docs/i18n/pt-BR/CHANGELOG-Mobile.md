@@ -4,6 +4,10 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.8.9] – 2027-01-01
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [3.8.8] – 2027-01-01
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

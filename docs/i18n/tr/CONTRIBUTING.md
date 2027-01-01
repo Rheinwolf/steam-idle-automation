@@ -1,6 +1,6 @@
 # Katkıda Bulunma
 
-> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · **Türkçe** · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md)
+> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · **Türkçe** · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md) · [Magyar](../hu/CONTRIBUTING.md)
 
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
@@ -22,7 +22,7 @@ Bu depoda pull request'leri yalnızca projenin sahibi açabilir, çünkü her pu
 3. Dalının bağlantısını paylaş: [Tartışma başlat](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Proje kuralları
-- **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 25 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya gönderinde eksik olduklarını yaz.
+- **Dil:** kod, yorumlar ve belgeler İngilizce. Metinler ve belgeler 26 çeviride de var (`docs/i18n/<dil>/`); onları güncelle veya gönderinde eksik olduklarını yaz.
 - **Sürüm numaraları:** `main` üzerindeki her değişiklik bir sürümdür ve numarası sırasıdır: 306. sürüm 3.0.6, 1648. sürüm 16.4.8. Pull request aynı numarayı taşır, bu yüzden projenin sahibi onu yalnızca sırası gelince açar.
 - **Yalnızca kendi hesabın:** başkalarının hesapları, çok oyunculu hile veya anti-cheat atlatma için özellik yok.
 - **Başarımlar varsayılan olarak kapalı kalır.**

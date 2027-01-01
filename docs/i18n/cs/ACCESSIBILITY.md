@@ -1,6 +1,6 @@
 # Přístupnost
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · **Čeština**
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · **Čeština** · [Magyar](../hu/ACCESSIBILITY.md)
 
 > ℹ️ Toto je překlad. Závazná je anglická verze.
 
@@ -10,7 +10,7 @@ Chceme, aby Steam Idle Automation mohl používat každý.
 - **Barvy:** tmavé designy se silným kontrastem textu.
 - **Klávesnice:** k hlavním funkcím se dostanete klávesnicí (Tab, Enter, mezerník, šipky v tabulkách).
 - **Jasné texty:** krátký, jednoduchý jazyk a vysvětlivky při najetí myší.
-- **Jazyky:** program, instalátor, aplikace v telefonu a dokumentace ve 26 jazycích.
+- **Jazyky:** program, instalátor, aplikace v telefonu a dokumentace ve 27 jazycích.
 - **Měřítko:** programy se řídí měřítkem zobrazení ve Windows, macOS a Linuxu.
 - **Aplikace v telefonu:** řídí se systémovou velikostí textu v Androidu a iPhonu.
 

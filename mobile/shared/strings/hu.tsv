@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	A PC-id
+pcs_empty	Még nincs párosított PC. A PC-den nyisd meg a Beállítások → Telefonos távirányító részt, kapcsold be, és olvasd be a QR-kódot.
+add_pc	PC hozzáadása
+pair_title	PC párosítása
+pair_scan	QR-kód beolvasása
+pair_or_manual	…vagy írd be kézzel
+pair_link	Hivatkozás a PC-ről (http://…/?t=…)
+pair_host	Cím (IP vagy név)
+pair_port	Port
+pair_code	Párosítókód
+pair_connect	Kapcsolódás
+pair_checking	Ellenőrzés…
+pair_tailscale	Ez a telefon nincs a PC Wi-Fi-jén, vagy útban van egy VPN? A PC-n nyisd meg a Beállítások → Telefonos távirányító → „Otthon és útközben” részt, és azt a QR-kódot olvasd be. Ehhez a Cloudflare-fiókodban lévő postafiók kell. Ha mindkét eszközön van Tailscale, a PC 100.x címe is jó.
+err_offline	A PC nem érhető el. Be van kapcsolva, és ugyanazon a hálózaton van? Útközben a postafiók vagy a Tailscale kell hozzá.
+err_vpn	A PC nem válaszol, és ezen a telefonon VPN megy. A VPN-ek gyakran elzárják az utat a PC-hez a saját Wi-Fi-den belül. Ami segít: a PC-n válaszd az „Otthon és útközben” lehetőséget, és olvasd be azt a QR-kódot, vagy a VPN alkalmazásában engedélyezd a helyi hálózati (LAN) kapcsolatokat, vagy a párosítás idejére szüneteltesd a VPN-t. A PC-n futó VPN is lehet az ok.
+err_invite	Ez a QR-kód már nem érvényes. Készíts újat a PC-n.
+err_auth	Rossz párosítókód. Párosítsd újra a PC-t.
+err_locked	Túl sok rossz kód. Várj egy percet, és próbáld újra.
+err_api	Ez a PC a távirányító újabb verzióját beszéli. Frissítsd ezt az alkalmazást.
+err_server	A PC válasza: %1$s
+err_link	Ez nem úgy néz ki, mint egy párosító hivatkozás vagy cím.
+err_scan	A beolvasó nem érhető el. Írd be kézzel a hivatkozást vagy a kódot.
+tab_home	Áttekintés
+tab_lists	Listák
+tab_log	Napló
+tab_settings	Beállítások
+sec_playtime	Játékidő
+sec_achievements	Teljesítmények
+sec_free	Ingyenes csomagok
+sec_library	Könyvtár
+state_live	fut
+state_standby	készenlét
+state_idle	leállítva
+k_active	Fut
+k_open	Nyitott
+k_eta	Hátravan
+k_eta_now	Mostani játékaid
+k_eta_all	Az összes ingyenes csomaggal
+k_eta_new	Még várható ingyenes csomagok: kb. %1$s.
+k_waiting	Vár
+k_claimed	Begyűjtve
+k_session	Ez a futás
+progress_done	%1$d%% · %2$d / %3$d kész
+ach_progress	%1$d / %2$d feloldva
+start	Indítás
+stop	Leállítás
+reload_library	Könyvtár újratöltése
+lib_titles	%1$d játék
+lib_loading	betöltés…
+lib_source	Forrás: %1$s
+free_no_session	A PC-n még nincs beállítva a Steam-bejelentkezés.
+free_pause_until	eddig: %1$s
+active_title	Most fut
+nothing_running	Most semmi sem fut.
+ach_confirm_title	Feloldod a teljesítményeket?
+ach_confirm_text	Ez valódi teljesítményeket old fel a Steam-fiókodon. Nem vonható vissza.
+ach_confirm_ok	Feloldás
+cancel	Mégse
+f_all	Mind
+f_running	Fut
+f_open	Nyitott
+f_done	Kész
+f_checked	Ellenőrizve
+f_skipped	Kihagyva
+f_waiting	Vár
+f_claimed	Begyűjtve
+f_cooldown	Várakozás
+search_hint	Név vagy AppID
+load_more	Továbbiak betöltése
+list_count	%1$d bejegyzés
+st_running	fut
+st_queued	sorban áll
+st_done	kész
+st_excluded	kizárva
+st_waiting	vár
+st_claiming	hozzáadás
+st_cooldown	várakozás
+st_claimed	begyűjtve
+st_skipped	kihagyva
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d teljesítmény
+slots	Játékok egyszerre
+notifications	Értesítések
+notifications_text	Nagyjából 15 percenként megnézi ezt a PC-t, és szól, ha valami elkészül vagy leáll.
+forget_pc	Ennek a PC-nek az eltávolítása
+forget_confirm	Eltávolítod erről a telefonról: %1$s? Bármikor újra párosíthatod.
+remove	Eltávolítás
+offline_banner	Megszakadt a kapcsolat – próbálom újra…
+sent	Elküldve
+game_toggle	A játék indítása vagy leállítása
+about	Névjegy
+app_version	Alkalmazásverzió: %1$s · távirányító API v1
+pc_program	PC-s program
+app_desktop	Asztali alkalmazás
+app_phone	Telefonos alkalmazás
+n_channel	A PC tevékenysége
+n_started	%1$s elindult
+n_finished	%1$s kész – nincs több tennivaló
+n_stopped	%1$s leállt, pedig maradt tennivaló
+n_standby	%1$s új játékokra vár
+n_game_finished	%1$s elérte a célját
+n_free_claimed	%1$d új ingyenes csomag hozzáadva
+n_free_many	%1$d új ingyenes csomag van itt 💸
+n_games_many	%1$d játék elérte a célját 🎮
+nt_direct	Egyenesen a PC-dről ebbe az alkalmazásba, más alkalmazás nem kell hozzá.
+nt_what	Miről szóljon?
+nt_free	Új ingyenes csomagok
+nt_game	Egy játék elérte a célját
+nt_done	Minden kész, nincs több tennivaló
+nt_stopped	Leállt, pedig maradt valami
+nt_standby	Új játékokra vár
+nt_started	Valami elindult
+nt_news	Más hírek a PC-ről: Steam-események, árak, internetkimaradások …
+nt_when_hint	Új ingyenes csomagokhoz és elkészült játékokhoz. Az összevont egyetlen üzenetet jelent, például: „29 új ingyenes csomag van itt 💸”. A PC összes telefonjára érvényes; minden más hír azonnal jön.
+nt_other_android	Androidon erre nincs szükséged: ez az alkalmazás maga is szól mindenről. Az ntfy azoknak való, akik az alkalmazás nélkül szeretnék az üzeneteket.
+nt_other_ios	Az iPhone-on csak akkor kell, ha az üzeneteknek azonnal meg kell érkezniük: az iOS csak néha engedi, hogy ez az alkalmazás körülnézzen.
+nt_when	Mikor jöjjön az üzenet?
+nt_way_calm	Összevonva, amint nem jön több új (ajánlott)
+nt_way_every	Összevonva, rögzített időközönként
+nt_way_daily	Összevonva, naponta egyszer
+nt_way_each	Azonnal, minden egyes darabról (sok üzenet)
+nt_quiet	Nincs újabb ennyi ideje (perc)
+nt_max	De legfeljebb ennyit várjon (perc)
+nt_every	Gyakoriság (perc)
+nt_hour	Ebben az órában (0–23)
+err_cert	A PC tanúsítványa nem egyezik a QR-kóddal. Olvasd be újra a PC-n lévő mostani QR-kódot.
+conn_cert	A PC új tanúsítványt mutat, amelyet ez a telefon nem tud ellenőrizni. Párosítsd újra a PC-t (PC hozzáadása).
+fp_title	Az ujjlenyomat összevetése
+fp_text	A PC a Beállítások → Telefonos távirányító alatt mutatja az ujjlenyomatát. Csak akkor folytasd, ha ugyanígy kezdődik:
+fp_ok	Egyezik – kapcsolódás
+enc_on	Titkosított
+enc_off	Nem titkosított (kapcsold be a PC-n a „Titkosítás” pontot)
+offline_alarm_text	Riasztás, ha ez a PC eltűnik a hálózatról: korábban válaszolt, aztán elérhetetlen marad (áramszünet, összeomlás, Windows-frissítés miatti újraindítás).
+offline_after	Riasztás ennyi után
+minutes_n	%1$d perc
+n_offline	%1$d perce nem érhető el – be van még kapcsolva a PC?
+n_back	Újra elérhető
+n_channel_offline	Riasztás, ha a PC eltűnik
+settings_title	Az alkalmazás beállításai
+start_title	Kezdőképernyő
+start_hint	Melyik képernyővel nyíljon meg az alkalmazás.
+start_auto	Automatikus – közvetlenül a PC, ha csak egy látszik
+start_overview	Mindig a PC-k áttekintése
+start_last	A legutóbb használt PC
+start_pc	%1$s megnyitása közvetlenül
+ov_show	A PC-k áttekintésének megjelenítése
+ov_hint	Ha kikapcsolod, az alkalmazás mindig a fő PC-ddel nyílik meg, és a bal felső nyíl eltűnik. A többi PC-d és a „PC hozzáadása” ekkor a Beállítások lapon van.
+main_pc	Fő PC
+via_home	Otthoni hálózat
+via_direct	Közvetlen
+via_now	Kapcsolódva ezen át: %1$s
+shown_title	PC-k az áttekintésben
+shown_hint	A rejtett PC-k párosítva maradnak, és továbbra is küldenek értesítéseket.
+hidden_show	%1$d rejtett PC megjelenítése
+hidden_hide	Elrejtés újra
+ios_recommended	(ajánlott)
+ios_stop_confirm	Tényleg leállítod: %1$s?
+ios_design	Dizájn
+ios_design_hint	Hogyan nézzen ki az alkalmazás. Semmi sem kötelező: az ajánlott értékek csak meg vannak jelölve.
+ios_advanced	Speciális
+ios_look	Megjelenés
+ios_look_auto	Automatikus
+ios_look_glass	Liquid Glass
+ios_look_material	Tejüveg
+ios_look_solid	Tömör kártyák
+ios_look_glass_note	A Liquid Glasshoz iOS 26 kell. Ezen az iPhone-on iOS %1$s fut, ezért tejüveg látszik.
+ios_glass_variant	Üveg
+ios_glass_regular	Normál
+ios_glass_clear	Átlátszó
+ios_tint	Az üveg színezése az állapot színével
+ios_accent	Kiemelőszín
+ios_acc_steam	Steam-kék
+ios_acc_purple	Lila
+ios_acc_green	Zöld
+ios_acc_orange	Narancs
+ios_acc_pink	Rózsaszín
+ios_acc_teal	Türkiz
+ios_background	Háttér
+ios_bg_aurora	Mozgó sarki fény
+ios_bg_gradient	Nyugodt színátmenet
+ios_bg_art	Egy futó játék képe
+ios_bg_plain	Egyszínű
+ios_scheme	Téma
+ios_scheme_dark	Sötét
+ios_scheme_light	Világos
+ios_scheme_system	Mint az iPhone
+ios_haptics	Rezgés koppintáskor
+ios_interactive	Az üveg reagál az érintésre
+ios_morph	Összeolvadó üveganimációk
+ios_radius	Sarkok lekerekítése
+ios_spacing	Távolság a kártyák között
+ios_bg_speed	A háttéranimáció sebessége
+ios_tab_minimize	A lapsáv zsugorítása görgetéskor (iOS 26)
+ios_accessory	Állapotsor a lapok fölött (iOS 26)
+ios_covers	Játékképek megjelenítése
+ios_progress	Az előrehaladás kijelzése
+ios_progress_ring	Gyűrű
+ios_progress_bar	Sáv
+now_title	Valós idejű frissítés
+now_on	Mindig
+now_home	Csak a közvetlen úton
+now_off	Ki
+now_hint	A PC minden változást azonnal elküld, legfeljebb másodpercenként egyszer. Ha a PC-s program vagy a postafiókod még nem friss, az alkalmazás ehelyett a lenti időközönként kérdez.
+ios_refresh	Frissítés ennyi időnként
+ios_seconds_n	%1$d mp
+ios_log_lines	Naplósorok
+ios_log_size	A napló betűmérete
+ios_confirm_stop	Kérdezzen rá a leállítás előtt
+ios_reset_design	A dizájn visszaállítása az ajánlottra
+ios_preview	Előnézet
+ios_done	Kész
+d_store	Áruházi oldal
+d_share	Az áruházi hivatkozás megosztása
+notify_blocked_ios	Az iOS letiltja ennek az alkalmazásnak az értesítéseit. Engedélyezd őket a Beállításokban.
+d_old_pc	A PC-den még a %1$s verzió fut. Frissítsd, hogy itt minden részletet láss.
+d_done_of	%1$d / %2$d kész
+d_of_n	összesen %1$s
+d_games	játék
+d_games_n	%1$d játék
+d_hours	Összes óra
+d_tripwire	Botlódrót
+d_events	Steam-események
+d_wait_own	Vár: éppen te játszol
+d_wait_device	Vár: a fiókoddal egy másik eszközön játszanak
+d_wait_schedule	Az időzítésre vár
+d_wait_steam	A Steamre vár
+d_tw_ok	A Steam jól számol (%1$d játék ellenőrizve)
+d_tw_bad	A Steam a vártnál kevesebbet számol
+d_tw_no_key	Steam webes API-kulcs kell hozzá a PC-n
+d_tw_error	A Steam nem válaszolt az utolsó ellenőrzésre
+d_tw_wait	Az első ellenőrzés még tart
+d_tw_off	Kikapcsolva
+d_tw_idle	Ellenőriz, amint játékok futnak
+d_tw_hint	A PC összeveti a saját óráját azzal a játékidővel, amelyet a Steam jelent. Ha a kettő eltávolodik egymástól, itt látod.
+d_ev_items	%1$d / %2$d tárgy összegyűjtve
+d_ev_none	Most nincs esemény
+d_ev_dates	Időpontok
+d_rate	óránként %1$d óra játékidő
+d_schedule	Időzítés
+d_sched_on	Eddig engedélyezve
+d_sched_off	Eddig szünetel
+d_stats	Statisztika
+d_perfect	Befejezett játékok
+d_started	Elkezdve
+d_ach_avg	Átlag
+d_played_sub	%1$s játszott, %2$s soha el nem indított
+d_buckets	Játékok játékidő szerint
+d_buckets_unit	Játszott órák
+d_nonstop	Megállás nélkül játszva
+d_days_n	%1$s nap
+d_two_weeks	Az utolsó két hét
+d_avg	Átlag játékonként
+d_value	A könyvtár értéke
+d_regular	Teljes ár
+d_now	Mai ár
+d_lowest	Valaha volt legalacsonyabb ár
+d_shame	Soha nem játszott
+d_per_hour	Ár óránként
+d_at_goal	Árcélt elért játékok
+d_top	Legtöbbet játszott
+d_closest	Közel az árcélhoz
+d_worst	A legdrágább órák
+d_more	Több megjelenítése
+d_less	Kevesebb megjelenítése
+d_per_day	nagyjából napi %1$s óra
+d_goals	Következő célok
+d_rank_all	Minden
+d_rank_paid	Csak a fizetős játékok
+d_rank_now	Most %1$d játék gyarapítja
+d_checked	Utolsó ellenőrzés
+d_goal	Cél
+d_left	Hátravan
+d_price	Ár
+d_paid	Ennyit fizettél
+d_zero_at	Az árcél ennyinél teljesül
+d_length	Végigjátszási idő
+d_beat_main	Fő történet
+d_beat_extra	Történet és extrák
+d_beat_full	Minden
+d_own	Saját érték
+d_proton_native	Natívan fut
+d_proton_platinum	Platina
+d_proton_gold	Arany
+d_proton_silver	Ezüst
+d_proton_bronze	Bronz
+d_proton_borked	Nem működik
+d_reports	%1$d jelentés játékosoktól
+d_kind_free	Ingyenes játék
+d_kind_app	Program
+d_kind_family	A családodtól
+d_protected	%1$d a Steam védelme alatt áll, és nem oldható fel
+d_ach_all	Mind
+d_ach_got	Feloldva
+d_ach_open	Nyitott
+d_ach_hidden	Rejtett teljesítmény
+d_ach_none	Itt nincsenek teljesítmények
+d_tap_reveal	Koppints a felfedéshez
+ios_app_name	SIA: Remote Control
+ios_not_valve	Nem a Valve hivatalos terméke. A Steam a Valve Corporation védjegye.
+ios_what_title	Mit csinál ez az alkalmazás
+ios_what_text	Ez az ingyenes Steam Idle Automation program távirányítója, a program a saját PC-den fut. Eléri, hogy a Steam játékidőt számoljon a játékaidnak anélkül, hogy bárki játszana velük, fel tud oldani teljesítményeket, és be tud gyűjteni ingyenes játékokat. Ez az alkalmazás megmutatja, mit csinál éppen, és elindítja vagy leállítja.
+ios_terms_text	A Steam szabályai nem engedik az ilyen automatizálást. A Steam korlátozhatja a fiókodat. Saját felelősségedre használod.
+ios_demo_start	A demó kipróbálása
+ios_demo_hint	Minden oldalt megmutat egy kitalált PC-vel és kitalált játékokkal. Semmi sem megy a Steamhez vagy egy valódi PC-hez, és egy másodperc egy percnek számít.
+ios_demo_banner	Demó · kitalált adatok
+ios_demo_pc	Demó PC
+ios_demo_done	Kész (csak a demóban)
+ios_privacy	Adatvédelmi nyilatkozat
+ios_source	Forráskód a GitHubon
+login_title	Steam-bejelentkezés a telefonnal
+login_plain	A telefonos bejelentkezés csak titkosított kapcsolaton működik. Kapcsold be a PC-n a telefonos távirányító titkosítását.
+login_needed	„%1$s” kijelentkezett a Steamből, és a Free Packages vár.
+login_none	„%1$s” nincs bejelentkezve a Steambe.
+login_open	Bejelentkezés a Steambe
+login_again	A Steam alkalmazás megnyitása
+login_renew	A Steam-bejelentkezés megújítása
+login_starting	A PC megkérdezi a Steamet …
+login_wait	Várakozás a beolvasásra …
+login_check	A Steam a(z) „%1$s” eszközt mutatja. Csak akkor hagyd jóvá, ha most te magad koppintottál ide.
+login_scanned	Beolvasva. Most hagyd jóvá a Steam alkalmazásban.
+login_pc	A PC-d egy QR-kódot mutat. Koppints a gombra, a Steam alkalmazás megnyitja a beolvasóját. Irányítsd a PC képernyőjére, és hagyd jóvá.
+login_here	A kód megjelenítése itt
+login_here_hint	A Steam csak másik képernyőről beolvasott kódot fogad el. Ez akkor segít, ha a Steam alkalmazás egy második telefonon vagy táblagépen van.
+login_ends	„%1$s” már nem tudja magától megújítani a Steam-bejelentkezését. Még kb. %2$s óráig tart. A legjobb most újra bejelentkezni.
+login_finishing	Jóváhagyva. A PC bejelentkezik …
+login_done	Kész, „%1$s” újra be van jelentkezve a Steambe.
+login_offline	A PC most nem éri el a Steamet, és tovább próbálkozik.
+login_noapp	A Steam alkalmazás nem nyílt meg. Telepítsd, jelentkezz be benne, és koppints újra.
+lv_title	Zárolási képernyő és Dynamic Island
+lv_on	Élő tevékenység megjelenítése, amíg a PC dolgozik
+lv_button	Leállítás gomb
+lv_clock	A következő játék futó órája
+lv_hint	Akkor indul, amikor belenézel az alkalmazásba, és legfeljebb nyolc óráig marad. Az óra magától számol; a többi szám akkor követi, amikor az iOS engedi az alkalmazásnak az ellenőrzést, általában óránként néhányszor.
+lv_sentence	%1$s %2$d százaléknál tart, %3$d / %4$d játék kész.
+lv_left	Nagyjából %1$s van hátra.
+lv_nothing	Most semmi sem fut.
+lv_stop	Minden leállítása
+lv_old	Állapot: %1$s
+ios_haptic_strength	A rezgés erőssége
+w_title	Haladás
+w_text	Hol tart a PC-d, és mely játékok futnak.
+w_choice	Mit mutasson
+w_covers	Borítók megjelenítése
+w_open_once	Nyisd meg egyszer az alkalmazást, hogy a widget megteljen.
+w_no_group	Az alkalmazásnak ezt a példányát olyan fiók nélkül írták alá, amelyen az alkalmazás és a widgetjei osztoznának, ezért egy widget valószínűleg üresen marad. Ez megszokott a Sideloadly és egy ingyenes Apple ID esetén. Az AltStore-ral vagy SideStore-ral telepített példánynak meg kellene lennie a közös tárolója, a TestFlightból valónak mindig megvan. Az élő tevékenység, a Siri és a Vezérlőközpont így is működik.
+w_group_ok	A widgetek készen állnak: tarts nyomva egy szabad helyet a főképernyőn, és keresd meg ezt az alkalmazást.
+in_part	Terület
+in_on	Be
+in_no_pc	Még nincs párosított PC. Nyisd meg az alkalmazást, és előbb párosíts egyet.
+in_stop_all	Minden leállítása
+in_stop_all_text	Leállítja a PC-n a játékidőt, a teljesítményeket és az ingyenes csomagokat.
+in_switch_playtime	Játékidő be vagy ki
+in_switch_free	Ingyenes csomagok be vagy ki
+in_start	Indítás
+in_start_text	Elindítja a PC-n a játékidőt, a teljesítményeket vagy az ingyenes csomagokat.
+in_start_sum	%1$s indítása
+in_stop	Leállítás
+in_stop_text	Leállítja a PC-n a játékidőt, a teljesítményeket vagy az ingyenes csomagokat.
+in_stop_sum	%1$s leállítása
+in_status	Hol tart a PC-m?
+in_status_text	Megmondja, mennyi van kész, mi fut, és meddig tart még.
+in_slots	Az egyszerre futó játékok számának megadása
+in_slots_text	Módosítja, hány játék gyűjtsön egyszerre játékidőt.
+in_number	Szám
+in_game	Játék
+in_open_game	Játék megnyitása
+in_open_game_text	Megnyitja egy játék oldalát az alkalmazásban.
+in_start_playtime	Játékidő indítása
+in_stop_playtime	Játékidő leállítása
+say_status	Hol tart: %1$s
+say_status2	Állapot: %1$s
+say_start	Játékidő indítása ezzel: %1$s
+say_start2	%1$s indítása
+say_stop	Játékidő leállítása ezzel: %1$s
+say_stop_all	Minden leállítása ezzel: %1$s
+say_stop_all2	%1$s leállítása
+say_game	Játék megnyitása itt: %1$s
+# v2.2.6
+ping_title	Ping a PC-hez
+ping_go	Ping!
+ping_hint	Nyomd meg, várj, és nézd meg, hány ezredmásodperc alatt válaszol a PC-d.
+ping_wait	Úton van …
+ping_none	Nincs válasz. A PC ki van kapcsolva, alszik, vagy halottnak tetteti magát.
+ping_avg	%1$s mérés átlaga
+ping_history	Utolsó mérések
+ping_best	Leggyorsabb
+ping_mean	Átlag
+ping_slowest	Leglassabb
+ping_what	Mit mér?
+ping_what_text	Az egész utat: a telefon felhívja a PC-t, megegyeznek a titkosításban, a PC-s program válaszol, és a válasz visszatér. Ebben az alkalmazásban minden koppintás ugyanezt az utat teszi meg. Egy játékban a ping kisebb, mert ott már nyitva van a vonal.
+ping_far_text	Most a Cloudflare-nél lévő postafiókodon át megy. A PC nyitva tart hozzá egy vonalat, így a levél azonnal továbbmegy, és nem hever ott. Az idő a kerülőre megy el, és egy VPN a telefonon vagy a PC-n még egy kerülőt tesz hozzá.
+ping_options	Beállítások
+ping_count	Mérések gombnyomásonként
+ping_jokes	Vicces megjegyzések
+ping_j1	Gyorsabb, mint egy pislantás. A PC-n ülsz?
+ping_j2	Nagyon gyors. A PC láthatóan unatkozott.
+ping_j3	Jó. Nagyjából ennyi idő kell egy embernek, hogy megijedjen.
+ping_j4	Elmegy. A jel a festői útvonalat választotta.
+ping_j5	Lassú. Valahol egy postagalamb épp kifújja magát.
+ping_j6	Jaj. A galamb elpusztult, küldjük az örökösöket.
+cl_title	Mi az új
+cl_installed	ezen a telefonon
+cl_on_pc	a PC-n
+cl_offline	A GitHub most nem érhető el. Azt látod, ami ezen a telefonon már megvan.
+cl_nothing	Ebben a verzióban csak az asztali alkalmazás változott.
+cl_others	Az asztali alkalmazás is látszódjon
+cl_tests	A tesztsorok is látszódjanak
+cl_search	Keresés a változásnaplóban
+cl_new	új
+cl_preview	Előnézet
+cl_loading	A változásnapló betöltése…
+cl_english	Egy része most nem érhető el a nyelveden, ezért angolul látszik.
+cl_empty	Nincs találat.
+# v2.3.3
+ping_up	Telefon → PC
+ping_down	PC → telefon
+ping_dir	Irány
+ping_dir_both	Mindkettő
+ping_period	Időszak
+ping_day	24 óra
+ping_week	7 nap
+ping_everything	Minden
+ping_both	Mérjen a PC felől a telefon felé is
+ping_both_text	Mindkét szám oda-vissza út. Az elsőt a telefon méri. A másodikat a PC: labdát dob a telefonnak, és megvárja, amíg visszaér. Az egyirányú időhöz két olyan óra kellene, amely ezredmásodpercre egyezik, és olyan soha nincs.
+ping_kept	A PC-n tárolva: %1$s
+ping_list	Egyes mérések
+ping_empty	Ebben az időszakban még nincs mérés.
+ping_off	A PC most semmit sem jegyez fel. Ez a beállításaiban ki van kapcsolva.
+push_title	Egy másik út: az ntfy alkalmazás
+push_hint	Akkor is eléri a telefont, ha a telefonos alkalmazás be van zárva, vagy nem vagy otthon. Az üzeneteket az ingyenes ntfy alkalmazás mutatja. A kiszolgálóján mennek át, amely elolvashatja őket, és látja ennek a PC-nek az internetcímét.
+push_enable	Üzenetek küldése a telefonra
+push_topic	Privát csatorna (tartsd titokban, mint egy jelszót)
+push_copy	Csatorna másolása
+push_test	Próba küldése
+push_step1	1. Szerezd be az ingyenes ntfy alkalmazást.
+push_step2	2. Másold ki a csatornát, koppints az ntfy-ban a + jelre, és illeszd be.
+push_step3	3. Küldj egy próbaüzenetet.
+push_get	Az ntfy beszerzése
+push_open	A csatorna megnyitása az ntfy-ban
+push_copied	Csatorna kimásolva
+push_plain	A csatorna titkos, és csak titkosított kapcsolaton látszik. Kapcsold be a titkosítást a PC-n, vagy olvasd le ott a csatornát.
+push_twice	Ennek az alkalmazásnak a saját értesítései ehhez a PC-hez ki lettek kapcsolva, hogy semmi se érkezzen kétszer.
+push_own_text	Szól, ha valami elkészül vagy leáll.
+push_own_ios	Szól, ha valami elkészül vagy leáll. Az iOS dönti el, mikor nézhet körül ez az alkalmazás, ezért az üzenet késhet. Azonnal csak akkor megy, ha az alkalmazásnak megvan az Apple push-hozzáférése.
+push_own_on	Az ntfy ki van kapcsolva. Ez az alkalmazás újra magától szól.
+push_double	Az ntfy is be van kapcsolva, így ugyanaz a hír kétszer érkezik.
+push_live	Szóljon azonnal
+push_live_hint	Az alkalmazás nyitva tart egy vonalat a PC-hez. Az Android ehhez egy kis néma üzenetet mutat, amelyet az alkalmazás rendszerbeállításaiban elrejthetsz. Enélkül az alkalmazás csak nagyjából 15 percenként néz körül.
+push_live_road	Útközben is, a postafiókodon keresztül
+push_live_every	Útközben nyitott vonal nélkül nézze meg ennyi időnként
+push_live_awake	A processzor ébren tartása (a legbiztosabb, több akkumulátort fogyaszt)
+push_battery	Az Android takarékosságból megszakíthatja a vonalat, főleg éjjel. Engedélyezz kivételt ennek az alkalmazásnak, hogy az üzenetek azonnal megérkezzenek.
+push_battery_allow	Kivétel engedélyezése
+push_line	Nyitott vonal a PC-hez
+push_line_on	Figyel rá: %1$s
+push_line_wait	Nem érhető el: %1$s
+term_way	Út a PC-hez: %1$s
+term_sealed	Titkosítás: %1$s
+term_unsealed	nincs
+term_answer	A PC %1$s ms után válaszolt
+term_found	Sorok a PC-n: %1$s, betöltés: %2$s
+term_done	Betöltött sorok: %1$s, %2$s mp alatt
+term_failed	Nincs betöltve: %1$s
+term_gone	Megszakadt betöltés közben: %1$s
+term_back	Visszajött a kapcsolat, folytatás a(z) %1$s. sor után
+term_go_on	Betöltés folytatása
+term_live	élő
+term_reload	Betöltés újra
+term_pause	Ne kövesse tovább
+term_resume	A legújabb sorhoz
+term_copy	A napló másolása
+term_title	A napló terminálként
+term_replay	Betöltés és végigszáguldás
+term_once	Egyszer a PC minden meglátogatásakor
+term_always	A napló minden megnyitásakor
+term_speed	Sebesség
+term_slow	Olvashatóan
+term_normal	Száguldva
+term_fast	Mátrix
+term_instant	Azonnal, műsor nélkül
+term_color	Színek
+term_green	Hackerzöld
+term_amber	Borostyán, mint 1983-ban
+term_white	Fehér
+term_app	Az alkalmazás színe
+term_wrap	A hosszú sorok tördelése
+term_all	Mind
+term_all_long	Minden a naplófájlból
+term_source	Olvasás innen
+term_src_file	A teljes naplófájl
+term_src_app	Csak a program ablakában lévő sorok
+term_new	Új sorok
+term_now	Élőben, valós időben
+term_every_s	%1$s másodpercenként
+term_by_hand	Csak ha újra betöltöm
+term_file	Naplófájl: %1$s MB
+term_important	A PC csak a fontos sorokat írja bele
+term_no_file	A PC nem ír naplófájlt, ezek az ablakában lévő sorok
+term_copied	Kimásolt sorok: %1$s
+# v2.5.0
+back	Vissza
+allow	Engedélyezés
+pair_again	Ez az alkalmazás az alapoktól újjáépült. Párosítsd még egyszer a PC-det: a PC-n nyisd meg a Beállítások → Telefonos távirányító részt, és olvasd be a QR-kódot. A PC-n minden marad, ahogy van.
+upd_title	Alkalmazásfrissítések
+upd_auto	Telepítés magától (ajánlott)
+upd_load	Letöltés, aztán kérdezzen
+upd_tell	Csak szóljon
+upd_off	Ki
+upd_new	Itt a %1$s verzió
+upd_current	Az alkalmazás naprakész
+upd_checked	Utoljára megnézve: %1$s
+upd_look	Ellenőrzés most
+upd_looking	Új verzió keresése…
+upd_get	Letöltés és telepítés
+upd_loading	Letöltés… %1$s
+upd_ready	Letöltve és ellenőrizve
+upd_install	Telepítés most
+upd_installing	Telepítés… Az alkalmazás egy pillanatra bezárul.
+upd_skip	Ennek a verziónak a kihagyása
+upd_allow	Hogy az alkalmazás frissíthesse magát, engedélyezd egyszer neki az alkalmazások telepítését.
+upd_silent	Utána az Android többé nem kérdez.
+upd_asks	Ez az Android-verzió továbbra is kérdez minden frissítés előtt.
+upd_tap	A %1$s verzió letöltve. Koppints a telepítéshez.
+upd_done	Az alkalmazás frissítette magát a %1$s verzióra.
+upd_every	Keresés ennyi időnként
+upd_wifi	Letöltés csak Wi-Fi-n
+upd_when	Telepítés magától
+upd_unused	Amint nem használod az alkalmazást
+upd_night	Éjjel, 2 és 5 óra között
+upd_charging	Telepítés csak töltés közben
+upd_tell_after	Szóljon egy frissítés után
+upd_err_net	A GitHub most nem érhető el.
+upd_err_file	A letöltött fájl nem eredeti, vagy megsérült. Törölve lett.
+upd_err_space	Nincs elég szabad tárhely a frissítéshez.
+upd_err_install	Az Android nem telepítette a frissítést. %1$s
+upd_iphone	Az iPhone nem engedi, hogy egy számítógépről telepített alkalmazás magát frissítse. Töltsd le a fájlt a számítógépeden, és telepítsd úgy, ahogy először, például a Sideloadlyval. A párosított PC-id megmaradnak.
+upd_file	A fájl letöltése
+upd_tell_new	Szóljon az alkalmazás új verzióiról
+back_btn	Visszaváltás erre: v%1$s …
+back_head	Tényleg visszatérsz innen: v%1$s, ide: v%2$s?
+back_looking	v%1$s keresése a GitHubon …
+back_next	Tovább
+back_updates	Automatikus frissítések visszaváltás után
+back_updates_stay	Ki, de az új verziókról továbbra is szóljon
+back_updates_quiet	Ki, és új verziókat se keressen
+back_updates_keep	Maradjanak, ahogy vannak (rögtön újra felhozhatják az alkalmazást)
+back_data	Lehet, hogy ez a régi verzió nem ismeri az újabb beállításokat. Néhányat figyelmen kívül hagyhat, rossz értékeket mutathat, vagy nem indul el rendesen.
+back_swap	Az alkalmazás letölti a v%1$s verziót, és lecseréli magát rá. A párosított PC-id, a beállításaid és az üzeneteid megmaradnak. Az alkalmazás közben bezárul.
+back_note	Előtte az alkalmazás feljegyzi a beállításaidat. Amikor visszatérsz a v%1$s vagy újabb verzióra, pótolja, amit a régi verzió elhagyott.
+back_gone	Az Android nem engedi, hogy a v%1$s lecserélje ezt az alkalmazást: ez csak a v%2$s verziótól működik. Előbb el kell távolítani az alkalmazást. Ez törli MINDEN adatát ezen a telefonon: a párosított PC-ket, a beállításokat és az üzeneteket.
+back_again	Utána minden PC-t újra párosítasz a QR-kódjával. Magán a PC-n semmi sem változik: a játékai, a játékidők és a beállítások megmaradnak.
+back_climb	A v%1$s újra frissíti magát, ha engeded neki az alkalmazások telepítését. Ha rajta akarsz maradni, ott állítsd az „Alkalmazásfrissítések” pontot erre: „Ki”.
+back_missing	A GitHubon nincs kész androidos fájl ehhez: v%1$s.
+back_ready	v%1$s: még három lépés
+back_step_file	Az ellenőrzött fájl (%1$s) a telefon „Downloads” mappájában van. Ott marad, amikor az alkalmazás eltűnik.
+back_step_web	A böngésződ tölti le a(z) %1$s fájlt. Várj, amíg teljesen megérkezik.
+back_step_remove	Távolítsd el az alkalmazást a lenti gombbal. Előbb olvasd el a 3. lépést: ez az oldal az alkalmazással együtt eltűnik.
+back_step_open	Nyisd meg a telefonod fájlkezelőjét, menj a „Downloads” mappába, koppints a fájlra, és engedélyezd a telepítést. Aztán párosítsd újra a PC-idet.
+back_remove	Az alkalmazás eltávolítása
+back_retry	Próbáld újra
+back_done	Az alkalmazás visszatért a %1$s verzióra.
+notify_blocked	Az Android letiltja ennek az alkalmazásnak az értesítéseit. Engedélyezd őket a telefon beállításaiban.
+live_update	Élő előrehaladás
+live_update_hint	Megmutatja az állapotsorban és a zárolási képernyőn, hol tart a PC, amíg játékok futnak. Ki: csak a „Szóljon azonnal” kis néma üzenete marad.
+wallpaper	Színek a háttérképből
+scheme_system	Mint a telefon
+d_rank_known	Steam számolja
+d_rank_learning	%1$d játék kimarad, mert a Steam még ismerkedik velük.
+name_title	Az eszköz neve
+name_auto	Automatikus: a Beállításokból való név, különben a modell
+name_model	Mindig a modell
+name_own	Saját név
+name_maker	A gyártó megjelenítése a modell előtt
+name_maker_off	Most semmin sem változtat, mert a modell nem látszik.
+name_hint	Így sorolja fel a PC ezt az eszközt. A PC-n adott név az első.
+name_sys	Név a Beállításokból
+name_none	még nem ismert
+name_why	Az Apple az alkalmazásoknak a valódi név helyett csak annyit mond: „iPhone”. A Parancsok alkalmazás viszont elolvashatja, és átadhatja. Hogy magától naprakész maradjon, készíts automatizálást a Parancsokban: Alkalmazás, ez az alkalmazás, Megnyitva, Futtatás azonnal, aztán ez a parancs.
+name_step1	Hozz létre egy új parancsot (lenti gomb).
+name_step2	Add hozzá az „Eszköz adatainak lekérése” műveletet, és válaszd az „Eszköz neve” lehetőséget.
+name_step3	Alá tedd be ebből az alkalmazásból „Az eszköz nevének megadása” műveletet, és a mezőjébe tedd az eszköz nevét.
+name_step4	Koppints egyszer a Lejátszásra. Kész.
+name_open	A Parancsok megnyitása
+name_forget	Ennek a névnek az elfelejtése
+in_name	Az eszköz nevének megadása
+in_name_text	Átveszi az eszköz nevét az előtte álló műveletből, hogy a PC ne csak annyit mutasson: „iPhone”.
+in_name_is	Név
+in_name_sum	Az eszköz neve legyen: %1$s
+rv_button	Évvisszatekintő
+rv_title	Személyi akta %s
+rv_year	Év:
+rv_file	SZEMÉLYI AKTA
+rv_name	Név
+rv_name_value	A PC-d
+rv_dept	Részleg
+rv_dept_value	Éjszakai műszak
+rv_since	Nyilvántartva ettől
+rv_hours_big	%s óra
+rv_hours_sub	játékidő pörgetve, minden játék együtt
+rv_clock_sub	%s valóban eltelt óra alatt
+rv_note_none	Erre az évre nincs feljegyzett futás.
+rv_note_since	Az órák ettől számítanak: %s. Előtte a program nem vezetett feljegyzést, ezért semmit sem ad hozzá.
+rv_note_log	A legrégebbi futások a naplóból származnak.
+rv_tab_card	Jelenléti ív
+rv_tab_shift	Műszakok
+rv_tab_duty	Szolgálatok
+rv_tab_medal	Kitüntetések
+rv_tab_letter	Ajánlólevél
+rv_card_less	kevés óra
+rv_card_more	sok
+rv_card_none	nincs feljegyzés
+rv_best_day	Legszorgosabb nap
+rv_day_hours	%1$s óra, %2$s
+rv_days_worked	Szolgálatban töltött napok
+rv_shift_hint	A gyűjtött órák napszak szerint
+rv_most	Legtöbb játék egyszerre
+rv_factor	Óra valódi óránként
+rv_longest	Leghosszabb műszak szünet nélkül
+rv_games	Szolgálatban lévő játékok
+rv_game_n	%s. játék
+rv_unlocked	teljesítmény feloldva
+rv_unlock_games	Játékokban
+rv_unlock_day	Legjobb nap
+rv_unlock_value	%1$s, %2$s
+rv_unlock_read	A dátumok a Steamtől valók, %1$s / %2$s játéknál beolvasva.
+rv_free	Hozzáadott ingyenes csomagok
+rv_letter_title	Ajánlólevél
+rv_l_start	PC-d az éjszakai műszak részlegünkön dolgozott, ettől: %1$s, eddig: %2$s.
+rv_l_hours	Ez idő alatt %1$s órát dolgozott le, pedig csak %2$s óra telt el. Jobbnak láttuk nem megkérdezni, hogyan.
+rv_l_most	Egyszerre akár %s játékra is vigyázott, és eggyel sem játszott.
+rv_l_long	A leghosszabb szünet nélküli műszakja %s óra volt. Az üzemi tanácsot értesítettük.
+rv_l_unlocked	Az akta %s teljesítményt sorol fel. Hogy ki szerezte meg őket, az nem a mi részlegünk dolga.
+rv_l_free	Mellékesen hazavitt %s ingyenes csomagot. Soha nem fizetett értük, és senki sem panaszkodott.
+rv_l_end	Munkájával mindig a legteljesebb mértékben elégedettek voltunk, és a ventilátort leszámítva nagyon csendes volt.
+rv_sign	A vezetőség (éppen aludt)
+rv_stamp	MEGHOSSZABBÍTVA
+rv_tab_replay	Steam Visszajátszás
+rv_rp_from	Ettől számolva
+rv_rp_hours	Az összes játék órái
+rv_rp_games	Játékok
+rv_rp_ach	Teljesítmények
+rv_rp_streak	Egymást követő napok
+rv_rp_sessions	Ennyiszer indítva
+rv_rp_new	Új játékok
+rv_rp_months	Órák havonta, a Steam számolása szerint
+rv_rp_top	Legtöbbet játszott játékok, a Steam számolása szerint
+rv_rp_note	A Steam január 1-jétől december 14-ig számol, minden eszközödön, az offline játék és a privát játékok nélkül. A program csak azt számolja, amit ő indított el ezen a PC-n. Ezért térnek el a számok.
+rv_rp_loading	A Steam megkérdezése …
+rv_rp_signin	A Steam csak neked mutatja meg a Visszajátszásodat. Jelentkezz be a Steambe a „Free Packages” oldalon, aztán nyisd meg újra ezt az aktát. Az alábbi gomb a Steam saját oldalán nyitja meg a Visszajátszást.
+rv_rp_none	A Steam erre az évre nem ad Visszajátszást. Vagy nincs, vagy a Steam nem mutatja meg a programnak. Az alábbi gomb megnyitja a Steam saját oldalát.
+rv_rp_network	A Steam most nem érhető el. Próbáld újra később.
+rv_rp_changed	A Steam olyan választ adott, amelyet a program nem ért. Az alábbi gomb megnyitja a Steam saját oldalát.
+rv_rp_open	Steam Visszajátszás megnyitása
+tw_missing	A Steamnél hiányzik: %s
+tw_count_app	Az alkalmazásban
+tw_count_steam	A Steamnél
+tw_offset	Eltérés
+tw_since	A Steam nem számol ekkortól
+tw_why	Valószínű ok
+tw_why_outage	Az internet %1$s és %2$s között kimaradt. A játék tovább futott, de azóta valószínűleg nem éri el a Steamet.
+tw_why_one	A Steam a többi játékot számolja, ezt nem. Valószínűleg megszakadt a kapcsolata a Steammel.
+tw_why_all	A Steam egyik futó játékot sem számolja. Vagy nagyon késik, vagy a PC-n futó Steamnek nincs kapcsolata.
+tw_why_ahead	A Steamnél több van, mint amit az alkalmazás mutat. Semmi sem veszett el, csak újra be kell tölteni a könyvtárat.
+tw_what	Mi segít
+tw_help_auto	Az alkalmazás befejezi a játékot, újraindítja, és pótolja a hiányzó időt. Ezt magától megteszi.
+tw_help_you	Fejezd be a játékot, és indítsd el egyszer újra. A gomb ezt teszi, és pótolja a hiányzó időt.
+tw_help_ended	A játék már véget ért. Az alkalmazás pontosan a hiányzó ideig újra futtathatja.
+tw_help_tried	%1$s× javítva. Most a Steam következő jelentésére vár, ez eltarthat eddig: %2$s.
+tw_help_gave_up	%s próbálkozás nem segített. Lépj ki teljesen a Steamből a PC-n, indítsd újra, aztán próbáld meg itt még egyszer.
+tw_fix	A játék újraindítása
+tw_fix_ended	Az idő pótlása
+tw_fix_all	Mind javítása
+tw_never	Ezt a játékot soha ne ellenőrizze
+tw_auto	Javítsa meg magától
+tw_fixed	Nemrég javítva
+tw_fixed_restart	újraindítva
+tw_fixed_time	pótlás: %s
+tw_fixed_ok	A Steam újra számol
+tw_fixed_wait	a Steamre vár
+tw_unknown	Nem ellenőrizhető, a Steam nem ad számot: %s
+tw_wait_hint	A Steam későn és lépcsőkben jelent. Ezért riasztás csak akkor jön, ha ennyi ideig nincs új perc: %s.
+tw_check	Ellenőrzés most
+vo_title	Hangparancs
+vo_say	Mondd meg, mit csináljon a PC
+vo_examples	Például
+vo_ex_start	Indítsd el: %1$s
+vo_ex_stop	%1$s leállítása
+vo_ex_all	Állíts le mindent
+vo_ex_part	Indítsd el a játékidőt
+vo_ex_slots	12 játék egyszerre
+vo_ex_open	Mutasd: %1$s
+vo_ex_status	Mennyi van még hátra?
+vo_speak	Beszéd
+vo_again	Beszéd újra
+vo_type	Vagy írd be
+vo_heard	Ezt hallottam
+vo_listening	Hallgatlak …
+vo_slots	Játékok egyszerre: %1$s
+vo_open	%1$s megjelenítése
+vo_unknown	Ezt nem értettem.
+vo_else	Vagy erre gondoltál
+vo_running	Már fut.
+vo_idle	Most nem fut.
+vo_excluded	Ez a játék ki van zárva. Addig nem indul el, amíg a PC-n újra nem engedélyezed.
+vo_go	Mehet
+vo_in	Indul %1$s mp múlva
+vo_none	Ezen a telefonon nincs beszédfelismerés. A parancsot inkább beírhatod.
+vo_nothing	Semmit sem hallottam. Próbáld újra.
+vo_denied	Az alkalmazás nem használhatja a mikrofont vagy a beszédfelismerést. Mindkettőt engedélyezheted az iPhone beállításaiban, vagy beírhatod a parancsot.
+vo_button	Mikrofon gomb az áttekintésen
+vo_ask	Mielőtt egy parancs lefut
+vo_ask_always	Mindig kérdezzen
+vo_ask_soon	Várjon 3 másodpercet, aztán futtassa
+vo_ask_unsure	Csak akkor kérdezzen, ha bizonytalan
+vo_ask_hint	A teljesítmények feloldása előtt mindig kérdez, mert nem vonható vissza.
+vo_auto	Azonnal figyeljen, amikor az oldal megnyílik
+vo_lang	A nyelv, amelyen beszélsz
+vo_lang_app	Mint az alkalmazásé
+vo_local	Ha lehet, a telefonon ismerje fel
+vo_local_hint	Ekkor a hangod a telefonon marad. Lehet, hogy kicsit kevesebbet ért, és a nyelvet ott le kell tölteni.
+vo_privacy	A hallgatást a telefonod beszédfelismerője végzi. Ez az alkalmazás nem fér hozzá a mikrofonhoz: csak a szöveget kapja meg, és elküldi a PC-dnek.
+vo_privacy_ios	Az Apple beszédfelismerője alakítja szöveggé a hangodat, az iPhone-on vagy az Apple-nél. Ez az alkalmazás nem őriz meg felvételt, és csak a szöveget küldi el a PC-dnek.
+vo_mic	Az alkalmazás akkor figyel, amikor parancsot mondasz a PC-dnek. Felvételt nem őriz meg.
+vo_speech	A kimondott parancsodból szöveg lesz, hogy a PC-d megértse.
+in_voice	Hangparancs
+in_voice_text	Mondd vagy írd be, mit csináljon a PC, például: „Indítsd el: Portal 2”. Futtatás előtt megkérdez.
+in_voice_say	Parancs
+in_voice_ask	Mit csináljon a PC?
+in_voice_no	Nem értettem: „%1$s”.
+say_voice	Parancs ehhez: %1$s
+pcset_title	Minden PC-s beállítás
+pcset_sub	A PC-s program beállításainak módosítása innen
+pcset_search	Keresés a beállításokban
+pcset_none	Nem található beállítás.
+pcset_only_pc	Csak a PC-n módosítható
+pcset_only_admin	Ezt csak rendszergazdai telefonok módosíthatják
+pcset_look	Ez a telefon itt csak nézhet. A jogait a PC-n vagy egy rendszergazdai telefonon adják meg.
+pcset_hidden	Csak rendszergazdai telefonoknak való oldalak: %1$s
+pcset_rest	Az oldal táblázatai, bejelentkezései és gombjai egyelőre csak a PC-n vannak.
+pcset_long	Túl hosszú a telefonhoz, módosítsd a PC-n
+pcset_set	Tárolva
+pcset_unset	Üres
+pcset_default	Ajánlott: %1$s
+pcset_back	Az ajánlás használata
+pcset_more	Speciális
+pcset_old	Ehhez a PC-nek 2.9.8 vagy újabb verzió kell.
+pcset_range	%1$s és %2$s között
+pcset_save	Mentés
+pcset_open	Még nincs mentve: %1$s
+pcset_open_hint	Mentésig semmi sem változik a PC-n.
+pcset_drop	Elvetés
+pcset_sure	Módosítás
+pcset_many	Van még több is. Írj még egy szót a kereséshez.
+play_plan	Mi fusson, és mennyi ideig
+play_plan_sub	Mely játékok, hány óráig és milyen sorrendben
+buy_title	Hiányzó kártyák megvétele
+buy_hint	Kiszámolja, hogy az egyes kártyákból mennyi kell még a választott kitűzőszintig, és a megfelelő számokkal kitöltve megnyitja a Steam oldalát. A gombot ott te magad nyomod meg; a program soha nem vásárol semmit.
+buy_load	A kitűzőim beolvasása
+buy_prices	Árak kiszámítása
+buy_cart	A Steam kosarába
+buy_next	Következő oldal megnyitása (%1$s / %2$s)
+buy_col_need	Megveendő
+buy_col_cost	Nagyjából
+buy_col_owned	Megvan
+buy_sum	Megfelelő szettek: %1$s. Ajánlva: %2$s szett, %3$s kártya, nagyjából %4$s.
+buy_picked	Kiválasztva: %1$s szett, %2$s kártya, nagyjából %3$s.
+buy_never	Még nincs beolvasva. A program előbb a kitűzőidet nézi meg, és csak ott kérdez árakat, ahol te akarod.
+buy_reading	Kártyák és árak beolvasása: %1$s / %2$s …
+buy_none	Egyetlen szett sem felel meg ezeknek a beállításoknak.
+buy_nothing	Ezeknek a szetteknek a hiányzó kártyáit most senki sem árulja.
+buy_confirm	Megnyitod a Steam oldalát %1$s kártyával, %2$s szettből, nagyjából ennyiért: %3$s?
+buy_yes	Megnyitás a Steamen
+buy_pages	Ez több, mint amennyi egy oldalra fér. %s oldal van, egymás után.
+buy_note	A Steamen ellenőrizd az árakat, és ott nyomd meg a gombot. A Steam vételi ajánlatokat ad fel, és ehhez elég pénz kell a Steam Pénztárcádban. A megvett kártyák egy hétig nem adhatók el és nem cserélhetők. A még nyitott vételi ajánlatok itt nem számítanak bele.
+buy_opened	A Steam nyitva van a böngészőben. Hogy veszel-e, az rajtad múlik.
+buy_state_new	ismeretlen ár
+buy_state_ready	kész
+buy_state_short	nem eladó: %s
+buy_state_opened	megnyitva: %s
+buy_gone	nem eladó
+buy_library	Előbb töltsd be a könyvtáradat: nélküle nem ismertek a játékaid órái.
+buy_err_login	A Steam Közösség nem látja a bejelentkezésedet. Jelentkezz be újra a Free Packages lapon.
+buy_err_limit	A Steam szerint: túl sok kérés. Próbáld újra később.
+buy_err_offline	Nincs kapcsolat a Steammel.
+buy_err_refused	A Steam elutasította:
+buy_err_unknown	A Steam nem adott használható választ.
+buy_err_changed	Steam: az oldal most másképp néz ki, ez a verzió nem tudja olvasni
+buy_waiting	A Steam szerint: túl sok kérés. %s perc várakozás, aztán folytatódik.
+buy_loading	A Steam megkérdezése …
+buy_level	Szint
+buy_foil	Fóliás kártya
+fc_title	Összehasonlítás barátokkal
+fc_view_friends	Barátok
+fc_view_games	Játékról játékra
+fc_load	Újbóli beolvasás
+fc_col_total	Összes óra
+fc_col_recent	Elmúlt 2 hét
+fc_col_games	Játékok
+fc_col_shared	Közös
+fc_col_ahead	Hozzád képest
+fc_col_best	Legtöbb óra
+fc_me	Te
+fc_state_private	privát
+fc_state_no_hours	elrejti az órákat
+fc_line_place	A helyezésed: %1$s / %2$s.
+fc_line_above	%1$s ennyivel jár előtted: %2$s.
+fc_line_below	%1$s ennyivel jár mögötted: %2$s.
+fc_line_two	Közös játékok: %1$s. Több órád van ennyiben: %2$s; %3$s ennyiben vezet: %4$s.
+fc_reading	Beolvasás: %1$s / %2$s …
+fc_done	Barátok órákkal: %1$s. Nélkülük: %2$s.
+fc_never	Még semmi sincs beolvasva. Az „Újbóli beolvasás” indítja el.
+fc_err_key	Ehhez a Steam webes API-kulcsod kell (Beállítások → Fiók).
+fc_err_closed	A Steam nem adja ki a barátlistádat. Nyilvános, és helyes a webes API-kulcs?
+fc_why_private	%1$s nem mutatja mindenkinek a játékait és az óráit. Ezen csak %1$s változtathat, a Steam adatvédelmi beállításaiban.
+fc_why_no_hours	%s mutatja a játékokat, de elrejti az órákat.
+fc_by_total	minden óra
+fc_by_recent	az elmúlt két hét
+fc_played	Csak a mindkettőtök által játszott játékok
+fc_search	Keresés név szerint
+fc_show_ahead	Neked van több
+fc_show_behind	A barátnak van több
+fc_phone_note	A PC ezt a Steamtől olvassa, és a Steam mindenkinek mutatja. Ez a telefon csak megjeleníti, és semmit sem tárol belőle.
+fa_title	Teljesítmények összehasonlítása
+fa_col_unlocked	Feloldva
+fa_col_perfect	100%%-os játékok
+fa_col_average	Átlag
+fa_col_started	Elkezdve
+fa_col_best	Itt a legjobb barát
+fa_col_rare	Világszerte
+fa_by_unlocked	feloldott teljesítmények
+fa_by_perfect	játékok 100%%-on
+fa_by_average	átlagos készültség
+fa_started	Csak a mindkettőtök által elkezdett játékok
+fa_line_above	Közvetlenül fölötted: %1$s (+%2$s).
+fa_line_below	Közvetlenül alattad: %1$s (−%2$s).
+fa_line_two	Közös játékok: %1$s. Több teljesítményed van ennyiben: %2$s; %3$s ennyiben vezet: %4$s.
+fa_done	Barátok teljesítményekkel: %1$s. Nélkülük: %2$s.
+fa_why_private	%1$s nem mutatja mindenkinek a teljesítményeit. Ezen csak %1$s változtathat, a Steam adatvédelmi beállításaiban.
+fa_yes	igen
+fa_loading	Teljesítmények beolvasása …
+fa_no_achievements	Ennek a játéknak nincsenek teljesítményei.
+fa_line_game	%1$s teljesítményből neked %2$s van meg, %3$s eredménye %4$s. Mindkettőtöknek megvan: %5$s.
+fa_mine_closed	A Steam a sajátjaidat nem mutatja: nyilvánosak a profilodon a játékok?
+fa_has_all	minden teljesítmény
+fa_has_theirs	csak a barátodnak van meg
+fa_has_mine	csak neked van meg
+fa_has_both	mindkettőtöknek megvan
+fa_has_nobody	egyikőtöknek sincs meg
+fc_state_new	még nincs beolvasva
+fc_state_error	nem olvasható be
+fc_err_limit	A Steam szerint: túl sok kérés. Próbáld újra később.
+fc_err_offline	Nincs kapcsolat a Steammel.
+fc_err_unknown	A Steam nem adott használható választ.
+fc_loading	Barátlista betöltése …
+fc_checked	Utolsó keresés: %s
+fc_profile	Steam-profil megnyitása
+fc_again	Beolvasás újra
+fa_secret	(rejtett teljesítmény)
+fleet_role_read	Csak nézés
+fleet_role_control	Irányítás
+fleet_role_admin	Rendszergazda
+fleet_roles	Csak nézés: mindent lát, semmit sem változtat. Irányítás: elindít és leállít dolgokat ezen a PC-n. Rendszergazda: a többi telefont is kezelheti.
+fleet_shared	Böngésző vagy régebbi alkalmazás (közös kód)
+fleet_seen	Utoljára látva %1$s · %2$s
+fleet_never	Még nem látta
+fleet_rename	Átnevezés
+fleet_name	A telefon neve
+fleet_remove	Kijelentkeztetés
+fleet_remove_ask	Kijelentkezteted ezt: %1$s? Azonnal kint van, útközben is. A többi telefon marad. A párosítókód megváltozik, ezért a böngészőknek és a régebbi alkalmazásoknak az új kell.
+fleet_shared_ask	Megújítod a közös kódot? A böngészőknek és a régebbi alkalmazásoknak ezután az új kell. A saját kulccsal rendelkező telefonok maradnak.
+fleet_removed	%1$s kijelentkeztetve.
+fleet_admin_ask	Rendszergazda legyen: %1$s? Ekkor kijelentkeztethet más telefonokat, és módosíthatja a jogaikat.
+fleet_way_home	Wi-Fi (otthon)
+fleet_way_other	egy másik hálózat
+fleet_add_left	Eddig érvényes: %1$s. Még ennyi telefont enged be: %2$s.
+fleet_add_used	A telefon párosítva van. Ez a QR-kód mást már nem enged be.
+fleet_add_end	A QR-kód érvénytelenítése
+fleet_out_title	Ezt a telefont kijelentkeztették
+fleet_out_text	%1$s már nem engedi be ezt a telefont. Semmi sem romlott el: párosítsd újra, amikor csak akarod, vagy távolítsd el itt a PC-t.
+fleet_title	Telefonok kezelése
+fleet_mine	A telefon jogai
+fleet_me	ez a telefon
+fleet_add	Másik telefon párosítása
+fleet_add_hint	Ez a telefon olyan QR-kódot készít, amely beenged egy másikat, bárhonnan, a Cloudflare-postafiókodon keresztül. Senkinek sem kell a PC-nél lennie. Az új telefont utána a lenti listában teheted rendszergazdává.
+fleet_add_scan	A másik telefonon: nyisd meg ezt az alkalmazást, koppints a „PC hozzáadása” gombra, és olvasd be ezt a QR-kódot. Ha nincs melletted, küldd el a hivatkozást, és ott kell beilleszteni. Csak olyannak add, akiben megbízol, mert beenged egy telefont.
+fleet_add_role	Az új telefon jogai
+fleet_add_minutes	Érvényes (perc)
+fleet_add_count	Ennyi telefont enged be
+fleet_add_go	QR-kód készítése
+fleet_add_send	Hivatkozás küldése
+d_places	Következő helyezések
+d_place_up	▲ %1$s, %2$s óta
+d_place_down	▼ %1$s, %2$s óta
+d_place_same	változatlan %1$s óta
+d_place_estimated	Becslés a helyezésedből, az óráidból és a lista elején álló játékosokból. Ha egy napja már kapaszkodsz felfelé, a valódi emelkedésed számít.
+d_place_measured	A %1$s óta tartó valódi emelkedésedből számolva.
+d_area_country	Ország
+d_area_region	Régió
+d_area_world	Világ
+d_rank_ladder	Steam Ladder ekkor: %1$s: ennyit ismer a tieidből: %2$s.
+d_ladder_ask	A Steam Ladder megkérdezése újra
+d_ladder_fresh	A Steam Ladder ekkortól olvassa be újra az óráidat: %1$s.
+d_ladder_wait	Ekkor kérdezhetsz újra: %1$s.
+d_ladder_asking	A Steam Ladder megkérdezése …
+d_ladder_limit	Korlát: %1$s / %2$s kérés az elmúlt órában.
+d_ladder_key	A Steam Ladder nem fogadja el a kulcsot.
+d_ladder_unknown	A Steam Ladder nem ismeri ezt a profilt. Nyisd meg egyszer a steamladder.com oldalon.
+d_ladder_throttled	A Steam Ladder szünetet kér. A program később újra megpróbálja.
+d_ladder_network	A Steam Ladder most nem érhető el.
+boom_name	Önmegsemmisítő mód
+boom_warning	FIGYELEM! Ez a mód EGYSZERRE INDÍTJA EL A TELJES KÖNYVTÁRADAT!! (Nálad: %1$s alkalmazás)
+boom_warning_real	FIGYELEM! Ez a mód TÉNYLEG ELINDÍTJA AZ ÖSSZES TELEPÍTETT JÁTÉKOT, MINDET EGYSZERRE!! (Nálad: %1$s játék)
+boom_warning_both	FIGYELEM! Ez a mód EGYSZERRE INDÍTJA EL A TELJES KÖNYVTÁRADAT!! (Nálad: %1$s alkalmazás, ebből %2$s VALÓDIBAN)
+boom_real_note	A valódi játékok ablakkal, grafikával és hanggal nyílnak meg. A leállítás bezárja őket, ha kell, erővel: a nem mentett haladás elvész.
+boom_safe_title	Hú, ezt megúsztad!
+boom_safe_text	Ezt a módot nem indíthatod el távolról. A PC-d tovább él.
+boom_safe_how	Aki tényleg ezt akarja, annak a PC-n kell engedélyeznie: Beállítások → Játékidő → Önmegsemmisítő mód.
+boom_safe_ok	Hadd éljen
+boom_text	Ez nem szimuláció. A játékidőd talán mentve lesz, de a PC lefagyhat, vagy kék képernyővel összeomolhat. Ments el mindent, és zárj be minden más programot, MIELŐTT elindítod.
+boom_unproven	A Steamről ismert, hogy egyszerre 32 játékot számol. Hogy többet is számol-e, az nem bizonyított. A kizárt, kölcsönkapott és még visszatéríthető játékok kimaradnak.
+boom_ram	Szükséges memória: körülbelül %1$s GB. Jelenleg szabad: %2$s / %3$s GB.
+boom_wait	Az „Indítás” ennyi idő múlva oldódik fel: %1$s. Addig ments el mindent.
+boom_open	Az „Indítás” fel van oldva. Mindent elmentettél?
+boom_go	Minden indítása
+boom_stop	Önmegsemmisítés leállítása
+boom_live	%1$s / %2$s fut, %3$s nem sikerült, %4$s GB szabad memória
+boom_clearing	Előkészítés: a futó játékok leállnak, a beállításokról biztonsági mentés készül …
+boom_stopping	Az önmegsemmisítés véget ér. Minden játék bezárul …
+boom_crash_pc	Legutóbb a PC nem élte túl.
+boom_crash_app	Legutóbb a program nem élte túl.
+boom_crash_facts	Indítás: %1$s, túlélt idő: %2$s, legfeljebb %3$s / %4$s játék futott, szabad memória a végén: %5$s, utoljára indított játék: %6$s.
+boom_seen	Értem
+cards_open	Játékkártyák
+cards_start	Gyűjtés indítása
+cards_stop	Gyűjtés leállítása
+cards_title	Az összes nyitott játékkártya begyűjtése
+cards_loading	A kitűzőid oldalának beolvasása …
+cards_stopping	A kártyák gyűjtése leáll …
+cards_hint	Sorra veszi az összes játékot, amelyben még van nyitott játékkártya, az utolsó kártyánál bezárja, és indítja a következőt. Amíg több játék fut, a Steam alig oszt kártyát, ezért a gyűjtés egymás után játssza le őket.
+cards_hold_note	A Játékidő és a Teljesítmények szünetelnek, amíg a kártyák gyűlnek, aztán maguktól folytatódnak.
+cards_state_warm	melegszik, még %1$s
+cards_state_next	a következő kártya nagyjából %1$s múlva
+cards_state_soon	a következő kártya bármelyik pillanatban
+cards_state_wait	vár
+cards_sum	Játékok: %1$s · hátralévő kártyák: %2$s
+cards_sum_time	minden kész nagyjából %1$s múlva
+cards_sum_now	ebben a futásban érkezett: %1$s
+cards_sum_paused	szünetel
+cards_came	Megérkezett kártyák
+cards_came_none	Még nem érkezett kártya.
+cards_none	Nincsenek nyitott játékkártyák.
+cards_paused	Szünetel, amíg a játékkártyák gyűlnek
+cards_login	A PC még nincs bejelentkezve a Steambe a böngészős részben. Ezt a Free Packages alatt teheted meg.
+cards_col_drops	Hátralévő kártyák
+pty_title	%1$s elérve!
+pty_joke_0	A munkát a PC végezte. A dicsőség a tiéd.
+pty_joke_1	A villanyszámlát senki sem kérdezte meg, mit szól ehhez.
+pty_joke_2	Valahol egy videokártya szabadnapot kér.
+pty_line	%1$s elérve: %2$s
+pty_line_old	%1$s elérve
+pty_show	Kép megjelenítése
+pty_window	Elért célok
+pty_hint	Minden célt egyszer ünnepel meg. A kép ezen az eszközön marad, amíg el nem mented vagy meg nem osztod.
+pty_share	Kép megosztása
+pty_none	Még egy célt sem értél el. Az első buli még hátravan.
+pty_pic_total	Teljes játékidő a Steamen
+pty_pic_days	%1$s megállás nélkül
+pty_pic_games	%1$s játékkal játszottál
+pty_form_wide	széles
+pty_form_square	négyzet
+pty_form_story	álló
+pty_day	1 nap
+pty_days	%1$s nap
+d_chase	Felzárkózási kalkulátor
+d_chase_pace	Napi óráim
+d_chase_still	Ha abbahagyja
+d_chase_same	Ha ugyanígy folytatja
+d_chase_nonstop	Ha a nap 24 órájában futtatja
+d_chase_passed	már megelőzve
+d_chase_keeps	soha, a különbség megmarad
+d_chase_grows	soha, a különbség nő
+d_chase_unknown	ismeretlen iram
+d_cost	Áramköltség
+d_cost_today	Ma
+d_cost_week	Utolsó 7 nap
+d_cost_month	Ez a hónap
+d_cost_year	Ez az év
+d_cost_all	Minden feljegyzett
+d_cost_estimate	Becslés: %1$s W és %2$s kilowattóránként.
+d_cost_typical	Ezek jellemző értékek, nem a tieid. Írd be a sajátjaidat a beállításokban.
+d_cost_since	%1$s óta feljegyezve.
+d_cost_none	Még nincs feljegyzett futási idő.
+d_cost_around	Éjjel-nappal ez 30 nap alatt nagyjából %1$s lenne.
+d_cost_thousand	1000 játékóra nagyjából %1$s.
+d_cost_extra	Amikor a PC amúgy is be lenne kapcsolva, csak %1$s W számít.
+wg_title	Widget a kezdőképernyőre
+wg_hint	A kezdőképernyődön mutatja, mit csinál a PC-d, az alkalmazás megnyitása nélkül. Ott is nyomva tarthatsz egy szabad helyet, a Widgetek pontra koppinthatsz, és megkeresheted a SIA Remote-ot.
+wg_add	Widget hozzáadása
+wg_one	%1$d. widget
+wg_pc	PC
+wg_all	Minden egy pillantásra
+wg_main	Fő PC
+wg_button	Gomb az indításhoz és leállításhoz
+wg_button_ach	A widget a teljesítményeket csak leállítja. Az indításuk az alkalmazásban marad, mert ott előbb rákérdez.
+wg_clear	Átlátszóság
+wg_size	Betűméret
+wg_games	Legfeljebb ennyi játék
+wg_order	A játékok sorrendje
+wg_order_soon	A majdnem készek elöl
+wg_order_far	A legkevésbé haladók elöl
+wg_order_pc	Mint a PC-n
+wg_value	Szám minden játék mellett
+wg_value_share	Százalék
+wg_value_hours	Óra és cél
+wg_value_left	Hátralévő órák
+wg_fill	A borítók megtelnek az előrehaladással
+wg_name	A PC neve
+wg_time	A számok időpontja
+wg_refresh	Frissítés gomb
+wg_now	Frissítés most
+wg_tap	Koppintásra megnyílik
+wg_tap_page	A hozzá tartozó oldal
+wg_tap_home	A kezdőoldal
+wg_every	Új számok lekérése
+wg_every_hint	Az Android ezt kicsit eltolhatja, hogy kímélje az akkumulátort. Ha az azonnali értesítések be vannak kapcsolva, azok is frissen tartják a widgetet.
+wg_never	Csak koppintásra
+wg_spare	Szünet alacsony töltöttségnél
+wg_off	A PC nem érhető el
+wg_as_of	Állapot: %1$s
+wg_loading	Betöltés …
+wi_closed	Nincs hozzáférés az alkalmazás adataihoz. Koppints, és megtudod, miért.
+wi_like_app	Mint az alkalmazásé
+wi_spare	Szünet alacsony energiaszintű módban
+wi_how	Tarts nyomva egy szabad helyet a főképernyőn, koppints a Szerkesztés, majd a Widget hozzáadása pontra, és keresd meg a SIA Remote-ot. Később tartsd nyomva a widgetet, és válaszd a Widget szerkesztése pontot: minden widgetnek saját beállításai vannak.
+wi_buttons	A gombok az alkalmazás megnyitása nélkül működnek. A widget a teljesítményeket csak leállítja; az indításuk az alkalmazásban marad, mert ott előbb rákérdez.
+wi_every_hint	A widget magától kérdezi a PC-det, 30 percenként, hacsak mást nem választasz. A pontos pillanatról az iOS dönt. Amíg az alkalmazás nyitva van, továbbadja a számait.
+wi_ready	Készen áll
+wi_unsure	Üres maradhat
+ch_title	Üzenetküldő
+ch_hint	Írj a PC-ről a telefonokra és vissza, kettesben vagy csoportban. Senkinek sincs rá szüksége. Azért itt van.
+ch_empty	Még nincs kinek írni. Párosíts egy telefont, és nyisd meg ott egyszer az üzenetküldőt.
+ch_no_msgs	Itt még nincs semmi. Mondj valami történelmit.
+ch_input	Üzenet
+ch_send	Küldés
+ch_secret	Szigorúan titkos
+ch_covered	Szigorúan titkos. Koppints az elolvasáshoz.
+ch_burn	Önmegsemmisítés
+ch_burn_0	Soha
+ch_burn_10	10 másodperc
+ch_burn_60	1 perc
+ch_burn_3600	1 óra
+ch_burn_86400	1 nap
+ch_day_7	7 nap
+ch_day_14	14 nap
+ch_day_30	30 nap
+ch_day_90	90 nap
+ch_day_365	1 év
+ch_waiting	Vár
+ch_sent	Elküldve
+ch_failed	Nincs kézbesítve
+ch_read	Elolvasva
+ch_group_new	Új csoport
+ch_group_name	Csoport neve
+ch_group_edit	Csoport szerkesztése
+ch_group_left	Már nem vagy ebben a csoportban.
+ch_group_owner	Csak az az eszköz módosíthatja a csoportot, amelyik létrehozta, vagy amelyiknek ugyanazok a beállításai.
+ch_delete_chat	Beszélgetés törlése
+ch_delete_chat_ask	Törlöd ezt a beszélgetést ezen az eszközön? A többieknél megmarad. Egy csoportból ezzel kilépsz.
+ch_delete_msg	Üzenet törlése
+ch_delete_msg_ask	Törlöd ezt az üzenetet? A saját üzeneted a többi eszközről is eltűnik.
+ch_copy	Másolás
+ch_you	Te
+ch_gone	Ez az eszköz már nincs párosítva. A beszélgetést továbbra is olvashatod.
+ch_no_rights	A PC nem engedi, hogy ez a telefon írjon.
+ch_number	Biztonsági szám
+ch_number_hint	Hasonlítsd össze ezeket a számjegyeket mindkét eszközön. Ha megegyeznek, senki sem ül közöttük.
+ch_number_same	A számok megegyeznek
+ch_unchecked	Titkosítva, a szám még nincs összehasonlítva
+ch_checked	Titkosítva és összehasonlítva
+ch_key_new	%1$s új kulcsot mutat. Újratelepítés után ez normális, egyébként gyanús. Amíg bele nem egyezel, semmi sem lesz elküldve.
+ch_key_accept	Új kulcs elfogadása
+ch_safe	Mi van védve
+ch_safe_1	Minden üzenetet a küldő eszköz pecsétel le, és csak a fogadó eszközökön nyílik ki (HPKE, X25519 és AES-256, Ed25519 aláírással). Sem a Cloudflare nem tudja elolvasni, sem – két telefon között – a közbülső PC.
+ch_safe_2	A PC látja, ki kinek, mikor és nagyjából mennyit ír. A Cloudflare csak annyit lát, hogy valami áthalad.
+ch_safe_3	A levélkulcsok rendszeresen cserélődnek, és a régiek megsemmisülnek. Amit ma valaki rögzít, azt néhány hét múlva már nem lehet kinyitni, még ellopott eszközzel sem.
+ch_safe_4	Nincs védve: a feloldott vagy fertőzött eszköz, a képernyőképek, és ha valaki a vállad fölött néz. Amíg nem hasonlítod össze a biztonsági számot, az első kulcs bizalmi alapon számít. A jövő kvantumszámítógépei kinyithatják a rögzített leveleket.
+ch_safe_5	Ezt az üzenetküldőt egyetlen külső szakértő sem vizsgálta meg. Valódi indítókódokhoz kérlek, továbbra is a vörös telefont használd.
+ch_off_pc	Az üzenetküldő ki van kapcsolva a PC-n.
+ch_missing	A PC nem kínálja az üzenetküldőt. Legalább 2.5.8-as verzió, titkosított kapcsolat és a beállításokban bekapcsolt üzenetküldő kell hozzá.
+ch_note_one	Új üzenet
+ch_note_from	Új üzenet tőle: %1$s
+ch_note_many	Új üzenetek: %1$s
+ch_wipe	Minden üzenet megsemmisítése
+ch_wipe_ask	Törlöd az összes üzenetet ezen az eszközön? Nincs visszaút, még kémeknek sem.
+ch_earlier	Korábbi üzenetek
+chat_note	Értesítés új üzenetnél
+chat_note_off	Semmi
+chat_note_some	Csak annyi, hogy van egy
+chat_note_name	Ki írt
+chat_note_full	A szöveg is
+chat_receipts	A többiek lássák, mit olvastam el
+chat_secret	Új üzenetek eltakarása (szigorúan titkos)
+chat_burn	Az új üzenetek olvasás után megsemmisülnek
+chat_key_days	Új levélkulcs ennyi idő után
+chat_keep_days	Üzenetek törlése ezen az eszközön ennyi idő után
+ch_sync	Azonos beállítások minden eszközön
+ch_sync_hint	Ha itt módosítasz egy beállítást, az a többin is megváltozik, az üzenetküldőben és mindenben, amit lent kiválasztasz. A megjelenés, a színek, a bejelentkezések és a mappák mindig az adott eszközön maradnak. A PC-d és a telefonjai között ez kezdettől be van kapcsolva (ajánlott); minden más eszköz egyszer megkérdez. Kezdetben annak az eszköznek a beállításai érvényesek, amelyen ezt bekapcsolod. Mindenhol legalább 2.9.7-es verzió kell hozzá.
+ch_sync_ask	„%1$s” ugyanazokat a beállításokat szeretné minden eszközön. Csatlakozol ezzel az eszközzel? Az itteni beállítások változhatnak, a megjelenés nem.
+ch_sync_new	Ennek a telefonnak mostantól ugyanazok a beállításai, mint a PC-dnek. A megjelenés és a színek maradnak, ahogy itt vannak.
+ch_sync_ok	Jó, maradjon így
+ch_sync_undo	Visszavonás és kilépés
+chat_sync_pick	A megosztott dolgok kiválasztása
+chat_sync_pick_sub	És hogy mely eszközök vesznek részt
+ch_sync_yes	Csatlakozás
+ch_sync_no	Nem, köszönöm
+ch_sync_in	Részt vesz
+ch_sync_wait	Az igenedre vár azon az eszközön
+ch_sync_out	Nem vesz részt
+ch_sync_invite	Megkérdezés
+chat_sync_what	Az üzenetküldőből megosztva
+chat_sync_more	A többi beállításból megosztva
+ch_sync_more	Az üzenetküldő mellett most már a többi beállítás is lehet mindenhol azonos, például a változásnaplóé és a frissítéseké. Ha egy másik eszköz már megosztja őket, itt annak a beállításai érvényesek.
+ch_sync_more_yes	A többi beállítás is
+ch_sync_need	Ez az üzenetküldőn keresztül fut. Nyiss meg egy olyan PC-t, amelynek az üzenetküldője be van kapcsolva.
+ch_sync_groups	Csoportok módosítása bármelyik eszközről
+ch_sync_sent	A módosítás elmegy ehhez: „%1$s”, ott jött létre a csoport, és akkor lép életbe, amikor az az eszköz megkapja.
+ch_safe_6	Ha minden eszközön azonosak a beállítások, a részt vevők megmondják egymásnak a beállításaikat, lepecsételve, mint minden üzenetet. Senki sem vesz részt az adott eszközön adott igen nélkül. Aki részt vesz, a többiekét is módosíthatja, például hogy mikor törlődnek a régi üzenetek.
+ch_day_1	1 nap
+ch_shut	A Kulcskarika most nem adja ki a csevegéseid kulcsát. Oldd fel az iPhone-t, és nyisd meg újra az alkalmazást. Semmi sem veszett el.
+chat_shots	Ne lehessen képernyőképet készíteni a csevegésekről
+chat_shade	A csevegések eltakarása az alkalmazásváltóban
+net_ask	Az Android rákérdez, mielőtt egy alkalmazás elérhetné az otthoni hálózatod eszközeit. Ez az engedély nélkül az alkalmazás otthon nem találja a PC-det.
+net_state_offline	Nincs internet, mióta: %s. A játékok tovább futnak.
+net_good	A PC offline volt, de minden rendben
+net_good_sub	A játékok észre sem vették.
+net_partly	A PC offline volt, és a Steam kihagyott valamit
+net_partly_sub	A Steam pislogott. A program nem.
+net_unsure	A PC offline volt, és a Steam hallgat róla
+net_unsure_sub	Nem volt minden ellenőrizhető.
+net_off_for	Offline ennyi ideig: %s
+net_li_games	Játékok, amelyek tovább futottak: %s
+net_li_time_ok	A játékidő megérkezett a Steamhez
+net_li_time_wait	A Steam még nem jelentette a játékidőt, játékok: %s
+net_li_time_missing	Meg nem érkezett játékidő, perc: %s
+net_li_time_unsure	Nem ellenőrizhető játékidő, játékok: %s
+net_li_time_short	Túl rövid a játékidő méréséhez
+net_li_time_nokey	A játékidő nincs ellenőrizve: nincs Steam webes API-kulcs
+net_li_ach_ok	Megérkezett teljesítmények: %s
+net_li_ach_wait	Még úton lévő teljesítmények: %s
+net_li_ach_missing	Meg nem érkezett teljesítmények: %s
+net_li_ach_unsure	Nem ellenőrizhető teljesítmények: %s
+net_li_catch_up	A program pótolja, ami hiányzik
+net_li_free	A Free Packages várt, és most folytatja
+net_close	Rendben
+net_checking	A PC offline volt. Összevetés a Steammel …
+net_title	Internetkimaradás
+net_group	Internet és IP-címek
+net_read	Megjelölés olvasottként
+net_hist	Eddigi kimaradások
+net_hist_none	Még nincs feljegyzett kimaradás.
+net_hist_count	Kimaradások
+net_hist_total	Összesen offline
+net_hist_long	Leghosszabb
+net_hist_off	A PC most semmit sem jegyez fel. A kapcsoló a PC-s program beállításaiban, a Gyorsítótár alatt van.
+net_hist_all	Összes megjelenítése
+net_res_good	minden megérkezett
+net_res_partly	valami hiányzott
+net_res_unsure	nem volt ellenőrizhető
+net_res_checking	összevetés folyamatban
+net_ip_title	IP-címek
+net_ip_pc	PC
+net_ip_phone	Ez a telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Hálózati kábel
+net_ip_home	Otthoni hálózat
+net_ip_mobile	Mobiladat
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Másik adapter
+net_ip_public	Az interneten
+net_ip_hint	„Az interneten” az a cím, amelyet a weboldalak látnak. VPN esetén az a VPN-kiszolgálóhoz tartozik, nem a saját kapcsolathoz. A többi cím csak a saját hálózaton belül létezik. Egy koppintás kimásol egy címet.
+net_ip_none	nem található
+net_ip_copied	Cím másolva
+net_ip_ask	Az internetes cím lekérdezése (a Cloudflare-t kérdezi)
+net_ip_share	A telefon címeinek megjelenítése a PC-n
+net_old_pc	Ehhez a PC-s program v2.8.5-ös vagy újabb verziója kell.
+pf_title	Elveszett 100%%
+pf_hint	Egy fejlesztő teljesítményeket ad egy olyan játékhoz, amelyet rég befejeztél, és a játék csendben 100%% alá csúszik. A program megjegyzi a tökéletes játékaidat, összeveti őket a Steammel, és szól, ha ez megtörténik. Webes API-kulccsal magát a Steamet kérdezi; nélküle csak az ezen a PC-n lévő Steam kliens fájljait olvassa, ezért némelyik változás késve jelenik meg.
+pf_sum	100%%-on: %1$s, elveszett: %2$s
+pf_none	Egyik játék sem vesztette el a 100%%-át. A fejlesztők jól viselkednek.
+pf_never	Még nem nézte meg. Az első alkalommal csak feljegyzi, mi van ma 100%%-on; utána mindent jelez.
+pf_look	Keresés most
+pf_looking	A Steam megkérdezése a tökéletes játékaidról …
+pf_net	A Steam nem válaszolt. Később újra próbálja.
+pf_hidden	A Steam egyetlen feloldott teljesítményt sem mutat. Privát a profil? Semmi sem változott.
+pf_unlock	Feloldás újra
+pf_ask	Átadás a teljesítménymódnak: %1$s. Valóban feloldja a hiányzó teljesítményeket a Steamen: azonnal, ha fut, különben akkor, amikor legközelebb elindítod.
+pf_what_new	Új teljesítmények
+pf_what_gone	Alaphelyzetben
+pf_what_old	Már a figyelés előtt nyitott volt
+pf_state_back	%1$s óta újra 100%%
+pf_state_free	A teljesítménymóddal
+pf_state_wait	Vár eddig: %1$s
+pf_state_hand	Rád vár
+pf_checked	Utoljára megnézve: %1$s
+pf_mute	Erről a játékról ne jöjjön üzenet
+pf_unmute	Erről a játékról megint szóljon
+pf_muted	elnémítva
+hide_title	Rejtett játékok
+hide_btn	Játék elrejtése
+hide_back	Megjelenítés újra
+hide_back_all	Mind megjelenítése újra
+hide_none	Nincs rejtett játék.
+hide_count	Elrejtve: %1$d
+hide_hint	Ezek a játékok hiányoznak a listákból. Továbbra is pörögnek és számítanak, hacsak a PC beállításai mást nem mondanak.
+nw_title	A játékaid hírei
+nw_game	A játék hírei
+nw_look	Keresés most
+nw_read_all	Az összes megjelölése olvasottként
+nw_unread	Csak az olvasatlanok
+nw_stars	Csak a csillagos játékok
+nw_all	Minden
+nw_patch	Javításjegyzékek
+nw_news	Hírek
+nw_press	Sajtó
+nw_web	Megnyitás a Steamen
+nw_star	Csillag ennek a játéknak
+nw_unstar	Csillag elvétele
+nw_mark_read	Megjelölés olvasottként
+nw_mark_unread	Megjelölés olvasatlanként
+nw_sum	Bejegyzések: %1$s, olvasatlan: %2$s
+nw_progress	Eddig lekérdezett játékok: %1$s / %2$s
+nw_reading	A Steam lekérdezése: %1$s / %2$s …
+nw_empty	Itt még nincs semmi. Egy nagy könyvtárnál egy-két nap kell, amíg minden játék egyszer sorra kerül. A „Ránézés most” azokkal kezdi, amelyekkel játszol.
+nw_none	A Steamen nincsenek hírek ehhez a játékhoz.
+nw_loading	Szöveg betöltése …
+nw_no_text	Ehhez a bejegyzéshez itt nincs szöveg. A Steamen lévő oldal megmutatja.
+nw_cut	A bejegyzés hosszabb. A többi a Steamen van.
+nw_err_net	A Steam nem érhető el, később újra próbálja
+nw_err_busy	A Steam most nem válaszol, a program vár egy kicsit
+nw_err_changed	A Steam másképp válaszol a vártnál
+sp_sale	A raktár eladása
+sp_state	%1$s / %2$s meghirdetve
+sp_next	a következő ennyi idő múlva: %1$s
+sp_rest	szünetet tart, folytatás: %1$s múlva
+sp_full	rád vár: %1$s hirdetést kell megerősíteni a Steam alkalmazásban, %2$s alatt folytatódik
+sp_held	szünetel
+sp_left	nagyjából %1$s van hátra
+sp_hold	Szünet
+sp_go_on	Folytatás
+sp_every	%1$s mp-enként egy
+sp_title	Sebesség
+iv_title	Láthatatlan a barátoknak
+iv_show	Megmutatás most
+iv_hide	Elrejtés újra
+iv_unsure	(A Steam nem erősíti meg.)
+iv_st_idle	Kész: az állapotod vált, amint valami pörög.
+iv_st_busy	Az állapotod éppen változik …
+iv_st_hidden	Elrejtve a barátaid elől. Steam-állapot: %1$s.
+iv_st_back	A régi visszajön %1$s mp múlva.
+iv_st_skip	A futás végéig látható vagy. Utána újra elrejt.
+iv_why_unknown	A Steam nem árulja el a mostani állapotodat, ezért semmi sem lett elrejtve: senki sem tudná visszaállítani. Válassz rögzített állapotot utánra.
+iv_why_refused	A Steam nem fogadta el az állapotot. A barátaid láthatják a játékokat.
+iv_why_open	A Steam nem volt elérhető az állapotod módosításához. A barátaid láthatják a játékokat.
+iv_why_stuck	A Steam-állapotodat nem sikerült visszaállítani. Válaszd ki te magad a barátlistában: %1$s.
+iv_s_invisible	Láthatatlan
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Távol
+iv_s_busy	Elfoglalt
+pay_title	Kifizetett árak
+pay_hint	Beolvassa a saját vásárlási előzményeidet a Steamről, hogy az óránkénti ár azzal számoljon, amit tényleg kifizettél. Webes bejelentkezés kell hozzá (sessionid és steamLoginSecure). A program csak olvas: soha nem vesz és nem küld vissza semmit, és a lista ezen a PC-n marad.
+pay_never	A vásárlási előzmények még nincsenek beolvasva.
+pay_look	Vásárlási előzmények beolvasása
+pay_looking	Vásárlási előzmények beolvasása …
+pay_sum	%1$s elköltve · %2$s játék ára ismert
+pay_refunded	%1$s visszatérítve
+pay_per_hour	%1$s játszott óránként
+pay_unknown	%1$s név, amelyhez nem található játék
+pay_err_login	A Steam nem ismeri fel a webes bejelentkezést. Jelentkezz be újra a Beállításokban (sessionid és steamLoginSecure).
+pay_err_page	A Steam oldala másképp néz ki, mint várható volt. Az eddig beolvasott vásárlások megmaradnak.
+pay_err_net	A Steam nem válaszolt. A program később újra megpróbálja.
+pay_err_other	A webes bejelentkezés másik Steam-fiókhoz tartozik, mint ez a könyvtár.
+pay_refundable	Visszatéríthető
+pay_state_until	Visszatéríthető eddig: %1$s
+pay_state_back	Visszatérítve
+pay_state_unknown	A játék nem található
+pay_state_none	Nem az én játékom
+pay_state_extra	Kiegészítő ehhez: %1$s
+pay_kind_gift	Ajándék valakinek
+pay_kind_ingame	Játékon belül vásárolva
+pay_checked	Utoljára megnézve: %1$s
+pay_phone	Ilyenkor a vásárlásaid és az áraik erről a PC-ről azokra a telefonokra kerülnek, csak a titkosított vonalon. Fizetési adatot nem olvas és nem küld.
+cw_title	Kártyafigyelő
+cw_next	Következő ránézés: %1$s
+cw_soon	Az első ránézés néhány perc múlva jön.
+cw_none_new	Az utolsó ránézés óta nincsenek új kártyák.
+cw_why_play	Indul, amint a játékidő és a teljesítmények végeztek.
+cw_why_schedule	Az ütemezésre vár.
+cw_why_refund	Vár: ezek a játékok még visszatéríthetők.
+cw_why_few	Vár, amíg %1$s nyitott kártya nem lesz.
+cw_why_stopped	Kézzel leállítva: ezek a játékok pihennek, amíg újabb kártyák nem jönnek, vagy te magad el nem indítod őket.
+cw_checked	Utoljára megnézve: %1$s
+cw_off	Kikapcsolva. A PC beállításaiban, a játékkártyáknál kapcsolhatod be.
+wp_sum	%1$s játék, %2$s akcióban, %3$s megfelel
+wp_until	eddig: %1$s
+wp_today	Ma: %1$s
+wp_low_ever	Valaha volt legalacsonyabb ár: %1$s
+wp_low_seen	A legalacsonyabb látott ár %1$s óta: %2$s
+wp_col_low	Legalacsonyabb
+wp_set	Kívánt ár
+wp_most	Legfeljebb
+wp_cut	Ettől a kedvezménytől, %%
+wp_at_low	A legalacsonyabb árán
+wp_mute	Erről a játékról soha ne szóljon
+wp_own_hint	Ezek közül egy elég, a 0 azt jelenti, hogy nem számít. A saját kívánsággal rendelkező játék már nem követi a minden játékra érvényes szabályokat.
+wp_clear	Kívánság eltávolítása
+wp_silent	elnémítva
+wp_show_all	Mind
+wp_show_sale	Akcióban
+wp_show_fits	Megfelel
+wp_show_own	Kívánsággal
+wp_title	Kívánságlista és akcióriasztó
+wp_look	Ellenőrzés most
+wp_looking	a kívánságlista és az árak betöltése …
+wp_err_net	A kívánságlistát nem sikerült betölteni (hálózat?).
+wp_err_empty	A kívánságlista üres vagy privát – tedd nyilvánossá itt: Steam › Profil › Adatvédelem, vagy adj meg egy webes API-kulcsot.
+wp_err_noid	Nem található SteamID64 – írd be a Beállításokban.
+wp_checked	Utoljára megnézve: %1$s
+wp_phone	A lista a PC-dről jön a titkosított vonalon, és a telefon semmit sem tart meg belőle. Soha semmit sem vesz meg.
+sv_title	Játékállások
+sv_off	Az automatikus mentés ki van kapcsolva. A PC beállításaiban tudod bekapcsolni.
+sv_show_all	Mind
+sv_show_auto	Automatikus
+sv_show_hand	Kézi
+sv_count	Biztonsági mentések: %1$s, ebből automatikus: %2$s
+sv_files	Fájlok: %1$s
+sv_none	Még nincsenek biztonsági mentések.
+sv_one	Ennek a játéknak a mentése most
+sv_now	Ami változott, mentése most
+sv_running	Játékállások mentése …
+sv_waits	Arra vár, hogy játssz valamivel.
+sv_cannot	Ezen a rendszeren a Steam nem árulja el, melyik játék fut, ezért biztonsági mentés csak a gombbal készül.
+sv_result	Elmentve: %1$s (%2$s), változatlan: %3$s
+sv_problems	gondok: %1$s
+sv_tag_auto	Automatikus
+sv_tag_manual	Biztonsági mentés
+sv_tag_before	Visszaállítás előtt
+sv_err_nosteam	A Steam mappája nem található.
+sv_playing	Fut egy játék. Az állásai akkor mentődnek el, amikor abbahagyod.
+sv_err_failed	A mentéseket nem sikerült beolvasni vagy kiírni. A PC naplója megmondja, miért.
+sv_phone	A PC-dről csak nevek, dátumok és méretek jönnek, mindig a titkosított vonalon, fájl soha. Mentést visszaállítani magán a PC-n tudsz.
+sl_title	Steam-szint
+sl_goal	Cél
+sl_goal_next	A következő szint
+sl_goal_ten	A következő kerek tízes (új bemutató)
+sl_goal_own	Saját magam választotta szint
+sl_own	A célom: ez a szint
+sl_look	A Steam megkérdezése most
+sl_prices	Olcsóbb készletek keresése
+sl_reading	A szinted lekérdezése a Steamtől …
+sl_now	%1$s. szint · %2$s XP
+sl_left	Még %1$s XP eddig a szintig: %2$s
+sl_pace	+%1$s XP %2$s nap alatt
+sl_when	ezzel a tempóval a(z) %1$s. szint ekkor lesz meg: %2$s
+sl_gives	A(z) %1$s. szint ezt jelenti: %2$s hellyel több a barátlistán, mint a 0. szinten, bemutatók: %3$s, bónuszcsomagok %4$s%%-kal gyakrabban.
+sl_from	%1$s kitűző: %2$s XP kártyákból, %3$s XP fóliás kártyákból, %4$s XP minden másból
+sl_rare	A legritkább kitűződ: %1$s, ennyi embernek van meg: %2$s
+sl_need	Hiányzó kitűzőszintek a(z) %1$s. szinthez: %2$s
+sl_reached	A(z) %1$s. szint megvan.
+sl_plan	A listában: %1$s, ebből %2$s vásárlás nélkül. Költség: %3$s. Ezzel eléred ezt a szintet: %4$s.
+sl_held	A lista itt véget ér a költési korlátod miatt.
+sl_opened	Készletek, amelyek oldala a Steamen megnyílt: %1$s. A következő vásárlás előtt újra beolvassa őket, így semmit sem veszel meg kétszer.
+sl_unknown	Készletek ismeretlen árral: %1$s. Valamelyik olcsóbb lehet.
+sl_first	A kártyáid még nincsenek beolvasva. Az „Olcsóbb készletek keresése” megteszi.
+sl_login	A kártyás úthoz be kell jelentkezned a Steam weboldalára a PC-n (Free Packages lap).
+sl_free	nincs mit venni, készítsd el a Steamen
+sl_old	az ár régi
+sl_ask	Még nem ismertek az árak. Az „Olcsóbb készletek keresése” lekéri őket.
+sl_none	Most nincs olyan kitűző, amelyhez csak kártyák hiányoznának. A befejezett kitűzők (a legmagasabb szint, többnyire az 5.) nem vihetők tovább. Egy új, játékkártyás játék új utat nyit.
+sl_out_dear	Drágább, mint a korlátod egy kitűzőszintre: %1$s.
+sl_out_drops	Kihagyva, mert ezekből a játékokból még ingyen esnek kártyák: %1$s. Előbb gyűjtsd be azokat, vagy kapcsold ki a beállításokban ezt: „Azoknak a játékoknak a kihagyása, amelyekből még ingyen esnek kártyák”.
+sl_out_foil	Fóliás kitűzők, a beállításokban kikapcsolva: %1$s.
+sl_out_level	Lezárva a beállításokban megadott saját kitűzőszint-korlátod miatt: %1$s.
+sl_out_sale	Most nincs elég eladó kártyájuk: %1$s. Nézd meg később.
+sl_out_skipped	Te hagytad ki: %1$s.
+sl_err_noid	Nem tudni, kié ez a Steam-fiók. Add meg a SteamID64-edet (Beállítások → Fiók).
+sl_err_key	A Steam nem fogadja el a webes API-kulcsot.
+sl_err_net	A Steam nem válaszolt. A program később újra próbálja.
+sl_err_private	A Steam ehhez a fiókhoz nem mutat kitűzőket. A profilnak nyilvánosnak kell lennie.
+sl_err_nokey	Ehhez a Steam webes API-kulcsod kell (Beállítások → Fiók).
+ck_title	Steam-ellenőrzés
+ck_hint	A Steam időnként szó nélkül átépíti az oldalait, és akkor ebben a programban valami üresen marad. Az ellenőrzés felteszi a Steamnek az összes kérdést, amelyet a program valaha kérdez, és megmondja, melyik válasz változott. Csak olvas: semmit sem vesz meg, ad el vagy igényel.
+ck_look	Ellenőrzés most
+ck_copy	Jelentés másolása
+ck_running	A Steam megkérdezése …
+ck_step	%1$s. kérdés / %2$s: %3$s
+ck_sum_good	%1$s / %2$s válasz olyan, amilyennek lennie kell
+ck_sum_changed	megváltozott: %1$s
+ck_sum_trouble	használható válasz nélkül: %1$s
+ck_sum_skipped	nem kérdezte: %1$s
+ck_col_uses	Minek kell
+ck_col_good	Utoljára rendben
+ck_slow_tag	lassú
+ck_s_new	Még nem kérdezte
+ck_p_price	Árak az áruházban
+ck_p_search	Ingyenes játékok keresése
+ck_p_market	Árak a piacon
+ck_p_library	A játékaid és az óráik
+ck_p_level	A szinted és a kitűzőid
+ck_p_friends	A barátlistád
+ck_p_history	A vásárlási előzményeid
+ck_p_badges	A kitűzőoldalad a kártyákkal
+ck_s_ok	Ahogy várható
+ck_s_changed	A Steam másképp válaszol
+ck_s_down	Hiba van a Steamnél
+ck_w_changed	A Steam valószínűleg átépített valamit. Aminek ez a válasz kell, a program frissítéséig üresen maradhat. A lemásolt jelentés segít a javításban.
+ck_w_down	A hiba a Steamnél van. Főleg keddenként tartja karban a kiszolgálóit.
+ck_g_public	Mindenki számára nyitott
+ck_g_key	A webes API-kulcsoddal
+ck_g_login	A bejelentkezéseddel a Steam weboldalán
+ck_at	Utoljára megnézve: %1$s
+ck_phone	Az oldal csak azt mutatja, mely válaszok olyanok, amilyennek lenniük kell, azt soha, hogy mi áll bennük.
+sh_title	Képernyőképek
+sh_off	Az automatikus másolás ki van kapcsolva. A PC beállításaiban tudod bekapcsolni.
+sh_show_all	Mind
+sh_show_open	Még nincs lemásolva
+sh_show_saved	Lemásolva
+sh_count	A Steamben: %1$s, lemásolva: %2$s
+sh_kept	A Steamben törölve, de másolatként még megvan: %1$s
+sh_none	Még nincsenek képernyőképek. Játék közben a Steam az F12 billentyűvel készít egyet.
+sh_now	Az új képek másolása most
+sh_running	Képernyőképek másolása …
+sh_result	Lemásolva: %1$s (%2$s)
+sh_problems	gondok: %1$s
+sh_sum	Képernyőképek a Steamben: %1$s, lemásolva: %2$s
+sh_err_nosteam	A Steam mappája nem található.
+sh_err_account	Nem egyértelmű, melyik Steam-fiókhoz tartoznak a képek. Írd be a SteamID-det a beállításokban.
+sh_on	A PC-d magától lemásolja az új képernyőképeket.
+sh_err_full	A másolatok meghajtója majdnem tele van, ezért több már nem másolódik.
+sh_err_failed	A képernyőképeket nem sikerült lemásolni. A PC naplója megmondja, miért.
+sh_phone	A PC-dről csak nevek, számok, dátumok és méretek jönnek. A kis képeket a PC-n, a „Telefonos távirányító” alatt engedélyezheted.
+sh_phone_pics	A PC-dről csak kis képek jönnek, a titkosított vonalon, és ez a telefon nem tárolja el őket. A nagyok a PC-n maradnak.
+sh_no_pics	A PC-d megtartja magának a képeket. A kicsiket ott, a „Telefonos távirányító” alatt engedélyezheted.
+rm_title	Helyfelszabadítás
+rm_look	Ellenőrzés most
+rm_reading	Telepített játékok beolvasása …
+rm_all_drives	Minden meghajtó
+rm_drive	%1$s: %2$s szabad ennyiből: %3$s
+rm_need	%1$s hiányzik ehhez: %2$s
+rm_fine	semminek sem kell mennie, ennyi legyen szabad: %1$s
+rm_left	maradékok: %1$s
+rm_picks	megjelölt játékok: %1$s (%2$s)
+rm_short	ez még mindig %1$s hiány
+rm_pick	Mehetne
+rm_never	Soha ne javasolja
+rm_again	Javasolja újra
+rm_played	Utoljára tényleg játszva
+rm_hours	Saját órák
+rm_backup	Játékállás biztonsági mentése
+rm_backup_none	nincs
+rm_date_lately	az utolsó 2 hétben
+rm_date_idled	nem ismert, azóta pörög
+rm_date_none	soha, amennyire ismert
+rm_err_nosteam	A Steam mappája nem található.
+rm_err_stopped	Még nem volt ellenőrzés.
+rm_show_picks	Javaslatok
+rm_show_could	Minden, ami mehetne
+rm_show_all	Minden telepített játék
+rm_keep_tool	Marad: a Steamnek kell
+rm_keep_running	Marad: éppen fut
+rm_keep_updating	Marad: éppen frissül
+rm_keep_never	Marad: te mondtad
+rm_keep_recent	Marad: nemrég játszottál vele
+rm_keep_fresh	Marad: új, még nem próbáltad
+rm_keep_hours	Marad: sok saját óra
+rm_keep_small	Marad: túl kicsi, nem segít
+rm_on	A PC-d figyeli a meghajtóit.
+rm_off	A PC-d nem figyeli a meghajtóit. A beállításaiban tudod bekapcsolni.
+rm_err_failed	A meghajtókat nem sikerült beolvasni. A PC naplója megmondja, miért.
+rm_phone	A PC-d elküldi a meghajtói nevét, a szabad helyet, és minden játék nevét, méretét, saját óráit, utolsó játékát és a játékállás mentését. Mappákat nem, és ez a telefon semmit sem tárol el belőle. Játékot csak a PC-n, a Steam távolít el.
+dy_title	Játéknapló
+dy_look	Valódi órák újraszámolása
+dy_reading	Valódi órák kiszámítása …
+dy_failed	A könyvtárad órái még nincsenek meg. Töltsd be a játéklistát a PC-n, aztán nézz vissza.
+dy_off	A napló ki van kapcsolva, semmi sem kerül bele.
+dy_watch	Ezen a rendszeren a Steam nem árulja el, melyik játék fut, ezért menetek nem jegyezhetők fel. A könyvtár valódi órái ettől még működnek.
+dy_now	Most fut: %1$s, %2$s óta (%3$s)
+dy_since	A napló kezdete: %1$s.
+dy_empty	Ebben az időszakban nem játszottál te magad.
+dy_sum	Te magad játszottad: %1$s
+dy_days	játékos napok: %1$s
+dy_most	leghosszabb menet: %1$s
+dy_before	az előző ugyanekkora időszakban: %1$s
+dy_library	Az egész könyvtárad: a Steam szerint %1$s h, ebből %2$s h pörgetés volt, %3$s h maradt valódi játéknak.
+dy_unknown	A(z) %1$s előtti pörgetés nem ismert, és játéknak számít.
+dy_sessions	Menetek
+dy_longest	Leghosszabb menet
+dy_last	Utoljára játszva
+dy_own	Valódi órák összesen
+dy_idled	Ebből pörgetve
+dy_steam	Órák a Steamnél
+dy_played	Játszva
+dy_period_today	Ma
+dy_period_week	7 nap
+dy_period_month	30 nap
+dy_period_year	Egy év
+dy_period_all	Minden
+dy_show_games	Játékok
+dy_show_days	Napok
+dy_show_sessions	Menetek
+dy_show_library	A könyvtár valódi órái
+dy_phone	A PC-d elküldi, mikor, mivel és mennyi ideig játszottál, valamint a könyvtárad óráit. Ez a telefon semmit sem ment el belőle. Meneteket törölni csak a PC-n lehet.
+tr_title	Trófeaszekrény
+tr_points	Az egész könyvtárad legritkább teljesítményei. A Steam megmondja, a játékosok hány százalékának van meg egy-egy. Minél ritkább, annál több pont: 1 pont, ha mindenkinek megvan, 100 pont 1%%-nál, 1000 pont 0,1%%-tól lefelé.
+tr_look	A Steam megkérdezése most
+tr_reading	A Steam megkérdezése …
+tr_progress	A Steam megkérdezése: %1$s / %2$s játék
+tr_at	Állapot: %1$s.
+tr_never	A Steamet még nem kérdezte meg.
+tr_sum	Teljesítmények: %1$s · pontok: %2$s · játékok: %3$s · ebből 100%%-os: %4$s
+tr_first	legfeljebb %1$s
+tr_step	%1$s–%2$s
+tr_left_out	A beállítások miatt kihagyott játékok: %1$s
+tr_empty	Még üres.
+tr_own	Csak a program segítsége nélküli játékok
+tr_own_hint	Kihagy minden játékot, amelyben a teljesítménymód valaha futott, vagy amelyet befejezett, amennyire a program emlékszik.
+tr_rare	Ritka (legfeljebb 5%%)
+tr_rarest	A legritkább
+tr_col_points	Pont
+tr_show_rarest	Legritkább teljesítmények
+tr_show_games	Játékok
+tr_show_news	Nemrég érkezett
+tr_err_nokey	Ehhez a Steam webes API-kulcsod kell (Beállítások → Fiók).
+tr_err_noid	Nem tudni, kié ez a Steam-fiók. Add meg a SteamID64-edet (Beállítások → Fiók).
+tr_err_nogames	A könyvtár még nincs betöltve.
+tr_err_key	A Steam nem fogadja el a webes API-kulcsot.
+tr_err_net	A Steam nem válaszolt. A program később újra próbálja.
+tr_err_limit	A Steamnek most elege van a kérdésekből. 15 perc múlva folytatható.
+tr_err_changed	A Steam válaszol, de már nem árulja el, mennyire ritkák a teljesítmények.
+tr_err_private	A Steam nem mutat teljesítményeket. A Steam adatvédelmi beállításaiban állítsd nyilvánosra a „Játékadatok” pontot.
+tr_phone	A PC-d megkérdezi a Steamet, és elküldi a listát. Ez a telefon semmit sem ment el belőle.
+pl_title	Szégyenkupac
+pl_look	Újraszámolás
+pl_reading	A kupac megszámolása …
+pl_failed	A könyvtárad órái még nincsenek meg. Töltsd be a játéklistát a PC-n, aztán nézz vissza.
+pl_empty	A kupac üres. Vagy végeztél, vagy nem számolsz őszintén.
+pl_sum	Játékok a kupacban: %1$s, hátralévő idő: %2$s
+pl_unknown	ismeretlen idővel: %1$s
+pl_pace	heti %1$s órával ez ennyi ideig tart: %2$s
+pl_never	a mostani tempódban: soha
+pl_trend	%1$s óta: %2$s játék
+pl_share	Befejezve: %1$s%%
+pl_no_times	Még nincs ismert végigjátszási idő. Adj meg egy ingyenes IGDB-kulcsot a könyvtár beállításaiban, vagy kattints jobb gombbal egy játékra, és írd be az idejét.
+pl_order	Sorrend: %1$s. A beállításokban módosítható.
+pl_own	Saját órák
+pl_need	Végigjátszási idő
+pl_left	Hátralévő idő
+pl_played	Utoljára tényleg játszva
+pl_mark	Állapot beállítása …
+pl_date_lately	az utolsó 2 hétben
+pl_date_idled	nem ismert, azóta pörög
+pl_date_none	soha, amennyire ismert
+pl_order_near	A legelőrébb járó elöl
+pl_order_short	A legkevesebb hátralévő idő elöl
+pl_order_old	A legrégebben váró elöl
+pl_order_long	A legtöbb hátralévő idő elöl
+pl_show_next	Mit fejezz be legközelebb
+pl_show_all	Minden játék
+pl_state_new	Soha nem nyúltál hozzá
+pl_state_going	Most játszom
+pl_state_stalled	Félbehagyott
+pl_state_done	Befejezett
+pl_state_full	Mesterien teljesített
+pl_state_dropped	Feladva
+pl_state_endless	Soha nem ér véget
+pl_state_auto	Automatikus döntés
+pl_phone	A PC-d elküldi, mely játékokhoz nem nyúltál soha, vagy nem fejezted be őket, és meddig tartanának. Ez a telefon semmit sem ment el belőle.
+dn_title	Steam-letöltések
+dn_look	Ránézés most
+dn_failed	A Steam letöltési fájljait nem sikerült beolvasni.
+dn_none	Minden naprakész, a Steamnek nincs mit letöltenie.
+dn_open	Nyitott: %1$s
+dn_of	%1$s / %2$s
+dn_left	még %1$s
+dn_off	Senki sem figyeli a letöltéseket; ez a beállításokban ki van kapcsolva.
+dn_wait	Helyet ad a Steam letöltéseinek
+dn_way_on	A pörgetés helyet ad.
+dn_way_until	Legkésőbb eddig: %1$s.
+dn_way_now	Adjon helyet most
+dn_way_stop	Pörgetés folytatása
+dn_held_now	A Steam vár, mert fut valami.
+dn_rule_yes	A Steam játék futása közben is letölthet.
+dn_rule_no	A Steam nem tölt le, amíg játék fut. A Steamben a Beállítások, Letöltések alatt engedélyezheted.
+dn_rule_hours	Frissítések csak %1$s és %2$s között.
+dn_rule_limit	A Steamben erre korlátozva: %1$s.
+dn_done_sum	Kész: %1$s · összesen %2$s · a legnagyobb: %3$s (%4$s)
+dn_done_none	A lista kezdete óta még semmi sem készült el.
+dn_state_running	Letöltés folyamatban
+dn_state_unpacking	Telepítés folyamatban
+dn_state_held	Visszatartva: fut valami
+dn_state_waiting	Vár
+dn_state_paused	Szüneteltetve a Steamben
+dn_planned	A Steam erre tervezi: %1$s
+dn_install	Új
+dn_update	Frissítés
+dn_phone	A PC-d elküldi, mit tölt és mit töltött le a Steam, névvel és mérettel. Ez a telefon semmit sem ment el belőle.
+go_title	Már nem kapható
+go_hint	Azok a játékaid, amelyek eltűntek a Steam áruházából. Megtartod őket, és játszhatsz velük tovább, de ott már senki más nem veheti meg őket. A Steam nem árulja el, mikor történt, ezért a dátum az a nap, amikor ez a program észrevette.
+go_look	A Steam megkérdezése most
+go_reading	A Steam megkérdezése …
+go_progress	A Steam megkérdezése: %1$s / %2$s játék
+go_at	Állapot: %1$s.
+go_never	A Steamet még nem kérdezte meg.
+go_empty	Még üres.
+go_sum	Már nem kapható: %1$s / %2$s játék.
+go_waiting	Most hiányzik, egy második ellenőrzés dönt: %1$s.
+go_since	Mióta
+go_before	%1$s előtt
+go_wish	a kívánságlistádon
+go_show_all	Mind
+go_show_news	Mostanában észrevéve
+go_state_unsold	Már nem kapható
+go_state_page	Az áruházi oldal eltűnt
+go_state_region	Nem a te országodban
+go_state_back	Újra kapható
+go_err_nogames	A könyvtár még nincs betöltve.
+go_err_net	A Steam nem válaszolt. A program később újra próbálja.
+go_err_limit	A Steamnek most elege van a kérdésekből. 15 perc múlva folytatható.
+go_err_changed	A Steam áruháza most szinte semmit sem mond a játékaidról, vagy azt állítja, hogy a legtöbbjük eltűnt. Ez nagyon valószínűleg csak csuklás, ezért semmi sem lett feljegyezve.
+go_phone	A PC-d megkérdezi a Steamet, és elküldi a listát. Ez a telefon semmit sem ment el belőle.
+ad_title	A játékaid DLC-i
+ad_hint	Megmutatja, mely DLC-k hiányoznak a játékaidhoz, mennyibe kerülnek ma, és melyek vannak leárazva. A program soha nem vásárol semmit, csak megnyitja az áruházi oldalt.
+ad_progress	A Steam megkérdezése: %1$s / %2$s játék és DLC
+ad_sum	Hiányzó DLC-k: %1$s, %2$s játékban, ebből %3$s akcióban.
+ad_sum_cost	Mind együtt: %1$s.
+ad_sum_save	Mind együtt: %1$s ehelyett: %2$s.
+ad_unsure	Ez a PC nem tudja, mely DLC-k vannak meg neked, mert hiányzik a Steam licenclistája. Ezért a lista olyanokat is felsorol, amelyek már megvannak.
+ad_show_all	Az összes hiányzó
+ad_show_sale	Leárazva
+ad_show_free	Ingyenes
+ad_show_news	Új
+ad_show_games	Játékok
+ad_state_free	ingyenes
+ad_state_soon	bejelentve
+ad_state_off	nem vásárolható meg
+ad_have	%1$s / %2$s
+ad_left	Hiányzik
+ad_err_changed	A Steam áruháza most szinte semmit sem mond a DLC-kről. Ez nagy valószínűséggel csak egy csuklás, ezért az utolsó ismert lista marad.
+ln_title	Indítási opciók
+ln_hint	Az összes játékod Steam indítási opciói egy listában: olvashatod, módosíthatod és visszaszerezheted őket. Csak ezen a PC-n léteznek, egy új PC tehát nélkülük indul. A Steam kilépéskor maga írja ezt a fájlt, ezért egy módosítás megvárja, amíg a Steam bezárul.
+ln_phone	Csak olvasásra: az indítási opciók bármilyen programot elindíthatnak, ezért csak a PC-n módosíthatók. A bennük lévő jelszavak és kulcsok ki vannak takarva, a rejtett játékok kimaradnak.
+ln_look	Újbóli beolvasás
+ln_reading	A Steam fájljának beolvasása …
+ln_at	Állapot: %1$s.
+ln_never	A Steam fájlja még nem lett beolvasva.
+ln_empty	Nincs játék ebben a listában.
+ln_sum	%1$s / %2$s játéknak van indítási opciója
+ln_waits	Várakozó módosítások: %1$s. Amint a Steam bezárul, kiíródnak.
+ln_waits_hand	Várakozó módosítások: %1$s. Zárd be a Steamet, aztán nyomd meg a „Kiírás most” gombot.
+ln_will	ez lesz: %1$s
+ln_will_none	eltávolításra kerül
+ln_show_set	Indítási opciókkal
+ln_show_planned	Várakozik
+ln_show_odd	Furcsának tűnik
+ln_hint_quote	nyitva maradt egy idézőjel
+ln_hint_twice	egy szó kétszer szerepel
+ln_hint_command	hiányzik: %%command%%
+ln_hint_linux	csak Linuxon működik
+ln_err_nosteam	A Steam mappája nem található.
+ln_err_noaccount	Ezen a PC-n még senki sem jelentkezett be a Steambe.
+ln_err_nofile	A Steam indítási opciókat tartalmazó fájlja nincs meg, vagy nem olvasható.
+ln_err_changed	A Steam fájlja másképp néz ki, mint várható volt. Érintetlen maradt.
+ln_err_write	A Steam fájlját nem sikerült írni. Változatlan, a módosítás tovább vár.
+ln_err_running	A Steam még fut. Előbb zárd be, különben felülírná a módosítást.
+pn_title	Játékosszámok
+pn_hint	Hányan játszanak ebben a pillanatban világszerte a játékaiddal. A Steam mindig csak a mostani számot mondja meg. A szokásos és a legmagasabb szám a program saját feljegyzéseiből származik, így napról napra pontosabb.
+pn_look	A Steam megkérdezése most
+pn_reading	A Steam megkérdezése …
+pn_progress	A Steam megkérdezése: %1$s / %2$s játék
+pn_at	Állapot: %1$s.
+pn_never	A Steamet még nem kérdezte meg.
+pn_empty	Még üres.
+pn_sum	Játékosok most: %1$s, %2$s játékodban.
+pn_sum_empty	Játékok egyetlen lélek nélkül: %1$s.
+pn_sum_alone	Játékok, amelyekben a PC-d az egész közösség: %1$s.
+pn_waiting	Messze a megszokottól, egy második ellenőrzés dönt: %1$s.
+pn_usual	Szokásos
+pn_peak	Eddigi legtöbb
+pn_show_all	Mind
+pn_show_news	Mostanában észrevéve
+pn_state_crowd	Telt ház
+pn_state_alive	Él
+pn_state_tiny	Alig valaki
+pn_state_alone	Csak te
+pn_state_empty	Senki
+pn_state_unknown	A Steam nem számolja
+pn_state_wake	Felébred
+pn_state_fall	Elalszik
+pn_err_nogames	A könyvtár még nincs betöltve.
+pn_err_net	A Steam nem válaszolt. A program később újra próbálja.
+pn_err_limit	A Steamnek most elege van a kérdésekből. 15 perc múlva folytatható.
+pn_err_changed	A Steam olyan választ adott, amelyet ez a program nem ért. Később újra próbálja.
+pn_phone	A PC-d megkérdezi a Steamet, és elküldi a listát. Ez a telefon semmit sem ment el belőle.
+cf_title	Játékállások a Steam-felhőben
+cf_hint	Sok játék a Steam szerverein tartja a játékállásait. Itt látod, melyek, hány fájl és mekkora, a nem telepített játékoknál is. A program másolatot tehet róluk egy mappába ezen a PC-n. Csak olvas: a felhőben semmi sem módosul, törlődik vagy töltődik fel.
+cf_sum	A felhőben: %1$s játék, %2$s fájl, %3$s. Friss másolattal: %4$s.
+cf_progress	Másolás: %1$s / %2$s játék. %3$s
+cf_now	Új fájlok másolása most
+cf_these	Ennek a játéknak a fájljait másolja
+cf_copy	Másolat
+cf_none	még nincs
+cf_new	%1$s, azóta módosult
+cf_show_all	Minden játék
+cf_show_open	Friss másolat nélkül
+cf_show_absent	Nincs telepítve
+cf_show_gone	Már csak a másolataim között
+cf_err_page	A Steam oldala másképp néz ki a vártnál. Semmi sem változott.
+cf_err_failed	Valami elromlott a Steam-felhőből való másolás közben. A részletek a PC naplójában vannak.
+cf_phone	A telefonok a játékokat látják a fájljaik számával és méretével, a fájlneveket és a tartalmat soha. A másolatok mindig a PC-re kerülnek. A rejtett játékok kimaradnak.
+jo_title	Játékjegyzetek
+jo_hint	Írd fel, hol hagytad abba, értékeld a játékot, és jelezd, ha végeztél vele. A jegyzetek ennek a programnak a mappájában maradnak, és soha nem mennek el a Steamnek.
+jo_empty	Még nincs jegyzet. Válaszd a „Mind” lehetőséget, válassz egy játékot, és írd meg az elsőt.
+jo_sum	Jegyzettel ellátott játékok: %1$s
+jo_sum_rated	értékelve: %1$s, átlagosan %2$s
+jo_show_noted	Jegyzettel
+jo_show_pinned	Rögzítve
+jo_show_rated	Értékelve
+jo_show_open	Befejezett, még nincs értékelve
+jo_text	Hol hagytad abba? Mit szeretnél legközelebb?
+jo_no_rating	Nincs értékelés
+jo_pin	Rögzítés felül
+jo_date	Dátum beszúrása
+jo_clear	Jegyzet és értékelés törlése
+jo_letters	%1$s / %2$s karakter
+jo_show_all	Mind
+jo_note	Jegyzet
+jo_rating	Értékelés
+jo_at	Módosítva
+jo_state	Állapot
+jo_auto	Automatikus döntés
+jo_phone	A jegyzeteid a PC-den vannak. Ez a telefon megmutatja őket, de egyet sem ment el.
+jo_failed	A PC ezt nem mentette el. A szöveged még itt van: másold ki, mielőtt újra megnyitod a jegyzetet.
+jo_demo_1	A két őr hídjánál hagytam abba. Következik: megtalálni a kulcsot a pincében.
+jo_demo_2	Mentés a főellenség előtt. Komolyan.
+jo_demo_3	Végigjátszva. A befejezésnek semmi értelme, a kecskék viszont remekek voltak.
+os_title	Más áruházak játékai
+os_hint	Megmutatja, mid van az Epicnél, a GOG-nál, az Amazonnál és másoknál, és ebből mi van meg a Steamen is, vagy mit akarsz még ott megvenni. Csak az indítóprogramok fájljait olvassa ezen a PC-n: nincs bejelentkezés, nincs internet, és ott semmi sem változik.
+os_look	Beolvasás most újra
+os_reading	Az indítóprogramok fájljainak beolvasása …
+os_at	Állapot: %1$s.
+os_never	Még semmi sem lett beolvasva.
+os_failed	A beolvasás nem sikerült. A régi lista marad.
+os_empty	Még üres.
+os_sum	%1$s játék más áruházakból, ebből %2$s a Steamen is megvan, %3$s a Steam-kívánságlistádon.
+os_library	a könyvtáradban
+os_wish	a kívánságlistádon
+os_maybe	valószínűleg %1$s
+os_here	Telepítve
+os_show_all	Mind
+os_show_steam	A Steamen is
+os_show_wish	A Steam-kívánságlistán
+os_show_only	Csak más áruházakban
+os_show_twice	Több más áruházban is
+os_show_here	Telepítve
+os_state_ok	%1$s játék
+os_state_missing	nem található ezen a PC-n
+os_state_broken	most nem olvasható be, %1$s játék a legutóbbiból
+os_phone	A PC-d beolvassa a fájlokat, és elküldi a listát. Ez a telefon semmit sem ment el belőle.
+cp_title	Programok a játékaidhoz
+cp_hint	Felvétel, hangcsevegés, modkezelő: ezek a programok akkor indulnak, amikor tényleg játszol, és bezáródnak, ha végeztél. A csak pörgetett játékok nem számítanak. Mindig csak az záródik be, ami innen indult.
+cp_no_watch	Ezen a rendszeren a Steam nem árulja el, melyik játék fut, ezért semmi sem indul magától. A programokat kézzel továbbra is elindíthatod.
+cp_paused	A beállításokban kikapcsolva: semmi sem indul magától.
+cp_more	és még %1$s
+cp_games_but	Minden játék, kivéve: %1$s
+cp_games_none	Még nincs kiválasztott játék
+cp_after	%1$s mp-cel később
+cp_state_running	fut
+cp_state_ready	készen áll
+cp_state_off	ki
+cp_when_start	A játékkal együtt
+cp_when_stop	A játék után
+cp_end_leave	Maradjon nyitva
+cp_end_close	Udvarias bezárás
+cp_end_force	Bezárás, ha kell, erővel
+cp_what_started	elindítva
+cp_what_there	már futott
+cp_what_closed	bezárva
+cp_what_forced	erővel bezárva
+cp_what_stays	nem akart bezáródni
+cp_what_missing	a fájl vagy a mappa nem található
+cp_what_denied	a rendszer nem engedi
+cp_what_admin	rendszergazdai jogokat kér
+cp_what_args	az indítási beállításokban van egy idézőjel, amely sosem zárul be
+cp_what_broken	nem indult el
+cp_games_all	Minden játék
+cp_past	Előzmények
+cp_state_waiting	vár
+cp_state_failed	nem indult el
+cp_empty	Még nincsenek programok. A PC-n adhatod hozzá őket, a „Programok a játékaidhoz” alatt.
+cp_phone	A fájlok és mappák a PC-den maradnak. Ez a telefon be- és kikapcsolhat egy programot, de elindítani nem tudja.
+mo_title	Műhely-modok
+mo_hint	Melyik mododhoz van frissítés, és melyik tűnt el a Műhelyből. Ha egy mod onnan eltűnik, a Steam előbb-utóbb erről a PC-ről is törli. A program előbb másolatokat tehet a modjaidról egy mappába. Csak azt másolja, amit a Steam már letöltött, és a Steam mappáiban semmit sem változtat.
+mo_sum	Ezen a PC-n: %1$s mod %2$s játékhoz, %3$s. Eltűnt a Műhelyből: %4$s. Friss másolattal: %5$s.
+mo_progress	Másolás: %1$s / %2$s mod. %3$s
+mo_now	Új modok másolása most
+mo_this	Ennek a modnak a másolása
+mo_web	Műhely-oldal
+mo_none	Nincsenek Műhely-modok ezen a PC-n. Néhány régebbi játék saját mappában tartja a magáét, azokat a program nem látja.
+mo_show_all	Minden mod
+mo_show_gone	Eltűnt
+mo_show_waits	A frissítés még nincs itt
+mo_show_fresh	Frissen módosítva
+mo_show_since	Megváltozott, mióta utoljára játszottál
+mo_show_left	Már csak a másolataim között
+mo_state_gone	eltűnt
+mo_state_unsure	most nem található
+mo_state_lost	eltűnt, erről a PC-ről is
+mo_state_waits	van frissítés, itt még nincs
+mo_state_fresh	frissen módosítva
+mo_state_unknown	még nincs lekérdezve
+mo_state_ok	naprakész
+mo_state_left	már nem vagy feliratkozva
+mo_err_page	A Steam válasza másképp néz ki, mint várható volt. Semmi sem változott.
+mo_err_doubt	A Steam azt mondja, hogy minden modod egyszerre eltűnt. Ez nagy valószínűséggel csak csuklás, ezért a lista úgy maradt, ahogy volt.
+mo_err_nosteam	A Steam mappája nem található.
+mo_err_failed	Valami hiba történt a modok másolásakor. A részletek a PC naplójában vannak.
+mo_phone	A telefonok a modokat az állapotukkal és a méretükkel látják, ennek a PC-nek egyetlen mappáját sem. A másolatok mindig a PC-re kerülnek. A rejtett játékok rejtve maradnak.
+road_title	Telefonos távirányító útközben (VPN nélkül)
+road_hint	Otthon az alkalmazás közvetlenül a PC-vel beszél. Útközben a saját Cloudflare-fiókodban lévő postafiókot használja; ami átmegy rajta, azt csak ez a telefon és a PC tudja elolvasni.
+road_auto	Válasszon magától (ajánlott)
+road_home	Csak közvetlenül (otthoni hálózat vagy VPN)
+road_only	Csak a postafiókon át
+road_none	A PC-n még nincs beállítva: Beállítások → „Otthon és útközben”.
+road_ready	Ez a telefon ismeri az utat, és elhagyhatja a házat.
+road_direct	Közvetlenül kapcsolódva.
+road_relay	A postafiókodon át kapcsolódva.
+road_offline	A postafiók válaszol, de a PC nem. Ki van kapcsolva, vagy nincs internete.
+road_key	A PC-nek új párosítókódja van. Nyisd meg egyszer otthon az alkalmazást, vagy párosítsd újra a PC-t.
+road_limit	Elfogyott a postafiókod ingyenes napi kerete. UTC szerint éjfélkor indul újra.
+road_gone	A postafiók eltűnt, vagy újra be lett állítva. Nyisd meg egyszer otthon az alkalmazást, akkor megismeri az újat. Vagy olvasd be a PC-n az „Otthon és útközben” QR-kódját.
+ng_title	Játékest
+ng_hint	Pipáld ki, ki játszik ma este, és a lista megmutatja, mi van meg mindenkinek. A program csak azt látja, amit a Steam mindenkinek mutat, és az áruháztól a játékokról kérdez, az emberekről soha.
+ng_who	Ki játszik?
+ng_groups	Mentett csoportok
+ng_save	Csoport mentése
+ng_save_name	A csoport neve
+ng_forget	Csoport törlése
+ng_find	Barát keresése
+ng_pick_one	Pipálj ki legalább egy barátot.
+ng_full	Egyszerre %s barátnál több nem lehetséges.
+ng_unknown	A Steam nem mutatja az ő játékaikat: %s. Itt nem számítanak bele, mert a program csak találgatna.
+ng_kind	Mit tud
+ng_show	Kinek van meg
+ng_played	Eddig játszva
+ng_sort	Sorrend
+ng_no_max	A Steam nem árulja el, hányan férnek bele egy játékba. Egy pillantás az áruházi oldalra megmondja, mielőtt mindannyian feltelepítenétek.
+ng_state_all	Mindenkinek megvan
+ng_state_share	Egy példány elég
+ng_lacks	Hiányzik neki: %s
+ng_free_game	ingyenes
+ng_sum	Mindenkinek megvan: %1$s. Egy példány elég: %2$s. Valakinek hiányzik: %3$s.
+ng_left	A beállításokban lévő korlát miatt kimaradt: %s játék.
+ng_reading_store	Az áruház lekérdezése a játékokról: %1$s / %2$s …
+ng_reading_prices	Az áruház lekérdezése az árakról: %1$s / %2$s …
+ng_draw	Játék sorsolása
+ng_drawn	Ma este: %s.
+ng_copy	Másolás szövegként
+ng_copied	A lista a vágólapon van. Illeszd be a csevegésedbe.
+ng_phone	A PC-d ezt a Steamtől olvassa, és a Steam mindenkinek mutatja. Ez a telefon semmit sem tárol belőle, csak a mentett csoportok maradnak meg, azok pedig a PC-n vannak.
+ng_col_hours	Közös órák
+ng_col_reviews	Értékelések
+ng_kind_any	Minden többjátékos játék
+ng_kind_online	Online
+ng_kind_coop	Együtt (kooperatív)
+ng_kind_versus	Egymás ellen
+ng_kind_couch	Egy kanapén
+ng_kind_lan	Helyi hálózaton
+ng_show_any	Minden, ami működik
+ng_show_all	Mindenkinek megvan
+ng_show_share	Egy példány elég
+ng_show_buy	Valakinek hiányzik
+ng_played_any	Új és ismert
+ng_played_new	Mindenkinek új
+ng_played_known	Mindenki ismeri
+ng_sort_played	A legtöbb közös óra
+ng_sort_fresh	Az alig játszottak elöl
+ng_sort_liked	A legjobban értékeltek elöl
+ng_sort_name	Név szerint
+ng_sort_price	A legolcsóbb elöl
+ng_me	nekem
+dialect	Nyelvjárás
+dialects	Nyelvjárások
+dialects_hint	Egy kis mókás ráadás. A program soha nem ajánlja fel őket magától.

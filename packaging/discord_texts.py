@@ -45,6 +45,7 @@ MORE = {
     "pt-PT": "Ler tudo",
     "ms": "Baca semuanya",
     "cs": "Přečíst všechno",
+    "hu": "Minden elolvasása",
 }
 MAIN = "📌 Start"
 
@@ -484,6 +485,24 @@ OTHERS = (
             "Steam Idle Automation je koníček a nemá nic společného s Valve ani se Steamem. Používáte ho na vlastní riziko.",
         ),
         "oznámení", "Jen velké novinky."),
+    Language(
+        "docs/i18n/hu/", "🇭🇺", "Magyar", "szabályok", "csevegés", "segítség", "hibák", "ötletek",
+        "Rövid és kötelező.",
+        "Minden verzió, magától és hang nélkül kiírva.",
+        "Bármi a Steam és az alkalmazás körül.",
+        "Kérdésenként egy bejegyzés. API-kulcsot, tokent vagy jelszót soha ne írj ki.",
+        "Hibánként egy bejegyzés: verzió, rendszer, mit csináltál, mi történt.",
+        "Ötletenként egy bejegyzés, szavazz a 👍 jellel.",
+        "Kész", "Apróságok a motorháztető alatt.", (
+            "**1. Légy kedves.** Nincs sértegetés, nincs gyűlölet, semmi szexuális.",
+            "**2. Nincs spam, nincs reklám,** nincs kéretlen privát üzenet.",
+            "**3. Tartsd titokban a titkaidat.** Soha ne írd ki a Steam API-kulcsodat, tokent, jelszót vagy QR-kódot. Nézd át a naplót, mielőtt megosztod. A csapatból soha senki nem fogja ezeket kérni.",
+            "**4. Nincs csalás, hack, crack vagy kulcs.** A Discord nem engedi ezek megosztását, és mi sem.",
+            "**5. Mindent a helyére:** kérdések ide: {help}, hibák ide: {bugs}, kívánságok ide: {ideas}, mindegyik külön bejegyzésben.",
+            "",
+            "A Steam Idle Automation hobbiprojekt, semmi köze a Valve-hoz vagy a Steamhez. Saját felelősségedre használod.",
+        ),
+        "bejelentések", "Csak a nagy hírek."),
 )
 
 

@@ -10,6 +10,7 @@ const setupLanguages = <(String, String, String)>[
   ('es-419', 'Español (Latinoamérica)', 'Spanish (Latin America)'),
   ('fr', 'Français', 'French'),
   ('it', 'Italiano', 'Italian'),
+  ('hu', 'Magyar', 'Hungarian'),
   ('nl', 'Nederlands', 'Dutch'),
   ('pl', 'Polski', 'Polish'),
   ('pt-BR', 'Português (Brasil)', 'Portuguese (Brazil)'),

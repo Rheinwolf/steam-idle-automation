@@ -1467,6 +1467,56 @@ Co má PC udělat?
 Nerozuměl jsem „{0}“.
 Příkaz pro {0}
 """,
+    "hu": """
+Hangparancs
+Mondd meg, mit csináljon a PC
+Például
+Indítsd el: {0}
+{0} leállítása
+Állíts le mindent
+Indítsd el a játékidőt
+12 játék egyszerre
+Mutasd: {0}
+Mennyi van még hátra?
+Beszéd
+Beszéd újra
+Vagy írd be
+Ezt hallottam
+Hallgatlak …
+Játékok egyszerre: {0}
+{0} megjelenítése
+Ezt nem értettem.
+Vagy erre gondoltál
+Már fut.
+Most nem fut.
+Ez a játék ki van zárva. Addig nem indul el, amíg a PC-n újra nem engedélyezed.
+Mehet
+Indul {0} mp múlva
+Ezen a telefonon nincs beszédfelismerés. A parancsot inkább beírhatod.
+Semmit sem hallottam. Próbáld újra.
+Az alkalmazás nem használhatja a mikrofont vagy a beszédfelismerést. Mindkettőt engedélyezheted az iPhone beállításaiban, vagy beírhatod a parancsot.
+Mikrofon gomb az áttekintésen
+Mielőtt egy parancs lefut
+Mindig kérdezzen
+Várjon 3 másodpercet, aztán futtassa
+Csak akkor kérdezzen, ha bizonytalan
+A teljesítmények feloldása előtt mindig kérdez, mert nem vonható vissza.
+Azonnal figyeljen, amikor az oldal megnyílik
+A nyelv, amelyen beszélsz
+Mint az alkalmazásé
+Ha lehet, a telefonon ismerje fel
+Ekkor a hangod a telefonon marad. Lehet, hogy kicsit kevesebbet ért, és a nyelvet ott le kell tölteni.
+A hallgatást a telefonod beszédfelismerője végzi. Ez az alkalmazás nem fér hozzá a mikrofonhoz: csak a szöveget kapja meg, és elküldi a PC-dnek.
+Az Apple beszédfelismerője alakítja szöveggé a hangodat, az iPhone-on vagy az Apple-nél. Ez az alkalmazás nem őriz meg felvételt, és csak a szöveget küldi el a PC-dnek.
+Az alkalmazás akkor figyel, amikor parancsot mondasz a PC-dnek. Felvételt nem őriz meg.
+A kimondott parancsodból szöveg lesz, hogy a PC-d megértse.
+Hangparancs
+Mondd vagy írd be, mit csináljon a PC, például: „Indítsd el: Portal 2”. Futtatás előtt megkérdez.
+Parancs
+Mit csináljon a PC?
+Nem értettem: „{0}”.
+Parancs ehhez: {0}
+""",
 }
 
 

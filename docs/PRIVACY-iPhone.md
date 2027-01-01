@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -391,3 +391,18 @@ Pertanyaan: <support@rheinwolf.net>
 - Ukázka používá vymyšlené údaje a nic neposílá.
 
 Otázky: <support@rheinwolf.net>
+
+## Az iPhone-os „SIA: Remote Control” alkalmazás adatvédelmi tájékoztatója
+
+- Semmit sem gyűjtünk. Nincs saját kiszolgálónk, nincs fiók, nincs reklám és nincs nyomkövetés.
+- Az alkalmazás közvetlenül a saját PC-ddel beszél. A párosítási adatok és a beállítások az iPhone-od kulcskarikájában (Keychain) maradnak, és eltűnnek, ha eltávolítod a PC-t az alkalmazásban.
+- Kamera: csak a PC-d QR-kódjának beolvasásához. Képeket nem tárol. Helyi hálózat: csak a PC-d eléréséhez.
+- Hangparancsok: Az Apple beszédfelismerője alakítja szöveggé a hangodat, az iPhone-on vagy az Apple-nél. Ez az alkalmazás nem őriz meg felvételt, és csak a szöveget küldi el a PC-dnek.
+- A játékok képei a Steam képkiszolgálójáról jönnek, amely látja az IP-címedet és azt, melyik képet kérték. A képeket a dizájn beállításainál kikapcsolhatod.
+- A widgetek és az élő tevékenység csak ezen az iPhone-on őrzik a legutóbbi állapotot és a kis játékképeket, amíg nem törlöd az alkalmazást. A widget magától kér új számokat a saját PC-dtől. Ehhez az alkalmazás az iPhone védett kulcskarikáján (Keychain) át adja át neki a párosítási adatokat.
+- Az értesítések nem kötelezők. Az alkalmazás magától kérdezi a PC-dtől az újdonságokat. Csak ha Apple push kulcsot teszel a saját Cloudflare-postafiókodba, akkor őrzi a postafiók ennek az iPhone-nak a push-címét, és az Apple egy rövid, általános üzenetet kézbesít; a játékok neve nincs benne. A különálló ntfy alkalmazás egy másik út, saját szabályokkal.
+- A változásnapló a GitHubról töltődik be, amikor megnyitod. A GitHub ekkor látja az IP-címedet; rólad vagy a PC-dről semmit sem küld vele. Ha számítógépről telepítetted az alkalmazást, a beállításai megnyitásakor a legújabb verziót is lekérdezi a GitHubról; ez kikapcsolható.
+- Az IP-címek áttekintése megkérdezi a Cloudflare-t, milyen címen látja az internet ezt az iPhone-t; mást nem küld vele. A saját PC-d megkapja ennek az iPhone-nak a címeit, hogy megmutathassa őket. Mindkettő kikapcsolható ott.
+- A demó kitalált adatokat használ, és semmit sem küld.
+
+Kérdések: <support@rheinwolf.net>

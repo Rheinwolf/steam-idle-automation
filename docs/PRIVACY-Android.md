@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -521,3 +521,23 @@ Pertanyaan: <support@rheinwolf.net>
 - Mazání: odeberte PC v aplikaci a jeho údaje v tomto telefonu jsou pryč. Odinstalování aplikace smaže vše, co si tu uložila.
 
 Otázky: <support@rheinwolf.net>
+
+## Az androidos „SIA: Remote Control” alkalmazás adatvédelmi tájékoztatója
+
+- Semmit sem gyűjtünk. Nincs saját kiszolgálónk, nincs fiók, nincs reklám és nincs nyomkövetés.
+- Az alkalmazás közvetlenül a saját PC-ddel beszél, titkosítva, hacsak ezt ki nem kapcsolod a PC-n. A párosítási adatok, a beállítások és az üzenetek ezen a telefonon maradnak, az Android Keystore kulcsával titkosítva, és a biztonsági mentésekből kimaradnak.
+- Kamera: csak a PC-d QR-kódjának beolvasásához. Képeket nem tárol. Helyi hálózat: csak a PC-d eléréséhez.
+- Hangparancsok: A hallgatást a telefonod beszédfelismerője végzi. Ez az alkalmazás nem fér hozzá a mikrofonhoz: csak a szöveget kapja meg, és elküldi a PC-dnek. A telefontól függően a beszédfelismerője elküldheti a hangodat a gyártójának, például a Google-nek. Az alkalmazás egyik kapcsolója arra kéri, hogy maradjon a telefonon.
+- A játékok képei a Steam képkiszolgálójáról jönnek, amely látja az IP-címedet és azt, melyik képet kérték. A képeket a dizájn beállításainál kikapcsolhatod.
+- Az értesítések nem kötelezők. Az alkalmazás ezekhez saját vonalat tart a PC-dhez, a Google push szolgáltatása nélkül. A különálló ntfy alkalmazás egy másik út, saját szabályokkal.
+- A kezdőképernyő widgetje magától kér új számokat a saját PC-dtől, és a legutóbbiakat titkosítva őrzi ezen a telefonon. Aki látja a kezdőképernyődet, az ezeket is látja; a PC neve elrejthető.
+- A Steam-barátokkal való összehasonlítás neveket és órákat mutat, amelyeket a saját PC-d a Steamről olvasott be, ahol mindenki láthatja őket. Erre a telefonra csak a titkosított vonalon érkeznek, és itt nem tárolódnak. Ezt a PC-n kikapcsolhatod.
+- A teljesítmények összehasonlítása a Steam-barátok nevét mutatja, és hogy mely teljesítményeket mikor oldották fel, szintén csak úgy, ahogy a saját PC-d a Steamről beolvasta. Erre a telefonra csak a titkosított vonalon érkezik, és itt nem tárolódik. Saját kapcsolója van a PC-n.
+- A saját PC-d megkapja ennek a telefonnak a nevét, modelljét, Android-verzióját, a biztonsági frissítésének dátumát és az alkalmazás verzióját, hogy meg tudd különböztetni a telefonjaidat.
+- Az eszközeid közötti üzenetek végpontok között titkosítottak. Ha saját Cloudflare-postafiókot állítasz be, csak lepecsételt adatok haladnak át rajta; a Cloudflare internetcímeket, időt és méretet lát, a tartalmat nem.
+- A változásnapló a GitHubról töltődik be, amikor megnyitod. A GitHub ekkor látja az IP-címedet; rólad vagy a PC-dről semmit sem küld vele. A GitHubról származó változat ott kérdezi le a legújabb verziót is, ami kikapcsolható; a Google Playről származó nem.
+- Az IP-címek áttekintése megkérdezi a Cloudflare-t, milyen címen látja az internet ezt a telefont; mást nem küld vele. A saját PC-d megkapja ennek a telefonnak a címeit, hogy megmutathassa őket. Mindkettő kikapcsolható ott.
+- A demó kitalált adatokat használ, és semmit sem küld.
+- Törlés: távolítsd el a PC-t az alkalmazásban, és az adatai eltűnnek erről a telefonról. Az alkalmazás eltávolítása mindent töröl, amit itt tárolt.
+
+Kérdések: <support@rheinwolf.net>

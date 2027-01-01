@@ -25,9 +25,9 @@ Pracovní proces vypisuje `STATUS starting|achievements|running|finished|stopped
 
 ## Pravidla projektu
 
-- Všechno **anglicky** a k tomu 25 překladů: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs`.
+- Všechno **anglicky** a k tomu 26 překladů: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu`.
 - Jedno společné číslo verze ve `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nikdy dvojciferné části (žádná 2.10.0); drobnosti = krok v posledním čísle.
-- Každá verze: záznamy v `CHANGELOG.md`, `CHANGELOG-Python.md` (a `CHANGELOG-Mobile.md`, pokud se změnila aplikace do telefonu) a jejich 25 překladů.
+- Každá verze: záznamy v `CHANGELOG.md`, `CHANGELOG-Python.md` (a `CHANGELOG-Mobile.md`, pokud se změnila aplikace do telefonu) a jejich 26 překladů.
 - Repozitář používá **identifikátory objektů SHA-256**: `actions/checkout` nefunguje, postupy používají `git init --object-format=sha256`.
 - Datové soubory ukládejte jen přes **safe_store** (`src/steam_idle/safe_store.py`): jedinečný dočasný soubor, kontrola, `.bak`, zámek a slučování, když ukládá víc programů (okno, serverový režim). Společná testovací data: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki bydlí v repozitáři v **`docs/wiki/`**. Postup `wiki.yml` ji kopíruje do
 
 - Anglické stránky: `docs/wiki/<Page>.md`
 - Překlady: `docs/wiki/<lang>-<Page>.md` (názvy stránek wiki musí být jedinečné)
-- Každá změna funkce nebo nastavení → ve stejném pull requestu upravte anglickou stránku **i** 25 překladů.
-- `tests/test_wiki.py` kontroluje, že každá stránka existuje ve všech 26 jazycích a že odkazy ve wiki vedou na existující stránky.
+- Každá změna funkce nebo nastavení → ve stejném pull requestu upravte anglickou stránku **i** 26 překladů.
+- `tests/test_wiki.py` kontroluje, že každá stránka existuje ve všech 27 jazycích a že odkazy ve wiki vedou na existující stránky.

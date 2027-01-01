@@ -9,6 +9,7 @@ Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
+Name: "hu"; MessagesFile: "compiler:Default.isl,compiler:Languages\Hungarian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
 Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
@@ -262,6 +263,35 @@ it.UpdateLine=Aggiorna %1 → %2
 it.UpdateReady=Il programma installato verrà aggiornato nella sua cartella attuale. Impostazioni e progressi restano come sono.
 it.UpdateSame=Reinstalla %1
 it.UpdateTasksLabel=Selezionato: il collegamento sul desktop rimane (o viene creato). Non selezionato: viene rimosso.
+hu.SetupCode=hu
+hu.DesignCopied=%1 fájl másolva
+hu.DesignCopiedOne=1 fájl másolva
+hu.Failed=%1 telepítése nem sikerült (kód: %2).%n%nRészletek: %3
+hu.Installing=%1 telepítése …
+hu.KeepDesktopIcon=Az asztali parancsikon megtartása
+hu.LanguagesHint=Mely nyelveket ismerje a program?
+hu.LanguagesMemo=Nyelvek:
+hu.LanguagesText=A Windowsod nyelve be van jelölve. Az angol mindig ott van. A többit később a program beállításaiban adhatod hozzá.
+hu.LanguagesTitle=Nyelvek
+hu.LaunchPython=A Steam Idle Automation indítása
+hu.MemoArch=Kiadás ehhez a PC-hez: %1
+hu.MemoFolder=mappa
+hu.MemoIconAdd=Asztali parancsikon: létrejön
+hu.MemoIconKeep=Asztali parancsikon: marad
+hu.MemoIconRemove=Asztali parancsikon: törlődik
+hu.MemoNew=új telepítés
+hu.MemoSame=%1 újratelepítése
+hu.MemoTitle=Program:
+hu.MemoUpdate=frissítés %1 → %2
+hu.SiaRunningAsk=%1 éppen fut.%n%nA frissítéshez a telepítőnek előbb be kell zárnia. Az éppen pörgő játékok leállnak; a beállításaid és az előrehaladásod megmaradnak.%n%nBezárod most, és folytatod?
+hu.SiaRunningCancelled=A telepítés megszakadt. Semmi sem változott.
+hu.SiaRunningFailed=%1 bezárása nem sikerült.%n%nZárd be te magad, és indítsd újra a telepítőt.
+hu.UpdateCaption=Frissítés
+hu.UpdateFolder=Mappa:
+hu.UpdateLine=Frissítés %1 → %2
+hu.UpdateReady=A telepített program a jelenlegi mappájában frissül. A beállításaid és az előrehaladásod változatlanok maradnak.
+hu.UpdateSame=%1 újratelepítése
+hu.UpdateTasksLabel=Bejelölve: az asztali parancsikon marad (vagy létrejön). Jelölés nélkül: törlődik.
 nl.SetupCode=nl
 nl.DesignCopied=%1 bestanden gekopieerd
 nl.DesignCopiedOne=1 bestand gekopieerd
