@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Changed – Dialects move from the front page into the wiki
+- **A shorter row of languages:** the dialects no longer stand on the front page of every language. The German README has a short section about them, and the German wiki a page of its own with examples, pictures and instructions.
+- **Nothing is lost in the program:** Boarisch, Plattdüütsch and Schwyzerdütsch stay in the program, the phone apps, the browser extension and the plugins. Only their own READMEs are gone.
+
 ## [3.8.0] – 2027-01-01
 
 ### Changed – The banner moves now

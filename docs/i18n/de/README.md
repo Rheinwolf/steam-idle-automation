@@ -9,8 +9,6 @@
 
 🌍 [English](../../../README.md) · **Deutsch** · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Bahasa Indonesia](../id/README.md) · [Tiếng Việt](../vi/README.md) · [ไทย](../th/README.md) · [বাংলা](../bn/README.md) · [اردو](../ur/README.md)
 
-🗣️ [Boarisch](../bar/README.md) · [Plattdüütsch](../nds/README.md) · [Schwyzerdütsch](../gsw/README.md)
-
 </div>
 
 ## Spielzeit sammeln, ohne zu spielen
@@ -151,6 +149,14 @@ Frag Claude, ChatGPT oder andere: „Wie weit ist meine Bibliothek?“ Lesen dü
 Zehn Designs oder deine eigenen Farben, über 1.800 Schriften, 22 Sprachen und 3 Dialekte. Plattdüütsch inklusive, weil es ging.
 
 <img src="../../../docs/screenshots/de/designs.webp" alt="Aussehen" width="100%">
+
+## 🗣️ Dialekte
+
+Hochdeutsch kann jeder. Das Programm spricht auch **Boarisch**, **Plattdüütsch** und **Schwyzerdütsch**, und zwar jeden einzelnen Text. Aus „Alles stoppen“ wird „Ois stoppn“, „Allens stoppen“ oder „Alles stoppe“.
+
+Umstellen kannst du das in den Einstellungen unter „Sprachen“. Die Handy-Apps, die Browser-Erweiterung, das Steam Deck und das Claude-Plugin machen mit. Von selbst schlägt das Programm einen Dialekt nie vor. Niemand soll unvorbereitet auf einer Alm aufwachen.
+
+📖 [Alles über die Dialekte: Herkunft, Kostproben, Bilder und Anleitung](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Dialects)
 
 ## 🔑 Brauche ich einen API-Key?
 

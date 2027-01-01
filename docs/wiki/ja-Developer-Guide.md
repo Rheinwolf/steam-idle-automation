@@ -56,7 +56,7 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 1. `python packaging/languages.py new <code> <名前> <英語名>` で英語の文章が入ったファイルができます。最初の行に言語の名前と各システムでの呼び名が入ります。ほかに一覧はありません (3.6.5)。
 2. 翻訳します。`{波かっこ}` の中はそのまま残します。`python packaging/languages.py open <code>` で残りが分かります。
 3. `python packaging/languages.py write`、続けて `check`。これでセットアップにも追加されます。
-4. スマホアプリ、ブラウザー拡張、プラグイン、この Wiki、README、変更履歴も含まれます。`python packaging/language_complete.py <code>` で足りないものがわかります。言語は、足りないものがなくなってから公開します。Wiki、変更履歴、Setup での質問がなくてよいのは方言（`dialect_of`）だけです。
+4. スマホアプリ、ブラウザー拡張、プラグイン、この Wiki、README、変更履歴も含まれます。`python packaging/language_complete.py <code>` で足りないものがわかります。言語は、足りないものがなくなってから公開します。Wiki、変更履歴、Setup での質問がなくてよいのは方言（`dialect_of`）だけです。専用の README もありません。その言語の README が数行で紹介し、くわしくは Wiki ページ `<言語>-Dialects` で説明します。
 
 ## この Wiki を最新に保つ
 

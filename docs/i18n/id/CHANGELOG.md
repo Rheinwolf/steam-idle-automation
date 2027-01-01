@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Diubah – Dialek pindah dari halaman depan ke wiki
+- **Baris bahasa lebih pendek:** dialek tidak lagi tampil di halaman depan setiap bahasa. README bahasa Jerman punya bagian singkat tentangnya, dan wiki bahasa Jerman punya halaman sendiri dengan contoh, gambar, dan petunjuk.
+- **Tidak ada yang hilang di program:** Boarisch, Plattdüütsch, dan Schwyzerdütsch tetap ada di program, aplikasi HP, ekstensi browser, dan plugin. Yang hilang hanya README masing-masing.
+
 ## [3.8.0] – 2027-01-01
 
 ### Diubah – Banner kini bergerak

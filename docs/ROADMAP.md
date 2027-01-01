@@ -1,6 +1,6 @@
 # Roadmap
 
-> 🌍 **English** · [Deutsch](i18n/de/ROADMAP.md) · [Français](i18n/fr/ROADMAP.md) · [Español](i18n/es/ROADMAP.md) · [Italiano](i18n/it/ROADMAP.md) · [Português (BR)](i18n/pt-BR/ROADMAP.md) · [Nederlands](i18n/nl/ROADMAP.md) · [Polski](i18n/pl/ROADMAP.md) · [Русский](i18n/ru/ROADMAP.md) · [Українська](i18n/uk/ROADMAP.md) · [Türkçe](i18n/tr/ROADMAP.md) · [日本語](i18n/ja/ROADMAP.md) · [简体中文](i18n/zh-CN/ROADMAP.md) · [繁體中文](i18n/zh-TW/ROADMAP.md) · [한국어](i18n/ko/ROADMAP.md) · [العربية](i18n/ar/ROADMAP.md) · [हिन्दी](i18n/hi/ROADMAP.md) · [Bahasa Indonesia](i18n/id/ROADMAP.md) · [Tiếng Việt](i18n/vi/ROADMAP.md) · [ไทย](i18n/th/ROADMAP.md) · [বাংলা](i18n/bn/ROADMAP.md) · [اردو](i18n/ur/ROADMAP.md) · [Boarisch](i18n/bar/ROADMAP.md) · [Plattdüütsch](i18n/nds/ROADMAP.md) · [Schwyzerdütsch](i18n/gsw/ROADMAP.md)
+> 🌍 **English** · [Deutsch](i18n/de/ROADMAP.md) · [Français](i18n/fr/ROADMAP.md) · [Español](i18n/es/ROADMAP.md) · [Italiano](i18n/it/ROADMAP.md) · [Português (BR)](i18n/pt-BR/ROADMAP.md) · [Nederlands](i18n/nl/ROADMAP.md) · [Polski](i18n/pl/ROADMAP.md) · [Русский](i18n/ru/ROADMAP.md) · [Українська](i18n/uk/ROADMAP.md) · [Türkçe](i18n/tr/ROADMAP.md) · [日本語](i18n/ja/ROADMAP.md) · [简体中文](i18n/zh-CN/ROADMAP.md) · [繁體中文](i18n/zh-TW/ROADMAP.md) · [한국어](i18n/ko/ROADMAP.md) · [العربية](i18n/ar/ROADMAP.md) · [हिन्दी](i18n/hi/ROADMAP.md) · [Bahasa Indonesia](i18n/id/ROADMAP.md) · [Tiếng Việt](i18n/vi/ROADMAP.md) · [ไทย](i18n/th/ROADMAP.md) · [বাংলা](i18n/bn/ROADMAP.md) · [اردو](i18n/ur/ROADMAP.md)
 
 [← Back to the front page](../README.md)
 
@@ -388,3 +388,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.7.8 | A new banner: an endless knot of steel wire | ✅ |
 | 3.7.9 | The badges on the front page are back in order | ✅ |
 | 3.8.0 | The banner moves now | ✅ |
+| 3.8.1 | Dialects move from the front page into the wiki | ✅ |

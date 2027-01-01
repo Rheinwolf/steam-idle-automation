@@ -56,7 +56,7 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 1. `python packaging/languages.py new <code> <이름> <영어 이름>`이 영어 문구가 든 파일을 만듭니다. 첫 줄에 언어 이름과 시스템에서 부르는 이름이 들어 있으며 다른 목록은 없습니다(3.6.5).
 2. 번역하되 `{중괄호}` 안의 내용은 그대로 둡니다. `python packaging/languages.py open <code>`가 아직 빠진 것을 보여 줍니다.
 3. `python packaging/languages.py write` 다음에 `check`를 실행합니다. 설치 프로그램에도 언어가 추가됩니다.
-4. 휴대폰 앱, 브라우저 확장, 플러그인, 이 위키, README, 변경 기록도 포함됩니다. `python packaging/language_complete.py <code>` 명령이 빠진 것을 보여 주며, 빠진 것이 없어야 언어가 공개됩니다. 방언(`dialect_of`)만 위키, 변경 기록, Setup의 질문 없이도 됩니다.
+4. 휴대폰 앱, 브라우저 확장, 플러그인, 이 위키, README, 변경 기록도 포함됩니다. `python packaging/language_complete.py <code>` 명령이 빠진 것을 보여 주며, 빠진 것이 없어야 언어가 공개됩니다. 방언(`dialect_of`)만 위키, 변경 기록, Setup의 질문 없이도 됩니다. 방언에는 자체 README도 없습니다. 해당 언어의 README가 몇 줄로 소개하고, 나머지는 위키 페이지 `<언어>-Dialects`에서 설명합니다.
 
 ## 이 위키를 최신으로 유지하기
 

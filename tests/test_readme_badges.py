@@ -3,6 +3,7 @@
 shields.io draws them with live values from GitHub. What it cannot know, or what would break silently, is checked
 here: the number of languages, the workflows they name, and that every language shows the same badges.
 """
+import json
 import re
 import unittest
 from pathlib import Path
@@ -42,8 +43,20 @@ class ReadmeBadgesTest(unittest.TestCase):
                                 ["Stable", "Stable: released", "Stable: downloads"], ["Newest build", "Newest build: released", "Newest build: downloads"]])
 
     def test_number_of_languages(self):
-        dialects = [p for p in TRANSLATIONS if '"dialect_of"' in (ROOT / "languages" / f"{p.name}.json").read_text(encoding="utf-8")]      # not counted
-        self.assertIn(f"/badge/Languages-{len(TRANSLATIONS) - len(dialects) + 1}-", block(ROOT))
+        self.assertIn(f"/badge/Languages-{len(TRANSLATIONS) + 1}-", block(ROOT))
+
+    def test_dialects_stand_only_in_the_readme_of_their_language(self):
+        # v3.8.1: no row and no README of their own, but a short section that leads to the page in the wiki
+        files = {p.stem: json.loads(p.read_text(encoding="utf-8"))["about"] for p in (ROOT / "languages").glob("*.json")}
+        dialects = {code: about["dialect_of"] for code, about in files.items() if about.get("dialect_of")}
+        self.assertTrue(dialects)
+        self.assertEqual([p.name for p in (ROOT / "docs" / "i18n").iterdir() if p.name in dialects], [])
+        for folder in [ROOT, *TRANSLATIONS]:
+            language = "en" if folder == ROOT else folder.name
+            page = (folder / "README.md").read_text(encoding="utf-8")
+            with self.subTest(language):
+                self.assertEqual(f"/wiki/{language}-Dialects)" in page, language in dialects.values())
+                self.assertEqual({code for code in dialects if files[code]["name"] in page}, {code for code, parent in dialects.items() if parent == language})
 
     def test_named_workflows_exist(self):
         names = set(re.findall(r"[/]([\w-]+\.yml)", block(ROOT)))

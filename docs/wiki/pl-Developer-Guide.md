@@ -56,7 +56,7 @@ Wszystkie teksty aplikacji na komputer leżą w `languages/<code>.json`, jeden p
 1. `python packaging/languages.py new <code> <nazwa> <nazwa angielska>` tworzy plik z angielskimi tekstami. Pierwszy wiersz mówi, jak nazywa się język i jak nazywają go systemy; innej listy nie ma (3.6.5).
 2. Przetłumacz i zostaw bez zmian wszystko w `{nawiasach klamrowych}`. `python packaging/languages.py open <code>` pokazuje, czego jeszcze brakuje.
 3. `python packaging/languages.py write`, a potem `check`. To dodaje język także do Setupów.
-4. Należą do tego też aplikacje na telefon, rozszerzenie przeglądarki, wtyczki, ta wiki, README i dzienniki zmian. `python packaging/language_complete.py <code>` pokazuje, czego brakuje; język ukazuje się dopiero, gdy nie brakuje niczego. Tylko dialekt (`dialect_of`) obywa się bez wiki, dzienników zmian i pytania w instalatorze.
+4. Należą do tego też aplikacje na telefon, rozszerzenie przeglądarki, wtyczki, ta wiki, README i dzienniki zmian. `python packaging/language_complete.py <code>` pokazuje, czego brakuje; język ukazuje się dopiero, gdy nie brakuje niczego. Tylko dialekt (`dialect_of`) obywa się bez wiki, dzienników zmian i pytania w instalatorze. Nie ma też własnego README: przedstawia go w kilku wierszach README jego języka, a resztę opowiada strona wiki `<język>-Dialects`.
 
 ## Aktualizowanie tego wiki
 

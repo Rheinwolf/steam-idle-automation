@@ -56,7 +56,7 @@ Alle Texte der Desktop-App liegen in `languages/<code>.json`, eine Datei je Spra
 1. `python packaging/languages.py new <code> <Name> <englischer Name>` legt die Datei mit den englischen Texten an. Ihre erste Zeile sagt, wie die Sprache heißt und wie die Systeme sie nennen; eine andere Liste gibt es nicht (3.6.5).
 2. Übersetzen und alles in `{geschweiften Klammern}` lassen, wie es ist. `python packaging/languages.py open <code>` zeigt, was noch fehlt.
 3. `python packaging/languages.py write` und danach `check`. Das trägt die Sprache auch in die Setups ein.
-4. Auch die Handy-Apps, die Browser-Erweiterung, die Plugins, dieses Wiki, die README und die Änderungsprotokolle gehören dazu. `python packaging/language_complete.py <code>` zeigt, was fehlt; eine Sprache erscheint erst, wenn nichts mehr fehlt. Nur ein Dialekt (`dialect_of`) kommt ohne Wiki, Änderungsprotokolle und die Frage im Setup aus.
+4. Auch die Handy-Apps, die Browser-Erweiterung, die Plugins, dieses Wiki, die README und die Änderungsprotokolle gehören dazu. `python packaging/language_complete.py <code>` zeigt, was fehlt; eine Sprache erscheint erst, wenn nichts mehr fehlt. Nur ein Dialekt (`dialect_of`) kommt ohne Wiki, Änderungsprotokolle und die Frage im Setup aus. Auch eine eigene README hat er nicht: Die README seiner Sprache stellt ihn in ein paar Zeilen vor, den Rest erzählt die Wiki-Seite `<Sprache>-Dialects`.
 
 ## Dieses Wiki aktuell halten
 

@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Thay đổi – Phương ngữ chuyển từ trang chính sang wiki
+- **Hàng ngôn ngữ ngắn hơn:** các phương ngữ không còn nằm trên trang chính của mọi ngôn ngữ. README tiếng Đức có một mục ngắn về chúng, còn wiki tiếng Đức có hẳn một trang riêng với ví dụ, hình ảnh và hướng dẫn.
+- **Trong chương trình không mất gì:** Boarisch, Plattdüütsch và Schwyzerdütsch vẫn có trong chương trình, ứng dụng điện thoại, tiện ích trình duyệt và các plugin. Chỉ các README riêng của chúng không còn nữa.
+
 ## [3.8.0] – 2027-01-01
 
 ### Thay đổi – Banner giờ đã chuyển động

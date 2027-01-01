@@ -1,4 +1,4 @@
-"""The roadmap (docs/ROADMAP.md, its translations and the dialects; until v3.7.3 in the README) must stay complete.
+"""The roadmap (docs/ROADMAP.md, and its translations; until v3.7.3 in the README) must stay complete.
 
 The roadmaps of languages that are not in LANGS may begin with the version that brought them and link to the English roadmap for the rest.
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGLISH = ROOT / "docs" / "ROADMAP.md"
-LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur bar nds gsw".split()
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur".split()
 LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/ROADMAP.md") if p.parent.name not in LANGS)
 ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
 

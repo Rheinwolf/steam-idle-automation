@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Modifié – Les dialectes passent de la page d'accueil au wiki
+- **Une ligne de langues plus courte :** les dialectes ne figurent plus sur la page d'accueil de chaque langue. Le README allemand leur consacre une courte section, et le wiki allemand une page entière avec des exemples, des images et un mode d'emploi.
+- **Rien ne se perd dans le programme :** Boarisch, Plattdüütsch et Schwyzerdütsch restent dans le programme, les apps mobiles, l'extension de navigateur et les plugins. Seuls leurs propres README ont disparu.
+
 ## [3.8.0] – 2027-01-01
 
 ### Modifié – La bannière bouge maintenant

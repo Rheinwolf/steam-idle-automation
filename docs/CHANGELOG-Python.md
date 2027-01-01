@@ -4,6 +4,10 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.8.1] – 2027-01-01
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
 ## [3.8.0] – 2027-01-01
 
 No individual changes – see the [shared change log](../CHANGELOG.md).
