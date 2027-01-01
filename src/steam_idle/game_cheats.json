@@ -695,6 +695,7 @@
       "el": "🎮 Cheat και απλό κείμενο",
       "bg": "🎮 Чийтове и ясен текст",
       "da": "🎮 Snydekoder og klartekst",
+      "fi": "🎮 Huijaukset ja selkokieli",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -732,6 +733,7 @@
       "el": "Τιμές αποθηκεύσεων και cheat",
       "bg": "Стойности в записите и чийтове",
       "da": "Værdier i gemte spil og snydekoder",
+      "fi": "Pelitallennusten arvot ja huijaukset",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -769,6 +771,7 @@
       "el": "Αλλάξτε αποθηκεύσεις με απλά λόγια και δείτε τα cheat που έχει το ίδιο το παιχνίδι. Μόνο παιχνίδια ενός παίκτη εκτός σύνδεσης.",
       "bg": "Променяйте записите с ясни думи и вижте чийтовете, които самата игра има. Само игри за един играч извън линия.",
       "da": "Ændr gemte spil med almindelige ord, og slå de snydekoder op, spillet selv har. Kun offline singleplayer-spil.",
+      "fi": "Muuta pelitallennuksia selkokielellä ja katso pelin omat huijauskoodit. Vain offline-yksinpelit.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -806,6 +809,7 @@
       "el": "Αναζήτηση παιχνιδιού …",
       "bg": "Търсене на игра …",
       "da": "Søg efter spil …",
+      "fi": "Hae peliä …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -843,6 +847,7 @@
       "el": "Μόνο τα παιχνίδια μου",
       "bg": "Само моите игри",
       "da": "Kun mine spil",
+      "fi": "Vain omat pelini",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -880,6 +885,7 @@
       "el": "Αποθήκευση παιχνιδιού",
       "bg": "Запис",
       "da": "Gemt spil",
+      "fi": "Pelitallennus",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -917,6 +923,7 @@
       "el": "Δεν βρέθηκε αποθήκευση σε αυτόν τον υπολογιστή. Ξεκινήστε το παιχνίδι μία φορά και αποθηκεύστε.",
       "bg": "На този компютър няма намерен запис. Пуснете играта веднъж и запазете.",
       "da": "Intet gemt spil fundet på denne pc. Start spillet én gang, og gem.",
+      "fi": "Tältä tietokoneelta ei löytynyt pelitallennusta. Käynnistä peli kerran ja tallenna.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -954,6 +961,7 @@
       "el": "Αναζήτηση αποθηκεύσεων …",
       "bg": "Търсят се записи …",
       "da": "Leder efter gemte spil …",
+      "fi": "Etsitään pelitallennuksia …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -991,6 +999,7 @@
       "el": "Επιλέξτε ένα παιχνίδι αριστερά.",
       "bg": "Изберете игра отляво.",
       "da": "Vælg et spil til venstre.",
+      "fi": "Valitse peli vasemmalta.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -1028,6 +1037,7 @@
       "el": "Τιμές",
       "bg": "Стойности",
       "da": "Værdier",
+      "fi": "Arvot",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -1065,6 +1075,7 @@
       "el": "Έτοιμα cheat",
       "bg": "Готови чийтове",
       "da": "Færdige snydekoder",
+      "fi": "Valmiit huijaukset",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1102,6 +1113,7 @@
       "el": "Cheat ενσωματωμένα στο παιχνίδι",
       "bg": "Чийтове, вградени в играта",
       "da": "Snydekoder indbygget i spillet",
+      "fi": "Peliin sisäänrakennetut huijaukset",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1139,6 +1151,7 @@
       "el": "Γράψτε αυτό",
       "bg": "Въведете това",
       "da": "Skriv dette",
+      "fi": "Syötä tämä",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1176,6 +1189,7 @@
       "el": "Τι κάνει",
       "bg": "Какво прави",
       "da": "Hvad det gør",
+      "fi": "Mitä se tekee",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1213,6 +1227,7 @@
       "el": "Πού",
       "bg": "Къде",
       "da": "Hvor",
+      "fi": "Missä",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1250,6 +1265,7 @@
       "el": "Αντιγραφή",
       "bg": "Копиране",
       "da": "Kopiér",
+      "fi": "Kopioi",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1287,6 +1303,7 @@
       "el": "Αντιγράφηκε: {code}",
       "bg": "Копирано: {code}",
       "da": "Kopieret: {code}",
+      "fi": "Kopioitu: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1324,6 +1341,7 @@
       "el": "Εισαγωγή έτοιμης αποθήκευσης …",
       "bg": "Поставяне на готов запис …",
       "da": "Indsæt færdigt gemt spil …",
+      "fi": "Ota valmis tallennus käyttöön …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1361,6 +1379,7 @@
       "el": "Αντικατάσταση του «{file}» με το επιλεγμένο αρχείο; Πρώτα δημιουργείται αντίγραφο ασφαλείας της τωρινής αποθήκευσης.",
       "bg": "Замяна на „{file}“ с избрания файл? Първо се прави резервно копие на сегашния Ви запис.",
       "da": "Erstat »{file}« med den valgte fil? Dit nuværende gemte spil sikkerhedskopieres først.",
+      "fi": "Korvataanko ”{file}” valitulla tiedostolla? Nykyinen pelitallennuksesi varmuuskopioidaan ensin.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1398,6 +1417,7 @@
       "el": "Η αποθήκευση μπήκε. Η παλιά σας είναι στα αντίγραφα ασφαλείας.",
       "bg": "Записът е поставен. Старият Ви е в резервните копия.",
       "da": "Gemt spil indsat. Dit gamle ligger i sikkerhedskopierne.",
+      "fi": "Tallennus otettiin käyttöön. Vanha on varmuuskopioissa.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1435,6 +1455,7 @@
       "el": "Αποθήκευση αλλαγών",
       "bg": "Запазване на промените",
       "da": "Gem ændringer",
+      "fi": "Tallenna muutokset",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1472,6 +1493,7 @@
       "el": "Αναίρεση",
       "bg": "Отмяна",
       "da": "Fortryd",
+      "fi": "Kumoa",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1509,6 +1531,7 @@
       "el": "Έγινε επαναφορά του τελευταίου αντιγράφου ασφαλείας.",
       "bg": "Последното резервно копие е възстановено.",
       "da": "Den seneste sikkerhedskopi blev gendannet.",
+      "fi": "Viimeisin varmuuskopio palautettiin.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1546,6 +1569,7 @@
       "el": "Δεν υπάρχει ακόμη αντίγραφο ασφαλείας αυτής της αποθήκευσης.",
       "bg": "Още няма резервно копие на този запис.",
       "da": "Der er endnu ingen sikkerhedskopi af dette gemte spil.",
+      "fi": "Tästä pelitallennuksesta ei vielä ole varmuuskopiota.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1583,6 +1607,7 @@
       "el": "Προβολή για ειδικούς",
       "bg": "Експертен изглед",
       "da": "Ekspertvisning",
+      "fi": "Asiantuntijanäkymä",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1620,6 +1645,7 @@
       "el": "Νέα φόρτωση",
       "bg": "Презареждане",
       "da": "Genindlæs",
+      "fi": "Lataa uudelleen",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1657,6 +1683,7 @@
       "el": "Μη αποθηκευμένες αλλαγές: {n}",
       "bg": "Незапазени промени: {n}",
       "da": "Ikke gemte ændringer: {n}",
+      "fi": "Tallentamattomia muutoksia: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1694,6 +1721,7 @@
       "el": "Απόρριψη των μη αποθηκευμένων αλλαγών;",
       "bg": "Отхвърляне на незапазените промени?",
       "da": "Kassér de ikke gemte ændringer?",
+      "fi": "Hylätäänkö tallentamattomat muutokset?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1731,6 +1759,7 @@
       "el": "Εγγραφή αυτών των αλλαγών στην αποθήκευση;",
       "bg": "Записване на тези промени в записа?",
       "da": "Skriv disse ændringer til det gemte spil?",
+      "fi": "Kirjoitetaanko nämä muutokset pelitallennukseen?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1768,6 +1797,7 @@
       "el": "Αποθηκεύτηκε. Από την παλιά αποθήκευση έγινε αντίγραφο ασφαλείας.",
       "bg": "Запазено. На стария запис е направено резервно копие.",
       "da": "Gemt. Det gamle gemte spil blev sikkerhedskopieret.",
+      "fi": "Tallennettu. Vanha pelitallennus varmuuskopioitiin.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1805,6 +1835,7 @@
       "el": "Κλειδωμένο: αυτό το παιχνίδι παίζεται σε σύνδεση. Αλλαγμένες αποθηκεύσεις μπορεί να οδηγήσουν σε αποκλεισμό του λογαριασμού σας.",
       "bg": "Заключено: тази игра се играе онлайн. Променени записи биха могли да доведат до забрана на акаунта Ви.",
       "da": "Låst: Dette spil spilles online. Ændrede gemte spil kunne få din konto udelukket.",
+      "fi": "Lukittu: tätä peliä pelataan verkossa. Muutetut tallennukset voisivat johtaa tilisi porttikieltoon.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1842,6 +1873,7 @@
       "el": "Κλειδωμένο: αυτό το παιχνίδι έχει λογισμικό anti-cheat.",
       "bg": "Заключено: тази игра идва със софтуер срещу измами.",
       "da": "Låst: Dette spil har anti-cheat-software.",
+      "fi": "Lukittu: tämän pelin mukana tulee huijauksenesto-ohjelma.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1879,6 +1911,7 @@
       "el": "Το παιχνίδι τρέχει. Κλείστε το πρώτα.",
       "bg": "Играта работи. Моля, първо излезте от нея.",
       "da": "Spillet kører. Afslut det først.",
+      "fi": "Peli on käynnissä. Lopeta se ensin.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1916,6 +1949,7 @@
       "el": "Γράψτε έναν αριθμό από {min} έως {max}.",
       "bg": "Моля, въведете число от {min} до {max}.",
       "da": "Angiv et tal fra {min} til {max}.",
+      "fi": "Syötä luku väliltä {min}–{max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -1953,6 +1987,7 @@
       "el": "Αυτή η αποθήκευση δεν μπορεί να εμφανιστεί με απλά λόγια: {error}",
       "bg": "Този запис не може да се покаже с ясни думи: {error}",
       "da": "Dette gemte spil kan ikke vises med almindelige ord: {error}",
+      "fi": "Tätä pelitallennusta ei voi näyttää selkokielellä: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -1990,6 +2025,7 @@
       "el": "Ο έλεγχος μετά την εγγραφή απέτυχε. Επανήλθε η παλιά σας αποθήκευση.",
       "bg": "Проверката след записването не мина. Старият Ви запис е върнат.",
       "da": "Tjekket efter skrivningen mislykkedes. Dit gamle gemte spil blev lagt tilbage.",
+      "fi": "Tarkistus kirjoittamisen jälkeen epäonnistui. Vanha pelitallennuksesi palautettiin.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -2027,6 +2063,7 @@
       "el": "Το παιχνίδι άλλαξε στο μεταξύ αυτό το αρχείο. Φορτώστε το ξανά.",
       "bg": "Междувременно играта е променила този файл. Моля, презаредете.",
       "da": "Spillet har ændret denne fil imens. Genindlæs.",
+      "fi": "Peli on muuttanut tätä tiedostoa sillä välin. Lataa uudelleen.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -2064,6 +2101,7 @@
       "el": "Αν το Steam Cloud ρωτήσει στην επόμενη έναρξη, επιλέξτε τα τοπικά αρχεία.",
       "bg": "Ако Steam Cloud пита при следващото пускане, изберете локалните файлове.",
       "da": "Hvis Steam Cloud spørger ved næste start, så vælg de lokale filer.",
+      "fi": "Jos Steam Cloud kysyy seuraavassa käynnistyksessä, valitse paikalliset tiedostot.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -2101,6 +2139,7 @@
       "el": "Δεν δοκιμάστηκε ακόμη στο παιχνίδι που τρέχει. Αν κάτι φαίνεται λάθος, χρησιμοποιήστε την Αναίρεση.",
       "bg": "Още не е изпробвано в работещата игра. Ако нещо изглежда нередно, ползвайте „Отмяна“.",
       "da": "Ikke prøvet af i det kørende spil endnu. Brug Fortryd, hvis noget ser forkert ud.",
+      "fi": "Ei vielä kokeiltu käynnissä olevassa pelissä. Jos jokin näyttää väärältä, käytä Kumoa-painiketta.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -2138,6 +2177,7 @@
       "el": "Πρόταση παιχνιδιού",
       "bg": "Предлагане на игра",
       "da": "Foreslå et spil",
+      "fi": "Ehdota peliä",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -2175,6 +2215,7 @@
       "el": "Δεν πέτυχε: {error}",
       "bg": "Това не се получи: {error}",
       "da": "Det virkede ikke: {error}",
+      "fi": "Se ei onnistunut: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -2212,6 +2253,7 @@
       "el": "Μέγ.",
       "bg": "Макс.",
       "da": "Maks.",
+      "fi": "Maks.",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -2249,6 +2291,7 @@
       "el": "Για προχωρημένους",
       "bg": "Разширени",
       "da": "Avanceret",
+      "fi": "Lisäasetukset",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -2286,6 +2329,7 @@
       "el": "Το «Επεξεργασία αποθήκευσης» ανοίγει πρώτα αυτή την προβολή όταν το παιχνίδι υποστηρίζεται",
       "bg": "„Редактиране на запис“ първо отваря този изглед, когато играта се поддържа",
       "da": "»Rediger gemt spil« åbner først denne visning, når spillet er understøttet",
+      "fi": "”Muokkaa tallennusta” avaa ensin tämän näkymän, kun peliä tuetaan",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2323,6 +2367,7 @@
       "el": "Εμφάνιση των αλλαγών και ερώτηση πριν από την εγγραφή",
       "bg": "Показване на промените и питане преди записване",
       "da": "Opregn ændringerne, og spørg, før der skrives",
+      "fi": "Luettele muutokset ja kysy ennen kirjoittamista",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2360,6 +2405,7 @@
       "el": "Νέα ανάγνωση του αρχείου μετά την εγγραφή και σύγκριση",
       "bg": "Ново прочитане на файла след записването и сравняване",
       "da": "Læs filen igen efter skrivningen, og sammenlign den",
+      "fi": "Lue tiedosto kirjoittamisen jälkeen uudelleen ja vertaa",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2397,6 +2443,7 @@
       "el": "Να επιτρέπονται μόνο τιμές που αντέχει το παιχνίδι",
       "bg": "Допускане само на стойности, с които играта се справя",
       "da": "Tillad kun værdier, spillet kan håndtere",
+      "fi": "Salli vain arvot, jotka peli kestää",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2434,6 +2481,7 @@
       "el": "Καμία εγγραφή όσο τρέχει το παιχνίδι",
       "bg": "Без записване, докато играта работи",
       "da": "Skriv ikke, mens spillet kører",
+      "fi": "Älä kirjoita pelin ollessa käynnissä",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2471,6 +2519,7 @@
       "el": "Μεγάλοι αριθμοί με διαχωριστικά",
       "bg": "Изписване на големите числа с разделители",
       "da": "Skriv store tal med skilletegn",
+      "fi": "Kirjoita suuret luvut erottimin",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2508,6 +2557,7 @@
       "el": "Δικές μου περιγραφές παιχνιδιών (αρχείο JSON)",
       "bg": "Собствени описания на игри (файл JSON)",
       "da": "Egne spilbeskrivelser (JSON-fil)",
+      "fi": "Omat pelikuvaukset (JSON-tiedosto)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2545,6 +2595,7 @@
       "el": "Επιλογή …",
       "bg": "Избиране …",
       "da": "Vælg …",
+      "fi": "Valitse …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2582,6 +2633,7 @@
       "el": "Παραλείφθηκε από το δικό σας αρχείο: {error}",
       "bg": "Прескочено от собствения Ви файл: {error}",
       "da": "Sprunget over fra din egen fil: {error}",
+      "fi": "Ohitettu omasta tiedostostasi: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2619,6 +2671,7 @@
       "el": "Χρήματα",
       "bg": "Пари",
       "da": "Penge",
+      "fi": "Raha",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2656,6 +2709,7 @@
       "el": "Πόντοι εμπειρίας",
       "bg": "Точки опит",
       "da": "Erfaringspoint",
+      "fi": "Kokemuspisteet",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2693,6 +2747,7 @@
       "el": "Δεξιότητα: επικίνδυνα εμπορεύματα (ADR)",
       "bg": "Умение: опасни товари (ADR)",
       "da": "Færdighed: farligt gods (ADR)",
+      "fi": "Taito: vaaralliset aineet (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2730,6 +2785,7 @@
       "el": "Δεξιότητα: μεγάλες αποστάσεις",
       "bg": "Умение: дълги разстояния",
       "da": "Færdighed: langdistance",
+      "fi": "Taito: pitkät matkat",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2767,6 +2823,7 @@
       "el": "Δεξιότητα: φορτίο υψηλής αξίας",
       "bg": "Умение: ценни товари",
       "da": "Færdighed: værdifuld last",
+      "fi": "Taito: arvokas rahti",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2804,6 +2861,7 @@
       "el": "Δεξιότητα: εύθραυστο φορτίο",
       "bg": "Умение: чупливи товари",
       "da": "Færdighed: skrøbelig last",
+      "fi": "Taito: särkyvä rahti",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2841,6 +2899,7 @@
       "el": "Δεξιότητα: επείγουσα παράδοση",
       "bg": "Умение: спешни доставки",
       "da": "Færdighed: just-in-time-levering",
+      "fi": "Taito: kiireelliset toimitukset",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2878,6 +2937,7 @@
       "el": "Δεξιότητα: οικονομική οδήγηση",
       "bg": "Умение: икономично шофиране",
       "da": "Færdighed: økonomisk kørsel",
+      "fi": "Taito: taloudellinen ajo",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -2915,6 +2975,7 @@
       "el": "Μπισκότα στην τράπεζα",
       "bg": "Бисквитки в банката",
       "da": "Småkager i banken",
+      "fi": "Keksejä pankissa",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -2952,6 +3013,7 @@
       "el": "Ουράνια τσιπς",
       "bg": "Небесни чипове",
       "da": "Himmelske chips",
+      "fi": "Taivaallisia siruja",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -2989,6 +3051,7 @@
       "el": "Κύβοι ζάχαρης",
       "bg": "Бучки захар",
       "da": "Sukkerknalder",
+      "fi": "Sokeripaloja",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -3026,6 +3089,7 @@
       "el": "Σφαίρες μάνα",
       "bg": "Сфери мана",
       "da": "Mana-orbs",
+      "fi": "Manapalloja",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -3063,6 +3127,7 @@
       "el": "Πυροβολισμοί",
       "bg": "Произведени изстрели",
       "da": "Affyrede skud",
+      "fi": "Ammuttuja laukauksia",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -3100,6 +3165,7 @@
       "el": "Κάλυκες που εκτινάχθηκαν",
       "bg": "Изхвърлени гилзи",
       "da": "Udkastede hylstre",
+      "fi": "Sinkoutuneita hylsyjä",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -3137,6 +3203,7 @@
       "el": "Πόρτες που έσπασαν με κλοτσιά",
       "bg": "Изритани врати",
       "da": "Indsparkede døre",
+      "fi": "Sisään potkittuja ovia",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -3174,6 +3241,7 @@
       "el": "Τσιγάρα που καπνίστηκαν",
       "bg": "Изпушени цигари",
       "da": "Røgede cigaretter",
+      "fi": "Poltettuja savukkeita",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -3211,6 +3279,7 @@
       "el": "Γύροι που κερδήθηκαν",
       "bg": "Спечелени рундове",
       "da": "Vundne runder",
+      "fi": "Voitettuja kierroksia",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -3248,6 +3317,7 @@
       "el": "Μπίρα που ήπιατε (ml)",
       "bg": "Изпита бира (мл)",
       "da": "Drukket øl (ml)",
+      "fi": "Juotua olutta (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -3285,6 +3355,7 @@
       "el": "Συνολικά κέρδη",
       "bg": "Обща печалба",
       "da": "Samlet gevinst",
+      "fi": "Voitot yhteensä",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -3322,6 +3393,7 @@
       "el": "{what}: +{x}",
       "bg": "{what}: +{x}",
       "da": "{what}: +{x}",
+      "fi": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -3359,6 +3431,7 @@
       "el": "Όλες οι δεξιότητες οδήγησης στο μέγιστο",
       "bg": "Всички шофьорски умения на максимум",
       "da": "Alle kørefærdigheder på maksimum",
+      "fi": "Kaikki ajotaidot maksimiin",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -3396,6 +3469,7 @@
       "el": "Πλήρης επισκευή φορτηγού, ρυμουλκούμενου και φορτίου",
       "bg": "Пълен ремонт на камиона, ремаркето и товара",
       "da": "Reparér lastbil, trailer og last helt",
+      "fi": "Korjaa rekka, perävaunu ja rahti kokonaan",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -3433,6 +3507,7 @@
       "el": "Γέμισμα του ρεζερβουάρ",
       "bg": "Пълнене на резервоара",
       "da": "Fyld tanken",
+      "fi": "Täytä tankki",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -3470,6 +3545,7 @@
       "el": "Τζακ ποτ του φούρναρη: 1.000 φορές τα μπισκότα και 100 κύβοι ζάχαρης",
       "bg": "Джакпотът на пекаря: 1000 пъти повече бисквитки и 100 бучки захар",
       "da": "Bagerens jackpot: 1.000 gange så mange småkager og 100 sukkerknalder",
+      "fi": "Leipurin jättipotti: 1 000 kertaa keksit ja 100 sokeripalaa",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -3507,6 +3583,7 @@
       "el": "Πλήρης υγεία, πανοπλία και πυρομαχικά",
       "bg": "Пълно здраве, броня и муниции",
       "da": "Fuldt helbred, rustning og ammunition",
+      "fi": "Täysi terveys, panssari ja ammukset",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -3544,6 +3621,7 @@
       "el": "Πλήρης υγεία και πανοπλία",
       "bg": "Пълно здраве и броня",
       "da": "Fuldt helbred og rustning",
+      "fi": "Täysi terveys ja panssari",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -3581,6 +3659,7 @@
       "el": "Σετ όπλων 1 (απλό)",
       "bg": "Комплект оръжия 1 (прост)",
       "da": "Våbensæt 1 (simpelt)",
+      "fi": "Asepaketti 1 (yksinkertainen)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -3618,6 +3697,7 @@
       "el": "Σετ όπλων 2 (καλύτερο)",
       "bg": "Комплект оръжия 2 (по-добър)",
       "da": "Våbensæt 2 (bedre)",
+      "fi": "Asepaketti 2 (parempi)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -3655,6 +3735,7 @@
       "el": "Αφαιρεί το επίπεδο καταζήτησης",
       "bg": "Премахва нивото на издирване",
       "da": "Fjerner efterlysningsniveauet",
+      "fi": "Poistaa etsintätason",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -3692,6 +3773,7 @@
       "el": "Ανεβάζει το επίπεδο καταζήτησης",
       "bg": "Повишава нивото на издирване",
       "da": "Hæver efterlysningsniveauet",
+      "fi": "Nostaa etsintätasoa",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -3729,6 +3811,7 @@
       "el": "Αλλάζει τον καιρό",
       "bg": "Сменя времето",
       "da": "Skifter vejret",
+      "fi": "Vaihtaa säätä",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3766,6 +3849,7 @@
       "el": "Εμφανίζει ένα ελικόπτερο",
       "bg": "Създава хеликоптер",
       "da": "Lader en helikopter dukke op",
+      "fi": "Tuo helikopterin paikalle",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3803,6 +3887,7 @@
       "el": "+{x} χρήματα",
       "bg": "+{x} пари",
       "da": "+{x} penge",
+      "fi": "+{x} rahaa",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -3840,6 +3925,7 @@
       "el": "Ξεκλειδώνει όλα τα κτίρια επιβράβευσης",
       "bg": "Отключва всички сгради награди",
       "da": "Låser alle belønningsbygninger op",
+      "fi": "Avaa kaikki palkintorakennukset",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -3877,6 +3963,7 @@
       "el": "Τα κτίρια δεν χρειάζονται ρεύμα",
       "bg": "Сградите не се нуждаят от ток",
       "da": "Bygninger behøver ingen strøm",
+      "fi": "Rakennukset eivät tarvitse sähköä",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -3914,6 +4001,7 @@
       "el": "Τα κτίρια δεν χρειάζονται νερό",
       "bg": "Сградите не се нуждаят от вода",
       "da": "Bygninger behøver intet vand",
+      "fi": "Rakennukset eivät tarvitse vettä",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -3951,6 +4039,7 @@
       "el": "Άτρωτος",
       "bg": "Неуязвимост",
       "da": "Usårlig",
+      "fi": "Haavoittumaton",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -3988,6 +4077,7 @@
       "el": "Πτήση μέσα από τοίχους (γράψτε το ξανά για απενεργοποίηση)",
       "bg": "Летене през стени (въведете отново, за да го изключите)",
       "da": "Flyv gennem vægge (skriv det igen for at slå fra)",
+      "fi": "Lennä seinien läpi (poista käytöstä syöttämällä uudelleen)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -4025,6 +4115,7 @@
       "el": "Προσθέτει 1.000 χρυσά· ο αριθμός στο τέλος είναι το ποσό",
       "bg": "Добавя 1000 злато; числото накрая е количеството",
       "da": "Giver 1.000 guld; tallet til sidst er mængden",
+      "fi": "Lisää 1 000 kultaa; lopussa oleva luku on määrä",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -4062,6 +4153,7 @@
       "el": "Προσθέτει 1.000 καπάκια μπουκαλιών· ο αριθμός στο τέλος είναι το ποσό",
       "bg": "Добавя 1000 капачки; числото накрая е количеството",
       "da": "Giver 1.000 flaskekapsler; tallet til sidst er mængden",
+      "fi": "Lisää 1 000 pullonkorkkia; lopussa oleva luku on määrä",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -4099,6 +4191,7 @@
       "el": "Όλα τα όπλα και τα πυρομαχικά",
       "bg": "Всички оръжия и муниции",
       "da": "Alle våben og al ammunition",
+      "fi": "Kaikki aseet ja ammukset",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -4136,6 +4229,7 @@
       "el": "Ξεκλειδώνει κι άλλα cheat: κρατήστε Shift και κάντε κλικ σε ένα Sim ή αντικείμενο",
       "bg": "Отключва още чийтове: задръжте Shift и щракнете върху сим или предмет",
       "da": "Låser flere snydekoder op: Hold Shift nede, og klik på en simmer eller et objekt",
+      "fi": "Avaa lisää huijauksia: pidä Vaihto pohjassa ja napsauta simiä tai esinettä",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -4173,6 +4267,7 @@
       "el": "Ενεργοποιεί την κονσόλα προγραμματιστή",
       "bg": "Включва конзолата за разработчици",
       "da": "Slår udviklerkonsollen til",
+      "fi": "Ottaa kehittäjäkonsolin käyttöön",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -4210,6 +4305,7 @@
       "el": "Επιτρέπει cheat· γράψτε το πρώτο",
       "bg": "Позволява чийтове; първо въведете това",
       "da": "Tillader snydekoder; skriv dette først",
+      "fi": "Sallii huijaukset; syötä tämä ensin",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -4247,6 +4343,7 @@
       "el": "Μετακινεί την κάμερα στην πόλη· το Ctrl+F9 φέρνει μετά εκεί το φορτηγό",
       "bg": "Мести камерата до града; после Ctrl+F9 докарва камиона там",
       "da": "Flytter kameraet til byen; Ctrl+F9 bringer derefter lastbilen dertil",
+      "fi": "Siirtää kameran kaupunkiin; Ctrl+F9 tuo sitten rekan sinne",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -4284,6 +4381,7 @@
       "el": "Ορίζει την ώρα της μέρας, εδώ 12",
       "bg": "Задава часа от деня, тук 12 часа",
       "da": "Indstiller tidspunktet på dagen, her klokken 12",
+      "fi": "Asettaa kellonajan, tässä klo 12",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -4321,6 +4419,7 @@
       "el": "Καλός καιρός",
       "bg": "Хубаво време",
       "da": "Godt vejr",
+      "fi": "Hyvä sää",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -4358,6 +4457,7 @@
       "el": "Ταχύτητα παιχνιδιού, εδώ διπλή· το 1 είναι κανονική",
       "bg": "Скорост на играта, тук двойна; 1 е нормална",
       "da": "Spillets hastighed, her dobbelt; 1 er normal",
+      "fi": "Pelin nopeus, tässä kaksinkertainen; 1 on tavallinen",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -4395,6 +4495,7 @@
       "el": "Ξεκλειδώνει: {x}",
       "bg": "Отключва: {x}",
       "da": "Låser op: {x}",
+      "fi": "Avaa: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -4432,6 +4533,7 @@
       "el": "Δεν μπορεί να αναπτυχθεί καμία θεραπεία",
       "bg": "Не може да се разработи лек",
       "da": "Der kan ikke udvikles nogen kur",
+      "fi": "Parannuskeinoa ei voi kehittää",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -4469,6 +4571,7 @@
       "el": "Οι κυβερνήσεις δεν αντιλαμβάνονται ποτέ την επιδημία",
       "bg": "Правителствата никога не забелязват чумата",
       "da": "Regeringer opdager aldrig pesten",
+      "fi": "Hallitukset eivät koskaan huomaa ruttoa",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -4506,6 +4609,7 @@
       "el": "Απεριόριστοι πόντοι DNA",
       "bg": "Неограничени ДНК точки",
       "da": "Ubegrænsede DNA-point",
+      "fi": "Rajattomasti DNA-pisteitä",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -4543,6 +4647,7 @@
       "el": "Προβάδισμα: η επιδημία εξελίσσεται πιο γρήγορα",
       "bg": "Преднина: чумата се развива по-бързо",
       "da": "Forspring: Pesten udvikler sig hurtigere",
+      "fi": "Etumatka: rutto kehittyy nopeammin",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -4580,6 +4685,7 @@
       "el": "Ανακατεύει τις ικανότητες στο δέντρο εξέλιξης",
       "bg": "Размества способностите в дървото на еволюцията",
       "da": "Bytter rundt på evnerne i evolutionstræet",
+      "fi": "Sekoittaa kehityspuun kyvyt",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -4617,6 +4723,7 @@
       "el": "Ξεκινά με 5 τυχαίες εξελίξεις",
       "bg": "Започва с 5 случайни еволюции",
       "da": "Starter med 5 tilfældige udviklinger",
+      "fi": "Alkaa 5 satunnaisella kehitysaskeleella",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -4654,6 +4761,7 @@
       "el": "Ξεκινά σε δύο χώρες ταυτόχρονα",
       "bg": "Започва в две държави едновременно",
       "da": "Starter i to lande på én gang",
+      "fi": "Alkaa kahdessa maassa yhtä aikaa",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -4691,6 +4799,7 @@
       "el": "Ανοίγει το μενού debug (μόνο στην έκδοση ιστού)",
       "bg": "Отваря менюто за отстраняване на грешки (само в уеб версията)",
       "da": "Åbner fejlfindingsmenuen (kun webversionen)",
+      "fi": "Avaa virheenkorjausvalikon (vain verkkoversio)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -4728,6 +4837,7 @@
       "el": "Κονσόλα",
       "bg": "Конзола",
       "da": "Konsol",
+      "fi": "Konsoli",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -4765,6 +4875,7 @@
       "el": "Steam: δεξί κλικ στο παιχνίδι → Ιδιότητες → Επιλογές εκκίνησης",
       "bg": "Steam: десен бутон върху играта → „Свойства“ → „Опции за стартиране“",
       "da": "Steam: Højreklik på spillet → Egenskaber → Startparametre",
+      "fi": "Steam: napsauta peliä oikealla → Ominaisuudet → Käynnistysasetukset",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -4802,6 +4913,7 @@
       "el": "Στο config.cfg, στον φάκελο «Euro Truck Simulator 2» ή «American Truck Simulator» στα έγγραφά σας",
       "bg": "В config.cfg в папката „Euro Truck Simulator 2“ или „American Truck Simulator“ в документите Ви",
       "da": "I config.cfg i mappen »Euro Truck Simulator 2« eller »American Truck Simulator« i dine dokumenter",
+      "fi": "Tiedostossa config.cfg, asiakirjojesi kansiossa ”Euro Truck Simulator 2” tai ”American Truck Simulator”",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -4839,6 +4951,7 @@
       "el": "Καλέστε από το τηλέφωνο μέσα στο παιχνίδι",
       "bg": "Набиране на телефона в играта",
       "da": "Ring op på telefonen i spillet",
+      "fi": "Valitse numero pelin puhelimella",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -4876,6 +4989,7 @@
       "el": "Παράθυρο cheat: {keys}",
       "bg": "Прозорец за чийтове: {keys}",
       "da": "Snydevindue: {keys}",
+      "fi": "Huijausikkuna: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -4913,6 +5027,7 @@
       "el": "Κονσόλα: {keys}",
       "bg": "Конзола: {keys}",
       "da": "Konsol: {keys}",
+      "fi": "Konsoli: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -4950,6 +5065,7 @@
       "el": "The Vault (από 10 νομίσματα χρήστη)",
       "bg": "The Vault (от 10 потребителски монети)",
       "da": "The Vault (fra 10 user coins)",
+      "fi": "The Vault (10 user coinista alkaen)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -4987,6 +5103,7 @@
       "el": "Vault of Secrets (από 50 διαμάντια)",
       "bg": "Vault of Secrets (от 50 диаманта)",
       "da": "Vault of Secrets (fra 50 diamanter)",
+      "fi": "Vault of Secrets (50 timantista alkaen)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -5024,6 +5141,7 @@
       "el": "Chamber of Time",
       "bg": "Chamber of Time",
       "da": "Chamber of Time",
+      "fi": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -5061,6 +5179,7 @@
       "el": "Επιλογή cheat στην αρχή νέου παιχνιδιού",
       "bg": "Избор на чийтове при започване на нова игра",
       "da": "Valg af snydekoder, når et nyt spil startes",
+      "fi": "Huijausvalinta uutta peliä aloitettaessa",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -5098,6 +5217,7 @@
       "el": "Προσθέστε το στο τέλος του ονόματος του φούρνου",
       "bg": "Добавете го в края на името на пекарната",
       "da": "Føj det til slutningen af bageriets navn",
+      "fi": "Lisää se leipomon nimen loppuun",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -5135,6 +5255,7 @@
       "el": "Τα cheat απενεργοποιούν τα επιτεύγματα.",
       "bg": "Чийтовете изключват постиженията.",
       "da": "Snydekoder slår præstationer fra.",
+      "fi": "Huijaukset poistavat saavutukset käytöstä.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -5172,6 +5293,7 @@
       "el": "Κλείστε το παιχνίδι πριν αλλάξετε μια αποθήκευση, και μετά φορτώστε ακριβώς αυτή την αποθήκευση.",
       "bg": "Излезте от играта, преди да промените запис, после заредете точно този запис.",
       "da": "Afslut spillet, før du ændrer et gemt spil, og indlæs så netop det gemte spil.",
+      "fi": "Lopeta peli ennen pelitallennuksen muuttamista ja lataa sitten juuri tämä tallennus.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -5209,6 +5331,7 @@
       "el": "Τα πρώτα τέσσερα ξεκλειδώνονται με νίκη με κάθε είδος επιδημίας στο Normal, τα άλλα στο Mega Brutal. Χωρίς σκορ ή επιτεύγματα με cheat.",
       "bg": "Първите четири се отключват с победа с всеки вид чума на Normal, другите на Mega Brutal. С чийтове няма резултати и постижения.",
       "da": "De første fire låses op ved at vinde med hver pesttype på Normal, de andre på Mega Brutal. Ingen point eller præstationer med snydekoder.",
+      "fi": "Neljä ensimmäistä avautuvat voittamalla jokaisella ruttotyypillä vaikeustasolla Normal, muut tasolla Mega Brutal. Huijausten kanssa ei tule pisteitä eikä saavutuksia.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -5246,6 +5369,7 @@
       "el": "Αλλάζουν μόνο οι σφαίρες. Αστέρια, φεγγάρια και δαίμονες συγκρίνονται σε σύνδεση, οπότε μένουν ανέγγιχτα.",
       "bg": "Могат да се променят само сферите. Звездите, луните и демоните се сравняват онлайн, затова остават недокоснати.",
       "da": "Kun orbs kan ændres. Stjerner, måner og dæmoner sammenlignes online, så de forbliver urørte.",
+      "fi": "Vain manapalloja voi muuttaa. Tähtiä, kuita ja demoneita vertaillaan verkossa, joten niihin ei kosketa.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -5283,6 +5407,7 @@
       "el": "Οι τιμές σε αυτή την αποθήκευση δεν έχουν αποκωδικοποιηθεί ακόμη. Μπορείτε αντί γι’ αυτό να βάλετε μια έτοιμη αποθήκευση από το διαδίκτυο, για παράδειγμα με όλο τον εξοπλισμό.",
       "bg": "Стойностите в този запис още не са разшифровани. Вместо това можете да поставите готов запис от интернет, например с цялата екипировка.",
       "da": "Værdierne i dette gemte spil er ikke afkodet endnu. Du kan i stedet indsætte et færdigt gemt spil fra internettet, for eksempel med alt udstyr.",
+      "fi": "Tämän pelitallennuksen arvoja ei ole vielä selvitetty. Voit sen sijaan ottaa käyttöön valmiin tallennuksen internetistä, esimerkiksi sellaisen, jossa on kaikki varusteet.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -5320,6 +5445,7 @@
       "el": "Αποθηκεύστε πρώτα μία φορά το δικό σας παιχνίδι, και μετά αντικαταστήστε το με μια έτοιμη αποθήκευση. Το αρχείο που τελειώνει σε 00 είναι η αυτόματη αποθήκευση.",
       "bg": "Първо запазете веднъж собствената си игра, после я заменете с готов запис. Файлът, който завършва на 00, е автоматичният запис.",
       "da": "Gem først dit eget spil én gang, og erstat det så med et færdigt gemt spil. Filen, der ender på 00, er den automatiske lagring.",
+      "fi": "Tallenna ensin oma pelisi kerran ja korvaa se sitten valmiilla tallennuksella. Tiedosto, joka päättyy 00, on automaattitallennus.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -5357,6 +5483,7 @@
       "el": "Αυτό το παιχνίδι δεν έχει δικά του cheat. Υπάρχουν μόνο trainer από τρίτους, που αυτή η εφαρμογή δεν προσφέρει.",
       "bg": "Тази игра няма собствени чийтове. Има само тренери от трети страни, които това приложение не предлага.",
       "da": "Dette spil har ingen egne snydekoder. Der findes kun trainere fra tredjeparter, som denne app ikke tilbyder.",
+      "fi": "Tässä pelissä ei ole omia huijauskoodeja. On vain ulkopuolisten trainereita, joita tämä sovellus ei tarjoa.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -5394,6 +5521,7 @@
       "el": "Μερικοί κωδικοί αποκλείουν επιμέρους επιτεύγματα μέχρι να φορτώσετε ξανά μια αποθήκευση.",
       "bg": "Някои кодове блокират отделни постижения, докато не заредите отново запис.",
       "da": "Nogle koder blokerer enkelte præstationer, til du indlæser et gemt spil igen.",
+      "fi": "Jotkin koodit estävät yksittäisiä saavutuksia, kunnes lataat tallennuksen uudelleen.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -5431,6 +5559,7 @@
       "el": "Το άνοιγμα του μενού debug δίνει το σκιώδες επίτευγμα «Cheated cookies taste awful».",
       "bg": "Отварянето на менюто за отстраняване на грешки носи скритото постижение „Cheated cookies taste awful“.",
       "da": "At åbne fejlfindingsmenuen giver skyggepræstationen »Cheated cookies taste awful«.",
+      "fi": "Virheenkorjausvalikon avaaminen tuo varjosaavutuksen ”Cheated cookies taste awful”.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -5468,6 +5597,7 @@
       "el": "Mod",
       "bg": "Модификация",
       "da": "Mod",
+      "fi": "Modi",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -5505,6 +5635,7 @@
       "el": "Εγκατεστημένο: έκδοση {v}",
       "bg": "Инсталирана: версия {v}",
       "da": "Installeret: version {v}",
+      "fi": "Asennettu: versio {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -5542,6 +5673,7 @@
       "el": "Μη εγκατεστημένο",
       "bg": "Не е инсталирана",
       "da": "Ikke installeret",
+      "fi": "Ei asennettu",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -5579,6 +5711,7 @@
       "el": "Νεότερη έκδοση: {v}",
       "bg": "Най-нова версия: {v}",
       "da": "Nyeste version: {v}",
+      "fi": "Uusin versio: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -5616,6 +5749,7 @@
       "el": "Εγκατάσταση mod",
       "bg": "Инсталиране на модификацията",
       "da": "Installer mod",
+      "fi": "Asenna modi",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -5653,6 +5787,7 @@
       "el": "Ενημέρωση mod",
       "bg": "Обновяване на модификацията",
       "da": "Opdater mod",
+      "fi": "Päivitä modi",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -5690,6 +5825,7 @@
       "el": "Αφαίρεση mod",
       "bg": "Премахване на модификацията",
       "da": "Fjern mod",
+      "fi": "Poista modi",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -5727,6 +5863,7 @@
       "el": "Σελίδα έργου",
       "bg": "Страница на проекта",
       "da": "Projektside",
+      "fi": "Projektisivu",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -5764,6 +5901,7 @@
       "el": "Λήψη του «{name}» {v} από το GitHub ({repo}) και εγκατάσταση στο παιχνίδι;",
       "bg": "Изтегляне на „{name}“ {v} от GitHub ({repo}) и инсталиране в играта?",
       "da": "Hent »{name}« {v} fra GitHub ({repo}), og installer det i spillet?",
+      "fi": "Ladataanko ”{name}” {v} GitHubista ({repo}) ja asennetaanko se peliin?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -5801,6 +5939,7 @@
       "el": "Αφαίρεση του «{name}» από το παιχνίδι;",
       "bg": "Премахване на „{name}“ от играта?",
       "da": "Fjern »{name}« fra spillet?",
+      "fi": "Poistetaanko ”{name}” pelistä?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -5838,6 +5977,7 @@
       "el": "Εγκαταστάθηκε. Ξεκινήστε το παιχνίδι και πατήστε {key}.",
       "bg": "Инсталирана. Пуснете играта и натиснете {key}.",
       "da": "Installeret. Start spillet, og tryk på {key}.",
+      "fi": "Asennettu. Käynnistä peli ja paina {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -5875,6 +6015,7 @@
       "el": "Το mod αφαιρέθηκε.",
       "bg": "Модификацията е премахната.",
       "da": "Modden blev fjernet.",
+      "fi": "Modi poistettiin.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -5912,6 +6053,7 @@
       "el": "Ο φάκελος του παιχνιδιού δεν βρέθηκε. Είναι εγκατεστημένο το παιχνίδι;",
       "bg": "Папката на играта не е намерена. Инсталирана ли е играта?",
       "da": "Spilmappen blev ikke fundet. Er spillet installeret?",
+      "fi": "Pelikansiota ei löytynyt. Onko peli asennettu?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -5949,6 +6091,7 @@
       "el": "Αυτό το mod εγκαθίσταται μόνο σε Windows.",
       "bg": "Тази модификация може да се инсталира само на Windows.",
       "da": "Denne mod kan kun installeres på Windows.",
+      "fi": "Tämän modin voi asentaa vain Windowsissa.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -5986,6 +6129,7 @@
       "el": "Περιμένετε …",
       "bg": "Моля, изчакайте …",
       "da": "Vent venligst …",
+      "fi": "Odota hetki …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -6023,6 +6167,7 @@
       "el": "Αναζήτηση νέων εκδόσεων mod στο GitHub όταν ανοίγει ένα παιχνίδι",
       "bg": "Търсене на нови версии на модификациите в GitHub при отваряне на игра",
       "da": "Kig efter nye modversioner på GitHub, når et spil åbnes",
+      "fi": "Etsi modien uusia versioita GitHubista, kun peli avataan",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -6060,6 +6205,7 @@
       "el": "Μενού mod με βοήθημα μνήμης, cheat, δικούς σας κανόνες και γραφικά έως 8K. Παρτίδες με cheat δεν μετρούν ούτε για την κατάταξη ούτε για επιτεύγματα.",
       "bg": "Меню на модификацията с помощ за паметта, чийтове, собствени правила и графика до 8K. Игрите с чийтове не се броят нито за класацията, нито за постижения.",
       "da": "Modmenu med huskehjælp, snydekoder, egne regler og grafik op til 8K. Kørsler med snydekoder tæller hverken for ranglisten eller for præstationer.",
+      "fi": "Modivalikko, jossa on muistiapu, huijauksia, omia sääntöjä ja grafiikkaa 8K:hon asti. Huijausten kanssa pelattuja kierroksia ei lasketa tulostaulukkoon eikä saavutuksiin.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

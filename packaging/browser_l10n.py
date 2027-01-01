@@ -3492,6 +3492,105 @@ Hvad du får efter gebyrer
 Hvad køberen betaler
 Mærker kun fra dette beløb
 Dialekter""",
+    "fi": """Näyttää Steamin sivuilla, mitä tietokoneesi Steam Idle Automation tietää pelistä, ja käynnistää tai pysäyttää sen.
+Käynnissä
+Odottaa
+Tavoite saavutettu
+Jätetty pois
+Tuntia
+Saavutukset
+Käynnistä
+Pysäytä
+Ilmaislistallasi, ei vielä lisätty
+Lisätty ilmaislistasi kautta
+Ei vielä yhteyttä. Napsauta laajennuksen kuvaketta selaimen yläreunassa.
+Ohjelma ei vastaa. Onko se auki, ja onko selainlaajennus otettu käyttöön sen asetuksissa?
+Avain on väärä. Kopioi yhteyskoodi ohjelmasta uudelleen.
+Liian monta väärää avainta. Odota minuutti.
+Ohjelma antaa laajennuksen vain katsella. Voit muuttaa sen ohjelman asetuksissa.
+Olet jättänyt tämän pelin pois ohjelmassa.
+Ohjelmalla ei ole tätä peliä kirjastossaan.
+Se ei onnistunut. Ohjelman loki kertoo enemmän.
+Se ei ole yhteyskoodi. Se näyttää tältä: 8767:siab_…
+Selain ei ole sallinut yhteyttä. Paina ”Yhdistä” uudelleen ja hyväksy.
+Yhteyskoodi
+Ohjelmassa: Asetukset, ”Selainlaajennus”, ”Kopioi”.
+Yhdistä
+Katkaise yhteys
+Yhteydessä versioon $1
+Peliaika
+Käynnistä kaikki
+Pysäytä kaikki
+Käynnissä nyt
+Mitään ei ole käynnissä.
+Valmis ajassa
+Lataa kirjasto uudelleen
+Asetukset
+Missä
+Kaupan pelisivuilla
+Yhteisön ja keräilykorttien sivuilla
+Pienet merkit kuvissa, luetteloissa ja haussa
+Mitä näytetään
+Edistymispalkki
+Painike käynnistämiseen ja pysäyttämiseen
+Onko peli ilmaislistalla
+Lisäasetukset
+Laatikon paikka
+Sivulla
+Oikea alakulma
+Vasen alakulma
+Piilota laatikko, kun tavoite on saavutettu
+Kysy ennen pysäyttämistä
+Kysy ohjelmalta … sekunnin välein
+Luku kuvakkeessa
+Käynnissä olevat pelit
+Vielä avoinna olevat pelit
+Ei mitään
+Merkit luetteloissa
+Kaikille peleille
+Peleille, jotka eivät ole valmiita
+Pysäytetäänkö varmasti?
+Tauolla
+Tallennettu
+Hinta
+Alin hinta
+Alin täällä nähty alkaen $1
+Juuri nyt alimmassa hinnassaan
+$1 yli alimman hinnan
+Hinta ja alin hinta kaupassa
+Hinnat myös omistamillesi peleille
+Korosta enintään … % yli alimman hinnan
+Kauppapaikalla
+Saat palkkioiden jälkeen
+Sinulla on
+Viimeiset 30 päivää
+Viime vuosi
+Vaihteluväli viime vuonna
+Myyty 24 tunnissa
+Esineitä tavaraluettelossasi
+Arvo palkkioiden jälkeen
+Esineitä ilman hintaa
+Ohjelma lukee kortteja …
+Steam haluaa tauon. Jatkuu $1 min kuluttua.
+Steam haluaa tauon. Yritä muutaman minuutin kuluttua uudelleen.
+Ohjelma ei ole kirjautunut Steamin verkkosivustolle.
+Steam ei luettele tälle pelille korttimerkkiä.
+Hae korttien hinnat
+Puuttuu tasoon $1
+ei mitään, sinulla on kaikki kortit
+Puuttuu tasoon $1 asti
+Kortit, joita kukaan ei juuri nyt myy
+Puuttuvat kortit
+Avaa Steamin ostosivu
+Avoinna olevan esineen markkina-arvo
+Pienet arvomerkit kauppapaikan ja tavaraluettelon esineissä
+Tavaraluettelosi arvo tavaraluettelosivulla
+Mitä puuttuvat kortit maksavat merkkisivuilla
+Summa merkeissä
+Mitä saat palkkioiden jälkeen
+Mitä ostaja maksaa
+Merkit vasta tästä summasta alkaen
+Murteet""",
 }
 
 

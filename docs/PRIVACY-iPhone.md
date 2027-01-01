@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -481,3 +481,18 @@ Frågor: <support@rheinwolf.net>
 - Demoen bruger opdigtede data og sender intet.
 
 Spørgsmål: <support@rheinwolf.net>
+
+## iPhone-sovelluksen tietosuojakäytäntö ”SIA: Remote Control”
+
+- Me emme kerää mitään. Meillä ei ole omaa palvelinta, ei tiliä, ei mainoksia eikä seurantaa.
+- Sovellus puhuu suoraan oman tietokoneesi kanssa. Parinmuodostuksen tiedot ja asetukset pysyvät iPhonesi Avainnipussa ja häviävät, kun poistat tietokoneen sovelluksesta.
+- Kamera: vain tietokoneesi QR-koodin lukemiseen. Kuvia ei tallenneta. Paikallinen verkko: vain yhteyteen tietokoneesi kanssa.
+- Äänikomennot: Applen puheentunnistus muuttaa äänesi tekstiksi, iPhonessa tai Applella. Tämä sovellus ei säilytä äänitettä ja lähettää tietokoneellesi vain tekstin.
+- Pelien kuvat tulevat Steamin kuvapalvelimelta, joka näkee IP-osoitteesi ja sen, mitä kuvaa pyydettiin. Voit poistaa kuvat käytöstä ulkoasun asetuksista.
+- Widgetit ja Live-toiminto säilyttävät viimeisimmän tilan ja pienet pelikuvat vain tässä iPhonessa, kunnes poistat sovelluksen. Widget kysyy itse uudet luvut omalta tietokoneeltasi. Sitä varten sovellus antaa sille parinmuodostuksen tiedot tämän iPhonen suojatun Avainnipun kautta.
+- Ilmoitukset ovat valinnaisia. Sovellus kysyy itse uutisia tietokoneeltasi. Vain jos lisäät Applen push-avaimen omaan Cloudflare-postilaatikkoosi, postilaatikko säilyttää tämän iPhonen push-osoitteen ja Apple toimittaa lyhyen yleisen viestin; pelien nimiä siinä ei ole. Erillinen ntfy-sovellus on toinen tapa, ja sillä on omat sääntönsä.
+- Muutosloki ladataan GitHubista, kun avaat sen. GitHub näkee silloin IP-osoitteesi; mitään sinusta tai tietokoneestasi ei lähetetä mukana. Jos asensit sovelluksen tietokoneelta, se kysyy GitHubista myös uusimman version, kun avaat sen asetukset; tämän voi poistaa käytöstä.
+- IP-osoitteiden yleiskatsaus kysyy Cloudflarelta, missä osoitteessa internet näkee tämän iPhonen; mitään muuta ei lähetetä mukana. Oma tietokoneesi saa tämän iPhonen osoitteet, jotta se voi näyttää ne. Molemmat voi poistaa siellä käytöstä.
+- Demo käyttää keksittyjä tietoja eikä lähetä mitään.
+
+Kysymykset: <support@rheinwolf.net>

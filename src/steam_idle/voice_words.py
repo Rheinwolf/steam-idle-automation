@@ -638,6 +638,23 @@ fill: venligst, tak, nu, med det samme, straks, lige, i, med, for, mig, til mig,
 not: ikke, aldrig, ej, start ikke, stop ikke, åbn ikke, lås ikke op
 numbers: en, to, tre, fire, fem, seks, syv, otte, ni, ti, elleve, tolv
 """,
+    "fi": """
+start: käynnistä, käynnistää, käynnistäkää, käynnistys, aloita, aloittaa, aloitetaan, aja, ajaa, pistä päälle, pane päälle, laita päälle, kytke päälle, laita käyntiin, pistä käyntiin, pelaa, pelaamaan, jatka, jatkaa, aktivoi, idlaa, idlata, ota käyttöön
+stop: pysäytä, pysäyttää, pysäyttäkää, lopeta, lopettaa, keskeytä, keskeyttää, sulje, sulkea, sammuta, sammuttaa, laita pois päältä, kytke pois päältä, kytke pois, pidä tauko, tauko, tauota, seis, stop, poista käytöstä
+open: näytä, näytä minulle, avaa, avata, kuinka pitkällä on, miten pitkällä on, tiedot, tiedot pelistä, katso, katsotaan
+all: kaikki, kaiken, kaikkea, kaikki pelit, ihan kaikki, aivan kaikki, jokainen peli, jokaisen pelin, kaikkia pelejä
+playtime: peliaika, peliajan, peliaikaa, tunnit, tunteja, kerää tunteja, tuntien keruu, tuntien kerääminen, idlaus, idlauksen, idlausta
+achievements: saavutukset, saavutuksia, saavutuksien, saavutusten, saavutus, saavutuksen, saavutustila, saavutustilan, trofeet, pokaalit, saavutusten avaaminen, achievement, achievements
+unlock: avaa, avata, avaaminen, avaa lukitus
+free: ilmaispaketit, ilmaispaketteja, ilmaispakettien, ilmaispelit, ilmaispelejä, ilmaiset pelit, ilmaiset paketit, ilmaiset lisenssit, ilmaislisenssit, free packages
+slots: yhtä aikaa, yhtäaikaa, samaan aikaan, samanaikaisesti, samalla kertaa, kerralla, rinnakkain, paikkaa, paikat
+around: pelit, peliä, pelejä, aseta, säädä, muuta, vaihda, laita, pelien määrä, määrä, määräksi, aja, käynnistä
+status: tila, tilanne, mitä on käynnissä, mitä nyt on käynnissä, mitä on nyt käynnissä, mikä on käynnissä, mikä nyt on käynnissä, mitä on meneillään, mitä tapahtuu, miten menee, miten sujuu, kuinka kauan vielä, miten kauan vielä, kauanko vielä, paljonko on jäljellä, kuinka paljon on jäljellä, mitä teet, mitä teet nyt
+reload: lataa kirjasto uudelleen, päivitä kirjasto, lataa kirjasto uusiksi, päivitä pelit, lataa pelit uudelleen
+fill: ole hyvä, ole kiltti, kiitos, nyt, heti, sitten, minun, minulle, mun, peli, pelin, peliä, voitko, voisitko, voisitteko, haluan, haluaisin, tietokoneella, tietokone, tietokoneen, hei, moi, ok, okei, hyvä, ja, niin, jo, että, yksi, on
+not: ei, älä, älkää, en, älä käynnistä, älä pysäytä, älä avaa, ei koskaan
+numbers: yksi, kaksi, kolme, neljä, viisi, kuusi, seitsemän, kahdeksan, yhdeksän, kymmenen, yksitoista, kaksitoista
+""",
 }
 
 

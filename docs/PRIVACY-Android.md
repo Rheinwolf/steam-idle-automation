@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -641,3 +641,23 @@ Frågor: <support@rheinwolf.net>
 - Sletning: fjern pc'en i appen, og dens data på denne telefon er væk. Når appen afinstalleres, slettes alt, hvad den har gemt her.
 
 Spørgsmål: <support@rheinwolf.net>
+
+## Android-sovelluksen tietosuojakäytäntö ”SIA: Remote Control”
+
+- Me emme kerää mitään. Meillä ei ole omaa palvelinta, ei tiliä, ei mainoksia eikä seurantaa.
+- Sovellus puhuu suoraan oman tietokoneesi kanssa, salattuna, ellet poista salausta käytöstä tietokoneella. Parinmuodostuksen tiedot, asetukset ja viestit pysyvät tässä puhelimessa, salattuina Android Keystoren avaimella, eikä niitä oteta varmuuskopioihin.
+- Kamera: vain tietokoneesi QR-koodin lukemiseen. Kuvia ei tallenneta. Paikallinen verkko: vain yhteyteen tietokoneesi kanssa.
+- Äänikomennot: Kuuntelemisen hoitaa puhelimesi puheentunnistus. Tällä sovelluksella ei ole pääsyä mikrofoniin: se saa vain tekstin ja lähettää sen tietokoneellesi. Puhelimesta riippuen sen puheentunnistus voi lähettää äänesi valmistajalleen, esimerkiksi Googlelle. Sovelluksen kytkin pyytää sitä pysymään puhelimessa.
+- Pelien kuvat tulevat Steamin kuvapalvelimelta, joka näkee IP-osoitteesi ja sen, mitä kuvaa pyydettiin. Voit poistaa kuvat käytöstä ulkoasun asetuksista.
+- Ilmoitukset ovat valinnaisia. Sovellus pitää niitä varten omaa yhteyttä tietokoneeseesi, ilman Googlen push-palvelua. Erillinen ntfy-sovellus on toinen tapa, ja sillä on omat sääntönsä.
+- Aloitusnäytön widget kysyy itse uudet luvut omalta tietokoneeltasi ja säilyttää viimeisimmät salattuina tässä puhelimessa. Kuka tahansa, joka näkee aloitusnäyttösi, näkee myös ne; tietokoneen nimen voi piilottaa.
+- Vertailu Steam-kavereihin näyttää nimet ja tunnit, jotka oma tietokoneesi luki Steamistä, missä kaikki voivat nähdä ne. Ne saapuvat tähän puhelimeen vain salattua yhteyttä pitkin, eikä niitä tallenneta tänne. Voit poistaa tämän käytöstä tietokoneella.
+- Saavutusten vertailu näyttää Steam-kavereiden nimet sekä sen, mitkä saavutukset he avasivat ja milloin, jälleen vain niin kuin oma tietokoneesi luki ne Steamistä. Tiedot saapuvat tähän puhelimeen vain salattua yhteyttä pitkin, eikä niitä tallenneta tänne. Sillä on oma kytkimensä tietokoneella.
+- Oma tietokoneesi saa tämän puhelimen nimen, mallin, Android-version ja tietoturvapäivityksen päivämäärän sekä sovelluksen version, jotta erotat puhelimesi toisistaan.
+- Laitteidesi väliset viestit ovat päästä päähän salattuja. Jos otat käyttöön oman Cloudflare-postilaatikon, sen läpi kulkee vain suljettua dataa; Cloudflare näkee internetosoitteet, ajan ja koon, mutta ei sisältöä.
+- Muutosloki ladataan GitHubista, kun avaat sen. GitHub näkee silloin IP-osoitteesi; mitään sinusta tai tietokoneestasi ei lähetetä mukana. GitHubista ladattu versio kysyy sieltä myös uusimman version, minkä voi poistaa käytöstä; Google Playn versio ei kysy.
+- IP-osoitteiden yleiskatsaus kysyy Cloudflarelta, missä osoitteessa internet näkee tämän puhelimen; mitään muuta ei lähetetä mukana. Oma tietokoneesi saa tämän puhelimen osoitteet, jotta se voi näyttää ne. Molemmat voi poistaa siellä käytöstä.
+- Demo käyttää keksittyjä tietoja eikä lähetä mitään.
+- Poistaminen: poista tietokone sovelluksesta, niin sen tiedot häviävät tästä puhelimesta. Sovelluksen asennuksen poistaminen poistaa kaiken, mitä se on tallentanut tänne.
+
+Kysymykset: <support@rheinwolf.net>

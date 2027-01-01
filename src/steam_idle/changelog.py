@@ -30,7 +30,7 @@ FILES = {SHARED: "CHANGELOG.md", "python": "CHANGELOG-Python.md", "flutter": "CH
 LAST_FLUTTER = "2.2.8"                      # up to this version there was a second program for the PC
 # Languages the changelogs are translated into, everybody else reads them in English.
 LANGUAGES = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id",
-             "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el", "bg", "da")
+             "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el", "bg", "da", "fi")
 CACHE_FILE = "changelog_cache.json"         # a document in steam_cache.db since v2.1.3; an old file is taken over once
 MAX_BYTES = 4 * 1024 * 1024
 COUNT = 2           # every version was numbered again after v5.5.2 (v5.4.0 became v3.0.2): 2 = the count of today

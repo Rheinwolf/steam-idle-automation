@@ -1767,6 +1767,56 @@ Hvad skal pc'en gøre?
 Jeg forstod ikke »{0}«.
 Kommando til {0}
 """,
+    "fi": """
+Äänikomento
+Sano, mitä tietokoneen pitäisi tehdä
+Esimerkiksi
+Käynnistä {0}
+Pysäytä {0}
+Pysäytä kaikki
+Käynnistä peliaika
+12 peliä yhtä aikaa
+Näytä {0}
+Kauanko vielä?
+Puhu
+Puhu uudelleen
+Tai kirjoita se
+Kuultu
+Kuuntelen …
+Pelejä yhtä aikaa: {0}
+Näytä {0}
+En ymmärtänyt tuota.
+Vai tarkoititko
+On jo käynnissä.
+Ei ole juuri nyt käynnissä.
+Tämä peli on poissuljettu. Se ei käynnisty, ennen kuin sallit sen taas tietokoneella.
+Tee se
+Suoritetaan {0} s:n kuluttua
+Tässä puhelimessa ei ole puheentunnistusta. Voit kirjoittaa komennon sen sijaan.
+En kuullut mitään. Yritä uudelleen.
+Sovellus ei saa käyttää mikrofonia tai puheentunnistusta. Voit sallia molemmat iPhonen asetuksissa tai kirjoittaa komennon.
+Mikrofonipainike yleiskatsauksessa
+Ennen kuin komento suoritetaan
+Kysy aina
+Odota 3 sekuntia, sitten suorita
+Kysy vain, kun on epävarmaa
+Saavutusten avaaminen kysyy aina, koska sitä ei voi perua.
+Kuuntele heti, kun sivu aukeaa
+Kieli, jota puhut
+Kuten sovellus
+Tunnista puhelimessa, jos mahdollista
+Silloin äänesi pysyy puhelimessa. Se voi ymmärtää hieman vähemmän, ja kieli on ladattava sinne.
+Kuuntelemisen hoitaa puhelimesi puheentunnistus. Tällä sovelluksella ei ole pääsyä mikrofoniin: se saa vain tekstin ja lähettää sen tietokoneellesi.
+Applen puheentunnistus muuttaa äänesi tekstiksi, iPhonessa tai Applella. Tämä sovellus ei säilytä äänitettä ja lähettää tietokoneellesi vain tekstin.
+Sovellus kuuntelee, kun sanot komennon tietokoneellesi. Se ei säilytä äänitettä.
+Puhuttu komentosi muutetaan tekstiksi, jotta tietokoneesi voi ymmärtää sen.
+Äänikomento
+Sano tai kirjoita, mitä tietokoneen pitäisi tehdä, esimerkiksi ”Käynnistä Portal 2”. Se kysyy ennen suorittamista.
+Komento
+Mitä tietokoneen pitäisi tehdä?
+En ymmärtänyt: ”{0}”.
+Komento sovellukselle {0}
+""",
 }
 
 

@@ -66,7 +66,7 @@ object Voice {
     val languages = linkedMapOf(
         "en" to "en-US", "de" to "de-DE", "fr" to "fr-FR", "es" to "es-ES", "it" to "it-IT", "pt-BR" to "pt-BR", "nl" to "nl-NL", "pl" to "pl-PL", "ru" to "ru-RU",
         "uk" to "uk-UA", "tr" to "tr-TR", "ja" to "ja-JP", "zh-CN" to "zh-CN", "zh-TW" to "zh-TW", "ko" to "ko-KR", "ar" to "ar-SA", "hi" to "hi-IN",
-        "id" to "id-ID", "vi" to "vi-VN", "th" to "th-TH", "bn" to "bn-BD", "ur" to "ur-PK", "es-419" to "es-MX", "pt-PT" to "pt-PT", "ms" to "ms-MY", "cs" to "cs-CZ", "hu" to "hu-HU", "ro" to "ro-RO", "sv" to "sv-SE", "el" to "el-GR", "bg" to "bg-BG", "da" to "da-DK",
+        "id" to "id-ID", "vi" to "vi-VN", "th" to "th-TH", "bn" to "bn-BD", "ur" to "ur-PK", "es-419" to "es-MX", "pt-PT" to "pt-PT", "ms" to "ms-MY", "cs" to "cs-CZ", "hu" to "hu-HU", "ro" to "ro-RO", "sv" to "sv-SE", "el" to "el-GR", "bg" to "bg-BG", "da" to "da-DK", "fi" to "fi-FI",
     )
     /** When a command runs: `always` after a tap, `soon` by itself after [WAIT] seconds, `unsure` at once unless the PC has doubts. */
     val asks = listOf("always", "soon", "unsure")

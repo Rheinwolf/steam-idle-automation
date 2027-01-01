@@ -9,7 +9,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 |---|---|---|
 | `api_key` | tom | Steam Web API-nøgle (valgfri, 32 tegn) |
 | `steam_id` | auto | dit 17-cifrede SteamID64 |
-| `language` | auto | programmets sprog: tom = systemets sprog (ellers engelsk), eller et af `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da`; gælder efter en genstart (1.4.0) |
+| `language` | auto | programmets sprog: tom = systemets sprog (ellers engelsk), eller et af `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi`; gælder efter en genstart (1.4.0) |
 | `language_autofetch` | til | Hent manglende sprog automatisk. Det valgte sprog, et, der er forældet efter en opdatering, og sproget på en telefon, der spørger. Uden dette kun, når du siger det. (3.6.0) |
 | `setup_show` | `first` | Vis opsætningsassistenten: `first` (Kun første gang), `always` (Ved hver start), `never` (Aldrig). Den gennemgår de vigtigste indstillinger trin for trin. Efter en start sammen med computeren eller en opdatering åbner den aldrig af sig selv. (2.9.1) |
 | `steam_path` | auto | Steam-mappe |

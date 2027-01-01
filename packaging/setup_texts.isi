@@ -16,6 +16,7 @@ Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "ro"; MessagesFile: "compiler:Default.isl,setup_languages\ro.isl"
+Name: "fi"; MessagesFile: "compiler:Default.isl,compiler:Languages\Finnish.isl"
 Name: "sv"; MessagesFile: "compiler:Default.isl,compiler:Languages\Swedish.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
@@ -471,6 +472,35 @@ ro.UpdateLine=Actualizează %1 → %2
 ro.UpdateReady=Programul instalat va fi actualizat în folderul lui actual. Setările și progresul tău rămân așa cum sunt.
 ro.UpdateSame=Reinstalează %1
 ro.UpdateTasksLabel=Bifat: scurtătura de pe desktop rămâne (sau este creată). Nebifat: este eliminată.
+fi.SetupCode=fi
+fi.DesignCopied=%1 tiedostoa kopioitu
+fi.DesignCopiedOne=1 tiedosto kopioitu
+fi.Failed=%1 – asennus ei onnistunut (koodi %2).%n%nTarkemmin: %3
+fi.Installing=Asennetaan %1 …
+fi.KeepDesktopIcon=Säilytä työpöydän pikakuvake
+fi.LanguagesHint=Mitä kieliä ohjelman pitäisi osata?
+fi.LanguagesMemo=Kielet:
+fi.LanguagesText=Windowsisi kieli on valittuna. Englanti on aina mukana. Muut voit lisätä myöhemmin ohjelman asetuksissa.
+fi.LanguagesTitle=Kielet
+fi.LaunchPython=Käynnistä Steam Idle Automation
+fi.MemoArch=Koontiversio tälle tietokoneelle: %1
+fi.MemoFolder=kansio
+fi.MemoIconAdd=Työpöydän pikakuvake: luodaan
+fi.MemoIconKeep=Työpöydän pikakuvake: säilyy
+fi.MemoIconRemove=Työpöydän pikakuvake: poistetaan
+fi.MemoNew=uusi asennus
+fi.MemoSame=asenna %1 uudelleen
+fi.MemoTitle=Ohjelma:
+fi.MemoUpdate=päivitys %1 → %2
+fi.SiaRunningAsk=%1 on juuri nyt käynnissä.%n%nPäivitystä varten asennusohjelman on ensin suljettava se. Parhaillaan idlaavat pelit pysäytetään; asetuksesi ja edistymisesi pysyvät tallessa.%n%nSuljetaanko se nyt ja jatketaan?
+fi.SiaRunningCancelled=Asennus peruttiin. Mitään ei muutettu.
+fi.SiaRunningFailed=%1 – sulkeminen ei onnistunut.%n%nSulje se itse ja käynnistä asennusohjelma uudelleen.
+fi.UpdateCaption=Päivitys
+fi.UpdateFolder=Kansio:
+fi.UpdateLine=Päivitys %1 → %2
+fi.UpdateReady=Asennettu ohjelma päivitetään nykyisessä kansiossaan. Asetuksesi ja edistymisesi pysyvät ennallaan.
+fi.UpdateSame=Asenna %1 uudelleen
+fi.UpdateTasksLabel=Valittuna: työpöydän pikakuvake säilyy (tai luodaan). Ei valittuna: se poistetaan.
 sv.SetupCode=sv
 sv.DesignCopied=%1 filer kopierade
 sv.DesignCopiedOne=1 fil kopierad

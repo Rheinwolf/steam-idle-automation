@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Näyttää Steamin sivuilla, mitä tietokoneesi Steam Idle Automation tietää pelistä, ja käynnistää tai pysäyttää sen."
+ },
+ "running": {
+  "message": "Käynnissä"
+ },
+ "waiting": {
+  "message": "Odottaa"
+ },
+ "done": {
+  "message": "Tavoite saavutettu"
+ },
+ "excluded": {
+  "message": "Jätetty pois"
+ },
+ "hours": {
+  "message": "Tuntia"
+ },
+ "ach": {
+  "message": "Saavutukset"
+ },
+ "start": {
+  "message": "Käynnistä"
+ },
+ "stop": {
+  "message": "Pysäytä"
+ },
+ "free_wait": {
+  "message": "Ilmaislistallasi, ei vielä lisätty"
+ },
+ "free_done": {
+  "message": "Lisätty ilmaislistasi kautta"
+ },
+ "not_linked": {
+  "message": "Ei vielä yhteyttä. Napsauta laajennuksen kuvaketta selaimen yläreunassa."
+ },
+ "offline": {
+  "message": "Ohjelma ei vastaa. Onko se auki, ja onko selainlaajennus otettu käyttöön sen asetuksissa?"
+ },
+ "e_key": {
+  "message": "Avain on väärä. Kopioi yhteyskoodi ohjelmasta uudelleen."
+ },
+ "e_locked": {
+  "message": "Liian monta väärää avainta. Odota minuutti."
+ },
+ "e_control": {
+  "message": "Ohjelma antaa laajennuksen vain katsella. Voit muuttaa sen ohjelman asetuksissa."
+ },
+ "e_excluded": {
+  "message": "Olet jättänyt tämän pelin pois ohjelmassa."
+ },
+ "e_unknown": {
+  "message": "Ohjelmalla ei ole tätä peliä kirjastossaan."
+ },
+ "e_failed": {
+  "message": "Se ei onnistunut. Ohjelman loki kertoo enemmän."
+ },
+ "e_code": {
+  "message": "Se ei ole yhteyskoodi. Se näyttää tältä: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Selain ei ole sallinut yhteyttä. Paina ”Yhdistä” uudelleen ja hyväksy."
+ },
+ "code": {
+  "message": "Yhteyskoodi"
+ },
+ "code_help": {
+  "message": "Ohjelmassa: Asetukset, ”Selainlaajennus”, ”Kopioi”."
+ },
+ "connect": {
+  "message": "Yhdistä"
+ },
+ "disconnect": {
+  "message": "Katkaise yhteys"
+ },
+ "connected": {
+  "message": "Yhteydessä versioon $1"
+ },
+ "playtime": {
+  "message": "Peliaika"
+ },
+ "start_all": {
+  "message": "Käynnistä kaikki"
+ },
+ "stop_all": {
+  "message": "Pysäytä kaikki"
+ },
+ "active": {
+  "message": "Käynnissä nyt"
+ },
+ "none": {
+  "message": "Mitään ei ole käynnissä."
+ },
+ "eta": {
+  "message": "Valmis ajassa"
+ },
+ "reload": {
+  "message": "Lataa kirjasto uudelleen"
+ },
+ "settings": {
+  "message": "Asetukset"
+ },
+ "o_where": {
+  "message": "Missä"
+ },
+ "o_store": {
+  "message": "Kaupan pelisivuilla"
+ },
+ "o_community": {
+  "message": "Yhteisön ja keräilykorttien sivuilla"
+ },
+ "o_lists": {
+  "message": "Pienet merkit kuvissa, luetteloissa ja haussa"
+ },
+ "o_what": {
+  "message": "Mitä näytetään"
+ },
+ "o_progress": {
+  "message": "Edistymispalkki"
+ },
+ "o_button": {
+  "message": "Painike käynnistämiseen ja pysäyttämiseen"
+ },
+ "o_free": {
+  "message": "Onko peli ilmaislistalla"
+ },
+ "o_adv": {
+  "message": "Lisäasetukset"
+ },
+ "o_place": {
+  "message": "Laatikon paikka"
+ },
+ "p_page": {
+  "message": "Sivulla"
+ },
+ "p_right": {
+  "message": "Oikea alakulma"
+ },
+ "p_left": {
+  "message": "Vasen alakulma"
+ },
+ "o_hide_done": {
+  "message": "Piilota laatikko, kun tavoite on saavutettu"
+ },
+ "o_confirm": {
+  "message": "Kysy ennen pysäyttämistä"
+ },
+ "o_refresh": {
+  "message": "Kysy ohjelmalta … sekunnin välein"
+ },
+ "o_badge": {
+  "message": "Luku kuvakkeessa"
+ },
+ "b_running": {
+  "message": "Käynnissä olevat pelit"
+ },
+ "b_open": {
+  "message": "Vielä avoinna olevat pelit"
+ },
+ "b_off": {
+  "message": "Ei mitään"
+ },
+ "o_signs": {
+  "message": "Merkit luetteloissa"
+ },
+ "s_all": {
+  "message": "Kaikille peleille"
+ },
+ "s_open": {
+  "message": "Peleille, jotka eivät ole valmiita"
+ },
+ "sure": {
+  "message": "Pysäytetäänkö varmasti?"
+ },
+ "paused": {
+  "message": "Tauolla"
+ },
+ "saved": {
+  "message": "Tallennettu"
+ },
+ "price": {
+  "message": "Hinta"
+ },
+ "low_ever": {
+  "message": "Alin hinta"
+ },
+ "low_seen": {
+  "message": "Alin täällä nähty alkaen $1"
+ },
+ "low_now": {
+  "message": "Juuri nyt alimmassa hinnassaan"
+ },
+ "above": {
+  "message": "$1 yli alimman hinnan"
+ },
+ "o_price": {
+  "message": "Hinta ja alin hinta kaupassa"
+ },
+ "o_price_owned": {
+  "message": "Hinnat myös omistamillesi peleille"
+ },
+ "o_price_near": {
+  "message": "Korosta enintään … % yli alimman hinnan"
+ },
+ "m_price": {
+  "message": "Kauppapaikalla"
+ },
+ "m_net": {
+  "message": "Saat palkkioiden jälkeen"
+ },
+ "m_owned": {
+  "message": "Sinulla on"
+ },
+ "m_month": {
+  "message": "Viimeiset 30 päivää"
+ },
+ "m_year": {
+  "message": "Viime vuosi"
+ },
+ "m_range": {
+  "message": "Vaihteluväli viime vuonna"
+ },
+ "m_sold": {
+  "message": "Myyty 24 tunnissa"
+ },
+ "m_pieces": {
+  "message": "Esineitä tavaraluettelossasi"
+ },
+ "m_worth": {
+  "message": "Arvo palkkioiden jälkeen"
+ },
+ "m_unpriced": {
+  "message": "Esineitä ilman hintaa"
+ },
+ "c_reading": {
+  "message": "Ohjelma lukee kortteja …"
+ },
+ "c_wait": {
+  "message": "Steam haluaa tauon. Jatkuu $1 min kuluttua."
+ },
+ "c_limit": {
+  "message": "Steam haluaa tauon. Yritä muutaman minuutin kuluttua uudelleen."
+ },
+ "c_login": {
+  "message": "Ohjelma ei ole kirjautunut Steamin verkkosivustolle."
+ },
+ "c_none": {
+  "message": "Steam ei luettele tälle pelille korttimerkkiä."
+ },
+ "c_read": {
+  "message": "Hae korttien hinnat"
+ },
+ "c_next": {
+  "message": "Puuttuu tasoon $1"
+ },
+ "c_all": {
+  "message": "ei mitään, sinulla on kaikki kortit"
+ },
+ "c_full": {
+  "message": "Puuttuu tasoon $1 asti"
+ },
+ "c_nowhere": {
+  "message": "Kortit, joita kukaan ei juuri nyt myy"
+ },
+ "c_list": {
+  "message": "Puuttuvat kortit"
+ },
+ "c_open": {
+  "message": "Avaa Steamin ostosivu"
+ },
+ "o_market": {
+  "message": "Avoinna olevan esineen markkina-arvo"
+ },
+ "o_market_signs": {
+  "message": "Pienet arvomerkit kauppapaikan ja tavaraluettelon esineissä"
+ },
+ "o_inventory": {
+  "message": "Tavaraluettelosi arvo tavaraluettelosivulla"
+ },
+ "o_cards": {
+  "message": "Mitä puuttuvat kortit maksavat merkkisivuilla"
+ },
+ "o_market_amount": {
+  "message": "Summa merkeissä"
+ },
+ "a_net": {
+  "message": "Mitä saat palkkioiden jälkeen"
+ },
+ "a_price": {
+  "message": "Mitä ostaja maksaa"
+ },
+ "o_market_from": {
+  "message": "Merkit vasta tästä summasta alkaen"
+ },
+ "o_dialect": {
+  "message": "Murteet"
+ }
+}

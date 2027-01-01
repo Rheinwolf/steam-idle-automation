@@ -8,6 +8,11 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.9.6] – 2027-01-02
+
+### Novo – Novo idioma: finlandês
+- **Completo desde o primeiro dia:** a aplicação para o PC, os dois instaladores, as duas apps de telemóvel com os comandos de voz, a extensão do navegador, os plugins, a página inicial, o wiki e todos os registos de alterações antigos. São agora 33 idiomas.
+
 ## [3.9.5] – 2027-01-01
 
 ### Novo – Novo idioma: dinamarquês
