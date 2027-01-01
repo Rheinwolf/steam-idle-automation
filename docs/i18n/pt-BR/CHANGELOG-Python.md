@@ -4,6 +4,20 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.8.4] – 2027-01-01
+
+### Novo – Você escolhe quantos pacotes aleatórios são testados após uma recusa
+- **Pacotes aleatórios a testar após uma recusa:** depois de uma recusa decidem 1, 2, 3, 5 ou 10 pacotes aleatórios, ou quantos forem precisos até um funcionar. O padrão é 2. Fica nas configurações dos pacotes grátis.
+- **Uma opção em vez de três:** “Até um funcionar” também continua tentando durante a pausa, com intervalos cada vez maiores, de 1 a 10 minutos, e sempre com outro pacote. Ela substitui o antigo teste durante a espera, o intervalo dele e o pulo automático após falhas.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Corrigido – Um pacote recusado não segura mais todos os outros pacotes grátis
+- **A fila anda de novo:** quando a Steam recusava um pacote, o programa perguntava o motivo uma segunda vez, caía em uma página de login e achava que era o limite de ativações da Steam. Agora vale a primeira resposta da Steam. Depois de uma recusa, dois pacotes aleatórios decidem: se um passar, só o recusado é descartado; se não, o programa faz uma pausa. Cada verificação sorteia outros.
+- **As palavras da Steam estão de volta:** o pacote mostra o que a Steam realmente disse. Se faltar o produto base, o pacote vai na hora para os pulados, sem pausa.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

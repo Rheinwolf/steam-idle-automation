@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | বন্ধ | সীমিত করুন |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | চালু / চালু / চালু / বন্ধ | 🔄 আবার লোডের ডায়ালগ: কী মোছা হবে (শেষ পছন্দটা মনে থাকে) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam-এর সক্রিয়করণের সীমা |
-| `free_max_item_rejections` | 3 | N বার না বলার পর নিজে থেকে বাদ, 0 = কখনও না |
+| `free_random_checks` | 2 | প্রত্যাখ্যানের পর যে এলোমেলো প্যাকেজগুলো ঠিক করে, 0 = একটি সফল না হওয়া পর্যন্ত |
 | `free_request_delay` | 1.5 | দুই অনুরোধের মাঝে সেকেন্ড |
 | `free_include_playtests` / `free_playtest_request` | বন্ধ / বন্ধ | প্লেটেস্টও একটা ধরন; বন্ধ প্লেটেস্টে প্রবেশের অনুরোধ করে |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / বন্ধ / চালু | সর্বনিম্ন রেটিং %-এ, রিভিউর সর্বনিম্ন সংখ্যা, রিভিউ নেই এমন টাইটেল রাখুন, মূল গেমের রেটিং ব্যবহার করুন |

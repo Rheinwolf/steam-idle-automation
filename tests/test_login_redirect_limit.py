@@ -1,4 +1,4 @@
-"""1.0.5: a login redirect while the login is valid is Steam's activation limit, not an expired session."""
+"""A login page while the login is valid is no expired session, and no proof of the activation limit either (v3.8.3)."""
 import unittest
 from unittest import mock
 
@@ -16,10 +16,10 @@ class LoginRedirectLimitTests(unittest.TestCase):
                 mock.patch.object(fp, "verify_session", return_value=(verify_ok, "x")):
             return fp.claim_free_license(123, _Sess())
 
-    def test_logged_in_but_redirected_is_rate_limit(self):
+    def test_logged_in_but_redirected_lets_random_packages_decide(self):
         st, det = self._run([(fp.CLAIM_AUTH_ERROR, "HTTP 200 (login required)")] * 2)
-        self.assertEqual(st, fp.CLAIM_RATE_LIMITED)
-        self.assertIn("activation limit", det)
+        self.assertEqual(st, fp.CLAIM_ERROR)        # unexplained: two random packages tell a limit from a dead package
+        self.assertEqual(det, fp.LOGIN_REDIRECT_DETAIL)
 
     def test_really_logged_out_stays_auth_error(self):
         st, _ = self._run([(fp.CLAIM_AUTH_ERROR, "HTTP 200 (login required)")], verify_ok=False)

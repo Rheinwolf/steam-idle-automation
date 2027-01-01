@@ -104,7 +104,7 @@ Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). L
 
 ## Erreurs expliquées
 
-Chaque réponse de Steam (les 84 codes de résultat d'achat) est affichée en clair, groupée (limite, déjà possédé, blocage régional, …). **HTTP 403 avec une connexion valide** = ce paquet est bloqué, il est ignoré. Après 3 refus confirmés, un paquet est ignoré automatiquement (`free_max_item_rejections`). Clic droit › *Ignorer* / *Réessayer* à la main.
+Chaque réponse de Steam (les 84 codes de résultat d'achat) est affichée en clair, groupée (limite, déjà possédé, blocage régional, …). **HTTP 403 avec une connexion valide** = ce paquet est bloqué, il est ignoré. Si un paquet est refusé, d’autres pris au hasard décident (`free_random_checks`, 2 par défaut) : si l’un passe, le paquet refusé est ignoré, sinon le programme fait une pause. Clic droit › *Ignorer* / *Réessayer* à la main.
 
 **Pas d'internet (0.8.9) :** si Steam est totalement injoignable, cela ne compte pas comme un refus. Le programme affiche *Pas d'internet*, attend le retour de la connexion puis réessaie le même paquet. Une coupure ne déclenche donc jamais de pause ni d'ignorance automatique.
 

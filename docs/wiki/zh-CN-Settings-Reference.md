@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | 关 | 缩小范围 |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | 开 / 开 / 开 / 关 | 🔄 重新加载对话框：要清除的内容（记住上次的选择） |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的激活限制 |
-| `free_max_item_rejections` | 3 | 被拒 N 次后自动跳过，0 = 从不 |
+| `free_random_checks` | 2 | 被拒绝后用来判断的随机礼包数，0 = 直到有一个成功 |
 | `free_request_delay` | 1.5 | 请求之间的秒数 |
 | `free_include_playtests` / `free_playtest_request` | 关 / 关 | Playtest 作为类型；申请封闭 Playtest 的访问 |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / 关 / 开 | 最低评价（%）、最少评测数、保留没有评测的条目、使用本体游戏的评价 |

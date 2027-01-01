@@ -489,7 +489,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `free_only_wishlist` / `free_only_promos` | no | restringere |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | sì / sì / sì / no | Finestra 🔄 Ricarica: cosa viene cancellato (l'ultima scelta viene ricordata) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite di attivazioni di Steam |
-| `free_max_item_rejections` | 3 | salta dopo N rifiuti, 0 = mai |
+| `free_random_checks` | 2 | pacchetti a caso che decidono dopo un rifiuto, 0 = finché uno funziona |
 | `free_request_delay` | 1,5 | secondi tra le richieste |
 | `free_include_playtests` / `free_playtest_request` | no / no | playtest come tipo; chiedere l'accesso a quelli chiusi |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / no / sì | valutazione minima in %, numero minimo di recensioni, tenere i titoli senza recensioni, usare la valutazione del gioco base |

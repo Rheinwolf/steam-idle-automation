@@ -4,6 +4,20 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.8.4] – 2027-01-01
+
+### Yeni – Bir retten sonra kaç rastgele paketin deneneceğini siz ayarlıyorsunuz
+- **Bir retten sonra denenecek rastgele paketler:** bir retten sonra 1, 2, 3, 5 veya 10 rastgele paket ya da biri geçene kadar gerektiği kadarı karar verir. Varsayılan 2’dir. Ücretsiz paket ayarlarında bulunur.
+- **Üç yerine tek ayar:** “Biri geçene kadar” ara sırasında da 1 ila 10 dakika arasında giderek uzayan aralıklarla ve her seferinde başka bir paketle denemeyi sürdürür. Bekleme sırasındaki eski testin, onun aralığının ve hatalardan sonra otomatik atlamanın yerini alır.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Düzeltildi – Reddedilen tek bir paket artık diğer tüm ücretsiz paketleri bekletmiyor
+- **Sıra yeniden ilerliyor:** Steam bir paketi reddettiğinde program nedenini ikinci kez soruyor, bir giriş sayfasına düşüyor ve bunu Steam’in etkinleştirme sınırı sanıyordu. Artık Steam’in ilk yanıtı geçerli. Bir retten sonra rastgele iki paket karar veriyor: biri geçerse yalnızca reddedilen paket eleniyor, geçmezse program ara veriyor. Her denetim başka paketler çekiyor.
+- **Steam’in kendi sözleri geri döndü:** pakette Steam’in gerçekte ne dediği yazıyor. Temel ürün eksikse paket ara verilmeden hemen atlananlara taşınıyor.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

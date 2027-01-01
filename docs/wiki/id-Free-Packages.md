@@ -104,7 +104,7 @@ Steam mengizinkan sekitar **30 aktivasi per 90 menit** (jendela berjalan). Progr
 
 ## Penjelasan galat
 
-Setiap jawaban Steam (semua 84 kode hasil pembelian) ditampilkan dengan kata-kata sederhana, dikelompokkan (batas, sudah dimiliki, kunci wilayah, …). **HTTP 403 dengan login yang valid** = paket ini diblokir dan dilewati. Setelah 3 penolakan yang dipastikan, satu paket dilewati otomatis (`free_max_item_rejections`). Klik kanan › *Lewati* / *Coba lagi* secara manual.
+Setiap jawaban Steam (semua 84 kode hasil pembelian) ditampilkan dengan kata-kata sederhana, dikelompokkan (batas, sudah dimiliki, kunci wilayah, …). **HTTP 403 dengan login yang valid** = paket ini diblokir dan dilewati. Jika sebuah paket ditolak, paket acak lain yang menentukan (`free_random_checks`, bawaan 2): jika satu lolos, paket yang ditolak dilewati; jika tidak, program berhenti sejenak. Klik kanan › *Lewati* / *Coba lagi* secara manual.
 
 **Tidak ada internet (0.8.9):** kalau Steam sama sekali tidak bisa dijangkau, itu tidak dihitung sebagai penolakan. Program menampilkan *Tidak ada internet*, menunggu sampai koneksinya kembali, lalu mencoba lagi paket yang sama. Jadi gangguan tidak pernah memicu masa jeda atau pelewatan otomatis.
 

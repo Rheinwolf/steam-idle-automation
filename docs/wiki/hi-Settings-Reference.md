@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | बंद | दायरा सीमित करें |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | चालू / चालू / चालू / बंद | 🔄 रीलोड डायलॉग: क्या मिटता है (पिछला चुनाव याद रहता है) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam की एक्टिवेशन सीमा |
-| `free_max_item_rejections` | 3 | N इनकार के बाद अपने-आप छोड़ें, 0 = कभी नहीं |
+| `free_random_checks` | 2 | ठुकराए जाने के बाद फ़ैसला करने वाले रैंडम पैकेज, 0 = जब तक एक न चल जाए |
 | `free_request_delay` | 1.5 | अनुरोधों के बीच सेकंड |
 | `free_include_playtests` / `free_playtest_request` | बंद / बंद | प्रकार के रूप में प्लेटेस्ट; बंद वालों का एक्सेस माँगें |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / बंद / चालू | % में न्यूनतम रेटिंग, समीक्षाओं की न्यूनतम संख्या, बिना समीक्षा वाले टाइटल रखें, मूल गेम की रेटिंग लें |

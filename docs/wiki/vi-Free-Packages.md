@@ -104,7 +104,7 @@ Steam cho phép khoảng **30 lượt kích hoạt mỗi 90 phút** (cửa sổ 
 
 ## Giải thích các lỗi
 
-Mọi câu trả lời của Steam (cả 84 mã kết quả mua hàng) được hiện bằng lời dễ hiểu, chia theo nhóm (giới hạn, đã sở hữu, khóa khu vực, …). **HTTP 403 với lần đăng nhập hợp lệ** = gói này bị chặn, nó được bỏ qua. Sau 3 lần từ chối đã xác nhận, một gói lẻ tự động được bỏ qua (`free_max_item_rejections`). Bấm chuột phải › *Bỏ qua* / *Thử lại* để tự làm bằng tay.
+Mọi câu trả lời của Steam (cả 84 mã kết quả mua hàng) được hiện bằng lời dễ hiểu, chia theo nhóm (giới hạn, đã sở hữu, khóa khu vực, …). **HTTP 403 với lần đăng nhập hợp lệ** = gói này bị chặn, nó được bỏ qua. Nếu một gói bị từ chối, các gói ngẫu nhiên khác sẽ quyết định (`free_random_checks`, mặc định 2): nếu một gói được thêm, gói bị từ chối được bỏ qua, nếu không thì chương trình tạm nghỉ. Bấm chuột phải › *Bỏ qua* / *Thử lại* để tự làm bằng tay.
 
 **Không có internet (0.8.9):** nếu hoàn toàn không liên lạc được với Steam, việc này không bị tính là từ chối. Chương trình hiện *Không có internet*, chờ đến khi có kết nối trở lại rồi thử lại đúng gói đó. Vì vậy mất mạng không bao giờ gây ra thời gian nghỉ chờ hay tự động bỏ qua.
 

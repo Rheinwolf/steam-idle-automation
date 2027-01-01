@@ -104,7 +104,7 @@ A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O
 
 ## Erros explicados
 
-Cada resposta da Steam (os 84 códigos de resultado de compra) aparece em linguagem simples, agrupada (limite, já possui, bloqueio regional, …). **HTTP 403 com login válido** = pacote bloqueado, é pulado. Após 3 recusas confirmadas, um pacote é pulado automaticamente (`free_max_item_rejections`). Clique direito › *Pular* / *Tentar de novo* à mão.
+Cada resposta da Steam (os 84 códigos de resultado de compra) aparece em linguagem simples, agrupada (limite, já possui, bloqueio regional, …). **HTTP 403 com login válido** = pacote bloqueado, é pulado. Se um pacote é recusado, outros aleatórios decidem (`free_random_checks`, padrão 2): se um passar, o recusado é pulado; se não, o programa faz uma pausa. Clique direito › *Pular* / *Tentar de novo* à mão.
 
 **Sem internet (0.8.9):** se a Steam não puder ser alcançada, isso não conta como recusa. O programa mostra *Sem internet*, espera a conexão voltar e tenta o mesmo pacote de novo. Uma queda nunca causa pausa nem pulo automático.
 

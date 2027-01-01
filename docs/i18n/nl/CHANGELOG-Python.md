@@ -4,6 +4,20 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.4] – 2027-01-01
+
+### Nieuw – Jij bepaalt hoeveel willekeurige pakketten na een weigering worden getest
+- **Willekeurige pakketten testen na een weigering:** na een weigering beslissen 1, 2, 3, 5 of 10 willekeurige pakketten, of zoveel als nodig tot er één lukt. Standaard zijn het er 2. Je vindt het bij de instellingen voor gratis pakketten.
+- **Eén instelling in plaats van drie:** “Tot er één lukt” probeert ook tijdens de pauze door, met steeds langere tussenpozen van 1 tot 10 minuten en telkens een ander pakket. Dat vervangt de oude test tijdens de cooldown, de tussentijd daarvan en het automatisch overslaan na fouten.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Opgelost – Eén geweigerd pakket houdt niet langer alle andere gratis pakketten op
+- **De rij beweegt weer:** weigerde Steam een pakket, dan vroeg het programma een tweede keer naar de reden, kwam op een inlogpagina uit en zag dat aan voor de activeringslimiet van Steam. Nu telt het eerste antwoord van Steam. Na een weigering beslissen twee willekeurige pakketten: lukt er één, dan valt alleen het geweigerde af, anders pauzeert het programma. Elke controle trekt andere.
+- **De woorden van Steam zijn terug:** bij het pakket staat wat Steam echt heeft gezegd. Ontbreekt het basisproduct, dan gaat het pakket meteen naar de overgeslagen pakketten, zonder pauze.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

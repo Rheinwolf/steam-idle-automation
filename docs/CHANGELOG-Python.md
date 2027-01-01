@@ -4,6 +4,20 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.8.4] – 2027-01-01
+
+### Added – You set how many random packages are checked after a refusal
+- **Random packages to check after a refusal:** after a refusal 1, 2, 3, 5 or 10 random packages decide, or as many as it takes until one works. It starts at 2. You find it under Settings › Free Packages.
+- **One switch instead of three:** “Until one works” also goes on trying during the pause, with longer and longer gaps from 1 to 10 minutes and always another package. It replaces the old test during the cooldown, its interval and the auto-skip after failures.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Fixed – One refused package no longer holds up all the other free packages
+- **The queue moves again:** if Steam refused a package, the program asked a second time for the reason, landed on a login page and took that for Steam’s activation limit. Now Steam’s first answer counts. After a refusal two random packages decide: if one goes through, only the refused package is dropped; if not, the program pauses. Every check draws different ones.
+- **Steam’s own words are back:** the package shows what Steam really said. If the base product is missing, the package moves to “Skipped” right away, without a pause.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

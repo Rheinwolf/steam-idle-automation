@@ -390,3 +390,5 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.8.0 | O banner agora se mexe | ✅ |
 | 3.8.1 | Os dialetos saem da página inicial e vão para o wiki | ✅ |
 | 3.8.2 | Novo idioma: espanhol (América Latina) | ✅ |
+| 3.8.3 | Um pacote recusado não segura mais todos os outros pacotes grátis | ✅ |
+| 3.8.4 | Você escolhe quantos pacotes aleatórios são testados após uma recusa | ✅ |

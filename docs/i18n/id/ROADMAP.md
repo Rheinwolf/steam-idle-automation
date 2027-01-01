@@ -390,3 +390,5 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 3.8.0 | Banner kini bergerak | ✅ |
 | 3.8.1 | Dialek pindah dari halaman depan ke wiki | ✅ |
 | 3.8.2 | Bahasa baru: Spanyol (Amerika Latin) | ✅ |
+| 3.8.3 | Satu paket yang ditolak tidak lagi menahan semua paket gratis lainnya | ✅ |
+| 3.8.4 | Anda menentukan berapa paket acak yang diuji setelah penolakan | ✅ |

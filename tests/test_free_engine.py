@@ -353,11 +353,15 @@ class CooldownTests(FreeEngineCase):
         self.patch(fc, "probe_cooldown_ready", probe)
         return run, wait
 
-    def test_refused_one_is_tried_first_then_another(self) -> None:
-        _run, wait = self.cooldown([("still_cooldown", None, "x"), ("ready_retry", None, "")])
-        self.assertIsNone(wait.trial("1"))
-        self.assertTrue(wait.trial("1"))
-        self.assertEqual(self.tried, [[2, 1], [1, 2]])
+    def test_every_trial_starts_with_another_random_package(self) -> None:
+        _run, wait = self.cooldown([("still_cooldown", None, "x")] * 3)
+        self.fill(*(game(i) for i in range(1, 30)))
+        for _ in range(3):
+            self.assertIsNone(wait.trial("1"))
+        first = [todo[0] for todo in self.tried]
+        self.assertEqual(len(set(first)), 3)
+        self.assertNotIn(2, first)          # the refused one is no answer to "is the limit over?"
+        self.assertTrue(all(2 in todo for todo in self.tried))      # but it is there when nothing else is
 
     def test_early_claim_counts(self) -> None:
         run, wait = self.cooldown([("ready_claimed", game(2), "")])
@@ -391,7 +395,6 @@ class CarryOnTests(FreeEngineCase):
             return self.answer
 
         self.patch(fc, "claim_free_batch", batch)
-        self.settings.free_cooldown_probe_enabled = False
         self.fill(game(1), game(2))
 
     def test_the_break_is_noted(self) -> None:

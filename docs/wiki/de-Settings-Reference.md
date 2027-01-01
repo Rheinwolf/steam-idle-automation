@@ -489,7 +489,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `free_only_wishlist` / `free_only_promos` | aus | eingrenzen |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | an / an / an / aus | 🔄 Neu-laden-Abfrage: was gelöscht wird (letzte Auswahl wird gemerkt) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams Aktivierungsgrenze |
-| `free_max_item_rejections` | 3 | nach N Ablehnungen überspringen, 0 = nie |
+| `free_random_checks` | 2 | zufällige Pakete, die nach einer Ablehnung entscheiden, 0 = bis eins klappt |
 | `free_request_delay` | 1,5 | Sekunden zwischen Anfragen |
 | `free_include_playtests` / `free_playtest_request` | aus / aus | Playtests als eigene Art; Zugang zu geschlossenen anfragen |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / aus / an | Mindestbewertung in %, Mindestanzahl an Bewertungen, Titel ohne Bewertungen behalten, Bewertung des Basisspiels nutzen |

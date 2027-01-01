@@ -4,6 +4,20 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.8.4] – 2027-01-01
+
+### Nuevo – Tú eliges cuántos paquetes al azar se prueban después de un rechazo
+- **Paquetes al azar para probar después de un rechazo:** después de un rechazo deciden 1, 2, 3, 5 o 10 paquetes al azar, o los que hagan falta hasta que uno funcione. De fábrica son 2. Está en la configuración de paquetes gratuitos.
+- **Una opción en lugar de tres:** “Hasta que uno funcione” también sigue probando durante la pausa, con intervalos cada vez más largos, de 1 a 10 minutos, y siempre con otro paquete. Reemplaza a la antigua prueba durante la espera, a su intervalo y a la omisión automática después de fallas.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Corregido – Un paquete rechazado ya no frena a todos los demás paquetes gratuitos
+- **La fila vuelve a avanzar:** si Steam rechazaba un paquete, el programa preguntaba el motivo por segunda vez, terminaba en una página de inicio de sesión y lo tomaba por el límite de activaciones de Steam. Ahora cuenta la primera respuesta de Steam. Después de un rechazo deciden dos paquetes al azar: si uno pasa, solo se descarta el rechazado; si no, el programa hace una pausa. Cada comprobación elige otros distintos.
+- **Vuelven las palabras de Steam:** el paquete muestra lo que Steam dijo de verdad. Si falta el producto base, el paquete pasa enseguida a los omitidos, sin pausa.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

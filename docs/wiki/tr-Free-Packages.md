@@ -104,7 +104,7 @@ Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Prog
 
 ## Hatalar açıklandı
 
-Her Steam yanıtı (84 satın alma sonuç kodunun tamamı) sade sözcüklerle, gruplanmış olarak gösterilir (sınır, zaten sahip, bölge kilidi, …). **Geçerli oturumla HTTP 403** = bu paket engelli, atlanır. 3 onaylı retten sonra tek bir paket otomatik atlanır (`free_max_item_rejections`). Elle sağ tık › *Atla* / *Yeniden dene*.
+Her Steam yanıtı (84 satın alma sonuç kodunun tamamı) sade sözcüklerle, gruplanmış olarak gösterilir (sınır, zaten sahip, bölge kilidi, …). **Geçerli oturumla HTTP 403** = bu paket engelli, atlanır. Bir paket reddedilirse rastgele başkaları karar verir (`free_random_checks`, varsayılan 2): biri geçerse reddedilen atlanır, geçmezse program ara verir. Elle sağ tık › *Atla* / *Yeniden dene*.
 
 **İnternet yok (0.8.9):** Steam'e hiç ulaşılamıyorsa bu bir ret sayılmaz. Program *İnternet yok* gösterir, bağlantı geri gelene kadar bekler ve aynı paketi yeniden dener. Bu yüzden kesintiler asla bekleme süresi ya da otomatik atlama başlatmaz.
 

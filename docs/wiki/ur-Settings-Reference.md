@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | بند | دائرہ تنگ کریں |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | آن / آن / آن / بند | 🔄 دوبارہ لوڈ کرنے کا ڈائیلاگ: کیا مٹایا جائے (آخری انتخاب یاد رہتا ہے) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam کی ایکٹیویشن کی حد |
-| `free_max_item_rejections` | 3 | N انکار کے بعد خود چھوڑ دے، 0 = کبھی نہیں |
+| `free_random_checks` | 2 | انکار کے بعد فیصلہ کرنے والے بے ترتیب پیکیجز، 0 = جب تک ایک کامیاب نہ ہو |
 | `free_request_delay` | 1.5 | درخواستوں کے درمیان سیکنڈ |
 | `free_include_playtests` / `free_playtest_request` | بند / بند | پلے ٹیسٹ بطور قسم؛ بند پلے ٹیسٹس تک رسائی مانگے |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / بند / آن | کم از کم ریٹنگ % میں، جائزوں کی کم از کم تعداد، بغیر جائزوں والے عنوان رکھے، اصل گیم کی ریٹنگ استعمال کرے |

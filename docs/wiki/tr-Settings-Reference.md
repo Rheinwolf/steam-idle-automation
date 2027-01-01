@@ -489,7 +489,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_only_wishlist` / `free_only_promos` | kapalı | daraltma |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | açık / açık / açık / kapalı | 🔄 Yeniden yükle penceresi: neyin silineceği (son seçim hatırlanır) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam'in aktivasyon sınırı |
-| `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
+| `free_random_checks` | 2 | bir retten sonra karar veren rastgele paketler, 0 = biri geçene kadar |
 | `free_request_delay` | 1.5 | istekler arası saniye |
 | `free_include_playtests` / `free_playtest_request` | kapalı / kapalı | tür olarak playtestler; kapalı olanlara erişim iste |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / kapalı / açık | % olarak en düşük puan, en az inceleme sayısı, incelemesiz oyunları tut, ana oyunun puanını kullan |

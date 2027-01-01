@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | オフ | 絞り込み |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | オン / オン / オン / オフ | 🔄 再読み込みダイアログ：削除する内容（前回の選択を記憶） |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam のアクティベーション上限 |
-| `free_max_item_rejections` | 3 | N 回拒否で自動スキップ、0 = しない |
+| `free_random_checks` | 2 | 断られたあとに判断に使うランダムなパッケージ数、0 = 1 つ通るまで |
 | `free_request_delay` | 1.5 | リクエスト間の秒数 |
 | `free_include_playtests` / `free_playtest_request` | オフ / オフ | 種類としてのプレイテスト、非公開のものにアクセスを申請 |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / オフ / オン | 最低評価 (%)、最低レビュー数、レビューのないタイトルを残す、本編の評価を使う |

@@ -4,6 +4,20 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.8.4] – 2027-01-01
+
+### Đã thêm – Bạn tự chọn số gói ngẫu nhiên được kiểm tra sau khi bị từ chối
+- **Số gói ngẫu nhiên để kiểm tra sau khi bị từ chối:** sau khi bị từ chối, 1, 2, 3, 5 hoặc 10 gói ngẫu nhiên sẽ quyết định, hoặc thử bao nhiêu tùy cần cho đến khi một gói được nhận. Mặc định là 2. Mục này nằm trong cài đặt gói miễn phí.
+- **Một cài đặt thay cho ba:** “Cho đến khi một gói được nhận” vẫn thử tiếp trong lúc tạm nghỉ, với khoảng cách dài dần từ 1 đến 10 phút và mỗi lần một gói khác. Nó thay cho phép thử cũ trong lúc chờ, khoảng cách của phép thử đó và việc tự bỏ qua sau khi lỗi.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Đã sửa – Một gói bị từ chối không còn chặn tất cả các gói miễn phí khác
+- **Hàng đợi lại tiến lên:** khi Steam từ chối một gói, chương trình hỏi lý do thêm lần nữa, rơi vào trang đăng nhập và tưởng đó là giới hạn kích hoạt của Steam. Giờ câu trả lời đầu tiên của Steam được tính. Sau khi bị từ chối, hai gói ngẫu nhiên sẽ quyết định: nếu một gói được thêm, chỉ gói bị từ chối bị loại; nếu không, chương trình tạm nghỉ. Mỗi lần kiểm tra chọn các gói khác.
+- **Lời của chính Steam đã trở lại:** gói hiển thị điều Steam thực sự trả lời. Nếu thiếu sản phẩm gốc, gói chuyển ngay sang danh sách đã bỏ qua mà không tạm nghỉ.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

@@ -4,6 +4,20 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.4] – 2027-01-01
+
+### Novità – Scegli tu quanti pacchetti a caso vengono provati dopo un rifiuto
+- **Pacchetti a caso da provare dopo un rifiuto:** dopo un rifiuto decidono 1, 2, 3, 5 o 10 pacchetti a caso, oppure quanti ne servono finché uno funziona. Il valore iniziale è 2. Si trova nelle impostazioni dei pacchetti gratuiti.
+- **Un’impostazione invece di tre:** “Finché uno funziona” continua a provare anche durante la pausa, a intervalli sempre più lunghi, da 1 a 10 minuti, e sempre con un altro pacchetto. Sostituisce la vecchia prova durante l’attesa, il suo intervallo e il salto automatico dopo errori.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
+## [3.8.3] – 2027-01-01
+
+### Corretto – Un pacchetto rifiutato non blocca più tutti gli altri pacchetti gratuiti
+- **La fila si muove di nuovo:** se Steam rifiutava un pacchetto, il programma chiedeva il motivo una seconda volta, finiva su una pagina di accesso e la scambiava per il limite di attivazioni di Steam. Ora conta la prima risposta di Steam. Dopo un rifiuto decidono due pacchetti a caso: se uno passa, viene scartato solo quello rifiutato, altrimenti il programma fa una pausa. Ogni controllo ne estrae altri.
+- **Tornano le parole di Steam:** il pacchetto mostra ciò che Steam ha detto davvero. Se manca il prodotto base, il pacchetto finisce subito tra quelli saltati, senza pausa.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

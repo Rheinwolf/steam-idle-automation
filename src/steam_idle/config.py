@@ -2108,9 +2108,8 @@ class Settings:
     # free_window_limit 0 = counter off (only Steam's own "rate limited" answer pauses the pipeline).
     free_window_limit: int = 30
     free_window_minutes: int = 90
-    free_cooldown_probe_enabled: bool = True
-    free_cooldown_probe_seconds: int = 60
-    free_max_item_rejections: int = 3  # 0 = never auto-skip; N = skip a single package after N confirmed non-cooldown rejections
+    # v3.8.4: how many random packages decide after a refusal; 0 = go on until one works, also during the pause
+    free_random_checks: int = 2
     free_request_delay: float = 1.5
     free_save_cookies: bool = False
     free_sessionid: str = ""
@@ -2591,9 +2590,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
     settings.free_window_limit = max(0, min(int(settings.free_window_limit), FREE_WINDOW_LIMIT_MAX))
     settings.free_window_minutes = max(1, min(int(settings.free_window_minutes), 1440))
-    settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)
-    settings.free_cooldown_probe_seconds = max(15, min(int(settings.free_cooldown_probe_seconds), 3600))
-    settings.free_max_item_rejections = max(0, min(int(settings.free_max_item_rejections), 20))
+    settings.free_random_checks = max(0, min(int(settings.free_random_checks), 20))
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.remote_enabled = settings.remote_enabled is True
