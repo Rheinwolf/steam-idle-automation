@@ -43,6 +43,7 @@
 		<string>es-419</string>
 		<string>pt-PT</string>
 		<string>ms</string>
+		<string>cs</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

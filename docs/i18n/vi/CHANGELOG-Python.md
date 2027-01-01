@@ -4,6 +4,10 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.8.8] – 2027-01-01
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
 ## [3.8.7] – 2027-01-01
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

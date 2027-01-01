@@ -175,14 +175,14 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_furnishing_a_fresh_server(self):
         self.quiet(desk.furnish)
-        self.assertEqual(len(desk.ROOMS), 26)
+        self.assertEqual(len(desk.ROOMS), 27)
         news = [language.news for language in LANGUAGES]
         self.assertEqual((news[0], len(set(news))), ("changelog", len(news)))
         for category, rooms in desk.ROOMS:
             for name, *_ in rooms:
                 self.server.room(category, name)
         names = [c["name"] for c in self.server.channels]
-        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 50)    # 25 change logs, 25 announcements
+        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 52)    # 26 change logs, 26 announcements
         for gone in ("allgemein", "Textkanäle", "Sprachkanäle"):
             self.assertNotIn(gone, names)
         self.assertIn("Allgemein", names)    # the voice channel stays

@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Ukazuje na stránkách Steamu, co o hře ví Steam Idle Automation na vašem PC, a spouští ji nebo zastavuje."
+ },
+ "running": {
+  "message": "Běží"
+ },
+ "waiting": {
+  "message": "Čeká"
+ },
+ "done": {
+  "message": "Cíl dosažen"
+ },
+ "excluded": {
+  "message": "Vyloučeno"
+ },
+ "hours": {
+  "message": "Hodiny"
+ },
+ "ach": {
+  "message": "Achievementy"
+ },
+ "start": {
+  "message": "Spustit"
+ },
+ "stop": {
+  "message": "Zastavit"
+ },
+ "free_wait": {
+  "message": "Na vašem seznamu zdarma, zatím nepřidáno"
+ },
+ "free_done": {
+  "message": "Přidáno přes váš seznam zdarma"
+ },
+ "not_linked": {
+  "message": "Zatím nepřipojeno. Klikněte na ikonu rozšíření nahoře v prohlížeči."
+ },
+ "offline": {
+  "message": "Program neodpovídá. Je otevřený a je v jeho nastavení zapnuté rozšíření prohlížeče?"
+ },
+ "e_key": {
+  "message": "Klíč je špatný. Zkopírujte kód pro připojení z programu znovu."
+ },
+ "e_locked": {
+  "message": "Příliš mnoho špatných klíčů. Počkejte minutu."
+ },
+ "e_control": {
+  "message": "Program dovoluje rozšíření jen se dívat. Změnit to můžete v jeho nastavení."
+ },
+ "e_excluded": {
+  "message": "Tuto hru jste v programu vyloučili."
+ },
+ "e_unknown": {
+  "message": "Program tuto hru ve své knihovně nemá."
+ },
+ "e_failed": {
+  "message": "Nepovedlo se. Víc řekne protokol programu."
+ },
+ "e_code": {
+  "message": "To není kód pro připojení. Vypadá takto: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Prohlížeč připojení nepovolil. Stiskněte znovu „Připojit“ a souhlaste."
+ },
+ "code": {
+  "message": "Kód připojení"
+ },
+ "code_help": {
+  "message": "V programu: Nastavení, „Rozšíření prohlížeče“, „Kopírovat“."
+ },
+ "connect": {
+  "message": "Připojit"
+ },
+ "disconnect": {
+  "message": "Odpojit"
+ },
+ "connected": {
+  "message": "Připojeno k verzi $1"
+ },
+ "playtime": {
+  "message": "Herní doba"
+ },
+ "start_all": {
+  "message": "Spustit vše"
+ },
+ "stop_all": {
+  "message": "Zastavit vše"
+ },
+ "active": {
+  "message": "Právě běží"
+ },
+ "none": {
+  "message": "Nic neběží."
+ },
+ "eta": {
+  "message": "Hotovo za"
+ },
+ "reload": {
+  "message": "Načíst knihovnu znovu"
+ },
+ "settings": {
+  "message": "Nastavení"
+ },
+ "o_where": {
+  "message": "Kde"
+ },
+ "o_store": {
+  "message": "Na stránkách her v obchodě"
+ },
+ "o_community": {
+  "message": "Na stránkách komunity a sběratelských karet"
+ },
+ "o_lists": {
+  "message": "Malé značky na obrázcích v seznamech a ve vyhledávání"
+ },
+ "o_what": {
+  "message": "Co se ukazuje"
+ },
+ "o_progress": {
+  "message": "Ukazatel postupu"
+ },
+ "o_button": {
+  "message": "Tlačítko pro spuštění a zastavení"
+ },
+ "o_free": {
+  "message": "Zda je hra na seznamu zdarma"
+ },
+ "o_adv": {
+  "message": "Pokročilé"
+ },
+ "o_place": {
+  "message": "Umístění rámečku"
+ },
+ "p_page": {
+  "message": "Ve stránce"
+ },
+ "p_right": {
+  "message": "Pravý dolní roh"
+ },
+ "p_left": {
+  "message": "Levý dolní roh"
+ },
+ "o_hide_done": {
+  "message": "Skrýt rámeček, když je cíl dosažen"
+ },
+ "o_confirm": {
+  "message": "Před zastavením se zeptat"
+ },
+ "o_refresh": {
+  "message": "Ptát se programu každých … sekund"
+ },
+ "o_badge": {
+  "message": "Číslo na ikoně"
+ },
+ "b_running": {
+  "message": "Běžící hry"
+ },
+ "b_open": {
+  "message": "Ještě otevřené hry"
+ },
+ "b_off": {
+  "message": "Žádné"
+ },
+ "o_signs": {
+  "message": "Značky v seznamech pro"
+ },
+ "s_all": {
+  "message": "Všechny hry"
+ },
+ "s_open": {
+  "message": "Hry, které nejsou hotové"
+ },
+ "sure": {
+  "message": "Opravdu zastavit?"
+ },
+ "paused": {
+  "message": "Pozastaveno"
+ },
+ "saved": {
+  "message": "Uloženo"
+ },
+ "price": {
+  "message": "Cena"
+ },
+ "low_ever": {
+  "message": "Nejnižší cena"
+ },
+ "low_seen": {
+  "message": "Nejnižší cena viděná tady od $1"
+ },
+ "low_now": {
+  "message": "Právě teď na nejnižší ceně"
+ },
+ "above": {
+  "message": "$1 nad nejnižší cenou"
+ },
+ "o_price": {
+  "message": "Cena a nejnižší cena v obchodě"
+ },
+ "o_price_owned": {
+  "message": "Ceny i u her, které vlastníte"
+ },
+ "o_price_near": {
+  "message": "Zvýraznit do … % nad nejnižší cenou"
+ },
+ "m_price": {
+  "message": "Na trhu"
+ },
+ "m_net": {
+  "message": "Po poplatcích dostanete"
+ },
+ "m_owned": {
+  "message": "Máte"
+ },
+ "m_month": {
+  "message": "Posledních 30 dní"
+ },
+ "m_year": {
+  "message": "Poslední rok"
+ },
+ "m_range": {
+  "message": "Rozpětí za poslední rok"
+ },
+ "m_sold": {
+  "message": "Prodáno za 24 hodin"
+ },
+ "m_pieces": {
+  "message": "Předmětů ve vašem inventáři"
+ },
+ "m_worth": {
+  "message": "Hodnota po poplatcích"
+ },
+ "m_unpriced": {
+  "message": "Předměty bez ceny"
+ },
+ "c_reading": {
+  "message": "Program načítá karty …"
+ },
+ "c_wait": {
+  "message": "Steam chce přestávku. Pokračuje se za $1 min."
+ },
+ "c_limit": {
+  "message": "Steam chce přestávku. Zkuste to znovu za pár minut."
+ },
+ "c_login": {
+  "message": "Program není přihlášený na webu Steamu."
+ },
+ "c_none": {
+  "message": "Steam u této hry neuvádí žádný odznak s kartami."
+ },
+ "c_read": {
+  "message": "Načíst ceny karet"
+ },
+ "c_next": {
+  "message": "Chybí do úrovně $1"
+ },
+ "c_all": {
+  "message": "nic, máte všechny karty"
+ },
+ "c_full": {
+  "message": "Chybí až do úrovně $1"
+ },
+ "c_nowhere": {
+  "message": "Karty, které teď nikdo neprodává"
+ },
+ "c_list": {
+  "message": "Chybějící karty"
+ },
+ "c_open": {
+  "message": "Otevřít nákupní stránku Steamu"
+ },
+ "o_market": {
+  "message": "Tržní hodnota předmětu, jehož stránka je otevřená"
+ },
+ "o_market_signs": {
+  "message": "Malé značky s hodnotou na předmětech na trhu a v inventáři"
+ },
+ "o_inventory": {
+  "message": "Hodnota vašeho inventáře na stránce inventáře"
+ },
+ "o_cards": {
+  "message": "Kolik stojí chybějící karty na stránkách odznaků"
+ },
+ "o_market_amount": {
+  "message": "Částka na značkách"
+ },
+ "a_net": {
+  "message": "Kolik dostanete po poplatcích"
+ },
+ "a_price": {
+  "message": "Kolik zaplatí kupující"
+ },
+ "o_market_from": {
+  "message": "Značky až od této částky"
+ },
+ "o_dialect": {
+  "message": "Nářečí"
+ }
+}

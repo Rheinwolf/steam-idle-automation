@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -501,3 +501,23 @@ Perguntas: <support@rheinwolf.net>
 - Memadam: padam PC dalam aplikasi, dan datanya di telefon ini hilang. Menyahpasang aplikasi memadam semua yang disimpannya di sini.
 
 Pertanyaan: <support@rheinwolf.net>
+
+## Zásady ochrany soukromí aplikace pro Android „SIA: Remote Control“
+
+- Nic nesbíráme. Neexistuje žádný náš server, žádný účet, žádná reklama a žádné sledování.
+- Aplikace mluví přímo s vaším vlastním PC, šifrovaně, pokud to na PC nevypnete. Údaje o spárování, nastavení a zprávy zůstávají v tomto telefonu, zašifrované klíčem z Android Keystore, a do záloh se nedostanou.
+- Fotoaparát: jen k naskenování QR kódu vašeho PC. Obrázky se neukládají. Místní síť: jen ke spojení s vaším PC.
+- Hlasové příkazy: Poslouchá rozpoznávání řeči vašeho telefonu. Tato aplikace nemá přístup k mikrofonu: dostane jen text a pošle ho vašemu PC. Podle telefonu může jeho rozpoznávání řeči poslat váš hlas výrobci, například Googlu. Přepínač v aplikaci ho požádá, aby zůstalo v telefonu.
+- Obrázky her pocházejí z obrázkového serveru Steamu, který vidí vaši IP adresu a to, o který obrázek šlo. Obrázky můžete vypnout v nastavení vzhledu.
+- Upozornění jsou volitelná. Aplikace si pro ně drží vlastní spojení s vaším PC, bez push služby Googlu. Další možností je samostatná aplikace ntfy, s vlastními pravidly.
+- Widget na domovské obrazovce se sám ptá vašeho PC na nová čísla a poslední uchovává zašifrovaná v tomto telefonu. Kdo vidí vaši domovskou obrazovku, vidí i je; název PC lze skrýt.
+- Porovnání s přáteli ze Steamu ukazuje jména a hodiny, které vaše vlastní PC přečetlo ze Steamu, kde je může vidět každý. Do tohoto telefonu se dostanou jen šifrovaným spojením a neukládají se tu. Na PC to můžete vypnout.
+- Porovnání achievementů ukazuje jména přátel ze Steamu a to, které achievementy a kdy odemkli, opět jen tak, jak to vaše vlastní PC přečetlo ze Steamu. Do tohoto telefonu se to dostane jen šifrovaným spojením a neukládá se to tu. Na PC to má vlastní přepínač.
+- Vaše vlastní PC dostane název, model, verzi Androidu a datum bezpečnostní aktualizace tohoto telefonu a verzi aplikace, abyste své telefony rozeznali.
+- Zprávy mezi vašimi zařízeními jsou šifrované mezi koncovými body. Pokud si zřídíte vlastní schránku na Cloudflare, procházejí přes ni jen zapečetěná data; Cloudflare vidí internetové adresy, čas a velikost, ne obsah.
+- Seznam změn se načítá z GitHubu, když ho otevřete. GitHub pak vidí vaši IP adresu; nic o vás ani o vašem PC se neposílá. Verze z GitHubu se tam také ptá na nejnovější verzi, což lze vypnout; verze z Google Play ne.
+- Přehled IP adres se ptá Cloudflare, na jaké adrese internet vidí tento telefon; nic jiného se neposílá. Vaše vlastní PC dostane adresy tohoto telefonu, aby je mohlo ukázat. Obojí tam lze vypnout.
+- Ukázka používá vymyšlené údaje a nic neposílá.
+- Mazání: odeberte PC v aplikaci a jeho údaje v tomto telefonu jsou pryč. Odinstalování aplikace smaže vše, co si tu uložila.
+
+Otázky: <support@rheinwolf.net>

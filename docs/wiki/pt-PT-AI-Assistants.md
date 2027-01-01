@@ -41,7 +41,7 @@ Sites na nuvem (chatgpt.com, gemini.google.com) não alcançam o seu PC diretame
 
 ## O que a IA pode fazer
 
-**Sempre (só de leitura):** estado dos três modos com tempo restante · procurar nas listas grandes (milhares de jogos) por nome, estado, progresso, horas ou proezas abertas · estatísticas de uma lista · encontrar um jogo em todo o lado · o registo (segredos filtrados) · eventos (ciclo terminado, meta atingida, pacotes adicionados) · este manual em 25 idiomas.
+**Sempre (só de leitura):** estado dos três modos com tempo restante · procurar nas listas grandes (milhares de jogos) por nome, estado, progresso, horas ou proezas abertas · estatísticas de uma lista · encontrar um jogo em todo o lado · o registo (segredos filtrados) · eventos (ciclo terminado, meta atingida, pacotes adicionados) · este manual em 26 idiomas.
 
 **Só com *Permitir controlo*:** iniciar/parar Tempo de jogo, Proezas e Free Packages · recarregar a biblioteca · jogos ao mesmo tempo · iniciar/parar um jogo. Proezas precisam ainda do seu *sim* no chat: a IA tem de perguntar antes.
 

@@ -519,6 +519,23 @@ fill: tolong, sila, hei, hai, okey, ok, sekarang, permainan, game, permainan say
 not: jangan, tidak, bukan, tak
 numbers: satu, dua, tiga, empat, lima, enam, tujuh, lapan, sembilan, sepuluh, sebelas, dua belas
 """,
+    "cs": """
+start: spusť, spusťte, spustit, pusť, pustit, zapni, zapněte, zapnout, začni, začněte, začít, hraj, zahraj, hrát, rozjeď, startuj, nastartuj, start, pokračuj, idluj
+stop: zastav, zastavte, zastavit, vypni, vypněte, vypnout, ukonči, ukončete, ukončit, stop, přestaň, přestat, zavři, zavřít, pozastav, pozastavit, pauza, skonči
+open: otevři, otevřete, otevřít, ukaž, ukaž mi, ukázat, zobraz, zobrazit, jak daleko je, podrobnosti, detaily
+all: všechno, vše, všechny, všechny hry, všech, všech her, každou hru, úplně všechno
+playtime: herní doba, herní dobu, herní čas, hodiny, sbírání hodin, nabíhání hodin, idlování, idle
+achievements: achievementy, achievementů, achievement, úspěchy, úspěchů, trofeje, odemykání achievementů
+unlock: odemkni, odemkněte, odemknout, odemykej
+free: balíčky zdarma, hry zdarma, balíčků zdarma, bezplatné balíčky, bezplatné hry, bezplatné licence, licence zdarma, free packages, zdarma
+slots: najednou, současně, zároveň, naráz, souběžně, míst, místa, slotů, sloty
+around: her, hry, hra, hru, nastav, na, změň, použij, spusť, pusť, zapni, hraj, počet
+status: stav, status, co běží, co právě běží, co teď běží, jak daleko jsi, jak to jde, kolik ještě zbývá, jak dlouho ještě, jak dlouho to ještě potrvá, co děláš
+reload: obnov knihovnu, načti knihovnu znovu, znovu načti knihovnu, aktualizuj knihovnu, obnov hry, načti hry znovu, aktualizuj hry
+fill: prosím, prosím tě, teď, hned, hru, hra, hry, tu hru, ve hře, moji, moje, můžeš, mohl bys, mi, pro mě, a, na pc, na počítači, pc, hej, ahoj, ok, dobře, už, v, sbírání
+not: ne, nikdy, nespouštěj, nezapínej, nezastavuj, nevypínej
+numbers: jedna, dvě, tři, čtyři, pět, šest, sedm, osm, devět, deset, jedenáct, dvanáct
+""",
 }
 
 
