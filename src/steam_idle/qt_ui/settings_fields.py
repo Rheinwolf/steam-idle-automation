@@ -1881,13 +1881,12 @@ GROUPS: tuple[Group, ...] = (
             number("free_batch_size", 0, STEAM_FREE_HOURLY_LIMIT, 5),
             number("free_window_limit", 0, cfg.FREE_WINDOW_LIMIT_MAX, hint="free_window_hint"),
             number("free_window_minutes", 1, 1440, 5, needs=on("free_window_limit")),
+            choice("free_random_checks", (*((n, f"={n}") for n in (1, 2, 3, 5, 10)), (0, "free_random_until")),
+                   hint="free_random_checks_hint"),
         )),
         Section(items=(
             number("free_cooldown_minutes", 1, 1440, 5),
             number("free_request_delay", 0.5, 60, 0.5, digits=1),
-            switch("free_cooldown_probe_enabled", hint="free_cooldown_probe_hint"),
-            number("free_cooldown_probe_seconds", 15, 3600, 15, needs=on("free_cooldown_probe_enabled")),
-            number("free_max_item_rejections", 0, 20),
         ), advanced=True),
     )),
     Group("remote", "remote_group", "PHONE", (

@@ -104,7 +104,7 @@ Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El prog
 
 ## Errores explicados
 
-Cada respuesta de Steam (los 84 códigos de resultado de compra) se muestra en lenguaje claro, agrupada (límite, ya en posesión, bloqueo regional, …). **HTTP 403 con sesión válida** = paquete bloqueado, se omite. Tras 3 rechazos confirmados, un paquete se omite solo (`free_max_item_rejections`). Clic derecho › *Omitir* / *Reintentar* a mano.
+Cada respuesta de Steam (los 84 códigos de resultado de compra) se muestra en lenguaje claro, agrupada (límite, ya en posesión, bloqueo regional, …). **HTTP 403 con sesión válida** = paquete bloqueado, se omite. Si se rechaza un paquete, deciden otros al azar (`free_random_checks`, 2 de fábrica): si uno pasa, se omite el rechazado; si no, el programa hace una pausa. Clic derecho › *Omitir* / *Reintentar* a mano.
 
 **Sin internet (0.8.9):** si no se puede contactar con Steam, no cuenta como rechazo. El programa muestra *Sin internet*, espera a que vuelva la conexión y luego reintenta el mismo paquete. Así, un corte nunca provoca una pausa ni un salto automático.
 

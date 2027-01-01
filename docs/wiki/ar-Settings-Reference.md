@@ -489,7 +489,7 @@
 | `free_only_wishlist` / `free_only_promos` | معطّل | تضييق الاختيار |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | مفعّل / مفعّل / مفعّل / معطّل | نافذة 🔄 إعادة التحميل: ما الذي يُحذف (يُحفظ آخر اختيار) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | حد التفعيل في Steam |
-| `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
+| `free_random_checks` | 2 | حزم عشوائية تقرر بعد الرفض، 0 = حتى تنجح واحدة |
 | `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |
 | `free_include_playtests` / `free_playtest_request` | معطّل / معطّل | اختبارات اللعب كنوع؛ طلب الوصول إلى المغلقة |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / معطّل / مفعّل | الحد الأدنى للتقييم بالنسبة المئوية، أقل عدد من المراجعات، إبقاء العناوين بلا مراجعات، استخدام تقييم اللعبة الأساسية |

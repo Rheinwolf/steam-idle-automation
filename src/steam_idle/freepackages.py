@@ -97,6 +97,7 @@ DEFAULT_BATCH_SIZE = 25
 DEFAULT_REQUEST_DELAY = 1.5
 CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3     # only where no random package can be drawn (a run without the list)
 RANDOM_CHECKS = 2       # after one refusal: that many random packages decide between "this one" and "the limit"
+RANDOM_QUICK_CHECKS = 3         # "until one works": that many at once, then the pause goes on trying with gaps
 RANDOM_CHECKS_REMEMBERED = 2000
 DEFAULT_MAX_ITEM_REJECTIONS = 3
 
@@ -1889,8 +1890,15 @@ class ClaimedHistory:
     # restarts, so that every check draws others and never goes round in the same few packages.
     drawn: list[str] = field(default_factory=list)
 
-    def remember_drawn(self, key: str) -> None:
-        self.drawn = [k for k in self.drawn if k != key][-(RANDOM_CHECKS_REMEMBERED - 1):] + [key]
+    def draw(self, provider: Callable[[set[str]], Optional[FreeItem]], exclude: set[str]) -> Optional[FreeItem]:
+        """A random package that was not drawn before; once all had their turn, it starts over."""
+        item = provider(exclude | set(self.drawn))
+        if item is None and self.drawn:
+            self.drawn.clear()
+            item = provider(exclude)
+        if item is not None:
+            self.drawn = [k for k in self.drawn if k != item.key][-(RANDOM_CHECKS_REMEMBERED - 1):] + [item.key]
+        return item
 
     def record_playtest(self, item: FreeItem, state: str, now: Optional[float] = None) -> None:
         """Playtests are no licence activation: they never count towards Steam's limit."""
@@ -2154,6 +2162,7 @@ def claim_free_batch(
     preloaded_items: Optional[list[FreeItem]] = None,
     item_provider: Optional[Callable[[set[str]], Optional[FreeItem]]] = None,
     deep_probe_provider: Optional[Callable[[set[str]], Optional[FreeItem]]] = None,
+    random_checks: int = RANDOM_CHECKS,
     use_store_search: bool = True,
     batch_size: int = DEFAULT_BATCH_SIZE,
     request_delay: float = DEFAULT_REQUEST_DELAY,
@@ -2209,6 +2218,7 @@ def claim_free_batch(
     stop = stop_event or threading.Event()
     limit: Optional[int] = None if int(batch_size) <= 0 else min(int(batch_size), STEAM_FREE_HOURLY_LIMIT)
     max_rej = max(0, int(max_item_rejections))
+    checks = int(random_checks) if int(random_checks) > 0 else RANDOM_QUICK_CHECKS
     consecutive_errors = 0
     error_streak_items: list[tuple[FreeItem, str]] = []
     retry_queue: list[FreeItem] = []
@@ -2363,26 +2373,22 @@ def claim_free_batch(
     def run_deep_sanity_probe() -> str:
         """Steam refused a package: is it this one or the activation limit?
 
-        Up to :data:`RANDOM_CHECKS` random packages from the whole list decide. One goes through: it was the
+        Up to ``random_checks`` random packages from the whole list decide. One goes through: it was the
         package (``"not_cooldown"``). All refused: ``"cooldown"``. ``"untested"``: no other package is left.
         """
         if stop.is_set():
             return "cooldown"
         exclude = set(rejected_keys) | {it.key for it, _ in error_streak_items}
         error_verdicts = checks_refused[0] = 0
-        for _ in range(RANDOM_CHECKS + 8):  # more pulls than checks: owned ones and DLCs say nothing
+        for _ in range(checks + 8):  # more pulls than checks: owned ones and DLCs say nothing
             if stop.is_set():
                 return "cooldown"
-            cand = deep_probe_provider(exclude | set(history.drawn))
-            if cand is None and history.drawn:
-                history.drawn.clear()           # every open package had its turn: start over
-                cand = deep_probe_provider(exclude)
+            cand = history.draw(deep_probe_provider, exclude)
             if cand is None:
                 return "cooldown" if error_verdicts else "untested"
             exclude.add(cand.key)
             if cand.playtest_of is not None and cand.appid is None:
                 continue   # a playtest says nothing about the activation limit
-            history.remember_drawn(cand.key)
             persist()
             if skipped_by_precheck(cand):
                 continue
@@ -2393,7 +2399,7 @@ def claim_free_batch(
             )
             log(
                 f"Free Packages: 🎲 is it this package or Steam's limit? Asking with a random one: "
-                f"'{cand.display_name}' (#{error_verdicts + 1}/{RANDOM_CHECKS}) …"
+                f"'{cand.display_name}' (#{error_verdicts + 1}/{checks}) …"
             )
 
             subid = cand.subid
@@ -2413,7 +2419,7 @@ def claim_free_batch(
                     continue
                 if rstatus == CLAIM_ERROR:
                     error_verdicts += 1
-                    if error_verdicts >= RANDOM_CHECKS:
+                    if error_verdicts >= checks:
                         return "cooldown"
                     continue
                 if resolved is None:
@@ -2480,10 +2486,11 @@ def claim_free_batch(
             emit(cand, "waiting", "")
             error_verdicts += 1
             checks_refused[0] = error_verdicts
-            dlog_debug("free", f"Random sanity probe #{error_verdicts}/{RANDOM_CHECKS} rejected ({p_status}: {p_detail})")
-            if error_verdicts >= RANDOM_CHECKS:
-                dlog_debug("free", f"{RANDOM_CHECKS} random packages rejected -> confirmed real activation-limit cooldown")
+            dlog_debug("free", f"Random sanity probe #{error_verdicts}/{checks} rejected ({p_status}: {p_detail})")
+            if error_verdicts >= checks:
+                dlog_debug("free", f"{checks} random packages rejected -> confirmed real activation-limit cooldown")
                 return "cooldown"
+            sleep_coop(request_delay)
         return "cooldown" if error_verdicts else "untested"
 
     def restore_rejected_to_front(queue_list: list[FreeItem]) -> None:

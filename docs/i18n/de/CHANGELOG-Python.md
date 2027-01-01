@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.8.4] – 2027-01-01
+
+### Neu – Du stellst ein, wie viele zufällige Pakete nach einer Ablehnung geprüft werden
+- **Zufällige Pakete nach einer Ablehnung prüfen:** Nach einer Ablehnung entscheiden 1, 2, 3, 5 oder 10 zufällige Pakete oder so viele, bis eins klappt. Ab Werk sind es 2. Du findest es unter Einstellungen › Free Packages.
+- **Ein Schalter statt drei:** „Bis eins klappt“ probiert auch in der Pause weiter, mit immer größerem Abstand von 1 bis 10 Minuten und jedes Mal mit einem anderen Paket. Das ersetzt den alten Test im Cooldown, seinen Abstand und das Auto-Überspringen ab Fehlern.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
 ## [3.8.3] – 2027-01-01
 
 ### Behoben – Ein abgelehntes Paket hält nicht mehr alle anderen Gratis-Pakete auf

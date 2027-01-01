@@ -4,6 +4,13 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.8.4] – 2027-01-01
+
+### Ditambahkan – Anda menentukan berapa paket acak yang diuji setelah penolakan
+- **Paket acak yang diuji setelah penolakan:** setelah penolakan, 1, 2, 3, 5, atau 10 paket acak menentukan, atau sebanyak yang diperlukan sampai satu berhasil. Nilai awalnya 2. Ada di pengaturan paket gratis.
+- **Satu pengaturan menggantikan tiga:** “Sampai satu berhasil” juga terus mencoba selama jeda, dengan jarak makin lama dari 1 sampai 10 menit dan selalu dengan paket lain. Ini menggantikan tes lama selama jeda, jaraknya, dan lewati otomatis setelah kegagalan.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
 ## [3.8.3] – 2027-01-01
 
 ### Diperbaiki – Satu paket yang ditolak tidak lagi menahan semua paket gratis lainnya

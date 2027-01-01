@@ -12,7 +12,7 @@ import random
 import re
 import threading
 import time
-from typing import Any, Callable, Iterable, Optional
+from typing import Any, Callable, Iterable, Iterator, Optional
 
 from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems, steam_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
@@ -33,6 +33,7 @@ from .store_userdata import (PRE_BASE_GAME, USERDATA_TTL_SECONDS, AppDetailsCach
 # else (a blocked package answering HTTP 403), and trying on would only hammer Steam.
 RENEW_BRAKE_MAX = 3
 RENEW_BRAKE_WINDOW = 600.0  # seconds
+TRIAL_GAP, TRIAL_GAP_MAX = 60.0, 600.0     # seconds between two trials during a pause: twice as long each time
 IN_WORK = (CLAIM_CHECKING, CLAIM_CLAIMING)
 
 Verdict = tuple[Any, ...]     # category, reason, save it?[, free base game to add first]
@@ -756,7 +757,7 @@ class ClaimRun:
             self.flt, self.session, self.owned_apps, self.owned_subs, self.history,
             imported_subids=self.imported or None, item_provider=self.next_item if self.use_store else None,
             deep_probe_provider=self.random_item, use_store_search=False, batch_size=size,
-            request_delay=s.free_request_delay, max_item_rejections=s.free_max_item_rejections,
+            request_delay=s.free_request_delay, random_checks=s.free_random_checks,
             stop_event=self.stop, log=self.log, on_progress=self.on_progress, on_item_event=self.on_item,
             save_history=self.save, window_limit=s.free_window_limit, window_minutes=s.free_window_minutes,
             precheck=e._precheck(self.session, self.owned_apps), postcheck=e._postcheck(self.session, self.owned_apps),
@@ -793,8 +794,21 @@ class Cooldown:
         self.attempt = 0
 
     @property
-    def pause(self) -> int:
-        return max(15, int(self.run.s.free_cooldown_probe_seconds))
+    def pause(self) -> float:
+        """Seconds until the next trial: one minute, then twice as long each time, at most ten minutes."""
+        return min(TRIAL_GAP_MAX, TRIAL_GAP * 2.0 ** min(self.attempt, 10))
+
+    def draws(self) -> Iterator[FreeItem]:
+        """Packages for one trial, each a random one that had no turn yet; then whatever else is open."""
+        run, hist = self.run, self.run.history
+        seen = set(self.top)
+        for _ in range(6):                  # an owned one or a DLC says nothing, so there are some to spare
+            item = hist.draw(run.random_item, seen)
+            if item is None:
+                break
+            seen.add(item.key)
+            yield item
+        yield from (it for it in self.trials if it.key not in seen or it.key in self.top)
 
     def wait(self) -> bool:
         """``True``: try the whole list again; ``False``: nothing is left or you stopped."""
@@ -814,7 +828,7 @@ class Cooldown:
             if left <= 0:
                 return True
             # No trial claim while you play yourself; the countdown goes on.
-            trying = bool(self.probing and run.s.free_cooldown_probe_enabled and not run.e.gate.blocked and self.trials)
+            trying = bool(self.probing and run.s.free_random_checks == 0 and not run.e.gate.blocked and self.trials)
             clock = format_clock(left)
             if trying and now >= next_try:
                 answer = self.trial(clock)
@@ -837,15 +851,13 @@ class Cooldown:
     def trial(self, clock: str) -> Optional[bool]:
         """One trial claim. ``None``: Steam is still closed, wait on."""
         run, t, hist = self.run, self.run.t, self.run.history
-        todo = [it for it in self.trials if it.key not in hist.skipped and it.appid not in hist.appids
-                and it.subid not in hist.subids]
-        if not todo:
+        if not any(it.key not in hist.skipped and it.appid not in hist.appids and it.subid not in hist.subids
+                   for it in self.trials):
             return False
-        turn = self.attempt % len(todo)       # another one starts each time, so a region-locked one never blocks
         self.attempt += 1
         run.phase(t("free_phase_cooldown", clock=clock), t("free_cooldown_probing", attempt=self.attempt))
         outcome, item, detail = probe_cooldown_ready(
-            todo[turn:] + todo[:turn], run.session, run.owned_apps, run.owned_subs, hist,
+            (it for it in self.draws() if it.key not in hist.skipped), run.session, run.owned_apps, run.owned_subs, hist,
             skip_owned=run.flt.skip_owned, log=run.log, on_item_event=run.on_item, save_history=run.save)
         if outcome == "ready_claimed":
             run.claimed += 1

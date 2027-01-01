@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.8.4] – 2027-01-01
+
+### Nowość – Sam ustawiasz, ile losowych pakietów sprawdzić po odmowie
+- **Losowe pakiety do sprawdzenia po odmowie:** po odmowie decyduje 1, 2, 3, 5 lub 10 losowych pakietów albo tyle, ile trzeba, aż któryś przejdzie. Domyślnie 2. Znajdziesz to w ustawieniach darmowych pakietów.
+- **Jedno ustawienie zamiast trzech:** „Aż któryś przejdzie” próbuje dalej także w czasie przerwy, w coraz dłuższych odstępach od 1 do 10 minut i zawsze z innym pakietem. Zastępuje dawny test w czasie przerwy, jego odstęp i automatyczne pomijanie po błędach.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
 ## [3.8.3] – 2027-01-01
 
 ### Naprawiono – Jeden odrzucony pakiet nie wstrzymuje już wszystkich innych darmowych pakietów

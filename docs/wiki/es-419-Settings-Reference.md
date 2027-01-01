@@ -489,7 +489,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `free_only_wishlist` / `free_only_promos` | desactivado | acotar |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | sí / sí / sí / no | Diálogo 🔄 Recargar: qué se borra (se recuerda la última elección) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | límite de activaciones de Steam |
-| `free_max_item_rejections` | 3 | omitir tras N rechazos, 0 = nunca |
+| `free_random_checks` | 2 | paquetes al azar que deciden después de un rechazo, 0 = hasta que uno funcione |
 | `free_request_delay` | 1.5 | segundos entre peticiones |
 | `free_include_playtests` / `free_playtest_request` | no / no | playtests como tipo; solicitar acceso a los cerrados |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / no / sí | valoración mínima en %, número mínimo de reseñas, conservar títulos sin reseñas, usar la valoración del juego base |

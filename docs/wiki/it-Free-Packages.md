@@ -104,7 +104,7 @@ Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il pro
 
 ## Errori spiegati
 
-Ogni risposta di Steam (tutti gli 84 codici di risultato d'acquisto) è mostrata in parole semplici, raggruppata (limite, già posseduto, blocco regionale, …). **HTTP 403 con accesso valido** = pacchetto bloccato, viene saltato. Dopo 3 rifiuti confermati un pacchetto viene saltato in automatico (`free_max_item_rejections`). Clic destro › *Salta* / *Riprova* a mano.
+Ogni risposta di Steam (tutti gli 84 codici di risultato d'acquisto) è mostrata in parole semplici, raggruppata (limite, già posseduto, blocco regionale, …). **HTTP 403 con accesso valido** = pacchetto bloccato, viene saltato. Se un pacchetto viene rifiutato, decidono altri a caso (`free_random_checks`, di base 2): se uno passa, quello rifiutato viene saltato, altrimenti il programma fa una pausa. Clic destro › *Salta* / *Riprova* a mano.
 
 **Nessuna connessione (0.8.9):** se Steam non è raggiungibile, non conta come rifiuto. Il programma mostra *Nessuna connessione*, attende il ritorno della rete e poi riprova lo stesso pacchetto. Un'interruzione non provoca quindi mai una pausa né un salto automatico.
 
