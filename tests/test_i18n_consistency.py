@@ -104,15 +104,15 @@ class ToolTest(unittest.TestCase):
     def test_a_new_language(self):
         with self.assertRaises(SystemExit):
             languages.main(["new", "de", "Deutsch", "German"])
-        self.assertEqual(languages.main(["new", "sv", "Svenska", "Swedish"]), 0)
+        self.assertEqual(languages.main(["new", "hy", "Հայերեն", "Armenian"]), 0)
         self.assertEqual(languages.problems(), [])
-        self.assertEqual([(row["code"], row["steam"], row["locales"]) for row in languages.catalog()][-1], ("sv", "swedish", ("sv", "swedish")))
-        self.assertGreater(len(languages.still_english("sv")), 6000)        # all of it waits for a translation
+        self.assertEqual([(row["code"], row["steam"], row["locales"]) for row in languages.catalog()][-1], ("hy", "armenian", ("hy", "armenian")))
+        self.assertGreater(len(languages.still_english("hy")), 6000)        # all of it waits for a translation
         self.assertLess(len(languages.still_english("de")), 700)
-        self.assertIn("languages\\sv.json", languages.setup_text())
-        languages.save("sv", languages.load("sv"), {"name": "Deutsch", "english": "Swedish", "steam": "swedish", "colour": 1})
-        self.assertEqual(languages.problems(), ["de: another language has the same name", "sv: another language has the same name",
-                                                "sv: the first line does not say its locales", "sv: colour in the first line means nothing"])
+        self.assertIn("languages\\hy.json", languages.setup_text())
+        languages.save("hy", languages.load("hy"), {"name": "Deutsch", "english": "Armenian", "steam": "armenian", "colour": 1})
+        self.assertEqual(languages.problems(), ["de: another language has the same name", "hy: another language has the same name",
+                                                "hy: the first line does not say its locales", "hy: colour in the first line means nothing"])
 
     def test_a_module_is_taken_in(self):
         module = Path(self.tmp.name) / "i18n_sample.py"

@@ -1,4 +1,4 @@
-// 26 languages, like the PC programs. The language follows Steam unless the user picks one.
+// 27 languages, like the PC programs. The language follows Steam unless the user picks one.
 import texts from "./texts.json";
 
 type Table = Record<string, string>;
@@ -9,13 +9,13 @@ const STEAM_NAMES: Record<string, string> = {
   english: "en", german: "de", french: "fr", spanish: "es", latam: "es-419", italian: "it", brazilian: "pt-BR",
   portuguese: "pt-PT", dutch: "nl", polish: "pl", russian: "ru", ukrainian: "uk", turkish: "tr", japanese: "ja",
   schinese: "zh-CN", tchinese: "zh-TW", koreana: "ko", korean: "ko", arabic: "ar",
-  indonesian: "id", vietnamese: "vi", thai: "th", czech: "cs", malay: "ms",
+  indonesian: "id", vietnamese: "vi", thai: "th", hungarian: "hu", czech: "cs", malay: "ms",
 };
 export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", "pt-BR": "Português (Brasil)",
   nl: "Nederlands", pl: "Polski", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", "zh-CN": "简体中文",
   "zh-TW": "繁體中文", ko: "한국어", ar: "العربية", hi: "हिन्दी",
-  id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو", "es-419": "Español (Latinoamérica)", "pt-PT": "Português (Portugal)", ms: "Bahasa Melayu", cs: "Čeština",
+  id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو", "es-419": "Español (Latinoamérica)", "pt-PT": "Português (Portugal)", ms: "Bahasa Melayu", cs: "Čeština", hu: "Magyar",
   // dialects (DIALECT_OF) stand behind all languages, and only a click brings them up
   bar: "Dialekt: Boarisch", nds: "Dialekt: Plattdüütsch", gsw: "Dialekt: Schwyzerdütsch",
 };

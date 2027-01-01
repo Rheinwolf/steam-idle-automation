@@ -2898,6 +2898,105 @@ Kolik dostanete po poplatcích
 Kolik zaplatí kupující
 Značky až od této částky
 Nářečí""",
+    "hu": """A Steam oldalain megmutatja, mit tud egy játékról a PC-den futó Steam Idle Automation, és elindítja vagy leállítja.
+Fut
+Vár
+Cél elérve
+Kihagyva
+Óra
+Teljesítmények
+Indítás
+Leállítás
+Az ingyenes listádon, még nincs hozzáadva
+Az ingyenes listádon át hozzáadva
+Még nincs csatlakozás. Kattints a bővítmény ikonjára a böngésző tetején.
+A program nem válaszol. Nyitva van, és a beállításaiban be van kapcsolva a böngészőbővítmény?
+Rossz a kulcs. Másold ki újra a csatlakozási kódot a programból.
+Túl sok rossz kulcs. Várj egy percet.
+A program csak nézni engedi a bővítményt. Ezt a beállításaiban módosíthatod.
+Ezt a játékot kihagytad a programban.
+A program könyvtárában nincs meg ez a játék.
+Ez nem sikerült. A program naplója többet mond.
+Ez nem csatlakozási kód. Így néz ki: 8767:siab_…
+A böngésző nem engedélyezte a kapcsolatot. Nyomd meg újra a „Csatlakozás” gombot, és egyezz bele.
+Csatlakozási kód
+A programban: Beállítások, „Böngészőbővítmény”, „Másolás”.
+Csatlakozás
+Leválasztás
+Kapcsolódva a(z) $1 verzióhoz
+Játékidő
+Mind indítása
+Mind leállítása
+Most fut
+Semmi sem fut.
+Kész ennyi múlva
+Könyvtár újratöltése
+Beállítások
+Hol
+A játékok áruházi oldalain
+A közösségi és játékkártya-oldalakon
+Kis jelek a képeken, a listákban és a keresésben
+Mi látszódjon
+Folyamatjelző sáv
+Gomb az indításhoz és leállításhoz
+Hogy a játék rajta van-e az ingyenes listán
+Speciális
+A doboz helye
+Az oldalon
+Jobb alsó sarok
+Bal alsó sarok
+A doboz elrejtése, ha megvan a cél
+Kérdezzen rá a leállítás előtt
+A program megkérdezése ennyi másodpercenként
+Szám az ikonon
+Futó játékok
+Még nyitott játékok
+Nincs
+Jelek a listákban ezekhez
+Minden játék
+A még nem kész játékok
+Tényleg leállítod?
+Szünetel
+Elmentve
+Ár
+Legalacsonyabb ár
+Az itt látott legalacsonyabb ár $1 óta
+Most a legalacsonyabb árán kapható
+$1 a legalacsonyabb ár fölött
+Ár és legalacsonyabb ár az áruházban
+Árak a már meglévő játékokhoz is
+Kiemelés a legalacsonyabb ár fölött legfeljebb ennyi %-ig
+A piacon
+A díjak után ezt kapod
+Neked van
+Az utolsó 30 nap
+Az elmúlt év
+Ártartomány az elmúlt évben
+Eladva 24 óra alatt
+Tárgyak a raktáradban
+Érték a díjak után
+Ár nélküli tárgyak
+A program beolvassa a kártyákat …
+A Steam szünetet kér. Folytatás $1 perc múlva.
+A Steam szünetet kér. Próbáld újra néhány perc múlva.
+A program nincs bejelentkezve a Steam weboldalára.
+A Steam ehhez a játékhoz nem sorol fel kártyás kitűzőt.
+Kártyaárak lekérése
+Hiányzik a(z) $1. szinthez
+semmi, minden kártyád megvan
+Hiányzik a(z) $1. szintig
+Kártyák, amelyeket most senki sem árul
+Hiányzó kártyák
+A Steam vásárlási oldalának megnyitása
+A megnyitott oldalú tárgy piaci értéke
+Kis jelek az értékkel a piaci és raktári tárgyakon
+A raktárad értéke a raktároldalon
+A hiányzó kártyák ára a kitűzőoldalakon
+A jeleken lévő összeg
+Amit a díjak után kapsz
+Amit a vevő fizet
+Jelek csak ettől az összegtől
+Nyelvjárások""",
 }
 
 

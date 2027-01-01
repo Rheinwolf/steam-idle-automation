@@ -1,6 +1,6 @@
 # Jak přispět
 
-> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · **Čeština**
+> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · **Čeština** · [Magyar](../hu/CONTRIBUTING.md)
 
 > ℹ️ Toto je překlad. Závazná je anglická verze.
 
@@ -22,7 +22,7 @@ Pull requesty v tomto repozitáři smí otevírat jen správce, protože každé
 3. Zveřejněte odkaz na svou větev: [Začít diskusi](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Pravidla projektu
-- **Jazyk:** kód, komentáře a dokumentace anglicky. Texty pro uživatele a dokumentace existují i ve 25 překladech (`docs/i18n/<lang>/`); aktualizujte je prosím, nebo v příspěvku napište, že to ještě potřebují.
+- **Jazyk:** kód, komentáře a dokumentace anglicky. Texty pro uživatele a dokumentace existují i ve 26 překladech (`docs/i18n/<lang>/`); aktualizujte je prosím, nebo v příspěvku napište, že to ještě potřebují.
 - **Čísla verzí:** každá změna na `main` je jedna verze a její číslo je pořadí: 306. je 3.0.6, 1648. je 16.4.8. Pull request má stejné číslo, proto ho správce otevře, až když je na řadě.
 - **Jen vlastní účet:** žádné funkce pro účty jiných lidí, podvádění ve hře více hráčů ani obcházení anti-cheatu.
 - **Achievementy zůstávají ve výchozím stavu vypnuté.**

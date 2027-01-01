@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 비어 있음 | Steam Web API 키(선택, 32자) |
 | `steam_id` | 자동 | 17자리 SteamID64 |
-| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` 중 하나; 다시 시작한 후 적용 (1.4.0) |
+| `language` | 자동 | 프로그램 언어: 비우면 = 시스템 언어(없으면 영어), 또는 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` 중 하나; 다시 시작한 후 적용 (1.4.0) |
 | `language_autofetch` | 켜짐 | 없는 언어 자동으로 가져오기. 선택한 언어, 업데이트 후 오래된 언어, 휴대폰이 요청한 언어가 해당됩니다. 끄면 직접 시킬 때만 가져옵니다. (3.6.0) |
 | `setup_show` | `first` | 설정 도우미 표시: `first` (처음 한 번만), `always` (시작할 때마다), `never` (표시 안 함). 가장 중요한 설정을 단계별로 안내합니다. 자동 시작이나 업데이트 후에는 스스로 열리지 않습니다. (2.9.1) |
 | `steam_path` | 자동 | Steam 폴더 |

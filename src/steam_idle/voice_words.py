@@ -536,6 +536,23 @@ fill: prosím, prosím tě, teď, hned, hru, hra, hry, tu hru, ve hře, moji, mo
 not: ne, nikdy, nespouštěj, nezapínej, nezastavuj, nevypínej
 numbers: jedna, dvě, tři, čtyři, pět, šest, sedm, osm, devět, deset, jedenáct, dvanáct
 """,
+    "hu": """
+start: indítása, elindítása, indítsd el, indítsd, indítsa el, indítani, elindítani, elindítod, indíts el, indíts, indítás, kezdd el, kezdd, kezdeni, kapcsold be, bekapcsolni, pörgesd, pörgess, pörgetni, játszd, játssz, futtasd, futtatni, folytasd, start, mehet
+stop: leállítása, megállítása, állítsd le, állítsa le, állíts le, leállítani, leállítod, leállítás, állj le, állítsd meg, állíts meg, megállítani, kapcsold ki, kikapcsolni, fejezd be, hagyd abba, zárd be, bezárni, szüneteltesd, szüneteltetni, szünet, stop, állj
+open: megnyitása, mutasd, mutasd meg, mutasd meg nekem, megmutatni, megmutatod, nyisd meg, megnyitni, megnyitod, nyisd ki, hol tart, hol tart a, részletek, részletei
+all: minden, mindent, mindet, összes, összeset, az összeset, minden játékot, az összes játékot, minden játék, mindegyiket
+playtime: játékidő, játékidőt, a játékidőt, játékidő gyűjtése, játékidő gyűjtését, órák, órákat, óragyűjtés, óragyűjtést, pörgetés, pörgetést, idle
+achievements: teljesítmények, teljesítményeket, a teljesítményeket, teljesítmény, teljesítményt, teljesítménymód, teljesítménymódot, teljesítmények feloldása, trófeák, trófeákat
+unlock: feloldása, oldd fel, oldja fel, feloldani, feloldod, feloldás
+free: ingyenes csomagok, ingyenes csomagokat, ingyenes játékok, ingyenes játékokat, ingyenes licencek, ingyenes licenceket, ingyen játékok, ingyen játékokat, free packages, free packagest, ingyenes
+slots: egyszerre, egy időben, egyidejűleg, párhuzamosan, egymás mellett, hely, helyet, helyek
+around: játék, játékot, játékok, állítsd, állítsd be, állítsd át, legyen, fusson, indíts, pörgess, változtasd, játssz, futtass
+status: állapot, mi fut, mi fut most, mi fut éppen, mi megy most, hol tartasz, hogy állsz, hogy állunk, mennyi van még hátra, mennyi van hátra, mennyi ideig tart még, meddig tart még, mit csinálsz, mit csinálsz most
+reload: frissítsd a könyvtárat, töltsd újra a könyvtárat, olvasd be újra a könyvtárat, könyvtár frissítése, frissítsd a játékokat, töltsd újra a játékokat
+fill: kérlek, légy szíves, légyszi, most, rögtön, azonnal, a, az, el, le, meg, ezt, azt, játék, játékot, a játékot, nekem, tudnád, a pc-n, pc-n, a gépen, gépen, hé, szia, oké, jó, már
+not: ne, soha, ne indítsd, ne indítsd el, ne állítsd le, ne kapcsold be, ne kapcsold ki
+numbers: egy, kettő, három, négy, öt, hat, hét, nyolc, kilenc, tíz, tizenegy, tizenkettő
+""",
 }
 
 

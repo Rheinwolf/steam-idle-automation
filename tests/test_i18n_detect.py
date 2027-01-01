@@ -38,13 +38,13 @@ class LocaleNameTests(unittest.TestCase):
                 self.assertEqual(language_from_locale(name), lang)
 
     def test_unknown_or_empty(self):
-        for name in ("", None, "C", "C.UTF-8", "POSIX", "sv_SE", "Swedish_Sweden", "frisian"):
+        for name in ("", None, "C", "C.UTF-8", "POSIX", "is_IS", "Icelandic_Iceland", "frisian"):
             with self.subTest(name=name):
                 self.assertEqual(language_from_locale(name), "")
 
     def test_prefix_needs_word_boundary(self):
         # "hu" (Hungarian) must not become Hindi, "ar" must not catch "arn" etc.
-        self.assertEqual(language_from_locale("hu_HU"), "")
+        self.assertEqual(language_from_locale("hu_HU"), "hu")
         self.assertEqual(language_from_locale("arn_CL"), "")
 
 
@@ -63,7 +63,7 @@ class DetectTests(unittest.TestCase):
         self.assertEqual(self._detect({"LANG": "pl_PL.UTF-8"}), "pl")
 
     def test_unsupported_system_language_gives_english(self):
-        self.assertEqual(self._detect({"LANG": "sv_SE.UTF-8"}, getlocale=("sv_SE", "UTF-8")), "en")
+        self.assertEqual(self._detect({"LANG": "is_IS.UTF-8"}, getlocale=("is_IS", "UTF-8")), "en")
 
     def test_translator_auto_and_explicit(self):
         with mock.patch.object(i18n, "detect_language", return_value="fr"):
