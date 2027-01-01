@@ -128,16 +128,16 @@ class OnlyTheFoldersTest(BuiltProgram):
 
     def test_a_file_more_is_a_language_more(self):
         self.put(self.program, "tlh.json", {"lang_title": "Hol"}, name="tlhIngan Hol", english="Klingon", locales=["tlh"], decimal_comma=True)
-        self.put(self.data, "sv.json", {"lang_title": "Språk"}, name="Svenska", right_to_left=True, steam="swedish")
-        self.assertEqual(lf.installed(), ["en", "de", "sv", "tlh"])
+        self.put(self.data, "is.json", {"lang_title": "Tungumál"}, name="Íslenska", right_to_left=True, steam="icelandic")
+        self.assertEqual(lf.installed(), ["en", "de", "tlh", "is"])
         self.assertEqual((i18n.LANGUAGE_NAMES["tlh"], lf.catalog()["tlh"].english, i18n.steam_language("tlh")), ("tlhIngan Hol", "Klingon", "english"))
-        self.assertEqual((lf.catalog()["sv"].english, i18n.steam_language("sv"), i18n.right_to_left("sv")), ("Svenska", "swedish", True))
+        self.assertEqual((lf.catalog()["is"].english, i18n.steam_language("is"), i18n.right_to_left("is")), ("Íslenska", "icelandic", True))
         self.assertTrue(i18n.decimal_comma("tlh"))
-        self.assertEqual(i18n.language_from_locale("sv_SE.UTF-8"), "sv")
+        self.assertEqual(i18n.language_from_locale("is_IS.UTF-8"), "is")
         t = i18n.Translator("tlh")
         self.assertEqual((t.language, t("lang_title")), ("tlh", "Hol"))
         self.assertEqual(t("lang_remove"), i18n.Translator("en")("lang_remove"))        # what it lacks is English
-        self.assertEqual((store.place("tlh"), store.place("sv")), (store.OWN, store.OWN))
+        self.assertEqual((store.place("tlh"), store.place("is")), (store.OWN, store.OWN))
         (self.program / "tlh.json").unlink()
         self.forget()
         self.assertNotIn("tlh", i18n.LANGUAGE_NAMES)

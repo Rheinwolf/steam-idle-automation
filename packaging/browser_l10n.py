@@ -3096,6 +3096,105 @@ Ce primești după taxe
 Ce plătește cumpărătorul
 Semne abia de la această sumă
 Dialecte""",
+    "sv": """Visar på Steams sidor vad Steam Idle Automation på din dator vet om ett spel, och startar eller stoppar det.
+Körs
+Väntar
+Målet nått
+Undantaget
+Timmar
+Prestationer
+Starta
+Stoppa
+På din gratislista, inte tillagt än
+Tillagt via din gratislista
+Inte anslutet än. Klicka på tilläggets ikon högst upp i webbläsaren.
+Programmet svarar inte. Är det öppet, och är webbläsartillägget påslaget i dess inställningar?
+Nyckeln är fel. Kopiera anslutningskoden från programmet igen.
+För många felaktiga nycklar. Vänta en minut.
+Programmet låter bara tillägget titta. Du kan ändra det i dess inställningar.
+Du har undantagit det här spelet i programmet.
+Programmet har inte det här spelet i sitt bibliotek.
+Det fungerade inte. Programmets logg säger mer.
+Det är ingen anslutningskod. Den ser ut som 8767:siab_…
+Webbläsaren har inte tillåtit anslutningen. Tryck på ”Anslut” igen och godkänn.
+Anslutningskod
+I programmet: Inställningar, ”Webbläsartillägg”, ”Kopiera”.
+Anslut
+Koppla från
+Ansluten till version $1
+Speltid
+Starta alla
+Stoppa alla
+Körs nu
+Inget körs.
+Klart om
+Läs in biblioteket igen
+Inställningar
+Var
+På spelsidor i butiken
+På gemenskaps- och samlarkortssidor
+Små märken på bilder i listor och i sökningen
+Vad som visas
+Förloppsindikator
+Knapp för att starta och stoppa
+Om spelet finns på gratislistan
+Avancerat
+Rutans plats
+På sidan
+Nedre högra hörnet
+Nedre vänstra hörnet
+Dölj rutan när målet är nått
+Fråga före stopp
+Fråga programmet med … sekunders mellanrum
+Siffra på ikonen
+Spel som körs
+Spel som återstår
+Ingen
+Märken i listor för
+Alla spel
+Spel som inte är klara
+Verkligen stoppa?
+Pausat
+Sparat
+Pris
+Lägsta pris
+Lägst sett här sedan $1
+Till sitt lägsta pris just nu
+$1 över det lägsta priset
+Pris och lägsta pris i butiken
+Priser även för spel du äger
+Framhäv upp till … % över det lägsta priset
+På marknaden
+Du får efter avgifter
+Du har
+Senaste 30 dagarna
+Senaste året
+Spann under det senaste året
+Sålda på 24 timmar
+Föremål i ditt förråd
+Värde efter avgifter
+Föremål utan pris
+Programmet läser korten …
+Steam vill ha en paus. Det fortsätter om $1 min.
+Steam vill ha en paus. Försök igen om några minuter.
+Programmet är inte inloggat på Steams webbplats.
+Steam listar inget märke med kort för det här spelet.
+Hämta kortpriser
+Saknas till nivå $1
+inget, du har alla kort
+Saknas upp till nivå $1
+Kort som ingen säljer just nu
+Kort som saknas
+Öppna Steams köpsida
+Marknadsvärdet på föremålet vars sida är öppen
+Små märken med värdet på marknads- och förrådsföremål
+Ditt förråds värde på förrådssidan
+Vad de saknade korten kostar på märkessidor
+Belopp på märkena
+Vad du får efter avgifter
+Vad köparen betalar
+Märken bara från det här beloppet
+Dialekter""",
 }
 
 

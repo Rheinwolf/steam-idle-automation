@@ -691,6 +691,7 @@
       "cs": "🎮 Cheaty a srozumitelný text",
       "hu": "🎮 Csalások és érthető szöveg",
       "ro": "🎮 Cheat-uri și text clar",
+      "sv": "🎮 Fusk och klartext",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -724,6 +725,7 @@
       "cs": "Hodnoty uložených pozic a cheaty",
       "hu": "Mentésértékek és csalások",
       "ro": "Valori din salvări și cheat-uri",
+      "sv": "Sparfilsvärden och fusk",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -757,6 +759,7 @@
       "cs": "Měňte uložené pozice srozumitelnými slovy a vyhledejte cheaty, které má hra sama. Jen offline hry pro jednoho hráče.",
       "hu": "Módosítsd a mentéseket érthető szavakkal, és nézd meg, milyen csalásai vannak magának a játéknak. Csak offline, egyjátékos játékokhoz.",
       "ro": "Schimbă salvările în cuvinte clare și caută cheat-urile pe care le are chiar jocul. Doar jocuri single-player offline.",
+      "sv": "Ändra sparfiler i klartext och slå upp fusken som spelet själv har. Bara enspelarspel offline.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -790,6 +793,7 @@
       "cs": "Hledat hru …",
       "hu": "Játék keresése …",
       "ro": "Caută joc …",
+      "sv": "Sök spel …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -823,6 +827,7 @@
       "cs": "Jen moje hry",
       "hu": "Csak az én játékaim",
       "ro": "Doar jocurile mele",
+      "sv": "Bara mina spel",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -856,6 +861,7 @@
       "cs": "Uložená pozice",
       "hu": "Mentés",
       "ro": "Salvare",
+      "sv": "Sparfil",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -889,6 +895,7 @@
       "cs": "Na tomto PC nebyla nalezena žádná uložená pozice. Spusťte hru jednou a uložte.",
       "hu": "Ezen a PC-n nem található mentés. Indítsd el egyszer a játékot, és ments.",
       "ro": "Pe acest PC nu s-a găsit nicio salvare. Pornește jocul o dată și salvează.",
+      "sv": "Ingen sparfil hittades på den här datorn. Starta spelet en gång och spara.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -922,6 +929,7 @@
       "cs": "Hledají se uložené pozice …",
       "hu": "Mentések keresése …",
       "ro": "Se caută salvări …",
+      "sv": "Letar efter sparfiler …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -955,6 +963,7 @@
       "cs": "Vyberte vlevo hru.",
       "hu": "Válassz egy játékot bal oldalt.",
       "ro": "Alege un joc în stânga.",
+      "sv": "Välj ett spel till vänster.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -988,6 +997,7 @@
       "cs": "Hodnoty",
       "hu": "Értékek",
       "ro": "Valori",
+      "sv": "Värden",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -1021,6 +1031,7 @@
       "cs": "Hotové cheaty",
       "hu": "Kész csalások",
       "ro": "Cheat-uri gata făcute",
+      "sv": "Färdiga fusk",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1054,6 +1065,7 @@
       "cs": "Cheaty zabudované ve hře",
       "hu": "A játékba épített csalások",
       "ro": "Cheat-uri incluse în joc",
+      "sv": "Fusk inbyggda i spelet",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1087,6 +1099,7 @@
       "cs": "Zadejte toto",
       "hu": "Ezt írd be",
       "ro": "Introdu asta",
+      "sv": "Skriv in det här",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1120,6 +1133,7 @@
       "cs": "Co se stane",
       "hu": "Mit csinál",
       "ro": "Ce face",
+      "sv": "Vad det gör",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1153,6 +1167,7 @@
       "cs": "Kde",
       "hu": "Hol",
       "ro": "Unde",
+      "sv": "Var",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1186,6 +1201,7 @@
       "cs": "Kopírovat",
       "hu": "Másolás",
       "ro": "Copiază",
+      "sv": "Kopiera",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1219,6 +1235,7 @@
       "cs": "Zkopírováno: {code}",
       "hu": "Kimásolva: {code}",
       "ro": "Copiat: {code}",
+      "sv": "Kopierat: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1252,6 +1269,7 @@
       "cs": "Vložit hotovou uloženou pozici …",
       "hu": "Kész mentés beillesztése …",
       "ro": "Pune o salvare gata făcută …",
+      "sv": "Sätt in färdig sparfil …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1285,6 +1303,7 @@
       "cs": "Nahradit „{file}“ vybraným souborem? Vaše současná uložená pozice se nejdřív zálohuje.",
       "hu": "Lecseréled ezt: „{file}” a kiválasztott fájlra? A mostani mentésedről előbb másolat készül.",
       "ro": "Înlocuiești „{file}” cu fișierul ales? Întâi se face o copie a salvării tale actuale.",
+      "sv": "Ersätta ”{file}” med den valda filen? Din nuvarande sparfil säkerhetskopieras först.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1318,6 +1337,7 @@
       "cs": "Uložená pozice vložena. Vaše stará je v zálohách.",
       "hu": "Mentés beillesztve. A régi a biztonsági mentések között van.",
       "ro": "Salvarea a fost pusă. Cea veche este în copiile de siguranță.",
+      "sv": "Sparfilen är insatt. Din gamla finns bland säkerhetskopiorna.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1351,6 +1371,7 @@
       "cs": "Uložit změny",
       "hu": "Módosítások mentése",
       "ro": "Salvează modificările",
+      "sv": "Spara ändringar",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1384,6 +1405,7 @@
       "cs": "Vrátit zpět",
       "hu": "Visszavonás",
       "ro": "Anulează",
+      "sv": "Ångra",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1417,6 +1439,7 @@
       "cs": "Poslední záloha byla obnovena.",
       "hu": "Az utolsó biztonsági mentés visszaállítva.",
       "ro": "Ultima copie de siguranță a fost restaurată.",
+      "sv": "Den senaste säkerhetskopian återställdes.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1450,6 +1473,7 @@
       "cs": "Tato uložená pozice ještě nemá žádnou zálohu.",
       "hu": "Erről a mentésről még nincs másolat.",
       "ro": "Încă nu există copie de siguranță pentru această salvare.",
+      "sv": "Det finns ingen säkerhetskopia av den här sparfilen än.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1483,6 +1507,7 @@
       "cs": "Pohled pro znalce",
       "hu": "Szakértői nézet",
       "ro": "Vedere pentru experți",
+      "sv": "Expertvy",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1516,6 +1541,7 @@
       "cs": "Načíst znovu",
       "hu": "Újratöltés",
       "ro": "Reîncarcă",
+      "sv": "Läs in igen",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1549,6 +1575,7 @@
       "cs": "Neuložené změny: {n}",
       "hu": "Nem mentett módosítások: {n}",
       "ro": "Modificări nesalvate: {n}",
+      "sv": "Osparade ändringar: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1582,6 +1609,7 @@
       "cs": "Zahodit neuložené změny?",
       "hu": "Elveted a nem mentett módosításokat?",
       "ro": "Renunți la modificările nesalvate?",
+      "sv": "Kasta de osparade ändringarna?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1615,6 +1643,7 @@
       "cs": "Zapsat tyto změny do uložené pozice?",
       "hu": "Kiírod ezeket a módosításokat a mentésbe?",
       "ro": "Scrii aceste modificări în salvare?",
+      "sv": "Skriva de här ändringarna till sparfilen?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1648,6 +1677,7 @@
       "cs": "Uloženo. Stará uložená pozice byla zálohována.",
       "hu": "Elmentve. A régi mentésről másolat készült.",
       "ro": "Salvat. Salvarea veche a fost copiată.",
+      "sv": "Sparat. Den gamla sparfilen säkerhetskopierades.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1681,6 +1711,7 @@
       "cs": "Uzamčeno: tato hra se hraje online. Kvůli změněným uloženým pozicím by váš účet mohl dostat ban.",
       "hu": "Zárolva: ezt a játékot online játsszák. A módosított mentések miatt kitilthatják a fiókodat.",
       "ro": "Blocat: acest joc se joacă online. Salvările modificate ți-ar putea aduce blocarea contului.",
+      "sv": "Låst: det här spelet spelas online. Ändrade sparfiler kan få ditt konto avstängt.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1714,6 +1745,7 @@
       "cs": "Uzamčeno: tato hra má anti-cheatový software.",
       "hu": "Zárolva: ehhez a játékhoz csalásellenes szoftver tartozik.",
       "ro": "Blocat: acest joc vine cu software antitrișare.",
+      "sv": "Låst: det här spelet kommer med fuskskydd.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1747,6 +1779,7 @@
       "cs": "Hra běží. Nejdřív ji prosím ukončete.",
       "hu": "A játék fut. Előbb lépj ki belőle.",
       "ro": "Jocul rulează. Închide-l întâi.",
+      "sv": "Spelet körs. Avsluta det först.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1780,6 +1813,7 @@
       "cs": "Zadejte prosím číslo od {min} do {max}.",
       "hu": "Írj be egy számot {min} és {max} között.",
       "ro": "Introdu un număr între {min} și {max}.",
+      "sv": "Ange ett tal från {min} till {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -1813,6 +1847,7 @@
       "cs": "Tuto uloženou pozici nelze zobrazit srozumitelnými slovy: {error}",
       "hu": "Ez a mentés nem jeleníthető meg érthető szavakkal: {error}",
       "ro": "Această salvare nu poate fi arătată în cuvinte clare: {error}",
+      "sv": "Den här sparfilen kan inte visas i klartext: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -1846,6 +1881,7 @@
       "cs": "Kontrola po zápisu selhala. Vaše stará uložená pozice byla vrácena.",
       "hu": "A kiírás utáni ellenőrzés nem sikerült. A régi mentésed visszakerült.",
       "ro": "Verificarea de după scriere a eșuat. Salvarea ta veche a fost pusă la loc.",
+      "sv": "Kontrollen efter skrivningen misslyckades. Din gamla sparfil lades tillbaka.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -1879,6 +1915,7 @@
       "cs": "Hra mezitím tento soubor změnila. Načtěte ho prosím znovu.",
       "hu": "A játék közben módosította ezt a fájlt. Töltsd be újra.",
       "ro": "Jocul a schimbat între timp acest fișier. Reîncarcă te rog.",
+      "sv": "Spelet har ändrat den här filen under tiden. Läs in igen.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -1912,6 +1949,7 @@
       "cs": "Pokud se Steam Cloud při příštím spuštění zeptá, zvolte místní soubory.",
       "hu": "Ha a Steam-felhő a következő indításkor kérdez, a helyi fájlokat válaszd.",
       "ro": "Dacă Steam Cloud întreabă la următoarea pornire, alege fișierele locale.",
+      "sv": "Om Steam Cloud frågar vid nästa start, välj de lokala filerna.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -1945,6 +1983,7 @@
       "cs": "V běžící hře zatím nevyzkoušeno. Kdyby něco vypadalo špatně, použijte Vrátit zpět.",
       "hu": "Futó játékban még nincs kipróbálva. Ha valami rosszul néz ki, használd a Visszavonást.",
       "ro": "Neîncercat încă în jocul pornit. Dacă ceva arată greșit, folosește Anulează.",
+      "sv": "Inte provat i spelet medan det körs än. Ser något fel ut, använd Ångra.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -1978,6 +2017,7 @@
       "cs": "Navrhnout hru",
       "hu": "Játék javaslata",
       "ro": "Propune un joc",
+      "sv": "Föreslå ett spel",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -2011,6 +2051,7 @@
       "cs": "Nepovedlo se: {error}",
       "hu": "Ez nem sikerült: {error}",
       "ro": "Nu a mers: {error}",
+      "sv": "Det fungerade inte: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -2044,6 +2085,7 @@
       "cs": "Max",
       "hu": "Max",
       "ro": "Max",
+      "sv": "Max",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -2077,6 +2119,7 @@
       "cs": "Pokročilé",
       "hu": "Speciális",
       "ro": "Avansat",
+      "sv": "Avancerat",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -2110,6 +2153,7 @@
       "cs": "„Upravit uloženou pozici“ otevře nejdřív tento pohled, pokud je hra podporovaná",
       "hu": "A „Mentés szerkesztése” előbb ezt a nézetet nyissa meg, ha a játék támogatott",
       "ro": "„Editează salvarea” deschide întâi această vedere când jocul este recunoscut",
+      "sv": "”Redigera sparfil” öppnar den här vyn först när spelet stöds",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2143,6 +2187,7 @@
       "cs": "Před zápisem vypsat změny a zeptat se",
       "hu": "Sorolja fel a módosításokat, és kérdezzen rá kiírás előtt",
       "ro": "Arată modificările și întreabă înainte de scriere",
+      "sv": "Lista ändringarna och fråga innan de skrivs",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2176,6 +2221,7 @@
       "cs": "Po zápisu soubor znovu načíst a porovnat",
       "hu": "Kiírás után olvassa be újra a fájlt, és vesse össze",
       "ro": "Citește din nou fișierul după scriere și compară-l",
+      "sv": "Läs filen igen efter skrivningen och jämför den",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2209,6 +2255,7 @@
       "cs": "Povolit jen hodnoty, které hra zvládne",
       "hu": "Csak olyan értékeket engedjen, amelyeket a játék kezelni tud",
       "ro": "Permite doar valori pe care jocul le suportă",
+      "sv": "Tillåt bara värden som spelet klarar",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2242,6 +2289,7 @@
       "cs": "Nezapisovat, dokud hra běží",
       "hu": "Ne írjon, amíg a játék fut",
       "ro": "Nu scrie cât timp rulează jocul",
+      "sv": "Skriv inte medan spelet körs",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2275,6 +2323,7 @@
       "cs": "Psát velká čísla s oddělovači",
       "hu": "A nagy számok tagolása",
       "ro": "Scrie numerele mari cu separatori",
+      "sv": "Skriv stora tal med avgränsare",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2308,6 +2357,7 @@
       "cs": "Vlastní popisy her (soubor JSON)",
       "hu": "Saját játékleírások (JSON-fájl)",
       "ro": "Descrieri de jocuri proprii (fișier JSON)",
+      "sv": "Egna spelbeskrivningar (JSON-fil)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2341,6 +2391,7 @@
       "cs": "Vybrat …",
       "hu": "Választás …",
       "ro": "Alege …",
+      "sv": "Välj …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2374,6 +2425,7 @@
       "cs": "Přeskočeno z vašeho vlastního souboru: {error}",
       "hu": "Kihagyva a saját fájlodból: {error}",
       "ro": "Sărit din fișierul tău: {error}",
+      "sv": "Överhoppat från din egen fil: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2407,6 +2459,7 @@
       "cs": "Peníze",
       "hu": "Pénz",
       "ro": "Bani",
+      "sv": "Pengar",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2440,6 +2493,7 @@
       "cs": "Zkušenostní body",
       "hu": "Tapasztalati pontok",
       "ro": "Puncte de experiență",
+      "sv": "Erfarenhetspoäng",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2473,6 +2527,7 @@
       "cs": "Dovednost: nebezpečný náklad (ADR)",
       "hu": "Képesség: veszélyes áru (ADR)",
       "ro": "Abilitate: mărfuri periculoase (ADR)",
+      "sv": "Färdighet: farligt gods (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2506,6 +2561,7 @@
       "cs": "Dovednost: dálková jízda",
       "hu": "Képesség: hosszú táv",
       "ro": "Abilitate: distanțe lungi",
+      "sv": "Färdighet: långdistans",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2539,6 +2595,7 @@
       "cs": "Dovednost: cenný náklad",
       "hu": "Képesség: nagy értékű rakomány",
       "ro": "Abilitate: marfă de mare valoare",
+      "sv": "Färdighet: värdefull last",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2572,6 +2629,7 @@
       "cs": "Dovednost: křehký náklad",
       "hu": "Képesség: törékeny rakomány",
       "ro": "Abilitate: marfă fragilă",
+      "sv": "Färdighet: ömtålig last",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2605,6 +2663,7 @@
       "cs": "Dovednost: expresní doručení",
       "hu": "Képesség: pontos kézbesítés",
       "ro": "Abilitate: livrare la timp",
+      "sv": "Färdighet: brådskande leverans",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2638,6 +2697,7 @@
       "cs": "Dovednost: úsporná jízda",
       "hu": "Képesség: takarékos vezetés",
       "ro": "Abilitate: condus economic",
+      "sv": "Färdighet: sparsam körning",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -2671,6 +2731,7 @@
       "cs": "Sušenky v bance",
       "hu": "Sütik a bankban",
       "ro": "Prăjituri în bancă",
+      "sv": "Kakor på banken",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -2704,6 +2765,7 @@
       "cs": "Nebeské čipy",
       "hu": "Mennyei csipszek",
       "ro": "Fulgi cerești",
+      "sv": "Himmelska chips",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -2737,6 +2799,7 @@
       "cs": "Kostky cukru",
       "hu": "Kockacukrok",
       "ro": "Bulgări de zahăr",
+      "sv": "Sockerklumpar",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -2770,6 +2833,7 @@
       "cs": "Orby many",
       "hu": "Managömbök",
       "ro": "Sfere de mana",
+      "sv": "Manaklot",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -2803,6 +2867,7 @@
       "cs": "Vystřelené rány",
       "hu": "Leadott lövések",
       "ro": "Focuri trase",
+      "sv": "Avlossade skott",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -2836,6 +2901,7 @@
       "cs": "Vyhozené náboje",
       "hu": "Kidobott hüvelyek",
       "ro": "Cartușe ejectate",
+      "sv": "Utkastade hylsor",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -2869,6 +2935,7 @@
       "cs": "Vykopnuté dveře",
       "hu": "Berúgott ajtók",
       "ro": "Uși sparte cu piciorul",
+      "sv": "Insparkade dörrar",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -2902,6 +2969,7 @@
       "cs": "Vykouřené cigarety",
       "hu": "Elszívott cigaretták",
       "ro": "Țigări fumate",
+      "sv": "Rökta cigaretter",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -2935,6 +3003,7 @@
       "cs": "Vyhraná kola",
       "hu": "Megnyert körök",
       "ro": "Runde câștigate",
+      "sv": "Vunna rundor",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -2968,6 +3037,7 @@
       "cs": "Vypité pivo (ml)",
       "hu": "Megivott sör (ml)",
       "ro": "Bere băută (ml)",
+      "sv": "Drucken öl (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -3001,6 +3071,7 @@
       "cs": "Celková výhra",
       "hu": "Összes nyeremény",
       "ro": "Câștig total",
+      "sv": "Total vinst",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -3034,6 +3105,7 @@
       "cs": "{what}: +{x}",
       "hu": "{what}: +{x}",
       "ro": "{what}: +{x}",
+      "sv": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -3067,6 +3139,7 @@
       "cs": "Všechny řidičské dovednosti na maximum",
       "hu": "Minden vezetői képesség a maximumra",
       "ro": "Toate abilitățile de condus la maximum",
+      "sv": "Alla körfärdigheter på max",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -3100,6 +3173,7 @@
       "cs": "Úplně opravit tahač, návěs i náklad",
       "hu": "A kamion, a pótkocsi és a rakomány teljes javítása",
       "ro": "Repară complet camionul, remorca și marfa",
+      "sv": "Reparera lastbil, släp och last helt",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -3133,6 +3207,7 @@
       "cs": "Natankovat plnou nádrž",
       "hu": "Teletankolás",
       "ro": "Umple rezervorul",
+      "sv": "Fyll tanken",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -3166,6 +3241,7 @@
       "cs": "Pekařův jackpot: 1 000krát víc sušenek a 100 kostek cukru",
       "hu": "A pék főnyereménye: a sütik ezerszerese és 100 kockacukor",
       "ro": "Potul brutarului: de 1.000 de ori mai multe prăjituri și 100 de bulgări de zahăr",
+      "sv": "Bagarens jackpot: 1 000 gånger fler kakor och 100 sockerklumpar",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -3199,6 +3275,7 @@
       "cs": "Plné zdraví, brnění a střelivo",
       "hu": "Teljes életerő, páncél és lőszer",
       "ro": "Viață, armură și muniție la maximum",
+      "sv": "Full hälsa, rustning och ammunition",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -3232,6 +3309,7 @@
       "cs": "Plné zdraví a brnění",
       "hu": "Teljes életerő és páncél",
       "ro": "Viață și armură la maximum",
+      "sv": "Full hälsa och rustning",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -3265,6 +3343,7 @@
       "cs": "Sada zbraní 1 (jednoduchá)",
       "hu": "1. fegyverkészlet (egyszerű)",
       "ro": "Set de arme 1 (simplu)",
+      "sv": "Vapenuppsättning 1 (enkel)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -3298,6 +3377,7 @@
       "cs": "Sada zbraní 2 (lepší)",
       "hu": "2. fegyverkészlet (jobb)",
       "ro": "Set de arme 2 (mai bun)",
+      "sv": "Vapenuppsättning 2 (bättre)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -3331,6 +3411,7 @@
       "cs": "Zruší úroveň hledanosti",
       "hu": "Törli a körözési szintet",
       "ro": "Elimină nivelul de urmărire",
+      "sv": "Tar bort efterlysningsnivån",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -3364,6 +3445,7 @@
       "cs": "Zvýší úroveň hledanosti",
       "hu": "Növeli a körözési szintet",
       "ro": "Crește nivelul de urmărire",
+      "sv": "Höjer efterlysningsnivån",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -3397,6 +3479,7 @@
       "cs": "Změní počasí",
       "hu": "Megváltoztatja az időjárást",
       "ro": "Schimbă vremea",
+      "sv": "Byter väder",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3430,6 +3513,7 @@
       "cs": "Přivolá vrtulník",
       "hu": "Megjelenít egy helikoptert",
       "ro": "Aduce un elicopter",
+      "sv": "Skapar en helikopter",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3463,6 +3547,7 @@
       "cs": "+{x} peněz",
       "hu": "+{x} pénz",
       "ro": "+{x} bani",
+      "sv": "+{x} pengar",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -3496,6 +3581,7 @@
       "cs": "Odemkne všechny budovy za odměnu",
       "hu": "Feloldja az összes jutalomépületet",
       "ro": "Deblochează toate clădirile-recompensă",
+      "sv": "Låser upp alla belöningsbyggnader",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -3529,6 +3615,7 @@
       "cs": "Budovy nepotřebují elektřinu",
       "hu": "Az épületeknek nem kell áram",
       "ro": "Clădirile nu au nevoie de curent",
+      "sv": "Byggnader behöver ingen el",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -3562,6 +3649,7 @@
       "cs": "Budovy nepotřebují vodu",
       "hu": "Az épületeknek nem kell víz",
       "ro": "Clădirile nu au nevoie de apă",
+      "sv": "Byggnader behöver inget vatten",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -3595,6 +3683,7 @@
       "cs": "Nezranitelnost",
       "hu": "Sebezhetetlen",
       "ro": "Invincibil",
+      "sv": "Oövervinnerlig",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -3628,6 +3717,7 @@
       "cs": "Létání skrz zdi (dalším zadáním se vypne)",
       "hu": "Átrepülés a falakon (kikapcsoláshoz írd be újra)",
       "ro": "Zbor prin pereți (introdu din nou ca să oprești)",
+      "sv": "Flyg genom väggar (skriv in igen för att stänga av)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -3661,6 +3751,7 @@
       "cs": "Přidá 1 000 zlatých; číslo na konci je množství",
       "hu": "1000 aranyat ad; a szám a végén a mennyiség",
       "ro": "Adaugă 1.000 de aur; numărul de la final este suma",
+      "sv": "Ger 1 000 guld; talet på slutet är mängden",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -3694,6 +3785,7 @@
       "cs": "Přidá 1 000 zátek; číslo na konci je množství",
       "hu": "1000 kupakot ad; a szám a végén a mennyiség",
       "ro": "Adaugă 1.000 de capace; numărul de la final este suma",
+      "sv": "Ger 1 000 kapsyler; talet på slutet är mängden",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -3727,6 +3819,7 @@
       "cs": "Všechny zbraně a střelivo",
       "hu": "Minden fegyver és lőszer",
       "ro": "Toate armele și muniția",
+      "sv": "Alla vapen och all ammunition",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -3760,6 +3853,7 @@
       "cs": "Odemkne další cheaty: podržte Shift a klikněte na Sima nebo předmět",
       "hu": "További csalásokat old fel: tartsd lenyomva a Shiftet, és kattints egy simre vagy tárgyra",
       "ro": "Deblochează alte cheat-uri: ține Shift și dă clic pe un Sim sau un obiect",
+      "sv": "Låser upp fler fusk: håll ned Skift och klicka på en sim eller ett föremål",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -3793,6 +3887,7 @@
       "cs": "Zapne vývojářskou konzoli",
       "hu": "Bekapcsolja a fejlesztői konzolt",
       "ro": "Pornește consola pentru dezvoltatori",
+      "sv": "Slår på utvecklarkonsolen",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -3826,6 +3921,7 @@
       "cs": "Povolí cheaty; zadejte to jako první",
       "hu": "Engedélyezi a csalásokat; ezt írd be először",
       "ro": "Permite cheat-uri; introdu asta întâi",
+      "sv": "Tillåter fusk; skriv in det här först",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -3859,6 +3955,7 @@
       "cs": "Přesune kameru do města; Ctrl+F9 tam pak přenese tahač",
       "hu": "A városhoz viszi a kamerát; a Ctrl+F9 utána odahozza a kamiont",
       "ro": "Mută camera în oraș; apoi Ctrl+F9 aduce camionul acolo",
+      "sv": "Flyttar kameran till staden; Ctrl+F9 tar sedan dit lastbilen",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -3892,6 +3989,7 @@
       "cs": "Nastaví denní dobu, tady 12 hodin",
       "hu": "Beállítja a napszakot, itt 12 órára",
       "ro": "Setează ora din zi, aici ora 12",
+      "sv": "Ställer in tiden på dygnet, här klockan 12",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -3925,6 +4023,7 @@
       "cs": "Hezké počasí",
       "hu": "Jó idő",
       "ro": "Vreme bună",
+      "sv": "Fint väder",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -3958,6 +4057,7 @@
       "cs": "Rychlost hry, tady dvojnásobná; 1 je normální",
       "hu": "Játéksebesség, itt dupla; az 1 a szokásos",
       "ro": "Viteza jocului, aici dublă; 1 este normal",
+      "sv": "Spelets hastighet, här dubbel; 1 är normalt",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -3991,6 +4091,7 @@
       "cs": "Odemkne: {x}",
       "hu": "Feloldja: {x}",
       "ro": "Deblochează: {x}",
+      "sv": "Låser upp: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -4024,6 +4125,7 @@
       "cs": "Nelze vyvinout žádný lék",
       "hu": "Nem fejleszthető ki ellenszer",
       "ro": "Nu se poate dezvolta niciun leac",
+      "sv": "Inget botemedel kan utvecklas",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -4057,6 +4159,7 @@
       "cs": "Vlády si moru nikdy nevšimnou",
       "hu": "A kormányok soha nem veszik észre a járványt",
       "ro": "Guvernele nu observă niciodată molima",
+      "sv": "Regeringarna märker aldrig pesten",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -4090,6 +4193,7 @@
       "cs": "Neomezené body DNA",
       "hu": "Korlátlan DNS-pont",
       "ro": "Puncte ADN nelimitate",
+      "sv": "Obegränsat med DNA-poäng",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -4123,6 +4227,7 @@
       "cs": "Náskok: mor se vyvíjí rychleji",
       "hu": "Előny: a járvány gyorsabban fejlődik",
       "ro": "Avans: molima se dezvoltă mai repede",
+      "sv": "Försprång: pesten utvecklas snabbare",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -4156,6 +4261,7 @@
       "cs": "Zpřehází schopnosti ve stromu evoluce",
       "hu": "Összekeveri a képességeket a fejlődési fában",
       "ro": "Amestecă abilitățile din arborele evoluției",
+      "sv": "Byter plats på förmågorna i evolutionsträdet",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -4189,6 +4295,7 @@
       "cs": "Začíná s 5 náhodnými evolucemi",
       "hu": "5 véletlen fejlődéssel indul",
       "ro": "Începe cu 5 evoluții aleatorii",
+      "sv": "Startar med 5 slumpvisa evolutioner",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -4222,6 +4329,7 @@
       "cs": "Začíná ve dvou zemích najednou",
       "hu": "Egyszerre két országban indul",
       "ro": "Începe în două țări deodată",
+      "sv": "Startar i två länder samtidigt",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -4255,6 +4363,7 @@
       "cs": "Otevře ladicí nabídku (jen webová verze)",
       "hu": "Megnyitja a hibakereső menüt (csak a webes változatban)",
       "ro": "Deschide meniul de depanare (doar versiunea web)",
+      "sv": "Öppnar felsökningsmenyn (bara webbversionen)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -4288,6 +4397,7 @@
       "cs": "Konzole",
       "hu": "Konzol",
       "ro": "Consolă",
+      "sv": "Konsol",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -4321,6 +4431,7 @@
       "cs": "Steam: klikněte pravým tlačítkem na hru → Vlastnosti → Možnosti spuštění",
       "hu": "Steam: jobb kattintás a játékra → Tulajdonságok → Indítási opciók",
       "ro": "Steam: clic dreapta pe joc → Proprietăți → Opțiuni de lansare",
+      "sv": "Steam: högerklicka på spelet → Egenskaper → Startalternativ",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -4354,6 +4465,7 @@
       "cs": "V souboru config.cfg ve složce „Euro Truck Simulator 2“ nebo „American Truck Simulator“ ve vašich dokumentech",
       "hu": "A config.cfg fájlban, a dokumentumaid között lévő „Euro Truck Simulator 2” vagy „American Truck Simulator” mappában",
       "ro": "În config.cfg din folderul „Euro Truck Simulator 2” sau „American Truck Simulator” din documentele tale",
+      "sv": "I config.cfg i mappen ”Euro Truck Simulator 2” eller ”American Truck Simulator” bland dina dokument",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -4387,6 +4499,7 @@
       "cs": "Vytočit ve hře na telefonu",
       "hu": "Tárcsázd a játékbeli telefonon",
       "ro": "Formează pe telefonul din joc",
+      "sv": "Ring på telefonen i spelet",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -4420,6 +4533,7 @@
       "cs": "Okno cheatů: {keys}",
       "hu": "Csalásablak: {keys}",
       "ro": "Fereastra de cheat-uri: {keys}",
+      "sv": "Fuskfönster: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -4453,6 +4567,7 @@
       "cs": "Konzole: {keys}",
       "hu": "Konzol: {keys}",
       "ro": "Consolă: {keys}",
+      "sv": "Konsol: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -4486,6 +4601,7 @@
       "cs": "The Vault (od 10 User Coins)",
       "hu": "The Vault (10 user cointól)",
       "ro": "Seiful (de la 10 monede)",
+      "sv": "The Vault (från 10 user coins)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -4519,6 +4635,7 @@
       "cs": "Vault of Secrets (od 50 diamantů)",
       "hu": "Vault of Secrets (50 gyémánttól)",
       "ro": "Seiful secretelor (de la 50 de diamante)",
+      "sv": "Vault of Secrets (från 50 diamanter)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -4552,6 +4669,7 @@
       "cs": "Chamber of Time",
       "hu": "Chamber of Time",
       "ro": "Camera timpului",
+      "sv": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -4585,6 +4703,7 @@
       "cs": "Výběr cheatů při zahájení nové hry",
       "hu": "A csalás kiválasztása új játék indításakor",
       "ro": "Alegerea cheat-urilor la începerea unui joc nou",
+      "sv": "Fuskval när ett nytt spel startas",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -4618,6 +4737,7 @@
       "cs": "Připište ho na konec názvu pekárny",
       "hu": "Írd a pékség nevének végére",
       "ro": "Adaugă la sfârșitul numelui brutăriei",
+      "sv": "Lägg till det i slutet av bageriets namn",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -4651,6 +4771,7 @@
       "cs": "Cheaty vypínají achievementy.",
       "hu": "A csalások kikapcsolják a teljesítményeket.",
       "ro": "Cheat-urile opresc realizările.",
+      "sv": "Fusk stänger av prestationer.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -4684,6 +4805,7 @@
       "cs": "Než změníte uloženou pozici, ukončete hru, a potom načtěte přesně tuto uloženou pozici.",
       "hu": "Lépj ki a játékból, mielőtt módosítasz egy mentést, aztán pontosan azt a mentést töltsd be.",
       "ro": "Închide jocul înainte să schimbi o salvare, apoi încarcă exact acea salvare.",
+      "sv": "Avsluta spelet innan du ändrar en sparfil, och läs sedan in just den sparfilen.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -4717,6 +4839,7 @@
       "cs": "První čtyři se odemknou vítězstvím s každým typem moru na obtížnost Normal, ostatní na Mega Brutal. S cheaty nejsou žádná skóre ani achievementy.",
       "hu": "Az első négy akkor oldódik fel, ha minden járványtípussal nyersz Normal fokozaton, a többi Mega Brutalon. Csalással nincs pontszám és teljesítmény.",
       "ro": "Primele patru se deblochează dacă învingi cu fiecare tip de molimă pe Normal, celelalte pe Mega Brutal. Fără scoruri și realizări când folosești cheat-uri.",
+      "sv": "De fyra första låses upp genom att vinna med varje pesttyp på Normal, de andra på Mega Brutal. Inga poäng eller prestationer med fusk.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -4750,6 +4873,7 @@
       "cs": "Změnit lze jen orby. Hvězdy, měsíce a démoni se porovnávají online, takže zůstávají nedotčené.",
       "hu": "Csak a gömbök módosíthatók. A csillagokat, holdakat és démonokat online összevetik, ezért azok érintetlenek maradnak.",
       "ro": "Se pot schimba doar sferele. Stelele, lunile și demonii sunt comparați online, așa că rămân neatinși.",
+      "sv": "Bara klot kan ändras. Stjärnor, månar och demoner jämförs online, så de lämnas orörda.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -4783,6 +4907,7 @@
       "cs": "Hodnoty v této uložené pozici ještě nejsou rozluštěné. Místo toho můžete vložit hotovou uloženou pozici z internetu, například s veškerým vybavením.",
       "hu": "A mentés értékei még nincsenek megfejtve. Helyette beilleszthetsz egy kész mentést az internetről, például az összes felszereléssel.",
       "ro": "Valorile din această salvare nu sunt descifrate încă. Poți pune în schimb o salvare gata făcută de pe internet, de exemplu cu tot echipamentul.",
+      "sv": "Värdena i den här sparfilen är inte avkodade än. Du kan i stället sätta in en färdig sparfil från internet, till exempel med all utrustning.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -4816,6 +4941,7 @@
       "cs": "Nejdřív jednou uložte vlastní hru a pak ji nahraďte hotovou uloženou pozicí. Soubor končící na 00 je automatické uložení.",
       "hu": "Előbb mentsd el egyszer a saját játékodat, aztán cseréld le egy kész mentésre. A 00-ra végződő fájl az automatikus mentés.",
       "ro": "Salvează o dată propriul joc, apoi înlocuiește-l cu o salvare gata făcută. Fișierul care se termină în 00 este salvarea automată.",
+      "sv": "Spara ditt eget spel en gång först och ersätt det sedan med en färdig sparfil. Filen som slutar på 00 är autosparningen.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -4849,6 +4975,7 @@
       "cs": "Tato hra vlastní cheaty nemá. Existují jen trainery třetích stran, které tato aplikace nenabízí.",
       "hu": "Ennek a játéknak nincsenek saját csalásai. Csak külső trainerek vannak hozzá, azokat ez az alkalmazás nem kínálja.",
       "ro": "Acest joc nu are cheat-uri proprii. Există doar trainere de la terți, pe care această aplicație nu le oferă.",
+      "sv": "Det här spelet har inga egna fusk. Det finns bara trainers från tredje part, som den här appen inte erbjuder.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -4882,6 +5009,7 @@
       "cs": "Některé kódy blokují jednotlivé achievementy, dokud znovu nenačtete uloženou pozici.",
       "hu": "Némelyik kód egyes teljesítményeket blokkol, amíg újra be nem töltesz egy mentést.",
       "ro": "Unele coduri blochează anumite realizări până încarci din nou o salvare.",
+      "sv": "Vissa koder blockerar enskilda prestationer tills du läser in en sparfil igen.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -4915,6 +5043,7 @@
       "cs": "Otevření ladicí nabídky vynese stínový achievement „Cheated cookies taste awful“.",
       "hu": "A hibakereső menü megnyitása megadja a „Cheated cookies taste awful” árnyékteljesítményt.",
       "ro": "Deschiderea meniului de depanare aduce realizarea din umbră „Cheated cookies taste awful”.",
+      "sv": "Att öppna felsökningsmenyn ger skuggprestationen ”Cheated cookies taste awful”.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -4948,6 +5077,7 @@
       "cs": "Mod",
       "hu": "Mod",
       "ro": "Mod",
+      "sv": "Mod",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -4981,6 +5111,7 @@
       "cs": "Nainstalováno: verze {v}",
       "hu": "Telepítve: {v} verzió",
       "ro": "Instalat: versiunea {v}",
+      "sv": "Installerad: version {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -5014,6 +5145,7 @@
       "cs": "Nenainstalováno",
       "hu": "Nincs telepítve",
       "ro": "Neinstalat",
+      "sv": "Inte installerad",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -5047,6 +5179,7 @@
       "cs": "Nejnovější verze: {v}",
       "hu": "Legújabb verzió: {v}",
       "ro": "Cea mai nouă versiune: {v}",
+      "sv": "Nyaste versionen: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -5080,6 +5213,7 @@
       "cs": "Nainstalovat mod",
       "hu": "Mod telepítése",
       "ro": "Instalează modul",
+      "sv": "Installera modden",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -5113,6 +5247,7 @@
       "cs": "Aktualizovat mod",
       "hu": "Mod frissítése",
       "ro": "Actualizează modul",
+      "sv": "Uppdatera modden",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -5146,6 +5281,7 @@
       "cs": "Odebrat mod",
       "hu": "Mod eltávolítása",
       "ro": "Elimină modul",
+      "sv": "Ta bort modden",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -5179,6 +5315,7 @@
       "cs": "Stránka projektu",
       "hu": "A projekt oldala",
       "ro": "Pagina proiectului",
+      "sv": "Projektsida",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -5212,6 +5349,7 @@
       "cs": "Stáhnout „{name}“ {v} z GitHubu ({repo}) a nainstalovat do hry?",
       "hu": "Letöltöd ezt: „{name}” {v} a GitHubról ({repo}), és telepíted a játékba?",
       "ro": "Descarci „{name}” {v} de pe GitHub ({repo}) și îl instalezi în joc?",
+      "sv": "Hämta ”{name}” {v} från GitHub ({repo}) och installera den i spelet?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -5245,6 +5383,7 @@
       "cs": "Odebrat „{name}“ ze hry?",
       "hu": "Eltávolítod a játékból: „{name}”?",
       "ro": "Elimini „{name}” din joc?",
+      "sv": "Ta bort ”{name}” från spelet?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -5278,6 +5417,7 @@
       "cs": "Nainstalováno. Spusťte hru a stiskněte {key}.",
       "hu": "Telepítve. Indítsd el a játékot, és nyomd meg ezt: {key}.",
       "ro": "Instalat. Pornește jocul și apasă {key}.",
+      "sv": "Installerad. Starta spelet och tryck på {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -5311,6 +5451,7 @@
       "cs": "Mod byl odebrán.",
       "hu": "A mod eltávolítva.",
       "ro": "Modul a fost eliminat.",
+      "sv": "Modden togs bort.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -5344,6 +5485,7 @@
       "cs": "Složka hry nebyla nalezena. Je hra nainstalovaná?",
       "hu": "A játék mappája nem található. Telepítve van a játék?",
       "ro": "Folderul jocului nu a fost găsit. Este jocul instalat?",
+      "sv": "Spelmappen hittades inte. Är spelet installerat?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -5377,6 +5519,7 @@
       "cs": "Tento mod lze nainstalovat jen ve Windows.",
       "hu": "Ez a mod csak Windowson telepíthető.",
       "ro": "Acest mod poate fi instalat doar pe Windows.",
+      "sv": "Den här modden kan bara installeras i Windows.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -5410,6 +5553,7 @@
       "cs": "Čekejte prosím …",
       "hu": "Kis türelmet …",
       "ro": "Așteaptă puțin …",
+      "sv": "Vänta …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -5443,6 +5587,7 @@
       "cs": "Při otevření hry hledat na GitHubu nové verze modu",
       "hu": "Keressen új modverziókat a GitHubon, amikor megnyílik egy játék",
       "ro": "Caută pe GitHub versiuni noi ale modurilor când se deschide un joc",
+      "sv": "Leta efter nya moddversioner på GitHub när ett spel öppnas",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -5476,6 +5621,7 @@
       "cs": "Nabídka modu s pomůckou pro paměť, cheaty, vlastními pravidly a grafikou až 8K. Průchody s cheaty se nepočítají do žebříčku ani do achievementů.",
       "hu": "Modmenü emlékeztetővel, csalásokkal, saját szabályokkal és grafikával akár 8K-ig. A csalásos menetek sem a ranglistán, sem a teljesítményeknél nem számítanak.",
       "ro": "Meniu de mod cu ajutor de memorare, cheat-uri, reguli proprii și grafică până la 8K. Rundele cu cheat-uri nu contează nici pentru clasament, nici pentru realizări.",
+      "sv": "Moddmeny med minneshjälp, fusk, egna regler och grafik upp till 8K. Omgångar med fusk räknas varken för topplistan eller för prestationer.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

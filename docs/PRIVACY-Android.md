@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -561,3 +561,23 @@ Kérdések: <support@rheinwolf.net>
 - Ștergere: scoate PC-ul din aplicație și datele lui de pe acest telefon au dispărut. Dezinstalarea aplicației șterge tot ce a păstrat aici.
 
 Întrebări: <support@rheinwolf.net>
+
+## Integritetspolicy för Android-appen ”SIA: Remote Control”
+
+- Vi samlar inte in någonting. Det finns ingen server hos oss, inget konto, ingen reklam och ingen spårning.
+- Appen talar direkt med din egen dator, krypterat om du inte stänger av det på datorn. Kopplingsdata, inställningar och meddelanden stannar på den här telefonen, krypterade med en nyckel från Android Keystore, och följer inte med i säkerhetskopior.
+- Kamera: bara för att skanna datorns QR-kod. Bilder sparas inte. Lokalt nätverk: bara för att nå din dator.
+- Röstkommandon: Telefonens taligenkänning sköter lyssnandet. Den här appen har ingen åtkomst till mikrofonen: den får bara texten och skickar den till din dator. Beroende på telefonen kan dess taligenkänning skicka din röst till tillverkaren, till exempel Google. En knapp i appen ber den att stanna på telefonen.
+- Spelbilderna kommer från Steams bildserver, som ser din IP-adress och vilken bild som efterfrågades. Du kan stänga av bilder i designinställningarna.
+- Aviseringar är valfria. Appen håller en egen linje till din dator för dem, utan Googles pushtjänst. Den separata appen ntfy är ett annat sätt, med egna regler.
+- Widgeten på startskärmen frågar själv din egen dator efter nya siffror och har de senaste krypterade på den här telefonen. Den som ser din startskärm ser dem också; datorns namn går att dölja.
+- Jämförelsen med Steam-vänner visar namn och timmar som din egen dator läst från Steam, där alla kan se dem. De når den här telefonen bara över den krypterade linjen och sparas inte här. Du kan stänga av det på datorn.
+- Jämförelsen av prestationer visar namn på Steam-vänner och vilka prestationer de låst upp och när, även här bara så som din egen dator läst det från Steam. Det når den här telefonen bara över den krypterade linjen och sparas inte här. Det har en egen knapp på datorn.
+- Din egen dator får den här telefonens namn, modell, Android-version och datum för säkerhetsuppdateringen samt appens version, så att du kan skilja dina telefoner åt.
+- Meddelanden mellan dina enheter är krypterade hela vägen. Har du ställt in en egen Cloudflare-brevlåda passerar bara förseglade data genom den; Cloudflare ser internetadresser, tid och storlek, inte innehållet.
+- Ändringsloggen hämtas från GitHub när du öppnar den. GitHub ser då din IP-adress; ingenting om dig eller din dator skickas med. Versionen från GitHub frågar också där efter den nyaste versionen, vilket går att stänga av; versionen från Google Play gör det inte.
+- Översikten över IP-adresserna frågar Cloudflare på vilken adress internet ser den här telefonen; inget annat skickas med. Din egen dator får den här telefonens adresser så att den kan visa dem. Båda går att stänga av där.
+- Demon använder påhittade data och skickar ingenting.
+- Radera: ta bort datorn i appen så är dess data på den här telefonen borta. Avinstallerar du appen raderas allt den sparat här.
+
+Frågor: <support@rheinwolf.net>

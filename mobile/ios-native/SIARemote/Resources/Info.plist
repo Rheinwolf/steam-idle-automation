@@ -46,6 +46,7 @@
 		<string>cs</string>
 		<string>hu</string>
 		<string>ro</string>
+		<string>sv</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

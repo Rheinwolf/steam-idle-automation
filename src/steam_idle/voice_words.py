@@ -570,6 +570,23 @@ fill: te rog, vă rog, acum, imediat, repede, la, pe, cu, pentru, mie, îmi, mi,
 not: nu, niciodată, nu porni, nu opri, nu deschide, nu debloca
 numbers: unu, doi, trei, patru, cinci, șase, șapte, opt, nouă, zece, unsprezece, doisprezece
 """,
+    "sv": """
+start: starta, startar, starta upp, kör, kör igång, köra, sätt igång, sätt på, slå på, börja, börja med, spela, fortsätt, fortsätt med, återuppta, aktivera, idla, start
+stop: stoppa, stoppar, stanna, stanna av, avsluta, avbryt, stäng, stäng av, slå av, sluta, sluta med, pausa, paus, stopp, avaktivera, stop
+open: visa, visa mig, öppna, hur långt har, hur långt är, detaljer, detaljer om, uppgifter om, titta på
+all: allt, alltihop, alla, alla spel, allting, samtliga, samtliga spel, varje spel
+playtime: speltid, speltiden, timmar, timmarna, samla timmar, timsamling, timsamlingen, idlande, idlandet, idlingen
+achievements: prestationer, prestationerna, prestation, prestationen, prestationsläget, troféer, troféerna, upplåsningen av prestationer, achievement, achievements
+unlock: lås upp, låsa upp, låser upp, upplåsning
+free: gratispaket, gratispaketen, gratisspel, gratisspelen, gratislicenser, gratislicenserna, free packages, gratis paket, gratis spel
+slots: samtidigt, på samma gång, på en gång, parallellt, åt gången, platser, platserna
+around: spel, spelen, ställ in, ställ in på, sätt, ändra, ändra till, byt till, på, till, kör, starta, antal
+status: läge, läget, status, vad körs, vad körs nu, vad körs just nu, vad är igång, vad är igång nu, vad händer, hur går det, hur länge till, hur lång tid till, hur lång tid är det kvar, hur mycket är kvar, vad gör du, vad gör du nu
+reload: läs in biblioteket igen, läs in biblioteket på nytt, uppdatera biblioteket, ladda om biblioteket, uppdatera spelen, läs in spelen igen
+fill: snälla, tack, nu, genast, direkt, i, med, för, mig, åt mig, mina, min, mitt, spelet, spel, kan du, kan ni, skulle du kunna, jag vill, på datorn, datorn, hej, hallå, ok, okej, bra, och, då, redan, att, en, ett
+not: inte, aldrig, ej, starta inte, stoppa inte, öppna inte, lås inte upp
+numbers: ett, två, tre, fyra, fem, sex, sju, åtta, nio, tio, elva, tolv
+""",
 }
 
 

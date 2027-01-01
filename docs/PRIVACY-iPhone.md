@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -421,3 +421,18 @@ Kérdések: <support@rheinwolf.net>
 - Demo-ul folosește date inventate și nu trimite nimic.
 
 Întrebări: <support@rheinwolf.net>
+
+## Integritetspolicy för iPhone-appen ”SIA: Remote Control”
+
+- Vi samlar inte in någonting. Det finns ingen server hos oss, inget konto, ingen reklam och ingen spårning.
+- Appen talar direkt med din egen dator. Kopplingsdata och inställningar stannar i nyckelringen på din iPhone och försvinner när du tar bort datorn i appen.
+- Kamera: bara för att skanna datorns QR-kod. Bilder sparas inte. Lokalt nätverk: bara för att nå din dator.
+- Röstkommandon: Apples taligenkänning gör om din röst till text, på iPhonen eller hos Apple. Den här appen sparar ingen inspelning och skickar bara texten till din dator.
+- Spelbilderna kommer från Steams bildserver, som ser din IP-adress och vilken bild som efterfrågades. Du kan stänga av bilder i designinställningarna.
+- Widgetar och liveaktiviteten sparar det senaste läget och små spelbilder bara på den här iPhonen, tills du raderar appen. Widgeten frågar själv din egen dator efter nya siffror. För det ger appen den kopplingsdata genom den skyddade nyckelringen på den här iPhonen.
+- Aviseringar är valfria. Appen frågar själv din dator efter nyheter. Bara om du lägger en Apple-pushnyckel i din egen Cloudflare-brevlåda sparar den brevlådan den här iPhonens pushadress, och Apple levererar ett kort allmänt meddelande; spelens namn står inte i det. Den separata appen ntfy är ett annat sätt, med egna regler.
+- Ändringsloggen hämtas från GitHub när du öppnar den. GitHub ser då din IP-adress; ingenting om dig eller din dator skickas med. Har du installerat appen från en dator frågar den också GitHub efter den nyaste versionen när du öppnar inställningarna; det går att stänga av.
+- Översikten över IP-adresserna frågar Cloudflare på vilken adress internet ser den här iPhonen; inget annat skickas med. Din egen dator får den här iPhonens adresser så att den kan visa dem. Båda går att stänga av där.
+- Demon använder påhittade data och skickar ingenting.
+
+Frågor: <support@rheinwolf.net>

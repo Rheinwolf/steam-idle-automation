@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Visar på Steams sidor vad Steam Idle Automation på din dator vet om ett spel, och startar eller stoppar det."
+ },
+ "running": {
+  "message": "Körs"
+ },
+ "waiting": {
+  "message": "Väntar"
+ },
+ "done": {
+  "message": "Målet nått"
+ },
+ "excluded": {
+  "message": "Undantaget"
+ },
+ "hours": {
+  "message": "Timmar"
+ },
+ "ach": {
+  "message": "Prestationer"
+ },
+ "start": {
+  "message": "Starta"
+ },
+ "stop": {
+  "message": "Stoppa"
+ },
+ "free_wait": {
+  "message": "På din gratislista, inte tillagt än"
+ },
+ "free_done": {
+  "message": "Tillagt via din gratislista"
+ },
+ "not_linked": {
+  "message": "Inte anslutet än. Klicka på tilläggets ikon högst upp i webbläsaren."
+ },
+ "offline": {
+  "message": "Programmet svarar inte. Är det öppet, och är webbläsartillägget påslaget i dess inställningar?"
+ },
+ "e_key": {
+  "message": "Nyckeln är fel. Kopiera anslutningskoden från programmet igen."
+ },
+ "e_locked": {
+  "message": "För många felaktiga nycklar. Vänta en minut."
+ },
+ "e_control": {
+  "message": "Programmet låter bara tillägget titta. Du kan ändra det i dess inställningar."
+ },
+ "e_excluded": {
+  "message": "Du har undantagit det här spelet i programmet."
+ },
+ "e_unknown": {
+  "message": "Programmet har inte det här spelet i sitt bibliotek."
+ },
+ "e_failed": {
+  "message": "Det fungerade inte. Programmets logg säger mer."
+ },
+ "e_code": {
+  "message": "Det är ingen anslutningskod. Den ser ut som 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Webbläsaren har inte tillåtit anslutningen. Tryck på ”Anslut” igen och godkänn."
+ },
+ "code": {
+  "message": "Anslutningskod"
+ },
+ "code_help": {
+  "message": "I programmet: Inställningar, ”Webbläsartillägg”, ”Kopiera”."
+ },
+ "connect": {
+  "message": "Anslut"
+ },
+ "disconnect": {
+  "message": "Koppla från"
+ },
+ "connected": {
+  "message": "Ansluten till version $1"
+ },
+ "playtime": {
+  "message": "Speltid"
+ },
+ "start_all": {
+  "message": "Starta alla"
+ },
+ "stop_all": {
+  "message": "Stoppa alla"
+ },
+ "active": {
+  "message": "Körs nu"
+ },
+ "none": {
+  "message": "Inget körs."
+ },
+ "eta": {
+  "message": "Klart om"
+ },
+ "reload": {
+  "message": "Läs in biblioteket igen"
+ },
+ "settings": {
+  "message": "Inställningar"
+ },
+ "o_where": {
+  "message": "Var"
+ },
+ "o_store": {
+  "message": "På spelsidor i butiken"
+ },
+ "o_community": {
+  "message": "På gemenskaps- och samlarkortssidor"
+ },
+ "o_lists": {
+  "message": "Små märken på bilder i listor och i sökningen"
+ },
+ "o_what": {
+  "message": "Vad som visas"
+ },
+ "o_progress": {
+  "message": "Förloppsindikator"
+ },
+ "o_button": {
+  "message": "Knapp för att starta och stoppa"
+ },
+ "o_free": {
+  "message": "Om spelet finns på gratislistan"
+ },
+ "o_adv": {
+  "message": "Avancerat"
+ },
+ "o_place": {
+  "message": "Rutans plats"
+ },
+ "p_page": {
+  "message": "På sidan"
+ },
+ "p_right": {
+  "message": "Nedre högra hörnet"
+ },
+ "p_left": {
+  "message": "Nedre vänstra hörnet"
+ },
+ "o_hide_done": {
+  "message": "Dölj rutan när målet är nått"
+ },
+ "o_confirm": {
+  "message": "Fråga före stopp"
+ },
+ "o_refresh": {
+  "message": "Fråga programmet med … sekunders mellanrum"
+ },
+ "o_badge": {
+  "message": "Siffra på ikonen"
+ },
+ "b_running": {
+  "message": "Spel som körs"
+ },
+ "b_open": {
+  "message": "Spel som återstår"
+ },
+ "b_off": {
+  "message": "Ingen"
+ },
+ "o_signs": {
+  "message": "Märken i listor för"
+ },
+ "s_all": {
+  "message": "Alla spel"
+ },
+ "s_open": {
+  "message": "Spel som inte är klara"
+ },
+ "sure": {
+  "message": "Verkligen stoppa?"
+ },
+ "paused": {
+  "message": "Pausat"
+ },
+ "saved": {
+  "message": "Sparat"
+ },
+ "price": {
+  "message": "Pris"
+ },
+ "low_ever": {
+  "message": "Lägsta pris"
+ },
+ "low_seen": {
+  "message": "Lägst sett här sedan $1"
+ },
+ "low_now": {
+  "message": "Till sitt lägsta pris just nu"
+ },
+ "above": {
+  "message": "$1 över det lägsta priset"
+ },
+ "o_price": {
+  "message": "Pris och lägsta pris i butiken"
+ },
+ "o_price_owned": {
+  "message": "Priser även för spel du äger"
+ },
+ "o_price_near": {
+  "message": "Framhäv upp till … % över det lägsta priset"
+ },
+ "m_price": {
+  "message": "På marknaden"
+ },
+ "m_net": {
+  "message": "Du får efter avgifter"
+ },
+ "m_owned": {
+  "message": "Du har"
+ },
+ "m_month": {
+  "message": "Senaste 30 dagarna"
+ },
+ "m_year": {
+  "message": "Senaste året"
+ },
+ "m_range": {
+  "message": "Spann under det senaste året"
+ },
+ "m_sold": {
+  "message": "Sålda på 24 timmar"
+ },
+ "m_pieces": {
+  "message": "Föremål i ditt förråd"
+ },
+ "m_worth": {
+  "message": "Värde efter avgifter"
+ },
+ "m_unpriced": {
+  "message": "Föremål utan pris"
+ },
+ "c_reading": {
+  "message": "Programmet läser korten …"
+ },
+ "c_wait": {
+  "message": "Steam vill ha en paus. Det fortsätter om $1 min."
+ },
+ "c_limit": {
+  "message": "Steam vill ha en paus. Försök igen om några minuter."
+ },
+ "c_login": {
+  "message": "Programmet är inte inloggat på Steams webbplats."
+ },
+ "c_none": {
+  "message": "Steam listar inget märke med kort för det här spelet."
+ },
+ "c_read": {
+  "message": "Hämta kortpriser"
+ },
+ "c_next": {
+  "message": "Saknas till nivå $1"
+ },
+ "c_all": {
+  "message": "inget, du har alla kort"
+ },
+ "c_full": {
+  "message": "Saknas upp till nivå $1"
+ },
+ "c_nowhere": {
+  "message": "Kort som ingen säljer just nu"
+ },
+ "c_list": {
+  "message": "Kort som saknas"
+ },
+ "c_open": {
+  "message": "Öppna Steams köpsida"
+ },
+ "o_market": {
+  "message": "Marknadsvärdet på föremålet vars sida är öppen"
+ },
+ "o_market_signs": {
+  "message": "Små märken med värdet på marknads- och förrådsföremål"
+ },
+ "o_inventory": {
+  "message": "Ditt förråds värde på förrådssidan"
+ },
+ "o_cards": {
+  "message": "Vad de saknade korten kostar på märkessidor"
+ },
+ "o_market_amount": {
+  "message": "Belopp på märkena"
+ },
+ "a_net": {
+  "message": "Vad du får efter avgifter"
+ },
+ "a_price": {
+  "message": "Vad köparen betalar"
+ },
+ "o_market_from": {
+  "message": "Märken bara från det här beloppet"
+ },
+ "o_dialect": {
+  "message": "Dialekter"
+ }
+}
