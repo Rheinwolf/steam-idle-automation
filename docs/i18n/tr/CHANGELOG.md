@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.8.0] – 2027-01-01
+
+### Değiştirildi – Afiş artık hareket ediyor
+- **Düğüm canlandı:** GitHub ana sayfasında çelik teller sonsuz düğüm boyunca kayıyor, kor onlarla birlikte ilerliyor, arkada da halat denizi hafifçe salınıyor. Döngü saniyede 60 kareyle kesintisiz sürüyor. Sisteminde animasyonları kapatanlar duran bir görsel görür.
+- **Cümle görselin parçası:** “32 games at once. Zero effort.” artık çelik ve kordan yapılmış ve adın altında duruyor.
+
 ## [3.7.9] – 2027-01-01
 
 ### Değiştirildi – Ana sayfadaki rozetler yeniden düzenli

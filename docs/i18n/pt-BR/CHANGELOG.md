@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Alterado – O banner agora se mexe
+- **O nó está vivo:** na página inicial do GitHub os fios de aço deslizam pelo nó sem fim, a brasa vai junto e o mar de cabos balança de leve ao fundo. O ciclo não tem emenda e roda a 60 imagens por segundo. Quem desativou as animações do sistema vê uma imagem parada.
+- **A frase faz parte da imagem:** “32 games at once. Zero effort.” agora é de aço e brasa e fica abaixo do nome.
+
 ## [3.7.9] – 2027-01-01
 
 ### Alterado – Os selos da página inicial voltaram à ordem

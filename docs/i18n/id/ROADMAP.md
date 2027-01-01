@@ -387,3 +387,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 3.7.7 | Layar penuh punya jalan keluar yang terlihat, dan start kedua tidak membuka program kedua | ✅ |
 | 3.7.8 | Banner baru: simpul tanpa ujung dari kawat baja | ✅ |
 | 3.7.9 | Lencana di halaman utama kembali rapi | ✅ |
+| 3.8.0 | Banner kini bergerak | ✅ |

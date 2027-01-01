@@ -387,3 +387,4 @@ Jedi Version mit dem, was si bracht hät. D Einzelheite stönd im [Änderigsprot
 | 3.7.7 | Vollbild mit emene Usgang, wo mer gseht, und en zweite Start macht keis zweits Programm uf | ✅ |
 | 3.7.8 | Es neus Banner: en ändlose Chnopf us Stahldraht | ✅ |
 | 3.7.9 | D Badges uf de Startsiite sind wider gordnet | ✅ |
+| 3.8.0 | S Banner bewegt sich jetzt | ✅ |

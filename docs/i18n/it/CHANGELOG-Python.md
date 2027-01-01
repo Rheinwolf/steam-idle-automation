@@ -4,6 +4,10 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.0] – 2027-01-01
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.7.9] – 2027-01-01
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

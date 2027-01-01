@@ -387,3 +387,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.7.7 | Pełny ekran ma widoczne wyjście, a drugie uruchomienie nie otwiera drugiego programu | ✅ |
 | 3.7.8 | Nowy baner: węzeł bez końca ze stalowego drutu | ✅ |
 | 3.7.9 | Odznaki na stronie głównej znów są uporządkowane | ✅ |
+| 3.8.0 | Baner teraz się rusza | ✅ |

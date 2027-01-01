@@ -387,3 +387,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.7.7 | Le plein écran a une sortie visible, et un deuxième lancement n’ouvre pas de deuxième programme | ✅ |
 | 3.7.8 | Une nouvelle bannière : un nœud sans fin en fil d’acier | ✅ |
 | 3.7.9 | Les badges de la page d’accueil sont de nouveau rangés | ✅ |
+| 3.8.0 | La bannière bouge maintenant | ✅ |

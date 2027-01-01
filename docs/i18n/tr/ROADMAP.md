@@ -387,3 +387,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.7.7 | Tam ekranın görünür bir çıkışı var, ikinci başlatma ikinci bir program açmıyor | ✅ |
 | 3.7.8 | Yeni bir afiş: çelik telden sonsuz bir düğüm | ✅ |
 | 3.7.9 | Ana sayfadaki rozetler yeniden düzenli | ✅ |
+| 3.8.0 | Afiş artık hareket ediyor | ✅ |

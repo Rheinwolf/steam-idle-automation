@@ -387,3 +387,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.7.7 | Volledig scherm heeft een zichtbare uitgang, en een tweede start opent geen tweede programma | ✅ |
 | 3.7.8 | Een nieuwe banner: een eindeloze knoop van staaldraad | ✅ |
 | 3.7.9 | De badges op de startpagina staan weer op orde | ✅ |
+| 3.8.0 | De banner beweegt nu | ✅ |

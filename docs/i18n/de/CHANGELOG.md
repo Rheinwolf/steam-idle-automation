@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Geändert – Das Banner bewegt sich jetzt
+- **Der Knoten lebt:** Auf der GitHub-Startseite gleiten die Stahldrähte den Endlosknoten entlang, die Glut wandert mit, und dahinter wiegt sich sanft das Meer aus Drahtseilen. Das läuft nahtlos mit 60 Bildern pro Sekunde. Wer Animationen im System abgeschaltet hat, sieht ein stehendes Bild.
+- **Der Spruch gehört zum Bild:** „32 games at once. Zero effort.“ ist jetzt aus Stahl und Glut und steht unter dem Namen.
+
 ## [3.7.9] – 2027-01-01
 
 ### Geändert – Die Badges auf der Startseite sind wieder geordnet
