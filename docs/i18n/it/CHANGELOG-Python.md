@@ -4,6 +4,13 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.3] – 2027-01-01
+
+### Corretto – Un pacchetto rifiutato non blocca più tutti gli altri pacchetti gratuiti
+- **La fila si muove di nuovo:** se Steam rifiutava un pacchetto, il programma chiedeva il motivo una seconda volta, finiva su una pagina di accesso e la scambiava per il limite di attivazioni di Steam. Ora conta la prima risposta di Steam. Dopo un rifiuto decidono due pacchetti a caso: se uno passa, viene scartato solo quello rifiutato, altrimenti il programma fa una pausa. Ogni controllo ne estrae altri.
+- **Tornano le parole di Steam:** il pacchetto mostra ciò che Steam ha detto davvero. Se manca il prodotto base, il pacchetto finisce subito tra quelli saltati, senza pausa.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

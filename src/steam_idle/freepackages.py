@@ -95,7 +95,9 @@ STEAM_FREE_WINDOW_MINUTES = 90
 STEAM_FREE_HOURLY_LIMIT = 50
 DEFAULT_BATCH_SIZE = 25
 DEFAULT_REQUEST_DELAY = 1.5
-CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
+CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3     # only where no random package can be drawn (a run without the list)
+RANDOM_CHECKS = 2       # after one refusal: that many random packages decide between "this one" and "the limit"
+RANDOM_CHECKS_REMEMBERED = 2000
 DEFAULT_MAX_ITEM_REJECTIONS = 3
 
 # Persistent skip categories (shown in the clickable "Skipped" overview dialog)
@@ -1512,6 +1514,21 @@ def _extract_result_detail(obj: dict) -> Optional[int]:
     return None
 
 
+# How Steam says that the base game is missing. "Basisprodukt" is its wording for Rytmik Player (31.12.2026).
+_NEEDS_BASE_GAME = ("base game", "base product", "basisspiel", "basisprodukt", "requires ownership",
+                    "benötigt das hauptspiel", "hauptspiel besitzen")
+
+
+def _json_reason(text: str) -> str:
+    """Steam's own sentence in a JSON answer: ``{"error": "…"}`` or just ``"…"``."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return ""
+    reason = data.get("error") if isinstance(data, dict) else data
+    return reason.strip() if isinstance(reason, str) else ""
+
+
 def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = "") -> tuple[str, str]:
     """Classify Valve's response to ``addfreelicense``.
 
@@ -1542,7 +1559,7 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
 
     if http_code == 403:
         return CLAIM_AUTH_ERROR, "HTTP 403 (login required?)"
-    if http_code >= 500 and not purchase_result.extract_page_error(trimmed):
+    if http_code >= 500 and not purchase_result.extract_page_error(trimmed) and not _json_reason(trimmed):
         return CLAIM_ERROR, f"HTTP {http_code} (Steam rejected – possible cooldown)"
     # A 5xx page that carries Steam's own sentence falls through: the user sees what the
     # website shows ("requires the base game …") instead of a bare status code.
@@ -1552,6 +1569,8 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
             parsed = json.loads(trimmed)
         except ValueError:
             parsed = None
+        if isinstance(parsed, str):
+            parsed = {"error": parsed.strip()}
         if isinstance(parsed, list):
             # Steam's /freelicense/addfreelicense/<subid> returns `[]` on clean success!
             if not parsed:
@@ -1584,7 +1603,7 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
                     return CLAIM_OWNED, f"{shown} (code 9)"
                 if any(k in low_err for k in ("log in", "sign in", "session", "anmeld")):
                     return CLAIM_AUTH_ERROR, shown
-                if any(k in low_err for k in ("base game", "basisspiel", "requires ownership")):
+                if any(k in low_err for k in _NEEDS_BASE_GAME):
                     return CLAIM_SKIPPED, f"{shown} (code 24)"
                 return CLAIM_ERROR, shown
             if success is not None and success not in (1, True):
@@ -1607,7 +1626,7 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
         return CLAIM_OWNED, _shown(9)
     if any(k in low for k in ("please sign in", "must be logged in", "login_btn_signin", "bitte melden sie sich an")):
         return CLAIM_AUTH_ERROR, "session expired"
-    if any(k in low for k in ("base game", "basisspiel", "requires ownership", "benötigt das hauptspiel")):
+    if any(k in low for k in _NEEDS_BASE_GAME):
         return CLAIM_SKIPPED, _shown(24)
     if any(k in low for k in ("has been added to your account", "add_free_license_success",
                               "wurde ihrem account hinzugefügt", "ihrem steam-account hinzugefügt")):
@@ -1622,8 +1641,10 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
     return CLAIM_ERROR, f"unexpected HTTP {http_code}"
 
 
+# Until v3.8.2 this stood for every refusal Steam did not explain; now only old notes still carry it.
 LOGIN_REDIRECT_LIMIT_DETAIL = ("Steam sends the claim to its login page although the login is valid – "
                                "Steam refuses more activations for now (activation limit)")
+LOGIN_REDIRECT_DETAIL = "Steam sends this package to its login page although the login is valid"
 
 
 def claim_free_license(subid: int, session: SteamWebSession,
@@ -1645,13 +1666,18 @@ def claim_free_license(subid: int, session: SteamWebSession,
                 if status == CLAIM_AUTH_ERROR and detail.startswith("HTTP 403"):
                     status, detail = CLAIM_SKIPPED, FORBIDDEN_DETAIL
                 elif status == CLAIM_AUTH_ERROR:
-                    # Logged in (verified twice), yet Steam sends the claim to its login page:
-                    # that is how Steam refuses activations past its limit (seen 19.12. after
-                    # ~30 claims in a few minutes). Taking it for an expired login made the app
-                    # renew the session over and over and finally say "session expired".
-                    status, detail = CLAIM_RATE_LIMITED, LOGIN_REDIRECT_LIMIT_DETAIL
+                    # Logged in (verified twice), so neither the login nor proof of the activation limit:
+                    # an ordinary refusal. Other packages decide whether it is the limit (run_deep_sanity_probe).
+                    status, detail = CLAIM_ERROR, LOGIN_REDIRECT_DETAIL
     dlog_debug("free", f"claim_free_license subid={subid} -> status={status} detail={detail!r} ms={(time.monotonic() - t0) * 1000:.0f}")
     return status, detail
+
+
+def _log_unexplained(subid: int, http_code: int, body: str) -> None:
+    """Keep the start of an answer we could not read, so the log shows what Steam really said."""
+    text = " ".join(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", body, flags=re.S | re.I).split())
+    text = re.sub(r"[A-Za-z0-9%_.\-|]{24,}", "…", text)        # never a session id or token
+    dlog_debug("free", f"claim subid={subid} unexplained answer HTTP {http_code}: {text[:200]!r}")
 
 
 def _claim_free_license_once(subid: int, session: SteamWebSession,
@@ -1682,6 +1708,7 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
             if status in (CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_AUTH_ERROR, CLAIM_SKIPPED):
                 return status, detail
             primary_err = detail
+            _log_unexplained(subid, getattr(resp, "status", 200), text)
     except urllib.error.HTTPError as exc:
         err_body = ""
         try:
@@ -1691,15 +1718,19 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
         st, det = _interpret_claim_response(err_body, exc.code)
         if st in (CLAIM_RATE_LIMITED, CLAIM_AUTH_ERROR, CLAIM_OWNED, CLAIM_SKIPPED):
             return st, det
-        if exc.code >= 500 and det.startswith("Steam:"):
-            return CLAIM_ERROR, det
         # A bare HTTP 500 from the AJAX endpoint says nothing. The website's own form
         # (/checkout/addfreelicense) renders Steam's sentence, so ask that once for the reason.
         primary_err = det
+        _log_unexplained(subid, exc.code, err_body)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return CLAIM_OFFLINE, f"network error: {exc}"
 
-    # Fallback endpoint (/checkout/addfreelicense)
+    if primary_err.startswith("Steam:"):
+        return CLAIM_ERROR, primary_err         # Steam gave its reason: nothing to ask a second time
+
+    # Fallback endpoint (/checkout/addfreelicense). Steam forwards it to checkout.steampowered.com, where
+    # our store login does not count, so it can end on a login page. That says nothing about the login or
+    # the activation limit: keep the first answer (until v3.8.2 it was thrown away here).
     fb_bytes = urllib.parse.urlencode({
         "action": "add_to_cart",
         "sessionid": sid,
@@ -1712,7 +1743,7 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
             st2, det2 = _interpret_claim_response(
                 text2, getattr(resp2, "status", 200), str(getattr(resp2, "geturl", lambda: "")())
             )
-            if st2 == CLAIM_ERROR and not det2.startswith("Steam:") and primary_err.startswith("HTTP 5"):
+            if st2 == CLAIM_AUTH_ERROR or (st2 == CLAIM_ERROR and not det2.startswith("Steam:")):
                 return CLAIM_ERROR, primary_err
             return st2, det2
     except urllib.error.HTTPError as exc:
@@ -1722,13 +1753,11 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
         except Exception:
             pass
         st2, det2 = _interpret_claim_response(err_body2, exc.code)
-        if st2 == CLAIM_ERROR and not det2.startswith("Steam:") and primary_err.startswith("HTTP 5"):
+        if st2 == CLAIM_AUTH_ERROR or (st2 == CLAIM_ERROR and not det2.startswith("Steam:")):
             return CLAIM_ERROR, primary_err  # neither endpoint gave a reason – keep the first answer
         return st2, det2
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        if primary_err.startswith("HTTP 5"):
-            return CLAIM_ERROR, primary_err
-        return CLAIM_OFFLINE, f"network error: {exc}"
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return CLAIM_ERROR, primary_err         # Steam did answer the first time
 
 
 # -- playtests (v1.5.1) -------------------------------------------------------
@@ -1834,7 +1863,7 @@ def _classify_skip_category(detail: str) -> str:
     low = (detail or "").lower()
     if "costs money" in low or "kostet geld" in low:
         return SKIP_CAT_PAID
-    if "code 24" in low or "base game" in low or "basisspiel" in low or "requires ownership" in low:
+    if "code 24" in low or any(k in low for k in _NEEDS_BASE_GAME):
         return SKIP_CAT_BASE_GAME
     if "no free subid" in low or "no_free_sub" in low:
         return SKIP_CAT_NO_FREE_SUB
@@ -1856,6 +1885,12 @@ class ClaimedHistory:
     activations: list[float] = field(default_factory=list)
     # v1.5.1: playtests joined ("granted") or asked for ("requested"), by base game AppID
     playtests: dict[int, tuple[str, float]] = field(default_factory=dict)
+    # v3.8.3: random packages already drawn to check for the limit, oldest first. Kept over pauses and
+    # restarts, so that every check draws others and never goes round in the same few packages.
+    drawn: list[str] = field(default_factory=list)
+
+    def remember_drawn(self, key: str) -> None:
+        self.drawn = [k for k in self.drawn if k != key][-(RANDOM_CHECKS_REMEMBERED - 1):] + [key]
 
     def record_playtest(self, item: FreeItem, state: str, now: Optional[float] = None) -> None:
         """Playtests are no licence activation: they never count towards Steam's limit."""
@@ -2038,8 +2073,10 @@ def load_claimed(path: Path) -> ClaimedHistory:
                                      float(v.get("time") or 0.0))
             except (TypeError, ValueError, AttributeError):
                 pass
+    drawn = raw.get("drawn")
     history = ClaimedHistory(subids=subs, appids=apps, skipped=skipped, fail_counts=fail_counts,
-                             activations=sorted(activations), playtests=playtests)
+                             activations=sorted(activations), playtests=playtests,
+                             drawn=[k for k in drawn if isinstance(k, str)] if isinstance(drawn, list) else [])
     history.prune_activations()
     return history
 
@@ -2066,6 +2103,7 @@ def save_claimed(history: ClaimedHistory, path: Path) -> None:
         "fail_counts": fails_out,
         "activations": [round(t, 3) for t in sorted(history.activations)],
         "playtests": {str(k): {"state": st, "time": round(ts, 3)} for k, (st, ts) in sorted(history.playtests.items())},
+        "drawn": history.drawn,
     }
     safe_store.atomic_write_json(path, payload)
 
@@ -2175,11 +2213,11 @@ def claim_free_batch(
     error_streak_items: list[tuple[FreeItem, str]] = []
     retry_queue: list[FreeItem] = []
     rejected_keys: set[str] = set()
-    deep_probe_tried: set[str] = set()
     # Own activation counter vs. Steam: [True] once Steam accepted a package although the
     # counter said "full" (then Steam alone decides), [True] once Steam itself said "limit".
     counter_overruled = [False]
     counter_probe_spent = [False]
+    checks_refused = [0]        # random packages refused in the last check
 
     def limit_reached() -> bool:
         return limit is not None and stats.claimed >= limit
@@ -2293,8 +2331,12 @@ def claim_free_batch(
             rejected_keys.discard(item.key)
             stats.rejected_items[:] = [it for it in stats.rejected_items if it.key != item.key]
 
-    def confirm_streak_non_cooldown() -> None:
-        """Called when a subsequent ``CLAIM_OK`` proves Steam is NOT in cooldown."""
+    def confirm_streak_non_cooldown(checked: bool = False) -> None:
+        """Called when a subsequent ``CLAIM_OK`` proves Steam is NOT in cooldown.
+
+        ``checked``: a random package went through right after the refusal. Then it is this package, not
+        the limit, and it is dropped at once.
+        """
         if not error_streak_items or max_rej <= 0:
             return
         changed = False
@@ -2302,8 +2344,9 @@ def claim_free_batch(
             cnt = history.fail_counts.get(prev_item.key, 0) + 1
             history.fail_counts[prev_item.key] = cnt
             changed = True
-            if cnt >= max_rej:
-                reason = f"{cnt}× rejected by Steam ({prev_detail}) – likely region-locked or unavailable"
+            if checked or cnt >= max_rej:
+                reason = (f"rejected by Steam ({prev_detail}) – another package went through right after" if checked
+                          else f"{cnt}× rejected by Steam ({prev_detail}) – likely region-locked or unavailable")
                 history.record_skipped(prev_item, reason, category=SKIP_CAT_REJECTED, attempts=cnt)
                 stats.skipped += 1
                 unrecord_rejected(prev_item)
@@ -2318,24 +2361,29 @@ def claim_free_batch(
             persist()
 
     def run_deep_sanity_probe() -> str:
-        """Before declaring activation-limit cooldown on 3 consecutive errors, test up to 2 fresh
-        random candidates from across the entire catalog to distinguish a real cooldown
-        from a cluster of 3+ broken / region-locked packages sitting back-to-back.
+        """Steam refused a package: is it this one or the activation limit?
+
+        Up to :data:`RANDOM_CHECKS` random packages from the whole list decide. One goes through: it was the
+        package (``"not_cooldown"``). All refused: ``"cooldown"``. ``"untested"``: no other package is left.
         """
-        if deep_probe_provider is None or stop.is_set():
+        if stop.is_set():
             return "cooldown"
-        exclude = set(rejected_keys) | deep_probe_tried | {it.key for it, _ in error_streak_items}
-        error_verdicts = 0
-        for _ in range(5):  # up to 5 pulls so owned/DLC skips don't waste the 2 real claim checks
+        exclude = set(rejected_keys) | {it.key for it, _ in error_streak_items}
+        error_verdicts = checks_refused[0] = 0
+        for _ in range(RANDOM_CHECKS + 8):  # more pulls than checks: owned ones and DLCs say nothing
             if stop.is_set():
                 return "cooldown"
-            cand = deep_probe_provider(exclude)
+            cand = deep_probe_provider(exclude | set(history.drawn))
+            if cand is None and history.drawn:
+                history.drawn.clear()           # every open package had its turn: start over
+                cand = deep_probe_provider(exclude)
             if cand is None:
-                return "cooldown"
+                return "cooldown" if error_verdicts else "untested"
             exclude.add(cand.key)
             if cand.playtest_of is not None and cand.appid is None:
                 continue   # a playtest says nothing about the activation limit
-            deep_probe_tried.add(cand.key)
+            history.remember_drawn(cand.key)
+            persist()
             if skipped_by_precheck(cand):
                 continue
             dlog_debug(
@@ -2344,8 +2392,8 @@ def claim_free_batch(
                 f"(appid={cand.appid}, subid={cand.subid})",
             )
             log(
-                f"Free Packages: 🎲 {CONSECUTIVE_ERRORS_FOR_COOLDOWN}× rejected in a row – "
-                f"testing random package '{cand.display_name}' (#{error_verdicts + 1}/2) to distinguish region-lock cluster from cooldown …"
+                f"Free Packages: 🎲 is it this package or Steam's limit? Asking with a random one: "
+                f"'{cand.display_name}' (#{error_verdicts + 1}/{RANDOM_CHECKS}) …"
             )
 
             subid = cand.subid
@@ -2365,7 +2413,7 @@ def claim_free_batch(
                     continue
                 if rstatus == CLAIM_ERROR:
                     error_verdicts += 1
-                    if error_verdicts >= 2:
+                    if error_verdicts >= RANDOM_CHECKS:
                         return "cooldown"
                     continue
                 if resolved is None:
@@ -2389,7 +2437,7 @@ def claim_free_batch(
             emit(cand, CLAIM_CLAIMING, f"Random probe: AddFreeLicense({subid}) …")
             p_status, p_detail = claim_fn(subid, session)
             if p_status == CLAIM_OK:
-                confirm_streak_non_cooldown()
+                confirm_streak_non_cooldown(checked=True)
                 error_streak_items.clear()
                 unrecord_rejected(cand)
                 stats.claimed += 1
@@ -2428,14 +2476,15 @@ def claim_free_batch(
             if explained_by_postcheck(cand, p_detail) is not False:
                 continue  # base game missing – not a cooldown sign
             # Generic CLAIM_ERROR (e.g. HTTP 500): restore cand immediately back to normal waiting rank
-            # so it never stays stuck green/pinned at the top, and allow 1 second independent random pick!
+            # so it never stays stuck green/pinned at the top, and draw another one.
             emit(cand, "waiting", "")
             error_verdicts += 1
-            dlog_debug("free", f"Random sanity probe #{error_verdicts}/2 rejected ({p_status}: {p_detail})")
-            if error_verdicts >= 2:
-                dlog_debug("free", "2 independent random sanity probes rejected -> confirmed real activation-limit cooldown")
+            checks_refused[0] = error_verdicts
+            dlog_debug("free", f"Random sanity probe #{error_verdicts}/{RANDOM_CHECKS} rejected ({p_status}: {p_detail})")
+            if error_verdicts >= RANDOM_CHECKS:
+                dlog_debug("free", f"{RANDOM_CHECKS} random packages rejected -> confirmed real activation-limit cooldown")
                 return "cooldown"
-        return "cooldown"
+        return "cooldown" if error_verdicts else "untested"
 
     def restore_rejected_to_front(queue_list: list[FreeItem]) -> None:
         if not stats.rejected_items:
@@ -2789,9 +2838,14 @@ def claim_free_batch(
         error_streak_items.append((item, detail))
         emit(item, CLAIM_ERROR, detail)
         log(f"Free Packages: ✖ {item.display_name} (SubID {subid}): {detail}")
-        if consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
-            verdict = run_deep_sanity_probe()
+        if deep_probe_provider is not None or consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
+            verdict = run_deep_sanity_probe() if deep_probe_provider is not None else "cooldown"
+            if verdict == "untested" and consecutive_errors < CONSECUTIVE_ERRORS_FOR_COOLDOWN:
+                sleep_coop(request_delay)       # nothing else to ask with: go on as before
+                return True
             if verdict == "not_cooldown":
+                if window_probe:
+                    counter_overruled[0] = True
                 consecutive_errors = 0
                 sleep_coop(request_delay)
                 return True
@@ -2799,7 +2853,8 @@ def claim_free_batch(
                 log("Free Packages: ✖ Steam session invalid/expired during cooldown sanity check.")
                 return False
             stats.rate_limited = True
-            stats.rate_limit_reason = f"{consecutive_errors} consecutive Steam rejections ({detail}) – likely Steam's activation limit"
+            refusals = consecutive_errors + checks_refused[0]
+            stats.rate_limit_reason = f"{refusals} consecutive Steam rejections ({detail}) – likely Steam's activation limit"
             for prev_it, _prev_det in error_streak_items:
                 emit(prev_it, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
             log(f"Free Packages: ⏸ {stats.rate_limit_reason}.")

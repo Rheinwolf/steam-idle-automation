@@ -390,3 +390,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.8.0 | Banner giờ đã chuyển động | ✅ |
 | 3.8.1 | Phương ngữ chuyển từ trang chính sang wiki | ✅ |
 | 3.8.2 | Ngôn ngữ mới: Tiếng Tây Ban Nha (Châu Mỹ La-tinh) | ✅ |
+| 3.8.3 | Một gói bị từ chối không còn chặn tất cả các gói miễn phí khác | ✅ |

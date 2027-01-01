@@ -390,3 +390,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.8.0 | De banner beweegt nu | ✅ |
 | 3.8.1 | Dialecten verhuizen van de startpagina naar de wiki | ✅ |
 | 3.8.2 | Nieuwe taal: Spaans (Latijns-Amerika) | ✅ |
+| 3.8.3 | Eén geweigerd pakket houdt niet langer alle andere gratis pakketten op | ✅ |

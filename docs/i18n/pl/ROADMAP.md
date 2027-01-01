@@ -390,3 +390,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.8.0 | Baner teraz się rusza | ✅ |
 | 3.8.1 | Dialekty przenoszą się ze strony głównej do wiki | ✅ |
 | 3.8.2 | Nowy język: hiszpański (Ameryka Łacińska) | ✅ |
+| 3.8.3 | Jeden odrzucony pakiet nie wstrzymuje już wszystkich innych darmowych pakietów | ✅ |

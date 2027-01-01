@@ -646,7 +646,7 @@ class ClaimRun:
                                   if sid not in self.owned_subs and sid not in self.history.subids)
                     if it.key not in without and it.key not in self.history.skipped]
         fresh = [it for it in pool if not self.history.fail_counts.get(it.key)]
-        return random.choice(fresh or pool) if pool else None
+        return random.SystemRandom().choice(fresh or pool) if pool else None
 
     # -- the work ---------------------------------------------------------------------------------------------
     def work(self) -> None:
