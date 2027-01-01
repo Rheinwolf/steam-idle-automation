@@ -8,6 +8,11 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [3.9.3] – 2027-01-01
+
+### Adăugat – Limbă nouă: bulgară
+- **Completă din prima zi:** aplicația pentru PC, ambele Setup-uri, ambele aplicații de telefon cu comenzile lor vocale, extensia de browser, pluginurile, prima pagină, wiki-ul și fiecare jurnal vechi al modificărilor. Acum sunt în total 31 de limbi.
+
 ## [3.9.2] – 2027-01-01
 
 ### Adăugat – Limbă nouă: greacă

@@ -8,6 +8,11 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.9.3] – 2027-01-01
+
+### Novo – Novo idioma: búlgaro
+- **Completo desde o primeiro dia:** o aplicativo de desktop, os dois instaladores, os dois apps de celular com os comandos de voz, a extensão do navegador, os plugins, a página inicial, a wiki e todos os registros de mudanças antigos. Agora são 31 idiomas.
+
 ## [3.9.2] – 2027-01-01
 
 ### Novo – Novo idioma: grego

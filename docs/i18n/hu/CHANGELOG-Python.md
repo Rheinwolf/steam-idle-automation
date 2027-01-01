@@ -4,6 +4,10 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [3.9.3] – 2027-01-01
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
 ## [3.9.2] – 2027-01-01
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

@@ -1,6 +1,6 @@
 # La historia completa
 
-> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · **Español** · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md)
+> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · **Español** · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md)
 
 [← Volver a la página principal](README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT y otros pueden preguntar cómo va la biblioteca y, si quieres, c
 
 <sub>21 de diciembre de 2026</sub>
 
-La ventana habla el idioma de tu sistema. Hoy son 30 idiomas y tres dialectos.
+La ventana habla el idioma de tu sistema. Hoy son 31 idiomas y tres dialectos.
 
 <img src="../../../docs/history/v1.4.0.webp" alt="17 idiomas" width="100%">
 

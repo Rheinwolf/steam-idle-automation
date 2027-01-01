@@ -8,6 +8,11 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.9.3] – 2027-01-01
+
+### Yeni – Yeni dil: Bulgarca
+- **İlk günden itibaren eksiksiz:** masaüstü uygulaması, iki kurulum programı, sesli komutlarıyla birlikte iki telefon uygulaması, tarayıcı eklentisi, eklentiler, ana sayfa, wiki ve eski değişiklik günlüklerinin tamamı. Böylece dil sayısı 31 oldu.
+
 ## [3.9.2] – 2027-01-01
 
 ### Yeni – Yeni dil: Yunanca

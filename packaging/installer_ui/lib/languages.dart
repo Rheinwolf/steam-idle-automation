@@ -21,6 +21,7 @@ const setupLanguages = <(String, String, String)>[
   ('tr', 'Türkçe', 'Turkish'),
   ('cs', 'Čeština', 'Czech'),
   ('el', 'Ελληνικά', 'Greek'),
+  ('bg', 'Български', 'Bulgarian'),
   ('ru', 'Русский', 'Russian'),
   ('uk', 'Українська', 'Ukrainian'),
   ('ur', 'اردو', 'Urdu'),
