@@ -8,6 +8,11 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Diubah – Lencana di halaman utama kembali rapi
+- **Empat baris, bukan satu gumpalan:** sejak v3.7.4 semua lencana di halaman utama GitHub saling menempel. Kini masing-masing kembali ke barisnya: proyek, bahasa dan platform, versi stabil, build terbaru.
+
 ## [3.7.8] – 2027-01-01
 
 ### Diubah – Banner baru: simpul tanpa ujung dari kawat baja

@@ -8,6 +8,11 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Alterado – Os selos da página inicial voltaram à ordem
+- **Quatro linhas em vez de um amontoado:** desde a v3.7.4 todos os selos da página inicial do GitHub estavam grudados. Cada um voltou para a sua linha: projeto, idiomas e plataformas, versão estável, build mais recente.
+
 ## [3.7.8] – 2027-01-01
 
 ### Alterado – Um novo banner: um nó sem fim de fio de aço

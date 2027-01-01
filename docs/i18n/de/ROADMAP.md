@@ -386,3 +386,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.7.6 | Jede Liste füllt das Fenster, egal wie groß es ist | ✅ |
 | 3.7.7 | Vollbild mit sichtbarem Ausgang, und ein zweiter Start öffnet kein zweites Programm | ✅ |
 | 3.7.8 | Ein neues Banner: ein Endlosknoten aus Stahldraht | ✅ |
+| 3.7.9 | Die Badges auf der Startseite sind wieder geordnet | ✅ |

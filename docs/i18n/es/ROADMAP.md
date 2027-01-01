@@ -386,3 +386,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.7.6 | Cada lista llena la ventana, sea cual sea su tamaño | ✅ |
 | 3.7.7 | La pantalla completa tiene una salida visible, y un segundo inicio no abre un segundo programa | ✅ |
 | 3.7.8 | Un nuevo banner: un nudo sin fin de alambre de acero | ✅ |
+| 3.7.9 | Las insignias de la página principal vuelven a estar ordenadas | ✅ |

@@ -8,6 +8,11 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Modifié – Les badges de la page d’accueil sont de nouveau rangés
+- **Quatre rangées au lieu d’un tas :** depuis la v3.7.4, tous les badges de la page d’accueil GitHub étaient collés les uns aux autres. Chacun a retrouvé sa rangée : projet, langues et plateformes, version stable, build le plus récent.
+
 ## [3.7.8] – 2027-01-01
 
 ### Modifié – Une nouvelle bannière : un nœud sans fin en fil d’acier

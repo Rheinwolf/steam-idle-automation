@@ -8,6 +8,11 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Thay đổi – Các huy hiệu trên trang chính lại ngay ngắn
+- **Bốn hàng thay vì một cục:** từ v3.7.4, mọi huy hiệu trên trang chính GitHub dính vào nhau. Giờ mỗi huy hiệu lại ở đúng hàng của mình: dự án, ngôn ngữ và nền tảng, bản ổn định, bản dựng mới nhất.
+
 ## [3.7.8] – 2027-01-01
 
 ### Thay đổi – Banner mới: nút thắt vô tận bằng dây thép

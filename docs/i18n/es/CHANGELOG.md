@@ -8,6 +8,11 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Cambiado – Las insignias de la página principal vuelven a estar ordenadas
+- **Cuatro filas en vez de un montón:** desde la v3.7.4 todas las insignias de la página principal de GitHub estaban pegadas. Cada una vuelve a tener su fila: proyecto, idiomas y plataformas, versión estable, compilación más reciente.
+
 ## [3.7.8] – 2027-01-01
 
 ### Cambiado – Un nuevo banner: un nudo sin fin de alambre de acero
