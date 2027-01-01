@@ -4,6 +4,13 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.8.3] – 2027-01-01
+
+### Diperbaiki – Satu paket yang ditolak tidak lagi menahan semua paket gratis lainnya
+- **Antrean bergerak lagi:** jika Steam menolak sebuah paket, program menanyakan alasannya sekali lagi, sampai di halaman login, dan mengiranya sebagai batas aktivasi Steam. Kini jawaban pertama Steam yang dipakai. Setelah penolakan, dua paket acak menentukan: jika satu lolos, hanya paket yang ditolak yang disisihkan; jika tidak, program berhenti sejenak. Setiap pemeriksaan mengambil paket yang berbeda.
+- **Kata-kata asli Steam kembali:** paket menampilkan apa yang benar-benar dikatakan Steam. Jika produk dasarnya belum dimiliki, paket langsung pindah ke daftar yang dilewati, tanpa jeda.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

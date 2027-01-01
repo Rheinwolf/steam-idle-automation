@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.8.3] – 2027-01-01
+
+### Corrigé – Un paquet refusé ne bloque plus tous les autres paquets gratuits
+- **La file avance de nouveau :** quand Steam refusait un paquet, le programme demandait la raison une seconde fois, arrivait sur une page de connexion et croyait à la limite d’activations de Steam. Désormais, la première réponse de Steam compte. Après un refus, deux paquets tirés au hasard décident : si l’un passe, seul le paquet refusé est écarté, sinon le programme fait une pause. Chaque vérification en tire d’autres.
+- **Les mots de Steam sont de retour :** le paquet affiche ce que Steam a vraiment répondu. S’il manque le produit de base, le paquet rejoint aussitôt les paquets ignorés, sans pause.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

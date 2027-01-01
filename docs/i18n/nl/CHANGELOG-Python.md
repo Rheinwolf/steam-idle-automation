@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.3] – 2027-01-01
+
+### Opgelost – Eén geweigerd pakket houdt niet langer alle andere gratis pakketten op
+- **De rij beweegt weer:** weigerde Steam een pakket, dan vroeg het programma een tweede keer naar de reden, kwam op een inlogpagina uit en zag dat aan voor de activeringslimiet van Steam. Nu telt het eerste antwoord van Steam. Na een weigering beslissen twee willekeurige pakketten: lukt er één, dan valt alleen het geweigerde af, anders pauzeert het programma. Elke controle trekt andere.
+- **De woorden van Steam zijn terug:** bij het pakket staat wat Steam echt heeft gezegd. Ontbreekt het basisproduct, dan gaat het pakket meteen naar de overgeslagen pakketten, zonder pauze.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

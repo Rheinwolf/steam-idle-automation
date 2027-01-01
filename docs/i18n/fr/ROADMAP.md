@@ -390,3 +390,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.8.0 | La bannière bouge maintenant | ✅ |
 | 3.8.1 | Les dialectes passent de la page d'accueil au wiki | ✅ |
 | 3.8.2 | Nouvelle langue : espagnol (Amérique latine) | ✅ |
+| 3.8.3 | Un paquet refusé ne bloque plus tous les autres paquets gratuits | ✅ |

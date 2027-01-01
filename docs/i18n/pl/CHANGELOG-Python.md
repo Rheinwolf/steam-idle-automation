@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.8.3] – 2027-01-01
+
+### Naprawiono – Jeden odrzucony pakiet nie wstrzymuje już wszystkich innych darmowych pakietów
+- **Kolejka znów się rusza:** gdy Steam odrzucał pakiet, program pytał o powód drugi raz, trafiał na stronę logowania i brał to za limit aktywacji Steam. Teraz liczy się pierwsza odpowiedź Steam. Po odmowie decydują dwa losowe pakiety: jeśli jeden przejdzie, odpada tylko ten odrzucony, a jeśli nie, program robi przerwę. Każde sprawdzenie losuje inne.
+- **Wróciły słowa Steam:** przy pakiecie widać, co Steam naprawdę odpowiedział. Jeśli brakuje produktu podstawowego, pakiet od razu trafia do pominiętych, bez przerwy.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

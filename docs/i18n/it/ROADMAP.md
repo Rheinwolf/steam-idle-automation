@@ -390,3 +390,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.8.0 | Ora il banner si muove | ✅ |
 | 3.8.1 | I dialetti passano dalla pagina iniziale al wiki | ✅ |
 | 3.8.2 | Nuova lingua: spagnolo (America Latina) | ✅ |
+| 3.8.3 | Un pacchetto rifiutato non blocca più tutti gli altri pacchetti gratuiti | ✅ |

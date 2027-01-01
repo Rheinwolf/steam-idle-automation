@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.8.3] – 2027-01-01
+
+### Behoben – Ein abgelehntes Paket hält nicht mehr alle anderen Gratis-Pakete auf
+- **Die Schlange bewegt sich wieder:** Lehnte Steam ein Paket ab, fragte das Programm ein zweites Mal nach dem Grund, landete auf einer Login-Seite und hielt das für Steams Aktivierungslimit. Jetzt zählt Steams erste Antwort. Nach einer Ablehnung entscheiden zwei zufällige Pakete: Klappt eines, fliegt nur das abgelehnte raus, sonst macht das Programm Pause. Jede Prüfung zieht andere.
+- **Steams eigene Worte sind zurück:** Am Paket steht, was Steam wirklich gesagt hat. Fehlt das Basisprodukt, wandert das Paket sofort zu „Übersprungen“, ohne Pause.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

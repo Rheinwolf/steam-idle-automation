@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.8.3] – 2027-01-01
+
+### Fixed – One refused package no longer holds up all the other free packages
+- **The queue moves again:** if Steam refused a package, the program asked a second time for the reason, landed on a login page and took that for Steam’s activation limit. Now Steam’s first answer counts. After a refusal two random packages decide: if one goes through, only the refused package is dropped; if not, the program pauses. Every check draws different ones.
+- **Steam’s own words are back:** the package shows what Steam really said. If the base product is missing, the package moves to “Skipped” right away, without a pause.
+- **Tests:** +12 (`tests/test_claim_dead_package.py`)
+
 ## [3.8.2] – 2027-01-01
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

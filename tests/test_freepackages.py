@@ -879,7 +879,7 @@ class FreePackagesTests(unittest.TestCase):
         for b in broken:
             self.assertIn(b.key, history.skipped)
             self.assertEqual(history.skipped[b.key].category, SKIP_CAT_REJECTED)
-            self.assertEqual(history.skipped[b.key].attempts, 3)
+            self.assertEqual(history.skipped[b.key].attempts, 1)   # a random one went through: dropped at once
         self.assertEqual(history.fail_counts, {})
         self.assertEqual(stats.rejected_items, [])
 

@@ -390,3 +390,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.8.0 | The banner moves now | ✅ |
 | 3.8.1 | Dialects move from the front page into the wiki | ✅ |
 | 3.8.2 | New language: Spanish (Latin America) | ✅ |
+| 3.8.3 | One refused package no longer holds up all the other free packages | ✅ |
