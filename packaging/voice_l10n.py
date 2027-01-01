@@ -1417,6 +1417,56 @@ Apa yang perlu dilakukan PC?
 Saya tidak faham “{0}”.
 Arahan untuk {0}
 """,
+    "cs": """
+Hlasový příkaz
+Řekněte, co má PC udělat
+Například
+Spusť {0}
+Zastav {0}
+Zastav všechno
+Spusť herní dobu
+12 her najednou
+Ukaž {0}
+Jak dlouho ještě?
+Mluvit
+Mluvit znovu
+Nebo to napište
+Zachyceno
+Poslouchám …
+Her současně: {0}
+Zobrazit {0}
+Tomu jsem nerozuměl.
+Nebo jste mysleli
+Už běží.
+Teď neběží.
+Tato hra je vyloučená. Nespustí se, dokud ji na PC zase nepovolíte.
+Provést
+Provede se za {0} s
+Tento telefon nemá rozpoznávání řeči. Příkaz můžete místo toho napsat.
+Nic jsem neslyšel. Zkuste to prosím znovu.
+Aplikace nesmí používat mikrofon nebo rozpoznávání řeči. Obojí můžete povolit v nastavení iPhonu, nebo příkaz napište.
+Tlačítko mikrofonu na přehledu
+Než se příkaz provede
+Vždy se zeptat
+Počkat 3 sekundy, pak provést
+Ptát se jen při nejistotě
+Odemykání achievementů se ptá vždy, protože ho nelze vrátit.
+Začít poslouchat hned po otevření stránky
+Jazyk, kterým mluvíte
+Jako aplikace
+Rozpoznávat pokud možno v telefonu
+Váš hlas pak zůstane v telefonu. Může rozumět o něco méně a jazyk je potřeba do telefonu stáhnout.
+Poslouchá rozpoznávání řeči vašeho telefonu. Tato aplikace nemá přístup k mikrofonu: dostane jen text a pošle ho vašemu PC.
+Rozpoznávání řeči od Applu převede váš hlas na text, na iPhonu nebo u Applu. Tato aplikace si nenechává nahrávku a vašemu PC posílá jen text.
+Aplikace poslouchá, když říkáte příkaz pro své PC. Nahrávku si nenechává.
+Váš vyslovený příkaz se převede na text, aby mu PC rozumělo.
+Hlasový příkaz
+Řekněte nebo napište, co má PC udělat, například „Spusť Portal 2“. Než se to provede, zeptá se.
+Příkaz
+Co má PC udělat?
+Nerozuměl jsem „{0}“.
+Příkaz pro {0}
+""",
 }
 
 

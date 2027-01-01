@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -376,3 +376,18 @@ Perguntas: <support@rheinwolf.net>
 - Demo menggunakan data rekaan dan tidak menghantar apa pun.
 
 Pertanyaan: <support@rheinwolf.net>
+
+## Zásady ochrany soukromí aplikace pro iPhone „SIA: Remote Control“
+
+- Nic nesbíráme. Neexistuje žádný náš server, žádný účet, žádná reklama a žádné sledování.
+- Aplikace mluví přímo s vaším vlastním PC. Údaje o spárování a nastavení zůstávají v Klíčence vašeho iPhonu a zmizí, když PC v aplikaci odeberete.
+- Fotoaparát: jen k naskenování QR kódu vašeho PC. Obrázky se neukládají. Místní síť: jen ke spojení s vaším PC.
+- Hlasové příkazy: Rozpoznávání řeči od Applu převede váš hlas na text, na iPhonu nebo u Applu. Tato aplikace si nenechává nahrávku a vašemu PC posílá jen text.
+- Obrázky her pocházejí z obrázkového serveru Steamu, který vidí vaši IP adresu a to, o který obrázek šlo. Obrázky můžete vypnout v nastavení vzhledu.
+- Widgety a živá aktivita uchovávají poslední stav a malé obrázky her jen v tomto iPhonu, dokud aplikaci nesmažete. Widget se sám ptá vašeho PC na nová čísla. K tomu mu aplikace předá údaje o spárování přes chráněnou Klíčenku tohoto iPhonu.
+- Upozornění jsou volitelná. Aplikace se na novinky ptá vašeho PC sama. Jen když do své vlastní schránky na Cloudflare vložíte klíč Apple push, uchovává tato schránka push adresu tohoto iPhonu a Apple doručí krátkou obecnou zprávu; názvy her v ní nejsou. Další možností je samostatná aplikace ntfy, s vlastními pravidly.
+- Seznam změn se načítá z GitHubu, když ho otevřete. GitHub pak vidí vaši IP adresu; nic o vás ani o vašem PC se neposílá. Pokud jste aplikaci nainstalovali z počítače, zeptá se při otevření nastavení GitHubu také na nejnovější verzi; to lze vypnout.
+- Přehled IP adres se ptá Cloudflare, na jaké adrese internet vidí tento iPhone; nic jiného se neposílá. Vaše vlastní PC dostane adresy tohoto iPhonu, aby je mohlo ukázat. Obojí tam lze vypnout.
+- Ukázka používá vymyšlené údaje a nic neposílá.
+
+Otázky: <support@rheinwolf.net>

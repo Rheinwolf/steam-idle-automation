@@ -15,6 +15,7 @@ Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianP
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
+Name: "cs"; MessagesFile: "compiler:Default.isl,compiler:Languages\Czech.isl"
 Name: "ru"; MessagesFile: "compiler:Default.isl,compiler:Languages\Russian.isl"
 Name: "uk"; MessagesFile: "compiler:Default.isl,compiler:Languages\Ukrainian.isl"
 Name: "ur"; MessagesFile: "compiler:Default.isl,setup_languages\ur.isl"
@@ -435,6 +436,35 @@ tr.UpdateLine=Güncelleme %1 → %2
 tr.UpdateReady=Yüklü program bulunduğu klasörde güncellenecek. Ayarların ve ilerlemen olduğu gibi kalır.
 tr.UpdateSame=%1 sürümünü yeniden yükle
 tr.UpdateTasksLabel=İşaretli: masaüstü kısayolu kalır (veya oluşturulur). İşaretsiz: kaldırılır.
+cs.SetupCode=cs
+cs.DesignCopied=Zkopírováno souborů: %1
+cs.DesignCopiedOne=Zkopírován 1 soubor
+cs.Failed=%1 se nepodařilo nainstalovat (kód %2).%n%nPodrobnosti: %3
+cs.Installing=Instaluje se %1 …
+cs.KeepDesktopIcon=Ponechat zástupce na ploše
+cs.LanguagesHint=Které jazyky má program umět?
+cs.LanguagesMemo=Jazyky:
+cs.LanguagesText=Jazyk vašich Windows je zaškrtnutý. Angličtina je tu vždy. Ostatní můžete přidat později v nastavení programu.
+cs.LanguagesTitle=Jazyky
+cs.LaunchPython=Spustit Steam Idle Automation
+cs.MemoArch=Sestavení pro toto PC: %1
+cs.MemoFolder=složka
+cs.MemoIconAdd=Zástupce na ploše: bude vytvořen
+cs.MemoIconKeep=Zástupce na ploše: zůstane
+cs.MemoIconRemove=Zástupce na ploše: bude odebrán
+cs.MemoNew=nová instalace
+cs.MemoSame=přeinstalovat %1
+cs.MemoTitle=Program:
+cs.MemoUpdate=aktualizovat %1 → %2
+cs.SiaRunningAsk=%1 právě běží.%n%nAby ho instalátor mohl aktualizovat, musí ho nejdřív zavřít. Hry, které se právě idlují, se zastaví; vaše nastavení i postup zůstanou uložené.%n%nZavřít ho teď a pokračovat?
+cs.SiaRunningCancelled=Instalace byla zrušena. Nic se nezměnilo.
+cs.SiaRunningFailed=%1 se nepodařilo zavřít.%n%nZavřete ho prosím sami a spusťte instalátor znovu.
+cs.UpdateCaption=Aktualizace
+cs.UpdateFolder=Složka:
+cs.UpdateLine=Aktualizovat %1 → %2
+cs.UpdateReady=Nainstalovaný program se aktualizuje ve své současné složce. Vaše nastavení i postup zůstanou, jak jsou.
+cs.UpdateSame=Přeinstalovat %1
+cs.UpdateTasksLabel=Zaškrtnuto: zástupce na ploše zůstane (nebo se vytvoří). Nezaškrtnuto: odebere se.
 ru.SetupCode=ru
 ru.DesignCopied=Скопировано файлов: %1
 ru.DesignCopiedOne=Скопирован 1 файл

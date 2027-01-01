@@ -1,6 +1,6 @@
 # Steam Idle Automation – الويكي
 
-> 🌍 **اللغات:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · **العربية** · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home) · [Bahasa Melayu](ms-Home)
+> 🌍 **اللغات:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · **العربية** · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home) · [Bahasa Melayu](ms-Home) · [Čeština](cs-Home)
 
 يمرّ Steam Idle Automation على مكتبة Steam **الخاصة بك**: يجمع ساعات اللعب، ويفتح الإنجازات إن أردت، ويحصل على حزم Steam المجانية، ويجمع بطاقات التداول – دون تشغيل الألعاب الحقيقية. كل ما يراه Steam هو عملية مساعدة صغيرة وغير مرئية «تؤدي دور» اللعبة.
 

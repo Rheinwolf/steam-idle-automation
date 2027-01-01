@@ -124,6 +124,7 @@ class EveryLanguage(unittest.TestCase):
         "bn": ("Buckshot Roulette চালু করো", "Portal 2 বন্ধ করো", "সব বন্ধ করো", "অ্যাচিভমেন্ট চালু করো", "একসঙ্গে 8টি গেম", "আর কতক্ষণ লাগবে?"),
         "ur": ("Buckshot Roulette شروع کرو", "Portal 2 بند کرو", "سب کچھ بند کرو", "اچیومنٹس شروع کرو", "ایک ساتھ 8 گیمز", "کتنا وقت باقی ہے؟"),
         "ms": ("Mulakan Buckshot Roulette", "Tutup Portal 2", "Hentikan semuanya", "Mulakan pencapaian", "8 permainan serentak", "Apa yang sedang berjalan?"),
+        "cs": ("Spusť Buckshot Roulette", "Vypni hru Portal 2", "Zastav všechno", "Spusť achievementy", "8 her najednou", "Co běží?"),
         "bar": ("Start Buckshot Roulette", "Mach Portal 2 aus", "Hoit ois o", "Start de Erfolge", "8 Spui gleichzeitig", "Wos laaft grod?"),
         "nds": ("Start Buckshot Roulette", "Maak Portal 2 ut", "Holl allens an", "Start de Achievements", "8 Spelen op eenmal", "Wat löppt jüst?"),
         "gsw": ("Start Buckshot Roulette", "Mach Portal 2 uus", "Stopp alles", "Start d Erfolg", "8 Spiel gliichziitig", "Was lauft grad?"),

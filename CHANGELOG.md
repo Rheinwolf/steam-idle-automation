@@ -1,12 +1,17 @@
 # Changelog
 
-> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG.md) · [ไทย](docs/i18n/th/CHANGELOG.md) · [বাংলা](docs/i18n/bn/CHANGELOG.md) · [اردو](docs/i18n/ur/CHANGELOG.md) · [Español (Latinoamérica)](docs/i18n/es-419/CHANGELOG.md) · [Português (Portugal)](docs/i18n/pt-PT/CHANGELOG.md) · [Bahasa Melayu](docs/i18n/ms/CHANGELOG.md)
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md) · [Bahasa Indonesia](docs/i18n/id/CHANGELOG.md) · [Tiếng Việt](docs/i18n/vi/CHANGELOG.md) · [ไทย](docs/i18n/th/CHANGELOG.md) · [বাংলা](docs/i18n/bn/CHANGELOG.md) · [اردو](docs/i18n/ur/CHANGELOG.md) · [Español (Latinoamérica)](docs/i18n/es-419/CHANGELOG.md) · [Português (Portugal)](docs/i18n/pt-PT/CHANGELOG.md) · [Bahasa Melayu](docs/i18n/ms/CHANGELOG.md) · [Čeština](docs/i18n/cs/CHANGELOG.md)
 
 What concerns the desktop app and the phone app together stands here **once**, newest first. What changed in only one of them is in its own change log:
 
 - 🖥️ [Desktop app](docs/CHANGELOG-Python.md)
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
+
+## [3.8.8] – 2027-01-01
+
+### Added – New language: Czech
+- **Complete from day one:** the desktop app, both Setups, both phone apps with their voice commands, the browser extension, the plugins, the front page, the wiki and every old change log. That makes 26 languages.
 
 ## [3.8.7] – 2027-01-01
 

@@ -8,6 +8,11 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.8.8] – 2027-01-01
+
+### Đã thêm – Ngôn ngữ mới: Tiếng Séc
+- **Đầy đủ ngay từ ngày đầu:** ứng dụng máy tính, cả hai bộ cài đặt, cả hai ứng dụng điện thoại cùng lệnh thoại, tiện ích trình duyệt, các plugin, trang chủ, wiki và mọi nhật ký thay đổi cũ. Giờ đã có 26 ngôn ngữ.
+
 ## [3.8.7] – 2027-01-01
 
 ### Đã thêm – Ngôn ngữ mới: Tiếng Mã Lai

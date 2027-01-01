@@ -178,6 +178,7 @@ def check_game(g: Any) -> str:
 # ----------------------------------------------------------------------------- numbers
 
 _GROUPED = re.compile(r"^[+-]?\d{1,3}(?:[.,'\u2019\u00a0\u202f ]\d{3})+$")
+_SPACED = frozenset(("fr", "pl", "ru", "uk", "cs", "hu", "sv", "bg", "fi", "nb", "no", "sk", "lt", "lv", "et", "eo"))      # 1 234 567
 _UNITS = {"k": 1e3, "m": 1e6, "mio": 1e6, "mio.": 1e6, "mrd": 1e9, "mrd.": 1e9, "b": 1e9}
 
 
@@ -216,7 +217,7 @@ def format_number(value: float | int, lang: str = "en", group: bool = True) -> s
         return s.replace(",", "")
     if not decimal_comma(lang):
         return s
-    sep = "\u00a0" if lang in ("fr", "pl", "ru", "uk") else "."
+    sep = "\u00a0" if lang in _SPACED else "."
     return s.replace(",", "\0").replace(".", ",").replace("\0", sep)
 
 

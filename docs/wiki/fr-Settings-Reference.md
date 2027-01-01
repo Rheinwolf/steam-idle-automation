@@ -9,7 +9,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 |---|---|---|
 | `api_key` | vide | clé Steam Web API (facultative, 32 caractères) |
 | `steam_id` | auto | votre SteamID64 à 17 chiffres |
-| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms`; s'applique après un redémarrage (1.4.0) |
+| `language` | auto | langue du programme : vide = langue du système (sinon anglais), ou l'un de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs`; s'applique après un redémarrage (1.4.0) |
 | `language_autofetch` | activé | Récupérer automatiquement les langues manquantes. La langue choisie, une langue périmée après une mise à jour et celle d’un téléphone qui la demande. Désactivé : seulement si vous le dites. (3.6.0) |
 | `setup_show` | `first` | Afficher l'assistant de configuration: `first` (Seulement la première fois), `always` (À chaque démarrage), `never` (Jamais). Il parcourt les réglages les plus importants étape par étape. Il ne s'ouvre jamais de lui-même au démarrage de l'ordinateur ni après une mise à jour. (2.9.1) |
 | `steam_path` | auto | dossier Steam |

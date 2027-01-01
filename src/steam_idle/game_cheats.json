@@ -688,6 +688,7 @@
       "es-419": "🎮 Trucos y texto claro",
       "pt-PT": "🎮 Batotas e texto claro",
       "ms": "🎮 Cheat & teks biasa",
+      "cs": "🎮 Cheaty a srozumitelný text",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -718,6 +719,7 @@
       "es-419": "Valores de partida y trucos",
       "pt-PT": "Valores do save e batotas",
       "ms": "Nilai simpanan permainan dan cheat",
+      "cs": "Hodnoty uložených pozic a cheaty",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -748,6 +750,7 @@
       "es-419": "Cambia tus partidas en palabras claras y consulta los trucos que trae el propio juego. Solo para juegos de un jugador sin conexión.",
       "pt-PT": "Altere saves em palavras claras e consulte as batotas que o próprio jogo tem. Só jogos offline para um jogador.",
       "ms": "Ubah simpanan permainan dengan kata-kata biasa dan lihat cheat yang dimiliki permainan itu sendiri. Hanya untuk permainan luar talian pemain tunggal.",
+      "cs": "Měňte uložené pozice srozumitelnými slovy a vyhledejte cheaty, které má hra sama. Jen offline hry pro jednoho hráče.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -778,6 +781,7 @@
       "es-419": "Buscar juego …",
       "pt-PT": "Procurar jogo …",
       "ms": "Cari permainan …",
+      "cs": "Hledat hru …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -808,6 +812,7 @@
       "es-419": "Solo mis juegos",
       "pt-PT": "Só os meus jogos",
       "ms": "Hanya permainan saya",
+      "cs": "Jen moje hry",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -838,6 +843,7 @@
       "es-419": "Partida",
       "pt-PT": "Save",
       "ms": "Simpanan permainan",
+      "cs": "Uložená pozice",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -868,6 +874,7 @@
       "es-419": "No se encontró ninguna partida en esta PC. Inicia el juego una vez y guarda.",
       "pt-PT": "Nenhum save encontrado neste PC. Abra o jogo uma vez e guarde.",
       "ms": "Tiada simpanan permainan yang dijumpai di PC ini. Mula permainan sekali dan simpan.",
+      "cs": "Na tomto PC nebyla nalezena žádná uložená pozice. Spusťte hru jednou a uložte.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -898,6 +905,7 @@
       "es-419": "Buscando partidas …",
       "pt-PT": "A procurar saves …",
       "ms": "Mencari simpanan permainan …",
+      "cs": "Hledají se uložené pozice …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -928,6 +936,7 @@
       "es-419": "Elige un juego a la izquierda.",
       "pt-PT": "Escolha um jogo à esquerda.",
       "ms": "Pilih permainan di sebelah kiri.",
+      "cs": "Vyberte vlevo hru.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -958,6 +967,7 @@
       "es-419": "Valores",
       "pt-PT": "Valores",
       "ms": "Nilai",
+      "cs": "Hodnoty",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -988,6 +998,7 @@
       "es-419": "Trucos preparados",
       "pt-PT": "Batotas prontas",
       "ms": "Cheat siap guna",
+      "cs": "Hotové cheaty",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1018,6 +1029,7 @@
       "es-419": "Trucos incluidos en el juego",
       "pt-PT": "Batotas do próprio jogo",
       "ms": "Cheat lalai permainan",
+      "cs": "Cheaty zabudované ve hře",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1048,6 +1060,7 @@
       "es-419": "Escribe esto",
       "pt-PT": "Escreva isto",
       "ms": "Masukkan ini",
+      "cs": "Zadejte toto",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1078,6 +1091,7 @@
       "es-419": "Qué hace",
       "pt-PT": "O que faz",
       "ms": "Yang berlaku",
+      "cs": "Co se stane",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1108,6 +1122,7 @@
       "es-419": "Dónde",
       "pt-PT": "Onde",
       "ms": "Di mana",
+      "cs": "Kde",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1138,6 +1153,7 @@
       "es-419": "Copiar",
       "pt-PT": "Copiar",
       "ms": "Salin",
+      "cs": "Kopírovat",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1168,6 +1184,7 @@
       "es-419": "Copiado: {code}",
       "pt-PT": "Copiado: {code}",
       "ms": "Disalin: {code}",
+      "cs": "Zkopírováno: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1198,6 +1215,7 @@
       "es-419": "Insertar partida terminada …",
       "pt-PT": "Inserir save pronto …",
       "ms": "Masukkan simpanan permainan jadi …",
+      "cs": "Vložit hotovou uloženou pozici …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1228,6 +1246,7 @@
       "es-419": "¿Sustituir “{file}” por el archivo elegido? Antes se hace una copia de tu partida actual.",
       "pt-PT": "Substituir “{file}” pelo ficheiro escolhido? O seu save atual é copiado antes.",
       "ms": "Tukar “{file}” dengan fail yang dipilih? Simpanan permainan anda yang sekarang disandarkan dahulu.",
+      "cs": "Nahradit „{file}“ vybraným souborem? Vaše současná uložená pozice se nejdřív zálohuje.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1258,6 +1277,7 @@
       "es-419": "Partida insertada. La anterior está en las copias de seguridad.",
       "pt-PT": "Save inserido. O antigo está nos backups.",
       "ms": "Simpanan permainan sudah dimasukkan. Yang lama ada di sandaran.",
+      "cs": "Uložená pozice vložena. Vaše stará je v zálohách.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1288,6 +1308,7 @@
       "es-419": "Guardar cambios",
       "pt-PT": "Guardar alterações",
       "ms": "Simpan perubahan",
+      "cs": "Uložit změny",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1318,6 +1339,7 @@
       "es-419": "Deshacer",
       "pt-PT": "Desfazer",
       "ms": "Buat asal",
+      "cs": "Vrátit zpět",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1348,6 +1370,7 @@
       "es-419": "Se restauró la última copia de seguridad.",
       "pt-PT": "O último backup foi restaurado.",
       "ms": "Sandaran terakhir sudah dipulihkan.",
+      "cs": "Poslední záloha byla obnovena.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1378,6 +1401,7 @@
       "es-419": "Todavía no hay copia de seguridad de esta partida.",
       "pt-PT": "Ainda não há backup deste save.",
       "ms": "Belum ada sandaran untuk simpanan permainan ini.",
+      "cs": "Tato uložená pozice ještě nemá žádnou zálohu.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1408,6 +1432,7 @@
       "es-419": "Vista experta",
       "pt-PT": "Visão avançada",
       "ms": "Paparan pakar",
+      "cs": "Pohled pro znalce",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1438,6 +1463,7 @@
       "es-419": "Recargar",
       "pt-PT": "Recarregar",
       "ms": "Muat semula",
+      "cs": "Načíst znovu",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1468,6 +1494,7 @@
       "es-419": "Cambios sin guardar: {n}",
       "pt-PT": "Alterações não guardadas: {n}",
       "ms": "Perubahan yang belum disimpan: {n}",
+      "cs": "Neuložené změny: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1498,6 +1525,7 @@
       "es-419": "¿Descartar los cambios sin guardar?",
       "pt-PT": "Descartar as alterações não guardadas?",
       "ms": "Buang perubahan yang belum disimpan?",
+      "cs": "Zahodit neuložené změny?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1528,6 +1556,7 @@
       "es-419": "¿Escribir estos cambios en la partida?",
       "pt-PT": "Gravar estas alterações no save?",
       "ms": "Tulis perubahan ini ke simpanan permainan?",
+      "cs": "Zapsat tyto změny do uložené pozice?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1558,6 +1587,7 @@
       "es-419": "Guardado. Se hizo una copia de la partida anterior.",
       "pt-PT": "Guardado. Foi feito um backup do save antigo.",
       "ms": "Tersimpan. Simpanan permainan yang lama sudah disandarkan.",
+      "cs": "Uloženo. Stará uložená pozice byla zálohována.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1588,6 +1618,7 @@
       "es-419": "Bloqueado: este juego se juega en línea. Una partida modificada podría costarte la cuenta.",
       "pt-PT": "Bloqueado: este jogo é jogado online. Um save alterado pode causar o banimento da sua conta.",
       "ms": "Terkunci: permainan ini dimainkan dalam talian. Simpanan permainan yang diubah boleh membuat akaun anda disekat.",
+      "cs": "Uzamčeno: tato hra se hraje online. Kvůli změněným uloženým pozicím by váš účet mohl dostat ban.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1618,6 +1649,7 @@
       "es-419": "Bloqueado: este juego incluye software antitrampas.",
       "pt-PT": "Bloqueado: este jogo vem com software antibatota.",
       "ms": "Terkunci: permainan ini menggunakan perisian anti-cheat.",
+      "cs": "Uzamčeno: tato hra má anti-cheatový software.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1648,6 +1680,7 @@
       "es-419": "El juego está en marcha. Ciérralo primero.",
       "pt-PT": "O jogo está aberto. Feche-o primeiro.",
       "ms": "Permainan sedang berjalan. Sila keluar dahulu.",
+      "cs": "Hra běží. Nejdřív ji prosím ukončete.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1678,6 +1711,7 @@
       "es-419": "Introduce un número de {min} a {max}.",
       "pt-PT": "Escreva um número de {min} a {max}.",
       "ms": "Sila masukkan angka dari {min} hingga {max}.",
+      "cs": "Zadejte prosím číslo od {min} do {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -1708,6 +1742,7 @@
       "es-419": "Esta partida no se puede mostrar en texto claro: {error}",
       "pt-PT": "Este save não pode ser mostrado em texto claro: {error}",
       "ms": "Simpanan permainan ini tidak dapat dipaparkan dengan kata-kata biasa: {error}",
+      "cs": "Tuto uloženou pozici nelze zobrazit srozumitelnými slovy: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -1738,6 +1773,7 @@
       "es-419": "La comprobación tras escribir falló. Se restauró tu partida anterior.",
       "pt-PT": "A verificação após gravar falhou. O seu save antigo foi colocado de volta.",
       "ms": "Semakan selepas menulis gagal. Simpanan permainan lama anda sudah dikembalikan.",
+      "cs": "Kontrola po zápisu selhala. Vaše stará uložená pozice byla vrácena.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -1768,6 +1804,7 @@
       "es-419": "El juego cambió este archivo entretanto. Vuelve a cargarlo.",
       "pt-PT": "O jogo alterou este ficheiro nesse meio-tempo. Recarregue.",
       "ms": "Sementara itu permainan mengubah fail ini. Sila muat semula.",
+      "cs": "Hra mezitím tento soubor změnila. Načtěte ho prosím znovu.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -1798,6 +1835,7 @@
       "es-419": "Si Steam Cloud pregunta en el próximo inicio, elige los archivos locales.",
       "pt-PT": "Se o Steam Cloud perguntar na próxima abertura, escolha os ficheiros locais.",
       "ms": "Jika Steam Cloud bertanya semasa mula berikutnya, pilih fail setempat.",
+      "cs": "Pokud se Steam Cloud při příštím spuštění zeptá, zvolte místní soubory.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -1828,6 +1866,7 @@
       "es-419": "Aún no se ha probado dentro del juego. Si algo se ve raro, usa Deshacer.",
       "pt-PT": "Ainda não testado dentro do jogo. Se algo parecer errado, use Desfazer.",
       "ms": "Belum dicuba dalam permainan yang berjalan. Jika ada yang kelihatan salah, guna Buat asal.",
+      "cs": "V běžící hře zatím nevyzkoušeno. Kdyby něco vypadalo špatně, použijte Vrátit zpět.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -1858,6 +1897,7 @@
       "es-419": "Proponer un juego",
       "pt-PT": "Sugerir um jogo",
       "ms": "Usulkan permainan",
+      "cs": "Navrhnout hru",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -1888,6 +1928,7 @@
       "es-419": "No funcionó: {error}",
       "pt-PT": "Não funcionou: {error}",
       "ms": "Itu tidak berjaya: {error}",
+      "cs": "Nepovedlo se: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -1918,6 +1959,7 @@
       "es-419": "Máx.",
       "pt-PT": "Máx.",
       "ms": "Maks",
+      "cs": "Max",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -1948,6 +1990,7 @@
       "es-419": "Avanzado",
       "pt-PT": "Avançado",
       "ms": "Lanjutan",
+      "cs": "Pokročilé",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -1978,6 +2021,7 @@
       "es-419": "“Editar partida” abre primero esta vista si el juego es compatible",
       "pt-PT": "“Editar save” abre primeiro esta visão quando o jogo é compatível",
       "ms": "“Sunting simpanan permainan” membuka paparan ini dahulu jika permainannya disokong",
+      "cs": "„Upravit uloženou pozici“ otevře nejdřív tento pohled, pokud je hra podporovaná",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2008,6 +2052,7 @@
       "es-419": "Mostrar los cambios y preguntar antes de escribir",
       "pt-PT": "Listar as alterações e perguntar antes de gravar",
       "ms": "Paparkan senarai perubahan dan tanya sebelum menulis",
+      "cs": "Před zápisem vypsat změny a zeptat se",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2038,6 +2083,7 @@
       "es-419": "Volver a leer el archivo tras escribir y compararlo",
       "pt-PT": "Ler o ficheiro de novo após gravar e comparar",
       "ms": "Baca lagi fail selepas menulis dan bandingkan",
+      "cs": "Po zápisu soubor znovu načíst a porovnat",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2068,6 +2114,7 @@
       "es-419": "Permitir solo valores que el juego soporte",
       "pt-PT": "Permitir só valores que o jogo suporta",
       "ms": "Benarkan hanya nilai yang boleh ditangani permainan",
+      "cs": "Povolit jen hodnoty, které hra zvládne",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2098,6 +2145,7 @@
       "es-419": "No escribir mientras el juego esté en marcha",
       "pt-PT": "Não gravar enquanto o jogo estiver aberto",
       "ms": "Jangan menulis selama permainan berjalan",
+      "cs": "Nezapisovat, dokud hra běží",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2128,6 +2176,7 @@
       "es-419": "Escribir los números grandes con separadores",
       "pt-PT": "Escrever números grandes com separadores",
       "ms": "Tulis angka besar dengan pemisah",
+      "cs": "Psát velká čísla s oddělovači",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2158,6 +2207,7 @@
       "es-419": "Descripciones de juegos propias (archivo JSON)",
       "pt-PT": "Descrições de jogos próprias (ficheiro JSON)",
       "ms": "Penerangan permainan sendiri (fail JSON)",
+      "cs": "Vlastní popisy her (soubor JSON)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2188,6 +2238,7 @@
       "es-419": "Elegir …",
       "pt-PT": "Escolher …",
       "ms": "Pilih …",
+      "cs": "Vybrat …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2218,6 +2269,7 @@
       "es-419": "Omitido de tu archivo: {error}",
       "pt-PT": "Ignorado do seu ficheiro: {error}",
       "ms": "Dilangkau daripada fail sendiri: {error}",
+      "cs": "Přeskočeno z vašeho vlastního souboru: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2248,6 +2300,7 @@
       "es-419": "Dinero",
       "pt-PT": "Dinheiro",
       "ms": "Wang",
+      "cs": "Peníze",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2278,6 +2331,7 @@
       "es-419": "Puntos de experiencia",
       "pt-PT": "Pontos de experiência",
       "ms": "Mata pengalaman",
+      "cs": "Zkušenostní body",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2308,6 +2362,7 @@
       "es-419": "Habilidad: mercancías peligrosas (ADR)",
       "pt-PT": "Habilidade: cargas perigosas (ADR)",
       "ms": "Kemahiran: barang berbahaya (ADR)",
+      "cs": "Dovednost: nebezpečný náklad (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2338,6 +2393,7 @@
       "es-419": "Habilidad: larga distancia",
       "pt-PT": "Habilidade: longa distância",
       "ms": "Kemahiran: jarak jauh",
+      "cs": "Dovednost: dálková jízda",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2368,6 +2424,7 @@
       "es-419": "Habilidad: carga de alto valor",
       "pt-PT": "Habilidade: carga de alto valor",
       "ms": "Kemahiran: muatan bernilai tinggi",
+      "cs": "Dovednost: cenný náklad",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2398,6 +2455,7 @@
       "es-419": "Habilidad: carga frágil",
       "pt-PT": "Habilidade: carga frágil",
       "ms": "Kemahiran: muatan mudah pecah",
+      "cs": "Dovednost: křehký náklad",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2428,6 +2486,7 @@
       "es-419": "Habilidad: entrega urgente",
       "pt-PT": "Habilidade: entrega urgente",
       "ms": "Kemahiran: penghantaran tepat masa",
+      "cs": "Dovednost: expresní doručení",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2458,6 +2517,7 @@
       "es-419": "Habilidad: conducción ecológica",
       "pt-PT": "Habilidade: direção económica",
       "ms": "Kemahiran: mengemudi jimat",
+      "cs": "Dovednost: úsporná jízda",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -2488,6 +2548,7 @@
       "es-419": "Galletas en el banco",
       "pt-PT": "Cookies no banco",
       "ms": "Kek di bank",
+      "cs": "Sušenky v bance",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -2518,6 +2579,7 @@
       "es-419": "Chips celestiales",
       "pt-PT": "Gotas celestiais",
       "ms": "Syiling surgawi",
+      "cs": "Nebeské čipy",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -2548,6 +2610,7 @@
       "es-419": "Terrones de azúcar",
       "pt-PT": "Torrões de açúcar",
       "ms": "Gumpalan gula",
+      "cs": "Kostky cukru",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -2578,6 +2641,7 @@
       "es-419": "Orbes de maná",
       "pt-PT": "Orbes de mana",
       "ms": "Orb mana",
+      "cs": "Orby many",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -2608,6 +2672,7 @@
       "es-419": "Disparos realizados",
       "pt-PT": "Tiros disparados",
       "ms": "Tembakan dilepaskan",
+      "cs": "Vystřelené rány",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -2638,6 +2703,7 @@
       "es-419": "Cartuchos expulsados",
       "pt-PT": "Cartuchos ejetados",
       "ms": "Selongsong terlontar",
+      "cs": "Vyhozené náboje",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -2668,6 +2734,7 @@
       "es-419": "Puertas derribadas",
       "pt-PT": "Portas arrombadas",
       "ms": "Pintu dipecah masuk",
+      "cs": "Vykopnuté dveře",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -2698,6 +2765,7 @@
       "es-419": "Cigarrillos fumados",
       "pt-PT": "Cigarros fumados",
       "ms": "Rokok disedut",
+      "cs": "Vykouřené cigarety",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -2728,6 +2796,7 @@
       "es-419": "Rondas ganadas",
       "pt-PT": "Rondas vencidas",
       "ms": "Pusingan dimenangi",
+      "cs": "Vyhraná kola",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -2758,6 +2827,7 @@
       "es-419": "Cerveza bebida (ml)",
       "pt-PT": "Cerveja bebida (ml)",
       "ms": "Bir diminum (ml)",
+      "cs": "Vypité pivo (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -2788,6 +2858,7 @@
       "es-419": "Ganancias totales",
       "pt-PT": "Ganhos totais",
       "ms": "Jumlah kemenangan",
+      "cs": "Celková výhra",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -2818,6 +2889,7 @@
       "es-419": "{what}: +{x}",
       "pt-PT": "{what}: +{x}",
       "ms": "{what}: +{x}",
+      "cs": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -2848,6 +2920,7 @@
       "es-419": "Todas las habilidades de conducción al máximo",
       "pt-PT": "Todas as habilidades de direção no máximo",
       "ms": "Semua kemahiran mengemudi ke maksimum",
+      "cs": "Všechny řidičské dovednosti na maximum",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -2878,6 +2951,7 @@
       "es-419": "Reparar por completo camión, remolque y carga",
       "pt-PT": "Reparar totalmente camião, reboque e carga",
       "ms": "Betulkan lori, trailer, dan muatan sepenuhnya",
+      "cs": "Úplně opravit tahač, návěs i náklad",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -2908,6 +2982,7 @@
       "es-419": "Llenar el depósito",
       "pt-PT": "Encher o tanque",
       "ms": "Isi penuh tangki",
+      "cs": "Natankovat plnou nádrž",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -2938,6 +3013,7 @@
       "es-419": "Premio gordo del panadero: 1,000 veces más galletas y 100 terrones de azúcar",
       "pt-PT": "Bolada do padeiro: 1.000 vezes mais cookies e 100 torrões de açúcar",
       "ms": "Jackpot tukang roti: 1,000 kali keknya dan 100 gumpalan gula",
+      "cs": "Pekařův jackpot: 1 000krát víc sušenek a 100 kostek cukru",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -2968,6 +3044,7 @@
       "es-419": "Salud, armadura y munición al máximo",
       "pt-PT": "Vida, recolha e munição no máximo",
       "ms": "Kesihatan, pelindung, dan peluru penuh",
+      "cs": "Plné zdraví, brnění a střelivo",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -2998,6 +3075,7 @@
       "es-419": "Salud y armadura al máximo",
       "pt-PT": "Vida e recolha no máximo",
       "ms": "Kesihatan dan pelindung penuh",
+      "cs": "Plné zdraví a brnění",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -3028,6 +3106,7 @@
       "es-419": "Paquete de armas 1 (básico)",
       "pt-PT": "Pacote de armas 1 (simples)",
       "ms": "Set senjata 1 (mudah)",
+      "cs": "Sada zbraní 1 (jednoduchá)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -3058,6 +3137,7 @@
       "es-419": "Paquete de armas 2 (mejor)",
       "pt-PT": "Pacote de armas 2 (melhor)",
       "ms": "Set senjata 2 (lebih baik)",
+      "cs": "Sada zbraní 2 (lepší)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -3088,6 +3168,7 @@
       "es-419": "Elimina el nivel de búsqueda",
       "pt-PT": "Remove o nível de procurado",
       "ms": "Memadam tahap buronan",
+      "cs": "Zruší úroveň hledanosti",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -3118,6 +3199,7 @@
       "es-419": "Aumenta el nivel de búsqueda",
       "pt-PT": "Aumenta o nível de procurado",
       "ms": "Menaikkan tahap buronan",
+      "cs": "Zvýší úroveň hledanosti",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -3148,6 +3230,7 @@
       "es-419": "Cambia el tiempo",
       "pt-PT": "Muda o clima",
       "ms": "Mengubah cuaca",
+      "cs": "Změní počasí",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3178,6 +3261,7 @@
       "es-419": "Hace aparecer un helicóptero",
       "pt-PT": "Faz surgir um helicóptero",
       "ms": "Memunculkan helikopter",
+      "cs": "Přivolá vrtulník",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3208,6 +3292,7 @@
       "es-419": "+{x} de dinero",
       "pt-PT": "+{x} de dinheiro",
       "ms": "+{x} wang",
+      "cs": "+{x} peněz",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -3238,6 +3323,7 @@
       "es-419": "Desbloquea todos los edificios de recompensa",
       "pt-PT": "Liberta todos os prédios de recompensa",
       "ms": "Membuka semua bangunan hadiah",
+      "cs": "Odemkne všechny budovy za odměnu",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -3268,6 +3354,7 @@
       "es-419": "Los edificios no necesitan electricidad",
       "pt-PT": "Prédios não precisam de energia",
       "ms": "Bangunan tidak perlu elektrik",
+      "cs": "Budovy nepotřebují elektřinu",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -3298,6 +3385,7 @@
       "es-419": "Los edificios no necesitan agua",
       "pt-PT": "Prédios não precisam de água",
       "ms": "Bangunan tidak perlu air",
+      "cs": "Budovy nepotřebují vodu",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -3328,6 +3416,7 @@
       "es-419": "Invencible",
       "pt-PT": "Invencível",
       "ms": "Kebal",
+      "cs": "Nezranitelnost",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -3358,6 +3447,7 @@
       "es-419": "Volar a través de las paredes (repetir para desactivar)",
       "pt-PT": "Voar através de paredes (escreva de novo para desligar)",
       "ms": "Terbang menembus dinding (masukkan lagi untuk mematikan)",
+      "cs": "Létání skrz zdi (dalším zadáním se vypne)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -3388,6 +3478,7 @@
       "es-419": "Añade 1,000 de oro; el número final es la cantidad",
       "pt-PT": "Dá 1.000 de ouro; o número no fim é a quantidade",
       "ms": "Menambah 1,000 emas; angka pada akhir adalah jumlahnya",
+      "cs": "Přidá 1 000 zlatých; číslo na konci je množství",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -3418,6 +3509,7 @@
       "es-419": "Añade 1,000 chapas; el número final es la cantidad",
       "pt-PT": "Dá 1.000 tampinhas; o número no fim é a quantidade",
       "ms": "Menambah 1,000 tutup botol; angka pada akhir adalah jumlahnya",
+      "cs": "Přidá 1 000 zátek; číslo na konci je množství",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -3448,6 +3540,7 @@
       "es-419": "Todas las armas y munición",
       "pt-PT": "Todas as armas e munição",
       "ms": "Semua senjata dan peluru",
+      "cs": "Všechny zbraně a střelivo",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -3478,6 +3571,7 @@
       "es-419": "Desbloquea más trucos: mantén Mayús y haz clic en un Sim u objeto",
       "pt-PT": "Liberta mais batotas: segure Shift e clique num Sim ou objeto",
       "ms": "Membuka cheat lain: tahan Shift dan klik Sim atau benda",
+      "cs": "Odemkne další cheaty: podržte Shift a klikněte na Sima nebo předmět",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -3508,6 +3602,7 @@
       "es-419": "Activa la consola de desarrollador",
       "pt-PT": "Ativa a consola do programador",
       "ms": "Mengaktifkan konsol pembangun",
+      "cs": "Zapne vývojářskou konzoli",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -3538,6 +3633,7 @@
       "es-419": "Permite los trucos; escribe esto primero",
       "pt-PT": "Permite batotas; escreva isto primeiro",
       "ms": "Membenarkan cheat; masukkan ini dahulu",
+      "cs": "Povolí cheaty; zadejte to jako první",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -3568,6 +3664,7 @@
       "es-419": "Mueve la cámara a la ciudad; Ctrl+F9 lleva después el camión allí",
       "pt-PT": "Move a câmara até à cidade; Ctrl+F9 leva o camião para lá",
       "ms": "Memindahkan kamera ke bandar; Ctrl+F9 kemudian membawa lori ke sana",
+      "cs": "Přesune kameru do města; Ctrl+F9 tam pak přenese tahač",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -3598,6 +3695,7 @@
       "es-419": "Ajusta la hora, aquí las 12",
       "pt-PT": "Define a hora, aqui 12 horas",
       "ms": "Menetapkan jam dalam permainan, di sini jam 12",
+      "cs": "Nastaví denní dobu, tady 12 hodin",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -3628,6 +3726,7 @@
       "es-419": "Buen tiempo",
       "pt-PT": "Tempo bom",
       "ms": "Cuaca bagus",
+      "cs": "Hezké počasí",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -3658,6 +3757,7 @@
       "es-419": "Velocidad del juego, aquí doble; 1 es la normal",
       "pt-PT": "Velocidade do jogo, aqui o dobro; 1 é normal",
       "ms": "Kelajuan permainan, di sini dua kali lipat; 1 itu normal",
+      "cs": "Rychlost hry, tady dvojnásobná; 1 je normální",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -3688,6 +3788,7 @@
       "es-419": "Desbloquea: {x}",
       "pt-PT": "Liberta: {x}",
       "ms": "Membuka: {x}",
+      "cs": "Odemkne: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -3718,6 +3819,7 @@
       "es-419": "No se puede desarrollar ninguna cura",
       "pt-PT": "Nenhuma cura pode ser desenvolvida",
       "ms": "Ubat tidak dapat dibangunkan",
+      "cs": "Nelze vyvinout žádný lék",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -3748,6 +3850,7 @@
       "es-419": "Los gobiernos nunca notan la plaga",
       "pt-PT": "Os governos nunca percebem a praga",
       "ms": "Kerajaan tidak pernah menyedari wabaknya",
+      "cs": "Vlády si moru nikdy nevšimnou",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -3778,6 +3881,7 @@
       "es-419": "Puntos de ADN ilimitados",
       "pt-PT": "Pontos de DNA ilimitados",
       "ms": "Mata DNA tak terhad",
+      "cs": "Neomezené body DNA",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -3808,6 +3912,7 @@
       "es-419": "Ventaja: la plaga evoluciona más rápido",
       "pt-PT": "Vantagem inicial: a praga evolui mais rápido",
       "ms": "Awal lebih cepat: wabak berkembang lebih cepat",
+      "cs": "Náskok: mor se vyvíjí rychleji",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -3838,6 +3943,7 @@
       "es-419": "Mezcla las habilidades del árbol de evolución",
       "pt-PT": "Baralha as habilidades na árvore de evolução",
       "ms": "Menukar-nukar kemampuan di pohon evolusi",
+      "cs": "Zpřehází schopnosti ve stromu evoluce",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -3868,6 +3974,7 @@
       "es-419": "Empieza con 5 evoluciones al azar",
       "pt-PT": "Começa com 5 evoluções aleatórias",
       "ms": "Mula dengan 5 evolusi rawak",
+      "cs": "Začíná s 5 náhodnými evolucemi",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -3898,6 +4005,7 @@
       "es-419": "Empieza en dos países a la vez",
       "pt-PT": "Começa em dois países ao mesmo tempo",
       "ms": "Mula di dua negara sekali gus",
+      "cs": "Začíná ve dvou zemích najednou",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -3928,6 +4036,7 @@
       "es-419": "Abre el menú de depuración (solo versión web)",
       "pt-PT": "Abre o menu de depuração (só versão web)",
       "ms": "Membuka menu debug (hanya versi web)",
+      "cs": "Otevře ladicí nabídku (jen webová verze)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -3958,6 +4067,7 @@
       "es-419": "Consola",
       "pt-PT": "Console",
       "ms": "Konsol",
+      "cs": "Konzole",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -3988,6 +4098,7 @@
       "es-419": "Steam: clic derecho en el juego → Propiedades → Parámetros de lanzamiento",
       "pt-PT": "Steam: clique direito no jogo → Propriedades → Opções de arranque",
       "ms": "Steam: klik kanan permainan → Sifat → Pilihan pelancaran",
+      "cs": "Steam: klikněte pravým tlačítkem na hru → Vlastnosti → Možnosti spuštění",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -4018,6 +4129,7 @@
       "es-419": "En config.cfg, carpeta “Euro Truck Simulator 2” o “American Truck Simulator” de tus documentos",
       "pt-PT": "Em config.cfg na pasta “Euro Truck Simulator 2” ou “American Truck Simulator” nos seus documentos",
       "ms": "Di config.cfg dalam folder “Euro Truck Simulator 2” atau “American Truck Simulator” di dokumen anda",
+      "cs": "V souboru config.cfg ve složce „Euro Truck Simulator 2“ nebo „American Truck Simulator“ ve vašich dokumentech",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -4048,6 +4160,7 @@
       "es-419": "Márcalo en el teléfono dentro del juego",
       "pt-PT": "Disque no telefone dentro do jogo",
       "ms": "Tekan nombornya di telefon dalam permainan",
+      "cs": "Vytočit ve hře na telefonu",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -4078,6 +4191,7 @@
       "es-419": "Ventana de trucos: {keys}",
       "pt-PT": "Janela de batotas: {keys}",
       "ms": "Tetingkap cheat: {keys}",
+      "cs": "Okno cheatů: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -4108,6 +4222,7 @@
       "es-419": "Consola: {keys}",
       "pt-PT": "Console: {keys}",
       "ms": "Konsol: {keys}",
+      "cs": "Konzole: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -4138,6 +4253,7 @@
       "es-419": "The Vault (desde 10 user coins)",
       "pt-PT": "The Vault (a partir de 10 user coins)",
       "ms": "The Vault (mulai 10 syiling pengguna)",
+      "cs": "The Vault (od 10 User Coins)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -4168,6 +4284,7 @@
       "es-419": "Vault of Secrets (desde 50 diamantes)",
       "pt-PT": "Vault of Secrets (a partir de 50 diamantes)",
       "ms": "Vault of Secrets (mulai 50 berlian)",
+      "cs": "Vault of Secrets (od 50 diamantů)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -4198,6 +4315,7 @@
       "es-419": "Chamber of Time",
       "pt-PT": "Chamber of Time",
       "ms": "Chamber of Time",
+      "cs": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -4228,6 +4346,7 @@
       "es-419": "Selección de trucos al empezar una partida nueva",
       "pt-PT": "Escolha de batotas ao iniciar um novo jogo",
       "ms": "Pilihan cheat semasa memulakan permainan baru",
+      "cs": "Výběr cheatů při zahájení nové hry",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -4258,6 +4377,7 @@
       "es-419": "Añádelo al final del nombre de la panadería",
       "pt-PT": "Acrescente ao fim do nome da padaria",
       "ms": "Tambah pada akhir nama gedung roti",
+      "cs": "Připište ho na konec názvu pekárny",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -4288,6 +4408,7 @@
       "es-419": "Los trucos desactivan los logros.",
       "pt-PT": "Batotas desativam as proezas.",
       "ms": "Cheat mematikan pencapaian.",
+      "cs": "Cheaty vypínají achievementy.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -4318,6 +4439,7 @@
       "es-419": "Cierra el juego antes de cambiar una partida y carga después exactamente esa partida.",
       "pt-PT": "Feche o jogo antes de alterar um save e depois carregue exatamente esse save.",
       "ms": "Keluar daripada permainan sebelum mengubah simpanan permainan, kemudian muatkan tepat simpanan permainan ini.",
+      "cs": "Než změníte uloženou pozici, ukončete hru, a potom načtěte přesně tuto uloženou pozici.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -4348,6 +4470,7 @@
       "es-419": "Los cuatro primeros se desbloquean ganando con todos los tipos de plaga en Normal, los demás en Megabrutal. Con trucos no hay puntuación ni logros.",
       "pt-PT": "As quatro primeiras são libertadas ao vencer com todos os tipos de praga no Normal, as outras no Mega Brutal. Sem pontuação nem proezas com batotas.",
       "ms": "Empat yang pertama terbuka dengan menang menggunakan setiap jenis wabak di Normal, yang lain di Mega Brutal. Tiada skor atau pencapaian dengan cheat.",
+      "cs": "První čtyři se odemknou vítězstvím s každým typem moru na obtížnost Normal, ostatní na Mega Brutal. S cheaty nejsou žádná skóre ani achievementy.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -4378,6 +4501,7 @@
       "es-419": "Solo se pueden cambiar los orbes. Las estrellas, lunas y demonios se comparan en línea y por eso no se tocan.",
       "pt-PT": "Só os orbes podem ser alterados. Estrelas, luas e demónios são comparados online e por isso ficam intactos.",
       "ms": "Hanya orb yang boleh diubah. Bintang, bulan, dan demon dibandingkan dalam talian, jadi tetap tidak disentuh.",
+      "cs": "Změnit lze jen orby. Hvězdy, měsíce a démoni se porovnávají online, takže zůstávají nedotčené.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -4408,6 +4532,7 @@
       "es-419": "Los valores de esta partida aún no están descifrados. En su lugar puedes insertar una partida terminada de Internet, por ejemplo con todo el equipo.",
       "pt-PT": "Os valores deste save ainda não foram decifrados. Em vez disso, pode inserir um save pronto da internet, por exemplo com todo o equipamento.",
       "ms": "Nilai di simpanan permainan ini belum terurai. Sebagai gantinya anda boleh memasukkan simpanan permainan jadi daripada internet, contohnya dengan semua perlengkapan.",
+      "cs": "Hodnoty v této uložené pozici ještě nejsou rozluštěné. Místo toho můžete vložit hotovou uloženou pozici z internetu, například s veškerým vybavením.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -4438,6 +4563,7 @@
       "es-419": "Guarda primero una vez tú mismo y sustitúyela después por una partida terminada. El archivo que acaba en 00 es el autoguardado.",
       "pt-PT": "Guarde primeiro uma vez por si e depois substitua por um save pronto. O ficheiro terminado em 00 é a gravação automática.",
       "ms": "Simpan permainan anda sendiri sekali dahulu, kemudian tukar dengan simpanan permainan jadi. Fail yang berakhiran 00 adalah simpan automatik.",
+      "cs": "Nejdřív jednou uložte vlastní hru a pak ji nahraďte hotovou uloženou pozicí. Soubor končící na 00 je automatické uložení.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -4468,6 +4594,7 @@
       "es-419": "Este juego no tiene trucos propios. Solo hay trainers de terceros, que esta aplicación no ofrece.",
       "pt-PT": "Este jogo não tem batotas próprias. Só existem trainers de terceiros, que esta aplicação não oferece.",
       "ms": "Permainan ini tidak mempunyai cheat sendiri. Hanya ada trainer daripada pihak ketiga, yang tidak ditawarkan aplikasi ini.",
+      "cs": "Tato hra vlastní cheaty nemá. Existují jen trainery třetích stran, které tato aplikace nenabízí.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -4498,6 +4625,7 @@
       "es-419": "Algunos códigos bloquean logros concretos hasta que vuelvas a cargar una partida.",
       "pt-PT": "Alguns códigos bloqueiam certas proezas até carregar um save de novo.",
       "ms": "Beberapa kod menyekat pencapaian tertentu hingga anda memuatkan simpanan permainan lagi.",
+      "cs": "Některé kódy blokují jednotlivé achievementy, dokud znovu nenačtete uloženou pozici.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -4528,6 +4656,7 @@
       "es-419": "Abrir el menú de depuración da el logro oculto “Cheated cookies taste awful”.",
       "pt-PT": "Abrir o menu de depuração dá a proeza oculta “Cheated cookies taste awful”.",
       "ms": "Membuka menu debug menghasilkan pencapaian bayangan “Cheated cookies taste awful”.",
+      "cs": "Otevření ladicí nabídky vynese stínový achievement „Cheated cookies taste awful“.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -4558,6 +4687,7 @@
       "es-419": "Mod",
       "pt-PT": "Mod",
       "ms": "Mod",
+      "cs": "Mod",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -4588,6 +4718,7 @@
       "es-419": "Instalado: versión {v}",
       "pt-PT": "Instalado: versão {v}",
       "ms": "Dipasang: versi {v}",
+      "cs": "Nainstalováno: verze {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -4618,6 +4749,7 @@
       "es-419": "No instalado",
       "pt-PT": "Não instalado",
       "ms": "Tidak dipasang",
+      "cs": "Nenainstalováno",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -4648,6 +4780,7 @@
       "es-419": "Versión más reciente: {v}",
       "pt-PT": "Versão mais recente: {v}",
       "ms": "Versi terbaru: {v}",
+      "cs": "Nejnovější verze: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -4678,6 +4811,7 @@
       "es-419": "Instalar mod",
       "pt-PT": "Instalar mod",
       "ms": "Pasang mod",
+      "cs": "Nainstalovat mod",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -4708,6 +4842,7 @@
       "es-419": "Actualizar mod",
       "pt-PT": "Atualizar mod",
       "ms": "Kemas kini mod",
+      "cs": "Aktualizovat mod",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -4738,6 +4873,7 @@
       "es-419": "Quitar mod",
       "pt-PT": "Remover mod",
       "ms": "Padam mod",
+      "cs": "Odebrat mod",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -4768,6 +4904,7 @@
       "es-419": "Página del proyecto",
       "pt-PT": "Página do projeto",
       "ms": "Halaman projek",
+      "cs": "Stránka projektu",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -4798,6 +4935,7 @@
       "es-419": "¿Descargar “{name}” {v} de GitHub ({repo}) e instalarlo en el juego?",
       "pt-PT": "Transferir “{name}” {v} do GitHub ({repo}) e instalar no jogo?",
       "ms": "Muat turun “{name}” {v} daripada GitHub ({repo}) dan pasang ke dalam permainan?",
+      "cs": "Stáhnout „{name}“ {v} z GitHubu ({repo}) a nainstalovat do hry?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -4828,6 +4966,7 @@
       "es-419": "¿Quitar “{name}” del juego?",
       "pt-PT": "Remover “{name}” do jogo?",
       "ms": "Padam “{name}” daripada permainan?",
+      "cs": "Odebrat „{name}“ ze hry?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -4858,6 +4997,7 @@
       "es-419": "Instalado. Inicia el juego y presiona {key}.",
       "pt-PT": "Instalado. Abra o jogo e prima {key}.",
       "ms": "Dipasang. Mula permainan dan tekan {key}.",
+      "cs": "Nainstalováno. Spusťte hru a stiskněte {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -4888,6 +5028,7 @@
       "es-419": "Se quitó el mod.",
       "pt-PT": "O mod foi removido.",
       "ms": "Mod sudah dipadam.",
+      "cs": "Mod byl odebrán.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -4918,6 +5059,7 @@
       "es-419": "No se encontró la carpeta del juego. ¿Está instalado?",
       "pt-PT": "A pasta do jogo não foi encontrada. O jogo está instalado?",
       "ms": "Folder permainan tidak dijumpai. Adakah permainannya dipasang?",
+      "cs": "Složka hry nebyla nalezena. Je hra nainstalovaná?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -4948,6 +5090,7 @@
       "es-419": "Este mod solo se puede instalar en Windows.",
       "pt-PT": "Este mod só pode ser instalado no Windows.",
       "ms": "Mod ini hanya boleh dipasang di Windows.",
+      "cs": "Tento mod lze nainstalovat jen ve Windows.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -4978,6 +5121,7 @@
       "es-419": "Espera un momento …",
       "pt-PT": "Aguarde …",
       "ms": "Sila tunggu …",
+      "cs": "Čekejte prosím …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -5008,6 +5152,7 @@
       "es-419": "Buscar versiones nuevas de los mods en GitHub al abrir un juego",
       "pt-PT": "Procurar novas versões dos mods no GitHub ao abrir um jogo",
       "ms": "Cari versi mod baru di GitHub apabila sebuah permainan dibuka",
+      "cs": "Při otevření hry hledat na GitHubu nové verze modu",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -5038,6 +5183,7 @@
       "es-419": "Menú de mods con ayuda de memoria, trucos, reglas propias y gráficos hasta 8K. Las partidas con trucos no cuentan para la clasificación ni para los logros.",
       "pt-PT": "Menu de mod com auxílio de memória, batotas, regras próprias e gráficos até 8K. Partidas com batotas não contam para o ranking nem para proezas.",
       "ms": "Menu mod dengan bantuan ingatan, cheat, peraturan sendiri, dan grafik hingga 8K. Permainan dengan cheat tidak dikira untuk papan pendahulu mahupun pencapaian.",
+      "cs": "Nabídka modu s pomůckou pro paměť, cheaty, vlastními pravidly a grafikou až 8K. Průchody s cheaty se nepočítají do žebříčku ani do achievementů.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

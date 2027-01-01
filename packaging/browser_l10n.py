@@ -2799,6 +2799,105 @@ Yang anda terima selepas kos
 Yang dibayar pembeli
 Tanda hanya bermula daripada jumlah ini
 Dialek""",
+    "cs": """Ukazuje na stránkách Steamu, co o hře ví Steam Idle Automation na vašem PC, a spouští ji nebo zastavuje.
+Běží
+Čeká
+Cíl dosažen
+Vyloučeno
+Hodiny
+Achievementy
+Spustit
+Zastavit
+Na vašem seznamu zdarma, zatím nepřidáno
+Přidáno přes váš seznam zdarma
+Zatím nepřipojeno. Klikněte na ikonu rozšíření nahoře v prohlížeči.
+Program neodpovídá. Je otevřený a je v jeho nastavení zapnuté rozšíření prohlížeče?
+Klíč je špatný. Zkopírujte kód pro připojení z programu znovu.
+Příliš mnoho špatných klíčů. Počkejte minutu.
+Program dovoluje rozšíření jen se dívat. Změnit to můžete v jeho nastavení.
+Tuto hru jste v programu vyloučili.
+Program tuto hru ve své knihovně nemá.
+Nepovedlo se. Víc řekne protokol programu.
+To není kód pro připojení. Vypadá takto: 8767:siab_…
+Prohlížeč připojení nepovolil. Stiskněte znovu „Připojit“ a souhlaste.
+Kód připojení
+V programu: Nastavení, „Rozšíření prohlížeče“, „Kopírovat“.
+Připojit
+Odpojit
+Připojeno k verzi $1
+Herní doba
+Spustit vše
+Zastavit vše
+Právě běží
+Nic neběží.
+Hotovo za
+Načíst knihovnu znovu
+Nastavení
+Kde
+Na stránkách her v obchodě
+Na stránkách komunity a sběratelských karet
+Malé značky na obrázcích v seznamech a ve vyhledávání
+Co se ukazuje
+Ukazatel postupu
+Tlačítko pro spuštění a zastavení
+Zda je hra na seznamu zdarma
+Pokročilé
+Umístění rámečku
+Ve stránce
+Pravý dolní roh
+Levý dolní roh
+Skrýt rámeček, když je cíl dosažen
+Před zastavením se zeptat
+Ptát se programu každých … sekund
+Číslo na ikoně
+Běžící hry
+Ještě otevřené hry
+Žádné
+Značky v seznamech pro
+Všechny hry
+Hry, které nejsou hotové
+Opravdu zastavit?
+Pozastaveno
+Uloženo
+Cena
+Nejnižší cena
+Nejnižší cena viděná tady od $1
+Právě teď na nejnižší ceně
+$1 nad nejnižší cenou
+Cena a nejnižší cena v obchodě
+Ceny i u her, které vlastníte
+Zvýraznit do … % nad nejnižší cenou
+Na trhu
+Po poplatcích dostanete
+Máte
+Posledních 30 dní
+Poslední rok
+Rozpětí za poslední rok
+Prodáno za 24 hodin
+Předmětů ve vašem inventáři
+Hodnota po poplatcích
+Předměty bez ceny
+Program načítá karty …
+Steam chce přestávku. Pokračuje se za $1 min.
+Steam chce přestávku. Zkuste to znovu za pár minut.
+Program není přihlášený na webu Steamu.
+Steam u této hry neuvádí žádný odznak s kartami.
+Načíst ceny karet
+Chybí do úrovně $1
+nic, máte všechny karty
+Chybí až do úrovně $1
+Karty, které teď nikdo neprodává
+Chybějící karty
+Otevřít nákupní stránku Steamu
+Tržní hodnota předmětu, jehož stránka je otevřená
+Malé značky s hodnotou na předmětech na trhu a v inventáři
+Hodnota vašeho inventáře na stránce inventáře
+Kolik stojí chybějící karty na stránkách odznaků
+Částka na značkách
+Kolik dostanete po poplatcích
+Kolik zaplatí kupující
+Značky až od této částky
+Nářečí""",
 }
 
 
