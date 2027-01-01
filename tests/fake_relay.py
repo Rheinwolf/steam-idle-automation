@@ -68,6 +68,13 @@ class FakeRelay(ThreadingHTTPServer):
         with self.lock:
             handler.connection.sendall(head + data)
 
+    def shut(self, handler, code: int, why: bytes) -> None:
+        """Say goodbye to a line that may be gone already; that must not take the line of the PC down with it."""
+        try:
+            self.send(handler, code.to_bytes(2, "big") + why, 0x8)
+        except OSError:
+            pass
+
     def stop(self) -> None:
         line, self.line = self.line, None
         for line in [line, *self.phones, *self.live.values()]:
@@ -209,7 +216,7 @@ class _Handler(BaseHTTPRequestHandler):
         self._shake()
         old, box.line = box.line, self
         if old is not None:
-            box.send(old, (4001).to_bytes(2, "big") + b"replaced", 0x8)
+            box.shut(old, 4001, b"replaced")
         if box.version > 1:
             box.send(self, b"v%d" % box.version, 0x1)
         box.tell(b"pc:1")
@@ -224,11 +231,12 @@ class _Handler(BaseHTTPRequestHandler):
                 box.known = json.loads(data[7:])
                 for phone in list(box.phones):
                     if phone.who not in (*box.known["ok"], "pc"):
-                        box.send(phone, (4003).to_bytes(2, "big") + b"signed out", 0x8)
-                        box.phones.remove(phone)
+                        box.shut(phone, 4003, b"signed out")
+                        if phone in box.phones:
+                            box.phones.remove(phone)
                 for phone in list(box.live.values()):
                     if phone.who not in (*box.known["ok"], "pc"):
-                        box.send(phone, (4003).to_bytes(2, "big") + b"signed out", 0x8)
+                        box.shut(phone, 4003, b"signed out")
             elif data[:8] in box.live:
                 try:
                     box.send(box.live[data[:8]], data[8:], 0x2)
