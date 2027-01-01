@@ -1,6 +1,6 @@
 # ব্যবহারযোগ্যতা সবার জন্য
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · **বাংলা** · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · **বাংলা** · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md)
 
 > ℹ️ এটি একটি অনুবাদ। ইংরেজি সংস্করণটিই চূড়ান্ত।
 
@@ -10,7 +10,7 @@
 - **রং:** লেখার জোরালো কনট্রাস্টসহ গাঢ় ডিজাইন।
 - **কীবোর্ড:** মূল কাজগুলো কীবোর্ড দিয়েই করা যায় (Tab, Enter, Space, টেবিলে তীর চিহ্নের কী)।
 - **পরিষ্কার লেখা:** ছোট, সহজ ভাষা আর মাউস রাখলে ব্যাখ্যা।
-- **ভাষা:** প্রোগ্রাম, সেটআপ, ফোন অ্যাপ ও নথি ৩২টি ভাষায়।
+- **ভাষা:** প্রোগ্রাম, সেটআপ, ফোন অ্যাপ ও নথি ৩৩টি ভাষায়।
 - **স্কেলিং:** প্রোগ্রামগুলো Windows, macOS ও Linux-এর ডিসপ্লে স্কেলিং মেনে চলে।
 - **ফোন অ্যাপ:** Android ও iPhone-এর সিস্টেমের লেখার আকার মেনে চলে।
 

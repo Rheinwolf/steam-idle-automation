@@ -1,6 +1,6 @@
 # 접근성
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · **한국어** · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · **한국어** · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md)
 
 > ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
 
@@ -10,7 +10,7 @@
 - **색상:** 글자 대비가 강한 어두운 디자인.
 - **키보드:** 주요 기능은 키보드로 쓸 수 있습니다(Tab, Enter, 스페이스, 표에서는 화살표 키).
 - **알기 쉬운 글:** 짧고 쉬운 말과 마우스를 올렸을 때 나오는 설명.
-- **언어:** 프로그램, 설치 프로그램, 휴대폰 앱, 문서가 32개 언어로 제공됩니다.
+- **언어:** 프로그램, 설치 프로그램, 휴대폰 앱, 문서가 33개 언어로 제공됩니다.
 - **배율:** 프로그램은 Windows, macOS, Linux의 화면 배율을 따릅니다.
 - **휴대폰 앱:** Android와 iPhone의 시스템 글자 크기를 따릅니다.
 

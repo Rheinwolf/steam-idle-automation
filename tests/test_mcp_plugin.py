@@ -121,10 +121,10 @@ class PluginFilesTest(unittest.TestCase):
             self.assertEqual(sorted(z.namelist()), sorted(gen_mcp_files.MCPB_FILES))
             self.assertEqual(json.loads(z.read("manifest.json"))["version"], "2.1.3")
 
-    def test_status_line_speaks_32_languages_and_uses_the_buttons_name(self):
+    def test_status_line_speaks_33_languages_and_uses_the_buttons_name(self):
         text = (PLUGIN / "hooks" / "texts.ts").read_text(encoding="utf-8")
         rows = dict(re.findall(r"^  '?([\w-]+)'?: row\(`(.*)`\),$", text, re.M))
-        self.assertGreaterEqual(len(rows), 32)
+        self.assertGreaterEqual(len(rows), 33)
         self.assertLessEqual(set(rows), set(i18n.TEXTS))       # a new language comes to the program first; until then languageOf() takes English
         for lang, row in rows.items():
             self.assertEqual(len(row.split("|")), 15, lang)

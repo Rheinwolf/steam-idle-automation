@@ -25,9 +25,9 @@ O worker imprime `STATUS starting|achievements|running|finished|stopped|error`; 
 
 ## Regras do projeto
 
-- Tudo em **inglês**, mais 31 traduções: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da`.
+- Tudo em **inglês**, mais 32 traduções: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
 - Um número de versão em comum em `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nunca partes com dois dígitos (nada de 2.10.0); coisas pequenas = passo de patch.
-- Cada versão: entradas em `CHANGELOG.md`, `CHANGELOG-Python.md` (e `CHANGELOG-Mobile.md` se a app de telemóvel mudar) mais as suas 31 traduções.
+- Cada versão: entradas em `CHANGELOG.md`, `CHANGELOG-Python.md` (e `CHANGELOG-Mobile.md` se a app de telemóvel mudar) mais as suas 32 traduções.
 - O repositório usa **IDs de objeto SHA-256**: `actions/checkout` não funciona, os workflows usam `git init --object-format=sha256`.
 - Grave ficheiros de dados só pelo **safe_store** (`src/steam_idle/safe_store.py`): ficheiro temporário único, verificação, `.bak`, bloqueia e fusão quando vários programas guardam (janela, modo servidor). Dados de teste comuns: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ A wiki fica em **`docs/wiki/`** no repositório. O workflow `wiki.yml` a copia p
 
 - Páginas em inglês: `docs/wiki/<Página>.md`
 - Traduções: `docs/wiki/<lang>-<Página>.md` (nomes de página precisam de ser únicos)
-- Cada mudança em função ou definição → atualize a página em inglês **e** as 31 traduções na mesma pull request.
-- `tests/test_wiki.py` verifica que cada página existe nos 32 idiomas e que os links da wiki apontam para páginas existentes.
+- Cada mudança em função ou definição → atualize a página em inglês **e** as 32 traduções na mesma pull request.
+- `tests/test_wiki.py` verifica que cada página existe nos 33 idiomas e que os links da wiki apontam para páginas existentes.

@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	Tietokoneesi
+pcs_empty	Yhtään tietokonetta ei ole vielä liitetty pariksi. Avaa tietokoneella Asetukset → Puhelinkaukosäädin, ota se käyttöön ja skannaa QR-koodi.
+add_pc	Lisää tietokone
+pair_title	Liitä tietokone pariksi
+pair_scan	Skannaa QR-koodi
+pair_or_manual	…tai syötä se käsin
+pair_link	Linkki tietokoneelta (http://…/?t=…)
+pair_host	Osoite (IP tai nimi)
+pair_port	Portti
+pair_code	Parikoodi
+pair_connect	Yhdistä
+pair_checking	Tarkistetaan…
+pair_tailscale	Eikö puhelin ole tietokoneen Wi-Fi-verkossa, tai onko VPN tiellä? Avaa tietokoneella Asetukset → Puhelinkaukosäädin → ”Kotona ja liikkeellä” ja skannaa se QR-koodi. Se tarvitsee postilaatikon Cloudflare-tililläsi. Jos molemmissa laitteissa on Tailscale, myös tietokoneen 100.x-osoite toimii.
+err_offline	Tietokonetta ei tavoiteta. Onko se päällä ja samassa verkossa? Liikkeellä tarvitaan postilaatikko tai Tailscale.
+err_vpn	Tietokone ei vastaa, ja tässä puhelimessa on VPN käytössä. VPN estää usein tien tietokoneelle omassa Wi-Fi-verkossasi. Tämä auttaa: valitse tietokoneella ”Kotona ja liikkeellä” ja skannaa se QR-koodi, tai salli VPN-sovelluksessa yhteydet lähiverkkoon (LAN), tai keskeytä VPN pariksi liittämisen ajaksi. Syynä voi olla myös tietokoneen VPN.
+err_invite	Tämä QR-koodi ei ole enää voimassa. Tee uusi tietokoneella.
+err_auth	Väärä parikoodi. Liitä tietokone uudelleen pariksi.
+err_locked	Liian monta väärää koodia. Odota minuutti ja yritä uudelleen.
+err_api	Tämä tietokone puhuu kaukosäätimen uudempaa versiota. Päivitä tämä sovellus.
+err_server	Tietokone vastasi: %1$s
+err_link	Se ei näytä parilinkiltä tai osoitteelta.
+err_scan	Skanneri ei ole käytettävissä. Syötä linkki tai koodi käsin.
+tab_home	Yleiskatsaus
+tab_lists	Listat
+tab_log	Loki
+tab_settings	Asetukset
+sec_playtime	Peliaika
+sec_achievements	Saavutukset
+sec_free	Ilmaispaketit
+sec_library	Kirjasto
+state_live	käynnissä
+state_standby	valmiustila
+state_idle	pysäytetty
+k_active	Käynnissä
+k_open	Avoinna
+k_eta	Jäljellä
+k_eta_now	Pelejä sinulla nyt
+k_eta_all	Kaikkien ilmaispakettien kanssa
+k_eta_new	Ilmaispaketteja vielä tulossa: noin %1$s.
+k_waiting	Odottaa
+k_claimed	Lunastettu
+k_session	Tämä ajo
+progress_done	%1$d %% · %2$d / %3$d valmiina
+ach_progress	%1$d / %2$d avattu
+start	Käynnistä
+stop	Pysäytä
+reload_library	Lataa kirjasto uudelleen
+lib_titles	%1$d nimikettä
+lib_loading	ladataan…
+lib_source	Lähde: %1$s
+free_no_session	Steam-kirjautumista ei ole vielä määritetty tietokoneella.
+free_pause_until	%1$s asti
+active_title	Käynnissä juuri nyt
+nothing_running	Mitään ei ole juuri nyt käynnissä.
+ach_confirm_title	Avataanko saavutuksia?
+ach_confirm_text	Tämä avaa oikeita saavutuksia Steam-tililläsi. Sitä ei voi perua.
+ach_confirm_ok	Avaa
+cancel	Peruuta
+f_all	Kaikki
+f_running	Käynnissä
+f_open	Avoinna
+f_done	Valmiit
+f_checked	Tarkistettu
+f_skipped	Ohitettu
+f_waiting	Odottaa
+f_claimed	Lunastettu
+f_cooldown	Odotusaika
+search_hint	Nimi tai AppID
+load_more	Lataa lisää
+list_count	%1$d merkintää
+st_running	käynnissä
+st_queued	jonossa
+st_done	valmis
+st_excluded	poissuljettu
+st_waiting	odottaa
+st_claiming	lunastetaan
+st_cooldown	odotusaika
+st_claimed	lunastettu
+st_skipped	ohitettu
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d saavutusta
+slots	Pelejä yhtä aikaa
+notifications	Ilmoitukset
+notifications_text	Tarkistaa tämän tietokoneen noin 15 minuutin välein ja kertoo, kun jokin valmistuu tai pysähtyy.
+forget_pc	Poista tämä tietokone
+forget_confirm	Poistetaanko %1$s tästä puhelimesta? Voit liittää sen pariksi milloin vain uudelleen.
+remove	Poista
+offline_banner	Yhteys katkesi – yritetään uudelleen…
+sent	Lähetetty
+game_toggle	Käynnistä tai pysäytä tämä peli
+about	Tietoja
+app_version	Sovelluksen versio %1$s · kaukosäätimen API v1
+pc_program	Tietokoneohjelma
+app_desktop	Tietokoneohjelma
+app_phone	Puhelinsovellus
+n_channel	Tietokoneen toiminta
+n_started	%1$s käynnistetty
+n_finished	%1$s valmis – mitään ei ole enää tehtävänä
+n_stopped	%1$s pysäytetty, työtä on vielä jäljellä
+n_standby	%1$s odottaa uusia pelejä
+n_game_finished	%1$s saavutti tavoitteensa
+n_free_claimed	%1$d uutta ilmaispakettia lisätty
+n_free_many	%1$d uutta ilmaispakettia on täällä 💸
+n_games_many	%1$d peliä saavutti tavoitteensa 🎮
+nt_direct	Suoraan tietokoneeltasi tähän sovellukseen, muuta sovellusta et tarvitse.
+nt_what	Mistä haluat kuulla?
+nt_free	Uudet ilmaispaketit
+nt_game	Peli on saavuttanut tavoitteensa
+nt_done	Kaikki valmista, mitään ei ole enää tehtävänä
+nt_stopped	Pysäytetty, vaikka jotain on jäljellä
+nt_standby	Odottaa uusia pelejä
+nt_started	Jotain käynnistettiin
+nt_news	Muut uutiset tietokoneelta: Steam-tapahtumat, hinnat, internetkatkokset …
+nt_when_hint	Uusille ilmaispaketeille ja valmiille peleille. Yhdistetty tarkoittaa yhtä viestiä, kuten ”29 uutta ilmaispakettia on täällä 💸”. Koskee tämän tietokoneen kaikkia puhelimia; kaikki muut uutiset tulevat heti.
+nt_other_android	Androidissa et tarvitse tätä: tämä sovellus kertoo kaiken itse. ntfy on vain niille, jotka haluavat viestit ilman tätä sovellusta.
+nt_other_ios	Tarvitaan vain iPhonessa, jos viestien on tultava heti: iOS antaa tämän sovelluksen katsoa vain silloin tällöin.
+nt_when	Milloin viestin pitäisi tulla?
+nt_way_calm	Yhdistettynä heti, kun uutta ei enää tule (suositus)
+nt_way_every	Yhdistettynä tasaisin välein
+nt_way_daily	Yhdistettynä kerran päivässä
+nt_way_each	Heti, jokainen erikseen (paljon viestejä)
+nt_quiet	Ei mitään uutta (minuuttiin)
+nt_max	Mutta odota enintään (minuuttia)
+nt_every	Väli (minuuttia)
+nt_hour	Kellonaika (tunti 0–23)
+err_cert	Tietokoneen varmenne ei vastaa QR-koodia. Skannaa tietokoneen nykyinen QR-koodi uudelleen.
+conn_cert	Tietokone näyttää uuden varmenteen, jota tämä puhelin ei voi tarkistaa. Liitä tietokone uudelleen pariksi (Lisää tietokone).
+fp_title	Vertaa sormenjälkeä
+fp_text	Tietokone näyttää sormenjälkensä kohdassa Asetukset → Puhelinkaukosäädin. Jatka vain, jos se alkaa samoin:
+fp_ok	Sama – yhdistä
+enc_on	Salattu
+enc_off	Ei salattu (ota tietokoneella käyttöön ”Salaa”)
+offline_alarm_text	Hälytä, kun tämä tietokone katoaa verkosta: se vastasi ennen ja pysyy sitten tavoittamattomissa (sähkökatko, kaatuminen, Windows-päivityksen uudelleenkäynnistys).
+offline_after	Hälytys tämän jälkeen
+minutes_n	%1$d min
+n_offline	Ei tavoitettavissa %1$d minuuttiin – onko tietokone vielä päällä?
+n_back	Taas tavoitettavissa
+n_channel_offline	Hälytys tietokoneen katoamisesta
+settings_title	Sovelluksen asetukset
+start_title	Aloitusnäyttö
+start_hint	Millä näytöllä sovellus aukeaa.
+start_auto	Automaattinen – suoraan tietokone, kun vain yksi näytetään
+start_overview	Aina tietokoneiden yleiskatsaus
+start_last	Viimeksi käytetty tietokone
+start_pc	Avaa %1$s suoraan
+ov_show	Näytä tietokoneiden yleiskatsaus
+ov_hint	Kun tämä on pois päältä, sovellus aukeaa aina päätietokoneellasi ja vasemman yläkulman nuoli on poissa. Muut tietokoneesi ja ”Lisää tietokone” ovat silloin Asetukset-välilehdellä.
+main_pc	Päätietokone
+via_home	Kotiverkko
+via_direct	Suora
+via_now	Yhteys kulkee: %1$s
+shown_title	Tietokoneet yleiskatsauksessa
+shown_hint	Piilotetut tietokoneet pysyvät pariksi liitettyinä ja lähettävät edelleen ilmoituksia.
+hidden_show	Näytä %1$d piilotettua tietokonetta
+hidden_hide	Piilota ne taas
+ios_recommended	(suositus)
+ios_stop_confirm	Pysäytetäänkö %1$s varmasti?
+ios_design	Ulkoasu
+ios_design_hint	Miltä sovellus näyttää. Mitään ei pakoteta: suositellut arvot on vain merkitty.
+ios_advanced	Lisäasetukset
+ios_look	Ilme
+ios_look_auto	Automaattinen
+ios_look_glass	Liquid Glass
+ios_look_material	Maitolasi
+ios_look_solid	Umpinaiset kortit
+ios_look_glass_note	Liquid Glass vaatii iOS 26:n. Tässä iPhonessa on iOS %1$s, joten käytetään maitolasia.
+ios_glass_variant	Lasi
+ios_glass_regular	Tavallinen
+ios_glass_clear	Kirkas
+ios_tint	Sävytä lasi tilan värillä
+ios_accent	Korostusväri
+ios_acc_steam	Steam-sininen
+ios_acc_purple	Violetti
+ios_acc_green	Vihreä
+ios_acc_orange	Oranssi
+ios_acc_pink	Pinkki
+ios_acc_teal	Turkoosi
+ios_background	Tausta
+ios_bg_aurora	Liikkuvat revontulet
+ios_bg_gradient	Paikallaan pysyvä liukuväri
+ios_bg_art	Käynnissä olevan pelin kansikuva
+ios_bg_plain	Yksivärinen
+ios_scheme	Ulkonäkö
+ios_scheme_dark	Tumma
+ios_scheme_light	Vaalea
+ios_scheme_system	Kuten iPhone
+ios_haptics	Värise napautuksista
+ios_interactive	Lasi reagoi kosketukseen
+ios_morph	Muotoaan muuttavat lasianimaatiot
+ios_radius	Kulmien pyöreys
+ios_spacing	Korttien väli
+ios_bg_speed	Tausta-animaation nopeus
+ios_tab_minimize	Kutista välilehtipalkki vierittäessä (iOS 26)
+ios_accessory	Tilapalkki välilehtien yläpuolella (iOS 26)
+ios_covers	Näytä pelien kansikuvat
+ios_progress	Edistymisen näyttö
+ios_progress_ring	Rengas
+ios_progress_bar	Palkki
+now_title	Päivitä reaaliajassa
+now_on	Aina
+now_home	Vain suoralla tiellä
+now_off	Pois
+now_hint	Tietokone lähettää jokaisen muutoksen heti, enintään kerran sekunnissa. Jos tietokoneohjelma tai postilaatikkosi ei ole vielä ajan tasalla, sovellus kysyy sen sijaan alla valitulla välillä.
+ios_refresh	Päivitysväli
+ios_seconds_n	%1$d s
+ios_log_lines	Lokin rivejä
+ios_log_size	Lokin tekstin koko
+ios_confirm_stop	Kysy ennen pysäyttämistä
+ios_reset_design	Palauta ulkoasu suositukseen
+ios_preview	Esikatselu
+ios_done	Valmis
+d_store	Kauppasivu
+d_share	Jaa kaupan linkki
+notify_blocked_ios	iOS estää tämän sovelluksen ilmoitukset. Salli ne Asetuksissa.
+d_old_pc	Tietokoneellasi on vielä versio %1$s. Päivitä se nähdäksesi täällä kaikki tiedot.
+d_done_of	%1$d / %2$d valmiina
+d_of_n	/ %1$s
+d_games	peliä
+d_games_n	%1$d peliä
+d_hours	Tunteja yhteensä
+d_tripwire	Ansalanka
+d_events	Steam-tapahtumat
+d_wait_own	Odottaa: pelaat itse
+d_wait_device	Odottaa: tililläsi pelataan toisella laitteella
+d_wait_schedule	Odottaa aikataulua
+d_wait_steam	Odottaa Steamiä
+d_tw_ok	Steam laskee oikein (%1$d peliä tarkistettu)
+d_tw_bad	Steam laskee odotettua vähemmän
+d_tw_no_key	Tarvitsee Steam Web API -avaimen tietokoneella
+d_tw_error	Steam ei vastannut viimeisimpään tarkistukseen
+d_tw_wait	Ensimmäinen tarkistus on vielä kesken
+d_tw_off	Pois käytöstä
+d_tw_idle	Tarkistaa heti, kun pelejä on käynnissä
+d_tw_hint	Tietokone vertaa omaa kelloaan Steamin ilmoittamaan peliaikaan. Jos ne ajautuvat erilleen, näet sen täällä.
+d_ev_items	%1$d / %2$d esinettä kerätty
+d_ev_none	Ei tapahtumaa juuri nyt
+d_ev_dates	Ajankohdat
+d_rate	%1$d tuntia peliaikaa joka tunti
+d_schedule	Aikataulu
+d_sched_on	Sallittu asti
+d_sched_off	Tauolla asti
+d_stats	Tilastot
+d_perfect	Kokonaan valmiit pelit
+d_started	Aloitetut
+d_ach_avg	Keskiarvo
+d_played_sub	%1$s pelattu, %2$s ei koskaan käynnistetty
+d_buckets	Pelit peliajan mukaan
+d_buckets_unit	Pelatut tunnit
+d_nonstop	Yhteen menoon pelattuna
+d_days_n	%1$s päivää
+d_two_weeks	Viimeiset kaksi viikkoa
+d_avg	Keskiarvo peliä kohti
+d_value	Kirjaston arvo
+d_regular	Normaalihinta
+d_now	Hinta tänään
+d_lowest	Kaikkien aikojen alin hinta
+d_shame	Ei koskaan pelattu
+d_per_hour	Tuntihinta
+d_at_goal	Pelejä hintatavoitteessasi
+d_top	Eniten pelatut
+d_closest	Lähellä hintatavoitetta
+d_worst	Kalleimmat tuntia kohti
+d_more	Näytä enemmän
+d_less	Näytä vähemmän
+d_per_day	noin %1$s tuntia päivässä
+d_goals	Seuraavat tavoitteet
+d_rank_all	Kaikki
+d_rank_paid	Vain maksulliset pelit
+d_rank_now	%1$d peliä kartuttaa sitä juuri nyt
+d_checked	Viimeisin tarkistus
+d_goal	Tavoite
+d_left	Jäljellä
+d_price	Hinta
+d_paid	Maksoit
+d_zero_at	Hintatavoite täyttyy kohdassa
+d_length	Läpipeluuaika
+d_beat_main	Päätarina
+d_beat_extra	Tarina ja lisät
+d_beat_full	Kaikki
+d_own	Oma arvosi
+d_proton_native	Toimii natiivisti
+d_proton_platinum	Platina
+d_proton_gold	Kulta
+d_proton_silver	Hopea
+d_proton_bronze	Pronssi
+d_proton_borked	Ei toimi
+d_reports	%1$d raporttia pelaajilta
+d_kind_free	Ilmainen peli
+d_kind_app	Ohjelma
+d_kind_family	Perheeltäsi
+d_protected	%1$d on Steamin suojaamia, eikä niitä voi avata
+d_ach_all	Kaikki
+d_ach_got	Avatut
+d_ach_open	Avoinna
+d_ach_hidden	Piilotettu saavutus
+d_ach_none	Täällä ei ole saavutuksia
+d_tap_reveal	Paljasta napauttamalla
+ios_app_name	SIA: Remote Control
+ios_not_valve	Ei Valven virallinen tuote. Steam on Valve Corporationin tavaramerkki.
+ios_what_title	Mitä tämä sovellus tekee
+ios_what_text	Tämä on kaukosäädin ilmaiseen Steam Idle Automation -ohjelmaan omalla tietokoneellasi. Ohjelma saa Steamin laskemaan peleillesi peliaikaa ilman, että kukaan pelaa niitä, osaa avata saavutuksia ja lunastaa ilmaisia pelejä. Tämä sovellus näyttää, mitä ohjelma tekee, ja käynnistää tai pysäyttää sen.
+ios_terms_text	Steamin säännöt eivät salli tällaista automaatiota. Steam voi rajoittaa tiliäsi. Käytät ohjelmaa omalla vastuullasi.
+ios_demo_start	Kokeile demoa
+ios_demo_hint	Näyttää jokaisen sivun keksityllä tietokoneella ja keksityillä peleillä. Steamiin tai oikeaan tietokoneeseen ei lähetetä mitään, ja yksi sekunti lasketaan minuutiksi.
+ios_demo_banner	Demo · keksityt tiedot
+ios_demo_pc	Demotietokone
+ios_demo_done	Tehty (vain demossa)
+ios_privacy	Tietosuojaseloste
+ios_source	Lähdekoodi GitHubissa
+login_title	Steam-kirjautuminen puhelimella
+login_plain	Kirjautuminen puhelimella toimii vain salatulla yhteydellä. Ota puhelinkaukosäätimen salaus käyttöön tietokoneella.
+login_needed	”%1$s” on kirjautunut ulos Steamistä, ja Ilmaispaketit odottaa.
+login_none	”%1$s” ei ole kirjautunut Steamiin.
+login_open	Kirjaudu Steamiin
+login_again	Avaa Steam-sovellus
+login_renew	Uusi Steam-kirjautuminen
+login_starting	Tietokone kysyy Steamiltä …
+login_wait	Odotetaan skannausta …
+login_check	Steam näyttää laitteen ”%1$s”. Hyväksy vain, jos olet itse juuri napauttanut täällä.
+login_scanned	Skannattu. Hyväksy se nyt Steam-sovelluksessa.
+login_pc	Tietokoneesi näyttää QR-koodin. Napauta painiketta, niin Steam-sovellus avaa skannerinsa. Suuntaa se tietokoneen näyttöön ja hyväksy.
+login_here	Näytä koodi täällä
+login_here_hint	Steam hyväksyy vain koodin, joka on skannattu toiselta näytöltä. Tästä on apua, kun Steam-sovellus on toisessa puhelimessa tai tabletissa.
+login_ends	”%1$s” ei enää pysty uusimaan Steam-kirjautumistaan itse. Se kestää vielä noin %2$s h. Kirjaudu mieluiten nyt uudelleen.
+login_finishing	Hyväksytty. Tietokone kirjautuu …
+login_done	Valmis, ”%1$s” on taas kirjautunut Steamiin.
+login_offline	Tietokone ei juuri nyt saa yhteyttä Steamiin ja yrittää edelleen.
+login_noapp	Steam-sovellus ei auennut. Asenna se, kirjaudu siellä ja napauta uudelleen.
+lv_title	Lukittu näyttö ja Dynamic Island
+lv_on	Näytä live-aktiviteetti tietokoneen työskennellessä
+lv_button	Pysäytyspainike
+lv_clock	Seuraavan pelin käyvä kello
+lv_hint	Se alkaa, kun katsot sovellukseen, ja pysyy enintään kahdeksan tuntia. Kello käy itsestään; muut luvut seuraavat, kun iOS antaa sovelluksen tarkistaa, yleensä muutaman kerran tunnissa.
+lv_sentence	%1$s on %2$d prosentissa, %3$d / %4$d pelistä on valmiina.
+lv_left	Jäljellä noin %1$s.
+lv_nothing	Mitään ei ole juuri nyt käynnissä.
+lv_stop	Pysäytä kaikki
+lv_old	Tilanne %1$s
+ios_haptic_strength	Värinän voimakkuus
+w_title	Edistyminen
+w_text	Kuinka pitkällä tietokoneesi on ja mitkä pelit ovat käynnissä.
+w_choice	Mitä näytetään
+w_covers	Näytä kansikuvat
+w_open_once	Täytä widget avaamalla sovellus kerran.
+w_no_group	Tämä sovelluksen kopio on allekirjoitettu ilman lokeroa, jonka sovellus ja sen widgetit jakavat, joten widget jää luultavasti tyhjäksi. Se on tavallista Sideloadlyllä ja ilmaisella Apple ID:llä. AltStorella tai SideStorella asennetussa kopiossa lokeron pitäisi olla, TestFlightista tulleessa se on aina. Live-aktiviteetti, Siri ja Ohjauskeskus toimivat joka tapauksessa.
+w_group_ok	Widgetit ovat valmiina: pidä sormea aloitusnäytön vapaassa kohdassa ja etsi tämä sovellus.
+in_part	Alue
+in_on	Päällä
+in_no_pc	Yhtään tietokonetta ei ole vielä liitetty pariksi. Avaa sovellus ja liitä ensin yksi.
+in_stop_all	Pysäytä kaikki
+in_stop_all_text	Pysäyttää tietokoneella peliajan, saavutukset ja ilmaispaketit.
+in_switch_playtime	Peliaika päälle tai pois
+in_switch_free	Ilmaispaketit päälle tai pois
+in_start	Käynnistä
+in_start_text	Käynnistää tietokoneella peliajan, saavutukset tai ilmaispaketit.
+in_start_sum	Käynnistä %1$s
+in_stop	Pysäytä
+in_stop_text	Pysäyttää tietokoneella peliajan, saavutukset tai ilmaispaketit.
+in_stop_sum	Pysäytä %1$s
+in_status	Kuinka pitkällä tietokoneeni on?
+in_status_text	Kertoo, paljonko on valmista, mitä on käynnissä ja kauanko vielä kestää.
+in_slots	Aseta yhtäaikaisten pelien määrä
+in_slots_text	Muuttaa sitä, kuinka moni peli kerää peliaikaa yhtä aikaa.
+in_number	Määrä
+in_game	Peli
+in_open_game	Avaa peli
+in_open_game_text	Avaa pelin sivun sovelluksessa.
+in_start_playtime	Käynnistä peliaika
+in_stop_playtime	Pysäytä peliaika
+say_status	Kuinka pitkällä on %1$s
+say_status2	%1$s – tilanne
+say_start	Käynnistä peliaika sovelluksella %1$s
+say_start2	Käynnistä %1$s
+say_stop	Pysäytä peliaika sovelluksella %1$s
+say_stop_all	Pysäytä kaikki sovelluksella %1$s
+say_stop_all2	Pysäytä %1$s
+say_game	Avaa peli sovelluksessa %1$s
+# v2.2.6
+ping_title	Ping tietokoneelle
+ping_go	Ping!
+ping_hint	Paina, odota ja katso, montako millisekuntia tietokoneesi tarvitsee vastaamiseen.
+ping_wait	Matkalla …
+ping_none	Ei vastausta. Tietokone on pois päältä, nukkuu tai esittää kuollutta.
+ping_avg	Keskiarvo, %1$s mittausta
+ping_history	Viimeisimmät mittaukset
+ping_best	Nopein
+ping_mean	Keskiarvo
+ping_slowest	Hitain
+ping_what	Mitä mitataan?
+ping_what_text	Koko matka: puhelin soittaa tietokoneelle, ne sopivat salauksesta, tietokoneohjelma vastaa ja vastaus tulee takaisin. Jokainen napautus tässä sovelluksessa kulkee saman matkan. Pelin ping on pienempi, koska sen linja on jo auki.
+ping_far_text	Juuri nyt se kulkee Cloudflaressa olevan postilaatikkosi kautta. Tietokone pitää siihen linjaa auki, joten kirje välitetään heti eikä jää lojumaan. Aika kuluu kiertotiehen, ja puhelimen tai tietokoneen VPN lisää siihen vielä toisen.
+ping_options	Valinnat
+ping_count	Mittauksia painallusta kohti
+ping_jokes	Hauskat kommentit
+ping_j1	Nopeampi kuin silmänräpäys. Istutko tietokoneen päällä?
+ping_j2	Erittäin nopea. Tietokoneella oli selvästi tylsää.
+ping_j3	Hyvä. Suunnilleen yhtä kauan kuin ihminen tarvitsee säikähtämiseen.
+ping_j4	Menettelee. Signaali valitsi maisemareitin.
+ping_j5	Hidas. Jossain kirjekyyhky vetää henkeä.
+ping_j6	Auts. Kyyhky on kuollut, lähetämme perilliset.
+cl_title	Mitä uutta
+cl_installed	tässä puhelimessa
+cl_on_pc	tietokoneella
+cl_offline	GitHubia ei juuri nyt tavoiteta. Näet sen, mitä tässä puhelimessa jo on.
+cl_nothing	Tässä versiossa muuttui vain tietokoneohjelma.
+cl_others	Näytä myös tietokoneohjelma
+cl_tests	Näytä myös testirivit
+cl_search	Hae muutoslokista
+cl_new	uusi
+cl_preview	Esikatselu
+cl_loading	Ladataan muutoslokia…
+cl_english	Osaa siitä ei juuri nyt ole saatavilla kielelläsi, ja se näytetään englanniksi.
+cl_empty	Mitään ei löytynyt.
+# v2.3.3
+ping_up	Puhelimelta tietokoneelle
+ping_down	Tietokoneelta puhelimelle
+ping_dir	Suunta
+ping_dir_both	Molemmat
+ping_period	Ajanjakso
+ping_day	24 tuntia
+ping_week	7 päivää
+ping_everything	Kaikki
+ping_both	Mittaa myös tietokoneelta puhelimelle
+ping_both_text	Molemmat luvut ovat edestakaisia matkoja. Ensimmäisen mittaa puhelin. Toisen mittaa tietokone: se heittää puhelimelle pallon ja odottaa, kunnes se tulee takaisin. Pelkän yhden suunnan aika vaatisi kaksi kelloa, jotka ovat millisekunnilleen samassa ajassa, eivätkä ne ole koskaan.
+ping_kept	Tallennettu tietokoneelle: %1$s
+ping_list	Yksittäiset mittaukset
+ping_empty	Tällä jaksolla ei ole vielä mitattu mitään.
+ping_off	Tietokone ei juuri nyt kirjaa mitään ylös. Tämä on poistettu käytöstä sen asetuksissa.
+push_title	Toinen tapa: ntfy-sovellus
+push_hint	Tavoittaa puhelimen, vaikka puhelinsovellus olisi suljettu tai et olisi kotona. Ilmainen ntfy-sovellus näyttää viestit. Ne kulkevat sen palvelimen kautta, joka voi lukea ne ja näkee tämän tietokoneen internetosoitteen.
+push_enable	Lähetä viestit puhelimeen
+push_topic	Yksityinen kanava (pidä salassa kuin salasana)
+push_copy	Kopioi kanava
+push_test	Lähetä testi
+push_step1	1. Hanki ilmainen sovellus ntfy.
+push_step2	2. Kopioi kanava, napauta ntfyssä + ja liitä se.
+push_step3	3. Lähetä testi.
+push_get	Hanki ntfy
+push_open	Avaa kanava ntfyssä
+push_copied	Kanava kopioitu
+push_plain	Kanava on salainen ja näytetään vain salatulla yhteydellä. Ota tietokoneella salaus käyttöön tai katso kanava sieltä.
+push_twice	Tämän sovelluksen omat ilmoitukset tästä tietokoneesta poistettiin käytöstä, jotta mikään ei tule kahdesti.
+push_own_text	Ilmoittaa, kun jokin valmistuu tai pysähtyy.
+push_own_ios	Ilmoittaa, kun jokin valmistuu tai pysähtyy. iOS päättää, milloin tämä sovellus saa katsoa, joten viesti voi myöhästyä. Heti se onnistuu vain, kun sovelluksella on Applen push-oikeus.
+push_own_on	ntfy on pois päältä. Tämä sovellus ilmoittaa taas itse.
+push_double	Myös ntfy on päällä, joten sama uutinen tulee kahdesti.
+push_live	Ilmoita heti
+push_live_hint	Sovellus pitää linjan tietokoneeseen auki. Android näyttää siitä pienen äänettömän viestin, jonka voit piilottaa tämän sovelluksen järjestelmäasetuksissa. Ilman tätä sovellus katsoo vain noin 15 minuutin välein.
+push_live_road	Myös liikkeellä, postilaatikkosi kautta
+push_live_every	Liikkeellä ilman avointa linjaa, katso aina näin usein
+push_live_awake	Pidä suoritin hereillä (varmin, kuluttaa enemmän akkua)
+push_battery	Android voi katkaista linjan säästääkseen akkua, varsinkin yöllä. Salli tälle sovellukselle poikkeus, jotta viestit tulevat heti.
+push_battery_allow	Salli poikkeus
+push_line	Avoin linja tietokoneeseen
+push_line_on	Kuuntelee: %1$s
+push_line_wait	Ei tavoitettavissa: %1$s
+term_way	Tie tietokoneelle: %1$s
+term_sealed	Salaus: %1$s
+term_unsealed	ei ole
+term_answer	Tietokone vastasi %1$s ms:n kuluttua
+term_found	Rivejä tietokoneella: %1$s, ladataan %2$s
+term_done	Rivejä ladattu: %1$s ajassa %2$s s
+term_failed	Ei ladattu: %1$s
+term_gone	Katkos ladattaessa: %1$s
+term_back	Yhteys on palannut, jatketaan rivin %1$s jälkeen
+term_go_on	Jatka lataamista
+term_live	live
+term_reload	Lataa uudelleen
+term_pause	Lopeta seuraaminen
+term_resume	Uusimpaan riviin
+term_copy	Kopioi loki
+term_title	Loki päätteenä
+term_replay	Lataa ja kiidä läpi
+term_once	Kerran tietokoneella käyntiä kohti
+term_always	Joka kerta, kun loki avataan
+term_speed	Nopeus
+term_slow	Luettava
+term_normal	Kiitävä
+term_fast	Matrix
+term_instant	Heti, ilman esitystä
+term_color	Värit
+term_green	Hakkerinvihreä
+term_amber	Meripihka kuin vuonna 1983
+term_white	Valkoinen
+term_app	Sovelluksen väri
+term_wrap	Rivitä pitkät rivit
+term_all	Kaikki
+term_all_long	Kaikki lokitiedostossa oleva
+term_source	Mistä luetaan
+term_src_file	Koko lokitiedosto
+term_src_app	Vain ohjelman ikkunan rivit
+term_new	Uudet rivit
+term_now	Live, reaaliajassa
+term_every_s	%1$s sekunnin välein
+term_by_hand	Vain kun lataan uudelleen
+term_file	Lokitiedosto: %1$s Mt
+term_important	Tietokone kirjoittaa siihen vain tärkeät rivit
+term_no_file	Tietokone ei kirjoita lokitiedostoa, nämä ovat sen ikkunan rivejä
+term_copied	Rivejä kopioitu: %1$s
+# v2.5.0
+back	Takaisin
+allow	Salli
+pair_again	Tämä sovellus rakennettiin alusta asti uudelleen. Liitä tietokoneesi vielä kerran pariksi: avaa tietokoneella Asetukset → Puhelinkaukosäädin ja skannaa QR-koodi. Kaikki tietokoneella pysyy ennallaan.
+upd_title	Sovelluksen päivitykset
+upd_auto	Asenna itsestään (suositus)
+upd_load	Lataa, sitten kysy minulta
+upd_tell	Kerro vain minulle
+upd_off	Pois
+upd_new	Versio %1$s on täällä
+upd_current	Sovellus on ajan tasalla
+upd_checked	Katsottu viimeksi: %1$s
+upd_look	Katso nyt
+upd_looking	Etsitään uutta versiota…
+upd_get	Lataa ja asenna
+upd_loading	Ladataan… %1$s
+upd_ready	Ladattu ja tarkistettu
+upd_install	Asenna nyt
+upd_installing	Asennetaan… Sovellus sulkeutuu hetkeksi.
+upd_skip	Ohita tämä versio
+upd_allow	Jotta sovellus voi päivittää itsensä, salli sen kerran asentaa sovelluksia.
+upd_silent	Sen jälkeen Android ei enää kysy.
+upd_asks	Tämä Android-versio kysyy edelleen ennen jokaista päivitystä.
+upd_tap	Versio %1$s on ladattu. Asenna se napauttamalla.
+upd_done	Sovellus päivitti itsensä versioon %1$s.
+upd_every	Katso aina näin usein
+upd_wifi	Lataa vain Wi-Fi-verkossa
+upd_when	Asenna itsestään
+upd_unused	Heti kun et käytä sovellusta
+upd_night	Yöllä klo 2–5
+upd_charging	Asenna vain latauksen aikana
+upd_tell_after	Kerro päivityksen jälkeen
+upd_err_net	GitHubia ei juuri nyt tavoiteta.
+upd_err_file	Ladattu tiedosto ei ole aito tai on vioittunut. Se poistettiin.
+upd_err_space	Päivitykselle ei ole tarpeeksi vapaata tallennustilaa.
+upd_err_install	Android ei asentanut päivitystä. %1$s
+upd_iphone	iPhone ei salli tietokoneelta asennetun sovelluksen päivittää itseään. Lataa tiedosto tietokoneellesi ja asenna se samalla tavalla kuin ensimmäisellä kerralla, esimerkiksi Sideloadlyllä. Pariksi liitetyt tietokoneesi säilyvät.
+upd_file	Hae tiedosto
+upd_tell_new	Kerro sovelluksen uusista versioista
+back_btn	Palaa versioon v%1$s …
+back_head	Palataanko todella versiosta v%1$s versioon v%2$s?
+back_looking	Etsitään versiota v%1$s GitHubista …
+back_next	Jatka
+back_updates	Automaattiset päivitykset vanhaan versioon palaamisen jälkeen
+back_updates_stay	Pois, mutta kerro silti uusista versioista
+back_updates_quiet	Pois, äläkä etsi uusia versioita
+back_updates_keep	Jätä ennalleen (voi nostaa sovelluksen heti takaisin ylös)
+back_data	Tämä vanha versio ei ehkä tunne uudempia asetuksia. Se voi jättää osan huomiotta, näyttää vääriä arvoja tai olla käynnistymättä kunnolla.
+back_swap	Sovellus hakee version v%1$s ja korvaa itsensä sillä. Pariksi liitetyt tietokoneesi, asetuksesi ja viestisi säilyvät. Sovellus sulkeutuu sen ajaksi.
+back_note	Sitä ennen sovellus kirjoittaa asetuksesi muistiin. Kun palaat versioon v%1$s tai uudempaan, se täyttää takaisin sen, minkä vanha versio pudotti.
+back_gone	Android ei anna version v%1$s korvata tätä sovellusta: se onnistuu vasta versiosta v%2$s alkaen. Sovelluksen asennus on ensin poistettava. Se poistaa KAIKKI sen tiedot tästä puhelimesta: pariksi liitetyt tietokoneet, asetukset ja viestit.
+back_again	Sen jälkeen liität jokaisen tietokoneen uudelleen pariksi sen QR-koodilla. Itse tietokoneella mikään ei muutu: sen pelit, peliajat ja asetukset säilyvät.
+back_climb	v%1$s päivittää itsensä taas, jos annat sen asentaa sovelluksia. Jos haluat pysyä siinä, valitse siellä kohtaan ”Sovelluksen päivitykset” vaihtoehto ”Pois”.
+back_missing	GitHubissa ei ole valmista Android-tiedostoa versiosta v%1$s.
+back_ready	v%1$s: kolme vaihetta jäljellä
+back_step_file	Tarkistettu tiedosto %1$s on tämän puhelimen kansiossa ”Lataukset”. Se jää sinne, kun sovellus lähtee.
+back_step_web	Selaimesi hakee tiedostoa %1$s. Odota, kunnes se on kokonaan perillä.
+back_step_remove	Poista sovelluksen asennus alla olevalla painikkeella. Lue ensin vaihe 3: tämä sivu katoaa yhdessä sovelluksen kanssa.
+back_step_open	Avaa puhelimesi tiedostosovellus, siirry kansioon ”Lataukset”, napauta tiedostoa ja salli asennus. Liitä sitten tietokoneesi uudelleen pariksi.
+back_remove	Poista sovelluksen asennus
+back_retry	Yritä uudelleen
+back_done	Sovellus on taas versiossa %1$s.
+notify_blocked	Android estää tämän sovelluksen ilmoitukset. Salli ne puhelimen asetuksissa.
+live_update	Edistyminen livenä
+live_update_hint	Näyttää tilarivillä ja lukitulla näytöllä, kuinka pitkällä tietokone on pelien ollessa käynnissä. Pois: jäljelle jää vain ”Ilmoita heti” -toiminnon pieni äänetön viesti.
+wallpaper	Värit taustakuvasta
+scheme_system	Kuten puhelin
+d_rank_known	Steam laskee
+d_rank_learning	%1$d peliä, joihin Steam vielä tutustuu, on jätetty pois.
+name_title	Tämän laitteen nimi
+name_auto	Automaattinen: nimi Asetuksista, muuten malli
+name_model	Aina malli
+name_own	Oma nimi
+name_maker	Näytä valmistaja ennen mallia
+name_maker_off	Ei muuta juuri nyt mitään, koska mallia ei näytetä.
+name_hint	Näin tietokone näyttää tämän laitteen luettelossa. Tietokoneella annettu nimi menee edelle.
+name_sys	Nimi Asetuksista
+name_none	ei vielä tiedossa
+name_why	Apple kertoo sovelluksille vain ”iPhone” oikean nimen sijaan. Pikakomennot-sovellus saa kuitenkin lukea sen ja luovuttaa eteenpäin. Jotta se pysyy itsestään ajan tasalla, luo Pikakomennoissa automaatio: Appi, tämä sovellus, avataan, suorita heti, ja sitten tämä pikakomento.
+name_step1	Luo uusi pikakomento (painike alla).
+name_step2	Lisää toiminto ”Hae laitteen tiedot” ja valitse ”Laitteen nimi”.
+name_step3	Lisää sen alle tämän sovelluksen ”Aseta tämän laitteen nimi” ja pane laitteen nimi sen kenttään.
+name_step4	Napauta kerran Toista. Valmis.
+name_open	Avaa Pikakomennot
+name_forget	Unohda tämä nimi
+in_name	Aseta tämän laitteen nimi
+in_name_text	Ottaa tämän laitteen nimen sitä edeltävästä toiminnosta, jotta tietokone ei näytä vain ”iPhone”.
+in_name_is	Nimi
+in_name_sum	Anna tälle laitteelle nimi %1$s
+rv_button	Vuosikatsaus
+rv_title	Henkilöstökansio %s
+rv_year	Vuosi:
+rv_file	HENKILÖSTÖKANSIO
+rv_name	Nimi
+rv_name_value	Tietokoneesi
+rv_dept	Osasto
+rv_dept_value	Yövuoro
+rv_since	Kansiossa alkaen
+rv_hours_big	%s tuntia
+rv_hours_sub	idlattua peliaikaa, kaikki pelit yhteensä
+rv_clock_sub	%s tunnissa, jotka todella kuluivat
+rv_note_none	Tältä vuodelta ei ole kirjattu ajoja.
+rv_note_since	Tunnit lasketaan alkaen %s. Sitä ennen sovellus ei pitänyt kirjaa, joten mitään ei lisätä.
+rv_note_log	Vanhimmat ajot ovat peräisin lokista.
+rv_tab_card	Kellokortti
+rv_tab_shift	Vuorot
+rv_tab_duty	Työtehtävät
+rv_tab_medal	Kunniamaininnat
+rv_tab_letter	Todistus
+rv_card_less	vähän
+rv_card_more	paljon
+rv_card_none	ei merkintöjä
+rv_best_day	Ahkerin päivä
+rv_day_hours	%1$s tuntia %2$s
+rv_days_worked	Päiviä palveluksessa
+rv_shift_hint	Kerätyt tunnit vuorokaudenajan mukaan
+rv_most	Eniten pelejä yhtä aikaa
+rv_factor	Tunteja todellista tuntia kohti
+rv_longest	Pisin vuoro ilman taukoa
+rv_games	Pelejä palveluksessa
+rv_game_n	Peli %s
+rv_unlocked	saavutusta avattu
+rv_unlock_games	Peleissä
+rv_unlock_day	Paras päivä
+rv_unlock_value	%1$s %2$s
+rv_unlock_read	Päivämäärät Steamistä, luettu %1$s / %2$s pelistä.
+rv_free	Lisättyjä ilmaispaketteja
+rv_letter_title	Työtodistus
+rv_l_start	Tietokoneesi työskenteli yövuoro-osastollamme %1$s – %2$s.
+rv_l_hours	Siinä ajassa se teki %1$s tuntia, vaikka aikaa kului vain %2$s tuntia. Päätimme olla kysymättä, miten.
+rv_l_most	Se huolehti enimmillään %s pelistä yhtä aikaa eikä pelannut niistä yhtäkään.
+rv_l_long	Sen pisin vuoro ilman taukoa kesti %s tuntia. Luottamusmiehelle on ilmoitettu.
+rv_l_unlocked	Kansiossa on %s saavutusta. Kuka ne ansaitsi, ei kuulu osastollemme.
+rv_l_free	Matkan varrella se vei kotiin %s ilmaispakettia. Se ei koskaan maksanut, eikä kukaan valittanut.
+rv_l_end	Se työskenteli aina täydeksi tyytyväisyydeksemme ja oli hyvin hiljainen, tuuletinta lukuun ottamatta.
+rv_sign	Johto (nukkui tuolloin)
+rv_stamp	JATKETTU
+rv_tab_replay	Steam Replay
+rv_rp_from	Laskettu alkaen
+rv_rp_hours	Kaikkien pelien tunnit
+rv_rp_games	Pelit
+rv_rp_ach	Saavutukset
+rv_rp_streak	Päiviä peräkkäin
+rv_rp_sessions	Käynnistyskertoja
+rv_rp_new	Uusia pelejä
+rv_rp_months	Tunteja kuukaudessa, Steamin laskemina
+rv_rp_top	Pelatuimmat pelit, Steamin laskemina
+rv_rp_note	Steam laskee 1. tammikuuta – 14. joulukuuta kaikilla laitteillasi, ilman offline-pelaamista ja yksityisiä pelejä. Sovellus laskee vain sen, minkä se käynnisti tällä tietokoneella. Siksi luvut eroavat.
+rv_rp_loading	Kysytään Steamiltä …
+rv_rp_signin	Steam näyttää Replayn vain sinulle. Kirjaudu Steamiin Ilmaispaketit-sivulla ja avaa sitten tämä kansio uudelleen. Alla oleva painike avaa Replayn Steamin omalla sivulla.
+rv_rp_none	Steam ei anna Replayta tältä vuodelta. Joko sitä ei ole, tai Steam ei näytä sitä sovellukselle. Alla oleva painike avaa Steamin oman sivun.
+rv_rp_network	Steamiä ei juuri nyt tavoiteta. Yritä myöhemmin uudelleen.
+rv_rp_changed	Steam vastasi tavalla, jota sovellus ei ymmärrä. Alla oleva painike avaa Steamin oman sivun.
+rv_rp_open	Avaa Steam Replay
+tw_missing	Steamistä puuttuu %s
+tw_count_app	Sovelluksessa
+tw_count_steam	Steamissä
+tw_offset	Ero
+tw_since	Steam lakkasi laskemasta
+tw_why	Todennäköinen syy
+tw_why_outage	Internet oli poissa %1$s – %2$s. Peli pysyi käynnissä, mutta sen jälkeen se ei luultavasti enää tavoita Steamiä.
+tw_why_one	Steam laskee muut pelit mutta ei tätä. Se on luultavasti menettänyt yhteytensä Steamiin.
+tw_why_all	Steam ei laske yhtäkään käynnissä olevista peleistä. Joko Steam on pahasti myöhässä tai tietokoneen Steamillä ei ole yhteyttä.
+tw_why_ahead	Steamissä on enemmän kuin sovellus näyttää. Mitään ei ole kadonnut, kirjasto täytyy vain ladata uudelleen.
+tw_what	Mikä auttaa
+tw_help_auto	Sovellus lopettaa pelin, käynnistää sen uudelleen ja ottaa puuttuvan ajan kiinni. Se tekee sen itsestään.
+tw_help_you	Lopeta peli ja käynnistä se kerran uudelleen. Painike tekee sen ja ottaa puuttuvan ajan kiinni.
+tw_help_ended	Peli on jo päättynyt. Sovellus voi pitää sitä uudelleen käynnissä täsmälleen puuttuvan ajan.
+tw_help_tried	Korjattu %1$s×. Nyt se odottaa Steamin seuraavaa ilmoitusta, mikä voi kestää jopa %2$s.
+tw_help_gave_up	%s yritystä ei auttanut. Lopeta Steam tietokoneella kokonaan, käynnistä se uudelleen ja yritä sitten täällä vielä kerran.
+tw_fix	Käynnistä peli uudelleen
+tw_fix_ended	Ota aika kiinni
+tw_fix_all	Korjaa kaikki
+tw_never	Älä koskaan tarkista tätä peliä
+tw_auto	Korjaa itsestään
+tw_fixed	Äskettäin korjatut
+tw_fixed_restart	käynnistetty uudelleen
+tw_fixed_time	ottaa kiinni %s
+tw_fixed_ok	Steam laskee taas
+tw_fixed_wait	odottaa Steamiä
+tw_unknown	Ei voida tarkistaa, Steam ei anna lukua: %s
+tw_wait_hint	Steam ilmoittaa myöhässä ja portaittain. Siksi hälytys tulee vasta, kun %s on kulunut ilman uutta minuuttia.
+tw_check	Tarkista nyt
+vo_title	Äänikomento
+vo_say	Sano, mitä tietokoneen pitäisi tehdä
+vo_examples	Esimerkiksi
+vo_ex_start	Käynnistä %1$s
+vo_ex_stop	Pysäytä %1$s
+vo_ex_all	Pysäytä kaikki
+vo_ex_part	Käynnistä peliaika
+vo_ex_slots	12 peliä yhtä aikaa
+vo_ex_open	Näytä %1$s
+vo_ex_status	Kauanko vielä?
+vo_speak	Puhu
+vo_again	Puhu uudelleen
+vo_type	Tai kirjoita se
+vo_heard	Kuultu
+vo_listening	Kuuntelen …
+vo_slots	Pelejä yhtä aikaa: %1$s
+vo_open	Näytä %1$s
+vo_unknown	En ymmärtänyt tuota.
+vo_else	Vai tarkoititko
+vo_running	On jo käynnissä.
+vo_idle	Ei ole juuri nyt käynnissä.
+vo_excluded	Tämä peli on poissuljettu. Se ei käynnisty, ennen kuin sallit sen taas tietokoneella.
+vo_go	Tee se
+vo_in	Suoritetaan %1$s s:n kuluttua
+vo_none	Tässä puhelimessa ei ole puheentunnistusta. Voit kirjoittaa komennon sen sijaan.
+vo_nothing	En kuullut mitään. Yritä uudelleen.
+vo_denied	Sovellus ei saa käyttää mikrofonia tai puheentunnistusta. Voit sallia molemmat iPhonen asetuksissa tai kirjoittaa komennon.
+vo_button	Mikrofonipainike yleiskatsauksessa
+vo_ask	Ennen kuin komento suoritetaan
+vo_ask_always	Kysy aina
+vo_ask_soon	Odota 3 sekuntia, sitten suorita
+vo_ask_unsure	Kysy vain, kun on epävarmaa
+vo_ask_hint	Saavutusten avaaminen kysyy aina, koska sitä ei voi perua.
+vo_auto	Kuuntele heti, kun sivu aukeaa
+vo_lang	Kieli, jota puhut
+vo_lang_app	Kuten sovellus
+vo_local	Tunnista puhelimessa, jos mahdollista
+vo_local_hint	Silloin äänesi pysyy puhelimessa. Se voi ymmärtää hieman vähemmän, ja kieli on ladattava sinne.
+vo_privacy	Kuuntelemisen hoitaa puhelimesi puheentunnistus. Tällä sovelluksella ei ole pääsyä mikrofoniin: se saa vain tekstin ja lähettää sen tietokoneellesi.
+vo_privacy_ios	Applen puheentunnistus muuttaa äänesi tekstiksi, iPhonessa tai Applella. Tämä sovellus ei säilytä äänitettä ja lähettää tietokoneellesi vain tekstin.
+vo_mic	Sovellus kuuntelee, kun sanot komennon tietokoneellesi. Se ei säilytä äänitettä.
+vo_speech	Puhuttu komentosi muutetaan tekstiksi, jotta tietokoneesi voi ymmärtää sen.
+in_voice	Äänikomento
+in_voice_text	Sano tai kirjoita, mitä tietokoneen pitäisi tehdä, esimerkiksi ”Käynnistä Portal 2”. Se kysyy ennen suorittamista.
+in_voice_say	Komento
+in_voice_ask	Mitä tietokoneen pitäisi tehdä?
+in_voice_no	En ymmärtänyt: ”%1$s”.
+say_voice	Komento sovellukselle %1$s
+pcset_title	Kaikki tietokoneen asetukset
+pcset_sub	Muuta tietokoneohjelman asetuksia täältä
+pcset_search	Hae asetuksista
+pcset_none	Asetusta ei löytynyt.
+pcset_only_pc	Voidaan muuttaa vain tietokoneella
+pcset_only_admin	Vain ylläpitäjän puhelimet saavat muuttaa tätä
+pcset_look	Tämä puhelin saa täällä vain katsella. Sen oikeudet määritetään tietokoneella tai ylläpitäjän puhelimessa.
+pcset_hidden	Sivuja vain ylläpitäjän puhelimille: %1$s
+pcset_rest	Tämän sivun taulukot, kirjautumiset ja painikkeet ovat vielä vain tietokoneella.
+pcset_long	Liian pitkä puhelimelle, muuta se tietokoneella
+pcset_set	Tallennettu
+pcset_unset	Tyhjä
+pcset_default	Suositus: %1$s
+pcset_back	Käytä suositusta
+pcset_more	Lisäasetukset
+pcset_old	Tietokone tarvitsee tähän version 2.9.8 tai uudemman.
+pcset_range	%1$s – %2$s
+pcset_save	Tallenna
+pcset_open	Ei vielä tallennettu: %1$s
+pcset_open_hint	Tietokoneella mikään ei muutu ennen kuin tallennat.
+pcset_drop	Hylkää
+pcset_sure	Muuta
+pcset_many	Niitä on enemmän. Lisää hakuun sana.
+play_plan	Mitä pelataan ja kuinka kauan
+play_plan_sub	Mitkä pelit, montako tuntia ja missä järjestyksessä
+buy_title	Osta puuttuvat kortit
+buy_hint	Laskee, montako kutakin korttia tarvitset vielä valitsemaasi merkkitasoon asti, ja avaa Steamin sivun oikeat luvut valmiiksi täytettyinä. Painat siellä painiketta itse; ohjelma ei koskaan osta mitään.
+buy_load	Lue merkkini
+buy_prices	Laske hinnat
+buy_cart	Steamin ostoskoriin
+buy_next	Avaa seuraava sivu (%1$s / %2$s)
+buy_col_need	Ostettavana
+buy_col_cost	Noin
+buy_col_owned	Sinulla on
+buy_sum	Sopivia sarjoja: %1$s. Ehdotus: %2$s sarjaa, %3$s korttia, noin %4$s.
+buy_picked	Valittu: %1$s sarjaa, %2$s korttia, noin %3$s.
+buy_never	Ei vielä luettu. Ohjelma katsoo ensin merkkisi ja kysyy hintoja vain sieltä, mistä haluat.
+buy_reading	Luetaan kortteja ja hintoja: %1$s / %2$s …
+buy_none	Mikään sarja ei vastaa näitä asetuksia.
+buy_nothing	Kukaan ei myy juuri nyt näiden sarjojen puuttuvia kortteja.
+buy_confirm	Avataanko Steamin sivu, jolla on %1$s korttia %2$s sarjasta hintaan noin %3$s?
+buy_yes	Avaa Steamissä
+buy_pages	Se on enemmän kuin yhdelle sivulle mahtuu. Sivuja on %s, yksi kerrallaan.
+buy_note	Tarkista hinnat Steamissä ja paina siellä painiketta. Steam tekee ostotarjouksia, ja Steam-lompakossasi on oltava riittävästi rahaa. Ostamiasi kortteja ei voi myydä eikä vaihtaa viikkoon. Vielä avoimia ostotarjouksia ei lasketa tässä mukaan.
+buy_opened	Steam on auki selaimessa. Sinä päätät, ostatko.
+buy_state_new	hinta ei tiedossa
+buy_state_ready	valmis
+buy_state_short	ei myynnissä: %s
+buy_state_opened	avattu %s
+buy_gone	ei myynnissä
+buy_library	Lataa ensin kirjastosi: ilman sitä peliesi tunnit eivät ole tiedossa.
+buy_err_login	Steam-yhteisö ei näe kirjautumistasi. Kirjaudu uudelleen Ilmaispaketit-välilehdellä.
+buy_err_limit	Steam sanoo: liikaa pyyntöjä. Yritä myöhemmin uudelleen.
+buy_err_offline	Ei yhteyttä Steamiin.
+buy_err_refused	Steam kieltäytyi:
+buy_err_unknown	Steam ei antanut käyttökelpoista vastausta.
+buy_err_changed	Steam: sivu näyttää nyt erilaiselta, tämä versio ei osaa lukea sitä
+buy_waiting	Steam sanoo: liikaa pyyntöjä. Odotetaan %s min, sitten jatketaan.
+buy_loading	Kysytään Steamiltä …
+buy_level	Taso
+buy_foil	Kiiltokortti
+fc_title	Vertaa kavereihin
+fc_view_friends	Kaverit
+fc_view_games	Peli kerrallaan
+fc_load	Lue uudelleen
+fc_col_total	Tunnit yhteensä
+fc_col_recent	2 viime viikkoa
+fc_col_games	Pelit
+fc_col_shared	Yhteisiä
+fc_col_ahead	Sinuun verrattuna
+fc_col_best	Eniten tunteja
+fc_me	Sinä
+fc_state_private	yksityinen
+fc_state_no_hours	piilottaa tunnit
+fc_line_place	Olet sijalla %1$s / %2$s.
+fc_line_above	%1$s on %2$s edelläsi.
+fc_line_below	%1$s on %2$s jäljessäsi.
+fc_line_two	Yhteisiä pelejä: %1$s. Sinulla on enemmän tunteja %2$s pelissä, kaverilla %3$s %4$s pelissä.
+fc_reading	Luetaan %1$s / %2$s …
+fc_done	Kavereita, joilla on tunteja: %1$s. Ilman: %2$s.
+fc_never	Mitään ei ole vielä luettu. ”Lue uudelleen” aloittaa.
+fc_err_key	Tähän tarvitaan Steam Web API -avaimesi (Asetukset → Tili).
+fc_err_closed	Steam ei anna kaverilistaasi. Onko se julkinen ja onko Web API -avain oikein?
+fc_why_private	%1$s ei näytä pelejä ja tunteja kaikille. Vain %1$s voi muuttaa sen Steamin tietosuoja-asetuksissa.
+fc_why_no_hours	%s näyttää pelit, mutta piilottaa tunnit.
+fc_by_total	kaikista tunneista
+fc_by_recent	kahdesta viime viikosta
+fc_played	Vain pelit, joita molemmat ovat pelanneet
+fc_search	Hae nimellä
+fc_show_ahead	Sinulla on enemmän
+fc_show_behind	Kaverilla on enemmän
+fc_phone_note	Tietokone lukee tämän Steamistä, ja Steam näyttää sen kaikille. Tämä puhelin vain näyttää tiedot eikä tallenna niistä mitään.
+fa_title	Vertaa saavutuksia
+fa_col_unlocked	Avattu
+fa_col_perfect	100 %%:n pelit
+fa_col_average	Keskiarvo
+fa_col_started	Aloitettu
+fa_col_best	Paras kaveri tässä
+fa_col_rare	Maailmanlaajuisesti
+fa_by_unlocked	avatut saavutukset
+fa_by_perfect	100 %%:n pelit
+fa_by_average	keskimääräinen edistyminen
+fa_started	Vain pelit, jotka molemmat ovat aloittaneet
+fa_line_above	Seuraava yläpuolellasi: %1$s (+%2$s).
+fa_line_below	Seuraava alapuolellasi: %1$s (−%2$s).
+fa_line_two	Yhteisiä pelejä: %1$s. Sinulla on enemmän saavutuksia %2$s pelissä, kaverilla %3$s %4$s pelissä.
+fa_done	Kavereita, joilla on saavutuksia: %1$s. Ilman: %2$s.
+fa_why_private	%1$s ei näytä saavutuksia kaikille. Vain %1$s voi muuttaa sen Steamin tietosuoja-asetuksissa.
+fa_yes	kyllä
+fa_loading	Luetaan saavutuksia …
+fa_no_achievements	Tässä pelissä ei ole saavutuksia.
+fa_line_game	%1$s saavutuksesta sinulla on %2$s ja kaverilla %3$s %4$s. Molemmilla on %5$s.
+fa_mine_closed	Steam ei näytä omiasi: onko profiilisi pelien osalta julkinen?
+fa_has_all	kaikki saavutukset
+fa_has_theirs	vain kaverillasi on se
+fa_has_mine	vain sinulla on se
+fa_has_both	molemmilla on se
+fa_has_nobody	kummallakaan ei ole sitä
+fc_state_new	ei vielä luettu
+fc_state_error	ei voitu lukea
+fc_err_limit	Steam sanoo: liikaa pyyntöjä. Yritä myöhemmin uudelleen.
+fc_err_offline	Ei yhteyttä Steamiin.
+fc_err_unknown	Steam ei antanut käyttökelpoista vastausta.
+fc_loading	Ladataan kaverilistaa …
+fc_checked	Viimeksi katsottu: %s
+fc_profile	Avaa Steam-profiili
+fc_again	Lue uudelleen
+fa_secret	(piilotettu saavutus)
+fleet_role_read	Vain katselu
+fleet_role_control	Ohjaus
+fleet_role_admin	Ylläpitäjä
+fleet_roles	Vain katselu: näkee kaiken, ei muuta mitään. Ohjaus: käynnistää ja pysäyttää asioita tällä tietokoneella. Ylläpitäjä: saa hallita myös muita puhelimia.
+fleet_shared	Selain tai vanhempi sovellus (yhteinen koodi)
+fleet_seen	Nähty viimeksi %1$s · %2$s
+fleet_never	Ei vielä nähty
+fleet_rename	Nimeä uudelleen
+fleet_name	Tämän puhelimen nimi
+fleet_remove	Kirjaa ulos
+fleet_remove_ask	Kirjataanko %1$s ulos? Se on heti poissa, myös liikkeellä. Muut puhelimet jäävät. Parikoodi vaihtuu, joten selaimet ja vanhemmat sovellukset tarvitsevat uuden.
+fleet_shared_ask	Uusitaanko yhteinen koodi? Selaimet ja vanhemmat sovellukset tarvitsevat sen jälkeen uuden. Puhelimet, joilla on oma avain, jäävät.
+fleet_removed	%1$s on kirjattu ulos.
+fleet_admin_ask	Tehdäänkö puhelimesta %1$s ylläpitäjä? Se voi silloin kirjata ulos muita puhelimia ja muuttaa niiden oikeuksia.
+fleet_way_home	Wi-Fi (kotona)
+fleet_way_other	toinen verkko
+fleet_add_left	Voimassa klo %1$s asti. Puhelimia, jotka se vielä päästää sisään: %2$s.
+fleet_add_used	Puhelin on liitetty pariksi. Tämä QR-koodi ei päästä sisään ketään muuta.
+fleet_add_end	Mitätöi tämä QR-koodi
+fleet_out_title	Tämä puhelin kirjattiin ulos
+fleet_out_text	%1$s ei enää päästä tätä puhelinta sisään. Mikään ei ole rikki: liitä se uudelleen pariksi milloin haluat tai poista tietokone täältä.
+fleet_title	Hallitse puhelimia
+fleet_mine	Tämän puhelimen oikeudet
+fleet_me	tämä puhelin
+fleet_add	Liitä toinen puhelin pariksi
+fleet_add_hint	Tämä puhelin tekee QR-koodin, joka päästää sisään toisen puhelimen mistä tahansa Cloudflare-postilaatikkosi kautta. Kenenkään ei tarvitse olla tietokoneella. Voit tehdä uudesta puhelimesta jälkeenpäin ylläpitäjän alla olevassa luettelossa.
+fleet_add_scan	Toisessa puhelimessa: avaa tämä sovellus, napauta ”Lisää tietokone” ja skannaa tämä QR-koodi. Jos se ei ole vieressäsi, lähetä sille linkki, joka liitetään siellä. Anna se vain ihmisille, joihin luotat, sillä se päästää puhelimen sisään.
+fleet_add_role	Uuden puhelimen oikeudet
+fleet_add_minutes	Voimassa (minuuttia)
+fleet_add_count	Montako puhelinta se päästää sisään
+fleet_add_go	Tee QR-koodi
+fleet_add_send	Lähetä linkki
+d_places	Seuraavat sijat
+d_place_up	▲ %1$s alkaen %2$s
+d_place_down	▼ %1$s alkaen %2$s
+d_place_same	ennallaan alkaen %1$s
+d_place_estimated	Arvioitu sijoituksestasi, tunneistasi ja kärjen pelaajista. Heti kun olet noussut yhden päivän ajan, lasketaan todellinen nousu.
+d_place_measured	Laskettu todellisesta noususta alkaen %1$s.
+d_area_country	Maa
+d_area_region	Alue
+d_area_world	Maailma
+d_rank_ladder	Steam Ladder %1$s: se tuntee tunneistasi %2$s.
+d_ladder_ask	Kysy Steam Ladderilta uudelleen
+d_ladder_fresh	Steam Ladder lukee tuntisi uudelleen klo %1$s alkaen.
+d_ladder_wait	Voit kysyä uudelleen klo %1$s.
+d_ladder_asking	Kysytään Steam Ladderilta …
+d_ladder_limit	Raja: %1$s / %2$s pyyntöä viimeisen tunnin aikana.
+d_ladder_key	Steam Ladder ei hyväksy avainta.
+d_ladder_unknown	Steam Ladder ei tunne tätä profiilia. Avaa se kerran osoitteessa steamladder.com.
+d_ladder_throttled	Steam Ladder pyytää taukoa. Sovellus yrittää myöhemmin uudelleen.
+d_ladder_network	Steam Ladderia ei juuri nyt tavoiteta.
+boom_name	Itsetuhotila
+boom_warning	VAROITUS! Tämä tila käynnistää KOKO KIRJASTOSI YHTÄ AIKAA!! (Sinulla: %1$s sovellusta)
+boom_warning_real	VAROITUS! Tämä tila KÄYNNISTÄÄ OIKEASTI KAIKKI ASENNETUT PELIT, KAIKKI YHTÄ AIKAA!! (Sinulla: %1$s peliä)
+boom_warning_both	VAROITUS! Tämä tila käynnistää KOKO KIRJASTOSI YHTÄ AIKAA!! (Sinulla: %1$s sovellusta, joista %2$s OIKEASTI)
+boom_real_note	Oikeat pelit avautuvat ikkunoineen, grafiikoineen ja äänineen. Pysäytys sulkee ne, tarvittaessa väkisin: tallentamaton edistyminen menetetään.
+boom_safe_title	Huh, kävipä tuuri!
+boom_safe_text	Et voi käynnistää tätä tilaa etänä. Tietokoneesi elää.
+boom_safe_how	Jos joku todella haluaa sitä, se on sallittava tietokoneella: Asetukset → Peliaika → Itsetuhotila.
+boom_safe_ok	Anna sen elää
+boom_text	Tämä ei ole simulaatio. Peliaikasi saattaa tallentua, mutta tietokone voi jumiutua tai kaatua siniseen ruutuun. Tallenna kaikki ja sulje kaikki muut ohjelmat ENNEN kuin käynnistät.
+boom_unproven	Steamin tiedetään laskevan 32 peliä yhtä aikaa. Laskeeko se enemmän, sitä ei ole todistettu. Poissulkemasi pelit, lainatut pelit ja pelit, joista voit vielä saada hyvityksen, jäävät pois.
+boom_ram	Muistia tarvitaan noin %1$s Gt. Vapaana nyt: %2$s / %3$s Gt.
+boom_wait	”Käynnistä” avautuu %1$s kuluttua. Käytä aika kaiken tallentamiseen.
+boom_open	”Käynnistä” on auki. Onko kaikki tallennettu?
+boom_go	Käynnistä kaikki
+boom_stop	Lopeta itsetuho
+boom_live	%1$s / %2$s käynnissä, %3$s epäonnistui, %4$s Gt muistia vapaana
+boom_clearing	Valmistellaan: käynnissä olevat pelit päättyvät, asetukset varmuuskopioidaan …
+boom_stopping	Itsetuho päättyy. Kaikki pelit suljetaan …
+boom_crash_pc	Viime kerralla tietokone ei selvinnyt hengissä.
+boom_crash_app	Viime kerralla ohjelma ei selvinnyt hengissä.
+boom_crash_facts	Alkoi %1$s, selvisi %2$s, enimmillään %3$s / %4$s peliä käynnissä, muistia vapaana lopussa: %5$s, viimeksi käynnistetty peli: %6$s.
+boom_seen	Selvä
+cards_open	Keräilykortit
+cards_start	Aloita keruu
+cards_stop	Lopeta keruu
+cards_title	Kerää kaikki avoimet keräilykortit
+cards_loading	Luetaan merkkisivuasi …
+cards_stopping	Korttien keruuta lopetetaan …
+cards_hint	Käy läpi jokaisen pelin, jossa on vielä keräilykortteja avoinna, sulkee sen viimeisen kortin jälkeen ja käynnistää seuraavan. Steam jakaa tuskin lainkaan kortteja, kun monta peliä on käynnissä, joten kierros pelaa ne yksi kerrallaan.
+cards_hold_note	Peliaika ja Saavutukset ovat tauolla korttien keräämisen ajan ja jatkavat sitten itse.
+cards_state_warm	lämmittelee, %1$s jäljellä
+cards_state_next	seuraava kortti noin %1$s kuluttua
+cards_state_soon	seuraava kortti hetkenä minä hyvänsä
+cards_state_wait	odottaa
+cards_sum	Pelejä: %1$s · kortteja vielä tulossa: %2$s
+cards_sum_time	kaikki valmista noin %1$s kuluttua
+cards_sum_now	saapunut tällä ajolla: %1$s
+cards_sum_paused	tauolla
+cards_came	Saapuneet kortit
+cards_came_none	Yhtään korttia ei ole vielä saapunut.
+cards_none	Ei avoimia keräilykortteja.
+cards_paused	Tauolla keräilykorttien keräämisen ajan
+cards_login	Tietokone ei ole vielä kirjautunut Steamiin selainosassa. Voit tehdä sen kohdassa Ilmaispaketit.
+cards_col_drops	Kortteja jäljellä
+pty_title	%1$s saavutettu!
+pty_joke_0	Tietokone teki työn. Kunnia kuuluu sinulle.
+pty_joke_1	Kukaan ei kysynyt sähkölaskulta, miltä siitä tuntuu.
+pty_joke_2	Jossain näytönohjain anoo vapaapäivää.
+pty_line	%1$s saavutettu %2$s
+pty_line_old	%1$s saavutettu
+pty_show	Näytä kuva
+pty_window	Saavutetut tavoitteet
+pty_hint	Jokaista tavoitetta juhlitaan kerran. Kuva pysyy tällä laitteella, kunnes tallennat tai jaat sen.
+pty_share	Jaa kuva
+pty_none	Yhtään tavoitetta ei ole vielä saavutettu. Ensimmäiset juhlat ovat vasta edessä.
+pty_pic_total	Kokonaispeliaika Steamissä
+pty_pic_days	%1$s yhtä soittoa
+pty_pic_games	%1$s peliä pelattu
+pty_form_wide	leveä
+pty_form_square	neliö
+pty_form_story	pysty
+pty_day	1 päivä
+pty_days	%1$s päivää
+d_chase	Takaa-ajolaskin
+d_chase_pace	Omat tuntini päivässä
+d_chase_still	Jos pelaaja lopettaa
+d_chase_same	Jos tahti jatkuu entisellään
+d_chase_nonstop	Jos peli on käynnissä 24/7
+d_chase_passed	jo ohitettu
+d_chase_keeps	ei koskaan, ero pysyy
+d_chase_grows	ei koskaan, ero kasvaa
+d_chase_unknown	tahti ei tiedossa
+d_cost	Sähkökulut
+d_cost_today	Tänään
+d_cost_week	Viimeiset 7 päivää
+d_cost_month	Tämä kuukausi
+d_cost_year	Tämä vuosi
+d_cost_all	Kaikki kirjattu
+d_cost_estimate	Arvioitu arvoilla %1$s W ja %2$s kilowattitunnilta.
+d_cost_typical	Nämä ovat tyypillisiä arvoja, eivät sinun. Syötä omasi asetuksissa.
+d_cost_since	Kirjattu %1$s lähtien.
+d_cost_none	Käyttöaikaa ei ole vielä kirjattu.
+d_cost_around	Yötä päivää se olisi noin %1$s 30 päivässä.
+d_cost_thousand	1 000 pelituntia maksaa noin %1$s.
+d_cost_extra	Kun tietokone olisi päällä joka tapauksessa, lasketaan vain %1$s W.
+wg_title	Aloitusnäytön widget
+wg_hint	Näyttää aloitusnäytölläsi, mitä tietokoneesi tekee, sovellusta avaamatta. Voit myös pitää sormea siellä vapaassa kohdassa, napauttaa Widgetit ja etsiä SIA Remoten.
+wg_add	Lisää widget
+wg_one	Widget %1$d
+wg_pc	Tietokone
+wg_all	Kaikki yhdellä silmäyksellä
+wg_main	Päätietokone
+wg_button	Painike käynnistämiseen ja pysäyttämiseen
+wg_button_ach	Widget vain pysäyttää saavutukset. Niiden käynnistäminen pysyy sovelluksessa, koska se kysyy siellä ensin.
+wg_clear	Läpinäkyvyys
+wg_size	Tekstin koko
+wg_games	Pelejä enintään
+wg_order	Pelien järjestys
+wg_order_soon	Lähes valmiit ensin
+wg_order_far	Vähiten edistyneet ensin
+wg_order_pc	Kuten tietokoneella
+wg_value	Luku kunkin pelin vieressä
+wg_value_share	Prosentti
+wg_value_hours	Tunnit ja tavoite
+wg_value_left	Tunteja jäljellä
+wg_fill	Kansikuvat täyttyvät edistymisen mukaan
+wg_name	Tietokoneen nimi
+wg_time	Lukujen kellonaika
+wg_refresh	Päivityspainike
+wg_now	Päivitä nyt
+wg_tap	Napautus avaa
+wg_tap_page	Asiaan kuuluvan sivun
+wg_tap_home	Aloitussivun
+wg_every	Hae uudet luvut
+wg_every_hint	Android voi siirtää tätä hieman säästääkseen akkua. Kun välittömät ilmoitukset ovat päällä, nekin pitävät widgetin ajan tasalla.
+wg_never	Vain napautettaessa
+wg_spare	Tauko, kun akku on vähissä
+wg_off	Tietokonetta ei tavoiteta
+wg_as_of	Tilanne %1$s
+wg_loading	Ladataan …
+wi_closed	Ei pääsyä sovelluksen tietoihin. Katso syy napauttamalla.
+wi_like_app	Kuten sovellus
+wi_spare	Tauko virransäästötilassa
+wi_how	Pidä sormea aloitusnäytön vapaassa kohdassa, napauta Muokkaa ja sitten Lisää widget ja etsi SIA Remote. Pidä myöhemmin sormea widgetin päällä ja valitse Muokkaa widgetiä: jokaisella widgetillä on omat asetuksensa.
+wi_buttons	Painikkeet toimivat sovellusta avaamatta. Widget vain pysäyttää saavutukset; niiden käynnistäminen pysyy sovelluksessa, koska se kysyy siellä ensin.
+wi_every_hint	Widget kysyy tietokoneeltasi itse, 30 minuutin välein, ellet valitse toisin. Tarkasta hetkestä päättää iOS. Sovelluksen ollessa auki se antaa lukunsa eteenpäin.
+wi_ready	Valmiina
+wi_unsure	Voi jäädä tyhjäksi
+ch_title	Viestin
+ch_hint	Kirjoita tietokoneelta puhelimiin ja takaisin, kahden kesken tai ryhmässä. Kukaan ei tarvitse tätä. Se on täällä silti.
+ch_empty	Ei vielä ketään, kenelle kirjoittaa. Yhdistä puhelin ja avaa siellä viestin kerran.
+ch_no_msgs	Täällä ei ole vielä mitään. Sano jotain historiallista.
+ch_input	Viesti
+ch_send	Lähetä
+ch_secret	Huippusalaista
+ch_covered	Huippusalaista. Lue napauttamalla.
+ch_burn	Itsetuho
+ch_burn_0	Ei koskaan
+ch_burn_10	10 sekuntia
+ch_burn_60	1 minuutti
+ch_burn_3600	1 tunti
+ch_burn_86400	1 päivä
+ch_day_7	7 päivää
+ch_day_14	14 päivää
+ch_day_30	30 päivää
+ch_day_90	90 päivää
+ch_day_365	1 vuosi
+ch_waiting	Odottaa
+ch_sent	Lähetetty
+ch_failed	Ei toimitettu
+ch_read	Luettu
+ch_group_new	Uusi ryhmä
+ch_group_name	Ryhmän nimi
+ch_group_edit	Muokkaa ryhmää
+ch_group_left	Et ole enää tässä ryhmässä.
+ch_group_owner	Ryhmää voi muuttaa vain laite, joka loi sen, tai laite, jolla on samat asetukset kuin sillä.
+ch_delete_chat	Poista keskustelu
+ch_delete_chat_ask	Poistetaanko tämä keskustelu tältä laitteelta? Muut säilyttävät omansa. Ryhmästä poistut samalla.
+ch_delete_msg	Poista viesti
+ch_delete_msg_ask	Poistetaanko tämä viesti? Oma viestisi häviää myös muilta laitteilta.
+ch_copy	Kopioi
+ch_you	Sinä
+ch_gone	Tämä laite ei ole enää yhdistetty. Voit silti lukea keskustelun.
+ch_no_rights	Tietokone ei anna tämän puhelimen kirjoittaa.
+ch_number	Turvanumero
+ch_number_hint	Vertaa näitä numeroita molemmilla laitteilla. Jos ne ovat samat, kukaan ei istu välissä.
+ch_number_same	Numerot ovat samat
+ch_unchecked	Salattu, numeroa ei ole vielä verrattu
+ch_checked	Salattu ja verrattu
+ch_key_new	%1$s näyttää uuden avaimen. Uudelleenasennuksen jälkeen se on normaalia, muuten epäilyttävää. Mitään ei lähetetä, ennen kuin hyväksyt.
+ch_key_accept	Hyväksy uusi avain
+ch_safe	Mitä suojataan
+ch_safe_1	Jokainen viesti sinetöidään lähettävällä laitteella ja avautuu vain vastaanottavilla (HPKE, X25519 ja AES-256, allekirjoitus Ed25519). Sitä ei voi lukea Cloudflare eikä kahden puhelimen välillä edes keskellä oleva tietokone.
+ch_safe_2	Tietokone näkee, kuka kirjoittaa kenelle ja milloin sekä suunnilleen kuinka paljon. Cloudflare näkee vain, että jotain kulkee ohi.
+ch_safe_3	Kirjeavaimet vaihdetaan säännöllisesti ja heitetään pois. Sitä, mitä joku tallentaa tänään, ei voi enää avata muutaman viikon kuluttua, ei edes varastetulla laitteella.
+ch_safe_4	Ei suojattu: lukitsematon tai saastunut laite, kuvakaappaukset, olkasi yli katsova henkilö. Kunnes vertaat turvanumeron, ensimmäiseen avaimeen luotetaan sokeasti. Tulevaisuuden kvanttitietokoneet voisivat avata tallennettuja kirjeitä.
+ch_safe_5	Kukaan ulkopuolinen asiantuntija ei ole tarkastanut tätä viestintä. Käytä oikeisiin laukaisukoodeihin edelleen punaista puhelinta.
+ch_off_pc	Viestin on pois päältä tietokoneella.
+ch_missing	Tietokone ei tarjoa viestintä. Se vaatii version 2.5.8 tai uudemman, salatun yhteyden ja asetuksissa käyttöön otetun viestimen.
+ch_note_one	Uusi viesti
+ch_note_from	Uusi viesti lähettäjältä %1$s
+ch_note_many	Uusia viestejä: %1$s
+ch_wipe	Tuhoa kaikki viestit
+ch_wipe_ask	Poistetaanko kaikki viestit tältä laitteelta? Paluuta ei ole, ei edes vakoojille.
+ch_earlier	Aiemmat viestit
+chat_note	Ilmoitus uusista viesteistä
+chat_note_off	Ei mitään
+chat_note_some	Vain tieto, että viesti on tullut
+chat_note_name	Kuka kirjoitti
+chat_note_full	Myös teksti
+chat_receipts	Kerro muille, mitä olen lukenut
+chat_secret	Peitä uudet viestit (huippusalaista)
+chat_burn	Uudet viestit tuhoutuvat lukemisen jälkeen
+chat_key_days	Uusi kirjeavain, kun on kulunut
+chat_keep_days	Poista viestit tältä laitteelta, kun on kulunut
+ch_sync	Samat asetukset kaikilla laitteilla
+ch_sync_hint	Kun muutat asetusta täällä, se muuttuu myös muilla, viestimessä ja kaikessa, minkä valitset alta. Ulkoasu, värit, kirjautumiset ja kansiot pysyvät aina laitekohtaisina. Tietokoneesi ja sen puhelinten välillä tämä on päällä alusta alkaen (suositus); jokainen muu laite kysyy sinulta kerran. Aluksi voimaan tulevat sen laitteen asetukset, jolla otat tämän käyttöön. Vaatii kaikkialla version 2.9.7.
+ch_sync_ask	”%1$s” haluaa samat asetukset kaikille laitteille. Liitytäänkö tällä laitteella mukaan? Tämän laitteen asetukset voivat muuttua, mutta ulkoasu ei.
+ch_sync_new	Tässä puhelimessa on nyt samat asetukset kuin tietokoneessasi. Ulkoasu ja värit pysyvät täällä ennallaan.
+ch_sync_ok	Hyvä, pidä näin
+ch_sync_undo	Kumoa ja poistu
+chat_sync_pick	Valitse, mitä jaetaan
+chat_sync_pick_sub	Ja katso, mitkä laitteet ovat mukana
+ch_sync_yes	Liity mukaan
+ch_sync_no	Ei kiitos
+ch_sync_in	Mukana
+ch_sync_wait	Odottaa suostumustasi sillä laitteella
+ch_sync_out	Ei mukana
+ch_sync_invite	Kysy
+chat_sync_what	Jaettu viestimestä
+chat_sync_more	Jaettu muista asetuksista
+ch_sync_more	Viestimen lisäksi muutkin asetukset voivat nyt olla kaikkialla samat, esimerkiksi muutoslokin ja päivitysten asetukset. Jos toinen laite jo jakaa niitä, sen asetukset tulevat voimaan täällä.
+ch_sync_more_yes	Ota muut asetukset mukaan
+ch_sync_need	Tämä kulkee viestimen kautta. Avaa tietokone, jonka viestin on päällä.
+ch_sync_groups	Muuta ryhmiä miltä tahansa laitteelta
+ch_sync_sent	Muutos menee laitteelle ”%1$s”, jolla ryhmä luotiin, ja tulee voimaan heti, kun laite on saanut sen.
+ch_safe_6	Kun kaikilla laitteilla on samat asetukset, mukana olevat laitteet kertovat toisilleen asetuksensa, sinetöityinä kuten jokainen viesti. Kukaan ei ole mukana ilman itse laitteella annettua suostumusta. Mukana oleva voi myös muuttaa muiden asetuksia, esimerkiksi sitä, milloin vanhat viestit poistetaan.
+ch_day_1	1 päivä
+ch_shut	Avainnippu ei juuri nyt luovuta keskustelujesi avainta. Avaa iPhonen lukitus ja käynnistä sovellus uudelleen. Mitään ei ole kadonnut.
+chat_shots	Ei kuvakaappauksia keskusteluista
+chat_shade	Peitä keskustelut sovellusvaihtajassa
+net_ask	Android kysyy, ennen kuin sovellus saa tavoittaa kotiverkkosi laitteita. Ilman tätä lupaa sovellus ei löydä tietokonettasi kotona.
+net_state_offline	Ei internetiä, kesto %s. Pelit jatkuvat.
+net_good	Tietokone oli ilman verkkoa, mutta kaikki on hyvin
+net_good_sub	Pelit eivät edes huomanneet.
+net_partly	Tietokone oli ilman verkkoa, ja Steamiltä jäi jotain väliin
+net_partly_sub	Steam räpäytti silmiään. Sovellus ei.
+net_unsure	Tietokone oli ilman verkkoa, ja Steam vaikenee siitä
+net_unsure_sub	Kaikkea ei voitu tarkistaa.
+net_off_for	Poikki %s
+net_li_games	Käynnissä pysyneitä pelejä: %s
+net_li_time_ok	Peliaika meni perille Steamiin
+net_li_time_wait	Pelejä, joiden peliaikaa Steam ei ole vielä raportoinut: %s
+net_li_time_missing	Peliaikaa, joka ei mennyt perille, minuuttia: %s
+net_li_time_unsure	Pelejä, joiden peliaikaa ei voi tarkistaa: %s
+net_li_time_short	Liian lyhyt peliajan mittaamiseen
+net_li_time_nokey	Peliaikaa ei tarkistettu: ei Steam Web API -avainta
+net_li_ach_ok	Perille menneitä saavutuksia: %s
+net_li_ach_wait	Saavutuksia vielä matkalla: %s
+net_li_ach_missing	Saavutuksia, jotka eivät menneet perille: %s
+net_li_ach_unsure	Saavutuksia, joita ei voi tarkistaa: %s
+net_li_catch_up	Sovellus kuroo puuttuvat kiinni
+net_li_free	Ilmaispaketit odotti ja jatkaa
+net_close	Selvä
+net_checking	Tietokone oli ilman verkkoa. Verrataan Steamiin …
+net_title	Internetkatkos
+net_group	Internet ja IP-osoitteet
+net_read	Merkitse luetuksi
+net_hist	Katkokset tähän mennessä
+net_hist_none	Katkoksia ei ole vielä kirjattu.
+net_hist_count	Katkokset
+net_hist_total	Poikki yhteensä
+net_hist_long	Pisin
+net_hist_off	Tietokone ei juuri nyt kirjaa mitään. Kytkin on tietokoneohjelman asetuksissa kohdassa Välimuisti.
+net_hist_all	Näytä kaikki
+net_res_good	kaikki meni perille
+net_res_partly	jotain puuttui
+net_res_unsure	ei voitu tarkistaa
+net_res_checking	vertailu kesken
+net_ip_title	IP-osoitteet
+net_ip_pc	Tietokone
+net_ip_phone	Tämä puhelin
+net_ip_wifi	Wi-Fi
+net_ip_lan	Verkkokaapeli
+net_ip_home	Kotiverkko
+net_ip_mobile	Mobiilidata
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Muu sovitin
+net_ip_public	Internetissä
+net_ip_hint	”Internetissä” on osoite, jonka verkkosivustot näkevät. VPN:n kanssa se kuuluu VPN-palvelimelle, ei omalle yhteydelle. Muut osoitteet ovat olemassa vain omassa verkossa. Napautus kopioi osoitteen.
+net_ip_none	ei löytynyt
+net_ip_copied	Osoite kopioitu
+net_ip_ask	Selvitä osoite internetissä (kysyy Cloudflarelta)
+net_ip_share	Näytä tämän puhelimen osoitteet tietokoneella
+net_old_pc	Tietokoneohjelman on oltava v2.8.5 tai uudempi.
+pf_title	Menetetyt 100 %%
+pf_hint	Kehittäjä lisää saavutuksia peliin, jonka sait valmiiksi kauan sitten, ja peli putoaa kaikessa hiljaisuudessa alle 100 %%:n. Ohjelma muistaa täydelliset pelisi, vertaa niitä Steamiin ja kertoo, kun niin käy. Web API -avaimella kysytään Steamiltä itseltään; ilman sitä luetaan vain tämän tietokoneen Steam-sovelluksen tiedostoja, joten jotkin muutokset näkyvät myöhässä.
+pf_sum	100 %%:ssa: %1$s, menetetty: %2$s
+pf_none	Yksikään peli ei ole menettänyt 100 %%:aansa. Kehittäjät käyttäytyvät.
+pf_never	Ei ole vielä katsottu. Ensimmäinen katsominen vain merkitsee muistiin, mikä on tänään 100 %%:ssa; kaikesta sen jälkeen ilmoitetaan.
+pf_look	Katso nyt
+pf_looking	Kysytään Steamiltä täydellisistä peleistäsi …
+pf_net	Steam ei vastannut. Yritetään myöhemmin uudelleen.
+pf_hidden	Steam ei näytä lainkaan avattuja saavutuksia. Onko profiili yksityinen? Mitään ei muutettu.
+pf_unlock	Avaa uudelleen
+pf_ask	Anna saavutustilalle: %1$s. Se todella avaa puuttuvat saavutukset Steamissä, heti jos se on käynnissä, muuten kun seuraavan kerran käynnistät sen.
+pf_what_new	Uudet saavutukset
+pf_what_gone	Nollattu
+pf_what_old	Avoinna jo ennen seurantaa
+pf_state_back	Taas 100 %% alkaen %1$s
+pf_state_free	Saavutustilan hoidossa
+pf_state_wait	Odottaa %1$s asti
+pf_state_hand	Odottaa sinua
+pf_checked	Katsottu viimeksi: %1$s
+pf_mute	Ei viestejä tästä pelistä
+pf_unmute	Kerro tästä pelistä taas
+pf_muted	vaiennettu
+hide_title	Piilotetut pelit
+hide_btn	Piilota peli
+hide_back	Näytä taas
+hide_back_all	Näytä kaikki taas
+hide_none	Yhtään peliä ei ole piilotettu.
+hide_count	Piilotettuja: %1$d
+hide_hint	Nämä pelit puuttuvat luetteloista. Ne idlaavat ja lasketaan silti, elleivät tietokoneen asetukset sano muuta.
+nw_title	Peliesi uutiset
+nw_game	Tämän pelin uutiset
+nw_look	Katso nyt
+nw_read_all	Merkitse kaikki luetuiksi
+nw_unread	Vain lukemattomat
+nw_stars	Vain tähdellä merkityt pelit
+nw_all	Kaikki
+nw_patch	Päivitystiedot
+nw_news	Uutiset
+nw_press	Lehdistö
+nw_web	Avaa Steamissä
+nw_star	Anna tälle pelille tähti
+nw_unstar	Ota tähti pois
+nw_mark_read	Merkitse luetuksi
+nw_mark_unread	Merkitse lukemattomaksi
+nw_sum	Julkaisuja: %1$s, lukematta: %2$s
+nw_progress	Tähän mennessä kysyttyjä pelejä: %1$s / %2$s
+nw_reading	Kysytään Steamiltä: %1$s / %2$s …
+nw_empty	Täällä ei ole vielä mitään. Suuri kirjasto tarvitsee päivän tai kaksi, ennen kuin jokaista peliä on kysytty kerran. ”Katso nyt” aloittaa peleistä, joita pelaat.
+nw_none	Steamillä ei ole uutisia tästä pelistä.
+nw_loading	Ladataan tekstiä …
+nw_no_text	Tälle julkaisulle ei ole tekstiä täällä. Steamin sivu näyttää sen.
+nw_cut	Julkaisu on pidempi. Loput ovat Steamissä.
+nw_err_net	Steamiin ei saada yhteyttä, yritetään myöhemmin uudelleen
+nw_err_busy	Steam ei tällä hetkellä vastaa, ohjelma odottaa jonkin aikaa
+nw_err_changed	Steam vastaa toisin kuin odotettiin
+sp_sale	Tavaraluettelon myyminen
+sp_state	%1$s / %2$s asetettu myyntiin
+sp_next	seuraava %1$s kuluttua
+sp_rest	pitää taukoa, jatkuu %1$s kuluttua
+sp_full	odottaa sinua: %1$s myynti-ilmoitusta vahvistettavana Steam-sovelluksessa, jatkuu, kun niitä on alle %2$s
+sp_held	tauolla
+sp_left	jäljellä noin %1$s
+sp_hold	Keskeytä
+sp_go_on	Jatka
+sp_every	yksi %1$s sekunnin välein
+sp_title	Nopeus
+iv_title	Näkymätön kavereille
+iv_show	Näytä minut nyt
+iv_hide	Piilota minut taas
+iv_unsure	(Steam ei vahvista sitä.)
+iv_st_idle	Valmiina: tilasi vaihtuu heti, kun jotain idlataan.
+iv_st_busy	Tilaasi vaihdetaan …
+iv_st_hidden	Piilossa kavereiltasi. Steam-tila: %1$s.
+iv_st_back	Vanha palaa %1$s s:n kuluttua.
+iv_st_skip	Näyt, kunnes tämä ajo on ohi. Sen jälkeen sinut piilotetaan taas.
+iv_why_unknown	Steam ei kerro nykyistä tilaasi, joten mitään ei piilotettu: kukaan ei voisi palauttaa sitä. Valitse kiinteä tila, joka tulee sen jälkeen.
+iv_why_refused	Steam ei hyväksynyt tilaa. Kaverisi saattavat nähdä pelit.
+iv_why_open	Steamiin ei saatu yhteyttä tilasi vaihtamiseksi. Kaverisi saattavat nähdä pelit.
+iv_why_stuck	Steam-tilaasi ei voitu palauttaa. Valitse kaverilistalla itse %1$s.
+iv_s_invisible	Näkymätön
+iv_s_offline	Offline-tilassa
+iv_s_online	Online-tilassa
+iv_s_away	Poissa
+iv_s_busy	Varattu
+pay_title	Maksetut hinnat
+pay_hint	Lukee oman ostohistoriasi Steamistä, jotta tuntihinta lasketaan siitä, mitä todella maksoit. Se vaatii verkkokirjautumisen (sessionid ja steamLoginSecure). Ohjelma vain lukee: se ei koskaan osta tai palauta mitään, ja lista pysyy tällä tietokoneella.
+pay_never	Ostohistoriaa ei ole vielä luettu.
+pay_look	Lue ostohistoria
+pay_looking	Luetaan ostohistoriaa …
+pay_sum	%1$s käytetty · hinta tiedossa %2$s pelistä
+pay_refunded	%1$s hyvitetty
+pay_per_hour	%1$s pelattua tuntia kohti
+pay_unknown	%1$s nimeä ilman vastaavaa peliä
+pay_err_login	Steam ei tunnista verkkokirjautumista. Kirjaudu uudelleen Asetuksissa (sessionid ja steamLoginSecure).
+pay_err_page	Steamin sivu näyttää erilaiselta kuin odotettiin. Tähän mennessä luetut ostot säilyvät.
+pay_err_net	Steam ei vastannut. Ohjelma yrittää myöhemmin uudelleen.
+pay_err_other	Verkkokirjautuminen kuuluu eri Steam-tilille kuin tämä kirjasto.
+pay_refundable	Hyvitettävissä
+pay_state_until	Hyvitys mahdollinen %1$s asti
+pay_state_back	Hyvitetty
+pay_state_unknown	Peliä ei löytynyt
+pay_state_none	Ei minun pelini
+pay_state_extra	Lisä peliin %1$s
+pay_kind_gift	Lahja jollekulle
+pay_kind_ingame	Ostettu pelin sisällä
+pay_checked	Katsottu viimeksi: %1$s
+pay_phone	Silloin tieto ostoistasi ja niiden hinnoista kulkee tältä tietokoneelta noihin puhelimiin, vain salattua yhteyttä pitkin. Maksutietoja ei lueta eikä lähetetä.
+cw_title	Korttivahti
+cw_next	Seuraava katsaus: %1$s
+cw_soon	Ensimmäinen katsaus tehdään muutaman minuutin kuluttua.
+cw_none_new	Ei uusia keräilykortteja edellisen katsauksen jälkeen.
+cw_why_play	Käynnistyy heti, kun peliaika ja saavutukset ovat valmiita.
+cw_why_schedule	Odottaa aikataulua.
+cw_why_refund	Odottaa: näistä peleistä voi vielä saada hyvityksen.
+cw_why_few	Odottaa, kunnes %1$s korttia on avoinna.
+cw_why_stopped	Pysäytetty käsin: nämä pelit lepäävät, kunnes kortteja tulee lisää tai käynnistät ne itse.
+cw_checked	Katsottu viimeksi: %1$s
+cw_off	Pois. Voit ottaa sen käyttöön tietokoneen asetuksissa kohdassa Keräilykortit.
+wp_sum	%1$s peliä, %2$s alessa, %3$s sopii
+wp_until	%1$s asti
+wp_today	Tänään: %1$s
+wp_low_ever	Kaikkien aikojen alin hinta: %1$s
+wp_low_seen	Alin nähty hinta %1$s lähtien: %2$s
+wp_col_low	Alin hinta
+wp_set	Toivehinta
+wp_most	Enintään
+wp_cut	Tästä alennuksesta alkaen, %%
+wp_at_low	Alimmassa hinnassaan
+wp_mute	Älä koskaan kerro tästä pelistä
+wp_own_hint	Yksi näistä riittää, 0 tarkoittaa, ettei sitä lasketa. Peli, jolla on oma toive, ei enää noudata kaikkien pelien sääntöjä.
+wp_clear	Poista toive
+wp_silent	hiljaa
+wp_show_all	Kaikki
+wp_show_sale	Alessa
+wp_show_fits	Sopii
+wp_show_own	Oman toiveen kanssa
+wp_title	Toivelista ja tarjoushälytys
+wp_look	Tarkista nyt
+wp_looking	ladataan toivelistaa ja hintoja …
+wp_err_net	Toivelistaa ei voitu ladata (verkko?).
+wp_err_empty	Toivelista on tyhjä tai yksityinen – aseta se julkiseksi kohdassa Steam › Profiili › Tietosuoja tai syötä Web API -avain.
+wp_err_noid	SteamID64:ää ei löytynyt – syötä se Asetuksissa.
+wp_checked	Katsottu viimeksi: %1$s
+wp_phone	Luettelo tulee tietokoneeltasi salatun yhteyden kautta, eikä puhelin säilytä siitä mitään. Mitään ei koskaan osteta.
+sv_title	Pelitallennukset
+sv_off	Automaattiset varmuuskopiot ovat pois päältä. Voit ottaa ne käyttöön tietokoneen asetuksissa.
+sv_show_all	Kaikki
+sv_show_auto	Automaattinen
+sv_show_hand	Käsin
+sv_count	Varmuuskopioita: %1$s, niistä automaattisia: %2$s
+sv_files	Tiedostoja: %1$s
+sv_none	Varmuuskopioita ei vielä ole.
+sv_one	Varmuuskopioi tämä peli nyt
+sv_now	Varmuuskopioi muuttuneet
+sv_running	Varmuuskopioidaan pelitallennuksia …
+sv_waits	Odotetaan, että pelaat jotain.
+sv_cannot	Tässä järjestelmässä Steam ei kerro, mikä peli on käynnissä, joten varmuuskopioita tehdään vain painikkeella.
+sv_result	Varmuuskopioitu: %1$s (%2$s), ennallaan: %3$s
+sv_problems	ongelmia: %1$s
+sv_tag_auto	Automaattinen
+sv_tag_manual	Varmuuskopio
+sv_tag_before	Ennen palautusta
+sv_err_nosteam	Steam-kansiota ei löytynyt.
+sv_playing	Peli on käynnissä. Sen tallennukset varmuuskopioidaan, kun lopetat pelaamisen.
+sv_err_failed	Varmuuskopioita ei voitu lukea tai kirjoittaa. Tietokoneen loki kertoo syyn.
+sv_phone	Tietokoneeltasi tulee vain nimiä, päivämääriä ja kokoja, aina salatun yhteyden kautta, ei koskaan tiedostoa. Varmuuskopion palautat itse tietokoneella.
+sl_title	Steam-taso
+sl_goal	Tavoite
+sl_goal_next	Seuraava taso
+sl_goal_ten	Seuraava täysi kymmen (uusi esittelytila)
+sl_goal_own	Oma taso
+sl_own	Tavoitteeni: taso
+sl_look	Kysy Steamiltä nyt
+sl_prices	Etsi halvempia sarjoja
+sl_reading	Kysytään Steamiltä tasoasi …
+sl_now	Taso %1$s · %2$s XP
+sl_left	%1$s XP tasoon %2$s
+sl_pace	+%1$s XP %2$s päivässä
+sl_when	tällä tahdilla taso %1$s täyttyy %2$s
+sl_gives	Taso %1$s tarkoittaa: %2$s paikkaa enemmän kaverilistalla kuin tasolla 0, esittelytilat: %3$s, lisäkorttipakkoja %4$s %% useammin.
+sl_from	%1$s merkkiä: %2$s XP korteista, %3$s XP kiiltokorteista, %4$s XP kaikesta muusta
+sl_rare	Harvinaisin merkkisi: %1$s, omistajia %2$s
+sl_need	Merkkitasoja puuttuu tasosta %1$s: %2$s
+sl_reached	Taso %1$s on saavutettu.
+sl_plan	Luettelossa: %1$s, niistä %2$s ilman ostoksia. Hinta: %3$s. Näin pääset tasolle %4$s.
+sl_held	Kulutusrajasi päättää luettelon tähän.
+sl_opened	Sarjoja, joiden sivu Steamissä avattiin: %1$s. Ne luetaan uudelleen ennen seuraavaa ostosta, joten mitään ei osteta kahdesti.
+sl_unknown	Sarjoja, joiden hintaa ei tunneta: %1$s. Jokin niistä voi olla halvempi.
+sl_first	Korttejasi ei ole vielä luettu. ”Etsi halvempia sarjoja” tekee sen.
+sl_login	Tie korttien kautta tarvitsee kirjautumisesi Steamin verkkosivustolle tietokoneella (Ilmaispaketit-välilehti).
+sl_free	ei ostettavaa, tee se Steamissä
+sl_old	hinta on vanha
+sl_ask	Hintoja ei vielä tunneta. ”Etsi halvempia sarjoja” hakee ne.
+sl_none	Juuri nyt ei ole merkkiä, josta puuttuisi vain kortteja. Valmiit merkit (korkein taso, useimmiten 5) eivät voi enää nousta. Uusi peli, jossa on keräilykortteja, avaa uuden tien.
+sl_out_dear	Kalliimpia kuin rajasi yhdelle merkkitasolle: %1$s.
+sl_out_drops	Jätetty pois, koska näistä peleistä putoaa vielä ilmaisia kortteja: %1$s. Kerää ne ensin tai poista asetuksissa käytöstä ”Jätä pois pelit, joista putoaa vielä kortteja ilmaiseksi”.
+sl_out_foil	Kiiltomerkkejä, asetuksissa pois käytöstä: %1$s.
+sl_out_level	Oman merkkitasorajasi asetuksissa päättämiä: %1$s.
+sl_out_sale	Kortteja ei ole juuri nyt tarpeeksi myynnissä: %1$s. Katso myöhemmin uudelleen.
+sl_out_skipped	Itse pois jättämiäsi: %1$s.
+sl_err_noid	Ei ole tiedossa, kenen Steam-tili tämä on. Syötä SteamID64:si (Asetukset → Tili).
+sl_err_key	Steam ei hyväksy Web API -avainta.
+sl_err_net	Steam ei vastannut. Ohjelma yrittää myöhemmin uudelleen.
+sl_err_private	Steam ei näytä tälle tilille yhtään merkkiä. Profiilin on oltava julkinen.
+sl_err_nokey	Tähän tarvitaan Steam Web API -avaimesi (Asetukset → Tili).
+ck_title	Steam-tarkistus
+ck_hint	Steam rakentaa joskus sivunsa uudelleen sanaakaan sanomatta, ja silloin jokin tässä ohjelmassa jää tyhjäksi. Tarkistus esittää Steamille jokaisen kysymyksen, jonka ohjelma ylipäätään esittää, ja kertoo, mikä vastaus on muuttunut. Se vain lukee: mitään ei osteta, myydä tai lunasteta.
+ck_look	Tarkista nyt
+ck_copy	Kopioi raportti
+ck_running	Kysytään Steamiltä …
+ck_step	Kysymys %1$s / %2$s: %3$s
+ck_sum_good	%1$s / %2$s vastauksesta on odotetunlaisia
+ck_sum_changed	muuttuneita: %1$s
+ck_sum_trouble	ilman käyttökelpoista vastausta: %1$s
+ck_sum_skipped	ei kysytty: %1$s
+ck_col_uses	Mikä sitä tarvitsee
+ck_col_good	Viimeksi kunnossa
+ck_slow_tag	hidas
+ck_s_new	Ei vielä kysytty
+ck_p_price	Hinnat kaupassa
+ck_p_search	Ilmaisten pelien haku
+ck_p_market	Hinnat kauppapaikalla
+ck_p_library	Pelisi ja niiden tunnit
+ck_p_level	Tasosi ja merkkisi
+ck_p_friends	Kaverilistasi
+ck_p_history	Ostohistoriasi
+ck_p_badges	Merkkisivusi ja korttien putoamiset
+ck_s_ok	Odotetusti
+ck_s_changed	Steam vastaa toisin
+ck_s_down	Steamissä on häiriö
+ck_w_changed	Steam on luultavasti rakentanut jotain uudelleen. Se, mikä tarvitsee tätä vastausta, voi jäädä tyhjäksi ohjelman päivitykseen asti. Kopioitu raportti auttaa korjaamisessa.
+ck_w_down	Häiriö on Steamissä. Varsinkin tiistaisin Steam huoltaa palvelimiaan.
+ck_g_public	Avoinna kaikille
+ck_g_key	Web API -avaimellasi
+ck_g_login	Kirjautumisellasi Steamin verkkosivustolle
+ck_at	Katsottu viimeksi: %1$s
+ck_phone	Sivu näyttää vain, mitkä vastaukset ovat odotetunlaisia, ei koskaan, mitä niissä lukee.
+sh_title	Kuvakaappaukset
+sh_off	Automaattinen kopiointi on pois päältä. Voit ottaa sen käyttöön tietokoneen asetuksissa.
+sh_show_all	Kaikki
+sh_show_open	Ei vielä kopioitu
+sh_show_saved	Kopioitu
+sh_count	Steamissä: %1$s, niistä kopioitu: %2$s
+sh_kept	Poistettu Steamistä, mutta kopio on vielä tallessa: %1$s
+sh_none	Kuvakaappauksia ei vielä ole. Pelissä Steam ottaa sellaisen F12-näppäimellä.
+sh_now	Kopioi uudet kuvat nyt
+sh_running	Kopioidaan kuvakaappauksia …
+sh_result	Kopioitu: %1$s (%2$s)
+sh_problems	ongelmia: %1$s
+sh_sum	Kuvakaappauksia Steamissä: %1$s, kopioitu: %2$s
+sh_err_nosteam	Steam-kansiota ei löytynyt.
+sh_err_account	On epäselvää, mille Steam-tilille kuvat kuuluvat. Syötä SteamID:si asetuksissa.
+sh_on	Tietokoneesi kopioi uudet kuvakaappaukset itsestään.
+sh_err_full	Kopioiden asema on lähes täynnä, joten mitään ei enää kopioida.
+sh_err_failed	Kuvakaappauksia ei voitu kopioida. Tietokoneen loki kertoo syyn.
+sh_phone	Tietokoneeltasi tulee vain nimiä, määriä, päivämääriä ja kokoja. Pienet kuvat voi sallia tietokoneella kohdassa ”Puhelinkaukosäädin”.
+sh_phone_pics	Tietokoneeltasi tulee vain pieniä kuvia salatun yhteyden kautta, eikä tämä puhelin tallenna niitä. Suuret jäävät tietokoneelle.
+sh_no_pics	Tietokoneesi pitää kuvat itsellään. Voit sallia pienet siellä kohdassa ”Puhelinkaukosäädin”.
+rm_title	Vapauta tilaa
+rm_look	Katso nyt
+rm_reading	Luetaan asennettuja pelejä …
+rm_all_drives	Kaikki asemat
+rm_drive	%1$s: vapaana %2$s / %3$s
+rm_need	%1$s puuttuu tavoitteesta %2$s
+rm_fine	minkään ei tarvitse lähteä, %1$s pitäisi olla vapaana
+rm_left	jäänteet: %1$s
+rm_picks	merkittyjä pelejä: %1$s (%2$s)
+rm_short	se on vieläkin %1$s liian vähän
+rm_pick	Voisi lähteä
+rm_never	Älä koskaan ehdota
+rm_again	Ehdota taas
+rm_played	Oikeasti pelattu viimeksi
+rm_hours	Omat tunnit
+rm_backup	Pelitallennuksen varmuuskopio
+rm_backup_none	ei ole
+rm_date_lately	viimeisten 2 viikon aikana
+rm_date_idled	ei tiedossa, idlattu sen jälkeen
+rm_date_none	ei koskaan, tiettävästi
+rm_err_nosteam	Steam-kansiota ei löytynyt.
+rm_err_stopped	Ei ole vielä katsottu.
+rm_show_picks	Ehdotukset
+rm_show_could	Kaikki, mikä voisi lähteä
+rm_show_all	Kaikki asennetut pelit
+rm_keep_tool	Pysyy: Steam tarvitsee sitä
+rm_keep_running	Pysyy: on käynnissä
+rm_keep_updating	Pysyy: päivitetään parhaillaan
+rm_keep_never	Pysyy: sinä päätit niin
+rm_keep_recent	Pysyy: pelattu äskettäin
+rm_keep_fresh	Pysyy: uusi, ei vielä kokeiltu
+rm_keep_hours	Pysyy: paljon omia tunteja
+rm_keep_small	Pysyy: liian pieni auttamaan
+rm_on	Tietokoneesi vahtii asemiaan.
+rm_off	Tietokoneesi ei vahdi asemiaan. Voit ottaa sen käyttöön sen asetuksissa.
+rm_err_failed	Asemia ei voitu lukea. Tietokoneen loki kertoo syyn.
+rm_phone	Tietokoneesi lähettää asemiensa nimet ja vapaan tilan sekä kunkin pelin nimen, koon, omat tunnit, viimeisen pelaamisen ja pelitallennuksen varmuuskopion. Ei kansioita, eikä tämä puhelin tallenna niistä mitään. Pelien asennuksia poistetaan vain tietokoneella, Steamin toimesta.
+dy_title	Pelipäiväkirja
+dy_look	Laske todelliset tunnit uudelleen
+dy_reading	Lasketaan todellisia tunteja …
+dy_failed	Kirjastosi tunteja ei ole vielä täällä. Lataa pelilista tietokoneella ja katso sitten uudelleen.
+dy_off	Päiväkirja on pois päältä, mitään ei merkitä muistiin.
+dy_watch	Tässä järjestelmässä Steam ei kerro, mikä peli on käynnissä, joten pelikertoja ei voi merkitä muistiin. Kirjaston todelliset tunnit toimivat silti.
+dy_now	Käynnissä nyt: %1$s, alkaen %2$s (%3$s)
+dy_since	Päiväkirja alkoi %1$s.
+dy_empty	Et ole pelannut itse mitään tänä aikana.
+dy_sum	Itse pelattu: %1$s
+dy_days	pelipäiviä: %1$s
+dy_most	pisin pelikerta: %1$s
+dy_before	sama aika aiemmin: %1$s
+dy_library	Koko kirjastosi: Steam sanoo %1$s h, siitä %2$s h idlattiin, oikeasti pelatuksi jää %3$s h.
+dy_unknown	Idlausta ennen %1$s ei tunneta, ja se lasketaan pelatuksi.
+dy_sessions	Pelikerrat
+dy_longest	Pisin pelikerta
+dy_last	Viimeksi pelattu
+dy_own	Todelliset tunnit yhteensä
+dy_idled	Siitä idlattu
+dy_steam	Tunnit Steamissä
+dy_played	Pelattu
+dy_period_today	Tänään
+dy_period_week	7 päivää
+dy_period_month	30 päivää
+dy_period_year	Yksi vuosi
+dy_period_all	Kaikki
+dy_show_games	Pelit
+dy_show_days	Päivät
+dy_show_sessions	Pelikerrat
+dy_show_library	Kirjaston todelliset tunnit
+dy_phone	Tietokoneesi lähettää, milloin pelasit mitäkin peliä ja kuinka kauan, sekä kirjastosi tunnit. Tämä puhelin ei tallenna niistä mitään. Pelikertoja voi poistaa vain tietokoneella.
+tr_title	Palkintokaappi
+tr_points	Koko kirjastosi harvinaisimmat saavutukset. Steam kertoo, kuinka monella prosentilla kaikista pelaajista kukin on. Mitä harvinaisempi, sitä enemmän pisteitä: 1 piste, jos se on kaikilla, 100 pistettä kohdalla 1 %%, 1000 pistettä kohdasta 0,1 %% alaspäin.
+tr_look	Kysy Steamiltä nyt
+tr_reading	Kysytään Steamiltä …
+tr_progress	Kysytään Steamiltä: %1$s / %2$s peliä
+tr_at	Tilanne %1$s.
+tr_never	Steamiltä ei ole vielä kysytty.
+tr_sum	Saavutuksia: %1$s · pisteitä: %2$s · pelejä: %3$s · niistä 100 %%: %4$s
+tr_first	enintään %1$s
+tr_step	%1$s–%2$s
+tr_left_out	Valintojen vuoksi pois jätettyjä pelejä: %1$s
+tr_empty	Täällä ei ole vielä mitään.
+tr_own	Vain pelit ilman tämän ohjelman apua
+tr_own_hint	Jättää pois jokaisen pelin, jossa saavutustila on koskaan ollut käynnissä tai jonka se on saanut valmiiksi, sikäli kuin ohjelma muistaa.
+tr_rare	Harvinainen (enintään 5 %%)
+tr_rarest	Harvinaisin
+tr_col_points	Pisteet
+tr_show_rarest	Harvinaisimmat saavutukset
+tr_show_games	Pelit
+tr_show_news	Viimeksi lisätyt
+tr_err_nokey	Tähän tarvitaan Steam Web API -avaimesi (Asetukset → Tili).
+tr_err_noid	Ei ole tiedossa, kenen Steam-tili tämä on. Syötä SteamID64:si (Asetukset → Tili).
+tr_err_nogames	Kirjastoa ei ole vielä ladattu.
+tr_err_key	Steam ei hyväksy Web API -avainta.
+tr_err_net	Steam ei vastannut. Ohjelma yrittää myöhemmin uudelleen.
+tr_err_limit	Steam on saanut toistaiseksi tarpeekseen kysymyksistä. 15 minuutin kuluttua voidaan jatkaa.
+tr_err_changed	Steam vastaa, mutta ei enää kerro, kuinka harvinaisia saavutukset ovat.
+tr_err_private	Steam ei näytä saavutuksia. Aseta Steamin yksityisyysasetuksissa ”Pelin tiedot” julkisiksi.
+tr_phone	Tietokoneesi kysyy Steamiltä ja lähettää luettelon. Tämä puhelin ei tallenna siitä mitään.
+pl_title	Häpeäpino
+pl_look	Laske uudelleen
+pl_reading	Pinoa lasketaan …
+pl_failed	Kirjastosi tunteja ei ole vielä täällä. Lataa pelilista tietokoneella ja katso sitten uudelleen.
+pl_empty	Pino on tyhjä. Joko olet valmis, tai et laske rehellisesti.
+pl_sum	Pelejä pinossa: %1$s, aikaa jäljellä: %2$s
+pl_unknown	ilman tunnettua aikaa: %1$s
+pl_pace	%1$s tunnin viikkotahdilla siihen menee %2$s
+pl_never	nykyistä tahtiasi: ei koskaan
+pl_trend	alkaen %1$s: %2$s peliä
+pl_share	Valmiina: %1$s %%
+pl_no_times	Läpipeluuaikoja ei vielä tunneta. Syötä ilmainen IGDB-avain kirjaston asetuksissa tai napsauta peliä oikealla ja kirjoita sen aika.
+pl_order	Järjestys: %1$s. Sen voi muuttaa asetuksissa.
+pl_own	Omat tunnit
+pl_need	Läpipeluuaika
+pl_left	Aikaa jäljellä
+pl_played	Oikeasti pelattu viimeksi
+pl_mark	Aseta tila …
+pl_date_lately	viimeisten 2 viikon aikana
+pl_date_idled	ei tiedossa, idlattu sen jälkeen
+pl_date_none	ei koskaan, tiettävästi
+pl_order_near	Pisimmällä olevat ensin
+pl_order_short	Vähiten aikaa jäljellä ensin
+pl_order_old	Kauimmin odottaneet ensin
+pl_order_long	Eniten aikaa jäljellä ensin
+pl_show_next	Mitä pelata läpi seuraavaksi
+pl_show_all	Kaikki pelit
+pl_state_new	Ei koskaan koskettu
+pl_state_going	Pelaan parhaillaan
+pl_state_stalled	Jäänyt kesken
+pl_state_done	Pelattu läpi
+pl_state_full	Hallittu
+pl_state_dropped	Luovutettu
+pl_state_endless	Ei lopu koskaan
+pl_state_auto	Päätä automaattisesti
+pl_phone	Tietokoneesi lähettää, mihin peleihin et ole koskaan koskenut tai mitä et ole pelannut loppuun ja kuinka kauan ne kestäisivät. Tämä puhelin ei tallenna siitä mitään.
+dn_title	Steamin lataukset
+dn_look	Katso nyt
+dn_failed	Steamin lataustiedostoja ei voitu lukea.
+dn_none	Kaikki on ajan tasalla, Steamillä ei ole mitään ladattavaa.
+dn_open	Avoinna: %1$s
+dn_of	%1$s / %2$s
+dn_left	vielä %1$s
+dn_off	Kukaan ei pidä latauksia silmällä; se on pois päältä asetuksissa.
+dn_wait	Antaa tilaa Steamin latauksille
+dn_way_on	Idlaus antaa tilaa.
+dn_way_until	Viimeistään klo %1$s.
+dn_way_now	Anna tilaa nyt
+dn_way_stop	Jatka idlausta
+dn_held_now	Steam odottaa, koska jotain on käynnissä.
+dn_rule_yes	Steam saa ladata pelin ollessa käynnissä.
+dn_rule_no	Steam ei lataa pelin ollessa käynnissä. Voit sallia sen Steamissä kohdassa Asetukset, Lataukset.
+dn_rule_hours	Päivityksiä vain klo %1$s–%2$s.
+dn_rule_limit	Steamissä rajoitettu: %1$s.
+dn_done_sum	Valmiina: %1$s · yhteensä %2$s · suurin: %3$s (%4$s)
+dn_done_none	Mitään ei ole valmistunut tämän listan alkamisen jälkeen.
+dn_state_running	Ladataan
+dn_state_unpacking	Asennetaan
+dn_state_held	Pidätelty: jotain on käynnissä
+dn_state_waiting	Odottaa
+dn_state_paused	Keskeytetty Steamissä
+dn_planned	Steamin suunnittelema ajankohta: %1$s
+dn_install	Uusi
+dn_update	Päivitys
+dn_phone	Tietokoneesi lähettää Steamin lataamien ja ladattujen kohteiden nimet ja koot. Tämä puhelin ei tallenna niistä mitään.
+go_title	Ei enää myynnissä
+go_hint	Omistamasi pelit, jotka ovat kadonneet Steamin kaupasta. Ne säilyvät sinulla ja voit pelata niitä edelleen, mutta kukaan muu ei voi enää ostaa niitä sieltä. Steam ei kerro, milloin se tapahtui, joten päivämäärä on päivä, jona tämä ohjelma huomasi sen.
+go_look	Kysy Steamiltä nyt
+go_reading	Kysytään Steamiltä …
+go_progress	Kysytään Steamiltä: %1$s / %2$s peliä
+go_at	Tilanne %1$s.
+go_never	Steamiltä ei ole vielä kysytty.
+go_empty	Täällä ei ole vielä mitään.
+go_sum	Ei enää myynnissä: %1$s / %2$s peliä.
+go_waiting	Puuttuu juuri nyt, toinen katsominen ratkaisee: %1$s.
+go_since	Alkaen
+go_before	ennen %1$s
+go_wish	toivelistallasi
+go_show_all	Kaikki
+go_show_news	Viimeksi huomatut
+go_state_unsold	Ei enää myynnissä
+go_state_page	Kauppasivu poissa
+go_state_region	Ei maassasi
+go_state_back	Taas myynnissä
+go_err_nogames	Kirjastoa ei ole vielä ladattu.
+go_err_net	Steam ei vastannut. Ohjelma yrittää myöhemmin uudelleen.
+go_err_limit	Steam on saanut toistaiseksi tarpeekseen kysymyksistä. 15 minuutin kuluttua voidaan jatkaa.
+go_err_changed	Steamin kauppa ei juuri nyt kerro peleistäsi juuri mitään tai väittää useimpien kadonneen. Se on hyvin todennäköisesti häiriö, joten mitään ei merkitty muistiin.
+go_phone	Tietokoneesi kysyy Steamiltä ja lähettää luettelon. Tämä puhelin ei tallenna siitä mitään.
+ad_title	Peliesi DLC:t
+ad_hint	Näyttää, mitkä DLC:t peleistäsi puuttuvat, mitä ne maksavat tänään ja mitkä ovat alennuksessa. Ohjelma ei koskaan osta mitään; se vain avaa kauppasivun.
+ad_progress	Kysytään Steamiltä: %1$s / %2$s peliä ja DLC:tä
+ad_sum	Puuttuvia DLC:itä: %1$s, pelejä %2$s, niistä alessa %3$s.
+ad_sum_cost	Kaikki yhteensä: %1$s.
+ad_sum_save	Kaikki yhteensä: %1$s, ennen %2$s.
+ad_unsure	Tämä tietokone ei tiedä, mitkä DLC:t omistat, koska Steamin lisenssiluettelo puuttuu. Siksi listalla on myös joitakin, jotka sinulla jo on.
+ad_show_all	Kaikki puuttuvat
+ad_show_sale	Alennuksessa
+ad_show_free	Ilmainen
+ad_show_news	Uusi
+ad_show_games	Pelit
+ad_state_free	ilmainen
+ad_state_soon	julkistettu
+ad_state_off	ei ostettavissa
+ad_have	%1$s / %2$s
+ad_left	Puuttuu
+ad_err_changed	Steamin kauppa ei juuri nyt kerro DLC:istä juuri mitään. Kyse on hyvin todennäköisesti häiriöstä, joten viimeksi tunnettu lista säilyy.
+ln_title	Käynnistysasetukset
+ln_hint	Kaikkien peliesi Steam-käynnistysasetukset yhdellä listalla: lue, muuta ja palauta. Ne ovat vain tällä tietokoneella, joten uusi tietokone aloittaa ilman niitä. Steam kirjoittaa tiedoston itse sulkeutuessaan, joten muutos odottaa, kunnes Steam on suljettu.
+ln_phone	Vain luettavaksi: käynnistysasetukset voivat käynnistää minkä tahansa ohjelman, joten niitä muutetaan vain tietokoneella. Niiden salasanat ja avaimet peitetään, piilotetut pelit jäävät pois.
+ln_look	Lue uudelleen
+ln_reading	Luetaan Steamin tiedostoa …
+ln_at	Tilanne %1$s.
+ln_never	Steamin tiedostoa ei ole vielä luettu.
+ln_empty	Tällä listalla ei ole pelejä.
+ln_sum	%1$s / %2$s pelillä on käynnistysasetuksia
+ln_waits	Odottavia muutoksia: %1$s. Ne kirjoitetaan heti, kun Steam on suljettu.
+ln_waits_hand	Odottavia muutoksia: %1$s. Sulje Steam ja paina sitten ”Kirjoita nyt”.
+ln_will	uusi arvo: %1$s
+ln_will_none	poistetaan
+ln_show_set	Käynnistysasetukset asetettu
+ln_show_planned	Odottaa
+ln_show_odd	Näyttää oudolta
+ln_hint_quote	lainausmerkki on auki
+ln_hint_twice	sana on siinä kahdesti
+ln_hint_command	%%command%% puuttuu
+ln_hint_linux	toimii vain Linuxissa
+ln_err_nosteam	Steam-kansiota ei löytynyt.
+ln_err_noaccount	Kukaan ei ole vielä kirjautunut Steamiin tällä tietokoneella.
+ln_err_nofile	Steamin käynnistysasetusten tiedostoa ei ole tai sitä ei voi lukea.
+ln_err_changed	Steamin tiedosto näyttää erilaiselta kuin odotettiin. Siihen ei koskettu.
+ln_err_write	Steamin tiedostoon ei voitu kirjoittaa. Se on ennallaan, ja muutos odottaa edelleen.
+ln_err_running	Steam on vielä käynnissä. Sulje se ensin, muuten se korvaisi muutoksen.
+pn_title	Pelaajamäärät
+pn_hint	Montako ihmistä eri puolilla maailmaa pelaa pelejäsi tällä hetkellä. Steam kertoo aina vain nykyisen luvun. Tavallinen ja korkein luku tulevat ohjelman omista merkinnöistä, joten ne paranevat päivä päivältä.
+pn_look	Kysy Steamiltä nyt
+pn_reading	Kysytään Steamiltä …
+pn_progress	Kysytään Steamiltä: %1$s / %2$s peliä
+pn_at	Tilanne %1$s.
+pn_never	Steamiltä ei ole vielä kysytty.
+pn_empty	Täällä ei ole vielä mitään.
+pn_sum	Pelaajia juuri nyt: %1$s, %2$s pelissäsi.
+pn_sum_empty	Pelejä ilman ristinsielua: %1$s.
+pn_sum_alone	Pelejä, joissa tietokoneesi on koko yhteisö: %1$s.
+pn_waiting	Kaukana tavallisesta, toinen katsominen ratkaisee: %1$s.
+pn_usual	Tavallisesti
+pn_peak	Korkein nähty
+pn_show_all	Kaikki
+pn_show_news	Viimeksi huomatut
+pn_state_crowd	Täysi sali
+pn_state_alive	Elossa
+pn_state_tiny	Tuskin ketään
+pn_state_alone	Vain sinä
+pn_state_empty	Ei ketään
+pn_state_unknown	Steam ei laske sitä
+pn_state_wake	Heräämässä
+pn_state_fall	Nukahtamassa
+pn_err_nogames	Kirjastoa ei ole vielä ladattu.
+pn_err_net	Steam ei vastannut. Ohjelma yrittää myöhemmin uudelleen.
+pn_err_limit	Steam on saanut toistaiseksi tarpeekseen kysymyksistä. 15 minuutin kuluttua voidaan jatkaa.
+pn_err_changed	Steam vastasi tavalla, jota tämä ohjelma ei ymmärrä. Se yrittää myöhemmin uudelleen.
+pn_phone	Tietokoneesi kysyy Steamiltä ja lähettää luettelon. Tämä puhelin ei tallenna siitä mitään.
+cf_title	Pelitallennukset Steam Cloudissa
+cf_hint	Monet pelit säilyttävät tallennuksiaan Steamin palvelimilla. Täältä näet, mitkä, montako tiedostoa ja kuinka suuria, myös peleistä, joita ei ole asennettu. Ohjelma voi laittaa niistä kopiot kansioon tällä tietokoneella. Se vain lukee: pilvessä ei muuteta, poisteta eikä sinne ladata mitään.
+cf_sum	Pilvessä: %1$s peliä, %2$s tiedostoa, %3$s. Ajantasainen kopio: %4$s.
+cf_progress	Kopioidaan: %1$s / %2$s peliä. %3$s
+cf_now	Kopioi uudet tiedostot nyt
+cf_these	Kopioi tämän pelin tiedostot
+cf_copy	Kopio
+cf_none	ei vielä yhtään
+cf_new	%1$s, muuttunut sen jälkeen
+cf_show_all	Kaikki pelit
+cf_show_open	Ilman ajantasaista kopiota
+cf_show_absent	Ei asennettu
+cf_show_gone	Vain omissa kopioissani
+cf_err_page	Steamin sivu näyttää erilaiselta kuin odotettiin. Mitään ei muutettu.
+cf_err_failed	Jokin meni vikaan kopioitaessa Steam Cloudista. Lisätietoja on tietokoneen lokissa.
+cf_phone	Puhelimet näkevät pelit sekä niiden tiedostojen määrän ja koon, eivät koskaan tiedostonimiä tai sisältöä. Kopiot menevät aina tietokoneelle. Piilotetut pelit jäävät pois.
+jo_title	Pelimuistiinpanot
+jo_hint	Kirjoita muistiin, mihin jäit, anna pelille arvosana ja kerro, oletko valmis sen kanssa. Muistiinpanot pysyvät tämän ohjelman kansiossa, eikä niitä koskaan lähetetä Steamiin.
+jo_empty	Muistiinpanoja ei vielä ole. Valitse ”Kaikki”, poimi peli ja kirjoita ensimmäinen.
+jo_sum	Pelejä, joissa on muistiinpano: %1$s
+jo_sum_rated	arvosteltu: %1$s, keskimäärin %2$s
+jo_show_noted	Muistiinpanolliset
+jo_show_pinned	Kiinnitetyt
+jo_show_rated	Arvioidut
+jo_show_open	Valmis, ei vielä arvosanaa
+jo_text	Mihin jäit? Mitä haluat tehdä seuraavaksi?
+jo_no_rating	Ei arvosanaa
+jo_pin	Kiinnitä ylös
+jo_date	Lisää päivämäärä
+jo_clear	Poista muistiinpano ja arvosana
+jo_letters	%1$s / %2$s merkkiä
+jo_show_all	Kaikki
+jo_note	Muistiinpano
+jo_rating	Arvosana
+jo_at	Muutettu
+jo_state	Tila
+jo_auto	Päätä automaattisesti
+jo_phone	Muistiinpanosi ovat tietokoneellasi. Tämä puhelin näyttää ne eikä tallenna niistä mitään.
+jo_failed	Tietokone ei tallentanut tätä. Tekstisi on vielä täällä: kopioi se ennen kuin avaat muistiinpanon uudelleen.
+jo_demo_1	Lopetin sillalle, jolla on kaksi vartijaa. Seuraavaksi: etsi avain kellarista.
+jo_demo_2	Tallenna ennen pomoa. Olen tosissani.
+jo_demo_3	Pelattu loppuun. Lopussa ei ole mitään järkeä, vuohet olivat mahtavia.
+os_title	Pelit muista kaupoista
+os_hint	Näyttää, mitä omistat Epicissä, GOGissa, Amazonissa ja muualla ja mitkä niistä sinulla on myös Steamissä tai haluat vielä ostaa sieltä. Se lukee vain tämän tietokoneen käynnistinohjelmien tiedostoja: ei kirjautumista, ei internetiä, eikä siellä muuteta mitään.
+os_look	Lue nyt uudelleen
+os_reading	Luetaan käynnistinohjelmien tiedostoja …
+os_at	Tilanne %1$s.
+os_never	Mitään ei ole vielä luettu.
+os_failed	Lukeminen epäonnistui. Vanha luettelo säilyy.
+os_empty	Täällä ei ole vielä mitään.
+os_sum	%1$s peliä muista kaupoista, niistä %2$s myös Steamissä, %3$s Steam-toivelistallasi.
+os_library	kirjastossasi
+os_wish	toivelistallasi
+os_maybe	luultavasti %1$s
+os_here	Asennettu
+os_show_all	Kaikki
+os_show_steam	Myös Steamissä
+os_show_wish	Steam-toivelistalla
+os_show_only	Vain muissa kaupoissa
+os_show_twice	Useassa muussa kaupassa
+os_show_here	Asennetut
+os_state_ok	%1$s peliä
+os_state_missing	ei löytynyt tältä tietokoneelta
+os_state_broken	ei voida juuri nyt lukea, %1$s peliä viime kerralta
+os_phone	Tietokoneesi lukee tiedostot ja lähettää luettelon. Tämä puhelin ei tallenna siitä mitään.
+cp_title	Ohjelmat peleillesi
+cp_hint	Tallennus, äänikeskustelu, modien hallinta: nämä ohjelmat käynnistyvät, kun todella pelaat peliä, ja sulkeutuvat taas, kun olet valmis. Pelkästään idlaavia pelejä ei lasketa. Vain täältä käynnistetyt suljetaan.
+cp_no_watch	Tässä järjestelmässä Steam ei kerro, mikä peli on käynnissä, joten mikään ei käynnisty itsestään. Voit silti käynnistää ohjelmat käsin.
+cp_paused	Pois päältä asetuksissa: mikään ei käynnisty itsestään.
+cp_more	ja %1$s muuta
+cp_games_but	Kaikki pelit paitsi %1$s
+cp_games_none	Peliä ei ole vielä valittu
+cp_after	%1$s s myöhemmin
+cp_state_running	käynnissä
+cp_state_ready	valmis
+cp_state_off	pois
+cp_when_start	Yhdessä pelin kanssa
+cp_when_stop	Pelin jälkeen
+cp_end_leave	Jätä se auki
+cp_end_close	Sulje se kohteliaasti
+cp_end_force	Sulje se, tarvittaessa väkisin
+cp_what_started	käynnistetty
+cp_what_there	oli jo käynnissä
+cp_what_closed	suljettu
+cp_what_forced	suljettu väkisin
+cp_what_stays	ei halunnut sulkeutua
+cp_what_missing	tiedostoa tai kansiota ei löytynyt
+cp_what_denied	järjestelmä ei salli sitä
+cp_what_admin	vaatii järjestelmänvalvojan oikeudet
+cp_what_args	käynnistysasetuksissa on lainausmerkki, jota ei koskaan suljeta
+cp_what_broken	ei käynnistynyt
+cp_games_all	Kaikki pelit
+cp_past	Historia
+cp_state_waiting	odottaa
+cp_state_failed	ei käynnistynyt
+cp_empty	Ei vielä ohjelmia. Ne lisätään tietokoneella kohdassa ”Ohjelmat peleillesi”.
+cp_phone	Tiedostot ja kansiot pysyvät tietokoneellasi. Tämä puhelin voi ottaa ohjelman käyttöön tai pois käytöstä, mutta se ei voi käynnistää sellaista.
+mo_title	Workshop-modit
+mo_hint	Mille modeistasi on päivitys ja mitkä ovat kadonneet Workshopista. Kun modi katoaa sieltä, Steam poistaa sen ennemmin tai myöhemmin myös tältä tietokoneelta. Ohjelma voi sitä ennen kopioida modisi kansioon. Se kopioi vain sen, minkä Steam on jo ladannut, eikä muuta mitään Steamin kansioissa.
+mo_sum	Tällä tietokoneella: %1$s modia %2$s peliin, %3$s. Kadonnut Workshopista: %4$s. Ajantasainen kopio: %5$s.
+mo_progress	Kopioidaan: %1$s / %2$s modia. %3$s
+mo_now	Kopioi uudet modit nyt
+mo_this	Kopioi tämä modi
+mo_web	Workshop-sivu
+mo_none	Tällä tietokoneella ei ole Workshop-modeja. Jotkin vanhemmat pelit pitävät omansa omassa kansiossaan, eikä ohjelma näe niitä.
+mo_show_all	Kaikki modit
+mo_show_gone	Kadonneet
+mo_show_waits	Päivitys ei vielä täällä
+mo_show_fresh	Äskettäin päivitetyt
+mo_show_since	Muuttunut viime pelikertasi jälkeen
+mo_show_left	Vain omissa kopioissani
+mo_state_gone	kadonnut
+mo_state_unsure	ei juuri nyt löydettävissä
+mo_state_lost	kadonnut, myös tältä tietokoneelta
+mo_state_waits	päivitys on, ei vielä täällä
+mo_state_fresh	äskettäin päivitetty
+mo_state_unknown	ei vielä kysytty
+mo_state_ok	ajan tasalla
+mo_state_left	ei enää tilattu
+mo_err_page	Steamin vastaus näyttää erilaiselta kuin odotettiin. Mitään ei muutettu.
+mo_err_doubt	Steam sanoo, että kaikki modisi ovat kadonneet kerralla. Se on hyvin todennäköisesti häiriö, joten lista jäi ennalleen.
+mo_err_nosteam	Steam-kansiota ei löytynyt.
+mo_err_failed	Modien kopioinnissa meni jotain pieleen. Tarkemmat tiedot ovat tietokoneen lokissa.
+mo_phone	Puhelimet näkevät modit tiloineen ja kokoineen, mutta eivät koskaan tämän tietokoneen kansioita. Kopiot päätyvät aina tietokoneelle. Piilotetut pelit pysyvät piilossa.
+road_title	Puhelinkaukosäädin liikkeellä (ilman VPN:ää)
+road_hint	Kotona sovellus puhuu suoraan tietokoneen kanssa. Liikkeellä se käyttää omalla Cloudflare-tililläsi olevaa postilaatikkoa; vain tämä puhelin ja tietokone voivat lukea, mitä sen läpi kulkee.
+road_auto	Valitse itsestään (suositus)
+road_home	Vain suoraan (kotiverkko tai VPN)
+road_only	Vain postilaatikon kautta
+road_none	Ei vielä määritetty tietokoneella: Asetukset → ”Kotona ja liikkeellä”.
+road_ready	Tämä puhelin osaa tien ja saa poistua talosta.
+road_direct	Yhteydessä suoraan.
+road_relay	Yhteydessä postilaatikkosi kautta.
+road_offline	Postilaatikko vastaa, mutta tietokone ei. Se on sammutettu tai ilman internetiä.
+road_key	Tietokoneella on uusi parikoodi. Avaa sovellus kerran kotona tai liitä tietokone uudelleen pariksi.
+road_limit	Postilaatikkosi ilmainen päiväraja on käytetty. Se alkaa alusta keskiyöllä UTC-aikaa.
+road_gone	Postilaatikko on poissa tai se määritettiin uudelleen. Avaa sovellus kerran kotona, niin se tuntee uuden. Tai skannaa tietokoneella QR-koodi ”Kotona ja liikkeellä”.
+ng_title	Peli-ilta
+ng_hint	Rastita, ketkä pelaavat tänä iltana, niin lista näyttää, mitä teillä kaikilla on. Sovellus näkee vain sen, minkä Steam näyttää kaikille, ja kysyy kaupalta peleistä, ei koskaan ihmisistä.
+ng_who	Ketkä pelaavat?
+ng_groups	Tallennetut ryhmät
+ng_save	Tallenna ryhmä
+ng_save_name	Ryhmän nimi
+ng_forget	Poista ryhmä
+ng_find	Etsi kaveri
+ng_pick_one	Rastita vähintään yksi kaveri.
+ng_full	Yli %s kaveria kerralla ei ole mahdollista.
+ng_unknown	Steam ei näytä näiden kaverien pelejä: %s. Heitä ei lasketa tässä mukaan, koska sovellus vain arvailisi.
+ng_kind	Mihin se pystyy
+ng_show	Kenellä se on
+ng_played	Pelattu tähän mennessä
+ng_sort	Järjestys
+ng_no_max	Steam ei kerro, montako ihmistä peliin mahtuu. Vilkaisu kauppasivulle kertoo sen, ennen kuin olette kaikki asentaneet pelin.
+ng_state_all	Kaikilla on se
+ng_state_share	Yksi kappale riittää
+ng_lacks	Puuttuu: %s
+ng_free_game	ilmainen
+ng_sum	Kaikilla on se: %1$s. Yksi kappale riittää: %2$s. Joltakulta se puuttuu: %3$s.
+ng_left	Jätetty pois asetusten rajan vuoksi: %s peliä.
+ng_reading_store	Kysytään kaupalta pelejä: %1$s / %2$s …
+ng_reading_prices	Kysytään kaupalta hintoja: %1$s / %2$s …
+ng_draw	Arvo peli
+ng_drawn	Tänä iltana: %s.
+ng_copy	Kopioi tekstinä
+ng_copied	Lista on leikepöydällä. Liitä se keskusteluusi.
+ng_phone	Tietokoneesi lukee tämän Steamistä, joka näyttää sen kaikille. Tämä puhelin ei tallenna siitä mitään, vain tallennetut ryhmät säilyvät, ja nekin ovat tietokoneella.
+ng_col_hours	Tunnit yhteensä
+ng_col_reviews	Arvostelut
+ng_kind_any	Kaikki moninpelit
+ng_kind_online	Verkossa
+ng_kind_coop	Yhdessä (yhteistyöpeli)
+ng_kind_versus	Toisia vastaan
+ng_kind_couch	Samalla sohvalla
+ng_kind_lan	Lähiverkossa
+ng_show_any	Kaikki, mikä toimii
+ng_show_all	Kaikilla on se
+ng_show_share	Yksi kappale riittää
+ng_show_buy	Joltakulta se puuttuu
+ng_played_any	Uudet ja tutut
+ng_played_new	Uusi kaikille
+ng_played_known	Kaikki tuntevat sen
+ng_sort_played	Eniten yhteisiä tunteja
+ng_sort_fresh	Vähiten pelatut ensin
+ng_sort_liked	Parhaat arvostelut ensin
+ng_sort_name	Nimen mukaan
+ng_sort_price	Halvimmat ensin
+ng_me	minä
+dialect	Murre
+dialects	Murteet
+dialects_hint	Vähän hupia siinä sivussa. Ohjelma ei koskaan ehdota niitä itse.

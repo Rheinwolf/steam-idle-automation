@@ -9,7 +9,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 |---|---|---|
 | `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
 | `steam_id` | auto | je 17-cijferige SteamID64 |
-| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da`; geldt na een herstart (1.4.0) |
+| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi`; geldt na een herstart (1.4.0) |
 | `language_autofetch` | aan | Ontbrekende talen automatisch ophalen. De gekozen taal, een taal die na een update verouderd is en de taal van een telefoon die erom vraagt. Uit: alleen als jij het zegt. (3.6.0) |
 | `setup_show` | `first` | Installatieassistent tonen: `first` (Alleen de eerste keer), `always` (Bij elke start), `never` (Nooit). Hij loopt stap voor stap door de belangrijkste instellingen. Bij het opstarten van de computer en na een update opent hij nooit vanzelf. (2.9.1) |
 | `steam_path` | auto | Steam-map |

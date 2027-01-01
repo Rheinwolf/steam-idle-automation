@@ -9,7 +9,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 |---|---|---|
 | `api_key` | vacío | clave de Steam Web API (opcional, 32 caracteres) |
 | `steam_id` | auto | tu SteamID64 de 17 dígitos |
-| `language` | auto | idioma del programa: vacío = idioma del sistema (si no, inglés), o uno de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da`; se aplica tras reiniciar (1.4.0) |
+| `language` | auto | idioma del programa: vacío = idioma del sistema (si no, inglés), o uno de `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi`; se aplica tras reiniciar (1.4.0) |
 | `language_autofetch` | sí | Descargar automáticamente los idiomas que faltan. El idioma elegido, uno anticuado tras una actualización y el de un teléfono que lo pida. Desactivado: solo cuando tú lo digas. (3.6.0) |
 | `setup_show` | `first` | Mostrar el asistente de configuración: `first` (Solo la primera vez), `always` (En cada inicio), `never` (Nunca). Recorre paso a paso los ajustes más importantes. Nunca se abre solo al arrancar con la computadora ni tras una actualización. (2.9.1) |
 | `steam_path` | auto | Carpeta de Steam |

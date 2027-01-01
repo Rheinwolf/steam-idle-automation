@@ -1,6 +1,6 @@
 # Roadmap
 
-> 🌍 **English** · [Deutsch](i18n/de/ROADMAP.md) · [Français](i18n/fr/ROADMAP.md) · [Español](i18n/es/ROADMAP.md) · [Italiano](i18n/it/ROADMAP.md) · [Português (BR)](i18n/pt-BR/ROADMAP.md) · [Nederlands](i18n/nl/ROADMAP.md) · [Polski](i18n/pl/ROADMAP.md) · [Русский](i18n/ru/ROADMAP.md) · [Українська](i18n/uk/ROADMAP.md) · [Türkçe](i18n/tr/ROADMAP.md) · [日本語](i18n/ja/ROADMAP.md) · [简体中文](i18n/zh-CN/ROADMAP.md) · [繁體中文](i18n/zh-TW/ROADMAP.md) · [한국어](i18n/ko/ROADMAP.md) · [العربية](i18n/ar/ROADMAP.md) · [हिन्दी](i18n/hi/ROADMAP.md) · [Bahasa Indonesia](i18n/id/ROADMAP.md) · [Tiếng Việt](i18n/vi/ROADMAP.md) · [ไทย](i18n/th/ROADMAP.md) · [বাংলা](i18n/bn/ROADMAP.md) · [اردو](i18n/ur/ROADMAP.md) · [Español (Latinoamérica)](i18n/es-419/ROADMAP.md) · [Português (Portugal)](i18n/pt-PT/ROADMAP.md) · [Bahasa Melayu](i18n/ms/ROADMAP.md) · [Čeština](i18n/cs/ROADMAP.md) · [Magyar](i18n/hu/ROADMAP.md) · [Română](i18n/ro/ROADMAP.md) · [Svenska](i18n/sv/ROADMAP.md) · [Ελληνικά](i18n/el/ROADMAP.md) · [Български](i18n/bg/ROADMAP.md) · [Dansk](i18n/da/ROADMAP.md)
+> 🌍 **English** · [Deutsch](i18n/de/ROADMAP.md) · [Français](i18n/fr/ROADMAP.md) · [Español](i18n/es/ROADMAP.md) · [Italiano](i18n/it/ROADMAP.md) · [Português (BR)](i18n/pt-BR/ROADMAP.md) · [Nederlands](i18n/nl/ROADMAP.md) · [Polski](i18n/pl/ROADMAP.md) · [Русский](i18n/ru/ROADMAP.md) · [Українська](i18n/uk/ROADMAP.md) · [Türkçe](i18n/tr/ROADMAP.md) · [日本語](i18n/ja/ROADMAP.md) · [简体中文](i18n/zh-CN/ROADMAP.md) · [繁體中文](i18n/zh-TW/ROADMAP.md) · [한국어](i18n/ko/ROADMAP.md) · [العربية](i18n/ar/ROADMAP.md) · [हिन्दी](i18n/hi/ROADMAP.md) · [Bahasa Indonesia](i18n/id/ROADMAP.md) · [Tiếng Việt](i18n/vi/ROADMAP.md) · [ไทย](i18n/th/ROADMAP.md) · [বাংলা](i18n/bn/ROADMAP.md) · [اردو](i18n/ur/ROADMAP.md) · [Español (Latinoamérica)](i18n/es-419/ROADMAP.md) · [Português (Portugal)](i18n/pt-PT/ROADMAP.md) · [Bahasa Melayu](i18n/ms/ROADMAP.md) · [Čeština](i18n/cs/ROADMAP.md) · [Magyar](i18n/hu/ROADMAP.md) · [Română](i18n/ro/ROADMAP.md) · [Svenska](i18n/sv/ROADMAP.md) · [Ελληνικά](i18n/el/ROADMAP.md) · [Български](i18n/bg/ROADMAP.md) · [Dansk](i18n/da/ROADMAP.md) · [Suomi](i18n/fi/ROADMAP.md)
 
 [← Back to the front page](../README.md)
 
@@ -403,3 +403,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.9.3 | New language: Bulgarian | ✅ |
 | 3.9.4 | The window stays within reach when monitors are switched off and on | ✅ |
 | 3.9.5 | New language: Danish | ✅ |
+| 3.9.6 | New language: Finnish | ✅ |
