@@ -283,7 +283,8 @@ class CacheTable(Part):
             self.page.group_page("cache").parts()["market_history"].delete()
             return
         doc, name = self.doc, plain(self.t("cache_name_" + self.doc))
-        if ask(self.win, self.t("cache_delete_confirm", name=name)):
+        # the whole catalog takes half an hour to come back, so that question says more (v3.8.5)
+        if ask(self.win, self.t("cache_delete_catalog_confirm" if doc == "steam_catalog" else "cache_delete_confirm", name=name)):
             self._empty([doc], lambda _n: self.t("cache_deleted", name=name))
 
     def _delete_all(self) -> None:

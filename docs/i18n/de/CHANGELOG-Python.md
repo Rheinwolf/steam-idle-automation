@@ -4,6 +4,15 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.8.5] – 2027-01-01
+
+### Neu – Zwölf Kleinigkeiten aus dem alten Fenster sind zurück
+- **Erst fragen, dann löschen:** „Login-Profil löschen“ fragt jetzt nach. Und wer den Steam-Katalog löscht, erfährt vorher, dass das Neuladen etwa eine halbe Stunde dauert.
+- **Es macht den Mund auf:** Lassen sich die Einstellungen nicht speichern, bleibt eine Meldung stehen, bis es klappt, und das Programm versucht es jede Minute neu. Im Protokoll steht jetzt, wann ein Durchgang in Standby geht und warum ein Start noch auf Preise oder Durchspielzeiten wartet.
+- **Free Packages:** Schaltest du unter „Typen“ den Punkt „Steam-Store-Suche nutzen“ aus, wird nur deine eingefügte SteamDB-Liste abgearbeitet. Unter der Liste steht, welche Zeilen du gerade siehst.
+- **Erklärungen und eine Taste:** Die Hinweise an den Start-Knöpfen, zu den Sicherungen, in der Store-Suche und über dem Tray-Symbol sind zurück. Die Entf-Taste nimmt ein Spiel aus einer Spielzeitliste, und das Protokoll notiert wieder mehr Änderungen.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Neu – Du stellst ein, wie viele zufällige Pakete nach einer Ablehnung geprüft werden

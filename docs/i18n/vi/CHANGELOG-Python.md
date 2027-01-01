@@ -4,6 +4,15 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.8.5] – 2027-01-01
+
+### Đã thêm – Mười hai điều nhỏ từ cửa sổ cũ đã trở lại
+- **Hỏi trước khi xóa:** “Xóa hồ sơ đăng nhập” giờ sẽ hỏi trước. Và khi bạn xóa danh mục Steam, câu hỏi báo trước rằng tải lại mất khoảng nửa giờ.
+- **Không còn im lặng:** nếu không lưu được cài đặt, một thông báo sẽ ở lại cho đến khi lưu được, và chương trình thử lại mỗi phút. Nhật ký giờ cho biết khi nào một lượt chạy chuyển sang chờ, và vì sao lúc bắt đầu vẫn còn đợi giá hoặc thời gian phá đảo.
+- **Free Packages:** tắt “Dùng tìm kiếm của cửa hàng Steam” trong phần “Loại” thì chỉ danh sách SteamDB bạn đã dán được xử lý. Bên dưới danh sách cho thấy những hàng nào đang ở trên màn hình.
+- **Lời giải thích và một phím:** các gợi ý đã trở lại trên nút bắt đầu, ở phần sao lưu, trong tìm kiếm cửa hàng và phía trên biểu tượng khay. Phím Delete đưa một game ra khỏi danh sách chơi, và nhật ký lại ghi nhiều thay đổi hơn.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Đã thêm – Bạn tự chọn số gói ngẫu nhiên được kiểm tra sau khi bị từ chối

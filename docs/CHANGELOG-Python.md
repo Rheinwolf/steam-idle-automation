@@ -4,6 +4,15 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.8.5] – 2027-01-01
+
+### Added – Twelve small things from the old window are back
+- **It asks before it hurts:** “Clear login profile” now asks first. And if you delete the Steam catalog, the question says beforehand that loading it again takes about half an hour.
+- **It speaks up:** if the settings cannot be saved, a message stays until it works, and the program tries again every minute. The log now says when a run goes into standby, and why a start is still waiting for prices or playthrough times.
+- **Free Packages:** turn off “Use Steam Store search” under “Types”, and only your pasted SteamDB list is worked through. Below the list you see which rows are on the screen.
+- **Explanations and a key:** hints are back on the start buttons, for backups, in the Store search and above the tray icon. The Delete key takes a game out of a playlist, and the log notes more changes again.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Added – You set how many random packages are checked after a refusal

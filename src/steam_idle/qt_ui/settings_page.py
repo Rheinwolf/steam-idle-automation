@@ -57,7 +57,7 @@ class Row(QWidget):
         self.title.setWordWrap(True)
         words.addWidget(self.title)
         if f.hint:
-            words.addWidget(muted(plain(t(f.hint)), self))
+            words.addWidget(muted(plain(t(f.hint_now() if f.hint_now is not None else f.hint)), self))
         lay.addLayout(words, 1)
         self.back = TransparentToolButton(FIF.RETURN, self)
         self.back.setFixedSize(28, 28)

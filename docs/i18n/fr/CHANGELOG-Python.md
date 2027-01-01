@@ -4,6 +4,15 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.8.5] – 2027-01-01
+
+### Nouveau – Douze petites choses de l’ancienne fenêtre sont de retour
+- **Il demande avant d’effacer :** « Effacer le profil de connexion » pose maintenant la question d’abord. Et si tu supprimes le catalogue Steam, la question prévient que le recharger prend environ une demi-heure.
+- **Il ne se tait plus :** si les paramètres ne peuvent pas être enregistrés, un message reste affiché jusqu’à ce que ça marche, et le programme réessaie chaque minute. Le journal dit maintenant quand une session passe en veille et pourquoi un lancement attend encore les prix ou les durées.
+- **Paquets gratuits :** désactive « Utiliser la recherche du Steam Store » sous « Types », et seule ta liste SteamDB collée est traitée. Sous la liste, tu vois quelles lignes sont à l’écran.
+- **Des explications et une touche :** les conseils sont de retour sur les boutons de lancement, pour les sauvegardes, dans la recherche du Store et au-dessus de l’icône de la zone de notification. La touche Suppr retire un jeu d’une liste, et le journal note de nouveau plus de changements.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Nouveau – Vous choisissez combien de paquets au hasard sont testés après un refus

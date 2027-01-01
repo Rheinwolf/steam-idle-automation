@@ -271,7 +271,7 @@ class FreeEngine(ClaimMixin):
     def account_changed(self) -> None:
         """The files belong to another account now: forget what was only known about the last one."""
         with self._lock:
-            self.states, self.imported = {}, []
+            self.states, self.imported, self.store_search = {}, [], True
         steam_login.set_renewable(None)
         self._userdata = None
         self.forget_owned()

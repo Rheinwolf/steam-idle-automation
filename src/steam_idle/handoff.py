@@ -318,15 +318,16 @@ class Handoff:
 FREE_WAIT_MAX = 24 * 3600.0
 
 
-def free_note(rest: Optional[dict], claimed: int = 0, imported: Iterable[int] = ()) -> dict:
+def free_note(rest: Optional[dict], claimed: int = 0, imported: Iterable[int] = (), store: bool = True) -> dict:
     """v1.8.0: what the next program needs to carry on with Free Packages (``Handoff.extra["free"]``).
 
     ``rest``: the wait that is running now, ``{"until": <unix time>, "reason": str, "window": bool}``
     (``window``: the program's own counting ends it, no trial claims), or ``None`` while packages are added.
+    ``store`` (v3.8.5): the Store search is used, not only the pasted list.
     """
     rest = rest or {}
     return {"claimed": int(claimed), "imported": [int(s) for s in imported], "reason": str(rest.get("reason") or ""),
-            "until": round(float(rest.get("until") or 0.0), 1), "window": bool(rest.get("window"))}
+            "until": round(float(rest.get("until") or 0.0), 1), "window": bool(rest.get("window")), "store": bool(store)}
 
 
 def read_free_note(extra: dict, now: Optional[float] = None) -> Optional[dict]:
@@ -337,7 +338,8 @@ def read_free_note(extra: dict, now: Optional[float] = None) -> Optional[dict]:
     now = time.time() if now is None else now
     try:
         imported = raw.get("imported")
-        note = free_note(raw, raw.get("claimed") or 0, imported if isinstance(imported, list) else ())
+        note = free_note(raw, raw.get("claimed") or 0, imported if isinstance(imported, list) else (),
+                         raw.get("store", True))
     except (TypeError, ValueError, OverflowError):
         return free_note(None)
     if not now < note["until"] <= now + FREE_WAIT_MAX:

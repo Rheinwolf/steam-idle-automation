@@ -411,11 +411,12 @@ class CarryOnTests(FreeEngineCase):
         self.assertIsNone(self.engine.rest)
 
     def test_the_rest_of_the_break_is_sat_out(self) -> None:
-        note = {"until": time.time() + 0.8, "reason": "limit", "window": True, "claimed": 5, "imported": [77]}
+        note = {"until": time.time() + 0.8, "reason": "limit", "window": True, "claimed": 5, "imported": [77], "store": False}
         begin = time.monotonic()
         self.assertEqual(self.engine.carry_on(note), "")
         self.assertEqual(self.engine.baton(), {**note, "until": round(note["until"], 1)})   # a second update at once
         self.assertEqual(self.engine.status.claimed, 5)
+        self.assertFalse(self.engine.store_search)          # v3.8.5: only the pasted list
         self.assertTrue(wait_for(lambda: self.batches))
         self.assertGreaterEqual(self.batches[0] - begin, 0.7)
 

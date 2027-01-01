@@ -392,3 +392,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.8.2 | Nowy język: hiszpański (Ameryka Łacińska) | ✅ |
 | 3.8.3 | Jeden odrzucony pakiet nie wstrzymuje już wszystkich innych darmowych pakietów | ✅ |
 | 3.8.4 | Sam ustawiasz, ile losowych pakietów sprawdzić po odmowie | ✅ |
+| 3.8.5 | Wraca dwanaście drobiazgów ze starego okna | ✅ |

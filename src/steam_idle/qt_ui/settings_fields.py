@@ -44,6 +44,7 @@ class Field:
     check: Optional[Callable[[str], bool]] = None    # is this text allowed?
     clean: Optional[Callable[[str], Any]] = None     # text -> value
     words: tuple = ()                       # more text keys the search looks through
+    hint_now: Optional[Callable[[], str]] = None     # v3.8.5: picks the hint when the page is built, see ``hint``
 
     @property
     def text(self) -> str:
@@ -603,6 +604,12 @@ def _shuffles(s: Settings) -> bool:
     return s.font_shuffle
 
 
+def _close_hint() -> str:
+    """Some Linux desktops have no place for an icon next to the clock."""
+    from PySide6.QtWidgets import QSystemTrayIcon
+    return "close_action_hint" if QSystemTrayIcon.isSystemTrayAvailable() else "close_action_hint_notray"
+
+
 GROUPS: tuple[Group, ...] = (
     Group("account", "group_account", "PEOPLE", (
         Section(items=(
@@ -615,7 +622,7 @@ GROUPS: tuple[Group, ...] = (
         Section("free_group_session", (
             Part("steam_login", ("free_mini_login_long_btn", "free_verify_btn", "free_clear_profile_btn")),
             switch("free_save_cookies", hint="free_cookie_note"),
-        )),
+        ), "free_mini_login_hint"),
         Section(items=(
             Field("free_sessionid", SECRET, clean=str.strip),
             Field("free_steam_login_secure", SECRET, clean=str.strip),
@@ -1670,7 +1677,7 @@ GROUPS: tuple[Group, ...] = (
     Group("program", "set_general", "APPLICATION", (
         Section(items=(
             choice("close_action", _pairs("close_action_", cfg.CLOSE_ACTIONS), "close_action_label",
-                   hint="close_action_hint"),
+                   hint="close_action_hint", hint_now=_close_hint),
             switch("minimize_to_tray"),
             switch("remember_window"),
             switch("tray_always", hint="tray_always_hint"),

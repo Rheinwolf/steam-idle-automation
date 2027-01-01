@@ -4,6 +4,15 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.8.5] – 2027-01-01
+
+### Ditambahkan – Dua belas hal kecil dari jendela lama kembali
+- **Bertanya sebelum menghapus:** “Hapus profil login” kini bertanya dulu. Dan kalau kamu menghapus katalog Steam, pertanyaannya memberi tahu bahwa memuatnya lagi butuh sekitar setengah jam.
+- **Tidak diam lagi:** kalau pengaturan tidak bisa disimpan, sebuah pesan tetap tampil sampai berhasil, dan program mencoba lagi setiap menit. Log kini mencatat kapan sebuah proses masuk siaga dan mengapa start masih menunggu harga atau waktu tamat.
+- **Free Packages:** matikan “Pakai pencarian toko Steam” di bawah “Jenis”, maka hanya daftar SteamDB yang kamu tempel yang dikerjakan. Di bawah daftar terlihat baris mana yang ada di layar.
+- **Penjelasan dan satu tombol:** petunjuk kembali ada di tombol mulai, di cadangan, di pencarian toko, dan di atas ikon tray. Tombol Delete mengeluarkan game dari daftar main, dan log kembali mencatat lebih banyak perubahan.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Ditambahkan – Anda menentukan berapa paket acak yang diuji setelah penolakan

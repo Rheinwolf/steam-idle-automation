@@ -230,7 +230,8 @@ class SavesPage(QWidget):
         self.panel_btn.toggled.connect(self._panel_toggled)
         top.addWidget(self.panel_btn)
         root.addLayout(top)
-        root.addWidget(self._caption(t("svt_hint")))
+        self.about = self._caption("")
+        root.addWidget(self.about)
 
         row = QHBoxLayout()
         row.setSpacing(8)
@@ -367,6 +368,7 @@ class SavesPage(QWidget):
     def set_tab(self, tab: str) -> None:
         self.tab = tab
         self.tabs.setCurrentItem(tab)
+        self.about.setText(self.t("svt_hint" if tab == GAMES else "save_hint"))
         self.games.setVisible(tab == GAMES)
         self.backups.setVisible(tab == BACKUPS)
         for name, bar in self.bars.items():

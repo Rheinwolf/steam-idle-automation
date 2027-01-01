@@ -162,7 +162,7 @@ class StorePage(QWidget):
         row.addWidget(self.search_btn)
         row.addWidget(self._button(FIF.CANCEL, "ss_reset", self.reset))
         root.addLayout(row)
-        root.addWidget(self._caption(t("ss_line_hint")))
+        root.addWidget(self._caption(t("ss_hint") + "\n" + t("ss_line_hint")))
 
         row = QHBoxLayout()
         row.setSpacing(8)

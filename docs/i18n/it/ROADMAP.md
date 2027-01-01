@@ -392,3 +392,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.8.2 | Nuova lingua: spagnolo (America Latina) | ✅ |
 | 3.8.3 | Un pacchetto rifiutato non blocca più tutti gli altri pacchetti gratuiti | ✅ |
 | 3.8.4 | Scegli tu quanti pacchetti a caso vengono provati dopo un rifiuto | ✅ |
+| 3.8.5 | Dodici piccole cose della vecchia finestra sono tornate | ✅ |

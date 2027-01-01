@@ -601,13 +601,19 @@ def price_options(settings: Any) -> tuple[str, float, float]:
 
 def waits(settings: Any) -> bool:
     """It is still missing."""
+    return bool(missing(settings))
+
+
+def missing(settings: Any) -> str:
+    """What is still missing (v3.8.5): "price", "beat" (playthrough times) or "". Prices first, they take longest."""
     plan = active(settings)
     if plan is None:
-        return False
+        return ""
     blocks = _worked_blocks(settings)
     if _needs(blocks)[0] and (pl.groups() is None or _grouped != (plan["unknown"], plan["family"])):
-        return True
-    return any(key not in _targets for key in map(_target_key, blocks) if key is not None)
+        return "price"
+    kinds = {key[0] for key in map(_target_key, blocks) if key is not None and key not in _targets}
+    return "price" if "price" in kinds else "beat" if kinds else ""
 
 
 def compute(settings: Any, games: Iterable[Any], prices: Callable[[str], Mapping[int, Any]], own: Callable[[], Mapping[int, float]],

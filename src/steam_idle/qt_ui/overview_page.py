@@ -74,6 +74,7 @@ class RunButton(PrimaryPushButton):
         super().__init__(page)
         t = page.win.t
         self.texts = (plain(t("tray_start_" + mode)), plain(t("tray_stop_" + mode)))
+        self.setToolTip(t("start_hint" if mode == PLAYTIME else "start_hint_ach"))
         self.on: Optional[bool] = None
         self.show_state(False)
 
@@ -231,6 +232,7 @@ class OverviewPage(QWidget):
         self._tab_of = {mode: list_start.tab(s, mode) for mode in (PLAYTIME, ACHIEVEMENTS)}
         bar.addWidget(self.tabs)
         self.retry_btn = PushButton(FIF.UPDATE, t("ach_retry_menu_all", n=0), self)
+        self.retry_btn.setToolTip(t("ach_retry_menu_hint"))
         self.retry_btn.clicked.connect(lambda: self.retry_protected())
         bar.addWidget(self.retry_btn)
         self.dlc_btn = PushButton(FIF.APPLICATION, t("dlcs_btn", n=0), self)

@@ -392,3 +392,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.8.2 | Yeni dil: İspanyolca (Latin Amerika) | ✅ |
 | 3.8.3 | Reddedilen tek bir paket artık diğer tüm ücretsiz paketleri bekletmiyor | ✅ |
 | 3.8.4 | Bir retten sonra kaç rastgele paketin deneneceğini siz ayarlıyorsunuz | ✅ |
+| 3.8.5 | Eski pencereden on iki küçük şey geri döndü | ✅ |

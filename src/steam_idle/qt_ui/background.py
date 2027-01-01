@@ -111,6 +111,10 @@ class TrayPanel(QWidget):
         row.addWidget(self.open_btn, 1)
         row.addWidget(self.quit_btn, 1)
         lay.addLayout(row)
+        self.hint = CaptionLabel(t("tray_panel_hint"), self)        # v3.8.5
+        self.hint.setWordWrap(True)
+        self.hint.setTextColor("#606060", "#a5a5a5")
+        lay.addWidget(self.hint)
 
     def paintEvent(self, _e) -> None:  # noqa: N802
         p = QPainter(self)

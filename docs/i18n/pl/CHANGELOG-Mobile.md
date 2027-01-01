@@ -4,6 +4,10 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.8.5] – 2027-01-01
+
+Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
+
 ## [3.8.4] – 2027-01-01
 
 Brak własnych zmian. Ta wersja zmienia tylko aplikację na komputer.
