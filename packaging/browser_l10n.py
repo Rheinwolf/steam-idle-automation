@@ -2502,6 +2502,105 @@ Was du nach Gebüüre überchunnsch
 Was de Chäufer zalt
 Marke erscht ab dem Betrag
 Dialäkt""",
+    "es_419": """Muestra en las páginas de Steam lo que Steam Idle Automation sabe de un juego en tu PC, y lo inicia o detiene.
+En marcha
+En espera
+Objetivo alcanzado
+Excluido
+Horas
+Logros
+Iniciar
+Detener
+En tu lista gratuita, aún sin añadir
+Añadido por tu lista gratuita
+Aún sin conectar. Haz clic en el ícono de la extensión, arriba en el navegador.
+El programa no responde. ¿Está abierto y tiene la extensión del navegador activada en sus ajustes?
+La clave no es correcta. Copia otra vez el código de conexión del programa.
+Demasiadas claves incorrectas. Espera un minuto.
+El programa solo deja mirar a la extensión. Puedes cambiarlo en sus ajustes.
+Excluiste este juego en el programa.
+El programa no tiene este juego en su biblioteca.
+No funcionó. El registro del programa dice más.
+Eso no es un código de conexión. Se parece a 8767:siab_…
+El navegador no permitió la conexión. Presiona “Conectar” otra vez y acepta.
+Código de conexión
+En el programa: Ajustes, “Extensión del navegador”, “Copiar”.
+Conectar
+Desconectar
+Conectada con la versión $1
+Tiempo de juego
+Iniciar todos
+Detener todos
+En marcha ahora
+No hay nada en marcha.
+Listo en
+Recargar la biblioteca
+Ajustes
+Dónde
+En las páginas de juegos de la tienda
+En las páginas de la comunidad y de tarjetas
+Pequeñas marcas en las imágenes de listas y búsqueda
+Qué se muestra
+Barra de progreso
+Botón para iniciar y detener
+Si el juego está en la lista gratuita
+Avanzado
+Lugar del cuadro
+En la página
+Esquina inferior derecha
+Esquina inferior izquierda
+Ocultar el cuadro al alcanzar el objetivo
+Preguntar antes de detener
+Consultar al programa cada … segundos
+Número en el ícono
+Juegos en marcha
+Juegos pendientes
+Ninguno
+Marcas en listas para
+Todos los juegos
+Juegos sin terminar
+¿Detener de verdad?
+En pausa
+Guardado
+Precio
+Precio más bajo
+El más bajo visto aquí desde el $1
+Ahora a su precio más bajo
+$1 por encima del precio más bajo
+Precio y precio más bajo en la tienda
+Precios también de los juegos que tienes
+Resaltar hasta un … % por encima del precio más bajo
+En el mercado
+Recibes tras las comisiones
+Tienes
+Últimos 30 días
+Último año
+Rango en el último año
+Vendidos en 24 horas
+Artículos en tu inventario
+Valor tras las comisiones
+Artículos sin precio
+El programa está leyendo las tarjetas…
+Steam pide una pausa. Sigue en $1 min.
+Steam pide una pausa. Inténtalo de nuevo en unos minutos.
+El programa no inició sesión en la web de Steam.
+Steam no indica ninguna insignia con tarjetas para este juego.
+Obtener precios de las tarjetas
+Falta para el nivel $1
+nada, tienes todas las tarjetas
+Falta hasta el nivel $1
+Tarjetas que nadie vende ahora mismo
+Tarjetas que faltan
+Abrir la página de compra de Steam
+Valor de mercado del artículo cuya página está abierta
+Pequeñas marcas con el valor en los artículos del mercado y del inventario
+Valor de tu inventario en la página del inventario
+Lo que cuestan las tarjetas que faltan, en las páginas de insignias
+Importe en las marcas
+Lo que recibes tras las comisiones
+Lo que paga el comprador
+Marcas solo a partir de este importe
+Dialectos""",
 }
 
 

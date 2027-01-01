@@ -25,17 +25,24 @@ object Texts {
         load(context)
     }
 
+    /** Where Spanish is the one of Latin America. */
+    private val latin = setOf("419", "AR", "BO", "BR", "BZ", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE")
+
+    /** What the app calls the language of [locale]: some are not the same in every country. */
+    fun code(locale: Locale): String = when (locale.language) {
+        "pt" -> "pt-BR"
+        "es" -> if (locale.country in latin) "es-419" else "es"
+        "in" -> "id" // Android's old name for Indonesian
+        "zh" -> if (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN"
+        else -> locale.language
+    }
+
     fun load(context: Context, locale: Locale = Locale.getDefault(), dialect: String = dialect(context)) {
         fun read(tag: String) = context.assets.open("strings/$tag.tsv").bufferedReader().useLines { lines ->
             lines.mapNotNull { l -> l.split('\t', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
         }
         val known = context.assets.list("strings").orEmpty().map { it.removeSuffix(".tsv") }
-        val phone = when (locale.language) {
-            "pt" -> "pt-BR"
-            "in" -> "id" // Android's old name for Indonesian
-            "zh" -> if (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN"
-            else -> locale.language
-        }
+        val phone = code(locale)
         dialects = if ("dialects.txt" !in known) emptyMap() else context.assets.open("strings/dialects.txt").bufferedReader().useLines { lines ->
             lines.map { it.split('\t') }.filter { it.size == 3 && it[0] in known }.associate { (code, of, name) -> code to Dialect(name, of) }
         }

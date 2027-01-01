@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "mobile" / "shared" / "strings"
 APPLE = ROOT / "mobile" / "ios-native" / "Localized"
 ANDROID = ROOT / "mobile" / "android-native" / "app" / "src" / "main" / "res"
-ANDROID_LANG = {"id": "in", "pt-BR": "pt-rBR", "zh-CN": "zh-rCN", "zh-TW": "zh-rTW"}
+ANDROID_LANG = {"es-419": "b+es+419", "id": "in", "pt-BR": "pt-rBR", "zh-CN": "zh-rCN", "zh-TW": "zh-rTW"}
 ANDROID_KEYS = {"widget_info": "w_text"}  # name of the resource: key of the text
 APPLE_LANG = {"zh-CN": "zh-Hans", "zh-TW": "zh-Hant"}
 # keys the system shows by itself, plus everything that starts with one of these (App Intents, widgets and their settings)

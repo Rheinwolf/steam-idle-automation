@@ -285,7 +285,7 @@ def furnish(discord: Discord, wait: int = 0) -> None:
                                                     for name in ("help", "bugs", "ideas")})
     optional("spam protection", lambda: protect(discord, gid, team))
     optional("welcome screen", lambda: discord("PATCH", f"/guilds/{gid}/welcome-screen", {
-        "enabled": True, "description": "Steam Idle Automation: help, ideas and every new version, in 22 languages.",
+        "enabled": True, "description": f"Steam Idle Automation: help, ideas and every new version, in {len(LANGUAGES)} languages.",
         "welcome_channels": [{"channel_id": places[MAIN, name], "description": text, "emoji_name": emoji}
                              for name, text, emoji in ((ENGLISH.rules, "Rules", "📜"), (ENGLISH.news, "What is new", "🚀"),
                                                        ("screenshots", "Show your hours", "📸"))]}))

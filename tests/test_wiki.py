@@ -1,4 +1,4 @@
-"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 22 languages, no broken wiki links.
+"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 23 languages, no broken wiki links.
 
 Only <lang>-Dialects.md stands alone: a language with dialects explains them in its own words, no other language has that page."""
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 LANGS = ["de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr",
-         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur"]
+         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419"]
 # Markdown links without a scheme, anchor or file extension are wiki page links.
 LINK = re.compile(r"\]\(([^)\s#:]+)(?:#[^)]*)?\)")
 
@@ -47,7 +47,7 @@ class WikiTest(unittest.TestCase):
         for lang in LANGS:
             for path in WIKI.glob(f"{lang}-*.md"):
                 base = path.stem[len(lang) + 1:]
-                if base == "Dialects":
+                if base == "Dialects" or lang == "es" and base.startswith("419-"):
                     continue
                 with self.subTest(file=str(path.relative_to(WIKI))):
                     self.assertIn(base, known, "translation without an English page")

@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	Tus PC
+pcs_empty	Aún no hay ninguna PC vinculada. En tu PC abre Ajustes → Control del celular, actívalo y escanea el código QR.
+add_pc	Añadir PC
+pair_title	Vincular una PC
+pair_scan	Escanear código QR
+pair_or_manual	…o escríbelo a mano
+pair_link	Enlace de la PC (http://…/?t=…)
+pair_host	Dirección (IP o nombre)
+pair_port	Puerto
+pair_code	Código de vinculación
+pair_connect	Conectar
+pair_checking	Comprobando…
+pair_tailscale	¿Este celular no está en la Wi-Fi de la PC o estorba una VPN? En la PC abre Ajustes → Control remoto → “En casa y fuera” y escanea ese código QR. Hace falta el buzón en tu cuenta de Cloudflare. Con Tailscale en ambos dispositivos también sirve la dirección 100.x de la PC.
+err_offline	No se puede llegar a la PC. ¿Está encendida y en la misma red? Fuera de casa hace falta el buzón o Tailscale.
+err_vpn	La PC no responde y en este celular hay una VPN activa. Una VPN suele bloquear el camino a la PC en tu propia Wi-Fi. Qué ayuda: elige “En casa y fuera” en la PC y escanea ese código QR, o permite las conexiones de red local (LAN) en la app de VPN, o pausa la VPN mientras vinculas. La causa también puede ser una VPN en la PC.
+err_invite	Este código QR ya no es válido. Crea uno nuevo en la PC.
+err_auth	Código de vinculación incorrecto. Vuelve a vincular la PC.
+err_locked	Demasiados códigos erróneos. Espera un minuto e inténtalo de nuevo.
+err_api	Esta PC usa una versión más nueva del control remoto. Actualiza esta app.
+err_server	La PC responde: %1$s
+err_link	Eso no parece un enlace de vinculación ni una dirección.
+err_scan	El escáner no está disponible. Escribe el enlace o el código a mano.
+tab_home	Resumen
+tab_lists	Listas
+tab_log	Registro
+tab_settings	Ajustes
+sec_playtime	Tiempo de juego
+sec_achievements	Logros
+sec_free	Paquetes gratis
+sec_library	Biblioteca
+state_live	en marcha
+state_standby	en espera
+state_idle	detenido
+k_active	Activos
+k_open	Pendientes
+k_eta	Restante
+k_eta_now	Juegos actuales
+k_eta_all	Con todos los paquetes gratis
+k_eta_new	Paquetes gratis que aún faltan por llegar: unos %1$s.
+k_waiting	En espera
+k_claimed	Obtenidos
+k_session	Esta sesión
+progress_done	%1$d %% · %2$d de %3$d hechos
+ach_progress	%1$d / %2$d desbloqueados
+start	Iniciar
+stop	Detener
+reload_library	Recargar biblioteca
+lib_titles	%1$d títulos
+lib_loading	cargando…
+lib_source	Fuente: %1$s
+free_no_session	El inicio de sesión de Steam aún no está configurado en la PC.
+free_pause_until	hasta las %1$s
+active_title	En marcha ahora
+nothing_running	Ahora mismo no hay nada en marcha.
+ach_confirm_title	¿Desbloquear logros?
+ach_confirm_text	Esto desbloquea logros reales en tu cuenta de Steam. No se puede deshacer.
+ach_confirm_ok	Desbloquear
+cancel	Cancelar
+f_all	Todos
+f_running	En marcha
+f_open	Pendientes
+f_done	Hechos
+f_checked	Revisados
+f_skipped	Omitidos
+f_waiting	En espera
+f_claimed	Obtenidos
+f_cooldown	Enfriamiento
+search_hint	Nombre o ID de app
+load_more	Cargar más
+list_count	%1$d entradas
+st_running	en marcha
+st_queued	en cola
+st_done	hecho
+st_excluded	excluido
+st_waiting	en espera
+st_claiming	obteniendo
+st_cooldown	enfriamiento
+st_claimed	obtenido
+st_skipped	omitido
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d logros
+slots	Juegos a la vez
+notifications	Notificaciones
+notifications_text	Consulta esta PC cada 15 minutos aprox. y te avisa cuando algo termina o se detiene.
+forget_pc	Quitar esta PC
+forget_confirm	¿Quitar %1$s de este celular? Puedes volver a vincularlo cuando quieras.
+remove	Quitar
+offline_banner	Conexión perdida – reintentando…
+sent	Enviado
+game_toggle	Iniciar o detener este juego
+about	Información
+app_version	Versión de la app %1$s · API remota v1
+pc_program	Programa de la PC
+app_desktop	Aplicación de escritorio
+app_phone	Aplicación móvil
+n_channel	Actividad de la PC
+n_started	%1$s iniciado
+n_finished	%1$s terminado – no queda nada por hacer
+n_stopped	%1$s detenido con trabajo pendiente
+n_standby	%1$s espera juegos nuevos
+n_game_finished	%1$s alcanzó su objetivo
+n_free_claimed	%1$d paquetes gratis nuevos añadidos
+n_free_many	%1$d paquetes gratuitos nuevos 💸
+n_games_many	%1$d juegos alcanzaron su meta 🎮
+nt_direct	Directo de tu PC a esta app, no necesitas otra.
+nt_what	¿De qué quieres enterarte?
+nt_free	Nuevos paquetes gratis
+nt_game	Un juego alcanzó su objetivo
+nt_done	Todo terminado, no queda nada por hacer
+nt_stopped	Detenido aunque aún queda algo
+nt_standby	Esperando juegos nuevos
+nt_started	Algo se inició
+nt_news	Otras novedades de la PC: eventos de Steam, precios, cortes de Internet…
+nt_when_hint	Para nuevos paquetes gratis y juegos terminados. Agrupado significa un solo mensaje, por ejemplo “29 nuevos paquetes gratis 💸”. Vale para todos los celulares de esta PC; lo demás llega al momento.
+nt_other_android	En Android no lo necesitas: esta app avisa de todo por sí misma. ntfy es solo para quien quiera los mensajes sin esta app.
+nt_other_ios	En el iPhone solo hace falta si los mensajes deben llegar al momento: iOS deja que esta app mire solo de vez en cuando.
+nt_when	¿Cuándo debe llegar el mensaje?
+nt_way_calm	Agrupado, en cuanto no llegue nada nuevo (recomendado)
+nt_way_every	Agrupado, a intervalos fijos
+nt_way_daily	Agrupado, una vez al día
+nt_way_each	Al momento, cada uno por separado (muchos mensajes)
+nt_quiet	Sin novedades durante (minutos)
+nt_max	Pero esperar como máximo (minutos)
+nt_every	Intervalo (minutos)
+nt_hour	A qué hora (0–23)
+err_cert	El certificado de la PC no coincide con el código QR. Vuelve a escanear el código QR actual de la PC.
+conn_cert	La PC muestra un certificado nuevo que este teléfono no puede verificar. Vuelve a vincular la PC (Añadir PC).
+fp_title	Comparar la huella
+fp_text	La PC muestra su huella en Ajustes → Control desde el celular. Continúa solo si empieza igual:
+fp_ok	Igual – conectar
+enc_on	Cifrado
+enc_off	Sin cifrar (activa “Cifrar” en la PC)
+offline_alarm_text	Alarma cuando esta PC se desconecta: respondía y luego deja de estar accesible (corte de luz, fallo, reinicio por actualización de Windows).
+offline_after	Alarma tras
+minutes_n	%1$d min
+n_offline	Sin conexión desde hace %1$d minutos: ¿sigue encendida la PC?
+n_back	Accesible de nuevo
+n_channel_offline	Alarma de PC sin conexión
+settings_title	Ajustes de la app
+start_title	Pantalla de inicio
+start_hint	Con qué pantalla se abre la app.
+start_auto	Automático: directamente la PC si solo se muestra uno
+start_overview	Siempre la lista de PC
+start_last	La última PC usada
+start_pc	Abrir %1$s directamente
+ov_show	Mostrar la lista de PC
+ov_hint	Si se desactiva, la app se abre siempre con tu PC principal y desaparece la flecha de arriba a la izquierda. Tus otras PC y la opción de añadir una PC están entonces en la pestaña de ajustes.
+main_pc	PC principal
+via_home	Red doméstica
+via_direct	Directo
+via_now	Conectado por: %1$s
+shown_title	PC en la lista
+shown_hint	Las PC ocultas siguen emparejados y siguen enviando avisos.
+hidden_show	Mostrar %1$d PC ocultas
+hidden_hide	Ocultarlos de nuevo
+ios_recommended	(recomendado)
+ios_stop_confirm	¿Detener %1$s de verdad?
+ios_design	Diseño
+ios_design_hint	Cómo se ve la app. Nada es obligatorio: los valores recomendados solo están marcados.
+ios_advanced	Avanzado
+ios_look	Estilo
+ios_look_auto	Automático
+ios_look_glass	Liquid Glass
+ios_look_material	Vidrio esmerilado
+ios_look_solid	Tarjetas sólidas
+ios_look_glass_note	Liquid Glass necesita iOS 26. Este iPhone tiene iOS %1$s, así que se usa vidrio esmerilado.
+ios_glass_variant	Vidrio
+ios_glass_regular	Normal
+ios_glass_clear	Transparente
+ios_tint	Teñir el vidrio con el color del estado
+ios_accent	Color de acento
+ios_acc_steam	Azul Steam
+ios_acc_purple	Morado
+ios_acc_green	Verde
+ios_acc_orange	Naranja
+ios_acc_pink	Rosa
+ios_acc_teal	Turquesa
+ios_background	Fondo
+ios_bg_aurora	Aurora animada
+ios_bg_gradient	Degradado fijo
+ios_bg_art	Portada de un juego en marcha
+ios_bg_plain	Liso
+ios_scheme	Apariencia
+ios_scheme_dark	Oscuro
+ios_scheme_light	Claro
+ios_scheme_system	Como el iPhone
+ios_haptics	Vibrar al tocar
+ios_interactive	El vidrio reacciona al tacto
+ios_morph	Animaciones de vidrio que se fusionan
+ios_radius	Radio de las esquinas
+ios_spacing	Espacio entre tarjetas
+ios_bg_speed	Velocidad de la animación del fondo
+ios_tab_minimize	Reducir la barra de pestañas al desplazar (iOS 26)
+ios_accessory	Barra de estado sobre las pestañas (iOS 26)
+ios_covers	Mostrar portadas de juegos
+ios_progress	Indicador de progreso
+ios_progress_ring	Anillo
+ios_progress_bar	Barra
+now_title	Actualizar en tiempo real
+now_on	Siempre
+now_home	Solo por la vía directa
+now_off	Desactivado
+now_hint	La PC envía cada cambio al momento, como máximo una vez por segundo. Si el programa de la PC o tu buzón aún no están al día, la app pregunta con el intervalo de abajo.
+ios_refresh	Actualizar cada
+ios_seconds_n	%1$d s
+ios_log_lines	Líneas del registro
+ios_log_size	Tamaño del texto del registro
+ios_confirm_stop	Preguntar antes de detener
+ios_reset_design	Restablecer el diseño recomendado
+ios_preview	Vista previa
+ios_done	Listo
+d_store	Página de la tienda
+d_share	Compartir el enlace de la tienda
+notify_blocked_ios	iOS bloquea las notificaciones de esta app. Permítelas en Ajustes.
+d_old_pc	Tu PC aún usa la versión %1$s. Actualízala para ver aquí todos los detalles.
+d_done_of	%1$d de %2$d terminados
+d_of_n	de %1$s
+d_games	juegos
+d_games_n	%1$d juegos
+d_hours	Horas totales
+d_tripwire	Alarma
+d_events	Eventos de Steam
+d_wait_own	En espera: estás jugando tú
+d_wait_device	En espera: tu cuenta juega en otro dispositivo
+d_wait_schedule	Espera al horario
+d_wait_steam	Espera a Steam
+d_tw_ok	Steam cuenta bien (%1$d juegos comprobados)
+d_tw_bad	Steam cuenta menos de lo esperado
+d_tw_no_key	Necesita una clave de Steam Web API en la PC
+d_tw_error	Steam no respondió a la última comprobación
+d_tw_wait	La primera comprobación sigue en curso
+d_tw_off	Desactivado
+d_tw_idle	Comprueba en cuanto haya juegos en marcha
+d_tw_hint	La PC compara su propio reloj con el tiempo de juego que indica Steam. Si se separan, lo verás aquí.
+d_ev_items	%1$d de %2$d objetos conseguidos
+d_ev_none	Ahora no hay ningún evento
+d_ev_dates	Fechas
+d_rate	%1$d horas de juego por hora
+d_schedule	Horario
+d_sched_on	Permitido hasta
+d_sched_off	En pausa hasta
+d_stats	Estadísticas
+d_perfect	Juegos completados
+d_started	Empezados
+d_ach_avg	Promedio
+d_played_sub	%1$s jugados, %2$s nunca iniciados
+d_buckets	Juegos por tiempo de juego
+d_buckets_unit	Horas jugadas
+d_nonstop	Jugado sin parar
+d_days_n	%1$s días
+d_two_weeks	Últimas dos semanas
+d_avg	Promedio por juego
+d_value	Valor de la biblioteca
+d_regular	Precio normal
+d_now	Precio de hoy
+d_lowest	Precio más bajo
+d_shame	Nunca jugados
+d_per_hour	Precio por hora
+d_at_goal	Juegos en tu objetivo de precio
+d_top	Más jugados
+d_closest	Cerca del objetivo de precio
+d_worst	Horas más caras
+d_more	Mostrar más
+d_less	Mostrar menos
+d_per_day	unas %1$s horas al día
+d_goals	Próximas metas
+d_rank_all	Todo
+d_rank_paid	Solo juegos de pago
+d_rank_now	%1$d juegos suman ahora mismo
+d_checked	Última comprobación
+d_goal	Objetivo
+d_left	Falta
+d_price	Precio
+d_paid	Pagaste
+d_zero_at	Objetivo de precio a las
+d_length	Duración
+d_beat_main	Historia principal
+d_beat_extra	Historia y extras
+d_beat_full	Todo
+d_own	Tu propio valor
+d_proton_native	Funciona de forma nativa
+d_proton_platinum	Platino
+d_proton_gold	Oro
+d_proton_silver	Plata
+d_proton_bronze	Bronce
+d_proton_borked	No funciona
+d_reports	%1$d informes de jugadores
+d_kind_free	Juego gratis
+d_kind_app	Programa
+d_kind_family	De tu familia
+d_protected	Steam protege %1$d y no se pueden desbloquear
+d_ach_all	Todos
+d_ach_got	Conseguidos
+d_ach_open	Pendientes
+d_ach_hidden	Logro oculto
+d_ach_none	Aquí no hay logros
+d_tap_reveal	Toca para descubrirlo
+ios_app_name	SIA: Remote Control
+ios_not_valve	No es un producto oficial de Valve. Steam es una marca de Valve Corporation.
+ios_what_title	Qué hace esta app
+ios_what_text	Es el control a distancia del programa gratuito Steam Idle Automation en tu propia PC. El programa hace que Steam cuente tiempo de juego sin que nadie juegue, puede desbloquear logros y reclamar juegos gratis. Esta app muestra lo que hace y lo inicia o lo detiene.
+ios_terms_text	Las normas de Steam no permiten este tipo de automatización. Steam puede restringir tu cuenta. La usas bajo tu propia responsabilidad.
+ios_demo_start	Probar la demo
+ios_demo_hint	Muestra todas las páginas con una PC ficticia y juegos inventados. No se envía nada a Steam ni a una PC real, y un segundo cuenta como un minuto.
+ios_demo_banner	Demo · datos inventados
+ios_demo_pc	PC de demo
+ios_demo_done	Hecho (solo en la demo)
+ios_privacy	Política de privacidad
+ios_source	Código fuente en GitHub
+login_title	Inicio de sesión en Steam con el celular
+login_plain	El inicio de sesión con el celular solo funciona por la conexión cifrada. Activa el cifrado del control remoto en la PC.
+login_needed	“%1$s” no tiene sesión en Steam y Free Packages está esperando.
+login_none	“%1$s” no tiene sesión en Steam.
+login_open	Iniciar sesión en Steam
+login_again	Abrir la app de Steam
+login_renew	Renovar el inicio de sesión en Steam
+login_starting	La PC está consultando a Steam…
+login_wait	Esperando el escaneo…
+login_check	Steam muestra el dispositivo “%1$s”. Confirma solo si acabas de tocar aquí tú mismo.
+login_scanned	Escaneado. Ahora confírmalo en la app de Steam.
+login_pc	Tu PC muestra un código QR. Toca el botón y la app de Steam abrirá su escáner. Apunta a la pantalla de la PC y confirma.
+login_here	Mostrar el código aquí
+login_here_hint	Steam solo acepta un código escaneado de otra pantalla. Sirve si la app de Steam está en un segundo celular o en una tablet.
+login_ends	“%1$s” ya no puede renovar solo su sesión de Steam. Dura unas %2$s h más. Lo mejor es iniciar sesión de nuevo ahora.
+login_finishing	Confirmado. La PC está iniciando sesión…
+login_done	Listo, “%1$s” vuelve a tener sesión en Steam.
+login_offline	La PC no logra contactar con Steam y sigue intentándolo.
+login_noapp	La app de Steam no se abrió. Instálala, inicia sesión en ella y vuelve a tocar.
+lv_title	Pantalla bloqueada y Dynamic Island
+lv_on	Mostrar una actividad en directo mientras la PC trabaja
+lv_button	Botón de detener
+lv_clock	Reloj en marcha del próximo juego
+lv_hint	Empieza cuando abres la app y dura hasta ocho horas. El reloj avanza solo; los demás números se actualizan cuando iOS deja que la app compruebe, normalmente unas pocas veces por hora.
+lv_sentence	%1$s va por el %2$d por ciento, %3$d de %4$d juegos están terminados.
+lv_left	Faltan unas %1$s.
+lv_nothing	Ahora mismo no hay nada en marcha.
+lv_stop	Detener todo
+lv_old	A las %1$s
+ios_haptic_strength	Intensidad de la vibración
+w_title	Progreso
+w_text	Cómo va tu PC y qué juegos están en marcha.
+w_choice	Qué mostrar
+w_covers	Mostrar portadas
+w_open_once	Abre la app una vez para llenar el widget.
+w_no_group	Esta copia de la app se firmó sin un espacio común para la app y sus widgets, así que un widget probablemente quedará vacío. Es normal con Sideloadly y un Apple ID gratuito. Instalada con AltStore o SideStore debería tenerlo, y con TestFlight siempre. La actividad en directo, Siri y el centro de control funcionan igualmente.
+w_group_ok	Los widgets están listos: mantén presionado un hueco libre de la pantalla de inicio y busca esta app.
+in_part	Área
+in_on	Activado
+in_no_pc	Aún no hay ninguna PC emparejada. Abre la app y empareja una.
+in_stop_all	Detener todo
+in_stop_all_text	Detiene el tiempo de juego, los logros y los paquetes gratis en la PC.
+in_switch_playtime	Activar o desactivar el tiempo de juego
+in_switch_free	Activar o desactivar los paquetes gratis
+in_start	Iniciar
+in_start_text	Inicia el tiempo de juego, los logros o los paquetes gratis en la PC.
+in_start_sum	Iniciar %1$s
+in_stop	Detener
+in_stop_text	Detiene el tiempo de juego, los logros o los paquetes gratis en la PC.
+in_stop_sum	Detener %1$s
+in_status	¿Cómo va mi PC?
+in_status_text	Dice cuánto está hecho, qué está en marcha y cuánto falta.
+in_slots	Fijar el número de juegos a la vez
+in_slots_text	Cambia cuántos juegos suman tiempo a la vez.
+in_number	Número
+in_game	Juego
+in_open_game	Abrir juego
+in_open_game_text	Abre la página de un juego en la app.
+in_start_playtime	Iniciar tiempo de juego
+in_stop_playtime	Detener tiempo de juego
+say_status	Cómo va %1$s
+say_status2	Estado de %1$s
+say_start	Inicia el tiempo de juego con %1$s
+say_start2	Inicia %1$s
+say_stop	Detén el tiempo de juego con %1$s
+say_stop_all	Detén todo con %1$s
+say_stop_all2	Detén %1$s
+say_game	Abre un juego en %1$s
+# v2.2.6
+ping_title	Ping a la PC
+ping_go	¡Ping!
+ping_hint	Presiona, espera y verás cuántos milisegundos tarda tu PC en responder.
+ping_wait	En camino…
+ping_none	Sin respuesta. La PC está apagada, dormida o haciéndose la muerta.
+ping_avg	Promedio de %1$s
+ping_history	Últimas mediciones
+ping_best	La más rápida
+ping_mean	Promedio
+ping_slowest	La más lenta
+ping_what	¿Qué se mide?
+ping_what_text	Todo el viaje: el celular llama a la PC, ambos acuerdan el cifrado, el programa de la PC responde y la respuesta vuelve. Cada toque en esta app hace ese mismo viaje. El ping de un juego es menor porque su línea ya está abierta.
+ping_far_text	Ahora mismo pasa por tu buzón en Cloudflare. La PC mantiene una línea abierta con él, así que la carta se entrega al instante y no se queda esperando. El tiempo se va en el rodeo, y una VPN en el celular o la PC añade otro.
+ping_options	Opciones
+ping_count	Mediciones por presión
+ping_jokes	Comentarios graciosos
+ping_j1	Más rápido que un parpadeo. ¿Estás sentado encima de la PC?
+ping_j2	Muy rápido. Está claro que la PC se aburría.
+ping_j3	Bien. Más o menos lo que tarda una persona en asustarse.
+ping_j4	Pasable. La señal tomó la ruta panorámica.
+ping_j5	Lento. En algún lugar una paloma mensajera recupera el aliento.
+ping_j6	Ay. La paloma falleció, enviamos a los herederos.
+cl_title	Novedades
+cl_installed	en este celular
+cl_on_pc	en la PC
+cl_offline	No se puede acceder a GitHub ahora mismo. Ves lo que este celular ya tiene.
+cl_nothing	En esta versión solo cambió la aplicación de escritorio.
+cl_others	Mostrar también la aplicación de escritorio
+cl_tests	Mostrar también las líneas de pruebas
+cl_search	Buscar en los cambios
+cl_new	nueva
+cl_preview	vista previa
+cl_loading	Cargando los cambios…
+cl_english	Una parte no está disponible en tu idioma ahora mismo y se muestra en inglés.
+cl_empty	No se encontró nada.
+# v2.3.3
+ping_up	Celular a PC
+ping_down	PC a celular
+ping_dir	Dirección
+ping_dir_both	Ambas
+ping_period	Periodo
+ping_day	24 horas
+ping_week	7 días
+ping_everything	Todo
+ping_both	Medir también de la PC al celular
+ping_both_text	Ambas cifras son viajes de ida y vuelta. La primera la cronometra el celular. La segunda, la PC: le lanza una pelota al celular y espera a que vuelva. Para medir solo la ida harían falta dos relojes iguales al milisegundo, y nunca lo son.
+ping_kept	Guardadas en la PC: %1$s
+ping_list	Mediciones una a una
+ping_empty	Aún no hay mediciones en este periodo.
+ping_off	La PC no anota nada ahora mismo. Está desactivado en sus ajustes.
+push_title	Otra vía: la app ntfy
+push_hint	Llega aunque la app del celular esté cerrada o estés fuera de casa. La app gratuita ntfy muestra los mensajes. Pasan por su servidor, que puede leerlos y ve la dirección de Internet de esta PC.
+push_enable	Enviar mensajes al celular
+push_topic	Canal privado (mantenlo en secreto como una contraseña)
+push_copy	Copiar canal
+push_test	Enviar prueba
+push_step1	1. Consigue la app gratuita ntfy.
+push_step2	2. Copia el canal, toca + en ntfy y pégalo.
+push_step3	3. Envía una prueba.
+push_get	Conseguir ntfy
+push_open	Abrir el canal en ntfy
+push_copied	Canal copiado
+push_plain	El canal es secreto y solo se muestra por la conexión cifrada. Activa el cifrado en la PC o léelo allí.
+push_twice	Las notificaciones propias de esta app para esta PC se desactivaron para que nada llegue dos veces.
+push_own_text	Avisa cuando algo termina o se detiene.
+push_own_ios	Avisa cuando algo termina o se detiene. iOS decide cuándo puede mirar esta app, por eso el aviso puede llegar tarde. Al instante solo funciona con el acceso push de Apple.
+push_own_on	ntfy está desactivado. Esta app vuelve a avisar por sí misma.
+push_double	ntfy también está activado, así que todo llega dos veces.
+push_live	Avisar al instante
+push_live_hint	La app mantiene una línea abierta con la PC. Android muestra para ello un pequeño aviso silencioso que puedes ocultar en los ajustes del sistema de esta app. Sin esto, solo mira cada 15 minutos aproximadamente.
+push_live_road	También fuera de casa, por tu buzón
+push_live_every	Fuera de casa sin línea abierta, mirar cada
+push_live_awake	Mantener despierto el procesador (lo más seguro, gasta más batería)
+push_battery	Android puede cortar la línea para ahorrar batería, sobre todo de noche. Permite una excepción a esta app para que los avisos lleguen al instante.
+push_battery_allow	Permitir excepción
+push_line	Línea abierta con la PC
+push_line_on	Escuchando a %1$s
+push_line_wait	No disponible: %1$s
+term_way	Camino a la PC: %1$s
+term_sealed	Cifrado: %1$s
+term_unsealed	ninguno
+term_answer	La PC respondió tras %1$s ms
+term_found	Líneas en la PC: %1$s, cargando %2$s
+term_done	Líneas cargadas: %1$s en %2$s s
+term_failed	No cargado: %1$s
+term_gone	Corte durante la carga: %1$s
+term_back	La conexión volvió, sigo después de la línea %1$s
+term_go_on	Seguir cargando
+term_live	en directo
+term_reload	Volver a cargar
+term_pause	Dejar de seguir
+term_resume	A la línea más reciente
+term_copy	Copiar el registro
+term_title	Registro como terminal
+term_replay	Cargar y desfilar
+term_once	Una vez por visita a la PC
+term_always	Cada vez que se abre
+term_speed	Velocidad
+term_slow	Legible
+term_normal	Rápido
+term_fast	Matrix
+term_instant	Al instante, sin espectáculo
+term_color	Colores
+term_green	Verde hacker
+term_amber	Ámbar como en 1983
+term_white	Blanco
+term_app	Color de la app
+term_wrap	Ajustar líneas largas
+term_all	Todo
+term_all_long	Todo el archivo de registro
+term_source	Se lee de
+term_src_file	El archivo de registro completo
+term_src_app	Solo las líneas de la ventana del programa
+term_new	Líneas nuevas
+term_now	En directo, en tiempo real
+term_every_s	Cada %1$s segundos
+term_by_hand	Solo cuando vuelvo a cargar
+term_file	Archivo de registro: %1$s MB
+term_important	La PC solo escribe en él las líneas importantes
+term_no_file	La PC no escribe ningún archivo de registro, estas son las líneas de su ventana
+term_copied	Líneas copiadas: %1$s
+# v2.5.0
+back	Atrás
+allow	Permitir
+pair_again	Esta app se rehízo desde cero. Vincula tu PC una vez más: en la PC abre Ajustes → Control del celular y escanea el código QR. En la PC todo sigue igual.
+upd_title	Actualizaciones de la app
+upd_auto	Instalar sola (recomendado)
+upd_load	Descargar y luego preguntar
+upd_tell	Solo avisarme
+upd_off	Desactivado
+upd_new	Ya está la versión %1$s
+upd_current	La app está al día
+upd_checked	Última comprobación: %1$s
+upd_look	Mirar ahora
+upd_looking	Buscando una versión nueva…
+upd_get	Descargar e instalar
+upd_loading	Descargando… %1$s
+upd_ready	Descargada y comprobada
+upd_install	Instalar ahora
+upd_installing	Instalando… La app se cierra un momento.
+upd_skip	Omitir esta versión
+upd_allow	Para que la app pueda actualizarse sola, permítele una vez instalar aplicaciones.
+upd_silent	Después, Android ya no pregunta.
+upd_asks	Esta versión de Android pregunta igualmente antes de cada actualización.
+upd_tap	La versión %1$s está descargada. Toca para instalarla.
+upd_done	La app se actualizó a la versión %1$s.
+upd_every	Comprobar cada
+upd_wifi	Descargar solo con Wi-Fi
+upd_when	Instalar sola
+upd_unused	En cuanto no uses la app
+upd_night	De noche, de 2 a 5
+upd_charging	Instalar solo durante la carga
+upd_tell_after	Avisarme después de una actualización
+upd_err_net	Ahora no se puede acceder a GitHub.
+upd_err_file	El archivo descargado no es auténtico o está dañado. Se eliminó.
+upd_err_space	No hay suficiente espacio libre para la actualización.
+upd_err_install	Android no instaló la actualización. %1$s
+upd_iphone	Un iPhone no permite que una app instalada desde la computadora se actualice sola. Descarga el archivo en tu computadora e instálalo como la primera vez, por ejemplo con Sideloadly. Tus PC emparejadas se conservan.
+upd_file	Obtener el archivo
+upd_tell_new	Avisarme de versiones nuevas
+back_btn	Volver a la v%1$s …
+back_head	¿Seguro que quieres volver de la v%1$s a la v%2$s?
+back_looking	Buscando la v%1$s en GitHub …
+back_next	Continuar
+back_updates	Actualizaciones automáticas tras volver atrás
+back_updates_stay	Desactivadas, pero avisar de versiones nuevas
+back_updates_quiet	Desactivadas y sin buscar versiones nuevas
+back_updates_keep	Dejarlas como están (puede volver a subir enseguida)
+back_data	Puede que esta versión antigua no conozca los ajustes nuevos. Puede ignorar algunos, mostrar valores erróneos o no arrancar bien.
+back_swap	La app descarga la v%1$s y se sustituye a sí misma. Tus PC vinculadas, ajustes y mensajes se conservan. La app se cierra mientras tanto.
+back_note	Antes, la app anota tus ajustes. Cuando vuelvas a la v%1$s o posterior, recupera lo que la versión antigua haya perdido.
+back_gone	Android no deja que la v%1$s sustituya esta app: solo funciona desde la v%2$s. Antes hay que desinstalar la app. Eso borra TODOS sus datos en este teléfono: PC vinculadas, ajustes y mensajes.
+back_again	Después vuelves a vincular cada PC con su código QR. En la PC no cambia nada: sus juegos, horas y ajustes se conservan.
+back_climb	La v%1$s se vuelve a actualizar sola si le permites instalar apps. Para quedarte en ella, pon allí “Actualizaciones de la app” en “Desactivado”.
+back_missing	En GitHub no hay un archivo de Android terminado de la v%1$s.
+back_ready	v%1$s: quedan tres pasos
+back_step_file	El archivo comprobado %1$s está en la carpeta “Descargas” de este teléfono. Sigue ahí cuando la app desaparezca.
+back_step_web	Tu navegador está descargando el archivo %1$s. Espera a que esté completo.
+back_step_remove	Desinstala la app con el botón de abajo. Lee antes el paso 3: esta página desaparece junto con la app.
+back_step_open	Abre la app de archivos del teléfono, ve a “Descargas”, toca el archivo y permite la instalación. Después vincula de nuevo tus PC.
+back_remove	Desinstalar la app
+back_retry	Intentar de nuevo
+back_done	La app volvió a la versión %1$s.
+notify_blocked	Android está bloqueando las notificaciones de esta app. Permítelas en los ajustes del celular.
+live_update	Progreso en directo
+live_update_hint	Muestra en la barra de estado y en la pantalla de bloqueo por dónde va la PC mientras hay juegos en marcha. Desactivado: solo queda el pequeño mensaje silencioso de “Avisar al instante”.
+wallpaper	Colores del fondo de pantalla
+scheme_system	Como el celular
+d_rank_known	Cuenta para Steam
+d_rank_learning	%1$d juegos que Steam aún está conociendo no cuentan aquí.
+name_title	Nombre de este dispositivo
+name_auto	Automático: nombre de Ajustes o, si no, el modelo
+name_model	Siempre el modelo
+name_own	Un nombre propio
+name_maker	Mostrar el fabricante antes del modelo
+name_maker_off	Ahora mismo no cambia nada, porque no se muestra el modelo.
+name_hint	Así aparece este dispositivo en la PC. Un nombre puesto en la PC tiene prioridad.
+name_sys	Nombre de Ajustes
+name_none	aún desconocido
+name_why	Apple solo dice a las apps “iPhone” en lugar del nombre real. Pero la app Atajos sí puede leerlo y pasarlo. Para que se mantenga al día solo, crea una automatización en Atajos: App, esta app, Se abre, Ejecutar inmediatamente y luego este atajo.
+name_step1	Crea un atajo nuevo (botón de abajo).
+name_step2	Añade la acción de detalles del dispositivo (“Get Device Details”) y elige el nombre del dispositivo.
+name_step3	Debajo, añade “Poner el nombre de este dispositivo” de esta app y coloca el nombre en su campo.
+name_step4	Toca Reproducir una vez. Listo.
+name_open	Abrir Atajos
+name_forget	Olvidar este nombre
+in_name	Poner el nombre de este dispositivo
+in_name_text	Toma el nombre de este dispositivo de la acción anterior, para que la PC no muestre solo “iPhone”.
+in_name_is	Nombre
+in_name_sum	Llamar a este dispositivo %1$s
+rv_button	Resumen del año
+rv_title	Expediente laboral %s
+rv_year	Año:
+rv_file	EXPEDIENTE LABORAL
+rv_name	Nombre
+rv_name_value	Tu PC
+rv_dept	Departamento
+rv_dept_value	Turno de noche
+rv_since	Registrado desde
+rv_hours_big	%s horas
+rv_hours_sub	de tiempo de juego acumuladas entre todos los juegos
+rv_clock_sub	en %s horas que pasaron de verdad
+rv_note_none	No hay sesiones registradas de este año.
+rv_note_since	Las horas cuentan desde el %s. Antes la aplicación no guardaba nada, así que no se añade nada.
+rv_note_log	Las sesiones más antiguas proceden del registro.
+rv_tab_card	Entradas y salidas
+rv_tab_shift	Turnos
+rv_tab_duty	Tareas
+rv_tab_medal	Méritos
+rv_tab_letter	Informe
+rv_card_less	pocas
+rv_card_more	muchas
+rv_card_none	sin datos
+rv_best_day	Día con más trabajo
+rv_day_hours	%1$s horas el %2$s
+rv_days_worked	Días de servicio
+rv_shift_hint	Horas acumuladas según la hora del día
+rv_most	Más juegos a la vez
+rv_factor	Horas por hora real
+rv_longest	Turno más largo sin pausa
+rv_games	Juegos en servicio
+rv_game_n	Juego %s
+rv_unlocked	logros desbloqueados
+rv_unlock_games	En cuántos juegos
+rv_unlock_day	Mejor día
+rv_unlock_value	%1$s el %2$s
+rv_unlock_read	Fechas de Steam, leídas en %1$s de %2$s juegos.
+rv_free	Paquetes gratis conseguidos
+rv_letter_title	Carta de recomendación
+rv_l_start	Tu PC trabajó en nuestro turno de noche del %1$s al %2$s.
+rv_l_hours	En ese tiempo hizo %1$s horas, aunque solo pasaron %2$s. Preferimos no preguntar cómo.
+rv_l_most	Atendió hasta %s juegos a la vez y no jugó a ninguno.
+rv_l_long	Su turno más largo sin pausa duró %s horas. El comité de empresa está avisado.
+rv_l_unlocked	En el expediente constan %s logros. Quién se los ganó no es asunto de nuestro departamento.
+rv_l_free	De paso se llevó a casa %s paquetes gratis. Nunca pagó y nadie se quejó.
+rv_l_end	Siempre trabajó a nuestra entera satisfacción y sin hacer ruido, salvo el ventilador.
+rv_sign	La dirección (dormida en ese momento)
+rv_stamp	RENOVADO
+rv_tab_replay	Steam Replay
+rv_rp_from	Contado desde
+rv_rp_hours	Horas de todos los juegos
+rv_rp_games	Juegos
+rv_rp_ach	Logros
+rv_rp_streak	Días seguidos
+rv_rp_sessions	Veces iniciado
+rv_rp_new	Juegos nuevos
+rv_rp_months	Horas por mes, contadas por Steam
+rv_rp_top	Juegos más jugados, contados por Steam
+rv_rp_note	Steam cuenta del 1 de enero al 14 de diciembre en todos tus dispositivos, sin el juego sin conexión ni los juegos privados. La app solo cuenta lo que ella inició en esta PC. Por eso los números no coinciden.
+rv_rp_loading	Preguntando a Steam …
+rv_rp_signin	Steam solo te muestra tu Replay a ti. Inicia sesión en Steam en la página “Free Packages” y vuelve a abrir este expediente. El botón de abajo abre el Replay en la página de Steam.
+rv_rp_none	Steam no da ningún Replay de este año. O no existe, o Steam no se lo muestra a la app. El botón de abajo abre la página de Steam.
+rv_rp_network	Ahora no se puede contactar con Steam. Inténtalo más tarde.
+rv_rp_changed	Steam respondió de una forma que la app no entiende. El botón de abajo abre la página de Steam.
+rv_rp_open	Abrir Steam Replay
+tw_missing	A Steam le faltan %s
+tw_count_app	En la aplicación
+tw_count_steam	En Steam
+tw_offset	Diferencia
+tw_since	Steam dejó de contar
+tw_why	Causa probable
+tw_why_outage	No hubo internet de %1$s a %2$s. El juego siguió en marcha, pero desde entonces probablemente ya no llega a Steam.
+tw_why_one	Steam cuenta los demás juegos, pero no este. Probablemente perdió la conexión con Steam.
+tw_why_all	Steam no cuenta ninguno de los juegos en marcha. O Steam va muy retrasado, o Steam en la PC no tiene conexión.
+tw_why_ahead	Steam tiene más de lo que muestra la aplicación. No se perdió nada, solo hay que recargar la biblioteca.
+tw_what	Qué ayuda
+tw_help_auto	La aplicación cierra el juego, lo inicia de nuevo y recupera el tiempo que falta. Lo hace sola.
+tw_help_you	Cerrar el juego e iniciarlo de nuevo una vez. El botón lo hace y recupera el tiempo que falta.
+tw_help_ended	El juego ya ha terminado. La aplicación puede volver a ejecutarlo justo el tiempo que falta.
+tw_help_tried	Reparado %1$s×. Ahora espera el próximo dato de Steam, que puede tardar hasta %2$s.
+tw_help_gave_up	%s intentos no sirvieron. Cierra Steam por completo en la PC, ábrelo de nuevo e inténtalo otra vez aquí.
+tw_fix	Reiniciar el juego
+tw_fix_ended	Recuperar el tiempo
+tw_fix_all	Reparar todo
+tw_never	No comprobar nunca este juego
+tw_auto	Reparar automáticamente
+tw_fixed	Reparado hace poco
+tw_fixed_restart	reiniciado
+tw_fixed_time	recupera %s
+tw_fixed_ok	Steam vuelve a contar
+tw_fixed_wait	esperando a Steam
+tw_unknown	No se puede comprobar, Steam no da ninguna cifra: %s
+tw_wait_hint	Steam informa tarde y a saltos. Por eso la alarma solo llega tras %s sin un minuto nuevo.
+tw_check	Comprobar ahora
+vo_title	Comando de voz
+vo_say	Di qué debe hacer la PC
+vo_examples	Por ejemplo
+vo_ex_start	Inicia %1$s
+vo_ex_stop	Detén %1$s
+vo_ex_all	Detén todo
+vo_ex_part	Inicia el tiempo de juego
+vo_ex_slots	12 juegos a la vez
+vo_ex_open	Muéstrame %1$s
+vo_ex_status	¿Cuánto falta?
+vo_speak	Hablar
+vo_again	Hablar otra vez
+vo_type	O escríbelo
+vo_heard	Oí
+vo_listening	Te escucho …
+vo_slots	Juegos a la vez: %1$s
+vo_open	Mostrar %1$s
+vo_unknown	No lo entendí.
+vo_else	O querías decir
+vo_running	Ya está en marcha.
+vo_idle	Ahora mismo no está en marcha.
+vo_excluded	Este juego está excluido. No se iniciará hasta que lo permitas de nuevo en la PC.
+vo_go	Ejecutar
+vo_in	Se ejecuta en %1$s s
+vo_none	Este teléfono no tiene reconocimiento de voz. Puedes escribir el comando.
+vo_nothing	No oí nada. Inténtalo otra vez.
+vo_denied	La app no puede usar el micrófono o el reconocimiento de voz. Puedes permitir ambos en los ajustes del iPhone o escribir el comando.
+vo_button	Botón de micrófono en el resumen
+vo_ask	Antes de ejecutar un comando
+vo_ask_always	Preguntar siempre
+vo_ask_soon	Esperar 3 segundos y ejecutar
+vo_ask_unsure	Preguntar solo si hay dudas
+vo_ask_hint	Al desbloquear logros siempre se pregunta, porque no se puede deshacer.
+vo_auto	Escuchar nada más abrir
+vo_lang	Idioma que hablas
+vo_lang_app	Como la app
+vo_local	Reconocer en el teléfono si es posible
+vo_local_hint	Así tu voz se queda en el teléfono. Puede que entienda un poco menos, y el idioma tiene que estar descargado.
+vo_privacy	Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC.
+vo_privacy_ios	El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
+vo_mic	La app escucha mientras dices un comando para tu PC. No guarda ninguna grabación.
+vo_speech	Tu comando hablado se convierte en texto para que tu PC lo entienda.
+in_voice	Comando de voz
+in_voice_text	Di o escribe qué debe hacer la PC, por ejemplo “Inicia Portal 2”. Pregunta antes de ejecutarlo.
+in_voice_say	Comando
+in_voice_ask	¿Qué debe hacer la PC?
+in_voice_no	No entendí “%1$s”.
+say_voice	Comando para %1$s
+pcset_title	Todos los ajustes de la PC
+pcset_sub	Cambia desde aquí los ajustes del programa de la PC
+pcset_search	Buscar ajustes
+pcset_none	No se encontró ningún ajuste.
+pcset_only_pc	Solo se cambia en la PC
+pcset_only_admin	Solo los celulares administradores pueden cambiarlo
+pcset_look	Este celular solo puede mirar aquí. Sus permisos se fijan en la PC o desde un celular administrador.
+pcset_hidden	Páginas solo para celulares administradores: %1$s
+pcset_rest	Las tablas, inicios de sesión y botones de esta página aún están solo en la PC.
+pcset_long	Demasiado largo para el celular, cámbialo en la PC
+pcset_set	Guardado
+pcset_unset	Vacío
+pcset_default	Recomendado: %1$s
+pcset_back	Usar lo recomendado
+pcset_more	Avanzado
+pcset_old	Para esto la PC necesita la versión 2.9.8 o posterior.
+pcset_range	De %1$s a %2$s
+pcset_save	Guardar
+pcset_open	Sin guardar: %1$s
+pcset_open_hint	Nada cambia en la PC hasta que guardes.
+pcset_drop	Descartar
+pcset_sure	Cambiar
+pcset_many	Hay más. Añade una palabra a la búsqueda.
+play_plan	Qué jugar y cuánto tiempo
+play_plan_sub	Qué juegos, cuántas horas y en qué orden
+buy_title	Comprar las tarjetas que faltan
+buy_hint	Calcula cuántas tarjetas de cada tipo te faltan hasta el nivel de insignia elegido y abre la página de Steam con las cantidades correctas. El botón de allí lo presionas tú; el programa nunca compra nada.
+buy_load	Leer mis insignias
+buy_prices	Calcular precios
+buy_cart	Al carrito en Steam
+buy_next	Abrir la página siguiente (%1$s de %2$s)
+buy_col_need	A comprar
+buy_col_cost	Aprox.
+buy_col_owned	Tienes
+buy_sum	Colecciones que encajan: %1$s. Propuesta: %2$s colecciones, %3$s tarjetas, unos %4$s.
+buy_picked	Seleccionado: %1$s colecciones, %2$s tarjetas, unos %3$s.
+buy_never	Aún sin leer. El programa mira primero tus insignias y solo pregunta precios donde tú quieras.
+buy_reading	Leyendo tarjetas y precios: %1$s de %2$s …
+buy_none	Ninguna colección encaja con estos ajustes.
+buy_nothing	Ahora mismo nadie vende las tarjetas que faltan de estas colecciones.
+buy_confirm	¿Abrir la página de Steam con %1$s tarjetas de %2$s colecciones por unos %3$s?
+buy_yes	Abrir en Steam
+buy_pages	No cabe en una sola página. Serán %s páginas, una tras otra.
+buy_note	En Steam, revisa los precios y presiona allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Las tarjetas compradas no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+buy_opened	Steam está abierto en el navegador. Comprar o no lo decides tú.
+buy_state_new	precio desconocido
+buy_state_ready	listo
+buy_state_short	sin ofertas: %s
+buy_state_opened	abierto el %s
+buy_gone	sin ofertas
+buy_library	Carga primero tu biblioteca: sin ella no se conocen las horas de tus juegos.
+buy_err_login	La comunidad de Steam no ve tu sesión. Vuelve a iniciar sesión en la pestaña Paquetes gratis.
+buy_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
+buy_err_offline	Sin conexión con Steam.
+buy_err_refused	Steam lo rechazó:
+buy_err_unknown	Steam no dio una respuesta útil.
+buy_err_changed	Steam: la página cambió y esta versión no puede leerla
+buy_waiting	Steam dice: demasiadas solicitudes. Espero %s min y sigo.
+buy_loading	Preguntando a Steam …
+buy_level	Nivel
+buy_foil	Tarjeta reflectante
+fc_title	Comparar con amigos
+fc_view_friends	Amigos
+fc_view_games	Juego por juego
+fc_load	Volver a leer
+fc_col_total	Horas totales
+fc_col_recent	Últimas 2 semanas
+fc_col_games	Juegos
+fc_col_shared	En común
+fc_col_ahead	Comparado contigo
+fc_col_best	Más horas
+fc_me	Tú
+fc_state_private	privado
+fc_state_no_hours	oculta las horas
+fc_line_place	Estás en el puesto %1$s de %2$s.
+fc_line_above	%1$s te saca %2$s.
+fc_line_below	%1$s está %2$s por detrás de ti.
+fc_line_two	Juegos en común: %1$s. Tú tienes más horas en %2$s, %3$s en %4$s.
+fc_reading	Leyendo %1$s de %2$s …
+fc_done	Amigos con horas: %1$s. Sin horas: %2$s.
+fc_never	Todavía no se ha leído nada. “Volver a leer” lo inicia.
+fc_err_key	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
+fc_err_closed	Steam no entrega tu lista de amigos. ¿Es pública y es correcta la clave de la Web API?
+fc_why_private	%1$s no muestra sus juegos y horas a todos. Solo %1$s puede cambiarlo, en los ajustes de privacidad de Steam.
+fc_why_no_hours	%s muestra los juegos, pero oculta las horas.
+fc_by_total	todas las horas
+fc_by_recent	las dos últimas semanas
+fc_played	Solo juegos que ambos jugaron
+fc_search	Buscar por nombre
+fc_show_ahead	Tú tienes más
+fc_show_behind	El amigo tiene más
+fc_phone_note	La PC lee esto de Steam, y Steam lo muestra a todos. Este celular solo lo muestra y no guarda nada.
+fa_title	Comparar logros
+fa_col_unlocked	Desbloqueados
+fa_col_perfect	Juegos al 100 %%
+fa_col_average	Promedio
+fa_col_started	Empezados
+fa_col_best	Mejor amigo aquí
+fa_col_rare	En el mundo
+fa_by_unlocked	logros desbloqueados
+fa_by_perfect	juegos al 100 %%
+fa_by_average	progreso medio
+fa_started	Solo juegos que ambos empezaron
+fa_line_above	Justo por encima de ti: %1$s (+%2$s).
+fa_line_below	Justo por debajo de ti: %1$s (−%2$s).
+fa_line_two	Juegos en común: %1$s. Tú tienes más logros en %2$s, %3$s en %4$s.
+fa_done	Amigos con logros: %1$s. Sin logros: %2$s.
+fa_why_private	%1$s no muestra sus logros a todos. Solo %1$s puede cambiarlo, en los ajustes de privacidad de Steam.
+fa_yes	sí
+fa_loading	Leyendo los logros …
+fa_no_achievements	Este juego no tiene logros.
+fa_line_game	De %1$s logros, tú tienes %2$s y %3$s tiene %4$s. En común: %5$s.
+fa_mine_closed	Steam no muestra los tuyos: ¿está abierto tu perfil para los juegos?
+fa_has_all	todos los logros
+fa_has_theirs	solo tu amigo
+fa_has_mine	solo tú
+fa_has_both	ambos
+fa_has_nobody	ninguno de los dos
+fc_state_new	aún sin leer
+fc_state_error	no se pudo leer
+fc_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
+fc_err_offline	Sin conexión con Steam.
+fc_err_unknown	Steam no dio una respuesta útil.
+fc_loading	Cargando lista de amigos …
+fc_checked	Última consulta: %s
+fc_profile	Abrir perfil de Steam
+fc_again	Leer de nuevo
+fa_secret	(logro oculto)
+fleet_role_read	Solo ver
+fleet_role_control	Controlar
+fleet_role_admin	Admin
+fleet_roles	Solo ver: lo ve todo, no cambia nada. Controlar: inicia y detiene cosas en esta PC. Admin: además puede gestionar los otros celulares.
+fleet_shared	Navegador o app antigua (código común)
+fleet_seen	Visto por última vez %1$s · %2$s
+fleet_never	Aún no visto
+fleet_rename	Cambiar nombre
+fleet_name	Nombre de este celular
+fleet_remove	Desvincular
+fleet_remove_ask	¿Desvincular %1$s? Queda fuera al instante, también fuera de casa. Los demás celulares siguen. El código de vinculación cambia, así que los navegadores y las apps antiguas necesitan el nuevo.
+fleet_shared_ask	¿Renovar el código común? Los navegadores y las apps antiguas necesitarán el nuevo. Los celulares con llave propia siguen.
+fleet_removed	%1$s está desvinculado.
+fleet_admin_ask	¿Hacer admin a %1$s? Podrá desvincular otros celulares y cambiar sus permisos.
+fleet_way_home	Wi-Fi (en casa)
+fleet_way_other	otra red
+fleet_add_left	Válido hasta las %1$s. Celulares que aún deja entrar: %2$s.
+fleet_add_used	El celular está vinculado. Este código QR ya no deja entrar a nadie más.
+fleet_add_end	Anular este código QR
+fleet_out_title	Este celular fue desvinculado
+fleet_out_text	%1$s ya no deja entrar a este celular. No se rompió nada: vincúlalo de nuevo cuando quieras o quita la PC aquí.
+fleet_title	Gestionar celulares
+fleet_mine	Permisos de este celular
+fleet_me	este celular
+fleet_add	Vincular otro celular
+fleet_add_hint	Este celular crea un código QR que deja entrar a otro, desde cualquier lugar por tu buzón de Cloudflare. No hace falta nadie delante de la PC. Después puedes hacer admin al celular nuevo en la lista de abajo.
+fleet_add_scan	En el otro celular: abre esta app, toca “Añadir PC” y escanea este código QR. Si no está a tu lado, envíale el enlace, que se pega allí. Dáselo solo a gente de confianza, porque deja entrar a un celular.
+fleet_add_role	Permisos del celular nuevo
+fleet_add_minutes	Validez (minutos)
+fleet_add_count	Celulares que deja entrar
+fleet_add_go	Crear código QR
+fleet_add_send	Enviar enlace
+d_places	Próximos puestos
+d_place_up	▲ %1$s desde el %2$s
+d_place_down	▼ %1$s desde el %2$s
+d_place_same	sin cambios desde el %1$s
+d_place_estimated	Estimado a partir de tu puesto, tus horas y los jugadores de la cima. En cuanto hayas subido durante un día, contará tu avance real.
+d_place_measured	Calculado a partir de tu avance real desde el %1$s.
+d_area_country	País
+d_area_region	Región
+d_area_world	Mundo
+d_rank_ladder	Steam Ladder el %1$s: te conoce %2$s.
+d_ladder_ask	Volver a preguntar a Steam Ladder
+d_ladder_fresh	Steam Ladder volverá a leer tus horas a partir de las %1$s.
+d_ladder_wait	Puedes volver a preguntar a las %1$s.
+d_ladder_asking	Preguntando a Steam Ladder …
+d_ladder_limit	Límite: %1$s de %2$s consultas en la última hora.
+d_ladder_key	Steam Ladder no acepta la clave.
+d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
+d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
+d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.
+boom_name	Modo autodestrucción
+boom_warning	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones)
+boom_warning_real	¡ATENCIÓN! ¡¡Este modo inicia DE VERDAD TODOS LOS JUEGOS INSTALADOS, TODOS A LA VEZ!! (En tu caso: %1$s juegos)
+boom_warning_both	¡ATENCIÓN! ¡¡Este modo inicia TODA TU BIBLIOTECA A LA VEZ!! (En tu caso: %1$s aplicaciones, %2$s de ellas DE VERDAD)
+boom_real_note	Los juegos reales se abren con ventanas, gráficos y sonido. Al parar se cierran, a la fuerza si hace falta: el progreso no guardado se pierde.
+boom_safe_title	¡Uf, qué suerte!
+boom_safe_text	No puedes iniciar este modo a distancia. Tu PC sigue viva.
+boom_safe_how	Quien de verdad lo quiera debe permitirlo en la PC: Ajustes → Tiempo de juego → Modo autodestrucción.
+boom_safe_ok	Dejarlo vivir
+boom_text	Esto no es una simulación. Puede que se guarde tu tiempo de juego, pero la PC puede congelarse o caer con una pantalla azul. Guarda todo y cierra los demás programas ANTES de empezar.
+boom_unproven	Se sabe que Steam cuenta 32 juegos a la vez. No está demostrado que cuente más. Los juegos excluidos, prestados o aún reembolsables quedan fuera.
+boom_ram	Memoria necesaria: unos %1$s GB. Libre ahora: %2$s de %3$s GB.
+boom_wait	“Iniciar” se desbloquea en %1$s. Aprovecha para guardar todo.
+boom_open	“Iniciar” está desbloqueado. ¿Está todo guardado?
+boom_go	Iniciar todo
+boom_stop	Detener la autodestrucción
+boom_live	%1$s de %2$s en marcha, %3$s con error, %4$s GB de memoria libre
+boom_clearing	Preparando: los juegos en marcha terminan y se guardan los ajustes …
+boom_stopping	La autodestrucción termina. Todos los juegos se cierran …
+boom_crash_pc	La última vez la PC no sobrevivió.
+boom_crash_app	La última vez el programa no sobrevivió.
+boom_crash_facts	Inicio %1$s, aguantó %2$s, hasta %3$s de %4$s juegos, memoria libre al final: %5$s, último juego iniciado: %6$s.
+boom_seen	Entendido
+cards_open	Tarjetas
+cards_start	Empezar a conseguir tarjetas
+cards_stop	Dejar de conseguir tarjetas
+cards_title	Conseguir todas las tarjetas pendientes
+cards_loading	Leyendo tu página de insignias …
+cards_stopping	La obtención de tarjetas se está deteniendo …
+cards_hint	Recorre todos los juegos que aún tienen tarjetas pendientes, cierra cada uno con su última tarjeta e inicia el siguiente. Steam apenas da tarjetas mientras hay varios juegos abiertos, por eso van uno tras otro.
+cards_hold_note	Tiempo de juego y Logros se pausan mientras se consiguen las tarjetas y luego siguen solos.
+cards_state_warm	calentando, faltan %1$s
+cards_state_next	próxima tarjeta en unos %1$s
+cards_state_soon	próxima tarjeta en cualquier momento
+cards_state_wait	en espera
+cards_sum	Juegos: %1$s · tarjetas pendientes: %2$s
+cards_sum_time	todo listo en unos %1$s
+cards_sum_now	recibidos en esta pasada: %1$s
+cards_sum_paused	en pausa
+cards_came	Tarjetas recibidas
+cards_came_none	Aún no ha llegado ninguna tarjeta.
+cards_none	No hay tarjetas pendientes.
+cards_paused	En pausa mientras se consiguen tarjetas
+cards_login	La PC aún no ha iniciado sesión en la web de Steam. Puedes hacerlo en Paquetes gratis.
+cards_col_drops	Tarjetas restantes
+pty_title	¡%1$s alcanzadas!
+pty_joke_0	La PC hizo el trabajo. La gloria es tuya.
+pty_joke_1	Nadie le preguntó a la factura de la luz qué opina.
+pty_joke_2	En algún lugar, una tarjeta gráfica está pidiendo un día libre.
+pty_line	%1$s alcanzadas el %2$s
+pty_line_old	%1$s alcanzadas
+pty_show	Ver imagen
+pty_window	Metas alcanzadas
+pty_hint	Cada meta se celebra una sola vez. La imagen se queda en este dispositivo hasta que la guardes o la compartas.
+pty_share	Compartir imagen
+pty_none	Aún no has alcanzado ninguna meta. La primera fiesta está por llegar.
+pty_pic_total	Tiempo de juego total en Steam
+pty_pic_days	%1$s sin parar
+pty_pic_games	%1$s juegos jugados
+pty_form_wide	ancho
+pty_form_square	cuadrado
+pty_form_story	vertical
+pty_day	1 día
+pty_days	%1$s días
+d_chase	Calculadora de alcance
+d_chase_pace	Mis horas al día
+d_chase_still	Si se detiene
+d_chase_same	Si sigue igual
+d_chase_nonstop	Si juega las 24 horas
+d_chase_passed	ya superado
+d_chase_keeps	nunca, distancia igual
+d_chase_grows	nunca, la distancia crece
+d_chase_unknown	ritmo desconocido
+d_cost	Coste de la electricidad
+d_cost_today	Hoy
+d_cost_week	Últimos 7 días
+d_cost_month	Este mes
+d_cost_year	Este año
+d_cost_all	Todo lo registrado
+d_cost_estimate	Estimado con %1$s W y %2$s por kWh.
+d_cost_typical	Son valores típicos, no los tuyos. Pon los tuyos en los ajustes.
+d_cost_since	Registrado desde el %1$s.
+d_cost_none	Aún no hay tiempo registrado.
+d_cost_around	Día y noche serían unos %1$s en 30 días.
+d_cost_thousand	1,000 horas de juego cuestan unos %1$s.
+d_cost_extra	Mientras la PC estaría encendida de todos modos, solo cuentan %1$s W.
+wg_title	Widget de la pantalla de inicio
+wg_hint	Muestra en la pantalla de inicio qué hace tu PC, sin abrir la app. También puedes mantener presionado un lugar libre, tocar Widgets y buscar SIA Remote.
+wg_add	Añadir un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Todo de un vistazo
+wg_main	PC principal
+wg_button	Botón para iniciar y detener
+wg_button_ach	El widget solo puede detener los logros. Se inician en la app, porque allí se pregunta antes.
+wg_clear	Transparencia
+wg_size	Tamaño del texto
+wg_games	Número máximo de juegos
+wg_order	Orden de los juegos
+wg_order_soon	Casi terminados primero
+wg_order_far	Menos avanzados primero
+wg_order_pc	Como en la PC
+wg_value	Número junto a cada juego
+wg_value_share	Porcentaje
+wg_value_hours	Horas y objetivo
+wg_value_left	Horas restantes
+wg_fill	Las portadas se llenan con el progreso
+wg_name	Nombre de la PC
+wg_time	Hora de los datos
+wg_refresh	Botón para actualizar
+wg_now	Actualizar ahora
+wg_tap	Al tocar se abre
+wg_tap_page	La página correspondiente
+wg_tap_home	La página de inicio
+wg_every	Obtener datos nuevos
+wg_every_hint	Android a veces lo retrasa un poco para ahorrar batería. Con los avisos inmediatos activados, también ellos mantienen el widget al día.
+wg_never	Solo al tocar
+wg_spare	Pausa con batería baja
+wg_off	PC no accesible
+wg_as_of	Datos de: %1$s
+wg_loading	Cargando …
+wi_closed	Sin acceso a los datos de la app. Toca para ver por qué.
+wi_like_app	Como la app
+wi_spare	Pausa en modo de bajo consumo
+wi_how	Mantén presionado un hueco libre de la pantalla de inicio, toca Editar y luego Añadir widget, y busca SIA Remote. Después, mantén presionado el widget y elige “Editar widget”: cada uno tiene sus propios ajustes.
+wi_buttons	Los botones funcionan sin abrir la app. El widget solo puede detener los logros; se inician en la app, porque allí se pregunta antes.
+wi_every_hint	El widget pregunta por sí mismo a tu PC, cada 30 minutos o como elijas. El momento exacto lo decide iOS. Con la app abierta, ella le pasa sus números.
+wi_ready	Listo
+wi_unsure	Puede quedar vacío
+ch_title	Mensajería
+ch_hint	Escribir de la PC a los celulares y de vuelta, de uno en uno o en grupo. Nadie lo necesita. Aun así, aquí está.
+ch_empty	Aún no hay nadie. Vincula un celular y abre allí una vez la mensajería.
+ch_no_msgs	Nada todavía. Di algo histórico.
+ch_input	Mensaje
+ch_send	Enviar
+ch_secret	Alto secreto
+ch_covered	Alto secreto. Toca para leer.
+ch_burn	Autodestrucción
+ch_burn_0	Nunca
+ch_burn_10	10 segundos
+ch_burn_60	1 minuto
+ch_burn_3600	1 hora
+ch_burn_86400	1 día
+ch_day_7	7 días
+ch_day_14	14 días
+ch_day_30	30 días
+ch_day_90	90 días
+ch_day_365	1 año
+ch_waiting	En espera
+ch_sent	Enviado
+ch_failed	No entregado
+ch_read	Leído
+ch_group_new	Nuevo grupo
+ch_group_name	Nombre del grupo
+ch_group_edit	Editar grupo
+ch_group_left	Ya no estás en este grupo.
+ch_group_owner	Solo puede cambiar el grupo el dispositivo que lo creó, o uno que comparta los mismos ajustes con él.
+ch_delete_chat	Eliminar chat
+ch_delete_chat_ask	¿Eliminar este chat en este dispositivo? Los demás conservan el suyo. Así sales de un grupo.
+ch_delete_msg	Eliminar mensaje
+ch_delete_msg_ask	¿Eliminar este mensaje? Si es tuyo, desaparece también en los demás.
+ch_copy	Copiar
+ch_you	Tú
+ch_gone	Este dispositivo ya no está vinculado. Aún puedes leer el chat.
+ch_no_rights	La PC no deja escribir a este celular.
+ch_number	Número de seguridad
+ch_number_hint	Compara estas cifras en ambos dispositivos. Si son iguales, no hay nadie en medio.
+ch_number_same	Los números son iguales
+ch_unchecked	Cifrado, número aún sin comparar
+ch_checked	Cifrado y comparado
+ch_key_new	%1$s muestra una clave nueva. Tras reinstalar es normal, si no, sospechoso. No se envía nada hasta que aceptes.
+ch_key_accept	Aceptar la clave nueva
+ch_safe	Qué está protegido
+ch_safe_1	Cada mensaje se sella en el dispositivo de quien lo envía y solo se abre en el del destinatario (HPKE con X25519 y AES-256, firmado con Ed25519). Ni Cloudflare ni, entre dos celulares, la PC de en medio pueden leerlo.
+ch_safe_2	La PC ve quién escribe a quién, cuándo y más o menos cuánto. Cloudflare solo ve que pasa algo.
+ch_safe_3	Las claves de las cartas se cambian con regularidad y se tiran. Lo que alguien grabe hoy ya no se podrá abrir en unas semanas, ni siquiera con un dispositivo robado.
+ch_safe_4	No está protegido: un dispositivo desbloqueado o infectado, las capturas de pantalla, quien mire por encima de tu hombro. Hasta comparar el número de seguridad, la primera clave se acepta por confianza. Futuras computadoras cuánticas podrían abrir cartas grabadas.
+ch_safe_5	Ningún experto externo revisó esta mensajería. Para códigos nucleares de verdad, sigue usando el teléfono rojo.
+ch_off_pc	La mensajería está desactivada en la PC.
+ch_missing	La PC no ofrece la mensajería. Necesita la versión 2.5.8 o posterior, una conexión cifrada y la mensajería activada en sus ajustes.
+ch_note_one	Mensaje nuevo
+ch_note_from	Mensaje nuevo de %1$s
+ch_note_many	Mensajes nuevos: %1$s
+ch_wipe	Destruir todos los mensajes
+ch_wipe_ask	¿Eliminar todos los mensajes de este dispositivo? No hay vuelta atrás, ni para espías.
+ch_earlier	Mensajes anteriores
+chat_note	Aviso de mensajes nuevos
+chat_note_off	Ninguno
+chat_note_some	Solo que hay uno
+chat_note_name	Quién escribe
+chat_note_full	También el texto
+chat_receipts	Mostrar a los demás lo que leí
+chat_secret	Cubrir los mensajes nuevos (alto secreto)
+chat_burn	Los mensajes nuevos se autodestruyen al leerlos
+chat_key_days	Nueva clave de cartas tras
+chat_keep_days	Eliminar mensajes de este dispositivo tras
+ch_sync	Mismos ajustes en todos los dispositivos
+ch_sync_hint	Si cambias aquí un ajuste, también cambia en los demás: en la mensajería y en todo lo que elijas abajo. El diseño, los colores, los inicios de sesión y las carpetas siempre se quedan en cada dispositivo. Entre tu PC y sus celulares está activado de fábrica (recomendado); cualquier otro dispositivo te pregunta una vez. Al principio valen los ajustes del dispositivo donde lo activas. Requiere la versión 2.9.7 en todos.
+ch_sync_ask	“%1$s” quiere los mismos ajustes en todos los dispositivos. ¿Participar con este dispositivo? Los ajustes de aquí pueden cambiar, el diseño no.
+ch_sync_new	Este celular tiene ahora los mismos ajustes que tu PC. El diseño y los colores se quedan aquí como están.
+ch_sync_ok	Bien, dejarlo así
+ch_sync_undo	Deshacer y salir
+chat_sync_pick	Elegir qué se comparte
+chat_sync_pick_sub	Y ver qué dispositivos participan
+ch_sync_yes	Participar
+ch_sync_no	No, gracias
+ch_sync_in	Participa
+ch_sync_wait	Espera tu confirmación en ese dispositivo
+ch_sync_out	No participa
+ch_sync_invite	Preguntar
+chat_sync_what	Compartido de la mensajería
+chat_sync_more	Compartido de los demás ajustes
+ch_sync_more	Además de la mensajería, ahora los demás ajustes también pueden ser iguales en todas partes, por ejemplo los del registro de cambios y las actualizaciones. Si otro dispositivo ya los comparte, aquí valen los suyos.
+ch_sync_more_yes	Incluir los demás ajustes
+ch_sync_need	Esto funciona a través de la mensajería. Abre una PC que tenga la mensajería activada.
+ch_sync_groups	Cambiar los grupos desde cualquier dispositivo
+ch_sync_sent	El cambio va a “%1$s”, donde se creó el grupo, y se aplica en cuanto ese dispositivo lo recibe.
+ch_safe_6	Con los mismos ajustes en todos, los dispositivos que participan se comunican sus ajustes, sellados como cualquier mensaje. Ninguno participa sin un sí en el propio dispositivo. Quien participa también puede cambiar ajustes de los demás, por ejemplo cuándo se borran los mensajes antiguos.
+ch_day_1	1 día
+ch_shut	El llavero no entrega ahora la clave de tus chats. Desbloquea el iPhone y vuelve a abrir la app. No se perdió nada.
+chat_shots	Sin capturas de pantalla de los chats
+chat_shade	Ocultar los chats en el selector de apps
+net_ask	Android pregunta antes de que una app pueda acceder a los dispositivos de tu red doméstica. Sin este permiso la app no encuentra tu PC en casa.
+net_state_offline	Sin internet desde hace %s. Los juegos siguen.
+net_good	La PC estuvo sin conexión, pero todo bien
+net_good_sub	Los juegos ni se enteraron.
+net_partly	La PC estuvo sin conexión y Steam se perdió algo
+net_partly_sub	Steam parpadeó. La aplicación no.
+net_unsure	La PC estuvo sin conexión y Steam no dice nada
+net_unsure_sub	No se pudo comprobar todo.
+net_off_for	Sin conexión durante %s
+net_li_games	Juegos que siguieron: %s
+net_li_time_ok	El tiempo de juego llegó a Steam
+net_li_time_wait	Tiempo que Steam aún no ha confirmado, juegos: %s
+net_li_time_missing	Tiempo de juego que no llegó, minutos: %s
+net_li_time_unsure	Tiempo de juego sin poder comprobar, juegos: %s
+net_li_time_short	Demasiado corto para medir el tiempo de juego
+net_li_time_nokey	Tiempo de juego sin comprobar: falta la clave de Steam Web API
+net_li_ach_ok	Logros que llegaron: %s
+net_li_ach_wait	Logros aún en camino: %s
+net_li_ach_missing	Logros que no llegaron: %s
+net_li_ach_unsure	Logros sin poder comprobar: %s
+net_li_catch_up	La aplicación recupera lo que falta
+net_li_free	Free Packages esperó y continúa
+net_close	Entendido
+net_checking	La PC estuvo sin conexión. Comparando con Steam…
+net_title	Corte de internet
+net_group	Internet y direcciones IP
+net_read	Marcar como leído
+net_hist	Cortes anteriores
+net_hist_none	Todavía no hay cortes anotados.
+net_hist_count	Cortes
+net_hist_total	Sin conexión en total
+net_hist_long	El más largo
+net_hist_off	La PC no anota nada ahora mismo. El interruptor está en los ajustes del programa de la PC, en Caché.
+net_hist_all	Mostrar todo
+net_res_good	llegó todo
+net_res_partly	faltó algo
+net_res_unsure	no se pudo comprobar
+net_res_checking	aún se está comparando
+net_ip_title	Direcciones IP
+net_ip_pc	PC
+net_ip_phone	Este celular
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cable de red
+net_ip_home	Red doméstica
+net_ip_mobile	Datos móviles
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Otro adaptador
+net_ip_public	En internet
+net_ip_hint	“En internet” es la dirección que ven las páginas web. Con una VPN pertenece al servidor VPN y no a la conexión propia. Las demás direcciones solo valen en la red propia. Al tocar una dirección se copia.
+net_ip_none	no encontrada
+net_ip_copied	Dirección copiada
+net_ip_ask	Averiguar la dirección en internet (pregunta a Cloudflare)
+net_ip_share	Mostrar las direcciones de este celular en la PC
+net_old_pc	Para esto el programa de la PC necesita la v2.8.5 o posterior.
+pf_title	100 %% perdidos
+pf_hint	Un desarrollador añade logros a un juego que terminaste hace tiempo, y el juego baja del 100 %% sin avisar. El programa recuerda tus juegos perfectos, los compara con Steam y te avisa. Con una clave de Web API se pregunta directamente a Steam; sin ella solo se leen los archivos del cliente de Steam de esta PC y algunos cambios se notan tarde.
+pf_sum	Al 100 %%: %1$s, perdidos: %2$s
+pf_none	Ningún juego perdió su 100 %%. Los desarrolladores se portan bien.
+pf_never	Aún no se ha mirado. La primera vez solo se anota lo que hoy está al 100 %%; después se avisa de todo.
+pf_look	Mirar ahora
+pf_looking	Preguntando a Steam por tus juegos perfectos …
+pf_net	Steam no respondió. Se intentará más tarde.
+pf_hidden	Steam no muestra ningún logro desbloqueado. ¿El perfil es privado? No se cambió nada.
+pf_unlock	Volver a desbloquear
+pf_ask	Pasar al modo de logros: %1$s. Desbloquea de verdad los logros que faltan en Steam, al momento si está en marcha; si no, la próxima vez que lo inicies.
+pf_what_new	Nuevos logros
+pf_what_gone	Reiniciados
+pf_what_old	Abierto desde antes de vigilar
+pf_state_back	100 %% otra vez desde %1$s
+pf_state_free	En el modo de logros
+pf_state_wait	Espera hasta %1$s
+pf_state_hand	Te espera a ti
+pf_checked	Última consulta: %1$s
+pf_mute	No avisar más sobre este juego
+pf_unmute	Volver a avisar sobre este juego
+pf_muted	silenciado
+hide_title	Juegos ocultos
+hide_btn	Ocultar juego
+hide_back	Volver a mostrar
+hide_back_all	Volver a mostrar todos
+hide_none	No hay juegos ocultos.
+hide_count	Ocultos: %1$d
+hide_hint	Estos juegos no aparecen en las listas. Siguen acumulando horas y contando, salvo que los ajustes de la PC digan otra cosa.
+nw_title	Novedades de tus juegos
+nw_game	Novedades de este juego
+nw_look	Mirar ahora
+nw_read_all	Marcar todo como leído
+nw_unread	Solo no leídos
+nw_stars	Solo juegos con estrella
+nw_all	Todo
+nw_patch	Notas del parche
+nw_news	Novedades
+nw_press	Prensa
+nw_web	Abrir en Steam
+nw_star	Dar una estrella a este juego
+nw_unstar	Quitar la estrella
+nw_mark_read	Marcar como leído
+nw_mark_unread	Marcar como no leído
+nw_sum	Artículos: %1$s, sin leer: %2$s
+nw_progress	Juegos consultados hasta ahora: %1$s de %2$s
+nw_reading	Preguntando a Steam: %1$s de %2$s …
+nw_empty	Aquí no hay nada todavía. Con una biblioteca grande se tarda uno o dos días en consultar cada juego una vez. “Mirar ahora” empieza por los juegos a los que juegas.
+nw_none	Steam no tiene novedades de este juego.
+nw_loading	Cargando el texto …
+nw_no_text	Aquí no hay texto de este artículo. La página de Steam lo muestra.
+nw_cut	El artículo es más largo. El resto está en Steam.
+nw_err_net	No se puede acceder a Steam, se intentará más tarde
+nw_err_busy	Steam no responde ahora mismo, el programa espera un rato
+nw_err_changed	Steam responde de forma distinta a la esperada
+sp_sale	Venta del inventario
+sp_state	%1$s de %2$s puestos a la venta
+sp_next	siguiente en %1$s
+sp_rest	descansando, sigue en %1$s
+sp_full	te espera: %1$s ofertas por confirmar en la aplicación de Steam, sigue por debajo de %2$s
+sp_held	en pausa
+sp_left	quedan unos %1$s
+sp_hold	Pausar
+sp_go_on	Continuar
+sp_every	uno cada %1$s s
+sp_title	Velocidad
+iv_title	Invisible para los amigos
+iv_show	Mostrarme ahora
+iv_hide	Ocultarme de nuevo
+iv_unsure	(Steam no lo confirma.)
+iv_st_idle	Listo: tu estado cambia en cuanto algo empiece a correr.
+iv_st_busy	Cambiando tu estado …
+iv_st_hidden	Oculto para tus amigos. Estado de Steam: %1$s.
+iv_st_back	El anterior vuelve en %1$s s.
+iv_st_skip	Se te ve hasta que termine esta ronda. En la siguiente te oculta de nuevo.
+iv_why_unknown	Steam no dice tu estado actual, así que no se ocultó nada: nadie podría restaurarlo. Elige un estado fijo para después.
+iv_why_refused	Steam no aceptó el estado. Puede que tus amigos vean los juegos.
+iv_why_open	No se pudo contactar con Steam para cambiar tu estado. Puede que tus amigos vean los juegos.
+iv_why_stuck	No se pudo restaurar tu estado de Steam. Elige tú mismo %1$s en la lista de amigos.
+iv_s_invisible	Invisible
+iv_s_offline	Desconectado
+iv_s_online	En línea
+iv_s_away	Ausente
+iv_s_busy	Ocupado
+pay_title	Precios pagados
+pay_hint	Lee tu propio historial de compras de Steam para que el precio por hora cuente con lo que pagaste de verdad. Necesita el inicio de sesión web (sessionid y steamLoginSecure). El programa solo lee: no compra ni devuelve nada, y la lista se queda en esta PC.
+pay_never	El historial de compras aún no se ha leído.
+pay_look	Leer historial de compras
+pay_looking	Leyendo el historial de compras …
+pay_sum	%1$s gastados · precio conocido de %2$s juegos
+pay_refunded	%1$s reembolsados
+pay_per_hour	%1$s por hora jugada
+pay_unknown	%1$s nombres sin juego asignado
+pay_err_login	Steam no reconoce el inicio de sesión web. Vuelve a iniciar sesión en los ajustes (sessionid y steamLoginSecure).
+pay_err_page	La página de Steam no es como se esperaba. Las compras ya leídas se conservan.
+pay_err_net	Steam no respondió. El programa lo intentará más tarde.
+pay_err_other	El inicio de sesión web es de otra cuenta de Steam que esta biblioteca.
+pay_refundable	Reembolsable
+pay_state_until	Reembolso hasta %1$s
+pay_state_back	Reembolsado
+pay_state_unknown	Juego no encontrado
+pay_state_none	No es un juego mío
+pay_state_extra	Extra de %1$s
+pay_kind_gift	Regalo para alguien
+pay_kind_ingame	Comprado dentro de un juego
+pay_checked	Última consulta: %1$s
+pay_phone	Lo que compraste y lo que costó va entonces de esta PC a esos celulares, solo por la línea cifrada. No se leen ni envían datos de pago.
+cw_title	Vigilancia de tarjetas
+cw_next	Próxima consulta: %1$s
+cw_soon	La primera consulta llega en unos minutos.
+cw_none_new	No hay tarjetas nuevas desde la última consulta.
+cw_why_play	Empieza cuando terminen el tiempo de juego y los logros.
+cw_why_schedule	Espera al horario.
+cw_why_refund	Espera: estos juegos aún se pueden devolver.
+cw_why_few	Espera hasta que haya %1$s tarjetas.
+cw_why_stopped	Detenido a mano: estos juegos descansan hasta que haya más tarjetas o los inicies tú.
+cw_checked	Última consulta: %1$s
+cw_off	Desactivada. Puedes activarla en los ajustes de la PC, en Tarjetas.
+wp_sum	%1$s juegos, %2$s en oferta, %3$s encajan
+wp_until	hasta %1$s
+wp_today	Hoy: %1$s
+wp_low_ever	Precio más bajo de la historia: %1$s
+wp_low_seen	Precio más bajo visto desde %1$s: %2$s
+wp_col_low	Más bajo
+wp_set	Precio deseado
+wp_most	Como máximo
+wp_cut	Desde este descuento en %%
+wp_at_low	A su precio más bajo
+wp_mute	No avisar nunca de este juego
+wp_own_hint	Basta con uno, 0 significa que no cuenta. Un juego con su propio deseo ya no sigue las reglas para todos.
+wp_clear	Quitar deseo
+wp_silent	en silencio
+wp_show_all	Todos
+wp_show_sale	En oferta
+wp_show_fits	Encaja
+wp_show_own	Con deseo
+wp_title	Lista de deseos y alarma de ofertas
+wp_look	Comprobar ahora
+wp_looking	cargando lista de deseos y precios …
+wp_err_net	No se pudo cargar la lista de deseos (¿red?).
+wp_err_empty	La lista de deseos está vacía o es privada: hazla pública en Steam › Perfil › Privacidad, o introduce una clave Web API.
+wp_err_noid	No se encontró ningún SteamID64: introdúcelo en Ajustes.
+wp_checked	Última consulta: %1$s
+wp_phone	La lista llega de tu PC por la conexión cifrada y el teléfono no guarda nada de ella. Nunca se compra nada.
+sv_title	Partidas
+sv_off	La copia automática está desactivada. Puedes activarla en los ajustes de la PC.
+sv_show_all	Todos
+sv_show_auto	Automáticas
+sv_show_hand	A mano
+sv_count	Copias: %1$s, automáticas: %2$s
+sv_files	Archivos: %1$s
+sv_none	Todavía no hay copias.
+sv_one	Copiar este juego ahora
+sv_now	Copiar lo que cambió
+sv_running	Copiando partidas guardadas …
+sv_waits	Esperando a que juegues a algo.
+sv_cannot	En este sistema Steam no dice qué juego está abierto, así que solo se copia con el botón.
+sv_result	Copiados: %1$s (%2$s), sin cambios: %3$s
+sv_problems	problemas: %1$s
+sv_tag_auto	Automática
+sv_tag_manual	Copia
+sv_tag_before	Antes de restaurar
+sv_err_nosteam	No se encontró la carpeta de Steam.
+sv_playing	Hay un juego en marcha. La copia se hará cuando termines.
+sv_err_failed	No se pudieron leer o escribir las copias. El registro de la PC dice por qué.
+sv_phone	De tu PC solo llegan nombres, fechas y tamaños, siempre por la conexión cifrada, nunca un archivo. Las copias se restauran en la propia PC.
+sl_title	Nivel de Steam
+sl_goal	Objetivo
+sl_goal_next	El siguiente nivel
+sl_goal_ten	La próxima decena (nuevo expositor)
+sl_goal_own	Un nivel propio
+sl_own	Mi objetivo: nivel
+sl_look	Preguntar a Steam ahora
+sl_prices	Buscar sets más baratos
+sl_reading	Preguntando a Steam por tu nivel …
+sl_now	Nivel %1$s · %2$s XP
+sl_left	Faltan %1$s XP para el nivel %2$s
+sl_pace	+%1$s XP en %2$s días
+sl_when	a este ritmo, nivel %1$s el %2$s
+sl_gives	Nivel %1$s: %2$s amigos más que en el nivel 0, expositores: %3$s, paquetes de refuerzo un %4$s %% más a menudo.
+sl_from	%1$s insignias: %2$s XP de cartas, %3$s XP de cartas brillantes, %4$s XP de todo lo demás
+sl_rare	Tu insignia más rara: %1$s, la tienen %2$s personas
+sl_need	Niveles de insignia que faltan para el nivel %1$s: %2$s
+sl_reached	El nivel %1$s está alcanzado.
+sl_plan	En la lista: %1$s, de ellos %2$s sin comprar nada. Coste: %3$s. Con eso, nivel %4$s.
+sl_held	La lista termina en tu límite de gasto.
+sl_opened	Sets cuya página de Steam se abrió: %1$s. Se leen de nuevo antes de la próxima compra para no comprar nada dos veces.
+sl_unknown	Sets sin precio conocido: %1$s. Alguno puede ser más barato.
+sl_first	Tus cartas aún no se han leído. Lo hace “Buscar sets más baratos”.
+sl_login	El camino con cartas necesita tu sesión en la web de Steam en la PC (pestaña de paquetes gratis).
+sl_free	nada que comprar, créala en Steam
+sl_old	precio antiguo
+sl_ask	Aún no se conoce ningún precio. “Buscar sets más baratos” los consulta.
+sl_none	Ahora mismo no hay ninguna insignia a la que solo le falten tarjetas. Las insignias terminadas (nivel máximo, casi siempre 5) no suben más. Un juego nuevo con tarjetas abre un nuevo camino.
+sl_out_dear	Más caras que tu límite por nivel de insignia: %1$s.
+sl_out_drops	Omitidas porque esos juegos aún dan tarjetas gratis: %1$s. Consíguelas primero o desactiva “Omitir juegos que aún dan tarjetas gratis” en los ajustes.
+sl_out_foil	Insignias reflectantes, desactivadas en los ajustes: %1$s.
+sl_out_level	Detenidas por tu propio límite de nivel en los ajustes: %1$s.
+sl_out_sale	Ahora no se venden suficientes tarjetas de estas: %1$s. Vuelve a mirar más tarde.
+sl_out_skipped	Omitidas por ti: %1$s.
+sl_err_noid	No se sabe de qué cuenta de Steam se trata. Introduce tu SteamID64 (Ajustes → Cuenta).
+sl_err_key	Steam no acepta la clave Web API.
+sl_err_net	Steam no respondió. El programa lo intentará más tarde.
+sl_err_private	Steam no muestra insignias de esta cuenta. El perfil debe ser público.
+sl_err_nokey	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
+ck_title	Revisión de Steam
+ck_hint	A veces Steam cambia sus páginas sin avisar y entonces algo de este programa se queda vacío. La revisión le hace a Steam todas las preguntas que el programa hace normalmente y te dice qué respuesta cambió. Solo lee: no compra, vende ni reclama nada.
+ck_look	Comprobar ahora
+ck_copy	Copiar informe
+ck_running	Preguntando a Steam …
+ck_step	Pregunta %1$s de %2$s: %3$s
+ck_sum_good	%1$s de %2$s respuestas son las esperadas
+ck_sum_changed	distintas: %1$s
+ck_sum_trouble	sin respuesta útil: %1$s
+ck_sum_skipped	sin preguntar: %1$s
+ck_col_uses	Qué lo necesita
+ck_col_good	Última vez bien
+ck_slow_tag	lento
+ck_s_new	Aún sin preguntar
+ck_p_price	Precios de la tienda
+ck_p_search	Búsqueda de juegos gratis
+ck_p_market	Precios del mercado
+ck_p_library	Tus juegos y sus horas
+ck_p_level	Tu nivel y tus insignias
+ck_p_friends	Tu lista de amigos
+ck_p_history	Tu historial de compras
+ck_p_badges	Tu página de insignias y cartas
+ck_s_ok	Como se esperaba
+ck_s_changed	Steam responde de otra forma
+ck_s_down	Steam tiene una avería
+ck_w_changed	Probablemente Steam cambió algo. Lo que necesita esta respuesta puede quedarse vacío hasta que haya una actualización del programa. El informe copiado ayuda a arreglarlo.
+ck_w_down	El fallo está en Steam. Sobre todo los martes, Steam hace mantenimiento de sus servidores.
+ck_g_public	Abierto a todos
+ck_g_key	Con tu clave Web API
+ck_g_login	Con tu sesión en la web de Steam
+ck_at	Última consulta: %1$s
+ck_phone	La página solo muestra qué respuestas son las esperadas, nunca lo que dicen.
+sh_title	Capturas
+sh_off	La copia automática está desactivada. Puedes activarla en los ajustes de la PC.
+sh_show_all	Todos
+sh_show_open	Aún sin copiar
+sh_show_saved	Copiadas
+sh_count	En Steam: %1$s, copiadas: %2$s
+sh_kept	Borradas en Steam, pero aún como copia: %1$s
+sh_none	Aún no hay capturas. Dentro de un juego, Steam hace una con F12.
+sh_now	Copiar ahora las nuevas
+sh_running	Copiando capturas …
+sh_result	Copiadas: %1$s (%2$s)
+sh_problems	problemas: %1$s
+sh_sum	Capturas en Steam: %1$s, copiadas: %2$s
+sh_err_nosteam	No se encontró la carpeta de Steam.
+sh_err_account	No está claro a qué cuenta de Steam pertenecen las imágenes. Introduce tu SteamID en los ajustes.
+sh_on	Tu PC copia solo las capturas nuevas.
+sh_err_full	La unidad de las copias está casi llena, así que no se copia nada más.
+sh_err_failed	No se pudieron copiar las capturas. El registro de la PC dice por qué.
+sh_phone	De tu PC solo llegan nombres, cantidades, fechas y tamaños. Puedes permitir las miniaturas en la PC, en “Control desde el celular”.
+sh_phone_pics	De tu PC solo llegan miniaturas, por la conexión cifrada, y este celular no las guarda. Las imágenes grandes se quedan en la PC.
+sh_no_pics	Tu PC se guarda las imágenes. Allí puedes permitir miniaturas, en “Control desde el celular”.
+rm_title	Hacer espacio
+rm_look	Mirar ahora
+rm_reading	Leyendo los juegos instalados …
+rm_all_drives	Todas las unidades
+rm_drive	%1$s: %2$s libres de %3$s
+rm_need	faltan %1$s para llegar a %2$s
+rm_fine	no hay que quitar nada, deben quedar libres %1$s
+rm_left	restos: %1$s
+rm_picks	juegos marcados: %1$s (%2$s)
+rm_short	aún faltan %1$s
+rm_pick	Podría irse
+rm_never	No proponer nunca
+rm_again	Volver a proponer
+rm_played	Jugado de verdad por última vez
+rm_hours	Horas propias
+rm_backup	Copia de la partida
+rm_backup_none	ninguna
+rm_date_lately	en las últimas 2 semanas
+rm_date_idled	desconocido, en idle desde entonces
+rm_date_none	nunca, que se sepa
+rm_err_nosteam	No se encontró la carpeta de Steam.
+rm_err_stopped	Aún no se ha mirado.
+rm_show_picks	Propuestas
+rm_show_could	Todo lo que podría irse
+rm_show_all	Todos los juegos instalados
+rm_keep_tool	Se queda: Steam lo necesita
+rm_keep_running	Se queda: está en marcha
+rm_keep_updating	Se queda: se está actualizando
+rm_keep_never	Se queda: así lo quieres
+rm_keep_recent	Se queda: jugado hace poco
+rm_keep_fresh	Se queda: nuevo, sin probar
+rm_keep_hours	Se queda: muchas horas propias
+rm_keep_small	Se queda: demasiado pequeño
+rm_on	Tu PC vigila sus unidades.
+rm_off	Tu PC no vigila sus unidades. Puedes activarlo en sus ajustes.
+rm_err_failed	No se pudieron leer las unidades. El registro de la PC dice por qué.
+rm_phone	Tu PC envía los nombres de sus unidades, el espacio libre y, por juego, nombre, tamaño, horas propias, última partida y copia de las partidas. Ninguna carpeta, y este celular no guarda nada. Los juegos solo se desinstalan en la PC, con Steam.
+dy_title	Diario de juego
+dy_look	Recalcular las horas reales
+dy_reading	Calculando las horas reales …
+dy_failed	Las horas de tu biblioteca aún no están. Carga la lista de juegos en la PC y vuelve a mirar.
+dy_off	El diario está desactivado, no se anota nada.
+dy_watch	En este sistema Steam no dice qué juego está abierto, así que no se pueden anotar sesiones. Las horas reales de la biblioteca funcionan igualmente.
+dy_now	En marcha: %1$s, desde las %2$s (%3$s)
+dy_since	El diario empezó el %1$s.
+dy_empty	En este tiempo no jugaste a nada tú mismo.
+dy_sum	Jugado por ti: %1$s
+dy_days	días con juego: %1$s
+dy_most	sesión más larga: %1$s
+dy_before	en el periodo anterior: %1$s
+dy_library	Toda tu biblioteca: Steam dice %1$s h, de ellas %2$s h en idle, quedan %3$s h jugadas de verdad.
+dy_unknown	El idle anterior al %1$s no se conoce y cuenta como jugado.
+dy_sessions	Sesiones
+dy_longest	Más larga
+dy_last	Última vez
+dy_own	Horas reales en total
+dy_idled	De ello, idle
+dy_steam	Horas en Steam
+dy_played	Jugado
+dy_period_today	Hoy
+dy_period_week	7 días
+dy_period_month	30 días
+dy_period_year	Un año
+dy_period_all	Todo
+dy_show_games	Juegos
+dy_show_days	Días
+dy_show_sessions	Sesiones
+dy_show_library	Horas reales de la biblioteca
+dy_phone	Tu PC envía cuándo y cuánto has jugado a cada juego, y las horas de tu biblioteca. Este celular no guarda nada. Las sesiones solo se borran en la PC.
+tr_title	Vitrina de trofeos
+tr_points	Los logros más raros de toda tu biblioteca. Steam dice qué porcentaje de jugadores tiene cada uno. Cuanto más raro, más puntos: 1 punto si lo tiene todo el mundo, 100 puntos con un 1 %%, 1000 puntos con un 0.1 %% o menos.
+tr_look	Preguntar a Steam ahora
+tr_reading	Preguntando a Steam …
+tr_progress	Preguntando a Steam: %1$s de %2$s juegos
+tr_at	Datos del %1$s.
+tr_never	Aún no se ha preguntado a Steam.
+tr_sum	Logros: %1$s · puntos: %2$s · juegos: %3$s · al 100 %%: %4$s
+tr_first	hasta %1$s
+tr_step	%1$s a %2$s
+tr_left_out	Juegos excluidos por las opciones: %1$s
+tr_empty	Aquí aún no hay nada.
+tr_own	Solo juegos sin ayuda de este programa
+tr_own_hint	Deja fuera los juegos en los que el modo de logros funcionó alguna vez o que terminó, hasta donde recuerda el programa.
+tr_rare	Raros (hasta 5 %%)
+tr_rarest	El más raro
+tr_col_points	Puntos
+tr_show_rarest	Logros más raros
+tr_show_games	Juegos
+tr_show_news	Añadidos últimamente
+tr_err_nokey	Para esto hace falta tu clave de la Web API de Steam (Ajustes → Cuenta).
+tr_err_noid	No se sabe de qué cuenta de Steam se trata. Introduce tu SteamID64 (Ajustes → Cuenta).
+tr_err_nogames	La biblioteca aún no está cargada.
+tr_err_key	Steam no acepta la clave Web API.
+tr_err_net	Steam no respondió. El programa lo intentará más tarde.
+tr_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
+tr_err_changed	Steam responde, pero ya no dice lo raros que son los logros.
+tr_err_private	Steam no muestra logros. Pon “Detalles de los juegos” en público en la privacidad de Steam.
+tr_phone	Tu PC pregunta a Steam y envía la lista. Este celular no guarda nada.
+pl_title	Pila de la vergüenza
+pl_look	Calcular de nuevo
+pl_reading	Contando la pila …
+pl_failed	Las horas de tu biblioteca aún no están. Carga la lista de juegos en la PC y vuelve a mirar.
+pl_empty	La pila está vacía. O terminaste, o no estás contando con sinceridad.
+pl_sum	Juegos en la pila: %1$s, tiempo restante: %2$s
+pl_unknown	sin duración conocida: %1$s
+pl_pace	con %1$s h por semana tardas %2$s
+pl_never	a tu ritmo actual: nunca
+pl_trend	desde el %1$s: %2$s juegos
+pl_share	Completado: %1$s %%
+pl_no_times	Aún no se conoce ninguna duración. Escribe una clave gratuita de IGDB en los ajustes de la biblioteca, o haz clic derecho en un juego para poner su duración.
+pl_order	Orden: %1$s. Se puede cambiar en los ajustes.
+pl_own	Horas propias
+pl_need	Duración
+pl_left	Tiempo restante
+pl_played	Jugado de verdad por última vez
+pl_mark	Poner estado …
+pl_date_lately	en las últimas 2 semanas
+pl_date_idled	desconocido, en idle desde entonces
+pl_date_none	nunca, que se sepa
+pl_order_near	Primero el más avanzado
+pl_order_short	Primero el que antes se acaba
+pl_order_old	Primero el que más espera
+pl_order_long	Primero el más largo
+pl_show_next	Qué acabar a continuación
+pl_show_all	Todos los juegos
+pl_state_new	Sin tocar
+pl_state_going	Jugando
+pl_state_stalled	A medias
+pl_state_done	Acabado
+pl_state_full	Dominado
+pl_state_dropped	Abandonado
+pl_state_endless	Sin final
+pl_state_auto	Decidir automáticamente
+pl_phone	Tu PC envía qué juegos nunca has tocado o acabado y cuánto durarían. Este celular no guarda nada.
+dn_title	Descargas de Steam
+dn_look	Mirar ahora
+dn_failed	No se pudieron leer los archivos de descarga de Steam.
+dn_none	Todo está al día, Steam no tiene nada que descargar.
+dn_open	Pendientes: %1$s
+dn_of	%1$s de %2$s
+dn_left	faltan %1$s
+dn_off	Nadie vigila las descargas; está desactivado en los ajustes.
+dn_wait	Se aparta para las descargas de Steam
+dn_way_on	El idle se aparta.
+dn_way_until	Hasta las %1$s como muy tarde.
+dn_way_now	Apartarse ahora
+dn_way_stop	Seguir con el idle
+dn_held_now	Steam espera porque hay algo en marcha.
+dn_rule_yes	Steam puede descargar mientras hay un juego en marcha.
+dn_rule_no	Steam no descarga mientras hay un juego en marcha. Puedes permitirlo en Steam, en Parámetros, Descargas.
+dn_rule_hours	Actualizaciones solo entre las %1$s y las %2$s.
+dn_rule_limit	Limitado a %1$s en Steam.
+dn_done_sum	Terminadas: %1$s · %2$s en total · la mayor: %3$s (%4$s)
+dn_done_none	Aún no ha terminado nada desde que empezó esta lista.
+dn_state_running	Descargando
+dn_state_unpacking	Instalando
+dn_state_held	Retenida: hay algo en marcha
+dn_state_waiting	En espera
+dn_state_paused	En pausa en Steam
+dn_planned	Programada por Steam para %1$s
+dn_install	Nuevo
+dn_update	Actualización
+dn_phone	Tu PC envía los nombres y tamaños de lo que Steam descarga y descargó. Este celular no guarda nada.
+go_title	Ya no se vende
+go_hint	Juegos tuyos que desaparecieron de la tienda de Steam. Los conservas y puedes seguir jugando, pero nadie más puede comprarlos allí. Steam no dice cuándo ocurrió, así que la fecha es el día en que este programa lo notó.
+go_look	Preguntar a Steam ahora
+go_reading	Preguntando a Steam …
+go_progress	Preguntando a Steam: %1$s de %2$s juegos
+go_at	Datos del %1$s.
+go_never	Aún no se ha preguntado a Steam.
+go_empty	Aquí aún no hay nada.
+go_sum	Ya no se venden: %1$s de %2$s juegos.
+go_waiting	Faltan ahora, decide una segunda mirada: %1$s.
+go_since	Desde
+go_before	antes del %1$s
+go_wish	en tu lista de deseados
+go_show_all	Todos
+go_show_news	Notado últimamente
+go_state_unsold	Ya no se vende
+go_state_page	Página desaparecida
+go_state_region	No en tu país
+go_state_back	De nuevo a la venta
+go_err_nogames	La biblioteca aún no está cargada.
+go_err_net	Steam no respondió. El programa lo intentará más tarde.
+go_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
+go_err_changed	La tienda de Steam no dice casi nada de tus juegos ahora mismo, o dice que la mayoría desapareció. Seguramente es un fallo pasajero, así que no se anotó nada.
+go_phone	Tu PC pregunta a Steam y envía la lista. Este celular no guarda nada.
+ad_title	DLC de tus juegos
+ad_hint	Muestra qué DLC les faltan a tus juegos, cuánto cuestan hoy y cuáles están en oferta. El programa nunca compra nada, solo abre la página de la tienda.
+ad_progress	Preguntando a Steam: %1$s de %2$s juegos y DLC
+ad_sum	DLC que faltan: %1$s en %2$s juegos, %3$s de ellos en oferta.
+ad_sum_cost	Todos juntos: %1$s.
+ad_sum_save	Todos juntos: %1$s en vez de %2$s.
+ad_unsure	Esta PC no sabe qué DLC tienes, porque falta la lista de licencias de Steam. Por eso la lista incluye algunos que ya tienes.
+ad_show_all	Todos los que faltan
+ad_show_sale	En oferta
+ad_show_free	Gratis
+ad_show_news	Nuevos
+ad_show_games	Juegos
+ad_state_free	gratis
+ad_state_soon	anunciado
+ad_state_off	no se vende
+ad_have	%1$s de %2$s
+ad_left	Faltan
+ad_err_changed	La tienda de Steam no dice casi nada de los DLC ahora mismo. Seguramente es un fallo pasajero, así que se queda la última lista conocida.
+ln_title	Parámetros de lanzamiento
+ln_hint	Los parámetros de lanzamiento de Steam de todos tus juegos en una lista, para leerlos, cambiarlos y recuperarlos. Solo están en esta PC, así que una PC nueva empieza sin ellos. Steam escribe ese archivo al cerrarse, por eso un cambio espera hasta que Steam esté cerrado.
+ln_phone	Solo para leer: un parámetro puede iniciar cualquier programa, por eso solo se cambian en la PC. Las contraseñas y claves van tachadas, los juegos ocultos quedan fuera.
+ln_look	Volver a leer
+ln_reading	Leyendo el archivo de Steam …
+ln_at	Datos del %1$s.
+ln_never	El archivo de Steam aún no se ha leído.
+ln_empty	Ningún juego en esta lista.
+ln_sum	%1$s de %2$s juegos tienen parámetros de lanzamiento
+ln_waits	Cambios en espera: %1$s. Se escribirán en cuanto Steam esté cerrado.
+ln_waits_hand	Cambios en espera: %1$s. Cierra Steam y presiona “Escribir ahora”.
+ln_will	será: %1$s
+ln_will_none	se quitará
+ln_show_set	Con parámetros
+ln_show_planned	En espera
+ln_show_odd	Llamativos
+ln_hint_quote	hay unas comillas sin cerrar
+ln_hint_twice	una palabra aparece dos veces
+ln_hint_command	falta %%command%%
+ln_hint_linux	solo funciona en Linux
+ln_err_nosteam	No se encontró la carpeta de Steam.
+ln_err_noaccount	Nadie ha iniciado sesión en Steam en esta PC todavía.
+ln_err_nofile	El archivo de Steam con los parámetros no está o no se puede leer.
+ln_err_changed	El archivo de Steam no es como se esperaba. No se tocó.
+ln_err_write	No se pudo escribir el archivo de Steam. Sigue igual y el cambio continúa en espera.
+ln_err_running	Steam sigue abierto. Ciérralo primero o sobrescribiría el cambio.
+pn_title	Número de jugadores
+pn_hint	Cuántas personas de todo el mundo juegan a tus juegos en este momento. Steam solo dice el número actual. Lo habitual y el máximo salen de las notas de este programa, así que mejoran cada día.
+pn_look	Preguntar a Steam ahora
+pn_reading	Preguntando a Steam …
+pn_progress	Preguntando a Steam: %1$s de %2$s juegos
+pn_at	Datos del %1$s.
+pn_never	Aún no se ha preguntado a Steam.
+pn_empty	Aquí aún no hay nada.
+pn_sum	Jugadores ahora: %1$s en %2$s de tus juegos.
+pn_sum_empty	Juegos sin un alma: %1$s.
+pn_sum_alone	Juegos en los que tu PC es toda la comunidad: %1$s.
+pn_waiting	Lejos de lo habitual, decide una segunda mirada: %1$s.
+pn_usual	Habitual
+pn_peak	Máximo visto
+pn_show_all	Todos
+pn_show_news	Notado últimamente
+pn_state_crowd	Lleno
+pn_state_alive	Vivo
+pn_state_tiny	Casi nadie
+pn_state_alone	Solo tú
+pn_state_empty	Nadie
+pn_state_unknown	Steam no lo cuenta
+pn_state_wake	Despierta
+pn_state_fall	Se duerme
+pn_err_nogames	La biblioteca aún no está cargada.
+pn_err_net	Steam no respondió. El programa lo intentará más tarde.
+pn_err_limit	Steam ya tiene bastantes consultas por ahora. Se puede seguir en 15 minutos.
+pn_err_changed	Steam respondió de una forma que este programa no entiende. Lo intentará más tarde.
+pn_phone	Tu PC pregunta a Steam y envía la lista. Este celular no guarda nada.
+cf_title	Partidas en Steam Cloud
+cf_hint	Muchos juegos guardan sus partidas en los servidores de Steam. Aquí ves cuáles, cuántos archivos y su tamaño, también de juegos sin instalar. El programa puede poner copias en una carpeta de esta PC. Solo lee: en la nube no se cambia, borra ni sube nada.
+cf_sum	En la nube: %1$s juegos, %2$s archivos, %3$s. Con copia actual: %4$s.
+cf_progress	Copiando: %1$s de %2$s juegos. %3$s
+cf_now	Copiar ahora los archivos nuevos
+cf_these	Copiar los archivos de este juego
+cf_copy	Copia
+cf_none	aún no
+cf_new	%1$s, cambió desde entonces
+cf_show_all	Todos los juegos
+cf_show_open	Sin copia actual
+cf_show_absent	Sin instalar
+cf_show_gone	Solo en mis copias
+cf_err_page	La página de Steam es distinta de lo esperado. No se cambió nada.
+cf_err_failed	Algo falló al copiar desde Steam Cloud. Los detalles están en el registro de la PC.
+cf_phone	Los celulares ven los juegos con el número y tamaño de sus archivos, nunca nombres ni contenidos. Las copias van siempre a la PC. Los juegos ocultos quedan fuera.
+jo_title	Notas de juegos
+jo_hint	Apunta dónde lo dejaste, puntúa el juego y di si ya lo has terminado. Las notas se quedan en la carpeta de este programa y nunca se envían a Steam.
+jo_empty	Aún no hay notas. Elige “Todos”, escoge un juego y escribe la primera.
+jo_sum	Juegos con nota: %1$s
+jo_sum_rated	puntuados: %1$s, en promedio %2$s
+jo_show_noted	Con nota
+jo_show_pinned	Fijados
+jo_show_rated	Puntuados
+jo_show_open	Terminados, sin puntuar
+jo_text	¿Dónde lo dejaste? ¿Qué quieres hacer después?
+jo_no_rating	Sin puntuación
+jo_pin	Fijar arriba
+jo_date	Insertar fecha
+jo_clear	Borrar nota y puntuación
+jo_letters	%1$s de %2$s caracteres
+jo_show_all	Todos
+jo_note	Nota
+jo_rating	Puntuación
+jo_at	Cambiado
+jo_state	Estado
+jo_auto	Decidir automáticamente
+jo_phone	Tus notas están en tu PC. Este celular las muestra y no guarda ninguna.
+jo_failed	La PC no lo guardó. Tu texto sigue aquí: cópialo antes de volver a abrir la nota.
+jo_demo_1	Me quedé en el puente con los dos guardias. Luego: buscar la llave en el sótano.
+jo_demo_2	Guardar antes del jefe. En serio.
+jo_demo_3	Terminado. El final no tiene sentido, las cabras eran geniales.
+os_title	Juegos de otras tiendas
+os_hint	Muestra lo que tienes en Epic, GOG, Amazon y otras, y qué tienes también en Steam o aún quieres comprar allí. Solo lee los archivos de los lanzadores de esta PC: sin iniciar sesión, sin internet y sin cambiar nada.
+os_look	Leer de nuevo ahora
+os_reading	Leyendo los archivos de los lanzadores …
+os_at	Datos del %1$s.
+os_never	Aún no se ha leído nada.
+os_failed	La lectura falló. Se queda la lista anterior.
+os_empty	Aquí aún no hay nada.
+os_sum	%1$s juegos de otras tiendas, %2$s también en Steam, %3$s en tu lista de deseados de Steam.
+os_library	en tu biblioteca
+os_wish	en tu lista de deseados
+os_maybe	probablemente %1$s
+os_here	Instalado
+os_show_all	Todos
+os_show_steam	También en Steam
+os_show_wish	En la lista de deseados de Steam
+os_show_only	Solo en otras tiendas
+os_show_twice	En varias otras tiendas
+os_show_here	Instalados
+os_state_ok	%1$s juegos
+os_state_missing	no encontrado en esta PC
+os_state_broken	ahora no se puede leer, %1$s juegos de la última vez
+os_phone	Tu PC lee los archivos y envía la lista. Este celular no guarda nada.
+cp_title	Programas para tus juegos
+cp_hint	Grabación, chat de voz, gestor de mods: estos programas se inician cuando juegas de verdad y se cierran al terminar. Los juegos que solo están en reposo no cuentan. Solo se cierra lo que se inició desde aquí.
+cp_no_watch	En este sistema Steam no dice qué juego está abierto, así que nada se inicia solo. Aun así puedes iniciar los programas a mano.
+cp_paused	Desactivado en los ajustes: nada se inicia solo.
+cp_more	y %1$s más
+cp_games_but	Todos los juegos menos %1$s
+cp_games_none	Ningún juego elegido
+cp_after	%1$s s después
+cp_state_running	abierto
+cp_state_ready	listo
+cp_state_off	desactivado
+cp_when_start	Junto con el juego
+cp_when_stop	Después del juego
+cp_end_leave	Dejarlo abierto
+cp_end_close	Cerrarlo con cuidado
+cp_end_force	Cerrarlo, a la fuerza si hace falta
+cp_what_started	iniciado
+cp_what_there	ya estaba abierto
+cp_what_closed	cerrado
+cp_what_forced	cerrado a la fuerza
+cp_what_stays	no quiso cerrarse
+cp_what_missing	archivo o carpeta no encontrado
+cp_what_denied	el sistema no lo permite
+cp_what_admin	pide permisos de administrador
+cp_what_args	falta una comilla en las opciones
+cp_what_broken	no se inició
+cp_games_all	Todos los juegos
+cp_past	Historial
+cp_state_waiting	en espera
+cp_state_failed	no se inició
+cp_empty	Aún no hay programas. Se añaden en la PC, en “Programas para tus juegos”.
+cp_phone	Archivos y carpetas se quedan en tu PC. Este celular puede activar o desactivar un programa, pero no iniciarlo.
+mo_title	Mods de Workshop
+mo_hint	Cuáles de tus mods tienen una actualización y cuáles desaparecieron del Workshop. Cuando un mod desaparece de allí, Steam acaba borrándolo también de esta PC. El programa puede guardar antes copias en una carpeta. Solo copia lo que Steam ya ha descargado y no cambia nada en las carpetas de Steam.
+mo_sum	En esta PC: %1$s mods para %2$s juegos, %3$s. Desaparecidos del Workshop: %4$s. Con copia al día: %5$s.
+mo_progress	Copiando: %1$s de %2$s mods. %3$s
+mo_now	Copiar ahora los mods nuevos
+mo_this	Copiar este mod
+mo_web	Página de Workshop
+mo_none	No hay mods del Workshop en esta PC. Algunos juegos antiguos guardan los suyos en una carpeta propia que el programa no ve.
+mo_show_all	Todos los mods
+mo_show_gone	Desaparecidos
+mo_show_waits	Actualización aún no aquí
+mo_show_fresh	Actualizados hace poco
+mo_show_since	Cambiados desde que jugaste por última vez
+mo_show_left	Solo en mis copias
+mo_state_gone	desaparecido
+mo_state_unsure	ahora mismo no aparece
+mo_state_lost	desaparecido, también de esta PC
+mo_state_waits	hay actualización, aquí aún no
+mo_state_fresh	actualizado hace poco
+mo_state_unknown	aún sin preguntar
+mo_state_ok	al día
+mo_state_left	ya sin suscripción
+mo_err_page	La respuesta de Steam no es la esperada. No se cambió nada.
+mo_err_doubt	Steam dice que todos tus mods desaparecieron de golpe. Lo más probable es que sea un fallo pasajero, así que la lista se queda como estaba.
+mo_err_nosteam	No se encontró la carpeta de Steam.
+mo_err_failed	Algo falló al copiar los mods. Los detalles están en el registro de la PC.
+mo_phone	Los celulares ven los mods con su estado y tamaño, nunca una carpeta de esta PC. Las copias quedan siempre en la PC. Los juegos ocultos siguen ocultos.
+road_title	Control remoto fuera de casa (sin VPN)
+road_hint	En casa la app habla directamente con la PC. Fuera usa el buzón de tu propia cuenta de Cloudflare; solo este celular y la PC pueden leer lo que pasa por él.
+road_auto	Elegir por sí sola (recomendado)
+road_home	Solo directamente (red de casa o VPN)
+road_only	Solo a través del buzón
+road_none	Aún sin configurar en la PC: Ajustes → “En casa y fuera”.
+road_ready	Este celular conoce el camino y puede salir de casa.
+road_direct	Conectado directamente.
+road_relay	Conectado a través de tu buzón.
+road_offline	El buzón responde, pero la PC no. Está apagada o no tiene internet.
+road_key	La PC tiene un código de vinculación nuevo. Abre la app una vez en casa o vincula la PC de nuevo.
+road_limit	Se agotó el límite diario gratuito de tu buzón. Empieza de nuevo a medianoche UTC.
+road_gone	El buzón ya no existe o se ha configurado de nuevo. Abre la app una vez en casa y conocerá el nuevo. O escanea el código QR “En casa y fuera” en la PC.
+ng_title	Noche de juegos
+ng_hint	Marca quién juega hoy y la lista muestra lo que tienen todos. La app solo ve lo que Steam muestra a todo el mundo, y a la tienda le pregunta por juegos, nunca por personas.
+ng_who	¿Quién juega?
+ng_groups	Grupos guardados
+ng_save	Guardar grupo
+ng_save_name	Nombre del grupo
+ng_forget	Borrar grupo
+ng_find	Buscar un amigo
+ng_pick_one	Marca al menos a un amigo.
+ng_full	No se puede con más de %s amigos a la vez.
+ng_unknown	Steam no muestra los juegos de %s. Aquí no cuentan, porque la app tendría que adivinar.
+ng_kind	Qué permite
+ng_show	Quién lo tiene
+ng_played	Jugado hasta ahora
+ng_sort	Orden
+ng_no_max	Steam no dice cuántas personas caben en un juego. Un vistazo a la página de la tienda lo aclara antes de que todos lo hayan instalado.
+ng_state_all	Todos lo tienen
+ng_state_share	Basta una copia
+ng_lacks	Falta a: %s
+ng_free_game	gratis
+ng_sum	Todos lo tienen: %1$s. Basta una copia: %2$s. A alguien le falta: %3$s.
+ng_left	Juegos omitidos por el límite de los ajustes: %s.
+ng_reading_store	Preguntando a la tienda por juegos: %1$s de %2$s …
+ng_reading_prices	Preguntando a la tienda por precios: %1$s de %2$s …
+ng_draw	Sortear un juego
+ng_drawn	Esta noche: %s.
+ng_copy	Copiar como texto
+ng_copied	La lista está en el portapapeles. Pégala en su chat.
+ng_phone	Tu PC lo lee en Steam, que lo muestra a todos. Este celular no guarda nada. Solo quedan los grupos guardados, y están en la PC.
+ng_col_hours	Horas juntos
+ng_col_reviews	Reseñas
+ng_kind_any	Todos los juegos multijugador
+ng_kind_online	En línea
+ng_kind_coop	Juntos (cooperativo)
+ng_kind_versus	Unos contra otros
+ng_kind_couch	En un mismo sofá
+ng_kind_lan	En red local
+ng_show_any	Todo lo que se puede
+ng_show_all	Todos lo tienen
+ng_show_share	Basta una copia
+ng_show_buy	A alguien le falta
+ng_played_any	Nuevos y conocidos
+ng_played_new	Nuevo para todos
+ng_played_known	Todos lo conocen
+ng_sort_played	Más horas juntos
+ng_sort_fresh	Lo menos jugado primero
+ng_sort_liked	Mejores reseñas primero
+ng_sort_name	Por nombre
+ng_sort_price	Lo más barato primero
+ng_me	mí
+dialect	Dialecto
+dialects	Dialectos
+dialects_hint	Una pequeña broma aparte. El programa nunca los propone por sí solo.

@@ -89,6 +89,8 @@ class VoiceTest {
     @Test fun languages() {
         assertEquals("de-DE", Voice.spoken(Prefs(), Locale.US)); assertEquals("de-AT", Voice.spoken(Prefs(), Locale.forLanguageTag("de-AT")))
         assertEquals("pt-BR", Voice.spoken(Prefs(voiceLang = "pt-BR"), Locale.forLanguageTag("pt-PT"))); assertEquals("ja-JP", Voice.spoken(Prefs(voiceLang = "ja"), Locale.GERMANY))
+        assertEquals(listOf("es", "es", "es", "es-419", "es-419"), listOf("es", "es-ES", "es-DE", "es-MX", "es-419").map { Texts.code(Locale.forLanguageTag(it)) })
+        assertEquals(listOf("es-AR", "es-MX", "es-MX"), listOf("es-AR", "es-419", "de-DE").map { Voice.spoken(Prefs(voiceLang = "es-419"), Locale.forLanguageTag(it)) })
         assertEquals("Deutsch", Voice.name("de"))
         val p = Prefs(voiceLang = "zh-TW", voiceAsk = "soon", voiceButton = false, voiceAuto = false, voiceLocal = true)
         assertEquals(p, Prefs.of(p.json())); assertEquals(p, Prefs().sharing(p)); assertEquals("zh-tw", p.shared()["voice_lang"])

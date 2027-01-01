@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.8.2] – 2027-01-01
+
+### Đã thêm – Ngôn ngữ mới: Tiếng Tây Ban Nha (Châu Mỹ La-tinh)
+- **Đầy đủ ngay từ ngày đầu:** ứng dụng máy tính, cả hai bộ cài đặt, cả hai ứng dụng điện thoại cùng lệnh thoại, tiện ích trình duyệt, các plugin, trang chủ, wiki và mọi nhật ký thay đổi cũ. Giờ đã có 23 ngôn ngữ.
+- **Quốc gia quyết định:** nếu thiết bị đặt ở quốc gia dùng biến thể này, chương trình, ứng dụng điện thoại và Steam Deck sẽ tự chọn nó. Ngôn ngữ bạn tự chọn vẫn được giữ nguyên.
+
 ## [3.8.1] – 2027-01-01
 
 ### Thay đổi – Phương ngữ chuyển từ trang chính sang wiki

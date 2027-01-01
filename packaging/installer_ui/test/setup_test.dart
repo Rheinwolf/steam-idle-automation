@@ -232,6 +232,8 @@ void main() {
     // v3.6.0: the language of the PC is chosen, English cannot be left out
     expect(backend.languages, {'en', 'de'});
     for (final code in ['en', 'fr', 'de']) {
+      await tester.ensureVisible(find.byKey(ValueKey('install-$code'))); // the list scrolls, it grows with every language
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(ValueKey('install-$code')));
       await tester.pump(const Duration(milliseconds: 300));
     }

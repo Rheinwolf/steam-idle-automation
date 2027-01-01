@@ -274,6 +274,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(L10n.format("%s %d %%", ["x", 5]), "x 5 %")
         XCTAssertEqual(L10n.pick(["zh-Hant-TW"]), "zh-TW")
         XCTAssertEqual(L10n.pick(["pt-PT"]), "pt-BR")
+        XCTAssertEqual(["es", "es-ES", "es-DE", "es-MX", "es-419", "es-Latn-AR"].map { L10n.pick([$0]) }, ["es", "es", "es", "es-419", "es-419", "es-419"])
         XCTAssertEqual(L10n.pick(["xx", "de-DE"]), "de")
     }
 

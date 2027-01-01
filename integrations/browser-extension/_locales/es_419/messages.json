@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Muestra en las páginas de Steam lo que Steam Idle Automation sabe de un juego en tu PC, y lo inicia o detiene."
+ },
+ "running": {
+  "message": "En marcha"
+ },
+ "waiting": {
+  "message": "En espera"
+ },
+ "done": {
+  "message": "Objetivo alcanzado"
+ },
+ "excluded": {
+  "message": "Excluido"
+ },
+ "hours": {
+  "message": "Horas"
+ },
+ "ach": {
+  "message": "Logros"
+ },
+ "start": {
+  "message": "Iniciar"
+ },
+ "stop": {
+  "message": "Detener"
+ },
+ "free_wait": {
+  "message": "En tu lista gratuita, aún sin añadir"
+ },
+ "free_done": {
+  "message": "Añadido por tu lista gratuita"
+ },
+ "not_linked": {
+  "message": "Aún sin conectar. Haz clic en el ícono de la extensión, arriba en el navegador."
+ },
+ "offline": {
+  "message": "El programa no responde. ¿Está abierto y tiene la extensión del navegador activada en sus ajustes?"
+ },
+ "e_key": {
+  "message": "La clave no es correcta. Copia otra vez el código de conexión del programa."
+ },
+ "e_locked": {
+  "message": "Demasiadas claves incorrectas. Espera un minuto."
+ },
+ "e_control": {
+  "message": "El programa solo deja mirar a la extensión. Puedes cambiarlo en sus ajustes."
+ },
+ "e_excluded": {
+  "message": "Excluiste este juego en el programa."
+ },
+ "e_unknown": {
+  "message": "El programa no tiene este juego en su biblioteca."
+ },
+ "e_failed": {
+  "message": "No funcionó. El registro del programa dice más."
+ },
+ "e_code": {
+  "message": "Eso no es un código de conexión. Se parece a 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "El navegador no permitió la conexión. Presiona “Conectar” otra vez y acepta."
+ },
+ "code": {
+  "message": "Código de conexión"
+ },
+ "code_help": {
+  "message": "En el programa: Ajustes, “Extensión del navegador”, “Copiar”."
+ },
+ "connect": {
+  "message": "Conectar"
+ },
+ "disconnect": {
+  "message": "Desconectar"
+ },
+ "connected": {
+  "message": "Conectada con la versión $1"
+ },
+ "playtime": {
+  "message": "Tiempo de juego"
+ },
+ "start_all": {
+  "message": "Iniciar todos"
+ },
+ "stop_all": {
+  "message": "Detener todos"
+ },
+ "active": {
+  "message": "En marcha ahora"
+ },
+ "none": {
+  "message": "No hay nada en marcha."
+ },
+ "eta": {
+  "message": "Listo en"
+ },
+ "reload": {
+  "message": "Recargar la biblioteca"
+ },
+ "settings": {
+  "message": "Ajustes"
+ },
+ "o_where": {
+  "message": "Dónde"
+ },
+ "o_store": {
+  "message": "En las páginas de juegos de la tienda"
+ },
+ "o_community": {
+  "message": "En las páginas de la comunidad y de tarjetas"
+ },
+ "o_lists": {
+  "message": "Pequeñas marcas en las imágenes de listas y búsqueda"
+ },
+ "o_what": {
+  "message": "Qué se muestra"
+ },
+ "o_progress": {
+  "message": "Barra de progreso"
+ },
+ "o_button": {
+  "message": "Botón para iniciar y detener"
+ },
+ "o_free": {
+  "message": "Si el juego está en la lista gratuita"
+ },
+ "o_adv": {
+  "message": "Avanzado"
+ },
+ "o_place": {
+  "message": "Lugar del cuadro"
+ },
+ "p_page": {
+  "message": "En la página"
+ },
+ "p_right": {
+  "message": "Esquina inferior derecha"
+ },
+ "p_left": {
+  "message": "Esquina inferior izquierda"
+ },
+ "o_hide_done": {
+  "message": "Ocultar el cuadro al alcanzar el objetivo"
+ },
+ "o_confirm": {
+  "message": "Preguntar antes de detener"
+ },
+ "o_refresh": {
+  "message": "Consultar al programa cada … segundos"
+ },
+ "o_badge": {
+  "message": "Número en el ícono"
+ },
+ "b_running": {
+  "message": "Juegos en marcha"
+ },
+ "b_open": {
+  "message": "Juegos pendientes"
+ },
+ "b_off": {
+  "message": "Ninguno"
+ },
+ "o_signs": {
+  "message": "Marcas en listas para"
+ },
+ "s_all": {
+  "message": "Todos los juegos"
+ },
+ "s_open": {
+  "message": "Juegos sin terminar"
+ },
+ "sure": {
+  "message": "¿Detener de verdad?"
+ },
+ "paused": {
+  "message": "En pausa"
+ },
+ "saved": {
+  "message": "Guardado"
+ },
+ "price": {
+  "message": "Precio"
+ },
+ "low_ever": {
+  "message": "Precio más bajo"
+ },
+ "low_seen": {
+  "message": "El más bajo visto aquí desde el $1"
+ },
+ "low_now": {
+  "message": "Ahora a su precio más bajo"
+ },
+ "above": {
+  "message": "$1 por encima del precio más bajo"
+ },
+ "o_price": {
+  "message": "Precio y precio más bajo en la tienda"
+ },
+ "o_price_owned": {
+  "message": "Precios también de los juegos que tienes"
+ },
+ "o_price_near": {
+  "message": "Resaltar hasta un … % por encima del precio más bajo"
+ },
+ "m_price": {
+  "message": "En el mercado"
+ },
+ "m_net": {
+  "message": "Recibes tras las comisiones"
+ },
+ "m_owned": {
+  "message": "Tienes"
+ },
+ "m_month": {
+  "message": "Últimos 30 días"
+ },
+ "m_year": {
+  "message": "Último año"
+ },
+ "m_range": {
+  "message": "Rango en el último año"
+ },
+ "m_sold": {
+  "message": "Vendidos en 24 horas"
+ },
+ "m_pieces": {
+  "message": "Artículos en tu inventario"
+ },
+ "m_worth": {
+  "message": "Valor tras las comisiones"
+ },
+ "m_unpriced": {
+  "message": "Artículos sin precio"
+ },
+ "c_reading": {
+  "message": "El programa está leyendo las tarjetas…"
+ },
+ "c_wait": {
+  "message": "Steam pide una pausa. Sigue en $1 min."
+ },
+ "c_limit": {
+  "message": "Steam pide una pausa. Inténtalo de nuevo en unos minutos."
+ },
+ "c_login": {
+  "message": "El programa no inició sesión en la web de Steam."
+ },
+ "c_none": {
+  "message": "Steam no indica ninguna insignia con tarjetas para este juego."
+ },
+ "c_read": {
+  "message": "Obtener precios de las tarjetas"
+ },
+ "c_next": {
+  "message": "Falta para el nivel $1"
+ },
+ "c_all": {
+  "message": "nada, tienes todas las tarjetas"
+ },
+ "c_full": {
+  "message": "Falta hasta el nivel $1"
+ },
+ "c_nowhere": {
+  "message": "Tarjetas que nadie vende ahora mismo"
+ },
+ "c_list": {
+  "message": "Tarjetas que faltan"
+ },
+ "c_open": {
+  "message": "Abrir la página de compra de Steam"
+ },
+ "o_market": {
+  "message": "Valor de mercado del artículo cuya página está abierta"
+ },
+ "o_market_signs": {
+  "message": "Pequeñas marcas con el valor en los artículos del mercado y del inventario"
+ },
+ "o_inventory": {
+  "message": "Valor de tu inventario en la página del inventario"
+ },
+ "o_cards": {
+  "message": "Lo que cuestan las tarjetas que faltan, en las páginas de insignias"
+ },
+ "o_market_amount": {
+  "message": "Importe en las marcas"
+ },
+ "a_net": {
+  "message": "Lo que recibes tras las comisiones"
+ },
+ "a_price": {
+  "message": "Lo que paga el comprador"
+ },
+ "o_market_from": {
+  "message": "Marcas solo a partir de este importe"
+ },
+ "o_dialect": {
+  "message": "Dialectos"
+ }
+}

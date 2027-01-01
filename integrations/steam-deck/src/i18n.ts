@@ -1,4 +1,4 @@
-// 22 languages, like the PC programs. The language follows Steam unless the user picks one.
+// 23 languages, like the PC programs. The language follows Steam unless the user picks one.
 import texts from "./texts.json";
 
 type Table = Record<string, string>;
@@ -6,7 +6,7 @@ export type Key = keyof (typeof texts)["en"];
 const TABLES = texts as Record<string, Table>;
 
 const STEAM_NAMES: Record<string, string> = {
-  english: "en", german: "de", french: "fr", spanish: "es", latam: "es", italian: "it", brazilian: "pt-BR",
+  english: "en", german: "de", french: "fr", spanish: "es", latam: "es-419", italian: "it", brazilian: "pt-BR",
   portuguese: "pt-BR", dutch: "nl", polish: "pl", russian: "ru", ukrainian: "uk", turkish: "tr", japanese: "ja",
   schinese: "zh-CN", tchinese: "zh-TW", koreana: "ko", korean: "ko", arabic: "ar",
   indonesian: "id", vietnamese: "vi", thai: "th",
@@ -15,10 +15,13 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", "pt-BR": "Português (Brasil)",
   nl: "Nederlands", pl: "Polski", ru: "Русский", uk: "Українська", tr: "Türkçe", ja: "日本語", "zh-CN": "简体中文",
   "zh-TW": "繁體中文", ko: "한국어", ar: "العربية", hi: "हिन्दी",
-  id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو",
+  id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", bn: "বাংলা", ur: "اردو", "es-419": "Español (Latinoamérica)",
   // dialects (DIALECT_OF) stand behind all languages, and only a click brings them up
   bar: "Dialekt: Boarisch", nds: "Dialekt: Plattdüütsch", gsw: "Dialekt: Schwyzerdütsch",
 };
+
+/** Where Spanish is the one of Latin America. */
+const LATIN = new Set(["419", "ar", "bo", "br", "bz", "cl", "co", "cr", "cu", "do", "ec", "gt", "hn", "mx", "ni", "pa", "pe", "pr", "py", "sv", "us", "uy", "ve"]);
 
 /** How a dialect writes its numbers. */
 const DIALECT_OF: Record<string, string> = { bar: "de", nds: "de", gsw: "de" };
@@ -32,6 +35,7 @@ export function languageCode(raw: unknown): string {
   const [base] = name.split("-");
   if (base === "zh") return /hant|tw|hk|mo/.test(name) ? "zh-TW" : "zh-CN";
   if (base === "pt") return "pt-BR";
+  if (base === "es") return name.split("-").some((part) => LATIN.has(part)) ? "es-419" : "es";
   return DIALECT_OF[base] ?? (TABLES[base] ? base : "");
 }
 

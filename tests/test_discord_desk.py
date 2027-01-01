@@ -175,13 +175,13 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_furnishing_a_fresh_server(self):
         self.quiet(desk.furnish)
-        self.assertEqual(len(desk.ROOMS), 23)
-        self.assertEqual([language.news for language in LANGUAGES][:3], ["changelog", "changelog-de", "changelog-fr"])
+        self.assertEqual(len(desk.ROOMS), 24)
+        self.assertEqual([language.news for language in LANGUAGES][:3], ["changelog", "changelog-id", "changelog-de"])
         for category, rooms in desk.ROOMS:
             for name, *_ in rooms:
                 self.server.room(category, name)
         names = [c["name"] for c in self.server.channels]
-        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 44)    # 22 change logs, 22 announcements
+        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 46)    # 23 change logs, 23 announcements
         for gone in ("allgemein", "Textkanäle", "Sprachkanäle"):
             self.assertNotIn(gone, names)
         self.assertIn("Allgemein", names)    # the voice channel stays
@@ -195,6 +195,16 @@ class DiscordDeskTest(unittest.TestCase):
         self.assertEqual((mine["id"], mine["type"], int(mine["allow"])), ("99", 1, desk.POSTMAN))
         self.assertTrue(int(rooms["team"]["permission_overwrites"][0]["deny"]) & desk.VIEW)
         self.assertEqual({r["trigger_type"] for r in self.server.automod}, {3, 4, 5})
+
+    def test_languages_stand_in_alphabetical_order(self):
+        names = [language.name for language in LANGUAGES]
+        self.assertEqual(names[0], "English")
+        last = names.index("Türkçe")        # the last one in Latin letters; the others follow by their English names
+        self.assertEqual(names[1:4] + names[last - 1:last + 5],
+                         ["Bahasa Indonesia", "Deutsch", "Español", "Tiếng Việt", "Türkçe", "العربية", "বাংলা", "简体中文", "繁體中文"])
+        self.quiet(desk.furnish)
+        groups = sorted((c for c in self.server.channels if c["type"] == desk.CATEGORY), key=lambda c: c["position"])
+        self.assertEqual([c["name"] for c in groups], [category for category, _ in desk.ROOMS])
 
     def test_waits_until_the_bot_is_let_in(self):
         answers, waits = [[], [], [{"id": "1"}], {"id": "1"}], []

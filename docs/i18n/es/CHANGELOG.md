@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.8.2] – 2027-01-01
+
+### Nuevo – Nuevo idioma: español (Latinoamérica)
+- **Completo desde el primer día:** la aplicación de escritorio, los dos instaladores, las dos apps del móvil con sus comandos de voz, la extensión del navegador, los plugins, la página principal, la wiki y todos los registros de cambios antiguos. Con este ya son 23 idiomas.
+- **El país decide:** si un dispositivo está configurado con un país donde se habla esta variante, el programa, las apps del móvil y la Steam Deck la eligen solos. Un idioma elegido a mano se mantiene.
+
 ## [3.8.1] – 2027-01-01
 
 ### Cambiado – Los dialectos pasan de la portada al wiki

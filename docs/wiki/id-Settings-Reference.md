@@ -9,7 +9,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 |---|---|---|
 | `api_key` | kosong | Kunci Steam Web API (opsional, 32 karakter) |
 | `steam_id` | otomatis | SteamID64-mu yang 17 digit |
-| `language` | otomatis | bahasa program: kosong = bahasa sistem (kalau tidak ada, Inggris), atau salah satu dari `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur`; berlaku setelah mulai ulang (1.4.0) |
+| `language` | otomatis | bahasa program: kosong = bahasa sistem (kalau tidak ada, Inggris), atau salah satu dari `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419`; berlaku setelah mulai ulang (1.4.0) |
 | `language_autofetch` | aktif | Ambil bahasa yang kurang secara otomatis. Bahasa yang dipilih, bahasa yang usang setelah pembaruan, dan bahasa sebuah HP yang memintanya. Tanpa ini hanya kalau kamu bilang. (3.6.0) |
 | `setup_show` | `first` | Tampilkan asisten penyiapan: `first` (Hanya pertama kali), `always` (Setiap kali dimulai), `never` (Tidak pernah). Asisten ini membahas pengaturan terpenting selangkah demi selangkah. Setelah dimulai bersama komputer atau setelah pembaruan, ia tidak pernah terbuka sendiri. (2.9.1) |
 | `steam_path` | otomatis | Folder Steam |

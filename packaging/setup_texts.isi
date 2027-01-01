@@ -5,6 +5,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "id"; MessagesFile: "compiler:Default.isl,setup_languages\id.isl"
 Name: "german"; MessagesFile: "compiler:Default.isl,compiler:Languages\German.isl"
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
+Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
@@ -142,6 +143,35 @@ es.UpdateLine=Actualizar %1 → %2
 es.UpdateReady=El programa instalado se actualizará en su carpeta actual. Tus ajustes y tu progreso se quedan como están.
 es.UpdateSame=Reinstalar %1
 es.UpdateTasksLabel=Marcado: el acceso directo del escritorio se queda (o se crea). Sin marcar: se elimina.
+es_419.SetupCode=es-419
+es_419.DesignCopied=%1 archivos copiados
+es_419.DesignCopiedOne=1 archivo copiado
+es_419.Failed=No se pudo instalar %1 (código %2).%n%nDetalles: %3
+es_419.Installing=Instalando %1 …
+es_419.KeepDesktopIcon=Conservar el acceso directo del escritorio
+es_419.LanguagesHint=¿Qué idiomas debe conocer el programa?
+es_419.LanguagesMemo=Idiomas:
+es_419.LanguagesText=El idioma de tu Windows está marcado. El inglés siempre está. Puedes añadir los demás más tarde en los ajustes del programa.
+es_419.LanguagesTitle=Idiomas
+es_419.LaunchPython=Iniciar Steam Idle Automation
+es_419.MemoArch=Variante para esta PC: %1
+es_419.MemoFolder=carpeta
+es_419.MemoIconAdd=Acceso directo del escritorio: se creará
+es_419.MemoIconKeep=Acceso directo del escritorio: se queda
+es_419.MemoIconRemove=Acceso directo del escritorio: se eliminará
+es_419.MemoNew=instalación nueva
+es_419.MemoSame=reinstalar %1
+es_419.MemoTitle=Programa:
+es_419.MemoUpdate=actualizar %1 → %2
+es_419.SiaRunningAsk=%1 está en marcha.%n%nPara actualizarlo, el instalador tiene que cerrarlo primero. Los juegos en marcha se detienen; tus ajustes y tu progreso quedan guardados.%n%n¿Cerrarlo ahora y continuar?
+es_419.SiaRunningCancelled=La instalación se canceló. No se cambió nada.
+es_419.SiaRunningFailed=No se pudo cerrar %1.%n%nCiérralo tú y vuelve a iniciar el instalador.
+es_419.UpdateCaption=Actualización
+es_419.UpdateFolder=Carpeta:
+es_419.UpdateLine=Actualizar %1 → %2
+es_419.UpdateReady=El programa instalado se actualizará en su carpeta actual. Tus ajustes y tu progreso se quedan como están.
+es_419.UpdateSame=Reinstalar %1
+es_419.UpdateTasksLabel=Marcado: el acceso directo del escritorio se queda (o se crea). Sin marcar: se elimina.
 fr.SetupCode=fr
 fr.DesignCopied=%1 fichiers copiés
 fr.DesignCopiedOne=1 fichier copié

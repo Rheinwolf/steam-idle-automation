@@ -139,7 +139,8 @@ class SetupLanguagesTest(unittest.TestCase):
 
     def test_the_list_is_the_same_with_every_python(self):
         more = {**locale.windows_locale, 0x7804: "zh_CN", 0x7C04: "zh_CHT", 0x20804: "zh_CN", 0x21404: "zh_MO", 0x10407: "de_DE"}
-        less = {number: name for number, name in locale.windows_locale.items() if number < 0x7800}
+        more |= {0x000A: "es", 0x0016: "pt", 0x380A: "es_UR"}        # Python up to 3.12 and from 3.13 on differ here
+        less = {number: name for number, name in locale.windows_locale.items() if 0x400 <= number < 0x7800}
         for table in (more, less):
             with mock.patch.object(locale, "windows_locale", table):
                 self.assertEqual(languages.setup_text(), self.rows)
