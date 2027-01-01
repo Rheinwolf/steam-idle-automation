@@ -104,7 +104,7 @@ Steam allows about **30 activations per 90 minutes** (rolling window). The progr
 
 ## Errors explained
 
-Every Steam answer (all 84 purchase-result codes) is shown in plain words, grouped (limit, already owned, region lock, …). **HTTP 403 with a valid login** = this package is blocked, it is skipped. After 3 confirmed refusals a single package is skipped automatically (`free_max_item_rejections`). Right-click › *Skip* / *Retry* by hand.
+Every Steam answer (all 84 purchase-result codes) is shown in plain words, grouped (limit, already owned, region lock, …). **HTTP 403 with a valid login** = this package is blocked, it is skipped. If a package is refused, random others decide (`free_random_checks`, 2 by default): if one goes through, the refused package is skipped, otherwise the program pauses. Right-click › *Skip* / *Retry* by hand.
 
 **No internet (0.8.9):** if Steam cannot be reached at all, this is not counted as a refusal. The program shows *No internet*, waits until the connection is back and then retries the same package. Outages therefore never trigger a cooldown or an automatic skip.
 

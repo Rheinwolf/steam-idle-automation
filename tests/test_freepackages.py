@@ -436,21 +436,6 @@ class FreePackagesTests(unittest.TestCase):
         )
         self.assertEqual(outcome3, "auth_error")
 
-    def test_cooldown_probe_settings_roundtrip_and_clamp(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg_path = Path(tmp) / "config.json"
-            s = Settings(free_cooldown_probe_enabled=False, free_cooldown_probe_seconds=5)
-            save_settings(s, cfg_path)
-            reloaded = load_settings(cfg_path)
-            self.assertFalse(reloaded.free_cooldown_probe_enabled)
-            self.assertEqual(reloaded.free_cooldown_probe_seconds, 15)  # clamped to minimum 15s
-
-            s2 = Settings(free_cooldown_probe_enabled=True, free_cooldown_probe_seconds=90)
-            save_settings(s2, cfg_path)
-            reloaded2 = load_settings(cfg_path)
-            self.assertTrue(reloaded2.free_cooldown_probe_enabled)
-            self.assertEqual(reloaded2.free_cooldown_probe_seconds, 90)
-
     def test_stream_all_store_packages_caches_resumes_and_sorts_live(self) -> None:
         flt = preset_filter("no_demos_ach")
         all_items = [
@@ -823,14 +808,6 @@ class FreePackagesTests(unittest.TestCase):
             self.assertNotIn(401, loaded.subids)
             self.assertNotIn(301, loaded.appids)
             self.assertIn("app:302", loaded.skipped)
-
-            # Settings free_max_item_rejections roundtrip & clamping
-            cfg_path = Path(tmp) / "config.json"
-            save_settings(Settings(free_max_item_rejections=99), cfg_path)
-            self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 20)
-            save_settings(Settings(free_max_item_rejections=0), cfg_path)
-            self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 0)
-
 
     def test_cluster_of_ten_broken_packages_at_top_auto_skips_without_cooldown(self) -> None:
         """Even 10 back-to-back geo-blocked packages at the top must auto-skip cleanly without deadlocking."""

@@ -104,7 +104,7 @@ Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). He
 
 ## Fouten uitgelegd
 
-Elk antwoord van Steam (alle 84 aankoopresultaatcodes) wordt in gewone taal getoond, gegroepeerd (limiet, al in bezit, regioblokkade, …). **HTTP 403 met geldige login** = dit pakket is geblokkeerd, het wordt overgeslagen. Na 3 bevestigde weigeringen wordt een pakket automatisch overgeslagen (`free_max_item_rejections`). Rechtsklik › *Overslaan* / *Opnieuw proberen* met de hand.
+Elk antwoord van Steam (alle 84 aankoopresultaatcodes) wordt in gewone taal getoond, gegroepeerd (limiet, al in bezit, regioblokkade, …). **HTTP 403 met geldige login** = dit pakket is geblokkeerd, het wordt overgeslagen. Wordt een pakket geweigerd, dan beslissen willekeurige andere (`free_random_checks`, standaard 2): lukt er één, dan wordt het geweigerde overgeslagen, anders pauzeert het programma. Rechtsklik › *Overslaan* / *Opnieuw proberen* met de hand.
 
 **Geen internet (0.8.9):** is Steam helemaal niet bereikbaar, dan telt dat niet als weigering. Het programma toont *Geen internet*, wacht tot de verbinding terug is en probeert daarna hetzelfde pakket opnieuw. Een storing veroorzaakt dus nooit een pauze of automatisch overslaan.
 

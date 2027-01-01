@@ -489,7 +489,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `free_only_wishlist` / `free_only_promos` | mati | persempit |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | aktif / aktif / aktif / mati | 🔄 Dialog Muat ulang: apa yang dihapus (pilihan terakhir diingat) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Batas aktivasi Steam |
-| `free_max_item_rejections` | 3 | dilewati otomatis setelah N penolakan, 0 = tidak pernah |
+| `free_random_checks` | 2 | paket acak yang menentukan setelah penolakan, 0 = sampai satu berhasil |
 | `free_request_delay` | 1.5 | detik di antara permintaan |
 | `free_include_playtests` / `free_playtest_request` | mati / mati | playtest sebagai jenis; minta akses ke yang tertutup |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / mati / aktif | nilai minimal dalam %, jumlah ulasan minimal, pertahankan judul tanpa ulasan, pakai nilai dari game dasarnya |

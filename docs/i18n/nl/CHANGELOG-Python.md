@@ -4,6 +4,13 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.4] – 2027-01-01
+
+### Nieuw – Jij bepaalt hoeveel willekeurige pakketten na een weigering worden getest
+- **Willekeurige pakketten testen na een weigering:** na een weigering beslissen 1, 2, 3, 5 of 10 willekeurige pakketten, of zoveel als nodig tot er één lukt. Standaard zijn het er 2. Je vindt het bij de instellingen voor gratis pakketten.
+- **Eén instelling in plaats van drie:** “Tot er één lukt” probeert ook tijdens de pauze door, met steeds langere tussenpozen van 1 tot 10 minuten en telkens een ander pakket. Dat vervangt de oude test tijdens de cooldown, de tussentijd daarvan en het automatisch overslaan na fouten.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
 ## [3.8.3] – 2027-01-01
 
 ### Opgelost – Eén geweigerd pakket houdt niet langer alle andere gratis pakketten op

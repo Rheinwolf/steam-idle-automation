@@ -489,7 +489,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `free_only_wishlist` / `free_only_promos` | tắt | thu hẹp |
 | `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | bật / bật / bật / tắt | 🔄 Hộp thoại tải lại: cái gì bị xóa (lựa chọn gần nhất được ghi nhớ) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | giới hạn kích hoạt của Steam |
-| `free_max_item_rejections` | 3 | tự động bỏ qua sau N lần từ chối, 0 = không bao giờ |
+| `free_random_checks` | 2 | số gói ngẫu nhiên quyết định sau khi bị từ chối, 0 = cho đến khi một gói được nhận |
 | `free_request_delay` | 1.5 | số giây giữa các yêu cầu |
 | `free_include_playtests` / `free_playtest_request` | tắt / tắt | playtest là một loại; xin vào các playtest kín |
 | `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / tắt / bật | mức đánh giá tối thiểu tính bằng %, số lượng đánh giá tối thiểu, giữ mục chưa có đánh giá, dùng đánh giá của game gốc |

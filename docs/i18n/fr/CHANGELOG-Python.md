@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.8.4] – 2027-01-01
+
+### Nouveau – Vous choisissez combien de paquets au hasard sont testés après un refus
+- **Paquets au hasard à tester après un refus :** après un refus, 1, 2, 3, 5 ou 10 paquets au hasard décident, ou autant qu’il faut jusqu’à ce qu’un passe. La valeur de départ est 2. Le réglage se trouve dans les réglages des paquets gratuits.
+- **Un réglage au lieu de trois :** « Jusqu’à ce qu’un passe » continue aussi pendant la pause, à intervalles de plus en plus longs, de 1 à 10 minutes, et toujours avec un autre paquet. Il remplace l’ancien test pendant le délai, son intervalle et l’omission automatique après échecs.
+- **Tests:** +5 (`tests/test_random_checks.py`)
+
 ## [3.8.3] – 2027-01-01
 
 ### Corrigé – Un paquet refusé ne bloque plus tous les autres paquets gratuits

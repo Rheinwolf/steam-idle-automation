@@ -104,7 +104,7 @@ Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program s
 
 ## Wyjaśnione błędy
 
-Każda odpowiedź Steam (wszystkie 84 kody wyniku zakupu) jest pokazana prostymi słowami, w grupach (limit, już posiadane, blokada regionalna, …). **HTTP 403 przy ważnym logowaniu** = pakiet zablokowany, zostaje pominięty. Po 3 potwierdzonych odmowach pakiet jest pomijany automatycznie (`free_max_item_rejections`). Prawy klik › *Pomiń* / *Spróbuj ponownie* ręcznie.
+Każda odpowiedź Steam (wszystkie 84 kody wyniku zakupu) jest pokazana prostymi słowami, w grupach (limit, już posiadane, blokada regionalna, …). **HTTP 403 przy ważnym logowaniu** = pakiet zablokowany, zostaje pominięty. Gdy pakiet zostanie odrzucony, decydują losowe inne (`free_random_checks`, domyślnie 2): jeśli jeden przejdzie, odrzucony jest pomijany, a jeśli nie, program robi przerwę. Prawy klik › *Pomiń* / *Spróbuj ponownie* ręcznie.
 
 **Brak internetu (0.8.9):** jeśli Steam jest całkowicie nieosiągalny, nie liczy się to jako odmowa. Program pokazuje *Brak internetu*, czeka na powrót połączenia i ponawia ten sam pakiet. Awaria nigdy więc nie wywołuje przerwy ani automatycznego pominięcia.
 

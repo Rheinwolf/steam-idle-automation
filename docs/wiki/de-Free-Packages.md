@@ -104,7 +104,7 @@ Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das
 
 ## Fehler erklärt
 
-Jede Steam-Antwort (alle 84 Kaufergebnis-Codes) wird in Klartext gezeigt, gruppiert (Grenze, schon im Besitz, Regionssperre, …). **HTTP 403 bei gültigem Login** = dieses Paket ist gesperrt, es wird übersprungen. Nach 3 bestätigten Ablehnungen wird ein einzelnes Paket automatisch übersprungen (`free_max_item_rejections`). Rechtsklick › *Überspringen* / *Erneut versuchen* von Hand.
+Jede Steam-Antwort (alle 84 Kaufergebnis-Codes) wird in Klartext gezeigt, gruppiert (Grenze, schon im Besitz, Regionssperre, …). **HTTP 403 bei gültigem Login** = dieses Paket ist gesperrt, es wird übersprungen. Wird ein Paket abgelehnt, entscheiden zufällige andere (`free_random_checks`, ab Werk 2): Klappt eines, wird das abgelehnte übersprungen, sonst macht das Programm Pause. Rechtsklick › *Überspringen* / *Erneut versuchen* von Hand.
 
 **Kein Internet (0.8.9):** Ist Steam gar nicht erreichbar, zählt das nicht als Ablehnung. Das Programm zeigt *Kein Internet*, wartet, bis die Verbindung zurück ist, und versucht dann dasselbe Paket erneut. Ausfälle lösen deshalb nie eine Pause oder ein automatisches Überspringen aus.
 
