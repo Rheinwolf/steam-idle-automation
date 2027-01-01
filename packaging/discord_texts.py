@@ -52,6 +52,7 @@ MORE = {
     "bg": "Прочетете всичко",
     "da": "Læs det hele",
     "fi": "Lue kaikki",
+    "nb": "Les alt",
 }
 MAIN = "📌 Start"
 
@@ -617,6 +618,24 @@ OTHERS = (
             "Steam Idle Automation on harrastusprojekti, eikä sillä ole yhteyttä Valveen tai Steamiin. Käytä sitä omalla vastuullasi.",
         ),
         "ilmoitukset", "Vain suuret uutiset."),
+    Language(
+        "docs/i18n/nb/", "🇳🇴", "Norsk bokmål", "regler", "chat", "hjelp", "feil", "ideer",
+        "Kort og bindende.",
+        "Hver versjon, lagt ut av seg selv og uten lyd.",
+        "Alt rundt Steam og programmet.",
+        "Ett innlegg per spørsmål. Legg aldri ut API-nøkler, tokener eller passord.",
+        "Ett innlegg per feil: versjon, system, hva du gjorde, hva som skjedde.",
+        "Ett innlegg per idé, stem med 👍.",
+        "Ferdig", "Småting under panseret.", (
+            "**1. Vær snill.** Ingen fornærmelser, ikke noe hat, ikke noe seksuelt.",
+            "**2. Ingen spam, ingen reklame,** ingen uoppfordrede private meldinger.",
+            "**3. Hold hemmelighetene dine hemmelige.** Legg aldri ut Steam API-nøkkelen din, tokener, passord eller QR-koder. Se gjennom en logg før du deler den. Ingen fra teamet spør noen gang om dem.",
+            "**4. Ingen juks, hacks, cracks eller nøkler.** Discord tillater ikke at de deles, og det gjør ikke vi heller.",
+            "**5. Riktig sted:** spørsmål i {help}, feil i {bugs}, ønsker i {ideas}, ett innlegg til hver.",
+            "",
+            "Steam Idle Automation er et hobbyprosjekt og har ingen forbindelse til Valve eller Steam. Bruk det på egen risiko.",
+        ),
+        "kunngjøringer", "Bare de store nyhetene."),
 )
 
 

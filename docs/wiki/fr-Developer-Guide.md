@@ -25,9 +25,9 @@ Le worker affiche `STATUS starting|achievements|running|finished|stopped|error` 
 
 ## Règles du projet
 
-- Tout en **anglais**, plus 32 traductions : `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Tout en **anglais**, plus 33 traductions : `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Un numéro de version commun dans `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Jamais de parties à deux chiffres (pas de 2.10.0) ; petites choses = pas de patch.
-- Chaque version : entrées dans `CHANGELOG.md`, `CHANGELOG-Python.md` (et `CHANGELOG-Mobile.md` si l'app mobile change) plus leurs 32 traductions.
+- Chaque version : entrées dans `CHANGELOG.md`, `CHANGELOG-Python.md` (et `CHANGELOG-Mobile.md` si l'app mobile change) plus leurs 33 traductions.
 - Le dépôt utilise des **identifiants d'objet SHA-256** : `actions/checkout` ne fonctionne pas, les workflows utilisent `git init --object-format=sha256`.
 - N'enregistrer les fichiers de données que via **safe_store** (`src/steam_idle/safe_store.py`) : fichier temporaire unique, vérification, `.bak`, verrou et fusion quand plusieurs programmes enregistrent (fenêtre, mode serveur). Données de test communes : `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Le wiki se trouve dans **`docs/wiki/`** du dépôt. Le workflow `wiki.yml` le co
 
 - Pages anglaises : `docs/wiki/<Page>.md`
 - Traductions : `docs/wiki/<lang>-<Page>.md` (les noms de pages doivent être uniques)
-- Chaque changement de fonction ou de réglage → mettre à jour la page anglaise **et** les 32 traductions dans la même pull request.
-- `tests/test_wiki.py` vérifie que chaque page existe dans les 33 langues et que les liens du wiki pointent vers des pages existantes.
+- Chaque changement de fonction ou de réglage → mettre à jour la page anglaise **et** les 33 traductions dans la même pull request.
+- `tests/test_wiki.py` vérifie que chaque page existe dans les 34 langues et que les liens du wiki pointent vers des pages existantes.

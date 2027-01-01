@@ -4,6 +4,10 @@
 
 Puhelinsovellus jakaa versionumeron tietokoneohjelmien kanssa ja koostetaan uudelleen jokaiseen julkaisuun. Versio, joka puuttuu täältä, ei sisällä muutoksia sovellukseen.
 
+## [3.9.7] – 2027-01-02
+
+Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
+
 ## [3.9.6] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

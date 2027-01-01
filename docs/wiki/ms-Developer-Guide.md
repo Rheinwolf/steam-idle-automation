@@ -25,9 +25,9 @@ Worker mencetak `STATUS starting|achievements|running|finished|stopped|error`; k
 
 ## Peraturan projek
 
-- Semua yang ada di **Bahasa Inggeris**, ditambah 32 terjemahan: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Semua yang ada di **Bahasa Inggeris**, ditambah 33 terjemahan: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Satu nombor versi bersama di `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Tidak pernah bahagian dua digit (tiada 2.10.0); perkara kecil = langkah tampalan.
-- Setiap versi: entri di `CHANGELOG.md`, `CHANGELOG-Python.md` (dan `CHANGELOG-Mobile.md` jika aplikasi telefon berubah) ditambah 32 terjemahannya.
+- Setiap versi: entri di `CHANGELOG.md`, `CHANGELOG-Python.md` (dan `CHANGELOG-Mobile.md` jika aplikasi telefon berubah) ditambah 33 terjemahannya.
 - Repositori menggunakan **ID objek SHA-256**: `actions/checkout` tidak berfungsi, workflow menggunakan `git init --object-format=sha256`.
 - Simpan fail data hanya melalui **safe_store** (`src/steam_idle/safe_store.py`): fail sementara unik, semakan, `.bak`, penguncian, dan penggabungan semasa beberapa program menyimpan (tetingkap, mod pelayan). Data ujian bersama: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki tinggal di **`docs/wiki/`** di repositori. Workflow `wiki.yml` menyalinnya 
 
 - Halaman bahasa Inggeris: `docs/wiki/<Page>.md`
 - Terjemahan: `docs/wiki/<lang>-<Page>.md` (nama halaman wiki perlu unik)
-- Setiap perubahan pada ciri atau tetapan → kemas kini halaman Inggeris **dan** ke-32 terjemahannya di pull request yang sama.
-- `tests/test_wiki.py` menyemak bahawa setiap halaman ada dalam semua 33 bahasa dan bahawa pautan wiki mengarah ke halaman yang ada.
+- Setiap perubahan pada ciri atau tetapan → kemas kini halaman Inggeris **dan** ke-33 terjemahannya di pull request yang sama.
+- `tests/test_wiki.py` menyemak bahawa setiap halaman ada dalam semua 34 bahasa dan bahawa pautan wiki mengarah ke halaman yang ada.

@@ -15,4 +15,5 @@
     <locale android:name="bg" />
     <locale android:name="da" />
     <locale android:name="fi" />
+    <locale android:name="nb" />
 </locale-config>

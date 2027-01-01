@@ -112,7 +112,7 @@ Pictograma rotiță din aplicație: **Ecran de pornire** – automat (direct la 
 
 - **Spune sau scrie:** un buton cu microfon de pe prezentarea generală deschide pagina. Merg „Pornește Portal 2”, „Oprește totul” și „12 jocuri deodată”, iar PC-ul găsește jocul chiar dacă numele a fost înțeles doar pe jumătate.
 - **Întâi se arată, apoi se face:** vezi ce s-a auzit și ce ar face PC-ul, și abia atingerea ta o pune în practică. Dacă vrei, se întâmplă după 3 secunde sau te întreabă doar când nu este sigur. Deblocarea realizărilor are nevoie mereu de o atingere separată.
-- **Niciun serviciu nou, niciun cost:** ascultă recunoașterea vocală a telefonului, iar PC-ul tău înțelege propoziția, în 33 de limbi. Aplicația Android nu primește acces la microfon; iPhone-ul întreabă o dată.
+- **Niciun serviciu nou, niciun cost:** ascultă recunoașterea vocală a telefonului, iar PC-ul tău înțelege propoziția, în 34 de limbi. Aplicația Android nu primește acces la microfon; iPhone-ul întreabă o dată.
 - **iPhone: și cu Siri și Scurtături:** „Comandă pentru GAMING-PC” cere propoziția, repetă ce a înțeles și apoi o execută.
 
 ## Aplicația Android: reconstruită de la zero în aspectul Pixel (2.5.0)

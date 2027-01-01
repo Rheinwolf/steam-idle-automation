@@ -25,9 +25,9 @@ Worker mencetak `STATUS starting|achievements|running|finished|stopped|error`; k
 
 ## Aturan proyek
 
-- Semua yang ada di **Bahasa Inggris**, ditambah 32 terjemahan: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Semua yang ada di **Bahasa Inggris**, ditambah 33 terjemahan: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Satu nomor versi bersama di `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Tidak pernah bagian dua digit (tidak ada 2.10.0); hal kecil = langkah patch.
-- Setiap versi: entri di `CHANGELOG.md`, `CHANGELOG-Python.md` (dan `CHANGELOG-Mobile.md` kalau aplikasi HP berubah) ditambah 32 terjemahannya.
+- Setiap versi: entri di `CHANGELOG.md`, `CHANGELOG-Python.md` (dan `CHANGELOG-Mobile.md` kalau aplikasi HP berubah) ditambah 33 terjemahannya.
 - Repositori memakai **ID objek SHA-256**: `actions/checkout` tidak berfungsi, workflow memakai `git init --object-format=sha256`.
 - Simpan file data hanya lewat **safe_store** (`src/steam_idle/safe_store.py`): file sementara unik, pemeriksaan, `.bak`, penguncian, dan penggabungan saat beberapa program menyimpan (jendela, mode server). Data tes bersama: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki tinggal di **`docs/wiki/`** di repositori. Workflow `wiki.yml` menyalinnya 
 
 - Halaman bahasa Inggris: `docs/wiki/<Page>.md`
 - Terjemahan: `docs/wiki/<lang>-<Page>.md` (nama halaman wiki harus unik)
-- Setiap perubahan pada fitur atau pengaturan → perbarui halaman Inggris **dan** ke-32 terjemahannya di pull request yang sama.
-- `tests/test_wiki.py` memeriksa bahwa setiap halaman ada dalam semua 33 bahasa dan bahwa tautan wiki mengarah ke halaman yang ada.
+- Setiap perubahan pada fitur atau pengaturan → perbarui halaman Inggris **dan** ke-33 terjemahannya di pull request yang sama.
+- `tests/test_wiki.py` memeriksa bahwa setiap halaman ada dalam semua 34 bahasa dan bahwa tautan wiki mengarah ke halaman yang ada.

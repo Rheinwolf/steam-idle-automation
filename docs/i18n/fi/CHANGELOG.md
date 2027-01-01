@@ -8,6 +8,11 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [3.9.7] – 2027-01-02
+
+### Lisätty – Uusi kieli: norjan bokmål
+- **Täydellinen ensimmäisestä päivästä:** tietokoneohjelma, molemmat asennusohjelmat, molemmat puhelinsovellukset äänikomentoineen, selainlaajennus, liitännäiset, etusivu, wiki ja kaikki vanhat muutoslokit. Kieliä on nyt 34.
+
 ## [3.9.6] – 2027-01-02
 
 ### Lisätty – Uusi kieli: suomi

@@ -8,6 +8,11 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [3.9.7] – 2027-01-02
+
+### Přidáno – Nový jazyk: norština (bokmål)
+- **Kompletní od prvního dne:** program pro počítač, oba instalátory, obě aplikace pro telefon i s hlasovými příkazy, rozšíření prohlížeče, zásuvné moduly, úvodní stránka, wiki a všechny starší seznamy změn. Jazyků je teď celkem 34.
+
 ## [3.9.6] – 2027-01-02
 
 ### Přidáno – Nový jazyk: finština

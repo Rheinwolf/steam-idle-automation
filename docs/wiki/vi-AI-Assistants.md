@@ -41,7 +41,7 @@ Các trang web trên đám mây (chatgpt.com, gemini.google.com) không với t�
 
 ## AI làm được gì
 
-**Luôn luôn (chỉ đọc):** trạng thái của cả ba chế độ kèm thời gian còn lại · tìm trong các danh sách lớn (hàng nghìn game) theo tên, trạng thái, tiến độ, giờ hoặc thành tựu còn lại · thống kê của một danh sách · tìm một game ở mọi nơi · nhật ký (đã lọc bí mật) · sự kiện (lượt chạy xong, đạt mục tiêu, gói được thêm) · hướng dẫn này bằng 33 ngôn ngữ.
+**Luôn luôn (chỉ đọc):** trạng thái của cả ba chế độ kèm thời gian còn lại · tìm trong các danh sách lớn (hàng nghìn game) theo tên, trạng thái, tiến độ, giờ hoặc thành tựu còn lại · thống kê của một danh sách · tìm một game ở mọi nơi · nhật ký (đã lọc bí mật) · sự kiện (lượt chạy xong, đạt mục tiêu, gói được thêm) · hướng dẫn này bằng 34 ngôn ngữ.
 
 **Chỉ khi có *Cho phép điều khiển*:** chạy/dừng Thời gian chơi, Thành tựu và Free Packages · tải lại thư viện · số game cùng lúc · chạy/dừng một game. Riêng thành tựu còn cần bạn nói *có* trong chat: AI phải hỏi trước.
 

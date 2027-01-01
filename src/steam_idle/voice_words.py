@@ -655,6 +655,23 @@ fill: ole hyvä, ole kiltti, kiitos, nyt, heti, sitten, minun, minulle, mun, pel
 not: ei, älä, älkää, en, älä käynnistä, älä pysäytä, älä avaa, ei koskaan
 numbers: yksi, kaksi, kolme, neljä, viisi, kuusi, seitsemän, kahdeksan, yhdeksän, kymmenen, yksitoista, kaksitoista
 """,
+    "nb": """
+start: start, starter, starte, kjør, kjøre, kjør videre, sett i gang, sett igang, igangsett, slå på, skru på, begynn, begynne, begynn med, spill, fortsett, fortsett med, gjenoppta, aktiver, idle
+stop: stopp, stopper, stoppe, stans, stanse, avslutt, avslutte, avbryt, lukk, lukk ned, slå av, skru av, slutt med, pause, sett på pause, ta pause med, deaktiver, stop
+open: vis, vis meg, åpne, hvor langt er, hvor langt har, detaljer, detaljer om, opplysninger om, se på, kikk på
+all: alt, alt sammen, alle, alle spill, allting, alle spillene, samtlige, samtlige spill, hvert spill
+playtime: spilletid, spilletiden, timer, timene, samle timer, timesamling, timesamlingen, idling, idlingen
+achievements: prestasjoner, prestasjonene, prestasjon, prestasjonen, prestasjonsmodus, prestasjonsmodusen, trofeer, trofeene, opplåsing av prestasjoner, achievement, achievements
+unlock: lås opp, låse opp, låser opp, opplåsing
+free: gratispakker, gratispakkene, gratisspill, gratisspillene, gratislisenser, gratislisensene, free packages, gratis pakker, gratis spill, gratis lisenser
+slots: på én gang, på en gang, på samme tid, samtidig, om gangen, parallelt, plasser, plassene
+around: spill, spillene, still inn, still inn på, sett, sett til, bytt, bytt til, endre, endre til, på, til, kjør, start, antall
+status: status, tilstand, tilstanden, hva kjører, hva kjører nå, hva kjører akkurat nå, hva er i gang, hva er i gang nå, hva skjer, hvordan går det, hvor lenge igjen, hvor lang tid igjen, hvor lang tid er det igjen, hvor mye mangler, hvor mye er igjen, hva gjør du, hva gjør du nå
+reload: last inn biblioteket på nytt, last biblioteket på nytt, last inn biblioteket igjen, oppdater biblioteket, last inn spillene på nytt, oppdater spillene
+fill: vær så snill, takk, nå, med en gang, straks, bare, i, med, for, meg, til meg, mine, min, mitt, spillet, spill, kan du, kan dere, kunne du, vil du, jeg vil, jeg vil gjerne, på datamaskinen, datamaskinen, på pc-en, pc-en, hei, hallo, ok, okei, bra, og, så, allerede, at, en, et
+not: ikke, aldri, ei, ikke start, ikke stopp, ikke åpne, ikke lås opp
+numbers: en, to, tre, fire, fem, seks, sju, åtte, ni, ti, elleve, tolv
+""",
 }
 
 

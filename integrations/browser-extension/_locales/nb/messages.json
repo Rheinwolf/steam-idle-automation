@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Viser på Steams sider hva Steam Idle Automation på PC-en din vet om et spill, og starter eller stopper det."
+ },
+ "running": {
+  "message": "Kjører"
+ },
+ "waiting": {
+  "message": "Venter"
+ },
+ "done": {
+  "message": "Målet er nådd"
+ },
+ "excluded": {
+  "message": "Utelatt"
+ },
+ "hours": {
+  "message": "Timer"
+ },
+ "ach": {
+  "message": "Prestasjoner"
+ },
+ "start": {
+  "message": "Start"
+ },
+ "stop": {
+  "message": "Stopp"
+ },
+ "free_wait": {
+  "message": "På gratislisten din, ikke lagt til ennå"
+ },
+ "free_done": {
+  "message": "Lagt til gjennom gratislisten din"
+ },
+ "not_linked": {
+  "message": "Ikke koblet til ennå. Klikk på utvidelsens ikon øverst i nettleseren."
+ },
+ "offline": {
+  "message": "Programmet svarer ikke. Er det åpent, og er nettleserutvidelsen slått på i innstillingene?"
+ },
+ "e_key": {
+  "message": "Nøkkelen er feil. Kopier tilkoblingskoden fra programmet på nytt."
+ },
+ "e_locked": {
+  "message": "For mange feil nøkler. Vent et minutt."
+ },
+ "e_control": {
+  "message": "Programmet lar bare utvidelsen se. Du kan endre det i innstillingene."
+ },
+ "e_excluded": {
+  "message": "Du har utelatt dette spillet i programmet."
+ },
+ "e_unknown": {
+  "message": "Programmet har ikke dette spillet i biblioteket."
+ },
+ "e_failed": {
+  "message": "Det gikk ikke. Loggen i programmet sier mer."
+ },
+ "e_code": {
+  "message": "Det er ikke en tilkoblingskode. Den ser ut som 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Nettleseren har ikke tillatt forbindelsen. Trykk på «Koble til» igjen og godta."
+ },
+ "code": {
+  "message": "Tilkoblingskode"
+ },
+ "code_help": {
+  "message": "I programmet: Innstillinger, «Nettleserutvidelse», «Kopi»."
+ },
+ "connect": {
+  "message": "Koble til"
+ },
+ "disconnect": {
+  "message": "Koble fra"
+ },
+ "connected": {
+  "message": "Koblet til versjon $1"
+ },
+ "playtime": {
+  "message": "Spilletid"
+ },
+ "start_all": {
+  "message": "Start alle"
+ },
+ "stop_all": {
+  "message": "Stopp alle"
+ },
+ "active": {
+  "message": "Kjører nå"
+ },
+ "none": {
+  "message": "Ingenting kjører."
+ },
+ "eta": {
+  "message": "Ferdig om"
+ },
+ "reload": {
+  "message": "Last inn biblioteket på nytt"
+ },
+ "settings": {
+  "message": "Innstillinger"
+ },
+ "o_where": {
+  "message": "Hvor"
+ },
+ "o_store": {
+  "message": "På spillsider i butikken"
+ },
+ "o_community": {
+  "message": "På fellesskaps- og samlekortsider"
+ },
+ "o_lists": {
+  "message": "Små skilt på bilder i lister og i søket"
+ },
+ "o_what": {
+  "message": "Hva som vises"
+ },
+ "o_progress": {
+  "message": "Fremdriftslinje"
+ },
+ "o_button": {
+  "message": "Knapp for å starte og stoppe"
+ },
+ "o_free": {
+  "message": "Om spillet er på gratislisten"
+ },
+ "o_adv": {
+  "message": "Avansert"
+ },
+ "o_place": {
+  "message": "Plassering av boksen"
+ },
+ "p_page": {
+  "message": "I siden"
+ },
+ "p_right": {
+  "message": "Hjørnet nede til høyre"
+ },
+ "p_left": {
+  "message": "Hjørnet nede til venstre"
+ },
+ "o_hide_done": {
+  "message": "Skjul boksen når målet er nådd"
+ },
+ "o_confirm": {
+  "message": "Spør før stopp"
+ },
+ "o_refresh": {
+  "message": "Spør programmet hvert … sekund"
+ },
+ "o_badge": {
+  "message": "Tall på ikonet"
+ },
+ "b_running": {
+  "message": "Spill som kjører"
+ },
+ "b_open": {
+  "message": "Spill som fortsatt er åpne"
+ },
+ "b_off": {
+  "message": "Ingen"
+ },
+ "o_signs": {
+  "message": "Skilt i lister for"
+ },
+ "s_all": {
+  "message": "Alle spill"
+ },
+ "s_open": {
+  "message": "Spill som ikke er ferdige"
+ },
+ "sure": {
+  "message": "Virkelig stoppe?"
+ },
+ "paused": {
+  "message": "På pause"
+ },
+ "saved": {
+  "message": "Lagret"
+ },
+ "price": {
+  "message": "Pris"
+ },
+ "low_ever": {
+  "message": "Laveste pris"
+ },
+ "low_seen": {
+  "message": "Laveste sett her siden $1"
+ },
+ "low_now": {
+  "message": "Til laveste pris akkurat nå"
+ },
+ "above": {
+  "message": "$1 over den laveste prisen"
+ },
+ "o_price": {
+  "message": "Pris og laveste pris i butikken"
+ },
+ "o_price_owned": {
+  "message": "Priser også for spill du eier"
+ },
+ "o_price_near": {
+  "message": "Fremhev opptil … % over den laveste prisen"
+ },
+ "m_price": {
+  "message": "På markedet"
+ },
+ "m_net": {
+  "message": "Du får etter gebyrer"
+ },
+ "m_owned": {
+  "message": "Du har"
+ },
+ "m_month": {
+  "message": "Siste 30 dager"
+ },
+ "m_year": {
+  "message": "Siste år"
+ },
+ "m_range": {
+  "message": "Spenn det siste året"
+ },
+ "m_sold": {
+  "message": "Solgt på 24 timer"
+ },
+ "m_pieces": {
+  "message": "Gjenstander i lageret ditt"
+ },
+ "m_worth": {
+  "message": "Verdt etter gebyrer"
+ },
+ "m_unpriced": {
+  "message": "Gjenstander uten pris"
+ },
+ "c_reading": {
+  "message": "Programmet leser kortene …"
+ },
+ "c_wait": {
+  "message": "Steam vil ha en pause. Det fortsetter om $1 min."
+ },
+ "c_limit": {
+  "message": "Steam vil ha en pause. Prøv igjen om noen minutter."
+ },
+ "c_login": {
+  "message": "Programmet er ikke logget inn på Steams nettsted."
+ },
+ "c_none": {
+  "message": "Steam viser ikke noe merke med kort for dette spillet."
+ },
+ "c_read": {
+  "message": "Hent kortpriser"
+ },
+ "c_next": {
+  "message": "Mangler for nivå $1"
+ },
+ "c_all": {
+  "message": "ingenting, du har alle kortene"
+ },
+ "c_full": {
+  "message": "Mangler opp til nivå $1"
+ },
+ "c_nowhere": {
+  "message": "Kort ingen selger akkurat nå"
+ },
+ "c_list": {
+  "message": "Kort som mangler"
+ },
+ "c_open": {
+  "message": "Åpne Steams kjøpsside"
+ },
+ "o_market": {
+  "message": "Markedsverdien av gjenstanden som siden viser"
+ },
+ "o_market_signs": {
+  "message": "Små skilt med verdien på gjenstander i markedet og lageret"
+ },
+ "o_inventory": {
+  "message": "Verdien av lageret ditt på lagersiden"
+ },
+ "o_cards": {
+  "message": "Hva de manglende kortene koster, på merkesider"
+ },
+ "o_market_amount": {
+  "message": "Beløp på skiltene"
+ },
+ "a_net": {
+  "message": "Det du får etter gebyrer"
+ },
+ "a_price": {
+  "message": "Det kjøperen betaler"
+ },
+ "o_market_from": {
+  "message": "Skilt først fra dette beløpet"
+ },
+ "o_dialect": {
+  "message": "Dialekter"
+ }
+}

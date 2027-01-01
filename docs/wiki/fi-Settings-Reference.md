@@ -9,7 +9,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 |---|---|---|
 | `api_key` | tyhjä | Steam Web API -avain (valinnainen, 32 merkkiä) |
 | `steam_id` | auto | 17-numeroinen SteamID64-tunnuksesi |
-| `language` | auto | ohjelman kieli: tyhjä = järjestelmän kieli (muuten englanti) tai jokin näistä: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi`; tulee voimaan uudelleenkäynnistyksen jälkeen (1.4.0) |
+| `language` | auto | ohjelman kieli: tyhjä = järjestelmän kieli (muuten englanti) tai jokin näistä: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb`; tulee voimaan uudelleenkäynnistyksen jälkeen (1.4.0) |
 | `language_autofetch` | päällä | Hae puuttuvat kielet automaattisesti. Valittu kieli, päivityksen jälkeen vanhentunut kieli ja sitä pyytävän puhelimen kieli. Ilman tätä vain, kun sanot niin. (3.6.0) |
 | `setup_show` | `first` | Näytä käyttöönottoavustaja: `first` (Vain ensimmäisellä kerralla), `always` (Joka käynnistyksellä), `never` (Ei koskaan). Se käy tärkeimmät asetukset läpi vaihe vaiheelta. Tietokoneen mukana käynnistyessä tai päivityksen jälkeen se ei koskaan aukea itsestään. (2.9.1) |
 | `steam_path` | auto | Steam-kansio |
