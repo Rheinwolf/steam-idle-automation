@@ -39,6 +39,7 @@ A Python-program 17 nyelven beszél: angol, német, francia, spanyol, olasz, por
 
 | Probléma | Megoldás |
 |---|---|
+| Az ablak nem mozgatható egy monitor bekapcsolása után | Körülbelül három másodperc múlva magától visszajön. Ha nem: Esc, majd Windows + balra nyíl. (3.9.4) |
 | Az ablak az egész képernyőt elfoglalja | **Kilépés a teljes képernyőből**: vissza az ablakhoz: ez a gomb, F11, Esc, dupla kattintás a címsorra, vagy húzd el a címsort. (3.7.7) |
 | A próba semmit sem mutat a Steamben | Fut a Steam, és be vagy jelentkezve? Ugyanaz a Windows-felhasználó? Nézd meg a 📜 Napló lapot. |
 | „Steam init failed” (3-as kilépési kód) | A Steam nem fut, vagy ez a játék elutasítja (néhány játék ilyen). Kimarad. |

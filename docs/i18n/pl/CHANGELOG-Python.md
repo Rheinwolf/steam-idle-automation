@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.9.4] – 2027-01-01
+
+### Naprawiono – Okno pozostaje w zasięgu, gdy monitory się wyłączają i włączają
+- **Z powrotem na miejscu:** gdy monitory się wyłączają lub włączają, Windows rzuca oknem na wszystkie strony. Około trzech sekund po tym, jak wszystko się uspokoi, program odstawia je tam, gdzie było, na ten sam monitor.
+- **Pasek tytułu zostaje na ekranie:** niektóre strony robiły okno wyższe niż monitor i rosło ono w górę, aż nikt nie mógł już dosięgnąć paska tytułu. Teraz żadna strona tego nie zrobi.
+- **Przytrzymany F11 liczy się raz:** wcześniej przełączał do 31 razy na sekundę między pełnym ekranem a oknem, a pasek zadań migotał razem z nim.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

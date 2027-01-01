@@ -39,6 +39,7 @@ Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano,
 
 | Problema | Soluzione |
 |---|---|
+| La finestra non si può spostare dopo l’accensione di un monitor | Torna da sola dopo circa tre secondi. In caso contrario: Esc, poi Windows + freccia sinistra. (3.9.4) |
 | La finestra copre tutto lo schermo | **Esci da schermo intero** – Torna alla finestra: questo pulsante, F11, Esc, doppio clic sulla barra del titolo o trascina la barra del titolo. (3.7.7) |
 | Il test non mostra nulla in Steam | Steam è avviato e con accesso? Stesso utente Windows? Guarda la scheda 📜 Registro. |
 | «Steam init failed» (codice 3) | Steam non è avviato, oppure questo gioco rifiuta (alcuni giochi). Viene saltato. |

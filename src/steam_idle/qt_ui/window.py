@@ -405,6 +405,9 @@ class MainWindow(FluentWindow):
         styleSheetManager.deregister(self.stackedWidget)      # the frame below draws it now
         self.stackedWidget.setStyleSheet("")
         self._frame = PageFrame(self.stackedWidget)
+        # v3.9.4: rows of buttons that wrap tell the window how high it has to be at least. On Windows, Qt then makes it higher
+        # than the monitor, and upwards: full screen stood 53 pixels above the edge, title bar and all. The page takes what it gets.
+        self.stackedWidget.hasHeightForWidth = lambda: False
         # A page that glides in is painted again for every step, all of it: on a large screen that crawled.
         self.stackedWidget.setAnimationEnabled(False)
         self.navigationInterface.panel.expandAni.setDuration(0)      # the same with the menu that opens

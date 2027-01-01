@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.9.4] – 2027-01-01
+
+### Fixed – The window stays within reach when monitors are switched off and on
+- **Back in its place:** when monitors are switched off or on, Windows throws the window around. About three seconds after things calm down, the program puts it back where it was, on the same monitor.
+- **The title bar stays on the screen:** some pages made the window taller than the monitor, and it grew upwards, until nobody could reach the title bar any more. No page can do that now.
+- **F11 held down counts once:** it used to switch up to 31 times a second between full screen and window, and the taskbar flickered along.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

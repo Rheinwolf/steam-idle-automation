@@ -7,6 +7,7 @@ Now the door has a handle (the button in the title bar), and everything one trie
 from __future__ import annotations
 
 import sys
+import time
 from typing import Optional
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
@@ -17,6 +18,9 @@ from shiboken6 import isValid
 from ..debug_log import dlog_info
 
 FULL, ZOOMED, SMALL = Qt.WindowState.WindowFullScreen, Qt.WindowState.WindowMaximized, Qt.WindowState.WindowMinimized
+
+QUICK = 1.0         # seconds: in again this soon after leaving, the window may not have its old size back yet
+SYSTEM_MS = 200
 
 
 def state_name(state: Qt.WindowState) -> str:
@@ -49,9 +53,13 @@ class FullScreen(QObject):
         self._last = state_name(win.windowState())
         self._press: Optional[QPoint] = None
         self._bar: Optional[QObject] = None
-        QShortcut(QKeySequence(Qt.Key.Key_F11), win, lambda: self.toggle("F11"))
+        self.reach = None                       # knows when monitors come and go (in_reach.py)
+        self._left = 0.0                        # when full screen was left last
+        self._f11 = QShortcut(QKeySequence(Qt.Key.Key_F11), win, lambda: self.toggle("F11"))
+        self._f11.setAutoRepeat(False)          # a key held down went in and out 31 times a second (v3.9.4)
         self._esc = QShortcut(QKeySequence(Qt.Key.Key_Escape), win, lambda: self.leave("Esc"))
         self._esc.setEnabled(False)
+        self._esc.setAutoRepeat(False)
         win.installEventFilter(self)
         self.watch_bar()
 
@@ -70,7 +78,8 @@ class FullScreen(QObject):
 
     def enter(self, by: str) -> None:
         win = self.win
-        self.remember(normal_rect(win), win.isMaximized())
+        if self.rect is None or time.monotonic() - self._left > QUICK:
+            self.remember(normal_rect(win), win.isMaximized())
         dlog_info("window", f"full screen on, by {by}")
         win.showFullScreen()
 
@@ -80,9 +89,12 @@ class FullScreen(QObject):
         if not win.isFullScreen():
             return
         dlog_info("window", f"full screen off, by {by}")
+        self._left = time.monotonic()
         win.showNormal()
         if self.rect is not None:
-            win.setGeometry(self.rect)
+            from .in_reach import fitted, monitors
+            low = win.minimumSize()
+            win.setGeometry(fitted(self.rect, monitors(), (low.width(), low.height())))
         if self.zoomed if zoomed is None else zoomed:
             win.showMaximized()
 
@@ -143,8 +155,14 @@ class FullScreen(QObject):
         self._esc.setEnabled(full)
         if full and state & ZOOMED and not state & SMALL:
             # the system maximized a full screen window (Win + Up): that is meant as a way out
-            QTimer.singleShot(0, self, lambda: self.leave("the system", zoomed=True))
+            QTimer.singleShot(SYSTEM_MS, self, self._by_system)
         QTimer.singleShot(0, self, self._show)
+
+    def _by_system(self) -> None:
+        """Both at once also happens to a window whose monitor was just switched off. Then in_reach.py puts it back."""
+        state = self.win.windowState()
+        if state & FULL and state & ZOOMED and not (self.reach is not None and self.reach.busy):
+            self.leave("the system", zoomed=True)
 
     def _show(self) -> None:
         """After the title bar has heard of it as well: it only knows maximized or not."""

@@ -39,6 +39,7 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 
 | Probleem | Oplossing |
 |---|---|
+| Het venster kan niet worden verplaatst nadat een monitor is aangezet | Het komt na ongeveer drie seconden vanzelf terug. Zo niet: Esc, daarna Windows + pijl-links. (3.9.4) |
 | Het venster bedekt het hele scherm | **Volledig scherm verlaten** – Terug naar het venster: deze knop, F11, Esc, dubbelklikken op de titelbalk of aan de titelbalk trekken. (3.7.7) |
 | Test toont niets in Steam | Draait Steam en ben je ingelogd? Zelfde Windows-gebruiker? Kijk in het 📜 Logboek. |
 | „Steam init failed” (code 3) | Steam draait niet, of deze game weigert (sommige games). Hij wordt overgeslagen. |

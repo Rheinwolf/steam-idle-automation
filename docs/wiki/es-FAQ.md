@@ -39,6 +39,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 
 | Problema | Solución |
 |---|---|
+| La ventana no se puede mover después de encender un monitor | Vuelve sola después de unos tres segundos. Si no: Esc y luego Windows + flecha izquierda. (3.9.4) |
 | La ventana cubre toda la pantalla | **Salir de pantalla completa** – Volver a la ventana: este botón, F11, Esc, doble clic en la barra de título o arrastrar la barra de título. (3.7.7) |
 | La prueba no muestra nada en Steam | ¿Steam abierto y con sesión? ¿Mismo usuario de Windows? Mira la pestaña 📜 Registro. |
 | «Steam init failed» (código 3) | Steam no está abierto, o este juego lo rechaza (algunos juegos). Se omite. |

@@ -401,3 +401,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.9.1 | Nouvelle langue : suédois | ✅ |
 | 3.9.2 | Nouvelle langue : grec | ✅ |
 | 3.9.3 | Nouvelle langue : bulgare | ✅ |
+| 3.9.4 | La fenêtre reste à portée quand on éteint et rallume les écrans | ✅ |

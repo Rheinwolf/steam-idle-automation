@@ -39,6 +39,7 @@ Program v Pythonu mluví 17 jazyky: angličtina, němčina, francouzština, špa
 
 | Potíž | Řešení |
 |---|---|
+| Po zapnutí monitoru nejde oknem pohnout | Asi po třech sekundách se samo vrátí. Pokud ne: Esc a potom Windows + šipka vlevo. (3.9.4) |
 | Okno zakrývá celou obrazovku | **Opustit celou obrazovku** – zpátky do okna: toto tlačítko, F11, Esc, dvojklik na titulkový pruh nebo titulkový pruh odtáhněte. (3.7.7) |
 | Zkouška ve Steamu nic neukazuje | Běží Steam a je přihlášený? Stejný uživatel Windows? Podívejte se na záložku 📜 Protokol. |
 | „Start přes Steam selhal“ (návratový kód 3) | Steam neběží, nebo to tato hra odmítá (některé hry). Přeskočí se. |

@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.4] – 2027-01-01
+
+### Corrigido – A janela continua ao alcance quando os monitores são desligados e ligados
+- **De volta ao lugar:** quando se desligam ou ligam monitores, o Windows atira a janela de um lado para o outro. Cerca de três segundos depois de tudo acalmar, o programa volta a colocá-la onde estava, no mesmo monitor.
+- **A barra de título fica no ecrã:** algumas páginas tornavam a janela mais alta do que o monitor, e ela crescia para cima até ninguém conseguir chegar à barra de título. Agora nenhuma página o consegue fazer.
+- **F11 premida conta uma vez:** antes alternava até 31 vezes por segundo entre ecrã inteiro e janela, e a barra de tarefas piscava ao mesmo tempo.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

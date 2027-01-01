@@ -401,3 +401,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 3.9.1 | Bahasa baru: Swedia | ✅ |
 | 3.9.2 | Bahasa baru: Yunani | ✅ |
 | 3.9.3 | Bahasa baru: Bulgaria | ✅ |
+| 3.9.4 | Jendela tetap terjangkau saat monitor dimatikan dan dinyalakan | ✅ |

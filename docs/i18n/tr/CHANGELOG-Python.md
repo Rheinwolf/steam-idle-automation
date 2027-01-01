@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.4] – 2027-01-01
+
+### Düzeltildi – Monitörler kapanıp açıldığında pencere erişilebilir kalıyor
+- **Yeniden yerinde:** monitörler kapanınca veya açılınca Windows pencereyi oradan oraya savuruyor. Ortalık sakinleştikten yaklaşık üç saniye sonra program onu aynı monitörde, olduğu yere geri koyuyor.
+- **Başlık çubuğu ekranda kalıyor:** bazı sayfalar pencereyi monitörden daha yüksek yapıyordu ve pencere, başlık çubuğuna kimse ulaşamayana kadar yukarı doğru büyüyordu. Artık hiçbir sayfa bunu yapamaz.
+- **Basılı tutulan F11 bir kez sayılıyor:** eskiden saniyede 31 kereye kadar tam ekran ile pencere arasında geçiş yapıyor, görev çubuğu da birlikte titriyordu.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

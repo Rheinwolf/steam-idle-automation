@@ -39,6 +39,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 | Problema | Solução |
 |---|---|
+| Não é possível mover a janela depois de ligar um monitor | Ela volta sozinha após cerca de três segundos. Se não voltar: Esc e depois Windows + seta para a esquerda. (3.9.4) |
 | A janela cobre o ecrã inteiro | **Sair do ecrã inteiro** – Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título. (3.7.7) |
 | O teste não mostra nada no Steam | O Steam está aberto e com sessão iniciada? Mesmo utilizador do Windows? Veja o separador 📜 Registo. |
 | «Steam init failed» (código 3) | O Steam não está aberto, ou este jogo recusa (alguns jogos). É saltado. |

@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.9.4] – 2027-01-01
+
+### Corregido – La ventana sigue al alcance cuando se apagan y encienden los monitores
+- **De vuelta a su sitio:** cuando se apagan o encienden monitores, Windows lanza la ventana de un lado a otro. Unos tres segundos después de que todo se calme, el programa la devuelve a donde estaba, en el mismo monitor.
+- **La barra de título se queda en la pantalla:** algunas páginas hacían la ventana más alta que el monitor, y crecía hacia arriba hasta que nadie podía alcanzar la barra de título. Ahora ninguna página puede hacerlo.
+- **F11 mantenida cuenta una vez:** antes cambiaba hasta 31 veces por segundo entre pantalla completa y ventana, y la barra de tareas parpadeaba a la vez.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

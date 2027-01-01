@@ -401,3 +401,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.9.1 | Neue Sprache: Schwedisch | ✅ |
 | 3.9.2 | Neue Sprache: Griechisch | ✅ |
 | 3.9.3 | Neue Sprache: Bulgarisch | ✅ |
+| 3.9.4 | Das Fenster bleibt erreichbar, wenn Monitore aus- und angehen | ✅ |

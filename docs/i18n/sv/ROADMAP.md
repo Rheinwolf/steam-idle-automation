@@ -401,3 +401,4 @@ Varje version med det den förde med sig. Detaljerna står i [ändringsloggen](C
 | 3.9.1 | Nytt språk: svenska | ✅ |
 | 3.9.2 | Nytt språk: grekiska | ✅ |
 | 3.9.3 | Nytt språk: bulgariska | ✅ |
+| 3.9.4 | Fönstret förblir inom räckhåll när skärmar stängs av och slås på | ✅ |

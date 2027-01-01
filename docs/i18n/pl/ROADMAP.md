@@ -401,3 +401,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.9.1 | Nowy język: szwedzki | ✅ |
 | 3.9.2 | Nowy język: grecki | ✅ |
 | 3.9.3 | Nowy język: bułgarski | ✅ |
+| 3.9.4 | Okno pozostaje w zasięgu, gdy monitory się wyłączają i włączają | ✅ |

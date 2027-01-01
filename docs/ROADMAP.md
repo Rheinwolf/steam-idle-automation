@@ -401,3 +401,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.9.1 | New language: Swedish | ✅ |
 | 3.9.2 | New language: Greek | ✅ |
 | 3.9.3 | New language: Bulgarian | ✅ |
+| 3.9.4 | The window stays within reach when monitors are switched off and on | ✅ |

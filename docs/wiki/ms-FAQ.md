@@ -39,6 +39,7 @@ Program Python bercakap 17 bahasa: Inggeris, Jerman, Perancis, Sepanyol, Itali, 
 
 | Masalah | Penyelesaian |
 |---|---|
+| Tetingkap tidak boleh dialihkan selepas monitor dihidupkan | Tetingkap kembali sendiri selepas kira-kira tiga saat. Jika tidak: Esc, kemudian Windows + anak panah kiri. (3.9.4) |
 | Tetingkap menutupi seluruh skrin | **Keluar dari skrin penuh** – Kembali ke tetingkap: butang ini, F11, Esc, klik berganda pada bar tajuk, atau tarik bar tajuk. (3.7.7) |
 | Ujian tidak memaparkan apa pun di Steam | Adakah Steam berjalan dan sudah masuk? Pengguna Windows yang sama? Lihat di tab 📜 Log. |
 | "Steam init failed" (kod keluar 3) | Steam tidak berjalan, atau permainan ini menolaknya (beberapa permainan). Permainan itu dilangkau. |

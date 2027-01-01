@@ -39,6 +39,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 
 | Problem | Rozwiązanie |
 |---|---|
+| Okna nie da się przesunąć po włączeniu monitora | Samo wraca po około trzech sekundach. Jeśli nie: Esc, a potem Windows + strzałka w lewo. (3.9.4) |
 | Okno zakrywa cały ekran | **Wyjdź z pełnego ekranu** – Powrót do okna: ten przycisk, F11, Esc, dwukrotne kliknięcie paska tytułu albo przeciągnięcie paska tytułu. (3.7.7) |
 | Test nic nie pokazuje w Steam | Czy Steam działa i jesteś zalogowany? Ten sam użytkownik Windows? Zajrzyj do zakładki 📜 Dziennik. |
 | „Steam init failed” (kod 3) | Steam nie działa albo ta gra odmawia (niektóre gry). Zostaje pominięta. |

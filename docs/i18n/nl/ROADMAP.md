@@ -401,3 +401,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.9.1 | Nieuwe taal: Zweeds | ✅ |
 | 3.9.2 | Nieuwe taal: Grieks | ✅ |
 | 3.9.3 | Nieuwe taal: Bulgaars | ✅ |
+| 3.9.4 | Het venster blijft bereikbaar als monitoren uit- en aangaan | ✅ |

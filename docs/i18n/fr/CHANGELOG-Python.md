@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.9.4] – 2027-01-01
+
+### Corrigé – La fenêtre reste à portée quand on éteint et rallume les écrans
+- **De retour à sa place :** quand des écrans s’éteignent ou s’allument, Windows déplace la fenêtre dans tous les sens. Environ trois secondes après le retour au calme, le programme la remet là où elle était, sur le même écran.
+- **La barre de titre reste à l’écran :** certaines pages rendaient la fenêtre plus haute que l’écran, et elle grandissait vers le haut, jusqu’à ce que la barre de titre soit hors d’atteinte. Aucune page ne peut plus le faire.
+- **F11 maintenue compte une fois :** elle basculait jusqu’à 31 fois par seconde entre plein écran et fenêtre, et la barre des tâches clignotait en même temps.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

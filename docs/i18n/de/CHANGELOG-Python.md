@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.9.4] – 2027-01-01
+
+### Behoben – Das Fenster bleibt erreichbar, wenn Monitore aus- und angehen
+- **Zurück an seinen Platz:** Gehen Monitore aus oder an, wirft Windows das Fenster durch die Gegend. Etwa drei Sekunden, nachdem Ruhe eingekehrt ist, stellt das Programm es wieder dorthin, wo es war, auf denselben Monitor.
+- **Die Titelleiste bleibt auf dem Bildschirm:** Manche Seiten machten das Fenster höher als den Monitor, und es wuchs nach oben, bis niemand mehr an die Titelleiste kam. Das kann jetzt keine Seite mehr.
+- **F11 festgehalten zählt einmal:** Vorher wechselte es bis zu 31-mal pro Sekunde zwischen Vollbild und Fenster, und die Taskleiste flackerte mit. Die Disco ist geschlossen.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

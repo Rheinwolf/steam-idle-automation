@@ -24,6 +24,7 @@ from ..debug_log import dlog_info, dlog_warn
 from ..tray_info import mode_lines, panel_position, summary_line
 from .common import ask, mnemonic_safe, plain, tell
 from .full_screen import FullScreen, normal_rect
+from .in_reach import InReach, monitors
 
 STATUS_MS = 3000
 NOTE_ICON_MS = 25_000       # a borrowed icon stays this long for its notification
@@ -39,16 +40,6 @@ STATE_COLORS = {"running": "#6ccb5f", "standby": "#f0b429", "off": "#8a8a8a"}
 def window_file() -> Path:
     """Own file: Qt counts in scaled pixels, other parts in real ones."""
     return cfg.WINDOW_FILE.with_name("window_qt.json")
-
-
-def monitors() -> list[window_memory.Monitor]:
-    primary = QGuiApplication.primaryScreen()
-    out = []
-    for screen in QGuiApplication.screens():
-        g, w = screen.geometry(), screen.availableGeometry()
-        out.append(window_memory.Monitor(g.x(), g.y(), g.width(), g.height(), (w.x(), w.y(), w.width(), w.height()),
-                                         screen is primary, screen.name()))
-    return out
 
 
 class ModeCard(QWidget):
@@ -194,6 +185,7 @@ class Background(QObject):
         self._place = QTimer(self, interval=PLACE_MS)
         self._place.timeout.connect(self.check_place)
         self.full = FullScreen(win)
+        self.reach = self.full.reach = InReach(win, self.full)
         win.installEventFilter(self)
 
     # -- the remembered place ------------------------------------------------------------

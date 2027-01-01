@@ -401,3 +401,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.9.1 | Ngôn ngữ mới: Tiếng Thụy Điển | ✅ |
 | 3.9.2 | Ngôn ngữ mới: Tiếng Hy Lạp | ✅ |
 | 3.9.3 | Ngôn ngữ mới: Tiếng Bulgaria | ✅ |
+| 3.9.4 | Cửa sổ vẫn trong tầm với khi tắt và bật màn hình | ✅ |

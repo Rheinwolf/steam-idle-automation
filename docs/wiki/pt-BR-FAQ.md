@@ -39,6 +39,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 | Problema | Solução |
 |---|---|
+| A janela não pode ser movida depois que um monitor foi ligado | Ela volta sozinha depois de cerca de três segundos. Se não voltar: Esc e depois Windows + seta para a esquerda. (3.9.4) |
 | A janela cobre a tela inteira | **Sair da tela cheia** – Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título. (3.7.7) |
 | O teste não mostra nada na Steam | A Steam está aberta e logada? Mesmo usuário do Windows? Veja a aba 📜 Registro. |
 | «Steam init failed» (código 3) | A Steam não está aberta, ou este jogo recusa (alguns jogos). Ele é pulado. |

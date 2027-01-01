@@ -401,3 +401,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.9.1 | Yeni dil: İsveççe | ✅ |
 | 3.9.2 | Yeni dil: Yunanca | ✅ |
 | 3.9.3 | Yeni dil: Bulgarca | ✅ |
+| 3.9.4 | Monitörler kapanıp açıldığında pencere erişilebilir kalıyor | ✅ |

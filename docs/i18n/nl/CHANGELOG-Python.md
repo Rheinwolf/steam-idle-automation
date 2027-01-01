@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.9.4] – 2027-01-01
+
+### Opgelost – Het venster blijft bereikbaar als monitoren uit- en aangaan
+- **Terug op zijn plek:** als monitoren uit- of aangaan, gooit Windows het venster heen en weer. Ongeveer drie seconden nadat de rust is teruggekeerd, zet het programma het terug waar het stond, op dezelfde monitor.
+- **De titelbalk blijft op het scherm:** sommige pagina’s maakten het venster hoger dan de monitor, en het groeide naar boven tot niemand meer bij de titelbalk kon. Geen enkele pagina kan dat nu nog.
+- **F11 ingedrukt houden telt één keer:** eerder wisselde het tot 31 keer per seconde tussen volledig scherm en venster, en de taakbalk flikkerde mee.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.9.4] – 2027-01-01
+
+### Diperbaiki – Jendela tetap terjangkau saat monitor dimatikan dan dinyalakan
+- **Kembali ke tempatnya:** saat monitor dimatikan atau dinyalakan, Windows melempar jendela ke sana kemari. Sekitar tiga detik setelah semuanya tenang, program mengembalikannya ke tempat semula, di monitor yang sama.
+- **Bilah judul tetap di layar:** beberapa halaman membuat jendela lebih tinggi dari monitor, dan jendela itu tumbuh ke atas sampai bilah judul tidak terjangkau lagi. Kini tidak ada halaman yang bisa melakukannya.
+- **F11 yang ditahan dihitung sekali:** dulu tombol itu berganti hingga 31 kali per detik antara layar penuh dan jendela, dan bilah tugas ikut berkedip.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

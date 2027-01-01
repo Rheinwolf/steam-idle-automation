@@ -4,6 +4,14 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [3.9.4] – 2027-01-01
+
+### Javítva – Az ablak elérhető marad, amikor a monitorok ki- és bekapcsolnak
+- **Újra a helyén:** amikor monitorok kapcsolnak ki vagy be, a Windows ide-oda dobálja az ablakot. Körülbelül három másodperccel azután, hogy minden megnyugodott, a program visszateszi oda, ahol volt, ugyanarra a monitorra.
+- **A címsor a képernyőn marad:** egyes oldalak a monitornál is magasabbra nyújtották az ablakot, és az felfelé nőtt, amíg a címsort már senki sem érte el. Ezt most már egyik oldal sem teheti meg.
+- **A lenyomva tartott F11 egyszer számít:** korábban másodpercenként akár 31-szer váltott a teljes képernyő és az ablak között, és a tálca is vele villogott.
+- **Tesztek:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
