@@ -2601,6 +2601,105 @@ Lo que recibes tras las comisiones
 Lo que paga el comprador
 Marcas solo a partir de este importe
 Dialectos""",
+    "pt_PT": """Mostra nas páginas do Steam o que o Steam Idle Automation no seu PC sabe sobre um jogo, e inicia-o ou para.
+Em execução
+A esperar
+Meta alcançada
+Excluído
+Horas
+Proezas
+Iniciar
+Parar
+Na sua lista grátis, ainda não adicionado
+Adicionado pela sua lista grátis
+Ainda não ligada. Clique no ícone da extensão no topo do navegador.
+O programa não responde. Está aberto, e a extensão do navegador está ligada nas definições dele?
+A chave está errada. Copie o código de ligação do programa de novo.
+Demasiadas chaves erradas. Espere um minuto.
+O programa só deixa a extensão olhar. Pode mudar isso nas definições dele.
+Excluiu este jogo no programa.
+O programa não tem este jogo na biblioteca.
+Não funcionou. O registo do programa diz mais.
+Isso não é um código de ligação. Ele parece-se com 8767:siab_…
+O navegador não permitiu a ligação. Clique em “Ligar” de novo e aceite.
+Código de ligação
+No programa: Definições, “Extensão do navegador”, “Copiar”.
+Ligar
+Desligar
+Ligada à versão $1
+Tempo de jogo
+Iniciar todos
+Parar todos
+Em execução agora
+Nada em execução.
+Pronto em
+Recarregar a biblioteca
+Definições
+Onde
+Nas páginas de jogos da loja
+Nas páginas da comunidade e de cartas
+Pequenas marcas nas imagens de listas e da pesquisa
+O que é mostrado
+Barra de progresso
+Botão para iniciar e parar
+Se o jogo está na lista grátis
+Avançado
+Lugar da caixa
+Na página
+Canto inferior direito
+Canto inferior esquerdo
+Ocultar a caixa quando a meta for alcançada
+Perguntar antes de parar
+Consultar o programa a cada … segundos
+Número no ícone
+Jogos em execução
+Jogos em aberto
+Nenhum
+Marcas nas listas para
+Todos os jogos
+Jogos não concluídos
+Parar mesmo?
+Pausado
+Guardado
+Preço
+Menor preço
+O menor visto aqui desde $1
+Agora pelo menor preço
+$1 acima do menor preço
+Preço e menor preço na loja
+Preços também dos jogos que tem
+Destacar até … % acima do menor preço
+No mercado
+Recebe após as taxas
+Tem
+Últimos 30 dias
+Último ano
+Faixa no último ano
+Vendidos em 24 horas
+Itens no seu inventário
+Valor após as taxas
+Itens sem preço
+O programa está a ler as cartas…
+O Steam quer uma pausa. Continua em $1 min.
+O Steam quer uma pausa. Tente de novo em alguns minutos.
+O programa não está ligado ao site do Steam.
+O Steam não mostra medalha com cartas para este jogo.
+Procurar preços das cartas
+Falta para o nível $1
+nada, tem todas as cartas
+Falta até ao nível $1
+Cartas que ninguém está a vender agora
+Cartas que faltam
+Abrir a página de compra do Steam
+Valor de mercado do item cuja página está aberta
+Pequenas marcas com o valor nos itens do mercado e do inventário
+Valor do seu inventário na página do inventário
+Quanto custam as cartas que faltam, nas páginas de medalhas
+Valor nas marcas
+O que recebe após as taxas
+O que o comprador paga
+Marcas só a partir deste valor
+Dialetos""",
 }
 
 

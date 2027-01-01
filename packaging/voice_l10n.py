@@ -1317,6 +1317,56 @@ Comando
 No entendí “{0}”.
 Comando para {0}
 """,
+    "pt-PT": """
+Comando de voz
+Diga o que o PC deve fazer
+Por exemplo
+Inicie {0}
+Pare {0}
+Pare tudo
+Inicie o tempo de jogo
+12 jogos ao mesmo tempo
+Mostre {0}
+Quanto falta?
+Falar
+Falar de novo
+Ou escreva
+Ouvi
+Estou a ouvir …
+Jogos ao mesmo tempo: {0}
+Mostrar {0}
+Não percebi.
+Ou quis dizer
+Já está a correr.
+Não está a correr agora.
+Este jogo está excluído. Só inicia quando permitir de novo no PC.
+Executar
+Executa em {0} s
+Este telemóvel não tem reconhecimento de voz. Pode escrever o comando.
+Não ouvi nada. Tente de novo.
+A app não pode usar o microfone ou o reconhecimento de voz. Pode permitir os dois nos ajustes do iPhone ou escrever o comando.
+Botão de microfone na visão geral
+Antes de executar um comando
+Sempre perguntar
+Esperar 3 segundos e executar
+Perguntar só em caso de dúvida
+Ao desbloquear proezas, sempre pergunta, porque não dá para desfazer.
+Ouvir assim que abrir
+Idioma que fala
+Como a app
+Reconhecer no telemóvel se possível
+Assim a sua voz fica no telemóvel. Ele pode entender um pouco menos, e o idioma precisa de estar transferido nele.
+Quem ouve é o reconhecimento de voz do seu telemóvel. Esta app não tem acesso ao microfone: recebe só o texto e o envia ao seu PC.
+O reconhecimento de voz da Apple transforma a sua voz em texto, no iPhone ou na Apple. Esta app não guarda gravação e envia só o texto ao seu PC.
+A app ouve enquanto diz um comando para o seu PC. Não guarda gravação.
+O seu comando falado é convertido em texto para que o seu PC o entenda.
+Comando de voz
+Diga ou escreva o que o PC deve fazer, por exemplo “Inicie Portal 2”. Ele pergunta antes de executar.
+Comando
+O que o PC deve fazer?
+Não percebi “{0}”.
+Comando para {0}
+""",
 }
 
 

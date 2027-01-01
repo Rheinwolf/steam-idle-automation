@@ -4,6 +4,10 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [3.8.6] – 2027-01-01
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
 ## [3.8.5] – 2027-01-01
 
 Tidak ada perubahan tersendiri. Versi ini hanya mengubah aplikasi desktop.

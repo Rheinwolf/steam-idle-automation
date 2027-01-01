@@ -1,6 +1,6 @@
 # Wiki Steam Idle Automation
 
-> 🌍 **Bahasa:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · **Bahasa Indonesia** · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home)
+> 🌍 **Bahasa:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · **Bahasa Indonesia** · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home)
 
 Steam Idle Automation bekerja melewati pustaka Steam **milikmu sendiri**: program mengumpulkan waktu bermain, membuka pencapaian kalau kamu mau, mengklaim paket Steam gratis, dan memanen kartu trading – tanpa memulai game yang sebenarnya. Steam hanya melihat proses pembantu kecil tak terlihat yang "adalah" game itu.
 

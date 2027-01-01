@@ -42,6 +42,7 @@ MORE = {
     "bn": "সবটা পড়ুন",
     "ur": "سب کچھ پڑھیں",
     "es-419": "Leer todo",
+    "pt-PT": "Ler tudo",
 }
 MAIN = "📌 Start"
 
@@ -427,6 +428,24 @@ OTHERS = (
             "Steam Idle Automation es un proyecto de afición sin relación con Valve ni Steam. Úsalo bajo tu propia responsabilidad.",
         ),
         "anuncios", "Solo las grandes noticias."),
+    Language(
+        "docs/i18n/pt-PT/", "🇵🇹", "Português (Portugal)", "regras", "conversa", "ajuda", "erros", "ideias",
+        "Curtas e obrigatórias.",
+        "Cada versão, publicada sozinha e sem som.",
+        "Tudo sobre o Steam e a aplicação.",
+        "Uma publicação por pergunta. Nunca publique chaves de API, tokens ou palavras-passe.",
+        "Uma publicação por erro: versão, sistema, o que fez, o que aconteceu.",
+        "Uma publicação por ideia, vote com 👍.",
+        "Concluído", "Pequenas coisas internas.", (
+            "**1. Seja gentil.** Sem insultos, sem ódio, nada sexual.",
+            "**2. Sem spam, sem publicidade,** sem mensagens privadas não solicitadas.",
+            "**3. Guarde os seus segredos.** Nunca publique a sua chave de API do Steam, tokens, palavras-passe ou códigos QR. Reveja um registo antes de partilhar. Ninguém da equipa vai pedir isso.",
+            "**4. Sem batotas, hacks, cracks ou chaves.** O Discord proíbe partilhar, e nós também.",
+            "**5. O lugar certo:** perguntas em {help}, erros em {bugs}, desejos em {ideas}, uma publicação cada.",
+            "",
+            "Steam Idle Automation é um projeto de hobby sem ligação com a Valve ou o Steam. Use pela sua conta e risco.",
+        ),
+        "anúncios", "Só as grandes novidades."),
 )
 
 

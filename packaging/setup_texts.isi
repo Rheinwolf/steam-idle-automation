@@ -11,6 +11,7 @@ Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
 Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
+Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
 Name: "ru"; MessagesFile: "compiler:Default.isl,compiler:Languages\Russian.isl"
@@ -317,6 +318,35 @@ pt_BR.UpdateLine=Atualizar %1 → %2
 pt_BR.UpdateReady=O programa instalado será atualizado na pasta atual. Suas configurações e seu progresso ficam como estão.
 pt_BR.UpdateSame=Reinstalar %1
 pt_BR.UpdateTasksLabel=Marcado: o atalho na área de trabalho fica (ou é criado). Desmarcado: ele é removido.
+pt_PT.SetupCode=pt-PT
+pt_PT.DesignCopied=%1 ficheiros copiados
+pt_PT.DesignCopiedOne=1 ficheiro copiado
+pt_PT.Failed=Não foi possível instalar %1 (código %2).%n%nDetalhes: %3
+pt_PT.Installing=A instalar %1 …
+pt_PT.KeepDesktopIcon=Manter o atalho na área de trabalho
+pt_PT.LanguagesHint=Quais idiomas o programa deve conhecer?
+pt_PT.LanguagesMemo=Idiomas:
+pt_PT.LanguagesText=O idioma do seu Windows está marcado. O inglês está sempre incluído. Pode adicionar os outros depois nas definições do programa.
+pt_PT.LanguagesTitle=Idiomas
+pt_PT.LaunchPython=Iniciar o Steam Idle Automation
+pt_PT.MemoArch=Variante para este PC: %1
+pt_PT.MemoFolder=pasta
+pt_PT.MemoIconAdd=Atalho na área de trabalho: será criado
+pt_PT.MemoIconKeep=Atalho na área de trabalho: fica
+pt_PT.MemoIconRemove=Atalho na área de trabalho: será removido
+pt_PT.MemoNew=nova instalação
+pt_PT.MemoSame=reinstalar %1
+pt_PT.MemoTitle=Programa:
+pt_PT.MemoUpdate=atualizar %1 → %2
+pt_PT.SiaRunningAsk=%1 está em execução.%n%nPara atualizar, o instalador tem de o fechar primeiro. Os jogos que estão a correr são parados; as suas definições e o seu progresso continuam guardados.%n%nFechar agora e continuar?
+pt_PT.SiaRunningCancelled=A instalação foi cancelada. Nada foi alterado.
+pt_PT.SiaRunningFailed=Não foi possível fechar %1.%n%nFeche-o por si e inicie o instalador de novo.
+pt_PT.UpdateCaption=Atualização
+pt_PT.UpdateFolder=Pasta:
+pt_PT.UpdateLine=Atualizar %1 → %2
+pt_PT.UpdateReady=O programa instalado será atualizado na pasta atual. As suas definições e o seu progresso ficam como estão.
+pt_PT.UpdateSame=Reinstalar %1
+pt_PT.UpdateTasksLabel=Marcado: o atalho na área de trabalho fica (ou é criado). Desmarcado: ele é removido.
 vi.SetupCode=vi
 vi.DesignCopied=Đã chép %1 tệp
 vi.DesignCopiedOne=Đã chép 1 tệp

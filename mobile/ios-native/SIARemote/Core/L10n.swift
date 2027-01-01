@@ -4,7 +4,9 @@ import Foundation
 /// as the Android app, read at start. English is the fallback for a missing text.
 /// Placeholders like on the PC: `%1$s`, `%2$d`; `%%` is a literal percent sign.
 enum L10n {
-    static let languages = ["ar", "bn", "de", "en", "es", "es-419", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
+    static let languages = ["ar", "bn", "de", "en", "es", "es-419", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "pt-PT", "ru", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
+    /// Where Portuguese is the one of Portugal.
+    private static let portugal: Set = ["AO", "CH", "CV", "FR", "GQ", "GW", "LU", "MO", "MZ", "PT", "ST", "TL"]
     /// Where Spanish is the one of Latin America.
     private static let latin: Set = ["419", "AR", "BO", "BR", "BZ", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE"]
     /// Dialects (v3.6.9) by code: the language each belongs to, which fills its gaps, and its name in itself. The iPhone does not know
@@ -44,7 +46,7 @@ enum L10n {
         for raw in preferred {
             let parts = raw.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init)
             guard let lang = parts.first?.lowercased() else { continue }
-            if lang == "pt" { return "pt-BR" }
+            if lang == "pt" { return parts.dropFirst().contains { portugal.contains($0.uppercased()) } ? "pt-PT" : "pt-BR" }
             if lang == "es" { return parts.dropFirst().contains { latin.contains($0.uppercased()) } ? "es-419" : "es" }
             if lang == "zh" {
                 let rest = parts.dropFirst().map { $0.lowercased() }

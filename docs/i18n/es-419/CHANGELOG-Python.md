@@ -4,6 +4,10 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.8.6] – 2027-01-01
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [3.8.5] – 2027-01-01
 
 ### Nuevo – Vuelven doce detalles de la ventana antigua

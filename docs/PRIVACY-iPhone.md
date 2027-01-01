@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica)
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal)
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -346,3 +346,18 @@ Câu hỏi: <support@rheinwolf.net>
 - La demo usa datos inventados y no envía nada.
 
 Preguntas: <support@rheinwolf.net>
+
+## Política de privacidade da app para iPhone “SIA: Remote Control”
+
+- Não coletamos nada. Não há servidor nosso, conta, publicidade nem rastreio.
+- A app fala diretamente com o seu próprio PC. Os dados de emparelhamento e os ajustes ficam nas Chaves do seu iPhone e desaparecem quando remove o PC na app.
+- Câmara: só para ler o código QR do seu PC, sem guardar imagens. Rede local: só para alcançar o seu PC.
+- Comandos de voz: O reconhecimento de voz da Apple transforma a sua voz em texto, no iPhone ou na Apple. Esta app não guarda gravação e envia só o texto ao seu PC.
+- As imagens dos jogos vêm do servidor de imagens do Steam, que vê o seu endereço IP e a imagem pedida. Pode desativá-las nos ajustes de aparência.
+- Os widgets e a atividade em direto guardam o último estado e pequenas imagens de jogos só neste iPhone, até apagar a app. O widget pede sozinho novos números ao seu próprio PC. Para isso, a app passa-lhe os dados de emparelhamento pelas chaves protegidas deste iPhone.
+- As notificações são opcionais. A própria app pergunta as novidades ao seu PC. Só se colocar uma chave push da Apple na sua própria caixa de correio do Cloudflare, essa caixa guarda o endereço push deste iPhone e a Apple entrega um aviso curto e geral, sem nomes de jogos. A app separada ntfy é outro caminho, com regras próprias.
+- A lista de novidades é carregada do GitHub quando a abre. O GitHub vê então o seu endereço IP; nada sobre si ou o seu PC é enviado. Instalou-se a app pelo computador, ela também pergunta ao GitHub pela versão mais recente ao abrir os ajustes; isso pode ser desligado.
+- A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este iPhone; nada mais é enviado. O seu próprio PC recebe os endereços deste iPhone para poder mostrá-los. As duas coisas podem ser desligadas ali.
+- A demonstração usa dados inventados e não envia nada.
+
+Perguntas: <support@rheinwolf.net>

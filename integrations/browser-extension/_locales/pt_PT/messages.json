@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Mostra nas páginas do Steam o que o Steam Idle Automation no seu PC sabe sobre um jogo, e inicia-o ou para."
+ },
+ "running": {
+  "message": "Em execução"
+ },
+ "waiting": {
+  "message": "A esperar"
+ },
+ "done": {
+  "message": "Meta alcançada"
+ },
+ "excluded": {
+  "message": "Excluído"
+ },
+ "hours": {
+  "message": "Horas"
+ },
+ "ach": {
+  "message": "Proezas"
+ },
+ "start": {
+  "message": "Iniciar"
+ },
+ "stop": {
+  "message": "Parar"
+ },
+ "free_wait": {
+  "message": "Na sua lista grátis, ainda não adicionado"
+ },
+ "free_done": {
+  "message": "Adicionado pela sua lista grátis"
+ },
+ "not_linked": {
+  "message": "Ainda não ligada. Clique no ícone da extensão no topo do navegador."
+ },
+ "offline": {
+  "message": "O programa não responde. Está aberto, e a extensão do navegador está ligada nas definições dele?"
+ },
+ "e_key": {
+  "message": "A chave está errada. Copie o código de ligação do programa de novo."
+ },
+ "e_locked": {
+  "message": "Demasiadas chaves erradas. Espere um minuto."
+ },
+ "e_control": {
+  "message": "O programa só deixa a extensão olhar. Pode mudar isso nas definições dele."
+ },
+ "e_excluded": {
+  "message": "Excluiu este jogo no programa."
+ },
+ "e_unknown": {
+  "message": "O programa não tem este jogo na biblioteca."
+ },
+ "e_failed": {
+  "message": "Não funcionou. O registo do programa diz mais."
+ },
+ "e_code": {
+  "message": "Isso não é um código de ligação. Ele parece-se com 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "O navegador não permitiu a ligação. Clique em “Ligar” de novo e aceite."
+ },
+ "code": {
+  "message": "Código de ligação"
+ },
+ "code_help": {
+  "message": "No programa: Definições, “Extensão do navegador”, “Copiar”."
+ },
+ "connect": {
+  "message": "Ligar"
+ },
+ "disconnect": {
+  "message": "Desligar"
+ },
+ "connected": {
+  "message": "Ligada à versão $1"
+ },
+ "playtime": {
+  "message": "Tempo de jogo"
+ },
+ "start_all": {
+  "message": "Iniciar todos"
+ },
+ "stop_all": {
+  "message": "Parar todos"
+ },
+ "active": {
+  "message": "Em execução agora"
+ },
+ "none": {
+  "message": "Nada em execução."
+ },
+ "eta": {
+  "message": "Pronto em"
+ },
+ "reload": {
+  "message": "Recarregar a biblioteca"
+ },
+ "settings": {
+  "message": "Definições"
+ },
+ "o_where": {
+  "message": "Onde"
+ },
+ "o_store": {
+  "message": "Nas páginas de jogos da loja"
+ },
+ "o_community": {
+  "message": "Nas páginas da comunidade e de cartas"
+ },
+ "o_lists": {
+  "message": "Pequenas marcas nas imagens de listas e da pesquisa"
+ },
+ "o_what": {
+  "message": "O que é mostrado"
+ },
+ "o_progress": {
+  "message": "Barra de progresso"
+ },
+ "o_button": {
+  "message": "Botão para iniciar e parar"
+ },
+ "o_free": {
+  "message": "Se o jogo está na lista grátis"
+ },
+ "o_adv": {
+  "message": "Avançado"
+ },
+ "o_place": {
+  "message": "Lugar da caixa"
+ },
+ "p_page": {
+  "message": "Na página"
+ },
+ "p_right": {
+  "message": "Canto inferior direito"
+ },
+ "p_left": {
+  "message": "Canto inferior esquerdo"
+ },
+ "o_hide_done": {
+  "message": "Ocultar a caixa quando a meta for alcançada"
+ },
+ "o_confirm": {
+  "message": "Perguntar antes de parar"
+ },
+ "o_refresh": {
+  "message": "Consultar o programa a cada … segundos"
+ },
+ "o_badge": {
+  "message": "Número no ícone"
+ },
+ "b_running": {
+  "message": "Jogos em execução"
+ },
+ "b_open": {
+  "message": "Jogos em aberto"
+ },
+ "b_off": {
+  "message": "Nenhum"
+ },
+ "o_signs": {
+  "message": "Marcas nas listas para"
+ },
+ "s_all": {
+  "message": "Todos os jogos"
+ },
+ "s_open": {
+  "message": "Jogos não concluídos"
+ },
+ "sure": {
+  "message": "Parar mesmo?"
+ },
+ "paused": {
+  "message": "Pausado"
+ },
+ "saved": {
+  "message": "Guardado"
+ },
+ "price": {
+  "message": "Preço"
+ },
+ "low_ever": {
+  "message": "Menor preço"
+ },
+ "low_seen": {
+  "message": "O menor visto aqui desde $1"
+ },
+ "low_now": {
+  "message": "Agora pelo menor preço"
+ },
+ "above": {
+  "message": "$1 acima do menor preço"
+ },
+ "o_price": {
+  "message": "Preço e menor preço na loja"
+ },
+ "o_price_owned": {
+  "message": "Preços também dos jogos que tem"
+ },
+ "o_price_near": {
+  "message": "Destacar até … % acima do menor preço"
+ },
+ "m_price": {
+  "message": "No mercado"
+ },
+ "m_net": {
+  "message": "Recebe após as taxas"
+ },
+ "m_owned": {
+  "message": "Tem"
+ },
+ "m_month": {
+  "message": "Últimos 30 dias"
+ },
+ "m_year": {
+  "message": "Último ano"
+ },
+ "m_range": {
+  "message": "Faixa no último ano"
+ },
+ "m_sold": {
+  "message": "Vendidos em 24 horas"
+ },
+ "m_pieces": {
+  "message": "Itens no seu inventário"
+ },
+ "m_worth": {
+  "message": "Valor após as taxas"
+ },
+ "m_unpriced": {
+  "message": "Itens sem preço"
+ },
+ "c_reading": {
+  "message": "O programa está a ler as cartas…"
+ },
+ "c_wait": {
+  "message": "O Steam quer uma pausa. Continua em $1 min."
+ },
+ "c_limit": {
+  "message": "O Steam quer uma pausa. Tente de novo em alguns minutos."
+ },
+ "c_login": {
+  "message": "O programa não está ligado ao site do Steam."
+ },
+ "c_none": {
+  "message": "O Steam não mostra medalha com cartas para este jogo."
+ },
+ "c_read": {
+  "message": "Procurar preços das cartas"
+ },
+ "c_next": {
+  "message": "Falta para o nível $1"
+ },
+ "c_all": {
+  "message": "nada, tem todas as cartas"
+ },
+ "c_full": {
+  "message": "Falta até ao nível $1"
+ },
+ "c_nowhere": {
+  "message": "Cartas que ninguém está a vender agora"
+ },
+ "c_list": {
+  "message": "Cartas que faltam"
+ },
+ "c_open": {
+  "message": "Abrir a página de compra do Steam"
+ },
+ "o_market": {
+  "message": "Valor de mercado do item cuja página está aberta"
+ },
+ "o_market_signs": {
+  "message": "Pequenas marcas com o valor nos itens do mercado e do inventário"
+ },
+ "o_inventory": {
+  "message": "Valor do seu inventário na página do inventário"
+ },
+ "o_cards": {
+  "message": "Quanto custam as cartas que faltam, nas páginas de medalhas"
+ },
+ "o_market_amount": {
+  "message": "Valor nas marcas"
+ },
+ "a_net": {
+  "message": "O que recebe após as taxas"
+ },
+ "a_price": {
+  "message": "O que o comprador paga"
+ },
+ "o_market_from": {
+  "message": "Marcas só a partir deste valor"
+ },
+ "o_dialect": {
+  "message": "Dialetos"
+ }
+}

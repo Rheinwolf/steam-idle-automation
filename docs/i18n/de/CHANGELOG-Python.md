@@ -4,6 +4,10 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.8.6] – 2027-01-01
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.8.5] – 2027-01-01
 
 ### Neu – Zwölf Kleinigkeiten aus dem alten Fenster sind zurück

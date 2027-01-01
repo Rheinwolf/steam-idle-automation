@@ -53,7 +53,7 @@ WINDOW_TEXTS = ROOT / "packaging" / "installer_ui" / "lib" / "texts.dart"
 WIZARD = ROOT / "packaging" / "setup_languages"
 INNO_HAS = {"ar": "Arabic", "bg": "Bulgarian", "ca": "Catalan", "cs": "Czech", "da": "Danish", "de": "German", "es": "Spanish",
             "fi": "Finnish", "fr": "French", "he": "Hebrew", "hu": "Hungarian", "hy": "Armenian", "it": "Italian", "ja": "Japanese",
-            "ko": "Korean", "nl": "Dutch", "no": "Norwegian", "pl": "Polish", "pt": "Portuguese", "pt-BR": "BrazilianPortuguese",
+            "ko": "Korean", "nl": "Dutch", "no": "Norwegian", "pl": "Polish", "pt-BR": "BrazilianPortuguese", "pt-PT": "Portuguese",
             "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sv": "Swedish", "ta": "Tamil", "th": "Thai", "tr": "Turkish",
             "uk": "Ukrainian"}
 RESERVE = "en"

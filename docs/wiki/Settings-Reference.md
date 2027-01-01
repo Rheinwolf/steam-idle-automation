@@ -9,7 +9,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
-| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419`; applies after a restart (1.4.0) |
+| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT`; applies after a restart (1.4.0) |
 | `language_autofetch` | on | Fetch missing languages automatically. The chosen language, one that is out of date after an update, and the language of a phone that asks. Without this only when you say so. (3.6.0) |
 | `setup_show` | `first` | Show the setup assistant: `first` (Only the first time), `always` (At every start), `never` (Never). It goes through the most important settings step by step. After a start with the computer or an update it never opens by itself. (2.9.1) |
 | `steam_path` | auto | Steam folder |

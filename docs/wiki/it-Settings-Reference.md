@@ -9,7 +9,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 |---|---|---|
 | `api_key` | vuoto | chiave Steam Web API (facoltativa, 32 caratteri) |
 | `steam_id` | auto | il tuo SteamID64 di 17 cifre |
-| `language` | auto | lingua del programma: vuoto = lingua di sistema (altrimenti inglese), oppure uno tra `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419`; vale dopo un riavvio (1.4.0) |
+| `language` | auto | lingua del programma: vuoto = lingua di sistema (altrimenti inglese), oppure uno tra `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT`; vale dopo un riavvio (1.4.0) |
 | `language_autofetch` | sì | Scarica da sé le lingue mancanti. La lingua scelta, una non più attuale dopo un aggiornamento e quella di un telefono che la chiede. Se disattivato, solo quando lo dici tu. (3.6.0) |
 | `setup_show` | `first` | Mostra l'assistente di configurazione: `first` (Solo la prima volta), `always` (A ogni avvio), `never` (Mai). Percorre passo dopo passo le impostazioni più importanti. Non si apre mai da solo all'avvio del computer o dopo un aggiornamento. (2.9.1) |
 | `steam_path` | auto | cartella di Steam |
