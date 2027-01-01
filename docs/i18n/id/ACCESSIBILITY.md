@@ -1,6 +1,6 @@
 # Aksesibilitas
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · **Bahasa Indonesia** · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · **Bahasa Indonesia** · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md)
 
 > ℹ️ Ini adalah terjemahan. Yang berlaku adalah versi bahasa Inggris.
 
@@ -10,7 +10,7 @@ Kami ingin semua orang bisa memakai Steam Idle Automation.
 - **Warna:** desain gelap dengan kontras teks yang kuat.
 - **Keyboard:** fungsi utama bisa dijangkau dengan keyboard (Tab, Enter, Spasi, tombol panah di tabel).
 - **Teks yang jelas:** bahasa singkat dan sederhana serta penjelasan saat kursor diarahkan.
-- **Bahasa:** program, penginstal, aplikasi HP, dan dokumentasi dalam 24 bahasa.
+- **Bahasa:** program, penginstal, aplikasi HP, dan dokumentasi dalam 25 bahasa.
 - **Skala:** program mengikuti skala tampilan Windows, macOS, dan Linux.
 - **Aplikasi HP:** mengikuti ukuran teks sistem di Android dan iPhone.
 

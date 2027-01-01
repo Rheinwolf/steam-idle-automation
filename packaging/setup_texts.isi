@@ -3,6 +3,7 @@
 ; Default.isl first: a sentence missing in a language comes in English.
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "id"; MessagesFile: "compiler:Default.isl,setup_languages\id.isl"
+Name: "ms"; MessagesFile: "compiler:Default.isl,setup_languages\ms.isl"
 Name: "german"; MessagesFile: "compiler:Default.isl,compiler:Languages\German.isl"
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
@@ -86,6 +87,35 @@ id.UpdateLine=Pembaruan %1 → %2
 id.UpdateReady=Program yang terpasang akan diperbarui di foldernya yang sekarang. Pengaturan dan kemajuanmu tetap seperti semula.
 id.UpdateSame=Pasang ulang %1
 id.UpdateTasksLabel=Dicentang: pintasan desktop tetap ada (atau dibuat). Tidak dicentang: pintasannya dihapus.
+ms.SetupCode=ms
+ms.DesignCopied=%1 fail disalin
+ms.DesignCopiedOne=1 fail disalin
+ms.Failed=%1 tidak dapat dipasang (kod %2).%n%nPerincian: %3
+ms.Installing=Memasang %1 …
+ms.KeepDesktopIcon=Kekalkan pintasan desktop
+ms.LanguagesHint=Bahasa apa sahaja yang perlu dikuasai program?
+ms.LanguagesMemo=Bahasa:
+ms.LanguagesText=Bahasa Windows anda sudah ditandakan. Bahasa Inggeris selalu ada. Bahasa lain boleh anda tambah nanti dalam tetapan program.
+ms.LanguagesTitle=Bahasa
+ms.LaunchPython=Mula Steam Idle Automation
+ms.MemoArch=Varian untuk PC ini: %1
+ms.MemoFolder=folder
+ms.MemoIconAdd=Pintasan desktop: akan dibuat
+ms.MemoIconKeep=Pintasan desktop: tetap ada
+ms.MemoIconRemove=Pintasan desktop: akan dipadam
+ms.MemoNew=pemasangan baru
+ms.MemoSame=pasang semula %1
+ms.MemoTitle=Program:
+ms.MemoUpdate=kemas kini %1 → %2
+ms.SiaRunningAsk=%1 sedang berjalan.%n%nUntuk mengemas kininya, Setup perlu menutupnya dahulu. Permainan yang sedang idle akan dihentikan; tetapan dan kemajuan anda tetap tersimpan.%n%nTutup sekarang dan teruskan?
+ms.SiaRunningCancelled=Setup dibatalkan. Tiada yang diubah.
+ms.SiaRunningFailed=%1 tidak dapat ditutup.%n%nTutup sendiri programnya, kemudian mula Setup lagi.
+ms.UpdateCaption=Kemas kini
+ms.UpdateFolder=Folder:
+ms.UpdateLine=Kemas kini %1 → %2
+ms.UpdateReady=Program yang dipasang akan dikemas kini dalam foldernya yang sekarang. Tetapan dan kemajuan anda tetap seperti asal.
+ms.UpdateSame=Pasang semula %1
+ms.UpdateTasksLabel=Ditandakan: pintasan desktop tetap ada (atau dibuat). Tidak ditandakan: pintasannya dipadam.
 german.SetupCode=de
 german.DesignCopied=%1 Dateien kopiert
 german.DesignCopiedOne=1 Datei kopiert

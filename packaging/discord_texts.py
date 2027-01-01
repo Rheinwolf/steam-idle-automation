@@ -43,6 +43,7 @@ MORE = {
     "ur": "سب کچھ پڑھیں",
     "es-419": "Leer todo",
     "pt-PT": "Ler tudo",
+    "ms": "Baca semuanya",
 }
 MAIN = "📌 Start"
 
@@ -446,6 +447,24 @@ OTHERS = (
             "Steam Idle Automation é um projeto de hobby sem ligação com a Valve ou o Steam. Use pela sua conta e risco.",
         ),
         "anúncios", "Só as grandes novidades."),
+    Language(
+        "docs/i18n/ms/", "🇲🇾", "Bahasa Melayu", "peraturan", "sembang", "bantuan", "pepijat", "idea",
+        "Pendek dan mengikat.",
+        "Setiap versi, dihantar sendiri dan tanpa suara.",
+        "Apa sahaja seputar Steam dan aplikasinya.",
+        "Satu kiriman per pertanyaan. Jangan pernah menghantar kunci API, token, atau kata laluan.",
+        "Satu kiriman per pepijat: versi, sistem, apa yang anda lakukan, apa yang berlaku.",
+        "Satu kiriman per idea, beri suara dengan 👍.",
+        "Selesai", "Perkara-perkara kecil di balik kap mesin.", (
+            "**1. Bersikaplah mesra.** Tanpa hinaan, tanpa kebencian, tanpa perkara seksual.",
+            "**2. Tanpa spam, tanpa iklan,** tanpa mesej peribadi yang tidak diminta.",
+            "**3. Rahsia tetap rahsia.** Jangan pernah menghantar kunci API Steam, token, kata laluan, atau kod QR anda. Baca dahulu log sebelum berkongsinya. Tiada orang daripada pasukan yang akan pernah memintanya.",
+            "**4. Tanpa cheat, hack, crack, atau key.** Discord melarang berkongsinya, dan kami juga.",
+            "**5. Tempat yang tepat:** pertanyaan di {help}, ralat di {bugs}, hajat di {ideas}, masing-masing satu kiriman.",
+            "",
+            "Steam Idle Automation adalah projek hobi dan tidak mempunyai hubungan dengan Valve atau Steam. Risiko penggunaan ditanggung sendiri.",
+        ),
+        "pengumuman", "Hanya berita besar."),
 )
 
 

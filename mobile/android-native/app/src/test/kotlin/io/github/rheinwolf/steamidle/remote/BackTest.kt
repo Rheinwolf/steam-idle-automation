@@ -142,7 +142,7 @@ class BackTest {
     /** Every text of the way back exists in every language. */
     @Test fun textsInEveryLanguage() {
         val app = ApplicationProvider.getApplicationContext<Context>()
-        for (tag in listOf("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT")) {
+        for (tag in listOf("en", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms")) {
             Texts.load(app, Locale.forLanguageTag(tag))
             assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_gone", "2.7.2", Back.FREE).let { "2.7.2" in it && "2.7.5" in it })
             assertTrue(tag, io.github.rheinwolf.steamidle.remote.core.t("back_head", "2.8.1", "2.7.5").let { it.indexOf("2.8.1") >= 0 && "2.7.5" in it })

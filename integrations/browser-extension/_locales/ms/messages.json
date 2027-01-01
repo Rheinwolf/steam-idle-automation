@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Memaparkan di Steam apa yang Steam Idle Automation di PC anda tahu tentang sesuatu permainan, dan memulakan atau menghentikannya."
+ },
+ "running": {
+  "message": "Berjalan"
+ },
+ "waiting": {
+  "message": "Menunggu"
+ },
+ "done": {
+  "message": "Sasaran tercapai"
+ },
+ "excluded": {
+  "message": "Dikecualikan"
+ },
+ "hours": {
+  "message": "Jam"
+ },
+ "ach": {
+  "message": "Pencapaian"
+ },
+ "start": {
+  "message": "Mula"
+ },
+ "stop": {
+  "message": "Hentikan"
+ },
+ "free_wait": {
+  "message": "Ada dalam senarai percuma anda, belum ditambah"
+ },
+ "free_done": {
+  "message": "Ditambah melalui senarai percuma anda"
+ },
+ "not_linked": {
+  "message": "Belum bersambung. Klik ikon pelanjutan di bahagian atas pelayar."
+ },
+ "offline": {
+  "message": "Program tidak menjawab. Adakah terbuka, dan adakah pelanjutan pelayar aktif dalam tetapannya?"
+ },
+ "e_key": {
+  "message": "Kuncinya salah. Salin lagi kod sambungan daripada program."
+ },
+ "e_locked": {
+  "message": "Terlalu banyak kunci salah. Tunggu satu minit."
+ },
+ "e_control": {
+  "message": "Program hanya membenarkan pelanjutan melihat. Anda boleh mengubahnya dalam tetapannya."
+ },
+ "e_excluded": {
+  "message": "Anda mengecualikan permainan ini dalam program."
+ },
+ "e_unknown": {
+  "message": "Program tidak mempunyai permainan ini di pustakanya."
+ },
+ "e_failed": {
+  "message": "Itu tidak berjaya. Log program menjelaskan lebih banyak."
+ },
+ "e_code": {
+  "message": "Itu bukan kod sambungan. Bentuknya seperti 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Pelayar belum membenarkan sambungannya. Tekan “Sambungkan” lagi dan luluskan."
+ },
+ "code": {
+  "message": "Kod sambungan"
+ },
+ "code_help": {
+  "message": "Dalam program: Tetapan, “Pelanjutan pelayar”, “Salin”."
+ },
+ "connect": {
+  "message": "Sambungkan"
+ },
+ "disconnect": {
+  "message": "Putuskan"
+ },
+ "connected": {
+  "message": "Bersambung dengan versi $1"
+ },
+ "playtime": {
+  "message": "Masa bermain"
+ },
+ "start_all": {
+  "message": "Mula semua"
+ },
+ "stop_all": {
+  "message": "Hentikan semua"
+ },
+ "active": {
+  "message": "Sedang berjalan"
+ },
+ "none": {
+  "message": "Tiada yang berjalan."
+ },
+ "eta": {
+  "message": "Selesai dalam"
+ },
+ "reload": {
+  "message": "Muat semula pustaka"
+ },
+ "settings": {
+  "message": "Tetapan"
+ },
+ "o_where": {
+  "message": "Di mana"
+ },
+ "o_store": {
+  "message": "Di halaman permainan di gedung"
+ },
+ "o_community": {
+  "message": "Di halaman komuniti dan kad dagangan"
+ },
+ "o_lists": {
+  "message": "Tanda kecil pada gambar dalam senarai dan di carian"
+ },
+ "o_what": {
+  "message": "Yang dipaparkan"
+ },
+ "o_progress": {
+  "message": "Bar kemajuan"
+ },
+ "o_button": {
+  "message": "Butang untuk mula dan berhenti"
+ },
+ "o_free": {
+  "message": "Adakah permainan ada dalam senarai percuma"
+ },
+ "o_adv": {
+  "message": "Lanjutan"
+ },
+ "o_place": {
+  "message": "Tempat kotaknya"
+ },
+ "p_page": {
+  "message": "Di dalam halaman"
+ },
+ "p_right": {
+  "message": "Sudut kanan bawah"
+ },
+ "p_left": {
+  "message": "Sudut kiri bawah"
+ },
+ "o_hide_done": {
+  "message": "Sembunyikan kotak semasa sasaran tercapai"
+ },
+ "o_confirm": {
+  "message": "Tanya sebelum menghentikan"
+ },
+ "o_refresh": {
+  "message": "Tanya program setiap … saat"
+ },
+ "o_badge": {
+  "message": "Angka di ikon"
+ },
+ "b_running": {
+  "message": "Permainan yang berjalan"
+ },
+ "b_open": {
+  "message": "Permainan yang belum selesai"
+ },
+ "b_off": {
+  "message": "Tiada"
+ },
+ "o_signs": {
+  "message": "Tanda dalam senarai untuk"
+ },
+ "s_all": {
+  "message": "Semua permainan"
+ },
+ "s_open": {
+  "message": "Permainan yang belum selesai"
+ },
+ "sure": {
+  "message": "Yakin hentikan?"
+ },
+ "paused": {
+  "message": "Dijeda"
+ },
+ "saved": {
+  "message": "Tersimpan"
+ },
+ "price": {
+  "message": "Harga"
+ },
+ "low_ever": {
+  "message": "Harga terendah"
+ },
+ "low_seen": {
+  "message": "Terendah yang kelihatan di sini sejak $1"
+ },
+ "low_now": {
+  "message": "Sekarang di harga terendahnya"
+ },
+ "above": {
+  "message": "$1 di atas harga terendah"
+ },
+ "o_price": {
+  "message": "Harga dan harga terendah di gedung"
+ },
+ "o_price_owned": {
+  "message": "Harga juga untuk permainan yang anda miliki"
+ },
+ "o_price_near": {
+  "message": "Serlahkan hingga … % di atas harga terendah"
+ },
+ "m_price": {
+  "message": "Di pasaran"
+ },
+ "m_net": {
+  "message": "Anda terima selepas kos"
+ },
+ "m_owned": {
+  "message": "Anda mempunyai"
+ },
+ "m_month": {
+  "message": "30 hari terakhir"
+ },
+ "m_year": {
+  "message": "Setahun terakhir"
+ },
+ "m_range": {
+  "message": "Julat setahun terakhir"
+ },
+ "m_sold": {
+  "message": "Terjual dalam 24 jam"
+ },
+ "m_pieces": {
+  "message": "Item dalam inventori anda"
+ },
+ "m_worth": {
+  "message": "Nilai selepas kos"
+ },
+ "m_unpriced": {
+  "message": "Item tanpa harga"
+ },
+ "c_reading": {
+  "message": "Program sedang membaca kadnya …"
+ },
+ "c_wait": {
+  "message": "Steam minta jeda. Disambung lagi dalam $1 min."
+ },
+ "c_limit": {
+  "message": "Steam minta jeda. Cuba lagi beberapa minit lagi."
+ },
+ "c_login": {
+  "message": "Program tidak masuk ke laman web Steam."
+ },
+ "c_none": {
+  "message": "Steam tidak mempunyai lencana dengan kad untuk permainan ini."
+ },
+ "c_read": {
+  "message": "Ambil harga kad"
+ },
+ "c_next": {
+  "message": "Kurang untuk tahap $1"
+ },
+ "c_all": {
+  "message": "tiada, anda mempunyai semua kadnya"
+ },
+ "c_full": {
+  "message": "Kurang hingga tahap $1"
+ },
+ "c_nowhere": {
+  "message": "Kad yang sekarang tidak dijual siapa pun"
+ },
+ "c_list": {
+  "message": "Kad yang kurang"
+ },
+ "c_open": {
+  "message": "Buka halaman pembelian Steam"
+ },
+ "o_market": {
+  "message": "Nilai pasaran item yang halamannya terbuka"
+ },
+ "o_market_signs": {
+  "message": "Tanda kecil mengandungi nilai pada item di pasaran dan inventori"
+ },
+ "o_inventory": {
+  "message": "Nilai inventori anda di halaman inventori"
+ },
+ "o_cards": {
+  "message": "Kos kad yang kurang di halaman lencana"
+ },
+ "o_market_amount": {
+  "message": "Jumlah pada tanda"
+ },
+ "a_net": {
+  "message": "Yang anda terima selepas kos"
+ },
+ "a_price": {
+  "message": "Yang dibayar pembeli"
+ },
+ "o_market_from": {
+  "message": "Tanda hanya bermula daripada jumlah ini"
+ },
+ "o_dialect": {
+  "message": "Dialek"
+ }
+}

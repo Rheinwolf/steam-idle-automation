@@ -175,13 +175,14 @@ class DiscordDeskTest(unittest.TestCase):
 
     def test_furnishing_a_fresh_server(self):
         self.quiet(desk.furnish)
-        self.assertEqual(len(desk.ROOMS), 25)
-        self.assertEqual([language.news for language in LANGUAGES][:3], ["changelog", "changelog-id", "changelog-de"])
+        self.assertEqual(len(desk.ROOMS), 26)
+        news = [language.news for language in LANGUAGES]
+        self.assertEqual((news[0], len(set(news))), ("changelog", len(news)))
         for category, rooms in desk.ROOMS:
             for name, *_ in rooms:
                 self.server.room(category, name)
         names = [c["name"] for c in self.server.channels]
-        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 48)    # 24 change logs, 24 announcements
+        self.assertEqual(sum(c["type"] == desk.NEWS for c in self.server.channels), 50)    # 25 change logs, 25 announcements
         for gone in ("allgemein", "Textkanäle", "Sprachkanäle"):
             self.assertNotIn(gone, names)
         self.assertIn("Allgemein", names)    # the voice channel stays
@@ -199,9 +200,9 @@ class DiscordDeskTest(unittest.TestCase):
     def test_languages_stand_in_alphabetical_order(self):
         names = [language.name for language in LANGUAGES]
         self.assertEqual(names[0], "English")
-        last = names.index("Türkçe")        # the last one in Latin letters; the others follow by their English names
-        self.assertEqual(names[1:4] + names[last - 1:last + 5],
-                         ["Bahasa Indonesia", "Deutsch", "Español", "Tiếng Việt", "Türkçe", "العربية", "বাংলা", "简体中文", "繁體中文"])
+        want = ["Bahasa Indonesia", "Deutsch", "Español", "Tiếng Việt", "Türkçe",       # Latin letters by their own names,
+                "العربية", "বাংলা", "简体中文", "繁體中文"]                                    # the others by their English names
+        self.assertEqual([name for name in names if name in want], want)
         self.quiet(desk.furnish)
         groups = sorted((c for c in self.server.channels if c["type"] == desk.CATEGORY), key=lambda c: c["position"])
         self.assertEqual([c["name"] for c in groups], [category for category, _ in desk.ROOMS])

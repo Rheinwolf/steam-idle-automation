@@ -4,6 +4,7 @@
 const setupLanguages = <(String, String, String)>[
   ('en', 'English', 'English'),
   ('id', 'Bahasa Indonesia', 'Indonesian'),
+  ('ms', 'Bahasa Melayu', 'Malay'),
   ('de', 'Deutsch', 'German'),
   ('es', 'Español', 'Spanish'),
   ('es-419', 'Español (Latinoamérica)', 'Spanish (Latin America)'),

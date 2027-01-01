@@ -502,6 +502,23 @@ fill: por favor, se faz favor, faz favor, o, a, os, as, o jogo, jogo, meu, minha
 not: não, nunca, jamais
 numbers: um, dois, três, quatro, cinco, seis, sete, oito, nove, dez, onze, doze
 """,
+    "ms": """
+start: mula, mulakan, mulai, jalankan, mainkan, main, lancarkan, hidupkan, aktifkan, teruskan, sambung, idle
+stop: hentikan, stop, berhenti, henti, matikan, tamatkan, tutup, jeda, jedakan, nyahaktifkan, batalkan
+open: paparkan, tunjukkan, buka, lihat, ceritakan tentang, butiran
+all: semuanya, semua, semua permainan, kesemuanya, setiap permainan
+playtime: masa bermain, masa main, jam bermain, jam main, idling
+achievements: pencapaian, achievement, achievements, trofi
+unlock: buka pencapaian, bukakan, buka kunci
+free: pakej percuma, permainan percuma, game percuma, free packages, lesen percuma, tuntut
+slots: sekali gus, serentak, bersama-sama, pada masa yang sama, selari, tempat
+around: permainan, game, tetapkan, laraskan, kepada, ke, jadi, menjadi, ubah, guna, gunakan, jalankan, mula, mulakan, mainkan, jumlah, bilangan, buat
+status: status, apa yang berjalan, apa yang sedang berjalan, berapa lama, berapa lama lagi, sejauh mana, sudah sampai mana, bagaimana kemajuannya, tinggal berapa lama
+reload: muat semula pustaka, segar semula pustaka, segarkan pustaka, muat semula permainan, kemas kini pustaka, muat semula library
+fill: tolong, sila, hei, hai, okey, ok, sekarang, permainan, game, permainan saya, ya, cuba, boleh, bolehkah anda, boleh tak, untuk saya, sahaja, je, dan, pc, di pc, itu, yang, dengan, kumpulkan
+not: jangan, tidak, bukan, tak
+numbers: satu, dua, tiga, empat, lima, enam, tujuh, lapan, sembilan, sepuluh, sebelas, dua belas
+""",
 }
 
 

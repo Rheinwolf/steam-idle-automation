@@ -1,6 +1,6 @@
 # Steam Idle Automation – Wiki
 
-> 🌍 **Idiomas:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · **Español** · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home)
+> 🌍 **Idiomas:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · **Español** · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · [Tiếng Việt](vi-Home) · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home) · [Bahasa Melayu](ms-Home)
 
 Steam Idle Automation recorre **tu propia** biblioteca de Steam: acumula tiempo de juego, desbloquea logros si quieres, reclama paquetes gratuitos de Steam y consigue cromos – sin iniciar los juegos reales. Steam solo ve un pequeño proceso invisible que «es» el juego.
 

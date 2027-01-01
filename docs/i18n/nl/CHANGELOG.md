@@ -8,6 +8,11 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.8.7] – 2027-01-01
+
+### Nieuw – Nieuwe taal: Maleis
+- **Compleet vanaf de eerste dag:** de desktop-app, beide installatieprogramma’s, beide telefoon-apps met hun spraakopdrachten, de browserextensie, de plug-ins, de startpagina, de wiki en elk oud wijzigingslogboek. Daarmee zijn het 25 talen.
+
 ## [3.8.6] – 2027-01-01
 
 ### Nieuw – Nieuwe taal: Portugees (Portugal)
