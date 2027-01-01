@@ -1,6 +1,6 @@
 # Contribuire
 
-> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · **Italiano** · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md)
+> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · **Italiano** · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md)
 
 > ℹ️ Questa è una traduzione. Fa fede la versione inglese.
 
@@ -22,7 +22,7 @@ In questo repository solo il maintainer può aprire pull request, perché ogni n
 3. Pubblica il link al tuo branch: [Avvia una discussione](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## Regole del progetto
-- **Lingua:** codice, commenti e documentazione in inglese. Testi e documentazione esistono anche in 21 traduzioni (`docs/i18n/<lingua>/`); aggiornale o scrivi nel tuo post che mancano ancora.
+- **Lingua:** codice, commenti e documentazione in inglese. Testi e documentazione esistono anche in 22 traduzioni (`docs/i18n/<lingua>/`); aggiornale o scrivi nel tuo post che mancano ancora.
 - **Numeri di versione:** ogni modifica su `main` è una versione e il suo numero è il conteggio: la 306 è 3.0.6, la 1648 è 16.4.8. La pull request ha lo stesso numero, quindi il maintainer la apre solo quando è la prossima.
 - **Solo il tuo account:** niente funzioni per account altrui, imbrogli nel multigiocatore o per aggirare l'anti-cheat.
 - **Gli obiettivi restano disattivati per impostazione predefinita.**

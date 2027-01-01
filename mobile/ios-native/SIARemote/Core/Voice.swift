@@ -66,7 +66,7 @@ enum Voice {
     static let languages: [(app: String, speech: String)] = [
         ("en", "en-US"), ("de", "de-DE"), ("fr", "fr-FR"), ("es", "es-ES"), ("it", "it-IT"), ("pt-BR", "pt-BR"), ("nl", "nl-NL"), ("pl", "pl-PL"), ("ru", "ru-RU"),
         ("uk", "uk-UA"), ("tr", "tr-TR"), ("ja", "ja-JP"), ("zh-CN", "zh-CN"), ("zh-TW", "zh-TW"), ("ko", "ko-KR"), ("ar", "ar-SA"), ("hi", "hi-IN"),
-        ("id", "id-ID"), ("vi", "vi-VN"), ("th", "th-TH"), ("bn", "bn-BD"), ("ur", "ur-PK"),
+        ("id", "id-ID"), ("vi", "vi-VN"), ("th", "th-TH"), ("bn", "bn-BD"), ("ur", "ur-PK"), ("es-419", "es-MX"),
     ]
     /// When a command runs: `always` after a tap, `soon` by itself after `wait` seconds, `unsure` at once unless the PC has doubts.
     static let asks = ["always", "soon", "unsure"]
@@ -76,7 +76,7 @@ enum Voice {
     /// With the country of the phone, if it speaks this language: `de-AT` stays Austrian.
     static func spoken(_ p: AppPrefs, phone: String = Locale.preferredLanguages.first ?? "") -> String {
         let lang = L10n.parent(language(p)), parts = phone.split(separator: "-")
-        if parts.count == 2, parts[0] == lang, parts[1].count == 2 { return phone }
+        if parts.count == 2, parts[1].count == 2, parts[0] == lang || lang == "es-419" && L10n.pick([phone]) == lang { return phone }
         return languages.first { $0.app == lang }?.speech ?? "en-US"
     }
     static func name(_ lang: String) -> String {

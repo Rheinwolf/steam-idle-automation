@@ -23,7 +23,8 @@ class LocaleNameTests(unittest.TestCase):
     def test_posix_and_windows_names(self):
         cases = {
             "fr_FR": "fr", "French_France": "fr", "de_DE.UTF-8": "de", "German_Germany": "de",
-            "es_MX": "es", "it_IT": "it", "pt_BR": "pt-BR", "pt_PT": "pt-BR", "Portuguese_Brazil": "pt-BR",
+            "es_ES": "es", "es": "es", "es_MX": "es-419", "es-419": "es-419", "Spanish_Mexico": "es-419", "Spanish_Spain": "es",
+            "it_IT": "it", "pt_BR": "pt-BR", "pt_PT": "pt-BR", "Portuguese_Brazil": "pt-BR",
             "nl_BE": "nl", "pl_PL": "pl", "ru_RU": "ru", "uk_UA": "uk", "Ukrainian_Ukraine": "uk",
             "tr_TR": "tr", "ja_JP": "ja", "Japanese_Japan": "ja", "ko_KR": "ko", "ar_EG": "ar",
             "hi_IN": "hi", "Hindi_India": "hi", "en_US": "en", "English_United States": "en",

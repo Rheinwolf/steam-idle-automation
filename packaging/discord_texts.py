@@ -6,6 +6,9 @@ logs are "changelog" in English and "changelog-de", "changelog-it" and so on in 
 
 from __future__ import annotations
 
+import json
+import unicodedata
+from pathlib import Path
 from typing import NamedTuple
 
 # the versions that are worth an announcement, in every language; a new one only needs a line here
@@ -38,6 +41,7 @@ MORE = {
     "th": "อ่านทั้งหมด",
     "bn": "সবটা পড়ুন",
     "ur": "سب کچھ پڑھیں",
+    "es-419": "Leer todo",
 }
 MAIN = "📌 Start"
 
@@ -87,8 +91,7 @@ ENGLISH = Language(
         "**5. The right place:** questions in {help}, faults in {bugs}, wishes in {ideas}, one post each.",
         "", "Steam Idle Automation is a hobby project and has no connection to Valve or Steam. Use it at your own risk."))
 
-LANGUAGES = (
-    ENGLISH,
+OTHERS = (
     Language(
         "docs/i18n/de/", "🇩🇪", "Deutsch", "regeln", "plaudern", "hilfe", "fehler", "ideen",
         "Kurz und verbindlich.", "Jede Version, von selbst und ohne Ton.", "Alles rund um Steam und die App.",
@@ -406,4 +409,35 @@ LANGUAGES = (
             "Steam Idle Automation شوقیہ پروجیکٹ ہے اور اس کا Valve یا Steam سے کوئی تعلق نہیں۔ استعمال اپنی ذمہ داری پر کریں۔",
         ),
         "اعلانات", "صرف واقعی بڑی خبریں۔"),
+    Language(
+        "docs/i18n/es-419/", "🌎", "Español (Latinoamérica)", "reglas", "charla", "ayuda", "errores", "ideas",
+        "Breves y obligatorias.",
+        "Cada versión, publicada sola y sin sonido.",
+        "Todo sobre Steam y la aplicación.",
+        "Una publicación por pregunta. Nunca publiques claves API, tokens ni contraseñas.",
+        "Una publicación por error: versión, sistema, qué hiciste y qué pasó.",
+        "Una publicación por idea, se vota con 👍.",
+        "Listo", "Pequeñas cosas internas.", (
+            "**1. Sé amable.** Sin insultos, sin odio, nada sexual.",
+            "**2. Sin spam ni publicidad,** ni mensajes privados no solicitados.",
+            "**3. Guarda tus secretos.** Nunca publiques tu clave API de Steam, tokens, contraseñas o códigos QR. Revisa un registro antes de compartirlo. Nadie del equipo te los pedirá jamás.",
+            "**4. Sin trampas, hacks, cracks ni claves.** Discord prohíbe compartirlos, y nosotros también.",
+            "**5. El lugar correcto:** preguntas en {help}, errores en {bugs}, deseos en {ideas}, una publicación cada uno.",
+            "",
+            "Steam Idle Automation es un proyecto de afición sin relación con Valve ni Steam. Úsalo bajo tu propia responsabilidad.",
+        ),
+        "anuncios", "Solo las grandes noticias."),
 )
+
+
+def place(language: Language) -> tuple[bool, str]:
+    """Where a language stands in the alphabet: by the name people see, without accents. Names in another script have no place
+    between A and Z, they follow by their English name."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", language.name) if not unicodedata.combining(c)).casefold()
+    if plain[0].isascii():
+        return False, plain
+    file = Path(__file__).resolve().parent.parent / "languages" / f"{Path(language.folder).name}.json"
+    return True, json.loads(file.read_text(encoding="utf-8"))["about"]["english"].casefold()
+
+
+LANGUAGES = (ENGLISH, *sorted(OTHERS, key=place))       # the order on the server; a new language may stand anywhere in OTHERS

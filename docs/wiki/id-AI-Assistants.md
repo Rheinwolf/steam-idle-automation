@@ -41,7 +41,7 @@ Situs web di cloud (chatgpt.com, gemini.google.com) tidak bisa menjangkau PC-mu 
 
 ## Yang bisa dilakukan AI
 
-**Selalu (hanya baca):** status ketiga mode dengan sisa waktu · pencarian di daftar besar (ribuan game) menurut nama, status, kemajuan, jam, atau pencapaian yang tersisa · statistik sebuah daftar · mencari satu game di mana saja · log (rahasia disaring) · peristiwa (putaran selesai, target tercapai, paket ditambahkan) · buku panduan ini dalam 22 bahasa.
+**Selalu (hanya baca):** status ketiga mode dengan sisa waktu · pencarian di daftar besar (ribuan game) menurut nama, status, kemajuan, jam, atau pencapaian yang tersisa · statistik sebuah daftar · mencari satu game di mana saja · log (rahasia disaring) · peristiwa (putaran selesai, target tercapai, paket ditambahkan) · buku panduan ini dalam 23 bahasa.
 
 **Hanya dengan *Izinkan kendali*:** mulai/hentikan Waktu bermain, Pencapaian, dan Free Packages · muat ulang pustaka · game sekaligus · mulai/hentikan satu game. Untuk pencapaian, AI juga butuh *ya* darimu di obrolan: AI harus bertanya dulu.
 

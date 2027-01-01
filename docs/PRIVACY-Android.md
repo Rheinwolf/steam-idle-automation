@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica)
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -441,3 +441,23 @@ Câu hỏi: <support@rheinwolf.net>
 - حذف کرنا: ایپ میں پی سی ہٹائیں تو اس فون سے اس کا ڈیٹا ختم ہو جاتا ہے۔ ایپ اَن انسٹال کرنے سے وہ سب مٹ جاتا ہے جو اس نے یہاں محفوظ کیا۔
 
 سوالات: <support@rheinwolf.net>
+
+## Política de privacidad de la app para Android “SIA: Remote Control”
+
+- No recopilamos nada. No hay servidor nuestro, ni cuenta, ni publicidad, ni rastreo.
+- La app habla directamente con tu propia PC, de forma cifrada mientras no lo desactives en la PC. Los datos de emparejamiento, los ajustes y los mensajes quedan en este teléfono, cifrados con una clave del almacén de claves de Android, y no entran en copias de seguridad.
+- Cámara: solo para escanear el código QR de tu PC, sin guardar imágenes. Red local: solo para llegar a tu PC.
+- Comandos de voz: Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC. Según el teléfono, su reconocimiento de voz puede enviar tu voz a su fabricante, por ejemplo Google. Un ajuste de la app le pide que se quede en el teléfono.
+- Las imágenes de los juegos vienen del servidor de imágenes de Steam, que ve tu dirección IP y la imagen pedida. Puedes desactivarlas en los ajustes de diseño.
+- Los avisos son opcionales. La app mantiene para ello su propia conexión con tu PC, sin el servicio push de Google. La app aparte ntfy es otra vía, con sus propias normas.
+- El widget de la pantalla de inicio pide por sí solo números nuevos a tu propia PC y guarda los últimos cifrados en este teléfono. Quien vea tu pantalla de inicio también los verá; el nombre de la PC se puede ocultar.
+- La comparación con amigos de Steam muestra nombres y horas que tu propia PC leyó en Steam, donde cualquiera puede verlos. Solo llegan a este teléfono por la línea cifrada y no se guardan aquí. Puedes desactivarlo en la PC.
+- La comparación de logros muestra nombres de amigos de Steam, qué logros desbloquearon y cuándo, también solo tal como tu propia PC lo leyó en Steam. Solo llega a este teléfono por la línea cifrada y no se guarda aquí. En la PC tiene su propio ajuste.
+- Tu propia PC recibe el nombre, el modelo y la versión de Android de este teléfono y la versión de la app, para que puedas distinguir tus teléfonos.
+- Los mensajes entre tus dispositivos están cifrados de extremo a extremo. Si montas tu propio buzón de Cloudflare, por él solo pasan datos sellados; Cloudflare ve direcciones de internet, hora y tamaño, no el contenido.
+- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace.
+- El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este teléfono; no se envía nada más. Tu propia PC recibe las direcciones de este teléfono para poder mostrarlas. Ambas cosas se pueden desactivar allí.
+- La demo usa datos inventados y no envía nada.
+- Borrar: quita la PC en la app y sus datos desaparecen de este teléfono. Al desinstalar la app se borra todo lo que guardó aquí.
+
+Preguntas: <support@rheinwolf.net>

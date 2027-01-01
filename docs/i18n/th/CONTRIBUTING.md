@@ -1,6 +1,6 @@
 # การมีส่วนร่วม
 
-> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · **ไทย** · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md)
+> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · [العربية](../ar/CONTRIBUTING.md) · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · **ไทย** · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md)
 
 > ℹ️ นี่คือคำแปล ฉบับภาษาอังกฤษคือฉบับที่ใช้อ้างอิง
 
@@ -22,7 +22,7 @@
 3. โพสต์ลิงก์ไปยัง branch ของคุณ: [เริ่มการสนทนา](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general)
 
 ## กฎของโปรเจกต์
-- **ภาษา:** โค้ด คอมเมนต์ และเอกสารเป็นภาษาอังกฤษ ข้อความที่ผู้ใช้เห็นและเอกสารมีคำแปลอีก 21 ภาษาด้วย (`docs/i18n/<lang>/`) กรุณาอัปเดตด้วย หรือบอกในโพสต์ของคุณว่ายังต้องแปล
+- **ภาษา:** โค้ด คอมเมนต์ และเอกสารเป็นภาษาอังกฤษ ข้อความที่ผู้ใช้เห็นและเอกสารมีคำแปลอีก 22 ภาษาด้วย (`docs/i18n/<lang>/`) กรุณาอัปเดตด้วย หรือบอกในโพสต์ของคุณว่ายังต้องแปล
 - **หมายเลขเวอร์ชัน:** ทุกการเปลี่ยนแปลงบน `main` คือหนึ่งเวอร์ชัน และหมายเลขคือลำดับที่: อันที่ 306 คือ 3.0.6 อันที่ 1648 คือ 16.4.8 pull request ใช้หมายเลขเดียวกัน ผู้ดูแลโครงการจึงเปิดเฉพาะเมื่อถึงคิวของมันเป็นอันถัดไป
 - **เฉพาะบัญชีของตัวเอง:** ไม่มีฟีเจอร์สำหรับบัญชีของคนอื่น การโกงในเกมผู้เล่นหลายคน หรือการหลบระบบกันโกง
 - **รางวัลความสำเร็จปิดไว้เป็นค่าเริ่มต้นเสมอ**

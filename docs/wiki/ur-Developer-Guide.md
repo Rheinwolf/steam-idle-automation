@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## پروجیکٹ کے قواعد
 
-- سب کچھ یہاں **انگریزی**، ساتھ میں 21 ترجمے: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur`.
+- سب کچھ یہاں **انگریزی**، ساتھ میں 22 ترجمے: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419`.
 - ایک ہی مشترکہ ورژن نمبر `VERSION`، `src/steam_idle/__init__.py`، `mobile/ios-native/project.yml` میں۔ کبھی دو ہندسوں والے حصے نہیں (2.10.0 نہیں)؛ چھوٹی چیزیں = پیچ کا قدم۔
-- ہر ورژن: `CHANGELOG.md`، `CHANGELOG-Python.md` (اور فون ایپ بدلی ہو تو `CHANGELOG-Mobile.md`) میں اندراجات، نیز ان کے 21 ترجمے۔
+- ہر ورژن: `CHANGELOG.md`، `CHANGELOG-Python.md` (اور فون ایپ بدلی ہو تو `CHANGELOG-Mobile.md`) میں اندراجات، نیز ان کے 22 ترجمے۔
 - ریپوزٹری **SHA-256 آبجیکٹ IDs** استعمال کرتی ہے: `actions/checkout` کام نہیں کرتا، ورک فلوز `git init --object-format=sha256` استعمال کرتے ہیں۔
 - ڈیٹا فائلیں صرف **safe_store** (`src/steam_idle/safe_store.py`) سے محفوظ کریں: منفرد عارضی فائل، جانچ، `.bak`، لاک اور انضمام جب کئی پروگرام محفوظ کر رہے ہوں (ونڈو، سرور موڈ)۔ مشترکہ ٹیسٹ ڈیٹا: `tests/fixtures/shared/`۔
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - انگریزی صفحات: `docs/wiki/<Page>.md`
 - ترجمے: `docs/wiki/<lang>-<Page>.md` (وکی کے صفحوں کے نام منفرد ہونے چاہئیں)
-- کسی خصوصیت یا سیٹنگ میں ہر تبدیلی → انگریزی صفحہ **اور** 21 ترجمے اسی پل ریکویسٹ میں اپ ڈیٹ کریں۔
-- `tests/test_wiki.py` جانچتا ہے کہ ہر صفحہ تمام 22 زبانوں میں موجود ہے اور وکی کے لنکس موجودہ صفحوں کی طرف جاتے ہیں۔
+- کسی خصوصیت یا سیٹنگ میں ہر تبدیلی → انگریزی صفحہ **اور** 22 ترجمے اسی پل ریکویسٹ میں اپ ڈیٹ کریں۔
+- `tests/test_wiki.py` جانچتا ہے کہ ہر صفحہ تمام 23 زبانوں میں موجود ہے اور وکی کے لنکس موجودہ صفحوں کی طرف جاتے ہیں۔

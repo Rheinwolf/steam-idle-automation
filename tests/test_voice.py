@@ -102,6 +102,7 @@ class EveryLanguage(unittest.TestCase):
         "en": ("Start Buckshot Roulette", "Turn Portal 2 off", "Stop everything", "Start the achievements", "Run 8 games at once", "What's running?"),
         "de": ("Starte Buckshot Roulette", "Mach Portal 2 aus", "Stopp alles", "Starte die Erfolge", "8 Spiele gleichzeitig", "Was läuft gerade?"),
         "fr": ("Lance Buckshot Roulette", "Arrête Portal 2 s'il te plaît", "Arrête tout", "Démarre les succès", "8 jeux en même temps", "Où en es-tu ?"),
+        "es-419": ("Iniciá Buckshot Roulette", "Detén Portal 2 por favor", "Pará todo", "Inicia los logros", "8 juegos a la vez", "¿Cuánto falta?"),
         "es": ("Inicia Buckshot Roulette", "Detén Portal 2 por favor", "Para todo", "Inicia los logros", "8 juegos a la vez", "¿Cuánto falta?"),
         "it": ("Avvia Buckshot Roulette", "Ferma Portal 2 per favore", "Ferma tutto", "Avvia gli obiettivi", "8 giochi contemporaneamente", "A che punto sei?"),
         "pt-BR": ("Inicie Buckshot Roulette", "Pare o Portal 2, por favor", "Pare tudo", "Inicie as conquistas", "8 jogos ao mesmo tempo", "Quanto falta?"),
@@ -149,7 +150,8 @@ class EveryLanguage(unittest.TestCase):
                     self.assertEqual(said(f"{words['stop'][0]} {word}", lang)[0], "stop_all", word)
 
     def test_language_of_the_phone(self):
-        self.assertEqual([language(x) for x in ("de-DE", "pt", "zh-Hant-HK", "zh_CN", "xx", "")], ["de", "pt-BR", "zh-TW", "zh-CN", "en", "en"])
+        self.assertEqual([language(x) for x in ("de-DE", "pt", "es-ES", "es_MX", "es-419", "zh-Hant-HK", "zh_CN", "xx", "")],
+                         ["de", "pt-BR", "es", "es-419", "es-419", "zh-TW", "zh-CN", "en", "en"])
 
 
 class Library(unittest.TestCase):

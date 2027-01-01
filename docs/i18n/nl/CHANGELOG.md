@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.8.2] – 2027-01-01
+
+### Nieuw – Nieuwe taal: Spaans (Latijns-Amerika)
+- **Compleet vanaf de eerste dag:** de desktop-app, beide installatieprogramma’s, beide telefoon-apps met hun spraakopdrachten, de browserextensie, de plug-ins, de startpagina, de wiki en elk oud wijzigingslogboek. Daarmee zijn het 23 talen.
+- **Het land beslist:** staat een apparaat ingesteld op een land waar deze variant wordt gesproken, dan kiezen het programma, de telefoon-apps en de Steam Deck die vanzelf. Een met de hand gekozen taal blijft.
+
 ## [3.8.1] – 2027-01-01
 
 ### Gewijzigd – Dialecten verhuizen van de startpagina naar de wiki

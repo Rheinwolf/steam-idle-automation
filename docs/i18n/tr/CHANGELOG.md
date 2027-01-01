@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.8.2] – 2027-01-01
+
+### Yeni – Yeni dil: İspanyolca (Latin Amerika)
+- **İlk günden itibaren eksiksiz:** masaüstü uygulaması, iki kurulum programı, sesli komutlarıyla birlikte iki telefon uygulaması, tarayıcı eklentisi, eklentiler, ana sayfa, wiki ve eski değişiklik günlüklerinin tamamı. Böylece dil sayısı 23 oldu.
+- **Ülke karar verir:** bir cihaz bu varyantın konuşulduğu bir ülkeye ayarlıysa program, telefon uygulamaları ve Steam Deck onu kendiliğinden seçer. Elle seçilen dil aynen kalır.
+
 ## [3.8.1] – 2027-01-01
 
 ### Değiştirildi – Lehçeler ana sayfadan wiki'ye taşındı

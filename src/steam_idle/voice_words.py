@@ -464,6 +464,25 @@ fill: bitte, bitti, mal, emal, mal schnell, schnäll, jetzt, hey, he, hoi, ok, o
 not: nicht, nöd, nid, kein, keine, kei, keis, niemals, nie
 numbers: eins|eis, zwei|zwöi, drei|drü, vier|vieri, fünf|föif, sechs|sächs, sieben|sibe, acht, neun|nüün, zehn|zäh, elf|elfi, zwölf|zwölfi
 """,
+    "es-419": """
+start: inicia, iniciar, iniciá, empieza, empezar, empezá, comienza, comenzar, comenzá, arranca, arrancar, arrancá, lanza, lanzar, lanzá, juega a, jugar a, jugá a, juega, jugá, corre, correr, activa, activar, activá, enciende, encender, prende, prender, prendé, pon, poné, reanuda, ejecuta, ejecutá, abre el juego, abrí el juego
+stop: para, parar, pará, detén, detener, deten, detené, termina, terminar, terminá, cierra, cerrar, cerrá, desactiva, desactivar, desactivá, apaga, apagar, apagá, pausa, pausar, pausá, stop, quita, quitá
+open: abre, abrir, abrí, muestra, muéstrame, mostrar, mostrame, mostrá, enséñame, cómo va, detalles de
+on: pon|en marcha, poné|en marcha
+off: pon|en pausa, poné|en pausa
+all: todo, todos, todos los juegos, todas, cada juego
+playtime: tiempo de juego, horas, horas de juego, acumular horas, idle
+achievements: logros, los logros, trofeos, desbloqueo de logros, desbloquear logros
+unlock: desbloquea, desbloquear, desbloqueá
+free: paquetes gratis, paquetes gratuitos, juegos gratis, juegos gratuitos, licencias gratuitas, gratis
+slots: a la vez, al mismo tiempo, en paralelo, simultáneamente, simultáneos, ranuras, plazas, lugares
+around: juegos, juego, pon, poner, poné, ajusta, ajustá, a, en, cambia, usa, usá, inicia, juega, número de, los, de
+status: estado, cómo vas, qué está en marcha, qué se está ejecutando, qué está corriendo, cuánto falta, cuánto queda, cómo va, qué haces, qué hacés, qué pasa
+reload: recarga biblioteca, recargar biblioteca, recargá biblioteca, actualiza biblioteca, actualizar biblioteca, recarga juegos, volver a cargar biblioteca
+fill: por favor, el, la, los, las, el juego, juego, mi, mis, puedes, podés, podrías, ahora, ya, un, una, y, de, del, a, en la pc, en el pc, en la computadora, pc, oye, ok, me
+not: no, nunca, jamás
+numbers: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce
+""",
 }
 
 
@@ -474,6 +493,8 @@ def _read(block: str) -> dict[str, tuple[str, ...]]:
 
 WORDS = {lang: _read(block) for lang, block in _BLOCKS.items()}
 LANGS = tuple(WORDS)
+# where Spanish is the one of Latin America
+_LATIN = frozenset("419 ar bo br bz cl co cr cu do ec gt hn mx ni pa pe pr py sv us uy ve".split())
 
 
 def language(code: str) -> str:
@@ -482,4 +503,6 @@ def language(code: str) -> str:
     if code.startswith("zh"):
         return "zh-TW" if any(x in code.split("-") for x in ("tw", "hk", "mo", "hant")) else "zh-CN"
     short = code.split("-")[0]
+    if short == "es":
+        return "es-419" if _LATIN & set(code.split("-")) else "es"
     return "pt-BR" if short == "pt" else short if short in WORDS else "en"

@@ -245,9 +245,10 @@ def windows_ids(code: str) -> list[str]:
     """What Windows calls the language: "P07" for every German, "0404" for one Chinese of several."""
     from steam_idle.i18n import language_from_locale  # noqa: PLC0415
 
-    # Neither sort orders (above 0xFFFF) nor neutral ones (from 0x7800): Windows never names them as its language,
-    # and which of them are in the table depends on the version of Python.
-    all_ids = {number: language_from_locale(name) for number, name in locale.windows_locale.items() if number < 0x7800}
+    # Neither sort orders (above 0xFFFF) nor neutral ones (below 0x400, from 0x7800): Windows never names them as its
+    # language, and which of them are in the table depends on the version of Python. So do a few countries.
+    table = {**locale.windows_locale, 0x380A: "es_UY", 0x580A: "es_419", 0x5C0A: "es_CU"}
+    all_ids = {number: language_from_locale(name) for number, name in table.items() if 0x400 <= number < 0x7800}
     out = []
     for number in sorted(n for n, lang in all_ids.items() if lang == code):
         same = {lang for n, lang in all_ids.items() if n & 0x3FF == number & 0x3FF}

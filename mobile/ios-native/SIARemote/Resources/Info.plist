@@ -40,6 +40,7 @@
 		<string>th</string>
 		<string>bn</string>
 		<string>ur</string>
+		<string>es-419</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

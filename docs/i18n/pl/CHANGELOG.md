@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.8.2] – 2027-01-01
+
+### Nowość – Nowy język: hiszpański (Ameryka Łacińska)
+- **Kompletny od pierwszego dnia:** aplikacja na komputer, oba instalatory, obie aplikacje na telefon z poleceniami głosowymi, rozszerzenie przeglądarki, wtyczki, strona główna, wiki i każdy stary dziennik zmian. Liczba języków: 23.
+- **Decyduje kraj:** jeśli na urządzeniu ustawiono kraj, w którym mówi się tą odmianą, program, aplikacje na telefon i Steam Deck wybiorą ją same. Język wybrany ręcznie zostaje.
+
 ## [3.8.1] – 2027-01-01
 
 ### Zmieniono – Dialekty przenoszą się ze strony głównej do wiki

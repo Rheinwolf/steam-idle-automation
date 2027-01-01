@@ -1267,6 +1267,56 @@ Was söll de PC mache?
 „{0}“ han ich nöd verstande.
 Befähl für {0}
 """,
+    "es-419": """
+Comando de voz
+Di qué debe hacer la PC
+Por ejemplo
+Inicia {0}
+Detén {0}
+Detén todo
+Inicia el tiempo de juego
+12 juegos a la vez
+Muéstrame {0}
+¿Cuánto falta?
+Hablar
+Hablar otra vez
+O escríbelo
+Oí
+Te escucho …
+Juegos a la vez: {0}
+Mostrar {0}
+No lo entendí.
+O querías decir
+Ya está en marcha.
+Ahora mismo no está en marcha.
+Este juego está excluido. No se iniciará hasta que lo permitas de nuevo en la PC.
+Ejecutar
+Se ejecuta en {0} s
+Este teléfono no tiene reconocimiento de voz. Puedes escribir el comando.
+No oí nada. Inténtalo otra vez.
+La app no puede usar el micrófono o el reconocimiento de voz. Puedes permitir ambos en los ajustes del iPhone o escribir el comando.
+Botón de micrófono en el resumen
+Antes de ejecutar un comando
+Preguntar siempre
+Esperar 3 segundos y ejecutar
+Preguntar solo si hay dudas
+Al desbloquear logros siempre se pregunta, porque no se puede deshacer.
+Escuchar nada más abrir
+Idioma que hablas
+Como la app
+Reconocer en el teléfono si es posible
+Así tu voz se queda en el teléfono. Puede que entienda un poco menos, y el idioma tiene que estar descargado.
+Quien escucha es el reconocimiento de voz de tu teléfono. Esta app no tiene acceso al micrófono: solo recibe el texto y lo envía a tu PC.
+El reconocimiento de voz de Apple convierte tu voz en texto, en el iPhone o en Apple. Esta app no guarda ninguna grabación y solo envía el texto a tu PC.
+La app escucha mientras dices un comando para tu PC. No guarda ninguna grabación.
+Tu comando hablado se convierte en texto para que tu PC lo entienda.
+Comando de voz
+Di o escribe qué debe hacer la PC, por ejemplo “Inicia Portal 2”. Pregunta antes de ejecutarlo.
+Comando
+¿Qué debe hacer la PC?
+No entendí “{0}”.
+Comando para {0}
+""",
 }
 
 

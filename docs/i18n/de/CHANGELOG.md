@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.8.2] – 2027-01-01
+
+### Neu – Neue Sprache: Spanisch (Lateinamerika)
+- **Vom ersten Tag an komplett:** Desktop-App, beide Setups, beide Handy-Apps samt Sprachbefehlen, Browser-Erweiterung, Plugins, Startseite, Wiki und jedes alte Änderungsprotokoll. Damit sind es 23 Sprachen.
+- **Das Land entscheidet:** Steht ein Gerät auf einem Land, in dem diese Variante gesprochen wird, nehmen das Programm, die Handy-Apps und das Steam Deck sie von selbst. Eine von Hand gewählte Sprache bleibt.
+
 ## [3.8.1] – 2027-01-01
 
 ### Geändert – Dialekte ziehen von der Startseite ins Wiki um
