@@ -386,3 +386,4 @@ A jede Version mid dem, wos's brocht hod. De Oanzlheitn stengan im [Änderungspr
 | 3.7.6 | Jede Listn fuit as Fensta, wurscht wia groß des is | ✅ |
 | 3.7.7 | Vollbild mit am Ausgang, den ma siecht, und a zwoata Start macht koa zwoats Programm auf | ✅ |
 | 3.7.8 | A neis Banner: a endlosa Knotn aus Stoihdroht | ✅ |
+| 3.7.9 | De Badges auf da Startseitn san wieda sauba gordnet | ✅ |

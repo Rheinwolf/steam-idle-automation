@@ -8,6 +8,11 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.7.9] – 2027-01-01
+
+### Değiştirildi – Ana sayfadaki rozetler yeniden düzenli
+- **Tek yığın yerine dört sıra:** v3.7.4’ten beri GitHub ana sayfasındaki tüm rozetler birbirine yapışıktı. Artık her biri yine kendi sırasında: proje, diller ve platformlar, kararlı sürüm, en yeni derleme.
+
 ## [3.7.8] – 2027-01-01
 
 ### Değiştirildi – Yeni bir afiş: çelik telden sonsuz bir düğüm

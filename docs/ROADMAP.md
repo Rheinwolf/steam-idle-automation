@@ -386,3 +386,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.7.6 | Every list fills the window, whatever its size | ✅ |
 | 3.7.7 | Full screen has a visible way out, and a second start opens no second program | ✅ |
 | 3.7.8 | A new banner: an endless knot of steel wire | ✅ |
+| 3.7.9 | The badges on the front page are back in order | ✅ |

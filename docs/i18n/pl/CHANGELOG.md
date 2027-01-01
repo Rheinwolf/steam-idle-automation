@@ -8,6 +8,11 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Zmieniono – Odznaki na stronie głównej znów są uporządkowane
+- **Cztery rzędy zamiast jednej bryły:** od v3.7.4 wszystkie odznaki na stronie głównej GitHuba były zlepione. Każda znów ma swój rząd: projekt, języki i platformy, wersja stabilna, najnowsza kompilacja.
+
 ## [3.7.8] – 2027-01-01
 
 ### Zmieniono – Nowy baner: węzeł bez końca ze stalowego drutu

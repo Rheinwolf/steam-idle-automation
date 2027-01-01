@@ -8,6 +8,11 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Changed – The badges on the front page are back in order
+- **Four rows instead of one lump:** since v3.7.4 all badges on GitHub’s front page ran into each other. Each belongs to a row of its own again: project, languages and platforms, stable version, newest build.
+
 ## [3.7.8] – 2027-01-01
 
 ### Changed – A new banner: an endless knot of steel wire

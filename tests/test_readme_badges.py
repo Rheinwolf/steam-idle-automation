@@ -35,6 +35,12 @@ class ReadmeBadgesTest(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertTrue(BADGE.fullmatch(line))
 
+    def test_badges_stand_in_their_rows(self):
+        # an empty line starts a new row on GitHub; without it all badges run into one lump (v3.7.4 to v3.7.8)
+        rows = [[BADGE.fullmatch(line)[1] for line in row.splitlines()] for row in block(ROOT).split("\n\n")]
+        self.assertEqual(rows, [["Build", "Tests", "Updated", "Downloads", "License"], ["Languages", "Platforms", "Wiki"],
+                                ["Stable", "Stable: released", "Stable: downloads"], ["Newest build", "Newest build: released", "Newest build: downloads"]])
+
     def test_number_of_languages(self):
         dialects = [p for p in TRANSLATIONS if '"dialect_of"' in (ROOT / "languages" / f"{p.name}.json").read_text(encoding="utf-8")]      # not counted
         self.assertIn(f"/badge/Languages-{len(TRANSLATIONS) - len(dialects) + 1}-", block(ROOT))

@@ -8,6 +8,11 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Modificato – I badge della pagina iniziale sono di nuovo in ordine
+- **Quattro righe invece di un mucchio:** dalla v3.7.4 tutti i badge della pagina iniziale di GitHub erano attaccati. Ora ognuno è di nuovo nella sua riga: progetto, lingue e piattaforme, versione stabile, build più recente.
+
 ## [3.7.8] – 2027-01-01
 
 ### Modificato – Un nuovo banner: un nodo infinito in filo d’acciaio

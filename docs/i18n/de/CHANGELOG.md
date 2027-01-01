@@ -8,6 +8,11 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.7.9] – 2027-01-01
+
+### Geändert – Die Badges auf der Startseite sind wieder geordnet
+- **Vier Reihen statt ein Klumpen:** Seit v3.7.4 klebten alle Badges auf der GitHub-Startseite aneinander. Jetzt gehört wieder jedes zu seiner Reihe: Projekt, Sprachen und Plattformen, stabile Version, neuester Build.
+
 ## [3.7.8] – 2027-01-01
 
 ### Geändert – Ein neues Banner: ein Endlosknoten aus Stahldraht
