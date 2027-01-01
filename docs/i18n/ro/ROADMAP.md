@@ -401,3 +401,4 @@ Fiecare versiune cu ce a adus. Detaliile sunt în [jurnalul modificărilor](CHAN
 | 3.9.1 | Limbă nouă: suedeză | ✅ |
 | 3.9.2 | Limbă nouă: greacă | ✅ |
 | 3.9.3 | Limbă nouă: bulgară | ✅ |
+| 3.9.4 | Fereastra rămâne la îndemână când monitoarele se opresc și pornesc | ✅ |

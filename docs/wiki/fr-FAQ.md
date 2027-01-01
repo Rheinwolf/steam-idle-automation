@@ -39,6 +39,7 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 
 | Problème | Solution |
 |---|---|
+| La fenêtre ne peut plus être déplacée après l’allumage d’un écran | Elle revient d’elle-même après environ trois secondes. Sinon : Échap, puis Windows + flèche gauche. (3.9.4) |
 | La fenêtre couvre tout l’écran | **Quitter le plein écran** – Revenir à la fenêtre : ce bouton, F11, Échap, un double-clic sur la barre de titre, ou tirez la barre de titre. (3.7.7) |
 | Le test n'affiche rien dans Steam | Steam est-il lancé et connecté ? Même utilisateur Windows ? Regardez l'onglet 📜 Journal. |
 | « Steam init failed » (code 3) | Steam ne tourne pas, ou ce jeu refuse (certains jeux). Il est ignoré. |

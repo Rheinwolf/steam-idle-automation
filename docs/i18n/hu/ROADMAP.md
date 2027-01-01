@@ -401,3 +401,4 @@ Minden verzió, és amit hozott. A részletek a [változásnaplóban](CHANGELOG.
 | 3.9.1 | Új nyelv: svéd | ✅ |
 | 3.9.2 | Új nyelv: görög | ✅ |
 | 3.9.3 | Új nyelv: bolgár | ✅ |
+| 3.9.4 | Az ablak elérhető marad, amikor a monitorok ki- és bekapcsolnak | ✅ |

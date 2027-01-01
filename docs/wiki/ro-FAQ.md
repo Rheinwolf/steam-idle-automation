@@ -39,6 +39,7 @@ Programul Python vorbește 17: engleză, germană, franceză, spaniolă, italian
 
 | Problemă | Soluție |
 |---|---|
+| Fereastra nu poate fi mutată după pornirea unui monitor | Revine singură după aproximativ trei secunde. Dacă nu: Esc, apoi Windows + săgeată stânga. (3.9.4) |
 | Fereastra acoperă tot ecranul | **Ieși din ecranul complet** – înapoi la fereastră: acest buton, F11, Esc, un dublu clic pe bara de titlu sau tragi de bara de titlu. (3.7.7) |
 | Testul nu arată nimic în Steam | Steam este pornit și conectat? Același utilizator Windows? Uită-te în fila 📜 Jurnal. |
 | „Inițializarea Steam a eșuat” (cod de ieșire 3) | Steam nu rulează sau acest joc îl refuză (unele jocuri). Este sărit. |

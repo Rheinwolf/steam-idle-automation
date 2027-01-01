@@ -4,6 +4,14 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [3.9.4] – 2027-01-01
+
+### Opraveno – Okno zůstává na dosah, i když se monitory vypnou a zapnou
+- **Zpátky na svém místě:** když se monitory vypnou nebo zapnou, Windows oknem hází sem a tam. Asi tři sekundy poté, co se vše uklidní, ho program vrátí tam, kde bylo, na stejný monitor.
+- **Titulkový pruh zůstává na obrazovce:** některé stránky dělaly okno vyšší než monitor a to rostlo nahoru, dokud na titulkový pruh nikdo nedosáhl. Teď to žádná stránka nedokáže.
+- **Podržená klávesa F11 se počítá jednou:** dřív přepínala až 31krát za sekundu mezi celou obrazovkou a oknem a hlavní panel blikal s ní.
+- **Testy:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

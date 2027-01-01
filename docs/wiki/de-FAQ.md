@@ -39,6 +39,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 
 | Problem | Lösung |
 |---|---|
+| Das Fenster lässt sich nach dem Einschalten eines Monitors nicht verschieben | Es kommt nach etwa drei Sekunden von selbst zurück. Falls nicht: Esc, dann Windows + Pfeil links. (3.9.4) |
 | Das Fenster bedeckt den ganzen Bildschirm | **Vollbild verlassen** – Zurück zum Fenster: dieser Knopf, F11, Esc, ein Doppelklick auf die Titelleiste oder an der Titelleiste ziehen. (3.7.7) |
 | Test zeigt nichts in Steam | Läuft Steam und bist du angemeldet? Gleicher Windows-Benutzer? Im 📜-Protokoll nachsehen. |
 | „Steam init failed“ (Exit-Code 3) | Steam läuft nicht, oder dieses Spiel lehnt ab (manche Spiele). Es wird übersprungen. |

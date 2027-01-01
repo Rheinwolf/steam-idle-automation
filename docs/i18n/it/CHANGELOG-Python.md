@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.4] – 2027-01-01
+
+### Corretto – La finestra resta a portata quando i monitor si spengono e si accendono
+- **Di nuovo al suo posto:** quando i monitor si spengono o si accendono, Windows sbalza la finestra di qua e di là. Circa tre secondi dopo che tutto si è calmato, il programma la rimette dov’era, sullo stesso monitor.
+- **La barra del titolo resta sullo schermo:** alcune pagine rendevano la finestra più alta del monitor, e cresceva verso l’alto finché nessuno poteva più raggiungere la barra del titolo. Ora nessuna pagina può farlo.
+- **F11 tenuto premuto conta una volta:** prima passava fino a 31 volte al secondo tra schermo intero e finestra, e la barra delle applicazioni sfarfallava insieme.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

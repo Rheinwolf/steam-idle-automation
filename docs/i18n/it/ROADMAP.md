@@ -401,3 +401,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.9.1 | Nuova lingua: svedese | ✅ |
 | 3.9.2 | Nuova lingua: greco | ✅ |
 | 3.9.3 | Nuova lingua: bulgaro | ✅ |
+| 3.9.4 | La finestra resta a portata quando i monitor si spengono e si accendono | ✅ |

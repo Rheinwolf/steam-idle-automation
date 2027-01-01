@@ -401,3 +401,4 @@ Setiap versi dan apa yang dibawanya. Butirannya ada di [log perubahan](CHANGELOG
 | 3.9.1 | Bahasa baru: Sweden | ✅ |
 | 3.9.2 | Bahasa baru: Greek | ✅ |
 | 3.9.3 | Bahasa baru: Bulgaria | ✅ |
+| 3.9.4 | Tetingkap kekal dalam capaian apabila monitor dimatikan dan dihidupkan | ✅ |

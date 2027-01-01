@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.9.4] – 2027-01-01
+
+### Đã sửa – Cửa sổ vẫn trong tầm với khi tắt và bật màn hình
+- **Trở về chỗ cũ:** khi màn hình tắt hoặc bật, Windows hất cửa sổ đi khắp nơi. Khoảng ba giây sau khi mọi thứ yên lại, chương trình đặt nó về đúng chỗ cũ, trên cùng màn hình đó.
+- **Thanh tiêu đề luôn nằm trên màn hình:** một số trang làm cửa sổ cao hơn cả màn hình, và nó cao lên phía trên cho đến khi không ai với tới thanh tiêu đề nữa. Giờ không trang nào làm được vậy.
+- **Giữ F11 chỉ tính một lần:** trước đây nó chuyển tới 31 lần mỗi giây giữa toàn màn hình và cửa sổ, và thanh tác vụ cũng nhấp nháy theo.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

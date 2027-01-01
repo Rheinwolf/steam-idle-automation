@@ -4,6 +4,14 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [3.9.4] – 2027-01-01
+
+### Reparat – Fereastra rămâne la îndemână când monitoarele se opresc și pornesc
+- **Înapoi la locul ei:** când monitoarele se opresc sau pornesc, Windows aruncă fereastra dintr-o parte în alta. La aproximativ trei secunde după ce lucrurile se liniștesc, programul o pune la loc unde era, pe același monitor.
+- **Bara de titlu rămâne pe ecran:** unele pagini făceau fereastra mai înaltă decât monitorul, iar ea creștea în sus până când nimeni nu mai ajungea la bara de titlu. Acum nicio pagină nu mai poate face asta.
+- **F11 ținută apăsat contează o dată:** înainte comuta de până la 31 de ori pe secundă între ecran complet și fereastră, iar bara de activități pâlpâia odată cu ea.
+- **Teste:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

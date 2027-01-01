@@ -401,3 +401,4 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 3.9.1 | Nový jazyk: švédština | ✅ |
 | 3.9.2 | Nový jazyk: řečtina | ✅ |
 | 3.9.3 | Nový jazyk: bulharština | ✅ |
+| 3.9.4 | Okno zůstává na dosah, i když se monitory vypnou a zapnou | ✅ |

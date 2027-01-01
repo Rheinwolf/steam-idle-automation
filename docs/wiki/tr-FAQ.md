@@ -39,6 +39,7 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 
 | Sorun | Çözüm |
 |---|---|
+| Bir monitör açıldıktan sonra pencere taşınamıyor | Yaklaşık üç saniye sonra kendiliğinden geri gelir. Gelmezse: Esc, ardından Windows + sol ok. (3.9.4) |
 | Pencere tüm ekranı kaplıyor | **Tam ekrandan çık** – Pencereye dön: bu düğme, F11, Esc, başlık çubuğuna çift tıklama veya başlık çubuğunu sürükleme. (3.7.7) |
 | Test Steam'de hiçbir şey göstermiyor | Steam açık ve oturum açılmış mı? Aynı Windows kullanıcısı mı? 📜 Günlük sekmesine bakın. |
 | "Steam init failed" (çıkış kodu 3) | Steam çalışmıyor veya bu oyun reddediyor (bazı oyunlar). Atlanır. |

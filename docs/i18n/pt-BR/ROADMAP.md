@@ -401,3 +401,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.9.1 | Novo idioma: sueco | ✅ |
 | 3.9.2 | Novo idioma: grego | ✅ |
 | 3.9.3 | Novo idioma: búlgaro | ✅ |
+| 3.9.4 | A janela continua ao alcance quando os monitores são desligados e ligados | ✅ |

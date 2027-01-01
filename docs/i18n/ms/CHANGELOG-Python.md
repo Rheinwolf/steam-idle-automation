@@ -4,6 +4,14 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [3.9.4] – 2027-01-01
+
+### Dibaiki – Tetingkap kekal dalam capaian apabila monitor dimatikan dan dihidupkan
+- **Kembali ke tempatnya:** apabila monitor dimatikan atau dihidupkan, Windows melempar tetingkap ke sana sini. Kira-kira tiga saat selepas semuanya tenang, program meletakkannya semula di tempat asal, pada monitor yang sama.
+- **Bar tajuk kekal di skrin:** sesetengah halaman menjadikan tetingkap lebih tinggi daripada monitor, dan tetingkap itu membesar ke atas sehingga bar tajuk tidak dapat dicapai lagi. Kini tiada halaman yang boleh berbuat demikian.
+- **F11 yang ditekan lama dikira sekali:** dahulu kekunci itu bertukar sehingga 31 kali sesaat antara skrin penuh dengan tetingkap, dan bar tugas turut berkelip.
+- **Tests:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

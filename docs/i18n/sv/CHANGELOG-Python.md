@@ -4,6 +4,14 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [3.9.4] – 2027-01-01
+
+### Rättat – Fönstret förblir inom räckhåll när skärmar stängs av och slås på
+- **Tillbaka på sin plats:** när skärmar stängs av eller slås på kastar Windows runt fönstret. Ungefär tre sekunder efter att allt har lugnat sig ställer programmet tillbaka det där det var, på samma skärm.
+- **Titelraden stannar på skärmen:** vissa sidor gjorde fönstret högre än skärmen, och det växte uppåt tills ingen kunde nå titelraden längre. Nu kan ingen sida göra det.
+- **F11 som hålls nere räknas en gång:** tidigare växlade den upp till 31 gånger i sekunden mellan helskärm och fönster, och aktivitetsfältet flimrade med.
+- **Tester:** +12 (`tests/test_in_reach.py`)
+
 ## [3.9.3] – 2027-01-01
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

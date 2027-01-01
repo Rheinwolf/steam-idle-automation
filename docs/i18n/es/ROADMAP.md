@@ -401,3 +401,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.9.1 | Nuevo idioma: sueco | ✅ |
 | 3.9.2 | Nuevo idioma: griego | ✅ |
 | 3.9.3 | Nuevo idioma: búlgaro | ✅ |
+| 3.9.4 | La ventana sigue al alcance cuando se apagan y encienden los monitores | ✅ |
