@@ -1,6 +1,6 @@
 # المساهمة
 
-> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · **العربية** · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md) · [Magyar](../hu/CONTRIBUTING.md)
+> 🌍 [English](../../../.github/CONTRIBUTING.md) · [Deutsch](../de/CONTRIBUTING.md) · [Français](../fr/CONTRIBUTING.md) · [Español](../es/CONTRIBUTING.md) · [Italiano](../it/CONTRIBUTING.md) · [Português (BR)](../pt-BR/CONTRIBUTING.md) · [Nederlands](../nl/CONTRIBUTING.md) · [Polski](../pl/CONTRIBUTING.md) · [Русский](../ru/CONTRIBUTING.md) · [Українська](../uk/CONTRIBUTING.md) · [Türkçe](../tr/CONTRIBUTING.md) · [日本語](../ja/CONTRIBUTING.md) · [简体中文](../zh-CN/CONTRIBUTING.md) · [繁體中文](../zh-TW/CONTRIBUTING.md) · [한국어](../ko/CONTRIBUTING.md) · **العربية** · [हिन्दी](../hi/CONTRIBUTING.md) · [Bahasa Indonesia](../id/CONTRIBUTING.md) · [Tiếng Việt](../vi/CONTRIBUTING.md) · [ไทย](../th/CONTRIBUTING.md) · [বাংলা](../bn/CONTRIBUTING.md) · [اردو](../ur/CONTRIBUTING.md) · [Español (Latinoamérica)](../es-419/CONTRIBUTING.md) · [Português (Portugal)](../pt-PT/CONTRIBUTING.md) · [Bahasa Melayu](../ms/CONTRIBUTING.md) · [Čeština](../cs/CONTRIBUTING.md) · [Magyar](../hu/CONTRIBUTING.md) · [Română](../ro/CONTRIBUTING.md)
 
 > ℹ️ هذه ترجمة. النسخة الإنجليزية هي المعتمدة.
 
@@ -22,7 +22,7 @@
 3. انشر رابط فرعك: [بدء نقاش](https://github.com/Rheinwolf/steam-idle-automation-feedback/discussions/new?category=general).
 
 ## قواعد المشروع
-- **اللغة:** الشيفرة والتعليقات والوثائق بالإنجليزية. توجد النصوص والوثائق أيضًا في 26 ترجمة (`docs/i18n/<اللغة>/`)؛ حدّثها أو اذكر في منشورك أنها ما زالت ناقصة.
+- **اللغة:** الشيفرة والتعليقات والوثائق بالإنجليزية. توجد النصوص والوثائق أيضًا في 27 ترجمة (`docs/i18n/<اللغة>/`)؛ حدّثها أو اذكر في منشورك أنها ما زالت ناقصة.
 - **أرقام الإصدارات:** كل تغيير على `main` هو إصدار واحد ورقمه هو ترتيبه: رقم 306 هو 3.0.6 ورقم 1648 هو 16.4.8. يحمل طلب السحب الرقم نفسه، فلا يفتحه المشرف إلا عندما يحين دوره.
 - **حسابك فقط:** لا ميزات لحسابات الآخرين أو للغش في الألعاب الجماعية أو لتجاوز مكافحة الغش.
 - **الإنجازات تبقى معطّلة افتراضيًا.**

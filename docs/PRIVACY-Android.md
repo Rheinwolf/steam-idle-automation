@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -541,3 +541,23 @@ Otázky: <support@rheinwolf.net>
 - Törlés: távolítsd el a PC-t az alkalmazásban, és az adatai eltűnnek erről a telefonról. Az alkalmazás eltávolítása mindent töröl, amit itt tárolt.
 
 Kérdések: <support@rheinwolf.net>
+
+## Politica de confidențialitate a aplicației Android „SIA: Remote Control”
+
+- Nu adunăm nimic. Nu există niciun server al nostru, niciun cont, nicio reclamă și nicio urmărire.
+- Aplicația vorbește direct cu propriul tău PC, criptat dacă nu oprești asta pe PC. Datele de asociere, setările și mesajele rămân pe acest telefon, criptate cu o cheie din Android Keystore, și sunt lăsate în afara copiilor de siguranță.
+- Cameră: doar ca să scaneze codul QR al PC-ului tău. Imaginile nu sunt păstrate. Rețea locală: doar ca să ajungă la PC-ul tău.
+- Comenzi vocale: De ascultat se ocupă recunoașterea vocală a telefonului tău. Această aplicație nu are acces la microfon: primește doar textul și îl trimite la PC. În funcție de telefon, recunoașterea lui vocală îți poate trimite vocea producătorului, de exemplu la Google. Un comutator din aplicație îi cere să rămână pe telefon.
+- Imaginile jocurilor vin de la serverul de imagini al lui Steam, care îți vede adresa IP și ce imagine a fost cerută. Poți opri imaginile în setările de aspect.
+- Notificările sunt opționale. Pentru ele aplicația ține propria ei linie spre PC-ul tău, fără serviciul push de la Google. Aplicația separată ntfy este o altă cale, cu propriile ei reguli.
+- Widgetul de pe ecranul principal întreabă singur PC-ul tău de numere noi și le păstrează pe ultimele criptat pe acest telefon. Cine îți vede ecranul principal le vede și pe ele; numele PC-ului poate fi ascuns.
+- Comparația cu prietenii Steam arată nume și ore pe care propriul tău PC le-a citit de la Steam, unde le poate vedea oricine. Ele ajung la acest telefon doar pe linia criptată și nu sunt păstrate aici. Poți opri asta pe PC.
+- Comparația realizărilor arată numele prietenilor Steam și ce realizări au deblocat și când, tot doar așa cum le-a citit propriul tău PC de la Steam. Ajunge la acest telefon doar pe linia criptată și nu este păstrată aici. Are un comutator propriu pe PC.
+- Propriul tău PC primește numele, modelul, versiunea Android și data actualizării de securitate ale acestui telefon și versiunea aplicației, ca să îți poți deosebi telefoanele.
+- Mesajele dintre dispozitivele tale sunt criptate de la un capăt la altul. Dacă îți configurezi propria cutie poștală Cloudflare, prin ea trec doar date sigilate; Cloudflare vede adrese de internet, ora și mărimea, nu și conținutul.
+- Jurnalul modificărilor este încărcat de pe GitHub când îl deschizi. GitHub îți vede atunci adresa IP; nu se trimite nimic despre tine sau despre PC-ul tău. Versiunea de pe GitHub întreabă tot acolo și de cea mai nouă versiune, ceea ce se poate opri; versiunea din Google Play nu face asta.
+- Prezentarea adreselor IP întreabă Cloudflare la ce adresă vede internetul acest telefon; altceva nu se trimite. Propriul tău PC primește adresele acestui telefon ca să le poată arăta. Ambele se pot opri acolo.
+- Demo-ul folosește date inventate și nu trimite nimic.
+- Ștergere: scoate PC-ul din aplicație și datele lui de pe acest telefon au dispărut. Dezinstalarea aplicației șterge tot ce a păstrat aici.
+
+Întrebări: <support@rheinwolf.net>

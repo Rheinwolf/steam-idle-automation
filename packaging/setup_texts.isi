@@ -14,6 +14,7 @@ Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
 Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
+Name: "ro"; MessagesFile: "compiler:Default.isl,setup_languages\ro.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
 Name: "tr"; MessagesFile: "compiler:Default.isl,compiler:Languages\Turkish.isl"
 Name: "cs"; MessagesFile: "compiler:Default.isl,compiler:Languages\Czech.isl"
@@ -408,6 +409,35 @@ pt_PT.UpdateLine=Atualizar %1 → %2
 pt_PT.UpdateReady=O programa instalado será atualizado na pasta atual. As suas definições e o seu progresso ficam como estão.
 pt_PT.UpdateSame=Reinstalar %1
 pt_PT.UpdateTasksLabel=Marcado: o atalho na área de trabalho fica (ou é criado). Desmarcado: ele é removido.
+ro.SetupCode=ro
+ro.DesignCopied=%1 fișiere copiate
+ro.DesignCopiedOne=1 fișier copiat
+ro.Failed=%1 nu a putut fi instalat (cod %2).%n%nDetalii: %3
+ro.Installing=Se instalează %1 …
+ro.KeepDesktopIcon=Păstrează scurtătura de pe desktop
+ro.LanguagesHint=Ce limbi să știe programul?
+ro.LanguagesMemo=Limbi:
+ro.LanguagesText=Limba Windows-ului tău este bifată. Engleza este mereu acolo. Pe celelalte le poți adăuga mai târziu în setările programului.
+ro.LanguagesTitle=Limbi
+ro.LaunchPython=Pornește Steam Idle Automation
+ro.MemoArch=Build pentru acest PC: %1
+ro.MemoFolder=folder
+ro.MemoIconAdd=Scurtătura de pe desktop: va fi creată
+ro.MemoIconKeep=Scurtătura de pe desktop: rămâne
+ro.MemoIconRemove=Scurtătura de pe desktop: va fi eliminată
+ro.MemoNew=instalare nouă
+ro.MemoSame=reinstalare %1
+ro.MemoTitle=Program:
+ro.MemoUpdate=actualizare %1 → %2
+ro.SiaRunningAsk=%1 rulează chiar acum.%n%nCa să îl actualizeze, Setup trebuie întâi să îl închidă. Jocurile aflate acum în idle sunt oprite; setările și progresul tău rămân salvate.%n%nÎl închizi acum și continui?
+ro.SiaRunningCancelled=Setup a fost anulat. Nu s-a schimbat nimic.
+ro.SiaRunningFailed=%1 nu a putut fi închis.%n%nÎnchide-l te rog manual și pornește Setup din nou.
+ro.UpdateCaption=Actualizare
+ro.UpdateFolder=Folder:
+ro.UpdateLine=Actualizează %1 → %2
+ro.UpdateReady=Programul instalat va fi actualizat în folderul lui actual. Setările și progresul tău rămân așa cum sunt.
+ro.UpdateSame=Reinstalează %1
+ro.UpdateTasksLabel=Bifat: scurtătura de pe desktop rămâne (sau este creată). Nebifat: este eliminată.
 vi.SetupCode=vi
 vi.DesignCopied=Đã chép %1 tệp
 vi.DesignCopiedOne=Đã chép 1 tệp

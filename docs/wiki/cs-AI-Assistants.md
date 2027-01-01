@@ -41,7 +41,7 @@ Weby v cloudu (chatgpt.com, gemini.google.com) se na vaše PC přímo nedostanou
 
 ## Co AI umí
 
-**Vždy (jen čtení):** stav všech tří režimů se zbývajícím časem · hledání ve velkých seznamech (tisíce her) podle názvu, stavu, postupu, hodin nebo zbývajících achievementů · statistika seznamu · najít jednu hru všude · protokol (tajné údaje odfiltrované) · události (běh dokončen, cíl dosažen, balíčky přidány) · tato příručka v 27 jazycích.
+**Vždy (jen čtení):** stav všech tří režimů se zbývajícím časem · hledání ve velkých seznamech (tisíce her) podle názvu, stavu, postupu, hodin nebo zbývajících achievementů · statistika seznamu · najít jednu hru všude · protokol (tajné údaje odfiltrované) · události (běh dokončen, cíl dosažen, balíčky přidány) · tato příručka v 28 jazycích.
 
 **Jen s *Povolit ovládání*:** spustit a zastavit Herní dobu, Achievementy a Free Packages · znovu načíst knihovnu · hry najednou · spustit a zastavit jednu hru. Achievementy navíc potřebují vaše *ano* v chatu: AI se musí nejdřív zeptat.
 

@@ -1517,6 +1517,56 @@ Mit csináljon a PC?
 Nem értettem: „{0}”.
 Parancs ehhez: {0}
 """,
+    "ro": """
+Comandă vocală
+Spune ce să facă PC-ul
+De exemplu
+Pornește {0}
+Oprește {0}
+Oprește totul
+Pornește timpul de joc
+12 jocuri deodată
+Arată {0}
+Cât mai durează?
+Vorbește
+Vorbește din nou
+Sau scrie
+Am auzit
+Ascult …
+Jocuri deodată: {0}
+Arată {0}
+Nu am înțeles asta.
+Sau ai vrut să spui
+Rulează deja.
+Nu rulează acum.
+Acest joc este exclus. Nu pornește până nu îl permiți din nou pe PC.
+Fă-o
+Se execută peste {0} s
+Acest telefon nu are recunoaștere vocală. Poți scrie comanda în schimb.
+Nu am auzit nimic. Încearcă din nou.
+Aplicația nu are voie să folosească microfonul sau recunoașterea vocală. Le poți permite pe ambele în configurările iPhone-ului sau poți scrie comanda.
+Buton de microfon pe prezentarea generală
+Înainte de executarea unei comenzi
+Întreabă mereu
+Așteaptă 3 secunde, apoi execută
+Întreabă doar când nu este sigur
+La deblocarea realizărilor se întreabă mereu, pentru că nu se poate anula.
+Ascultă imediat ce se deschide pagina
+Limba în care vorbești
+Ca aplicația
+Recunoaște pe telefon dacă se poate
+Atunci vocea ta rămâne pe telefon. Poate înțelege ceva mai puțin, iar limba trebuie descărcată acolo.
+De ascultat se ocupă recunoașterea vocală a telefonului tău. Această aplicație nu are acces la microfon: primește doar textul și îl trimite la PC.
+Recunoașterea vocală de la Apple îți transformă vocea în text, pe iPhone sau la Apple. Această aplicație nu păstrează nicio înregistrare și trimite doar textul la PC.
+Aplicația ascultă cât timp spui o comandă pentru PC. Nu păstrează nicio înregistrare.
+Comanda ta vorbită devine text, ca PC-ul să o poată înțelege.
+Comandă vocală
+Spune sau scrie ce să facă PC-ul, de exemplu „Pornește Portal 2”. Întreabă înainte de a executa.
+Comandă
+Ce să facă PC-ul?
+Nu am înțeles „{0}”.
+Comandă pentru {0}
+""",
 }
 
 

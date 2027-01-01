@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -406,3 +406,18 @@ Otázky: <support@rheinwolf.net>
 - A demó kitalált adatokat használ, és semmit sem küld.
 
 Kérdések: <support@rheinwolf.net>
+
+## Politica de confidențialitate a aplicației iPhone „SIA: Remote Control”
+
+- Nu adunăm nimic. Nu există niciun server al nostru, niciun cont, nicio reclamă și nicio urmărire.
+- Aplicația vorbește direct cu propriul tău PC. Datele de asociere și setările rămân în Keychain-ul iPhone-ului tău și dispar când scoți PC-ul din aplicație.
+- Cameră: doar ca să scaneze codul QR al PC-ului tău. Imaginile nu sunt păstrate. Rețea locală: doar ca să ajungă la PC-ul tău.
+- Comenzi vocale: Recunoașterea vocală de la Apple îți transformă vocea în text, pe iPhone sau la Apple. Această aplicație nu păstrează nicio înregistrare și trimite doar textul la PC.
+- Imaginile jocurilor vin de la serverul de imagini al lui Steam, care îți vede adresa IP și ce imagine a fost cerută. Poți opri imaginile în setările de aspect.
+- Widgeturile și activitatea live păstrează ultima stare și mici imagini de jocuri doar pe acest iPhone, până când ștergi aplicația. Widgetul întreabă singur propriul tău PC de numere noi. Pentru asta aplicația îi dă datele de asociere prin Keychain-ul protejat al acestui iPhone.
+- Notificările sunt opționale. Aplicația întreabă singură PC-ul tău dacă e ceva nou. Doar dacă pui o cheie push Apple în propria ta cutie poștală Cloudflare, acea cutie poștală păstrează adresa push a acestui iPhone, iar Apple livrează un mesaj scurt și general; numele jocurilor nu apar în el. Aplicația separată ntfy este o altă cale, cu propriile ei reguli.
+- Jurnalul modificărilor este încărcat de pe GitHub când îl deschizi. GitHub îți vede atunci adresa IP; nu se trimite nimic despre tine sau despre PC-ul tău. Dacă ai instalat aplicația de pe un calculator, ea întreabă și GitHub de cea mai nouă versiune când îi deschizi setările; asta se poate opri.
+- Prezentarea adreselor IP întreabă Cloudflare la ce adresă vede internetul acest iPhone; altceva nu se trimite. Propriul tău PC primește adresele acestui iPhone ca să le poată arăta. Ambele se pot opri acolo.
+- Demo-ul folosește date inventate și nu trimite nimic.
+
+Întrebări: <support@rheinwolf.net>

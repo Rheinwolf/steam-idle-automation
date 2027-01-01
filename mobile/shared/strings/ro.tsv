@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	PC-urile tale
+pcs_empty	Niciun PC asociat încă. Pe PC deschide Setări → Telecomandă de pe telefon, pornește-o și scanează codul QR.
+add_pc	Adaugă PC
+pair_title	Asociază un PC
+pair_scan	Scanează codul QR
+pair_or_manual	…sau introdu manual
+pair_link	Linkul de pe PC (http://…/?t=…)
+pair_host	Adresă (IP sau nume)
+pair_port	Port
+pair_code	Cod de asociere
+pair_connect	Conectează
+pair_checking	Se verifică…
+pair_tailscale	Telefonul nu este în Wi-Fi-ul PC-ului sau stă în drum un VPN? Pe PC deschide Setări → Telecomandă de pe telefon → „Acasă și pe drum” și scanează acel cod QR. Are nevoie de cutia poștală din contul tău Cloudflare. Cu Tailscale pe ambele dispozitive merge și adresa 100.x a PC-ului.
+err_offline	PC-ul nu poate fi contactat. Este pornit și în aceeași rețea? Pe drum este nevoie de cutia poștală sau de Tailscale.
+err_vpn	PC-ul nu răspunde, iar pe acest telefon este activ un VPN. VPN-urile blochează adesea drumul spre PC în propriul Wi-Fi. Ce ajută: alege „Acasă și pe drum” pe PC și scanează acel cod QR, sau permite în aplicația VPN conexiunile din rețeaua locală (LAN), sau pune VPN-ul pe pauză cât timp faci asocierea. Cauza poate fi și un VPN de pe PC.
+err_invite	Acest cod QR nu mai este valabil. Fă unul nou pe PC.
+err_auth	Cod de asociere greșit. Asociază din nou PC-ul.
+err_locked	Prea multe coduri greșite. Așteaptă un minut și încearcă din nou.
+err_api	Acest PC folosește o versiune mai nouă a telecomenzii. Actualizează te rog această aplicație.
+err_server	PC-ul a răspuns: %1$s
+err_link	Acesta nu arată ca un link de asociere sau o adresă.
+err_scan	Scanerul nu este disponibil. Introdu manual linkul sau codul.
+tab_home	Prezentare generală
+tab_lists	Liste
+tab_log	Jurnal
+tab_settings	Setări
+sec_playtime	Timp de joc
+sec_achievements	Realizări
+sec_free	Pachete gratuite
+sec_library	Bibliotecă
+state_live	rulează
+state_standby	în așteptare
+state_idle	oprit
+k_active	Rulează
+k_open	Deschise
+k_eta	Rămase
+k_eta_now	Jocuri pe care le ai acum
+k_eta_all	Cu toate pachetele gratuite
+k_eta_new	Pachete gratuite care urmează: circa %1$s.
+k_waiting	În așteptare
+k_claimed	Revendicate
+k_session	Această rulare
+progress_done	%1$d %% · %2$d din %3$d gata
+ach_progress	%1$d / %2$d deblocate
+start	Pornește
+stop	Oprește
+reload_library	Reîncarcă biblioteca
+lib_titles	%1$d titluri
+lib_loading	se încarcă…
+lib_source	Sursa: %1$s
+free_no_session	Autentificarea Steam nu este configurată încă pe PC.
+free_pause_until	până la %1$s
+active_title	Rulează acum
+nothing_running	Acum nu rulează nimic.
+ach_confirm_title	Deblochezi realizări?
+ach_confirm_text	Asta deblochează realizări adevărate pe contul tău Steam. Nu se poate anula.
+ach_confirm_ok	Deblochează
+cancel	Anulează
+f_all	Toate
+f_running	Rulează
+f_open	Deschise
+f_done	Gata
+f_checked	Verificate
+f_skipped	Sărite
+f_waiting	În așteptare
+f_claimed	Revendicate
+f_cooldown	Pauză de așteptare
+search_hint	Nume sau AppID
+load_more	Încarcă mai multe
+list_count	%1$d intrări
+st_running	rulează
+st_queued	în coadă
+st_done	gata
+st_excluded	exclus
+st_waiting	așteaptă
+st_claiming	se revendică
+st_cooldown	pauză de așteptare
+st_claimed	revendicat
+st_skipped	sărit
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d realizări
+slots	Jocuri în același timp
+notifications	Notificări
+notifications_text	Verifică acest PC cam la fiecare 15 minute și îți spune când ceva s-a terminat sau s-a oprit.
+forget_pc	Elimină acest PC
+forget_confirm	Elimini %1$s de pe acest telefon? Îl poți asocia din nou oricând.
+remove	Elimină
+offline_banner	Conexiune pierdută – se încearcă din nou…
+sent	Trimis
+game_toggle	Pornește sau oprește acest joc
+about	Despre
+app_version	Versiunea aplicației %1$s · API telecomandă v1
+pc_program	Programul de pe PC
+app_desktop	Aplicația pentru PC
+app_phone	Aplicația de telefon
+n_channel	Activitatea PC-ului
+n_started	%1$s a pornit
+n_finished	%1$s a terminat – nu mai este nimic de făcut
+n_stopped	%1$s s-a oprit, deși mai era de lucru
+n_standby	%1$s așteaptă jocuri noi
+n_game_finished	%1$s și-a atins ținta
+n_free_claimed	%1$d pachete gratuite noi adăugate
+n_free_many	Au sosit %1$d pachete gratuite noi 💸
+n_games_many	%1$d jocuri și-au atins ținta 🎮
+nt_direct	Direct de la PC-ul tău în această aplicație, nu ai nevoie de alta.
+nt_what	Despre ce să fiu anunțat?
+nt_free	Pachete gratuite noi
+nt_game	Un joc și-a atins ținta
+nt_done	Totul terminat, nu mai este nimic de făcut
+nt_stopped	Oprit, deși a rămas ceva
+nt_standby	Se așteaptă jocuri noi
+nt_started	A pornit ceva
+nt_news	Alte noutăți de la PC: evenimente Steam, prețuri, căderi de internet …
+nt_when_hint	Pentru pachete gratuite noi și jocuri terminate. Grupat înseamnă un singur mesaj, de exemplu „Au sosit 29 de pachete gratuite noi 💸”. Valabil pentru toate telefoanele acestui PC; toate celelalte noutăți vin imediat.
+nt_other_android	Pe Android nu ai nevoie de asta: aplicația îți spune totul singură. ntfy este doar pentru cine vrea mesajele fără această aplicație.
+nt_other_ios	Necesar doar pe iPhone, dacă mesajele trebuie să sosească imediat: iOS lasă această aplicație să verifice doar din când în când.
+nt_when	Când să vină mesajul?
+nt_way_calm	Adunate, de îndată ce nu mai vine nimic nou (recomandat)
+nt_way_every	Adunate, la un interval fix
+nt_way_daily	Adunate, o dată pe zi
+nt_way_each	Imediat, fiecare separat (multe mesaje)
+nt_quiet	Nimic nou timp de (minute)
+nt_max	Dar nu aștepta mai mult de (minute)
+nt_every	Interval (minute)
+nt_hour	La această oră (0–23)
+err_cert	Certificatul PC-ului nu se potrivește cu codul QR. Scanează din nou codul QR actual de pe PC.
+conn_cert	PC-ul arată un certificat nou pe care acest telefon nu îl poate verifica. Asociază din nou PC-ul (Adaugă PC).
+fp_title	Compară amprenta
+fp_text	PC-ul își arată amprenta la Setări → Telecomandă de pe telefon. Continuă doar dacă începe la fel:
+fp_ok	Aceeași – conectează
+enc_on	Criptat
+enc_off	Necriptat (pornește „Criptează” pe PC)
+offline_alarm_text	Alarmă când acest PC ajunge offline: înainte a răspuns, apoi nu mai poate fi contactat (pană de curent, blocare, repornire pentru o actualizare Windows).
+offline_after	Alarmă după
+minutes_n	%1$d min
+n_offline	Nu poate fi contactat de %1$d minute – PC-ul mai este pornit?
+n_back	Poate fi contactat din nou
+n_channel_offline	Alarmă PC offline
+settings_title	Setările aplicației
+start_title	Ecran de pornire
+start_hint	Cu ce ecran se deschide aplicația.
+start_auto	Automat – direct PC-ul când este afișat doar unul
+start_overview	Mereu lista PC-urilor
+start_last	PC-ul folosit ultimul
+start_pc	Deschide direct %1$s
+ov_show	Arată lista PC-urilor
+ov_hint	Dacă este oprită, aplicația se deschide mereu cu PC-ul tău principal, iar săgeata din stânga sus dispare. Celelalte PC-uri și „Adaugă PC” sunt atunci în fila Setări.
+main_pc	PC principal
+via_home	Rețeaua de acasă
+via_direct	Direct
+via_now	Conectat prin: %1$s
+shown_title	PC-uri în listă
+shown_hint	PC-urile ascunse rămân asociate și trimit în continuare notificări.
+hidden_show	Arată %1$d PC-uri ascunse
+hidden_hide	Ascunde-le din nou
+ios_recommended	(recomandat)
+ios_stop_confirm	Chiar oprești %1$s?
+ios_design	Aspect
+ios_design_hint	Cum arată aplicația. Nimic nu este impus: valorile recomandate sunt doar marcate.
+ios_advanced	Avansat
+ios_look	Stil
+ios_look_auto	Automat
+ios_look_glass	Liquid Glass
+ios_look_material	Sticlă mată
+ios_look_solid	Carduri pline
+ios_look_glass_note	Liquid Glass are nevoie de iOS 26. Acest iPhone are iOS %1$s, așa că se folosește sticla mată.
+ios_glass_variant	Sticlă
+ios_glass_regular	Normală
+ios_glass_clear	Clară
+ios_tint	Colorează sticla în culoarea stării
+ios_accent	Culoare de accent
+ios_acc_steam	Albastru Steam
+ios_acc_purple	Violet
+ios_acc_green	Verde
+ios_acc_orange	Portocaliu
+ios_acc_pink	Roz
+ios_acc_teal	Turcoaz
+ios_background	Fundal
+ios_bg_aurora	Auroră animată
+ios_bg_gradient	Gradient static
+ios_bg_art	Coperta unui joc pornit
+ios_bg_plain	Simplu
+ios_scheme	Luminozitate
+ios_scheme_dark	Închisă
+ios_scheme_light	Deschisă
+ios_scheme_system	La fel ca iPhone-ul
+ios_haptics	Vibrează la atingere
+ios_interactive	Sticla reacționează la atingere
+ios_morph	Animații fluide ale sticlei
+ios_radius	Raza colțurilor
+ios_spacing	Distanța dintre carduri
+ios_bg_speed	Viteza animației de fundal
+ios_tab_minimize	Micșorează bara de file la derulare (iOS 26)
+ios_accessory	Bară de stare deasupra filelor (iOS 26)
+ios_covers	Arată copertele jocurilor
+ios_progress	Afișarea progresului
+ios_progress_ring	Inel
+ios_progress_bar	Bară
+now_title	Actualizare în timp real
+now_on	Mereu
+now_home	Doar pe drumul direct
+now_off	Oprit
+now_hint	PC-ul trimite fiecare schimbare imediat, cel mult o dată pe secundă. Dacă programul de pe PC sau cutia ta poștală nu este încă la zi, aplicația întreabă în schimb la intervalul de mai jos.
+ios_refresh	Reîmprospătează la fiecare
+ios_seconds_n	%1$d s
+ios_log_lines	Rânduri în jurnal
+ios_log_size	Mărimea textului din jurnal
+ios_confirm_stop	Întreabă înainte de oprire
+ios_reset_design	Readu aspectul la cel recomandat
+ios_preview	Previzualizare
+ios_done	Gata
+d_store	Pagina din magazin
+d_share	Trimite linkul magazinului
+notify_blocked_ios	iOS blochează notificările acestei aplicații. Permite-le te rog în Configurări.
+d_old_pc	PC-ul tău are încă versiunea %1$s. Actualizează-l ca să vezi aici toate detaliile.
+d_done_of	%1$d din %2$d terminate
+d_of_n	din %1$s
+d_games	jocuri
+d_games_n	%1$d jocuri
+d_hours	Ore în total
+d_tripwire	Fir de alarmă
+d_events	Evenimente Steam
+d_wait_own	Așteaptă: joci chiar tu
+d_wait_device	Așteaptă: contul tău joacă pe alt dispozitiv
+d_wait_schedule	Așteaptă programul orar
+d_wait_steam	Așteaptă Steam
+d_tw_ok	Steam numără corect (%1$d jocuri verificate)
+d_tw_bad	Steam numără mai puțin decât trebuie
+d_tw_no_key	Are nevoie de o cheie Steam Web API pe PC
+d_tw_error	Steam nu a răspuns la ultima verificare
+d_tw_wait	Prima verificare este încă în curs
+d_tw_off	Oprit
+d_tw_idle	Verifică imediat ce rulează jocuri
+d_tw_hint	PC-ul compară propriul ceas cu timpul de joc raportat de Steam. Dacă cele două se îndepărtează, vezi asta aici.
+d_ev_items	%1$d din %2$d obiecte adunate
+d_ev_none	Niciun eveniment acum
+d_ev_dates	Date
+d_rate	%1$d ore de timp de joc în fiecare oră
+d_schedule	Program orar
+d_sched_on	Permis până la
+d_sched_off	Pauză până la
+d_stats	Statistici
+d_perfect	Jocuri completate
+d_started	Începute
+d_ach_avg	Medie
+d_played_sub	%1$s jucate, %2$s niciodată pornite
+d_buckets	Jocuri după timpul de joc
+d_buckets_unit	Ore jucate
+d_nonstop	Jucat fără oprire
+d_days_n	%1$s zile
+d_two_weeks	Ultimele două săptămâni
+d_avg	Medie pe joc
+d_value	Valoarea bibliotecii
+d_regular	Preț întreg
+d_now	Prețul de azi
+d_lowest	Cel mai mic preț din toate timpurile
+d_shame	Niciodată jucate
+d_per_hour	Preț pe oră
+d_at_goal	Jocuri la ținta ta de preț
+d_top	Cele mai jucate
+d_closest	Aproape de ținta de preț
+d_worst	Cele mai scumpe pe oră
+d_more	Arată mai mult
+d_less	Arată mai puțin
+d_per_day	circa %1$s ore pe zi
+d_goals	Următoarele ținte
+d_rank_all	Tot
+d_rank_paid	Doar jocuri plătite
+d_rank_now	Acum contribuie %1$d jocuri
+d_checked	Ultima verificare
+d_goal	Obiectiv
+d_left	Rămas
+d_price	Preț
+d_paid	Ai plătit
+d_zero_at	Ținta de preț atinsă la
+d_length	Timp de parcurgere
+d_beat_main	Povestea principală
+d_beat_extra	Poveste și extra
+d_beat_full	Tot
+d_own	Valoarea ta
+d_proton_native	Rulează nativ
+d_proton_platinum	Platină
+d_proton_gold	Aur
+d_proton_silver	Argint
+d_proton_bronze	Bronz
+d_proton_borked	Nu funcționează
+d_reports	%1$d rapoarte de la jucători
+d_kind_free	Joc gratuit
+d_kind_app	Program
+d_kind_family	Din familia ta
+d_protected	%1$d sunt protejate de Steam și nu pot fi deblocate
+d_ach_all	Toate
+d_ach_got	Deblocate
+d_ach_open	Rămase
+d_ach_hidden	Realizare ascunsă
+d_ach_none	Aici nu sunt realizări
+d_tap_reveal	Atinge ca să vezi
+ios_app_name	SIA: Remote Control
+ios_not_valve	Nu este un produs oficial Valve. Steam este o marcă a Valve Corporation.
+ios_what_title	Ce face această aplicație
+ios_what_text	Aceasta este telecomanda pentru programul gratuit Steam Idle Automation de pe propriul tău PC. Programul face ca Steam să numere timp de joc pentru jocurile tale fără să le joace cineva, poate debloca realizări și poate revendica jocuri gratuite. Aplicația arată ce face programul și îl pornește sau îl oprește.
+ios_terms_text	Regulile Steam nu permit acest fel de automatizare. Steam îți poate restricționa contul. Îl folosești pe propriul risc.
+ios_demo_start	Încearcă demo-ul
+ios_demo_hint	Arată toate paginile cu un PC închipuit și jocuri inventate. Nu se trimite nimic la Steam sau la un PC real, iar o secundă contează cât un minut.
+ios_demo_banner	Demo · date inventate
+ios_demo_pc	PC demo
+ios_demo_done	Făcut (doar în demo)
+ios_privacy	Politica de confidențialitate
+ios_source	Codul sursă pe GitHub
+login_title	Autentificare Steam cu telefonul
+login_plain	Autentificarea cu telefonul merge doar prin conexiunea criptată. Pornește pe PC criptarea pentru telecomanda de pe telefon.
+login_needed	„%1$s” este deconectat de la Steam, iar Pachete gratuite așteaptă.
+login_none	„%1$s” nu este autentificat la Steam.
+login_open	Autentifică-te la Steam
+login_again	Deschide aplicația Steam
+login_renew	Reînnoiește autentificarea Steam
+login_starting	PC-ul întreabă Steam …
+login_wait	Se așteaptă scanarea …
+login_check	Steam arată dispozitivul „%1$s”. Aprobă doar dacă tocmai ai atins tu aici.
+login_scanned	Scanat. Acum aprobă în aplicația Steam.
+login_pc	PC-ul tău arată un cod QR. Atinge butonul, aplicația Steam își deschide scanerul. Îndreaptă-l spre ecranul PC-ului și aprobă.
+login_here	Arată codul aici
+login_here_hint	Steam acceptă doar un cod scanat de pe alt ecran. Ajută când aplicația Steam este pe un al doilea telefon sau pe o tabletă.
+login_ends	„%1$s” nu își mai poate reînnoi singur autentificarea Steam. Mai ține circa %2$s h. Cel mai bine autentifică-te din nou acum.
+login_finishing	Aprobat. PC-ul se autentifică …
+login_done	Gata, „%1$s” este din nou autentificat la Steam.
+login_offline	PC-ul nu ajunge acum la Steam și încearcă în continuare.
+login_noapp	Aplicația Steam nu s-a deschis. Instaleaz-o, autentifică-te acolo și atinge din nou.
+lv_title	Ecran de blocare și Dynamic Island
+lv_on	Arată o activitate live cât timp PC-ul lucrează
+lv_button	Buton de oprire
+lv_clock	Ceasul care merge pentru jocul următor
+lv_hint	Începe când te uiți în aplicație și rămâne până la opt ore. Ceasul numără singur; celelalte numere urmează când iOS lasă aplicația să verifice, de obicei de câteva ori pe oră.
+lv_sentence	%1$s este la %2$d la sută, %3$d din %4$d jocuri sunt terminate.
+lv_left	Mai sunt circa %1$s.
+lv_nothing	Acum nu rulează nimic.
+lv_stop	Oprește totul
+lv_old	Stare: %1$s
+ios_haptic_strength	Intensitatea vibrației
+w_title	Progres
+w_text	Cât de departe a ajuns PC-ul tău și ce jocuri rulează.
+w_choice	Ce să arate
+w_covers	Arată copertele
+w_open_once	Deschide o dată aplicația ca să se umple widgetul.
+w_no_group	Această copie a aplicației a fost semnată fără un sertar comun pentru aplicație și widgeturile ei, așa că un widget va rămâne probabil gol. Este obișnuit cu Sideloadly și un Apple ID gratuit. O copie instalată cu AltStore sau SideStore ar trebui să aibă sertarul, una din TestFlight îl are mereu. Activitatea live, Siri și Centrul de control funcționează oricum.
+w_group_ok	Widgeturile sunt gata: ține apăsat un loc liber pe ecranul principal și caută această aplicație.
+in_part	Zonă
+in_on	Pornit
+in_no_pc	Nu este asociat niciun PC încă. Deschide aplicația și asociază întâi unul.
+in_stop_all	Oprește totul
+in_stop_all_text	Oprește pe PC timpul de joc, realizările și pachetele gratuite.
+in_switch_playtime	Timp de joc pornit sau oprit
+in_switch_free	Pachete gratuite pornite sau oprite
+in_start	Pornește
+in_start_text	Pornește pe PC timpul de joc, realizările sau pachetele gratuite.
+in_start_sum	Pornește %1$s
+in_stop	Oprește
+in_stop_text	Oprește pe PC timpul de joc, realizările sau pachetele gratuite.
+in_stop_sum	Oprește %1$s
+in_status	Cât de departe a ajuns PC-ul meu?
+in_status_text	Spune cât este gata, ce rulează și cât mai durează.
+in_slots	Setează numărul de jocuri deodată
+in_slots_text	Schimbă numărul de jocuri care adună timp de joc în același timp.
+in_number	Număr
+in_game	Joc
+in_open_game	Deschide jocul
+in_open_game_text	Deschide pagina unui joc în aplicație.
+in_start_playtime	Pornește timpul de joc
+in_stop_playtime	Oprește timpul de joc
+say_status	Cât de departe a ajuns %1$s
+say_status2	Starea %1$s
+say_start	Pornește timpul de joc cu %1$s
+say_start2	Pornește %1$s
+say_stop	Oprește timpul de joc cu %1$s
+say_stop_all	Oprește totul cu %1$s
+say_stop_all2	Oprește %1$s
+say_game	Deschide un joc în %1$s
+# v2.2.6
+ping_title	Ping la PC
+ping_go	Ping!
+ping_hint	Apasă, așteaptă și vezi de câte milisecunde are nevoie PC-ul tău ca să răspundă.
+ping_wait	Pe drum …
+ping_none	Niciun răspuns. PC-ul este oprit, doarme sau face pe mortul.
+ping_avg	Medie din %1$s
+ping_history	Ultimele măsurători
+ping_best	Cel mai rapid
+ping_mean	Medie
+ping_slowest	Cel mai lent
+ping_what	Ce se măsoară?
+ping_what_text	Tot drumul: telefonul sună PC-ul, cei doi se înțeleg asupra criptării, programul de pe PC răspunde, iar răspunsul se întoarce. Fiecare atingere din această aplicație face același drum. Un ping dintr-un joc este mai mic pentru că linia lui este deja deschisă.
+ping_far_text	Acum trece prin cutia ta poștală de la Cloudflare. PC-ul ține o linie deschisă spre ea, așa că scrisoarea este dată mai departe imediat și nu zace pe acolo. Timpul se duce pe ocol, iar un VPN pe telefon sau pe PC mai adaugă unul.
+ping_options	Opțiuni
+ping_count	Măsurători pe apăsare
+ping_jokes	Remarci amuzante
+ping_j1	Mai rapid decât o clipire. Stai cumva pe PC?
+ping_j2	Foarte rapid. PC-ul se plictisea, evident.
+ping_j3	Bun. Cam cât îi trebuie unui om ca să se sperie.
+ping_j4	Acceptabil. Semnalul a luat-o pe ruta panoramică.
+ping_j5	Lent. Undeva își trage sufletul un porumbel călător.
+ping_j6	Au. Porumbelul a murit, trimitem moștenitorii.
+cl_title	Ce este nou
+cl_installed	pe acest telefon
+cl_on_pc	pe PC
+cl_offline	GitHub nu poate fi contactat acum. Vezi ce are deja acest telefon.
+cl_nothing	În această versiune s-a schimbat doar aplicația pentru PC.
+cl_others	Arată și aplicația pentru PC
+cl_tests	Arată și rândurile despre teste
+cl_search	Caută în jurnalul modificărilor
+cl_new	nouă
+cl_preview	Previzualizare
+cl_loading	Se încarcă jurnalul modificărilor…
+cl_english	O parte nu este disponibilă acum în limba ta și apare în engleză.
+cl_empty	Nu s-a găsit nimic.
+# v2.3.3
+ping_up	De la telefon la PC
+ping_down	De la PC la telefon
+ping_dir	Direcție
+ping_dir_both	Ambele
+ping_period	Perioadă
+ping_day	24 de ore
+ping_week	7 zile
+ping_everything	Tot
+ping_both	Măsoară și de la PC la telefon
+ping_both_text	Ambele numere sunt drumuri dus-întors. Pe primul îl cronometrează telefonul. Pe al doilea îl cronometrează PC-ul: îi aruncă telefonului o minge și așteaptă să se întoarcă. Timpul pentru un singur sens ar cere două ceasuri potrivite la milisecundă, iar așa ceva nu există.
+ping_kept	Păstrate pe PC: %1$s
+ping_list	Măsurători individuale
+ping_empty	Încă nu s-a măsurat nimic în această perioadă.
+ping_off	PC-ul nu notează nimic acum. Este oprit din setările lui.
+push_title	Altă cale: aplicația ntfy
+push_hint	Ajunge la telefon chiar și când aplicația de telefon este închisă sau ești plecat de acasă. Aplicația gratuită ntfy arată mesajele. Ele trec prin serverul ei, care le poate citi și vede adresa de internet a acestui PC.
+push_enable	Trimite mesaje pe telefon
+push_topic	Canal privat (ține-l secret ca pe o parolă)
+push_copy	Copiază canalul
+push_test	Trimite un test
+push_step1	1. Ia aplicația gratuită ntfy.
+push_step2	2. Copiază canalul, atinge + în ntfy și lipește-l.
+push_step3	3. Trimite un test.
+push_get	Ia ntfy
+push_open	Deschide canalul în ntfy
+push_copied	Canal copiat
+push_plain	Canalul este secret și se arată doar prin conexiunea criptată. Pornește criptarea pe PC sau citește canalul acolo.
+push_twice	Notificările proprii ale acestei aplicații pentru acest PC au fost oprite, ca nimic să nu vină de două ori.
+push_own_text	Anunță când ceva se termină sau se oprește.
+push_own_ios	Anunță când ceva se termină sau se oprește. iOS hotărăște când are voie aplicația să verifice, așa că mesajul poate întârzia. Imediat merge doar dacă aplicația are acces push de la Apple.
+push_own_on	ntfy este oprit. Aplicația anunță din nou singură.
+push_double	ntfy este și el pornit, așa că aceleași noutăți vin de două ori.
+push_live	Anunță imediat
+push_live_hint	Aplicația ține deschisă o linie spre PC. Android arată pentru ea un mic mesaj silențios, pe care îl poți ascunde în setările de sistem ale acestei aplicații. Fără asta, aplicația verifică doar cam la fiecare 15 minute.
+push_live_road	Și pe drum, prin cutia ta poștală
+push_live_every	Pe drum, fără linie deschisă, verifică la fiecare
+push_live_awake	Ține procesorul treaz (cel mai sigur, consumă mai multă baterie)
+push_battery	Android poate tăia linia ca să economisească baterie, mai ales noaptea. Permite-i acestei aplicații o excepție, ca mesajele să sosească imediat.
+push_battery_allow	Permite excepția
+push_line	Linie deschisă spre PC
+push_line_on	Se ascultă %1$s
+push_line_wait	Nu poate fi contactat: %1$s
+term_way	Drumul spre PC: %1$s
+term_sealed	Criptare: %1$s
+term_unsealed	niciuna
+term_answer	PC-ul a răspuns după %1$s ms
+term_found	Rânduri pe PC: %1$s, se încarcă %2$s
+term_done	Rânduri încărcate: %1$s în %2$s s
+term_failed	Neîncărcat: %1$s
+term_gone	Întrerupere la încărcare: %1$s
+term_back	Conexiunea a revenit, se continuă după rândul %1$s
+term_go_on	Continuă încărcarea
+term_live	live
+term_reload	Încarcă din nou
+term_pause	Nu mai urmări
+term_resume	La cel mai nou rând
+term_copy	Copiază jurnalul
+term_title	Jurnalul ca terminal
+term_replay	Încarcă și lasă-l să gonească
+term_once	O dată pe vizită la PC
+term_always	De fiecare dată când se deschide jurnalul
+term_speed	Viteză
+term_slow	Citeț
+term_normal	În goană
+term_fast	Matrix
+term_instant	Imediat, fără spectacol
+term_color	Culori
+term_green	Verde de hacker
+term_amber	Chihlimbar ca în 1983
+term_white	Alb
+term_app	Culoarea aplicației
+term_wrap	Rupe rândurile lungi
+term_all	Toate
+term_all_long	Tot ce este în fișierul jurnal
+term_source	Citește din
+term_src_file	Tot fișierul jurnal
+term_src_app	Doar rândurile din fereastra programului
+term_new	Rânduri noi
+term_now	Live, în timp real
+term_every_s	La fiecare %1$s secunde
+term_by_hand	Doar când încarc din nou
+term_file	Fișier jurnal: %1$s MB
+term_important	PC-ul scrie în el doar rândurile importante
+term_no_file	PC-ul nu scrie un fișier jurnal, acestea sunt rândurile din fereastra lui
+term_copied	Rânduri copiate: %1$s
+# v2.5.0
+back	Înapoi
+allow	Permite
+pair_again	Această aplicație a fost reconstruită de la zero. Asociază te rog PC-ul încă o dată: pe PC deschide Setări → Telecomandă de pe telefon și scanează codul QR. Pe PC totul rămâne cum este.
+upd_title	Actualizările aplicației
+upd_auto	Instalează singură (recomandat)
+upd_load	Descarcă, apoi întreabă-mă
+upd_tell	Doar spune-mi
+upd_off	Oprit
+upd_new	Versiunea %1$s este aici
+upd_current	Aplicația este la zi
+upd_checked	Ultima verificare: %1$s
+upd_look	Verifică acum
+upd_looking	Se caută o versiune nouă…
+upd_get	Descarcă și instalează
+upd_loading	Se descarcă… %1$s
+upd_ready	Descărcat și verificat
+upd_install	Instalează acum
+upd_installing	Se instalează… Aplicația se închide pentru o clipă.
+upd_skip	Sari peste această versiune
+upd_allow	Ca aplicația să se poată actualiza singură, permite-i o dată să instaleze aplicații.
+upd_silent	După aceea Android nu mai întreabă.
+upd_asks	Această versiune de Android întreabă în continuare înainte de fiecare actualizare.
+upd_tap	Versiunea %1$s este descărcată. Atinge ca să o instalezi.
+upd_done	Aplicația s-a actualizat singură la versiunea %1$s.
+upd_every	Verifică la fiecare
+upd_wifi	Descarcă doar prin Wi-Fi
+upd_when	Instalează singură
+upd_unused	Imediat ce nu folosești aplicația
+upd_night	Noaptea, între orele 2 și 5
+upd_charging	Instalează doar la încărcat
+upd_tell_after	Spune-mi după o actualizare
+upd_err_net	GitHub nu poate fi contactat acum.
+upd_err_file	Fișierul descărcat nu este autentic sau este deteriorat. A fost șters.
+upd_err_space	Nu este destul spațiu liber pentru actualizare.
+upd_err_install	Android nu a instalat actualizarea. %1$s
+upd_iphone	Un iPhone nu permite unei aplicații venite de pe computer să se actualizeze singură. Încarcă fișierul pe computerul tău și instalează-l cum ai făcut prima dată, de exemplu cu Sideloadly. PC-urile asociate rămân.
+upd_file	Ia fișierul
+upd_tell_new	Spune-mi despre versiunile noi ale aplicației
+back_btn	Revino la v%1$s …
+back_head	Chiar revii de la v%1$s la v%2$s?
+back_looking	Se caută v%1$s pe GitHub …
+back_next	Continuă
+back_updates	Actualizări automate după revenirea la o versiune mai veche
+back_updates_stay	Oprite, dar spune-mi în continuare despre versiuni noi
+back_updates_quiet	Oprite, și nu căuta versiuni noi
+back_updates_keep	Lasă-le cum sunt (pot aduce aplicația imediat înapoi la versiunea nouă)
+back_data	Această versiune veche poate să nu cunoască setări mai noi. Poate ignora unele, poate arăta valori greșite sau poate să nu pornească bine.
+back_swap	Aplicația aduce v%1$s și se înlocuiește cu ea. PC-urile asociate, setările și mesajele tale rămân. În acest timp aplicația se închide.
+back_note	Înainte de asta, aplicația îți notează setările. Când revii la v%1$s sau mai nou, completează ce a pierdut versiunea veche.
+back_gone	Android nu lasă v%1$s să înlocuiască această aplicație: asta merge abia de la v%2$s. Aplicația trebuie întâi dezinstalată. Asta îi șterge TOATE datele de pe acest telefon: PC-urile asociate, setările și mesajele.
+back_again	După aceea asociezi din nou fiecare PC cu codul lui QR. Pe PC nu se schimbă nimic: jocurile, timpii de joc și setările lui rămân.
+back_climb	v%1$s se actualizează din nou singură dacă o lași să instaleze aplicații. Ca să rămâi la ea, pune acolo „Actualizările aplicației” pe „Oprit”.
+back_missing	GitHub nu are un fișier Android gata pentru v%1$s.
+back_ready	v%1$s: au mai rămas trei pași
+back_step_file	Fișierul verificat %1$s este în folderul „Descărcări” al acestui telefon. Rămâne acolo când aplicația pleacă.
+back_step_web	Browserul tău aduce fișierul %1$s. Așteaptă până a ajuns complet.
+back_step_remove	Dezinstalează aplicația cu butonul de mai jos. Citește întâi pasul 3: această pagină dispare odată cu aplicația.
+back_step_open	Deschide aplicația de fișiere a telefonului, mergi la „Descărcări”, atinge fișierul și permite instalarea. Apoi asociază din nou PC-urile.
+back_remove	Dezinstalează aplicația
+back_retry	Încearcă din nou
+back_done	Aplicația este din nou la versiunea %1$s.
+notify_blocked	Android blochează notificările acestei aplicații. Permite-le te rog în setările telefonului.
+live_update	Progres live
+live_update_hint	Arată în bara de stare și pe ecranul de blocare cât de departe a ajuns PC-ul cât timp rulează jocuri. Oprit: rămâne doar micul mesaj silențios de la „Anunță imediat”.
+wallpaper	Culori din imaginea de fundal
+scheme_system	Ca telefonul
+d_rank_known	Steam numără
+d_rank_learning	%1$d jocuri despre care Steam încă învață sunt lăsate deoparte.
+name_title	Numele acestui dispozitiv
+name_auto	Automat: numele din Configurări, altfel modelul
+name_model	Mereu modelul
+name_own	Un nume al meu
+name_maker	Arată producătorul înaintea modelului
+name_maker_off	Acum nu schimbă nimic, pentru că modelul nu este afișat.
+name_hint	Așa apare acest dispozitiv pe PC. Un nume dat pe PC are prioritate.
+name_sys	Numele din Configurări
+name_none	necunoscut încă
+name_why	Apple le spune aplicațiilor doar „iPhone” în locul numelui adevărat. Aplicația Scurtături are însă voie să îl citească și să îl dea mai departe. Ca să fie mereu la zi, creează în Scurtături o automatizare: Aplicație, această aplicație, este deschisă, rulează imediat, apoi această scurtătură.
+name_step1	Creează o scurtătură nouă (butonul de mai jos).
+name_step2	Adaugă acțiunea „Obține detaliile dispozitivului” și alege „Nume dispozitiv”.
+name_step3	Dedesubt adaugă „Setează numele acestui dispozitiv” din această aplicație și pune numele dispozitivului în câmpul ei.
+name_step4	Atinge o dată Redare. Gata.
+name_open	Deschide Scurtături
+name_forget	Uită acest nume
+in_name	Setează numele acestui dispozitiv
+in_name_text	Preia numele acestui dispozitiv din acțiunea de dinainte, ca PC-ul să nu arate doar „iPhone”.
+in_name_is	Nume
+in_name_sum	Numește acest dispozitiv %1$s
+rv_button	Retrospectiva anului
+rv_title	Dosar de personal %s
+rv_year	Anul:
+rv_file	DOSAR DE PERSONAL
+rv_name	Nume
+rv_name_value	PC-ul tău
+rv_dept	Departament
+rv_dept_value	Tura de noapte
+rv_since	În evidență din
+rv_hours_big	%s ore
+rv_hours_sub	de timp de joc în idle, toate jocurile la un loc
+rv_clock_sub	în %s ore care au trecut cu adevărat
+rv_note_none	Nicio rulare înregistrată pentru acest an.
+rv_note_since	Orele se numără din %s. Aplicația nu ținea evidențe înainte, așa că nu se adaugă nimic.
+rv_note_log	Cele mai vechi rulări vin din jurnal.
+rv_tab_card	Fișă de pontaj
+rv_tab_shift	Ture
+rv_tab_duty	Sarcini
+rv_tab_medal	Distincții
+rv_tab_letter	Recomandare
+rv_card_less	puține ore
+rv_card_more	multe
+rv_card_none	nicio înregistrare
+rv_best_day	Cea mai plină zi
+rv_day_hours	%1$s ore pe %2$s
+rv_days_worked	Zile de serviciu
+rv_shift_hint	Ore adunate pe momente ale zilei
+rv_most	Cele mai multe jocuri deodată
+rv_factor	Ore la o oră reală
+rv_longest	Cea mai lungă tură fără pauză
+rv_games	Jocuri în serviciu
+rv_game_n	Joc %s
+rv_unlocked	realizări deblocate
+rv_unlock_games	În jocuri
+rv_unlock_day	Cea mai bună zi
+rv_unlock_value	%1$s pe %2$s
+rv_unlock_read	Date de la Steam, citite pentru %1$s din %2$s jocuri.
+rv_free	Pachete gratuite adăugate
+rv_letter_title	Scrisoare de recomandare
+rv_l_start	PC-ul tău a lucrat în departamentul nostru „Tura de noapte” din %1$s până pe %2$s.
+rv_l_hours	În acest timp a prestat %1$s ore, deși au trecut doar %2$s ore. Am preferat să nu întrebăm cum.
+rv_l_most	A avut grijă de până la %s jocuri deodată și nu a jucat niciunul.
+rv_l_long	Cea mai lungă tură fără pauză a durat %s ore. Sindicatul a fost informat.
+rv_l_unlocked	Dosarul cuprinde %s realizări. Cine le-a meritat nu ține de departamentul nostru.
+rv_l_free	Pe parcurs a luat acasă %s pachete gratuite. Nu a plătit niciodată și nimeni nu s-a plâns.
+rv_l_end	A lucrat mereu spre deplina noastră mulțumire și a fost foarte tăcut, în afară de ventilator.
+rv_sign	Conducerea (dormea la acea oră)
+rv_stamp	PRELUNGIT
+rv_tab_replay	Steam Replay
+rv_rp_from	Numărat din
+rv_rp_hours	Orele tuturor jocurilor
+rv_rp_games	Jocuri
+rv_rp_ach	Realizări
+rv_rp_streak	Zile la rând
+rv_rp_sessions	Porniri
+rv_rp_new	Jocuri noi
+rv_rp_months	Ore pe lună, numărate de Steam
+rv_rp_top	Cele mai jucate jocuri, numărate de Steam
+rv_rp_note	Steam numără de la 1 ianuarie până la 14 decembrie pe toate dispozitivele tale, fără jocul offline și jocurile private. Aplicația numără doar ce a pornit ea pe acest PC. De aceea cifrele diferă.
+rv_rp_loading	Se întreabă Steam …
+rv_rp_signin	Steam îți arată Replay-ul doar ție. Autentifică-te la Steam pe pagina „Free Packages”, apoi deschide din nou acest dosar. Butonul de mai jos deschide Replay-ul pe pagina proprie a Steam.
+rv_rp_none	Steam nu dă niciun Replay pentru acest an. Fie nu există, fie Steam nu îl arată aplicației. Butonul de mai jos deschide pagina proprie a Steam.
+rv_rp_network	Steam nu poate fi contactat acum. Te rog încearcă din nou mai târziu.
+rv_rp_changed	Steam a răspuns într-un fel pe care aplicația nu îl înțelege. Butonul de mai jos deschide pagina proprie a Steam.
+rv_rp_open	Deschide Steam Replay
+tw_missing	La Steam lipsesc %s
+tw_count_app	În aplicație
+tw_count_steam	La Steam
+tw_offset	Abatere
+tw_since	Steam nu mai numără
+tw_why	Cauza probabilă
+tw_why_outage	Internetul a lipsit de la %1$s până la %2$s. Jocul a rulat mai departe, dar de atunci probabil nu mai ajunge la Steam.
+tw_why_one	Steam numără celelalte jocuri, dar nu pe acesta. Probabil și-a pierdut legătura cu Steam.
+tw_why_all	Steam nu numără niciunul dintre jocurile pornite. Ori Steam întârzie mult, ori Steam de pe PC nu are conexiune.
+tw_why_ahead	Steam are mai mult decât arată aplicația. Nu s-a pierdut nimic, biblioteca trebuie doar reîncărcată.
+tw_what	Ce ajută
+tw_help_auto	Aplicația încheie jocul, îl pornește din nou și recuperează timpul lipsă. Face asta singură.
+tw_help_you	Încheie jocul și pornește-l din nou o dată. Butonul face asta și recuperează timpul lipsă.
+tw_help_ended	Jocul s-a încheiat deja. Aplicația îl poate lăsa să ruleze din nou exact timpul lipsă.
+tw_help_tried	Reparat de %1$s×. Acum se așteaptă următorul raport de la Steam, care poate dura până la %2$s.
+tw_help_gave_up	%s încercări nu au ajutat. Închide complet Steam pe PC, pornește-l din nou și mai încearcă o dată aici.
+tw_fix	Repornește jocul
+tw_fix_ended	Recuperează timpul
+tw_fix_all	Repară tot
+tw_never	Nu verifica niciodată acest joc
+tw_auto	Repară singur
+tw_fixed	Reparat recent
+tw_fixed_restart	repornit
+tw_fixed_time	se recuperează %s
+tw_fixed_ok	Steam numără din nou
+tw_fixed_wait	se așteaptă Steam
+tw_unknown	Nu se poate verifica, Steam nu dă niciun număr: %s
+tw_wait_hint	Steam raportează târziu și în trepte. De aceea alarma vine abia după %s fără niciun minut nou.
+tw_check	Verifică acum
+vo_title	Comandă vocală
+vo_say	Spune ce să facă PC-ul
+vo_examples	De exemplu
+vo_ex_start	Pornește %1$s
+vo_ex_stop	Oprește %1$s
+vo_ex_all	Oprește totul
+vo_ex_part	Pornește timpul de joc
+vo_ex_slots	12 jocuri deodată
+vo_ex_open	Arată %1$s
+vo_ex_status	Cât mai durează?
+vo_speak	Vorbește
+vo_again	Vorbește din nou
+vo_type	Sau scrie
+vo_heard	Am auzit
+vo_listening	Ascult …
+vo_slots	Jocuri deodată: %1$s
+vo_open	Arată %1$s
+vo_unknown	Nu am înțeles asta.
+vo_else	Sau ai vrut să spui
+vo_running	Rulează deja.
+vo_idle	Nu rulează acum.
+vo_excluded	Acest joc este exclus. Nu pornește până nu îl permiți din nou pe PC.
+vo_go	Fă-o
+vo_in	Se execută peste %1$s s
+vo_none	Acest telefon nu are recunoaștere vocală. Poți scrie comanda în schimb.
+vo_nothing	Nu am auzit nimic. Încearcă din nou.
+vo_denied	Aplicația nu are voie să folosească microfonul sau recunoașterea vocală. Le poți permite pe ambele în configurările iPhone-ului sau poți scrie comanda.
+vo_button	Buton de microfon pe prezentarea generală
+vo_ask	Înainte de executarea unei comenzi
+vo_ask_always	Întreabă mereu
+vo_ask_soon	Așteaptă 3 secunde, apoi execută
+vo_ask_unsure	Întreabă doar când nu este sigur
+vo_ask_hint	La deblocarea realizărilor se întreabă mereu, pentru că nu se poate anula.
+vo_auto	Ascultă imediat ce se deschide pagina
+vo_lang	Limba în care vorbești
+vo_lang_app	Ca aplicația
+vo_local	Recunoaște pe telefon dacă se poate
+vo_local_hint	Atunci vocea ta rămâne pe telefon. Poate înțelege ceva mai puțin, iar limba trebuie descărcată acolo.
+vo_privacy	De ascultat se ocupă recunoașterea vocală a telefonului tău. Această aplicație nu are acces la microfon: primește doar textul și îl trimite la PC.
+vo_privacy_ios	Recunoașterea vocală de la Apple îți transformă vocea în text, pe iPhone sau la Apple. Această aplicație nu păstrează nicio înregistrare și trimite doar textul la PC.
+vo_mic	Aplicația ascultă cât timp spui o comandă pentru PC. Nu păstrează nicio înregistrare.
+vo_speech	Comanda ta vorbită devine text, ca PC-ul să o poată înțelege.
+in_voice	Comandă vocală
+in_voice_text	Spune sau scrie ce să facă PC-ul, de exemplu „Pornește Portal 2”. Întreabă înainte de a executa.
+in_voice_say	Comandă
+in_voice_ask	Ce să facă PC-ul?
+in_voice_no	Nu am înțeles „%1$s”.
+say_voice	Comandă pentru %1$s
+pcset_title	Toate setările PC-ului
+pcset_sub	Schimbă de aici setările programului de pe PC
+pcset_search	Caută în setări
+pcset_none	Nicio setare găsită.
+pcset_only_pc	Se poate schimba doar pe PC
+pcset_only_admin	Doar telefoanele de administrator au voie să schimbe asta
+pcset_look	Acest telefon are voie doar să privească aici. Drepturile lui se stabilesc pe PC sau de la un telefon de administrator.
+pcset_hidden	Pagini doar pentru telefoanele de administrator: %1$s
+pcset_rest	Tabelele, autentificările și butoanele acestei pagini sunt deocamdată doar pe PC.
+pcset_long	Prea lung pentru telefon, schimbă-l te rog pe PC
+pcset_set	Păstrat
+pcset_unset	Gol
+pcset_default	Recomandat: %1$s
+pcset_back	Folosește recomandarea
+pcset_more	Avansat
+pcset_old	Pentru asta PC-ul are nevoie de versiunea 2.9.8 sau mai nouă.
+pcset_range	De la %1$s la %2$s
+pcset_save	Salvează
+pcset_open	Nesalvate încă: %1$s
+pcset_open_hint	Pe PC nu se schimbă nimic înainte să salvezi.
+pcset_drop	Renunță
+pcset_sure	Schimbă
+pcset_many	Mai sunt și altele. Adaugă un cuvânt la căutare.
+play_plan	Ce se joacă și cât timp
+play_plan_sub	Ce jocuri, câte ore și în ce ordine
+buy_title	Cumpără cartonașele lipsă
+buy_hint	Calculează câte bucăți din fiecare cartonaș îți mai trebuie până la nivelul de insignă ales și deschide pagina Steam cu numerele potrivite deja completate. Acolo apeși tu butonul; programul nu cumpără niciodată nimic.
+buy_load	Citește insignele mele
+buy_prices	Calculează prețurile
+buy_cart	În coș, pe Steam
+buy_next	Deschide pagina următoare (%1$s din %2$s)
+buy_col_need	De cumpărat
+buy_col_cost	Circa
+buy_col_owned	Ai
+buy_sum	Seturi potrivite: %1$s. Propunere: %2$s seturi, %3$s cartonașe, circa %4$s.
+buy_picked	Selectate: %1$s seturi, %2$s cartonașe, circa %3$s.
+buy_never	Necitit încă. Programul se uită întâi la insignele tale și întreabă de prețuri doar unde vrei tu.
+buy_reading	Se citesc cartonașe și prețuri: %1$s din %2$s …
+buy_none	Niciun set nu se potrivește cu aceste setări.
+buy_nothing	Nimeni nu vinde acum cartonașele lipsă din aceste seturi.
+buy_confirm	Deschizi pagina Steam cu %1$s cartonașe din %2$s seturi la circa %3$s?
+buy_yes	Deschide pe Steam
+buy_pages	E mai mult decât încape pe o pagină. Sunt %s pagini, una după alta.
+buy_note	Verifică prețurile pe Steam și apasă butonul acolo. Steam plasează ordine de cumpărare și are nevoie de destui bani în Portofelul Steam. Cartonașele cumpărate nu pot fi vândute sau schimbate timp de o săptămână. Ordinele de cumpărare încă deschise nu sunt socotite aici.
+buy_opened	Steam este deschis în browser. Dacă cumperi, tu hotărăști.
+buy_state_new	preț necunoscut
+buy_state_ready	gata
+buy_state_short	nu e de vânzare: %s
+buy_state_opened	deschis la %s
+buy_gone	nu e de vânzare
+buy_library	Te rog încarcă întâi biblioteca: fără ea nu se știu orele jocurilor tale.
+buy_err_login	Comunitatea Steam nu vede autentificarea ta. Autentifică-te din nou în fila Free Packages.
+buy_err_limit	Steam spune: prea multe cereri. Te rog încearcă din nou mai târziu.
+buy_err_offline	Nu există conexiune la Steam.
+buy_err_refused	Steam a refuzat:
+buy_err_unknown	Steam nu a dat un răspuns utilizabil.
+buy_err_changed	Steam: pagina arată altfel acum, această versiune nu o poate citi
+buy_waiting	Steam spune: prea multe cereri. Se așteaptă %s min, apoi se continuă.
+buy_loading	Se întreabă Steam …
+buy_level	Nivel
+buy_foil	Cartonaș înfoliat
+fc_title	Compară cu prietenii
+fc_view_friends	Prieteni
+fc_view_games	Joc cu joc
+fc_load	Recitește
+fc_col_total	Ore în total
+fc_col_recent	Ultimele 2 săptămâni
+fc_col_games	Jocuri
+fc_col_shared	În comun
+fc_col_ahead	Față de tine
+fc_col_best	Cele mai multe ore
+fc_me	Tu
+fc_state_private	privat
+fc_state_no_hours	ascunde orele
+fc_line_place	Ești pe locul %1$s din %2$s.
+fc_line_above	%1$s este cu %2$s înaintea ta.
+fc_line_below	%1$s este cu %2$s în urma ta.
+fc_line_two	Jocuri în comun: %1$s. Tu ai mai multe ore în %2$s, %3$s în %4$s.
+fc_reading	Se citesc %1$s din %2$s …
+fc_done	Prieteni cu ore: %1$s. Fără: %2$s.
+fc_never	Nu s-a citit încă nimic. „Recitește” pornește citirea.
+fc_err_key	Pentru asta e nevoie de cheia ta Steam Web API (Setări → Cont).
+fc_err_closed	Steam nu îți dă lista de prieteni. Este publică, iar cheia Web API este corectă?
+fc_why_private	%1$s nu arată jocurile și orele tuturor. Doar %1$s poate schimba asta, în setările de confidențialitate Steam.
+fc_why_no_hours	%s arată jocurile, dar ascunde orele.
+fc_by_total	toate orele
+fc_by_recent	ultimele două săptămâni
+fc_played	Doar jocuri jucate de amândoi
+fc_search	Caută după nume
+fc_show_ahead	Tu ai mai mult
+fc_show_behind	Prietenul are mai mult
+fc_phone_note	PC-ul citește asta de pe Steam, iar Steam o arată tuturor. Acest telefon doar o afișează și nu stochează nimic din ea.
+fa_title	Compară realizările
+fa_col_unlocked	Deblocată
+fa_col_perfect	Jocuri la 100 %%
+fa_col_average	Medie
+fa_col_started	Începute
+fa_col_best	Cel mai bun prieten aici
+fa_col_rare	În lume
+fa_by_unlocked	realizări deblocate
+fa_by_perfect	jocuri la 100 %%
+fa_by_average	progres mediu
+fa_started	Doar jocuri începute de amândoi
+fa_line_above	Imediat deasupra ta: %1$s (+%2$s).
+fa_line_below	Imediat sub tine: %1$s (−%2$s).
+fa_line_two	Jocuri în comun: %1$s. Tu ai mai multe realizări în %2$s, %3$s în %4$s.
+fa_done	Prieteni cu realizări: %1$s. Fără: %2$s.
+fa_why_private	%1$s nu arată realizările tuturor. Doar %1$s poate schimba asta, în setările de confidențialitate Steam.
+fa_yes	da
+fa_loading	Se citesc realizările …
+fa_no_achievements	Acest joc nu are realizări.
+fa_line_game	Din %1$s realizări tu ai %2$s, iar %3$s are %4$s. Amândoi aveți %5$s.
+fa_mine_closed	Steam nu le arată pe ale tale: profilul tău este deschis pentru jocuri?
+fa_has_all	toate realizările
+fa_has_theirs	o are doar prietenul tău
+fa_has_mine	o ai doar tu
+fa_has_both	o au amândoi
+fa_has_nobody	nu o are niciunul
+fc_state_new	necitit încă
+fc_state_error	nu a putut fi citit
+fc_err_limit	Steam spune: prea multe cereri. Te rog încearcă din nou mai târziu.
+fc_err_offline	Nu există conexiune la Steam.
+fc_err_unknown	Steam nu a dat un răspuns utilizabil.
+fc_loading	Se încarcă lista de prieteni …
+fc_checked	Verificat ultima dată: %s
+fc_profile	Deschide profilul Steam
+fc_again	Citește din nou
+fa_secret	(realizare ascunsă)
+fleet_role_read	Doar privește
+fleet_role_control	Control
+fleet_role_admin	Administrator
+fleet_roles	Doar privește: vede tot, nu schimbă nimic. Control: pornește și oprește lucruri pe acest PC. Administrator: are voie să gestioneze și celelalte telefoane.
+fleet_shared	Browser sau aplicație mai veche (cod comun)
+fleet_seen	Văzut ultima dată %1$s · %2$s
+fleet_never	Nevăzut încă
+fleet_rename	Redenumește
+fleet_name	Numele acestui telefon
+fleet_remove	Deconectează
+fleet_remove_ask	Deconectezi %1$s? Este scos imediat, și pe drum. Celelalte telefoane rămân. Codul de asociere se schimbă, așa că browserele și aplicațiile mai vechi au nevoie de cel nou.
+fleet_shared_ask	Reînnoiești codul comun? Browserele și aplicațiile mai vechi au apoi nevoie de cel nou. Telefoanele cu cheie proprie rămân.
+fleet_removed	%1$s este deconectat.
+fleet_admin_ask	Faci din %1$s administrator? Atunci are voie să deconecteze alte telefoane și să le schimbe drepturile.
+fleet_way_home	Wi-Fi (acasă)
+fleet_way_other	altă rețea
+fleet_add_left	Valabil până la %1$s. Telefoane pe care le mai lasă înăuntru: %2$s.
+fleet_add_used	Telefonul este asociat. Acest cod QR nu mai lasă pe nimeni înăuntru.
+fleet_add_end	Anulează acest cod QR
+fleet_out_title	Acest telefon a fost deconectat
+fleet_out_text	%1$s nu mai lasă acest telefon înăuntru. Nu s-a stricat nimic: asociază-l din nou oricând vrei sau elimină PC-ul aici.
+fleet_title	Administrează telefoanele
+fleet_mine	Drepturile acestui telefon
+fleet_me	acest telefon
+fleet_add	Asociază alt telefon
+fleet_add_hint	Acest telefon face un cod QR care lasă altul înăuntru, de oriunde, prin cutia ta poștală Cloudflare. Nu trebuie să fie nimeni la PC. După aceea poți face noul telefon administrator, în lista de mai jos.
+fleet_add_scan	Pe celălalt telefon: deschide această aplicație, atinge „Adaugă PC” și scanează acest cod QR. Dacă nu este lângă tine, trimite-i linkul și se lipește acolo. Dă-l doar oamenilor în care ai încredere, pentru că lasă un telefon înăuntru.
+fleet_add_role	Drepturile noului telefon
+fleet_add_minutes	Valabil (minute)
+fleet_add_count	Telefoane pe care le lasă înăuntru
+fleet_add_go	Creează codul QR
+fleet_add_send	Trimite linkul
+d_places	Locurile următoare
+d_place_up	▲ %1$s din %2$s
+d_place_down	▼ %1$s din %2$s
+d_place_same	neschimbat din %1$s
+d_place_estimated	Estimat din locul tău, orele tale și jucătorii din vârf. După ce ai urcat o zi, contează urcarea ta reală.
+d_place_measured	Calculat din urcarea ta reală din %1$s încoace.
+d_area_country	Țară
+d_area_region	Regiune
+d_area_world	Lume
+d_rank_ladder	Steam Ladder la %1$s: știe %2$s de-ale tale.
+d_ladder_ask	Întreabă din nou Steam Ladder
+d_ladder_fresh	Steam Ladder îți citește din nou orele de la %1$s.
+d_ladder_wait	Poți întreba din nou la %1$s.
+d_ladder_asking	Se întreabă Steam Ladder …
+d_ladder_limit	Limită: %1$s din %2$s cereri în ultima oră.
+d_ladder_key	Steam Ladder nu acceptă cheia.
+d_ladder_unknown	Steam Ladder nu cunoaște acest profil. Deschide-l o dată pe steamladder.com.
+d_ladder_throttled	Steam Ladder cere o pauză. Aplicația încearcă din nou mai târziu.
+d_ladder_network	Steam Ladder nu poate fi contactat acum.
+boom_name	Mod de autodistrugere
+boom_warning	ATENȚIE! Acest mod pornește TOATĂ BIBLIOTECA TA DEODATĂ!! (La tine: %1$s aplicații)
+boom_warning_real	ATENȚIE! Acest mod PORNEȘTE PE BUNE TOATE JOCURILE INSTALATE, TOATE DEODATĂ!! (La tine: %1$s jocuri)
+boom_warning_both	ATENȚIE! Acest mod pornește TOATĂ BIBLIOTECA TA DEODATĂ!! (La tine: %1$s aplicații, dintre care %2$s PE BUNE)
+boom_real_note	Jocurile adevărate se deschid cu ferestre, grafică și sunet. Oprirea le închide, la nevoie forțat: progresul nesalvat se pierde.
+boom_safe_title	Uf, ce noroc ai avut!
+boom_safe_text	Nu poți porni acest mod de la distanță. PC-ul tău trăiește mai departe.
+boom_safe_how	Cine chiar vrea trebuie să permită asta la PC: Setări → Timp de joc → Mod de autodistrugere.
+boom_safe_ok	Lasă-l să trăiască
+boom_text	Aceasta nu este o simulare. Timpul tău de joc poate fi salvat, dar PC-ul se poate bloca sau poate cădea cu un ecran albastru. Salvează totul și închide toate celelalte programe ÎNAINTE de a porni.
+boom_unproven	Se știe că Steam numără 32 de jocuri deodată. Dacă numără mai multe nu este dovedit. Jocurile pe care le-ai exclus, le-ai împrumutat sau le mai poți rambursa rămân afară.
+boom_ram	Memorie necesară: circa %1$s GB. Liberă acum: %2$s din %3$s GB.
+boom_wait	„Pornește” se deblochează peste %1$s. Folosește timpul ca să salvezi totul.
+boom_open	„Pornește” este deblocat. Ai salvat totul?
+boom_go	Pornește totul
+boom_stop	Încheie autodistrugerea
+boom_live	%1$s din %2$s pornite, %3$s eșuate, %4$s GB de memorie liberă
+boom_clearing	Se pregătește: jocurile pornite se închid, setările sunt salvate …
+boom_stopping	Autodistrugerea se încheie. Toate jocurile se închid …
+boom_crash_pc	Data trecută PC-ul nu a supraviețuit.
+boom_crash_app	Data trecută programul nu a supraviețuit.
+boom_crash_facts	Pornit la %1$s, a supraviețuit %2$s, până la %3$s din %4$s jocuri pornite, memorie liberă la final: %5$s, ultimul joc pornit: %6$s.
+boom_seen	Am înțeles
+cards_open	Cartonașe de schimb
+cards_start	Începe adunarea
+cards_stop	Oprește adunarea
+cards_title	Adună toate cartonașele de schimb disponibile
+cards_loading	Se citește pagina insignelor tale …
+cards_stopping	Adunarea cartonașelor se oprește …
+cards_hint	Parcurge fiecare joc care mai are cartonașe de schimb disponibile, îl închide la ultimul lui cartonaș și îl pornește pe următorul. Steam nu dă aproape niciun cartonaș cât timp rulează mai multe jocuri, așa că turul le joacă unul după altul.
+cards_hold_note	Timpul de joc și Realizările stau pe pauză cât timp se adună cartonașele și apoi continuă singure.
+cards_state_warm	se încălzește, mai sunt %1$s
+cards_state_next	următorul cartonaș în circa %1$s
+cards_state_soon	următorul cartonaș în orice clipă
+cards_state_wait	așteaptă
+cards_sum	Jocuri: %1$s · cartonașe de primit: %2$s
+cards_sum_time	totul gata în circa %1$s
+cards_sum_now	sosite în această rulare: %1$s
+cards_sum_paused	pe pauză
+cards_came	Cartonașe sosite
+cards_came_none	Nu a sosit încă niciun cartonaș.
+cards_none	Niciun cartonaș de schimb disponibil.
+cards_paused	Pe pauză cât timp se adună cartonașe de schimb
+cards_login	PC-ul nu este încă autentificat pe Steam în partea de browser. Poți face asta la Free Packages.
+cards_col_drops	Cartonașe rămase
+pty_title	%1$s atins!
+pty_joke_0	PC-ul a muncit. Meritele le iei tu.
+pty_joke_1	Nimeni nu a întrebat factura la curent ce părere are.
+pty_joke_2	Undeva, o placă video își cere o zi liberă.
+pty_line	%1$s atins pe %2$s
+pty_line_old	%1$s atins
+pty_show	Arată imaginea
+pty_window	Obiective atinse
+pty_hint	Fiecare obiectiv se sărbătorește o singură dată. Imaginea rămâne pe acest dispozitiv până o salvezi sau o distribui.
+pty_share	Distribuie imaginea
+pty_none	Niciun obiectiv atins încă. Prima petrecere abia urmează.
+pty_pic_total	Timp total de joc pe Steam
+pty_pic_days	%1$s fără pauză
+pty_pic_games	%1$s jocuri jucate
+pty_form_wide	lat
+pty_form_square	pătrat
+pty_form_story	înalt
+pty_day	1 zi
+pty_days	%1$s zile
+d_chase	Calculator de recuperare
+d_chase_pace	Orele mele pe zi
+d_chase_still	Dacă se oprește
+d_chase_same	Dacă o ține tot așa
+d_chase_nonstop	Dacă îl rulează 24/7
+d_chase_passed	deja depășit
+d_chase_keeps	niciodată, diferența rămâne
+d_chase_grows	niciodată, diferența crește
+d_chase_unknown	ritm necunoscut
+d_cost	Costuri cu curentul electric
+d_cost_today	Azi
+d_cost_week	Ultimele 7 zile
+d_cost_month	Luna aceasta
+d_cost_year	Anul acesta
+d_cost_all	Tot ce s-a înregistrat
+d_cost_estimate	Estimat cu %1$s W și %2$s pe kWh.
+d_cost_typical	Acestea sunt valori tipice, nu ale tale. Introdu-le pe ale tale în setări.
+d_cost_since	Înregistrat din %1$s.
+d_cost_none	Niciun timp de rulare înregistrat încă.
+d_cost_around	Zi și noapte, ar fi circa %1$s în 30 de zile.
+d_cost_thousand	1.000 de ore de joc costă circa %1$s.
+d_cost_extra	Cât timp PC-ul ar fi oricum pornit, contează doar %1$s W.
+wg_title	Widget pe ecranul principal
+wg_hint	Arată pe ecranul principal ce face PC-ul tău, fără să deschizi aplicația. Poți și ține apăsat acolo un loc liber, atinge Widgeturi și caută SIA Remote.
+wg_add	Adaugă un widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Totul dintr-o privire
+wg_main	PC principal
+wg_button	Buton de pornire și oprire
+wg_button_ach	Widgetul doar oprește realizările. Pornirea lor rămâne în aplicație, pentru că acolo se întreabă întâi.
+wg_clear	Transparență
+wg_size	Mărimea textului
+wg_games	Numărul de jocuri, cel mult
+wg_order	Ordinea jocurilor
+wg_order_soon	Întâi cele aproape terminate
+wg_order_far	Întâi cele cu cel mai mic progres
+wg_order_pc	Ca pe PC
+wg_value	Numărul de lângă fiecare joc
+wg_value_share	Procente
+wg_value_hours	Ore și țintă
+wg_value_left	Ore rămase
+wg_fill	Copertele se umplu cu progresul
+wg_name	Numele PC-ului
+wg_time	Ora numerelor
+wg_refresh	Buton de reîmprospătare
+wg_now	Reîmprospătează acum
+wg_tap	O atingere deschide
+wg_tap_page	Pagina potrivită
+wg_tap_home	Pagina de pornire
+wg_every	Adu numere noi
+wg_every_hint	Android poate muta puțin momentul ca să economisească baterie. Cu notificările imediate pornite, și ele țin widgetul la zi.
+wg_never	Doar la atingere
+wg_spare	Pauză când bateria este descărcată
+wg_off	PC-ul nu poate fi contactat
+wg_as_of	Stare: %1$s
+wg_loading	Se încarcă …
+wi_closed	Fără acces la datele aplicației. Atinge ca să vezi de ce.
+wi_like_app	Ca aplicația
+wi_spare	Pauză în Modul consum redus
+wi_how	Ține apăsat un loc liber pe ecranul principal, atinge Editați, apoi Adăugați un widget și caută SIA Remote. Mai târziu, ține apăsat widgetul și alege Editați widgetul: fiecare widget are propriile setări.
+wi_buttons	Butoanele funcționează fără să deschizi aplicația. Widgetul doar oprește realizările; pornirea lor rămâne în aplicație, pentru că acolo se întreabă întâi.
+wi_every_hint	Widgetul îți întreabă singur PC-ul, la fiecare 30 de minute dacă nu alegi altceva. Momentul exact îl hotărăște iOS. Cât timp aplicația este deschisă, ea dă numerele mai departe.
+wi_ready	Pregătit
+wi_unsure	Poate rămâne gol
+ch_title	Mesagerie
+ch_hint	Scrie de pe PC pe telefoane și înapoi, în doi sau în grup. Nimeni nu are nevoie de asta. E aici oricum.
+ch_empty	Nu ai încă cui să-i scrii. Asociază un telefon și deschide o dată mesageria pe el.
+ch_no_msgs	Încă nimic aici. Spune ceva istoric.
+ch_input	Mesaj
+ch_send	Trimite
+ch_secret	Strict secret
+ch_covered	Strict secret. Atinge ca să citești.
+ch_burn	Autodistrugere
+ch_burn_0	Niciodată
+ch_burn_10	10 secunde
+ch_burn_60	1 minut
+ch_burn_3600	1 oră
+ch_burn_86400	1 zi
+ch_day_7	7 zile
+ch_day_14	14 zile
+ch_day_30	30 de zile
+ch_day_90	90 de zile
+ch_day_365	1 an
+ch_waiting	Așteaptă
+ch_sent	Trimis
+ch_failed	Nelivrat
+ch_read	Citit
+ch_group_new	Grup nou
+ch_group_name	Numele grupului
+ch_group_edit	Editează grupul
+ch_group_left	Nu mai ești în acest grup.
+ch_group_owner	Doar dispozitivul care a creat grupul îl poate schimba sau unul care are aceleași setări ca dispozitivul acela.
+ch_delete_chat	Șterge conversația
+ch_delete_chat_ask	Ștergi această conversație pe acest dispozitiv? Ceilalți o păstrează pe a lor. Dintr-un grup ieși astfel.
+ch_delete_msg	Șterge mesajul
+ch_delete_msg_ask	Ștergi acest mesaj? Unul scris de tine dispare și de pe celelalte dispozitive.
+ch_copy	Copiază
+ch_you	Tu
+ch_gone	Acest dispozitiv nu mai este asociat. Conversația o poți citi în continuare.
+ch_no_rights	PC-ul nu lasă acest telefon să scrie.
+ch_number	Număr de siguranță
+ch_number_hint	Compară aceste cifre pe ambele dispozitive. Dacă sunt aceleași, nu stă nimeni la mijloc.
+ch_number_same	Numerele sunt aceleași
+ch_unchecked	Criptat, număr încă necomparat
+ch_checked	Criptat și comparat
+ch_key_new	%1$s prezintă o cheie nouă. După o reinstalare e normal, altfel e suspect. Nu se trimite nimic până nu ești de acord.
+ch_key_accept	Acceptă cheia nouă
+ch_safe	Ce este protejat
+ch_safe_1	Fiecare mesaj este sigilat pe dispozitivul care trimite și se deschide doar pe cele care primesc (HPKE cu X25519 și AES-256, semnat cu Ed25519). Nici Cloudflare nu îl poate citi, nici, între două telefoane, PC-ul de la mijloc.
+ch_safe_2	PC-ul vede cine cui scrie, când și cam cât. Cloudflare vede doar că trece ceva.
+ch_safe_3	Cheile scrisorilor sunt înlocuite regulat și aruncate. Ce înregistrează cineva azi nu mai poate fi deschis peste câteva săptămâni, nici măcar cu un dispozitiv furat.
+ch_safe_4	Neprotejate: un dispozitiv deblocat sau infectat, capturile de ecran, cineva care se uită peste umărul tău. Până compari numărul de siguranță, prima cheie este luată pe încredere. Viitoarele calculatoare cuantice ar putea deschide scrisori înregistrate.
+ch_safe_5	Niciun expert din afară nu a verificat această mesagerie. Pentru coduri de lansare adevărate folosește în continuare telefonul roșu.
+ch_off_pc	Mesageria este oprită pe PC.
+ch_missing	PC-ul nu oferă mesageria. Are nevoie de versiunea 2.5.8 sau mai nouă, de o conexiune criptată și de mesageria activată în setările lui.
+ch_note_one	Mesaj nou
+ch_note_from	Mesaj nou de la %1$s
+ch_note_many	Mesaje noi: %1$s
+ch_wipe	Distruge toate mesajele
+ch_wipe_ask	Ștergi toate mesajele de pe acest dispozitiv? Nu există cale de întoarcere, nici măcar pentru spioni.
+ch_earlier	Mesaje mai vechi
+chat_note	Notificare la mesaje noi
+chat_note_off	Niciuna
+chat_note_some	Doar că există unul
+chat_note_name	Cine a scris
+chat_note_full	Și textul
+chat_receipts	Spune-le celorlalți ce am citit
+chat_secret	Acoperă mesajele noi (strict secret)
+chat_burn	Mesajele noi se autodistrug după citire
+chat_key_days	Cheie nouă pentru scrisori după
+chat_keep_days	Șterge mesajele de pe acest dispozitiv după
+ch_sync	Aceleași setări pe toate dispozitivele
+ch_sync_hint	Schimbi o setare aici și se schimbă și pe celelalte, în mesagerie și în tot ce alegi mai jos. Aspectul, culorile, autentificările și folderele rămân mereu la fiecare dispozitiv. Între PC-ul tău și telefoanele lui este activat din start (recomandat); orice alt dispozitiv te întreabă o dată. La început se aplică setările dispozitivului pe care activezi asta. Necesită versiunea 2.9.7 peste tot.
+ch_sync_ask	„%1$s” vrea aceleași setări pe toate dispozitivele. Participi cu acest dispozitiv? Setările de aici se pot schimba, dar nu și aspectul.
+ch_sync_new	Acest telefon are acum aceleași setări ca PC-ul tău. Aspectul și culorile rămân aici cum sunt.
+ch_sync_ok	Bine, lasă așa
+ch_sync_undo	Anulează și nu participa
+chat_sync_pick	Alege ce se partajează
+chat_sync_pick_sub	Și vezi ce dispozitive participă
+ch_sync_yes	Participă
+ch_sync_no	Nu, mulțumesc
+ch_sync_in	Participă
+ch_sync_wait	Așteaptă acordul tău pe acel dispozitiv
+ch_sync_out	Nu participă
+ch_sync_invite	Întreabă
+chat_sync_what	Partajate din mesagerie
+chat_sync_more	Partajate din celelalte setări
+ch_sync_more	Pe lângă mesagerie, și celelalte setări pot fi acum la fel peste tot, de exemplu cele pentru istoricul modificărilor și actualizări. Dacă alt dispozitiv le partajează deja, se aplică aici setările lui.
+ch_sync_more_yes	Include celelalte setări
+ch_sync_need	Aceasta trece prin mesagerie. Deschide un PC cu mesageria pornită.
+ch_sync_groups	Schimbă grupurile de pe orice dispozitiv
+ch_sync_sent	Schimbarea merge la „%1$s”, unde a fost creat grupul, și se aplică de îndată ce o are dispozitivul acela.
+ch_safe_6	Cu aceleași setări pe toate dispozitivele, cele care participă își spun unul altuia setările, sigilate ca orice mesaj. Nimeni nu participă fără un da pe dispozitivul însuși. Cine participă poate schimba setările și pentru ceilalți, de exemplu când se șterg mesajele vechi.
+ch_day_1	1 zi
+ch_shut	Portcheiul nu dă acum cheia conversațiilor tale. Deblochează iPhone-ul și deschide din nou aplicația. Nu s-a pierdut nimic.
+chat_shots	Fără capturi de ecran ale conversațiilor
+chat_shade	Acoperă conversațiile în comutatorul de aplicații
+net_ask	Android întreabă înainte ca o aplicație să poată ajunge la dispozitivele din rețeaua ta de acasă. Fără această permisiune, aplicația nu îți găsește PC-ul acasă.
+net_state_offline	Fără internet de %s. Jocurile rulează mai departe.
+net_good	PC-ul a fost offline, dar totul este bine
+net_good_sub	Jocurile nici nu au observat.
+net_partly	PC-ul a fost offline, iar lui Steam i-a scăpat ceva
+net_partly_sub	Steam a clipit. Aplicația nu.
+net_unsure	PC-ul a fost offline, iar Steam tace în privința asta
+net_unsure_sub	Nu s-a putut verifica totul.
+net_off_for	Offline timp de %s
+net_li_games	Jocuri care au rulat mai departe: %s
+net_li_time_ok	Timpul de joc a ajuns la Steam
+net_li_time_wait	Timp de joc pe care Steam nu l-a raportat încă, jocuri: %s
+net_li_time_missing	Timp de joc care nu a ajuns, minute: %s
+net_li_time_unsure	Timp de joc care nu poate fi verificat, jocuri: %s
+net_li_time_short	Prea scurt ca să se măsoare timpul de joc
+net_li_time_nokey	Timp de joc neverificat: fără cheie Steam Web API
+net_li_ach_ok	Realizări care au ajuns: %s
+net_li_ach_wait	Realizări încă pe drum: %s
+net_li_ach_missing	Realizări care nu au ajuns: %s
+net_li_ach_unsure	Realizări care nu pot fi verificate: %s
+net_li_catch_up	Aplicația recuperează ce lipsește
+net_li_free	Free Packages a așteptat și continuă
+net_close	Totul în regulă
+net_checking	PC-ul a fost offline. Se compară cu Steam …
+net_title	Întrerupere de internet
+net_group	Internet și adrese IP
+net_read	Marchează ca citit
+net_hist	Întreruperi până acum
+net_hist_none	Nicio întrerupere notată încă.
+net_hist_count	Întreruperi
+net_hist_total	Offline în total
+net_hist_long	Cea mai lungă
+net_hist_off	PC-ul nu notează nimic momentan. Comutatorul este în setările programului de PC, la Cache.
+net_hist_all	Arată tot
+net_res_good	a ajuns tot
+net_res_partly	a lipsit ceva
+net_res_unsure	nu s-a putut verifica
+net_res_checking	încă se compară
+net_ip_title	Adrese IP
+net_ip_pc	PC
+net_ip_phone	Acest telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cablu de rețea
+net_ip_home	Rețeaua de acasă
+net_ip_mobile	Date mobile
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Alt adaptor
+net_ip_public	Pe internet
+net_ip_hint	„Pe internet” este adresa pe care o văd site-urile. Cu un VPN, ea îi aparține serverului VPN, nu conexiunii tale. Celelalte adrese există doar în rețeaua proprie. O atingere copiază o adresă.
+net_ip_none	negăsită
+net_ip_copied	Adresă copiată
+net_ip_ask	Caută adresa pe internet (întreabă Cloudflare)
+net_ip_share	Arată pe PC adresele acestui telefon
+net_old_pc	Programul de PC are nevoie pentru asta de v2.8.5 sau mai nou.
+pf_title	100 %% pierdut
+pf_hint	Un dezvoltator adaugă realizări la un joc terminat de tine demult, iar jocul alunecă pe tăcute sub 100 %%. Programul îți ține minte jocurile perfecte, le compară cu Steam și îți spune când se întâmplă asta. Cu o cheie Web API este întrebat chiar Steam; fără ea se citesc doar fișierele clientului Steam de pe acest PC, așa că unele schimbări apar târziu.
+pf_sum	La 100 %%: %1$s, pierdute: %2$s
+pf_none	Niciun joc nu și-a pierdut cei 100 %%. Dezvoltatorii se poartă frumos.
+pf_never	Neverificat încă. Prima verificare doar notează ce este azi la 100 %%; tot ce urmează este anunțat.
+pf_look	Verifică acum
+pf_looking	Se întreabă Steam despre jocurile tale perfecte …
+pf_net	Steam nu a răspuns. Se încearcă din nou mai târziu.
+pf_hidden	Steam nu arată deloc realizări deblocate. Este profilul privat? Nu s-a schimbat nimic.
+pf_unlock	Deblochează din nou
+pf_ask	Predai modului realizări: %1$s. Deblochează cu adevărat pe Steam realizările lipsă, imediat dacă rulează, altfel la următoarea pornire.
+pf_what_new	Realizări noi
+pf_what_gone	Resetat
+pf_what_old	Rămase dinainte de urmărire
+pf_state_back	Din nou 100 %% din %1$s
+pf_state_free	La modul realizări
+pf_state_wait	Așteaptă până la %1$s
+pf_state_hand	Te așteaptă pe tine
+pf_checked	Ultima verificare: %1$s
+pf_mute	Fără mesaje despre acest joc
+pf_unmute	Anunță-mă din nou despre acest joc
+pf_muted	amuțit
+hide_title	Jocuri ascunse
+hide_btn	Ascunde jocul
+hide_back	Arată din nou
+hide_back_all	Arată-le din nou pe toate
+hide_none	Niciun joc nu este ascuns.
+hide_count	Ascunse: %1$d
+hide_hint	Aceste jocuri lipsesc din liste. Rămân totuși în idle și contează, dacă setările PC-ului nu spun altceva.
+nw_title	Știri despre jocurile tale
+nw_game	Știri despre acest joc
+nw_look	Verifică acum
+nw_read_all	Marchează tot ca citit
+nw_unread	Doar necitite
+nw_stars	Doar jocuri cu stea
+nw_all	Tot
+nw_patch	Note de actualizare
+nw_news	Știri
+nw_press	Presă
+nw_web	Deschide pe Steam
+nw_star	Dă-i acestui joc o stea
+nw_unstar	Ia-i steaua
+nw_mark_read	Marchează ca citit
+nw_mark_unread	Marchează ca necitit
+nw_sum	Postări: %1$s, necitite: %2$s
+nw_progress	Jocuri întrebate până acum: %1$s din %2$s
+nw_reading	Se întreabă Steam: %1$s din %2$s …
+nw_empty	Nimic aici încă. O bibliotecă mare are nevoie de una sau două zile până s-a întrebat o dată despre fiecare joc. „Verifică acum” începe cu jocurile pe care le joci.
+nw_none	Steam nu are știri pentru acest joc.
+nw_loading	Se încarcă textul …
+nw_no_text	Nu există aici niciun text pentru această postare. Îl arată pagina de pe Steam.
+nw_cut	Postarea e mai lungă. Restul este pe Steam.
+nw_err_net	Steam nu poate fi contactat, se încearcă din nou mai târziu
+nw_err_busy	Steam nu dă momentan niciun răspuns, programul așteaptă o vreme
+nw_err_changed	Steam răspunde altfel decât era de așteptat
+sp_sale	Vânzarea inventarului
+sp_state	%1$s din %2$s puse la vânzare
+sp_next	următoarea peste %1$s
+sp_rest	ia o pauză, continuă peste %1$s
+sp_full	te așteaptă: %1$s oferte de confirmat în aplicația Steam, se continuă sub %2$s
+sp_held	pe pauză
+sp_left	mai sunt circa %1$s
+sp_hold	Pauză
+sp_go_on	Continuă
+sp_every	câte una la %1$s s
+sp_title	Viteză
+iv_title	Invizibil pentru prieteni
+iv_show	Arată-mă acum
+iv_hide	Ascunde-mă din nou
+iv_unsure	(Steam nu confirmă.)
+iv_st_idle	Pregătit: starea ta se schimbă de îndată ce ceva este în idle.
+iv_st_busy	Starea ta se schimbă …
+iv_st_hidden	Ascuns pentru prietenii tăi. Stare Steam: %1$s.
+iv_st_back	Cea veche revine peste %1$s s.
+iv_st_skip	Ești afișat până se termină această rulare. După aceea te ascunde din nou.
+iv_why_unknown	Steam nu spune starea ta actuală, așa că nu s-a ascuns nimic: nimeni nu ar putea să o pună la loc. Alege o stare fixă pentru după aceea.
+iv_why_refused	Steam nu a acceptat starea. Prietenii tăi ar putea vedea jocurile.
+iv_why_open	Steam nu a putut fi contactat pentru a-ți schimba starea. Prietenii tăi ar putea vedea jocurile.
+iv_why_stuck	Starea ta Steam nu a putut fi pusă la loc. Alege te rog tu %1$s în lista de prieteni.
+iv_s_invisible	Invizibil
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Plecat
+iv_s_busy	Ocupat
+pay_title	Prețuri plătite
+pay_hint	Citește de la Steam istoricul tău de cumpărări, ca prețul pe oră să se bazeze pe ce ai plătit cu adevărat. Are nevoie de autentificarea web (sessionid și steamLoginSecure). Programul doar citește: nu cumpără și nu returnează niciodată nimic, iar lista rămâne pe acest PC.
+pay_never	Istoricul cumpărărilor nu a fost citit încă.
+pay_look	Citește istoricul cumpărărilor
+pay_looking	Se citește istoricul cumpărărilor …
+pay_sum	%1$s cheltuiți · preț cunoscut pentru %2$s jocuri
+pay_refunded	%1$s rambursați
+pay_per_hour	%1$s pe oră jucată
+pay_unknown	%1$s nume neatribuite vreunui joc
+pay_err_login	Steam nu recunoaște autentificarea web. Te rog autentifică-te din nou la Setări (sessionid și steamLoginSecure).
+pay_err_page	Pagina Steam arată altfel decât era de așteptat. Cumpărările citite până acum rămân.
+pay_err_net	Steam nu a răspuns. Programul încearcă din nou mai târziu.
+pay_err_other	Autentificarea web aparține altui cont Steam decât această bibliotecă.
+pay_refundable	Rambursabil
+pay_state_until	Rambursare până la %1$s
+pay_state_back	Rambursat
+pay_state_unknown	Joc negăsit
+pay_state_none	Nu este jocul meu
+pay_state_extra	Extra pentru %1$s
+pay_kind_gift	Cadou pentru cineva
+pay_kind_ingame	Cumpărat într-un joc
+pay_checked	Ultima verificare: %1$s
+pay_phone	Ce ai cumpărat și cât a costat ajunge atunci de pe acest PC la acele telefoane, doar prin conexiunea criptată. Nu se citesc și nu se trimit date de plată.
+cw_title	Paznicul cartonașelor
+cw_next	Următoarea verificare: %1$s
+cw_soon	Prima verificare vine peste câteva minute.
+cw_none_new	Niciun cartonaș de schimb nou de la ultima verificare.
+cw_why_play	Pornește de îndată ce timpul de joc și realizările au terminat.
+cw_why_schedule	Așteaptă programul orar.
+cw_why_refund	Așteaptă: aceste jocuri mai pot fi rambursate.
+cw_why_few	Așteaptă până sunt disponibile %1$s cartonașe.
+cw_why_stopped	Oprit manual: aceste jocuri se odihnesc până apar alte cartonașe sau le pornești tu.
+cw_checked	Ultima verificare: %1$s
+cw_off	Oprit. Îl poți activa în setările de pe PC, la cartonașe de schimb.
+wp_sum	%1$s jocuri, %2$s la reducere, %3$s se potrivesc
+wp_until	până la %1$s
+wp_today	Azi: %1$s
+wp_low_ever	Cel mai mic preț din toate timpurile: %1$s
+wp_low_seen	Cel mai mic preț văzut din %1$s: %2$s
+wp_col_low	Cel mai mic
+wp_set	Preț dorit
+wp_most	Cel mult
+wp_cut	De la această reducere în %%
+wp_at_low	La cel mai mic preț al lui
+wp_mute	Nu îmi spune niciodată despre acest joc
+wp_own_hint	Ajunge una dintre ele, 0 înseamnă că nu contează. Un joc cu o dorință proprie nu mai urmează regulile pentru toate jocurile.
+wp_clear	Elimină dorința
+wp_silent	mut
+wp_show_all	Toate
+wp_show_sale	La reducere
+wp_show_fits	Se potrivește
+wp_show_own	Cu dorința mea
+wp_title	Listă de dorințe și alarmă de oferte
+wp_look	Verifică acum
+wp_looking	se încarcă lista de dorințe și prețurile …
+wp_err_net	Lista de dorințe nu a putut fi încărcată (rețea?).
+wp_err_empty	Lista de dorințe este goală sau privată – fă-o publică în Steam › Profil › Confidențialitate sau introdu o cheie Web API.
+wp_err_noid	Nu s-a găsit niciun SteamID64 – introdu-l la Setări.
+wp_checked	Ultima verificare: %1$s
+wp_phone	Lista vine de la PC-ul tău prin conexiunea criptată, iar telefonul nu păstrează nimic din ea. Nu se cumpără niciodată nimic.
+sv_title	Salvări
+sv_off	Copiile automate sunt oprite. Le poți porni în setările de pe PC.
+sv_show_all	Toate
+sv_show_auto	Automate
+sv_show_hand	Manuale
+sv_count	Copii de siguranță: %1$s, automate: %2$s
+sv_files	Fișiere: %1$s
+sv_none	Încă nu există copii de siguranță.
+sv_one	Fă acum o copie pentru acest joc
+sv_now	Copiază ce s-a schimbat
+sv_running	Se copiază salvările …
+sv_waits	Se așteaptă să joci ceva.
+sv_cannot	Pe acest sistem Steam nu spune ce joc rulează, așa că se fac copii de siguranță doar cu butonul.
+sv_result	Copiate: %1$s (%2$s), neschimbate: %3$s
+sv_problems	probleme: %1$s
+sv_tag_auto	Automat
+sv_tag_manual	Copie de siguranță
+sv_tag_before	Înainte de restaurare
+sv_err_nosteam	Folderul Steam nu a fost găsit.
+sv_playing	Rulează un joc. Salvările lui sunt copiate când termini de jucat.
+sv_err_failed	Copiile de siguranță nu au putut fi citite sau scrise. Jurnalul de pe PC spune de ce.
+sv_phone	De la PC-ul tău vin doar nume, date și mărimi, mereu prin conexiunea criptată, niciodată un fișier. O copie se pune la loc chiar pe PC.
+sl_title	Nivel Steam
+sl_goal	Obiectiv
+sl_goal_next	Următorul nivel
+sl_goal_ten	Următoarea zece rotundă (vitrină nouă)
+sl_goal_own	Un nivel ales de mine
+sl_own	Obiectivul meu: nivelul
+sl_look	Întreabă Steam acum
+sl_prices	Caută seturi mai ieftine
+sl_reading	Steam este întrebat despre nivelul tău …
+sl_now	Nivelul %1$s · %2$s XP
+sl_left	%1$s XP până la nivelul %2$s
+sl_pace	+%1$s XP în %2$s zile
+sl_when	în ritmul acesta, nivelul %1$s pe %2$s
+sl_gives	Nivelul %1$s înseamnă: %2$s locuri în plus pe lista de prieteni față de nivelul 0, vitrine: %3$s, pachete cu cartonașe cu %4$s %% mai des.
+sl_from	%1$s insigne: %2$s XP din cartonașe, %3$s XP din cartonașe înfoliate, %4$s XP din tot restul
+sl_rare	Cea mai rară insignă a ta: %1$s, deținută de %2$s oameni
+sl_need	Niveluri de insignă care lipsesc până la nivelul %1$s: %2$s
+sl_reached	Nivelul %1$s este atins.
+sl_plan	În listă: %1$s, din care %2$s fără să cumperi nimic. Cost: %3$s. Asta duce la nivelul %4$s.
+sl_held	Limita ta de cheltuieli încheie lista aici.
+sl_opened	Seturi a căror pagină Steam a fost deschisă: %1$s. Sunt citite din nou înainte de următoarea cumpărare, ca să nu cumperi nimic de două ori.
+sl_unknown	Seturi fără preț cunoscut: %1$s. Unul dintre ele ar putea fi mai ieftin.
+sl_first	Cartonașele tale nu au fost citite încă. „Caută seturi mai ieftine” face asta.
+sl_login	Drumul cu cartonașe are nevoie de autentificarea ta pe site-ul Steam, pe PC (fila Pachete gratuite).
+sl_free	nimic de cumpărat, fă-o la Steam
+sl_old	prețul este vechi
+sl_ask	Încă nu se cunosc prețuri. „Caută seturi mai ieftine” le aduce.
+sl_none	Acum nu există nicio insignă căreia să îi lipsească doar cartonașe. Insignele terminate (nivelul cel mai înalt, de obicei 5) nu pot merge mai departe. Un joc nou cu cartonașe de schimb deschide un drum nou.
+sl_out_dear	Mai scumpe decât limita ta pentru un nivel de insignă: %1$s.
+sl_out_drops	Lăsate deoparte, pentru că din aceste jocuri încă mai cad cartonașe gratuite: %1$s. Adună-le întâi pe acelea sau oprește în setări „Lasă deoparte jocurile din care mai cad cartonașe gratuite”.
+sl_out_foil	Insigne înfoliate, oprite în setări: %1$s.
+sl_out_level	Încheiate de limita ta de nivel pentru insigne din setări: %1$s.
+sl_out_sale	Acum nu sunt la vânzare destule cartonașe de-ale lor: %1$s. Verifică din nou mai târziu.
+sl_out_skipped	Lăsate deoparte de tine: %1$s.
+sl_err_noid	Nu se știe al cui este acest cont Steam. Introdu SteamID64-ul tău (Setări → Cont).
+sl_err_key	Steam nu acceptă cheia Web API.
+sl_err_net	Steam nu a răspuns. Programul încearcă din nou mai târziu.
+sl_err_private	Steam nu arată insigne pentru acest cont. Profilul trebuie să fie public.
+sl_err_nokey	Pentru asta e nevoie de cheia ta Steam Web API (Setări → Cont).
+ck_title	Verificare Steam
+ck_hint	Steam își reconstruiește uneori paginile fără o vorbă, iar atunci ceva în acest program rămâne gol. Verificarea îi pune lui Steam toate întrebările pe care programul le pune vreodată și îți spune care răspuns s-a schimbat. Doar citește: nu se cumpără, nu se vinde și nu se revendică nimic.
+ck_look	Verifică acum
+ck_copy	Copiază raportul
+ck_running	Steam este întrebat …
+ck_step	Întrebarea %1$s din %2$s: %3$s
+ck_sum_good	%1$s din %2$s răspunsuri sunt cum trebuie
+ck_sum_changed	altfel: %1$s
+ck_sum_trouble	fără un răspuns folositor: %1$s
+ck_sum_skipped	neîntrebate: %1$s
+ck_col_uses	Ce are nevoie de asta
+ck_col_good	Ultima dată în regulă
+ck_slow_tag	lent
+ck_s_new	Neîntrebat încă
+ck_p_price	Prețuri din magazin
+ck_p_search	Căutarea jocurilor gratuite
+ck_p_market	Prețuri de pe piață
+ck_p_library	Jocurile tale și orele lor
+ck_p_level	Nivelul și insignele tale
+ck_p_friends	Lista ta de prieteni
+ck_p_history	Istoricul tău de cumpărături
+ck_p_badges	Pagina ta de insigne cu cartonașele care mai cad
+ck_s_ok	Cum trebuie
+ck_s_changed	Steam răspunde altfel
+ck_s_down	Steam are o defecțiune
+ck_w_changed	Probabil că Steam a reconstruit ceva. Ce are nevoie de acest răspuns poate rămâne gol până la o actualizare a programului. Raportul copiat ajută la reparație.
+ck_w_down	Defecțiunea este la Steam. Mai ales marțea, Steam își întreține serverele.
+ck_g_public	Deschis pentru toți
+ck_g_key	Cu cheia ta Web API
+ck_g_login	Cu autentificarea ta pe site-ul Steam
+ck_at	Ultima verificare: %1$s
+ck_phone	Pagina arată doar ce răspunsuri sunt cum trebuie, niciodată ce scrie în ele.
+sh_title	Capturi de ecran
+sh_off	Copierea automată este oprită. O poți porni în setările de pe PC.
+sh_show_all	Toate
+sh_show_open	Necopiate încă
+sh_show_saved	Copiate
+sh_count	În Steam: %1$s, copiate: %2$s
+sh_kept	Șterse în Steam, dar încă păstrate în copie: %1$s
+sh_none	Încă nu există capturi de ecran. În joc, Steam face una cu F12.
+sh_now	Copiază acum imaginile noi
+sh_running	Se copiază capturile de ecran …
+sh_result	Copiate: %1$s (%2$s)
+sh_problems	probleme: %1$s
+sh_sum	Capturi de ecran în Steam: %1$s, copiate: %2$s
+sh_err_nosteam	Folderul Steam nu a fost găsit.
+sh_err_account	Nu este clar cărui cont Steam îi aparțin imaginile. Te rog introdu SteamID-ul tău în setări.
+sh_on	PC-ul tău copiază singur capturile noi.
+sh_err_full	Unitatea pentru copii este aproape plină, așa că nu se mai copiază nimic.
+sh_err_failed	Capturile de ecran nu au putut fi copiate. Jurnalul de pe PC spune de ce.
+sh_phone	De la PC-ul tău vin doar nume, numere, date și mărimi. Imaginile mici pot fi permise pe PC, la „Telecomandă de pe telefon”.
+sh_phone_pics	De la PC-ul tău vin doar imagini mici, prin conexiunea criptată, iar acest telefon nu le păstrează. Cele mari rămân pe PC.
+sh_no_pics	PC-ul tău ține imaginile pentru el. Le poți permite pe cele mici acolo, la „Telecomandă de pe telefon”.
+rm_title	Fă loc
+rm_look	Verifică acum
+rm_reading	Se citesc jocurile instalate …
+rm_all_drives	Toate unitățile
+rm_drive	%1$s: %2$s liberi din %3$s
+rm_need	lipsesc %1$s până la %2$s
+rm_fine	nu trebuie să plece nimic, %1$s ar trebui să fie liberi
+rm_left	resturi: %1$s
+rm_picks	jocuri marcate: %1$s (%2$s)
+rm_short	mai sunt prea puțini cu %1$s
+rm_pick	Ar putea pleca
+rm_never	Nu propune niciodată
+rm_again	Propune din nou
+rm_played	Ultimul joc adevărat
+rm_hours	Ore proprii
+rm_backup	Copia salvării
+rm_backup_none	niciuna
+rm_date_lately	în ultimele 2 săptămâni
+rm_date_idled	necunoscut, ținut în idle de atunci
+rm_date_none	niciodată, din câte se știe
+rm_err_nosteam	Folderul Steam nu a fost găsit.
+rm_err_stopped	Neverificat încă.
+rm_show_picks	Propuneri
+rm_show_could	Tot ce ar putea pleca
+rm_show_all	Toate jocurile instalate
+rm_keep_tool	Rămâne: are Steam nevoie de el
+rm_keep_running	Rămâne: rulează
+rm_keep_updating	Rămâne: se actualizează
+rm_keep_never	Rămâne: așa ai spus tu
+rm_keep_recent	Rămâne: jucat nu demult
+rm_keep_fresh	Rămâne: nou, încă neîncercat
+rm_keep_hours	Rămâne: multe ore proprii
+rm_keep_small	Rămâne: prea mic ca să ajute
+rm_on	PC-ul tău își urmărește unitățile.
+rm_off	PC-ul tău nu își urmărește unitățile. Poți porni asta în setările lui.
+rm_err_failed	Unitățile nu au putut fi citite. Jurnalul de pe PC spune de ce.
+rm_phone	PC-ul tău trimite numele unităților, spațiul liber și numele, mărimea, orele proprii, ultimul joc și copia salvării pentru fiecare joc. Fără foldere, iar acest telefon nu păstrează nimic. Jocurile se dezinstalează doar la PC, de către Steam.
+dy_title	Jurnal de joc
+dy_look	Recalculează orele reale
+dy_reading	Se calculează orele reale …
+dy_failed	Orele bibliotecii tale nu sunt încă aici. Încarcă lista de jocuri pe PC, apoi uită-te din nou.
+dy_off	Jurnalul este dezactivat, nu se notează nimic.
+dy_watch	Pe acest sistem Steam nu spune ce joc rulează, așa că nu se pot nota sesiuni. Orele reale ale bibliotecii funcționează totuși.
+dy_now	Rulează acum: %1$s, din %2$s (%3$s)
+dy_since	Jurnalul a început la %1$s.
+dy_empty	Nu ai jucat nimic tu însuți în acest timp.
+dy_sum	Jucat chiar de tine: %1$s
+dy_days	zile în care ai jucat: %1$s
+dy_most	cea mai lungă sesiune: %1$s
+dy_before	aceeași perioadă înainte: %1$s
+dy_library	Toată biblioteca ta: Steam spune %1$s h, din care %2$s h au fost în idle, rămân %3$s h jucate cu adevărat.
+dy_unknown	Idle-ul dinainte de %1$s nu este cunoscut și contează ca jucat.
+dy_sessions	Sesiuni
+dy_longest	Cea mai lungă sesiune
+dy_last	Jucat ultima dată
+dy_own	Ore reale în total
+dy_idled	Din care în idle
+dy_steam	Ore pe Steam
+dy_played	Jucat
+dy_period_today	Azi
+dy_period_week	7 zile
+dy_period_month	30 de zile
+dy_period_year	Un an
+dy_period_all	Tot
+dy_show_games	Jocuri
+dy_show_days	Zile
+dy_show_sessions	Sesiuni
+dy_show_library	Orele reale ale bibliotecii
+dy_phone	PC-ul tău trimite când ai jucat ce joc și cât timp, și orele bibliotecii tale. Acest telefon nu păstrează nimic. Sesiunile pot fi șterse doar pe PC.
+tr_title	Vitrină cu trofee
+tr_points	Cele mai rare realizări din toată biblioteca ta. Steam spune câți la sută din jucători o au pe fiecare. Cu cât este mai rară, cu atât mai multe puncte: 1 punct dacă o au toți, 100 de puncte la 1 %%, 1000 de puncte de la 0,1 %% în jos.
+tr_look	Întreabă Steam acum
+tr_reading	Steam este întrebat …
+tr_progress	Steam este întrebat: %1$s din %2$s jocuri
+tr_at	Stare: %1$s.
+tr_never	Steam nu a fost întrebat încă.
+tr_sum	Realizări: %1$s · puncte: %2$s · jocuri: %3$s · dintre ele la 100 %%: %4$s
+tr_first	până la %1$s
+tr_step	%1$s–%2$s
+tr_left_out	Jocuri lăsate deoparte prin opțiuni: %1$s
+tr_empty	Încă nu este nimic aici.
+tr_own	Doar jocuri fără ajutorul acestui program
+tr_own_hint	Lasă deoparte orice joc în care a rulat vreodată modul realizări sau pe care l-a terminat, atât cât își amintește acest program.
+tr_rare	Rare (până la 5 %%)
+tr_rarest	Cea mai rară
+tr_col_points	Puncte
+tr_show_rarest	Cele mai rare realizări
+tr_show_games	Jocuri
+tr_show_news	Adăugate de curând
+tr_err_nokey	Pentru asta e nevoie de cheia ta Steam Web API (Setări → Cont).
+tr_err_noid	Nu se știe al cui este acest cont Steam. Introdu SteamID64-ul tău (Setări → Cont).
+tr_err_nogames	Biblioteca nu a fost încărcată încă.
+tr_err_key	Steam nu acceptă cheia Web API.
+tr_err_net	Steam nu a răspuns. Programul încearcă din nou mai târziu.
+tr_err_limit	Steam a primit deocamdată destule întrebări. Se poate continua peste 15 minute.
+tr_err_changed	Steam răspunde, dar nu mai spune cât de rare sunt realizările.
+tr_err_private	Steam nu arată realizări. Pune „Detalii despre joc” pe Public în setările tale de confidențialitate Steam.
+tr_phone	PC-ul tău întreabă Steam și trimite lista. Acest telefon nu păstrează nimic.
+pl_title	Mormanul rușinii
+pl_look	Calculează din nou
+pl_reading	Se numără mormanul …
+pl_failed	Orele bibliotecii tale nu sunt încă aici. Încarcă lista de jocuri pe PC, apoi uită-te din nou.
+pl_empty	Mormanul este gol. Fie ai terminat, fie nu numeri cinstit.
+pl_sum	Jocuri în morman: %1$s, timp rămas: %2$s
+pl_unknown	fără timp cunoscut: %1$s
+pl_pace	la %1$s h pe săptămână durează %2$s
+pl_never	în ritmul tău actual: niciodată
+pl_trend	din %1$s: %2$s jocuri
+pl_share	Terminat: %1$s %%
+pl_no_times	Încă nu se cunosc timpi de parcurgere. Introdu o cheie IGDB gratuită în setările bibliotecii sau dă clic dreapta pe un joc ca să îi scrii timpul.
+pl_order	Ordine: %1$s. Poate fi schimbată în setări.
+pl_own	Ore proprii
+pl_need	Timp de parcurgere
+pl_left	Timp rămas
+pl_played	Ultimul joc adevărat
+pl_mark	Setează starea …
+pl_date_lately	în ultimele 2 săptămâni
+pl_date_idled	necunoscut, ținut în idle de atunci
+pl_date_none	niciodată, din câte se știe
+pl_order_near	Întâi cele mai avansate
+pl_order_short	Întâi cel mai puțin timp rămas
+pl_order_old	Întâi cele care așteaptă de cel mai mult timp
+pl_order_long	Întâi cel mai mult timp rămas
+pl_show_next	Ce să termini în continuare
+pl_show_all	Toate jocurile
+pl_state_new	Niciodată atins
+pl_state_going	În curs
+pl_state_stalled	Lăsat baltă
+pl_state_done	Terminat
+pl_state_full	Stăpânit
+pl_state_dropped	Abandonat
+pl_state_endless	Nu se termină niciodată
+pl_state_auto	Hotărăște automat
+pl_phone	PC-ul tău trimite ce jocuri nu ai atins sau nu ai terminat niciodată și cât ar dura. Acest telefon nu păstrează nimic.
+dn_title	Descărcări Steam
+dn_look	Verifică acum
+dn_failed	Fișierele de descărcare ale Steam nu au putut fi citite.
+dn_none	Totul este la zi, Steam nu are nimic de descărcat.
+dn_open	Rămase: %1$s
+dn_of	%1$s din %2$s
+dn_left	mai sunt %1$s
+dn_off	Nimeni nu e cu ochii pe descărcări; asta este dezactivat în setări.
+dn_wait	Face loc descărcărilor Steam
+dn_way_on	Idle-ul face loc.
+dn_way_until	Cel târziu până la %1$s.
+dn_way_now	Fă loc acum
+dn_way_stop	Continuă idle-ul
+dn_held_now	Steam așteaptă, pentru că rulează ceva.
+dn_rule_yes	Steam are voie să descarce în timp ce rulează un joc.
+dn_rule_no	Steam nu descarcă în timp ce rulează un joc. Îi poți permite în Steam, la Setări, Descărcări.
+dn_rule_hours	Actualizări doar între %1$s și %2$s.
+dn_rule_limit	Limitat la %1$s în Steam.
+dn_done_sum	Terminate: %1$s · %2$s în total · cea mai mare: %3$s (%4$s)
+dn_done_none	De când există această listă nu s-a terminat încă nimic.
+dn_state_running	Se descarcă
+dn_state_unpacking	Se instalează
+dn_state_held	Reținut: rulează ceva
+dn_state_waiting	Așteaptă
+dn_state_paused	Pe pauză în Steam
+dn_planned	Planificat de Steam pentru %1$s
+dn_install	Nou
+dn_update	Actualizare
+dn_phone	PC-ul tău trimite numele și mărimile a ceea ce Steam încarcă și a încărcat. Acest telefon nu păstrează nimic.
+go_title	Nu mai sunt de vânzare
+go_hint	Jocuri de-ale tale care au dispărut din magazinul Steam. Le păstrezi și poți juca mai departe, dar nimeni altcineva nu le mai poate cumpăra acolo. Steam nu spune când s-a întâmplat, așa că data este ziua în care programul a observat.
+go_look	Întreabă Steam acum
+go_reading	Steam este întrebat …
+go_progress	Steam este întrebat: %1$s din %2$s jocuri
+go_at	Stare: %1$s.
+go_never	Steam nu a fost întrebat încă.
+go_empty	Încă nu este nimic aici.
+go_sum	Nu mai sunt de vânzare: %1$s din %2$s jocuri.
+go_waiting	Lipsesc acum, hotărăște o a doua verificare: %1$s.
+go_since	Din
+go_before	înainte de %1$s
+go_wish	pe lista ta de dorințe
+go_show_all	Toate
+go_show_news	Observate recent
+go_state_unsold	Nu se mai vinde
+go_state_page	Pagina din magazin a dispărut
+go_state_region	Nu în țara ta
+go_state_back	Din nou de vânzare
+go_err_nogames	Biblioteca nu a fost încărcată încă.
+go_err_net	Steam nu a răspuns. Programul încearcă din nou mai târziu.
+go_err_limit	Steam a primit deocamdată destule întrebări. Se poate continua peste 15 minute.
+go_err_changed	Magazinul Steam nu spune acum aproape nimic despre jocurile tale sau spune că cele mai multe au dispărut. Foarte probabil este doar un sughiț, așa că nu s-a notat nimic.
+go_phone	PC-ul tău întreabă Steam și trimite lista. Acest telefon nu păstrează nimic.
+ad_title	DLC-urile jocurilor tale
+ad_hint	Arată ce DLC-uri lipsesc din jocurile tale, cât costă azi și care sunt la ofertă. Programul nu cumpără niciodată nimic; doar deschide pagina din magazin.
+ad_progress	Steam este întrebat: %1$s din %2$s jocuri și DLC-uri
+ad_sum	DLC-uri lipsă: %1$s în %2$s jocuri, dintre ele %3$s la reducere.
+ad_sum_cost	Toate la un loc: %1$s.
+ad_sum_save	Toate la un loc: %1$s în loc de %2$s.
+ad_unsure	Acest PC nu știe ce DLC-uri ai, pentru că lipsește lista de licențe a Steam. Așa că lista numește și unele pe care le ai.
+ad_show_all	Toate cele lipsă
+ad_show_sale	La ofertă
+ad_show_free	Gratuit
+ad_show_news	Nou
+ad_show_games	Jocuri
+ad_state_free	gratuit
+ad_state_soon	anunțat
+ad_state_off	nu poate fi cumpărat
+ad_have	%1$s din %2$s
+ad_left	Lipsesc
+ad_err_changed	Magazinul Steam nu spune acum aproape nimic despre DLC-uri. Cel mai probabil e doar un sughiț, așa că rămâne ultima listă cunoscută.
+ln_title	Opțiuni de lansare
+ln_hint	Opțiunile de lansare Steam ale tuturor jocurilor tale într-o singură listă, de citit, schimbat și recuperat. Există doar pe acest PC, așa că un PC nou începe fără ele. Steam scrie singur acel fișier când se închide, așa că o modificare așteaptă până când Steam este închis.
+ln_phone	Doar de citit: opțiunile de lansare pot porni orice program, așa că se schimbă numai pe PC. Parolele și cheile din ele sunt acoperite cu negru, jocurile ascunse rămân pe dinafară.
+ln_look	Recitește
+ln_reading	Se citește fișierul Steam …
+ln_at	Stare: %1$s.
+ln_never	Fișierul Steam nu a fost citit încă.
+ln_empty	Niciun joc în această listă.
+ln_sum	%1$s din %2$s jocuri au opțiuni de lansare
+ln_waits	Modificări în așteptare: %1$s. Se scriu imediat ce Steam este închis.
+ln_waits_hand	Modificări în așteptare: %1$s. Închide Steam, apoi apasă „Scrie acum”.
+ln_will	va fi: %1$s
+ln_will_none	va fi eliminat
+ln_show_set	Cu opțiuni de lansare
+ln_show_planned	În așteptare
+ln_show_odd	Pare ciudat
+ln_hint_quote	o ghilimea a rămas deschisă
+ln_hint_twice	un cuvânt apare de două ori
+ln_hint_command	lipsește %%command%%
+ln_hint_linux	merge doar pe Linux
+ln_err_nosteam	Folderul Steam nu a fost găsit.
+ln_err_noaccount	Nimeni nu s-a autentificat încă în Steam pe acest PC.
+ln_err_nofile	Fișierul Steam cu opțiunile de lansare lipsește sau nu poate fi citit.
+ln_err_changed	Fișierul Steam arată altfel decât era de așteptat. A fost lăsat neatins.
+ln_err_write	Fișierul Steam nu a putut fi scris. Este neschimbat, modificarea așteaptă în continuare.
+ln_err_running	Steam încă rulează. Închide-l întâi, altfel ar suprascrie modificarea.
+pn_title	Număr de jucători
+pn_hint	Câți oameni din toată lumea joacă jocurile tale chiar în această clipă. Steam spune mereu doar numărul actual. Ce este obișnuit și maximul vin din notele acestui program, așa că devin mai bune pe zi ce trece.
+pn_look	Întreabă Steam acum
+pn_reading	Steam este întrebat …
+pn_progress	Steam este întrebat: %1$s din %2$s jocuri
+pn_at	Stare: %1$s.
+pn_never	Steam nu a fost întrebat încă.
+pn_empty	Încă nu este nimic aici.
+pn_sum	Jucători chiar acum: %1$s în %2$s dintre jocurile tale.
+pn_sum_empty	Jocuri fără niciun suflet: %1$s.
+pn_sum_alone	Jocuri în care PC-ul tău este toată comunitatea: %1$s.
+pn_waiting	Departe de obișnuit, hotărăște o a doua verificare: %1$s.
+pn_usual	Obișnuit
+pn_peak	Maximul văzut
+pn_show_all	Toate
+pn_show_news	Observate recent
+pn_state_crowd	Aglomerat
+pn_state_alive	Viu
+pn_state_tiny	Aproape nimeni
+pn_state_alone	Doar tu
+pn_state_empty	Nimeni
+pn_state_unknown	Steam nu îl numără
+pn_state_wake	Se trezește
+pn_state_fall	Adoarme
+pn_err_nogames	Biblioteca nu a fost încărcată încă.
+pn_err_net	Steam nu a răspuns. Programul încearcă din nou mai târziu.
+pn_err_limit	Steam a primit deocamdată destule întrebări. Se poate continua peste 15 minute.
+pn_err_changed	Steam a răspuns într-un fel pe care acest program nu îl înțelege. Încearcă din nou mai târziu.
+pn_phone	PC-ul tău întreabă Steam și trimite lista. Acest telefon nu păstrează nimic.
+cf_title	Salvări în Steam Cloud
+cf_hint	Multe jocuri își păstrează salvările pe serverele Steam. Aici vezi care, câte fișiere și cât de mari, chiar și pentru jocuri neinstalate. Programul poate pune copii ale lor într-un folder de pe acest PC. Doar citește: nimic din cloud nu este schimbat, șters sau încărcat.
+cf_sum	În cloud: %1$s jocuri, %2$s fișiere, %3$s. Cu copie actuală: %4$s.
+cf_progress	Se copiază: %1$s din %2$s jocuri. %3$s
+cf_now	Copiază acum fișierele noi
+cf_these	Copiază fișierele acestui joc
+cf_copy	Copie
+cf_none	încă niciuna
+cf_new	%1$s, schimbat de atunci
+cf_show_all	Toate jocurile
+cf_show_open	Fără o copie actuală
+cf_show_absent	Neinstalate
+cf_show_gone	Doar în copiile mele
+cf_err_page	Pagina Steam arată altfel decât era de așteptat. Nu s-a schimbat nimic.
+cf_err_failed	Ceva nu a mers la copierea din Steam Cloud. Detaliile sunt în jurnalul de pe PC.
+cf_phone	Telefoanele văd jocurile cu numărul și dimensiunea fișierelor, niciodată numele sau conținutul lor. Copiile merg mereu pe PC. Jocurile ascunse rămân afară.
+jo_title	Notițe despre jocuri
+jo_hint	Notează unde te-ai oprit, dă-i jocului o notă și spune dacă l-ai terminat. Notițele rămân în folderul acestui program și nu sunt trimise niciodată la Steam.
+jo_empty	Încă nu sunt notițe. Alege „Toate”, ia un joc și scrie prima.
+jo_sum	Jocuri cu notiță: %1$s
+jo_sum_rated	notate: %1$s, în medie %2$s
+jo_show_noted	Cu notiță
+jo_show_pinned	Fixat
+jo_show_rated	Cu notă
+jo_show_open	Terminat, încă fără notă
+jo_text	Unde te-ai oprit? Ce vrei să faci mai departe?
+jo_no_rating	Fără notă
+jo_pin	Fixează sus
+jo_date	Inserează data
+jo_clear	Șterge notița și nota
+jo_letters	%1$s din %2$s caractere
+jo_show_all	Toate
+jo_note	Notiță
+jo_rating	Notă
+jo_at	Modificat
+jo_state	Stare
+jo_auto	Hotărăște automat
+jo_phone	Notițele tale sunt pe PC-ul tău. Acest telefon le arată și nu păstrează niciuna.
+jo_failed	PC-ul nu a salvat asta. Textul tău este încă aici: copiază-l înainte să deschizi din nou notița.
+jo_demo_1	M-am oprit la podul cu cei doi paznici. Urmează: de găsit cheia din pivniță.
+jo_demo_2	Salvează înainte de șef. Vorbesc serios.
+jo_demo_3	Terminat. Finalul n-are niciun sens, caprele au fost grozave.
+os_title	Jocuri din alte magazine
+os_hint	Arată ce ai la Epic, GOG, Amazon și altele, și ce din acestea ai și pe Steam sau vrei încă să cumperi acolo. Citește doar fișierele launcherelor de pe acest PC: fără autentificare, fără internet și nimic nu se schimbă acolo.
+os_look	Citește din nou acum
+os_reading	Se citesc fișierele launcherelor …
+os_at	Stare: %1$s.
+os_never	Încă nu s-a citit nimic.
+os_failed	Citirea a eșuat. Lista veche rămâne.
+os_empty	Încă nu este nimic aici.
+os_sum	%1$s jocuri din alte magazine, dintre ele %2$s și pe Steam, %3$s pe lista ta de dorințe Steam.
+os_library	în biblioteca ta
+os_wish	pe lista ta de dorințe
+os_maybe	probabil %1$s
+os_here	Instalat
+os_show_all	Toate
+os_show_steam	Și pe Steam
+os_show_wish	Pe lista de dorințe Steam
+os_show_only	Doar în alte magazine
+os_show_twice	În mai multe alte magazine
+os_show_here	Instalate
+os_state_ok	%1$s jocuri
+os_state_missing	negăsit pe acest PC
+os_state_broken	nu poate fi citit acum, %1$s jocuri de data trecută
+os_phone	PC-ul tău citește fișierele și trimite lista. Acest telefon nu păstrează nimic.
+cp_title	Programe pentru jocurile tale
+cp_hint	Înregistrare, chat vocal, un manager de moduri: aceste programe pornesc când joci cu adevărat un joc și se închid din nou când ai terminat. Jocurile aflate doar în idle nu contează. Se închide doar ce a fost pornit de aici.
+cp_no_watch	Pe acest sistem Steam nu spune ce joc rulează, așa că nimic nu pornește singur. Poți porni în continuare programele manual.
+cp_paused	Dezactivat în setări: nimic nu pornește singur.
+cp_more	și încă %1$s
+cp_games_but	Toate jocurile, în afară de %1$s
+cp_games_none	Niciun joc ales încă
+cp_after	%1$s s mai târziu
+cp_state_running	rulează
+cp_state_ready	gata
+cp_state_off	oprit
+cp_when_start	Odată cu jocul
+cp_when_stop	După joc
+cp_end_leave	Lasă-l deschis
+cp_end_close	Închide-l politicos
+cp_end_force	Închide-l, la nevoie forțat
+cp_what_started	pornit
+cp_what_there	rula deja
+cp_what_closed	închis
+cp_what_forced	închis forțat
+cp_what_stays	nu a vrut să se închidă
+cp_what_missing	fișierul sau folderul nu a fost găsit
+cp_what_denied	sistemul nu permite
+cp_what_admin	cere drepturi de administrator
+cp_what_args	opțiunile de pornire au o ghilimea care nu se închide
+cp_what_broken	nu a pornit
+cp_games_all	Toate jocurile
+cp_past	Istoric
+cp_state_waiting	așteaptă
+cp_state_failed	nu a pornit
+cp_empty	Încă niciun program. Se adaugă pe PC, la „Programe pentru jocurile tale”.
+cp_phone	Fișierele și folderele rămân pe PC-ul tău. Acest telefon poate activa sau dezactiva un program, dar nu îl poate porni.
+mo_title	Moduri din Atelier
+mo_hint	Care dintre modurile tale au o actualizare și care au dispărut din Atelier. Când un mod dispare de acolo, Steam îl șterge mai devreme sau mai târziu și de pe acest PC. Programul poate pune înainte copii ale modurilor tale într-un folder. Copiază doar ce a descărcat deja Steam și nu schimbă nimic în folderele Steam.
+mo_sum	Pe acest PC: %1$s moduri pentru %2$s jocuri, %3$s. Dispărute din Atelier: %4$s. Cu copie la zi: %5$s.
+mo_progress	Se copiază: %1$s din %2$s moduri. %3$s
+mo_now	Copiază acum modurile noi
+mo_this	Copiază acest mod
+mo_web	Pagina din Atelier
+mo_none	Niciun mod din Atelier pe acest PC. Unele jocuri mai vechi le țin într-un folder propriu, iar pe acelea programul nu le vede.
+mo_show_all	Toate modurile
+mo_show_gone	Dispărute
+mo_show_waits	Actualizarea nu este încă aici
+mo_show_fresh	Actualizate recent
+mo_show_since	Schimbate de când ai jucat ultima dată
+mo_show_left	Doar în copiile mele
+mo_state_gone	dispărut
+mo_state_unsure	de negăsit acum
+mo_state_lost	dispărut, și de pe acest PC
+mo_state_waits	actualizarea există, dar nu este încă aici
+mo_state_fresh	actualizat recent
+mo_state_unknown	neîntrebat încă
+mo_state_ok	la zi
+mo_state_left	nu mai ești abonat
+mo_err_page	Răspunsul Steam arată altfel decât era de așteptat. Nu s-a schimbat nimic.
+mo_err_doubt	Steam spune că toate modurile tale au dispărut dintr-o dată. Cel mai probabil este un sughiț, așa că lista rămâne cum era.
+mo_err_nosteam	Folderul Steam nu a fost găsit.
+mo_err_failed	Ceva nu a mers la copierea modurilor. Detaliile sunt în jurnalul de pe PC.
+mo_phone	Telefoanele văd modurile cu starea și mărimea lor, niciodată un folder de pe acest PC. Copiile ajung mereu pe PC. Jocurile ascunse rămân ascunse.
+road_title	Telecomanda de telefon pe drum (fără VPN)
+road_hint	Acasă, aplicația vorbește direct cu PC-ul. Pe drum folosește cutia poștală din propriul tău cont Cloudflare; doar acest telefon și PC-ul pot citi ce trece prin ea.
+road_auto	Alege singură (recomandat)
+road_home	Doar direct (rețeaua de acasă sau VPN)
+road_only	Doar prin cutia poștală
+road_none	Neconfigurat încă pe PC: Setări → „Acasă și pe drum”.
+road_ready	Acest telefon știe drumul și poate pleca de acasă.
+road_direct	Conectat direct.
+road_relay	Conectat prin cutia ta poștală.
+road_offline	Cutia poștală răspunde, dar PC-ul nu. Este oprit sau nu are internet.
+road_key	PC-ul are un cod de asociere nou. Deschide aplicația o dată acasă sau asociază din nou PC-ul.
+road_limit	Limita zilnică gratuită a cutiei tale poștale s-a terminat. Începe din nou la miezul nopții UTC.
+road_gone	Cutia poștală a dispărut sau a fost configurată din nou. Deschide aplicația o dată acasă, apoi o știe pe cea nouă. Sau scanează pe PC codul QR „Acasă și pe drum”.
+ng_title	Seară de jocuri
+ng_hint	Bifează cine joacă în seara asta, iar lista arată ce aveți toți. Aplicația vede doar ce arată Steam tuturor și întreabă magazinul despre jocuri, niciodată despre oameni.
+ng_who	Cine joacă?
+ng_groups	Grupuri salvate
+ng_save	Salvează grupul
+ng_save_name	Numele grupului
+ng_forget	Șterge grupul
+ng_find	Găsește un prieten
+ng_pick_one	Bifează cel puțin un prieten.
+ng_full	Mai mult de %s prieteni deodată nu se poate.
+ng_unknown	Steam nu arată jocurile lui %s. Nu sunt socotite aici, pentru că aplicația doar ar ghici.
+ng_kind	Ce poate
+ng_show	Cine îl are
+ng_played	Jucat până acum
+ng_sort	Ordine
+ng_no_max	Steam nu spune câți oameni încap într-un joc. O privire pe pagina din magazin îți spune asta înainte să îl instalați toți.
+ng_state_all	Îl au toți
+ng_state_share	Ajunge o singură copie
+ng_lacks	Lipsește: %s
+ng_free_game	gratuit
+ng_sum	Îl au toți: %1$s. Ajunge o singură copie: %2$s. Cuiva îi lipsește: %3$s.
+ng_left	Lăsate deoparte din cauza limitei din setări: %s jocuri.
+ng_reading_store	Se întreabă magazinul despre jocuri: %1$s din %2$s …
+ng_reading_prices	Se întreabă magazinul de prețuri: %1$s din %2$s …
+ng_draw	Trage la sorți un joc
+ng_drawn	În seara asta: %s.
+ng_copy	Copiază ca text
+ng_copied	Lista este în clipboard. Lipește-o în chatul tău.
+ng_phone	PC-ul tău citește asta de pe Steam, care o arată tuturor. Acest telefon nu stochează nimic din ea, rămân doar grupurile salvate, iar acelea sunt pe PC.
+ng_col_hours	Ore împreună
+ng_col_reviews	Recenzii
+ng_kind_any	Toate jocurile multiplayer
+ng_kind_online	Online
+ng_kind_coop	Împreună (co-op)
+ng_kind_versus	Unul împotriva altuia
+ng_kind_couch	Pe aceeași canapea
+ng_kind_lan	În rețeaua locală
+ng_show_any	Tot ce merge
+ng_show_all	Îl au toți
+ng_show_share	Ajunge o singură copie
+ng_show_buy	Cuiva îi lipsește
+ng_played_any	Noi și cunoscute
+ng_played_new	Nou pentru toți
+ng_played_known	Îl știu toți
+ng_sort_played	Cele mai multe ore împreună
+ng_sort_fresh	Întâi cele puțin jucate
+ng_sort_liked	Întâi cele mai bune recenzii
+ng_sort_name	După nume
+ng_sort_price	Întâi cele mai ieftine
+ng_me	mine
+dialect	Dialect
+dialects	Dialecte
+dialects_hint	Puțină distracție pe lângă. Programul nu le propune niciodată din proprie inițiativă.

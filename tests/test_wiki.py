@@ -1,4 +1,4 @@
-"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 27 languages, no broken wiki links.
+"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 28 languages, no broken wiki links.
 
 Only <lang>-Dialects.md stands alone: a language with dialects explains them in its own words, no other language has that page."""
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
 LANGS = ["de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr",
-         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu"]
+         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id", "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro"]
 # Markdown links without a scheme, anchor or file extension are wiki page links.
 LINK = re.compile(r"\]\(([^)\s#:]+)(?:#[^)]*)?\)")
 
