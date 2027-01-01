@@ -22,6 +22,7 @@ Source: "..\dist\SteamIdleAutomation\languages\sv.json"; DestDir: "{app}\languag
 Source: "..\dist\SteamIdleAutomation\languages\vi.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('vi')
 Source: "..\dist\SteamIdleAutomation\languages\tr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('tr')
 Source: "..\dist\SteamIdleAutomation\languages\cs.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('cs')
+Source: "..\dist\SteamIdleAutomation\languages\el.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('el')
 Source: "..\dist\SteamIdleAutomation\languages\ru.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ru')
 Source: "..\dist\SteamIdleAutomation\languages\uk.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('uk')
 Source: "..\dist\SteamIdleAutomation\languages\ur.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ur')
@@ -56,6 +57,7 @@ Type: files; Name: "{app}\languages\sv.json"; Check: LanguageUnwanted('sv')
 Type: files; Name: "{app}\languages\vi.json"; Check: LanguageUnwanted('vi')
 Type: files; Name: "{app}\languages\tr.json"; Check: LanguageUnwanted('tr')
 Type: files; Name: "{app}\languages\cs.json"; Check: LanguageUnwanted('cs')
+Type: files; Name: "{app}\languages\el.json"; Check: LanguageUnwanted('el')
 Type: files; Name: "{app}\languages\ru.json"; Check: LanguageUnwanted('ru')
 Type: files; Name: "{app}\languages\uk.json"; Check: LanguageUnwanted('uk')
 Type: files; Name: "{app}\languages\ur.json"; Check: LanguageUnwanted('ur')
@@ -87,6 +89,7 @@ Type: files; Name: "{app}\languages\sv.json"
 Type: files; Name: "{app}\languages\vi.json"
 Type: files; Name: "{app}\languages\tr.json"
 Type: files; Name: "{app}\languages\cs.json"
+Type: files; Name: "{app}\languages\el.json"
 Type: files; Name: "{app}\languages\ru.json"
 Type: files; Name: "{app}\languages\uk.json"
 Type: files; Name: "{app}\languages\ur.json"
@@ -107,7 +110,7 @@ Type: dirifempty; Name: "{app}\languages"
 
 [Code]
 const
-  LanguageCount = 29;
+  LanguageCount = 30;
   Dialects = 'bar,nds,gsw,';
 
 { code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }
@@ -132,17 +135,18 @@ begin
     15: Result := 'vi|Tiếng Việt|Vietnamese|P2A';
     16: Result := 'tr|Türkçe|Turkish|P1F';
     17: Result := 'cs|Čeština|Czech|P05';
-    18: Result := 'ru|Русский|Russian|P19';
-    19: Result := 'uk|Українська|Ukrainian|P22';
-    20: Result := 'ur|اردو|Urdu|P20';
-    21: Result := 'ar|العربية|Arabic|P01';
-    22: Result := 'hi|हिन्दी|Hindi|P39';
-    23: Result := 'bn|বাংলা|Bengali|P45';
-    24: Result := 'th|ไทย|Thai|P1E';
-    25: Result := 'ja|日本語|Japanese|P11';
-    26: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
-    27: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
-    28: Result := 'ko|한국어|Korean|P12';
+    18: Result := 'el|Ελληνικά|Greek|P08';
+    19: Result := 'ru|Русский|Russian|P19';
+    20: Result := 'uk|Українська|Ukrainian|P22';
+    21: Result := 'ur|اردو|Urdu|P20';
+    22: Result := 'ar|العربية|Arabic|P01';
+    23: Result := 'hi|हिन्दी|Hindi|P39';
+    24: Result := 'bn|বাংলা|Bengali|P45';
+    25: Result := 'th|ไทย|Thai|P1E';
+    26: Result := 'ja|日本語|Japanese|P11';
+    27: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
+    28: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
+    29: Result := 'ko|한국어|Korean|P12';
   else
     Result := '';
   end;

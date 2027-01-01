@@ -8,6 +8,11 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.9.2] – 2027-01-01
+
+### Ditambah – Bahasa baru: Greek
+- **Lengkap sejak hari pertama:** aplikasi desktop, kedua-dua pemasang, kedua-dua aplikasi telefon dengan arahan suaranya, pelanjutan pelayar, plugin, halaman depan, wiki dan semua log perubahan lama. Kini ada 30 bahasa.
+
 ## [3.9.1] – 2027-01-01
 
 ### Ditambah – Bahasa baru: Sweden

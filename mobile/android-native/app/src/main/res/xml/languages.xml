@@ -11,4 +11,5 @@
     <locale android:name="hu" />
     <locale android:name="ro" />
     <locale android:name="sv" />
+    <locale android:name="el" />
 </locale-config>

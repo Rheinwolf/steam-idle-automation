@@ -98,5 +98,17 @@ class LanguageListTests(unittest.TestCase):
         self.assertFalse(decimal_comma("ja"))
 
 
+class CapitalsTests(unittest.TestCase):
+    def test_greek_drops_its_accents_and_keeps_the_dots(self):
+        from steam_idle.plain_text import capitals
+        self.assertEqual(capitals("Τρέχουν τώρα"), "ΤΡΕΧΟΥΝ ΤΩΡΑ")
+        self.assertEqual(capitals("Προϋπόθεση, προΐσταμαι"), "ΠΡΟΫΠΟΘΕΣΗ, ΠΡΟΪΣΤΑΜΑΙ")
+
+    def test_other_languages_keep_theirs(self):
+        from steam_idle.plain_text import capitals
+        for text in ("Läuft jetzt", "Terminé à l’été", "Běží teď", "Київ, йод", ""):
+            self.assertEqual(capitals(text), text.upper())
+
+
 if __name__ == "__main__":
     unittest.main()

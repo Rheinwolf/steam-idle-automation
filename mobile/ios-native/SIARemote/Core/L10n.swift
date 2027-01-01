@@ -4,7 +4,7 @@ import Foundation
 /// as the Android app, read at start. English is the fallback for a missing text.
 /// Placeholders like on the PC: `%1$s`, `%2$d`; `%%` is a literal percent sign.
 enum L10n {
-    static let languages = ["ar", "bn", "cs", "de", "en", "es", "es-419", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sv", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
+    static let languages = ["ar", "bn", "cs", "de", "el", "en", "es", "es-419", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sv", "th", "tr", "uk", "ur", "vi", "zh-CN", "zh-TW"]
     /// Where Portuguese is the one of Portugal.
     private static let portugal: Set = ["AO", "CH", "CV", "FR", "GQ", "GW", "LU", "MO", "MZ", "PT", "ST", "TL"]
     /// Where Spanish is the one of Latin America.

@@ -8,6 +8,11 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [3.9.2] – 2027-01-01
+
+### Hozzáadva – Új nyelv: görög
+- **Az első naptól teljes:** az asztali program, mindkét Setup, mindkét telefonos alkalmazás a hangparancsaival, a böngészőbővítmény, a bővítmények, a főoldal, a wiki és minden korábbi változásnapló. Összesen már 30 nyelv van.
+
 ## [3.9.1] – 2027-01-01
 
 ### Hozzáadva – Új nyelv: svéd
