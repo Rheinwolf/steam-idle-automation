@@ -4,6 +4,10 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [3.9.5] – 2027-01-01
+
+Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Rättat – Fönstret förblir inom räckhåll när skärmar stängs av och slås på

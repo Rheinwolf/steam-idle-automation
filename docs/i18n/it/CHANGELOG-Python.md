@@ -4,6 +4,10 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.5] – 2027-01-01
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Corretto – La finestra resta a portata quando i monitor si spengono e si accendono

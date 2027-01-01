@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -466,3 +466,18 @@ Frågor: <support@rheinwolf.net>
 - Демото ползва измислени данни и не изпраща нищо.
 
 Въпроси: <support@rheinwolf.net>
+
+## Privatlivspolitik for iPhone-appen »SIA: Remote Control«
+
+- Vi indsamler intet. Der er ingen server hos os, ingen konto, ingen reklamer og ingen sporing.
+- Appen taler direkte med din egen pc. Parringsdata og indstillinger bliver i nøgleringen på din iPhone og forsvinder, når du fjerner pc'en i appen.
+- Kamera: kun til at scanne QR-koden på din pc. Billeder gemmes ikke. Lokalt netværk: kun til at nå din pc.
+- Stemmekommandoer: Apples talegenkendelse gør din stemme til tekst, på iPhonen eller hos Apple. Denne app gemmer ingen optagelse og sender kun teksten til din pc.
+- Spilbilleder kommer fra Steams billedserver, som ser din IP-adresse, og hvilket billede der blev bedt om. Du kan slå billeder fra i designindstillingerne.
+- Widgets og live-aktiviteten gemmer kun den seneste status og små spilbilleder på denne iPhone, indtil du sletter appen. Widgetten spørger selv din egen pc efter nye tal. Til det giver appen den parringsdataene gennem den beskyttede nøglering på denne iPhone.
+- Notifikationer er valgfrie. Appen spørger selv din pc efter nyt. Kun hvis du lægger en Apple-push-nøgle i din egen Cloudflare-postkasse, gemmer den postkasse denne iPhones push-adresse, og Apple leverer en kort, generel besked; der er ingen navne på spil i den. Den separate app ntfy er en anden vej med sine egne regler.
+- Ændringsloggen hentes fra GitHub, når du åbner den. GitHub ser så din IP-adresse; intet om dig eller din pc sendes med. Hvis du har installeret appen fra en computer, spørger den også GitHub efter den nyeste version, når du åbner dens indstillinger; det kan slås fra.
+- Oversigten over IP-adresserne spørger Cloudflare, på hvilken adresse internettet ser denne iPhone; andet sendes ikke med. Din egen pc modtager denne iPhones adresser, så den kan vise dem. Begge dele kan slås fra dér.
+- Demoen bruger opdigtede data og sender intet.
+
+Spørgsmål: <support@rheinwolf.net>

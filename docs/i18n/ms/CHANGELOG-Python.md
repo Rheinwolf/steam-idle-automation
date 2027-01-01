@@ -4,6 +4,10 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [3.9.5] – 2027-01-01
+
+Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Dibaiki – Tetingkap kekal dalam capaian apabila monitor dimatikan dan dihidupkan

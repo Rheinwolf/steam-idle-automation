@@ -4,6 +4,7 @@
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "id"; MessagesFile: "compiler:Default.isl,setup_languages\id.isl"
 Name: "ms"; MessagesFile: "compiler:Default.isl,setup_languages\ms.isl"
+Name: "da"; MessagesFile: "compiler:Default.isl,compiler:Languages\Danish.isl"
 Name: "german"; MessagesFile: "compiler:Default.isl,compiler:Languages\German.isl"
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
@@ -122,6 +123,35 @@ ms.UpdateLine=Kemas kini %1 → %2
 ms.UpdateReady=Program yang dipasang akan dikemas kini dalam foldernya yang sekarang. Tetapan dan kemajuan anda tetap seperti asal.
 ms.UpdateSame=Pasang semula %1
 ms.UpdateTasksLabel=Ditandakan: pintasan desktop tetap ada (atau dibuat). Tidak ditandakan: pintasannya dipadam.
+da.SetupCode=da
+da.DesignCopied=%1 filer kopieret
+da.DesignCopiedOne=1 fil kopieret
+da.Failed=%1 kunne ikke installeres (kode %2).%n%nDetaljer: %3
+da.Installing=Installerer %1 …
+da.KeepDesktopIcon=Behold genvejen på skrivebordet
+da.LanguagesHint=Hvilke sprog skal programmet kunne?
+da.LanguagesMemo=Sprog:
+da.LanguagesText=Sproget i dit Windows er markeret. Engelsk er der altid. Du kan tilføje de andre senere i programmets indstillinger.
+da.LanguagesTitle=Sprog
+da.LaunchPython=Start Steam Idle Automation
+da.MemoArch=Build til denne pc: %1
+da.MemoFolder=mappe
+da.MemoIconAdd=Genvej på skrivebordet: oprettes
+da.MemoIconKeep=Genvej på skrivebordet: bliver
+da.MemoIconRemove=Genvej på skrivebordet: fjernes
+da.MemoNew=ny installation
+da.MemoSame=geninstaller %1
+da.MemoTitle=Program:
+da.MemoUpdate=opdatering %1 → %2
+da.SiaRunningAsk=%1 kører lige nu.%n%nFor at opdatere det skal installationsprogrammet først lukke det. Spil, der idler lige nu, stoppes; dine indstillinger og fremskridt forbliver gemt.%n%nLuk det nu og fortsæt?
+da.SiaRunningCancelled=Installationen blev annulleret. Intet blev ændret.
+da.SiaRunningFailed=%1 kunne ikke lukkes.%n%nLuk det selv, og start installationsprogrammet igen.
+da.UpdateCaption=Opdatering
+da.UpdateFolder=Mappe:
+da.UpdateLine=Opdatering %1 → %2
+da.UpdateReady=Det installerede program opdateres i sin nuværende mappe. Dine indstillinger og fremskridt forbliver, som de er.
+da.UpdateSame=Geninstaller %1
+da.UpdateTasksLabel=Markeret: Genvejen på skrivebordet bliver (eller oprettes). Ikke markeret: Den fjernes.
 german.SetupCode=de
 german.DesignCopied=%1 Dateien kopiert
 german.DesignCopiedOne=1 Datei kopiert

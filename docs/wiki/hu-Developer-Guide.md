@@ -25,9 +25,9 @@ A háttérfolyamat ezt írja ki: `STATUS starting|achievements|running|finished|
 
 ## A projekt szabályai
 
-- Minden **angolul**, plusz 30 fordítás: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg`.
+- Minden **angolul**, plusz 31 fordítás: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da`.
 - Egy közös verziószám a `VERSION`, a `src/steam_idle/__init__.py` és a `mobile/ios-native/project.yml` fájlban. Soha nincs kétjegyű rész (nincs 2.10.0); apróságoknál az utolsó szám lép.
-- Minden verzió: bejegyzések a `CHANGELOG.md`, a `CHANGELOG-Python.md` (és ha a telefonos alkalmazás változott, a `CHANGELOG-Mobile.md`) fájlban, plusz a 30 fordításuk.
+- Minden verzió: bejegyzések a `CHANGELOG.md`, a `CHANGELOG-Python.md` (és ha a telefonos alkalmazás változott, a `CHANGELOG-Mobile.md`) fájlban, plusz a 31 fordításuk.
 - A tárhely **SHA-256-os objektumazonosítókat** használ: az `actions/checkout` nem működik, a munkafolyamatok ezt használják: `git init --object-format=sha256`.
 - Adatfájlokat csak a **safe_store** (`src/steam_idle/safe_store.py`) segítségével ments: egyedi ideiglenes fájl, ellenőrzés, `.bak`, zárolás és összefésülés, ha több program ment (ablak, kiszolgálómód). Közös tesztadatok: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ A wiki a tárhely **`docs/wiki/`** mappájában él. A `wiki.yml` munkafolyamat 
 
 - Angol oldalak: `docs/wiki/<Page>.md`
 - Fordítások: `docs/wiki/<lang>-<Page>.md` (a wikioldalak nevének egyedinek kell lennie)
-- Ha egy funkció vagy beállítás változik → frissítsd az angol oldalt **és** a 30 fordítást ugyanabban a pull requestben.
-- A `tests/test_wiki.py` ellenőrzi, hogy minden oldal mind a 31 nyelven megvan-e, és hogy a wikihivatkozások létező oldalakra mutatnak-e.
+- Ha egy funkció vagy beállítás változik → frissítsd az angol oldalt **és** a 31 fordítást ugyanabban a pull requestben.
+- A `tests/test_wiki.py` ellenőrzi, hogy minden oldal mind a 32 nyelven megvan-e, és hogy a wikihivatkozások létező oldalakra mutatnak-e.

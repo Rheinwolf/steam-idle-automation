@@ -112,7 +112,7 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 
 - **Nói hoặc gõ:** một nút micro trên trang tổng quan mở trang này. “Chạy Portal 2”, “Dừng tất cả” và “12 game cùng lúc” đều hoạt động, và PC tìm ra game kể cả khi tên chỉ được nghe hiểu một nửa.
 - **Hiện trước, chạy sau:** bạn thấy điện thoại nghe được gì và PC sẽ làm gì, và chỉ khi bạn chạm thì nó mới chạy. Nếu thích, nó chạy sau 3 giây hoặc chỉ hỏi khi không chắc. Mở khóa thành tựu thì luôn cần một cú chạm riêng.
-- **Không dịch vụ mới, không tốn tiền:** phần nhận dạng giọng nói của điện thoại lắng nghe, PC của bạn hiểu câu nói, bằng 31 ngôn ngữ. Ứng dụng Android không được truy cập micro; iPhone hỏi một lần.
+- **Không dịch vụ mới, không tốn tiền:** phần nhận dạng giọng nói của điện thoại lắng nghe, PC của bạn hiểu câu nói, bằng 32 ngôn ngữ. Ứng dụng Android không được truy cập micro; iPhone hỏi một lần.
 - **iPhone: cả với Siri và Phím tắt:** “Command for GAMING-PC” hỏi câu lệnh, nhắc lại điều nó đã hiểu rồi làm theo.
 
 ## Ứng dụng Android: dựng lại từ đầu theo phong cách Pixel (2.5.0)

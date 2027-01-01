@@ -25,9 +25,9 @@ Processen skriver ut `STATUS starting|achievements|running|finished|stopped|erro
 
 ## Projektets regler
 
-- Allt på **engelska**, plus 30 översättningar: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg`.
+- Allt på **engelska**, plus 31 översättningar: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da`.
 - Ett gemensamt versionsnummer i `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Aldrig tvåsiffriga delar (ingen 2.10.0); små saker = ett steg på sista siffran.
-- Varje version: poster i `CHANGELOG.md`, `CHANGELOG-Python.md` (och `CHANGELOG-Mobile.md` om telefonappen ändrats) plus deras 30 översättningar.
+- Varje version: poster i `CHANGELOG.md`, `CHANGELOG-Python.md` (och `CHANGELOG-Mobile.md` om telefonappen ändrats) plus deras 31 översättningar.
 - Arkivet använder **SHA-256-objekt-ID**: `actions/checkout` fungerar inte, arbetsflödena använder `git init --object-format=sha256`.
 - Spara datafiler bara genom **safe_store** (`src/steam_idle/safe_store.py`): unik tillfällig fil, kontroll, `.bak`, lås och sammanslagning när flera program sparar (fönster, serverläge). Gemensamma testdata: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wikin finns i **`docs/wiki/`** i arkivet. Arbetsflödet `wiki.yml` kopierar den 
 
 - Engelska sidor: `docs/wiki/<Page>.md`
 - Översättningar: `docs/wiki/<lang>-<Page>.md` (wikisidornas namn måste vara unika)
-- Varje ändring av en funktion eller inställning → uppdatera den engelska sidan **och** de 30 översättningarna i samma pull request.
-- `tests/test_wiki.py` kontrollerar att varje sida finns på alla 31 språk och att wikilänkar pekar på sidor som finns.
+- Varje ändring av en funktion eller inställning → uppdatera den engelska sidan **och** de 31 översättningarna i samma pull request.
+- `tests/test_wiki.py` kontrollerar att varje sida finns på alla 32 språk och att wikilänkar pekar på sidor som finns.

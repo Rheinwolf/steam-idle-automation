@@ -4,6 +4,10 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.9.5] – 2027-01-01
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Corrigé – La fenêtre reste à portée quand on éteint et rallume les écrans

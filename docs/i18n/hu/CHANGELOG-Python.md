@@ -4,6 +4,10 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [3.9.5] – 2027-01-01
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Javítva – Az ablak elérhető marad, amikor a monitorok ki- és bekapcsolnak

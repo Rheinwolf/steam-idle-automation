@@ -4,6 +4,10 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [3.9.5] – 2027-01-01
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Opraveno – Okno zůstává na dosah, i když se monitory vypnou a zapnou
