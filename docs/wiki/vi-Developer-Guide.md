@@ -56,7 +56,7 @@ Mọi văn bản của ứng dụng trên máy tính nằm trong `languages/<cod
 1. `python packaging/languages.py new <code> <tên> <tên tiếng Anh>` tạo tệp với văn bản tiếng Anh. Dòng đầu tiên cho biết tên ngôn ngữ và cách các hệ thống gọi nó; không có danh sách nào khác (3.6.5).
 2. Dịch nó và giữ nguyên mọi thứ trong `{curly brackets}`. `python packaging/languages.py open <code>` cho biết còn thiếu gì.
 3. `python packaging/languages.py write` rồi `check`. Bước này cũng thêm ngôn ngữ vào các bộ Setup.
-4. Ứng dụng điện thoại, tiện ích trình duyệt, các plugin, wiki này, README và nhật ký thay đổi cũng thuộc về đó. `python packaging/language_complete.py <code>` cho biết còn thiếu gì; một ngôn ngữ chỉ ra mắt khi không còn thiếu gì. Chỉ phương ngữ (`dialect_of`) mới không cần wiki, nhật ký thay đổi và câu hỏi trong Setup.
+4. Ứng dụng điện thoại, tiện ích trình duyệt, các plugin, wiki này, README và nhật ký thay đổi cũng thuộc về đó. `python packaging/language_complete.py <code>` cho biết còn thiếu gì; một ngôn ngữ chỉ ra mắt khi không còn thiếu gì. Chỉ phương ngữ (`dialect_of`) mới không cần wiki, nhật ký thay đổi và câu hỏi trong Setup. Phương ngữ cũng không có README riêng: README của ngôn ngữ đó giới thiệu nó trong vài dòng, phần còn lại nằm ở trang wiki `<ngôn ngữ>-Dialects`.
 
 ## Giữ wiki này luôn mới
 

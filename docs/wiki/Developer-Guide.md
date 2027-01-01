@@ -56,7 +56,7 @@ All texts of the desktop app are in `languages/<code>.json`, one file per langua
 1. `python packaging/languages.py new <code> <name> <English name>` makes the file with the English texts. Its first line says what the language is called and what the systems call it; there is no other list (3.6.5).
 2. Translate it and leave everything in `{curly brackets}` as it is. `python packaging/languages.py open <code>` shows what is still missing.
 3. `python packaging/languages.py write` and then `check`. This also adds the language to the Setups.
-4. The phone apps, the browser extension, the plugins, this wiki, the README and the change logs belong to it as well. `python packaging/language_complete.py <code>` shows what is missing; a language comes out only when nothing is. Only a dialect (`dialect_of`) does without wiki, change logs and the question in the Setup.
+4. The phone apps, the browser extension, the plugins, this wiki, the README and the change logs belong to it as well. `python packaging/language_complete.py <code>` shows what is missing; a language comes out only when nothing is. Only a dialect (`dialect_of`) does without wiki, change logs and the question in the Setup. It has no README of its own either: the README of its language introduces it in a few lines, and the wiki page `<language>-Dialects` tells the rest.
 
 ## Keeping this wiki current
 

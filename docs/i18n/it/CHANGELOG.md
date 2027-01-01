@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Modificato – I dialetti passano dalla pagina iniziale al wiki
+- **Una riga di lingue più corta:** i dialetti non compaiono più sulla pagina iniziale di ogni lingua. Il README tedesco ha una breve sezione su di loro, e il wiki tedesco una pagina propria con esempi, immagini e istruzioni.
+- **Nel programma non si perde nulla:** Boarisch, Plattdüütsch e Schwyzerdütsch restano nel programma, nelle app per telefono, nell'estensione del browser e nei plugin. Spariscono solo i loro README.
+
 ## [3.8.0] – 2027-01-01
 
 ### Modificato – Ora il banner si muove

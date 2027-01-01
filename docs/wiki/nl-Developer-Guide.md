@@ -56,7 +56,7 @@ Alle teksten van de desktop-app staan in `languages/<code>.json`, één bestand 
 1. `python packaging/languages.py new <code> <naam> <Engelse naam>` maakt het bestand met de Engelse teksten. De eerste regel zegt hoe de taal heet en hoe de systemen haar noemen; een andere lijst is er niet (3.6.5).
 2. Vertaal en laat alles tussen `{accolades}` zoals het is. `python packaging/languages.py open <code>` toont wat nog ontbreekt.
 3. `python packaging/languages.py write` en daarna `check`. Zo komt de taal ook in de Setups.
-4. De telefoon-apps, de browserextensie, de plug-ins, deze wiki, de README en de wijzigingslogboeken horen er ook bij. `python packaging/language_complete.py <code>` laat zien wat ontbreekt; een taal komt pas uit als er niets meer ontbreekt. Alleen een dialect (`dialect_of`) doet het zonder wiki, wijzigingslogboeken en de vraag in de Setup.
+4. De telefoon-apps, de browserextensie, de plug-ins, deze wiki, de README en de wijzigingslogboeken horen er ook bij. `python packaging/language_complete.py <code>` laat zien wat ontbreekt; een taal komt pas uit als er niets meer ontbreekt. Alleen een dialect (`dialect_of`) doet het zonder wiki, wijzigingslogboeken en de vraag in de Setup. Ook een eigen README heeft het niet: de README van zijn taal stelt het in een paar regels voor, en de wikipagina `<taal>-Dialects` vertelt de rest.
 
 ## Deze wiki actueel houden
 

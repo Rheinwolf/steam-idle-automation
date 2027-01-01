@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Geändert – Dialekte ziehen von der Startseite ins Wiki um
+- **Kürzere Sprachzeile:** Die Dialekte stehen nicht mehr auf der Startseite jeder Sprache. Die deutsche README hat einen kurzen Abschnitt dazu, das deutsche Wiki eine eigene Seite mit Beispielen, Bildern und Anleitung.
+- **Im Programm geht nichts verloren:** Boarisch, Plattdüütsch und Schwyzerdütsch bleiben im Programm, in den Handy-Apps, in der Browser-Erweiterung und in den Plugins. Nur ihre eigenen READMEs sind weg.
+
 ## [3.8.0] – 2027-01-01
 
 ### Geändert – Das Banner bewegt sich jetzt

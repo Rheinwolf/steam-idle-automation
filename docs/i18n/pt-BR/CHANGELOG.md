@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Alterado – Os dialetos saem da página inicial e vão para o wiki
+- **Uma linha de idiomas mais curta:** os dialetos não aparecem mais na página inicial de cada idioma. O README alemão tem uma seção curta sobre eles, e o wiki alemão uma página própria com exemplos, imagens e instruções.
+- **No programa nada se perde:** Boarisch, Plattdüütsch e Schwyzerdütsch continuam no programa, nos apps de celular, na extensão do navegador e nos plugins. Só os READMEs próprios deles sumiram.
+
 ## [3.8.0] – 2027-01-01
 
 ### Alterado – O banner agora se mexe

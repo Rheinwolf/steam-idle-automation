@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Gewijzigd – Dialecten verhuizen van de startpagina naar de wiki
+- **Een kortere talenrij:** de dialecten staan niet meer op de startpagina van elke taal. De Duitse README heeft er een kort stukje over, en de Duitse wiki een eigen pagina met voorbeelden, afbeeldingen en uitleg.
+- **In het programma gaat niets verloren:** Boarisch, Plattdüütsch en Schwyzerdütsch blijven in het programma, de telefoon-apps, de browserextensie en de plug-ins. Alleen hun eigen README’s zijn weg.
+
 ## [3.8.0] – 2027-01-01
 
 ### Gewijzigd – De banner beweegt nu

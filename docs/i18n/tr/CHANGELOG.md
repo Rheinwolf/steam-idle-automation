@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.8.1] – 2027-01-01
+
+### Değiştirildi – Lehçeler ana sayfadan wiki'ye taşındı
+- **Daha kısa dil satırı:** lehçeler artık her dilin ana sayfasında durmuyor. Almanca README'de onlar hakkında kısa bir bölüm, Almanca wiki'de ise örnekler, görseller ve anlatım içeren ayrı bir sayfa var.
+- **Programda hiçbir şey kaybolmadı:** Boarisch, Plattdüütsch ve Schwyzerdütsch programda, telefon uygulamalarında, tarayıcı eklentisinde ve eklentilerde kalıyor. Yalnızca kendi README'leri kalktı.
+
 ## [3.8.0] – 2027-01-01
 
 ### Değiştirildi – Afiş artık hareket ediyor

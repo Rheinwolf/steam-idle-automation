@@ -1,4 +1,4 @@
-"""The pictures of the README: the real Qt window in every language, filled with made-up games.
+"""The pictures of the README (dialects: of the wiki): the real Qt window in every language, filled with made-up games.
 
     QT_QPA_PLATFORM=offscreen PYTHONPATH=src python docs/readme_screenshots.py          all languages
     QT_QPA_PLATFORM=offscreen PYTHONPATH=src python docs/readme_screenshots.py de ja    only these
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
 LANGS = sorted(path.stem for path in (ROOT / "languages").glob("*.json"))
 SCENES = ("playtime", "achievements", "free-packages", "library", "friends", "statistics", "designs")
+DIALECT = ("playtime",)      # a dialect has no README, only this picture in the wiki of its language
 SIZE, SCALE = (1180, 940), "1.5"      # a small window: its text is readable at the width of the README, without a click
 FIRST = 7_700_001            # no real AppIDs
 STEAM_ID = "76561190000000000"
@@ -268,10 +269,14 @@ def main() -> int:
     env = {**os.environ, "SIA_README_SHOT": "1", "QT_SCALE_FACTOR": SCALE, "STEAM_IDLE_NO_STREAM": "1"}
     jobs: list = []
     rest, bad = list(wanted), []
+    dialects = {name for name in LANGS if '"dialect_of"' in (ROOT / "languages" / f"{name}.json").read_text(encoding="utf-8")}
     while rest or jobs:      # four at a time: one process per language
         while rest and len(jobs) < 4:
             lang = rest.pop(0)
-            jobs.append((lang, subprocess.Popen([sys.executable, __file__, lang, *scenes], env=env)))
+            own = [name for name in scenes if name in DIALECT or lang not in dialects]
+            if not own:
+                continue
+            jobs.append((lang, subprocess.Popen([sys.executable, __file__, lang, *own], env=env)))
         for job in list(jobs):
             if job[1].poll() is not None:
                 jobs.remove(job)

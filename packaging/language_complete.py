@@ -98,16 +98,16 @@ def github(code: str) -> list[str]:
     return out
 
 
-def readme(code: str) -> list[str]:
-    """What a dialect has on GitHub: its README with the roadmap, and a line in the README of its language that leads there."""
-    out: list[str] = []
-    for name in ("README.md", "ROADMAP.md"):
-        own = DOCS / code / name
-        out += translated(english(name), own)
-        out += [f"docs/i18n/{code}/{name}: v{v} is missing" for v in sorted(versions(english(name)) - versions(own))]
-    page = f"{code}/README.md)"
+def dialect_page(code: str) -> list[str]:
+    """Where a dialect is explained (v3.8.1): in the wiki of its language, with a picture. The README of its language has a few lines
+    that lead there. It has no README of its own and stands in no row of languages."""
     parent = next((row.get("dialect_of") for row in languages.catalog() if row["code"] == code), "") or languages.RESERVE
-    return out + missing(DOCS / parent / "README.md", f"](../{page}") + missing(WIKI / f"{parent}-Home.md", page)
+    page, shot = f"{parent}-Dialects", f"docs/screenshots/{code}/playtime.webp"
+    home = WIKI / ("Home.md" if parent == languages.RESERVE else f"{parent}-Home.md")
+    front = ROOT / "README.md" if parent == languages.RESERVE else DOCS / parent / "README.md"
+    out = [] if (ROOT / shot).is_file() else [f"{shot} is missing: run docs/readme_screenshots.py {code}"]
+    out += missing(WIKI / f"{page}.md", f"\n## {names()[code]}\n", f"main/{shot})")
+    return out + missing(front, f"/wiki/{page})", f"**{names()[code]}**") + missing(home, f"]({page}")
 
 
 def pictures(code: str) -> list[str]:
@@ -189,7 +189,7 @@ def discord(code: str) -> list[str]:
 PLACES: dict[str, Callable[[str], list[str]]] = {
     "program": program,                         # languages/<code>.json with the Setups; packaging/setup_languages/<code>.isl if Inno Setup has none
     "github": github,                           # docs/i18n/<code>/: README, change logs and every other page; the rows of languages
-    "readme": readme,                           # only dialects: docs/i18n/<code>/README.md and ROADMAP.md, nothing else there
+    "dialect page": dialect_page,               # only dialects: a section in docs/wiki/<language>-Dialects.md, a few lines in the README of the language
     "pictures": pictures,                       # docs/screenshots/<code>/ for the README
     "privacy": privacy,                         # docs/PRIVACY-*.md
     "wiki": wiki,                               # docs/wiki/<code>-*.md, the side bar, the start pages, the help for AI assistants
@@ -203,11 +203,11 @@ PLACES: dict[str, Callable[[str], list[str]]] = {
 
 
 def places_of(code: str) -> set[str]:
-    """The places a language must be in to count as complete: every one. A dialect (v3.6.9) has no wiki, no change logs and no
-    section on Discord of its own, there its language speaks for it."""
+    """The places a language must be in to count as complete: every one. A dialect (v3.6.9) has no README, no wiki, no change
+    logs and no section on Discord of its own, there its language speaks for it and explains it."""
     if code == languages.RESERVE:
         return set()
-    return {"program", "readme", "pictures", "phones", "browser", "claude plugin", "steam deck"} if code in languages.dialects() else set(PLACES) - {"readme"}
+    return {"program", "dialect page", "phones", "browser", "claude plugin", "steam deck"} if code in languages.dialects() else set(PLACES) - {"dialect page"}
 
 
 def gaps(code: str) -> list[str]:

@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.8.1] – 2027-01-01
+
+### Zmieniono – Dialekty przenoszą się ze strony głównej do wiki
+- **Krótszy wiersz języków:** dialekty nie stoją już na stronie głównej każdego języka. Niemieckie README ma o nich krótki rozdział, a niemiecka wiki osobną stronę z przykładami, obrazami i instrukcją.
+- **W programie nic nie ginie:** Boarisch, Plattdüütsch i Schwyzerdütsch zostają w programie, aplikacjach na telefon, rozszerzeniu przeglądarki i wtyczkach. Zniknęły tylko ich własne pliki README.
+
 ## [3.8.0] – 2027-01-01
 
 ### Zmieniono – Baner teraz się rusza

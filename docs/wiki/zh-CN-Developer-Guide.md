@@ -56,7 +56,7 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 1. `python packaging/languages.py new <code> <名称> <英文名称>` 会生成带英文文本的文件。第一行写明语言的名称以及各系统对它的叫法；没有别的列表（3.6.5）。
 2. 进行翻译，`{花括号}` 中的内容保持不变。`python packaging/languages.py open <code>` 会显示还缺什么。
 3. 先运行 `python packaging/languages.py write`，再运行 `check`。这样安装程序里也会有该语言。
-4. 手机应用、浏览器扩展、插件、本 Wiki、README 和更新日志也都包括在内。`python packaging/language_complete.py <code>` 会显示还缺什么；只有什么都不缺时，一种语言才会发布。只有方言（`dialect_of`）不需要 Wiki、更新日志和 Setup 中的询问。
+4. 手机应用、浏览器扩展、插件、本 Wiki、README 和更新日志也都包括在内。`python packaging/language_complete.py <code>` 会显示还缺什么；只有什么都不缺时，一种语言才会发布。只有方言（`dialect_of`）不需要 Wiki、更新日志和 Setup 中的询问。它也没有自己的 README：所属语言的 README 用几行介绍它，其余内容见 Wiki 页面 `<语言>-Dialects`。
 
 ## 保持本 Wiki 最新
 

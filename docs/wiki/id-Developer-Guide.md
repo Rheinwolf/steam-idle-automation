@@ -56,7 +56,7 @@ Semua teks aplikasi desktop ada di `languages/<code>.json`, satu file per bahasa
 1. `python packaging/languages.py new <code> <nama> <nama Inggris>` membuat file dengan teks bahasa Inggris. Baris pertamanya menyebut nama bahasa itu dan sebutannya di berbagai sistem; tidak ada daftar lain (3.6.5).
 2. Terjemahkan dan biarkan semua yang ada di dalam `{curly brackets}` apa adanya. `python packaging/languages.py open <code>` menunjukkan apa yang masih kurang.
 3. `python packaging/languages.py write` lalu `check`. Ini juga menambahkan bahasanya ke Setup.
-4. Aplikasi HP, ekstensi browser, plugin, wiki ini, README, dan catatan perubahan juga termasuk. `python packaging/language_complete.py <code>` menunjukkan apa yang kurang; sebuah bahasa baru dirilis bila tidak ada yang kurang. Hanya dialek (`dialect_of`) yang tidak memerlukan wiki, catatan perubahan, dan pertanyaan di Setup.
+4. Aplikasi HP, ekstensi browser, plugin, wiki ini, README, dan catatan perubahan juga termasuk. `python packaging/language_complete.py <code>` menunjukkan apa yang kurang; sebuah bahasa baru dirilis bila tidak ada yang kurang. Hanya dialek (`dialect_of`) yang tidak memerlukan wiki, catatan perubahan, dan pertanyaan di Setup. Dialek juga tidak punya README sendiri: README bahasanya memperkenalkannya dalam beberapa baris, dan halaman wiki `<bahasa>-Dialects` menceritakan sisanya.
 
 ## Menjaga wiki ini tetap terbaru
 
