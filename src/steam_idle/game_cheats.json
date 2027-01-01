@@ -686,6 +686,7 @@
       "bn": "🎮 চিট ও সহজ ভাষা",
       "ur": "🎮 چیٹس اور سادہ الفاظ",
       "es-419": "🎮 Trucos y texto claro",
+      "pt-PT": "🎮 Batotas e texto claro",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -714,6 +715,7 @@
       "bn": "সেভগেমের মান ও চিট",
       "ur": "سیو گیم کی قدریں اور چیٹس",
       "es-419": "Valores de partida y trucos",
+      "pt-PT": "Valores do save e batotas",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -742,6 +744,7 @@
       "bn": "সহজ ভাষায় সেভগেম বদলান আর গেমের নিজের চিটগুলো দেখে নিন। শুধু অফলাইন সিঙ্গেল-প্লেয়ার গেমে।",
       "ur": "سیو گیمز کو سادہ الفاظ میں بدلیں اور گیم کے اپنے چیٹس دیکھیں۔ صرف آف لائن سنگل پلیئر گیمز۔",
       "es-419": "Cambia tus partidas en palabras claras y consulta los trucos que trae el propio juego. Solo para juegos de un jugador sin conexión.",
+      "pt-PT": "Altere saves em palavras claras e consulte as batotas que o próprio jogo tem. Só jogos offline para um jogador.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -770,6 +773,7 @@
       "bn": "গেম খুঁজুন …",
       "ur": "گیم تلاش کریں …",
       "es-419": "Buscar juego …",
+      "pt-PT": "Procurar jogo …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -798,6 +802,7 @@
       "bn": "শুধু আমার গেম",
       "ur": "صرف میری گیمز",
       "es-419": "Solo mis juegos",
+      "pt-PT": "Só os meus jogos",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -826,6 +831,7 @@
       "bn": "সেভগেম",
       "ur": "سیو گیم",
       "es-419": "Partida",
+      "pt-PT": "Save",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -854,6 +860,7 @@
       "bn": "এই পিসিতে কোনো সেভগেম পাওয়া যায়নি। গেমটি একবার চালিয়ে সেভ করুন।",
       "ur": "اس PC پر کوئی سیو گیم نہیں ملی۔ گیم ایک بار شروع کریں اور محفوظ کریں۔",
       "es-419": "No se encontró ninguna partida en esta PC. Inicia el juego una vez y guarda.",
+      "pt-PT": "Nenhum save encontrado neste PC. Abra o jogo uma vez e guarde.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -882,6 +889,7 @@
       "bn": "সেভগেম খোঁজা হচ্ছে …",
       "ur": "سیو گیمز تلاش ہو رہی ہیں …",
       "es-419": "Buscando partidas …",
+      "pt-PT": "A procurar saves …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -910,6 +918,7 @@
       "bn": "বাঁয়ে একটি গেম বাছুন।",
       "ur": "بائیں طرف کوئی گیم چنیں۔",
       "es-419": "Elige un juego a la izquierda.",
+      "pt-PT": "Escolha um jogo à esquerda.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -938,6 +947,7 @@
       "bn": "মান",
       "ur": "قدریں",
       "es-419": "Valores",
+      "pt-PT": "Valores",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -966,6 +976,7 @@
       "bn": "তৈরি চিট",
       "ur": "تیار شدہ چیٹس",
       "es-419": "Trucos preparados",
+      "pt-PT": "Batotas prontas",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -994,6 +1005,7 @@
       "bn": "গেমের নিজের চিট",
       "ur": "گیم کے اپنے چیٹس",
       "es-419": "Trucos incluidos en el juego",
+      "pt-PT": "Batotas do próprio jogo",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1022,6 +1034,7 @@
       "bn": "এটি লিখুন",
       "ur": "یہ درج کریں",
       "es-419": "Escribe esto",
+      "pt-PT": "Escreva isto",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1050,6 +1063,7 @@
       "bn": "যা হয়",
       "ur": "اس سے کیا ہوتا ہے",
       "es-419": "Qué hace",
+      "pt-PT": "O que faz",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1078,6 +1092,7 @@
       "bn": "কোথায়",
       "ur": "کہاں",
       "es-419": "Dónde",
+      "pt-PT": "Onde",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1106,6 +1121,7 @@
       "bn": "কপি",
       "ur": "کاپی",
       "es-419": "Copiar",
+      "pt-PT": "Copiar",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1134,6 +1150,7 @@
       "bn": "কপি হয়েছে: {code}",
       "ur": "کاپی ہو گیا: {code}",
       "es-419": "Copiado: {code}",
+      "pt-PT": "Copiado: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1162,6 +1179,7 @@
       "bn": "তৈরি সেভগেম বসান …",
       "ur": "مکمل سیو گیم ڈالیں …",
       "es-419": "Insertar partida terminada …",
+      "pt-PT": "Inserir save pronto …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1190,6 +1208,7 @@
       "bn": "\"{file}\"-এর জায়গায় বাছাই করা ফাইল বসাবেন? আগে আপনার এখনকার সেভগেমের ব্যাকআপ নেওয়া হয়।",
       "ur": "”{file}“ کو چنی ہوئی فائل سے بدلیں؟ پہلے آپ کی موجودہ سیو گیم کا بیک اپ بنتا ہے۔",
       "es-419": "¿Sustituir “{file}” por el archivo elegido? Antes se hace una copia de tu partida actual.",
+      "pt-PT": "Substituir “{file}” pelo ficheiro escolhido? O seu save atual é copiado antes.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1218,6 +1237,7 @@
       "bn": "সেভগেম বসানো হয়েছে। আপনার পুরোনোটি ব্যাকআপে আছে।",
       "ur": "سیو گیم ڈال دی گئی۔ آپ کی پرانی بیک اپس میں ہے۔",
       "es-419": "Partida insertada. La anterior está en las copias de seguridad.",
+      "pt-PT": "Save inserido. O antigo está nos backups.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1246,6 +1266,7 @@
       "bn": "বদল সংরক্ষণ করুন",
       "ur": "تبدیلیاں محفوظ کریں",
       "es-419": "Guardar cambios",
+      "pt-PT": "Guardar alterações",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1274,6 +1295,7 @@
       "bn": "ফেরান",
       "ur": "واپس لیں",
       "es-419": "Deshacer",
+      "pt-PT": "Desfazer",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1302,6 +1324,7 @@
       "bn": "শেষ ব্যাকআপ ফেরত আনা হয়েছে।",
       "ur": "آخری بیک اپ بحال ہو گیا۔",
       "es-419": "Se restauró la última copia de seguridad.",
+      "pt-PT": "O último backup foi restaurado.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1330,6 +1353,7 @@
       "bn": "এই সেভগেমের এখনও কোনো ব্যাকআপ নেই।",
       "ur": "اس سیو گیم کا ابھی کوئی بیک اپ نہیں۔",
       "es-419": "Todavía no hay copia de seguridad de esta partida.",
+      "pt-PT": "Ainda não há backup deste save.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1358,6 +1382,7 @@
       "bn": "বিশেষজ্ঞ ভিউ",
       "ur": "ماہرانہ منظر",
       "es-419": "Vista experta",
+      "pt-PT": "Visão avançada",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1386,6 +1411,7 @@
       "bn": "আবার লোড করুন",
       "ur": "دوبارہ لوڈ کریں",
       "es-419": "Recargar",
+      "pt-PT": "Recarregar",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1414,6 +1440,7 @@
       "bn": "অসংরক্ষিত বদল: {n}",
       "ur": "غیر محفوظ تبدیلیاں: {n}",
       "es-419": "Cambios sin guardar: {n}",
+      "pt-PT": "Alterações não guardadas: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1442,6 +1469,7 @@
       "bn": "অসংরক্ষিত বদল ফেলে দেবেন?",
       "ur": "غیر محفوظ تبدیلیاں چھوڑ دیں؟",
       "es-419": "¿Descartar los cambios sin guardar?",
+      "pt-PT": "Descartar as alterações não guardadas?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1470,6 +1498,7 @@
       "bn": "এই বদলগুলো সেভগেমে লিখবেন?",
       "ur": "یہ تبدیلیاں سیو گیم میں لکھیں؟",
       "es-419": "¿Escribir estos cambios en la partida?",
+      "pt-PT": "Gravar estas alterações no save?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1498,6 +1527,7 @@
       "bn": "সংরক্ষিত। পুরোনো সেভগেমের ব্যাকআপ নেওয়া হয়েছে।",
       "ur": "محفوظ ہو گیا۔ پرانی سیو گیم کا بیک اپ بن گیا۔",
       "es-419": "Guardado. Se hizo una copia de la partida anterior.",
+      "pt-PT": "Guardado. Foi feito um backup do save antigo.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1526,6 +1556,7 @@
       "bn": "লকড: এই গেম অনলাইনে খেলা হয়। বদলানো সেভগেমে আপনার অ্যাকাউন্ট ব্যান হতে পারে।",
       "ur": "لاک: یہ گیم آن لائن کھیلی جاتی ہے۔ بدلی ہوئی سیو گیمز سے آپ کے اکاؤنٹ پر پابندی لگ سکتی ہے۔",
       "es-419": "Bloqueado: este juego se juega en línea. Una partida modificada podría costarte la cuenta.",
+      "pt-PT": "Bloqueado: este jogo é jogado online. Um save alterado pode causar o banimento da sua conta.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1554,6 +1585,7 @@
       "bn": "লকড: এই গেমের সঙ্গে অ্যান্টি-চিট সফটওয়্যার আসে।",
       "ur": "لاک: اس گیم کے ساتھ اینٹی چیٹ سافٹ ویئر آتا ہے۔",
       "es-419": "Bloqueado: este juego incluye software antitrampas.",
+      "pt-PT": "Bloqueado: este jogo vem com software antibatota.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1582,6 +1614,7 @@
       "bn": "গেমটি চলছে। আগে বন্ধ করুন।",
       "ur": "گیم چل رہی ہے۔ براہِ کرم پہلے اسے بند کریں۔",
       "es-419": "El juego está en marcha. Ciérralo primero.",
+      "pt-PT": "O jogo está aberto. Feche-o primeiro.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1610,6 +1643,7 @@
       "bn": "{min} থেকে {max}-এর মধ্যে একটি সংখ্যা দিন।",
       "ur": "براہِ کرم {min} سے {max} تک کا نمبر درج کریں۔",
       "es-419": "Introduce un número de {min} a {max}.",
+      "pt-PT": "Escreva um número de {min} a {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -1638,6 +1672,7 @@
       "bn": "এই সেভগেম সহজ ভাষায় দেখানো যাচ্ছে না: {error}",
       "ur": "یہ سیو گیم سادہ الفاظ میں نہیں دکھائی جا سکتی: {error}",
       "es-419": "Esta partida no se puede mostrar en texto claro: {error}",
+      "pt-PT": "Este save não pode ser mostrado em texto claro: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -1666,6 +1701,7 @@
       "bn": "লেখার পরের যাচাই মেলেনি। আপনার পুরোনো সেভগেম ফিরিয়ে দেওয়া হয়েছে।",
       "ur": "لکھنے کے بعد کی جانچ ناکام رہی۔ آپ کی پرانی سیو گیم واپس رکھ دی گئی۔",
       "es-419": "La comprobación tras escribir falló. Se restauró tu partida anterior.",
+      "pt-PT": "A verificação após gravar falhou. O seu save antigo foi colocado de volta.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -1694,6 +1730,7 @@
       "bn": "এর মধ্যে গেমটি এই ফাইল বদলেছে। আবার লোড করুন।",
       "ur": "اس دوران گیم نے یہ فائل بدل دی ہے۔ براہِ کرم دوبارہ لوڈ کریں۔",
       "es-419": "El juego cambió este archivo entretanto. Vuelve a cargarlo.",
+      "pt-PT": "O jogo alterou este ficheiro nesse meio-tempo. Recarregue.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -1722,6 +1759,7 @@
       "bn": "পরেরবার চালুর সময় Steam Cloud জিজ্ঞেস করলে লোকাল ফাইল বাছুন।",
       "ur": "اگر اگلے آغاز پر Steam Cloud پوچھے تو مقامی فائلیں چنیں۔",
       "es-419": "Si Steam Cloud pregunta en el próximo inicio, elige los archivos locales.",
+      "pt-PT": "Se o Steam Cloud perguntar na próxima abertura, escolha os ficheiros locais.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -1750,6 +1788,7 @@
       "bn": "চলন্ত গেমে এখনও পরীক্ষা করা হয়নি। কিছু ভুল দেখালে \"ফেরান\" ব্যবহার করুন।",
       "ur": "چلتی گیم میں ابھی نہیں آزمایا گیا۔ کچھ غلط لگے تو ”واپس لیں“ استعمال کریں۔",
       "es-419": "Aún no se ha probado dentro del juego. Si algo se ve raro, usa Deshacer.",
+      "pt-PT": "Ainda não testado dentro do jogo. Se algo parecer errado, use Desfazer.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -1778,6 +1817,7 @@
       "bn": "গেম প্রস্তাব করুন",
       "ur": "گیم تجویز کریں",
       "es-419": "Proponer un juego",
+      "pt-PT": "Sugerir um jogo",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -1806,6 +1846,7 @@
       "bn": "কাজ হয়নি: {error}",
       "ur": "یہ نہیں ہو سکا: {error}",
       "es-419": "No funcionó: {error}",
+      "pt-PT": "Não funcionou: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -1834,6 +1875,7 @@
       "bn": "সর্বোচ্চ",
       "ur": "زیادہ سے زیادہ",
       "es-419": "Máx.",
+      "pt-PT": "Máx.",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -1862,6 +1904,7 @@
       "bn": "উন্নত",
       "ur": "ایڈوانسڈ",
       "es-419": "Avanzado",
+      "pt-PT": "Avançado",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -1890,6 +1933,7 @@
       "bn": "গেমটি সমর্থিত হলে \"সেভ সম্পাদনা\" আগে এই ভিউ খোলে",
       "ur": "گیم سپورٹ ہو تو ”سیو گیم میں ترمیم“ پہلے یہ منظر کھولے",
       "es-419": "“Editar partida” abre primero esta vista si el juego es compatible",
+      "pt-PT": "“Editar save” abre primeiro esta visão quando o jogo é compatível",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -1918,6 +1962,7 @@
       "bn": "লেখার আগে বদলের তালিকা দেখিয়ে জিজ্ঞেস করুন",
       "ur": "لکھنے سے پہلے تبدیلیاں دکھائے اور پوچھے",
       "es-419": "Mostrar los cambios y preguntar antes de escribir",
+      "pt-PT": "Listar as alterações e perguntar antes de gravar",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -1946,6 +1991,7 @@
       "bn": "লেখার পর ফাইলটি আবার পড়ে মেলান",
       "ur": "لکھنے کے بعد فائل پھر پڑھ کر موازنہ کرے",
       "es-419": "Volver a leer el archivo tras escribir y compararlo",
+      "pt-PT": "Ler o ficheiro de novo após gravar e comparar",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -1974,6 +2020,7 @@
       "bn": "গেম সামলাতে পারে শুধু এমন মান দিতে দিন",
       "ur": "صرف وہ قدریں مانے جو گیم سنبھال سکے",
       "es-419": "Permitir solo valores que el juego soporte",
+      "pt-PT": "Permitir só valores que o jogo suporta",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2002,6 +2049,7 @@
       "bn": "গেম চলার সময় লিখবেন না",
       "ur": "گیم چلتے ہوئے نہ لکھے",
       "es-419": "No escribir mientras el juego esté en marcha",
+      "pt-PT": "Não gravar enquanto o jogo estiver aberto",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2030,6 +2078,7 @@
       "bn": "বড় সংখ্যা বিভাজক দিয়ে লিখুন",
       "ur": "بڑے نمبر الگ کرنے والے نشان کے ساتھ لکھے",
       "es-419": "Escribir los números grandes con separadores",
+      "pt-PT": "Escrever números grandes com separadores",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2058,6 +2107,7 @@
       "bn": "নিজের গেমের বিবরণ (JSON ফাইল)",
       "ur": "گیمز کی اپنی تفصیل (JSON فائل)",
       "es-419": "Descripciones de juegos propias (archivo JSON)",
+      "pt-PT": "Descrições de jogos próprias (ficheiro JSON)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2086,6 +2136,7 @@
       "bn": "বাছুন …",
       "ur": "چنیں …",
       "es-419": "Elegir …",
+      "pt-PT": "Escolher …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2114,6 +2165,7 @@
       "bn": "আপনার নিজের ফাইল থেকে বাদ গেছে: {error}",
       "ur": "آپ کی اپنی فائل میں سے چھوڑا گیا: {error}",
       "es-419": "Omitido de tu archivo: {error}",
+      "pt-PT": "Ignorado do seu ficheiro: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2142,6 +2194,7 @@
       "bn": "টাকা",
       "ur": "پیسے",
       "es-419": "Dinero",
+      "pt-PT": "Dinheiro",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2170,6 +2223,7 @@
       "bn": "অভিজ্ঞতার পয়েন্ট",
       "ur": "تجربے کے پوائنٹس",
       "es-419": "Puntos de experiencia",
+      "pt-PT": "Pontos de experiência",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2198,6 +2252,7 @@
       "bn": "দক্ষতা: বিপজ্জনক পণ্য (ADR)",
       "ur": "مہارت: خطرناک سامان (ADR)",
       "es-419": "Habilidad: mercancías peligrosas (ADR)",
+      "pt-PT": "Habilidade: cargas perigosas (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2226,6 +2281,7 @@
       "bn": "দক্ষতা: দূরপাল্লা",
       "ur": "مہارت: لمبا فاصلہ",
       "es-419": "Habilidad: larga distancia",
+      "pt-PT": "Habilidade: longa distância",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2254,6 +2310,7 @@
       "bn": "দক্ষতা: দামি মালপত্র",
       "ur": "مہارت: قیمتی سامان",
       "es-419": "Habilidad: carga de alto valor",
+      "pt-PT": "Habilidade: carga de alto valor",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2282,6 +2339,7 @@
       "bn": "দক্ষতা: ভঙ্গুর মালপত্র",
       "ur": "مہارت: نازک سامان",
       "es-419": "Habilidad: carga frágil",
+      "pt-PT": "Habilidade: carga frágil",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2310,6 +2368,7 @@
       "bn": "দক্ষতা: ঠিক সময়ে পৌঁছানো",
       "ur": "مہارت: وقت پر ڈیلیوری",
       "es-419": "Habilidad: entrega urgente",
+      "pt-PT": "Habilidade: entrega urgente",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2338,6 +2397,7 @@
       "bn": "দক্ষতা: সাশ্রয়ী চালনা",
       "ur": "مہارت: ایندھن کی بچت",
       "es-419": "Habilidad: conducción ecológica",
+      "pt-PT": "Habilidade: direção económica",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -2366,6 +2426,7 @@
       "bn": "ব্যাংকে কুকি",
       "ur": "بینک میں کوکیز",
       "es-419": "Galletas en el banco",
+      "pt-PT": "Cookies no banco",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -2394,6 +2455,7 @@
       "bn": "স্বর্গীয় চিপস",
       "ur": "آسمانی چپس",
       "es-419": "Chips celestiales",
+      "pt-PT": "Gotas celestiais",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -2422,6 +2484,7 @@
       "bn": "চিনির দলা",
       "ur": "شوگر لمپس",
       "es-419": "Terrones de azúcar",
+      "pt-PT": "Torrões de açúcar",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -2450,6 +2513,7 @@
       "bn": "মানা গোলক",
       "ur": "مانا اوربز",
       "es-419": "Orbes de maná",
+      "pt-PT": "Orbes de mana",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -2478,6 +2542,7 @@
       "bn": "ছোড়া গুলি",
       "ur": "چلائی گئی گولیاں",
       "es-419": "Disparos realizados",
+      "pt-PT": "Tiros disparados",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -2506,6 +2571,7 @@
       "bn": "বেরোনো খোসা",
       "ur": "نکلے ہوئے خول",
       "es-419": "Cartuchos expulsados",
+      "pt-PT": "Cartuchos ejetados",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -2534,6 +2600,7 @@
       "bn": "লাথি মেরে ভাঙা দরজা",
       "ur": "لات مار کر کھولے گئے دروازے",
       "es-419": "Puertas derribadas",
+      "pt-PT": "Portas arrombadas",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -2562,6 +2629,7 @@
       "bn": "খাওয়া সিগারেট",
       "ur": "پی گئی سگریٹیں",
       "es-419": "Cigarrillos fumados",
+      "pt-PT": "Cigarros fumados",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -2590,6 +2658,7 @@
       "bn": "জেতা রাউন্ড",
       "ur": "جیتے ہوئے راؤنڈ",
       "es-419": "Rondas ganadas",
+      "pt-PT": "Rondas vencidas",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -2618,6 +2687,7 @@
       "bn": "খাওয়া বিয়ার (ml)",
       "ur": "پی گئی بیئر (ml)",
       "es-419": "Cerveza bebida (ml)",
+      "pt-PT": "Cerveja bebida (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -2646,6 +2716,7 @@
       "bn": "মোট জেতা টাকা",
       "ur": "کل جیتی ہوئی رقم",
       "es-419": "Ganancias totales",
+      "pt-PT": "Ganhos totais",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -2674,6 +2745,7 @@
       "bn": "{what}: +{x}",
       "ur": "{what}: +{x}",
       "es-419": "{what}: +{x}",
+      "pt-PT": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -2702,6 +2774,7 @@
       "bn": "গাড়ি চালানোর সব দক্ষতা সর্বোচ্চে",
       "ur": "ڈرائیونگ کی تمام مہارتیں زیادہ سے زیادہ",
       "es-419": "Todas las habilidades de conducción al máximo",
+      "pt-PT": "Todas as habilidades de direção no máximo",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -2730,6 +2803,7 @@
       "bn": "ট্রাক, ট্রেলার ও মালপত্র পুরো সারান",
       "ur": "ٹرک، ٹریلر اور سامان پوری طرح مرمت کریں",
       "es-419": "Reparar por completo camión, remolque y carga",
+      "pt-PT": "Reparar totalmente camião, reboque e carga",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -2758,6 +2832,7 @@
       "bn": "ট্যাংক ভরুন",
       "ur": "ٹینک بھریں",
       "es-419": "Llenar el depósito",
+      "pt-PT": "Encher o tanque",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -2786,6 +2861,7 @@
       "bn": "রুটিওয়ালার জ্যাকপট: 1,000 গুণ কুকি আর 100টি চিনির দলা",
       "ur": "نانبائی کا جیک پاٹ: 1,000 گنا کوکیز اور 100 شوگر لمپس",
       "es-419": "Premio gordo del panadero: 1,000 veces más galletas y 100 terrones de azúcar",
+      "pt-PT": "Bolada do padeiro: 1.000 vezes mais cookies e 100 torrões de açúcar",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -2814,6 +2890,7 @@
       "bn": "পুরো স্বাস্থ্য, বর্ম ও গোলাবারুদ",
       "ur": "پوری صحت، زرہ اور گولیاں",
       "es-419": "Salud, armadura y munición al máximo",
+      "pt-PT": "Vida, recolha e munição no máximo",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -2842,6 +2919,7 @@
       "bn": "পুরো স্বাস্থ্য ও বর্ম",
       "ur": "پوری صحت اور زرہ",
       "es-419": "Salud y armadura al máximo",
+      "pt-PT": "Vida e recolha no máximo",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -2870,6 +2948,7 @@
       "bn": "অস্ত্রের সেট 1 (সাধারণ)",
       "ur": "ہتھیاروں کا سیٹ 1 (سادہ)",
       "es-419": "Paquete de armas 1 (básico)",
+      "pt-PT": "Pacote de armas 1 (simples)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -2898,6 +2977,7 @@
       "bn": "অস্ত্রের সেট 2 (আরও ভালো)",
       "ur": "ہتھیاروں کا سیٹ 2 (بہتر)",
       "es-419": "Paquete de armas 2 (mejor)",
+      "pt-PT": "Pacote de armas 2 (melhor)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -2926,6 +3006,7 @@
       "bn": "ওয়ান্টেড লেভেল সরায়",
       "ur": "پولیس کی تلاش کا لیول ہٹاتا ہے",
       "es-419": "Elimina el nivel de búsqueda",
+      "pt-PT": "Remove o nível de procurado",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -2954,6 +3035,7 @@
       "bn": "ওয়ান্টেড লেভেল বাড়ায়",
       "ur": "پولیس کی تلاش کا لیول بڑھاتا ہے",
       "es-419": "Aumenta el nivel de búsqueda",
+      "pt-PT": "Aumenta o nível de procurado",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -2982,6 +3064,7 @@
       "bn": "আবহাওয়া বদলায়",
       "ur": "موسم بدلتا ہے",
       "es-419": "Cambia el tiempo",
+      "pt-PT": "Muda o clima",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3010,6 +3093,7 @@
       "bn": "একটি হেলিকপ্টার হাজির করে",
       "ur": "ہیلی کاپٹر لاتا ہے",
       "es-419": "Hace aparecer un helicóptero",
+      "pt-PT": "Faz surgir um helicóptero",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3038,6 +3122,7 @@
       "bn": "+{x} টাকা",
       "ur": "+{x} پیسے",
       "es-419": "+{x} de dinero",
+      "pt-PT": "+{x} de dinheiro",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -3066,6 +3151,7 @@
       "bn": "পুরস্কারের সব ভবন আনলক করে",
       "ur": "تمام انعامی عمارتیں ان لاک کرتا ہے",
       "es-419": "Desbloquea todos los edificios de recompensa",
+      "pt-PT": "Liberta todos os prédios de recompensa",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -3094,6 +3180,7 @@
       "bn": "ভবনে বিদ্যুৎ লাগে না",
       "ur": "عمارتوں کو بجلی نہیں چاہیے",
       "es-419": "Los edificios no necesitan electricidad",
+      "pt-PT": "Prédios não precisam de energia",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -3122,6 +3209,7 @@
       "bn": "ভবনে পানি লাগে না",
       "ur": "عمارتوں کو پانی نہیں چاہیے",
       "es-419": "Los edificios no necesitan agua",
+      "pt-PT": "Prédios não precisam de água",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -3150,6 +3238,7 @@
       "bn": "অজেয়",
       "ur": "ناقابلِ شکست",
       "es-419": "Invencible",
+      "pt-PT": "Invencível",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -3178,6 +3267,7 @@
       "bn": "দেয়াল ভেদ করে উড়ুন (বন্ধ করতে আবার লিখুন)",
       "ur": "دیواروں میں سے اڑیں (بند کرنے کے لیے پھر درج کریں)",
       "es-419": "Volar a través de las paredes (repetir para desactivar)",
+      "pt-PT": "Voar através de paredes (escreva de novo para desligar)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -3206,6 +3296,7 @@
       "bn": "1,000 সোনা যোগ করে; শেষের সংখ্যাটি পরিমাণ",
       "ur": "1,000 سونا بڑھاتا ہے؛ آخر کا نمبر مقدار ہے",
       "es-419": "Añade 1,000 de oro; el número final es la cantidad",
+      "pt-PT": "Dá 1.000 de ouro; o número no fim é a quantidade",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -3234,6 +3325,7 @@
       "bn": "1,000 বোতলের ছিপি যোগ করে; শেষের সংখ্যাটি পরিমাণ",
       "ur": "1,000 بوتل کے ڈھکن بڑھاتا ہے؛ آخر کا نمبر مقدار ہے",
       "es-419": "Añade 1,000 chapas; el número final es la cantidad",
+      "pt-PT": "Dá 1.000 tampinhas; o número no fim é a quantidade",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -3262,6 +3354,7 @@
       "bn": "সব অস্ত্র ও গোলাবারুদ",
       "ur": "تمام ہتھیار اور گولیاں",
       "es-419": "Todas las armas y munición",
+      "pt-PT": "Todas as armas e munição",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -3290,6 +3383,7 @@
       "bn": "আরও চিট আনলক করে: Shift চেপে ধরে কোনো Sim বা জিনিসে ক্লিক করুন",
       "ur": "مزید چیٹس کھولتا ہے: Shift دبا کر کسی Sim یا چیز پر کلک کریں",
       "es-419": "Desbloquea más trucos: mantén Mayús y haz clic en un Sim u objeto",
+      "pt-PT": "Liberta mais batotas: segure Shift e clique num Sim ou objeto",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -3318,6 +3412,7 @@
       "bn": "ডেভেলপার কনসোল চালু করে",
       "ur": "ڈویلپر کنسول آن کرتا ہے",
       "es-419": "Activa la consola de desarrollador",
+      "pt-PT": "Ativa a consola do programador",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -3346,6 +3441,7 @@
       "bn": "চিটের অনুমতি দেয়; আগে এটি লিখুন",
       "ur": "چیٹس کی اجازت دیتا ہے؛ یہ سب سے پہلے درج کریں",
       "es-419": "Permite los trucos; escribe esto primero",
+      "pt-PT": "Permite batotas; escreva isto primeiro",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -3374,6 +3470,7 @@
       "bn": "ক্যামেরা শহরে নিয়ে যায়; তারপর Ctrl+F9 ট্রাকটি সেখানে আনে",
       "ur": "کیمرا شہر میں لے جاتا ہے؛ پھر Ctrl+F9 ٹرک کو وہاں لے آتا ہے",
       "es-419": "Mueve la cámara a la ciudad; Ctrl+F9 lleva después el camión allí",
+      "pt-PT": "Move a câmara até à cidade; Ctrl+F9 leva o camião para lá",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -3402,6 +3499,7 @@
       "bn": "দিনের সময় ঠিক করে, এখানে দুপুর 12টা",
       "ur": "دن کا وقت مقرر کرتا ہے، یہاں 12 بجے",
       "es-419": "Ajusta la hora, aquí las 12",
+      "pt-PT": "Define a hora, aqui 12 horas",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -3430,6 +3528,7 @@
       "bn": "ভালো আবহাওয়া",
       "ur": "اچھا موسم",
       "es-419": "Buen tiempo",
+      "pt-PT": "Tempo bom",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -3458,6 +3557,7 @@
       "bn": "গেমের গতি, এখানে দ্বিগুণ; 1 হলো স্বাভাবিক",
       "ur": "گیم کی رفتار، یہاں دگنی؛ 1 عام ہے",
       "es-419": "Velocidad del juego, aquí doble; 1 es la normal",
+      "pt-PT": "Velocidade do jogo, aqui o dobro; 1 é normal",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -3486,6 +3586,7 @@
       "bn": "আনলক করে: {x}",
       "ur": "ان لاک کرتا ہے: {x}",
       "es-419": "Desbloquea: {x}",
+      "pt-PT": "Liberta: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -3514,6 +3615,7 @@
       "bn": "কোনো প্রতিষেধক তৈরি করা যায় না",
       "ur": "کوئی علاج تیار نہیں ہو سکتا",
       "es-419": "No se puede desarrollar ninguna cura",
+      "pt-PT": "Nenhuma cura pode ser desenvolvida",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -3542,6 +3644,7 @@
       "bn": "সরকার কখনও মহামারি টের পায় না",
       "ur": "حکومتوں کو وبا کا کبھی پتا نہیں چلتا",
       "es-419": "Los gobiernos nunca notan la plaga",
+      "pt-PT": "Os governos nunca percebem a praga",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -3570,6 +3673,7 @@
       "bn": "সীমাহীন DNA পয়েন্ট",
       "ur": "لامحدود DNA پوائنٹس",
       "es-419": "Puntos de ADN ilimitados",
+      "pt-PT": "Pontos de DNA ilimitados",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -3598,6 +3702,7 @@
       "bn": "এগিয়ে শুরু: মহামারি দ্রুত বিকশিত হয়",
       "ur": "شروع میں برتری: وبا تیزی سے بڑھتی ہے",
       "es-419": "Ventaja: la plaga evoluciona más rápido",
+      "pt-PT": "Vantagem inicial: a praga evolui mais rápido",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -3626,6 +3731,7 @@
       "bn": "বিবর্তনের গাছে ক্ষমতাগুলো ওলটপালট করে",
       "ur": "ارتقا کے درخت کی صلاحیتیں آپس میں بدل دیتا ہے",
       "es-419": "Mezcla las habilidades del árbol de evolución",
+      "pt-PT": "Baralha as habilidades na árvore de evolução",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -3654,6 +3760,7 @@
       "bn": "এলোমেলো 5টি বিবর্তন নিয়ে শুরু হয়",
       "ur": "5 بے ترتیب ارتقا کے ساتھ شروع",
       "es-419": "Empieza con 5 evoluciones al azar",
+      "pt-PT": "Começa com 5 evoluções aleatórias",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -3682,6 +3789,7 @@
       "bn": "একসঙ্গে দুই দেশে শুরু হয়",
       "ur": "ایک ساتھ دو ملکوں میں شروع",
       "es-419": "Empieza en dos países a la vez",
+      "pt-PT": "Começa em dois países ao mesmo tempo",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -3710,6 +3818,7 @@
       "bn": "ডিবাগ মেনু খোলে (শুধু ওয়েব সংস্করণে)",
       "ur": "ڈیبگ مینو کھولتا ہے (صرف ویب ورژن)",
       "es-419": "Abre el menú de depuración (solo versión web)",
+      "pt-PT": "Abre o menu de depuração (só versão web)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -3738,6 +3847,7 @@
       "bn": "কনসোল",
       "ur": "کنسول",
       "es-419": "Consola",
+      "pt-PT": "Console",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -3766,6 +3876,7 @@
       "bn": "Steam: গেমে ডান ক্লিক → Properties → Launch options",
       "ur": "Steam: گیم پر رائٹ کلک → پراپرٹیز → لانچ آپشنز",
       "es-419": "Steam: clic derecho en el juego → Propiedades → Parámetros de lanzamiento",
+      "pt-PT": "Steam: clique direito no jogo → Propriedades → Opções de arranque",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -3794,6 +3905,7 @@
       "bn": "আপনার ডকুমেন্টসে \"Euro Truck Simulator 2\" বা \"American Truck Simulator\" ফোল্ডারের config.cfg-তে",
       "ur": "config.cfg میں، جو آپ کے ڈاکومنٹس کے فولڈر ”Euro Truck Simulator 2“ یا ”American Truck Simulator“ میں ہے",
       "es-419": "En config.cfg, carpeta “Euro Truck Simulator 2” o “American Truck Simulator” de tus documentos",
+      "pt-PT": "Em config.cfg na pasta “Euro Truck Simulator 2” ou “American Truck Simulator” nos seus documentos",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -3822,6 +3934,7 @@
       "bn": "গেমের ভেতরের ফোনে ডায়াল করুন",
       "ur": "گیم کے اندر فون پر ڈائل کریں",
       "es-419": "Márcalo en el teléfono dentro del juego",
+      "pt-PT": "Disque no telefone dentro do jogo",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -3850,6 +3963,7 @@
       "bn": "চিট উইন্ডো: {keys}",
       "ur": "چیٹ ونڈو: {keys}",
       "es-419": "Ventana de trucos: {keys}",
+      "pt-PT": "Janela de batotas: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -3878,6 +3992,7 @@
       "bn": "কনসোল: {keys}",
       "ur": "کنسول: {keys}",
       "es-419": "Consola: {keys}",
+      "pt-PT": "Console: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -3906,6 +4021,7 @@
       "bn": "The Vault (10টি ইউজার কয়েন থেকে)",
       "ur": "The Vault (10 یوزر کوائنز سے)",
       "es-419": "The Vault (desde 10 user coins)",
+      "pt-PT": "The Vault (a partir de 10 user coins)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -3934,6 +4050,7 @@
       "bn": "Vault of Secrets (50টি হীরা থেকে)",
       "ur": "Vault of Secrets (50 ہیروں سے)",
       "es-419": "Vault of Secrets (desde 50 diamantes)",
+      "pt-PT": "Vault of Secrets (a partir de 50 diamantes)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -3962,6 +4079,7 @@
       "bn": "Chamber of Time-এ",
       "ur": "Chamber of Time",
       "es-419": "Chamber of Time",
+      "pt-PT": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -3990,6 +4108,7 @@
       "bn": "নতুন গেম শুরুর সময় চিট বাছাই",
       "ur": "نئی گیم شروع کرتے وقت چیٹس کا انتخاب",
       "es-419": "Selección de trucos al empezar una partida nueva",
+      "pt-PT": "Escolha de batotas ao iniciar um novo jogo",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -4018,6 +4137,7 @@
       "bn": "বেকারির নামের শেষে যোগ করুন",
       "ur": "اسے بیکری کے نام کے آخر میں لگائیں",
       "es-419": "Añádelo al final del nombre de la panadería",
+      "pt-PT": "Acrescente ao fim do nome da padaria",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -4046,6 +4166,7 @@
       "bn": "চিট অ্যাচিভমেন্ট বন্ধ করে দেয়।",
       "ur": "چیٹس اچیومنٹس بند کر دیتے ہیں۔",
       "es-419": "Los trucos desactivan los logros.",
+      "pt-PT": "Batotas desativam as proezas.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -4074,6 +4195,7 @@
       "bn": "সেভগেম বদলানোর আগে গেম বন্ধ করুন, তারপর ঠিক এই সেভগেমটিই লোড করুন।",
       "ur": "سیو گیم بدلنے سے پہلے گیم بند کریں، پھر ٹھیک یہی سیو گیم لوڈ کریں۔",
       "es-419": "Cierra el juego antes de cambiar una partida y carga después exactamente esa partida.",
+      "pt-PT": "Feche o jogo antes de alterar um save e depois carregue exatamente esse save.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -4102,6 +4224,7 @@
       "bn": "প্রথম চারটি আনলক হয় Normal-এ প্রতিটি ধরনের মহামারি দিয়ে জিতলে, বাকিগুলো Mega Brutal-এ। চিট থাকলে স্কোর বা অ্যাচিভমেন্ট নেই।",
       "ur": "پہلے چار ہر قسم کی وبا سے Normal پر جیتنے پر کھلتے ہیں، باقی Mega Brutal پر۔ چیٹس کے ساتھ نہ اسکور ملتا ہے نہ اچیومنٹس۔",
       "es-419": "Los cuatro primeros se desbloquean ganando con todos los tipos de plaga en Normal, los demás en Megabrutal. Con trucos no hay puntuación ni logros.",
+      "pt-PT": "As quatro primeiras são libertadas ao vencer com todos os tipos de praga no Normal, as outras no Mega Brutal. Sem pontuação nem proezas com batotas.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -4130,6 +4253,7 @@
       "bn": "শুধু গোলক বদলানো যায়। তারা, চাঁদ ও ডিমন অনলাইনে মেলানো হয়, তাই সেগুলো ছোঁয়া হয় না।",
       "ur": "صرف اوربز بدلے جا سکتے ہیں۔ ستاروں، چاندوں اور ڈیمنز کا آن لائن موازنہ ہوتا ہے، اس لیے وہ نہیں چھیڑے جاتے۔",
       "es-419": "Solo se pueden cambiar los orbes. Las estrellas, lunas y demonios se comparan en línea y por eso no se tocan.",
+      "pt-PT": "Só os orbes podem ser alterados. Estrelas, luas e demónios são comparados online e por isso ficam intactos.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -4158,6 +4282,7 @@
       "bn": "এই সেভগেমের মানগুলোর অর্থ এখনও উদ্ধার হয়নি। তার বদলে ইন্টারনেট থেকে তৈরি সেভগেম বসাতে পারেন, যেমন সব সরঞ্জামসহ।",
       "ur": "اس سیو گیم کی قدریں ابھی نہیں سمجھی جا سکیں۔ اس کی بجائے آپ انٹرنیٹ سے مکمل سیو گیم ڈال سکتے ہیں، مثلاً تمام سامان کے ساتھ۔",
       "es-419": "Los valores de esta partida aún no están descifrados. En su lugar puedes insertar una partida terminada de Internet, por ejemplo con todo el equipo.",
+      "pt-PT": "Os valores deste save ainda não foram decifrados. Em vez disso, pode inserir um save pronto da internet, por exemplo com todo o equipamento.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -4186,6 +4311,7 @@
       "bn": "আগে একবার নিজের গেম সেভ করুন, তারপর তার জায়গায় তৈরি সেভগেম বসান। যে ফাইলের শেষে 00 আছে সেটি অটোসেভ।",
       "ur": "پہلے اپنی گیم ایک بار محفوظ کریں، پھر اسے مکمل سیو گیم سے بدلیں۔ 00 پر ختم ہونے والی فائل خودکار سیو ہے۔",
       "es-419": "Guarda primero una vez tú mismo y sustitúyela después por una partida terminada. El archivo que acaba en 00 es el autoguardado.",
+      "pt-PT": "Guarde primeiro uma vez por si e depois substitua por um save pronto. O ficheiro terminado em 00 é a gravação automática.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -4214,6 +4340,7 @@
       "bn": "এই গেমের নিজের কোনো চিট নেই। আছে শুধু তৃতীয় পক্ষের ট্রেনার, যা এই অ্যাপ দেয় না।",
       "ur": "اس گیم کے اپنے کوئی چیٹس نہیں۔ صرف دوسروں کے ٹرینر ہیں، جو یہ ایپ پیش نہیں کرتی۔",
       "es-419": "Este juego no tiene trucos propios. Solo hay trainers de terceros, que esta aplicación no ofrece.",
+      "pt-PT": "Este jogo não tem batotas próprias. Só existem trainers de terceiros, que esta aplicação não oferece.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -4242,6 +4369,7 @@
       "bn": "কিছু কোড আবার একটি সেভগেম লোড না করা পর্যন্ত কয়েকটি অ্যাচিভমেন্ট আটকে রাখে।",
       "ur": "کچھ کوڈ الگ الگ اچیومنٹس روک دیتے ہیں جب تک آپ سیو گیم پھر لوڈ نہ کریں۔",
       "es-419": "Algunos códigos bloquean logros concretos hasta que vuelvas a cargar una partida.",
+      "pt-PT": "Alguns códigos bloqueiam certas proezas até carregar um save de novo.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -4270,6 +4398,7 @@
       "bn": "ডিবাগ মেনু খুললে \"Cheated cookies taste awful\" ছায়া অ্যাচিভমেন্ট পাওয়া যায়।",
       "ur": "ڈیبگ مینو کھولنے پر شیڈو اچیومنٹ ”Cheated cookies taste awful“ ملتی ہے۔",
       "es-419": "Abrir el menú de depuración da el logro oculto “Cheated cookies taste awful”.",
+      "pt-PT": "Abrir o menu de depuração dá a proeza oculta “Cheated cookies taste awful”.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -4298,6 +4427,7 @@
       "bn": "মড",
       "ur": "موڈ",
       "es-419": "Mod",
+      "pt-PT": "Mod",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -4326,6 +4456,7 @@
       "bn": "ইনস্টল আছে: সংস্করণ {v}",
       "ur": "انسٹال شدہ: ورژن {v}",
       "es-419": "Instalado: versión {v}",
+      "pt-PT": "Instalado: versão {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -4354,6 +4485,7 @@
       "bn": "ইনস্টল নেই",
       "ur": "انسٹال نہیں",
       "es-419": "No instalado",
+      "pt-PT": "Não instalado",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -4382,6 +4514,7 @@
       "bn": "সবচেয়ে নতুন সংস্করণ: {v}",
       "ur": "سب سے نیا ورژن: {v}",
       "es-419": "Versión más reciente: {v}",
+      "pt-PT": "Versão mais recente: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -4410,6 +4543,7 @@
       "bn": "মড ইনস্টল করুন",
       "ur": "موڈ انسٹال کریں",
       "es-419": "Instalar mod",
+      "pt-PT": "Instalar mod",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -4438,6 +4572,7 @@
       "bn": "মড আপডেট করুন",
       "ur": "موڈ اپ ڈیٹ کریں",
       "es-419": "Actualizar mod",
+      "pt-PT": "Atualizar mod",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -4466,6 +4601,7 @@
       "bn": "মড সরান",
       "ur": "موڈ ہٹائیں",
       "es-419": "Quitar mod",
+      "pt-PT": "Remover mod",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -4494,6 +4630,7 @@
       "bn": "প্রজেক্টের পাতা",
       "ur": "پروجیکٹ کا صفحہ",
       "es-419": "Página del proyecto",
+      "pt-PT": "Página do projeto",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -4522,6 +4659,7 @@
       "bn": "GitHub ({repo}) থেকে \"{name}\" {v} ডাউনলোড করে গেমে ইনস্টল করবেন?",
       "ur": "GitHub ({repo}) سے ”{name}“ {v} ڈاؤن لوڈ کر کے گیم میں انسٹال کریں؟",
       "es-419": "¿Descargar “{name}” {v} de GitHub ({repo}) e instalarlo en el juego?",
+      "pt-PT": "Transferir “{name}” {v} do GitHub ({repo}) e instalar no jogo?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -4550,6 +4688,7 @@
       "bn": "গেম থেকে \"{name}\" সরাবেন?",
       "ur": "”{name}“ کو گیم سے ہٹائیں؟",
       "es-419": "¿Quitar “{name}” del juego?",
+      "pt-PT": "Remover “{name}” do jogo?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -4578,6 +4717,7 @@
       "bn": "ইনস্টল হয়েছে। গেম চালু করে {key} চাপুন।",
       "ur": "انسٹال ہو گیا۔ گیم شروع کریں اور {key} دبائیں۔",
       "es-419": "Instalado. Inicia el juego y presiona {key}.",
+      "pt-PT": "Instalado. Abra o jogo e prima {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -4606,6 +4746,7 @@
       "bn": "মডটি সরানো হয়েছে।",
       "ur": "موڈ ہٹا دیا گیا۔",
       "es-419": "Se quitó el mod.",
+      "pt-PT": "O mod foi removido.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -4634,6 +4775,7 @@
       "bn": "গেমের ফোল্ডার পাওয়া যায়নি। গেমটি কি ইনস্টল আছে?",
       "ur": "گیم کا فولڈر نہیں ملا۔ کیا گیم انسٹال ہے؟",
       "es-419": "No se encontró la carpeta del juego. ¿Está instalado?",
+      "pt-PT": "A pasta do jogo não foi encontrada. O jogo está instalado?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -4662,6 +4804,7 @@
       "bn": "এই মড শুধু Windows-এ ইনস্টল করা যায়।",
       "ur": "یہ موڈ صرف Windows پر انسٹال ہو سکتا ہے۔",
       "es-419": "Este mod solo se puede instalar en Windows.",
+      "pt-PT": "Este mod só pode ser instalado no Windows.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -4690,6 +4833,7 @@
       "bn": "একটু অপেক্ষা করুন …",
       "ur": "براہِ کرم انتظار کریں …",
       "es-419": "Espera un momento …",
+      "pt-PT": "Aguarde …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -4718,6 +4862,7 @@
       "bn": "গেম খোলা হলে GitHub-এ মডের নতুন সংস্করণ খুঁজুন",
       "ur": "گیم کھولنے پر GitHub پر موڈ کے نئے ورژن تلاش کرے",
       "es-419": "Buscar versiones nuevas de los mods en GitHub al abrir un juego",
+      "pt-PT": "Procurar novas versões dos mods no GitHub ao abrir um jogo",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -4746,6 +4891,7 @@
       "bn": "মনে রাখার সহায়ক, চিট, নিজের নিয়ম ও 8K পর্যন্ত গ্রাফিক্সসহ মড মেনু। চিটসহ খেলা লিডারবোর্ডেও গোনা হয় না, অ্যাচিভমেন্টেও না।",
       "ur": "یادداشت کی مدد، چیٹس، اپنے قاعدوں اور 8K تک گرافکس والا موڈ مینو۔ چیٹس والے رن نہ لیڈر بورڈ میں گنے جاتے ہیں نہ اچیومنٹس میں۔",
       "es-419": "Menú de mods con ayuda de memoria, trucos, reglas propias y gráficos hasta 8K. Las partidas con trucos no cuentan para la clasificación ni para los logros.",
+      "pt-PT": "Menu de mod com auxílio de memória, batotas, regras próprias e gráficos até 8K. Partidas com batotas não contam para o ranking nem para proezas.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

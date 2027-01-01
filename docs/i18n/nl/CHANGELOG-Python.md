@@ -4,6 +4,10 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.6] – 2027-01-01
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [3.8.5] – 2027-01-01
 
 ### Nieuw – Twaalf kleine dingen uit het oude venster zijn terug

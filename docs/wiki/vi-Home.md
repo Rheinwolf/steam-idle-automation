@@ -1,6 +1,6 @@
 # Wiki của Steam Idle Automation
 
-> 🌍 **Ngôn ngữ:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · **Tiếng Việt** · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home)
+> 🌍 **Ngôn ngữ:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home) · [Bahasa Indonesia](id-Home) · **Tiếng Việt** · [ไทย](th-Home) · [বাংলা](bn-Home) · [اردو](ur-Home) · [Español (Latinoamérica)](es-419-Home) · [Português (Portugal)](pt-PT-Home)
 
 Steam Idle Automation làm việc qua thư viện Steam **của chính bạn**: nó gom thời gian chơi, mở khóa thành tựu nếu bạn muốn, nhận gói Steam miễn phí và cày thẻ bài – mà không khởi động game thật. Steam chỉ thấy một tiến trình phụ nhỏ vô hình "là" game đó.
 

@@ -1,6 +1,6 @@
 # ความช่วยเหลือและการติดต่อ
 
-> 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · [Русский](../ru/SUPPORT.md) · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · [简体中文](../zh-CN/SUPPORT.md) · [繁體中文](../zh-TW/SUPPORT.md) · [한국어](../ko/SUPPORT.md) · [العربية](../ar/SUPPORT.md) · [हिन्दी](../hi/SUPPORT.md) · [Bahasa Indonesia](../id/SUPPORT.md) · [Tiếng Việt](../vi/SUPPORT.md) · **ไทย** · [বাংলা](../bn/SUPPORT.md) · [اردو](../ur/SUPPORT.md) · [Español (Latinoamérica)](../es-419/SUPPORT.md)
+> 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · [Русский](../ru/SUPPORT.md) · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · [简体中文](../zh-CN/SUPPORT.md) · [繁體中文](../zh-TW/SUPPORT.md) · [한국어](../ko/SUPPORT.md) · [العربية](../ar/SUPPORT.md) · [हिन्दी](../hi/SUPPORT.md) · [Bahasa Indonesia](../id/SUPPORT.md) · [Tiếng Việt](../vi/SUPPORT.md) · **ไทย** · [বাংলা](../bn/SUPPORT.md) · [اردو](../ur/SUPPORT.md) · [Español (Latinoamérica)](../es-419/SUPPORT.md) · [Português (Portugal)](../pt-PT/SUPPORT.md)
 
 > ℹ️ นี่คือคำแปล ฉบับภาษาอังกฤษคือฉบับที่ใช้อ้างอิง
 

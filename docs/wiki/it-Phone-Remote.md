@@ -112,7 +112,7 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 
 - **Dirlo o scriverlo:** un pulsante con il microfono nella panoramica apre la pagina. «Avvia Portal 2», «Ferma tutto» e «12 giochi contemporaneamente» funzionano, e il PC trova il gioco anche se il nome è stato capito a metà.
 - **Prima si vede, poi si esegue:** vedi cosa è stato sentito e cosa farebbe il PC, e solo il tuo tocco lo esegue. Se vuoi, parte dopo 3 secondi o chiede solo in caso di dubbio. Sbloccare gli obiettivi richiede sempre un tocco a parte.
-- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 23 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
+- **Nessun nuovo servizio, nessun costo:** ascolta il riconoscimento vocale del telefono e il tuo PC capisce la frase, in 24 lingue. L'app Android non ha accesso al microfono; l'iPhone chiede una volta.
 - **iPhone: anche con Siri e Comandi Rapidi:** «Comando per GAMING-PC» chiede la frase, ripete ciò che ha capito e poi lo esegue.
 
 ## App Android: rifatta da zero nello stile Pixel (2.5.0)

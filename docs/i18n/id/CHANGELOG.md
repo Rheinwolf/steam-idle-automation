@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.8.6] – 2027-01-01
+
+### Ditambahkan – Bahasa baru: Portugis (Portugal)
+- **Lengkap sejak hari pertama:** aplikasi desktop, kedua penginstal, kedua aplikasi HP beserta perintah suaranya, ekstensi browser, plugin, halaman depan, wiki, dan semua catatan perubahan lama. Kini ada 24 bahasa.
+- **Negara yang menentukan:** jika perangkat disetel ke negara tempat varian ini dipakai, program, aplikasi HP, dan Steam Deck memilihnya sendiri. Bahasa yang dipilih secara manual tetap berlaku.
+
 ## [3.8.2] – 2027-01-01
 
 ### Ditambahkan – Bahasa baru: Spanyol (Amerika Latin)

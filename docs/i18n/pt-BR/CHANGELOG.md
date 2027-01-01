@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.8.6] – 2027-01-01
+
+### Novo – Novo idioma: português (Portugal)
+- **Completo desde o primeiro dia:** o aplicativo de desktop, os dois instaladores, os dois apps de celular com os comandos de voz, a extensão do navegador, os plugins, a página inicial, a wiki e todos os registros de mudanças antigos. Agora são 24 idiomas.
+- **O país decide:** se um aparelho estiver configurado para um país onde se fala esta variante, o programa, os apps de celular e o Steam Deck a escolhem sozinhos. Um idioma escolhido à mão continua valendo.
+
 ## [3.8.2] – 2027-01-01
 
 ### Novo – Novo idioma: espanhol (América Latina)

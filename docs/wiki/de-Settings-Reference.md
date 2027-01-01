@@ -9,7 +9,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 |---|---|---|
 | `api_key` | leer | Steam-Web-API-Key (optional, 32 Zeichen) |
 | `steam_id` | auto | deine 17-stellige SteamID64 |
-| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419`; gilt nach einem Neustart (1.4.0) |
+| `language` | auto | Programmsprache: leer = Systemsprache (sonst Englisch) oder einer von `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT`; gilt nach einem Neustart (1.4.0) |
 | `language_autofetch` | an | Fehlende Sprachen automatisch holen. Die gewählte Sprache, eine nach einem Update veraltete und die Sprache eines Handys, das danach fragt. Ausgeschaltet nur, wenn du es sagst. (3.6.0) |
 | `setup_show` | `first` | Einrichtungsassistenten zeigen: `first` (Nur beim ersten Mal), `always` (Bei jedem Start), `never` (Nie). Er geht die wichtigsten Einstellungen Schritt für Schritt durch. Beim Autostart und nach einem Update öffnet er sich nie von selbst. (2.9.1) |
 | `steam_path` | auto | Steam-Ordner |

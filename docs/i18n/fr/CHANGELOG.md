@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.8.6] – 2027-01-01
+
+### Nouveau – Nouvelle langue : portugais (Portugal)
+- **Complète dès le premier jour :** l’application de bureau, les deux installateurs, les deux applis mobiles avec leurs commandes vocales, l’extension de navigateur, les plugins, la page d’accueil, le wiki et chaque ancien journal des modifications. Cela fait 24 langues.
+- **Le pays décide :** si un appareil est réglé sur un pays où cette variante est parlée, le programme, les applis mobiles et le Steam Deck la choisissent tout seuls. Une langue choisie à la main reste en place.
+
 ## [3.8.2] – 2027-01-01
 
 ### Nouveau – Nouvelle langue : espagnol (Amérique latine)

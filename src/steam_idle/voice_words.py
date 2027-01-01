@@ -483,6 +483,25 @@ fill: por favor, el, la, los, las, el juego, juego, mi, mis, puedes, podés, pod
 not: no, nunca, jamás
 numbers: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce
 """,
+    "pt-PT": """
+start: inicia, inicie, iniciar, começa, comece, começar, arranca, arranque, arrancar, abre o jogo, abra o jogo, corre, corra, correr, joga, jogue, jogar, liga, ligue, ligar, ativa, ative, ativar, executa, execute, executar, lança, lance, lançar, retoma, retome, continua, continue, põe a correr
+stop: para, pare, parar, pára, termina, termine, terminar, encerra, encerre, encerrar, fecha, feche, fechar, desliga, desligue, desligar, desativa, desative, desativar, interrompe, interrompa, pausa, pause, pausar, stop
+open: abre, abra, abrir, mostra, mostre, mostrar, mostra-me, mostre-me, como está, detalhes de
+on: põe|a correr, ponha|a correr
+off: põe|em pausa, ponha|em pausa, coloca|em pausa, coloque|em pausa
+all: tudo, todos, todos os jogos, todas, cada jogo
+playtime: tempo de jogo, horas, horas de jogo, acumular horas, idle
+achievements: proezas, as proezas, conquistas, troféus, desbloqueio de proezas, desbloquear proezas
+unlock: desbloqueia, desbloqueie, desbloquear
+free: pacotes grátis, pacotes gratuitos, jogos grátis, jogos gratuitos, licenças gratuitas, grátis
+slots: ao mesmo tempo, de uma vez, de uma só vez, em paralelo, paralelos, simultaneamente, simultâneos, vagas, lugares
+around: jogos, jogo, define, defina, põe, ponha, coloca, coloque, ajusta, ajuste, para, em, usa, use, corre, inicia, inicie, joga, número de, os, de, a
+status: status, estado, como estás, como está, o que está a correr, o que está a decorrer, quanto falta, como vai isso, como está a correr, o que se passa, quanto tempo falta
+reload: recarrega biblioteca, recarregue biblioteca, recarregar biblioteca, atualiza biblioteca, atualize biblioteca, atualizar biblioteca, recarrega jogos
+fill: por favor, se faz favor, faz favor, o, a, os, as, o jogo, jogo, meu, minha, meus, minhas, podes, pode, podias, poderia, agora, já, um, uma, e, de, do, da, no pc, no computador, pc, olá, olha, ok, me
+not: não, nunca, jamais
+numbers: um, dois, três, quatro, cinco, seis, sete, oito, nove, dez, onze, doze
+""",
 }
 
 
@@ -493,6 +512,8 @@ def _read(block: str) -> dict[str, tuple[str, ...]]:
 
 WORDS = {lang: _read(block) for lang, block in _BLOCKS.items()}
 LANGS = tuple(WORDS)
+# where Portuguese is the one of Portugal
+_PORTUGAL = frozenset("ao ch cv fr gq gw lu mo mz pt st tl".split())
 # where Spanish is the one of Latin America
 _LATIN = frozenset("419 ar bo br bz cl co cr cu do ec gt hn mx ni pa pe pr py sv us uy ve".split())
 
@@ -505,4 +526,6 @@ def language(code: str) -> str:
     short = code.split("-")[0]
     if short == "es":
         return "es-419" if _LATIN & set(code.split("-")) else "es"
-    return "pt-BR" if short == "pt" else short if short in WORDS else "en"
+    if short == "pt":
+        return "pt-PT" if _PORTUGAL & set(code.split("-")[1:]) else "pt-BR"
+    return short if short in WORDS else "en"

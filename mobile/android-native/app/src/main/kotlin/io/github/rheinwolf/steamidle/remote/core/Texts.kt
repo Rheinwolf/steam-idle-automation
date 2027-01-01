@@ -25,12 +25,15 @@ object Texts {
         load(context)
     }
 
+    /** Where Portuguese is the one of Portugal. */
+    private val portugal = setOf("AO", "CH", "CV", "FR", "GQ", "GW", "LU", "MO", "MZ", "PT", "ST", "TL")
+
     /** Where Spanish is the one of Latin America. */
     private val latin = setOf("419", "AR", "BO", "BR", "BZ", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE")
 
     /** What the app calls the language of [locale]: some are not the same in every country. */
     fun code(locale: Locale): String = when (locale.language) {
-        "pt" -> "pt-BR"
+        "pt" -> if (locale.country in portugal) "pt-PT" else "pt-BR"
         "es" -> if (locale.country in latin) "es-419" else "es"
         "in" -> "id" // Android's old name for Indonesian
         "zh" -> if (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN"

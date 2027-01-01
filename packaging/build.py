@@ -169,7 +169,7 @@ def _pyinstaller_common(version: str, *, windowed: bool = True, all_languages: b
     cmd += ["--add-data", f"{RELAY_WORKER}{os.pathsep}steam_idle"]
     # The fonts to choose from, with their licences (read by steam_idle.font_store, made by packaging/gen_fonts.py)
     cmd += ["--add-data", f"{FONTS}{os.pathsep}fonts"]
-    # The manual (wiki, 23 languages): AI assistants read it through MCP (get_help, sia://help/…)
+    # The manual (wiki, 24 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
     # QR code of the phone remote; its licence text has to travel with it

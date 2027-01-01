@@ -4,6 +4,10 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.8.6] – 2027-01-01
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [3.8.5] – 2027-01-01
 
 ### Yeni – Eski pencereden on iki küçük şey geri döndü

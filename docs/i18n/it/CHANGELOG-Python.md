@@ -4,6 +4,10 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.6] – 2027-01-01
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.8.5] – 2027-01-01
 
 ### Novità – Dodici piccole cose della vecchia finestra sono tornate
