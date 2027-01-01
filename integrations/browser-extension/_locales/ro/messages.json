@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Arată pe paginile Steam ce știe Steam Idle Automation de pe PC-ul tău despre un joc și îl pornește sau îl oprește."
+ },
+ "running": {
+  "message": "Rulează"
+ },
+ "waiting": {
+  "message": "Așteaptă"
+ },
+ "done": {
+  "message": "Ținta este atinsă"
+ },
+ "excluded": {
+  "message": "Lăsat deoparte"
+ },
+ "hours": {
+  "message": "Ore"
+ },
+ "ach": {
+  "message": "Realizări"
+ },
+ "start": {
+  "message": "Pornește"
+ },
+ "stop": {
+  "message": "Oprește"
+ },
+ "free_wait": {
+  "message": "Pe lista ta gratuită, neadăugat încă"
+ },
+ "free_done": {
+  "message": "Adăugat prin lista ta gratuită"
+ },
+ "not_linked": {
+  "message": "Neconectat încă. Dă clic pe pictograma extensiei din partea de sus a browserului."
+ },
+ "offline": {
+  "message": "Programul nu răspunde. Este deschis, iar extensia de browser este pornită în setările lui?"
+ },
+ "e_key": {
+  "message": "Cheia este greșită. Copiază din nou codul de conectare din program."
+ },
+ "e_locked": {
+  "message": "Prea multe chei greșite. Așteaptă un minut."
+ },
+ "e_control": {
+  "message": "Programul lasă extensia doar să privească. Poți schimba asta în setările lui."
+ },
+ "e_excluded": {
+  "message": "Ai lăsat deoparte acest joc în program."
+ },
+ "e_unknown": {
+  "message": "Programul nu are acest joc în biblioteca lui."
+ },
+ "e_failed": {
+  "message": "Nu a mers. Jurnalul programului spune mai multe."
+ },
+ "e_code": {
+  "message": "Acesta nu este un cod de conectare. Arată ca 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Browserul nu a permis conexiunea. Apasă din nou „Conectează” și acceptă."
+ },
+ "code": {
+  "message": "Cod de conectare"
+ },
+ "code_help": {
+  "message": "În program: Setări, „Extensie de browser”, „Copiază”."
+ },
+ "connect": {
+  "message": "Conectează"
+ },
+ "disconnect": {
+  "message": "Deconectează"
+ },
+ "connected": {
+  "message": "Conectat cu versiunea $1"
+ },
+ "playtime": {
+  "message": "Timp de joc"
+ },
+ "start_all": {
+  "message": "Pornește tot"
+ },
+ "stop_all": {
+  "message": "Oprește tot"
+ },
+ "active": {
+  "message": "Rulează acum"
+ },
+ "none": {
+  "message": "Nu rulează nimic."
+ },
+ "eta": {
+  "message": "Gata peste"
+ },
+ "reload": {
+  "message": "Reîncarcă biblioteca"
+ },
+ "settings": {
+  "message": "Setări"
+ },
+ "o_where": {
+  "message": "Unde"
+ },
+ "o_store": {
+  "message": "Pe paginile jocurilor din magazin"
+ },
+ "o_community": {
+  "message": "Pe paginile comunității și ale cartonașelor"
+ },
+ "o_lists": {
+  "message": "Semne mici pe imaginile din liste și din căutare"
+ },
+ "o_what": {
+  "message": "Ce se arată"
+ },
+ "o_progress": {
+  "message": "Bară de progres"
+ },
+ "o_button": {
+  "message": "Buton de pornire și oprire"
+ },
+ "o_free": {
+  "message": "Dacă jocul este pe lista gratuită"
+ },
+ "o_adv": {
+  "message": "Avansat"
+ },
+ "o_place": {
+  "message": "Locul casetei"
+ },
+ "p_page": {
+  "message": "În pagină"
+ },
+ "p_right": {
+  "message": "Colțul din dreapta jos"
+ },
+ "p_left": {
+  "message": "Colțul din stânga jos"
+ },
+ "o_hide_done": {
+  "message": "Ascunde caseta când ținta este atinsă"
+ },
+ "o_confirm": {
+  "message": "Întreabă înainte de oprire"
+ },
+ "o_refresh": {
+  "message": "Întreabă programul la fiecare … secunde"
+ },
+ "o_badge": {
+  "message": "Numărul de pe pictogramă"
+ },
+ "b_running": {
+  "message": "Jocuri pornite"
+ },
+ "b_open": {
+  "message": "Jocuri rămase"
+ },
+ "b_off": {
+  "message": "Niciunul"
+ },
+ "o_signs": {
+  "message": "Semne în liste pentru"
+ },
+ "s_all": {
+  "message": "Toate jocurile"
+ },
+ "s_open": {
+  "message": "Jocurile care nu sunt gata"
+ },
+ "sure": {
+  "message": "Chiar oprești?"
+ },
+ "paused": {
+  "message": "Pe pauză"
+ },
+ "saved": {
+  "message": "Salvat"
+ },
+ "price": {
+  "message": "Preț"
+ },
+ "low_ever": {
+  "message": "Cel mai mic preț"
+ },
+ "low_seen": {
+  "message": "Cel mai mic văzut aici din $1"
+ },
+ "low_now": {
+  "message": "Chiar acum la cel mai mic preț"
+ },
+ "above": {
+  "message": "Cu $1 peste cel mai mic preț"
+ },
+ "o_price": {
+  "message": "Prețul și cel mai mic preț în magazin"
+ },
+ "o_price_owned": {
+  "message": "Prețuri și pentru jocurile pe care le ai"
+ },
+ "o_price_near": {
+  "message": "Evidențiază până la … % peste cel mai mic preț"
+ },
+ "m_price": {
+  "message": "Pe piață"
+ },
+ "m_net": {
+  "message": "Primești după taxe"
+ },
+ "m_owned": {
+  "message": "Ai"
+ },
+ "m_month": {
+  "message": "Ultimele 30 de zile"
+ },
+ "m_year": {
+  "message": "Ultimul an"
+ },
+ "m_range": {
+  "message": "Interval în ultimul an"
+ },
+ "m_sold": {
+  "message": "Vândute în 24 de ore"
+ },
+ "m_pieces": {
+  "message": "Obiecte în inventarul tău"
+ },
+ "m_worth": {
+  "message": "Valoare după taxe"
+ },
+ "m_unpriced": {
+  "message": "Obiecte fără preț"
+ },
+ "c_reading": {
+  "message": "Programul citește cartonașele …"
+ },
+ "c_wait": {
+  "message": "Steam vrea o pauză. Se continuă peste $1 min."
+ },
+ "c_limit": {
+  "message": "Steam vrea o pauză. Încearcă din nou peste câteva minute."
+ },
+ "c_login": {
+  "message": "Programul nu este autentificat pe site-ul Steam."
+ },
+ "c_none": {
+  "message": "Steam nu are pentru acest joc nicio insignă cu cartonașe."
+ },
+ "c_read": {
+  "message": "Adu prețurile cartonașelor"
+ },
+ "c_next": {
+  "message": "Lipsesc pentru nivelul $1"
+ },
+ "c_all": {
+  "message": "nimic, ai toate cartonașele"
+ },
+ "c_full": {
+  "message": "Lipsesc până la nivelul $1"
+ },
+ "c_nowhere": {
+  "message": "Cartonașe pe care nu le vinde nimeni acum"
+ },
+ "c_list": {
+  "message": "Cartonașe lipsă"
+ },
+ "c_open": {
+  "message": "Deschide pagina de cumpărare Steam"
+ },
+ "o_market": {
+  "message": "Valoarea de piață a obiectului a cărui pagină este deschisă"
+ },
+ "o_market_signs": {
+  "message": "Semne mici cu valoarea pe obiectele din piață și din inventar"
+ },
+ "o_inventory": {
+  "message": "Valoarea inventarului tău pe pagina inventarului"
+ },
+ "o_cards": {
+  "message": "Cât costă cartonașele lipsă, pe paginile insignelor"
+ },
+ "o_market_amount": {
+  "message": "Suma de pe semne"
+ },
+ "a_net": {
+  "message": "Ce primești după taxe"
+ },
+ "a_price": {
+  "message": "Ce plătește cumpărătorul"
+ },
+ "o_market_from": {
+  "message": "Semne abia de la această sumă"
+ },
+ "o_dialect": {
+  "message": "Dialecte"
+ }
+}

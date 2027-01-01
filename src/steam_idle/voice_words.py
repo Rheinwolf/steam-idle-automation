@@ -553,6 +553,23 @@ fill: kérlek, légy szíves, légyszi, most, rögtön, azonnal, a, az, el, le, 
 not: ne, soha, ne indítsd, ne indítsd el, ne állítsd le, ne kapcsold be, ne kapcsold ki
 numbers: egy, kettő, három, négy, öt, hat, hét, nyolc, kilenc, tíz, tizenegy, tizenkettő
 """,
+    "ro": """
+start: pornește, pornește-l, pornește-mi, porni, pornești, să pornești, pornire, pornirea, începe, începi, să începi, lansează, lansezi, activează, activezi, rulează, rulezi, joacă, joci, continuă, reia, dă drumul la, dă drumul, bagă, start
+stop: oprește, oprește-l, oprești, să oprești, opri, oprire, oprirea, stop, stai, încheie, închei, închide, închizi, dezactivează, întrerupe, întrerupi, pauză, pune pauză, pune pe pauză, termină, gata cu
+open: arată, arată-mi, arăți, să arăți, deschide, deschide-mi, deschizi, să deschizi, afișează, afișează-mi, cât de departe este, cum stă, detalii, detalii despre, detaliile
+all: tot, totul, toate, toate jocurile, toți, orice, fiecare joc
+playtime: timp de joc, timpul de joc, timpului de joc, ore, orele, adunarea orelor, strângerea orelor, adună ore, idle, idle-ul
+achievements: realizări, realizările, realizărilor, realizare, realizarea, modul realizări, modul de realizări, deblocarea realizărilor, trofee, trofeele, achievement, achievements
+unlock: deblochează, deblochezi, să deblochezi, debloca, deblocare, deblocarea
+free: pachete gratuite, pachetele gratuite, jocuri gratuite, jocurile gratuite, licențe gratuite, licențele gratuite, jocuri gratis, pachete gratis, free packages, gratuite
+slots: deodată, simultan, în același timp, în paralel, în același moment, locuri, locurile
+around: joc, jocuri, de jocuri, jocurile, setează, pune, schimbă, să fie, să ruleze, pornește, rulează, joacă, treci la
+status: stare, starea, status, ce rulează, ce rulează acum, ce merge, ce merge acum, ce se întâmplă, cum merge, cum stăm, cât mai durează, cât mai este, cât mai e, cât timp mai este, cât a mai rămas, ce faci, ce faci acum
+reload: reîncarcă biblioteca, actualizează biblioteca, citește din nou biblioteca, reîncărcarea bibliotecii, actualizează jocurile, reîncarcă jocurile
+fill: te rog, vă rog, acum, imediat, repede, la, pe, cu, pentru, mie, îmi, mi, îl, o, le, jocul, joc, poți, poți să, ai putea, aș vrea, vreau, pe pc, pe calculator, pc-ul, hei, salut, ok, bine, și, deja, să
+not: nu, niciodată, nu porni, nu opri, nu deschide, nu debloca
+numbers: unu, doi, trei, patru, cinci, șase, șapte, opt, nouă, zece, unsprezece, doisprezece
+""",
 }
 
 

@@ -46,6 +46,7 @@ MORE = {
     "ms": "Baca semuanya",
     "cs": "Přečíst všechno",
     "hu": "Minden elolvasása",
+    "ro": "Citește tot",
 }
 MAIN = "📌 Start"
 
@@ -503,6 +504,24 @@ OTHERS = (
             "A Steam Idle Automation hobbiprojekt, semmi köze a Valve-hoz vagy a Steamhez. Saját felelősségedre használod.",
         ),
         "bejelentések", "Csak a nagy hírek."),
+    Language(
+        "docs/i18n/ro/", "🇷🇴", "Română", "reguli", "discuții", "ajutor", "erori", "idei",
+        "Scurte și obligatorii.",
+        "Fiecare versiune, publicată automat și fără sunet.",
+        "Orice legat de Steam și de aplicație.",
+        "Câte o postare pe întrebare. Nu posta niciodată chei API, tokenuri sau parole.",
+        "Câte o postare pe eroare: versiune, sistem, ce ai făcut, ce s-a întâmplat.",
+        "Câte o postare pe idee, votează cu 👍.",
+        "Gata", "Lucruri mici sub capotă.", (
+            "**1. Poartă-te frumos.** Fără insulte, fără ură, nimic sexual.",
+            "**2. Fără spam, fără reclamă,** fără mesaje private necerute.",
+            "**3. Ține-ți secretele secrete.** Nu posta niciodată cheia ta Steam API, tokenuri, parole sau coduri QR. Uită-te printr-un jurnal înainte să îl distribui. Nimeni din echipă nu ți le va cere vreodată.",
+            "**4. Fără cheat-uri, hackuri, crackuri sau chei.** Discord nu permite distribuirea lor, și nici noi.",
+            "**5. Locul potrivit:** întrebările în {help}, erorile în {bugs}, dorințele în {ideas}, câte o postare pentru fiecare.",
+            "",
+            "Steam Idle Automation este un proiect făcut din pasiune și nu are nicio legătură cu Valve sau Steam. Îl folosești pe propriul risc.",
+        ),
+        "anunțuri", "Doar noutățile mari."),
 )
 
 

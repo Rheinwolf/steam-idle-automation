@@ -2997,6 +2997,105 @@ Amit a díjak után kapsz
 Amit a vevő fizet
 Jelek csak ettől az összegtől
 Nyelvjárások""",
+    "ro": """Arată pe paginile Steam ce știe Steam Idle Automation de pe PC-ul tău despre un joc și îl pornește sau îl oprește.
+Rulează
+Așteaptă
+Ținta este atinsă
+Lăsat deoparte
+Ore
+Realizări
+Pornește
+Oprește
+Pe lista ta gratuită, neadăugat încă
+Adăugat prin lista ta gratuită
+Neconectat încă. Dă clic pe pictograma extensiei din partea de sus a browserului.
+Programul nu răspunde. Este deschis, iar extensia de browser este pornită în setările lui?
+Cheia este greșită. Copiază din nou codul de conectare din program.
+Prea multe chei greșite. Așteaptă un minut.
+Programul lasă extensia doar să privească. Poți schimba asta în setările lui.
+Ai lăsat deoparte acest joc în program.
+Programul nu are acest joc în biblioteca lui.
+Nu a mers. Jurnalul programului spune mai multe.
+Acesta nu este un cod de conectare. Arată ca 8767:siab_…
+Browserul nu a permis conexiunea. Apasă din nou „Conectează” și acceptă.
+Cod de conectare
+În program: Setări, „Extensie de browser”, „Copiază”.
+Conectează
+Deconectează
+Conectat cu versiunea $1
+Timp de joc
+Pornește tot
+Oprește tot
+Rulează acum
+Nu rulează nimic.
+Gata peste
+Reîncarcă biblioteca
+Setări
+Unde
+Pe paginile jocurilor din magazin
+Pe paginile comunității și ale cartonașelor
+Semne mici pe imaginile din liste și din căutare
+Ce se arată
+Bară de progres
+Buton de pornire și oprire
+Dacă jocul este pe lista gratuită
+Avansat
+Locul casetei
+În pagină
+Colțul din dreapta jos
+Colțul din stânga jos
+Ascunde caseta când ținta este atinsă
+Întreabă înainte de oprire
+Întreabă programul la fiecare … secunde
+Numărul de pe pictogramă
+Jocuri pornite
+Jocuri rămase
+Niciunul
+Semne în liste pentru
+Toate jocurile
+Jocurile care nu sunt gata
+Chiar oprești?
+Pe pauză
+Salvat
+Preț
+Cel mai mic preț
+Cel mai mic văzut aici din $1
+Chiar acum la cel mai mic preț
+Cu $1 peste cel mai mic preț
+Prețul și cel mai mic preț în magazin
+Prețuri și pentru jocurile pe care le ai
+Evidențiază până la … % peste cel mai mic preț
+Pe piață
+Primești după taxe
+Ai
+Ultimele 30 de zile
+Ultimul an
+Interval în ultimul an
+Vândute în 24 de ore
+Obiecte în inventarul tău
+Valoare după taxe
+Obiecte fără preț
+Programul citește cartonașele …
+Steam vrea o pauză. Se continuă peste $1 min.
+Steam vrea o pauză. Încearcă din nou peste câteva minute.
+Programul nu este autentificat pe site-ul Steam.
+Steam nu are pentru acest joc nicio insignă cu cartonașe.
+Adu prețurile cartonașelor
+Lipsesc pentru nivelul $1
+nimic, ai toate cartonașele
+Lipsesc până la nivelul $1
+Cartonașe pe care nu le vinde nimeni acum
+Cartonașe lipsă
+Deschide pagina de cumpărare Steam
+Valoarea de piață a obiectului a cărui pagină este deschisă
+Semne mici cu valoarea pe obiectele din piață și din inventar
+Valoarea inventarului tău pe pagina inventarului
+Cât costă cartonașele lipsă, pe paginile insignelor
+Suma de pe semne
+Ce primești după taxe
+Ce plătește cumpărătorul
+Semne abia de la această sumă
+Dialecte""",
 }
 
 

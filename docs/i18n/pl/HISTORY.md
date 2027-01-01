@@ -1,6 +1,6 @@
 # Cała historia
 
-> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · **Polski** · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md)
+> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · **Polski** · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md)
 
 [← Powrót do strony głównej](README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT i inni mogą pytać, jak daleko jest biblioteka, a na życzenie 
 
 <sub>21 grudnia 2026</sub>
 
-Okno mówi językiem twojego systemu. Dziś to 27 języki i trzy dialekty.
+Okno mówi językiem twojego systemu. Dziś to 28 języki i trzy dialekty.
 
 <img src="../../../docs/history/v1.4.0.webp" alt="17 języków" width="100%">
 

@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 密钥（可选，32 个字符） |
 | `steam_id` | 自动 | 你的 17 位 SteamID64 |
-| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` 之一；重新启动后生效 (1.4.0) |
+| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` 之一；重新启动后生效 (1.4.0) |
 | `language_autofetch` | 开 | 自动获取缺少的语言. 包括所选语言、更新后过期的语言，以及手机请求的语言。关闭后只在你要求时获取。 (3.6.0) |
 | `setup_show` | `first` | 显示设置助手: `first` (仅第一次), `always` (每次启动), `never` (从不). 它会一步一步带你设置最重要的选项。开机自启和更新后绝不会自动打开。 (2.9.1) |
 | `steam_path` | 自动 | Steam 文件夹 |
