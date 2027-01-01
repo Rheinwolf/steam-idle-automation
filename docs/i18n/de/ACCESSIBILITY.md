@@ -1,6 +1,6 @@
 # Barrierefreiheit
 
-> 🌍 [English](../../ACCESSIBILITY.md) · **Deutsch** · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · **Deutsch** · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md)
 
 > ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
 
@@ -10,7 +10,7 @@ Alle sollen Steam Idle Automation benutzen können.
 - **Farben:** dunkle Designs mit starkem Textkontrast.
 - **Tastatur:** die Hauptfunktionen sind per Tastatur erreichbar (Tab, Enter, Leertaste, Pfeiltasten in Tabellen).
 - **Klare Texte:** kurze, einfache Sprache und Erklärungen beim Drüberfahren mit der Maus.
-- **Sprachen:** Programm, Setup, Handy-Apps und Doku in 24 Sprachen.
+- **Sprachen:** Programm, Setup, Handy-Apps und Doku in 25 Sprachen.
 - **Skalierung:** die Programme folgen der Anzeigeskalierung von Windows, macOS und Linux.
 - **Handy-App:** folgt der System-Schriftgröße von Android und iPhone.
 

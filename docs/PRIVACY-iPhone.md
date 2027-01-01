@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal)
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -361,3 +361,18 @@ Preguntas: <support@rheinwolf.net>
 - A demonstração usa dados inventados e não envia nada.
 
 Perguntas: <support@rheinwolf.net>
+
+## Dasar privasi aplikasi iPhone “SIA: Remote Control”
+
+- Kami tidak mengumpulkan apa pun. Tiada pelayan milik kami, tiada akaun, iklan, atau penjejakan.
+- Aplikasi bercakap terus dengan PC anda sendiri. Data penggandingan dan tetapan tetap di Keychain iPhone anda dan hilang apabila anda memadam PC dalam aplikasi.
+- Kamera: hanya untuk mengimbas kod QR PC anda. Gambar tidak disimpan. Rangkaian setempat: hanya untuk mencapai PC anda.
+- Arahan suara: pengenalan suara Apple mengubah suara anda menjadi teks, di iPhone atau di Apple. Aplikasi ini tidak menyimpan rakaman dan hanya menghantar teksnya ke PC anda.
+- Gambar permainan berasal daripada pelayan gambar Steam, yang melihat alamat IP anda dan gambar mana yang diminta. Gambar boleh dimatikan dalam tetapan reka bentuk.
+- Widget dan Aktiviti Terus menyimpan status terakhir dan gambar permainan kecil hanya di iPhone ini, hingga anda memadam aplikasinya. Widget meminta angka baru daripada PC anda sendiri secara automatik. Untuk itu aplikasi memberinya data penggandingan melalui Keychain iPhone ini yang terlindungi.
+- Pemberitahuan bersifat pilihan. Aplikasi sendiri bertanya tentang khabar baru ke PC anda. Hanya jika anda meletakkan kunci push Apple di peti mel Cloudflare anda sendiri, peti mel itu menyimpan alamat push iPhone ini dan Apple mengantarkan mesej umum yang pendek; nama permainan tiada di dalamnya. Aplikasi berasingan ntfy adalah cara lain, dengan peraturannya sendiri.
+- Log perubahan dimuatkan daripada GitHub apabila anda membukanya. GitHub kemudian melihat alamat IP anda; tiada apa pun tentang anda atau PC anda yang ikut dihantar. Jika anda memasang aplikasi daripada komputer, aplikasi juga bertanya tentang versi terbaru ke GitHub apabila anda membuka tetapannya; ini boleh dimatikan.
+- Gambaran keseluruhan alamat IP bertanya tentang ke Cloudflare dengan alamat mana internet melihat iPhone ini; tiada perkara lain yang ikut dihantar. PC anda sendiri menerima alamat iPhone ini supaya boleh memaparkannya. Kedua-duanya boleh dimatikan di sana.
+- Demo menggunakan data rekaan dan tidak menghantar apa pun.
+
+Pertanyaan: <support@rheinwolf.net>

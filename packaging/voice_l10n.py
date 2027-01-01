@@ -1367,6 +1367,56 @@ O que o PC deve fazer?
 Não percebi “{0}”.
 Comando para {0}
 """,
+    "ms": """
+Arahan suara
+Katakan apa yang perlu dilakukan PC
+Contohnya
+Mula {0}
+Hentikan {0}
+Hentikan semuanya
+Mula masa bermain
+12 permainan sekali gus
+Paparkan {0}
+Berapa lama lagi?
+Cakap
+Cakap lagi
+Atau taip
+Terdengar
+Saya mendengarkan …
+Permainan sekali gus: {0}
+Paparkan {0}
+Saya tidak faham itu.
+Atau maksud anda
+Sudah berjalan.
+Sekarang tidak berjalan.
+Permainan ini dikecualikan. Tidak akan dimulakan hingga anda membenarkannya lagi di PC.
+Jalankan
+Berjalan dalam {0} saat
+Telefon ini tidak mempunyai pengenalan suara. Anda boleh menaip arahannya sahaja.
+Saya tidak mendengar apa-apa. Sila cuba lagi.
+Aplikasi tidak boleh menggunakan mikrofon atau pengenalan suara. Kedua-duanya boleh anda benarkan dalam tetapan iPhone, atau taip arahannya.
+Butang mikrofon di ringkasan
+Sebelum arahan dijalankan
+Selalu tanya
+Tunggu 3 saat, kemudian jalankan
+Tanya hanya jika tidak yakin
+Membuka pencapaian selalu bertanya, kerana tidak dapat dibuat asal.
+Terus mendengarkan semasa halaman dibuka
+Bahasa yang anda ucapkan
+Seperti aplikasi
+Kenali di telefon jika boleh
+Dengan begitu suara anda tetap di telefon. Mungkin sedikit kurang faham, dan bahasanya perlu dimuat turun di sana.
+Pengenalan suara telefon anda yang mendengarkan. Aplikasi ini tidak mempunyai akses ke mikrofon: ia hanya mendapat teksnya dan menghantarnya ke PC anda.
+Pengenalan suara Apple mengubah suara anda menjadi teks, di iPhone atau di Apple. Aplikasi ini tidak menyimpan rakaman dan hanya menghantar teksnya ke PC anda.
+Aplikasi mendengarkan apabila anda mengucapkan arahan untuk PC anda. Tiada rakaman yang disimpan.
+Arahan yang anda ucapkan menjadi teks supaya PC anda boleh faham.
+Arahan suara
+Ucapkan atau taip apa yang perlu dilakukan PC, contohnya “Mula Portal 2”. Ia bertanya sebelum menjalankannya.
+Arahan
+Apa yang perlu dilakukan PC?
+Saya tidak faham “{0}”.
+Arahan untuk {0}
+""",
 }
 
 

@@ -2700,6 +2700,105 @@ O que recebe após as taxas
 O que o comprador paga
 Marcas só a partir deste valor
 Dialetos""",
+    "ms": """Memaparkan di Steam apa yang Steam Idle Automation di PC anda tahu tentang sesuatu permainan, dan memulakan atau menghentikannya.
+Berjalan
+Menunggu
+Sasaran tercapai
+Dikecualikan
+Jam
+Pencapaian
+Mula
+Hentikan
+Ada dalam senarai percuma anda, belum ditambah
+Ditambah melalui senarai percuma anda
+Belum bersambung. Klik ikon pelanjutan di bahagian atas pelayar.
+Program tidak menjawab. Adakah terbuka, dan adakah pelanjutan pelayar aktif dalam tetapannya?
+Kuncinya salah. Salin lagi kod sambungan daripada program.
+Terlalu banyak kunci salah. Tunggu satu minit.
+Program hanya membenarkan pelanjutan melihat. Anda boleh mengubahnya dalam tetapannya.
+Anda mengecualikan permainan ini dalam program.
+Program tidak mempunyai permainan ini di pustakanya.
+Itu tidak berjaya. Log program menjelaskan lebih banyak.
+Itu bukan kod sambungan. Bentuknya seperti 8767:siab_…
+Pelayar belum membenarkan sambungannya. Tekan “Sambungkan” lagi dan luluskan.
+Kod sambungan
+Dalam program: Tetapan, “Pelanjutan pelayar”, “Salin”.
+Sambungkan
+Putuskan
+Bersambung dengan versi $1
+Masa bermain
+Mula semua
+Hentikan semua
+Sedang berjalan
+Tiada yang berjalan.
+Selesai dalam
+Muat semula pustaka
+Tetapan
+Di mana
+Di halaman permainan di gedung
+Di halaman komuniti dan kad dagangan
+Tanda kecil pada gambar dalam senarai dan di carian
+Yang dipaparkan
+Bar kemajuan
+Butang untuk mula dan berhenti
+Adakah permainan ada dalam senarai percuma
+Lanjutan
+Tempat kotaknya
+Di dalam halaman
+Sudut kanan bawah
+Sudut kiri bawah
+Sembunyikan kotak semasa sasaran tercapai
+Tanya sebelum menghentikan
+Tanya program setiap … saat
+Angka di ikon
+Permainan yang berjalan
+Permainan yang belum selesai
+Tiada
+Tanda dalam senarai untuk
+Semua permainan
+Permainan yang belum selesai
+Yakin hentikan?
+Dijeda
+Tersimpan
+Harga
+Harga terendah
+Terendah yang kelihatan di sini sejak $1
+Sekarang di harga terendahnya
+$1 di atas harga terendah
+Harga dan harga terendah di gedung
+Harga juga untuk permainan yang anda miliki
+Serlahkan hingga … % di atas harga terendah
+Di pasaran
+Anda terima selepas kos
+Anda mempunyai
+30 hari terakhir
+Setahun terakhir
+Julat setahun terakhir
+Terjual dalam 24 jam
+Item dalam inventori anda
+Nilai selepas kos
+Item tanpa harga
+Program sedang membaca kadnya …
+Steam minta jeda. Disambung lagi dalam $1 min.
+Steam minta jeda. Cuba lagi beberapa minit lagi.
+Program tidak masuk ke laman web Steam.
+Steam tidak mempunyai lencana dengan kad untuk permainan ini.
+Ambil harga kad
+Kurang untuk tahap $1
+tiada, anda mempunyai semua kadnya
+Kurang hingga tahap $1
+Kad yang sekarang tidak dijual siapa pun
+Kad yang kurang
+Buka halaman pembelian Steam
+Nilai pasaran item yang halamannya terbuka
+Tanda kecil mengandungi nilai pada item di pasaran dan inventori
+Nilai inventori anda di halaman inventori
+Kos kad yang kurang di halaman lencana
+Jumlah pada tanda
+Yang anda terima selepas kos
+Yang dibayar pembeli
+Tanda hanya bermula daripada jumlah ini
+Dialek""",
 }
 
 

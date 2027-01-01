@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal)
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -481,3 +481,23 @@ Preguntas: <support@rheinwolf.net>
 - Eliminar: remova o PC na app e os dados dele desaparecem deste telemóvel. Desinstalar a app apaga tudo o que ela guardou aqui.
 
 Perguntas: <support@rheinwolf.net>
+
+## Dasar privasi aplikasi Android “SIA: Remote Control”
+
+- Kami tidak mengumpulkan apa pun. Tiada pelayan milik kami, tiada akaun, iklan, atau penjejakan.
+- Aplikasi bercakap terus dengan PC anda sendiri, disulitkan selama anda tidak mematikannya di PC. Data penggandingan, tetapan, dan mesej tetap di telefon ini, disulitkan dengan kunci daripada Android Keystore, dan tidak ikut dalam sandaran.
+- Kamera: hanya untuk mengimbas kod QR PC anda. Gambar tidak disimpan. Rangkaian setempat: hanya untuk mencapai PC anda.
+- Arahan suara: yang mendengarkan adalah pengenalan suara telefon anda. Aplikasi ini tidak mempunyai akses ke mikrofon: ia hanya menerima teksnya dan menghantarnya ke PC anda. Bergantung telefonnya, pengenalan suara itu boleh menghantar suara anda ke pembuatnya, contohnya Google. Sebuah suis dalam aplikasi memintanya untuk tetap di telefon.
+- Gambar permainan berasal daripada pelayan gambar Steam, yang melihat alamat IP anda dan gambar mana yang diminta. Gambar boleh dimatikan dalam tetapan reka bentuk.
+- Pemberitahuan bersifat pilihan. Untuk itu aplikasi menjaga sambungannya sendiri ke PC anda, tanpa perkhidmatan push Google. Aplikasi berasingan ntfy adalah cara lain, dengan peraturannya sendiri.
+- Widget pada skrin utama meminta angka baru daripada PC anda sendiri secara automatik dan menyimpan yang terakhir secara disulitkan di telefon ini. Siapa pun yang melihat skrin utama anda juga melihatnya; nama PC boleh disembunyikan.
+- Perbandingan dengan rakan Steam memaparkan nama dan jam yang dibaca PC anda sendiri daripada Steam, tempat semua orang boleh melihatnya. Data itu hingga ke telefon ini hanya melalui sambungan disulitkan dan tidak disimpan di sini. Ini boleh dimatikan di PC.
+- Perbandingan pencapaian memaparkan nama rakan Steam serta pencapaian mana yang mereka buka dan bila, juga hanya seperti yang dibaca PC anda sendiri daripada Steam. Data itu hingga ke telefon ini hanya melalui sambungan disulitkan dan tidak disimpan di sini. Untuk ini ada suis sendiri di PC.
+- PC anda sendiri menerima nama, model, versi Android, dan tarikh kemas kini keselamatan telefon ini serta versi aplikasinya, supaya anda boleh membezakan telefon-telefon anda.
+- Mesej antara peranti anda disulitkan ujung ke ujung. Jika anda menyiapkan peti mel Cloudflare sendiri, hanya data bermeterai yang melepasinya; Cloudflare melihat alamat internet, masa, dan saiz, bukan isinya.
+- Log perubahan dimuatkan daripada GitHub apabila anda membukanya. GitHub kemudian melihat alamat IP anda; tiada apa pun tentang anda atau PC anda yang ikut dihantar. Versi daripada GitHub juga bertanya tentang versi terbaru di sana, dan ini boleh dimatikan; versi daripada Google Play tidak melakukannya.
+- Gambaran keseluruhan alamat IP bertanya tentang ke Cloudflare dengan alamat mana internet melihat telefon ini; tiada perkara lain yang ikut dihantar. PC anda sendiri menerima alamat telefon ini supaya boleh memaparkannya. Kedua-duanya boleh dimatikan di sana.
+- Demo menggunakan data rekaan dan tidak menghantar apa pun.
+- Memadam: padam PC dalam aplikasi, dan datanya di telefon ini hilang. Menyahpasang aplikasi memadam semua yang disimpannya di sini.
+
+Pertanyaan: <support@rheinwolf.net>
