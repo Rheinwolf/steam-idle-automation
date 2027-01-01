@@ -4,6 +4,15 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.5] – 2027-01-01
+
+### Novità – Dodici piccole cose della vecchia finestra sono tornate
+- **Prima chiede:** «Cancella profilo di accesso» ora chiede conferma. E se elimini il catalogo Steam, la domanda avvisa che ricaricarlo richiede circa mezz’ora.
+- **Non tace più:** se le impostazioni non si possono salvare, un avviso resta finché non funziona, e il programma riprova ogni minuto. Il log ora dice quando un’esecuzione va in standby e perché un avvio aspetta ancora i prezzi o i tempi per finire.
+- **Pacchetti gratuiti:** disattiva «Usa la ricerca dello Steam Store» sotto «Tipi» e viene elaborato solo il tuo elenco SteamDB incollato. Sotto l’elenco vedi quali righe sono sullo schermo.
+- **Spiegazioni e un tasto:** tornano i suggerimenti sui pulsanti di avvio, per i backup, nella ricerca dello Store e sopra l’icona nell’area di notifica. Il tasto Canc toglie un gioco da una lista, e il log annota di nuovo più modifiche.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Novità – Scegli tu quanti pacchetti a caso vengono provati dopo un rifiuto

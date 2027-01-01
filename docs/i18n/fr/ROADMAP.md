@@ -392,3 +392,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.8.2 | Nouvelle langue : espagnol (Amérique latine) | ✅ |
 | 3.8.3 | Un paquet refusé ne bloque plus tous les autres paquets gratuits | ✅ |
 | 3.8.4 | Vous choisissez combien de paquets au hasard sont testés après un refus | ✅ |
+| 3.8.5 | Douze petites choses de l’ancienne fenêtre sont de retour | ✅ |

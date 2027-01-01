@@ -392,3 +392,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.8.2 | Nuevo idioma: español (Latinoamérica) | ✅ |
 | 3.8.3 | Un paquete rechazado ya no frena a todos los demás paquetes gratuitos | ✅ |
 | 3.8.4 | Tú eliges cuántos paquetes al azar se prueban tras un rechazo | ✅ |
+| 3.8.5 | Vuelven doce detalles de la ventana antigua | ✅ |

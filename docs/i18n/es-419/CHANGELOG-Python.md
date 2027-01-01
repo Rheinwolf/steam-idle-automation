@@ -4,6 +4,15 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.8.5] – 2027-01-01
+
+### Nuevo – Vuelven doce detalles de la ventana antigua
+- **Primero pregunta:** “Borrar perfil de inicio de sesión” ahora pregunta antes. Y si borras el catálogo de Steam, la pregunta avisa de que volver a cargarlo tarda una media hora.
+- **Ya no se calla:** si no se pueden guardar los ajustes, un aviso se queda hasta que funcione y el programa lo intenta de nuevo cada minuto. El registro dice ahora cuándo una ejecución pasa a espera y por qué un inicio aún espera precios o tiempos para terminar.
+- **Paquetes gratis:** desactiva “Usar la búsqueda de la Steam Store” en “Tipos” y solo se procesará tu lista de SteamDB pegada. Debajo de la lista ves qué filas están en pantalla.
+- **Explicaciones y una tecla:** vuelven las ayudas en los botones de inicio, las copias de seguridad, la búsqueda en la tienda y sobre el icono de la bandeja. La tecla Suprimir quita un juego de una lista, y el registro vuelve a anotar más cambios.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Nuevo – Tú eliges cuántos paquetes al azar se prueban después de un rechazo

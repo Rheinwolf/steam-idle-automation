@@ -4,6 +4,15 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.8.5] – 2027-01-01
+
+### Nowość – Wraca dwanaście drobiazgów ze starego okna
+- **Najpierw pyta:** „Usuń profil logowania” teraz najpierw pyta. A gdy usuwasz katalog Steam, pytanie uprzedza, że ponowne wczytanie trwa około pół godziny.
+- **Już nie milczy:** jeśli nie da się zapisać ustawień, komunikat zostaje, aż się uda, a program próbuje ponownie co minutę. W logu jest teraz, kiedy praca przechodzi w czuwanie i dlaczego start jeszcze czeka na ceny lub czasy ukończenia.
+- **Darmowe pakiety:** wyłącz „Używaj wyszukiwarki Steam Store” w sekcji „Typy”, a przetwarzana będzie tylko wklejona lista SteamDB. Pod listą widać, które wiersze są na ekranie.
+- **Wyjaśnienia i klawisz:** wróciły podpowiedzi na przyciskach startu, przy kopiach zapasowych, w wyszukiwarce sklepu i nad ikoną w zasobniku. Klawisz Delete usuwa grę z listy, a log znów zapisuje więcej zmian.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Nowość – Sam ustawiasz, ile losowych pakietów sprawdzić po odmowie

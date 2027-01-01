@@ -392,3 +392,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.8.2 | Ngôn ngữ mới: Tiếng Tây Ban Nha (Châu Mỹ La-tinh) | ✅ |
 | 3.8.3 | Một gói bị từ chối không còn chặn tất cả các gói miễn phí khác | ✅ |
 | 3.8.4 | Bạn tự chọn số gói ngẫu nhiên được kiểm tra sau khi bị từ chối | ✅ |
+| 3.8.5 | Mười hai điều nhỏ từ cửa sổ cũ đã trở lại | ✅ |

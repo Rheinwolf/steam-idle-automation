@@ -392,3 +392,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.8.2 | Neue Sprache: Spanisch (Lateinamerika) | ✅ |
 | 3.8.3 | Ein abgelehntes Paket hält nicht mehr alle anderen Gratis-Pakete auf | ✅ |
 | 3.8.4 | Du stellst ein, wie viele zufällige Pakete nach einer Ablehnung geprüft werden | ✅ |
+| 3.8.5 | Zwölf Kleinigkeiten aus dem alten Fenster sind zurück | ✅ |

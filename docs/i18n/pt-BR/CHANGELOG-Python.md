@@ -4,6 +4,15 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.8.5] – 2027-01-01
+
+### Novo – Doze coisinhas da janela antiga estão de volta
+- **Pergunta antes de apagar:** “Apagar perfil de login” agora pergunta primeiro. E se você apagar o catálogo da Steam, a pergunta avisa que carregar tudo de novo leva cerca de meia hora.
+- **Não fica mais calado:** se as configurações não puderem ser salvas, um aviso fica na tela até dar certo, e o programa tenta de novo a cada minuto. O log agora diz quando uma execução entra em espera e por que um início ainda aguarda preços ou tempos para zerar.
+- **Pacotes grátis:** desligue “Usar a busca da loja Steam” em “Tipos” e só a sua lista colada do SteamDB será processada. Abaixo da lista você vê quais linhas estão na tela.
+- **Explicações e uma tecla:** as dicas voltaram aos botões de início, aos backups, à busca da loja e acima do ícone da bandeja. A tecla Delete tira um jogo de uma lista, e o log volta a anotar mais mudanças.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Novo – Você escolhe quantos pacotes aleatórios são testados após uma recusa

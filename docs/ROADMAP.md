@@ -392,3 +392,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.8.2 | New language: Spanish (Latin America) | ✅ |
 | 3.8.3 | One refused package no longer holds up all the other free packages | ✅ |
 | 3.8.4 | You set how many random packages are checked after a refusal | ✅ |
+| 3.8.5 | Twelve small things from the old window are back | ✅ |

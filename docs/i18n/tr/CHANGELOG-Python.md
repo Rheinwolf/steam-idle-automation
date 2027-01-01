@@ -4,6 +4,15 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.8.5] – 2027-01-01
+
+### Yeni – Eski pencereden on iki küçük şey geri döndü
+- **Silmeden önce soruyor:** “Giriş profilini sil” artık önce soruyor. Steam kataloğunu silerken de soru, yeniden yüklemenin yaklaşık yarım saat sürdüğünü baştan söylüyor.
+- **Artık susmuyor:** ayarlar kaydedilemezse, başarılı olana kadar bir mesaj ekranda kalıyor ve program her dakika yeniden deniyor. Günlük artık bir çalışmanın ne zaman beklemeye geçtiğini ve bir başlatmanın neden hâlâ fiyatları ya da bitirme sürelerini beklediğini yazıyor.
+- **Ücretsiz paketler:** “Türler” altındaki “Steam Store aramasını kullan” seçeneğini kapatın, yalnızca yapıştırdığınız SteamDB listesi işlensin. Listenin altında ekranda hangi satırların olduğu görünüyor.
+- **Açıklamalar ve bir tuş:** ipuçları başlatma düğmelerine, yedeklere, mağaza aramasına ve tepsi simgesinin üstüne geri döndü. Delete tuşu bir oyunu listeden çıkarıyor, günlük de yeniden daha fazla değişiklik yazıyor.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Yeni – Bir retten sonra kaç rastgele paketin deneneceğini siz ayarlıyorsunuz

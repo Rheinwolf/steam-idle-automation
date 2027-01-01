@@ -4,6 +4,15 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.5] – 2027-01-01
+
+### Nieuw – Twaalf kleine dingen uit het oude venster zijn terug
+- **Eerst vragen:** ‘Aanmeldprofiel wissen’ vraagt het nu eerst. En wis je de Steam-catalogus, dan zegt de vraag vooraf dat opnieuw laden ongeveer een half uur duurt.
+- **Het zwijgt niet meer:** kunnen de instellingen niet worden opgeslagen, dan blijft er een melding staan tot het lukt, en het programma probeert het elke minuut opnieuw. In het logboek staat nu wanneer een run in stand-by gaat en waarom een start nog op prijzen of uitspeeltijden wacht.
+- **Gratis pakketten:** zet ‘Zoekfunctie van de Steam Store gebruiken’ onder ‘Soorten’ uit en alleen je geplakte SteamDB-lijst wordt afgewerkt. Onder de lijst zie je welke rijen op het scherm staan.
+- **Uitleg en een toets:** de hints zijn terug op de startknoppen, bij de back-ups, in de Store-zoekfunctie en boven het systeemvakpictogram. De Delete-toets haalt een game uit een speellijst, en het logboek noteert weer meer wijzigingen.
+- **Tests:** +14 (`tests/test_qt_back_from_tk.py`, `tests/test_qt_playlists.py`)
+
 ## [3.8.4] – 2027-01-01
 
 ### Nieuw – Jij bepaalt hoeveel willekeurige pakketten na een weigering worden getest
