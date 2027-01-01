@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Changed – The banner moves now
+- **The knot is alive:** on GitHub’s front page the steel wires glide along the endless knot, the embers travel with them, and the sea of wire ropes behind sways gently. It loops without a seam at 60 pictures per second. If you have switched off animations in your system, you see a still picture.
+- **The line is part of the picture:** “32 games at once. Zero effort.” is now made of steel and embers and stands below the name.
+
 ## [3.7.9] – 2027-01-01
 
 ### Changed – The badges on the front page are back in order

@@ -387,3 +387,4 @@ Jeedeen Version mit dat, wat se bröcht hett. De Enkelheiten staht in't [Ännerp
 | 3.7.7 | Vullbild mit en Utgang, den een süht, un en tweete Start maakt keen tweetes Programm op | ✅ |
 | 3.7.8 | En nee Banner: en Knütt ahn Enn ut Stahldraht | ✅ |
 | 3.7.9 | De Badges op de Startsiet sünd wedder in de Reeg | ✅ |
+| 3.8.0 | Dat Banner rögt sik nu | ✅ |

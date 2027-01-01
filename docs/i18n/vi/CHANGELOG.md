@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Thay đổi – Banner giờ đã chuyển động
+- **Nút thắt sống dậy:** trên trang chính GitHub, những sợi thép trượt dọc theo nút thắt vô tận, than hồng trôi theo, và phía sau biển dây cáp đung đưa nhẹ nhàng. Vòng lặp không có vết nối, 60 hình mỗi giây. Ai đã tắt hiệu ứng động trong hệ thống sẽ thấy ảnh tĩnh.
+- **Câu nói là một phần của hình:** “32 games at once. Zero effort.” giờ làm từ thép và than hồng, nằm dưới tên.
+
 ## [3.7.9] – 2027-01-01
 
 ### Thay đổi – Các huy hiệu trên trang chính lại ngay ngắn

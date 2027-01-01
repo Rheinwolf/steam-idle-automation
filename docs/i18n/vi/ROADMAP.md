@@ -387,3 +387,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.7.7 | Toàn màn hình có lối ra nhìn thấy được, và khởi động lần hai không mở chương trình thứ hai | ✅ |
 | 3.7.8 | Banner mới: nút thắt vô tận bằng dây thép | ✅ |
 | 3.7.9 | Các huy hiệu trên trang chính lại ngay ngắn | ✅ |
+| 3.8.0 | Banner giờ đã chuyển động | ✅ |

@@ -64,9 +64,23 @@ class ReadmeBadgesTest(unittest.TestCase):
             with self.subTest(language):
                 pictures = pictures_of(folder / "README.md")
                 self.assertEqual([p for p in pictures if not p.is_file()], [])
-                self.assertIn(ROOT / "assets" / "banner.webp", pictures)
+                self.assertIn(ROOT / "assets" / "banner.avif", pictures)
                 own = ROOT / "docs" / "screenshots" / language
                 self.assertEqual({p for p in pictures if ROOT / "docs" / "screenshots" in p.parents}, {own / f"{scene}.webp" for scene in scenes})
+
+    def test_banner_moves_in_every_browser(self):
+        # still picture without animations, video for Safari (.mov: GitHub serves .mp4 as a download), animated AVIF for the rest
+        for folder in [ROOT, *TRANSLATIONS]:
+            with self.subTest(folder.name):
+                page = (folder / "README.md").read_text(encoding="utf-8")
+                banner = re.search(r'<h1 align="center"><picture>\n(.*?)</picture></h1>', page, re.S)[1]
+                up = "" if folder == ROOT else "../../../"
+                self.assertEqual(re.findall(r'<source (\S+?=".*?") srcset="(.*?)">', banner), [('media="(prefers-reduced-motion: reduce)"', f"{up}assets/banner.webp"),
+                                                                                              ('type="video/quicktime"', f"{up}assets/banner.mov")])
+                self.assertRegex(banner, r'alt="Steam Idle Automation\. [^"]{10,}"')
+        for name, magic in (("banner.avif", b"ftypavis"), ("banner.mov", b"ftypqt  "), ("banner.webp", b"WEBP")):
+            with self.subTest(name):
+                self.assertIn(magic, (ROOT / "assets" / name).read_bytes()[:16])
 
     def test_history_has_the_same_stops_and_pictures_in_every_language(self):
         def stops(page):

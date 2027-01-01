@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Modifié – La bannière bouge maintenant
+- **Le nœud est vivant :** sur la page d’accueil GitHub, les fils d’acier glissent le long du nœud sans fin, la braise les accompagne et la mer de câbles ondule doucement derrière. La boucle est sans raccord, à 60 images par seconde. Si vous avez désactivé les animations du système, vous voyez une image fixe.
+- **La phrase fait partie de l’image :** « 32 games at once. Zero effort. » est désormais en acier et en braise, sous le nom.
+
 ## [3.7.9] – 2027-01-01
 
 ### Modifié – Les badges de la page d’accueil sont de nouveau rangés

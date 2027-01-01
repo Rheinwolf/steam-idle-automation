@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Modificato – Ora il banner si muove
+- **Il nodo è vivo:** sulla pagina iniziale di GitHub i fili d’acciaio scorrono lungo il nodo infinito, la brace viaggia con loro e dietro ondeggia piano il mare di funi. Si ripete senza stacchi a 60 immagini al secondo. Se hai disattivato le animazioni del sistema, vedi un’immagine ferma.
+- **La frase fa parte dell’immagine:** «32 games at once. Zero effort.» ora è d’acciaio e brace e sta sotto il nome.
+
 ## [3.7.9] – 2027-01-01
 
 ### Modificato – I badge della pagina iniziale sono di nuovo in ordine

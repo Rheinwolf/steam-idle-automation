@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Diubah – Banner kini bergerak
+- **Simpulnya hidup:** di halaman utama GitHub, kawat baja meluncur di sepanjang simpul tanpa ujung, bara ikut mengalir, dan di belakangnya lautan tali kawat berayun pelan. Gerakannya berulang tanpa sambungan pada 60 gambar per detik. Jika animasi sistem dimatikan, yang tampil adalah gambar diam.
+- **Kalimatnya bagian dari gambar:** “32 games at once. Zero effort.” kini terbuat dari baja dan bara, di bawah nama.
+
 ## [3.7.9] – 2027-01-01
 
 ### Diubah – Lencana di halaman utama kembali rapi

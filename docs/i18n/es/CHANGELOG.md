@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Cambiado – El banner ahora se mueve
+- **El nudo está vivo:** en la página principal de GitHub los alambres de acero se deslizan por el nudo sin fin, las brasas los acompañan y detrás se mece suavemente el mar de cables. Se repite sin corte a 60 imágenes por segundo. Si has desactivado las animaciones del sistema, ves una imagen fija.
+- **La frase es parte de la imagen:** «32 games at once. Zero effort.» ahora es de acero y brasas y está debajo del nombre.
+
 ## [3.7.9] – 2027-01-01
 
 ### Cambiado – Las insignias de la página principal vuelven a estar ordenadas

@@ -1,9 +1,11 @@
 <div dir="rtl">
 
-<!-- The banner is the heading. Its alternative text keeps the name for search engines and screen readers. An animated WebP can take its place under the same name. -->
-<h1 align="center"><img src="../../../assets/banner.webp" alt="Steam Idle Automation" width="100%"></h1>
-
-<p align="center"><b>ایک ساتھ 32 گیمز۔ محنت صفر۔</b></p>
+<!-- The banner is the heading. Safari gets the video, because it plays animated pictures in slow motion; GitHub serves .mov as a video, .mp4 not. All other browsers get the AVIF, and who has switched off animations the still WebP. The alternative text is for search engines and screen readers. -->
+<h1 align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../../assets/banner.webp">
+  <source type="video/quicktime" srcset="../../../assets/banner.mov">
+  <img src="../../../assets/banner.avif" alt="Steam Idle Automation. ایک ساتھ 32 گیمز۔ محنت صفر۔" width="100%">
+</picture></h1>
 
 <div align="center">
 

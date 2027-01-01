@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Gewijzigd – De banner beweegt nu
+- **De knoop leeft:** op de startpagina van GitHub glijden de staaldraden langs de eindeloze knoop, de gloed reist mee en daarachter deint zachtjes de zee van staalkabels. Dat loopt naadloos door met 60 beelden per seconde. Wie animaties in het systeem heeft uitgezet, ziet een stilstaand beeld.
+- **De zin hoort bij het beeld:** ‘32 games at once. Zero effort.’ is nu van staal en gloed en staat onder de naam.
+
 ## [3.7.9] – 2027-01-01
 
 ### Gewijzigd – De badges op de startpagina staan weer op orde

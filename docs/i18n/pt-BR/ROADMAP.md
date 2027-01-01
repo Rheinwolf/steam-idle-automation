@@ -387,3 +387,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.7.7 | A tela cheia tem uma saída visível, e um segundo início não abre um segundo programa | ✅ |
 | 3.7.8 | Um novo banner: um nó sem fim de fio de aço | ✅ |
 | 3.7.9 | Os selos da página inicial voltaram à ordem | ✅ |
+| 3.8.0 | O banner agora se mexe | ✅ |

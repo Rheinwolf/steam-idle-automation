@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.8.0] – 2027-01-01
+
+### Zmieniono – Baner teraz się rusza
+- **Węzeł żyje:** na stronie głównej GitHuba stalowe druty suną wzdłuż węzła bez końca, żar wędruje razem z nimi, a w tle łagodnie faluje morze lin. Pętla nie ma szwu i działa w 60 klatkach na sekundę. Kto wyłączył animacje w systemie, widzi nieruchomy obraz.
+- **Hasło jest częścią obrazu:** „32 games at once. Zero effort.” jest teraz ze stali i żaru i stoi pod nazwą.
+
 ## [3.7.9] – 2027-01-01
 
 ### Zmieniono – Odznaki na stronie głównej znów są uporządkowane
