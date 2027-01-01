@@ -3393,6 +3393,105 @@ Steam не посочва значка с карти за тази игра.
 Какво плаща купувачът
 Знаци едва от тази сума нагоре
 Диалекти""",
+    "da": """Viser på Steams sider, hvad Steam Idle Automation på din pc ved om et spil, og starter eller stopper det.
+Kører
+Venter
+Målet nået
+Udeladt
+Timer
+Præstationer
+Start
+Stop
+På din gratisliste, ikke tilføjet endnu
+Tilføjet via din gratisliste
+Ikke forbundet endnu. Klik på udvidelsens ikon øverst i browseren.
+Programmet svarer ikke. Er det åbent, og er browserudvidelsen slået til i dets indstillinger?
+Nøglen er forkert. Kopiér forbindelseskoden fra programmet igen.
+For mange forkerte nøgler. Vent et minut.
+Programmet lader kun udvidelsen kigge. Det kan du ændre i dets indstillinger.
+Du har udeladt dette spil i programmet.
+Programmet har ikke dette spil i sit bibliotek.
+Det virkede ikke. Programmets log siger mere.
+Det er ikke en forbindelseskode. Den ser ud som 8767:siab_…
+Browseren har ikke tilladt forbindelsen. Tryk på »Forbind« igen, og sig ja.
+Forbindelseskode
+I programmet: Indstillinger, »Browserudvidelse«, »Kopiér«.
+Forbind
+Afbryd forbindelsen
+Forbundet med version $1
+Spilletid
+Start alle
+Stop alle
+Kører nu
+Intet kører.
+Færdig om
+Genindlæs bibliotek
+Indstillinger
+Hvor
+På spilsider i butikken
+På fællesskabs- og byttekortsider
+Små mærker på billeder i lister og i søgningen
+Hvad der vises
+Statuslinje
+Knap til at starte og stoppe
+Om spillet er på gratislisten
+Avanceret
+Boksens placering
+På siden
+Nederste højre hjørne
+Nederste venstre hjørne
+Skjul boksen, når målet er nået
+Spørg, før der stoppes
+Spørg programmet hvert … sekund
+Tal på ikonet
+Kørende spil
+Spil, der stadig er åbne
+Ingen
+Mærker i lister for
+Alle spil
+Spil, der ikke er færdige
+Stop virkelig?
+På pause
+Gemt
+Pris
+Laveste pris
+Laveste set her siden $1
+Til sin laveste pris lige nu
+$1 over den laveste pris
+Pris og laveste pris i butikken
+Priser også for spil, du ejer
+Fremhæv op til … % over den laveste pris
+På markedet
+Du får efter gebyrer
+Du har
+Seneste 30 dage
+Seneste år
+Spænd over det seneste år
+Solgt på 24 timer
+Genstande i dit lager
+Værd efter gebyrer
+Genstande uden pris
+Programmet læser kortene …
+Steam vil have en pause. Det går videre om $1 min.
+Steam vil have en pause. Prøv igen om et par minutter.
+Programmet er ikke logget på Steams websted.
+Steam viser intet emblem med kort for dette spil.
+Hent kortpriser
+Mangler til niveau $1
+intet, du har alle kort
+Mangler op til niveau $1
+Kort, som ingen sælger lige nu
+Manglende kort
+Åbn Steams købsside
+Markedsværdien af den genstand, hvis side er åben
+Små mærker med værdien på markeds- og lagergenstande
+Dit lagers værdi på lagersiden
+Hvad de manglende kort koster på emblemsider
+Beløb på mærkerne
+Hvad du får efter gebyrer
+Hvad køberen betaler
+Mærker kun fra dette beløb
+Dialekter""",
 }
 
 

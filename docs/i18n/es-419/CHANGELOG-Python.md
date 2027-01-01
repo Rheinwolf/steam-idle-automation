@@ -4,6 +4,10 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.9.5] – 2027-01-01
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Corregido – La ventana sigue al alcance cuando se apagan y encienden los monitores

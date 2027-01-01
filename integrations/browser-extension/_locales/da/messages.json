@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Viser på Steams sider, hvad Steam Idle Automation på din pc ved om et spil, og starter eller stopper det."
+ },
+ "running": {
+  "message": "Kører"
+ },
+ "waiting": {
+  "message": "Venter"
+ },
+ "done": {
+  "message": "Målet nået"
+ },
+ "excluded": {
+  "message": "Udeladt"
+ },
+ "hours": {
+  "message": "Timer"
+ },
+ "ach": {
+  "message": "Præstationer"
+ },
+ "start": {
+  "message": "Start"
+ },
+ "stop": {
+  "message": "Stop"
+ },
+ "free_wait": {
+  "message": "På din gratisliste, ikke tilføjet endnu"
+ },
+ "free_done": {
+  "message": "Tilføjet via din gratisliste"
+ },
+ "not_linked": {
+  "message": "Ikke forbundet endnu. Klik på udvidelsens ikon øverst i browseren."
+ },
+ "offline": {
+  "message": "Programmet svarer ikke. Er det åbent, og er browserudvidelsen slået til i dets indstillinger?"
+ },
+ "e_key": {
+  "message": "Nøglen er forkert. Kopiér forbindelseskoden fra programmet igen."
+ },
+ "e_locked": {
+  "message": "For mange forkerte nøgler. Vent et minut."
+ },
+ "e_control": {
+  "message": "Programmet lader kun udvidelsen kigge. Det kan du ændre i dets indstillinger."
+ },
+ "e_excluded": {
+  "message": "Du har udeladt dette spil i programmet."
+ },
+ "e_unknown": {
+  "message": "Programmet har ikke dette spil i sit bibliotek."
+ },
+ "e_failed": {
+  "message": "Det virkede ikke. Programmets log siger mere."
+ },
+ "e_code": {
+  "message": "Det er ikke en forbindelseskode. Den ser ud som 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Browseren har ikke tilladt forbindelsen. Tryk på »Forbind« igen, og sig ja."
+ },
+ "code": {
+  "message": "Forbindelseskode"
+ },
+ "code_help": {
+  "message": "I programmet: Indstillinger, »Browserudvidelse«, »Kopiér«."
+ },
+ "connect": {
+  "message": "Forbind"
+ },
+ "disconnect": {
+  "message": "Afbryd forbindelsen"
+ },
+ "connected": {
+  "message": "Forbundet med version $1"
+ },
+ "playtime": {
+  "message": "Spilletid"
+ },
+ "start_all": {
+  "message": "Start alle"
+ },
+ "stop_all": {
+  "message": "Stop alle"
+ },
+ "active": {
+  "message": "Kører nu"
+ },
+ "none": {
+  "message": "Intet kører."
+ },
+ "eta": {
+  "message": "Færdig om"
+ },
+ "reload": {
+  "message": "Genindlæs bibliotek"
+ },
+ "settings": {
+  "message": "Indstillinger"
+ },
+ "o_where": {
+  "message": "Hvor"
+ },
+ "o_store": {
+  "message": "På spilsider i butikken"
+ },
+ "o_community": {
+  "message": "På fællesskabs- og byttekortsider"
+ },
+ "o_lists": {
+  "message": "Små mærker på billeder i lister og i søgningen"
+ },
+ "o_what": {
+  "message": "Hvad der vises"
+ },
+ "o_progress": {
+  "message": "Statuslinje"
+ },
+ "o_button": {
+  "message": "Knap til at starte og stoppe"
+ },
+ "o_free": {
+  "message": "Om spillet er på gratislisten"
+ },
+ "o_adv": {
+  "message": "Avanceret"
+ },
+ "o_place": {
+  "message": "Boksens placering"
+ },
+ "p_page": {
+  "message": "På siden"
+ },
+ "p_right": {
+  "message": "Nederste højre hjørne"
+ },
+ "p_left": {
+  "message": "Nederste venstre hjørne"
+ },
+ "o_hide_done": {
+  "message": "Skjul boksen, når målet er nået"
+ },
+ "o_confirm": {
+  "message": "Spørg, før der stoppes"
+ },
+ "o_refresh": {
+  "message": "Spørg programmet hvert … sekund"
+ },
+ "o_badge": {
+  "message": "Tal på ikonet"
+ },
+ "b_running": {
+  "message": "Kørende spil"
+ },
+ "b_open": {
+  "message": "Spil, der stadig er åbne"
+ },
+ "b_off": {
+  "message": "Ingen"
+ },
+ "o_signs": {
+  "message": "Mærker i lister for"
+ },
+ "s_all": {
+  "message": "Alle spil"
+ },
+ "s_open": {
+  "message": "Spil, der ikke er færdige"
+ },
+ "sure": {
+  "message": "Stop virkelig?"
+ },
+ "paused": {
+  "message": "På pause"
+ },
+ "saved": {
+  "message": "Gemt"
+ },
+ "price": {
+  "message": "Pris"
+ },
+ "low_ever": {
+  "message": "Laveste pris"
+ },
+ "low_seen": {
+  "message": "Laveste set her siden $1"
+ },
+ "low_now": {
+  "message": "Til sin laveste pris lige nu"
+ },
+ "above": {
+  "message": "$1 over den laveste pris"
+ },
+ "o_price": {
+  "message": "Pris og laveste pris i butikken"
+ },
+ "o_price_owned": {
+  "message": "Priser også for spil, du ejer"
+ },
+ "o_price_near": {
+  "message": "Fremhæv op til … % over den laveste pris"
+ },
+ "m_price": {
+  "message": "På markedet"
+ },
+ "m_net": {
+  "message": "Du får efter gebyrer"
+ },
+ "m_owned": {
+  "message": "Du har"
+ },
+ "m_month": {
+  "message": "Seneste 30 dage"
+ },
+ "m_year": {
+  "message": "Seneste år"
+ },
+ "m_range": {
+  "message": "Spænd over det seneste år"
+ },
+ "m_sold": {
+  "message": "Solgt på 24 timer"
+ },
+ "m_pieces": {
+  "message": "Genstande i dit lager"
+ },
+ "m_worth": {
+  "message": "Værd efter gebyrer"
+ },
+ "m_unpriced": {
+  "message": "Genstande uden pris"
+ },
+ "c_reading": {
+  "message": "Programmet læser kortene …"
+ },
+ "c_wait": {
+  "message": "Steam vil have en pause. Det går videre om $1 min."
+ },
+ "c_limit": {
+  "message": "Steam vil have en pause. Prøv igen om et par minutter."
+ },
+ "c_login": {
+  "message": "Programmet er ikke logget på Steams websted."
+ },
+ "c_none": {
+  "message": "Steam viser intet emblem med kort for dette spil."
+ },
+ "c_read": {
+  "message": "Hent kortpriser"
+ },
+ "c_next": {
+  "message": "Mangler til niveau $1"
+ },
+ "c_all": {
+  "message": "intet, du har alle kort"
+ },
+ "c_full": {
+  "message": "Mangler op til niveau $1"
+ },
+ "c_nowhere": {
+  "message": "Kort, som ingen sælger lige nu"
+ },
+ "c_list": {
+  "message": "Manglende kort"
+ },
+ "c_open": {
+  "message": "Åbn Steams købsside"
+ },
+ "o_market": {
+  "message": "Markedsværdien af den genstand, hvis side er åben"
+ },
+ "o_market_signs": {
+  "message": "Små mærker med værdien på markeds- og lagergenstande"
+ },
+ "o_inventory": {
+  "message": "Dit lagers værdi på lagersiden"
+ },
+ "o_cards": {
+  "message": "Hvad de manglende kort koster på emblemsider"
+ },
+ "o_market_amount": {
+  "message": "Beløb på mærkerne"
+ },
+ "a_net": {
+  "message": "Hvad du får efter gebyrer"
+ },
+ "a_price": {
+  "message": "Hvad køberen betaler"
+ },
+ "o_market_from": {
+  "message": "Mærker kun fra dette beløb"
+ },
+ "o_dialect": {
+  "message": "Dialekter"
+ }
+}

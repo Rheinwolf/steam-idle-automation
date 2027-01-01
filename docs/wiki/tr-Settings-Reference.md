@@ -9,7 +9,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 |---|---|---|
 | `api_key` | boş | Steam Web API anahtarı (isteğe bağlı, 32 karakter) |
 | `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
-| `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg`; yeniden başlatmadan sonra geçerli (1.4.0) |
+| `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da`; yeniden başlatmadan sonra geçerli (1.4.0) |
 | `language_autofetch` | açık | Eksik dilleri otomatik indir. Seçilen dil, güncellemeden sonra eskiyen dil ve bunu isteyen telefonun dili. Kapalıysa yalnızca siz istediğinizde. (3.6.0) |
 | `setup_show` | `first` | Kurulum asistanını göster: `first` (Yalnızca ilk seferde), `always` (Her başlatmada), `never` (Asla). En önemli ayarları adım adım gezer. Bilgisayarla birlikte başlarken ve güncellemeden sonra asla kendiliğinden açılmaz. (2.9.1) |
 | `steam_path` | otomatik | Steam klasörü |

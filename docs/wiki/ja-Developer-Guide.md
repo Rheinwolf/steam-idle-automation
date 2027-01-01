@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## プロジェクトのルール
 
-- すべて**英語**、さらに 30 の翻訳：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg`。
+- すべて**英語**、さらに 31 の翻訳：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da`。
 - 共通のバージョン番号を `VERSION`、`src/steam_idle/__init__.py`、`mobile/ios-native/project.yml` に。2 桁の部分は使わない（2.10.0 は不可）。小さな変更 = パッチ番号。
-- 各バージョン：`CHANGELOG.md`、`CHANGELOG-Python.md`（スマホアプリが変わった場合は `CHANGELOG-Mobile.md` も）に記入し、その 30 の翻訳も。
+- 各バージョン：`CHANGELOG.md`、`CHANGELOG-Python.md`（スマホアプリが変わった場合は `CHANGELOG-Mobile.md` も）に記入し、その 31 の翻訳も。
 - リポジトリは **SHA-256 オブジェクト ID** を使用：`actions/checkout` は動かないため、ワークフローは `git init --object-format=sha256` を使います。
 - データファイルの保存は必ず **safe_store**（`src/steam_idle/safe_store.py`）を通します：一意の一時ファイル、検証、`.bak`、ロック、そして複数のプログラム（ウィンドウ、サーバーモード）が保存するときの統合。共通のテストデータ：`tests/fixtures/shared/`。
 
@@ -64,5 +64,5 @@ Wiki はリポジトリの **`docs/wiki/`** にあります。ワークフロー
 
 - 英語のページ：`docs/wiki/<Page>.md`
 - 翻訳：`docs/wiki/<lang>-<Page>.md`（Wiki のページ名は一意である必要あり）
-- 機能や設定を変えたら → 英語ページ**と** 30 の翻訳を同じ pull request で更新。
-- `tests/test_wiki.py` は、すべてのページが 31 言語すべてに存在し、Wiki のリンクが既存のページを指していることを確認します。
+- 機能や設定を変えたら → 英語ページ**と** 31 の翻訳を同じ pull request で更新。
+- `tests/test_wiki.py` は、すべてのページが 32 言語すべてに存在し、Wiki のリンクが既存のページを指していることを確認します。

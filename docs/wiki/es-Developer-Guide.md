@@ -25,9 +25,9 @@ El worker imprime `STATUS starting|achievements|running|finished|stopped|error`;
 
 ## Reglas del proyecto
 
-- Todo en **inglés**, más 30 traducciones: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg`.
+- Todo en **inglés**, más 31 traducciones: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da`.
 - Un número de versión común en `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nunca partes de dos cifras (no 2.10.0); cosas pequeñas = paso de parche.
-- Cada versión: entradas en `CHANGELOG.md`, `CHANGELOG-Python.md` (y `CHANGELOG-Mobile.md` si cambia la app móvil) más sus 30 traducciones.
+- Cada versión: entradas en `CHANGELOG.md`, `CHANGELOG-Python.md` (y `CHANGELOG-Mobile.md` si cambia la app móvil) más sus 31 traducciones.
 - El repositorio usa **identificadores de objeto SHA-256**: `actions/checkout` no funciona, los workflows usan `git init --object-format=sha256`.
 - Guarda los archivos de datos solo mediante **safe_store** (`src/steam_idle/safe_store.py`): archivo temporal único, comprobación, `.bak`, bloqueo y combinación cuando guardan varios programas (ventana, modo servidor). Datos de prueba comunes: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ La wiki está en **`docs/wiki/`** del repositorio. El workflow `wiki.yml` la cop
 
 - Páginas en inglés: `docs/wiki/<Página>.md`
 - Traducciones: `docs/wiki/<lang>-<Página>.md` (los nombres de página deben ser únicos)
-- Cada cambio de función o ajuste → actualiza la página en inglés **y** las 30 traducciones en la misma pull request.
-- `tests/test_wiki.py` comprueba que cada página existe en los 31 idiomas y que los enlaces de la wiki apuntan a páginas existentes.
+- Cada cambio de función o ajuste → actualiza la página en inglés **y** las 31 traducciones en la misma pull request.
+- `tests/test_wiki.py` comprueba que cada página existe en los 32 idiomas y que los enlaces de la wiki apuntan a páginas existentes.

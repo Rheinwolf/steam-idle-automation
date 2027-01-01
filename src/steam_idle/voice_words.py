@@ -621,6 +621,23 @@ fill: моля, моля те, моля ви, благодаря, сега, ве
 not: не, никога, недей, недей да, не пускай, не спирай, не отваряй, не отключвай
 numbers: едно, две, три, четири, пет, шест, седем, осем, девет, десет, единайсет, дванайсет
 """,
+    "da": """
+start: start, starter, starte, kør, køre, kører videre, sæt i gang, sæt gang i, igangsæt, tænd, tænd for, slå til, begynd, begynde, begynd med, spil, fortsæt, fortsæt med, genoptag, aktiver, aktivér, idl
+stop: stop, stopper, stoppe, stands, standse, afslut, afslutte, afbryd, luk, luk ned, sluk, sluk for, slå fra, hold op med, pause, sæt på pause, hold pause med, deaktiver, deaktivér
+open: vis, vis mig, åbn, åbne, hvor langt er, hvor langt har, detaljer, detaljer om, oplysninger om, se på, kig på
+all: alt, det hele, alle, alle spil, alting, alle spillene, samtlige, samtlige spil, hvert spil
+playtime: spilletid, spilletiden, timer, timerne, saml timer, timesamling, timesamlingen, idling, idlingen
+achievements: præstationer, præstationerne, præstation, præstationen, præstationstilstand, præstationstilstanden, trofæer, trofæerne, oplåsning af præstationer, achievement, achievements
+unlock: lås op, låse op, låser op, oplåsning
+free: gratispakker, gratispakkerne, gratisspil, gratisspillene, gratislicenser, gratislicenserne, free packages, gratis pakker, gratis spil, gratis licenser
+slots: på én gang, på en gang, på samme tid, samtidig, samtidigt, ad gangen, parallelt, pladser, pladserne
+around: spil, spillene, indstil, indstil til, sæt, sæt til, skift, skift til, ændr, ændr til, på, til, kør, start, antal
+status: status, tilstand, tilstanden, hvad kører, hvad kører nu, hvad kører der, hvad kører der nu, hvad kører lige nu, hvad er i gang, hvad er i gang nu, hvad sker der, hvordan går det, hvor længe endnu, hvor lang tid endnu, hvor lang tid er der tilbage, hvor meget mangler, hvor meget er der tilbage, hvad laver du, hvad laver du nu
+reload: genindlæs biblioteket, genindlæs bibliotek, indlæs biblioteket igen, opdater biblioteket, opdatér biblioteket, genindlæs spillene, opdater spillene
+fill: venligst, tak, nu, med det samme, straks, lige, i, med, for, mig, til mig, mine, min, mit, spillet, spil, kan du, kan i, kunne du, vil du, jeg vil, jeg vil gerne, på computeren, computeren, pc'en, hej, hallo, ok, okay, godt, og, så, allerede, at, en, et
+not: ikke, aldrig, ej, start ikke, stop ikke, åbn ikke, lås ikke op
+numbers: en, to, tre, fire, fem, seks, syv, otte, ni, ti, elleve, tolv
+""",
 }
 
 

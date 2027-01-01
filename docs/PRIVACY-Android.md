@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -621,3 +621,23 @@ Frågor: <support@rheinwolf.net>
 - Изтриване: махнете компютъра в приложението и данните му на този телефон изчезват. Деинсталирането на приложението изтрива всичко, което то е запазило тук.
 
 Въпроси: <support@rheinwolf.net>
+
+## Privatlivspolitik for Android-appen »SIA: Remote Control«
+
+- Vi indsamler intet. Der er ingen server hos os, ingen konto, ingen reklamer og ingen sporing.
+- Appen taler direkte med din egen pc, krypteret, medmindre du slår det fra på pc'en. Parringsdata, indstillinger og beskeder bliver på denne telefon, krypteret med en nøgle fra Android Keystore, og holdes ude af sikkerhedskopier.
+- Kamera: kun til at scanne QR-koden på din pc. Billeder gemmes ikke. Lokalt netværk: kun til at nå din pc.
+- Stemmekommandoer: Det er din telefons talegenkendelse, der lytter. Denne app har ingen adgang til mikrofonen: Den får kun teksten og sender den til din pc. Afhængigt af telefonen kan dens talegenkendelse sende din stemme til dens producent, for eksempel Google. En kontakt i appen beder den om at blive på telefonen.
+- Spilbilleder kommer fra Steams billedserver, som ser din IP-adresse, og hvilket billede der blev bedt om. Du kan slå billeder fra i designindstillingerne.
+- Notifikationer er valgfrie. Appen holder sin egen linje til din pc til dem, uden Googles push-tjeneste. Den separate app ntfy er en anden vej med sine egne regler.
+- Widgetten på hjemmeskærmen spørger selv din egen pc efter nye tal og gemmer de seneste krypteret på denne telefon. Den, der ser din hjemmeskærm, ser dem også; pc'ens navn kan skjules.
+- Sammenligningen med Steam-venner viser navne og timer, som din egen pc har læst fra Steam, hvor alle kan se dem. De når kun denne telefon over den krypterede linje og gemmes ikke her. Du kan slå det fra på pc'en.
+- Sammenligningen af præstationer viser navne på Steam-venner, og hvilke præstationer de låste op og hvornår, igen kun som din egen pc har læst det fra Steam. Det når kun denne telefon over den krypterede linje og gemmes ikke her. Det har sin egen kontakt på pc'en.
+- Din egen pc modtager denne telefons navn, model, Android-version og dato for sikkerhedsopdateringen samt appens version, så du kan kende dine telefoner fra hinanden.
+- Beskeder mellem dine enheder er krypteret fra ende til anden. Hvis du sætter din egen Cloudflare-postkasse op, går kun forseglede data gennem den; Cloudflare ser internetadresser, tidspunkt og størrelse, ikke indholdet.
+- Ændringsloggen hentes fra GitHub, når du åbner den. GitHub ser så din IP-adresse; intet om dig eller din pc sendes med. Versionen fra GitHub spørger også dér efter den nyeste version, hvilket kan slås fra; det gør versionen fra Google Play ikke.
+- Oversigten over IP-adresserne spørger Cloudflare, på hvilken adresse internettet ser denne telefon; andet sendes ikke med. Din egen pc modtager denne telefons adresser, så den kan vise dem. Begge dele kan slås fra dér.
+- Demoen bruger opdigtede data og sender intet.
+- Sletning: fjern pc'en i appen, og dens data på denne telefon er væk. Når appen afinstalleres, slettes alt, hvad den har gemt her.
+
+Spørgsmål: <support@rheinwolf.net>

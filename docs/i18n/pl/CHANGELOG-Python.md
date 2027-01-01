@@ -4,6 +4,10 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.9.5] – 2027-01-01
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [3.9.4] – 2027-01-01
 
 ### Naprawiono – Okno pozostaje w zasięgu, gdy monitory się wyłączają i włączają
