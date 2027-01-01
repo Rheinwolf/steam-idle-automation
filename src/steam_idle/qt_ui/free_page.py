@@ -35,6 +35,7 @@ ROW_TEXTS = {WAITING: ("free_row_waiting", ""), CLAIM_CHECKING: ("free_row_check
              CLAIM_AUTH_ERROR: ("free_row_error", RED), CLAIM_SKIPPED: ("free_row_skipped", GREY),
              CLAIM_ERROR: ("free_row_error", RED), CLAIM_OFFLINE: ("free_row_offline", RED)}
 COL_SOURCE = 4
+RANGE_MS = 100
 TAB_ALL, _TAB_OPEN, TAB_CLAIMED, TAB_SKIPPED = STATUS_TABS
 
 
@@ -178,6 +179,14 @@ class FreePage(QWidget):
         self.list.menu.connect(lambda entry, pos: self._context_menu(entry, pos))
         root.addWidget(self.list, 1)
         win.sizes.add(self.list.room)
+        self.range = CaptionLabel("", self)     # v3.8.5: which rows are on the screen
+        self.range.setTextColor("#606060", "#a5a5a5")
+        root.addWidget(self.range)
+        self._range_soon = QTimer(self, singleShot=True, interval=RANGE_MS)     # not for every step of a glide
+        self._range_soon.timeout.connect(self._show_range)
+        bar = self.table.verticalScrollBar()
+        for moved in (bar.valueChanged, bar.rangeChanged, self.list.shown):
+            moved.connect(lambda *_a: self._range_soon.isActive() or self._range_soon.start())
 
         outer.addLayout(root, 1)
         self.panel = FilterPanel(self, win)
@@ -318,6 +327,12 @@ class FreePage(QWidget):
         self.retry_btn.setVisible(self.tab == TAB_SKIPPED or st.skipped > 0)
 
     # -- list ----------------------------------------------------------------------------------------------
+    def _show_range(self) -> None:
+        total = self.list.model.rowCount()
+        first, last = self.table.rowAt(0), self.table.rowAt(self.table.viewport().height() - 1)
+        self.range.setText("" if not total or first < 0 else self.t(
+            "free_list_range", start=f"{first + 1:,}", end=f"{(last if last >= 0 else total - 1) + 1:,}", total=f"{total:,}"))
+
     def start_tab(self) -> None:
         """The page is about to be opened: with the list the settings name (v3.0.3)."""
         tab = list_start.tab(self.win.settings, "free")

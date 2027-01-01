@@ -56,6 +56,23 @@ class QtPlaylistTests(unittest.TestCase):
         with mock.patch.object(pd, "ask_name", lambda _w, _s: "Favourites"):
             return pd.create(self.win, games)
 
+    def test_the_delete_key_takes_a_game_out(self) -> None:
+        """v3.8.5, like in the window of before v2.2.8."""
+        from PySide6.QtCore import Qt
+        from PySide6.QtTest import QTest
+        from steam_idle.qt_ui import playlists_dialog as pd
+        ident = self.make(620, 570)
+        page = pd.open_playlists(self.win)
+        page.shown = ident
+        page.refresh()
+        self.pump(0.3)
+        self.win.activateWindow()
+        page.mine.table.setFocus()
+        page.mine.table.selectRow(0)
+        self.pump(0.3)
+        QTest.keyClick(page.mine.table, Qt.Key.Key_Delete)
+        self.assertTrue(self.pump(3, lambda: len(page.mine.model.rows()) == 1))
+
     def test_one_button_starts_the_list_until_stopped(self) -> None:
         from steam_idle.qt_ui import playlists_dialog as pd
         ident = self.make(620, 730, 570)

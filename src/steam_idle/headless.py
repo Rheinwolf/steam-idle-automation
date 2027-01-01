@@ -144,6 +144,10 @@ class Engine(BoomMixin, RankMixin):
         self._anew = False                  # v3.1.6, see begin_anew
         self.stop_wait = 15.0             # seconds a game may take to end by itself
         self._want: list[str] = []        # modes to start as soon as Steam and the library are there
+        self._wait_told = False           # said why that start has to wait
+        self._standby: dict[str, bool] = {}     # runs that wait for new games, and said so
+        self._save_told: dict[str, float] = {}  # file -> when a failed save may be told again
+        self._ach_numbers: Optional[tuple[int, int]] = None     # (finished, with open achievements) of the load that just ended
         self._steam_down = False
         self._failed_checks = 0
         self._probing = False
@@ -446,7 +450,15 @@ class Engine(BoomMixin, RankMixin):
         try:
             cfg.save_settings(disk)
         except (OSError, RuntimeError) as exc:
-            self.log(f"Settings could not be saved: {exc.__class__.__name__}", LVL_WARN)
+            self._save_failed("config.json", exc)
+
+    def _save_failed(self, file: str, exc: Exception) -> None:
+        """Never silent (v3.8.5), but at most once a minute for each file."""
+        get_logger().error("store", f"{file}: {exc}")
+        now = time.monotonic()
+        if now >= self._save_told.get(file, 0.0):
+            self._save_told[file] = now + 60.0
+            self.log(self.t("save_failed", file=file, error=type(exc).__name__), LVL_WARN)
 
     def _push_save(self, **values: Any) -> None:
         self._store(**values)
@@ -700,7 +712,7 @@ class Engine(BoomMixin, RankMixin):
         try:
             cfg.save_done(done, path)
         except OSError as exc:
-            self.log(f"{path.name}: {exc.__class__.__name__}", LVL_WARN)
+            self._save_failed(path.name, exc)
 
     def request_stop(self, *_args: Any) -> None:
         """Safe from a signal handler and from any thread."""
@@ -781,6 +793,7 @@ class Engine(BoomMixin, RankMixin):
         self._check_steam(now)
         self._check_account(now)
         self._reap()
+        self._note_standby()
         self._check_errors(now)
         self.net.tick(now)
         self.tripwire.tick(now)
@@ -1071,6 +1084,9 @@ class Engine(BoomMixin, RankMixin):
                     ids = [g.appid for g in games if g.has_stats]
                     found = fetch_achievement_progress(s.api_key, s.steam_id, ids, steam_path=s.steam_path,
                                                        log=self._show) if ids else {}
+                    numbers = [(got, total) for got, total in found.values() if total > 0]
+                    finished = sum(1 for got, total in numbers if got >= total)
+                    self._ach_numbers = (finished, len(numbers) - finished) if numbers else None
                     games = apply_achievement_progress(games, found) if found else games
                 self.paid.learn(games, s)           # v3.3.0: before anybody asks for a price or for the refund protection
                 planned = playlists.has_plan(s)
@@ -1220,6 +1236,10 @@ class Engine(BoomMixin, RankMixin):
         if not silent:
             counts = {k: sum(1 for g in self.games if g.kind == k) for k in ("game", "free", "app", "extra")}
             self.log(self.t("loaded_detail", count=len(self.games), **counts))
+            if self._ach_numbers is not None:
+                finished, still = self._ach_numbers
+                self.log(self.t("ach_progress_loaded", done=finished, open=still, total=finished + still))
+        self._ach_numbers = None
         self._family_rules(not silent)
         self._feed(self.games)
         self._emit("library", self.games)
@@ -1433,11 +1453,19 @@ class Engine(BoomMixin, RankMixin):
 
     def _start_wanted(self) -> None:
         def go(games: list[Game]) -> None:
-            modes, self._want = self._want, []
+            modes, self._want, self._wait_told = self._want, [], False
             for mode in modes:
                 self._start(mode, games)
 
         self._load_library(go)
+        self._say_wait()
+
+    def _say_wait(self) -> None:
+        """v3.8.5: the start of the playtime run waits for prices or playthrough times, so say that, once."""
+        missing = plans.missing(self.settings) if self.loading and PLAYTIME in self._want else ""
+        if missing and not self._wait_told:
+            self._wait_told = True
+            self.log(self.t("start_waits_for_beat" if missing == "beat" else "start_waits_for_prices"))
 
     def _start(self, mode: str, games: list[Game]) -> None:
         if mode in self.runners or self.boom_phase:
@@ -1461,6 +1489,7 @@ class Engine(BoomMixin, RankMixin):
                 return
             if not sel.todo:
                 self.log(t("standby_started_playtime"))
+                self._standby[mode] = True
             elif playlists.chosen(self.settings):
                 self.log(playlists.start_text(t, s, len(sel.todo), slot_share.playtime_slots(s)))
             elif is_endless_mode(s):
@@ -1482,6 +1511,7 @@ class Engine(BoomMixin, RankMixin):
                            no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
             else:
                 self.log(t("standby_started_ach"))
+                self._standby[mode] = True
             extra = {"mode": MODE_ACHIEVEMENTS, "done_file": cfg.ACHIEVEMENTS_DONE_FILE}
             done = self.ach_done
         self._run(mode, Scheduler(sel.todo, s, done, log=self._show, on_change=lambda *_a: None, dll=library,
@@ -1501,7 +1531,7 @@ class Engine(BoomMixin, RankMixin):
 
     def _stop_mode(self, mode: str, forget: bool = True) -> None:
         """``forget`` False: the self-destruct mode takes the place, the next autostart may still carry on with it."""
-        self._want = [m for m in self._want if m != mode]
+        self._want, self._wait_told = [m for m in self._want if m != mode], False
         if forget:
             autostart.mark_stopped(mode)
             if self.boom_phase and mode == PLAYTIME:
@@ -1513,11 +1543,20 @@ class Engine(BoomMixin, RankMixin):
             self.log(self.t("stopping_playtime" if mode == PLAYTIME else "stopping_ach"))
             threading.Thread(target=runner.stop, daemon=True).start()
 
+    def _note_standby(self) -> None:
+        """v3.8.5: a run that has done everything and now waits for new games says so, once."""
+        for mode, runner in self.runners.items():
+            waiting = runner is not self.boom and runner.is_waiting_for_games
+            if waiting and not self._standby.get(mode):
+                self.log(self.t("standby_entered_playtime" if mode == PLAYTIME else "standby_entered_ach"))
+            self._standby[mode] = waiting
+
     def _reap(self) -> None:
         for mode, runner in list(self.runners.items()):
             if runner.is_alive() or runner.jobs:
                 continue
             del self.runners[mode]
+            self._standby.pop(mode, None)
             self._emit("run", (mode, "ended"))
             if runner is self.boom:
                 self._boom_over(runner)
@@ -1730,11 +1769,14 @@ class Engine(BoomMixin, RankMixin):
         if not s.remote_pair_secret:
             self._store(remote_pair_secret=remote_tls.new_pair_secret())
         try:
-            return remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
+            info = remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
                                                             s.remote_cert_unit, starting=starting)
         except (OSError, RuntimeError) as exc:
             self.log(self.t("remote_tls_failed", error=exc), LVL_WARN)
             return None
+        if info.renewed:
+            self.log(self.t("remote_log_cert_new", fp=remote_tls.pretty_fingerprint(info.fingerprint, 4)))
+        return info
 
     def _renew_code(self) -> None:
         """Any thread (v2.5.7): a new shared code, because somebody knows the old one who should not. The server
@@ -1770,6 +1812,8 @@ class Engine(BoomMixin, RankMixin):
         if self._remote is not None:
             self._remote.stop()
             self._remote = None
+            if not s.remote_enabled:
+                self.log(self.t("remote_log_stopped"))
         if s.remote_enabled and self.options.remote:
             if not s.remote_token:
                 self._store(remote_token=remote_server.generate_token())
@@ -1792,6 +1836,8 @@ class Engine(BoomMixin, RankMixin):
         if self._ai is not None:
             self._ai.stop()
             self._ai = None
+            if not s.ai_enabled:
+                self.log(self.t("ai_log_stopped"))
         if s.ai_enabled and self.options.ai:
             if not s.ai_key:
                 self._store(ai_key=ai_server.generate_key())
@@ -2256,6 +2302,7 @@ class Engine(BoomMixin, RankMixin):
             self.by_hand(mode)
             if mode not in self.runners and mode not in self._want:
                 self._want.append(mode)
+                self._say_wait()           # the library may be loading already
             return {"ok": True, "message": t("remote_msg_pt_started" if mode == PLAYTIME else "remote_msg_ach_started")}
         if action in ("playtime_stop", "achievements_stop"):
             mode = PLAYTIME if action == "playtime_stop" else ACHIEVEMENTS

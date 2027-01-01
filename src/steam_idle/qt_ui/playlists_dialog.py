@@ -11,7 +11,8 @@ import io
 from dataclasses import dataclass
 from typing import Any, Iterable, Optional
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
@@ -266,6 +267,8 @@ class PlaylistsDialog(ToolDialog):
                 row.addWidget(btn)
             side.addLayout(row)
             sides.addLayout(side, 1)
+        key = QShortcut(QKeySequence(QKeySequence.StandardKey.Delete), self.mine.table, context=Qt.ShortcutContext.WidgetShortcut)
+        key.activated.connect(self._remove)         # v3.8.5
         self.viewLayout.addWidget(self.both, 1)
         self.boom_btn = boom.red_button(t("boom_name") + " …", self.buttonGroup)
         self.boom_btn.clicked.connect(lambda _c=False: self._boom())

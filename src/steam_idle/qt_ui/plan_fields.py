@@ -134,7 +134,8 @@ def blocks(t: Tr, s: Settings) -> list[Block]:
         goals = [g for g in plans.GOALS if (g != plans.GOAL_LIST or is_list) and (g not in plans.PRICED or block["games"] != plans.FREE)]
         orders = [o for o in plans.ORDERS if o != plans.ORDER_LIST or is_list]
         basic, more = _goal(key, block)
-        basic = [_choice(key, "games", kinds, "plan_q_games"), _choice(key, "goal", tuple((g, "plan_goal_" + g) for g in goals), "plan_q_goal"), *basic,
+        basic = [_choice(key, "games", kinds, "plan_q_games"), _choice(key, "goal", tuple((g, "plan_goal_" + g) for g in goals), "plan_q_goal",
+                         hint="hint_target_mode" if block["goal"] in plans.PRICED else ""), *basic,
                  _choice(key, "order", tuple((o, "pl_order_list" if o == plans.ORDER_LIST else "pt_order_" + o) for o in orders), "plan_q_order")]
         if i + 1 < len(idents):         # stands here, where one thinks of it; it belongs to the block that waits
             basic.append(_choice(f"{home}{idents[i + 1]}.", "wait", WAITS, "plan_q_then"))

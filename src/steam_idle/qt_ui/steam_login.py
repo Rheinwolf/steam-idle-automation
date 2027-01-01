@@ -9,7 +9,7 @@ from .. import config as cfg
 from ..debug_log import get_logger
 from ..freepackages import SteamWebSession, verify_session
 from ..steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
-from .common import in_background
+from .common import ask, in_background, plain
 
 
 class SteamLogin(QObject):
@@ -116,6 +116,13 @@ class SteamLogin(QObject):
         return True
 
     def forget_profile(self) -> None:
+        """Asks first (v3.8.5): without the profile the login cannot renew itself any more."""
+        t = self.win.t
+        if not cfg.LOGIN_PROFILE_DIR.is_dir():
+            self._say(t("free_clear_profile_none"), log=False)
+            return
+        if not ask(self.win, t("free_clear_profile_confirm"), plain(t("free_clear_profile_btn"))):
+            return
         clear_login_profile(cfg.LOGIN_PROFILE_DIR)
         self._say(self.win.t("free_clear_profile_done"))
 

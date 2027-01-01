@@ -61,6 +61,7 @@ class ClaimMixin:
         self._claim_tick: Optional[float] = None
         self._eta_saved = 0.0
         self.rest: Optional[dict] = None    # the running wait for Steam's limit, see handoff.free_note
+        self.store_search = True        # v3.8.5: off = only the pasted list, until the program ends
 
     @property
     def claiming(self) -> bool:
@@ -71,20 +72,21 @@ class ClaimMixin:
         """What the next version needs to carry on with this run (v1.8.0); ``None``: nothing is running."""
         if not self.claiming or self.claim_stop.is_set():
             return None
-        return handoff.free_note(self.rest, self._status.claimed, list(self.imported))
+        return handoff.free_note(self.rest, self._status.claimed, list(self.imported), self.store_search)
 
     def carry_on(self, note: dict) -> str:
         """The previous version was adding packages: go on, and sit out what is left of Steam's limit."""
         if note["imported"] and not self.imported:
             self.imported = list(note["imported"])
             self._set(imported=len(self.imported))
+        self.store_search = note.get("store", True)
         return self.start_claiming(note)
 
     def start_claiming(self, note: Optional[dict] = None) -> str:
         """Start adding packages. Returns "" or why not: "busy", "login", "source"."""
         if self._blocked():
             return "busy"
-        flt, session, use_store = self.current_filter(), self.session(), self.has_source()
+        flt, session, use_store = self.current_filter(), self.session(), self.store_search and self.has_source()
         if not session.is_configured and not self.saved_login():
             return "login"
         if not use_store and not self.imported:
@@ -110,6 +112,8 @@ class ClaimMixin:
 
     def stop_claiming(self) -> None:
         if self.claiming:
+            if not self.claim_stop.is_set():
+                self.log(self.t("stopping_free"))
             self.claim_stop.set()
             self._set(stopping=True)
 

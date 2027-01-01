@@ -14,7 +14,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import config as cfg, free_dlc, free_filter as ff, free_live, free_watch
 from ..freepackages import SORT_MOST_ACHIEVEMENTS, STORE_SORTS, normalize_store_sort, preset_filter
 from .common import mnemonic_safe, plain
-from .side_panel import PickDialog, SidePanel, name_of
+from .side_panel import CheckLine, PickDialog, SidePanel, name_of
 
 PRESETS = (("all", "free_preset_all"), ("no_demos", "free_preset_no_demos"),
            ("no_demos_ach", "free_preset_no_demos_ach"), ("games_ach", "free_preset_games_ach"))
@@ -61,6 +61,10 @@ class FilterPanel(SidePanel):
         fold.lay.addLayout(grid)
 
         fold = self._fold("types", name_of(t, "free_types"))
+        self.store = CheckLine(name_of(t, "free_use_store_search"), fold)       # v3.8.5: not saved, on after every start
+        self.store.setToolTip(t("free_use_store_search_hint"))
+        self.store.changed.connect(self._store_switched)
+        fold.lay.addWidget(self.store)
         for kind in TYPES:
             self._check(fold, f"free_include_{kind}", f"free_type_{kind}")
         self._check(fold, "free_playtest_request", "ff_playtest_request")
@@ -174,7 +178,12 @@ class FilterPanel(SidePanel):
                 parts.append(t(text, names=", ".join(names[key])))
         return " · ".join(parts)
 
+    def _store_switched(self, on: bool) -> None:
+        self.free.store_search = on
+
     def _status(self, status) -> None:
+        self.store.show_value(self.free.store_search)
+        self.store.setEnabled(not status.claiming)      # a run keeps what it was started with
         self.watch_btn.setEnabled(not status.watching)
         self.folds["watch"].say(self.free.watch_text())
         self.live_btn.setEnabled(not self.free.live.busy)

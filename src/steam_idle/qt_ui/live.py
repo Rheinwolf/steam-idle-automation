@@ -46,7 +46,7 @@ from ..phone_login import PhoneLogin
 from ..progress import LibraryView, build_achievement_view, build_view, without_protected
 from ..rgb_sync import RgbSync
 from ..scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
-from .common import Reply
+from .common import Reply, plain
 from .rows import demo_games
 from .stall_log import StallLog
 from .sweep import Sweeper
@@ -614,6 +614,11 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.begin_anew()
         if keys & {"playtime_order", "achievements_order"}:
             self.order_changed()
+            for key, name in (("playtime_order", "pt_order_"), ("achievements_order", "ach_order_")):
+                if key in keys:             # v3.8.5
+                    self.log(self.t(name + "changed", order=plain(self.t(name + getattr(self.settings, key)))))
+        if "ai_control" in keys and self.settings.ai_enabled:
+            self.log(self.t("ai_log_control_on" if self.settings.ai_control else "ai_log_control_off"))
         # v3.1.6: the list is built once, however many of these settings have changed
         rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
         lists = bool(keys & {*playlists.KEYS, *plans.KEYS})
@@ -722,15 +727,10 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self.log(self.t("price_loading", count=len(ids)))
         threading.Thread(target=work, name="prices", daemon=True).start()
 
-    def _save_done(self, done: set[int], file: Path) -> None:
-        """A failed save is never silent. The list stays in memory and is written with the next change."""
-        try:
-            cfg.save_done(done, file)
-        except OSError as exc:
-            get_logger().error("store", f"{file.name}: {exc}")
-            text = self.t("save_failed", file=file.name, error=type(exc).__name__)
-            self._show(text)
-            self._emit("answer", text)
+    def _save_failed(self, file: str, exc: Exception) -> None:
+        """The window shows it as well. What could not be written stays in memory and goes out with the next change."""
+        super()._save_failed(file, exc)
+        self._emit("answer", self.t("save_failed", file=file, error=type(exc).__name__))
 
     def forget_done(self) -> None:
         """Empty both "done" lists."""

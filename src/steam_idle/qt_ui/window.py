@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication, QFrame, QHBoxLayout, QVBoxLayout, QW
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ColorPickerButton, ComboBox,
-                                ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBar,
+                                ExpandGroupSettingCard, FlowLayout, FluentIcon as FIF, FluentWindow, InfoBarIcon,
                                 MessageBox, NavigationDisplayMode, NavigationItemPosition, PushButton, ScrollArea, SettingCard,
                                 SettingCardGroup, StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme,
                                 qrouter, setTheme, themeColor)
@@ -22,7 +22,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 
 from .. import __version__, autostart, control, folder_desk, font_store, handoff, plans, playlists, start_order, update_tools, updater, window_choice
 from ..config import Settings, save_settings
-from ..debug_log import dlog_debug, dlog_info
+from ..debug_log import LVL_WARN, dlog_debug, dlog_info, get_logger
 from ..library import Game
 from . import achievements_dialog, designs, font_use, part_languages, quick_styles, scrolling
 from .background import Background
@@ -49,6 +49,8 @@ from .updates import Updates
 quick_styles.install()
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
+SAVE_NOTE = "save-failed"       # tag of the notice that the settings could not be saved
+SAVE_AGAIN_MS = 60_000
 
 
 class DesignTile(QWidget):
@@ -417,6 +419,9 @@ class MainWindow(FluentWindow):
         self._save_timer = QTimer(self, singleShot=True, interval=500)
         self.restyler = Restyler(self)
         self._save_timer.timeout.connect(self._save)
+        self._write_again = QTimer(self, singleShot=True, interval=SAVE_AGAIN_MS)       # v3.8.5: the last save failed
+        self._write_again.timeout.connect(lambda: self._write(by_itself=True))
+        self._save_told = 0.0           # when the notice about it came up, 0 = everything is saved
         self._changed: set[str] = set()
         self._fresh = False         # v3.1.6: they were saved with the button, see save_options
         self.live = Live(settings, self)
@@ -938,15 +943,34 @@ class MainWindow(FluentWindow):
         if plans.follow(self.settings, self._changed, lambda ident: playlists.label(self.t, self.settings, ident)):
             self._changed.update(plans.KEYS)        # an older phone app, --option … still use the keys of before
             self.overview.sync_playlists()
-        try:
-            save_settings(self.settings)
-        except Exception as exc:  # noqa: BLE001
-            InfoBar.error("config.json", str(exc), duration=6000, parent=self)
+        self._write()
         changed, self._changed = self._changed, set()
         fresh, self._fresh = self._fresh, False
         self.live.options_changed(changed, fresh)
         if "qt_demo_rows" in changed:
             self.overview.refresh()
+
+    def _write(self, by_itself: bool = False) -> None:
+        """Into config.json. If that fails, the window says so until it works, and tries again every minute (v3.8.5)."""
+        self._write_again.stop()
+        if self.live.engine.account_moved():
+            self._write_again.start()
+            return
+        try:
+            save_settings(self.settings)
+        except Exception as exc:  # noqa: BLE001
+            get_logger().error("store", f"config.json: {exc}")
+            self._write_again.start()
+            now = time.monotonic()
+            if not self._save_told or not by_itself and now - self._save_told >= SAVE_AGAIN_MS / 1000:
+                self._save_told = now
+                text = self.t("save_failed", file="config.json", error=type(exc).__name__)
+                self.live.engine.log(text, LVL_WARN)
+                self.updates.notices.show(SAVE_NOTE, plain(self.t("title")), text, icon=InfoBarIcon.ERROR)
+        else:
+            if self._save_told:
+                self._save_told = 0.0
+                self.updates.notices.close(SAVE_NOTE)
 
     def flush(self) -> None:
         """Save now: take over a text that is still being typed, then everything that waits for the timer."""
@@ -956,6 +980,8 @@ class MainWindow(FluentWindow):
         if self._save_timer.isActive():
             self._save_timer.stop()
             self._save()
+        elif self._write_again.isActive():
+            self._write(by_itself=True)
 
     def tell_moved(self, result) -> None:
         """What became of the folders this start has finished moving (:mod:`part_folders`)."""
