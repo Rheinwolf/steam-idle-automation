@@ -13,7 +13,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import config as cfg, hidden_games, kept, other_shops as osh
 from .debug_log import dlog_warn
 from .give_way import breathe
-from .library import KIND_APP, KIND_FAMILY
+from .library import KIND_FAMILY, NO_GAMES
 
 LOOK_SECONDS = 30.0         # how often to ask whether something is due
 FIRST_SECONDS = 120.0       # the start of the program has more important things to do
@@ -258,7 +258,7 @@ class ShopsDesk:
             made = (self._turn, o, games, len(games) if games is not None else -1)      # type: ignore[arg-type]
             old = self._made[0]
             if old is None or old[0] != made[0] or old[1] != o or old[2] is not games or old[3] != made[3]:
-                own = [(g.appid, g.name) for g in games or () if g.appid > 0 and g.kind != KIND_APP and (o["shops_family"] or g.kind != KIND_FAMILY)]
+                own = [(g.appid, g.name) for g in games or () if g.appid > 0 and g.kind not in NO_GAMES and (o["shops_family"] or g.kind != KIND_FAMILY)]
                 self._made = made, osh.rows_of(book, o, own, self._wished or ())
             return self._made[1]
 

@@ -39,11 +39,12 @@ from .scheduler import MODE_IDLE, Job, JobView, Scheduler, Snapshot, SteamSlotPo
 MIN_TIMER = 120                 # seconds nobody can get around
 OPEN_SECONDS = 600              # so long may "Start" be clicked afterwards, then the timer has to run again
 WHATS = ("idle", "real", "both")   # the whole library idles | the installed games really start | both (v3.0.2)
-KINDS = ("game", "free", "app", "extra", "family")
+KINDS = ("game", "free", "app", "tool", "demo", "extra", "family")
+USUAL = tuple(k for k in KINDS if k != "demo")     # v4.0.6: demos only if somebody ticks them, and only while they are switched on at all
 WORKER_MB = 42                  # memory one worker asks for, measured on a real Windows PC (38 to 45 MB)
 
 DEFAULTS: dict[str, Any] = {
-    "boom_timer_seconds": MIN_TIMER, "boom_kinds": list(KINDS), "boom_excluded": False,
+    "boom_timer_seconds": MIN_TIMER, "boom_kinds": list(USUAL), "boom_excluded": False,
     "boom_wave": 10, "boom_wave_pause": 1.0, "boom_minutes": 0, "boom_min_free_mb": 0,
     "boom_low_priority": True, "boom_resume": True, "boom_backup": True,
     "boom_beat_seconds": 1.0, "boom_keep_logs": 10,

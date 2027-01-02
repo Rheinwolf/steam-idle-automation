@@ -179,7 +179,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `dice_weight` | `equal` | Mivel játsszak ma? – Gyakrabban jön ki: `equal` = mind egyformán, `new` = alig játszott, `reviews` = jól értékelt, `short` = hamar végigjátszható, `forgotten` = rég nem játszott |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Mivel játsszak ma? – „Soha nem játszott” … óráig [0–100] / „Elfeledett” … nap játék nélkül töltött idő után [1–3650] / Ne ismételje az utolsó … javaslatot [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | be / be / be | Mivel játsszak ma? – Csak a valódi játék számítson: a program által pörgetett idő levonva / Ingyenes játékok is / A Steam-család játékai is |
-| `dice_other` / `dice_unknown` / `dice_animate` | ki / ki / be | Mivel játsszak ma? – Demók, eszközök és zenei albumok is / Azok a játékok is, amelyeknek hiányoznak az adatai / Guruljon a kocka |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | ki / ki / ki / ki / ki / be | Mivel játsszak ma? – Programok is / Eszközök is / Demók is / Zenei albumok és egyéb extrák is / Azok a játékok is, amelyeknek hiányoznak az adatai / Guruljon a kocka |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Felzárkózási kalkulátor – Napi óráim (3.0.8): `nonstop` = éjjel-nappal, `weeks` = mint az elmúlt két hétben, `own` = saját szám [1–24] |
 | `chase_lead` | 1 | Felzárkózási kalkulátor – Ennyi óra előny számít megelőzésnek |
 | `chase_still` / `chase_same` / `chase_nonstop` | be / be / be | Felzárkózási kalkulátor – Ezeknek az eseteknek a megjelenítése: Ha abbahagyja / Ha ugyanígy folytatja / Ha a nap 24 órájában futtatja |
@@ -241,7 +241,9 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 ## Könyvtár
 | Kulcs | Alapértelmezett | Jelentés |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | be | mi számít könyvtárnak |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | be | mi számít könyvtárnak |
+| `include_demos` | ki | Demók. Ki: egyetlen demó sem kap játékidőt, bárhogyan is indulna. Hogy mi demó, azt maga a Steam mondja meg, nem a név. (4.0.6) |
+| `include_unclear` | ki | Címek, amelyeket a Steam nem sorol be. A Steam nem árulja el, hogy ezek demók-e. Amíg ez ki van kapcsolva, nem kapnak játékidőt. (4.0.6) |
 | `extra_appids` | üres | kézzel hozzáadott AppID-k |
 | `excluded` | csalásvédelmes játékok | soha nem indul el |
 | `hidden_games` | `[]` | Elrejtett játékok (AppID-k) (3.2.2) |
@@ -386,6 +388,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `rank_history_days` | 0 | A mért előzmények megőrzése ennyi napig. 0 = örökké. Az előzmény óránként egy szám, később naponta egy. |
 | `rank_count_free` | be | Az ingyenes játékok is számítsanak |
 | `rank_count_apps` | be | A programok is számítsanak |
+| `rank_count_tools` | be | Az eszközök is számítsanak (4.0.6) |
 | `rank_count_family` | ki | A kölcsönzött családi játékok is számítsanak |
 | `rank_paid_unsold` | ki | A már nem kapható játékok is fizetősnek számítsanak (2.4.9) |
 | `rank_ladder` | ki | A helyezésem lekérdezése a Steam Laddertől. Elküldi a Steam ID-det és a kulcsodat a steamladder.com oldalnak, semmi mást. Minden fenti nélküle is működik. (2.1.2) |
@@ -740,7 +743,8 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `gone_order` | `newest` | Már nem kapható – A lista sorrendje: `newest` = Az utoljára eltűnt elöl / `name` = Név szerint / `hours` = A legtöbbet játszottak elöl (3.4.7) |
 | `gone_wishes` | ki | Már nem kapható – A kívánságlistám figyelése is. Ami onnan tűnik el, azt a Steamen már egyáltalán nem veheted meg. Az ilyen játékokat szív jelöli a listában. (3.4.7) |
 | `gone_elsewhere` | be | Már nem kapható – Ellenőrizze, hogy más országban még árulják-e. Az USA áruházában kérdez rá a hiányzó játékokra (az USA-ban a britben). Amit ott árulnak, az „nem a te országodban” jelölést kap. A te országod az, amelyik a kívánságlistánál be van állítva. (3.4.7) |
-| `gone_tools` | ki | Már nem kapható – Demók, tesztverziók és eszközök megjelenítése is. Ezeket önmagukban soha nem árulták. Ha eltűnt az áruházi oldal, csak a név árulja el, mi volt, például „Playtest” vagy „Demo”. (3.4.7) |
+| `gone_apps` / `gone_tools` | ki / ki | Már nem kapható – Programok is / Eszközök is (4.0.6) |
+| `gone_demos` | ki | Már nem kapható – Demók és tesztverziók is. Ezeket önmagukban soha nem árulták. Ha eltűnt az áruházi oldal, csak a név árulja el, mi volt, például „Playtest” vagy „Demo”. (4.0.6) |
 | `gone_family` | ki | Már nem kapható – A Steam-családtól kölcsönzött játékok is számítsanak (3.4.7) |
 | `gone_sure` | 12 | Már nem kapható – Nézze meg másodszor is ennyi óra múlva, mielőtt számítana [0–72]. A Steam áruházának is van néha rossz napja. 0 = az első ránézés számít. (3.4.7) |
 | `gone_hours` | 24 | Már nem kapható – Ellenőrzés ennyi óránként [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `players_days` | 14 | Játékosszámok – A szokásos az utolsó ennyi nap közepe [3–60]. A programnak három saját nap kell, mielőtt meg tudja mondani, mi a szokásos egy játéknál. (3.5.2) |
 | `players_sure` | 3 | Játékosszámok – Csak akkor számít, ha ennyi óra múlva is így van [0–72]. Hajnali négykor minden játék csendes. 0 = az első ránézés számít. (3.5.2) |
 | `players_played` | ki | Játékosszámok – Csak azok a játékok, amelyekkel már játszottam (3.5.2) |
-| `players_tools` | ki | Játékosszámok – Demók, tesztverziók és eszközök is (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | ki / ki / ki | Játékosszámok – Programok is / Eszközök is / Demók is (4.0.6) |
 | `players_family` | be | Játékosszámok – A Steam-családtól kölcsönzött játékok is számítsanak (3.5.2) |
 | `players_skip` | `[]` | Játékosszámok – Ezeknek a játékoknak a kihagyása. AppID-k, vesszővel elválasztva. Sem a listában, sem az összegekben nem számítanak. (3.5.2) |
 | `players_batch` | 200 | Játékosszámok – Játékok ránézésenként [20–2000]. Egy önálló lekérdezés ennyi játékra kérdez rá, a következők 15 perccel később jönnek. A gomb mindegyikre rákérdez. (3.5.2) |
@@ -1036,7 +1040,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `boom_real_pause` | 5.0 | Önmegsemmisítő mód – Valódi játékok: szünet kettő között (másodperc) (3.0.2) |
 | `boom_real_max` | 0 | Önmegsemmisítő mód – Valódi játékok: legfeljebb (0 = mind) (3.0.2) |
 | `boom_real_grace` | 10 | Önmegsemmisítő mód – Valódi játékok: idő, hogy maguktól bezáródjanak (másodperc) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Önmegsemmisítő mód – Mi indul el (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Önmegsemmisítő mód – Mi indul el (2.6.6) |
 | `boom_excluded` | ki | Önmegsemmisítő mód – A kizárt játékok indítása is (2.6.6) |
 | `boom_wave` | 10 | Önmegsemmisítő mód – Játékok hullámonként (2.6.6) |
 | `boom_wave_pause` | 1.0 | Önmegsemmisítő mód – Szünet két hullám között (másodperc) (2.6.6) |

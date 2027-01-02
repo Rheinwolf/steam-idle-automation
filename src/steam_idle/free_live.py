@@ -165,9 +165,10 @@ def judge(offer: Offer, store: dict[int, dict], now: float) -> tuple[str, Option
              if store.get(a, {}).get("success") == 1 and store[a].get("visible") is not False]
     if not shown or offer.starts > now:
         return WAIT, None
+    shown.sort(key=lambda row: row[1].get("type") == 1)         # v4.0.6: a package with a game and its demo is the game
     soon = False
     for appid, entry in shown:
-        kind = KINDS.get(_int(entry.get("type"), 0, 0, 99))
+        kind = KINDS.get(_int(entry.get("type"), 99, 0, 99))      # no type is no game (v4.0.6)
         if kind is None:
             continue
         release = entry.get("release") if isinstance(entry.get("release"), dict) else {}

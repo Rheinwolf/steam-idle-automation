@@ -296,6 +296,8 @@ d_proton_borked	ใช้ไม่ได้
 d_reports	รายงานจากผู้เล่น %1$d ฉบับ
 d_kind_free	เกมฟรี
 d_kind_app	โปรแกรม
+d_kind_tool	เครื่องมือ
+d_kind_demo	เดโม
 d_kind_family	จากครอบครัวของคุณ
 d_protected	%1$d อันถูก Steam ป้องกันไว้และปลดล็อกไม่ได้
 d_ach_all	ทั้งหมด

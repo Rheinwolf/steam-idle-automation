@@ -14,7 +14,7 @@ from . import addons as ad, config as cfg, hidden_games, kept, wishlist
 from .debug_log import dlog_warn
 from .give_way import breathe
 from .i18n import steam_language
-from .library import KIND_APP, KIND_FAMILY
+from .library import KIND_FAMILY, NO_GAMES as NOT_GAMES
 from .wish_desk import cash
 
 LOOK_SECONDS = 30.0         # how often to ask whether something is due
@@ -260,7 +260,7 @@ class AddonDesk:
     # -- one look ------------------------------------------------------------------------------------
     def _library(self, o: Mapping[str, Any]) -> dict[int, Any]:
         """The games whose DLCs count."""
-        return {g.appid: g for g in self._games() or () if g.appid > 0 and g.kind != KIND_APP and (o["addon_family"] or g.kind != KIND_FAMILY)}
+        return {g.appid: g for g in self._games() or () if g.appid > 0 and g.kind not in NOT_GAMES and (o["addon_family"] or g.kind != KIND_FAMILY)}
 
     def _begin(self, manual: bool) -> None:
         s, o = dataclasses.replace(self._settings()), self.options

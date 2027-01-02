@@ -10,6 +10,21 @@ Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
 
 - **Testit:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Lisätty – Demot jäävät ulkopuolelle ja saavat oman valintaruudun
+- **Sovellukset, työkalut ja demot erikseen:** kaikkialla, missä ne valittiin ennen yhdessä, jokaisella on nyt oma ruutunsa. Demot ovat oletuksena pois päältä, ja pieni huomautus ilmestyy, kun jokin kytkee ne päälle.
+- **Oikea tarkistus:** Steamin omat tiedot kertovat, mikä on demo, ei nimi. Kun demot ovat pois päältä, yksikään ei saa peliaikaa, käynnistettiinpä se miten tahansa. Myös nimikkeet, joita Steam ei luokittele, odottavat, ja näet niiden määrän.
+- **Ilmaiset paketit:** jokainen paketti tarkistetaan demojen varalta ennen lisäämistä.
+- **Testit:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Korjattu – Ohjelma ei enää jäädy
+- **Ei enää jumiutumista:** versiosta 4.0.0 lähtien elävä solmu ja pelikuvien lataus saattoivat odottaa toisiaan ikuisesti. Ikkuna jäätyi, suoritin kävi lähes 100 prosentilla ja puhelinsovellus luuli tietokoneen olevan offline-tilassa. Nyt kumpikaan ei odota toista.
+- **Poistitko solmun käytöstä tämän vuoksi?** Voit ottaa sen taas käyttöön.
+- **Testit:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

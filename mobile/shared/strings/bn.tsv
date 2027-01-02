@@ -296,6 +296,8 @@ d_proton_borked	চলে না
 d_reports	খেলোয়াড়দের %1$dটি রিপোর্ট
 d_kind_free	ফ্রি গেম
 d_kind_app	প্রোগ্রাম
+d_kind_tool	টুল
+d_kind_demo	ডেমো
 d_kind_family	আপনার পরিবার থেকে
 d_protected	%1$dটি Steam সুরক্ষিত করে রেখেছে, আনলক করা যায় না
 d_ach_all	সব

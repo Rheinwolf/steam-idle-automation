@@ -179,7 +179,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `dice_weight` | `equal` | Mitä pelaan tänään? – Tulee esiin useammin: `equal` = kaikki yhtä usein, `new` = tuskin pelatut, `reviews` = hyvin arvioidut, `short` = nopeasti läpäistävät, `forgotten` = pitkään koskemattomat |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Mitä pelaan tänään? – ”Ei koskaan kunnolla pelattu” enintään … tuntia [0–100] / ”Unohdettu” … pelaamattoman päivän jälkeen [1–3650] / Älä toista … viimeistä ehdotusta [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | päällä / päällä / päällä | Mitä pelaan tänään? – Laske vain oikea pelaaminen: vähennä aika, jonka tämä sovellus idlasi / Myös ilmaispelit / Myös Steam-perheen pelit |
-| `dice_other` / `dice_unknown` / `dice_animate` | pois / pois / päällä | Mitä pelaan tänään? – Myös demot, työkalut ja ääniraidat / Myös pelit, joiden tiedot puuttuvat / Anna nopan pyöriä |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | pois / pois / pois / pois / pois / päällä | Mitä pelaan tänään? – Myös ohjelmat / Myös työkalut / Myös demot / Myös ääniraidat ja muut lisät / Myös pelit, joiden tiedot puuttuvat / Anna nopan pyöriä |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Takaa-ajolaskin – Omat tuntini päivässä (3.0.8): `nonstop` = kellon ympäri, `weeks` = kuten kahtena viime viikkona, `own` = oma luku [1–24] |
 | `chase_lead` | 1 | Takaa-ajolaskin – Näin monen tunnin johto lasketaan ohitukseksi |
 | `chase_still` / `chase_same` / `chase_nonstop` | päällä / päällä / päällä | Takaa-ajolaskin – Näytä nämä tapaukset: Jos pelaaja lopettaa / Jos tahti jatkuu entisellään / Jos peli on käynnissä 24/7 |
@@ -241,7 +241,9 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 ## Kirjasto
 | Avain | Oletus | Merkitys |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | päällä | mikä lasketaan kirjastoksi |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | päällä | mikä lasketaan kirjastoksi |
+| `include_demos` | pois | Demot. Pois: mikään demo ei saa peliaikaa, käynnistettiinpä se miten tahansa. Steam itse kertoo, mikä on demo, ei nimi. (4.0.6) |
+| `include_unclear` | pois | Nimikkeet, joita Steam ei luokittele. Steam ei kerro, ovatko nämä demoja. Kun tämä on pois päältä, ne eivät saa peliaikaa. (4.0.6) |
 | `extra_appids` | tyhjä | käsin lisätyt AppID:t |
 | `excluded` | huijauksenestopelit | ei koskaan käynnistetä |
 | `hidden_games` | `[]` | Piilotetut pelit (AppID:t) (3.2.2) |
@@ -386,6 +388,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `rank_history_days` | 0 | Säilytä mitattu historia … päivää. 0 = ikuisesti. Historia on yksi luku tunnissa, myöhemmin yksi päivässä. |
 | `rank_count_free` | päällä | Laske ilmaiset pelit mukaan |
 | `rank_count_apps` | päällä | Laske ohjelmat mukaan |
+| `rank_count_tools` | päällä | Laske työkalut mukaan (4.0.6) |
 | `rank_count_family` | pois | Laske perheeltä lainatut pelit mukaan |
 | `rank_paid_unsold` | pois | Laske pelit, joita ei enää myydä, maksullisiksi (2.4.9) |
 | `rank_ladder` | pois | Kysy sijoitukseni Steam Ladderilta. Lähettää Steam ID:si ja avaimesi osoitteeseen steamladder.com, ei mitään muuta. Kaikki yllä oleva toimii ilman sitä. (2.1.2) |
@@ -740,7 +743,8 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `gone_order` | `newest` | Ei enää myynnissä – Listan järjestys: `newest` = Viimeksi kadonnut ensin / `name` = Nimen mukaan / `hours` = Eniten pelatut ensin (3.4.7) |
 | `gone_wishes` | pois | Ei enää myynnissä – Seuraa myös toivelistaani. Mitä sieltä katoaa, sitä et voi enää ostaa Steamistä lainkaan. Tällaiset pelit on merkitty listalle sydämellä. (3.4.7) |
 | `gone_elsewhere` | päällä | Ei enää myynnissä – Tarkista, myydäänkö sitä vielä toisessa maassa. Kysyy puuttuvista peleistä USA:n kaupasta (USA:ssa Britannian kaupasta). Siellä myytävät näkyvät listalla merkinnällä ”ei maassasi”. Oma maasi on se, joka on asetettu toivelistalle. (3.4.7) |
-| `gone_tools` | pois | Ei enää myynnissä – Näytä myös demot, testiversiot ja työkalut. Niitä ei koskaan myyty yksinään. Kun kauppasivu on poissa, vain nimi kertoo, mikä se oli, esimerkiksi ”Playtest” tai ”Demo”. (3.4.7) |
+| `gone_apps` / `gone_tools` | pois / pois | Ei enää myynnissä – Myös ohjelmat / Myös työkalut (4.0.6) |
+| `gone_demos` | pois | Ei enää myynnissä – Myös demot ja testiversiot. Niitä ei koskaan myyty yksinään. Kun kauppasivu on poissa, vain nimi kertoo, mikä se oli, esimerkiksi ”Playtest” tai ”Demo”. (4.0.6) |
 | `gone_family` | pois | Ei enää myynnissä – Laske mukaan Steam-perheeltä lainatut pelit (3.4.7) |
 | `gone_sure` | 12 | Ei enää myynnissä – Katso toisen kerran … tunnin kuluttua, ennen kuin se lasketaan [0–72]. Steamin kaupalla on silloin tällöin huono päivä. 0 = ensimmäinen katsominen riittää. (3.4.7) |
 | `gone_hours` | 24 | Ei enää myynnissä – Katso … tunnin välein [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `players_days` | 14 | Pelaajamäärät – Tavallinen on viimeisten … päivän keskitaso [3–60]. Ohjelma tarvitsee kolme omaa päivää, ennen kuin se osaa sanoa, mikä pelille on tavallista. (3.5.2) |
 | `players_sure` | 3 | Pelaajamäärät – Lasketaan vain, jos tilanne on sama vielä … tunnin kuluttua [0–72]. Neljältä aamulla jokainen peli on hiljainen. 0 = ensimmäinen katsominen riittää. (3.5.2) |
 | `players_played` | pois | Pelaajamäärät – Vain pelit, joita olen pelannut (3.5.2) |
-| `players_tools` | pois | Pelaajamäärät – Myös demot, testiversiot ja työkalut (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | pois / pois / pois | Pelaajamäärät – Myös ohjelmat / Myös työkalut / Myös demot (4.0.6) |
 | `players_family` | päällä | Pelaajamäärät – Laske mukaan Steam-perheeltä lainatut pelit (3.5.2) |
 | `players_skip` | `[]` | Pelaajamäärät – Jätä nämä pelit pois. AppID:t pilkuilla erotettuina. Niitä ei lasketa luetteloon eikä summiin. (3.5.2) |
 | `players_batch` | 200 | Pelaajamäärät – Pelejä katsomista kohti [20–2000]. Itsestään tapahtuva katsominen kysyy näin monesta pelistä, seuraavat tulevat 15 minuutin kuluttua. Painike kysyy niistä kaikista. (3.5.2) |
@@ -1036,7 +1040,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `boom_real_pause` | 5.0 | Itsetuhotila – Oikeat pelit: tauko kahden välissä (sekuntia) (3.0.2) |
 | `boom_real_max` | 0 | Itsetuhotila – Oikeat pelit: enintään (0 = kaikki) (3.0.2) |
 | `boom_real_grace` | 10 | Itsetuhotila – Oikeat pelit: aika sulkeutua itse (sekuntia) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Itsetuhotila – Mitä käynnistetään (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Itsetuhotila – Mitä käynnistetään (2.6.6) |
 | `boom_excluded` | pois | Itsetuhotila – Käynnistä myös poissuljetut pelit (2.6.6) |
 | `boom_wave` | 10 | Itsetuhotila – Pelejä aaltoa kohti (2.6.6) |
 | `boom_wave_pause` | 1.0 | Itsetuhotila – Tauko kahden aallon välissä (sekuntia) (2.6.6) |

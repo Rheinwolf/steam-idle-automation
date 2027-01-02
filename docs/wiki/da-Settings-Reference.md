@@ -179,7 +179,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `dice_weight` | `equal` | Hvad skal jeg spille i dag? – Kommer oftere op: `equal` = alle ens, `new` = næsten ikke spillet, `reviews` = godt anmeldt, `short` = hurtigt gennemført, `forgotten` = længe urørt |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Hvad skal jeg spille i dag? – »Aldrig rigtig spillet« op til … timer [0–100] / »Glemt« efter … dage uden spil [1–3650] / Gentag ikke de seneste … forslag [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | til / til / til | Hvad skal jeg spille i dag? – Tæl kun rigtigt spil: træk den tid fra, denne app har idlet / Også gratis spil / Også spil fra Steam-familien |
-| `dice_other` / `dice_unknown` / `dice_animate` | fra / fra / til | Hvad skal jeg spille i dag? – Også demoer, værktøjer og soundtracks / Også spil, hvis detaljer mangler / Lad terningen trille |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | fra / fra / fra / fra / fra / til | Hvad skal jeg spille i dag? – Også programmer / Også værktøjer / Også demoer / Også soundtracks og andet ekstra / Også spil, hvis detaljer mangler / Lad terningen trille |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Indhentningsberegner – Mine timer pr. dag (3.0.8): `nonstop` = døgnet rundt, `weeks` = som de seneste to uger, `own` = eget tal [1–24] |
 | `chase_lead` | 1 | Indhentningsberegner – Så mange timers forspring tæller som overhalet |
 | `chase_still` / `chase_same` / `chase_nonstop` | til / til / til | Indhentningsberegner – Vis disse tilfælde: Hvis de stopper / Hvis de fortsætter som før / Hvis de lader det køre døgnet rundt |
@@ -241,7 +241,9 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 ## Bibliotek
 | Nøgle | Standard | Betydning |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | til | hvad der regnes som bibliotek |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | til | hvad der regnes som bibliotek |
+| `include_demos` | fra | Demoer. Fra: Ingen demo får spilletid, uanset hvordan den ville blive startet. Det er Steam selv, der siger, hvad der er en demo, ikke navnet. (4.0.6) |
+| `include_unclear` | fra | Titler, Steam ikke placerer. Steam siger ikke, om det er demoer. Så længe dette er slået fra, får de ingen spilletid. (4.0.6) |
 | `extra_appids` | tom | AppID'er tilføjet i hånden |
 | `excluded` | spil med anti-cheat | aldrig startet |
 | `hidden_games` | `[]` | Skjulte spil (AppID'er) (3.2.2) |
@@ -386,6 +388,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `rank_history_days` | 0 | Gem den målte historik i … dage. 0 = for altid. Historikken er ét tal i timen, senere ét om dagen. |
 | `rank_count_free` | til | Medregn gratis spil |
 | `rank_count_apps` | til | Medregn programmer |
+| `rank_count_tools` | til | Medregn værktøjer (4.0.6) |
 | `rank_count_family` | fra | Medregn lånte familiespil |
 | `rank_paid_unsold` | fra | Medregn spil, der ikke længere sælges, som betalte (2.4.9) |
 | `rank_ladder` | fra | Spørg Steam Ladder om min placering. Sender dit Steam-ID og din nøgle til steamladder.com, intet andet. Alt ovenfor virker uden. (2.1.2) |
@@ -740,7 +743,8 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `gone_order` | `newest` | Ikke længere til salg – Listens rækkefølge: `newest` = Sidst forsvundne kommer først / `name` = Efter navn / `hours` = Mest spillede først (3.4.7) |
 | `gone_wishes` | fra | Ikke længere til salg – Hold også øje med min ønskeliste. Det, der forsvinder dér, kan du slet ikke købe på Steam længere. Sådanne spil er markeret med et hjerte på listen. (3.4.7) |
 | `gone_elsewhere` | til | Ikke længere til salg – Tjek, om det stadig sælges i et andet land. Spørger butikken i USA om de manglende spil (i USA den britiske). Det, der sælges dér, står som »ikke i dit land«. Dit eget land er det, der er valgt til ønskelisten. (3.4.7) |
-| `gone_tools` | fra | Ikke længere til salg – Vis også demoer, testversioner og værktøjer. De var aldrig til salg alene. Når butikssiden er væk, fortæller kun navnet, hvad det var, for eksempel »Playtest« eller »Demo«. (3.4.7) |
+| `gone_apps` / `gone_tools` | fra / fra | Ikke længere til salg – Også programmer / Også værktøjer (4.0.6) |
+| `gone_demos` | fra | Ikke længere til salg – Også demoer og testversioner. De var aldrig til salg alene. Når butikssiden er væk, fortæller kun navnet, hvad det var, for eksempel »Playtest« eller »Demo«. (4.0.6) |
 | `gone_family` | fra | Ikke længere til salg – Medregn spil lånt fra Steam-familien (3.4.7) |
 | `gone_sure` | 12 | Ikke længere til salg – Kig en gang til efter … timer, før det tæller [0–72]. Steams butik har en dårlig dag en gang imellem. 0 = det første kig tæller. (3.4.7) |
 | `gone_hours` | 24 | Ikke længere til salg – Kig hver … time [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `players_days` | 14 | Spillertal – Normalt er midten af de seneste … dage [3–60]. Programmet skal bruge tre dage selv, før det kan sige, hvad der er normalt for et spil. (3.5.2) |
 | `players_sure` | 3 | Spillertal – Tæller kun, når det stadig er sådan efter … timer [0–72]. Klokken fire om morgenen er hvert spil stille. 0 = det første kig tæller. (3.5.2) |
 | `players_played` | fra | Spillertal – Kun spil, jeg har spillet (3.5.2) |
-| `players_tools` | fra | Spillertal – Også demoer, testversioner og værktøjer (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | fra / fra / fra | Spillertal – Også programmer / Også værktøjer / Også demoer (4.0.6) |
 | `players_family` | til | Spillertal – Medregn spil lånt fra Steam-familien (3.5.2) |
 | `players_skip` | `[]` | Spillertal – Udelad disse spil. AppID'er med komma imellem. De tæller hverken på listen eller i summerne. (3.5.2) |
 | `players_batch` | 200 | Spillertal – Spil pr. kig [20–2000]. Et automatisk kig spørger om så mange spil, de næste følger 15 minutter senere. Knappen spørger om dem alle. (3.5.2) |
@@ -1036,7 +1040,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `boom_real_pause` | 5.0 | Selvdestruktionstilstand – Rigtige spil: pause mellem to (sekunder) (3.0.2) |
 | `boom_real_max` | 0 | Selvdestruktionstilstand – Rigtige spil: højst (0 = alle) (3.0.2) |
 | `boom_real_grace` | 10 | Selvdestruktionstilstand – Rigtige spil: tid til selv at lukke (sekunder) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Selvdestruktionstilstand – Hvad der starter (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Selvdestruktionstilstand – Hvad der starter (2.6.6) |
 | `boom_excluded` | fra | Selvdestruktionstilstand – Start også udelukkede spil (2.6.6) |
 | `boom_wave` | 10 | Selvdestruktionstilstand – Spil pr. bølge (2.6.6) |
 | `boom_wave_pause` | 1.0 | Selvdestruktionstilstand – Pause mellem to bølger (sekunder) (2.6.6) |

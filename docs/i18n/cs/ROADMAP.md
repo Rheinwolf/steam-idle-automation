@@ -412,4 +412,6 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 4.0.2 | Mobilní aplikace hlásí nové verze | ✅ |
 | 4.0.3 | Otočením telefonu se už nic neztratí | ✅ |
 | 4.0.4 | 404: novinky nenalezeny | ✅ |
+| 4.0.5 | Program už nezamrzá | ✅ |
+| 4.0.6 | Dema zůstávají venku a mají vlastní zaškrtávátko | ✅ |
 | 4.0.7 | Steam Ladder: přepínač pro podporovatele a celý žebříček | ✅ |

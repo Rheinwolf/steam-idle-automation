@@ -10,6 +10,21 @@ Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).
 
 - **Tester:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Lagt til – Demoer blir utenfor og har sin egen avkrysningsboks
+- **Apper, verktøy og demoer hver for seg:** overalt der de før ble valgt sammen, har hver nå sin egen boks. Demoer er av som standard, og en liten merknad dukker opp når noe slår dem på.
+- **En ekte sjekk:** Steams egne data sier hva som er en demo, ikke navnet. Så lenge demoer er av, får ingen spilletid, uansett hvordan den ville blitt startet. Titler Steam ikke plasserer, venter også, og du ser hvor mange det er.
+- **Gratispakker:** hver pakke sjekkes for demoer før den legges til.
+- **Tester:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Rettet – Programmet fryser ikke lenger
+- **Ikke mer stillstand:** siden v4.0.0 kunne den levende knuten og innlastingen av spillbilder vente på hverandre i all evighet. Vinduet frøs, prosessoren gikk på nesten 100 %, og telefonappen trodde at PC-en var frakoblet. Nå venter ingen av dem på den andre.
+- **Slo du av knuten på grunn av dette?** Du kan slå den på igjen.
+- **Tester:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).

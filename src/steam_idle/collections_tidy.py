@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from .library import KIND_APP, KIND_FAMILY, KIND_FREE, Game
+from .library import KIND_APP, KIND_DEMO, KIND_FAMILY, KIND_FREE, KIND_TOOL, NO_GAMES, Game
 from . import cache_store, safe_store
 
 NS_FILE = "cloud-storage-namespace-1.json"
@@ -149,7 +149,7 @@ def build(games: Iterable[Game], rules: Iterable[str], *, prefix: str = DEFAULT_
     for g in games:
         if RULE_TAG in rules and tags and tags.get(g.appid):
             put(tags[g.appid], g.appid)
-        if RULE_PLAYTIME in rules and g.kind != KIND_APP:
+        if RULE_PLAYTIME in rules and g.kind not in NO_GAMES:
             put(label(f"pt_{_bucket_playtime(g.playtime_minutes)}"), g.appid)
         if RULE_INSTALLED in rules and installed and g.appid in installed:
             put(label("installed"), g.appid)
@@ -158,6 +158,10 @@ def build(games: Iterable[Game], rules: Iterable[str], *, prefix: str = DEFAULT_
                 put(label("kind_free"), g.appid)
             elif g.kind == KIND_APP:
                 put(label("kind_app"), g.appid)
+            elif g.kind == KIND_TOOL:
+                put(label("kind_tool"), g.appid)
+            elif g.kind == KIND_DEMO:
+                put(label("kind_demo"), g.appid)
             elif g.kind == KIND_FAMILY:
                 put(label("kind_family"), g.appid)
         if RULE_DONE in rules and g.achievements_reachable_done:

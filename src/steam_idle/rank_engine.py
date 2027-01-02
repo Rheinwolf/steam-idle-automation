@@ -44,7 +44,7 @@ def paid_games(games, s: Any) -> Paid:
         return Paid()
     ids = playlists.paid_ids(pool, store, own, opts["rank_paid_unsold"])
     rest = [g for g in pool if g.appid not in ids and g.kind not in ("free", "family")]
-    unsold = [g for g in rest if g.kind == "game" and g.appid in store and not store[g.appid].free]
+    unsold = [g for g in rest if g.kind in ("game", "app") and g.appid in store and not store[g.appid].free]
     return Paid(ids, bool(store or own), sum(1 for g in rest if g.appid not in store), len(unsold),
                 sum(g.playtime_hours for g in unsold))
 

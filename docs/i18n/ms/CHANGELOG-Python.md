@@ -10,6 +10,21 @@ Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Ditambah – Demo kekal di luar dan ada kotak sendiri
+- **Aplikasi, alat dan demo berasingan:** di semua tempat yang dahulunya dipilih bersama, kini setiap satu ada kotak sendiri. Demo dimatikan secara lalai, dan nota kecil muncul apabila sesuatu menghidupkannya.
+- **Semakan sebenar:** data Steam sendiri yang menyatakan apa itu demo, bukan namanya. Selagi demo dimatikan, tiada satu pun mendapat masa bermain, walau bagaimana pun ia dimulakan. Tajuk yang tidak dinyatakan Steam juga menunggu, dan anda nampak bilangannya.
+- **Pakej percuma:** setiap pakej disemak sama ada demo sebelum ditambah.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Dibaiki – Program tidak lagi tersekat
+- **Tiada lagi kebuntuan:** sejak v4.0.0, simpulan hidup dan pemuatan gambar permainan boleh saling menunggu selama-lamanya. Tetingkap membeku, pemproses bekerja hampir 100 %, dan aplikasi telefon menyangka PC di luar talian. Kini tiada yang saling menunggu.
+- **Simpulan dimatikan kerana ini?** Kini boleh dihidupkan semula.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

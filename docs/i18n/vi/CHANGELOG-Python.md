@@ -10,6 +10,21 @@ Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.m
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Đã thêm – Demo ở ngoài cửa và có ô chọn riêng
+- **Ứng dụng, công cụ và demo tách riêng:** ở mọi nơi trước đây phải chọn chung, giờ mỗi loại có ô riêng. Demo tắt theo mặc định, và một ghi chú nhỏ hiện ra khi có gì đó bật chúng.
+- **Kiểm tra thật sự:** dữ liệu của chính Steam cho biết đâu là demo, không phải cái tên. Khi demo tắt, không demo nào nhận giờ chơi, dù được khởi động bằng cách nào. Những mục Steam không phân loại cũng phải chờ, và bạn thấy có bao nhiêu mục.
+- **Gói miễn phí:** mỗi gói được kiểm tra có phải demo không trước khi thêm.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Đã sửa – Chương trình không còn bị treo
+- **Không còn đứng hình:** từ v4.0.0, nút thắt sống động và việc tải hình ảnh game có thể chờ nhau mãi mãi. Cửa sổ bị treo, bộ xử lý chạy gần 100 %, và ứng dụng điện thoại tưởng PC đang ngoại tuyến. Giờ không bên nào phải chờ bên nào.
+- **Đã tắt nút thắt vì chuyện này?** Bạn có thể bật lại.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

@@ -296,6 +296,8 @@ d_proton_borked	Lafft ned
 d_reports	%1$d Berichte vo Spuia
 d_kind_free	Gratis-Spui
 d_kind_app	Programm
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	Aus da Familie
 d_protected	%1$d san vo Steam gschützt, de ko ma ned freischoitn
 d_ach_all	Olle

@@ -15,6 +15,8 @@ from .freepackages import LOGIN_REDIRECT_LIMIT_DETAIL
 _WINDOW = re.compile(r"Steam limit reached: (\d+)/(\d+) in ([\d.]+) min")
 _STREAK = re.compile(r"(\d+) consecutive Steam rejections \((.*)\) – likely Steam's activation limit", re.S)
 _LIMIT_CODE = 53
+DEMO = "demo – demos are switched off"            # the words of store_userdata.cost_filter_reason
+DEMO_UNCLEAR = "Steam does not say whether this is a demo, and demos are switched off – tried again in the next run"
 
 
 def shown(detail: str, t: Callable[..., str]) -> str:
@@ -22,6 +24,10 @@ def shown(detail: str, t: Callable[..., str]) -> str:
     text = text.removeprefix("probe: ")
     if text == LOGIN_REDIRECT_LIMIT_DETAIL:
         return t("claim_why_login")
+    if text == DEMO:
+        return t("claim_why_demo")
+    if text == DEMO_UNCLEAR:
+        return t("claim_why_demo_unclear")
     if text.startswith("HTTP 429"):
         return t("claim_why_busy")
     if text == "rate limited (success=84)" or text in (purchase_result.describe(_LIMIT_CODE, lang)

@@ -296,6 +296,8 @@ d_proton_borked	Löppt nich
 d_reports	%1$d Berichten vun Spelers
 d_kind_free	Gratis-Speel
 d_kind_app	Programm
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	Ut de Familie
 d_protected	%1$d sünd vun Steam schuult un laat sik nich freeschalten
 d_ach_all	All

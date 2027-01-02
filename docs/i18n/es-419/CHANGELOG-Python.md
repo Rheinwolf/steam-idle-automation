@@ -10,6 +10,21 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Nuevo – Las demos se quedan fuera y tienen su propia casilla
+- **Apps, herramientas y demos por separado:** ahora cada una tiene su propia casilla donde antes se elegían juntas. Las demos vienen desactivadas, y aparece una pequeña nota cuando algo las activa.
+- **Una comprobación de verdad:** son los datos de Steam los que dicen qué es una demo, no el nombre. Mientras las demos estén desactivadas, ninguna recibe tiempo de juego, se inicie como se inicie. Los títulos que Steam no clasifica también esperan, y ves cuántos son.
+- **Paquetes gratuitos:** antes de agregar un paquete se comprueba si es una demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Corregido – El programa ya no se congela
+- **Se acabó el bloqueo:** desde la v4.0.0, el nudo vivo y la carga de las imágenes de los juegos podían esperarse el uno al otro para siempre. La ventana se congelaba, el procesador trabajaba casi al 100 % y la aplicación móvil daba la PC por desconectada. Ahora ninguno espera al otro.
+- **¿Desactivaste el nudo por eso?** Ya puedes volver a activarlo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -37,7 +37,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import ach_sets, dlc_sets, family, handoff, hidden_games, licence, pace_templates, perfect_games, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
+from . import ach_sets, demo_check, dlc_sets, family, handoff, hidden_games, licence, pace_templates, perfect_games, plans, playlists, price_target, problems, refund_guard, slot_share, unlock_pacing, play_history
 from .give_way import breathe
 from .i18n import Translator
 from .library import Game
@@ -137,7 +137,7 @@ def passes_filter(game: Game, settings: Settings) -> bool:
     """Type checkboxes and the name search from the settings."""
     breathe()
     allowed = {"game": settings.include_games, "free": settings.include_free,
-               "app": settings.include_apps, "extra": settings.include_extra,
+               "app": settings.include_apps, "tool": settings.include_tools, "demo": settings.include_demos, "extra": settings.include_extra,
                "family": settings.include_family}
     if not allowed.get(game.kind, True):
         return False
@@ -733,6 +733,7 @@ class Job:
                  achievements_natural: bool = False, achievements_delay_max: float = 0.0,
                  steam_path: str = "", achievements_pacing: str = "", pacing_key: str = "",
                  dlc_mode: str = "", pacing_dir: str = "", set_goals: str = "") -> None:
+        demo_check.guard(game.appid)        # v4.0.6: whoever asks, no demo gets playtime while demos are off
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -1619,19 +1620,21 @@ class Scheduler:
     def drop_held(self) -> int:
         """Let go of games the family rules hold back by now (v1.6.9), waiting or running.
 
-        They leave the run and may come back once the rules allow them. Games started by hand stay.
-        Games without a licence go as well (v1.7.5); the result counts the borrowed ones only.
+        They leave the run and may come back once the rules allow them. Games started by hand stay,
+        demos do not (v4.0.6). Games without a licence go as well (v1.7.5); the result counts the borrowed ones only.
         """
         if self.fixed_seconds is not None:
             return 0
         ach = self.mode == MODE_ACHIEVEMENTS
         with self._lock:
             out = {g.appid for g in (*self.pending, *(j.game for j in self.jobs))
-                   if g.appid not in self._by_hand and family.held(g.appid, ach)}
+                   if g.appid not in self._by_hand and family.held(g.appid, ach) or demo_check.held(g.appid)}
+            # Steam did not answer, which proves nothing: what runs already may finish, only the waiting ones stay out
+            out -= {j.game.appid for j in self.jobs if demo_check.held(j.game.appid) == demo_check.HOLD_UNCLEAR and not licence.held(j.game.appid)}
         if not out:
             return 0
         self._let_go(out, "Family and licence rules")
-        return sum(1 for a in out if not licence.held(a))
+        return sum(1 for a in out if not licence.held(a) and not demo_check.held(a))
 
     def drop(self, appids: Iterable[int]) -> None:
         """v3.2.2: these games leave the run, waiting or running, unless they were started by hand."""
@@ -2028,8 +2031,9 @@ class Scheduler:
                         if phase is None:
                             break
                         continue
-                if (self.fixed_seconds is None and game.appid not in self._by_hand and licence.held(game.appid)):
-                    # the other run has just learned that Steam refuses it
+                if demo_check.held(game.appid) or (self.fixed_seconds is None and game.appid not in self._by_hand
+                                                   and licence.held(game.appid)):
+                    # a demo, however it got here (v4.0.6), or the other run has just learned that Steam refuses it
                     self.pending.pop(idx)
                     self._seen_appids.discard(game.appid)
                     self.finished += 1

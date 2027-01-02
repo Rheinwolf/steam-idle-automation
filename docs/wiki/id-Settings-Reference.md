@@ -179,7 +179,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `dice_weight` | `equal` | Main apa hari ini? – Lebih sering keluar: `equal` = semua sama, `new` = jarang dimainkan, `reviews` = ulasannya bagus, `short` = cepat tamat, `forgotten` = lama tidak disentuh |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Main apa hari ini? – “Tidak pernah sungguh dimainkan” sampai … jam [0–100] / “Terlupakan” setelah … hari tanpa bermain [1–3650] / Jangan ulangi … saran terakhir [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | aktif / aktif / aktif | Main apa hari ini? – Hitung hanya bermain sungguhan: kurangi waktu yang di-idle aplikasi ini / Juga game gratis / Juga game dari Steam Family |
-| `dice_other` / `dice_unknown` / `dice_animate` | mati / mati / aktif | Main apa hari ini? – Juga demo, alat, dan soundtrack / Juga game yang detailnya kurang / Biarkan dadunya berguling |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | mati / mati / mati / mati / mati / aktif | Main apa hari ini? – Juga program / Juga alat / Juga demo / Juga soundtrack dan tambahan lain / Juga game yang detailnya kurang / Biarkan dadunya berguling |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator kejar-kejaran – Jamku per hari (3.0.8): `nonstop` = nonstop, `weeks` = seperti dua minggu terakhir, `own` = angka sendiri [1–24] |
 | `chase_lead` | 1 | Kalkulator kejar-kejaran – Unggul sekian jam dianggap sudah menyalip |
 | `chase_still` / `chase_same` / `chase_nonstop` | aktif / aktif / aktif | Kalkulator kejar-kejaran – Tampilkan kasus ini: Kalau dia berhenti / Kalau mereka lanjut seperti sebelumnya / Kalau dia menjalankannya 24/7 |
@@ -241,7 +241,9 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 ## Pustaka
 | Kunci | Bawaan | Arti |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | aktif | apa yang dihitung sebagai pustaka |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | aktif | apa yang dihitung sebagai pustaka |
+| `include_demos` | mati | Demo. Mati: tidak ada demo yang mendapat waktu bermain, bagaimanapun cara menjalankannya. Steam sendiri yang menentukan mana demo, bukan namanya. (4.0.6) |
+| `include_unclear` | mati | Judul yang tidak dijelaskan Steam. Steam tidak mengatakan apakah ini demo. Selama ini mati, judul tersebut tidak mendapat waktu bermain. (4.0.6) |
 | `extra_appids` | kosong | AppID yang ditambahkan secara manual |
 | `excluded` | game anti-cheat | tidak pernah dimulai |
 | `hidden_games` | `[]` | Game tersembunyi (AppID) (3.2.2) |
@@ -386,6 +388,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `rank_history_days` | 0 | Simpan riwayat pengukuran selama … hari. 0 = selamanya. Riwayatnya satu angka per jam, belakangan satu per hari. |
 | `rank_count_free` | aktif | Hitung game gratis |
 | `rank_count_apps` | aktif | Hitung program |
+| `rank_count_tools` | aktif | Hitung alat (4.0.6) |
 | `rank_count_family` | mati | Hitung game keluarga yang dipinjam |
 | `rank_paid_unsold` | mati | Hitung game yang tidak dijual lagi sebagai berbayar (2.4.9) |
 | `rank_ladder` | mati | Tanyakan tempatku ke Steam Ladder. Mengirim Steam ID dan kuncimu ke steamladder.com, tidak ada yang lain. Semua yang di atas berfungsi tanpa ini. (2.1.2) |
@@ -740,7 +743,8 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `gone_order` | `newest` | Tidak dijual lagi – Urutan daftar: `newest` = Yang terakhir menghilang dulu / `name` = Menurut nama / `hours` = Paling banyak dimainkan dulu (3.4.7) |
 | `gone_wishes` | mati | Tidak dijual lagi – Awasi juga wishlist-ku. Yang menghilang di sana sama sekali tidak bisa kamu beli lagi dari Steam. Game seperti itu ditandai dengan hati di daftar. (3.4.7) |
 | `gone_elsewhere` | aktif | Tidak dijual lagi – Periksa apakah masih dijual di negara lain. Menanyakan game yang hilang ke toko AS (kalau di AS, ke toko Britania). Yang dijual di sana tercantum sebagai "Tidak di negaramu". Negaramu sendiri adalah yang diatur untuk wishlist. (3.4.7) |
-| `gone_tools` | mati | Tidak dijual lagi – Tampilkan juga demo, versi uji, dan alat. Semua itu memang tidak pernah dijual sendiri. Kalau halaman tokonya hilang, hanya namanya yang memberi tahu apa itu dulu, misalnya "Playtest" atau "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | mati / mati | Tidak dijual lagi – Juga program / Juga alat (4.0.6) |
+| `gone_demos` | mati | Tidak dijual lagi – Juga demo dan versi uji. Yang seperti itu memang tidak pernah dijual tersendiri. Kalau halaman tokonya hilang, hanya namanya yang menunjukkan apa itu dulu, misalnya "Playtest" atau "Demo". (4.0.6) |
 | `gone_family` | mati | Tidak dijual lagi – Hitung game pinjaman dari Steam Family (3.4.7) |
 | `gone_sure` | 12 | Tidak dijual lagi – Periksa kedua kalinya setelah … jam sebelum dihitung [0–72]. Toko Steam sesekali punya hari yang buruk. 0 = pemeriksaan pertama langsung dihitung. (3.4.7) |
 | `gone_hours` | 24 | Tidak dijual lagi – Periksa setiap … jam [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `players_days` | 14 | Jumlah pemain – “Biasanya” adalah nilai tengah dari … hari terakhir [3–60]. Program memerlukan tiga hari datanya sendiri sebelum bisa mengatakan apa yang biasa untuk sebuah game. (3.5.2) |
 | `players_sure` | 3 | Jumlah pemain – Baru dihitung kalau masih begitu setelah … jam [0–72]. Pukul empat pagi semua game sepi. 0 = pemeriksaan pertama langsung dihitung. (3.5.2) |
 | `players_played` | mati | Jumlah pemain – Hanya game yang pernah kumainkan (3.5.2) |
-| `players_tools` | mati | Jumlah pemain – Demo, versi uji coba, dan alat juga (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | mati / mati / mati | Jumlah pemain – Juga program / Juga alat / Juga demo (4.0.6) |
 | `players_family` | aktif | Jumlah pemain – Hitung game pinjaman dari Steam Family (3.5.2) |
 | `players_skip` | `[]` | Jumlah pemain – Lewati game-game ini. AppID dengan koma di antaranya. Game ini tidak dihitung di daftar maupun di jumlah totalnya. (3.5.2) |
 | `players_batch` | 200 | Jumlah pemain – Game per pemeriksaan [20–2000]. Pemeriksaan otomatis menanyakan sekian game, yang berikutnya menyusul 15 menit kemudian. Tombolnya menanyakan semuanya. (3.5.2) |
@@ -1036,7 +1040,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `boom_real_pause` | 5.0 | Mode penghancuran diri – Game sungguhan: jeda di antara dua game (detik) (3.0.2) |
 | `boom_real_max` | 0 | Mode penghancuran diri – Game sungguhan: paling banyak (0 = semua) (3.0.2) |
 | `boom_real_grace` | 10 | Mode penghancuran diri – Game sungguhan: waktu untuk menutup sendiri (detik) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Mode penghancuran diri – Yang dimulai (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Mode penghancuran diri – Yang dimulai (2.6.6) |
 | `boom_excluded` | mati | Mode penghancuran diri – Mulai juga game yang dikecualikan (2.6.6) |
 | `boom_wave` | 10 | Mode penghancuran diri – Game per gelombang (2.6.6) |
 | `boom_wave_pause` | 1.0 | Mode penghancuran diri – Jeda di antara dua gelombang (detik) (2.6.6) |

@@ -8,6 +8,14 @@ Aplikace do telefonu má stejné číslo verze jako programy pro PC a pro každ�
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
 
+## [4.0.6] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
+## [4.0.5] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
 ## [4.0.4] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

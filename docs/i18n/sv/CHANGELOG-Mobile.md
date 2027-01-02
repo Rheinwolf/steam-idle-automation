@@ -8,6 +8,14 @@ Telefonappen delar versionsnummer med datorprogrammen och byggs om för varje re
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
 
+## [4.0.6] – 2027-01-02
+
+Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
+
+## [4.0.5] – 2027-01-02
+
+Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
+
 ## [4.0.4] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

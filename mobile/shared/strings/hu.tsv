@@ -296,6 +296,8 @@ d_proton_borked	Nem működik
 d_reports	%1$d jelentés játékosoktól
 d_kind_free	Ingyenes játék
 d_kind_app	Program
+d_kind_tool	Eszköz
+d_kind_demo	Demó
 d_kind_family	A családodtól
 d_protected	%1$d a Steam védelme alatt áll, és nem oldható fel
 d_ach_all	Mind

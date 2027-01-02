@@ -10,6 +10,21 @@ Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.m
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Ditambahkan – Demo tetap di luar dan punya kotak centang sendiri
+- **Aplikasi, alat, dan demo terpisah:** di semua tempat yang dulu dipilih bersama, kini masing-masing punya kotak sendiri. Demo mati secara bawaan, dan catatan kecil muncul saat ada yang menyalakannya.
+- **Pemeriksaan sungguhan:** data Steam sendiri yang menentukan mana demo, bukan namanya. Selama demo mati, tidak ada yang mendapat waktu bermain, bagaimanapun cara menjalankannya. Judul yang tidak dijelaskan Steam juga menunggu, dan kamu melihat jumlahnya.
+- **Paket gratis:** setiap paket diperiksa apakah demo sebelum ditambahkan.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Diperbaiki – Program tidak lagi macet
+- **Tidak ada lagi kemacetan:** sejak v4.0.0, simpul hidup dan pemuatan gambar game bisa saling menunggu selamanya. Jendela membeku, prosesor bekerja hampir 100 %, dan aplikasi ponsel mengira PC sedang offline. Kini tidak ada yang saling menunggu.
+- **Simpul dimatikan karena ini?** Sekarang bisa dinyalakan lagi.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

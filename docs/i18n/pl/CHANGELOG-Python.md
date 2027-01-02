@@ -10,6 +10,21 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Nowość – Dema zostają na zewnątrz i mają własne pole wyboru
+- **Aplikacje, narzędzia i dema osobno:** wszędzie tam, gdzie wybierało się je razem, każde ma teraz własne pole. Dema są domyślnie wyłączone, a gdy coś je włączy, pojawia się mała uwaga.
+- **Prawdziwe sprawdzenie:** to dane Steam mówią, co jest demem, a nie nazwa. Dopóki dema są wyłączone, żadne nie dostaje czasu gry, niezależnie od sposobu uruchomienia. Tytuły, których Steam nie określa, też czekają, i widać, ile ich jest.
+- **Darmowe pakiety:** każdy pakiet jest przed dodaniem sprawdzany, czy to demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Naprawiono – Program już się nie zawiesza
+- **Koniec zastoju:** od wersji 4.0.0 żywy węzeł i wczytywanie obrazków gier mogły czekać na siebie bez końca. Okno się zawieszało, procesor pracował prawie na 100 %, a aplikacja na telefon uznawała komputer za offline. Teraz żadne nie czeka na drugie.
+- **Węzeł wyłączony z tego powodu?** Możesz go znowu włączyć.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

@@ -101,7 +101,7 @@ def goals(total: float, opts: Mapping, rank: Mapping) -> list[rh.Goal]:
 def basis(opts: Mapping, rank: Mapping, keyed: bool) -> str:
     """What the total is made of. Another basis is another number: it starts over without a party."""
     return "|".join((opts["party_view"], *(str(int(bool(x))) for x in (
-        rank["rank_count_free"], rank["rank_count_apps"], rank["rank_count_family"], rank["rank_paid_unsold"], keyed))))
+        rank["rank_count_free"], rank["rank_count_apps"], rank["rank_count_tools"], rank["rank_count_family"], rank["rank_paid_unsold"], keyed))))
 
 
 def quiet_at(opts: Mapping, hour: int) -> bool:

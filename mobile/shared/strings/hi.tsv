@@ -327,6 +327,8 @@ d_proton_borked	नहीं चलता
 d_reports	खिलाड़ियों की %1$d रिपोर्ट
 d_kind_free	मुफ़्त गेम
 d_kind_app	प्रोग्राम
+d_kind_tool	टूल
+d_kind_demo	डेमो
 d_kind_family	आपके परिवार से
 d_protected	%1$d Steam द्वारा सुरक्षित हैं और अनलॉक नहीं हो सकतीं
 d_ach_all	सभी

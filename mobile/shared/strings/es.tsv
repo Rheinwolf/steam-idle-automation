@@ -327,6 +327,8 @@ d_proton_borked	No funciona
 d_reports	%1$d informes de jugadores
 d_kind_free	Juego gratis
 d_kind_app	Programa
+d_kind_tool	Herramienta
+d_kind_demo	Demo
 d_kind_family	De tu familia
 d_protected	Steam protege %1$d y no se pueden desbloquear
 d_ach_all	Todos

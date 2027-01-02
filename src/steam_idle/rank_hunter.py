@@ -34,7 +34,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Container, Iterable, Mapping, Optional, Sequence
 
-from . import rank_digits, rank_places, safe_store
+from . import demo_check, rank_digits, rank_places, safe_store
 
 FILE = "rank_hunter.json"
 LADDER_URL = "https://steamladder.com/api/v1"
@@ -72,6 +72,7 @@ DEFAULTS: dict = {
     "rank_history_days": 0,        # 0 = keep everything (the yearly review reads it, too)
     "rank_count_free": True,
     "rank_count_apps": True,
+    "rank_count_tools": True,       # v4.0.6, until then counted with the programs
     "rank_count_family": False,
     "rank_ladder": False,
     "rank_ladder_area": "country",
@@ -221,7 +222,7 @@ def last_reached(total: float, goals: Iterable[Goal]) -> float:
 # -- the library -------------------------------------------------------------------------------
 
 def counts(kind: str, opts: Mapping) -> bool:
-    return bool({"free": opts["rank_count_free"], "app": opts["rank_count_apps"],
+    return bool({"free": opts["rank_count_free"], "app": opts["rank_count_apps"], "tool": opts["rank_count_tools"], "demo": demo_check.allowed(),
                  "family": opts["rank_count_family"]}.get(kind, True))
 
 

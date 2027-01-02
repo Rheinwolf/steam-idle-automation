@@ -8,6 +8,14 @@ L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogn
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [4.0.6] – 2027-01-02
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+## [4.0.5] – 2027-01-02
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [4.0.4] – 2027-01-02
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

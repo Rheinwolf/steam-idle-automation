@@ -10,6 +10,21 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Yeni – Demolar dışarıda kalıyor ve kendi kutuları var
+- **Uygulamalar, araçlar ve demolar ayrı ayrı:** eskiden birlikte seçildikleri her yerde artık her birinin kendi kutusu var. Demolar varsayılan olarak kapalı; bir şey onları açarsa küçük bir not görünür.
+- **Gerçek bir kontrol:** neyin demo olduğunu adı değil, Steam’in kendi verileri söyler. Demolar kapalıyken, nasıl başlatılırsa başlatılsın hiçbiri oynama süresi almaz. Steam’in tanımlamadığı ürünler de bekler ve kaç tane olduklarını görürsünüz.
+- **Ücretsiz paketler:** her paket eklenmeden önce demo olup olmadığı kontrol edilir.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Düzeltildi – Program artık donmuyor
+- **Kilitlenme bitti:** v4.0.0’dan beri canlı düğüm ile oyun resimlerinin yüklenmesi sonsuza kadar birbirini bekleyebiliyordu. Pencere donuyor, işlemci %100’e yakın çalışıyor ve telefon uygulaması bilgisayarı çevrimdışı sanıyordu. Artık hiçbiri diğerini beklemiyor.
+- **Düğümü bu yüzden mi kapattınız?** Yeniden açabilirsiniz.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

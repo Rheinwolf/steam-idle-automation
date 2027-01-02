@@ -10,6 +10,21 @@ Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
 
 - **Tester:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Tillagt – Demon stannar utanför och har en egen kryssruta
+- **Appar, verktyg och demon var för sig:** överallt där de förr valdes tillsammans har var och en nu sin egen ruta. Demon är avstängda från början, och en liten notis visas när något slår på dem.
+- **En riktig kontroll:** Steams egna data säger vad som är en demo, inte namnet. Så länge demon är avstängda får ingen speltid, hur den än skulle startas. Titlar som Steam inte klassar väntar också, och du ser hur många de är.
+- **Gratispaket:** varje paket kontrolleras om det är en demo innan det läggs till.
+- **Tester:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Rättat – Programmet hänger sig inte längre
+- **Inga fler stopp:** sedan v4.0.0 kunde den levande knuten och inläsningen av spelbilder vänta på varandra i all evighet. Fönstret frös, processorn gick på nästan 100 % och mobilappen trodde att datorn var offline. Nu väntar ingen på den andra.
+- **Stängde du av knuten på grund av detta?** Du kan slå på den igen.
+- **Tester:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

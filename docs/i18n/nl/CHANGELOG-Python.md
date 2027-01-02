@@ -10,6 +10,21 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Nieuw – Demo's blijven buiten en hebben een eigen vinkje
+- **Apps, tools en demo's apart:** overal waar je ze eerst samen koos, heeft elk nu een eigen vinkje. Demo's staan standaard uit, en er verschijnt een kleine melding zodra iets ze aanzet.
+- **Een echte controle:** Steams eigen gegevens zeggen wat een demo is, niet de naam. Zolang demo's uit staan, krijgt geen enkele speeltijd, hoe hij ook gestart zou worden. Titels die Steam niet indeelt wachten ook, en je ziet hoeveel het er zijn.
+- **Gratis pakketten:** elk pakket wordt vóór het toevoegen gecontroleerd op demo's.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Opgelost – Het programma loopt niet meer vast
+- **Geen stilstand meer:** sinds v4.0.0 konden de levende knoop en het laden van gameafbeeldingen eeuwig op elkaar wachten. Het venster liep vast, de processor draaide op bijna 100 % en de telefoon-app dacht dat de pc offline was. Nu wacht geen van beide nog op de ander.
+- **Knoop daarom uitgezet?** Je kunt hem weer aanzetten.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

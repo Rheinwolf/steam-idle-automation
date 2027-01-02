@@ -10,6 +10,21 @@ Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
 - **Testy:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Přidáno – Dema zůstávají venku a mají vlastní zaškrtávátko
+- **Aplikace, nástroje a dema zvlášť:** všude, kde se dosud vybíraly společně, má teď každé své zaškrtávátko. Dema jsou od začátku vypnutá, a když je něco zapne, objeví se malá poznámka.
+- **Opravdová kontrola:** co je demo, říkají data samotného Steamu, ne název. Dokud jsou dema vypnutá, žádné nedostane herní čas, ať by se spustilo jakkoli. Tituly, které Steam nezařadil, také čekají a vidíš, kolik jich je.
+- **Balíčky zdarma:** každý balíček se před přidáním zkontroluje, zda nejde o demo.
+- **Testy:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Opraveno – Program už nezamrzá
+- **Konec zaseknutí:** od verze 4.0.0 na sebe živý uzel a načítání obrázků her mohly čekat donekonečna. Okno zamrzlo, procesor běžel téměř na 100 % a aplikace pro telefon považovala PC za offline. Teď už nikdo na nikoho nečeká.
+- **Vypnuli jste kvůli tomu uzel?** Můžete ho zase zapnout.
+- **Testy:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

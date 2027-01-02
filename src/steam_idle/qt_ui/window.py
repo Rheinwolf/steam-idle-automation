@@ -51,6 +51,7 @@ quick_styles.install()
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
 SAVE_NOTE = "save-failed"       # tag of the notice that the settings could not be saved
 SAVE_AGAIN_MS = 60_000
+INCLUDES = frozenset({"include_games", "include_free", "include_apps", "include_tools", "include_demos", "include_unclear", "include_family", "include_extra"})
 
 
 class DesignTile(QWidget):
@@ -872,6 +873,10 @@ class MainWindow(FluentWindow):
             self.font_dice.set(attr)
         elif attr == "font_folders":
             self.font_dice.fonts_changed()
+        if attr in INCLUDES:
+            self.overview.sync_kinds()
+            if self.pages.made("settings") is not None:
+                self.settings_page.sync()
         if attr == "qt_knot":
             self.overview.knot.set_mode(value)
             self.overview._place_knot()

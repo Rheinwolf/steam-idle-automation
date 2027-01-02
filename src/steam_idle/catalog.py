@@ -74,6 +74,7 @@ CATEGORY_CARDS = 29
 
 # EStoreAppType as GetItems answers it ("type"); -1 = Steam has no store entry for the app
 KIND_NO_STORE = -1
+KIND_OTHER = 99         # v4.0.6: the Store has it but names no type; never a game
 KINDS = {0: "game", 1: "demo", 2: "mod", 3: "movie", 4: "dlc", 5: "guide", 6: "software",
          7: "video", 8: "series", 9: "episode", 10: "hardware", 11: "music", 12: "beta",
          13: "tool", 14: "advertising"}
@@ -435,7 +436,7 @@ class SteamCatalog:
             entry.dv = DETAILS_VERSION
             return []
         try:
-            entry.kind = int(item.get("type") or 0)
+            entry.kind = int(item["type"]) if item.get("type") is not None else KIND_OTHER
         except (TypeError, ValueError):
             entry.kind = 0
         if item.get("name") and not entry.name:

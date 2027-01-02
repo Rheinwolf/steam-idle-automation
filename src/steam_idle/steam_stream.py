@@ -15,6 +15,7 @@ import base64
 import json
 import os
 import random
+import re
 import socket
 import ssl
 import struct
@@ -35,6 +36,7 @@ OS_TYPE = 16                            # Windows 10
 PROTO_BIT = 0x80000000
 MAX_MESSAGE = 64 * 1024 * 1024
 BATCH = 250                             # packages per question
+APP_BATCH = 50                          # apps per question: their records are far longer
 HEARTBEAT = 8.0                         # Steam wants a sign of life every nine seconds
 
 E_MULTI, E_HEARTBEAT, E_LOGON_ANSWER, E_LOGGED_OFF = 1, 703, 751, 757
@@ -143,6 +145,32 @@ def read_package(data: bytes) -> dict[str, Any]:
     root = level(4, 0)[0]
     body = next(iter(root.values()), {})
     return body if isinstance(body, dict) else {}
+
+
+_TEXT_PART = re.compile(r'"((?:[^"\\]|\\.)*)"|([{}])')
+
+
+def read_app(text: str) -> dict[str, str]:
+    """``type``, ``name`` and ``parent`` from Steam's text record of one app; empty: it says nothing to strangers."""
+    path: list[str] = []
+    key: Optional[str] = None
+    out: dict[str, str] = {}
+    for part in _TEXT_PART.finditer(text):
+        word, brace = part.group(1), part.group(2)
+        if brace == "{":
+            path.append((key or "").lower())
+            key = None
+        elif brace == "}":
+            if path[-2:] == ["appinfo", "common"] or not path:
+                break                                   # everything asked for stands in this part
+            path.pop()
+        elif key is None:
+            key = word
+        else:
+            if path[-2:] == ["appinfo", "common"] and key.lower() in ("type", "name", "parent"):
+                out[key.lower()] = word
+            key = None
+    return out
 
 
 # -- the line to Steam -----------------------------------------------------------------------------------
@@ -412,3 +440,22 @@ class SteamStream:
                     break
                 answer = self._wait(E_PRODUCTS_ANSWER)
             yield found, len(part) - unknown
+
+    def app_facts(self, ids: Iterable[int], keep_on: Callable[[], bool] = lambda: True) -> dict[int, dict[str, str]]:
+        """v4.0.6: what Steam's product database itself calls these apps, also those the Store no longer shows."""
+        todo, out = list(ids), {}
+        for start in range(0, len(todo), APP_BATCH):
+            if not keep_on():
+                break
+            body = b"".join(block(2, number(1, i)) for i in todo[start:start + APP_BATCH]) + number(3, 0)
+            answer = self._ask(E_PRODUCTS, body, E_PRODUCTS_ANSWER)
+            while True:
+                for row in answer.get(1, []):
+                    fields = read_fields(row)
+                    facts = read_app(_first(fields, 5, b"").decode("utf-8", "replace"))
+                    if facts:
+                        out[_first(fields, 1)] = facts
+                if not _first(answer, 6):
+                    break
+                answer = self._wait(E_PRODUCTS_ANSWER)
+        return out

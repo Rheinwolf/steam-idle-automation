@@ -412,4 +412,6 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 4.0.2 | Telefon uygulaması yeni sürümleri bildiriyor | ✅ |
 | 4.0.3 | Telefonu çevirince artık hiçbir şey kaybolmuyor | ✅ |
 | 4.0.4 | 404: Yenilikler bulunamadı | ✅ |
+| 4.0.5 | Program artık donmuyor | ✅ |
+| 4.0.6 | Demolar dışarıda kalıyor ve kendi kutuları var | ✅ |
 | 4.0.7 | Steam Ladder: destekçiler için bir anahtar ve tüm sıralama | ✅ |

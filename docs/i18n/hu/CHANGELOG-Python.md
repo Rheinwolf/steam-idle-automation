@@ -10,6 +10,21 @@ Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
 
 - **Tesztek:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Hozzáadva – A demók kint maradnak, és saját jelölőnégyzetük van
+- **Alkalmazások, eszközök és demók külön:** mindenhol, ahol eddig együtt lehetett kiválasztani őket, most mindegyiknek saját jelölőnégyzete van. A demók alapból ki vannak kapcsolva, és egy kis megjegyzés jelenik meg, ha valami bekapcsolja őket.
+- **Valódi ellenőrzés:** hogy mi demó, azt a Steam saját adatai mondják meg, nem a név. Amíg a demók ki vannak kapcsolva, egyik sem kap játékidőt, bárhogyan is indulna. Azok a címek is várnak, amelyeket a Steam nem sorol be, és látod, hány ilyen van.
+- **Ingyenes csomagok:** hozzáadás előtt minden csomagról kiderül, hogy demó-e.
+- **Tesztek:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Javítva – A program már nem fagy le
+- **Nincs több leállás:** a v4.0.0 óta az élő csomó és a játékképek betöltése örökké várhatott egymásra. Az ablak lefagyott, a processzor közel 100 %-on dolgozott, a telefonos alkalmazás pedig offline-nak hitte a PC-t. Most már egyik sem vár a másikra.
+- **Emiatt kapcsolta ki a csomót?** Újra bekapcsolhatja.
+- **Tesztek:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

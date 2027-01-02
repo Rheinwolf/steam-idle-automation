@@ -10,6 +10,21 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Novo – As demos ficam de fora e têm sua própria caixa
+- **Apps, ferramentas e demos separados:** agora cada um tem sua própria caixa onde antes eram escolhidos juntos. As demos vêm desligadas, e um pequeno aviso aparece quando algo as liga.
+- **Uma verificação de verdade:** são os dados do Steam que dizem o que é uma demo, não o nome. Enquanto as demos estiverem desligadas, nenhuma recebe tempo de jogo, seja como for iniciada. Os títulos que o Steam não classifica também esperam, e você vê quantos são.
+- **Pacotes grátis:** antes de ser adicionado, cada pacote é verificado para saber se é uma demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Corrigido – O programa não trava mais
+- **Fim do travamento:** desde a v4.0.0, o nó vivo e o carregamento das imagens dos jogos podiam esperar um pelo outro para sempre. A janela travava, o processador ficava perto de 100 % e o aplicativo de celular achava que o PC estava offline. Agora nenhum espera pelo outro.
+- **Desativou o nó por causa disso?** Pode ativá-lo de novo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

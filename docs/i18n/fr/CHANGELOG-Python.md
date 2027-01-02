@@ -10,6 +10,21 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Nouveau – Les démos restent dehors et ont leur propre case
+- **Apps, outils et démos séparément :** chacun a désormais sa propre case, partout où on les choisissait ensemble. Les démos sont désactivées par défaut, et une petite note apparaît dès que quelque chose les active.
+- **Une vraie vérification :** ce sont les données de Steam qui disent ce qui est une démo, pas le nom. Tant que les démos sont désactivées, aucune ne reçoit de temps de jeu, quelle que soit la façon de la lancer. Les titres que Steam ne classe pas attendent aussi, et vous voyez combien il y en a.
+- **Paquets gratuits :** chaque paquet est vérifié avant l’ajout pour savoir s’il s’agit d’une démo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Corrigé – Le programme ne se fige plus
+- **Plus de blocage :** depuis la v4.0.0, le nœud vivant et le chargement des images de jeux pouvaient s’attendre l’un l’autre sans fin. La fenêtre se figeait, le processeur tournait à près de 100 % et l’application mobile croyait le PC hors ligne. Désormais, aucun n’attend l’autre.
+- **Nœud désactivé à cause de cela ?** Vous pouvez le réactiver.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

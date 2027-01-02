@@ -179,7 +179,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `dice_weight` | `equal` | Co budu dnes hrát? – Padá častěji: `equal` = všechny stejně, `new` = sotva hrané, `reviews` = dobře hodnocené, `short` = rychle dohrané, `forgotten` = dlouho nehrané |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Co budu dnes hrát? – „Nikdy pořádně nehrané“ do … hodin [0–100] / „Zapomenuté“ po … dnech bez hraní [1–3650] / Neopakovat posledních … návrhů [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | zapnuto / zapnuto / zapnuto | Co budu dnes hrát? – Počítat jen skutečné hraní: odečíst čas, který idlovala tato aplikace / I hry zdarma / I hry z rodiny Steam |
-| `dice_other` / `dice_unknown` / `dice_animate` | vypnuto / vypnuto / zapnuto | Co budu dnes hrát? – I dema, nástroje a soundtracky / I hry, u kterých chybí podrobnosti / Nechat kostku kutálet |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | vypnuto / vypnuto / vypnuto / vypnuto / vypnuto / zapnuto | Co budu dnes hrát? – I programy / I nástroje / I dema / I soundtracky a další doplňky / I hry, u kterých chybí podrobnosti / Nechat kostku kutálet |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulačka dohánění – Moje hodiny denně (3.0.8): `nonstop` = nepřetržitě, `weeks` = jako za poslední dva týdny, `own` = vlastní číslo [1–24] |
 | `chase_lead` | 1 | Kalkulačka dohánění – Tolik hodin náskoku se počítá jako předběhnutí |
 | `chase_still` / `chase_same` / `chase_nonstop` | zapnuto / zapnuto / zapnuto | Kalkulačka dohánění – Zobrazit tyto případy: Pokud přestane / Pokud bude pokračovat jako dosud / Pokud poběží 24/7 |
@@ -241,7 +241,9 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 ## Knihovna
 | Klíč | Výchozí | Význam |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | zapnuto | co se počítá jako knihovna |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | zapnuto | co se počítá jako knihovna |
+| `include_demos` | vypnuto | Dema. Vypnuto: žádné demo nedostane herní čas, ať by se spustilo jakkoli. Co je demo, říká sám Steam, ne název. (4.0.6) |
+| `include_unclear` | vypnuto | Tituly, které Steam nezařadil. Steam neříká, zda jsou to dema. Dokud je to vypnuté, nedostanou herní čas. (4.0.6) |
 | `extra_appids` | prázdné | AppID přidaná ručně |
 | `excluded` | hry s ochranou proti podvádění | nikdy se nespustí |
 | `hidden_games` | `[]` | Skryté hry (AppID) (3.2.2) |
@@ -386,6 +388,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `rank_history_days` | 0 | Uchovávat naměřenou historii … dní. 0 = navždy. Historie je jedno číslo za hodinu, později jedno za den. |
 | `rank_count_free` | zapnuto | Počítat hry zdarma |
 | `rank_count_apps` | zapnuto | Počítat programy |
+| `rank_count_tools` | zapnuto | Počítat nástroje (4.0.6) |
 | `rank_count_family` | vypnuto | Počítat hry půjčené z rodiny |
 | `rank_paid_unsold` | vypnuto | Počítat hry, které se už neprodávají, jako placené (2.4.9) |
 | `rank_ladder` | vypnuto | Zeptat se Steam Ladder na moje místo. Pošle na steamladder.com vaše Steam ID a váš klíč, nic jiného. Všechno nad tím funguje i bez toho. (2.1.2) |
@@ -740,7 +743,8 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `gone_order` | `newest` | Už se neprodává – Pořadí seznamu: `newest` = Naposledy zmizelé první / `name` = Podle názvu / `hours` = Nejhranější první (3.4.7) |
 | `gone_wishes` | vypnuto | Už se neprodává – Hlídat i můj seznam přání. Co zmizí tam, to už na Steamu vůbec nekoupíte. Takové hry jsou v seznamu označené srdcem. (3.4.7) |
 | `gone_elsewhere` | zapnuto | Už se neprodává – Ověřit, jestli se ještě prodává v jiné zemi. Zeptá se na chybějící hry obchodu USA (v USA britského). Co se prodává tam, je uvedeno jako „ne ve vaší zemi“. Vaše vlastní země je ta, která je nastavená pro seznam přání. (3.4.7) |
-| `gone_tools` | vypnuto | Už se neprodává – Zobrazit i dema, testovací verze a nástroje. Samostatně se nikdy neprodávaly. Když stránka v obchodě zmizí, řekne už jen název, co to bylo, například „Playtest“ nebo „Demo“. (3.4.7) |
+| `gone_apps` / `gone_tools` | vypnuto / vypnuto | Už se neprodává – I programy / I nástroje (4.0.6) |
+| `gone_demos` | vypnuto | Už se neprodává – I dema a testovací verze. Samostatně se nikdy neprodávaly. Když je stránka v obchodě pryč, prozradí jen název, co to bylo, například „Playtest“ nebo „Demo“. (4.0.6) |
 | `gone_family` | vypnuto | Už se neprodává – Počítat hry půjčené z rodiny Steam (3.4.7) |
 | `gone_sure` | 12 | Už se neprodává – Podívat se podruhé po … hodinách, než se to započítá [0–72]. Obchod Steamu má občas špatný den. 0 = platí už první pohled. (3.4.7) |
 | `gone_hours` | 24 | Už se neprodává – Dívat se každých … hodin [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `players_days` | 14 | Počty hráčů – Obvyklý je medián posledních … dní [3–60]. Program potřebuje tři vlastní dny, než dokáže říct, co je u hry obvyklé. (3.5.2) |
 | `players_sure` | 3 | Počty hráčů – Počítá se, až když to platí ještě po … hodinách [0–72]. Ve čtyři ráno je ticho v každé hře. 0 = platí už první pohled. (3.5.2) |
 | `players_played` | vypnuto | Počty hráčů – Jen hry, které jsem hrál(a) (3.5.2) |
-| `players_tools` | vypnuto | Počty hráčů – I dema, testovací verze a nástroje (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | vypnuto / vypnuto / vypnuto | Počty hráčů – I programy / I nástroje / I dema (4.0.6) |
 | `players_family` | zapnuto | Počty hráčů – Počítat hry půjčené z rodiny Steam (3.5.2) |
 | `players_skip` | `[]` | Počty hráčů – Vynechat tyto hry. AppID oddělená čárkami. Nepočítají se ani v seznamu, ani v součtech. (3.5.2) |
 | `players_batch` | 200 | Počty hráčů – Her na jeden pohled [20–2000]. Samostatný pohled se zeptá na tolik her, další následují o 15 minut později. Tlačítko se zeptá na všechny. (3.5.2) |
@@ -1036,7 +1040,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `boom_real_pause` | 5.0 | Režim sebezničení – Skutečné hry: pauza mezi dvěma (sekundy) (3.0.2) |
 | `boom_real_max` | 0 | Režim sebezničení – Skutečné hry: nejvýše (0 = všechny) (3.0.2) |
 | `boom_real_grace` | 10 | Režim sebezničení – Skutečné hry: čas na samostatné zavření (sekundy) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Režim sebezničení – Co se spustí (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Režim sebezničení – Co se spustí (2.6.6) |
 | `boom_excluded` | vypnuto | Režim sebezničení – Spustit i vyloučené hry (2.6.6) |
 | `boom_wave` | 10 | Režim sebezničení – Her v jedné vlně (2.6.6) |
 | `boom_wave_pause` | 1.0 | Režim sebezničení – Pauza mezi dvěma vlnami (sekundy) (2.6.6) |

@@ -8,6 +8,14 @@ A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden 
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
 
+## [4.0.6] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+## [4.0.5] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
 ## [4.0.4] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

@@ -9,7 +9,7 @@ from unittest import mock
 from steam_idle import cache_store, catalog as cat, collection_rules as cr, config as cfg, dice_desk, game_dice as gd
 from steam_idle.collection_extras import Run
 from steam_idle.i18n import Translator
-from steam_idle.library import KIND_APP, KIND_FAMILY, KIND_FREE, Game
+from steam_idle.library import KIND_APP, KIND_DEMO, KIND_FAMILY, KIND_FREE, KIND_GAME, KIND_TOOL, Game
 from steam_idle.play_history import History
 
 NOW = 1_790_000_000.0
@@ -73,7 +73,12 @@ class PoolTest(unittest.TestCase):
     def test_kinds(self):
         self.assertEqual(self.pool(), [1, 2, 3, 4, 5, 7])
         self.assertEqual(self.pool(free=False, family=False), [1, 2, 3, 7])
-        self.assertEqual(self.pool(other=True), [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual(self.pool(other=True), [1, 2, 3, 4, 5, 7])
+        f = facts()
+        for kind, store, switch in ((KIND_APP, 6, "apps"), (KIND_TOOL, 6, "tools"), (KIND_DEMO, 1, "demos"), (KIND_FREE, 1, "demos"), (KIND_GAME, 11, "other")):
+            f.store[6] = app(kind=store)
+            for name in ("apps", "tools", "demos", "other"):        # every kind listens to its own switch only
+                self.assertEqual(ids(gd.pool([Game(6, "x", kind=kind)], opts(**{name: True}), f)), [6] if name == switch else [], (kind, name))
         self.assertEqual(self.pool(never=[1, 7]), [2, 3, 4, 5])
 
     def test_states(self):

@@ -10,6 +10,21 @@ Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
 
 - **Test:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Tilføjet – Demoer bliver udenfor og har deres eget flueben
+- **Apps, værktøjer og demoer hver for sig:** alle steder, hvor de før blev valgt sammen, har hver nu sit eget flueben. Demoer er slået fra som standard, og en lille note dukker op, når noget slår dem til.
+- **Et rigtigt tjek:** Steams egne data siger, hvad der er en demo, ikke navnet. Så længe demoer er slået fra, får ingen spilletid, uanset hvordan den ville blive startet. Titler, Steam ikke placerer, venter også, og du ser, hvor mange der er.
+- **Gratis pakker:** hver pakke tjekkes for demoer, før den tilføjes.
+- **Test:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Rettet – Programmet fryser ikke længere
+- **Ikke mere stilstand:** siden v4.0.0 kunne den levende knude og indlæsningen af spilbilleder vente på hinanden i det uendelige. Vinduet frøs, processoren kørte på næsten 100 %, og telefonappen troede, at pc’en var offline. Nu venter ingen af dem på den anden.
+- **Slog du knuden fra på grund af det?** Du kan slå den til igen.
+- **Test:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

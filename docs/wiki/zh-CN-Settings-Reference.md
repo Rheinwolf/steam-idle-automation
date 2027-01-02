@@ -179,7 +179,7 @@
 | `dice_weight` | `equal` | 今天玩什么？ – 更常出现: `equal` = 一视同仁, `new` = 玩得少的, `reviews` = 评价好的, `short` = 很快通关的, `forgotten` = 很久没玩的 |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | 今天玩什么？ – “从未真正玩过”：不超过 … 小时 [0–100] / “被遗忘”：… 天没玩 [1–3650] / 不重复最近 … 个建议 [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | 开 / 开 / 开 | 今天玩什么？ – 只算真正玩过的时间：扣除本应用挂机的时长 / 包括免费游戏 / 包括 Steam 家庭的游戏 |
-| `dice_other` / `dice_unknown` / `dice_animate` | 关 / 关 / 开 | 今天玩什么？ – 包括试玩版、工具和原声音轨 / 包括资料不全的游戏 / 显示骰子滚动动画 |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | 关 / 关 / 关 / 关 / 关 / 开 | 今天玩什么？ – 包括软件 / 包括工具 / 包括试玩版 / 包括原声音轨和其他附加内容 / 包括资料不全的游戏 / 显示骰子滚动动画 |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | 追赶计算器 – 我每天的小时数 (3.0.8): `nonstop` = 全天不停, `weeks` = 与最近两周相同, `own` = 自定数值 [1–24] |
 | `chase_lead` | 1 | 追赶计算器 – 领先多少小时算超过 |
 | `chase_still` / `chase_same` / `chase_nonstop` | 开 / 开 / 开 | 追赶计算器 – 显示这些情况: 如果对方停下 / 如果对方照旧 / 如果对方全天运行 |
@@ -241,7 +241,9 @@
 ## 库
 | 键 | 默认值 | 含义 |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | 开 | 哪些算作库 |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | 开 | 哪些算作库 |
+| `include_demos` | 关 | 试玩版. 关闭：无论以何种方式启动，试玩版都不会获得游戏时间。是否为试玩版由 Steam 自己说明，而不是看名称。 (4.0.6) |
+| `include_unclear` | 关 | Steam 未说明类型的项目. Steam 没有说明这些是否为试玩版。关闭时，它们不会获得游戏时间。 (4.0.6) |
 | `extra_appids` | 空 | 手动添加的 AppID |
 | `excluded` | 反作弊游戏 | 永不启动 |
 | `hidden_games` | `[]` | 已隐藏的游戏 (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@
 | `rank_history_days` | 0 | 测量历史保留 … 天. 0 = 永久。历史是每小时一个数字,之后每天一个。 |
 | `rank_count_free` | 开 | 计入免费游戏 |
 | `rank_count_apps` | 开 | 计入软件 |
+| `rank_count_tools` | 开 | 计入工具 (4.0.6) |
 | `rank_count_family` | 关 | 计入从家庭借来的游戏 |
 | `rank_paid_unsold` | 关 | 将已停售的游戏算作付费游戏 (2.4.9) |
 | `rank_ladder` | 关 | 向 Steam Ladder 询问我的名次. 只把你的 Steam ID 和密钥发送给 steamladder.com。以上所有功能不用它也能工作。 (2.1.2) |
@@ -740,7 +743,8 @@
 | `gone_order` | `newest` | 已停售 – 列表顺序: `newest` = 最近消失的在前 / `name` = 按名称 / `hours` = 游玩最多的在前 (3.4.7) |
 | `gone_wishes` | 关 | 已停售 – 也留意我的愿望单. 从那里消失的游戏，你在 Steam 上就再也买不到了。列表中会用爱心标记。 (3.4.7) |
 | `gone_elsewhere` | 开 | 已停售 – 检查其他国家是否仍在出售. 向美国商店（在美国则向英国商店）查询缺失的游戏。那里仍在出售的会标为"你所在国家不售"。国家以愿望单的设置为准。 (3.4.7) |
-| `gone_tools` | 关 | 已停售 – 也显示试玩版、测试版和工具. 它们从未单独出售。商店页面消失后，只能从名称判断，例如"Playtest"或"Demo"。 (3.4.7) |
+| `gone_apps` / `gone_tools` | 关 / 关 | 已停售 – 包括软件 / 包括工具 (4.0.6) |
+| `gone_demos` | 关 | 已停售 – 包括试玩版和测试版. 它们从未单独出售。商店页面消失后，只能从名称判断，例如"Playtest"或"Demo"。 (4.0.6) |
 | `gone_family` | 关 | 已停售 – 计入从 Steam 家庭借来的游戏 (3.4.7) |
 | `gone_sure` | 12 | 已停售 – … 小时后再次确认才算数 [0–72]. Steam 商店偶尔会出状况。0 = 第一次查看就算数。 (3.4.7) |
 | `gone_hours` | 24 | 已停售 – 每隔 … 小时查看 [6–336] (3.4.7) |
@@ -791,7 +795,7 @@
 | `players_days` | 14 | 玩家人数 – 平常人数取最近 … 天的中位数 [3–60]. 程序需要先积累三天自己的记录，才能说出一款游戏的平常人数。 (3.5.2) |
 | `players_sure` | 3 | 玩家人数 – … 小时后仍如此才算数 [0–72]. 凌晨四点每款游戏都很安静。0 = 第一次查看就算数。 (3.5.2) |
 | `players_played` | 关 | 玩家人数 – 只看我玩过的游戏 (3.5.2) |
-| `players_tools` | 关 | 玩家人数 – 也包括试玩版、测试版和工具 (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | 关 / 关 / 关 | 玩家人数 – 包括软件 / 包括工具 / 包括试玩版 (4.0.6) |
 | `players_family` | 开 | 玩家人数 – 计入从 Steam 家庭借来的游戏 (3.5.2) |
 | `players_skip` | `[]` | 玩家人数 – 排除这些游戏. AppID，用逗号分隔。既不计入列表也不计入总数。 (3.5.2) |
 | `players_batch` | 200 | 玩家人数 – 每次查看的游戏数 [20–2000]. 自动查看每次询问这么多游戏，其余的 15 分钟后继续。按钮会询问全部游戏。 (3.5.2) |
@@ -1036,7 +1040,7 @@
 | `boom_real_pause` | 5.0 | 自毁模式 – 真正的游戏：启动间隔（秒） (3.0.2) |
 | `boom_real_max` | 0 | 自毁模式 – 真正的游戏：最多（0 = 全部） (3.0.2) |
 | `boom_real_grace` | 10 | 自毁模式 – 真正的游戏：自行关闭的时间（秒） (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | 自毁模式 – 启动哪些 (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | 自毁模式 – 启动哪些 (2.6.6) |
 | `boom_excluded` | off | 自毁模式 – 也启动已排除的游戏 (2.6.6) |
 | `boom_wave` | 10 | 自毁模式 – 每波游戏数 (2.6.6) |
 | `boom_wave_pause` | 1.0 | 自毁模式 – 两波之间的间隔（秒） (2.6.6) |

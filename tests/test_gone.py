@@ -85,7 +85,7 @@ class ShopTest(unittest.TestCase):
                 gg.fetch(ids, "DE", opener)
 
     def test_what_was_never_for_sale(self):
-        self.assertEqual([gg.trial(k, "x") for k in (0, 2, 6, 1, 4, 12, 13, 14)], [False] * 3 + [True] * 5)
+        self.assertEqual([gg.trial(k, "x") for k in (0, 2, 6, 1, 4, 12, 13, 14)], ["", "", "apps", "demos", "tools", "demos", "tools", "tools"])
         for name in ("Hunt Playtest", "Dying Light - Public Test", "Dead by Daylight PTB", "Left 4 Dead 2 Beta", "Rust Dedicated Server", "Source SDK", "Rage Demo"):
             self.assertTrue(gg.trial(-1, name), name)
         for name in ("Test Drive Unlimited 2", "Alpha Protocol", "Demolition Company", "Deadpool", "Betadwarf"):
@@ -162,7 +162,8 @@ class BookTest(unittest.TestCase):
         self.assertEqual(ids(), [4, 2, 3, 1])
         self.assertEqual(ids(gone_order="name"), [2, 4, 3, 1])
         self.assertEqual(ids(gone_order="hours"), [3, 2, 4, 1])
-        self.assertEqual(sorted(ids(gone_tools=True)), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(sorted(ids(gone_tools=True)), [1, 2, 3, 4, 5])
+        self.assertEqual(sorted(ids(gone_demos=True)), [1, 2, 3, 4, 6])
         self.assertEqual(ids({4}, gone_skip=[2], gone_wishes=True, gone_order="name"), [3, 1, 7])
         c = gg.shelf(book, options(gone_wishes=True), names, minutes)
         self.assertEqual(([c.count(s) for s in gg.LOST], c.asked, [r.wish for r in c.rows if r.appid == 7], [n.appid for n in c.news]), ([3, 1, 1], 5, [True], [4]))

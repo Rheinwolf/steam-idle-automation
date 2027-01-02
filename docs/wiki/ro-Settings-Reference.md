@@ -179,7 +179,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `dice_weight` | `equal` | Ce joc astăzi? – Ies mai des: `equal` = toate la fel, `new` = puțin jucate, `reviews` = cu recenzii bune, `short` = terminate repede, `forgotten` = de mult neatinse |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Ce joc astăzi? – „Niciodată jucat cu adevărat” până la … ore [0–100] / „Uitat” după … zile fără joc [1–3650] / Nu repeta ultimele … sugestii [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | pornit / pornit / pornit | Ce joc astăzi? – Socotește doar jocul adevărat: scade timpul în care această aplicație a ținut jocul în idle / Și jocuri gratuite / Și jocuri din familia Steam |
-| `dice_other` / `dice_unknown` / `dice_animate` | oprit / oprit / pornit | Ce joc astăzi? – Și demo-uri, instrumente și coloane sonore / Și jocuri ale căror detalii lipsesc / Lasă zarul să se rostogolească |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | oprit / oprit / oprit / oprit / oprit / pornit | Ce joc astăzi? – Și programe / Și instrumente / Și demo-uri / Și coloane sonore și alte extra / Și jocuri ale căror detalii lipsesc / Lasă zarul să se rostogolească |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculator de recuperare – Orele mele pe zi (3.0.8): `nonstop` = non-stop, `weeks` = ca în ultimele două săptămâni, `own` = valoare proprie [1–24] |
 | `chase_lead` | 1 | Calculator de recuperare – Câte ore în față înseamnă depășit |
 | `chase_still` / `chase_same` / `chase_nonstop` | pornit / pornit / pornit | Calculator de recuperare – Arată aceste cazuri: Dacă se oprește / Dacă o ține tot așa / Dacă îl rulează 24/7 |
@@ -241,7 +241,9 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 ## Bibliotecă
 | Cheie | Implicit | Înțeles |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | pornit | ce trece drept bibliotecă |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | pornit | ce trece drept bibliotecă |
+| `include_demos` | oprit | Demo-uri. Oprit: niciun demo nu primește timp de joc, oricum ar fi pornit. Steam spune ce este un demo, nu numele. (4.0.6) |
+| `include_unclear` | oprit | Titluri pe care Steam nu le încadrează. Steam nu spune dacă sunt demo-uri. Cât timp este oprit, nu primesc timp de joc. (4.0.6) |
 | `extra_appids` | gol | AppID-uri adăugate de mână |
 | `excluded` | jocuri cu antitrișare | nu sunt pornite niciodată |
 | `hidden_games` | `[]` | Jocuri ascunse (AppID-uri) (3.2.2) |
@@ -386,6 +388,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `rank_history_days` | 0 | Păstrează istoricul măsurat … zile. 0 = pentru totdeauna. Istoricul este un număr pe oră, mai târziu unul pe zi. |
 | `rank_count_free` | pornit | Numără și jocurile gratuite |
 | `rank_count_apps` | pornit | Numără și programele |
+| `rank_count_tools` | pornit | Numără și instrumentele (4.0.6) |
 | `rank_count_family` | oprit | Numără jocurile împrumutate din familie |
 | `rank_paid_unsold` | oprit | Numără ca plătite jocurile care nu se mai vând (2.4.9) |
 | `rank_ladder` | oprit | Întreabă Steam Ladder de locul meu. Trimite la steamladder.com ID-ul tău Steam și cheia ta, altceva nimic. Tot ce este mai sus merge și fără. (2.1.2) |
@@ -740,7 +743,8 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `gone_order` | `newest` | Nu mai sunt de vânzare – Ordinea listei: `newest` = Întâi cele dispărute ultimele / `name` = După nume / `hours` = Întâi cele mai jucate (3.4.7) |
 | `gone_wishes` | oprit | Nu mai sunt de vânzare – Urmărește și lista mea de dorințe. Ce dispare de acolo nu mai poți cumpăra deloc de la Steam. Astfel de jocuri sunt marcate în listă cu o inimă. (3.4.7) |
 | `gone_elsewhere` | pornit | Nu mai sunt de vânzare – Verifică dacă se mai vinde în altă țară. Întreabă magazinul din SUA despre jocurile lipsă (în SUA, pe cel britanic). Ce se vinde acolo apare ca „nu în țara ta”. Țara ta este cea setată pentru lista de dorințe. (3.4.7) |
-| `gone_tools` | oprit | Nu mai sunt de vânzare – Arată și demo-urile, versiunile de test și instrumentele. Ele nu au fost niciodată de vânzare separat. Când pagina din magazin a dispărut, doar numele spune ce era, de exemplu „Playtest” sau „Demo”. (3.4.7) |
+| `gone_apps` / `gone_tools` | oprit / oprit | Nu mai sunt de vânzare – Și programe / Și instrumente (4.0.6) |
+| `gone_demos` | oprit | Nu mai sunt de vânzare – Și demo-uri și versiuni de test. Ele nu au fost niciodată de vânzare separat. Când pagina din magazin a dispărut, doar numele spune ce era, de exemplu „Playtest” sau „Demo”. (4.0.6) |
 | `gone_family` | oprit | Nu mai sunt de vânzare – Numără și jocurile împrumutate din familia Steam (3.4.7) |
 | `gone_sure` | 12 | Nu mai sunt de vânzare – Verifică a doua oară după … ore înainte să conteze [0–72]. Magazinul Steam mai are câte o zi proastă. 0 = prima verificare contează. (3.4.7) |
 | `gone_hours` | 24 | Nu mai sunt de vânzare – Verifică la fiecare … ore [6–336] (3.4.7) |
@@ -791,7 +795,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `players_days` | 14 | Număr de jucători – Obișnuit este mijlocul ultimelor … zile [3–60]. Programul are nevoie de trei zile proprii înainte să poată spune ce este obișnuit pentru un joc. (3.5.2) |
 | `players_sure` | 3 | Număr de jucători – Contează doar dacă este la fel și după … ore [0–72]. La patru dimineața orice joc este liniștit. 0 = prima verificare contează. (3.5.2) |
 | `players_played` | oprit | Număr de jucători – Doar jocuri pe care le-am jucat (3.5.2) |
-| `players_tools` | oprit | Număr de jucători – Și demo-uri, versiuni de test și instrumente (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | oprit / oprit / oprit | Număr de jucători – Și programe / Și instrumente / Și demo-uri (4.0.6) |
 | `players_family` | pornit | Număr de jucători – Numără și jocurile împrumutate din familia Steam (3.5.2) |
 | `players_skip` | `[]` | Număr de jucători – Lasă deoparte aceste jocuri. AppID-uri separate prin virgulă. Nu contează nici în listă, nici în totaluri. (3.5.2) |
 | `players_batch` | 200 | Număr de jucători – Jocuri pe verificare [20–2000]. O verificare automată întreabă de atâtea jocuri, următoarele urmează după 15 minute. Butonul întreabă de toate. (3.5.2) |
@@ -1036,7 +1040,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `boom_real_pause` | 5.0 | Mod de autodistrugere – Jocuri adevărate: pauză între două (secunde) (3.0.2) |
 | `boom_real_max` | 0 | Mod de autodistrugere – Jocuri adevărate: cel mult (0 = toate) (3.0.2) |
 | `boom_real_grace` | 10 | Mod de autodistrugere – Jocuri adevărate: timp să se închidă singure (secunde) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Mod de autodistrugere – Ce pornește (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Mod de autodistrugere – Ce pornește (2.6.6) |
 | `boom_excluded` | oprit | Mod de autodistrugere – Pornește și jocurile excluse (2.6.6) |
 | `boom_wave` | 10 | Mod de autodistrugere – Jocuri pe val (2.6.6) |
 | `boom_wave_pause` | 1.0 | Mod de autodistrugere – Pauză între două valuri (secunde) (2.6.6) |

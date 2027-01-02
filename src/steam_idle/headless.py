@@ -25,7 +25,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, card_round, catalog_part,
                community_login, config as cfg,
-               control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, game_night, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
+               control, demo_check, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, game_night, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state, version_news, wishlist)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
@@ -1247,7 +1247,7 @@ class Engine(BoomMixin, RankMixin):
         else:
             price_target.set_targets(targets, active=True)
         if not silent:
-            counts = {k: sum(1 for g in self.games if g.kind == k) for k in ("game", "free", "app", "extra")}
+            counts = {k: sum(1 for g in self.games if g.kind == k) for k in ("game", "free", "app", "tool", "demo", "extra")}
             self.log(self.t("loaded_detail", count=len(self.games), **counts))
             if self._ach_numbers is not None:
                 finished, still = self._ach_numbers
@@ -1350,7 +1350,7 @@ class Engine(BoomMixin, RankMixin):
             if count:
                 self.log(self.t("fam_log_left", count=count))
         if announce:
-            for text in (family.status_line(self.t, games), licence.status_line(self.t, games)):
+            for text in (family.status_line(self.t, games), licence.status_line(self.t, games), demo_check.status_line(self.t, games)):
                 if text:
                     self.log(text)
 
@@ -2417,6 +2417,9 @@ class Engine(BoomMixin, RankMixin):
         if job is not None:
             job.request_stop()
             return {"ok": True, "message": self.t("remote_msg_game_stopped", name=game.name)}
+        no = demo_check.refusal(self.t, appid, game.name)       # v4.0.6
+        if no:
+            return {"ok": False, "error": no}
         self.by_hand(PLAYTIME)
         plans.restart(appid)
         if appid in self.done:

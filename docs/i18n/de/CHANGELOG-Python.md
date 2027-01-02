@@ -10,6 +10,21 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.6] – 2027-01-02
+
+### Neu – Demos bleiben draußen und haben einen eigenen Haken
+- **Apps, Werkzeuge und Demos einzeln:** Überall, wo man sie bisher zusammen gewählt hat, hat jedes jetzt einen eigenen Haken. Demos sind ab Werk aus, und ein kleiner Hinweis erscheint, sobald etwas sie einschaltet.
+- **Eine echte Prüfung:** Was eine Demo ist, sagen Steams eigene Daten, nicht der Name. Solange Demos aus sind, bekommt keine Spielzeit, egal wie sie gestartet würde. Titel, die Steam nicht einordnet, warten ebenfalls, und du siehst, wie viele es sind.
+- **Free Packages:** Jedes Paket wird vor dem Hinzufügen darauf geprüft, ob es eine Demo ist.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
+## [4.0.5] – 2027-01-02
+
+### Behoben – Das Programm friert nicht mehr ein
+- **Kein Stillstand mehr:** Seit v4.0.0 konnten der lebendige Knoten und das Laden der Spielbilder ewig aufeinander warten, wie zwei Leute an der Tür: „Nach Ihnen.“ Das Fenster fror ein, der Prozessor lief auf fast 100 %, und die Handy-App hielt den PC für offline. Jetzt wartet keiner mehr auf den anderen.
+- **Knoten deswegen ausgeschaltet?** Du kannst ihn wieder einschalten.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

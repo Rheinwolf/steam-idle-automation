@@ -296,6 +296,8 @@ d_proton_borked	Lauft nöd
 d_reports	%1$d Bricht vo Spiler
 d_kind_free	Gratis-Spiel
 d_kind_app	Programm
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	Us de Familie
 d_protected	%1$d sind vo Steam gschützt und laand sich nöd freischalte
 d_ach_all	Alli

@@ -327,6 +327,8 @@ d_proton_borked	无法运行
 d_reports	%1$d 份玩家报告
 d_kind_free	免费游戏
 d_kind_app	程序
+d_kind_tool	工具
+d_kind_demo	试玩版
 d_kind_family	来自你的家庭
 d_protected	%1$d 个受 Steam 保护，无法解锁
 d_ach_all	全部

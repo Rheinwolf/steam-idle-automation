@@ -208,7 +208,7 @@ def is_paid(appid: int, kind: str, store: Any, own: Mapping[int, float], unsold:
         return False
     if (store.regular or store.final or 0) > 0:
         return True
-    return bool(unsold) and kind == "game"
+    return bool(unsold) and kind in ("game", "app")
 
 
 def paid_ids(games: Iterable[Any], store: Mapping[int, Any], own: Mapping[int, float], unsold: bool) -> frozenset[int]:
@@ -313,7 +313,7 @@ class RunView:
     Reads always look at the settings of this moment, so choosing another list or changing one counts
     at once; writes go to the real settings."""
     __slots__ = ("_base",)
-    _ALL_KINDS = frozenset(("include_games", "include_free", "include_apps", "include_extra", "include_family"))
+    _ALL_KINDS = frozenset(("include_games", "include_free", "include_apps", "include_tools", "include_extra", "include_family"))
 
     def __init__(self, base: Any) -> None:
         object.__setattr__(self, "_base", base._base if isinstance(base, RunView) else base)

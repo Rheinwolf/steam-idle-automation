@@ -327,6 +327,8 @@ d_proton_borked	動作しない
 d_reports	プレイヤーの報告 %1$d 件
 d_kind_free	無料ゲーム
 d_kind_app	プログラム
+d_kind_tool	ツール
+d_kind_demo	体験版
 d_kind_family	ファミリーから
 d_protected	%1$d 個はSteamに保護されていて解除できません
 d_ach_all	すべて

@@ -412,4 +412,6 @@ Hver version med det, den bragte. Detaljerne står i [ændringsloggen](CHANGELOG
 | 4.0.2 | Mobilappen fortæller om nye versioner | ✅ |
 | 4.0.3 | Intet går længere tabt, når du drejer telefonen | ✅ |
 | 4.0.4 | 404: nyhederne blev ikke fundet | ✅ |
+| 4.0.5 | Programmet fryser ikke længere | ✅ |
+| 4.0.6 | Demoer bliver udenfor og har deres eget flueben | ✅ |
 | 4.0.7 | Steam Ladder: en kontakt til støtter, og hele ranglisten | ✅ |

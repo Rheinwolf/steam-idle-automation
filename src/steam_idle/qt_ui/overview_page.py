@@ -18,12 +18,12 @@ with contextlib.redirect_stdout(io.StringIO()):
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel,
                                 TitleLabel, ToggleButton)
 
-from .. import beat_times, config as cfg, dlc_sets, family, game_cheats, hidden_games, licence, list_start, plans, playlists, slot_share
+from .. import beat_times, config as cfg, demo_check, dlc_sets, family, game_cheats, hidden_games, licence, list_start, plans, playlists, slot_share
 from ..cache_manager import age_text
 from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER_RANDOM, STEAM_PARALLEL_LIMIT, Settings
 from ..eta import format_eta_duration
 from ..plain_text import capitals
-from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
+from ..library import KIND_APP, KIND_DEMO, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME, KIND_TOOL
 from ..progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, PT_TABS, LibraryView, Row,
                         count_achievement_tabs)
 from . import boom, cards_dialog, chase_dialog, companions_dialog, dice_dialog, dlc_dialog, gpu_guard, perfect_dialog, hidden_dialog, jotter_dialog, plan_fields as pf, playlists_dialog, scrolling, settings_fields as sf
@@ -44,7 +44,7 @@ from .storage_dialog import open_preview
 from .tables import (ColumnSearch, StatCard, WideColumn, ZoomBar, apply_list_look, counter_header,
                      zoom_from)
 
-KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
+KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"), (KIND_TOOL, "include_tools"), (KIND_DEMO, "include_demos"),
                 (KIND_FAMILY, "include_family"), (KIND_EXTRA, "include_extra"))
 ORDERS = {PLAYTIME: ("playtime_order", "pt_order_", PT_ORDER_MODES, PT_ORDER_RANDOM),
           ACHIEVEMENTS: ("achievements_order", "ach_order_", ACH_ORDER_MODES, ACH_ORDER_RANDOM)}
@@ -241,6 +241,11 @@ class OverviewPage(QWidget):
         self.zoom_bar = ZoomBar(win, self)
         flt.addWidget(self.zoom_bar)
         listed.addLayout(flt)
+        self.demo_note = CaptionLabel("", self)         # v4.0.6: demos are switched on, or Steam leaves a title open
+        self.demo_note.setWordWrap(True)
+        self.demo_note.setTextColor("#b3261e", "#ff9c94")
+        self.demo_note.hide()
+        listed.addWidget(self.demo_note)
 
         # the status tabs; each view keeps its own choice
         bar = QHBoxLayout()
@@ -602,6 +607,23 @@ class OverviewPage(QWidget):
         self.win.pictures.library(r.appid for r in snap.view.rows)
         self._show_extra_columns()
         self._update_numbers()
+        self._say_demos()
+
+    def _say_demos(self) -> None:
+        text = demo_check.warning(self.win.t, self.win.settings)
+        if text != self.demo_note.text():
+            self.demo_note.setText(text)
+        self.demo_note.setVisible(bool(text))
+
+    def sync_kinds(self) -> None:
+        """v4.0.6: the boxes were ticked somewhere else, on the settings page or on a phone."""
+        for kind, key in KIND_OPTIONS:
+            box = self.kind_boxes[kind]
+            box.blockSignals(True)
+            box.setChecked(bool(getattr(self.win.settings, key)))
+            box.blockSignals(False)
+        self._say_demos()
+        self.apply_search()
 
     def _show_extra_columns(self) -> None:
         """Playthrough times and owners only take room when they are wanted and at least one is known."""
@@ -964,6 +986,7 @@ class OverviewPage(QWidget):
 
     def _kind_changed(self, key: str, on: bool) -> None:
         self.win.set_option(key, on)
+        self._say_demos()
         self.apply_search()
         self.refresh()
 
@@ -992,7 +1015,7 @@ class OverviewPage(QWidget):
             action.triggered.connect(lambda *_a: fn())
             menu.addAction(action)
 
-        missing = licence.tip(t, row.appid)
+        missing = demo_check.tip(t, row.appid) or licence.tip(t, row.appid)
         if missing:
             why = Action(FIF.INFO, mnemonic_safe(plain(missing)), menu)
             why.setEnabled(False)

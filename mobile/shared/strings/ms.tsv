@@ -296,6 +296,8 @@ d_proton_borked	Tidak berjalan
 d_reports	%1$d laporan daripada pemain
 d_kind_free	Permainan percuma
 d_kind_app	Program
+d_kind_tool	Alat
+d_kind_demo	Demo
 d_kind_family	Daripada keluarga anda
 d_protected	%1$d dilindungi Steam dan tidak dapat dibuka
 d_ach_all	Semua
