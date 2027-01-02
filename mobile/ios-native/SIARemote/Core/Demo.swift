@@ -328,9 +328,15 @@ final class Demo: @unchecked Sendable {
     private struct Shelf {
         let row: Int, level: Int, have: Int, total: Int, cents: Int
         var foil = false, gone = 0, priced = true, opened = 0
-        var target: Int { foil ? 1 : 5 }
+        /// "level" = everything up to the last badge, else what the next one lacks, as a new PC wants it.
+        var goal = ""
+        var top: Int { foil ? 1 : 5 }
+        var target: Int { goal == "level" ? top : level + 1 }
+        var xp: Int { 100 * (target - level) }
         func owned(_ card: Int) -> Int { card < have ? 1 : 0 }
         func need(_ card: Int) -> Int { target - level - owned(card) }
+        func gone(_ card: Int) -> Bool { !sold(card) && need(card) > 0 }
+        var nowhere: Int { (0..<total).filter(gone).count }
         func cost(_ card: Int) -> Int { need(card) * (cents + card * 2) }
         func sold(_ card: Int) -> Bool { card >= gone }
         var need: Int { (0..<total).reduce(0) { $0 + need($1) } }
@@ -346,21 +352,50 @@ final class Demo: @unchecked Sendable {
     private func json(_ s: Shelf) -> JSON {
         let r = rows[s.row], cost: Any = s.priced ? s.cost as Any : NSNull()
         return ["key": key(s), "appid": r.appid, "name": r.name, "foil": s.foil, "level": s.level, "target": s.target, "have": s.have, "total": s.total, "drops": 0,
-                "hours": (r.hours * 10).rounded() / 10, "need": s.need, "cost": cost, "nowhere": s.gone, "current": s.priced && s.opened == 0, "opened": s.opened, "take": offered(s),
+                "hours": (r.hours * 10).rounded() / 10, "need": s.need, "cost": cost, "nowhere": s.nowhere, "xp": s.xp, "current": s.priced && s.opened == 0, "opened": s.opened, "take": offered(s),
                 "at": s.priced ? Int(Date().timeIntervalSince1970) - 1800 : 0, "failed": false]
     }
 
     private var shopRests = false
-    private func shop(_ q: (String) -> String) -> JSON {
-        let many = shopJob == "prices" ? shopKeys.count : shelf.count, done = Int(Date().timeIntervalSince(shopAt) / 0.7), now = Int(Date().timeIntervalSince1970)
+    private func views(_ goal: String, _ order: String) -> [Shelf] {
+        let all = shelf.map { s in var s = s; s.goal = goal; return s }
+        switch order {
+        case "cheap": return all.sorted { ($0.priced ? $0.cost : .max) < ($1.priced ? $1.cost : .max) }
+        case "played": return all.sorted { rows[$0.row].hours > rows[$1.row].hours }
+        case "name": return all.sorted { rows[$0.row].name.lowercased() < rows[$1.row].name.lowercased() }
+        default: return all.sorted { $0.need < $1.need }
+        }
+    }
+    private func points(_ level: Int) -> Int { let tens = level / 10; return 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
+    private func reach(_ xp: Int, from level: Int) -> Int {
+        var at = level
+        while at < LevelPage.top, points(at + 1) <= xp { at += 1 }
+        return at
+    }
+
+    /// A reading that is over ends.
+    @discardableResult
+    private func shopTick() -> (done: Int, many: Int) {
+        let many = shopJob == "prices" ? shopKeys.count : shelf.count, done = Int(Date().timeIntervalSince(shopAt) / 0.7)
         if !shopJob.isEmpty, done >= many {
             if shopJob == "prices" { for i in shelf.indices where shopKeys.contains(key(shelf[i])) { shelf[i].priced = true; shelf[i].opened = 0 } }
             shopJob = ""
         }
-        let take = shelf.filter(offered), busy = !shopJob.isEmpty
+        return (done, many)
+    }
+
+    private func shop(_ q: (String) -> String) -> JSON {
+        let (done, many) = shopTick(), now = Int(Date().timeIntervalSince1970), goal = q("goal"), order = q("order")
+        let shelf = views(goal, order), take = shelf.filter(offered), busy = !shopJob.isEmpty
         let sum: JSON = ["sets": take.count, "pieces": take.reduce(0) { $0 + $1.onSale }, "cost": take.reduce(0) { $0 + $1.cost }]
         var out: JSON = ["ok": true, "login": true, "job": shopJob, "done": busy ? done : 0, "total": busy ? many : 0, "wait": 0, "error": "", "at": now - 1800, "now": now,
                          "currency": "EUR", "level": 5, "sets": shelf.count, "library": true, "suggest": sum]
+        out["goal"] = goal.isEmpty ? "set" : goal; out["order"] = order.isEmpty ? "fewest" : order
+        let drops = Array(deal.dropFirst(cardsNow)), xp = shelf.reduce(0) { $0 + $1.xp }, full = shelf.filter { s in !s.foil && s.total - s.have <= drops.filter { $0 == s.row }.count }.count
+        out["gain"] = ["sets": shelf.count, "xp": xp, "cost": shelf.filter(\.priced).reduce(0) { $0 + $1.cost }, "open": shelf.filter { !$0.priced }.count, "short": shelf.filter { $0.nowhere > 0 }.count,
+                       "made": 0, "made_xp": 0, "cards": drops.count, "games": Set(drops).count, "full": full, "full_xp": 100 * full] as JSON
+        let next = level { $0 == "goal" ? "59" : "" }, have = J.i(next["xp"]), at = J.i(next["level"]), price: Any = J.i(next["short"]) > 0 ? NSNull() : J.i(next["cost"]) as Any
+        out["steam"] = ["level": at, "xp": have, "next": 59, "left": J.i(next["need_xp"]), "badges": J.i(next["need"]), "cost": price, "reaches": reach(have + xp, from: at)] as JSON
         let far = shelf.filter(\.priced).count
         out["round"] = ["state": far == shelf.count ? "done" : shopRests ? "rest" : "run", "why": "", "done": far, "total": shelf.count, "failed": 0, "left": 2 * (shelf.count - far), "until": 0] as JSON
         if !q("key").isEmpty {
@@ -368,7 +403,7 @@ final class Demo: @unchecked Sendable {
             var cards: [JSON] = []
             for i in 0..<s.total {
                 let cost: Any = s.priced && s.sold(i) ? s.cost(i) as Any : NSNull()
-                cards.append(["name": "\(rows[s.row].name) #\(i + 1)", "owned": s.owned(i), "need": s.need(i), "cost": cost, "gone": s.priced && !s.sold(i)])
+                cards.append(["name": "\(rows[s.row].name) #\(i + 1)", "owned": s.owned(i), "need": s.need(i), "cost": cost, "gone": s.priced && s.gone(i)])
             }
             out["set"] = json(s); out["cards"] = cards
             return out
@@ -380,7 +415,7 @@ final class Demo: @unchecked Sendable {
 
     private func order(_ b: JSON) throws -> JSON {
         let keys = b["keys"] as? [String]
-        let chosen = shelf.indices.filter { i in keys.map { $0.contains(key(shelf[i])) } ?? offered(shelf[i]) }
+        let chosen = shelf.indices.filter { i in keys.map { $0.contains(key(shelf[i])) } ?? offered(shelf[i]) }, names = chosen.map { key(shelf[$0]) }
         switch J.s(b["do"]) {
         case "round": shopRests = false
         case "load", "prices": shopRests = false; shopJob = J.s(b["do"]); shopAt = Date(); shopKeys = Set(chosen.map { key(shelf[$0]) })
@@ -390,8 +425,9 @@ final class Demo: @unchecked Sendable {
             let old = chosen.filter { !shelf[$0].priced || shelf[$0].opened > 0 }.map { key(shelf[$0]) }
             if !old.isEmpty { return ["ok": true, "ready": false, "missing": old, "pages": [JSON]()] }
             var pages: [JSON] = []
-            for start in stride(from: 0, to: chosen.count, by: 2) {
-                let part = chosen[start..<min(start + 2, chosen.count)].map { shelf[$0] }
+            let views = views(J.s(b["goal"]), J.s(b["order"])).filter { names.contains(key($0)) }
+            for start in stride(from: 0, to: views.count, by: 2) {
+                let part = views[start..<min(start + 2, views.count)]
                 pages.append(["url": BuyBasket.steam + "appid=753", "pieces": part.reduce(0) { $0 + $1.onSale }, "cards": part.reduce(0) { $0 + $1.total }, "cost": part.reduce(0) { $0 + $1.cost }, "keys": part.map(key)])
             }
             return ["ok": true, "ready": true, "missing": [String](), "currency": "EUR", "pages": pages]
@@ -660,12 +696,11 @@ final class Demo: @unchecked Sendable {
     private struct DemoStep { let shelf: Int, number: Int, cost: Int, pieces: Int }
 
     private func level(_ q: (String) -> String) -> JSON {
-        _ = shop { _ in "" } // a reading that is over ends here, too
-        func points(_ level: Int) -> Int { let tens = level / 10; return 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
+        shopTick() // a reading that is over ends here, too
         let level = 58, have = 20_100, asked = Int(q("goal")) ?? 0, goal = asked > 0 ? min(asked, LevelPage.top) : LevelPage.nextTen(level), need = max(0, points(goal) - have + 99) / 100
         var steps: [DemoStep] = []
         for (i, s) in shelf.enumerated() where offered(s) {
-            for n in 1...(s.target - s.level) {
+            for n in 1...(s.top - s.level) {
                 let missing = (0..<s.total).filter { n > s.owned($0) }
                 if missing.contains(where: { !s.sold($0) }) { break }
                 steps.append(DemoStep(shelf: i, number: n, cost: missing.reduce(0) { $0 + s.cents + $1 * 2 }, pieces: missing.count))
@@ -679,12 +714,10 @@ final class Demo: @unchecked Sendable {
             return ["key": key(s), "appid": rows[s.row].appid, "name": rows[s.row].name, "foil": false, "level": s.level, "more": own.count, "cost": own.reduce(0) { $0 + $1.cost }, "pieces": own.reduce(0) { $0 + $1.pieces }, "current": true]
         }
         let after = have + 100 * steps.count, now = Date(), from = min(max(0, Int(q("offset")) ?? 0), lines.count), dark = shelf.filter { !$0.foil && (!$0.priced || $0.opened > 0) }.count
-        var reaches = level
-        while reaches < LevelPage.top, points(reaches + 1) <= after { reaches += 1 }
         var out: JSON = ["ok": true, "at": max(began - 2400, Int(levelAt?.timeIntervalSince1970 ?? 0)), "now": Int(now.timeIntervalSince1970), "running": levelAt.map { now.timeIntervalSince($0) < 3 } ?? false, "error": ""]
         out["level"] = level; out["xp"] = have; out["into"] = have - points(level); out["span"] = points(level + 1) - points(level); out["gained"] = 1500; out["days"] = 24; out["on"] = ""
         out["goal"] = goal; out["need_xp"] = max(0, points(goal) - have); out["need"] = need; out["steps"] = steps.count; out["free"] = 0; out["cost"] = steps.reduce(0) { $0 + $1.cost }; out["pieces"] = steps.reduce(0) { $0 + $1.pieces }
-        out["short"] = need - steps.count; out["reaches"] = reaches; out["held"] = false; out["unpriced"] = dark; out["opened"] = shelf.filter { $0.opened > 0 }.count
+        out["short"] = need - steps.count; out["reaches"] = reach(after, from: level); out["held"] = false; out["unpriced"] = dark; out["opened"] = shelf.filter { $0.opened > 0 }.count
         out["out"] = (need > steps.count ? ["foil": shelf.filter(\.foil).count] : [:]) as JSON
         out["friends"] = 5 * goal; out["showcases"] = goal / 10; out["booster"] = goal / 10 * 20
         out["badges"] = 91; out["cards_xp"] = 9200; out["foil_xp"] = 700; out["other_xp"] = have - 9900; out["rare"] = rows[3].name; out["rare_people"] = 412

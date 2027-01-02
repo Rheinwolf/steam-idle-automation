@@ -408,3 +408,4 @@ Hver versjon med det den brakte. Detaljene står i [endringsloggen](CHANGELOG.md
 | 3.9.8 | Kjøp kort som mangler: PC-en leser prisene på alle sett | ✅ |
 | 3.9.9 | Bare én liveaktivitet per PC på iPhone | ✅ |
 | 4.0.0 | En levende knute på oversikten og et nytt appikon | ✅ |
+| 4.0.1 | Kjøp kort som mangler: fullfør påbegynte sett og se hva det gir for Steam-nivået ditt | ✅ |

@@ -4,6 +4,14 @@
 
 Telefonappen delar versionsnummer med datorprogrammen och byggs om för varje release. En version som saknas här innehåller inga ändringar i appen.
 
+## [4.0.1] – 2027-01-02
+
+### Tillagt – Köp kort som saknas: gör klart påbörjade set och se vad det ger för din Steam-nivå
+- **Vad det ger:** sidan säger hur många märken, och ungefär hur mycket pengar, nästa Steam-nivå kräver och hur många XP alla öppna set ger tillsammans. Kompletta set och kort som fortfarande kan falla gratis räknas för sig.
+- **Först det som är påbörjat:** listan visar nu bara vad nästa märke i varje set saknar, så 22 kort per set blir en handfull. Uträkningen upp till vald märkesnivå är ett tryck bort.
+- **Sortera som du vill:** minst antal saknade kort, billigast, mest spelat eller efter namn, nu även i telefonen.
+- **Tester:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

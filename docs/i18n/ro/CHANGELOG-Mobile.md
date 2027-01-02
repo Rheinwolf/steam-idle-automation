@@ -4,6 +4,14 @@
 
 Aplicația de telefon împarte numărul versiunii cu programele pentru PC și este construită din nou la fiecare lansare. O versiune care lipsește aici nu conține schimbări în aplicație.
 
+## [4.0.1] – 2027-01-02
+
+### Adăugat – Cumpără cartonașele lipsă: termină seturile începute și vezi ce aduc pentru nivelul tău Steam
+- **Ce aduce:** pagina spune câte insigne și cam câți bani cere următorul nivel Steam și câte XP dau împreună toate seturile deschise. Seturile complete și cartonașele care mai pot pica gratuit sunt numărate separat.
+- **Întâi ce este deja început:** lista arată acum doar ce îi lipsește următoarei insigne din fiecare set, așa că din 22 de cartonașe pe set rămân doar câteva. Calculul până la nivelul de insignă ales este la o atingere distanță.
+- **Sortează cum vrei:** cele mai puține cartonașe lipsă, cele mai ieftine, cele mai jucate sau după nume, acum și pe telefon.
+- **Teste:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

@@ -130,7 +130,9 @@ class Round:
         """How far it is with the sets a list shows."""
         rows = list(rows)
         new = [r for r in rows if not r.ready and r.key not in self.failed]
-        asks = sum(sum(bool(n.count) and not n.card.gone and n.offers is None for n in r.needs) if r.read else 1 + r.badge.total for r in new)
+        level = self.desk.options["buy_level"]          # it reads more than a list that only wants the next badge
+        asks = sum(sum(bool(n.count) and not n.card.gone and n.offers is None for n in r.needs) if r.read else 1 + r.badge.total
+                   for r in (self.desk.row(r.key, level) or r for r in new))
         each = self.desk.options["buy_all_pause"] + ANSWER_SECONDS
         return {"state": self.state, "why": self.why, "done": sum(r.ready for r in rows), "total": len(rows),
                 "failed": sum(not r.ready and r.key in self.failed for r in rows), "left": -int(-asks * each // 60),

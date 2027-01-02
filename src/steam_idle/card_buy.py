@@ -33,10 +33,13 @@ LEVELS_KEPT = 12                        # price steps of the offers; nobody need
 PAGE_ROWS = 200
 PAGE_URL = f"{mk.HOST}/market/multibuy?appid={mk.STEAM_APP}"
 FEWEST, CHEAP, PLAYED, NAME = ORDERS = ("fewest", "cheap", "played", "name")
+SET, LEVEL = GOALS = ("set", "level")     # every set once more, or all levels up to ``buy_level``
+SET_XP = 100                              # what one level of any card badge gives
 DAY = 86400.0
 TRIES = 3
 
 DEFAULTS: dict[str, Any] = {
+    "buy_goal": SET,            # v4.0.1: set = only what the next badge of a set lacks, level = everything up to buy_level
     "buy_level": 5,             # cards up to this badge level; a foil badge only has one
     "buy_foil": False,          # foil badges, too
     "buy_min_have": 1,          # only sets with so many different cards, 0 = also sets that were never started
@@ -79,6 +82,8 @@ def options_from(source: Any) -> dict[str, Any]:
             out[key] = value
     if out["buy_order"] not in ORDERS:
         out["buy_order"] = DEFAULTS["buy_order"]
+    if out["buy_goal"] not in GOALS:
+        out["buy_goal"] = DEFAULTS["buy_goal"]
     out["buy_skip_games"] = ", ".join(str(n) for n in sorted(mk.app_ids(out["buy_skip_games"])))
     return out
 
@@ -279,6 +284,11 @@ class Row:
         return sum(bool(n.count) and not n.on_sale for n in self.needs) if self.ready else 0
 
     @property
+    def xp(self) -> int:
+        """What the badges up to the target give."""
+        return SET_XP * max(0, self.target - self.badge.level)
+
+    @property
     def basket(self) -> tuple[Need, ...]:
         return tuple(n for n in self.needs if n.on_sale)
 
@@ -439,11 +449,18 @@ class Desk:
         return self.young(self.book.badges_time)
 
     # -- the list
-    def every(self) -> list[Row]:
-        """All badges with what is needed for them, without looking at the filters."""
+    def every(self, goal: str = "") -> list[Row]:
+        """All badges with what is needed for them, without looking at the filters. ``goal``: one of GOALS, "" = as the options say."""
         self.book.look_again()
-        hours = {g.appid: g.playtime_minutes / 60 for g in self._live()}
-        return [self._make_row(badge, self.options["buy_level"], hours.get(badge.appid)) for badge in list(self.book.badges.values())]
+        opts = self.options
+        goal, hours = goal or opts["buy_goal"], {g.appid: g.playtime_minutes / 60 for g in self._live()}
+        return [Row(badge, self._target(badge, goal), hours.get(badge.appid), (), self.book.opened.get(badge.key, 0.0), True)
+                if goal == SET and badge.ready              # Steam says itself that nothing is missing
+                else self._make_row(badge, self._target(badge, goal), hours.get(badge.appid)) for badge in list(self.book.badges.values())]
+
+    def _target(self, badge: mk.Badge, goal: str) -> int:
+        top = min(self.options["buy_level"], TOP_LEVEL[badge.foil])
+        return min(top, badge.level + 1) if goal == SET else top
 
     def _make_row(self, badge: mk.Badge, level: int, hours: Optional[float]) -> Row:
         book, target = self.book, min(level, TOP_LEVEL[badge.foil])
@@ -461,24 +478,39 @@ class Desk:
         badge = self.book.badges.get(key)
         return None if badge is None else self._make_row(badge, level, None)
 
-    def rows(self, place: str = hidden_games.TOOLS) -> list[Row]:
-        """The list as the options want it."""
+    def rows(self, place: str = hidden_games.TOOLS, goal: str = "", order: str = "") -> list[Row]:
+        """The list as the options want it, or a phone that looks at it in another way."""
         opts, gone = self.options, hidden_games.gone(self._settings(), place)
-        return in_order((r for r in self.every() if not left_out(r.badge, r.hours, opts, gone) and not too_dear(r, opts)
-                         and r.pieces != 0), opts["buy_order"])
+        return in_order((r for r in self.every(goal) if not left_out(r.badge, r.hours, opts, gone) and not too_dear(r, opts)
+                         and r.pieces != 0), order or opts["buy_order"])
+
+    def gain(self, rows: Iterable[Row], place: str = hidden_games.TOOLS, goal: str = "") -> dict[str, int]:
+        """v4.0.1: what all sets of the list bring together, which ones are complete already, and the cards that still drop for nothing."""
+        opts, gone = self.options, hidden_games.gone(self._settings(), place)
+        listed, every = list(rows), self.every(goal)
+        keys = {r.key for r in listed}
+        made = [r for r in every if not left_out(r.badge, r.hours, opts, gone) and (r.badge.ready or r.needs and r.pieces == 0)]
+        more = [r for r in made if r.key not in keys]
+        drops = [r.badge for r in every if r.badge.drops and not r.badge.foil and r.badge.appid not in gone]
+        full = [b for b in drops if not b.ready and b.total and b.level < TOP_LEVEL[False] and b.missing <= b.drops]
+        return {"sets": len(listed) + len(more), "xp": sum(r.xp for r in listed) + sum(SET_XP if r.pieces else r.xp for r in more),
+                "cost": sum(r.cost or 0 for r in listed), "open": sum(not r.ready for r in listed), "short": sum(r.nowhere > 0 for r in listed),
+                "made": len(made), "made_xp": SET_XP * len(made),
+                "cards": sum(b.drops for b in drops), "games": len(drops), "full": len(full), "full_xp": SET_XP * len(full)}
 
     def wanted(self) -> list[Row]:
-        """Every set the round reads: the list of the window or of the phones, and also what was too dear the last time."""
+        """Every set the round reads: the list of the window or of the phones, and also what was too dear the last time.
+        Always up to ``buy_level``, so that both goals have their prices."""
         opts, s = self.options, self._settings()
         gone = hidden_games.gone(s, hidden_games.TOOLS) & hidden_games.gone(s, hidden_games.PHONE)
-        return in_order((r for r in self.every() if not left_out(r.badge, r.hours, opts, gone) and r.pieces != 0), opts["buy_order"])
+        return in_order((r for r in self.every(LEVEL) if not left_out(r.badge, r.hours, opts, gone) and r.pieces != 0), opts["buy_order"])
 
-    def suggested(self, place: str = hidden_games.TOOLS) -> list[Row]:
-        return suggested(self.rows(place), self.options, self._clock())
+    def suggested(self, place: str = hidden_games.TOOLS, goal: str = "", order: str = "") -> list[Row]:
+        return suggested(self.rows(place, goal, order), self.options, self._clock())
 
-    def chosen(self, keys: Iterable[str], place: str = hidden_games.TOOLS) -> list[Row]:
+    def chosen(self, keys: Iterable[str], place: str = hidden_games.TOOLS, goal: str = "", order: str = "") -> list[Row]:
         wanted = set(keys)
-        return [r for r in self.rows(place) if r.key in wanted]
+        return [r for r in self.rows(place, goal, order) if r.key in wanted]
 
     def current(self, row: Row) -> bool:
         """Its numbers are young enough to buy by them."""
@@ -522,10 +554,10 @@ class Desk:
         """Read the badges."""
         return self._begin(LOAD, lambda: self._load(self._patient, lambda: self._pause(self.options["buy_pause"])))
 
-    def ask_prices(self, keys: Iterable[str], level: int = 0) -> bool:
-        """Read these sets and what their missing cards cost, up to this badge level (0 = as the options say)."""
+    def ask_prices(self, keys: Iterable[str], level: int = 0, goal: str = "") -> bool:
+        """Read these sets and what their missing cards cost, up to this badge level (0 = as the goal and the options say)."""
         wanted = list(dict.fromkeys(keys))
-        return bool(wanted) and self._begin(PRICES, lambda: self._ask_sets(wanted, level))
+        return bool(wanted) and self._begin(PRICES, lambda: self._ask_sets(wanted, level, goal or self.options["buy_goal"]))
 
     def stop(self) -> None:
         self._halt.set()
@@ -617,7 +649,7 @@ class Desk:
         book.sets = {k: s for k, s in book.sets.items() if k in book.badges}
         self._save()
 
-    def _ask_sets(self, keys: list[str], level_wanted: int = 0) -> None:
+    def _ask_sets(self, keys: list[str], level_wanted: int = 0, goal: str = LEVEL) -> None:
         self._asked = False
         if not self.fresh:
             self.job = LOAD
@@ -628,12 +660,12 @@ class Desk:
         self.total = len(keys)
         self.changed()
         for key in keys:
-            self._read_set(key, level_wanted, self.young, self._patient, self._save)
+            self._read_set(key, level_wanted, self.young, self._patient, self._save, goal)
             self.done += 1
             self.changed()
 
     def _read_set(self, key: str, level_wanted: int, young: Callable[[float], bool], ask: Callable[[Callable[[], Any]], Any],
-                  keep: Callable[[], None]) -> None:
+                  keep: Callable[[], None], goal: str = LEVEL) -> None:
         """One set and the offers of its missing cards; what is ``young`` is not asked for again."""
         book = self.book
         badge, found = book.badges[key], book.sets.get(key)
@@ -643,7 +675,7 @@ class Desk:
                 badge = book.badges[key] = replace(badge, level=level)
             found = CardSet(with_names(cards, names, badge.appid, badge.foil, found.cards if found is not None else ()),
                             badge.level, self._clock())
-        target = min(level_wanted or self.options["buy_level"], TOP_LEVEL[badge.foil])
+        target = min(level_wanted, TOP_LEVEL[badge.foil]) if level_wanted else self._target(badge, goal)
         cards_now = list(found.cards)
         try:
             for i, card in enumerate(cards_now):
@@ -667,21 +699,23 @@ class Desk:
 
     # -- the phones
     def answer(self, ask: Mapping[str, str]) -> dict[str, Any]:
-        """``GET /api/v1/buy``: the list, or with ``key`` the cards of one set."""
+        """``GET /api/v1/buy``: the list, or with ``key`` the cards of one set. ``goal`` and ``order`` change only what this phone sees."""
         if ask.get("open") == "1" and self.options["buy_open"] and not self.running and not self.fresh:
             self.load()
-        opts, rows = self.options, self.rows(hidden_games.PHONE)
+        opts, (goal, order) = self.options, _view(ask)
+        rows = self.rows(hidden_games.PHONE, goal, order)
         take = {r.key for r in suggested(rows, opts, self._clock())}
         out: dict[str, Any] = {
             "ok": True, "login": True, "job": self.job, "done": self.done, "total": self.total, "wait": self.wait, "error": self.error,
             "at": int(self.book.badges_time), "now": int(self._clock()), "currency": mk.CURRENCIES[self.currency],
-            "level": opts["buy_level"], "sets": len(rows), "library": any(True for _g in self._live()),
+            "level": opts["buy_level"], "goal": goal or opts["buy_goal"], "order": order or opts["buy_order"], "sets": len(rows), "library": any(True for _g in self._live()),
             "suggest": self._sum(r for r in rows if r.key in take), "round": self.round.info(rows)}
         if ask.get("key"):
             row = next((r for r in rows if r.key == ask["key"]), None)
             return {**out, "set": None if row is None else self._row(row, take), "cards": [] if row is None else [
                 {"name": n.card.name, "owned": n.card.owned, "need": n.count, "cost": n.cost if n.on_sale else None,
                  "gone": bool(n.count) and row.ready and not n.on_sale} for n in row.needs]}
+        out["gain"] = self.gain(rows, hidden_games.PHONE, goal)
         words = ask.get("q", "").strip().casefold()
         rows = [r for r in rows if words in r.badge.name.casefold()]
         offset, limit = max(0, mk.to_number(ask.get("offset"), 0)), min(PAGE_ROWS, max(1, mk.to_number(ask.get("limit"), 50)))
@@ -696,6 +730,7 @@ class Desk:
         b = r.badge
         return {"key": r.key, "appid": b.appid, "name": b.name, "foil": b.foil, "level": b.level, "target": r.target, "have": b.have, "total": b.total,
                 "drops": b.drops, "hours": None if r.hours is None else round(r.hours, 1), "need": r.pieces, "cost": r.cost, "nowhere": r.nowhere,
+                "xp": r.xp,
                 "current": self.current(r), "opened": int(r.opened), "take": r.key in take,
                 "at": int(self.priced_at(r)), "failed": not r.ready and r.key in self.round.failed}
 
@@ -720,9 +755,10 @@ class Desk:
             return {"ok": True}
         if what not in ("prices", "cart", "opened"):
             return {"ok": False, "error": "unknown action"}
-        rows = self.suggested(hidden_games.PHONE) if keys is None else self.chosen(keys, hidden_games.PHONE)
+        view = goal, _order = _view(body)
+        rows = self.suggested(hidden_games.PHONE, *view) if keys is None else self.chosen(keys, hidden_games.PHONE, *view)
         if what == "prices":
-            return {"ok": bool(rows) and self.ask_prices(r.key for r in rows), **({} if rows else {"error": "nothing"})}
+            return {"ok": bool(rows) and self.ask_prices((r.key for r in rows), goal=goal), **({} if rows else {"error": "nothing"})}
         if what == "opened":
             self.note_opened(r.key for r in rows)
             return {"ok": True}
@@ -734,9 +770,16 @@ class Desk:
             {"url": p.url, "pieces": p.pieces, "cards": len(p.items), "cost": p.cost, "keys": list(p.keys)} for p in found]}
 
 
+def _view(source: Mapping[str, Any]) -> tuple[str, str]:
+    """Goal and order a phone asks for, "" = as the options say."""
+    goal, order = source.get("goal"), source.get("order")
+    return goal if goal in GOALS else "", order if order in ORDERS else ""
+
+
 NO_LOGIN: dict[str, Any] = {"ok": True, "login": False, "job": "", "done": 0, "total": 0, "wait": 0, "error": "login", "at": 0, "now": 0,
-                            "currency": "EUR", "level": 5, "sets": 0, "library": False,
-                            "suggest": {"sets": 0, "pieces": 0, "cost": 0}, "rows": 0, "offset": 0, "items": [],
+                            "currency": "EUR", "level": 5, "goal": SET, "order": FEWEST, "sets": 0, "library": False,
+                            "suggest": {"sets": 0, "pieces": 0, "cost": 0}, "gain": dict.fromkeys(
+                                ("sets", "xp", "cost", "open", "short", "made", "made_xp", "cards", "games", "full", "full_xp"), 0), "rows": 0, "offset": 0, "items": [],
                             "round": {"state": card_round.OFF, "why": "", "done": 0, "total": 0, "failed": 0, "left": 0, "until": 0}}
 
 
@@ -749,6 +792,7 @@ class Seat:
         self._lock = threading.Lock()
         self._login = ("", "")
         self.desk: Optional[Desk] = None
+        self.level: Any = None                  # the LevelDesk of the program, if it has one
         self.changed: Callable[[], Any] = lambda: None
         self._closed = False
         self._opening: Optional[threading.Thread] = None
@@ -773,8 +817,15 @@ class Seat:
             return self.desk
 
     def answer(self, ask: Mapping[str, str]) -> dict[str, Any]:
-        desk = self.get()
-        return dict(NO_LOGIN) if desk is None else desk.answer(ask)
+        """``ask["xp"]``: this phone may see the Steam level (the server says so, not the phone)."""
+        desk, level = self.get(), self.level if ask.get("xp") else None
+        if desk is None:
+            return dict(NO_LOGIN)
+        if level is not None and ask.get("open") == "1" and not ask.get("key"):
+            level.soon()
+        out = desk.answer(ask)
+        steam = level.with_more(hidden_games.PHONE, out["gain"]["xp"]) if level is not None and "gain" in out else None
+        return out if steam is None else {**out, "steam": steam}
 
     def change(self, body: Mapping[str, Any]) -> dict[str, Any]:
         desk = self.get()

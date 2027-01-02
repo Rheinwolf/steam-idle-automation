@@ -8,7 +8,7 @@ import contextlib
 import io
 import time
 import webbrowser
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable, Mapping, Optional
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, CaptionLabel, ComboBox, ScrollArea, StrongBodyLabel
 
-from .. import card_buy as cb, card_round as cr, market as mk
+from .. import card_buy as cb, card_round as cr, hidden_games, market as mk
 from ..eta import format_eta_duration
 from ..i18n import decimal_comma
 from .common import DecimalBox, IntBox, apply_scrolling, guard_wheel, mnemonic_safe, plain, tell
@@ -27,6 +27,7 @@ from .tool_dialogs import AMBER, GREEN, GREY, ToolDialog, cookies, show
 
 SOON_MS = 200
 ORDER_TEXTS = {cb.FEWEST: "buy_order_fewest", cb.CHEAP: "buy_order_cheap", cb.PLAYED: "cards_order_most_played", cb.NAME: "buy_order_name"}
+GOAL_TEXTS = {cb.SET: "buy_goal_set", cb.LEVEL: "buy_goal_level"}
 ERRORS = {"login": "mk_err_login", "limit": "mk_err_limit", "offline": "mk_err_offline", "refused": "mk_err_refused",
           "unknown": "mk_err_unknown", "changed": "mk_err_changed"}
 
@@ -71,6 +72,34 @@ def round_text(t, desk: cb.Desk, rows: Iterable[cb.Row]) -> str:
     return " ".join(lines)
 
 
+def gain_text(t, desk: cb.Desk, rows: Iterable[cb.Row], level: Any) -> str:
+    """v4.0.1: the way to the next Steam level, what the whole list would bring, and what comes for nothing. ``level``: the LevelDesk."""
+    comma = decimal_comma(t.language)
+
+    def big(number: int) -> str:
+        return f"{number:,}".replace(",", ".") if comma else f"{number:,}"
+    g = desk.gain(rows)
+    steam = level.with_more(hidden_games.TOOLS, g["xp"]) if level is not None else None
+    lines = []
+    if steam is not None:
+        lines.append(t("buy_gain_next_open", left=big(steam["left"]), next=steam["next"], need=steam["badges"]) if steam["cost"] is None else
+                     t("buy_gain_next", left=big(steam["left"]), next=steam["next"], need=steam["badges"], cost=desk.money(steam["cost"], comma)))
+    if g["sets"]:
+        cost = desk.money(g["cost"], comma)
+        cost = cost if not g["open"] else f"{cost} + ?" if g["cost"] else "?"      # a part of the prices is not the price
+        whole = [t("buy_gain_all", sets=big(g["sets"]), xp=big(g["xp"]), cost=cost)]
+        if steam is not None and steam["reaches"] > steam["level"]:
+            whole.append(t("buy_gain_reach", level=steam["reaches"]))
+        whole += [t(key, n=big(g[n])) for key, n in (("buy_gain_open", "open"), ("buy_gain_short", "short")) if g[n]]
+        lines.append(" ".join(whole))
+    if g["made"]:
+        lines.append(t("buy_gain_made", n=big(g["made"]), xp=big(g["made_xp"])))
+    if g["cards"]:
+        lines.append(" ".join([t("buy_gain_drops", cards=big(g["cards"]), games=big(g["games"])),
+                               *([t("buy_gain_full", n=big(g["full"]), xp=big(g["full_xp"]))] if g["full"] else [])]))
+    return "\n".join(lines)
+
+
 def status_text(t, desk: cb.Desk) -> str:
     if desk.wait:
         return t("mk_waiting", minutes=desk.wait)
@@ -86,7 +115,7 @@ class CardBuyDialog(ToolDialog):
     news = Signal()             # from the reading thread
 
     def __init__(self, win, desk: cb.Desk) -> None:
-        super().__init__(win, "buy_title", "buy_hint", 1320, 800)
+        super().__init__(win, "buy_title", "buy_hint", 1380, 820)
         self.desk = desk
         self.comma = decimal_comma(self.t.language)
         self.going = False                  # the basket opens once the prices are there
@@ -109,6 +138,9 @@ class CardBuyDialog(ToolDialog):
         self.soon.timeout.connect(self.refresh)
         self.news.connect(lambda: self.soon.isActive() or self.soon.start())
         win.live.engine.card_buy.changed = self._told
+        self.level = win.live.engine.level
+        win.live.level.connect(self._level)
+        self.level.wake(True)                # the lines about the next level need it
         self.refresh()
         if desk.options["buy_open"] and not desk.fresh:
             desk.load()
@@ -120,6 +152,10 @@ class CardBuyDialog(ToolDialog):
     def on_close(self) -> None:
         self.going = False
         self.win.live.engine.card_buy.changed = lambda: None
+        self.win.live.level.disconnect(self._level)
+
+    def _level(self, _none) -> None:
+        self._told()
 
     def open_options(self) -> None:
         self.reject()
@@ -135,17 +171,13 @@ class CardBuyDialog(ToolDialog):
         self.side = QVBoxLayout(inner)
         self.side.setContentsMargins(0, 0, 14, 0)
         self.side.setSpacing(8)
+        self._choice("buy_goal", GOAL_TEXTS)
         self._number("buy_level")
         self._number("buy_min_have")
         self._number("buy_min_share", 5)
         self._decimal("buy_min_hours", 1, 1.0)
         self._number("buy_max_sets")
-        box = ComboBox(self)
-        box.addItems([plain(self.t(ORDER_TEXTS[o])) for o in cb.ORDERS])
-        box.setCurrentIndex(cb.ORDERS.index(self.desk.options["buy_order"]))
-        guard_wheel(box)
-        box.currentIndexChanged.connect(lambda i: self._set("buy_order", cb.ORDERS[max(0, i)]))
-        self._line("buy_order", box)
+        self._choice("buy_order", ORDER_TEXTS)
         self._decimal("buy_max_card", 2, 0.05)
         self._decimal("buy_max_set", 2, 0.5)
         self._decimal("buy_budget", 2, 1.0)
@@ -170,11 +202,19 @@ class CardBuyDialog(ToolDialog):
         line, label = QHBoxLayout(), BodyLabel(text, self)
         label.setWordWrap(True)
         part.setAccessibleName(text)
-        part.setFixedWidth(215 if isinstance(part, ComboBox) else 140)
+        part.setFixedWidth(140 if not isinstance(part, ComboBox) else 290 if key == "buy_goal" else 215)
         line.addWidget(label, 1)
         line.addWidget(part)
         self.side.addLayout(line)
         self.boxes[key] = part
+
+    def _choice(self, key: str, texts: Mapping[str, str]) -> None:
+        box, values = ComboBox(self), tuple(texts)
+        box.addItems([plain(self.t(text)) for text in texts.values()])
+        box.setCurrentIndex(values.index(self.desk.options[key]))
+        guard_wheel(box)
+        box.currentIndexChanged.connect(lambda i: self._set(key, values[max(0, i)]))
+        self._line(key, box)
 
     def _number(self, key: str, step: int = 1) -> None:
         box = IntBox(self)
@@ -199,6 +239,9 @@ class CardBuyDialog(ToolDialog):
         self.sum = StrongBodyLabel("", self)
         self.sum.setWordWrap(True)
         lay.addWidget(self.sum)
+        self.gain = CaptionLabel("", self)
+        self.gain.setWordWrap(True)
+        lay.addWidget(self.gain)
 
         def hours(r: cb.Row) -> str:
             text = "" if r.hours is None else f"{r.hours:.1f}"
@@ -208,13 +251,14 @@ class CardBuyDialog(ToolDialog):
             return AMBER if r.nowhere else GREEN if desk.current(r) else GREY
         self.table = ListTable((
             Column(t("mk_col_game"), lambda r: r.badge.name),
-            Column(t("mk_col_level"), lambda r: f"{r.badge.level} / {r.target}", 80, key=lambda r: r.badge.level, right=True, search=False),
-            Column(t("mk_col_set"), lambda r: f"{r.badge.have} / {r.badge.total}", 90, key=lambda r: r.badge.missing, right=True, search=False),
-            Column(t("cards_col_hours"), hours, 90, key=lambda r: r.hours or 0.0, right=True, search=False),
-            Column(t("buy_col_need"), lambda r: "" if r.pieces is None else str(r.pieces), 100, key=lambda r: r.pieces or 0, right=True,
+            Column(t("mk_col_level"), lambda r: f"{r.badge.level} / {r.target}", 72, key=lambda r: r.badge.level, right=True, search=False),
+            Column(t("mk_col_set"), lambda r: f"{r.badge.have} / {r.badge.total}", 82, key=lambda r: r.badge.missing, right=True, search=False),
+            Column(t("cards_col_hours"), hours, 82, key=lambda r: r.hours or 0.0, right=True, search=False),
+            Column(t("buy_col_need"), lambda r: "" if r.pieces is None else str(r.pieces), 98, key=lambda r: r.pieces or 0, right=True,
                    search=False),
-            Column(t("buy_col_cost"), lambda r: "" if r.cost is None else desk.money(r.cost, self.comma), 110,
+            Column(t("buy_col_cost"), lambda r: "" if r.cost is None else desk.money(r.cost, self.comma), 104,
                    key=lambda r: -1 if r.cost is None else r.cost, right=True, search=False),
+            Column("XP", lambda r: f"+{r.xp}", 66, key=lambda r: r.xp, right=True, search=False),
             Column(t("mk_col_state"), lambda r: state_text(t, desk, r), 170, color=tint, search=False)),
             lambda r: r.key, t, self, multi=True)
         self.table.show_pictures(self.win.pictures, 0, lambda r: r.appid)
@@ -243,6 +287,9 @@ class CardBuyDialog(ToolDialog):
         rows = desk.rows()
         self.table.set_rows(rows)
         self.status.setText("\n".join(filter(None, (status_text(t, desk), round_text(t, desk, rows)))))
+        text = gain_text(t, desk, rows, self.level) if desk.book.badges_time else ""
+        self.gain.setText(text)
+        self.gain.setVisible(bool(text))
         if not desk.running and not rows:
             hours_unknown = self.s.buy_min_hours and not any(r.hours is not None for r in desk.every())
             text = "buy_never" if not desk.book.badges_time else "buy_library" if hours_unknown else "buy_none"

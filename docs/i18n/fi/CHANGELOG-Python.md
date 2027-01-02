@@ -4,6 +4,14 @@
 
 Versio, joka täältä puuttuu, ei sisällä muutoksia tähän ohjelmaan.
 
+## [4.0.1] – 2027-01-02
+
+### Lisätty – Osta puuttuvat kortit: viimeistele aloitetut sarjat ja katso, mitä se tekee Steam-tasollesi
+- **Ensin aloitetut valmiiksi:** lista näyttää nyt vain sen, mitä kunkin sarjan seuraavasta merkistä puuttuu, joten 22 kortista sarjaa kohti jää kourallinen. Laskelma valittuun merkkitasoon asti on yhden napautuksen päässä.
+- **Järjestä mielesi mukaan:** vähiten puuttuvia kortteja, halvimmat, eniten pelatut tai nimen mukaan, nyt myös puhelimessa.
+- **Mitä siitä saa:** sivu kertoo, montako merkkiä ja suunnilleen paljonko rahaa seuraava Steam-taso vaatii ja montako XP:tä kaikki avoimet sarjat antavat yhteensä. Valmiit sarjat ja kortit, joita voi vielä saada ilmaiseksi, lasketaan erikseen.
+- **Testit:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Lisätty – Elävä solmu yleisnäkymässä

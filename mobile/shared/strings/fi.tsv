@@ -793,6 +793,23 @@ buy_all_rest	Pysäytetty. ”%s” jatkaa.
 buy_state_soon	luetaan vielä
 buy_state_failed	ei vastausta Steamilta
 buy_state_from	hinta: %s
+buy_goal	Tavoite:
+buy_goal_hint	”Jokainen sarja kerran valmiiksi” näyttää vain sen, mitä sarjan seuraavasta merkistä puuttuu, joten luettelo pysyy lyhyenä ja halpana. ”Valittuun merkkitasoon asti” laskee kaikkien tasojen kortit kerralla.
+buy_goal_set	jokainen sarja kerran valmiiksi
+buy_goal_level	valittuun merkkitasoon asti
+buy_order	Mitkä sarjat tulevat ensin:
+buy_order_fewest	vähiten puuttuvia kortteja
+buy_order_cheap	halvimmat
+buy_order_name	nimen mukaan
+buy_gain_next	Seuraava Steam-taso %1$s: vielä %2$s XP. Tarvittavat merkit: %3$s, kortit noin %4$s.
+buy_gain_next_open	Seuraava Steam-taso %1$s: vielä %2$s XP. Tarvittavat merkit: %3$s. Koko hintaa ei vielä tiedetä.
+buy_gain_all	Sarjoja yhteensä: %1$s. Kaikista yhdessä saa +%2$s XP, hinta noin %3$s.
+buy_gain_reach	Näin pääset tasolle %s.
+buy_gain_open	Vielä ilman hintaa: %s.
+buy_gain_short	Mukana kortti, jota kukaan ei nyt myy: %s.
+buy_gain_made	Jo valmiina: %1$s. Näistä merkeistä saa +%2$s XP ilman ostoksia.
+buy_gain_drops	Kortteja, jotka voivat vielä pudota ilmaiseksi: %1$s. Pelejä, joista niitä putoaa: %2$s.
+buy_gain_full	Hyvällä onnella näin monta sarjaa valmistuu: %1$s (+%2$s XP).
 buy_err_login	Steam-yhteisö ei näe kirjautumistasi. Kirjaudu uudelleen Ilmaispaketit-välilehdellä.
 buy_err_limit	Steam sanoo: liikaa pyyntöjä. Yritä myöhemmin uudelleen.
 buy_err_offline	Ei yhteyttä Steamiin.
@@ -803,6 +820,7 @@ buy_waiting	Steam sanoo: liikaa pyyntöjä. Odotetaan %s min, sitten jatketaan.
 buy_loading	Kysytään Steamiltä …
 buy_level	Taso
 buy_foil	Kiiltokortti
+buy_order_played	eniten pelatut ensin
 fc_title	Vertaa kavereihin
 fc_view_friends	Kaverit
 fc_view_games	Peli kerrallaan

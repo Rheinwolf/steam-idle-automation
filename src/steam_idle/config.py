@@ -1595,6 +1595,7 @@ class Settings:
     ng_skip: str = ""                      # AppIDs that never come
     ng_hours: int = 24                     # what the shop said counts this long, 1-168
     # v3.2.7 missing trading cards as one parcel (card_buy.DEFAULTS explains every key); the app only opens Steam's page
+    buy_goal: str = "set"                  # v4.0.1 set = finish every set once | level = all levels up to buy_level
     buy_level: int = 5                     # cards up to this badge level, 1-5
     buy_foil: bool = False                 # foil badges, too
     buy_min_have: int = 1                  # only sets with so many different cards, 0-20, 0 = also sets that were never started

@@ -4,6 +4,14 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [4.0.1] – 2027-01-02
+
+### Neu – Fehlende Karten kaufen: angefangene Sets fertig machen und sehen, was das fürs Steam-Level bringt
+- **Was es bringt:** Die Seite sagt, wie viele Abzeichen und ungefähr wie viel Geld das nächste Steam-Level braucht und wie viele XP alle offenen Sets zusammen geben. Vollständige Sets und Karten, die noch gratis kommen, stehen extra da.
+- **Erst fertig machen, was angefangen ist:** Die Liste zeigt jetzt nur noch, was dem nächsten Abzeichen jedes Sets fehlt. Aus 22 Karten je Set wird so eine Handvoll. Die Rechnung bis zum gewählten Abzeichen-Level ist einen Tipp entfernt.
+- **Sortieren, wie du willst:** wenigste fehlende Karten, günstigste, am meisten gespielt oder nach Name, jetzt auch am Handy.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

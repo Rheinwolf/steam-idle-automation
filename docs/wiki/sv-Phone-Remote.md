@@ -339,6 +339,9 @@ Kugghjulet i appen: **Startskärm** – automatisk (direkt till datorn när bara
 - **Alla, inte bara de tio första:** datorn läser nu steg för steg priserna för alla set som passar, oavsett om telefonen är öppen. Den frågar tillräckligt långsamt för Steam, så en lång lista tar några timmar. Efter en omstart fortsätter den där den slutade. (3.9.8)
 - **Ett gammalt pris syns kvar, med datum:** tidigare försvann det efter sex timmar och blev ”priset okänt” igen. Korgen fylls fortfarande aldrig efter gamla priser; datorn frågar Steam igen först. (3.9.8)
 - **Du ser hur långt den har kommit:** dator och telefon visar till exempel ”120 av 507” och säger varför ett pris fortfarande saknas. (3.9.8)
+- **Först det som är påbörjat:** listan visar nu bara vad nästa märke i varje set saknar, så 22 kort per set blir en handfull. Uträkningen upp till vald märkesnivå är ett tryck bort. (4.0.1)
+- **Sortera som du vill:** minst antal saknade kort, billigast, mest spelat eller efter namn, nu även i telefonen. (4.0.1)
+- **Vad det ger:** sidan säger hur många märken, och ungefär hur mycket pengar, nästa Steam-nivå kräver och hur många XP alla öppna set ger tillsammans. Kompletta set och kort som fortfarande kan falla gratis räknas för sig. (4.0.1)
 
 ## Osynlig för vänner (3.2.9)
 

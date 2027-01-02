@@ -339,6 +339,9 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Allemaal, niet alleen de eerste tien:** de pc leest nu stap voor stap de prijzen van alle passende sets, of de telefoon nu open is of niet. Hij vraagt langzaam genoeg voor Steam, dus een lange lijst duurt een paar uur. Na een herstart gaat hij verder waar hij was gebleven. (3.9.8)
 - **Een oude prijs blijft zichtbaar, met datum:** eerder verdween die na zes uur en werd het weer ‘prijs onbekend’. Het mandje wordt nog steeds nooit met oude prijzen gevuld; de pc vraagt het eerst opnieuw aan Steam. (3.9.8)
 - **Je ziet hoe ver het is:** pc en telefoon tonen bijvoorbeeld ‘120 van 507’ en zeggen waarom een prijs nog ontbreekt. (3.9.8)
+- **Eerst afmaken wat begonnen is:** de lijst toont nu alleen wat de volgende badge van elke set nog mist, dus 22 kaarten per set worden een handvol. De telling tot het gekozen badgelevel is één tik verwijderd. (4.0.1)
+- **Sorteren zoals jij wilt:** minste ontbrekende kaarten, goedkoopste, meest gespeeld of op naam, nu ook op de telefoon. (4.0.1)
+- **Wat het oplevert:** de pagina zegt hoeveel badges, en ongeveer hoeveel geld, het volgende Steam-level kost en hoeveel XP alle open sets samen geven. Volledige sets en kaarten die nog gratis kunnen vallen, worden apart geteld. (4.0.1)
 
 ## Onzichtbaar voor vrienden (3.2.9)
 

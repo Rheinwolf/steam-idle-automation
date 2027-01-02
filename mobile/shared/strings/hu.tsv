@@ -793,6 +793,23 @@ buy_all_rest	Leállítva. A(z) „%s” gombbal folytatódik.
 buy_state_soon	még beolvasásra vár
 buy_state_failed	a Steam nem válaszolt
 buy_state_from	ár ekkorról: %s
+buy_goal	Cél:
+buy_goal_hint	A „minden szett befejezése egyszer” csak azt mutatja, ami a szett következő kitűzőjéhez hiányzik, így a lista rövid és olcsó marad. A „választott kitűzőszintig” egyszerre számolja az összes szint kártyáit.
+buy_goal_set	minden szett befejezése egyszer
+buy_goal_level	a választott kitűzőszintig
+buy_order	Mely szettek jöjjenek előbb:
+buy_order_fewest	legkevesebb hiányzó kártya
+buy_order_cheap	legolcsóbb
+buy_order_name	név szerint
+buy_gain_next	Következő Steam-szint: %1$s. Még %2$s XP kell. Szükséges kitűzők: %3$s, kártyák nagyjából %4$s.
+buy_gain_next_open	Következő Steam-szint: %1$s. Még %2$s XP kell. Szükséges kitűzők: %3$s. Ehhez még nincs teljes ár.
+buy_gain_all	Szettek összesen: %1$s. Együtt +%2$s XP-t adnak nagyjából ennyiért: %3$s.
+buy_gain_reach	Ezzel eléred ezt a szintet: %s.
+buy_gain_open	Még ár nélkül: %s.
+buy_gain_short	Olyan kártyával, amelyet most senki sem árul: %s.
+buy_gain_made	Már teljes: %1$s. Ezek a kitűzők +%2$s XP-t adnak vásárlás nélkül.
+buy_gain_drops	Ingyen még megszerezhető kártyák: %1$s. Játékok, amelyekből esnek: %2$s.
+buy_gain_full	Szerencsével ennyi szett lesz kész: %1$s (+%2$s XP).
 buy_err_login	A Steam Közösség nem látja a bejelentkezésedet. Jelentkezz be újra a Free Packages lapon.
 buy_err_limit	A Steam szerint: túl sok kérés. Próbáld újra később.
 buy_err_offline	Nincs kapcsolat a Steammel.
@@ -803,6 +820,7 @@ buy_waiting	A Steam szerint: túl sok kérés. %s perc várakozás, aztán folyt
 buy_loading	A Steam megkérdezése …
 buy_level	Szint
 buy_foil	Fóliás kártya
+buy_order_played	a legtöbbet játszott elöl
 fc_title	Összehasonlítás barátokkal
 fc_view_friends	Barátok
 fc_view_games	Játékról játékra

@@ -122,7 +122,7 @@ class DeskTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.addCleanup(cache_store.close_all)
         self.path, self.steam, self.now = Path(tmp.name) / cb.DOC_FILE, Fake(), 1_000_000.0
-        self.s = cfg.Settings(buy_pause=1)
+        self.s = cfg.Settings(buy_pause=1, buy_goal="level")
         self.games = [SimpleNamespace(appid=10, playtime_minutes=600), SimpleNamespace(appid=20, playtime_minutes=30)]
         self.desk = self.open()
 
@@ -186,6 +186,68 @@ class DeskTests(unittest.TestCase):
         self.s.buy_foil = True
         self.ask("10f")
         self.assertEqual(self.desk.chosen(["10f"])[0].pieces, 5)
+
+    # -- v4.0.1: finish the sets once, and what that is good for
+    def test_finish_each_set_once(self):
+        self.s.buy_goal = "set"
+        self.ask("10")
+        row, = self.desk.chosen(["10"])
+        self.assertEqual(([n.count for n in row.needs], row.target, row.xp), ([0] * 5 + [1] * 5, 1, 100))
+        self.assertEqual(len(self.steam.asked), 2 + 5, "only the five missing cards are asked for")
+        self.assertEqual(self.desk.chosen(["10"], goal="level")[0].pieces, 45)
+        self.assertFalse(self.desk.chosen(["10"], goal="level")[0].ready)
+        self.s.buy_level = 3
+        self.assertEqual([r.key for r in self.desk.rows()], ["10"], "set 20 is at level 3 already")
+
+    def test_the_round_reads_enough_for_both(self):
+        self.s.buy_goal = "set"
+        self.load()
+        self.assertEqual([r.target for r in self.desk.wanted()], [5, 5])
+        for key in ("10", "20"):
+            self.desk._read_set(key, 0, self.desk.young, self.desk._patient, self.desk._save)
+        self.assertTrue(all(r.ready for goal in cb.GOALS for r in self.desk.rows(goal=goal)))
+
+    def test_a_complete_set_needs_nothing(self):
+        self.s.buy_goal = "set"
+        self.steam.list.append(mk.Badge(50, "Full", False, 1, 0, 6, ready=True))
+        self.load()
+        self.assertNotIn("50", self.keys())
+        g = self.desk.gain(self.desk.rows())
+        self.assertEqual((g["sets"], g["xp"], g["made"], g["made_xp"], g["open"]), (3, 300, 1, 100, 2))
+        self.assertIn("50", [r.key for r in self.desk.rows(goal="level")])
+        g = self.desk.gain(self.desk.rows(goal="level"), goal="level")
+        self.assertEqual((g["sets"], g["xp"], g["made"]), (3, 500 + 200 + 400, 1))
+
+    def test_what_still_drops_for_free(self):
+        self.load()
+        g = self.desk.gain(self.desk.rows())
+        self.assertEqual([g[k] for k in ("cards", "games", "full", "full_xp")], [2, 1, 1, 100])
+        self.steam.list[1] = mk.Badge(20, "Twenty", False, 3, 1, 4, drops=2)        # two drops cannot be three cards
+        self.load()
+        g = self.desk.gain(self.desk.rows())
+        self.assertEqual([g[k] for k in ("cards", "games", "full")], [2, 1, 0])
+        self.s.hidden_games = [20]
+        self.assertEqual(self.desk.gain(self.desk.rows())["cards"], 0)
+
+    def test_an_empty_page_is_not_a_complete_set(self):
+        self.steam.cards["20"] = ([], (), 3)
+        self.ask("20")
+        self.assertEqual(self.desk.gain(self.desk.rows())["made"], 0)
+
+    def test_a_phone_looks_at_it_in_its_own_way(self):
+        self.ask("10", "20")
+        out = self.desk.answer({"goal": "set", "order": "name"})
+        self.assertEqual((out["goal"], out["order"], out["level"]), ("set", "name", 5))
+        self.assertEqual([(r["key"], r["target"], r["need"], r["xp"]) for r in out["items"]], [("10", 1, 5, 100), ("20", 4, 1, 100)])
+        self.assertEqual((out["gain"]["xp"], out["gain"]["cost"]), (200, 60))
+        self.assertEqual((self.s.buy_goal, self.s.buy_order), ("level", "fewest"), "the settings of the PC stay")
+        cart = self.desk.change({"do": "cart", "keys": ["10"], "goal": "set"})
+        self.assertEqual(sum(p["pieces"] for p in cart["pages"]), 5)
+        self.assertEqual(sum(p["pieces"] for p in self.desk.change({"do": "cart", "keys": ["10"]})["pages"]), 45)
+        out = self.desk.answer({"goal": "x", "order": "../"})
+        self.assertEqual((out["goal"], out["order"]), ("level", "fewest"))
+        self.assertTrue(self.desk.change({"do": "cart", "goal": ["a"], "order": {}})["ok"])
+        self.assertNotIn("gain", self.desk.answer({"key": "10"}))
 
     def test_money_limits(self):
         self.ask("10", "20")
@@ -317,6 +379,13 @@ class DeskTests(unittest.TestCase):
         self.assertEqual((seat.get(), seat.answer({})["login"], seat.change({"do": "load"})["error"], seat.running), (None, False, "login", False))
         self.assertEqual(set(cb.NO_LOGIN), set(self.desk.answer({})))
         seat = cb.Seat(lambda: self.s, tuple, lambda: self.path, lambda _s: self.steam)
+        woken: list[bool] = []
+        seat.level = SimpleNamespace(soon=lambda: woken.append(True), with_more=lambda _place, xp: {"level": 9, "more": xp})
+        self.assertNotIn("steam", seat.answer({"open": "1"}), "this phone may not see the level")
+        seat.get().join()
+        self.assertEqual((seat.answer({"open": "1", "xp": "1"})["steam"], woken), ({"level": 9, "more": 700}, [True]))
+        seat.level.with_more = lambda _place, _xp: None
+        self.assertNotIn("steam", seat.answer({"xp": "1"}))
         first = seat.get()
         self.s.free_sessionid = "new"
         self.assertIs(seat.get(), first)
@@ -340,6 +409,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual((ask("POST", "", {"do": "stop"})[0], ask("POST", "", {"do": "nothing"})[0]), (200, 400))
         self.assertEqual(call(port, "GET", "/api/v1/buy")[0], 401)
         self.assertIn("buy", rs.CAPABILITIES)
+        ask("GET", "?xp=1&goal=set&order=cheap")
+        self.assertEqual((asked[-1]["xp"], asked[-1]["goal"], asked[-1]["order"]), ("", "set", "cheap"), "a phone cannot give itself the right")
         with mock.patch.object(rs.ph, "may", lambda _role, right: right != ph.CONTROL):        # a phone that may only look
             self.assertEqual((ask("GET", "?open=1")[0], asked[-1]["open"]), (200, ""))
             for body in ({"do": "load"}, {"do": "cart"}, {}):

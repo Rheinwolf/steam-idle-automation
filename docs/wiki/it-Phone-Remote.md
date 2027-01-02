@@ -339,6 +339,9 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Tutti, non solo i primi dieci:** ora il PC legge poco a poco i prezzi di tutti i set adatti, che il telefono sia aperto o no. Interroga Steam abbastanza lentamente, quindi una lista lunga richiede alcune ore. Dopo un riavvio riprende da dove si era fermato. (3.9.8)
 - **Un vecchio prezzo resta visibile, con la data:** prima spariva dopo sei ore e tornava «prezzo sconosciuto». Il carrello continua a non essere mai riempito con prezzi vecchi: prima il PC chiede di nuovo a Steam. (3.9.8)
 - **Vedi a che punto è:** PC e telefono mostrano per esempio «120 di 507» e dicono perché un prezzo manca ancora. (3.9.8)
+- **Prima si finisce ciò che è iniziato:** ora la lista mostra solo ciò che manca alla prossima medaglia di ogni set, così 22 carte per set diventano una manciata. Il conto fino al livello di medaglia scelto è a un tocco di distanza. (4.0.1)
+- **Ordina come vuoi:** meno carte mancanti, più economici, più giocati o per nome, ora anche sul telefono. (4.0.1)
+- **Che cosa porta:** la pagina dice quante medaglie, e circa quanto denaro, servono per il prossimo livello di Steam e quanti XP danno insieme tutti i set aperti. I set completi e le carte che possono ancora arrivare gratis sono contati a parte. (4.0.1)
 
 ## Invisibile agli amici (3.2.9)
 

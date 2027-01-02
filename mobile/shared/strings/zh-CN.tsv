@@ -793,6 +793,23 @@ buy_all_rest	已停止。按“%s”继续。
 buy_state_soon	尚待读取
 buy_state_failed	Steam 没有回答
 buy_state_from	%s 的价格
+buy_goal	目标：
+buy_goal_hint	“每套各完成一次”只显示该套组下一枚徽章还缺什么，列表更短也更便宜。“直到所选徽章等级”会一次算出所有等级需要的卡牌。
+buy_goal_set	每套各完成一次
+buy_goal_level	直到所选徽章等级
+buy_order	优先选择的套组：
+buy_order_fewest	缺少的卡牌最少
+buy_order_cheap	最便宜
+buy_order_name	按名称
+buy_gain_next	下一个 Steam 等级 %1$s：还差 %2$s XP。需要徽章：%3$s，卡牌约 %4$s。
+buy_gain_next_open	下一个 Steam 等级 %1$s：还差 %2$s XP。需要徽章：%3$s。目前还没有完整的价格。
+buy_gain_all	套组总数：%1$s。全部完成可得 +%2$s XP，约需 %3$s。
+buy_gain_reach	完成后为 %s 级。
+buy_gain_open	尚无价格：%s。
+buy_gain_short	含有目前无人出售的卡牌：%s。
+buy_gain_made	已经集齐：%1$s。合成这些徽章可得 +%2$s XP，无需购买。
+buy_gain_drops	仍可免费掉落的卡牌：%1$s。会掉落的游戏：%2$s。
+buy_gain_full	运气好的话可集齐的套组：%1$s（+%2$s XP）。
 buy_err_login	Steam 社区未识别你的登录。请在“免费包”标签页重新登录。
 buy_err_limit	Steam 提示：请求过多。请稍后再试。
 buy_err_offline	无法连接 Steam。
@@ -803,6 +820,7 @@ buy_waiting	Steam 提示：请求过多。等待 %s 分钟后继续。
 buy_loading	正在询问 Steam …
 buy_level	等级
 buy_foil	闪亮卡牌
+buy_order_played	游玩最多的优先
 fc_title	与好友比较
 fc_view_friends	好友
 fc_view_games	逐个游戏

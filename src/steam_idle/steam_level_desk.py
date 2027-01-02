@@ -164,6 +164,10 @@ class LevelDesk:
 
         self._run(work, False)
 
+    def soon(self) -> None:
+        """``wake(True)`` for any thread."""
+        self.post(lambda: self.wake(True))
+
     def start(self, manual: bool = True) -> bool:
         """Ask Steam now, also while the automatic look is off."""
         if self.running or self.blocked():
@@ -283,6 +287,16 @@ class LevelDesk:
         """The way to the goal, without the hidden games of this place. Any thread."""
         s = self._settings()
         return sl.make_plan(self.view.now, self.goal(wanted), self.deck(), sl.options_from(s), hidden_games.gone(s, place), mk.app_ids(cb.options_from(s)["buy_skip_games"]))
+
+    def with_more(self, place: str, xp: int) -> Optional[dict[str, Any]]:
+        """v4.0.1, for the list of missing cards: where the level is, the way to the next one, and where so many XP more would end.
+        ``None`` = the level is not known, or the cards are somebody else's. Any thread."""
+        view = self.view
+        if not view.at or self.deck() is None:
+            return None
+        now, plan = view.now, self.plan(place, view.now.level + 1)
+        return {"level": now.level, "xp": now.xp, "next": plan.goal, "left": plan.need_xp, "badges": plan.need,
+                "cost": plan.cost if plan.short <= 0 else None, "reaches": max(now.level, sl.level_at(now.xp + xp))}
 
     def rare(self, place: str) -> str:
         """The name of the game whose badge the fewest people have, "" = none or hidden."""

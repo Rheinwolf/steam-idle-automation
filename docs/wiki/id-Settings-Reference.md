@@ -970,6 +970,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `swap_hours` | 12 | Tukar kartu – Kartu teman dianggap terbaru selama sekian jam (2.6.5) |
 | `swap_people` | [] | Tukar kartu – Tambah orang (2.6.5) |
 | `swap_hidden` | [] | Tukar kartu – Jangan pernah tanya orang ini (2.6.5) |
+| `buy_goal` | `set` | Beli kartu yang kurang – Tujuan: `set` = selesaikan setiap set satu kali / `level` = sampai level lencana yang dipilih (4.0.1) |
 | `buy_level` | 5 | Beli kartu yang kurang – Kumpulkan kartu sampai level lencana ini [1–5] (3.2.7) |
 | `buy_foil` | mati | Beli kartu yang kurang – Juga lencana foil (mahal) (3.2.7) |
 | `buy_min_have` | 1 | Beli kartu yang kurang – Hanya set dengan minimal sekian kartu berbeda (0 = juga set yang belum dimulai) [0–20] (3.2.7) |

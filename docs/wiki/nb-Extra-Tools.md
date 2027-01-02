@@ -85,6 +85,9 @@ Regner ut hvor mange av hvert kort du fortsatt trenger til merkenivået du har v
 - **Alle, ikke bare de ti første:** PC-en leser nå litt etter litt prisene på alle sett som passer, enten telefonen er åpen eller ikke. Den spør sakte nok for Steam, så en lang liste tar noen timer. Etter en omstart fortsetter den der den slapp. (3.9.8)
 - **En gammel pris blir stående, med dato:** før forsvant den etter seks timer og ble «ukjent pris» igjen. Kurven fylles fortsatt aldri etter gamle priser; PC-en spør Steam på nytt først. (3.9.8)
 - **Du ser hvor langt den er:** PC og telefon viser for eksempel «120 av 507» og sier hvorfor en pris fortsatt mangler. (3.9.8)
+- **Først det som er påbegynt:** listen viser nå bare hva det neste merket i hvert sett mangler, så 22 kort per sett blir en håndfull. Utregningen opp til valgt merkenivå er ett trykk unna. (4.0.1)
+- **Sorter som du vil:** færrest manglende kort, billigst, mest spilt eller etter navn, nå også på telefonen. (4.0.1)
+- **Hva det gir:** siden sier hvor mange merker, og omtrent hvor mye penger, det neste Steam-nivået krever, og hvor mange XP alle åpne sett gir til sammen. Komplette sett og kort som fortsatt kan falle gratis, telles for seg. (4.0.1)
 
 ## 🏅 Steam-nivået ditt og den billigste veien opp (3.3.5)
 

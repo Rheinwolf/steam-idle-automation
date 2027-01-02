@@ -4,6 +4,14 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.1] – 2027-01-02
+
+### Adăugat – Cumpără cartonașele lipsă: termină seturile începute și vezi ce aduc pentru nivelul tău Steam
+- **Întâi ce este deja început:** lista arată acum doar ce îi lipsește următoarei insigne din fiecare set, așa că din 22 de cartonașe pe set rămân doar câteva. Calculul până la nivelul de insignă ales este la o atingere distanță.
+- **Sortează cum vrei:** cele mai puține cartonașe lipsă, cele mai ieftine, cele mai jucate sau după nume, acum și pe telefon.
+- **Ce aduce:** pagina spune câte insigne și cam câți bani cere următorul nivel Steam și câte XP dau împreună toate seturile deschise. Seturile complete și cartonașele care mai pot pica gratuit sunt numărate separat.
+- **Teste:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Adăugat – Nod viu în prezentarea generală

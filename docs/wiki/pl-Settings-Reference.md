@@ -970,6 +970,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `swap_hours` | 12 | Wymiana kart – Karty znajomych są aktualne przez tyle godzin (2.6.5) |
 | `swap_people` | [] | Wymiana kart – Dodaj osobę (2.6.5) |
 | `swap_hidden` | [] | Wymiana kart – Nigdy nie pytaj tej osoby (2.6.5) |
+| `buy_goal` | `set` | Kup brakujące karty – Cel: `set` = ukończ każdy zestaw raz / `level` = do wybranego poziomu odznaki (4.0.1) |
 | `buy_level` | 5 | Kup brakujące karty – Zbieraj karty do tego poziomu odznaki [1–5] (3.2.7) |
 | `buy_foil` | wył. | Kup brakujące karty – Także odznaki foliowane (drogie) (3.2.7) |
 | `buy_min_have` | 1 | Kup brakujące karty – Tylko zestawy z co najmniej tyloma różnymi kartami (0 = także nigdy nierozpoczęte) [0–20] (3.2.7) |

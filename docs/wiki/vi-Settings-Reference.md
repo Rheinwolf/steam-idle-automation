@@ -970,6 +970,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `swap_hours` | 12 | Trao đổi thẻ – Thẻ của bạn bè được coi là còn mới trong ngần này giờ (2.6.5) |
 | `swap_people` | [] | Trao đổi thẻ – Thêm người (2.6.5) |
 | `swap_hidden` | [] | Trao đổi thẻ – Không bao giờ hỏi người này (2.6.5) |
+| `buy_goal` | `set` | Mua thẻ còn thiếu – Mục tiêu: `set` = hoàn thành mỗi bộ một lần / `level` = đến cấp huy hiệu đã chọn (4.0.1) |
 | `buy_level` | 5 | Mua thẻ còn thiếu – Gom thẻ đến cấp huy hiệu này [1–5] (3.2.7) |
 | `buy_foil` | tắt | Mua thẻ còn thiếu – Cả huy hiệu foil (đắt) (3.2.7) |
 | `buy_min_have` | 1 | Mua thẻ còn thiếu – Chỉ bộ đã có ít nhất chừng này thẻ khác nhau (0 = cả bộ chưa bắt đầu) [0–20] (3.2.7) |

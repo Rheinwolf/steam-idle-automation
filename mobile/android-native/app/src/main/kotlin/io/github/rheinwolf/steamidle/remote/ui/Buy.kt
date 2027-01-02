@@ -2,9 +2,11 @@
 
 package io.github.rheinwolf.steamidle.remote.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,6 +19,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -64,16 +67,20 @@ private class Sets(private val m: AppModel, private val key: String) {
     var round by mutableIntStateOf(0); private set
     /** every set that was on the screen once, for the sum of the ticked ones */
     val seen = HashMap<String, BuySet>()
-    private var asked = ""
-    private var shown: String? = null
+    /** the words, the goal and the order of a question */
+    private var asked: Pair<String, Pair<String, String>>? = null
+    private var shown: Pair<String, Pair<String, String>>? = null
     private var opened = false
 
     suspend fun load(words: String, offset: Int = 0): BuyList? {
-        asked = words
-        val same = shown == words
+        val wish = words to (m.buyGoal to m.buyOrder)
+        asked = wish
+        val same = shown == wish
         val got = m.buy(words, offset, if (offset == 0 && same) items.size.coerceIn(50, 200) else 50, key, !opened) ?: return null
-        if (asked != words) return null // something else is wanted by now
-        opened = true; shown = words
+        if (asked != wish) return null // something else is wanted by now
+        opened = true
+        if (shown?.second?.first != m.buyGoal) seen.clear() // those numbers were for another goal
+        shown = wish
         got.items.forEach { seen[it.key] = it }
         items = joined(if (same) items else emptyList(), got.items, offset, got.rows) { it.key }
         page = got
@@ -81,9 +88,9 @@ private class Sets(private val m: AppModel, private val key: String) {
     }
 
     /** see [BuyList.whole] */
-    val whole get() = page?.whole(shown.orEmpty(), items)
+    val whole get() = page?.whole(shown?.first.orEmpty(), items)
 
-    suspend fun more() { val words = shown ?: return; if (words == asked && items.size < (page?.rows ?: 0)) load(words, items.size) }
+    suspend fun more() { val wish = shown ?: return; if (wish == asked && items.size < (page?.rows ?: 0)) load(wish.first, items.size) }
     suspend fun tell(what: String, keys: List<String>? = null) { if (m.buyDo(what, keys) != null) round++ }
 }
 
@@ -92,7 +99,7 @@ private class Sets(private val m: AppModel, private val key: String) {
 private fun asking(m: AppModel, words: String = "", key: String = ""): Sets {
     val sets = remember(m.openId, key) { Sets(m, key) }
     val owner = LocalLifecycleOwner.current
-    LaunchedEffect(sets, words, sets.round, m.buyOn, m.basketBusy, m.basketAt) {
+    LaunchedEffect(sets, words, sets.round, m.buyOn, m.basketBusy, m.basketAt, m.buyGoal, m.buyOrder) {
         if (m.buyOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (words.isNotEmpty()) delay(250) // still typing
             val pulse = Pulse()
@@ -129,6 +136,35 @@ private fun roundText(r: BuyRound): String? {
             "off" -> t("buy_all_off"); "rest" -> t("buy_all_rest", t("buy_prices")); else -> null
         },
     ).joinToString(" ")
+}
+
+/** v4.0.1: the way to the next Steam level, what the whole list would bring, and what comes for nothing. */
+private fun gainLines(p: BuyList): List<String> {
+    val g = p.gain ?: return emptyList(); val s = p.steam
+    return listOfNotNull(
+        if (s == null) null else if (s.cents == null) t("buy_gain_next_open", number(s.next), number(s.left), number(s.badges))
+        else t("buy_gain_next", number(s.next), number(s.left), number(s.badges), price(s.cents, p.currency)),
+        if (g.sets == 0) null else listOfNotNull(
+            // a part of the prices is not the price
+            t("buy_gain_all", number(g.sets), number(g.xp), if (g.open == 0) price(g.cents, p.currency) else if (g.cents > 0) price(g.cents, p.currency) + " + ?" else "?"),
+            if (s != null && s.reaches > s.level) t("buy_gain_reach", number(s.reaches)) else null,
+            if (g.open > 0) t("buy_gain_open", number(g.open)) else null,
+            if (g.short > 0) t("buy_gain_short", number(g.short)) else null,
+        ).joinToString(" "),
+        if (g.made > 0) t("buy_gain_made", number(g.made), number(g.madeXp)) else null,
+        if (g.cards == 0) null else listOfNotNull(
+            t("buy_gain_drops", number(g.cards), number(g.games)), if (g.full > 0) t("buy_gain_full", number(g.full), number(g.fullXp)) else null,
+        ).joinToString(" "),
+    )
+}
+
+/** What the list is for and what comes first. Only this phone sees it so, the options of the PC stay as they are. */
+@Composable
+private fun Views(m: AppModel, p: BuyList) {
+    @Composable fun line(keys: List<String>, chosen: String, name: (String) -> String, pick: (String) -> Unit) =
+        Row(Modifier.horizontalScroll(rememberScrollState()).then(side), Arrangement.spacedBy(8.dp)) { for (key in keys) FilterChip(key == chosen, { pick(key) }, { Text(name(key)) }) }
+    line(BuyList.GOALS, m.buyGoal.ifEmpty { p.goal }, { t("buy_goal_$it") }) { m.viewBuy(goal = it) }
+    line(BuyList.ORDERS, m.buyOrder.ifEmpty { p.order }, { t("buy_order_$it") }) { m.viewBuy(order = it) }
 }
 
 /** The basket: ticked sets, one set, or the PC's suggestion. Once a page is open, the next one. */
@@ -173,6 +209,7 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
     Sure(m, go)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
         item { Column(side.padding(bottom = 12.dp)) { Search(words, t("fc_search")) { words = it } } }
+        if (p != null && p.goal.isNotEmpty()) item { Column(Modifier.padding(bottom = 12.dp)) { Views(m, p) } }
         item {
             Rows(modifier = side.padding(bottom = 12.dp)) {
                 if (p == null) return@Rows note(t("buy_loading"))
@@ -182,6 +219,8 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 if (mine.isNotEmpty()) note(t("buy_picked", number(mine.size), pieces(mine.sum { it?.need }), price(mine.sum { it?.cents }, p.currency)))
                 else if (p.sets > 0) note(t("buy_sum", number(p.sets), number(p.suggest.sets), pieces(p.suggest.pieces), price(p.suggest.cents, p.currency)))
                 else if (!p.busy && p.error.isEmpty()) note(t(if (p.at == 0L) "buy_never" else if (!p.library) "buy_library" else "buy_none"))
+                gainLines(p).let { all -> if (all.isNotEmpty()) free { all.forEach { Note(it) } } }
+                if (p.steam != null && m.levelOn) row(t("sl_title"), icon = R.drawable.ic_trophy) { open(Page.Level) }
                 if (!m.mayBuy || p.error == "login") return@Rows
                 basket(m, p, ticked.ifEmpty { null }, p.sets > 0, go)
                 if (p.busy || m.basketBusy || p.round.alive) row(t("stop"), icon = R.drawable.ic_stop, end = 0) { m.dropBasket(); scope.launch { sets.tell("stop") } }
@@ -195,7 +234,7 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             SetRow(r, p, i, sets.items.size, if (m.mayBuy) r.key in ticked else null, { on -> ticked = if (on) ticked + r.key else ticked - r.key }) { open(Page.BuyOne(r.key, r.name)) }
             if (i >= sets.items.size - 5) LaunchedEffect(sets.items.size) { sets.more() }
         }
-        item { Column(side.padding(top = 12.dp), Arrangement.spacedBy(8.dp)) { Note(t("buy_hint")); Note(t("buy_note")) } }
+        item { Column(side.padding(top = 12.dp), Arrangement.spacedBy(8.dp)) { Note(t("buy_hint")); if (p != null && p.goal.isNotEmpty()) Note(t("buy_goal_hint")); Note(t("buy_note")) } }
     }
 }
 
@@ -214,7 +253,7 @@ private fun stateOf(r: BuySet, round: BuyRound) = when {
 private fun SetRow(r: BuySet, p: BuyList, index: Int, count: Int, ticked: Boolean?, tick: (Boolean) -> Unit, open: () -> Unit) = SegmentedListItem(
     onClick = open, shapes = ListItemDefaults.segmentedShapes(index, count), modifier = side, colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     leadingContent = { if (ticked == null) Art(small(r.appid), r.name, Modifier.width(80.dp).height(38.dp).clip(MaterialTheme.shapes.medium)) else Checkbox(ticked, tick) },
-    supportingContent = { Text(listOfNotNull("${r.have} / ${r.total}", r.hours?.let(::shortTime), if (r.foil) t("buy_foil") else null, stateOf(r, p.round)).joinToString(" · ")) },
+    supportingContent = { Text(listOfNotNull("${r.have} / ${r.total}", r.hours?.let(::shortTime), if (r.foil) t("buy_foil") else null, if (r.xp > 0) "+${number(r.xp)} XP" else null, stateOf(r, p.round)).joinToString(" · ")) },
     trailingContent = {
         Column(horizontalAlignment = Alignment.End) {
             Text(price(r.cents, p.currency), style = MaterialTheme.typography.titleMedium)
@@ -240,6 +279,7 @@ fun BuyOnePage(m: AppModel, key: String, padding: PaddingValues, open: (Page) ->
                     Fact(t("buy_level"), "${r.level} → ${r.target}")
                     Fact(t("buy_col_need"), pieces(r.need))
                     Fact(t("buy_col_cost"), price(r.cents, p.currency))
+                    if (r.xp > 0) Fact("XP", "+${number(r.xp)}")
                     Note(stateOf(r, p.round))
                 }
                 if (m.mayBuy) {

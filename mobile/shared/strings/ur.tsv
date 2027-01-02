@@ -793,6 +793,23 @@ buy_all_rest	روک دیا گیا۔ ”%s“ سے سلسلہ آگے بڑھے گ�
 buy_state_soon	ابھی پڑھا جانا باقی
 buy_state_failed	Steam سے جواب نہیں ملا
 buy_state_from	%s کی قیمت
+buy_goal	ہدف:
+buy_goal_hint	”ہر سیٹ ایک بار مکمل کریں“ صرف یہ دکھاتا ہے کہ سیٹ کے اگلے بیج میں کیا باقی ہے، اس لیے فہرست مختصر اور سستی رہتی ہے۔ ”منتخب بیج لیول تک“ تمام لیولز کے کارڈز ایک ساتھ گنتا ہے۔
+buy_goal_set	ہر سیٹ ایک بار مکمل کریں
+buy_goal_level	منتخب بیج لیول تک
+buy_order	کون سے سیٹ پہلے آئیں:
+buy_order_fewest	سب سے کم باقی کارڈز
+buy_order_cheap	سب سے سستے
+buy_order_name	نام کے لحاظ سے
+buy_gain_next	اگلا Steam لیول %1$s: %2$s XP باقی۔ درکار بیج: %3$s، کارڈز تقریباً %4$s کے۔
+buy_gain_next_open	اگلا Steam لیول %1$s: %2$s XP باقی۔ درکار بیج: %3$s۔ اس کی پوری قیمت ابھی معلوم نہیں۔
+buy_gain_all	کل سیٹ: %1$s۔ سب مل کر تقریباً %3$s میں +%2$s XP دیتے ہیں۔
+buy_gain_reach	اس سے لیول %s بنتا ہے۔
+buy_gain_open	ابھی بغیر قیمت: %s۔
+buy_gain_short	ایسے کارڈ والے جو ابھی کوئی نہیں بیچ رہا: %s۔
+buy_gain_made	پہلے سے مکمل: %1$s۔ یہ بیج کچھ خریدے بغیر +%2$s XP دیتے ہیں۔
+buy_gain_drops	کارڈز جو اب بھی مفت مل سکتے ہیں: %1$s۔ انہیں دینے والی گیمز: %2$s۔
+buy_gain_full	قسمت اچھی ہو تو اتنے سیٹ مکمل ہوں گے: %1$s (+%2$s XP)۔
 buy_err_login	Steam Community کو آپ کا لاگ ان نظر نہیں آتا۔ Free Packages ٹیب میں پھر لاگ ان کریں۔
 buy_err_limit	Steam کہتا ہے: بہت زیادہ درخواستیں۔ براہِ کرم بعد میں پھر کوشش کریں۔
 buy_err_offline	Steam سے رابطہ نہیں۔
@@ -803,6 +820,7 @@ buy_waiting	Steam کہتا ہے: بہت زیادہ درخواستیں۔ %s min �
 buy_loading	Steam سے پوچھا جا رہا ہے …
 buy_level	لیول
 buy_foil	فوائل کارڈ
+buy_order_played	سب سے زیادہ کھیلی ہوئی پہلے
 fc_title	دوستوں سے موازنہ
 fc_view_friends	دوست
 fc_view_games	گیم بہ گیم

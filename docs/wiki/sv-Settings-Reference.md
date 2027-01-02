@@ -970,6 +970,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `swap_hours` | 12 | Byt kort – Vänners kort räknas som aktuella i så många timmar (2.6.5) |
 | `swap_people` | [] | Byt kort – Lägg till person (2.6.5) |
 | `swap_hidden` | [] | Byt kort – Fråga aldrig den här personen (2.6.5) |
+| `buy_goal` | `set` | Köp kort som saknas – Mål: `set` = gör klart varje set en gång / `level` = upp till vald märkesnivå (4.0.1) |
 | `buy_level` | 5 | Köp kort som saknas – Samla kort upp till den här märkesnivån [1–5] (3.2.7) |
 | `buy_foil` | av | Köp kort som saknas – Även foliemärken (dyrt) (3.2.7) |
 | `buy_min_have` | 1 | Köp kort som saknas – Bara set med minst så här många olika kort (0 = även set du aldrig börjat på) [0–20] (3.2.7) |

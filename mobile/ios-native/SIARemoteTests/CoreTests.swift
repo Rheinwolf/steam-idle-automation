@@ -1417,6 +1417,7 @@ final class CoreTests: XCTestCase {
     func testMissingCards() {
         XCTAssertEqual(BuyList.query(words: " a&b ", offset: 50, limit: 20, key: "", opened: true), "offset=50&limit=20&q=a%26b&open=1")
         XCTAssertEqual(BuyList.query(words: "a", offset: 50, limit: 20, key: "620f", opened: false), "key=620f")
+        XCTAssertEqual(BuyList.query(words: "", offset: 0, limit: 50, key: "", opened: false, goal: "set", order: "cheap"), "offset=0&limit=50&goal=set&order=cheap")
         let sets: [JSON] = [["key": "10", "appid": 10, "name": "A", "target": 5, "have": 5, "total": 10, "hours": 1.5, "need": 45, "cost": 230, "take": true], ["key": "20f", "need": NSNull(), "cost": NSNull()]]
         let p = BuyList(["job": "", "error": "boom", "suggest": ["sets": 1, "pieces": NSNull(), "cost": NSNull()] as JSON, "items": sets])
         XCTAssertEqual(p.error, "unknown"); XCTAssertEqual(p.currency, "EUR"); XCTAssertFalse(p.busy); XCTAssertEqual(p.suggest.sets, 1); XCTAssertNil(p.suggest.pieces); XCTAssertNil(p.suggest.cents)
@@ -1458,7 +1459,9 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(ping.canBuy); XCTAssertEqual(p.sets, p.items.count); XCTAssertEqual(p.suggest.sets, p.items.filter(\.take).count)
         let found = p.items.first { $0.level == 0 && $0.have == 5 && $0.total == 10 }
         let row = try XCTUnwrap(found)
-        XCTAssertEqual(row.need, 5 * 5 + 5 * 4) // five of the missing ones, four of the others
+        XCTAssertEqual(row.need, 5) // v4.0.1: only what the next badge lacks
+        let all = try await api.buy(goal: "level"), whole = all.items.first { $0.key == row.key }
+        XCTAssertEqual(whole?.need, 5 * 5 + 5 * 4); XCTAssertEqual([row.xp, whole?.xp], [100, 500]) // five of the missing ones, four of the others
         let one = try await api.buy(key: row.key)
         XCTAssertEqual(one.set, row); XCTAssertEqual(one.cards.reduce(0) { $0 + $1.need }, row.need); XCTAssertEqual(one.cards.reduce(0) { $0 + ($1.cents ?? 0) }, row.cents)
         let same = try await api.buy(words: row.name.lowercased())
@@ -1478,6 +1481,32 @@ final class CoreTests: XCTestCase {
         _ = try await api.buyDo("round")
         let again = try await api.buy()
         XCTAssertEqual(again.round.state, "run")
+    }
+
+    /// v4.0.1: what the list is for, what it brings, and the way to the next Steam level. An older PC says nothing of it.
+    func testWhatMissingCardsBring() {
+        let gain: JSON = ["sets": 3, "xp": 300, "cost": 60, "open": 1, "short": 2, "made": 1, "made_xp": 100, "cards": 4, "games": 2, "full": 1, "full_xp": 100]
+        let steam: JSON = ["level": 57, "xp": 17340, "next": 58, "left": 1460, "badges": 15, "cost": NSNull(), "reaches": 58], sets: [JSON] = [["key": "10", "xp": 100]]
+        let p = BuyList(["goal": "set", "order": "cheap", "items": sets, "gain": gain, "steam": steam])
+        XCTAssertEqual([p.goal, p.order], ["set", "cheap"]); XCTAssertEqual(p.items[0].xp, 100)
+        XCTAssertEqual(p.gain, BuyGain(gain)); XCTAssertEqual([p.gain?.cents, p.gain?.madeXp, p.gain?.fullXp], [60, 100, 100])
+        XCTAssertEqual(p.steam, BuySteam(steam)); XCTAssertNil(p.steam?.cents); XCTAssertEqual([p.steam?.next, p.steam?.left, p.steam?.reaches], [58, 1460, 58])
+        let old = BuyList([:]); XCTAssertEqual(old.goal, ""); XCTAssertNil(old.gain); XCTAssertNil(old.steam)
+    }
+
+    /// v4.0.1: the goal, the order, the XP of all sets and the way to the next Steam level.
+    func testSetsToFinishInTheDemo() async throws {
+        let api = API(pc: Demo.pc()), p = try await api.buy()
+        XCTAssertEqual([p.goal, p.order], ["set", "fewest"])
+        let needs = p.items.map { $0.need ?? 0 }
+        XCTAssertEqual(needs, needs.sorted())
+        let cheap = try await api.buy(order: "cheap"), prices = cheap.items.map { $0.cents ?? .max }
+        XCTAssertEqual(prices, prices.sorted()); XCTAssertEqual(Set(cheap.items.map(\.key)), Set(p.items.map(\.key)))
+        let g = try XCTUnwrap(p.gain), s = try XCTUnwrap(p.steam)
+        XCTAssertEqual([g.sets, g.xp, g.cents], [p.items.count, p.items.reduce(0) { $0 + $1.xp }, p.items.reduce(0) { $0 + ($1.cents ?? 0) }])
+        XCTAssertEqual([s.level, s.next, s.left, s.badges, s.reaches], [58, 59, 300, 3, 59]); XCTAssertNotNil(s.cents)
+        let more = try await api.buy(goal: "level"), b = BuyBasket(try await api.buyDo("cart", goal: "level"))
+        XCTAssertGreaterThan(more.gain?.xp ?? 0, g.xp); XCTAssertGreaterThan(more.steam?.reaches ?? 0, s.reaches); XCTAssertEqual(b.pieces, more.suggest.pieces)
     }
 
     func testFriendsAndTheirAchievements() {

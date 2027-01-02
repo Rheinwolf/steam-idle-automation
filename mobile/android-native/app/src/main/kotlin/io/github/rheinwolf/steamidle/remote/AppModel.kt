@@ -233,7 +233,7 @@ class AppModel(
         if (pcs.none { it.id == id }) return
         show(id)
         if (prefs.lastOpen != id) set(prefs.copy(lastOpen = id), sync = false)
-        dropBasket()
+        dropBasket(); buyGoal = ""; buyOrder = ""
         placed = false; again = null; fleet = null; fleetError = ""; optionMenu = null; optionPages = emptyMap(); optionHits = null; optionError = ""; setting = emptyMap(); optionDrafts = emptyMap(); status = null; details = null; rank = null; paidRank = null; knownRank = null; ping = null; push = null; conn = Conn.Connecting; roadError = ""; fails = 0
         pings = PingLog(); pinging = null; pingHistory = null; unsent.clear(); netBook = null; told = null; addresses = null; publicAddress = null
         forget(); voiceHints = emptyList()
@@ -749,17 +749,23 @@ class AppModel(
     /** sets whose page was opened: the list takes their ticks away, or a second tap would buy them twice */
     var basketThrough by mutableStateOf<List<String>>(emptyList())
     private var basketJob: Job? = null
+    /** How this phone wants to see the list (v4.0.1), "" = as the options of the PC say. */
+    var buyGoal by mutableStateOf(""); private set
+    var buyOrder by mutableStateOf(""); private set
     private var basketRound = 0
     private val patience = 10 // so many answers in a row may be missing
     val buyOn get() = has("buy")
     /** Everything but looking. */
     val mayBuy get() = status?.me?.role != "read"
 
-    suspend fun buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Boolean = false) = ask { it.buy(words, offset, limit, key, opened) }
+    suspend fun buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Boolean = false) = ask { it.buy(words, offset, limit, key, opened, buyGoal, buyOrder) }
+
+    /** Other numbers or another order: what was put together for the old ones is void. */
+    fun viewBuy(goal: String = buyGoal, order: String = buyOrder) { if (goal != buyGoal || order != buyOrder) { dropBasket(); buyGoal = goal; buyOrder = order } }
 
     suspend fun buyDo(what: String, keys: List<String>? = null): JSONObject? {
         val pc = current ?: return null
-        return try { api(pc).buyDo(what, keys).takeIf { openId == pc.id } } catch (e: ApiError) {
+        return try { api(pc).buyDo(what, keys, buyGoal, buyOrder).takeIf { openId == pc.id } } catch (e: ApiError) {
             if (e is Refused && e.message == "nothing") message = t("buy_nothing") else if (e is Refused && e.message == "login") message = t("buy_err_login") else sorry(e)
             null
         }

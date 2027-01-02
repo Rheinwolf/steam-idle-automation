@@ -793,6 +793,23 @@ buy_all_rest	Stoppet. «%s» fortsetter.
 buy_state_soon	leses inn senere
 buy_state_failed	ikke svar fra Steam
 buy_state_from	pris fra %s
+buy_goal	Mål:
+buy_goal_hint	«Fullfør hvert sett én gang» viser bare det som mangler til settets neste merke, så listen forblir kort og billig. «Opp til valgt merkenivå» teller kortene for alle nivåer på én gang.
+buy_goal_set	fullfør hvert sett én gang
+buy_goal_level	opp til valgt merkenivå
+buy_order	Hvilke sett som kommer først:
+buy_order_fewest	færrest kort som mangler
+buy_order_cheap	billigste
+buy_order_name	etter navn
+buy_gain_next	Neste Steam-nivå %1$s: %2$s XP igjen. Merker som trengs: %3$s, kort for omtrent %4$s.
+buy_gain_next_open	Neste Steam-nivå %1$s: %2$s XP igjen. Merker som trengs: %3$s. Det finnes ingen full pris for det ennå.
+buy_gain_all	Sett totalt: %1$s. Alle til sammen gir +%2$s XP for omtrent %3$s.
+buy_gain_reach	Da når du nivå %s.
+buy_gain_open	Fortsatt uten pris: %s.
+buy_gain_short	Med et kort som ingen selger akkurat nå: %s.
+buy_gain_made	Allerede komplette: %1$s. Disse merkene gir +%2$s XP uten å kjøpe noe.
+buy_gain_drops	Kort som fortsatt kan falle gratis: %1$s. Spill som gir dem: %2$s.
+buy_gain_full	Med litt flaks fullfører de så mange sett: %1$s (+%2$s XP).
 buy_err_login	Steam-samfunnet ser ikke innloggingen din. Logg inn på nytt i fanen Gratispakker.
 buy_err_limit	Steam sier: for mange forespørsler. Prøv igjen senere.
 buy_err_offline	Ingen forbindelse til Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam sier: for mange forespørsler. Venter %s min, så fortsetter d
 buy_loading	Spør Steam …
 buy_level	Nivå
 buy_foil	Foliekort
+buy_order_played	mest spilt først
 fc_title	Sammenlign med venner
 fc_view_friends	Venner
 fc_view_games	Spill for spill

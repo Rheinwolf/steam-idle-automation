@@ -85,6 +85,9 @@ Calcula cuántos cromos de cada tipo te faltan hasta el nivel de insignia elegid
 - **Todas, no solo las diez primeras:** el PC lee ahora poco a poco los precios de todas las colecciones que encajan, esté o no abierto el móvil. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Tras un reinicio sigue donde lo dejó. (3.9.8)
 - **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser «precio desconocido». La cesta sigue sin llenarse nunca con precios antiguos: el PC pregunta antes a Steam otra vez. (3.9.8)
 - **Ves por dónde va:** el PC y el móvil muestran, por ejemplo, «120 de 507» y dicen por qué falta todavía un precio. (3.9.8)
+- **Primero, terminar lo empezado:** la lista muestra ahora solo lo que le falta a la próxima insignia de cada colección, así que 22 cromos por colección se quedan en unos pocos. El cálculo hasta el nivel de insignia elegido está a un toque. (4.0.1)
+- **Ordena como quieras:** menos cromos que faltan, más baratos, más jugados o por nombre, ahora también en el móvil. (4.0.1)
+- **Lo que aporta:** la página dice cuántas insignias, y más o menos cuánto dinero, pide el próximo nivel de Steam, y cuántos XP dan juntas todas las colecciones abiertas. Las colecciones completas y los cromos que aún caen gratis se cuentan aparte. (4.0.1)
 
 ## 🏅 Tu nivel de Steam y el camino más barato para subir (3.3.5)
 

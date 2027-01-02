@@ -4,6 +4,14 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [4.0.1] – 2027-01-02
+
+### Yeni – Eksik kartları satın al: başlanmış setleri tamamlayın ve bunun Steam seviyenize ne kattığını görün
+- **Ne kazandırır:** sayfa, sonraki Steam seviyesi için kaç rozet ve yaklaşık ne kadar para gerektiğini ve tüm açık setlerin birlikte kaç XP verdiğini söyler. Tamamlanmış setler ve hâlâ ücretsiz düşebilecek kartlar ayrı sayılır.
+- **Önce başlananı bitirmek:** liste artık yalnızca her setin sıradaki rozeti için eksik olanı gösteriyor, böylece set başına 22 kart bir avuca iniyor. Seçilen rozet seviyesine kadar olan hesap tek dokunuş uzakta.
+- **İstediğiniz gibi sıralayın:** en az eksik kart, en ucuz, en çok oynanan veya ada göre, artık telefonda da.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

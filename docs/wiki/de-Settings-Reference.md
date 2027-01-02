@@ -970,6 +970,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `swap_hours` | 12 | Karten tauschen – Karten von Freunden gelten so viele Stunden als aktuell (2.6.5) |
 | `swap_people` | [] | Karten tauschen – Person hinzufügen (2.6.5) |
 | `swap_hidden` | [] | Karten tauschen – Diese Person nie fragen (2.6.5) |
+| `buy_goal` | `set` | Fehlende Karten kaufen – Ziel: `set` = jedes Set einmal fertig machen / `level` = bis zum gewählten Abzeichen-Level (4.0.1) |
 | `buy_level` | 5 | Fehlende Karten kaufen – Karten sammeln bis zu diesem Abzeichen-Level [1–5] (3.2.7) |
 | `buy_foil` | aus | Fehlende Karten kaufen – Auch Glanzabzeichen (teuer) (3.2.7) |
 | `buy_min_have` | 1 | Fehlende Karten kaufen – Nur Sets mit mindestens so vielen verschiedenen Karten (0 = auch nie begonnene) [0–20] (3.2.7) |

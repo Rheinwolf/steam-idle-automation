@@ -4,6 +4,14 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [4.0.1] – 2027-01-02
+
+### Novo – Comprar cartas que faltam: termine os conjuntos começados e veja o que isso rende para o nível do Steam
+- **O que isso rende:** a página diz quantas insígnias, e mais ou menos quanto dinheiro, o próximo nível do Steam exige, e quantos XP todos os conjuntos abertos dão juntos. Conjuntos completos e cartas que ainda caem de graça são contados à parte.
+- **Primeiro, terminar o que foi começado:** a lista agora mostra só o que falta para a próxima insígnia de cada conjunto, então 22 cartas por conjunto viram um punhado. A conta até o nível de insígnia escolhido fica a um toque.
+- **Ordene do seu jeito:** menos cartas faltando, mais baratos, mais jogados ou por nome, agora também no celular.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

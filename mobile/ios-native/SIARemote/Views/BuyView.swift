@@ -37,6 +37,32 @@ private func roundText(_ r: BuyRound) -> String {
     return all.joined(separator: " ")
 }
 
+/// v4.0.1: the way to the next Steam level, what the whole list would bring, and what comes for nothing.
+private func gainLines(_ p: BuyList) -> [String] {
+    guard let g = p.gain else { return [] }
+    var all: [String] = []
+    if let s = p.steam {
+        let way = [s.next, s.left, s.badges].map { $0.formatted() }
+        all.append(s.cents == nil ? t("buy_gain_next_open", way[0], way[1], way[2]) : t("buy_gain_next", way[0], way[1], way[2], price(s.cents, p.currency)))
+    }
+    if g.sets > 0 {
+        let known = price(g.cents, p.currency), cost = g.open == 0 ? known : g.cents > 0 ? known + " + ?" : "?" // a part of the prices is not the price
+        var whole = [t("buy_gain_all", g.sets.formatted(), g.xp.formatted(), cost)]
+        if let s = p.steam, s.reaches > s.level { whole.append(t("buy_gain_reach", s.reaches.formatted())) }
+        if g.open > 0 { whole.append(t("buy_gain_open", g.open.formatted())) }
+        if g.short > 0 { whole.append(t("buy_gain_short", g.short.formatted())) }
+        all.append(whole.joined(separator: " "))
+    }
+    if g.made > 0 { all.append(t("buy_gain_made", g.made.formatted(), g.madeXp.formatted())) }
+    if g.cards > 0 {
+        all.append(t("buy_gain_drops", g.cards.formatted(), g.games.formatted()) + (g.full > 0 ? " " + t("buy_gain_full", g.full.formatted(), g.fullXp.formatted()) : ""))
+    }
+    return all
+}
+
+/// The words, the goal and the order of a question.
+struct BuyWish: Hashable { var words = "", goal = "", order = "" }
+
 /// What the PC said about the sets, as long as the page is open.
 @MainActor @Observable final class BuyTable {
     private(set) var page: BuyList?
@@ -45,18 +71,20 @@ private func roundText(_ r: BuyRound) -> String {
     private(set) var round = 0
     /// Every set that was on the screen once, for the sum of the ticked ones.
     @ObservationIgnored private(set) var seen: [String: BuySet] = [:]
-    @ObservationIgnored private var asked = ""
-    @ObservationIgnored private var shown: String?
-    private var shownWords: String { shown ?? "" }
+    @ObservationIgnored private var asked: BuyWish?
+    @ObservationIgnored private var shown: BuyWish?
     @ObservationIgnored private var opened = false
 
     @discardableResult
     func load(_ model: AppModel, _ words: String, key: String = "", offset: Int = 0) async -> BuyList? {
-        asked = words
-        let same = shown == words
+        let wish = BuyWish(words: words, goal: model.buyGoal, order: model.buyOrder)
+        asked = wish
+        let same = shown == wish
         let answer = await model.buy(words: words, offset: offset, limit: offset == 0 && same ? min(200, max(50, items.count)) : 50, key: key, opened: !opened)
-        guard let got = answer, asked == words else { return nil } // something else is wanted by now
-        opened = true; shown = words
+        guard let got = answer, asked == wish else { return nil } // something else is wanted by now
+        opened = true
+        if shown?.goal != wish.goal { seen = [:] } // those numbers were for another goal
+        shown = wish
         for r in got.items { seen[r.key] = r }
         items = joined(same ? items : [], got.items, offset: offset, total: got.rows)
         page = got
@@ -64,12 +92,12 @@ private func roundText(_ r: BuyRound) -> String {
     }
 
     /// See `BuyList.whole`.
-    var whole: [String]? { page?.whole(words: shownWords, seen: items) }
+    var whole: [String]? { page?.whole(words: shown?.words ?? "", seen: items) }
 
     /// The next part comes before the end is reached.
     func more(_ model: AppModel, at index: Int) async {
-        guard index == items.count - 5 || index == items.count - 1, let words = shown, words == asked, items.count < page?.rows ?? 0 else { return }
-        await load(model, words, offset: items.count)
+        guard index == items.count - 5 || index == items.count - 1, let wish = shown, wish == asked, items.count < page?.rows ?? 0 else { return }
+        await load(model, wish.words, offset: items.count)
     }
 
     /// Asks when the page opens or wants something else, and again and again while the PC reads.
@@ -90,7 +118,7 @@ private func roundText(_ r: BuyRound) -> String {
 }
 
 /// What starts the question anew.
-private struct Wanted: Hashable { var words: String, round: Int, on: Bool, busy: Bool, at: Int }
+private struct Wanted: Hashable { var words: BuyWish, round: Int, on: Bool, busy: Bool, at: Int }
 
 /// Every set with missing cards, and what the PC would buy (v3.2.7).
 struct BuyView: View {
@@ -102,6 +130,7 @@ struct BuyView: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 10) {
+                if let p = table.page, !p.goal.isEmpty { views(p) }
                 standing
                 ForEach(Array(table.items.enumerated()), id: \.element.id) { i, r in
                     SetRow(row: r, state: table.page.map { stateText(r, $0.round) } ?? "", currency: table.page?.currency ?? "EUR", ticked: model.mayBuy ? ticked.contains(r.key) : nil) {
@@ -109,7 +138,7 @@ struct BuyView: View {
                     }
                     .onAppear { Task { await table.more(model, at: i) } }
                 }
-                BuyNotes(keys: ["buy_hint", "buy_note"])
+                BuyNotes(keys: table.page?.goal.isEmpty == false ? ["buy_hint", "buy_goal_hint", "buy_note"] : ["buy_hint", "buy_note"])
             }
             .padding()
         }
@@ -129,7 +158,7 @@ struct BuyView: View {
             ticked.removeAll(where: through.contains)
             model.basketThrough = []
         }
-        .task(id: Wanted(words: words, round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, words) }
+        .task(id: Wanted(words: BuyWish(words: words, goal: model.buyGoal, order: model.buyOrder), round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, words) }
     }
 
     private var line: String {
@@ -143,6 +172,14 @@ struct BuyView: View {
         return t(p.at == 0 ? "buy_never" : p.library ? "buy_none" : "buy_library")
     }
 
+    /// What the list is for and what comes first. Only this phone sees it so, the options of the PC stay as they are.
+    private func views(_ p: BuyList) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            WishPicks(keys: BuyList.goals, label: { t("buy_goal_\($0)") }, chosen: model.buyGoal.isEmpty ? p.goal : model.buyGoal) { model.viewBuy(goal: $0) }
+            WishPicks(keys: BuyList.orders, label: { t("buy_order_\($0)") }, chosen: model.buyOrder.isEmpty ? p.order : model.buyOrder) { model.viewBuy(order: $0) }
+        }
+    }
+
     @ViewBuilder private var standing: some View {
         let keys = ticked.isEmpty ? nil : ticked
         DetailCard(title: "") {
@@ -152,6 +189,10 @@ struct BuyView: View {
                 if !far.isEmpty { Text(far).font(.footnote).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
             }
             if !line.isEmpty { Text(line).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true) }
+            if let p = table.page {
+                ForEach(gainLines(p), id: \.self) { Text($0).font(.footnote).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+                if p.steam != nil, model.levelOn { PageLink(route: .level, title: t("sl_title"), icon: "trophy.circle.fill") }
+            }
             if let p = table.page, model.mayBuy, p.error != "login" {
                 BuyButtons(table: table, page: p, keys: keys, some: p.sets > 0, badges: true)
             }
@@ -176,6 +217,7 @@ struct BuySetView: View {
                             FactRow(label: t("buy_level"), value: "\(r.level) → \(r.target)", icon: "star")
                             FactRow(label: t("buy_col_need"), value: pieces(r.need), icon: "square.stack")
                             FactRow(label: t("buy_col_cost"), value: price(r.cents, p.currency), icon: "eurosign.circle")
+                            if r.xp > 0 { FactRow(label: "XP", value: "+\(r.xp.formatted())", icon: "sparkles") }
                             Text(stateText(r, p.round)).font(.footnote).foregroundStyle(Color.soft)
                             if model.mayBuy { BuyButtons(table: table, page: p, keys: [key], some: true, badges: false) }
                         } else {
@@ -200,7 +242,7 @@ struct BuySetView: View {
         .navigationTitle(name.isEmpty ? p?.set?.name ?? "" : name)
         .navigationBarTitleDisplayMode(.inline)
         .buyQuestion()
-        .task(id: Wanted(words: "", round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, "", key: key) }
+        .task(id: Wanted(words: BuyWish(goal: model.buyGoal, order: model.buyOrder), round: table.round, on: model.buyOn, busy: model.basketBusy, at: model.basketAt)) { await table.follow(model, "", key: key) }
     }
 }
 
@@ -257,6 +299,7 @@ private struct SetRow: View {
         var all = ["\(row.have) / \(row.total)"]
         if let h = row.hours { all.append(shortTime(h)) }
         if row.foil { all.append(t("buy_foil")) }
+        if row.xp > 0 { all.append("+\(row.xp.formatted()) XP") }
         all.append(state)
         return all.joined(separator: " · ")
     }

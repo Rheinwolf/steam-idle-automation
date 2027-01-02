@@ -793,6 +793,23 @@ buy_all_rest	หยุดแล้ว กด "%s" เพื่อทำต่อ
 buy_state_soon	รออ่านอยู่
 buy_state_failed	Steam ไม่ตอบ
 buy_state_from	ราคาวันที่ %s
+buy_goal	เป้าหมาย:
+buy_goal_hint	“ทำแต่ละเซ็ตให้ครบหนึ่งครั้ง” แสดงเฉพาะสิ่งที่ขาดสำหรับเหรียญตราถัดไป รายการจึงสั้นและราคาถูก ส่วน “จนถึงเลเวลเหรียญตราที่เลือก” นับการ์ดของทุกเลเวลพร้อมกัน
+buy_goal_set	ทำแต่ละเซ็ตให้ครบหนึ่งครั้ง
+buy_goal_level	จนถึงเลเวลเหรียญตราที่เลือก
+buy_order	เซ็ตไหนมาก่อน:
+buy_order_fewest	การ์ดขาดน้อยสุด
+buy_order_cheap	ถูกสุด
+buy_order_name	ตามชื่อ
+buy_gain_next	เลเวล Steam ถัดไป %1$s: อีก %2$s XP เหรียญตราที่ต้องใช้: %3$s ค่าการ์ดประมาณ %4$s
+buy_gain_next_open	เลเวล Steam ถัดไป %1$s: อีก %2$s XP เหรียญตราที่ต้องใช้: %3$s ยังไม่มีราคาครบทั้งหมด
+buy_gain_all	เซ็ตทั้งหมด: %1$s รวมแล้วได้ +%2$s XP ในราคาประมาณ %3$s
+buy_gain_reach	ทำให้ถึงเลเวล %s
+buy_gain_open	ยังไม่มีราคา: %s
+buy_gain_short	มีการ์ดที่ตอนนี้ไม่มีใครขาย: %s
+buy_gain_made	ครบแล้ว: %1$s เหรียญตราเหล่านี้ให้ +%2$s XP โดยไม่ต้องซื้ออะไร
+buy_gain_drops	การ์ดที่ยังดรอปฟรีได้: %1$s เกมที่ดรอป: %2$s
+buy_gain_full	ถ้าโชคดีจะทำให้เซ็ตครบเพิ่ม: %1$s (+%2$s XP)
 buy_err_login	Steam Community ไม่เห็นการเข้าสู่ระบบของคุณ เข้าสู่ระบบใหม่ในแท็บ Free Packages
 buy_err_limit	Steam บอกว่า: คำขอมากเกินไป โปรดลองใหม่ทีหลัง
 buy_err_offline	เชื่อมต่อ Steam ไม่ได้
@@ -803,6 +820,7 @@ buy_waiting	Steam บอกว่า: คำขอมากเกินไป �
 buy_loading	กำลังถาม Steam …
 buy_level	เลเวล
 buy_foil	การ์ดฟอยล์
+buy_order_played	เล่นมากสุดก่อน
 fc_title	เทียบกับเพื่อน
 fc_view_friends	เพื่อน
 fc_view_games	ทีละเกม

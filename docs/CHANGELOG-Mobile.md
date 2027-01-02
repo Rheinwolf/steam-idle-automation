@@ -4,6 +4,14 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [4.0.1] – 2027-01-02
+
+### Added – Buy missing cards: finish the sets you have started, and see what it does for your Steam level
+- **What it brings:** the page says how many badges, and about how much money, the next Steam level takes, and how many XP all open sets give together. Complete sets and cards that still drop for free are counted separately.
+- **Finish what you have started:** the list now shows only what the next badge of each set still lacks, so 22 cards per set become a handful. The count up to the chosen badge level is one tap away.
+- **Sort it your way:** fewest missing cards, cheapest, most played or by name, now on the phone as well.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

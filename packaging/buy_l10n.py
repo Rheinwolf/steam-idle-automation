@@ -19,9 +19,11 @@ PHONE = ROOT / "mobile" / "shared" / "strings"
 SAME = """buy_title buy_hint buy_load buy_prices buy_cart buy_next buy_col_need buy_col_cost buy_col_owned buy_sum buy_picked buy_never
 buy_reading buy_none buy_nothing buy_confirm buy_yes buy_pages buy_note buy_opened buy_state_new buy_state_ready buy_state_short
 buy_state_opened buy_gone buy_library buy_all_done buy_all_run buy_all_renew buy_all_limit buy_all_busy buy_all_failed buy_all_trouble
-buy_all_off buy_all_rest buy_state_soon buy_state_failed buy_state_from""".split()
+buy_all_off buy_all_rest buy_state_soon buy_state_failed buy_state_from buy_goal buy_goal_hint buy_goal_set buy_goal_level
+buy_order buy_order_fewest buy_order_cheap buy_order_name buy_gain_next buy_gain_next_open buy_gain_all buy_gain_reach
+buy_gain_open buy_gain_short buy_gain_made buy_gain_drops buy_gain_full""".split()
 KEYS = {**{key: key for key in SAME}, **{f"buy_err_{x}": f"mk_err_{x}" for x in ("login", "limit", "offline", "refused", "unknown", "changed")},
-        "buy_waiting": "mk_waiting", "buy_loading": "mk_loading", "buy_level": "mk_col_level", "buy_foil": "mk_kind_foil"}
+        "buy_waiting": "mk_waiting", "buy_loading": "mk_loading", "buy_level": "mk_col_level", "buy_foil": "mk_kind_foil", "buy_order_played": "cards_order_most_played"}
 
 
 def rows(lang: str) -> list[str]:

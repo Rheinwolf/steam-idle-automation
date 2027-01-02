@@ -4,6 +4,14 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [4.0.1] – 2027-01-02
+
+### Nowość – Kup brakujące karty: dokończ zaczęte zestawy i zobacz, co to daje dla poziomu Steam
+- **Co to daje:** strona mówi, ilu odznak i mniej więcej ilu pieniędzy wymaga następny poziom Steam oraz ile XP dają razem wszystkie otwarte zestawy. Kompletne zestawy i karty, które mogą jeszcze wypaść za darmo, są liczone osobno.
+- **Najpierw dokończyć to, co zaczęte:** lista pokazuje teraz tylko to, czego brakuje do następnej odznaki każdego zestawu, więc z 22 kart na zestaw robi się garść. Obliczenie do wybranego poziomu odznaki jest o jedno dotknięcie dalej.
+- **Sortowanie po twojemu:** najmniej brakujących kart, najtańsze, najczęściej grane albo według nazwy, teraz także w telefonie.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

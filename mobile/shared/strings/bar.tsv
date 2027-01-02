@@ -793,6 +793,23 @@ buy_all_rest	Oghoitn. Mid „%s“ gehts weida.
 buy_state_soon	werd no eiglesn
 buy_state_failed	koa Antwort vo Steam
 buy_state_from	Preis vom %s
+buy_goal	Zui:
+buy_goal_hint	„Jeds Set oamoi fertig macha“ zoagt bloß, wos am nächstn Abzeichn vo am Set no fehlt. So bleibt de Listn kurz und billig. „Bis zum gwähltn Abzeichn-Level“ zählt de Kartn fia olle Stufn auf oamoi.
+buy_goal_set	jeds Set oamoi fertig macha
+buy_goal_level	bis zum gwähltn Abzeichn-Level
+buy_order	Wejche Sets zerst kemman:
+buy_order_fewest	wenigste fehlende Kartn
+buy_order_cheap	billigste
+buy_order_name	noch Nama
+buy_gain_next	Nächsts Steam-Level %1$s: no %2$s XP. Nötige Abzeichn: %3$s, Kartn dafia ungefähr %4$s.
+buy_gain_next_open	Nächsts Steam-Level %1$s: no %2$s XP. Nötige Abzeichn: %3$s. Dafia gibts no koan ganzn Preis.
+buy_gain_all	Sets insgesamt: %1$s. Olle zamm bringan +%2$s XP fia ungefähr %3$s.
+buy_gain_reach	Damid kimmst auf Level %s.
+buy_gain_open	No ohne Preis: %s.
+buy_gain_short	Mid ana Kartn, de grod koana vakafft: %s.
+buy_gain_made	Scho vollständig: %1$s. De Abzeichn bringan +%2$s XP, ganz ohne Kauf.
+buy_gain_drops	Kartn, de no gratis kema kennan: %1$s. Spui, de wo s’ hergebn: %2$s.
+buy_gain_full	Mid Glück wern damid so vui Sets fertig: %1$s (+%2$s XP).
 buy_err_login	De Steam Community siehgt dein Login ned. Meid di im Gratis-Pakete-Tab nei o.
 buy_err_limit	Steam sogt: z'vui Ofrong. Bittschön späta no amoi probiern.
 buy_err_offline	Koa Vabindung zu Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam sogt: z'vui Ofrong. I wart %s Min., dann geht's weida.
 buy_loading	Frog Steam …
 buy_level	Stufn
 buy_foil	Glanzkartn
+buy_order_played	am meistn gspuit zerst
 fc_title	Mid Freind vagleicha
 fc_view_friends	Freind
 fc_view_games	Spui fia Spui

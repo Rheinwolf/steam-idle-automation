@@ -797,21 +797,32 @@ Announced as `buy` in `capabilities`. The PC works out which trading cards are m
 Steam's own page for several items with the numbers filled in, and the person presses the button there.
 
 `GET /api/v1/buy?q=…&offset=0&limit=50&open=1` is the list of the sets, `open=1` lets the PC read the badges again if they are too old (when that option is on).
+Since 4.0.1 `goal=set|level` and `order=fewest|cheap|played|name` say how this phone wants to see it, without them the options of the PC count: `set` = only what the next badge of each set
+lacks, `level` = everything up to the badge level of the options. The PC's options stay as they are. An answer without `goal` comes from an older PC, which ignores both.
 
 ```jsonc
 {"ok": true, "login": true, "job": "", "done": 0, "total": 0, "wait": 0,   // job: "", load (badges) or prices; wait: seconds until Steam is asked again
  "error": "",                                                             // login | limit | offline | refused | unknown
  "at": 1798000000, "now": 1798000900, "currency": "EUR", "level": 5, "sets": 12, "library": true,    // library false: the hours are not known yet
- "suggest": {"sets": 3, "pieces": 95, "cost": 640},                       // what the options of the PC pick; cents, null = not all prices are known
+ "suggest": {"sets": 3, "pieces": 11, "cost": 74},                        // what the options of the PC pick; cents, null = not all prices are known
  "rows": 12, "offset": 0, "items": [
-  {"key": "900001", "appid": 900001, "name": "Cheese Cellar Tycoon", "foil": false, "level": 0, "target": 5, "have": 5, "total": 10, "drops": 0, "hours": 12.5,
-   "need": 45, "cost": 310, "nowhere": 0, "current": true, "opened": 0, "take": true}]}
+  {"key": "900001", "appid": 900001, "name": "Cheese Cellar Tycoon", "foil": false, "level": 0, "target": 1, "have": 5, "total": 10, "drops": 0, "hours": 12.5,
+   "need": 5, "cost": 34, "nowhere": 0, "current": true, "opened": 0, "take": true, "xp": 100}],     // xp (4.0.1): what its badges bring
+ "goal": "set", "order": "fewest",                                        // 4.0.1: what the numbers above are for
+ "gain": {"sets": 12, "xp": 1200, "cost": 905, "open": 2, "short": 1, "made": 1, "made_xp": 100, "cards": 7, "games": 3, "full": 1, "full_xp": 100},
+ "steam": {"level": 57, "xp": 17340, "next": 58, "left": 1460, "badges": 15, "cost": 1230, "reaches": 58}}
 ```
+
+`gain` (4.0.1, not with `key`) is about every set of the list: `cost` counts only known prices, `open` sets have none yet, `short` ones need a card nobody sells. `made` sets are complete
+and only have to be crafted; their XP are in `xp`. `cards` still drop for free in `games` games and would complete `full` sets. `steam` (4.0.1) is the way to the next Steam level:
+`left` XP or `badges` badges whose cards cost `cost` cents (`null` = not every price is known), `reaches` is the level after the whole list. It is missing when the level is not known yet
+or this device may not see it (see `/api/v1/level`).
 
 `need` and `cost` are `null` until the PC has read the set; `nowhere` cards are for sale nowhere, `current` means the prices are fresh, `opened` is when its page was last opened.
 `GET /api/v1/buy?key=900001` has `set` (such an item or `null`) and `cards` instead of `items`: `{"name", "owned", "need", "cost", "gone"}`.
 
-`POST` needs the right to control the PC (`403`). It takes `{"do": …}`, for `prices`, `cart` and `opened` with `"keys": ["900001"]` or without them for the suggestion:
+`POST` needs the right to control the PC (`403`). It takes `{"do": …}`, for `prices`, `cart` and `opened` with `"keys": ["900001"]` or without them for the suggestion,
+and since 4.0.1 with the same `goal` and `order` as the list:
 `load` reads the badges, `prices` the sets and their prices, `stop` ends either. `cart` answers `{"ready": true, "missing": [], "currency": "EUR", "pages": [{"url", "pieces", "cards",
 "cost", "keys"}]}`, or `"ready": false` with the sets in `missing` whose prices have to be asked first. `opened` notes that the page of these sets was opened. Errors (`400`):
 `nothing`, `login`, `keys`, `unknown action`.

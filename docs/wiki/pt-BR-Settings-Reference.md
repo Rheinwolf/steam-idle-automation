@@ -970,6 +970,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `swap_hours` | 12 | Trocar cartas – As cartas dos amigos valem como atuais por tantas horas (2.6.5) |
 | `swap_people` | [] | Trocar cartas – Adicionar pessoa (2.6.5) |
 | `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (2.6.5) |
+| `buy_goal` | `set` | Comprar cartas que faltam – Objetivo: `set` = completar cada conjunto uma vez / `level` = até o nível de insígnia escolhido (4.0.1) |
 | `buy_level` | 5 | Comprar cartas que faltam – Juntar cartas até este nível de insígnia [1–5] (3.2.7) |
 | `buy_foil` | não | Comprar cartas que faltam – Também insígnias brilhantes (caras) (3.2.7) |
 | `buy_min_have` | 1 | Comprar cartas que faltam – Só conjuntos com pelo menos esta quantidade de cartas diferentes (0 = também os nunca iniciados) [0–20] (3.2.7) |

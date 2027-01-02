@@ -200,12 +200,14 @@ final class API: @unchecked Sendable {
     }
 
     /// Missing trading cards (PC v3.2.7+): a piece of the list, the cards of one set, or something to do for the PC. Nothing of it buys.
-    func buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Bool = false) async throws -> BuyList {
-        BuyList(try await call("GET", "buy?" + BuyList.query(words: words, offset: offset, limit: limit, key: key, opened: opened)))
+    func buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Bool = false, goal: String = "", order: String = "") async throws -> BuyList {
+        BuyList(try await call("GET", "buy?" + BuyList.query(words: words, offset: offset, limit: limit, key: key, opened: opened, goal: goal, order: order)))
     }
-    func buyDo(_ what: String, _ keys: [String]? = nil) async throws -> JSON {
+    func buyDo(_ what: String, _ keys: [String]? = nil, goal: String = "", order: String = "") async throws -> JSON {
         var body: JSON = ["do": what]
         if let keys { body["keys"] = keys }
+        if !goal.isEmpty { body["goal"] = goal }
+        if !order.isEmpty { body["order"] = order }
         return try await call("POST", "buy", body: body)
     }
 

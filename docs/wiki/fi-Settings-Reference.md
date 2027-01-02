@@ -970,6 +970,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `swap_hours` | 12 | Vaihda kortteja – Kavereiden kortit ovat ajan tasalla näin monta tuntia (2.6.5) |
 | `swap_people` | [] | Vaihda kortteja – Lisää henkilö (2.6.5) |
 | `swap_hidden` | [] | Vaihda kortteja – Älä koskaan kysy tältä henkilöltä (2.6.5) |
+| `buy_goal` | `set` | Osta puuttuvat kortit – Tavoite: `set` = jokainen sarja kerran valmiiksi / `level` = valittuun merkkitasoon asti (4.0.1) |
 | `buy_level` | 5 | Osta puuttuvat kortit – Kerää kortteja tähän merkkitasoon asti [1–5] (3.2.7) |
 | `buy_foil` | pois | Osta puuttuvat kortit – Myös kiiltomerkit (kallista) (3.2.7) |
 | `buy_min_have` | 1 | Osta puuttuvat kortit – Vain sarjat, joista on vähintään näin monta eri korttia (0 = myös aloittamattomat) [0–20] (3.2.7) |

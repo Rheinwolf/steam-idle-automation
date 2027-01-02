@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
@@ -43,6 +44,11 @@ class BuyTest {
         wait("demo") { m.status != null && m.buyOn }
         rule.setContent { AppTheme(false) { BuyPage(m, PaddingValues()) { } } }
         wait("the list") { boxes().fetchSemanticsNodes().size > 1 }
+        // v4.0.1: the list is for one badge of each set, and the phone may look at it in another way
+        assertTrue(rule.onAllNodesWithText("noch 300 XP", substring = true).fetchSemanticsNodes().isNotEmpty())
+        rule.onNodeWithText(t("buy_order_cheap")).performScrollTo().performClick(); wait("the cheapest first") { m.buyOrder == "cheap" }
+        rule.onNodeWithText(t("buy_goal_level")).performScrollTo().performClick(); wait("the other goal") { m.buyGoal == "level" && shows("45 ×") }
+        rule.onNodeWithText(t("buy_goal_set")).performScrollTo().performClick(); wait("one badge") { shows("5 ×") && !shows("45 ×") }
         boxes()[0].performClick(); boxes()[0].assertIsOn()
         rule.onNodeWithText(t("buy_cart")).performClick()
         wait("the question") { shows(t("buy_yes")) }

@@ -793,6 +793,23 @@ buy_all_rest	থামানো হয়েছে। "%s" চাপলে আ�
 buy_state_soon	এখনও পড়া বাকি
 buy_state_failed	Steam উত্তর দেয়নি
 buy_state_from	%s-এর দাম
+buy_goal	লক্ষ্য:
+buy_goal_hint	“প্রতিটি সেট একবার শেষ করা” শুধু দেখায় সেটের পরের ব্যাজে কী বাকি, তাই তালিকা ছোট ও সস্তা থাকে। “বেছে নেওয়া ব্যাজ লেভেল পর্যন্ত” সব লেভেলের কার্ড একসঙ্গে গোনে।
+buy_goal_set	প্রতিটি সেট একবার শেষ করা
+buy_goal_level	বেছে নেওয়া ব্যাজ লেভেল পর্যন্ত
+buy_order	কোন সেট আগে:
+buy_order_fewest	সবচেয়ে কম কার্ড বাকি
+buy_order_cheap	সবচেয়ে সস্তা
+buy_order_name	নাম অনুযায়ী
+buy_gain_next	পরের Steam লেভেল %1$s: আরও %2$s XP। দরকারি ব্যাজ: %3$s, কার্ডের দাম প্রায় %4$s।
+buy_gain_next_open	পরের Steam লেভেল %1$s: আরও %2$s XP। দরকারি ব্যাজ: %3$s। এর পুরো দাম এখনও জানা নেই।
+buy_gain_all	মোট সেট: %1$s। সব মিলিয়ে +%2$s XP, খরচ প্রায় %3$s।
+buy_gain_reach	তাতে লেভেল হবে %s।
+buy_gain_open	এখনও দাম নেই: %s।
+buy_gain_short	এমন কার্ড আছে যা এখন কেউ বিক্রি করছে না: %s।
+buy_gain_made	এরই মধ্যে সম্পূর্ণ: %1$s। এই ব্যাজগুলো কিছু না কিনেই +%2$s XP দেয়।
+buy_gain_drops	এখনও বিনামূল্যে পাওয়া যেতে পারে এমন কার্ড: %1$s। যেসব গেম দেয়: %2$s।
+buy_gain_full	ভাগ্য ভালো হলে এতগুলো সেট সম্পূর্ণ হবে: %1$s (+%2$s XP)।
 buy_err_login	Steam কমিউনিটি আপনার লগইন দেখছে না। Free Packages ট্যাবে আবার লগইন করুন।
 buy_err_limit	Steam বলছে: অনুরোধ খুব বেশি। পরে আবার চেষ্টা করুন।
 buy_err_offline	Steam-এর সঙ্গে সংযোগ নেই।
@@ -803,6 +820,7 @@ buy_waiting	Steam বলছে: অনুরোধ খুব বেশি। %s 
 buy_loading	Steam-কে জিজ্ঞেস করা হচ্ছে …
 buy_level	লেভেল
 buy_foil	ফয়েল কার্ড
+buy_order_played	সবচেয়ে বেশি খেলা আগে
 fc_title	বন্ধুদের সঙ্গে তুলনা
 fc_view_friends	বন্ধু
 fc_view_games	গেম ধরে ধরে

@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.1] – 2027-01-02
+
+### Novo – Comprar cartas que faltam: termine os conjuntos começados e veja o que isso rende para o nível do Steam
+- **Primeiro, terminar o que foi começado:** a lista agora mostra só o que falta para a próxima insígnia de cada conjunto, então 22 cartas por conjunto viram um punhado. A conta até o nível de insígnia escolhido fica a um toque.
+- **Ordene do seu jeito:** menos cartas faltando, mais baratos, mais jogados ou por nome, agora também no celular.
+- **O que isso rende:** a página diz quantas insígnias, e mais ou menos quanto dinheiro, o próximo nível do Steam exige, e quantos XP todos os conjuntos abertos dão juntos. Conjuntos completos e cartas que ainda caem de graça são contados à parte.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Novo – Nó vivo na visão geral

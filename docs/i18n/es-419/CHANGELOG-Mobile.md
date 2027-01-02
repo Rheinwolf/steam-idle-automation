@@ -4,6 +4,14 @@
 
 La app móvil comparte el número de versión de los programas de la PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.0.1] – 2027-01-02
+
+### Nuevo – Comprar las tarjetas que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam
+- **Lo que aporta:** la página dice cuántas insignias, y más o menos cuánto dinero, pide el próximo nivel de Steam, y cuántos XP dan juntas todas las colecciones abiertas. Las colecciones completas y las tarjetas que todavía caen gratis se cuentan aparte.
+- **Primero, terminar lo empezado:** la lista muestra ahora solo lo que le falta a la próxima insignia de cada colección, así que 22 tarjetas por colección se reducen a unas pocas. El cálculo hasta el nivel de insignia elegido está a un toque.
+- **Ordena como quieras:** menos tarjetas que faltan, más baratas, más jugadas o por nombre, ahora también en el celular.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

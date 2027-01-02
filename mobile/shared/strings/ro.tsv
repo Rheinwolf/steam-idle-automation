@@ -793,6 +793,23 @@ buy_all_rest	Oprit. Cu „%s” se continuă.
 buy_state_soon	urmează să fie citit
 buy_state_failed	niciun răspuns de la Steam
 buy_state_from	preț din %s
+buy_goal	Țintă:
+buy_goal_hint	„Termină fiecare set o dată” arată doar ce mai lipsește pentru următoarea insignă, așa că lista rămâne scurtă și ieftină. „Până la nivelul de insignă ales” numără dintr-odată cartonașele pentru toate nivelurile.
+buy_goal_set	termină fiecare set o dată
+buy_goal_level	până la nivelul de insignă ales
+buy_order	Ce seturi vin primele:
+buy_order_fewest	cele mai puține cartonașe lipsă
+buy_order_cheap	cele mai ieftine
+buy_order_name	după nume
+buy_gain_next	Următorul nivel Steam %1$s: mai sunt %2$s XP. Insigne necesare: %3$s, cartonașe de circa %4$s.
+buy_gain_next_open	Următorul nivel Steam %1$s: mai sunt %2$s XP. Insigne necesare: %3$s. Încă nu există un preț complet pentru asta.
+buy_gain_all	Seturi în total: %1$s. Toate împreună dau +%2$s XP pentru circa %3$s.
+buy_gain_reach	Asta duce la nivelul %s.
+buy_gain_open	Încă fără preț: %s.
+buy_gain_short	Cu un cartonaș pe care nu-l vinde nimeni acum: %s.
+buy_gain_made	Deja complete: %1$s. Aceste insigne dau +%2$s XP fără să cumperi nimic.
+buy_gain_drops	Cartonașe care mai pot cădea gratuit: %1$s. Jocuri din care cad: %2$s.
+buy_gain_full	Cu puțin noroc se completează atâtea seturi: %1$s (+%2$s XP).
 buy_err_login	Comunitatea Steam nu vede autentificarea ta. Autentifică-te din nou în fila Free Packages.
 buy_err_limit	Steam spune: prea multe cereri. Te rog încearcă din nou mai târziu.
 buy_err_offline	Nu există conexiune la Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam spune: prea multe cereri. Se așteaptă %s min, apoi se contin
 buy_loading	Se întreabă Steam …
 buy_level	Nivel
 buy_foil	Cartonaș înfoliat
+buy_order_played	întâi cele mai jucate
 fc_title	Compară cu prietenii
 fc_view_friends	Prieteni
 fc_view_games	Joc cu joc

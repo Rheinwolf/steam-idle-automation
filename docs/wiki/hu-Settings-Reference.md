@@ -970,6 +970,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `swap_hours` | 12 | Kártyák cseréje – A barátok kártyái ennyi óráig számítanak frissnek (2.6.5) |
 | `swap_people` | [] | Kártyák cseréje – Személy hozzáadása (2.6.5) |
 | `swap_hidden` | [] | Kártyák cseréje – Ezt a személyt soha ne kérdezze (2.6.5) |
+| `buy_goal` | `set` | Hiányzó kártyák megvétele – Cél: `set` = minden szett befejezése egyszer / `level` = a választott kitűzőszintig (4.0.1) |
 | `buy_level` | 5 | Hiányzó kártyák megvétele – Kártyák gyűjtése eddig a kitűzőszintig [1–5] (3.2.7) |
 | `buy_foil` | ki | Hiányzó kártyák megvétele – Fóliás kitűzők is (drága) (3.2.7) |
 | `buy_min_have` | 1 | Hiányzó kártyák megvétele – Csak szettek legalább ennyi különböző kártyával (0 = el nem kezdett szettek is) [0–20] (3.2.7) |

@@ -125,7 +125,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "mods" -> mods(query)
             "steamcheck" -> steamCheck()
             "level" -> level(n("goal"), n("offset"), n("limit", 50))
-            "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50))
+            "buy" -> if (post) order(b) else shop(q("key"), q("q"), n("offset"), n("limit", 50), q("goal"), q("order"))
             "voice" -> voice(q("q"))
             "events" -> j("ok" to true, "seq" to news.size, "events" to news.drop(n("since").coerceIn(0, news.size)))
             "pings" -> if (post) timed(b) else history(q("since").toLongOrNull() ?: 0)
@@ -1321,52 +1321,78 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
     // ---- missing trading cards: invented sets, and no page of Steam's opens ----
     private class DemoSet(val row: Int, val level: Int, val have: Int, val total: Int, val cents: Int, val foil: Boolean = false, val gone: Int = 0, var priced: Boolean = true) {
         var opened = 0L
-        val target = if (foil) 1 else 5
+        val top = if (foil) 1 else 5
         fun owned(card: Int) = if (card < have) 1 else 0
-        fun need(card: Int) = target - level - owned(card)
-        fun cost(card: Int) = need(card) * (cents + card * 2)
         fun sold(card: Int) = card >= gone
-        val need = (0 until total).sumOf(::need)
-        val cost = (0 until total).filter(::sold).sumOf(::cost)
+    }
+    /** What a set lacks up to the next badge ("set", as a new PC wants it) or up to the last one ("level"). */
+    private class DemoView(val set: DemoSet, goal: String) {
+        val target = if (goal == "level") set.top else set.level + 1
+        fun need(card: Int) = target - set.level - set.owned(card)
+        fun cost(card: Int) = need(card) * (set.cents + card * 2)
+        fun gone(card: Int) = !set.sold(card) && need(card) > 0
+        val need = (0 until set.total).sumOf(::need)
+        val nowhere = (0 until set.total).count(::gone)
+        val onSale = (0 until set.total).filter(set::sold).sumOf(::need)
+        val cost = (0 until set.total).filter(set::sold).sumOf(::cost)
+        val xp = 100 * (target - set.level)
     }
     private val shelf = listOf(DemoSet(1, 2, 6, 8, 4), DemoSet(0, 0, 5, 10, 5), DemoSet(3, 1, 4, 6, 7, gone = 1), DemoSet(10, 0, 3, 9, 11), DemoSet(9, 0, 6, 7, 38, foil = true), DemoSet(5, 0, 1, 12, 6, priced = false))
     private var shopJob = ""; private var shopAt = 0L; private var shopKeys = emptySet<String>()
     private fun key(s: DemoSet) = "${rows[s.row].appid}" + if (s.foil) "f" else ""
     private fun offered() = shelf.filter { it.priced && it.opened == 0L && !it.foil }
 
-    private fun json(s: DemoSet) = rows[s.row].let { r ->
-        j("key" to key(s), "appid" to r.appid, "name" to r.name, "foil" to s.foil, "level" to s.level, "target" to s.target, "have" to s.have, "total" to s.total, "drops" to 0, "hours" to round(r.hours * 10) / 10,
-            "need" to s.need, "cost" to if (s.priced) s.cost else null, "nowhere" to s.gone, "current" to (s.priced && s.opened == 0L), "opened" to s.opened, "take" to (s in offered()),
+    private fun views(goal: String, order: String) = shelf.map { DemoView(it, goal) }.sortedWith(when (order) {
+        "cheap" -> compareBy { if (it.set.priced) it.cost else Int.MAX_VALUE }; "played" -> compareByDescending { rows[it.set.row].hours }; "name" -> compareBy { rows[it.set.row].name.lowercase() }; else -> compareBy { it.need }
+    })
+
+    private fun json(v: DemoView) = v.set.let { s -> val r = rows[s.row]
+        j("key" to key(s), "appid" to r.appid, "name" to r.name, "foil" to s.foil, "level" to s.level, "target" to v.target, "have" to s.have, "total" to s.total, "drops" to 0, "hours" to round(r.hours * 10) / 10,
+            "need" to v.need, "cost" to if (s.priced) v.cost else null, "nowhere" to v.nowhere, "xp" to v.xp, "current" to (s.priced && s.opened == 0L), "opened" to s.opened, "take" to (s in offered()),
             "at" to if (s.priced) now - 1800 else 0, "failed" to false)
     }
 
     private var shopRests = false
-    private fun shop(one: String, words: String, offset: Int, limit: Int): JSONObject {
+    /** A reading that is over ends. */
+    private fun shopTick(): Pair<Int, Int> {
         val many = if (shopJob == "prices") shopKeys.size else shelf.size; val done = ((clock() - shopAt) / 700).toInt()
         if (shopJob.isNotEmpty() && done >= many) { if (shopJob == "prices") shelf.filter { key(it) in shopKeys }.forEach { it.priced = true; it.opened = 0 }; shopJob = "" }
-        val take = offered()
+        return done to many
+    }
+
+    private fun shop(one: String, words: String, offset: Int, limit: Int, goal: String, order: String): JSONObject {
+        val (done, many) = shopTick()
+        val list = views(goal, order); val take = list.filter { it.set in offered() }; val drops = deal.drop(cardsNow()); val xp = list.sumOf { it.xp }; val next = level(59, 0, 0)
         val all = j("ok" to true, "login" to true, "job" to shopJob, "done" to if (shopJob.isEmpty()) 0 else done, "total" to if (shopJob.isEmpty()) 0 else many, "wait" to 0, "error" to "", "at" to now - 1800, "now" to now,
-            "currency" to "EUR", "level" to 5, "sets" to shelf.size, "library" to true, "suggest" to j("sets" to take.size, "pieces" to take.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cost" to take.sumOf { it.cost }),
+            "currency" to "EUR", "level" to 5, "goal" to goal.ifEmpty { "set" }, "order" to order.ifEmpty { "fewest" }, "sets" to shelf.size, "library" to true, "suggest" to j("sets" to take.size, "pieces" to take.sumOf { it.onSale }, "cost" to take.sumOf { it.cost }),
             "round" to shelf.count { it.priced }.let { far -> j("state" to if (far == shelf.size) "done" else if (shopRests) "rest" else "run", "why" to "", "done" to far, "total" to shelf.size, "failed" to 0, "left" to 2 * (shelf.size - far), "until" to 0) })
         if (one.isNotEmpty()) {
-            val s = shelf.firstOrNull { key(it) == one }
-            return all.put("set", plain(s?.let(::json))).put("cards", plain(s?.let { x -> List(x.total) { i ->
-                j("name" to "${rows[x.row].name} #${i + 1}", "owned" to x.owned(i), "need" to x.need(i), "cost" to if (x.priced && x.sold(i)) x.cost(i) else null, "gone" to (x.priced && !x.sold(i)))
+            val s = list.firstOrNull { key(it.set) == one }
+            return all.put("set", plain(s?.let(::json))).put("cards", plain(s?.let { v -> val x = v.set; List(x.total) { i ->
+                j("name" to "${rows[x.row].name} #${i + 1}", "owned" to x.owned(i), "need" to v.need(i), "cost" to if (x.priced && x.sold(i)) v.cost(i) else null, "gone" to (x.priced && v.gone(i)))
             } }.orEmpty()))
         }
-        val found = shelf.filter { rows[it.row].name.contains(words.trim(), ignoreCase = true) }
+        all.put("gain", j(
+            "sets" to list.size, "xp" to xp, "cost" to list.filter { it.set.priced }.sumOf { it.cost }, "open" to list.count { !it.set.priced }, "short" to list.count { it.nowhere > 0 }, "made" to 0, "made_xp" to 0,
+            "cards" to drops.size, "games" to drops.distinct().size, "full" to shelf.count { s -> fills(s, drops) }, "full_xp" to 100 * shelf.count { s -> fills(s, drops) },
+        )).put("steam", j("level" to next.getInt("level"), "xp" to next.getInt("xp"), "next" to 59, "left" to next.getInt("need_xp"), "badges" to next.getInt("need"), "cost" to if (next.getInt("short") > 0) null else next.getInt("cost"), "reaches" to reach(next.getInt("xp") + xp)))
+        val found = list.filter { rows[it.set.row].name.contains(words.trim(), ignoreCase = true) }
         return all.put("rows", found.size).put("offset", offset).put("items", plain(found.drop(offset).take(limit).map(::json)))
     }
+
+    /** The cards that still drop would complete this set. */
+    private fun fills(s: DemoSet, drops: List<Row>) = !s.foil && s.total - s.have <= drops.count { it === rows[s.row] }
+    private fun points(level: Int) = (level / 10).let { tens -> 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
+    private fun reach(xp: Int) = (0..LevelPage.TOP).last { points(it) <= xp }
 
     // the Steam level (v3.3.5): an invented one, and the cheapest steps over the same shelf
     private var levelAt = 0L // Steam was asked; the invented answer takes three seconds
     private class DemoStep(val set: DemoSet, val number: Int, val cost: Int, val pieces: Int)
     private fun level(wanted: Int, offset: Int, limit: Int): JSONObject {
-        shop("", "", 0, 0) // a reading that is over ends here, too
-        fun xp(level: Int) = (level / 10).let { tens -> 100 * (10 * tens * (tens + 1) / 2 + level % 10 * (tens + 1)) }
-        val level = 58; val have = 20_100; val goal = if (wanted > 0) minOf(wanted, LevelPage.TOP) else LevelPage.ten(level); val need = maxOf(0, xp(goal) - have + 99) / 100
+        shopTick() // a reading that is over ends here, too
+        val level = 58; val have = 20_100; val goal = if (wanted > 0) minOf(wanted, LevelPage.TOP) else LevelPage.ten(level); val need = maxOf(0, points(goal) - have + 99) / 100
         val steps = offered().flatMap { s ->
-            (1..s.target - s.level).takeWhile { n -> (0 until s.total).all { s.sold(it) || n <= s.owned(it) } }
+            (1..s.top - s.level).takeWhile { n -> (0 until s.total).all { s.sold(it) || n <= s.owned(it) } }
                 .map { n -> (0 until s.total).filter { n > s.owned(it) }.let { missing -> DemoStep(s, n, missing.sumOf { s.cents + it * 2 }, missing.size) } }
         }.sortedWith(compareBy({ it.cost }, { it.number })).take(need)
         val lines = steps.groupBy { it.set }.map { (s, own) ->
@@ -1374,9 +1400,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         }
         val after = have + 100 * steps.size; val job = shopJob
         return j(
-            "ok" to true, "at" to maxOf(began - 2400, levelAt / 1000), "now" to now, "running" to (clock() - levelAt < 3000), "error" to "", "level" to level, "xp" to have, "into" to have - xp(level), "span" to xp(level + 1) - xp(level),
-            "gained" to 1500, "days" to 24, "on" to "", "goal" to goal, "need_xp" to maxOf(0, xp(goal) - have), "need" to need, "steps" to steps.size, "free" to 0, "cost" to steps.sumOf { it.cost }, "pieces" to steps.sumOf { it.pieces },
-            "short" to need - steps.size, "reaches" to (level..LevelPage.TOP).last { xp(it) <= after }, "held" to false, "unpriced" to shelf.count { !it.foil && (!it.priced || it.opened > 0) }, "opened" to shelf.count { it.opened > 0 },
+            "ok" to true, "at" to maxOf(began - 2400, levelAt / 1000), "now" to now, "running" to (clock() - levelAt < 3000), "error" to "", "level" to level, "xp" to have, "into" to have - points(level), "span" to points(level + 1) - points(level),
+            "gained" to 1500, "days" to 24, "on" to "", "goal" to goal, "need_xp" to maxOf(0, points(goal) - have), "need" to need, "steps" to steps.size, "free" to 0, "cost" to steps.sumOf { it.cost }, "pieces" to steps.sumOf { it.pieces },
+            "short" to need - steps.size, "reaches" to maxOf(level, reach(after)), "held" to false, "unpriced" to shelf.count { !it.foil && (!it.priced || it.opened > 0) }, "opened" to shelf.count { it.opened > 0 },
             "out" to if (need > steps.size) j("foil" to shelf.count { it.foil }) else j(),
             "friends" to 5 * goal, "showcases" to goal / 10, "booster" to goal / 10 * 20, "badges" to 91, "cards_xp" to 9200, "foil_xp" to 700, "other_xp" to have - 9900, "rare" to rows[3].name, "rare_people" to 412,
             "login" to true, "job" to job, "done" to if (job.isEmpty()) 0 else ((clock() - shopAt) / 700).toInt(), "of" to if (job == "prices") shopKeys.size else 0, "wait" to 0, "trouble" to "", "cards_at" to now - 1800, "currency" to "EUR",
@@ -1411,7 +1437,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private fun order(b: JSONObject): JSONObject {
         val keys = b.optJSONArray("keys")?.let { a -> List(a.length()) { a.optString(it) } }
-        val chosen = if (keys == null) offered() else shelf.filter { key(it) in keys }
+        val views = views(b.text("goal"), b.text("order")).filter { if (keys == null) it.set in offered() else key(it.set) in keys }; val chosen = views.map { it.set }
         when (b.text("do")) {
             "round" -> shopRests = false
             "load", "prices" -> { shopRests = false; shopJob = b.text("do"); shopAt = clock(); shopKeys = chosen.map(::key).toSet() }
@@ -1420,8 +1446,8 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "cart" -> {
                 val old = chosen.filter { !it.priced || it.opened > 0 }
                 if (old.isNotEmpty()) return j("ok" to true, "ready" to false, "missing" to old.map(::key), "pages" to emptyList<Any>())
-                return j("ok" to true, "ready" to true, "missing" to emptyList<Any>(), "currency" to "EUR", "pages" to chosen.chunked(2).map { part ->
-                    j("url" to "${BuyBasket.STEAM}appid=753", "pieces" to part.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cards" to part.sumOf { it.total }, "cost" to part.sumOf { it.cost }, "keys" to part.map(::key))
+                return j("ok" to true, "ready" to true, "missing" to emptyList<Any>(), "currency" to "EUR", "pages" to views.chunked(2).map { part ->
+                    j("url" to "${BuyBasket.STEAM}appid=753", "pieces" to part.sumOf { it.onSale }, "cards" to part.sumOf { it.set.total }, "cost" to part.sumOf { it.cost }, "keys" to part.map { key(it.set) })
                 })
             }
             else -> missing()

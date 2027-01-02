@@ -970,6 +970,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `swap_hours` | 12 | Scambia carte – Le carte degli amici valgono come attuali per tante ore (2.6.5) |
 | `swap_people` | [] | Scambia carte – Aggiungi persona (2.6.5) |
 | `swap_hidden` | [] | Scambia carte – Non chiedere mai a questa persona (2.6.5) |
+| `buy_goal` | `set` | Compra le carte mancanti – Obiettivo: `set` = completa ogni set una volta / `level` = fino al livello di medaglia scelto (4.0.1) |
 | `buy_level` | 5 | Compra le carte mancanti – Raccogli carte fino a questo livello di medaglia [1–5] (3.2.7) |
 | `buy_foil` | no | Compra le carte mancanti – Anche medaglie brillanti (costose) (3.2.7) |
 | `buy_min_have` | 1 | Compra le carte mancanti – Solo set con almeno questo numero di carte diverse (0 = anche quelli mai iniziati) [0–20] (3.2.7) |

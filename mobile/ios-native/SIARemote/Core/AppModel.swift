@@ -176,7 +176,7 @@ final class AppModel {
         pings = PingLog(); pingHistory = nil; unsentPings = []; again = nil; netBook = nil; told = nil; status = nil; ping = nil; push = nil; details = nil; fleet = nil; fleetError = ""; optionMenu = nil; optionPages = [:]; optionHits = nil; optionError = ""; setting = [:]; optionDrafts = [:]; terminal.reset(); conn = .connecting; roadError = ""; fails = 0
         list = .playtime; filter = "all"; query = ""; items = []; total = 0; placed = false
         newsTask?.cancel(); news = nil; newsAsk = NewsAsk(); newsShown = nil
-        dropBasket()
+        dropBasket(); buyGoal = ""; buyOrder = ""
         await refresh()
         await loadPing()
     }
@@ -1204,6 +1204,9 @@ final class AppModel {
     private(set) var basketOpening = false
     /// Sets whose page was opened: the list takes their ticks away, or a second tap would buy them twice.
     var basketThrough: [String] = []
+    /// How this phone wants to see the list (v4.0.1), "" = as the options of the PC say.
+    private(set) var buyGoal = ""
+    private(set) var buyOrder = ""
     @ObservationIgnored private var basketTask: Task<Void, Never>?
     @ObservationIgnored private var basketRound = 0
     @ObservationIgnored private let patience = 10 // so many answers in a row may be missing
@@ -1212,14 +1215,21 @@ final class AppModel {
     var mayBuy: Bool { status?.me?.role != "read" }
 
     func buy(words: String = "", offset: Int = 0, limit: Int = 50, key: String = "", opened: Bool = false) async -> BuyList? {
-        guard let pc = current, buyOn, let p = try? await api(pc).buy(words: words, offset: offset, limit: limit, key: key, opened: opened), openId == pc.id else { return nil }
+        guard let pc = current, buyOn, let p = try? await api(pc).buy(words: words, offset: offset, limit: limit, key: key, opened: opened, goal: buyGoal, order: buyOrder), openId == pc.id else { return nil }
         return p
+    }
+
+    /// Other numbers or another order: what was put together for the old ones is void.
+    func viewBuy(goal: String? = nil, order: String? = nil) {
+        let goal = goal ?? buyGoal, order = order ?? buyOrder
+        guard goal != buyGoal || order != buyOrder else { return }
+        dropBasket(); buyGoal = goal; buyOrder = order
     }
 
     func buyDo(_ what: String, _ keys: [String]? = nil) async -> JSON? {
         guard let pc = current else { return nil }
         do {
-            let said = try await api(pc).buyDo(what, keys)
+            let said = try await api(pc).buyDo(what, keys, goal: buyGoal, order: buyOrder)
             return openId == pc.id ? said : nil
         } catch let e as ApiError {
             switch e {

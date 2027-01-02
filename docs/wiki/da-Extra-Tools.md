@@ -85,6 +85,9 @@ Regner ud, hvor mange af hvert kort du stadig mangler op til det emblemniveau, d
 - **Alle, ikke kun de første ti:** pc’en læser nu lidt efter lidt priserne på alle sæt, der passer, uanset om telefonen er åben. Den spørger langsomt nok til Steam, så en lang liste tager nogle timer. Efter en genstart fortsætter den, hvor den slap. (3.9.8)
 - **En gammel pris bliver stående med dato:** før forsvandt den efter seks timer og blev til „pris ukendt“ igen. Kurven fyldes stadig aldrig efter gamle priser; pc’en spørger først Steam igen. (3.9.8)
 - **Du kan se, hvor langt den er:** pc og telefon viser for eksempel „120 af 507“ og siger, hvorfor en pris stadig mangler. (3.9.8)
+- **Først det, der er påbegyndt:** listen viser nu kun, hvad der mangler til det næste emblem i hvert sæt, så 22 kort pr. sæt bliver til en håndfuld. Beregningen op til det valgte emblemniveau er ét tryk væk. (4.0.1)
+- **Sortér, som du vil:** færrest manglende kort, billigst, mest spillet eller efter navn, nu også på telefonen. (4.0.1)
+- **Hvad det giver:** siden siger, hvor mange emblemer og cirka hvor mange penge det næste Steam-niveau kræver, og hvor mange XP alle åbne sæt giver tilsammen. Komplette sæt og kort, der stadig kan falde gratis, tælles for sig. (4.0.1)
 
 ## 🏅 Dit Steam-niveau og den billigste vej op (3.3.5)
 

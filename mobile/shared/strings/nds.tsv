@@ -793,6 +793,23 @@ buy_all_rest	Anhollen. Mit „%s“ geiht dat wieder.
 buy_state_soon	warrt noch inleest
 buy_state_failed	keen Antwoord vun Steam
 buy_state_from	Pries vun’n %s
+buy_goal	Teel:
+buy_goal_hint	„Elkeen Set eenmal fardig maken“ wiest blots, wat dat neegste Afteken vun en Set noch fehlt. So blifft de List kort un billig. „Bet to dat utsöchte Afteken-Level“ tellt de Koorten för all Stopen op eenmal.
+buy_goal_set	elkeen Set eenmal fardig maken
+buy_goal_level	bet to dat utsöchte Afteken-Level
+buy_order	Wölk Sets toeerst kaamt:
+buy_order_fewest	minnste fehlen Koorten
+buy_order_cheap	billigste
+buy_order_name	na Naam
+buy_gain_next	Neegst Steam-Level %1$s: noch %2$s XP. Nödige Aftekens: %3$s, Koorten dorför so bi %4$s.
+buy_gain_next_open	Neegst Steam-Level %1$s: noch %2$s XP. Nödige Aftekens: %3$s. Dorför gifft dat noch keen vullen Pries.
+buy_gain_all	Sets tosamen: %1$s. All tohoop bringt +%2$s XP för so bi %3$s.
+buy_gain_reach	Dormit kummst du op Level %s.
+buy_gain_open	Noch ahn Pries: %s.
+buy_gain_short	Mit en Koort, de jüst nüms verköfft: %s.
+buy_gain_made	Al vull: %1$s. Disse Aftekens bringt +%2$s XP, heel ahn Koop.
+buy_gain_drops	Koorten, de noch för ümsünst kamen köönt: %1$s. Spelen, de ehr afsmiet: %2$s.
+buy_gain_full	Mit Glück warrt dormit so veel Sets fardig: %1$s (+%2$s XP).
 buy_err_login	De Steam Community süht dien Login nich. Mell di in’n Gratis-Paketen-Tab nieg an.
 buy_err_limit	Steam mellt: to veel Anfragen. Bitte later nochmal versöken.
 buy_err_offline	Keen Verbinnen to Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam mellt: to veel Anfragen. Ik tööv %s Min., denn geiht dat wie
 buy_loading	Fraag Steam …
 buy_level	Stoop
 buy_foil	Glanzkoort
+buy_order_played	an’n meisten speelt toeerst
 fc_title	Mit Frünnen verglieken
 fc_view_friends	Frünnen
 fc_view_games	Speel för Speel
