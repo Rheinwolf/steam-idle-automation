@@ -151,6 +151,7 @@ class InventoryPageTest(unittest.TestCase):
         self.assertEqual(len(self.client.sent), asked)
         page.refresh()
         self.wait()
+        self.until(lambda: not page.log.start.isVisible())
         self.assertFalse(page.log.start.isVisible())
         lines = len({i.market_key for i in page.desk.items})
         self.until(lambda: len(page.log.changes.model.rows()) == lines)
