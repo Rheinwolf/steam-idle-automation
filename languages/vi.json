@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Sáng"
     },
     "qt_design": {
+      "knot_400_text": "Bạn muốn chơi {n} game cùng lúc mà không chơi.\nBạn có chắc vấn đề là TÔI không?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Xanh dương = thành tựu, game đang chạy: {n}",
+      "knot_tip_cold": "Thép lạnh: hiện không có gì chạy",
+      "knot_tip_free": "Xanh lá = đang thêm gói miễn phí",
+      "knot_tip_play": "Cam = giờ chơi, game đang chạy: {n}",
       "qt_bg": "Màu cửa sổ",
       "qt_bg_hint": "Dùng cho giao diện “Màu riêng”: góc trên trái và góc dưới phải",
       "qt_design": "Giao diện",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Độ rộng đường (pixel)",
       "qt_glow_window": "Cửa sổ",
       "qt_knot": "Nút thắt sống động ở trang tổng quan",
-      "qt_knot_hint": "Nó đung đưa khi có gì đó đang chạy. Chấm cam là game cày giờ, chấm xanh dương là game mở thành tựu, chấm xanh lá thêm gói miễn phí. Mỗi thành tựu hay gói mới gửi một vòng sáng chạy qua nút thắt.",
       "qt_knot_alive": "Chuyển động",
-      "qt_knot_still": "Phát sáng nhưng đứng yên",
+      "qt_knot_hint": "Nó đung đưa khi có gì đó đang chạy. Chấm cam là game cày giờ, chấm xanh dương là game mở thành tựu, chấm xanh lá thêm gói miễn phí. Mỗi thành tựu hay gói mới gửi một vòng sáng chạy qua nút thắt.",
       "qt_knot_off": "Tắt",
-      "knot_tip_play": "Cam = giờ chơi, game đang chạy: {n}",
-      "knot_tip_ach": "Xanh dương = thành tựu, game đang chạy: {n}",
-      "knot_tip_free": "Xanh lá = đang thêm gói miễn phí",
-      "knot_tip_cold": "Thép lạnh: hiện không có gì chạy",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Bạn muốn chơi {n} game cùng lúc mà không chơi.\nBạn có chắc vấn đề là TÔI không?"
+      "qt_knot_still": "Phát sáng nhưng đứng yên"
     },
     "qt_layout": {
       "nav_games": "Game",

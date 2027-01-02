@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Deschisă"
     },
     "qt_design": {
+      "knot_400_text": "Vrei să joci {n} jocuri deodată fără să joci.\nEști sigur că EU sunt problema?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Albastru = realizări, jocuri care rulează: {n}",
+      "knot_tip_cold": "Oțel rece: acum nu rulează nimic",
+      "knot_tip_free": "Verde = se adaugă pachete gratuite",
+      "knot_tip_play": "Portocaliu = ore, jocuri care rulează: {n}",
       "qt_bg": "Culorile ferestrei",
       "qt_bg_hint": "Folosite de designul „Culori proprii”: stânga sus și dreapta jos",
       "qt_design": "Design",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Grosimea liniei (pixeli)",
       "qt_glow_window": "Fereastră",
       "qt_knot": "Nod viu în prezentarea generală",
-      "qt_knot_hint": "Se leagănă cât timp rulează ceva. Punctele portocalii sunt jocuri pentru ore, cele albastre pentru realizări, iar cel verde adaugă pachete gratuite. Fiecare realizare sau pachet nou trimite prin el un inel de lumină.",
       "qt_knot_alive": "Se mișcă",
-      "qt_knot_still": "Strălucește, dar stă pe loc",
+      "qt_knot_hint": "Se leagănă cât timp rulează ceva. Punctele portocalii sunt jocuri pentru ore, cele albastre pentru realizări, iar cel verde adaugă pachete gratuite. Fiecare realizare sau pachet nou trimite prin el un inel de lumină.",
       "qt_knot_off": "Oprită",
-      "knot_tip_play": "Portocaliu = ore, jocuri care rulează: {n}",
-      "knot_tip_ach": "Albastru = realizări, jocuri care rulează: {n}",
-      "knot_tip_free": "Verde = se adaugă pachete gratuite",
-      "knot_tip_cold": "Oțel rece: acum nu rulează nimic",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Vrei să joci {n} jocuri deodată fără să joci.\nEști sigur că EU sunt problema?"
+      "qt_knot_still": "Strălucește, dar stă pe loc"
     },
     "qt_layout": {
       "nav_games": "Jocuri",

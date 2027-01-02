@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Lyst"
     },
     "qt_design": {
+      "knot_400_text": "Du vil spille {n} spill samtidig uten å spille.\nEr du sikker på at det er JEG som er problemet?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blå = prestasjoner, spill som kjører: {n}",
+      "knot_tip_cold": "Kaldt stål: akkurat nå kjører ingenting",
+      "knot_tip_free": "Grønn = gratispakker legges til",
+      "knot_tip_play": "Oransje = timer, spill som kjører: {n}",
       "qt_bg": "Vindusfarger",
       "qt_bg_hint": "Brukes av designet «Egne farger»: øverst til venstre og nederst til høyre",
       "qt_design": "Design",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Linjebredde (piksler)",
       "qt_glow_window": "Vindu",
       "qt_knot": "Levende knute på oversikten",
-      "qt_knot_hint": "Den gynger så lenge noe kjører. Oransje punkter er spill for timer, blå for prestasjoner, og den grønne legger til gratispakker. Hver ny prestasjon eller pakke sender en ring av lys gjennom den.",
       "qt_knot_alive": "Beveger seg",
-      "qt_knot_still": "Gløder, men står stille",
+      "qt_knot_hint": "Den gynger så lenge noe kjører. Oransje punkter er spill for timer, blå for prestasjoner, og den grønne legger til gratispakker. Hver ny prestasjon eller pakke sender en ring av lys gjennom den.",
       "qt_knot_off": "Av",
-      "knot_tip_play": "Oransje = timer, spill som kjører: {n}",
-      "knot_tip_ach": "Blå = prestasjoner, spill som kjører: {n}",
-      "knot_tip_free": "Grønn = gratispakker legges til",
-      "knot_tip_cold": "Kaldt stål: akkurat nå kjører ingenting",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Du vil spille {n} spill samtidig uten å spille.\nEr du sikker på at det er JEG som er problemet?"
+      "qt_knot_still": "Gløder, men står stille"
     },
     "qt_layout": {
       "nav_games": "Spill",

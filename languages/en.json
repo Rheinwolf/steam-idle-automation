@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Light"
     },
     "qt_design": {
+      "knot_400_text": "You want to play {n} games at once without playing.\nAre you sure that I am the problem?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blue = achievements, games running: {n}",
+      "knot_tip_cold": "Cold steel: nothing is running",
+      "knot_tip_free": "Green = free packages are being added",
+      "knot_tip_play": "Orange = hours, games running: {n}",
       "qt_bg": "Window colours",
       "qt_bg_hint": "Used by the design “Own colours”: top left and bottom right",
       "qt_design": "Design",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Line width (pixels)",
       "qt_glow_window": "Window",
       "qt_knot": "Living knot on the overview",
-      "qt_knot_hint": "It sways while anything runs. Orange points are games for hours, blue ones for achievements, the green one adds free packages. Every new achievement or package sends a ring of light through it.",
       "qt_knot_alive": "Moves",
-      "qt_knot_still": "Glows, but stands still",
+      "qt_knot_hint": "It sways while anything runs. Orange points are games for hours, blue ones for achievements, the green one adds free packages. Every new achievement or package sends a ring of light through it.",
       "qt_knot_off": "Off",
-      "knot_tip_play": "Orange = hours, games running: {n}",
-      "knot_tip_ach": "Blue = achievements, games running: {n}",
-      "knot_tip_free": "Green = free packages are being added",
-      "knot_tip_cold": "Cold steel: nothing is running",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "You want to play {n} games at once without playing.\nAre you sure that I am the problem?"
+      "qt_knot_still": "Glows, but stands still"
     },
     "qt_layout": {
       "nav_games": "Games",

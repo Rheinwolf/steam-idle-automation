@@ -5669,6 +5669,12 @@
       "qt_theme_light": "淺色"
     },
     "qt_design": {
+      "knot_400_text": "你想同時玩 {n} 款遊戲，卻一款都不玩。\n你確定有問題的是我？",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "藍色 = 成就，正在執行的遊戲：{n}",
+      "knot_tip_cold": "冷鋼：現在什麼都沒執行",
+      "knot_tip_free": "綠色 = 正在加入免費包",
+      "knot_tip_play": "橘色 = 時數，正在執行的遊戲：{n}",
       "qt_bg": "視窗顏色",
       "qt_bg_hint": "用於「自訂顏色」方案：左上角和右下角",
       "qt_design": "外觀方案",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "線條寬度（像素）",
       "qt_glow_window": "視窗",
       "qt_knot": "概覽頁上的活繩結",
-      "qt_knot_hint": "只要有東西在執行，它就會輕輕搖擺。橘色光點是累積時數的遊戲，藍色是解鎖成就的遊戲，綠色在加入免費包。每得到一個新成就或新包，就有一圈光穿過繩結。",
       "qt_knot_alive": "會動",
-      "qt_knot_still": "發光但靜止",
+      "qt_knot_hint": "只要有東西在執行，它就會輕輕搖擺。橘色光點是累積時數的遊戲，藍色是解鎖成就的遊戲，綠色在加入免費包。每得到一個新成就或新包，就有一圈光穿過繩結。",
       "qt_knot_off": "關閉",
-      "knot_tip_play": "橘色 = 時數，正在執行的遊戲：{n}",
-      "knot_tip_ach": "藍色 = 成就，正在執行的遊戲：{n}",
-      "knot_tip_free": "綠色 = 正在加入免費包",
-      "knot_tip_cold": "冷鋼：現在什麼都沒執行",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "你想同時玩 {n} 款遊戲，卻一款都不玩。\n你確定有問題的是我？"
+      "qt_knot_still": "發光但靜止"
     },
     "qt_layout": {
       "nav_games": "遊戲",

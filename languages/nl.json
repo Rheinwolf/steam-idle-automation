@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Licht"
     },
     "qt_design": {
+      "knot_400_text": "Je wilt {n} games tegelijk spelen zonder te spelen.\nWeet je zeker dat IK het probleem ben?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blauw = prestaties, actieve games: {n}",
+      "knot_tip_cold": "Koud staal: er draait niets",
+      "knot_tip_free": "Groen = gratis pakketten worden toegevoegd",
+      "knot_tip_play": "Oranje = uren, actieve games: {n}",
       "qt_bg": "Vensterkleuren",
       "qt_bg_hint": "Voor het ontwerp ‘Eigen kleuren’: linksboven en rechtsonder",
       "qt_design": "Ontwerp",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Lijnbreedte (pixels)",
       "qt_glow_window": "Venster",
       "qt_knot": "Levende knoop op het overzicht",
-      "qt_knot_hint": "Hij deint zolang er iets draait. Oranje punten zijn games voor uren, blauwe voor prestaties, de groene voegt gratis pakketten toe. Elke nieuwe prestatie en elk nieuw pakket stuurt er een ring van licht doorheen.",
       "qt_knot_alive": "Beweegt",
-      "qt_knot_still": "Gloeit, maar staat stil",
+      "qt_knot_hint": "Hij deint zolang er iets draait. Oranje punten zijn games voor uren, blauwe voor prestaties, de groene voegt gratis pakketten toe. Elke nieuwe prestatie en elk nieuw pakket stuurt er een ring van licht doorheen.",
       "qt_knot_off": "Uit",
-      "knot_tip_play": "Oranje = uren, actieve games: {n}",
-      "knot_tip_ach": "Blauw = prestaties, actieve games: {n}",
-      "knot_tip_free": "Groen = gratis pakketten worden toegevoegd",
-      "knot_tip_cold": "Koud staal: er draait niets",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Je wilt {n} games tegelijk spelen zonder te spelen.\nWeet je zeker dat IK het probleem ben?"
+      "qt_knot_still": "Gloeit, maar staat stil"
     },
     "qt_layout": {
       "nav_games": "Games",

@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Chiaro"
     },
     "qt_design": {
+      "knot_400_text": "Vuoi giocare a {n} giochi insieme senza giocare.\nSei sicuro che il problema sia IO?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blu = obiettivi, giochi in corso: {n}",
+      "knot_tip_cold": "Acciaio freddo: non c’è nulla in corso",
+      "knot_tip_free": "Verde = aggiunta di pacchetti gratuiti in corso",
+      "knot_tip_play": "Arancione = ore, giochi in corso: {n}",
       "qt_bg": "Colori della finestra",
       "qt_bg_hint": "Per il design «Colori personalizzati»: in alto a sinistra e in basso a destra",
       "qt_design": "Design",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Spessore della linea (pixel)",
       "qt_glow_window": "Finestra",
       "qt_knot": "Nodo vivo nella panoramica",
-      "qt_knot_hint": "Ondeggia finché qualcosa è in corso. I punti arancioni sono i giochi per le ore, quelli blu per gli obiettivi, quello verde aggiunge pacchetti gratuiti. Ogni nuovo obiettivo o pacchetto manda un anello di luce attraverso il nodo.",
       "qt_knot_alive": "Si muove",
-      "qt_knot_still": "Brilla, ma sta fermo",
+      "qt_knot_hint": "Ondeggia finché qualcosa è in corso. I punti arancioni sono i giochi per le ore, quelli blu per gli obiettivi, quello verde aggiunge pacchetti gratuiti. Ogni nuovo obiettivo o pacchetto manda un anello di luce attraverso il nodo.",
       "qt_knot_off": "Disattivata",
-      "knot_tip_play": "Arancione = ore, giochi in corso: {n}",
-      "knot_tip_ach": "Blu = obiettivi, giochi in corso: {n}",
-      "knot_tip_free": "Verde = aggiunta di pacchetti gratuiti in corso",
-      "knot_tip_cold": "Acciaio freddo: non c’è nulla in corso",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Vuoi giocare a {n} giochi insieme senza giocare.\nSei sicuro che il problema sia IO?"
+      "qt_knot_still": "Brilla, ma sta fermo"
     },
     "qt_layout": {
       "nav_games": "Giochi",

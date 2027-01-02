@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Häll"
     },
     "qt_design": {
+      "knot_400_text": "Du wotsch {n} Spiel gliichziitig spile, ohni z spile.\nBisch sicher, dass ICH s Problem bi?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blau = Achievements, laufendi Spiel: {n}",
+      "knot_tip_cold": "Chalte Stahl: Grad lauft nüt",
+      "knot_tip_free": "Grüen = Gratis-Päckli werded dezuegfüegt",
+      "knot_tip_play": "Orange = Stunde, laufendi Spiel: {n}",
       "qt_bg": "Fänschterfarbe",
       "qt_bg_hint": "Gilt für s Design „Eigeni Farbe“: obe links und une rächts",
       "qt_design": "Design",
@@ -5705,16 +5711,10 @@
       "qt_glow_width": "Liniebreiti (Pixel)",
       "qt_glow_window": "Fänschter",
       "qt_knot": "Läbige Chnopf uf de Übersicht",
-      "qt_knot_hint": "Solang öppis lauft, wiegt er sich. Orangschi Pünkt sind Spiel für Stunde, blaui für Achievements, de grüen holt Gratis-Päckli. Jedes neui Achievement oder Päckli schickt en Ring us Liecht dure.",
       "qt_knot_alive": "Bewegt sich",
-      "qt_knot_still": "Glüeht, staht aber still",
+      "qt_knot_hint": "Solang öppis lauft, wiegt er sich. Orangschi Pünkt sind Spiel für Stunde, blaui für Achievements, de grüen holt Gratis-Päckli. Jedes neui Achievement oder Päckli schickt en Ring us Liecht dure.",
       "qt_knot_off": "Us",
-      "knot_tip_play": "Orange = Stunde, laufendi Spiel: {n}",
-      "knot_tip_ach": "Blau = Achievements, laufendi Spiel: {n}",
-      "knot_tip_free": "Grüen = Gratis-Päckli werded dezuegfüegt",
-      "knot_tip_cold": "Chalte Stahl: Grad lauft nüt",
-      "knot_400_title": "400 Bad Request",
-      "knot_400_text": "Du wotsch {n} Spiel gliichziitig spile, ohni z spile.\nBisch sicher, dass ICH s Problem bi?"
+      "qt_knot_still": "Glüeht, staht aber still"
     },
     "qt_layout": {
       "nav_games": "Spiel",
