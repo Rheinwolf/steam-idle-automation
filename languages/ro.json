@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Mai lipsesc",
       "rk_col_time": "Timp rămas",
       "rk_country": "Țară",
-      "rk_err_key": "Steam Ladder nu acceptă cheia.",
+      "rk_err_key": "Steam Ladder nu acceptă cheia. Dacă ai reînnoit-o acolo, introdu cheia nouă în setări.",
       "rk_err_network": "Steam Ladder nu poate fi contactat acum.",
       "rk_err_throttled": "Steam Ladder cere o pauză. Aplicația încearcă din nou mai târziu.",
       "rk_err_unknown": "Steam Ladder nu cunoaște acest profil. Deschide-l o dată pe steamladder.com.",

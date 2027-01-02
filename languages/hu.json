@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Még hiányzik",
       "rk_col_time": "Hátralévő idő",
       "rk_country": "Ország",
-      "rk_err_key": "A Steam Ladder nem fogadja el a kulcsot.",
+      "rk_err_key": "A Steam Ladder nem fogadja el a kulcsot. Ha ott megújítottad, írd be az újat a beállításokban.",
       "rk_err_network": "A Steam Ladder most nem érhető el.",
       "rk_err_throttled": "A Steam Ladder szünetet kér. A program később újra megpróbálja.",
       "rk_err_unknown": "A Steam Ladder nem ismeri ezt a profilt. Nyisd meg egyszer a steamladder.com oldalon.",

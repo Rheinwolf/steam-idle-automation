@@ -50,7 +50,7 @@ class LadderDialog(ToolDialog):
             Column(t("rk_col_rank"), lambda r: self.words.place(r.place), 100, key=lambda r: r.place, right=True, color=color),
             Column(t("chase_col_name"), lambda r: r.name, color=color),
             Column(t("rk_col_hours"), lambda r: self.words.hours(r.hours), 130, key=lambda r: r.hours, right=True, color=color),
-            Column(t("chase_col_gap"), lambda r: "" if r.me else self.words.gap(r.gap), 140, key=lambda r: r.gap, right=True, color=color),
+            Column(t("chase_col_gap"), lambda r: "" if r.me else "–" if r.gap is None else self.words.gap(r.gap), 140, key=lambda r: r.gap or 0.0, right=True, color=color),
             Column(t("chase_col_speed"), lambda r: "–" if r.speed is None else self.words.hours(r.speed, 1), 170, right=True,
                    key=lambda r: -1.0 if r.speed is None else r.speed, color=lambda r: color(r) or (GREY if r.speed is None else ""))), lambda r: r.place)
         self.table.activated.connect(self.open_profile)

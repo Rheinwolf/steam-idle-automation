@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Осталось",
       "rk_col_time": "Ещё ждать",
       "rk_country": "Страна",
-      "rk_err_key": "Steam Ladder не принимает ключ.",
+      "rk_err_key": "Steam Ladder не принимает ключ. Если вы обновили его на сайте, введите новый в настройках.",
       "rk_err_network": "Steam Ladder сейчас недоступен.",
       "rk_err_throttled": "Steam Ladder просит паузу. Приложение попробует позже.",
       "rk_err_unknown": "Steam Ladder не знает этот профиль. Откройте его один раз на steamladder.com.",

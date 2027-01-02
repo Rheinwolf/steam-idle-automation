@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降で�
 d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
 d_ladder_asking	Steam Ladder に問い合わせ中 …
 d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
-d_ladder_key	Steam Ladder がキーを受け付けません。
+d_ladder_key	Steam Ladder がキーを受け付けません。サイトでキーを更新した場合は、新しいキーを設定で入力してください。
 d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
 d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
 d_ladder_network	現在 Steam Ladder に接続できません。

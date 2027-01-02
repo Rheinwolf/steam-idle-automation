@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder আপনার ঘণ্টা আবার পড�
 d_ladder_wait	আবার জিজ্ঞেস করতে পারবেন %1$s।
 d_ladder_asking	Steam Ladder-কে জিজ্ঞেস করা হচ্ছে …
 d_ladder_limit	সীমা: শেষ এক ঘণ্টায় %2$sটির মধ্যে %1$sটি অনুরোধ।
-d_ladder_key	Steam Ladder কী-টি নিচ্ছে না।
+d_ladder_key	Steam Ladder কী-টি নিচ্ছে না। সেখানে কী বদলে থাকলে নতুনটি সেটিংসে দিন।
 d_ladder_unknown	Steam Ladder এই প্রোফাইল চেনে না। steamladder.com-এ একবার খুলুন।
 d_ladder_throttled	Steam Ladder একটু থামতে বলেছে। অ্যাপ পরে আবার চেষ্টা করবে।
 d_ladder_network	Steam Ladder-এ এখন পৌঁছানো যাচ্ছে না।

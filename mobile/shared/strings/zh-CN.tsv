@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder 从 %1$s 起才会重新读取你的时长。
 d_ladder_wait	%1$s 起可以再次询问。
 d_ladder_asking	正在询问 Steam Ladder …
 d_ladder_limit	限额：过去一小时已用 %1$s / %2$s 次请求。
-d_ladder_key	Steam Ladder 不接受该密钥。
+d_ladder_key	Steam Ladder 不接受该密钥。如果你在网站上更新过密钥，请在设置中输入新密钥。
 d_ladder_unknown	Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。
 d_ladder_throttled	Steam Ladder 要求休息一下。应用稍后会再试。
 d_ladder_network	目前无法连接 Steam Ladder。

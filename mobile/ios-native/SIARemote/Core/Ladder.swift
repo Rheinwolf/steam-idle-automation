@@ -15,15 +15,15 @@ struct LadderList: Hashable {
     }
 }
 
-/// One player. `gap`: to the own hours, above 0 = ahead. `speed`: hours a day, nil = not known yet.
+/// One player. `gap`: to the own hours, above 0 = ahead, nil = the PC does not know them. `speed`: hours a day, nil = not known yet.
 struct LadderRow: Equatable, Identifiable {
-    var place = 0, steamId = "", name = "", hours = 0.0, gap = 0.0, speed: Double?, me = false
+    var place = 0, steamId = "", name = "", hours = 0.0, gap: Double?, speed: Double?, me = false
     var id: Int { place }
     /// The Steam profile, nil = the PC did not say a Steam ID.
     var profile: URL? { !steamId.isEmpty && steamId.allSatisfy { ("0"..."9").contains($0) } ? URL(string: "https://steamcommunity.com/profiles/\(steamId)") : nil }
 
     init(_ j: JSON) {
-        place = J.i(j["place"]); steamId = J.s(j["id"]); name = J.s(j["name"]); hours = J.d(j["hours"]); gap = J.d(j["gap"]); speed = J.dn(j["speed"]); me = J.b(j["me"])
+        place = J.i(j["place"]); steamId = J.s(j["id"]); name = J.s(j["name"]); hours = J.d(j["hours"]); gap = J.dn(j["gap"]); speed = J.dn(j["speed"]); me = J.b(j["me"])
     }
 }
 

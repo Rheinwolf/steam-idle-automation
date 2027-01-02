@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
 d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
 d_ladder_asking	Steam Ladder wordt gevraagd …
 d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
-d_ladder_key	Steam Ladder accepteert de sleutel niet.
+d_ladder_key	Steam Ladder accepteert de sleutel niet. Heb je hem daar vernieuwd, vul dan de nieuwe in bij de instellingen.
 d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
 d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
 d_ladder_network	Steam Ladder is nu niet bereikbaar.

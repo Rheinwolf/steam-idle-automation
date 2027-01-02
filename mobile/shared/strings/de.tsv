@@ -1934,7 +1934,7 @@ d_ladder_fresh	Neue Stunden liest Steam Ladder erst ab %1$s wieder ein.
 d_ladder_wait	Abfragen geht wieder ab %1$s.
 d_ladder_asking	Steam Ladder wird gefragt …
 d_ladder_limit	Limit: %1$s von %2$s Anfragen in der letzten Stunde.
-d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an.
+d_ladder_key	Steam Ladder nimmt den Schlüssel nicht an. Falls du ihn dort erneuert hast, trag den neuen in den Einstellungen ein.
 d_ladder_unknown	Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.
 d_ladder_throttled	Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.
 d_ladder_network	Steam Ladder ist gerade nicht erreichbar.

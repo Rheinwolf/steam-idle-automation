@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Λείπουν ακόμη",
       "rk_col_time": "Χρόνος που απομένει",
       "rk_country": "Χώρα",
-      "rk_err_key": "Το Steam Ladder δεν δέχεται το κλειδί.",
+      "rk_err_key": "Το Steam Ladder δεν δέχεται το κλειδί. Αν το ανανεώσατε εκεί, καταχωρίστε το νέο στις ρυθμίσεις.",
       "rk_err_network": "Το Steam Ladder δεν είναι προσβάσιμο αυτή τη στιγμή.",
       "rk_err_throttled": "Το Steam Ladder ζητά διάλειμμα. Η εφαρμογή δοκιμάζει ξανά αργότερα.",
       "rk_err_unknown": "Το Steam Ladder δεν γνωρίζει αυτό το προφίλ. Ανοίξτε το μία φορά στο steamladder.com.",

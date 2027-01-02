@@ -5817,7 +5817,7 @@
       "rk_col_missing": "ยังขาด",
       "rk_col_time": "เวลาที่เหลือ",
       "rk_country": "ประเทศ",
-      "rk_err_key": "Steam Ladder ไม่รับคีย์นี้",
+      "rk_err_key": "Steam Ladder ไม่รับคีย์นี้ หากคุณเปลี่ยนคีย์ที่เว็บไซต์แล้ว ให้ใส่คีย์ใหม่ในการตั้งค่า",
       "rk_err_network": "ตอนนี้ติดต่อ Steam Ladder ไม่ได้",
       "rk_err_throttled": "Steam Ladder ขอพัก แอปจะลองใหม่ทีหลัง",
       "rk_err_unknown": "Steam Ladder ไม่รู้จักโปรไฟล์นี้ เปิดมันบน steamladder.com หนึ่งครั้ง",

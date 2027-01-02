@@ -1934,7 +1934,7 @@ d_ladder_fresh	Niege Stünnen leest Steam Ladder eerst af %1$s wedder in.
 d_ladder_wait	Affragen geiht wedder af %1$s.
 d_ladder_asking	Steam Ladder warrt fraagt …
 d_ladder_limit	Limit: %1$s vun %2$s Anfragen in de letzte Stünn.
-d_ladder_key	Steam Ladder nimmt den Slötel nich an.
+d_ladder_key	Steam Ladder nimmt den Slötel nich an. Hest du em dor nieg maakt, dreeg den niegen in de Instellungen in.
 d_ladder_unknown	Steam Ladder kennt dit Profil nich. Maak dat eenmal op steamladder.com op.
 d_ladder_throttled	Steam Ladder will en Paus. De App versöcht dat later nochmal.
 d_ladder_network	Steam Ladder is jüst nich to faten to kriegen.

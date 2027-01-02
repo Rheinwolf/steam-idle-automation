@@ -5817,7 +5817,7 @@
       "rk_col_missing": "还差",
       "rk_col_time": "剩余时间",
       "rk_country": "国家",
-      "rk_err_key": "Steam Ladder 不接受该密钥。",
+      "rk_err_key": "Steam Ladder 不接受该密钥。如果你在网站上更新过密钥，请在设置中输入新密钥。",
       "rk_err_network": "目前无法连接 Steam Ladder。",
       "rk_err_throttled": "Steam Ladder 要求休息一下。应用稍后会再试。",
       "rk_err_unknown": "Steam Ladder 不认识这个资料。请在 steamladder.com 上打开一次。",

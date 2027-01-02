@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder чете часовете Ви отново от %1$
 d_ladder_wait	Можете да питате отново в %1$s.
 d_ladder_asking	Запитване към Steam Ladder …
 d_ladder_limit	Граница: %1$s от %2$s заявки за последния час.
-d_ladder_key	Steam Ladder не приема ключа.
+d_ladder_key	Steam Ladder не приема ключа. Ако сте го подновили там, въведете новия в настройките.
 d_ladder_unknown	Steam Ladder не познава този профил. Отворете го веднъж в steamladder.com.
 d_ladder_throttled	Steam Ladder иска почивка. Приложението опитва отново по-късно.
 d_ladder_network	В момента няма връзка със Steam Ladder.

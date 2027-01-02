@@ -1934,7 +1934,7 @@ d_ladder_fresh	Το Steam Ladder διαβάζει ξανά τις ώρες σα�
 d_ladder_wait	Μπορείτε να ρωτήσετε ξανά στις %1$s.
 d_ladder_asking	Ερωτάται το Steam Ladder …
 d_ladder_limit	Όριο: %1$s από %2$s αιτήματα την τελευταία ώρα.
-d_ladder_key	Το Steam Ladder δεν δέχεται το κλειδί.
+d_ladder_key	Το Steam Ladder δεν δέχεται το κλειδί. Αν το ανανεώσατε εκεί, καταχωρίστε το νέο στις ρυθμίσεις.
 d_ladder_unknown	Το Steam Ladder δεν γνωρίζει αυτό το προφίλ. Ανοίξτε το μία φορά στο steamladder.com.
 d_ladder_throttled	Το Steam Ladder ζητά διάλειμμα. Η εφαρμογή δοκιμάζει ξανά αργότερα.
 d_ladder_network	Το Steam Ladder δεν είναι προσβάσιμο αυτή τη στιγμή.

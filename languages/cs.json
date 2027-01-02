@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Ještě chybí",
       "rk_col_time": "Zbývá času",
       "rk_country": "Země",
-      "rk_err_key": "Steam Ladder klíč nepřijímá.",
+      "rk_err_key": "Steam Ladder klíč nepřijímá. Pokud jste ho tam obnovili, zadejte nový v nastavení.",
       "rk_err_network": "Steam Ladder teď není dostupný.",
       "rk_err_throttled": "Steam Ladder prosí o pauzu. Aplikace to zkusí později.",
       "rk_err_unknown": "Steam Ladder tento profil nezná. Otevřete ho jednou na steamladder.com.",

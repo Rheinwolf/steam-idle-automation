@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder îți citește din nou orele de la %1$s.
 d_ladder_wait	Poți întreba din nou la %1$s.
 d_ladder_asking	Se întreabă Steam Ladder …
 d_ladder_limit	Limită: %1$s din %2$s cereri în ultima oră.
-d_ladder_key	Steam Ladder nu acceptă cheia.
+d_ladder_key	Steam Ladder nu acceptă cheia. Dacă ai reînnoit-o acolo, introdu cheia nouă în setări.
 d_ladder_unknown	Steam Ladder nu cunoaște acest profil. Deschide-l o dată pe steamladder.com.
 d_ladder_throttled	Steam Ladder cere o pauză. Aplicația încearcă din nou mai târziu.
 d_ladder_network	Steam Ladder nu poate fi contactat acum.

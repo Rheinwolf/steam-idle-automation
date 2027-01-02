@@ -118,6 +118,7 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
             "addons" -> addons(query)
             "launch" -> launch(query)
             "players" -> players(query)
+            "ladder" -> j("ok" to true, "at" to 0, "area" to "", "areas" to emptyList<String>(), "names" to 0, "missing" to 0, "total" to 0, "offset" to 0, "items" to emptyList<JSONObject>())      // no ladder in the demo
             "cloud" -> cloud(query)
             "jotter" -> jotter(query)
             "shops" -> otherShops(query)

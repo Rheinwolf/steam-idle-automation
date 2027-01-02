@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder는 %1$s부터 시간을 다시 읽습니다.
 d_ladder_wait	%1$s부터 다시 물어볼 수 있습니다.
 d_ladder_asking	Steam Ladder에 묻는 중 …
 d_ladder_limit	한도: 지난 1시간 동안 요청 %1$s / %2$s회.
-d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
+d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다. 사이트에서 키를 새로 발급받았다면 새 키를 설정에 입력하세요.
 d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
 d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
 d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.

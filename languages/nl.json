@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Nog nodig",
       "rk_col_time": "Duurt nog",
       "rk_country": "Land",
-      "rk_err_key": "Steam Ladder accepteert de sleutel niet.",
+      "rk_err_key": "Steam Ladder accepteert de sleutel niet. Heb je hem daar vernieuwd, vul dan de nieuwe in bij de instellingen.",
       "rk_err_network": "Steam Ladder is nu niet bereikbaar.",
       "rk_err_throttled": "Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.",
       "rk_err_unknown": "Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.",

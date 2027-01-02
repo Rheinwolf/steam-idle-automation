@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder volverá a leer tus horas a partir de las %1$s.
 d_ladder_wait	Puedes volver a preguntar a las %1$s.
 d_ladder_asking	Preguntando a Steam Ladder …
 d_ladder_limit	Límite: %1$s de %2$s consultas en la última hora.
-d_ladder_key	Steam Ladder no acepta la clave.
+d_ladder_key	Steam Ladder no acepta la clave. Si la renovaste allí, introduce la nueva en los ajustes.
 d_ladder_unknown	Steam Ladder no conoce este perfil. Ábrelo una vez en steamladder.com.
 d_ladder_throttled	Steam Ladder pide un descanso. La aplicación lo intentará más tarde.
 d_ladder_network	Ahora mismo no se puede acceder a Steam Ladder.

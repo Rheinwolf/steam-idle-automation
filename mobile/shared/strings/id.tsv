@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder membaca jam bermainmu lagi mulai %1$s.
 d_ladder_wait	Kamu bisa bertanya lagi %1$s.
 d_ladder_asking	Bertanya ke Steam Ladder …
 d_ladder_limit	Batas: %1$s dari %2$s permintaan dalam satu jam terakhir.
-d_ladder_key	Steam Ladder tidak menerima kuncinya.
+d_ladder_key	Steam Ladder tidak menerima kuncinya. Kalau kamu memperbaruinya di sana, masukkan yang baru di pengaturan.
 d_ladder_unknown	Steam Ladder tidak mengenal profil ini. Buka sekali di steamladder.com.
 d_ladder_throttled	Steam Ladder minta istirahat. Aplikasi mencoba lagi nanti.
 d_ladder_network	Steam Ladder sekarang tidak bisa dijangkau.

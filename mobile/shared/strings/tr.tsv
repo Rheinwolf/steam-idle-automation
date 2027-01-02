@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
 d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
 d_ladder_asking	Steam Ladder'a soruluyor …
 d_ladder_limit	Sınır: son bir saatte %2$s istekten %1$s tanesi kullanıldı.
-d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
+d_ladder_key	Steam Ladder anahtarı kabul etmiyor. Orada yenilediysen yenisini ayarlara gir.
 d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
 d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
 d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.

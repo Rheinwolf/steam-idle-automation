@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder จะอ่านชั่วโมงของค�
 d_ladder_wait	ถามใหม่ได้ %1$s
 d_ladder_asking	กำลังถาม Steam Ladder …
 d_ladder_limit	ขีดจำกัด: %1$s จาก %2$s คำขอในชั่วโมงล่าสุด
-d_ladder_key	Steam Ladder ไม่รับคีย์นี้
+d_ladder_key	Steam Ladder ไม่รับคีย์นี้ หากคุณเปลี่ยนคีย์ที่เว็บไซต์แล้ว ให้ใส่คีย์ใหม่ในการตั้งค่า
 d_ladder_unknown	Steam Ladder ไม่รู้จักโปรไฟล์นี้ เปิดมันบน steamladder.com หนึ่งครั้ง
 d_ladder_throttled	Steam Ladder ขอพัก แอปจะลองใหม่ทีหลัง
 d_ladder_network	ตอนนี้ติดต่อ Steam Ladder ไม่ได้

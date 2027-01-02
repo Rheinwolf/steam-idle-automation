@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder आपके घंटे %1$s के बाद फ�
 d_ladder_wait	%1$s के बाद फिर पूछ सकते हैं।
 d_ladder_asking	Steam Ladder से पूछा जा रहा है …
 d_ladder_limit	सीमा: पिछले एक घंटे में %2$s में से %1$s अनुरोध।
-d_ladder_key	Steam Ladder कुंजी स्वीकार नहीं करता।
+d_ladder_key	Steam Ladder कुंजी स्वीकार नहीं करता। अगर आपने उसे वहाँ बदला है, तो नई कुंजी सेटिंग्स में डालें।
 d_ladder_unknown	Steam Ladder इस प्रोफ़ाइल को नहीं जानता। इसे steamladder.com पर एक बार खोलें।
 d_ladder_throttled	Steam Ladder रुकने को कहता है। ऐप बाद में फिर कोशिश करेगा।
 d_ladder_network	Steam Ladder तक अभी पहुँचा नहीं जा सकता।

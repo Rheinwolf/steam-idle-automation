@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder đọc lại số giờ của bạn từ %1$s.
 d_ladder_wait	Bạn có thể hỏi lại lúc %1$s.
 d_ladder_asking	Đang hỏi Steam Ladder …
 d_ladder_limit	Giới hạn: %1$s/%2$s yêu cầu trong giờ qua.
-d_ladder_key	Steam Ladder không chấp nhận khóa.
+d_ladder_key	Steam Ladder không chấp nhận khóa. Nếu bạn đã đổi khóa ở đó, hãy nhập khóa mới trong cài đặt.
 d_ladder_unknown	Steam Ladder không biết hồ sơ này. Hãy mở nó một lần trên steamladder.com.
 d_ladder_throttled	Steam Ladder yêu cầu nghỉ một lát. Ứng dụng sẽ thử lại sau.
 d_ladder_network	Hiện không liên lạc được với Steam Ladder.

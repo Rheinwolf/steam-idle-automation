@@ -478,6 +478,7 @@ class Keeper:
         self._retry_at = 0.0        # the next look on its own
         self._ask_at = 0.0          # the next look with the button
         self._asked: list[float] = []       # when a request went out
+        self._refused = ""          # the key that was not accepted: a new one need not wait for the next look
         self._reread_at = 0.0       # after a refusal: the next time to ask for a new reading of the profile
 
     def _account(self, steam_id: str) -> tuple[dict, dict]:
@@ -578,6 +579,8 @@ class Keeper:
 
     def is_due(self, steam_id: str, opts: Mapping, key: str, now: Optional[float] = None) -> bool:
         now = time.time() if now is None else now
+        if self.error == "key" and self._refused and key != self._refused:
+            self._retry_at, self._refused = 0.0, ""
         if not opts["rank_ladder"] or not key or not steam_id or now < self._retry_at and self.error != "network":
             return False
         return self.look_due(steam_id, opts, now) or self.reads_again(steam_id, opts, now)
@@ -668,6 +671,7 @@ class Keeper:
                     self.error = ""
             except LadderError as exc:
                 self.error, self._retry_at = exc.code, time.time() + (OFFLINE_SECONDS if exc.code == "network" else RETRY_SECONDS)
+                self._refused = key if exc.code == "key" else ""
                 if exc.code == "throttled":
                     self._ask_at = self._retry_at
             except Exception:  # noqa: BLE001 - an odd answer or a full disk must not leave "busy" behind

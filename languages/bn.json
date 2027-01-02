@@ -5817,7 +5817,7 @@
       "rk_col_missing": "এখনও বাকি",
       "rk_col_time": "বাকি সময়",
       "rk_country": "দেশ",
-      "rk_err_key": "Steam Ladder কী-টি নিচ্ছে না।",
+      "rk_err_key": "Steam Ladder কী-টি নিচ্ছে না। সেখানে কী বদলে থাকলে নতুনটি সেটিংসে দিন।",
       "rk_err_network": "Steam Ladder-এ এখন পৌঁছানো যাচ্ছে না।",
       "rk_err_throttled": "Steam Ladder একটু থামতে বলেছে। অ্যাপ পরে আবার চেষ্টা করবে।",
       "rk_err_unknown": "Steam Ladder এই প্রোফাইল চেনে না। steamladder.com-এ একবার খুলুন।",

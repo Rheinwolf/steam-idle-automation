@@ -107,6 +107,9 @@ class DetailsTest(unittest.TestCase):
                          [{"place": 1, "id": "1", "name": "Player 1", "hours": 49999.0, "gap": 49499.0, "speed": 24.0, "me": False}])
         got = ladder_list.answer(self.snap(), {"area": "region"})       # nobody is named there
         self.assertEqual((got["area"], got["missing"], [(r["gap"], r["speed"], r["me"]) for r in got["items"]]), ("country", 0.0, [(400.0, None, False), (0.0, None, True)]))
+        self.keeper.save_ladder(own, rank_hunter.Ladder(now, 0.0, area="world", players=world))     # a private profile: no own hours
+        got = ladder_list.answer(self.snap(), {"limit": "1"})
+        self.assertEqual((got["area"], got["missing"], got["items"][0]["gap"]), ("world", 0.0, None))
         self.settings.rank_ladder = False
         self.assertEqual(ladder_list.answer(self.snap(), {})["items"], [])
         self.assertIn("ladder", rs.CAPABILITIES)

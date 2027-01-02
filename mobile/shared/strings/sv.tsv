@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder läser dina timmar igen från %1$s.
 d_ladder_wait	Du kan fråga igen %1$s.
 d_ladder_asking	Frågar Steam Ladder …
 d_ladder_limit	Gräns: %1$s av %2$s förfrågningar den senaste timmen.
-d_ladder_key	Steam Ladder godtar inte nyckeln.
+d_ladder_key	Steam Ladder godtar inte nyckeln. Har du förnyat den där, ange den nya i inställningarna.
 d_ladder_unknown	Steam Ladder känner inte till den här profilen. Öppna den en gång på steamladder.com.
 d_ladder_throttled	Steam Ladder ber om en paus. Appen försöker igen senare.
 d_ladder_network	Steam Ladder går inte att nå just nu.

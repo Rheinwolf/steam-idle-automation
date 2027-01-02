@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder آپ کے گھنٹے %1$s سے پھر پڑھے گا�
 d_ladder_wait	آپ %1$s پر پھر پوچھ سکتے ہیں۔
 d_ladder_asking	Steam Ladder سے پوچھا جا رہا ہے …
 d_ladder_limit	حد: پچھلے گھنٹے میں %2$s میں سے %1$s درخواستیں۔
-d_ladder_key	Steam Ladder یہ کلید قبول نہیں کرتا۔
+d_ladder_key	Steam Ladder یہ کلید قبول نہیں کرتا۔ اگر آپ نے وہاں کلید بدلی ہے تو نئی کلید سیٹنگز میں درج کریں۔
 d_ladder_unknown	Steam Ladder اس پروفائل کو نہیں جانتا۔ اسے ایک بار steamladder.com پر کھولیں۔
 d_ladder_throttled	Steam Ladder وقفہ مانگ رہا ہے۔ ایپ بعد میں پھر کوشش کرے گی۔
 d_ladder_network	Steam Ladder سے ابھی رابطہ نہیں ہو رہا۔

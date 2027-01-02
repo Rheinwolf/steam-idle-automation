@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Still missing",
       "rk_col_time": "Time left",
       "rk_country": "Country",
-      "rk_err_key": "Steam Ladder does not accept the key.",
+      "rk_err_key": "Steam Ladder does not accept the key. If you renewed it there, enter the new one in the settings.",
       "rk_err_network": "Steam Ladder cannot be reached right now.",
       "rk_err_throttled": "Steam Ladder asks for a break. The app tries again later.",
       "rk_err_unknown": "Steam Ladder does not know this profile. Open it once on steamladder.com.",

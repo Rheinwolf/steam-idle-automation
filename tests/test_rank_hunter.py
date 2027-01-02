@@ -317,6 +317,33 @@ class KeeperTest(unittest.TestCase):
             self.assertEqual(fetch.call_args.kwargs["refresh"] is not None, sent, (more, by_hand, only_load))
             self.assertTrue(fetch.call_args.kwargs["look"])
 
+    def test_a_renewed_key_need_not_wait(self):
+        """v4.0.7: after "401" the next look waits an hour, but not with another key."""
+        opts = rh.normalize_options({"rank_ladder": True})
+
+        def refused(_path: str, _key: str) -> None:
+            raise rh.LadderError("key")
+        self.assertTrue(self.keeper.fetch(SID, "world", KEY, get=refused))
+        end = time.monotonic() + 5
+        while self.keeper.busy and time.monotonic() < end:
+            time.sleep(0.01)
+        self.assertEqual(self.keeper.error, "key")
+        self.assertFalse(self.keeper.is_due(SID, opts, KEY))
+        self.assertTrue(self.keeper.is_due(SID, opts, KEY + "new"))
+
+    def test_a_private_profile(self):
+        """v4.0.7: Steam Ladder leaves the country and the region empty then and knows no playtime; the world is still there."""
+        profile = {"steam_user": {"steam_country_code": None}, "steam_stats": {"games": {"total_playtime_min": 0}, "friends": None},
+                   "ladder_rank": {"worldwide_playtime": None, "region": {}, "country": {}}}
+        paths = []
+
+        def get(path: str, _key: str) -> dict:
+            paths.append(path)
+            return {"ladder": []} if "ladder/" in path else profile
+        ladder = rh.fetch_ladder(KEY, SID, "country", get=get, now=5.0)
+        self.assertEqual(paths, [f"/profile/{SID}/", "/ladder/playtime/"])
+        self.assertEqual((ladder.hours, ladder.world, ladder.region, ladder.country, ladder.code, ladder.area), (0.0, 0, 0, 0, "", "world"))
+
     def test_a_thousand_names(self):
         """v4.0.7: as many players as the answer names, and they are still there after a restart."""
         rows = [{"steam_user": {"steam_id": str(n), "steam_name": f"P{n}"}, "steam_stats": {"games": {"total_playtime_min": (5000 - n) * 60}}}

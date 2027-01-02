@@ -110,7 +110,7 @@ private fun LadderLine(r: LadderRow, open: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text("#${number(r.place)}  ${r.name}", style = MaterialTheme.typography.bodyLarge, color = color)
             val below = listOfNotNull(
-                if (r.me) null else t("d_ladder_gap") + ": " + (if (r.gap > 0) "+" else if (r.gap < 0) "−" else "") + exactHours(kotlin.math.abs(r.gap), 0),
+                r.gap?.takeIf { !r.me }?.let { t("d_ladder_gap") + ": " + (if (it > 0) "+" else if (it < 0) "−" else "") + exactHours(kotlin.math.abs(it), 0) },
                 r.speed?.let { t("d_ladder_speed") + ": " + exactHours(it, 1) },
             ).joinToString(" · ")
             if (below.isNotEmpty()) Text(below, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)

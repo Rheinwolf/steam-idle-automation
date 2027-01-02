@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Vielä puuttuu",
       "rk_col_time": "Aikaa jäljellä",
       "rk_country": "Maa",
-      "rk_err_key": "Steam Ladder ei hyväksy avainta.",
+      "rk_err_key": "Steam Ladder ei hyväksy avainta. Jos uusit sen siellä, syötä uusi avain asetuksissa.",
       "rk_err_network": "Steam Ladderia ei juuri nyt tavoiteta.",
       "rk_err_throttled": "Steam Ladder pyytää taukoa. Sovellus yrittää myöhemmin uudelleen.",
       "rk_err_unknown": "Steam Ladder ei tunne tätä profiilia. Avaa se kerran osoitteessa steamladder.com.",

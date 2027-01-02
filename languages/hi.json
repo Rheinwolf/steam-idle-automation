@@ -5817,7 +5817,7 @@
       "rk_col_missing": "अभी बाकी",
       "rk_col_time": "बचा समय",
       "rk_country": "देश",
-      "rk_err_key": "Steam Ladder कुंजी स्वीकार नहीं करता।",
+      "rk_err_key": "Steam Ladder कुंजी स्वीकार नहीं करता। अगर आपने उसे वहाँ बदला है, तो नई कुंजी सेटिंग्स में डालें।",
       "rk_err_network": "Steam Ladder तक अभी पहुँचा नहीं जा सकता।",
       "rk_err_throttled": "Steam Ladder रुकने को कहता है। ऐप बाद में फिर कोशिश करेगा।",
       "rk_err_unknown": "Steam Ladder इस प्रोफ़ाइल को नहीं जानता। इसे steamladder.com पर एक बार खोलें।",

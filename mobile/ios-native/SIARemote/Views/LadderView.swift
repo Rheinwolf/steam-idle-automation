@@ -94,7 +94,7 @@ private struct LadderLine: View {
 
     private var below: String {
         var parts: [String] = []
-        if !row.me { parts.append(t("d_ladder_gap") + ": " + (row.gap > 0 ? "+" : row.gap < 0 ? "−" : "") + fmtHours2(abs(row.gap), 0)) }
+        if !row.me, let gap = row.gap { parts.append(t("d_ladder_gap") + ": " + (gap > 0 ? "+" : gap < 0 ? "−" : "") + fmtHours2(abs(gap), 0)) }
         if let speed = row.speed { parts.append(t("d_ladder_speed") + ": " + fmtHours2(speed, 1)) }
         return parts.joined(separator: " · ")
     }

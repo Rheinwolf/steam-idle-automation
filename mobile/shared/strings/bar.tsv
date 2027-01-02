@@ -1934,7 +1934,7 @@ d_ladder_fresh	Neie Stund liest Steam Ladder erst ob %1$s wieda ei.
 d_ladder_wait	Obfrogn geht wieda ob %1$s.
 d_ladder_asking	Steam Ladder werd gfrogt …
 d_ladder_limit	Limit: %1$s vo %2$s Ofrong in da letztn Stund.
-d_ladder_key	Steam Ladder nimmt den Schlüssl ned o.
+d_ladder_key	Steam Ladder nimmt den Schlüssl ned o. Wannst'n dort erneiert host, trog an neia in de Einstellunga ei.
 d_ladder_unknown	Steam Ladder kennt des Profil ned. Mach's oamoi auf steamladder.com auf.
 d_ladder_throttled	Steam Ladder bitt um a Pause. De App probiert's späta no amoi.
 d_ladder_network	Steam Ladder is grod ned zum dareicha.

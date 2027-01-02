@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Fehlt noch",
       "rk_col_time": "Dauert noch",
       "rk_country": "Land",
-      "rk_err_key": "Steam Ladder nimmt den Schlüssel nicht an.",
+      "rk_err_key": "Steam Ladder nimmt den Schlüssel nicht an. Falls du ihn dort erneuert hast, trag den neuen in den Einstellungen ein.",
       "rk_err_network": "Steam Ladder ist gerade nicht erreichbar.",
       "rk_err_throttled": "Steam Ladder bittet um eine Pause. Die App versucht es später noch einmal.",
       "rk_err_unknown": "Steam Ladder kennt dieses Profil nicht. Öffne es einmal auf steamladder.com.",

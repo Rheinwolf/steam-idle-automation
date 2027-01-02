@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Бракує",
       "rk_col_time": "Ще чекати",
       "rk_country": "Країна",
-      "rk_err_key": "Steam Ladder не приймає ключ.",
+      "rk_err_key": "Steam Ladder не приймає ключ. Якщо ви оновили його на сайті, введіть новий у налаштуваннях.",
       "rk_err_network": "Steam Ladder зараз недоступний.",
       "rk_err_throttled": "Steam Ladder просить перерву. Застосунок спробує пізніше.",
       "rk_err_unknown": "Steam Ladder не знає цього профілю. Відкрийте його один раз на steamladder.com.",

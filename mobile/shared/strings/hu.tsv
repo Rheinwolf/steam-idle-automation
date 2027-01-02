@@ -1934,7 +1934,7 @@ d_ladder_fresh	A Steam Ladder ettől olvassa be újra az óráidat: %1$s.
 d_ladder_wait	Újra kérdezhetsz ekkor: %1$s.
 d_ladder_asking	A Steam Ladder megkérdezése …
 d_ladder_limit	Korlát: %1$s / %2$s kérés az utolsó órában.
-d_ladder_key	A Steam Ladder nem fogadja el a kulcsot.
+d_ladder_key	A Steam Ladder nem fogadja el a kulcsot. Ha ott megújítottad, írd be az újat a beállításokban.
 d_ladder_unknown	A Steam Ladder nem ismeri ezt a profilt. Nyisd meg egyszer a steamladder.com oldalon.
 d_ladder_throttled	A Steam Ladder szünetet kér. A program később újra megpróbálja.
 d_ladder_network	A Steam Ladder most nem érhető el.

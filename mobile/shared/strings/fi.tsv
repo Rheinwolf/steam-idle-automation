@@ -1934,7 +1934,7 @@ d_ladder_fresh	Steam Ladder lukee tuntisi uudelleen klo %1$s alkaen.
 d_ladder_wait	Voit kysyä uudelleen klo %1$s.
 d_ladder_asking	Kysytään Steam Ladderilta …
 d_ladder_limit	Raja: %1$s / %2$s pyyntöä viimeisen tunnin aikana.
-d_ladder_key	Steam Ladder ei hyväksy avainta.
+d_ladder_key	Steam Ladder ei hyväksy avainta. Jos uusit sen siellä, syötä uusi avain asetuksissa.
 d_ladder_unknown	Steam Ladder ei tunne tätä profiilia. Avaa se kerran osoitteessa steamladder.com.
 d_ladder_throttled	Steam Ladder pyytää taukoa. Sovellus yrittää myöhemmin uudelleen.
 d_ladder_network	Steam Ladderia ei juuri nyt tavoiteta.

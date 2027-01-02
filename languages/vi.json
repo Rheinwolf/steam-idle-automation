@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Còn thiếu",
       "rk_col_time": "Thời gian còn lại",
       "rk_country": "Quốc gia",
-      "rk_err_key": "Steam Ladder không chấp nhận khóa.",
+      "rk_err_key": "Steam Ladder không chấp nhận khóa. Nếu bạn đã đổi khóa ở đó, hãy nhập khóa mới trong cài đặt.",
       "rk_err_network": "Hiện không liên lạc được với Steam Ladder.",
       "rk_err_throttled": "Steam Ladder yêu cầu nghỉ một lát. Ứng dụng sẽ thử lại sau.",
       "rk_err_unknown": "Steam Ladder không biết hồ sơ này. Hãy mở nó một lần trên steamladder.com.",

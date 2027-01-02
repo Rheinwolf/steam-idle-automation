@@ -14,9 +14,9 @@ data class LadderList(val area: String = "", val words: String = "") {
     }
 }
 
-/** One player. [gap]: to the own hours, above 0 = ahead. [speed]: hours a day, null = not known yet. */
-data class LadderRow(val place: Int, val id: String, val name: String, val hours: Double, val gap: Double, val speed: Double?, val me: Boolean) {
-    constructor(j: JSONObject) : this(j.optInt("place"), j.text("id"), j.text("name"), j.num("hours") ?: 0.0, j.num("gap") ?: 0.0, j.num("speed"), j.optBoolean("me"))
+/** One player. [gap]: to the own hours, above 0 = ahead, null = the PC does not know them. [speed]: hours a day, null = not known yet. */
+data class LadderRow(val place: Int, val id: String, val name: String, val hours: Double, val gap: Double?, val speed: Double?, val me: Boolean) {
+    constructor(j: JSONObject) : this(j.optInt("place"), j.text("id"), j.text("name"), j.num("hours") ?: 0.0, j.num("gap"), j.num("speed"), j.optBoolean("me"))
 
     /** The Steam profile, "" = the PC did not say a Steam ID. */
     val profile get() = if (id.isNotEmpty() && id.all { it in '0'..'9' }) "https://steamcommunity.com/profiles/$id" else ""

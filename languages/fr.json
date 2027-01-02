@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Manque encore",
       "rk_col_time": "Temps restant",
       "rk_country": "Pays",
-      "rk_err_key": "Steam Ladder refuse la clé.",
+      "rk_err_key": "Steam Ladder refuse la clé. Si vous l’avez renouvelée là-bas, saisissez la nouvelle dans les paramètres.",
       "rk_err_network": "Steam Ladder est injoignable pour le moment.",
       "rk_err_throttled": "Steam Ladder demande une pause. L'application réessaiera plus tard.",
       "rk_err_unknown": "Steam Ladder ne connaît pas ce profil. Ouvrez-le une fois sur steamladder.com.",

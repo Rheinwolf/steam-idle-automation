@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Остават",
       "rk_col_time": "Оставащо време",
       "rk_country": "Държава",
-      "rk_err_key": "Steam Ladder не приема ключа.",
+      "rk_err_key": "Steam Ladder не приема ключа. Ако сте го подновили там, въведете новия в настройките.",
       "rk_err_network": "В момента няма връзка със Steam Ladder.",
       "rk_err_throttled": "Steam Ladder иска почивка. Приложението опитва отново по-късно.",
       "rk_err_unknown": "Steam Ladder не познава този профил. Отворете го веднъж в steamladder.com.",

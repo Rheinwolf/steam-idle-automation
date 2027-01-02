@@ -1934,7 +1934,7 @@ d_ladder_fresh	سيقرأ Steam Ladder ساعاتك من جديد ابتداءً
 d_ladder_wait	يمكنك السؤال من جديد ابتداءً من %1$s.
 d_ladder_asking	جارٍ سؤال Steam Ladder …
 d_ladder_limit	الحد: %1$s من %2$s طلب خلال الساعة الأخيرة.
-d_ladder_key	لا يقبل Steam Ladder المفتاح.
+d_ladder_key	لا يقبل Steam Ladder المفتاح. إذا جددته هناك، فأدخل المفتاح الجديد في الإعدادات.
 d_ladder_unknown	لا يعرف Steam Ladder هذا الملف الشخصي. افتحه مرة على steamladder.com.
 d_ladder_throttled	يطلب Steam Ladder استراحة. سيحاول التطبيق لاحقًا.
 d_ladder_network	لا يمكن الوصول إلى Steam Ladder الآن.

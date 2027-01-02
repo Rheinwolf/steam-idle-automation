@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Eksik",
       "rk_col_time": "Kalan süre",
       "rk_country": "Ülke",
-      "rk_err_key": "Steam Ladder anahtarı kabul etmiyor.",
+      "rk_err_key": "Steam Ladder anahtarı kabul etmiyor. Orada yenilediysen yenisini ayarlara gir.",
       "rk_err_network": "Steam Ladder'a şu anda ulaşılamıyor.",
       "rk_err_throttled": "Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.",
       "rk_err_unknown": "Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.",

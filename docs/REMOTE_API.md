@@ -476,7 +476,7 @@ chosen on the PC, else the first one with names). `q` searches the names, `limit
  "items": [{"place": 1, "id": "76561190000000000", "name": "Nordlicht 1", "hours": 180000.0, "gap": 170000.0, "speed": 25.0, "me": false}]}
 ```
 
-`gap`: to the own hours, above 0 = ahead. `speed`: hours a day, `null` = not known yet.
+`gap`: to the own hours, above 0 = ahead, `null` = the profile is private and Steam Ladder knows no own hours. `speed`: hours a day, `null` = not known yet.
 
 ### `GET /api/v1/players` (3.5.2)
 

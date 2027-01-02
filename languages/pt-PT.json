@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Ainda faltam",
       "rk_col_time": "Tempo restante",
       "rk_country": "País",
-      "rk_err_key": "O Steam Ladder não aceita a chave.",
+      "rk_err_key": "O Steam Ladder não aceita a chave. Se a renovou lá, escreva a nova nas definições.",
       "rk_err_network": "O Steam Ladder está inacessível de momento.",
       "rk_err_throttled": "O Steam Ladder pede uma pausa. A aplicação tentará mais tarde.",
       "rk_err_unknown": "O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.",

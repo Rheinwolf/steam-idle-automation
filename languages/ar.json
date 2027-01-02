@@ -5817,7 +5817,7 @@
       "rk_col_missing": "المتبقي",
       "rk_col_time": "الوقت المتبقي",
       "rk_country": "البلد",
-      "rk_err_key": "لا يقبل Steam Ladder المفتاح.",
+      "rk_err_key": "لا يقبل Steam Ladder المفتاح. إذا جددته هناك، فأدخل المفتاح الجديد في الإعدادات.",
       "rk_err_network": "لا يمكن الوصول إلى Steam Ladder الآن.",
       "rk_err_throttled": "يطلب Steam Ladder استراحة. سيحاول التطبيق لاحقًا.",
       "rk_err_unknown": "لا يعرف Steam Ladder هذا الملف الشخصي. افتحه مرة على steamladder.com.",

@@ -21,7 +21,7 @@ class Row:
     steam_id: str
     name: str
     hours: float
-    gap: float                      # to the own hours, above 0 = ahead of me
+    gap: Optional[float]            # to the own hours, above 0 = ahead of me, None = a private profile: Steam Ladder knows no own hours
     speed: Optional[float]          # hours a day, None = not known yet
     me: bool
 
@@ -43,13 +43,14 @@ def rows_of(ladder: rh.Ladder, own_id: str) -> list[Row]:
     def speed(p: rh.Player) -> Optional[float]:
         return max(0.0, p.hours - ladder.before[p.steam_id]) / days if days > 0 and p.steam_id in ladder.before else None
 
-    return [Row(i, p.steam_id, p.name, p.hours, p.hours - ladder.hours, speed(p), bool(own_id) and p.steam_id == own_id)
+    return [Row(i, p.steam_id, p.name, p.hours, p.hours - ladder.hours if ladder.hours else None, speed(p), bool(own_id) and p.steam_id == own_id)
             for i, p in enumerate(ladder.players, 1)]
 
 
 def missing(ladder: rh.Ladder, rows: list[Row]) -> float:
     """Hours to the last name of the list, 0 = already among them or nothing known."""
-    return rows[-1].gap if rows and ladder.hours and rows[-1].gap > 0 and not any(r.me for r in rows) else 0.0
+    gap = rows[-1].gap if rows else None
+    return gap if gap is not None and gap > 0 and not any(r.me for r in rows) else 0.0
 
 
 def answer(snap: "Snapshot", ask: Mapping[str, str]) -> dict[str, Any]:
@@ -61,5 +62,5 @@ def answer(snap: "Snapshot", ask: Mapping[str, str]) -> dict[str, Any]:
     one = list_of(ladder, area) if area else None
     rows = rows_of(one, own) if one else []
     return paged({"at": int(one.at) if one else 0, "area": area, "areas": areas, "names": len(rows), "missing": round(missing(one, rows), 1) if one else 0.0},
-                 [{"place": r.place, "id": r.steam_id, "name": r.name, "hours": round(r.hours, 1), "gap": round(r.gap, 1),
+                 [{"place": r.place, "id": r.steam_id, "name": r.name, "hours": round(r.hours, 1), "gap": None if r.gap is None else round(r.gap, 1),
                    "speed": None if r.speed is None else round(r.speed, 2), "me": r.me} for r in rows], ask)

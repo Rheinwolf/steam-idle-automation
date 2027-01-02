@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Masih kurang",
       "rk_col_time": "Sisa waktu",
       "rk_country": "Negara",
-      "rk_err_key": "Steam Ladder tidak menerima kuncinya.",
+      "rk_err_key": "Steam Ladder tidak menerima kuncinya. Kalau kamu memperbaruinya di sana, masukkan yang baru di pengaturan.",
       "rk_err_network": "Steam Ladder sekarang tidak bisa dijangkau.",
       "rk_err_throttled": "Steam Ladder minta istirahat. Aplikasi mencoba lagi nanti.",
       "rk_err_unknown": "Steam Ladder tidak mengenal profil ini. Buka sekali di steamladder.com.",

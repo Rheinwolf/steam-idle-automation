@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Saknas än",
       "rk_col_time": "Tid kvar",
       "rk_country": "Land",
-      "rk_err_key": "Steam Ladder godtar inte nyckeln.",
+      "rk_err_key": "Steam Ladder godtar inte nyckeln. Har du förnyat den där, ange den nya i inställningarna.",
       "rk_err_network": "Steam Ladder går inte att nå just nu.",
       "rk_err_throttled": "Steam Ladder ber om en paus. Appen försöker igen senare.",
       "rk_err_unknown": "Steam Ladder känner inte till den här profilen. Öppna den en gång på steamladder.com.",

@@ -5817,7 +5817,7 @@
       "rk_col_missing": "남은 양",
       "rk_col_time": "남은 시간",
       "rk_country": "국가",
-      "rk_err_key": "Steam Ladder가 키를 받아들이지 않습니다.",
+      "rk_err_key": "Steam Ladder가 키를 받아들이지 않습니다. 사이트에서 키를 새로 발급받았다면 새 키를 설정에 입력하세요.",
       "rk_err_network": "지금은 Steam Ladder에 연결할 수 없습니다.",
       "rk_err_throttled": "Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.",
       "rk_err_unknown": "Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.",

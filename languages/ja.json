@@ -5817,7 +5817,7 @@
       "rk_col_missing": "残り",
       "rk_col_time": "残り期間",
       "rk_country": "国",
-      "rk_err_key": "Steam Ladder がキーを受け付けません。",
+      "rk_err_key": "Steam Ladder がキーを受け付けません。サイトでキーを更新した場合は、新しいキーを設定で入力してください。",
       "rk_err_network": "現在 Steam Ladder に接続できません。",
       "rk_err_throttled": "Steam Ladder が休憩を求めています。後でもう一度試します。",
       "rk_err_unknown": "Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。",

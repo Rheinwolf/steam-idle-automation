@@ -5817,7 +5817,7 @@
       "rk_col_missing": "Mangler fortsatt",
       "rk_col_time": "Tid igjen",
       "rk_country": "Land",
-      "rk_err_key": "Steam Ladder godtar ikke nøkkelen.",
+      "rk_err_key": "Steam Ladder godtar ikke nøkkelen. Har du fornyet den der, skriv inn den nye i innstillingene.",
       "rk_err_network": "Steam Ladder kan ikke nås akkurat nå.",
       "rk_err_throttled": "Steam Ladder ber om en pause. Programmet prøver igjen senere.",
       "rk_err_unknown": "Steam Ladder kjenner ikke denne profilen. Åpne den én gang på steamladder.com.",
