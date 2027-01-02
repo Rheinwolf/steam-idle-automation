@@ -95,7 +95,8 @@ class OverviewPage(QWidget):
     TIGHT = 740         # below this height the notes of that table move into its tooltip
     LIST_LEFT = 110     # what the list keeps before the table of achievements comes up by itself
     LOW = 640           # below this height the numbers above the list get smaller
-    WIDE, KNOT = 1180, 212      # from this width on the knot is big, and how big
+    WIDE, KNOT = 1180, 212      # from this width on the knot is big, and how big at most
+    ROOMY = 900         # below this height the big knot must not cost the list a single row
     mode_changed = Signal(str)
 
     def __init__(self, win) -> None:
@@ -122,7 +123,7 @@ class OverviewPage(QWidget):
         self.title = TitleLabel(self.names[self.mode], self)
         self.head = QHBoxLayout()               # title, buttons and numbers; in a wide window the big knot beside them
         self.head.setSpacing(24)
-        top = QVBoxLayout()
+        top = self.beside = QVBoxLayout()
         top.setSpacing(10)
         top.addWidget(self.title)
         self.head.addLayout(top, 1)
@@ -488,12 +489,21 @@ class OverviewPage(QWidget):
     def _place_knot(self) -> None:
         """A wide window has room beside the buttons: there the knot is as high as title, buttons and numbers together."""
         big = self.width() >= self.WIDE and self.height() >= self.LOW and self.knot.mode != "off"
+        side = self.KNOT
+        if big and self.height() < self.ROOMY:
+            edge = self.layout().contentsMargins()
+            room = self.width() - edge.left() - edge.right()
+            high = self.beside.heightForWidth(room)
+            side = min(side, high)
+            # beside the knot the buttons could need one more line: then it stays in its card
+            big = self.beside.heightForWidth(room - side - self.head.spacing()) <= high
+        if big:
+            self.knot.set_side(side)
         if big != self.knot_big:
             self.knot_big = big
             if big:
                 self.card_running.set_picture(None)
                 self.head.addWidget(self.knot, 0, Qt.AlignmentFlag.AlignCenter)
-                self.knot.set_side(self.KNOT)
                 self.knot.show()
             else:
                 self.head.removeWidget(self.knot)

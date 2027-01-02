@@ -11,6 +11,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+from qt_box import on_a_box
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "mobile" / "android-native" / "app" / "src" / "main" / "res"
 IOS = ROOT / "mobile" / "ios-native" / "SIARemote" / "Resources"
@@ -257,6 +259,7 @@ class KnotOnThePageTest(unittest.TestCase):
         from steam_idle.qt_ui import window as qw
         settings = Settings()
         settings.language = "de"
+        settings.close_action = "quit"          # no question about the tray: nobody would answer it
         self.win = qw.MainWindow(settings, Translator("de"))
         self.win._save = lambda: None
         engine = self.win.live.engine
@@ -269,7 +272,7 @@ class KnotOnThePageTest(unittest.TestCase):
         self.win.deleteLater()
 
     def _size(self, *size):
-        self.win.resize(*size)
+        on_a_box(self.win, self.win.overview, *size)        # the screen of a test computer can be smaller than that
         self.win.show()
         end = time.monotonic() + 1
         while time.monotonic() < end:
@@ -286,6 +289,18 @@ class KnotOnThePageTest(unittest.TestCase):
         self.assertLessEqual(page.knot.height(), page.card_running.height())
         self.win.set_option("qt_knot", "off")
         self.assertTrue(page.knot.isHidden())
+
+    def test_in_a_low_window_the_list_keeps_its_rows(self):
+        page = self.win.overview
+        for width in (1190, 1250, 1400, 1700, 2100):
+            with self.subTest(width=width):
+                self.win.set_option("qt_knot", "off")
+                self._size(width, 800)
+                rows = page.table.height()
+                self.win.set_option("qt_knot", "alive")
+                self._size(width, 800)
+                self.assertEqual(page.table.height(), rows)
+        self.assertTrue(page.knot_big)
 
     def test_games_achievements_and_packages_reach_the_knot(self):
         from steam_idle.qt_ui.overview_page import ACHIEVEMENTS
