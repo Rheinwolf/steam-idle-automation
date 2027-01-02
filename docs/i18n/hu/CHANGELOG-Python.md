@@ -4,6 +4,12 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.7] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+- **Tesztek:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.6] – 2027-01-02
 
 ### Hozzáadva – A demók kint maradnak, és saját jelölőnégyzetük van

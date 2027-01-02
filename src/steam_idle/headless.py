@@ -2381,8 +2381,8 @@ class Engine(BoomMixin, RankMixin):
             return self.steam_check.action(action, body)
         if action.startswith("perfect_"):       # v3.2.0
             return self.perfect.action(action, body)
-        if action == "ladder_ask":              # v3.0.0
-            return self.ladder_action()
+        if action in ("ladder_ask", "ladder_load"):     # v3.0.0, v4.0.7
+            return self.ladder_action(only_load=action == "ladder_load")
         if action.startswith("friends_"):       # v3.2.1
             return remote_friends.action(self.friends.get(), action, body, bool(self.settings.api_key.strip()), t)
         if action.startswith("friend_ach_"):    # v3.2.6

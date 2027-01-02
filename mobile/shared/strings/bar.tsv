@@ -929,25 +929,6 @@ fleet_add_minutes	Gültig fia (Minutn)
 fleet_add_count	So vui Handys lasst er eina
 fleet_add_go	QR-Code macha
 fleet_add_send	Link schicka
-d_places	Nächste Plätz
-d_place_up	▲ %1$s seit %2$s
-d_place_down	▼ %1$s seit %2$s
-d_place_same	gleich bliebn seit %1$s
-d_place_estimated	Gschätzt aus deim Platz, deine Stund und de Spuia an da Spitzn. Sobald'st an Dog lang kraxlt bist, zoit dei echts Tempo.
-d_place_measured	Ausgrechnet aus deim echtn Aufstieg seit %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Welt
-d_rank_ladder	Steam Ladder am %1$s: kennt %2$s vo dir.
-d_ladder_ask	Steam Ladder nei obfrogn
-d_ladder_fresh	Neie Stund liest Steam Ladder erst ob %1$s wieda ei.
-d_ladder_wait	Obfrong geht wieda ob %1$s.
-d_ladder_asking	Steam Ladder werd gfrogt …
-d_ladder_limit	Grenz: %1$s vo %2$s Ofrong in da letztn Stund.
-d_ladder_key	Steam Ladder nimmt den Schlüssl ned o.
-d_ladder_unknown	Steam Ladder kennt des Profil ned. Mach's oamoi auf steamladder.com auf.
-d_ladder_throttled	Steam Ladder bitt um a Pause. De App probiert's späta no amoi.
-d_ladder_network	Steam Ladder is grod ned zum dareicha.
 boom_name	Selbstzerstörungsmodus
 boom_warning	OBACHT! Der Modus start dei GANZE BIBLIOTHEK GLEICHZEITIG!! (Bei dir: %1$s Apps)
 boom_warning_real	OBACHT! Der Modus start OLLE INSTALLIERTN SPUI IN ECHT, OLLE GLEICHZEITIG!! (Bei dir: %1$s Spui)
@@ -1933,3 +1914,29 @@ ng_me	mia
 dialect	Dialekt
 dialects	Dialekte
 dialects_hint	A kloana Spaß am Rand. Des Programm schlogt's nia vo selba vor.
+d_places	Nächste Plätz
+d_place_up	▲ %1$s seit %2$s
+d_place_down	▼ %1$s seit %2$s
+d_place_same	gleich bliebn seit %1$s
+d_place_estimated	Gschätzt aus deim Platz, deine Stund und de Spuia an da Spitzn. Sobald'st an Dog lang kraxlt bist, zoit dei echts Tempo.
+d_place_measured	Ausgrechnt aus deim echtn Aufstieg seit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder am %1$s: kennt %2$s vo dia.
+d_ladder_ask	Steam Ladder nei obfrogn
+d_ladder_load	Ranglistn nei ladn
+d_ladder_all	De ganze Ranglistn
+d_ladder_state	%1$s Nama, Stand %2$s.
+d_ladder_missing	Bis Platz %1$s fehln da %2$s.
+d_ladder_gap	Obstand
+d_ladder_speed	Stund am Dog
+d_ladder_none	Do steht no nix.
+d_ladder_fresh	Neie Stund liest Steam Ladder erst ob %1$s wieda ei.
+d_ladder_wait	Obfrogn geht wieda ob %1$s.
+d_ladder_asking	Steam Ladder werd gfrogt …
+d_ladder_limit	Limit: %1$s vo %2$s Ofrong in da letztn Stund.
+d_ladder_key	Steam Ladder nimmt den Schlüssl ned o. Wannst'n dort erneiert host, trog an neia in de Einstellunga ei.
+d_ladder_unknown	Steam Ladder kennt des Profil ned. Mach's oamoi auf steamladder.com auf.
+d_ladder_throttled	Steam Ladder bitt um a Pause. De App probiert's späta no amoi.
+d_ladder_network	Steam Ladder is grod ned zum dareicha.

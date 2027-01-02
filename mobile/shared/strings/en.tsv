@@ -929,25 +929,6 @@ fleet_add_minutes	Valid for (minutes)
 fleet_add_count	Phones it lets in
 fleet_add_go	Make QR code
 fleet_add_send	Send link
-d_places	Next places
-d_place_up	▲ %1$s since %2$s
-d_place_down	▼ %1$s since %2$s
-d_place_same	unchanged since %1$s
-d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
-d_place_measured	Calculated from your real climb since %1$s.
-d_area_country	Country
-d_area_region	Region
-d_area_world	World
-d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
-d_ladder_ask	Ask Steam Ladder again
-d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
-d_ladder_wait	You can ask again at %1$s.
-d_ladder_asking	Asking Steam Ladder …
-d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
-d_ladder_key	Steam Ladder does not accept the key.
-d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
-d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
-d_ladder_network	Steam Ladder cannot be reached right now.
 boom_name	Self-destruct mode
 boom_warning	WARNING! This mode starts your ENTIRE LIBRARY AT ONCE!! (For you: %1$s apps)
 boom_warning_real	WARNING! This mode REALLY STARTS ALL INSTALLED GAMES, ALL AT ONCE!! (For you: %1$s games)
@@ -1933,3 +1914,29 @@ ng_me	me
 dialect	Dialect
 dialects	Dialects
 dialects_hint	A bit of fun on the side. The program never suggests them by itself.
+d_places	Next places
+d_place_up	▲ %1$s since %2$s
+d_place_down	▼ %1$s since %2$s
+d_place_same	unchanged since %1$s
+d_place_estimated	Estimated from your place, your hours and the players at the top. As soon as you have climbed for a day, your real climb counts.
+d_place_measured	Calculated from your real climb since %1$s.
+d_area_country	Country
+d_area_region	Region
+d_area_world	World
+d_rank_ladder	Steam Ladder on %1$s: it knows %2$s of yours.
+d_ladder_ask	Ask Steam Ladder again
+d_ladder_load	Load the ranking again
+d_ladder_all	Whole ranking
+d_ladder_state	%1$s names, as of %2$s.
+d_ladder_missing	You need %2$s more for place %1$s.
+d_ladder_gap	Gap
+d_ladder_speed	Their hours a day
+d_ladder_none	Nothing in here yet.
+d_ladder_fresh	Steam Ladder reads your hours again from %1$s on.
+d_ladder_wait	You can ask again at %1$s.
+d_ladder_asking	Asking Steam Ladder …
+d_ladder_limit	Limit: %1$s of %2$s requests in the last hour.
+d_ladder_key	Steam Ladder does not accept the key. If you renewed it there, enter the new one in the settings.
+d_ladder_unknown	Steam Ladder does not know this profile. Open it once on steamladder.com.
+d_ladder_throttled	Steam Ladder asks for a break. The app tries again later.
+d_ladder_network	Steam Ladder cannot be reached right now.

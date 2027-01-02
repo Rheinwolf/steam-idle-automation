@@ -396,6 +396,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_ladder_area` | `country` | Rakipleri göster: `country` = ülkemden / `region` = bölgemden (3.0.0) / `world` = tüm dünyadan |
 | `rank_ladder_minutes` | 10 | Steam Ladder verilerini her … dakikada bir yeniden yükle. 0 = yalnızca düğmeyle. (3.0.0) |
 | `rank_ladder_rows` | 5 | Kaç rakip gösterilsin |
+| `rank_ladder_patron` | kapalı | Steam Ladder'ın Patreon destekçisiyim. Steam Ladder o zaman profilini her saat kendiliğinden günceller. Uygulama bunu artık başlatmaz, yalnızca sayıları yükler. (4.0.7) |
 | `rank_ladder_refresh` | açık | Sormadan önce Steam Ladder profilimi yeniden okusun. Yoksa sıran eski saatlere dayanabilir. En fazla 4 saatte bir. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Saatlerimi her … saatte bir yeniden okut. Gece yarısından sayılan sabit saatlerde. 4 = saat 0, 4, 8, 12, 16 ve 20'de. Steam Ladder reddederse uygulama her dakika yeniden dener. (3.0.0) |
 | `rank_places` | açık | Sıradaki yerleri göster, ilk 100'ün çok altında olsa bile (2.9.2) |

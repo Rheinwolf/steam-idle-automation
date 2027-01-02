@@ -97,6 +97,7 @@ final class Demo: @unchecked Sendable {
         case "addons": return addons(q)
         case "launch": return launch(q)
         case "players": return players(q)
+        case "ladder": return ["ok": true, "at": 0, "area": "", "areas": [String](), "names": 0, "missing": 0, "total": 0, "offset": 0, "items": [JSON]()]      // no ladder in the demo
         case "cloud": return cloud(q)
         case "jotter": return jotter(q)
         case "shops": return otherShops(q)

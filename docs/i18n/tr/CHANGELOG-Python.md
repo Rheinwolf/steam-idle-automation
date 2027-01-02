@@ -4,6 +4,12 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.7] – 2027-01-02
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
+- **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.6] – 2027-01-02
 
 ### Yeni – Demolar dışarıda kalıyor ve kendi kutuları var

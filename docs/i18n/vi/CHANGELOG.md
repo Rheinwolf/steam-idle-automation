@@ -8,6 +8,13 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Đã thêm – Steam Ladder: công tắc cho người ủng hộ và toàn bộ bảng xếp hạng
+- **Bạn ủng hộ Steam Ladder?** Vậy hồ sơ của bạn ở đó vốn đã được cập nhật mỗi giờ. Với công tắc mới, ứng dụng không còn yêu cầu việc đó nữa mà chỉ tải số liệu.
+- **Một nút chỉ để tải:** “Tải lại bảng xếp hạng” lấy số liệu hiện tại và không làm gì khác, trong chương trình PC và cả hai ứng dụng điện thoại.
+- **Toàn bộ bảng xếp hạng:** chương trình PC và cả hai ứng dụng điện thoại hiển thị mọi cái tên Steam Ladder cung cấp, kèm số giờ, khoảng cách với bạn và số giờ mỗi ngày, có cả tìm kiếm. Có bao nhiêu tên là do Steam Ladder quyết định.
+
 ## [4.0.4] – 2027-01-02
 
 ### Đã thêm – 404: không tìm thấy tính năng mới

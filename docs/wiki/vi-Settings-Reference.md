@@ -396,6 +396,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `rank_ladder_area` | `country` | Hiện đối thủ từ: `country` = quốc gia của tôi / `region` = khu vực của tôi (3.0.0) / `world` = cả thế giới |
 | `rank_ladder_minutes` | 10 | Tải lại các con số từ Steam Ladder mỗi … phút. 0 = chỉ bằng nút. (3.0.0) |
 | `rank_ladder_rows` | 5 | Hiện bao nhiêu đối thủ |
+| `rank_ladder_patron` | tắt | Tôi là người ủng hộ Steam Ladder trên Patreon. Khi đó Steam Ladder tự cập nhật hồ sơ của bạn mỗi giờ. Ứng dụng không còn yêu cầu việc đó nữa mà chỉ tải số liệu. (4.0.7) |
 | `rank_ladder_refresh` | bật | Nhờ Steam Ladder đọc lại hồ sơ của tôi trước khi hỏi. Không có việc này, hạng của bạn có thể dựa trên số giờ cũ. Nhiều nhất mỗi 4 giờ. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Cho đọc lại số giờ của tôi mỗi … giờ. Vào giờ cố định, tính từ nửa đêm. 4 = lúc 0, 4, 8, 12, 16 và 20 giờ. Nếu Steam Ladder từ chối, ứng dụng thử lại mỗi phút. (3.0.0) |
 | `rank_places` | bật | Hiện các hạng tiếp theo, cả khi còn xa dưới top 100 (2.9.2) |

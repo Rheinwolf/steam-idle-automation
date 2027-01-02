@@ -4,6 +4,12 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.7] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
+- **Teste:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.6] – 2027-01-02
 
 ### Adăugat – Demo-urile rămân afară și au propria bifă

@@ -396,6 +396,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `rank_ladder_area` | `country` | Ukazovat soupeře: `country` = z mojí země / `region` = z mého regionu (3.0.0) / `world` = z celého světa |
 | `rank_ladder_minutes` | 10 | Načítat čísla ze Steam Ladder znovu každých … minut. 0 = jen tlačítkem. (3.0.0) |
 | `rank_ladder_rows` | 5 | Kolik soupeřů ukazovat |
+| `rank_ladder_patron` | vypnuto | Podporuji Steam Ladder na Patreonu. Steam Ladder pak váš profil sám aktualizuje každou hodinu. Aplikace to už nespouští, jen načítá čísla. (4.0.7) |
 | `rank_ladder_refresh` | zapnuto | Nechat Steam Ladder před dotazem znovu načíst můj profil. Bez toho může vaše místo vycházet ze starých hodin. Nejvýše každé 4 hodiny. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Nechat moje hodiny načítat znovu každých … hodin. V pevných časech, počítáno od půlnoci. 4 = v 0, 4, 8, 12, 16 a 20 hodin. Když Steam Ladder odmítne, aplikace to zkouší každou minutu znovu. (3.0.0) |
 | `rank_places` | zapnuto | Ukazovat další příčky i hluboko pod první stovkou (2.9.2) |

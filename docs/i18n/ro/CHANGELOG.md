@@ -8,6 +8,13 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Adăugat – Steam Ladder: un comutator pentru susținători și clasamentul întreg
+- **Susții Steam Ladder pe Patreon?** Atunci profilul tău se actualizează acolo oricum în fiecare oră. Cu noul comutator, aplicația nu mai declanșează asta, ci doar încarcă cifrele.
+- **Un buton doar pentru încărcare:** „Încarcă din nou clasamentul” aduce cifrele actuale și nimic altceva, în programul de PC și în ambele aplicații de telefon.
+- **Clasamentul întreg:** programul de PC și ambele aplicații de telefon arată fiecare nume livrat de Steam Ladder, cu ore, distanța față de tine și ore pe zi, și cu căutare. Câte nume vin hotărăște Steam Ladder.
+
 ## [4.0.4] – 2027-01-02
 
 ### Adăugat – 404: noutățile nu au fost găsite

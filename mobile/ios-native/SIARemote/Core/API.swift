@@ -258,6 +258,8 @@ final class API: @unchecked Sendable {
     }
     /// The programs that start with the games (PC v3.5.8+).
     func companions() async throws -> CompanionPage { CompanionPage(try await call("GET", "companions")) }
+    /// The whole ranking of Steam Ladder (PC v4.0.7+).
+    func ladder(_ ask: LadderList, offset: Int = 0, limit: Int = 50) async throws -> LadderPage { LadderPage(try await call("GET", "ladder?" + ask.query(offset: offset, limit: limit))) }
     /// How many people are playing the own games (PC v3.5.2+). `opened`: the page has just been opened.
     func players(_ ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Bool = false) async throws -> PlayersPage {
         PlayersPage(try await call("GET", "players?" + ask.query(offset: offset, limit: limit, opened: opened)))

@@ -929,25 +929,6 @@ fleet_add_minutes	ใช้ได้นาน (นาที)
 fleet_add_count	ให้มือถือเข้าได้กี่เครื่อง
 fleet_add_go	สร้างคิวอาร์โค้ด
 fleet_add_send	ส่งลิงก์
-d_places	อันดับถัดไป
-d_place_up	▲ %1$s ตั้งแต่ %2$s
-d_place_down	▼ %1$s ตั้งแต่ %2$s
-d_place_same	เท่าเดิมตั้งแต่ %1$s
-d_place_estimated	ประมาณจากอันดับ ชั่วโมงของคุณ และผู้เล่นบนสุด พอคุณไต่ไปได้หนึ่งวันจะนับจากการไต่จริงของคุณ
-d_place_measured	คำนวณจากการไต่จริงของคุณตั้งแต่ %1$s
-d_area_country	ประเทศ
-d_area_region	ภูมิภาค
-d_area_world	โลก
-d_rank_ladder	Steam Ladder เมื่อ %1$s: รู้จัก %2$s ของคุณ
-d_ladder_ask	ถาม Steam Ladder ใหม่
-d_ladder_fresh	Steam Ladder จะอ่านชั่วโมงของคุณใหม่ตั้งแต่ %1$s
-d_ladder_wait	ถามใหม่ได้เมื่อ %1$s
-d_ladder_asking	กำลังถาม Steam Ladder …
-d_ladder_limit	ขีดจำกัด: %1$s จาก %2$s คำขอในชั่วโมงล่าสุด
-d_ladder_key	Steam Ladder ไม่รับคีย์นี้
-d_ladder_unknown	Steam Ladder ไม่รู้จักโปรไฟล์นี้ เปิดมันบน steamladder.com หนึ่งครั้ง
-d_ladder_throttled	Steam Ladder ขอพัก แอปจะลองใหม่ทีหลัง
-d_ladder_network	ตอนนี้ติดต่อ Steam Ladder ไม่ได้
 boom_name	โหมดทำลายตัวเอง
 boom_warning	คำเตือน! โหมดนี้เริ่มทั้งคลังของคุณพร้อมกันในคราวเดียว!! (ของคุณ: %1$s แอป)
 boom_warning_real	คำเตือน! โหมดนี้เปิดเกมที่ติดตั้งไว้ทั้งหมดของจริง พร้อมกันทุกเกม!! (ของคุณ: %1$s เกม)
@@ -1933,3 +1914,29 @@ ng_me	ฉัน
 dialect	ภาษาถิ่น
 dialects	ภาษาถิ่น
 dialects_hint	ความสนุกเล็ก ๆ น้อย ๆ โปรแกรมจะไม่แนะนำเองเด็ดขาด
+d_places	อันดับถัดไป
+d_place_up	▲ %1$s ตั้งแต่ %2$s
+d_place_down	▼ %1$s ตั้งแต่ %2$s
+d_place_same	เท่าเดิมตั้งแต่ %1$s
+d_place_estimated	ประมาณจากอันดับ ชั่วโมงของคุณ และผู้เล่นบนสุด พอคุณไต่ไปได้หนึ่งวันจะนับจากการไต่จริงของคุณ
+d_place_measured	คำนวณจากการไต่จริงของคุณตั้งแต่ %1$s
+d_area_country	ประเทศ
+d_area_region	ภูมิภาค
+d_area_world	โลก
+d_rank_ladder	Steam Ladder เมื่อ %1$s: รู้จัก %2$s ของคุณ
+d_ladder_ask	ถาม Steam Ladder ใหม่
+d_ladder_load	โหลดอันดับใหม่
+d_ladder_all	อันดับทั้งหมด
+d_ladder_state	%1$s ชื่อ ณ %2$s
+d_ladder_missing	คุณขาดอีก %2$s เพื่อถึงอันดับ %1$s
+d_ladder_gap	ระยะห่าง
+d_ladder_speed	ชั่วโมงต่อวันของเขา
+d_ladder_none	ในนี้ยังไม่มีอะไร
+d_ladder_fresh	Steam Ladder จะอ่านชั่วโมงของคุณใหม่ตั้งแต่ %1$s
+d_ladder_wait	ถามใหม่ได้ %1$s
+d_ladder_asking	กำลังถาม Steam Ladder …
+d_ladder_limit	ขีดจำกัด: %1$s จาก %2$s คำขอในชั่วโมงล่าสุด
+d_ladder_key	Steam Ladder ไม่รับคีย์นี้ หากคุณเปลี่ยนคีย์ที่เว็บไซต์แล้ว ให้ใส่คีย์ใหม่ในการตั้งค่า
+d_ladder_unknown	Steam Ladder ไม่รู้จักโปรไฟล์นี้ เปิดมันบน steamladder.com หนึ่งครั้ง
+d_ladder_throttled	Steam Ladder ขอพัก แอปจะลองใหม่ทีหลัง
+d_ladder_network	ตอนนี้ติดต่อ Steam Ladder ไม่ได้

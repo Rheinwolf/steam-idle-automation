@@ -702,17 +702,24 @@ final class AppModel {
     /// The PC asks Steam Ladder on a thread of its own, so the answer is in one of the next details.
     private(set) var askingLadder = false
 
-    func askLadder() async {
+    /// `onlyLoad`: the numbers as they are, without a new reading of the profile (PC v4.0.7).
+    func askLadder(onlyLoad: Bool = false) async {
         guard let pc = current, !askingLadder else { return }
         askingLadder = true
         defer { askingLadder = false }
-        do { _ = try await api(pc).action("ladder_ask") } catch let e as ApiError { sorry(e); return } catch { return }
+        do { _ = try await api(pc).action(onlyLoad ? "ladder_load" : "ladder_ask") } catch let e as ApiError { sorry(e); return } catch { return }
         Haptics.success(prefs)
         for _ in 0..<40 {
             try? await Task.sleep(for: .milliseconds(1500))
             await loadDetails()
             if openId != pc.id || details?.ladderAsk?.busy != true { return }
         }
+    }
+
+    /// The whole ranking as Steam Ladder named it (v4.0.7).
+    func ladder(_ ask: LadderList, offset: Int, limit: Int) async -> LadderPage? {
+        guard let pc = current, ping?.canLadder == true, let p = try? await api(pc).ladder(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
     }
 
     /// The PC asks Steam about the games with 100 % on a thread of its own as well.

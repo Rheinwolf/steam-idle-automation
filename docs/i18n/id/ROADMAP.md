@@ -414,3 +414,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 4.0.4 | 404: fitur baru tidak ditemukan | ✅ |
 | 4.0.5 | Program tidak lagi macet | ✅ |
 | 4.0.6 | Demo tetap di luar dan punya kotak centang sendiri | ✅ |
+| 4.0.7 | Steam Ladder: sakelar untuk pendukung, dan peringkat lengkap | ✅ |

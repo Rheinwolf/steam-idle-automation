@@ -929,25 +929,6 @@ fleet_add_minutes	Berlaku selama (minit)
 fleet_add_count	Jumlah telefon yang boleh masuk
 fleet_add_go	Buat kod QR
 fleet_add_send	Hantar pautan
-d_places	Tempat berikutnya
-d_place_up	▲ %1$s sejak %2$s
-d_place_down	▼ %1$s sejak %2$s
-d_place_same	tidak berubah sejak %1$s
-d_place_estimated	Dianggarkan daripada tempat anda, jam anda, dan para pemain di puncak. Sebaik sahaja anda sudah naik selama sehari, kenaikan anda yang sebenarnya yang dikira.
-d_place_measured	Dikira daripada kenaikan anda yang sebenarnya sejak %1$s.
-d_area_country	Negara
-d_area_region	Wilayah
-d_area_world	Dunia
-d_rank_ladder	Steam Ladder pada %1$s: mengenali %2$s jam anda.
-d_ladder_ask	Tanya Steam Ladder lagi
-d_ladder_fresh	Steam Ladder membaca jam anda lagi mula %1$s.
-d_ladder_wait	Anda boleh bertanya lagi pada %1$s.
-d_ladder_asking	Bertanya kepada Steam Ladder …
-d_ladder_limit	Had: %1$s daripada %2$s permintaan dalam satu jam terakhir.
-d_ladder_key	Steam Ladder tidak menerima kuncinya.
-d_ladder_unknown	Steam Ladder tidak mengenali profil ini. Buka sekali di steamladder.com.
-d_ladder_throttled	Steam Ladder minta rehat. Aplikasi mencuba lagi nanti.
-d_ladder_network	Steam Ladder sekarang tidak dapat dicapai.
 boom_name	Mod pemusnahan diri
 boom_warning	AMARAN! Mod ini memulakan SELURUH PUSTAKA anda SEKALI GUS!! (Milik anda: %1$s aplikasi)
 boom_warning_real	AMARAN! Mod ini SUNGGUH-SUNGGUH MEMULAKAN SEMUA PERMAINAN DIPASANG, SEKALI GUS!! (Milik anda: %1$s permainan)
@@ -1933,3 +1914,29 @@ ng_me	saya
 dialect	Dialek
 dialects	Dialek
 dialects_hint	Sekadar hiburan kecil. Program tidak pernah mengesyorkannya sendiri.
+d_places	Tempat berikutnya
+d_place_up	▲ %1$s sejak %2$s
+d_place_down	▼ %1$s sejak %2$s
+d_place_same	tidak berubah sejak %1$s
+d_place_estimated	Dianggarkan daripada tempat anda, jam anda, dan para pemain di puncak. Sebaik sahaja anda sudah naik selama sehari, kenaikan anda yang sebenarnya yang dikira.
+d_place_measured	Dikira daripada kenaikan anda yang sebenarnya sejak %1$s.
+d_area_country	Negara
+d_area_region	Wilayah
+d_area_world	Dunia
+d_rank_ladder	Steam Ladder pada %1$s: tercatat %2$s milik anda di sana.
+d_ladder_ask	Tanya Steam Ladder lagi
+d_ladder_load	Muatkan lagi kedudukan
+d_ladder_all	Kedudukan penuh
+d_ladder_state	%1$s nama, setakat %2$s.
+d_ladder_missing	Anda perlukan %2$s lagi untuk kedudukan %1$s.
+d_ladder_gap	Beza
+d_ladder_speed	Jam per harinya
+d_ladder_none	Belum ada apa-apa di sini.
+d_ladder_fresh	Steam Ladder membaca jam bermain anda lagi mula %1$s.
+d_ladder_wait	Anda boleh bertanya lagi %1$s.
+d_ladder_asking	Bertanya kepada Steam Ladder …
+d_ladder_limit	Had: %1$s daripada %2$s permintaan dalam satu jam terakhir.
+d_ladder_key	Steam Ladder tidak menerima kuncinya. Jika anda memperbaharuinya di sana, masukkan yang baharu dalam tetapan.
+d_ladder_unknown	Steam Ladder tidak mengenali profil ini. Buka sekali di steamladder.com.
+d_ladder_throttled	Steam Ladder minta rehat. Aplikasi mencuba lagi nanti.
+d_ladder_network	Steam Ladder sekarang tidak dapat dicapai.

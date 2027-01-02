@@ -414,3 +414,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 4.0.4 | 404: New features not found | ✅ |
 | 4.0.5 | The program no longer freezes | ✅ |
 | 4.0.6 | Demos stay out, and have a box of their own | ✅ |
+| 4.0.7 | Steam Ladder: a switch for patrons, and the whole ranking | ✅ |

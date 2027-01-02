@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from steam_idle import cache_store, config as cfg, price_target, profile_features, rank_engine, rank_hunter, remote_details as rd, remote_server as rs  # noqa: E402
+from steam_idle import cache_store, config as cfg, ladder_list, price_target, profile_features, rank_engine, rank_hunter, remote_details as rd, remote_server as rs  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
 from test_remote_server import call, free_port  # noqa: E402
 
@@ -90,8 +90,29 @@ class DetailsTest(unittest.TestCase):
         self.assertIsNone(rd.overview(self.snap())["rank"]["ladder_ask"])       # v3.0.0: no key, no button
         self.settings.ladder_key = "abcdefgh12345678"
         self.assertEqual(rd.overview(self.snap())["rank"]["ladder_ask"],
-                         {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000})
+                         {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000, "rereads": True})
+        self.settings.rank_ladder_patron = True             # v4.0.7
+        self.assertFalse(rd.overview(self.snap())["rank"]["ladder_ask"]["rereads"])
+        self.assertIn("action:ladder_load", rs.CAPABILITIES)
         self.settings.ladder_key = ""
+        # v4.0.7: the whole ranking for the phone
+        own, now = self.settings.steam_id, 9e8
+        world = tuple(rank_hunter.Player(str(n), f"Player {n}", 50000.0 - n) for n in range(1, 251))
+        home = (rank_hunter.Player("a", "Anna", 900.0), rank_hunter.Player(own, "Me", 500.0))
+        self.keeper.save_ladder(own, rank_hunter.Ladder(now, 500.0, 9000, 0, 2, "DE", "world", world, now - 86400, {"1": 49975.0},
+                                                        others={"country": rank_hunter.Ladder(now, area="country", players=home)}))
+        got = ladder_list.answer(self.snap(), {"area": "world", "offset": "200", "limit": "999"})
+        self.assertEqual((got["at"], got["areas"], got["names"], got["total"], len(got["items"]), got["missing"]), (int(now), ["country", "world"], 250, 250, 50, 49250.0))
+        self.assertEqual(ladder_list.answer(self.snap(), {"area": "world", "q": "player 1", "limit": "1"})["items"],
+                         [{"place": 1, "id": "1", "name": "Player 1", "hours": 49999.0, "gap": 49499.0, "speed": 24.0, "me": False}])
+        got = ladder_list.answer(self.snap(), {"area": "region"})       # nobody is named there
+        self.assertEqual((got["area"], got["missing"], [(r["gap"], r["speed"], r["me"]) for r in got["items"]]), ("country", 0.0, [(400.0, None, False), (0.0, None, True)]))
+        self.keeper.save_ladder(own, rank_hunter.Ladder(now, 0.0, area="world", players=world))     # a private profile: no own hours
+        got = ladder_list.answer(self.snap(), {"limit": "1"})
+        self.assertEqual((got["area"], got["missing"], got["items"][0]["gap"]), ("world", 0.0, None))
+        self.settings.rank_ladder = False
+        self.assertEqual(ladder_list.answer(self.snap(), {})["items"], [])
+        self.assertIn("ladder", rs.CAPABILITIES)
         self.settings.rank_decimals = 5
         price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0})
         rank = rd.overview(self.snap())["rank"]

@@ -929,25 +929,6 @@ fleet_add_minutes	Ισχύει για (λεπτά)
 fleet_add_count	Κινητά που αφήνει να μπουν
 fleet_add_go	Δημιουργία κωδικού QR
 fleet_add_send	Αποστολή συνδέσμου
-d_places	Επόμενες θέσεις
-d_place_up	▲ %1$s από %2$s
-d_place_down	▼ %1$s από %2$s
-d_place_same	αμετάβλητο από %1$s
-d_place_estimated	Εκτίμηση από τη θέση σας, τις ώρες σας και τους παίκτες στην κορυφή. Μόλις ανεβαίνετε για μία μέρα, μετρά η πραγματική σας άνοδος.
-d_place_measured	Υπολογίζεται από την πραγματική σας άνοδο από %1$s.
-d_area_country	Χώρα
-d_area_region	Περιοχή
-d_area_world	Κόσμος
-d_rank_ladder	Steam Ladder στις %1$s: γνωρίζει %2$s από τις δικές σας.
-d_ladder_ask	Νέα ερώτηση στο Steam Ladder
-d_ladder_fresh	Το Steam Ladder διαβάζει ξανά τις ώρες σας από τις %1$s και μετά.
-d_ladder_wait	Μπορείτε να ρωτήσετε ξανά στις %1$s.
-d_ladder_asking	Ερωτάται το Steam Ladder …
-d_ladder_limit	Όριο: %1$s από %2$s ερωτήσεις την τελευταία ώρα.
-d_ladder_key	Το Steam Ladder δεν δέχεται το κλειδί.
-d_ladder_unknown	Το Steam Ladder δεν γνωρίζει αυτό το προφίλ. Ανοίξτε το μία φορά στο steamladder.com.
-d_ladder_throttled	Το Steam Ladder ζητά διάλειμμα. Η εφαρμογή δοκιμάζει ξανά αργότερα.
-d_ladder_network	Το Steam Ladder δεν είναι προσβάσιμο αυτή τη στιγμή.
 boom_name	Λειτουργία αυτοκαταστροφής
 boom_warning	ΠΡΟΕΙΔΟΠΟΙΗΣΗ! Αυτή η λειτουργία ξεκινά ΟΛΟΚΛΗΡΗ ΤΗ ΒΙΒΛΙΟΘΗΚΗ ΣΑΣ ΤΑΥΤΟΧΡΟΝΑ!! (Για εσάς: %1$s εφαρμογές)
 boom_warning_real	ΠΡΟΕΙΔΟΠΟΙΗΣΗ! Αυτή η λειτουργία ΞΕΚΙΝΑ ΣΤ’ ΑΛΗΘΕΙΑ ΟΛΑ ΤΑ ΕΓΚΑΤΕΣΤΗΜΕΝΑ ΠΑΙΧΝΙΔΙΑ, ΟΛΑ ΤΑΥΤΟΧΡΟΝΑ!! (Για εσάς: %1$s παιχνίδια)
@@ -1933,3 +1914,29 @@ ng_me	εμένα
 dialect	Διάλεκτος
 dialects	Διάλεκτοι
 dialects_hint	Λίγη διασκέδαση στο περιθώριο. Το πρόγραμμα δεν τις προτείνει ποτέ από μόνο του.
+d_places	Επόμενες θέσεις
+d_place_up	▲ %1$s από %2$s
+d_place_down	▼ %1$s από %2$s
+d_place_same	αμετάβλητο από %1$s
+d_place_estimated	Εκτίμηση από τη θέση σας, τις ώρες σας και τους παίκτες στην κορυφή. Μόλις ανεβαίνετε για μία μέρα, μετρά η πραγματική σας άνοδος.
+d_place_measured	Υπολογίζεται από την πραγματική σας άνοδο από %1$s.
+d_area_country	Χώρα
+d_area_region	Περιοχή
+d_area_world	Κόσμος
+d_rank_ladder	Steam Ladder στις %1$s: γνωρίζει %2$s δικές σας.
+d_ladder_ask	Νέα ερώτηση στο Steam Ladder
+d_ladder_load	Νέα φόρτωση της κατάταξης
+d_ladder_all	Ολόκληρη η κατάταξη
+d_ladder_state	%1$s ονόματα, στις %2$s.
+d_ladder_missing	Σας λείπουν %2$s για τη θέση %1$s.
+d_ladder_gap	Διαφορά
+d_ladder_speed	Ώρες την ημέρα
+d_ladder_none	Τίποτα εδώ μέσα ακόμη.
+d_ladder_fresh	Το Steam Ladder διαβάζει ξανά τις ώρες σας από %1$s.
+d_ladder_wait	Μπορείτε να ρωτήσετε ξανά στις %1$s.
+d_ladder_asking	Ερωτάται το Steam Ladder …
+d_ladder_limit	Όριο: %1$s από %2$s αιτήματα την τελευταία ώρα.
+d_ladder_key	Το Steam Ladder δεν δέχεται το κλειδί. Αν το ανανεώσατε εκεί, καταχωρίστε το νέο στις ρυθμίσεις.
+d_ladder_unknown	Το Steam Ladder δεν γνωρίζει αυτό το προφίλ. Ανοίξτε το μία φορά στο steamladder.com.
+d_ladder_throttled	Το Steam Ladder ζητά διάλειμμα. Η εφαρμογή δοκιμάζει ξανά αργότερα.
+d_ladder_network	Το Steam Ladder δεν είναι προσβάσιμο αυτή τη στιγμή.

@@ -396,6 +396,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `rank_ladder_area` | `country` | Arată rivali din: `country` = țara mea / `region` = regiunea mea (3.0.0) / `world` = toată lumea |
 | `rank_ladder_minutes` | 10 | Încarcă din nou cifrele de la Steam Ladder la fiecare … minute. 0 = doar cu butonul. (3.0.0) |
 | `rank_ladder_rows` | 5 | Câți rivali se arată |
+| `rank_ladder_patron` | oprit | Susțin Steam Ladder pe Patreon. Steam Ladder îți actualizează atunci singur profilul în fiecare oră. Aplicația nu mai declanșează asta, ci doar încarcă cifrele. (4.0.7) |
 | `rank_ladder_refresh` | pornit | Pune Steam Ladder să îmi citească din nou profilul înainte de întrebare. Fără asta, locul tău se poate baza pe ore vechi. Cel mult o dată la 4 ore. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Pune-i să îmi citească orele din nou la fiecare … ore. La ore fixe, numărate de la miezul nopții. 4 = la orele 0, 4, 8, 12, 16 și 20. Dacă Steam Ladder refuză, aplicația încearcă din nou în fiecare minut. (3.0.0) |
 | `rank_places` | pornit | Arată locurile următoare, și mult sub primii 100 (2.9.2) |

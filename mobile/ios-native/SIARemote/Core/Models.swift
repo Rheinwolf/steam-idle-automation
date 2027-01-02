@@ -172,6 +172,7 @@ struct Ping {
     /// The programs that start with the games (PC v3.5.8+).
     var canCompanions: Bool { capabilities.contains("companions") }
     /// How many people are playing the own games (PC v3.5.2+).
+    var canLadder: Bool { capabilities.contains("ladder") }
     var canPlayers: Bool { capabilities.contains("players") }
     /// The savegames in the Steam Cloud (PC v3.5.3+).
     var canCloud: Bool { capabilities.contains("cloud") }

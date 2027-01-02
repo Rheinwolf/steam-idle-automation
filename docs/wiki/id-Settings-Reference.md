@@ -396,6 +396,7 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `rank_ladder_area` | `country` | Tampilkan saingan dari: `country` = negaraku / `region` = wilayahku (3.0.0) / `world` = seluruh dunia |
 | `rank_ladder_minutes` | 10 | Muat lagi angka dari Steam Ladder setiap … menit. 0 = hanya dengan tombol. (3.0.0) |
 | `rank_ladder_rows` | 5 | Berapa saingan yang ditampilkan |
+| `rank_ladder_patron` | mati | Saya pendukung Steam Ladder di Patreon. Steam Ladder kemudian memperbarui profilmu sendiri setiap jam. Aplikasi tidak lagi memicunya, hanya memuat angkanya. (4.0.7) |
 | `rank_ladder_refresh` | aktif | Minta Steam Ladder membaca lagi profilku sebelum bertanya. Tanpa ini, tempatmu bisa berdasarkan jam yang sudah lama. Paling sering setiap 4 jam. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Minta jam bermainku dibaca lagi setiap … jam. Pada waktu tetap, dihitung dari tengah malam. 4 = pukul 0, 4, 8, 12, 16, dan 20. Kalau Steam Ladder menolak, aplikasi mencoba lagi setiap menit. (3.0.0) |
 | `rank_places` | aktif | Tampilkan tempat berikutnya, juga jauh di bawah 100 besar (2.9.2) |

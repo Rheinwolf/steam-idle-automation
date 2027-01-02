@@ -414,3 +414,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 4.0.4 | 404: Neuerungen nicht gefunden | ✅ |
 | 4.0.5 | Das Programm friert nicht mehr ein | ✅ |
 | 4.0.6 | Demos bleiben draußen und haben einen eigenen Haken | ✅ |
+| 4.0.7 | Steam Ladder: ein Schalter für Patreons und die ganze Rangliste | ✅ |

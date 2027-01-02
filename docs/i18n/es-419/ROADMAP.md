@@ -414,3 +414,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 4.0.4 | 404: novedades no encontradas | ✅ |
 | 4.0.5 | El programa ya no se congela | ✅ |
 | 4.0.6 | Las demos se quedan fuera y tienen su propia casilla | ✅ |
+| 4.0.7 | Steam Ladder: un interruptor para patrocinadores y la clasificación completa | ✅ |

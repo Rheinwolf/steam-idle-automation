@@ -929,25 +929,6 @@ fleet_add_minutes	Валиден за (минути)
 fleet_add_count	Телефони, които пуска
 fleet_add_go	Създаване на QR код
 fleet_add_send	Изпращане на връзката
-d_places	Следващи места
-d_place_up	▲ %1$s от %2$s
-d_place_down	▼ %1$s от %2$s
-d_place_same	без промяна от %1$s
-d_place_estimated	Изчислено приблизително от мястото Ви, часовете Ви и играчите на върха. Щом се изкачвате от един ден, се брои истинското Ви изкачване.
-d_place_measured	Изчислено от истинското Ви изкачване от %1$s.
-d_area_country	Държава
-d_area_region	Регион
-d_area_world	Свят
-d_rank_ladder	Steam Ladder на %1$s: знае за %2$s Ваши.
-d_ladder_ask	Ново запитване към Steam Ladder
-d_ladder_fresh	Steam Ladder чете часовете Ви отново от %1$s.
-d_ladder_wait	Можете да питате отново в %1$s.
-d_ladder_asking	Запитване към Steam Ladder …
-d_ladder_limit	Граница: %1$s от %2$s заявки за последния час.
-d_ladder_key	Steam Ladder не приема ключа.
-d_ladder_unknown	Steam Ladder не познава този профил. Отворете го веднъж в steamladder.com.
-d_ladder_throttled	Steam Ladder иска почивка. Приложението опитва отново по-късно.
-d_ladder_network	В момента няма връзка със Steam Ladder.
 boom_name	Режим на самоунищожение
 boom_warning	ВНИМАНИЕ! Този режим пуска ЦЯЛАТА ВИ БИБЛИОТЕКА НАВЕДНЪЖ!! (При Вас: %1$s приложения)
 boom_warning_real	ВНИМАНИЕ! Този режим НАИСТИНА ПУСКА ВСИЧКИ ИНСТАЛИРАНИ ИГРИ, ВСИЧКИ НАВЕДНЪЖ!! (При Вас: %1$s игри)
@@ -1933,3 +1914,29 @@ ng_me	мен
 dialect	Диалект
 dialects	Диалекти
 dialects_hint	Малко забавление между другото. Програмата никога не ги предлага от само себе си.
+d_places	Следващи места
+d_place_up	▲ %1$s от %2$s
+d_place_down	▼ %1$s от %2$s
+d_place_same	без промяна от %1$s
+d_place_estimated	Изчислено приблизително от мястото Ви, часовете Ви и играчите на върха. Щом се изкачвате от един ден, се брои истинското Ви изкачване.
+d_place_measured	Изчислено от истинското Ви изкачване от %1$s.
+d_area_country	Държава
+d_area_region	Регион
+d_area_world	Свят
+d_rank_ladder	Steam Ladder на %1$s: знае за %2$s Ваши.
+d_ladder_ask	Ново запитване към Steam Ladder
+d_ladder_load	Зареждане на класацията отново
+d_ladder_all	Цялата класация
+d_ladder_state	%1$s имена, към %2$s.
+d_ladder_missing	До място %1$s Ви липсват %2$s.
+d_ladder_gap	Разлика
+d_ladder_speed	Часове на ден
+d_ladder_none	Тук още няма нищо.
+d_ladder_fresh	Steam Ladder чете часовете Ви отново от %1$s.
+d_ladder_wait	Можете да питате отново в %1$s.
+d_ladder_asking	Запитване към Steam Ladder …
+d_ladder_limit	Граница: %1$s от %2$s заявки за последния час.
+d_ladder_key	Steam Ladder не приема ключа. Ако сте го подновили там, въведете новия в настройките.
+d_ladder_unknown	Steam Ladder не познава този профил. Отворете го веднъж в steamladder.com.
+d_ladder_throttled	Steam Ladder иска почивка. Приложението опитва отново по-късно.
+d_ladder_network	В момента няма връзка със Steam Ladder.

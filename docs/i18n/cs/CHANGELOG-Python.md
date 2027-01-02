@@ -4,6 +4,12 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.7] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
+- **Testy:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.6] – 2027-01-02
 
 ### Přidáno – Dema zůstávají venku a mají vlastní zaškrtávátko

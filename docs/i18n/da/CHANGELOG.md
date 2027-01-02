@@ -8,6 +8,13 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Tilføjet – Steam Ladder: en kontakt til støtter, og hele ranglisten
+- **Støtter du Steam Ladder på Patreon?** Så opdateres din profil der alligevel hver time. Med den nye kontakt sætter appen det ikke længere i gang, den indlæser kun tallene.
+- **En knap kun til at indlæse:** “Indlæs ranglisten igen” henter de aktuelle tal og intet andet, i pc-programmet og i begge telefonapps.
+- **Hele ranglisten:** pc-programmet og begge telefonapps viser hvert navn, Steam Ladder leverer, med timer, afstand til dig og timer om dagen, og med søgning. Hvor mange navne der kommer, bestemmer Steam Ladder.
+
 ## [4.0.4] – 2027-01-02
 
 ### Tilføjet – 404: nyhederne blev ikke fundet

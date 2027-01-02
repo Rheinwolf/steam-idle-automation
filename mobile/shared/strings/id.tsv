@@ -929,25 +929,6 @@ fleet_add_minutes	Berlaku selama (menit)
 fleet_add_count	Jumlah HP yang boleh masuk
 fleet_add_go	Buat kode QR
 fleet_add_send	Kirim tautan
-d_places	Tempat berikutnya
-d_place_up	▲ %1$s sejak %2$s
-d_place_down	▼ %1$s sejak %2$s
-d_place_same	tidak berubah sejak %1$s
-d_place_estimated	Diperkirakan dari tempatmu, jammu, dan para pemain di puncak. Begitu kamu sudah naik selama sehari, kenaikanmu yang sebenarnya yang dihitung.
-d_place_measured	Dihitung dari kenaikanmu yang sebenarnya sejak %1$s.
-d_area_country	Negara
-d_area_region	Wilayah
-d_area_world	Dunia
-d_rank_ladder	Steam Ladder pada %1$s: mengenal %2$s jammu.
-d_ladder_ask	Tanya Steam Ladder lagi
-d_ladder_fresh	Steam Ladder membaca jammu lagi mulai %1$s.
-d_ladder_wait	Kamu bisa bertanya lagi pada %1$s.
-d_ladder_asking	Bertanya ke Steam Ladder …
-d_ladder_limit	Batas: %1$s dari %2$s permintaan dalam satu jam terakhir.
-d_ladder_key	Steam Ladder tidak menerima kuncinya.
-d_ladder_unknown	Steam Ladder tidak mengenal profil ini. Buka sekali di steamladder.com.
-d_ladder_throttled	Steam Ladder minta istirahat. Aplikasi mencoba lagi nanti.
-d_ladder_network	Steam Ladder sekarang tidak bisa dijangkau.
 boom_name	Mode penghancuran diri
 boom_warning	PERINGATAN! Mode ini memulai SELURUH PUSTAKAMU SEKALIGUS!! (Punyamu: %1$s aplikasi)
 boom_warning_real	PERINGATAN! Mode ini SUNGGUH-SUNGGUH MEMULAI SEMUA GAME TERPASANG, SEKALIGUS!! (Punyamu: %1$s game)
@@ -1933,3 +1914,29 @@ ng_me	aku
 dialect	Dialek
 dialects	Dialek
 dialects_hint	Sekadar hiburan kecil. Program tidak pernah menyarankannya sendiri.
+d_places	Tempat berikutnya
+d_place_up	▲ %1$s sejak %2$s
+d_place_down	▼ %1$s sejak %2$s
+d_place_same	tidak berubah sejak %1$s
+d_place_estimated	Diperkirakan dari tempatmu, jammu, dan para pemain di puncak. Begitu kamu sudah naik selama sehari, kenaikanmu yang sebenarnya yang dihitung.
+d_place_measured	Dihitung dari kenaikanmu yang sebenarnya sejak %1$s.
+d_area_country	Negara
+d_area_region	Wilayah
+d_area_world	Dunia
+d_rank_ladder	Steam Ladder pada %1$s: tercatat %2$s milikmu di sana.
+d_ladder_ask	Tanya Steam Ladder lagi
+d_ladder_load	Muat lagi peringkat
+d_ladder_all	Peringkat lengkap
+d_ladder_state	%1$s nama, per %2$s.
+d_ladder_missing	Kamu kurang %2$s untuk tempat %1$s.
+d_ladder_gap	Selisih
+d_ladder_speed	Jam per harinya
+d_ladder_none	Belum ada apa-apa di sini.
+d_ladder_fresh	Steam Ladder membaca jam bermainmu lagi mulai %1$s.
+d_ladder_wait	Kamu bisa bertanya lagi %1$s.
+d_ladder_asking	Bertanya ke Steam Ladder …
+d_ladder_limit	Batas: %1$s dari %2$s permintaan dalam satu jam terakhir.
+d_ladder_key	Steam Ladder tidak menerima kuncinya. Kalau kamu memperbaruinya di sana, masukkan yang baru di pengaturan.
+d_ladder_unknown	Steam Ladder tidak mengenal profil ini. Buka sekali di steamladder.com.
+d_ladder_throttled	Steam Ladder minta istirahat. Aplikasi mencoba lagi nanti.
+d_ladder_network	Steam Ladder sekarang tidak bisa dijangkau.

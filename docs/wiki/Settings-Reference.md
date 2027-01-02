@@ -396,6 +396,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_ladder_area` | `country` | Show rivals from: `country` = my country / `region` = my region (3.0.0) / `world` = the whole world |
 | `rank_ladder_minutes` | 10 | Load the numbers from Steam Ladder again every … minutes. 0 = only with the button. (3.0.0) |
 | `rank_ladder_rows` | 5 | How many rivals to show |
+| `rank_ladder_patron` | off | I am a Steam Ladder patron. Steam Ladder then updates your profile by itself every hour. The app no longer sets that off, it only loads the numbers. (4.0.7) |
 | `rank_ladder_refresh` | on | Have Steam Ladder read my profile again before asking. Without this, your place can be based on old hours. At most every 4 hours. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Have my hours read again every … hours. At fixed times, counted from midnight. 4 = at 0, 4, 8, 12, 16 and 20 o'clock. If Steam Ladder refuses, the app tries again every minute. (3.0.0) |
 | `rank_places` | on | Show the next places, also far below the top 100 (2.9.2) |

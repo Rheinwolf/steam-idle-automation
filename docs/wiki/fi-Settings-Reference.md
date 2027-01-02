@@ -396,6 +396,7 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `rank_ladder_area` | `country` | Näytä kilpailijat alueelta: `country` = maani / `region` = alueeni (3.0.0) / `world` = koko maailma |
 | `rank_ladder_minutes` | 10 | Lataa luvut Steam Ladderista uudelleen … minuutin välein. 0 = vain painikkeella. (3.0.0) |
 | `rank_ladder_rows` | 5 | Näytettäviä kilpailijoita |
+| `rank_ladder_patron` | pois | Tuen Steam Ladderia Patreonissa. Steam Ladder päivittää silloin profiilisi itse joka tunti. Sovellus ei enää käynnistä sitä, se vain lataa luvut. (4.0.7) |
 | `rank_ladder_refresh` | päällä | Pyydä Steam Ladderia lukemaan profiilini uudelleen ennen kysymistä. Ilman tätä sijoituksesi voi perustua vanhoihin tunteihin. Enintään 4 tunnin välein. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Lueta tuntini uudelleen … tunnin välein. Kiinteinä aikoina, keskiyöstä laskien. 4 = klo 0, 4, 8, 12, 16 ja 20. Jos Steam Ladder kieltäytyy, sovellus yrittää joka minuutti uudelleen. (3.0.0) |
 | `rank_places` | päällä | Näytä seuraavat sijat, myös kaukana sadan parhaan alapuolella (2.9.2) |

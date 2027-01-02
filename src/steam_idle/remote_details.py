@@ -123,7 +123,7 @@ def _rank(snap: Snapshot) -> Optional[dict]:
             "known": {**_view(views.known, opts), "left_out": views.steam.learning} if views.known else None,
             "ladder": {"at": int(ladder.at), "hours": round(ladder.hours, 2), **_places(ladder, views.all.report)} if ladder else None,
             "ladder_ask": {"busy": now.busy, "error": now.error, "wait": math.ceil(now.wait), "fresh_at": int(now.fresh_at),
-                           "requests": now.requests, "most": rank_hunter.MOST_REQUESTS} if now else None}
+                           "requests": now.requests, "most": rank_hunter.MOST_REQUESTS, "rereads": now.rereads} if now else None}
 
 
 def _next(p: rank_places.Places) -> dict:

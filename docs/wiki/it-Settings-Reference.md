@@ -396,6 +396,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `rank_ladder_area` | `country` | Mostra i rivali: `country` = del mio paese / `region` = della mia regione (3.0.0) / `world` = di tutto il mondo |
 | `rank_ladder_minutes` | 10 | Ricarica i numeri da Steam Ladder ogni … minuti. 0 = solo con il pulsante. (3.0.0) |
 | `rank_ladder_rows` | 5 | Quanti rivali mostrare |
+| `rank_ladder_patron` | no | Sono un sostenitore di Steam Ladder su Patreon. Steam Ladder aggiorna allora il tuo profilo da solo ogni ora. L’app non lo avvia più, carica soltanto i numeri. (4.0.7) |
 | `rank_ladder_refresh` | sì | Fai rileggere il mio profilo a Steam Ladder prima di chiedere. Altrimenti la tua posizione può basarsi su ore vecchie. Al massimo ogni 4 ore. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Fai rileggere le mie ore ogni … ore. A orari fissi, contati da mezzanotte. 4 = alle 0, 4, 8, 12, 16 e 20. Se Steam Ladder rifiuta, l'app riprova ogni minuto. (3.0.0) |
 | `rank_places` | sì | Mostra le prossime posizioni, anche molto sotto la top 100 (2.9.2) |

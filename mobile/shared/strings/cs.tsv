@@ -929,25 +929,6 @@ fleet_add_minutes	Platnost (minut)
 fleet_add_count	Kolik telefonů pustí dovnitř
 fleet_add_go	Vytvořit QR kód
 fleet_add_send	Poslat odkaz
-d_places	Další příčky
-d_place_up	▲ %1$s od %2$s
-d_place_down	▼ %1$s od %2$s
-d_place_same	beze změny od %1$s
-d_place_estimated	Odhad podle vašeho místa, vašich hodin a hráčů na špici. Jakmile budete den stoupat, počítá se váš skutečný vzestup.
-d_place_measured	Spočítáno z vašeho skutečného vzestupu od %1$s.
-d_area_country	Země
-d_area_region	Region
-d_area_world	Svět
-d_rank_ladder	Steam Ladder k %1$s: zná vašich %2$s.
-d_ladder_ask	Zeptat se Steam Ladder znovu
-d_ladder_fresh	Steam Ladder načte vaše hodiny znovu od %1$s.
-d_ladder_wait	Znovu se můžete zeptat v %1$s.
-d_ladder_asking	Ptám se Steam Ladder …
-d_ladder_limit	Limit: %1$s z %2$s požadavků za poslední hodinu.
-d_ladder_key	Steam Ladder klíč nepřijímá.
-d_ladder_unknown	Steam Ladder tento profil nezná. Otevřete ho jednou na steamladder.com.
-d_ladder_throttled	Steam Ladder prosí o pauzu. Aplikace to zkusí později.
-d_ladder_network	Steam Ladder teď není dostupný.
 boom_name	Režim sebezničení
 boom_warning	VAROVÁNÍ! Tento režim spustí CELOU VAŠI KNIHOVNU NAJEDNOU!! (U vás: %1$s aplikací)
 boom_warning_real	VAROVÁNÍ! Tento režim DOOPRAVDY SPUSTÍ VŠECHNY NAINSTALOVANÉ HRY, VŠECHNY NAJEDNOU!! (U vás: %1$s her)
@@ -1933,3 +1914,29 @@ ng_me	já
 dialect	Nářečí
 dialects	Nářečí
 dialects_hint	Trocha zábavy navíc. Program je nikdy sám nenabízí.
+d_places	Další příčky
+d_place_up	▲ %1$s od %2$s
+d_place_down	▼ %1$s od %2$s
+d_place_same	beze změny od %1$s
+d_place_estimated	Odhad podle vašeho místa, vašich hodin a hráčů na špici. Jakmile budete den stoupat, počítá se váš skutečný vzestup.
+d_place_measured	Spočítáno z vašeho skutečného vzestupu od %1$s.
+d_area_country	Země
+d_area_region	Region
+d_area_world	Svět
+d_rank_ladder	Steam Ladder k %1$s: zná vašich %2$s.
+d_ladder_ask	Zeptat se Steam Ladder znovu
+d_ladder_load	Načíst žebříček znovu
+d_ladder_all	Celý žebříček
+d_ladder_state	Počet jmen: %1$s, stav k %2$s.
+d_ladder_missing	Na místo %1$s vám chybí %2$s.
+d_ladder_gap	Odstup
+d_ladder_speed	Hodin denně
+d_ladder_none	Zatím tu nic není.
+d_ladder_fresh	Steam Ladder načte vaše hodiny znovu od %1$s.
+d_ladder_wait	Znovu se můžete zeptat v %1$s.
+d_ladder_asking	Ptám se Steam Ladder …
+d_ladder_limit	Limit: %1$s z %2$s požadavků za poslední hodinu.
+d_ladder_key	Steam Ladder klíč nepřijímá. Pokud jste ho tam obnovili, zadejte nový v nastavení.
+d_ladder_unknown	Steam Ladder tento profil nezná. Otevřete ho jednou na steamladder.com.
+d_ladder_throttled	Steam Ladder prosí o pauzu. Aplikace to zkusí později.
+d_ladder_network	Steam Ladder teď není dostupný.

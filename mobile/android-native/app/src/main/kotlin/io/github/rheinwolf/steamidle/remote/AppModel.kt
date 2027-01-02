@@ -20,6 +20,7 @@ import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
+import io.github.rheinwolf.steamidle.remote.core.LadderList
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
@@ -578,12 +579,13 @@ class AppModel(
         }
     }
 
-    fun askLadder() {
+    /** [onlyLoad]: the numbers as they are, without a new reading of the profile (PC v4.0.7). */
+    fun askLadder(onlyLoad: Boolean = false) {
         if (askingLadder) return
         askingLadder = true
         viewModelScope.launch {
             try {
-                if (command("ladder_ask", quiet = true)) for (i in 1..40) {
+                if (command(if (onlyLoad) "ladder_load" else "ladder_ask", quiet = true)) for (i in 1..40) {
                     delay(1500)
                     loadDetails()
                     if (ladderAsk?.busy != true) break
@@ -591,6 +593,7 @@ class AppModel(
             } finally { askingLadder = false }
         }
     }
+    suspend fun ladder(ask: LadderList, offset: Int = 0, limit: Int = 50) = ask { it.ladder(ask, offset, limit) }
     suspend fun review(year: Int) = ask { it.review(year) }
     /** The PC hands the comparison with friends to this phone (v3.2.1). */
     val friendsOn get() = has("friends") && status?.me?.friends == true

@@ -929,25 +929,6 @@ fleet_add_minutes	有効時間（分）
 fleet_add_count	入れる台数
 fleet_add_go	QR コードを作成
 fleet_add_send	リンクを送る
-d_places	次の順位
-d_place_up	▲ %1$s（%2$s から）
-d_place_down	▼ %1$s（%2$s から）
-d_place_same	%1$s から変化なし
-d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
-d_place_measured	%1$s からの実際の上昇をもとに計算しています。
-d_area_country	国
-d_area_region	地域
-d_area_world	世界
-d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
-d_ladder_ask	Steam Ladder にもう一度問い合わせる
-d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
-d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
-d_ladder_asking	Steam Ladder に問い合わせ中 …
-d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
-d_ladder_key	Steam Ladder がキーを受け付けません。
-d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
-d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
-d_ladder_network	現在 Steam Ladder に接続できません。
 boom_name	自爆モード
 boom_warning	警告！このモードはライブラリ全体を同時に起動します！！（あなたの場合：%1$s本）
 boom_warning_real	警告！このモードはインストール済みの全ゲームを本当に、すべて同時に起動します！！（あなたの場合：%1$s本）
@@ -1933,3 +1914,29 @@ ng_me	自分
 dialect	方言
 dialects	方言
 dialects_hint	ちょっとしたお遊びです。プログラムが自分からすすめることはありません。
+d_places	次の順位
+d_place_up	▲ %1$s（%2$s から）
+d_place_down	▼ %1$s（%2$s から）
+d_place_same	%1$s から変化なし
+d_place_estimated	あなたの順位、時間、上位プレイヤーから見積もっています。1日分の上昇が測れると、実際のペースで計算します。
+d_place_measured	%1$s からの実際の上昇をもとに計算しています。
+d_area_country	国
+d_area_region	地域
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
+d_ladder_ask	Steam Ladder にもう一度問い合わせる
+d_ladder_load	ランキングを読み込み直す
+d_ladder_all	ランキング全体
+d_ladder_state	%1$s 人、%2$s 時点。
+d_ladder_missing	%1$s まであと %2$s です。
+d_ladder_gap	差
+d_ladder_speed	相手の1日の時間
+d_ladder_none	まだ何もありません。
+d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
+d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
+d_ladder_asking	Steam Ladder に問い合わせ中 …
+d_ladder_limit	上限: 直近1時間のリクエスト %1$s / %2$s 件。
+d_ladder_key	Steam Ladder がキーを受け付けません。サイトでキーを更新した場合は、新しいキーを設定で入力してください。
+d_ladder_unknown	Steam Ladder はこのプロフィールを知りません。steamladder.com で一度開いてください。
+d_ladder_throttled	Steam Ladder が休憩を求めています。後でもう一度試します。
+d_ladder_network	現在 Steam Ladder に接続できません。

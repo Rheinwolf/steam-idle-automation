@@ -414,3 +414,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 4.0.4 | 404: nie znaleziono nowości | ✅ |
 | 4.0.5 | Program już się nie zawiesza | ✅ |
 | 4.0.6 | Dema zostają na zewnątrz i mają własne pole wyboru | ✅ |
+| 4.0.7 | Steam Ladder: przełącznik dla patronów i cały ranking | ✅ |

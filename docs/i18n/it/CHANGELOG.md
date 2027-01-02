@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Novità – Steam Ladder: un interruttore per i sostenitori e la classifica completa
+- **Sostenitore di Steam Ladder?** Allora il tuo profilo lì viene comunque aggiornato ogni ora. Con il nuovo interruttore l’app non lo avvia più, carica soltanto i numeri.
+- **Un pulsante solo per caricare:** «Ricarica la classifica» prende i numeri attuali e nient’altro, nel programma per PC e in entrambe le app per telefono.
+- **La classifica completa:** il programma per PC ed entrambe le app per telefono mostrano tutti i nomi forniti da Steam Ladder, con ore, distacco da te e ore al giorno, e con una ricerca. Quanti nomi arrivano lo decide Steam Ladder.
+
 ## [4.0.4] – 2027-01-02
 
 ### Novità – 404: novità non trovate

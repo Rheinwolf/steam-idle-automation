@@ -396,6 +396,7 @@
 | `rank_ladder_area` | `country` | 对手来自:`country` = 我的国家 / `region` = 我的地区 (3.0.0) / `world` = 全世界 |
 | `rank_ladder_minutes` | 10 | 每 … 分钟重新加载 Steam Ladder 的数据. 0 = 仅用按钮。 (3.0.0) |
 | `rank_ladder_rows` | 5 | 显示几个对手 |
+| `rank_ladder_patron` | 关 | 我是 Steam Ladder 的 Patreon 赞助者。此时 Steam Ladder 每小时会自动更新你的个人资料。应用不再触发更新，只加载数据。 (4.0.7) |
 | `rank_ladder_refresh` | 开 | 查询前让 Steam Ladder 重新读取我的个人资料. 否则你的名次可能基于旧的时长。最多每 4 小时一次。 (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | 每 … 小时让它重新读取我的时长. 在固定时刻进行，从午夜算起。4 = 0、4、8、12、16 和 20 点。如果 Steam Ladder 拒绝，应用会每分钟重试一次。 (3.0.0) |
 | `rank_places` | 开 | 显示接下来的名次，即使远在前 100 名之外 (2.9.2) |

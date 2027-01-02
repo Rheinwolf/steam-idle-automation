@@ -78,6 +78,7 @@ DEFAULTS: dict = {
     "rank_ladder_area": "country",
     "rank_ladder_minutes": 10,      # 0 = only with the button
     "rank_ladder_rows": 5,
+    "rank_ladder_patron": False,    # Steam Ladder reads the profile of a patron every hour by itself: never ask it to (v4.0.7)
     "rank_ladder_refresh": True,    # let Steam Ladder read the profile again before a look
     "rank_ladder_refresh_hours": 4, # at fixed times of the day, counted from midnight; the button does it as soon as they allow it
     "rank_stripes": "rows",         # how the list of places and goals is shaded
@@ -105,6 +106,7 @@ OFFLINE_SECONDS = 600.0     # the same when only the network was in the way
 PAUSE_SECONDS = 20.0        # between two looks with the button
 REREAD_SECONDS = 4 * 3600.0 # Steam Ladder reads a profile again every 4 hours at most
 MOST_REQUESTS = 1000        # their limit an hour
+MOST_BYTES = 32_000_000     # of one answer; a patron may get 1,000 players in one list
 LAST_REQUESTS = 50          # so many of them are left alone
 REFUSED_SECONDS = 60.0      # it did not want to read the profile: tried again every minute
 
@@ -128,6 +130,11 @@ def normalize_options(values: Mapping) -> dict:
             low, high = LIMITS[key]
             out[key] = max(low, min(number, high))
     return out
+
+
+def may_refresh(opts: Mapping) -> bool:
+    """Whether this program ever asks Steam Ladder to read the profile again."""
+    return opts["rank_ladder_refresh"] and not opts["rank_ladder_patron"]
 
 
 def options_from(settings: object) -> dict:
@@ -301,7 +308,7 @@ class Ladder:
     country: int = 0
     code: str = ""
     area: str = "country"
-    players: tuple[Player, ...] = ()        # the best 100, best first
+    players: tuple[Player, ...] = ()        # the best 100 or however many the answer names, best first
     before_at: float = 0.0                  # an older answer: tells how fast the others are
     before: Mapping[str, float] = field(default_factory=dict)
     since_at: float = 0.0                   # takes the place of ``before`` as soon as it is old enough itself
@@ -393,7 +400,7 @@ def _get(path: str, key: str, method: str = "GET") -> Any:
         "Authorization": f"Token {key}", "User-Agent": "steam-idle-automation", "Accept": "application/json"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(request, timeout=20) as answer:
-            return json.loads(answer.read(4_000_000).decode("utf-8"))
+            return json.loads(answer.read(MOST_BYTES).decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise LadderError({401: "key", 403: "key", 404: "unknown", 429: "throttled"}.get(exc.code, "network")) from None
     except (OSError, ValueError):
@@ -472,6 +479,7 @@ class Keeper:
         self._retry_at = 0.0        # the next look on its own
         self._ask_at = 0.0          # the next look with the button
         self._asked: list[float] = []       # when a request went out
+        self._refused = ""          # the key that was not accepted: a new one need not wait for the next look
         self._reread_at = 0.0       # after a refusal: the next time to ask for a new reading of the profile
 
     def _account(self, steam_id: str) -> tuple[dict, dict]:
@@ -572,6 +580,8 @@ class Keeper:
 
     def is_due(self, steam_id: str, opts: Mapping, key: str, now: Optional[float] = None) -> bool:
         now = time.time() if now is None else now
+        if self.error == "key" and self._refused and key != self._refused:
+            self._retry_at, self._refused = 0.0, ""
         if not opts["rank_ladder"] or not key or not steam_id or now < self._retry_at and self.error != "network":
             return False
         return self.look_due(steam_id, opts, now) or self.reads_again(steam_id, opts, now)
@@ -593,7 +603,7 @@ class Keeper:
         """When the profile is read again on its own: at the first fixed time after the last reading, and every minute from
         then on until it works. The first time waits for a fixed time as well. Infinite when it is switched off."""
         now = time.time() if now is None else now
-        if not opts["rank_ladder_refresh"] or opts["rank_ladder_minutes"] <= 0:
+        if not may_refresh(opts) or opts["rank_ladder_minutes"] <= 0:
             return math.inf
         with self._lock:
             account = self._account(steam_id)[1]
@@ -662,6 +672,7 @@ class Keeper:
                     self.error = ""
             except LadderError as exc:
                 self.error, self._retry_at = exc.code, time.time() + (OFFLINE_SECONDS if exc.code == "network" else RETRY_SECONDS)
+                self._refused = key if exc.code == "key" else ""
                 if exc.code == "throttled":
                     self._ask_at = self._retry_at
             except Exception:  # noqa: BLE001 - an odd answer or a full disk must not leave "busy" behind

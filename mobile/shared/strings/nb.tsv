@@ -929,25 +929,6 @@ fleet_add_minutes	Gyldig i (minutter)
 fleet_add_count	Telefoner den slipper inn
 fleet_add_go	Lag QR-kode
 fleet_add_send	Send lenke
-d_places	Neste plasser
-d_place_up	▲ %1$s siden %2$s
-d_place_down	▼ %1$s siden %2$s
-d_place_same	uendret siden %1$s
-d_place_estimated	Anslått ut fra plassen din, timene dine og spillerne på toppen. Så snart du har klatret i en dag, gjelder den virkelige klatringen din.
-d_place_measured	Beregnet ut fra den virkelige stigningen din siden %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Verden
-d_rank_ladder	Steam Ladder den %1$s: den kjenner %2$s av dine.
-d_ladder_ask	Spør Steam Ladder på nytt
-d_ladder_fresh	Steam Ladder leser timene dine igjen fra %1$s.
-d_ladder_wait	Du kan spørre igjen kl. %1$s.
-d_ladder_asking	Spør Steam Ladder …
-d_ladder_limit	Grense: %1$s av %2$s forespørsler den siste timen.
-d_ladder_key	Steam Ladder godtar ikke nøkkelen.
-d_ladder_unknown	Steam Ladder kjenner ikke denne profilen. Åpne den én gang på steamladder.com.
-d_ladder_throttled	Steam Ladder ber om en pause. Programmet prøver igjen senere.
-d_ladder_network	Steam Ladder kan ikke nås akkurat nå.
 boom_name	Selvdestruksjonsmodus
 boom_warning	ADVARSEL! Denne modusen starter HELE BIBLIOTEKET DITT SAMTIDIG!! (For deg: %1$s apper)
 boom_warning_real	ADVARSEL! Denne modusen STARTER VIRKELIG ALLE INSTALLERTE SPILL, ALLE SAMTIDIG!! (For deg: %1$s spill)
@@ -1933,3 +1914,29 @@ ng_me	meg
 dialect	Dialekt
 dialects	Dialekter
 dialects_hint	Litt moro ved siden av. Programmet foreslår dem aldri av seg selv.
+d_places	Neste plasser
+d_place_up	▲ %1$s siden %2$s
+d_place_down	▼ %1$s siden %2$s
+d_place_same	uendret siden %1$s
+d_place_estimated	Anslått ut fra plassen din, timene dine og spillerne på toppen. Så snart du har klatret i en dag, gjelder den virkelige klatringen din.
+d_place_measured	Regnet ut fra den virkelige klatringen din siden %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Verden
+d_rank_ladder	Steam Ladder %1$s: den kjenner %2$s av dine.
+d_ladder_ask	Spør Steam Ladder på nytt
+d_ladder_load	Last inn topplisten på nytt
+d_ladder_all	Hele topplisten
+d_ladder_state	%1$s navn, per %2$s.
+d_ladder_missing	Du mangler %2$s til plass %1$s.
+d_ladder_gap	Avstand
+d_ladder_speed	Timene deres per dag
+d_ladder_none	Ingenting her ennå.
+d_ladder_fresh	Steam Ladder leser timene dine på nytt fra %1$s.
+d_ladder_wait	Du kan spørre igjen %1$s.
+d_ladder_asking	Spør Steam Ladder …
+d_ladder_limit	Grense: %1$s av %2$s forespørsler den siste timen.
+d_ladder_key	Steam Ladder godtar ikke nøkkelen. Har du fornyet den der, skriv inn den nye i innstillingene.
+d_ladder_unknown	Steam Ladder kjenner ikke denne profilen. Åpne den én gang på steamladder.com.
+d_ladder_throttled	Steam Ladder ber om en pause. Programmet prøver igjen senere.
+d_ladder_network	Steam Ladder kan ikke nås akkurat nå.

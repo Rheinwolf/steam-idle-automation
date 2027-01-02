@@ -549,6 +549,7 @@ class Settings:
     rank_ladder_area: str = "country"
     rank_ladder_minutes: int = 10
     rank_ladder_rows: int = 5
+    rank_ladder_patron: bool = False
     rank_ladder_refresh: bool = True
     rank_ladder_refresh_hours: int = 4
     rank_stripes: str = "rows"

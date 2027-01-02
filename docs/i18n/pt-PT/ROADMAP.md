@@ -414,3 +414,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registo de alteraçõe
 | 4.0.4 | 404: novidades não encontradas | ✅ |
 | 4.0.5 | O programa já não bloqueia | ✅ |
 | 4.0.6 | As demos ficam de fora e têm a sua própria caixa | ✅ |
+| 4.0.7 | Steam Ladder: uma opção para apoiantes e o ranking completo | ✅ |

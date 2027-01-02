@@ -71,6 +71,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/gone?show=…&q=…&offset=…&limit=…` (3.4.7) | ✔ | the games that can no longer be bought (see below) |
 | GET | `/api/v1/addons?show=…&game=…&q=…&offset=…&limit=…` (3.4.9) | ✔ | the DLCs of the own games: missing, on sale, new, and how complete every game is (see below) |
 | GET | `/api/v1/launch?show=…&q=…&offset=…&limit=…` (3.5.0) | ✔ | Steam's launch options, only to read (see below) |
+| GET | `/api/v1/ladder?area=…&q=…&offset=…&limit=…` (4.0.7) | ✔ | the whole ranking of Steam Ladder (see below) |
 | GET | `/api/v1/players?show=…&q=…&offset=…&limit=…` (3.5.2) | ✔ | how many people are playing the own games (see below) |
 | GET | `/api/v1/cloud?show=…&q=…&offset=…&limit=…` (3.5.3) | ✔ | the games with files in the Steam Cloud (see below) |
 | GET | `/api/v1/jotter?show=…&q=…&offset=…&limit=…` (3.5.5) | ✔ | the own notes about the games (see below) |
@@ -462,6 +463,20 @@ been opened. Nothing in the cloud is ever changed, and no file name, content or 
 ```
 
 `copied`: when this game was copied last, `0` = never. `fresh`: nothing has changed in the cloud since.
+
+### `GET /api/v1/ladder` (4.0.7)
+
+Announced as `ladder` in `capabilities`. Everybody Steam Ladder named in its last answer, best first; asking anew is the action `ladder_load`. `area` = `country`, `region` or `world` (one without names: the area
+chosen on the PC, else the first one with names). `q` searches the names, `limit` is at most 200. The page must link to <https://steamladder.com/>.
+
+```jsonc
+{"at": 1798700100, "area": "world", "areas": ["country", "world"],   // at: when Steam Ladder said this, 0 = nothing known; areas: those with names
+ "names": 1000, "missing": 49620.0,                  // all names of this area; hours to the last one, 0 = the own account is among them
+ "total": 1000, "offset": 0,                         // what the search leaves
+ "items": [{"place": 1, "id": "76561190000000000", "name": "Nordlicht 1", "hours": 180000.0, "gap": 170000.0, "speed": 25.0, "me": false}]}
+```
+
+`gap`: to the own hours, above 0 = ahead, `null` = the profile is private and Steam Ladder knows no own hours. `speed`: hours a day, `null` = not known yet.
 
 ### `GET /api/v1/players` (3.5.2)
 
@@ -903,7 +918,7 @@ Announced as `details`, `game` and `achievements` in `capabilities`. The PC answ
                       "next": [{"place": 8650, "ahead": 35, "hours": 63.2, "days": 0.08}],
                       "areas": {"region": {"measured": 0, "next": []}}},    // 3.0.0: `measured` and `next` of country, region and world
            "ladder_ask": {"busy": false, "error": "", "wait": 0, "fresh_at": 1798040000,    // 3.0.0: see below; null = off, or no key
-                          "requests": 26, "most": 1000}},
+                          "requests": 26, "most": 1000, "rereads": true}},      // 4.0.7: `rereads`
   "party": {"reached": [{"hours": 20000, "name": "", "at": 1798500000, "total": 20000.4, "games": 902, "view": "all"}],   // 3.0.7: see below; null = none yet, or off
             "animate": true, "humor": true,
             "picture": {"form": "wide", "look": "auto", "name": "", "date": true, "days": true, "games": true}},
@@ -931,7 +946,9 @@ once a minute and stop counting after ten minutes without an answer. A page that
 `rank.ladder_ask` (3.0.0) belongs to the action `ladder_ask`: the PC asks Steam Ladder again on a thread of its own, so read the details again until
 `busy` is false. `error`: how the last look went (`key`, `unknown`, `throttled`, `network` or empty). `wait`: seconds until the action works again.
 `fresh_at`: when Steam Ladder can read the hours again, 0 = right away. `requests` of `most`: what this program has sent in the last hour; Steam
-Ladder does not tell its own count, so other programs with the same key are not in it.
+Ladder does not tell its own count, so other programs with the same key are not in it. The action `ladder_load` (4.0.7) only loads the numbers as they
+are and never has the profile read again. `rereads` (4.0.7, missing = true): whether `ladder_ask` may do that; false for patrons and when it is switched
+off, then `ladder_load` is the only button to show.
 
 `party` (3.0.7): the goals of the total playtime that are behind, the biggest first. The PC decides when a goal is celebrated and does it exactly once; the
 note on the phone is an ordinary `notice`. `at` in Unix seconds, 0 = unknown. `view`: which total reached it (`all`, `paid`, `known`). `picture`: how the
@@ -1230,6 +1247,7 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 | `stop_all` (3.1.1) | – | stops playtime, achievements, free packages, trading cards and every single game (what exactly: settings of the PC, "Stop everything") |
 | `tripwire_fix` (2.8.6) | `"appid": 440`, or nothing for every open case | ends the game, starts it again and makes up the missing time |
 | `perfect_look`, `perfect_again`, `perfect_mute` (3.2.0) | see `perfect` in the details | games that lost their 100 % |
+| `ladder_ask` (3.0.0), `ladder_load` (4.0.7) | – | ask Steam Ladder again, or only load its numbers; see `ladder_ask` in the details |
 | `inv_show`, `inv_hide` (3.2.9) | – | show the person to the Steam friends until this run is over, or hide them again |
 | `tripwire_check` (2.8.6) | – | asks Steam right now |
 | `tripwire_auto` (2.8.6) | `"value": true` | the PC repairs by itself, or no longer |

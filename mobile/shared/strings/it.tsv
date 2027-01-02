@@ -929,25 +929,6 @@ fleet_add_minutes	Validità (minuti)
 fleet_add_count	Telefoni ammessi
 fleet_add_go	Crea codice QR
 fleet_add_send	Invia link
-d_places	Prossime posizioni
-d_place_up	▲ %1$s dal %2$s
-d_place_down	▼ %1$s dal %2$s
-d_place_same	invariato dal %1$s
-d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
-d_place_measured	Calcolato dalla tua salita reale dal %1$s.
-d_area_country	Paese
-d_area_region	Regione
-d_area_world	Mondo
-d_rank_ladder	Steam Ladder il %1$s: conosce %2$s tue.
-d_ladder_ask	Chiedi di nuovo a Steam Ladder
-d_ladder_fresh	Steam Ladder rileggerà le tue ore dalle %1$s.
-d_ladder_wait	Puoi chiedere di nuovo dalle %1$s.
-d_ladder_asking	Richiesta a Steam Ladder …
-d_ladder_limit	Limite: %1$s richieste su %2$s nell'ultima ora.
-d_ladder_key	Steam Ladder non accetta la chiave.
-d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
-d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
-d_ladder_network	Steam Ladder non è raggiungibile al momento.
 boom_name	Modalità autodistruzione
 boom_warning	ATTENZIONE! Questa modalità avvia TUTTA LA TUA LIBRERIA CONTEMPORANEAMENTE!! (Per te: %1$s app)
 boom_warning_real	ATTENZIONE! Questa modalità avvia DAVVERO TUTTI I GIOCHI INSTALLATI, TUTTI INSIEME!! (Per te: %1$s giochi)
@@ -1933,3 +1914,29 @@ ng_me	me
 dialect	Dialetto
 dialects	Dialetti
 dialects_hint	Un piccolo divertimento in più. Il programma non li propone mai da solo.
+d_places	Prossime posizioni
+d_place_up	▲ %1$s dal %2$s
+d_place_down	▼ %1$s dal %2$s
+d_place_same	invariato dal %1$s
+d_place_estimated	Stimato dalla tua posizione, dalle tue ore e dai giocatori in cima. Appena sarai salito per un giorno, conterà la tua salita reale.
+d_place_measured	Calcolato dalla tua salita reale dal %1$s.
+d_area_country	Paese
+d_area_region	Regione
+d_area_world	Mondo
+d_rank_ladder	Steam Ladder il %1$s: conosce %2$s tue.
+d_ladder_ask	Chiedi di nuovo a Steam Ladder
+d_ladder_load	Ricarica la classifica
+d_ladder_all	Classifica completa
+d_ladder_state	%1$s nomi, aggiornati al %2$s.
+d_ladder_missing	Ti mancano %2$s per la posizione %1$s.
+d_ladder_gap	Distacco
+d_ladder_speed	Le sue ore al giorno
+d_ladder_none	Qui non c'è ancora nulla.
+d_ladder_fresh	Steam Ladder rileggerà le tue ore dalle %1$s.
+d_ladder_wait	Puoi chiedere di nuovo dalle %1$s.
+d_ladder_asking	Richiesta a Steam Ladder …
+d_ladder_limit	Limite: %1$s richieste su %2$s nell'ultima ora.
+d_ladder_key	Steam Ladder non accetta la chiave. Se l’hai rinnovata lì, inserisci quella nuova nelle impostazioni.
+d_ladder_unknown	Steam Ladder non conosce questo profilo. Aprilo una volta su steamladder.com.
+d_ladder_throttled	Steam Ladder chiede una pausa. L'app riproverà più tardi.
+d_ladder_network	Steam Ladder non è raggiungibile al momento.

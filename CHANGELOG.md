@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Added – Steam Ladder: a switch for patrons, and the whole ranking
+- **Steam Ladder patron?** Then your profile is updated there every hour anyway. With the new switch the app no longer sets that off, it only loads the numbers.
+- **A button just for loading:** “Load the ranking again” fetches the present numbers and nothing else, in the desktop app and in both phone apps.
+- **The whole ranking:** the desktop app and both phone apps show every name Steam Ladder delivers, with hours, gap to you and hours a day, and with a search. How many names come is up to Steam Ladder.
+
 ## [4.0.4] – 2027-01-02
 
 ### Added – 404: New features not found

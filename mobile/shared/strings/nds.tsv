@@ -929,25 +929,6 @@ fleet_add_minutes	Güllig för (Minuten)
 fleet_add_count	So veel Handys lett he rin
 fleet_add_go	QR-Code maken
 fleet_add_send	Link schicken
-d_places	Nächste Plätz
-d_place_up	▲ %1$s siet %2$s
-d_place_down	▼ %1$s siet %2$s
-d_place_same	nich ännert siet %1$s
-d_place_estimated	Schätzt ut dien Platz, dien Stünnen un de Spelers heel baven. Sodraad du een Dag lang klattert büst, tellt dien echt Tempo.
-d_place_measured	Utrekent ut dat, wat du siet %1$s würklich klattert büst.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Welt
-d_rank_ladder	Steam Ladder an’n %1$s: kennt %2$s vun di.
-d_ladder_ask	Steam Ladder nieg affragen
-d_ladder_fresh	Niege Stünnen leest Steam Ladder eerst af %1$s wedder in.
-d_ladder_wait	Affragen geiht wedder af %1$s.
-d_ladder_asking	Steam Ladder warrt fraagt …
-d_ladder_limit	Limit: %1$s vun %2$s Anfragen in de letzte Stünn.
-d_ladder_key	Steam Ladder nimmt den Slötel nich an.
-d_ladder_unknown	Steam Ladder kennt dit Profil nich. Maak dat eenmal op steamladder.com op.
-d_ladder_throttled	Steam Ladder will en Paus. De App versöcht dat later nochmal.
-d_ladder_network	Steam Ladder is jüst nich to faten to kriegen.
 boom_name	Sülvstterstören-Modus
 boom_warning	WOHRSCHAU! Disse Modus start’t dien HELE BIBLIOTHEK TOGLIEK!! (Bi di: %1$s Apps)
 boom_warning_real	WOHRSCHAU! Disse Modus start’t ALL INSTALLEERTEN SPELEN IN ECHT, ALL TOGLIEK!! (Bi di: %1$s Spelen)
@@ -1933,3 +1914,29 @@ ng_me	mi
 dialect	Dialekt
 dialects	Dialekten
 dialects_hint	En lütten Spaaß an de Kant. Dat Programm sleiht se nie vun sülvst vör.
+d_places	Nächste Plätz
+d_place_up	▲ %1$s siet %2$s
+d_place_down	▼ %1$s siet %2$s
+d_place_same	nich ännert siet %1$s
+d_place_estimated	Schätzt ut dien Platz, dien Stünnen un de Spelers heel baven. Sodraad du een Dag lang klattert büst, tellt dien echt Tempo.
+d_place_measured	Rekent ut dat, wat du siet %1$s würklich klattert büst.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Welt
+d_rank_ladder	Steam Ladder an’n %1$s: kennt %2$s vun di.
+d_ladder_ask	Steam Ladder nieg affragen
+d_ladder_load	Ranglist nieg laden
+d_ladder_all	De hele Ranglist
+d_ladder_state	%1$s Naams, Stand %2$s.
+d_ladder_missing	Bet Platz %1$s fehlt di %2$s.
+d_ladder_gap	Afstand
+d_ladder_speed	Stünnen an’n Dag
+d_ladder_none	Hier steiht noch nix.
+d_ladder_fresh	Niege Stünnen leest Steam Ladder eerst af %1$s wedder in.
+d_ladder_wait	Affragen geiht wedder af %1$s.
+d_ladder_asking	Steam Ladder warrt fraagt …
+d_ladder_limit	Limit: %1$s vun %2$s Anfragen in de letzte Stünn.
+d_ladder_key	Steam Ladder nimmt den Slötel nich an. Hest du em dor nieg maakt, dreeg den niegen in de Instellungen in.
+d_ladder_unknown	Steam Ladder kennt dit Profil nich. Maak dat eenmal op steamladder.com op.
+d_ladder_throttled	Steam Ladder will en Paus. De App versöcht dat later nochmal.
+d_ladder_network	Steam Ladder is jüst nich to faten to kriegen.

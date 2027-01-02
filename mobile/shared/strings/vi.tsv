@@ -929,25 +929,6 @@ fleet_add_minutes	Có hiệu lực trong (phút)
 fleet_add_count	Số điện thoại được vào
 fleet_add_go	Tạo mã QR
 fleet_add_send	Gửi liên kết
-d_places	Các hạng tiếp theo
-d_place_up	▲ %1$s từ %2$s
-d_place_down	▼ %1$s từ %2$s
-d_place_same	không đổi từ %1$s
-d_place_estimated	Ước tính từ hạng, số giờ của bạn và các người chơi ở đỉnh. Ngay khi bạn đã leo hạng được một ngày, tốc độ leo thật của bạn sẽ được dùng.
-d_place_measured	Tính từ tốc độ leo hạng thật của bạn từ %1$s.
-d_area_country	Quốc gia
-d_area_region	Khu vực
-d_area_world	Thế giới
-d_rank_ladder	Steam Ladder ngày %1$s: nó biết %2$s của bạn.
-d_ladder_ask	Hỏi lại Steam Ladder
-d_ladder_fresh	Steam Ladder đọc lại số giờ của bạn từ %1$s.
-d_ladder_wait	Bạn có thể hỏi lại lúc %1$s.
-d_ladder_asking	Đang hỏi Steam Ladder …
-d_ladder_limit	Giới hạn: %1$s/%2$s yêu cầu trong giờ qua.
-d_ladder_key	Steam Ladder không chấp nhận khóa.
-d_ladder_unknown	Steam Ladder không biết hồ sơ này. Hãy mở nó một lần trên steamladder.com.
-d_ladder_throttled	Steam Ladder yêu cầu nghỉ một lát. Ứng dụng sẽ thử lại sau.
-d_ladder_network	Hiện không liên lạc được với Steam Ladder.
 boom_name	Chế độ tự hủy
 boom_warning	CẢNH BÁO! Chế độ này chạy TOÀN BỘ THƯ VIỆN CỦA BẠN CÙNG MỘT LÚC!! (Với bạn: %1$s ứng dụng)
 boom_warning_real	CẢNH BÁO! Chế độ này CHẠY THẬT MỌI GAME ĐÃ CÀI, TẤT CẢ CÙNG MỘT LÚC!! (Với bạn: %1$s game)
@@ -1933,3 +1914,29 @@ ng_me	tôi
 dialect	Phương ngữ
 dialects	Phương ngữ
 dialects_hint	Một chút vui bên lề. Chương trình không bao giờ tự gợi ý chúng.
+d_places	Các hạng tiếp theo
+d_place_up	▲ %1$s từ %2$s
+d_place_down	▼ %1$s từ %2$s
+d_place_same	không đổi từ %1$s
+d_place_estimated	Ước tính từ hạng, số giờ của bạn và các người chơi ở đỉnh. Ngay khi bạn đã leo hạng được một ngày, tốc độ leo thật của bạn sẽ được dùng.
+d_place_measured	Tính từ tốc độ leo hạng thật của bạn từ %1$s.
+d_area_country	Quốc gia
+d_area_region	Khu vực
+d_area_world	Thế giới
+d_rank_ladder	Steam Ladder ngày %1$s: nó biết %2$s của bạn.
+d_ladder_ask	Hỏi lại Steam Ladder
+d_ladder_load	Tải lại bảng xếp hạng
+d_ladder_all	Toàn bộ bảng xếp hạng
+d_ladder_state	%1$s tên, tính đến %2$s.
+d_ladder_missing	Bạn còn thiếu %2$s để đạt hạng %1$s.
+d_ladder_gap	Khoảng cách
+d_ladder_speed	Giờ mỗi ngày của họ
+d_ladder_none	Ở đây chưa có gì.
+d_ladder_fresh	Steam Ladder đọc lại số giờ của bạn từ %1$s.
+d_ladder_wait	Bạn có thể hỏi lại lúc %1$s.
+d_ladder_asking	Đang hỏi Steam Ladder …
+d_ladder_limit	Giới hạn: %1$s/%2$s yêu cầu trong giờ qua.
+d_ladder_key	Steam Ladder không chấp nhận khóa. Nếu bạn đã đổi khóa ở đó, hãy nhập khóa mới trong cài đặt.
+d_ladder_unknown	Steam Ladder không biết hồ sơ này. Hãy mở nó một lần trên steamladder.com.
+d_ladder_throttled	Steam Ladder yêu cầu nghỉ một lát. Ứng dụng sẽ thử lại sau.
+d_ladder_network	Hiện không liên lạc được với Steam Ladder.

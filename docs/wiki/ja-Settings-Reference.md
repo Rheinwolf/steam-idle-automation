@@ -396,6 +396,7 @@
 | `rank_ladder_area` | `country` | ライバルの範囲:`country` = 自分の国 / `region` = 自分の地域 (3.0.0) / `world` = 全世界 |
 | `rank_ladder_minutes` | 10 | Steam Ladder の数値を … 分ごとに読み込み直す. 0 = ボタンのみ。 (3.0.0) |
 | `rank_ladder_rows` | 5 | 表示するライバルの数 |
+| `rank_ladder_patron` | オフ | Steam Ladder の Patreon 支援者です。その場合、Steam Ladder が 1 時間ごとに自動でプロフィールを更新します。アプリは更新を依頼せず、数値だけを読み込みます。 (4.0.7) |
 | `rank_ladder_refresh` | オン | 問い合わせる前に Steam Ladder にプロフィールを読み直してもらう. オフにすると、順位が古い時間に基づくことがあります。最大で4時間に1回です。 (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | … 時間ごとに自分の時間を読み直してもらう. 0時から数えた決まった時刻に行います。4 = 0、4、8、12、16、20時。Steam Ladder に断られたら、1分ごとに再試行します。 (3.0.0) |
 | `rank_places` | オン | 次の順位を表示する（上位100位よりずっと下でも） (2.9.2) |

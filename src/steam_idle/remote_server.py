@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, NamedTuple, Optional, Protocol
 from urllib.parse import parse_qs, quote, urlsplit
 
-from . import hidden_games, log_feed, net_history, os_name, ping_history, remote_details, remote_live, remote_review, remote_settings, remote_tls, voice
+from . import hidden_games, ladder_list, log_feed, net_history, os_name, ping_history, remote_details, remote_live, remote_review, remote_settings, remote_tls, voice
 from . import phones as ph
 
 API_VERSION = 1
@@ -48,7 +48,7 @@ CAPABILITIES = (
     "pings", "net",
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
-    "action:ladder_ask",
+    "ladder", "action:ladder_ask", "action:ladder_load",
     "action:inv_show", "action:inv_hide",
     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
     "paid", "action:paid_look",
@@ -1075,6 +1075,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(200, bridge.remote_relay(server.encrypted, who.id))
             elif method == "GET" and endpoint == "details" and hasattr(bridge, "remote_details"):
                 self._json(200, bridge.remote_details())
+            elif method == "GET" and endpoint == "ladder" and hasattr(bridge, "remote_ladder"):
+                self._json(200, bridge.remote_ladder({k: v[0][:200] for k, v in query.items() if v}))      # v4.0.7
             elif method == "GET" and endpoint == "review" and hasattr(bridge, "remote_review"):
                 self._json(200, bridge.remote_review(_int(q("year"), 0)))       # v2.7.7
             elif method == "GET" and endpoint in ("game", "achievements") and hasattr(bridge, "remote_details"):
@@ -1433,6 +1435,9 @@ class UiThreadBridge:
 
     def remote_details(self) -> dict:
         return remote_details.overview(self._snapshot())
+
+    def remote_ladder(self, ask: dict[str, str]) -> dict:
+        return ladder_list.answer(self._snapshot(), ask)
 
     def remote_review(self, year: int) -> dict:
         return remote_review.answer(self._snapshot(), year)

@@ -396,6 +396,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `rank_ladder_area` | `country` | Visa rivaler från: `country` = mitt land / `region` = min region (3.0.0) / `world` = hela världen |
 | `rank_ladder_minutes` | 10 | Läs in siffrorna från Steam Ladder igen med … minuters mellanrum. 0 = bara med knappen. (3.0.0) |
 | `rank_ladder_rows` | 5 | Så många rivaler visas |
+| `rank_ladder_patron` | av | Jag stöder Steam Ladder på Patreon. Steam Ladder uppdaterar då din profil av sig själv varje timme. Appen sätter inte längre i gång det, den läser bara in siffrorna. (4.0.7) |
 | `rank_ladder_refresh` | på | Låt Steam Ladder läsa min profil igen innan du frågar. Utan det här kan din plats bygga på gamla timmar. Högst var fjärde timme. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Låt mina timmar läsas igen med … timmars mellanrum. På fasta tider, räknat från midnatt. 4 = klockan 0, 4, 8, 12, 16 och 20. Om Steam Ladder nekar försöker appen igen varje minut. (3.0.0) |
 | `rank_places` | på | Visa nästa platser, även långt under topp 100 (2.9.2) |

@@ -31,9 +31,9 @@ data class Places(val area: String, val measured: Long, val own: List<OwnPlace>,
 
 /** The button of Steam Ladder (PC v3.0.0+), null = switched off there. The PC asks, the phone only shows it.
  * [wait]: seconds until it works again, [freshAt]: when Steam Ladder reads the hours again (0 = right away), [error]: how the last look went,
- * [requests] of [most] were sent in the last hour. */
-data class LadderAsk(val busy: Boolean, val error: String, val wait: Int, val freshAt: Long, val requests: Int = 0, val most: Int = 0) {
-    constructor(j: JSONObject) : this(j.optBoolean("busy"), j.text("error"), j.optInt("wait"), j.optLong("fresh_at"), j.optInt("requests"), j.optInt("most"))
+ * [requests] of [most] were sent in the last hour, [rereads]: the button may have the profile read again (off for patrons, PC v4.0.7). */
+data class LadderAsk(val busy: Boolean, val error: String, val wait: Int, val freshAt: Long, val requests: Int = 0, val most: Int = 0, val rereads: Boolean = true) {
+    constructor(j: JSONObject) : this(j.optBoolean("busy"), j.text("error"), j.optInt("wait"), j.optLong("fresh_at"), j.optInt("requests"), j.optInt("most"), j.optBoolean("rereads", true))
 
     /** Milliseconds until a tap works, when the PC said this at [read]. */
     fun left(read: Long, now: Long = System.currentTimeMillis()) = (wait * 1000L - (now - read)).coerceAtLeast(0)

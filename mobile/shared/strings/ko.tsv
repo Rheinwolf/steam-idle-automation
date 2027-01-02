@@ -929,25 +929,6 @@ fleet_add_minutes	유효 시간(분)
 fleet_add_count	들여보낼 휴대폰 수
 fleet_add_go	QR 코드 만들기
 fleet_add_send	링크 보내기
-d_places	다음 순위
-d_place_up	▲ %1$s (%2$s부터)
-d_place_down	▼ %1$s (%2$s부터)
-d_place_same	%1$s부터 변화 없음
-d_place_estimated	내 순위, 내 시간, 최상위 플레이어를 바탕으로 추정했습니다. 하루 동안 오르고 나면 실제 속도로 계산합니다.
-d_place_measured	%1$s부터의 실제 상승으로 계산했습니다.
-d_area_country	국가
-d_area_region	지역
-d_area_world	세계
-d_rank_ladder	Steam Ladder(%1$s): 당신의 %2$s을 알고 있습니다.
-d_ladder_ask	Steam Ladder에 다시 물어보기
-d_ladder_fresh	Steam Ladder는 %1$s부터 시간을 다시 읽습니다.
-d_ladder_wait	%1$s부터 다시 물어볼 수 있습니다.
-d_ladder_asking	Steam Ladder에 묻는 중 …
-d_ladder_limit	한도: 지난 1시간 동안 요청 %1$s / %2$s회.
-d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다.
-d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
-d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
-d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.
 boom_name	자폭 모드
 boom_warning	경고! 이 모드는 라이브러리 전체를 한꺼번에 시작합니다!! (현재 앱 %1$s개)
 boom_warning_real	경고! 이 모드는 설치된 모든 게임을 진짜로, 한꺼번에 실행합니다!! (현재 게임 %1$s개)
@@ -1933,3 +1914,29 @@ ng_me	나
 dialect	방언
 dialects	방언
 dialects_hint	작은 재미입니다. 프로그램이 먼저 권하는 일은 없습니다.
+d_places	다음 순위
+d_place_up	▲ %1$s (%2$s부터)
+d_place_down	▼ %1$s (%2$s부터)
+d_place_same	%1$s부터 변화 없음
+d_place_estimated	내 순위, 내 시간, 최상위 플레이어를 바탕으로 추정했습니다. 하루 동안 오르고 나면 실제 속도로 계산합니다.
+d_place_measured	%1$s부터의 실제 상승으로 계산했습니다.
+d_area_country	국가
+d_area_region	지역
+d_area_world	세계
+d_rank_ladder	Steam Ladder(%1$s): 당신의 %2$s을 알고 있습니다.
+d_ladder_ask	Steam Ladder에 다시 물어보기
+d_ladder_load	순위 다시 불러오기
+d_ladder_all	전체 순위
+d_ladder_state	이름 %1$s개, %2$s 기준.
+d_ladder_missing	%1$s까지 %2$s 남았습니다.
+d_ladder_gap	차이
+d_ladder_speed	상대의 하루 시간
+d_ladder_none	아직 아무것도 없습니다.
+d_ladder_fresh	Steam Ladder는 %1$s부터 시간을 다시 읽습니다.
+d_ladder_wait	%1$s부터 다시 물어볼 수 있습니다.
+d_ladder_asking	Steam Ladder에 묻는 중 …
+d_ladder_limit	한도: 지난 1시간 동안 요청 %1$s / %2$s회.
+d_ladder_key	Steam Ladder가 키를 받아들이지 않습니다. 사이트에서 키를 새로 발급받았다면 새 키를 설정에 입력하세요.
+d_ladder_unknown	Steam Ladder가 이 프로필을 모릅니다. steamladder.com에서 한 번 열어 보세요.
+d_ladder_throttled	Steam Ladder가 휴식을 요청합니다. 앱이 나중에 다시 시도합니다.
+d_ladder_network	지금은 Steam Ladder에 연결할 수 없습니다.

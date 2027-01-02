@@ -44,6 +44,7 @@ struct RoutePage: View {
         case .addons: AddonsView()
         case .launch: LaunchView()
         case .players: PlayersView()
+        case .ladder: LadderView()
         case .night: NightView()
         case .cloud: CloudView()
         case .jotter: JotterView()
@@ -494,12 +495,13 @@ struct LiveHours: View {
     }
 }
 
-/// The PC asks Steam Ladder again; below it what is in the way of newer hours.
-private struct AskLadder: View {
+/// The PC asks Steam Ladder again; below it what is in the way of newer hours. `onlyLoad`: without the button that has the profile read again.
+struct AskLadder: View {
     @Environment(AppModel.self) private var model
     @Environment(\.design) private var d
     var ask: LadderAsk
     var read: Date
+    var onlyLoad = false
 
     var body: some View {
         let busy = model.askingLadder || ask.busy
@@ -507,7 +509,15 @@ private struct AskLadder: View {
             let free = ask.free(since: read, now: tick.date)
             VStack(spacing: 8) {
                 if !ask.error.isEmpty, !busy { Text(t("d_ladder_\(ask.error)")).foregroundStyle(Sia.warn).multilineTextAlignment(.center) }
-                if model.can("ladder_ask") {
+                // the numbers as they are there (PC v4.0.7); the PC of a patron never has the profile read again
+                let loads = model.can("ladder_load")
+                if loads {
+                    Button { Task { await model.askLadder(onlyLoad: true) } } label: {
+                        Label(t(busy ? "d_ladder_asking" : "d_ladder_load"), systemImage: "arrow.down.circle").frame(maxWidth: .infinity)
+                    }
+                    .siaButton(d, tint: d.accent).controlSize(.large).disabled(busy || !free)
+                }
+                if !onlyLoad, model.can("ladder_ask"), !loads || ask.rereads && !busy {
                     Button { Task { await model.askLadder() } } label: {
                         Label(t(busy ? "d_ladder_asking" : "d_ladder_ask"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
                     }
@@ -522,7 +532,7 @@ private struct AskLadder: View {
     private func line(_ free: Bool, _ now: Date) -> String? {
         if !free, ask.wait > 15 { return t("d_ladder_wait", clock(read.addingTimeInterval(Double(ask.wait)))) }
         let fresh = Date(timeIntervalSince1970: Double(ask.freshAt))
-        return fresh > now ? t("d_ladder_fresh", clock(fresh)) : nil
+        return !onlyLoad && fresh > now ? t("d_ladder_fresh", clock(fresh)) : nil
     }
 
     private func clock(_ at: Date) -> String { at.formatted(date: .omitted, time: .shortened) }
@@ -599,6 +609,9 @@ private struct RankPage: View {
                         Text(t("d_rank_ladder", fmtWhen(details.ladderAt), fmtHours2(known))).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     }
                     if let ask = details.ladderAsk { AskLadder(ask: ask, read: details.read) }
+                    if details.ladderHours != nil, model.ping?.canLadder == true {
+                        PageLink(route: .ladder, title: t("d_ladder_all"), icon: "list.number")
+                    }
                     Link("steamladder.com", destination: URL(string: "https://steamladder.com/")!)
                 }
                 .font(.footnote)

@@ -125,6 +125,10 @@ class Words:
             return self.t("rk_err_" + error)
         return self.t("rk_ladder_state", when=when(ladder.at), hours=self.hours(ladder.hours)) if ladder else ""
 
+    def gap(self, hours: float) -> str:
+        """"+1,234.0 h" = so much more than the own hours."""
+        return ("+" if hours > 0 else "\u2212" if hours < 0 else "") + self.hours(abs(hours))
+
     def ladder_limit(self, requests: int) -> str:
         return self.t("rk_ladder_limit", n=self.number(requests), most=self.number(rh.MOST_REQUESTS))
 

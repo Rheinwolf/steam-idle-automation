@@ -929,25 +929,6 @@ fleet_add_minutes	Geldig (minuten)
 fleet_add_count	Aantal telefoons
 fleet_add_go	QR-code maken
 fleet_add_send	Link versturen
-d_places	Volgende plaatsen
-d_place_up	▲ %1$s sinds %2$s
-d_place_down	▼ %1$s sinds %2$s
-d_place_same	onveranderd sinds %1$s
-d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
-d_place_measured	Berekend uit je echte klim sinds %1$s.
-d_area_country	Land
-d_area_region	Regio
-d_area_world	Wereld
-d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
-d_ladder_ask	Steam Ladder opnieuw vragen
-d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
-d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
-d_ladder_asking	Steam Ladder wordt gevraagd …
-d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
-d_ladder_key	Steam Ladder accepteert de sleutel niet.
-d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
-d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
-d_ladder_network	Steam Ladder is nu niet bereikbaar.
 boom_name	Zelfvernietigingsmodus
 boom_warning	LET OP! Deze modus start je HELE BIBLIOTHEEK TEGELIJK!! (Bij jou: %1$s apps)
 boom_warning_real	LET OP! Deze modus start ALLE GEÏNSTALLEERDE GAMES ECHT, ALLEMAAL TEGELIJK!! (Bij jou: %1$s games)
@@ -1933,3 +1914,29 @@ ng_me	mij
 dialect	Dialect
 dialects	Dialecten
 dialects_hint	Een beetje plezier tussendoor. Het programma stelt ze nooit uit zichzelf voor.
+d_places	Volgende plaatsen
+d_place_up	▲ %1$s sinds %2$s
+d_place_down	▼ %1$s sinds %2$s
+d_place_same	onveranderd sinds %1$s
+d_place_estimated	Geschat uit je plaats, je uren en de spelers aan de top. Zodra je een dag lang geklommen bent, telt je echte tempo.
+d_place_measured	Berekend uit je echte klim sinds %1$s.
+d_area_country	Land
+d_area_region	Regio
+d_area_world	Wereld
+d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
+d_ladder_ask	Steam Ladder opnieuw vragen
+d_ladder_load	Ranglijst opnieuw laden
+d_ladder_all	Hele ranglijst
+d_ladder_state	%1$s namen, stand van %2$s.
+d_ladder_missing	Voor plaats %1$s kom je nog %2$s tekort.
+d_ladder_gap	Verschil
+d_ladder_speed	Uren per dag
+d_ladder_none	Hier staat nog niets.
+d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
+d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
+d_ladder_asking	Steam Ladder wordt gevraagd …
+d_ladder_limit	Limiet: %1$s van %2$s verzoeken in het afgelopen uur.
+d_ladder_key	Steam Ladder accepteert de sleutel niet. Heb je hem daar vernieuwd, vul dan de nieuwe in bij de instellingen.
+d_ladder_unknown	Steam Ladder kent dit profiel niet. Open het één keer op steamladder.com.
+d_ladder_throttled	Steam Ladder vraagt om een pauze. De app probeert het later opnieuw.
+d_ladder_network	Steam Ladder is nu niet bereikbaar.

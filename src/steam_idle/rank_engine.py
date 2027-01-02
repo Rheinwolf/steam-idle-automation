@@ -179,14 +179,14 @@ def take_sample(keeper: rh.Keeper, games: list[Game], s: cfg.Settings) -> None:
         dlog_warn("rank", f"{rh.FILE}: {exc.__class__.__name__}")
 
 
-def ask_ladder(keeper: rh.Keeper, s: cfg.Settings, by_hand: bool = True) -> bool:
+def ask_ladder(keeper: rh.Keeper, s: cfg.Settings, by_hand: bool = True, only_load: bool = False) -> bool:
     """Look at Steam Ladder now, on a thread of its own. The button also has the hours read again as soon as that is allowed,
-    the program itself at the fixed times."""
+    the program itself at the fixed times. ``only_load`` and patrons: the numbers as they are, nothing is set off there."""
     steam_id, key, opts = account_id(s), s.ladder_key.strip(), rh.options_from(s)
     if not (steam_id and key and s.rank_ladder):
         return False
     again = time.time() >= keeper.fresh_at(steam_id) if by_hand else keeper.reads_again(steam_id, opts)
-    return keeper.fetch(steam_id, s.rank_ladder_area, key, refresh=rh.refresh_profile if s.rank_ladder_refresh and again else None,
+    return keeper.fetch(steam_id, s.rank_ladder_area, key, refresh=rh.refresh_profile if again and not only_load and rh.may_refresh(opts) else None,
                         look=by_hand or keeper.look_due(steam_id, opts))
 
 
@@ -199,6 +199,7 @@ class Asking:
     wait: float         # seconds until the button works again
     requests: int       # of the last hour, see :data:`rh.MOST_REQUESTS`
     fresh_at: float     # when Steam Ladder reads the profile again, 0 = right away or switched off
+    rereads: bool = True        # the button may have the profile read again; off for patrons (v4.0.7)
 
 
 def asking(keeper: rh.Keeper, s: cfg.Settings) -> Optional[Asking]:
@@ -206,8 +207,9 @@ def asking(keeper: rh.Keeper, s: cfg.Settings) -> Optional[Asking]:
     steam_id = account_id(s) if s.rank_ladder and s.ladder_key.strip() else ""
     if not steam_id:
         return None
-    fresh = keeper.fresh_at(steam_id) if s.rank_ladder_refresh else 0.0
-    return Asking(keeper.busy, keeper.error, keeper.wait(), keeper.requests(steam_id), fresh if fresh > time.time() else 0.0)
+    rereads = rh.may_refresh(rh.options_from(s))
+    fresh = keeper.fresh_at(steam_id) if rereads else 0.0
+    return Asking(keeper.busy, keeper.error, keeper.wait(), keeper.requests(steam_id), fresh if fresh > time.time() else 0.0, rereads)
 
 
 def look_at_ladder(keeper: rh.Keeper, s: cfg.Settings) -> None:
@@ -242,15 +244,15 @@ class RankMixin:
     def rank_views(self) -> Optional[Views]:
         return make_views(self.rank_games(), self.done, self.settings, self.rank, self.rank_playing())
 
-    def ask_ladder(self) -> bool:
-        return ask_ladder(self.rank, self.settings)
+    def ask_ladder(self, only_load: bool = False) -> bool:
+        return ask_ladder(self.rank, self.settings, only_load=only_load)
 
-    def ladder_action(self) -> dict:
+    def ladder_action(self, only_load: bool = False) -> dict:
         """The button on the phone: ask now, the answer is in the next details."""
         now = asking(self.rank, self.settings)
         if now is None:
             return {"ok": False, "error": self.t("rk_ladder_no_key")}
-        if not now.busy and not self.ask_ladder() and (self.rank.wait() > rh.PAUSE_SECONDS or now.requests > rh.MOST_REQUESTS - rh.LAST_REQUESTS):
+        if not now.busy and not self.ask_ladder(only_load) and (self.rank.wait() > rh.PAUSE_SECONDS or now.requests > rh.MOST_REQUESTS - rh.LAST_REQUESTS):
             return {"ok": False, "error": self.t("rk_err_throttled")}
         return {"ok": True, "message": self.t("rk_ladder_asking")}
 

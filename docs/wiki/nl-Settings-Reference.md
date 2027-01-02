@@ -396,6 +396,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_ladder_area` | `country` | Rivalen tonen uit: `country` = mijn land / `region` = mijn regio (3.0.0) / `world` = de hele wereld |
 | `rank_ladder_minutes` | 10 | Cijfers van Steam Ladder opnieuw laden elke … minuten. 0 = alleen met de knop. (3.0.0) |
 | `rank_ladder_rows` | 5 | Hoeveel rivalen tonen |
+| `rank_ladder_patron` | uit | Ik ben Steam Ladder-patron. Steam Ladder werkt je profiel dan elk uur vanzelf bij. De app zet dat niet meer in gang en laadt alleen nog de cijfers. (4.0.7) |
 | `rank_ladder_refresh` | aan | Steam Ladder mijn profiel opnieuw laten lezen vóór het vragen. Anders kan je plaats op oude uren berusten. Hoogstens elke 4 uur. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Mijn uren opnieuw laten lezen elke … uur. Op vaste tijden, geteld vanaf middernacht. 4 = om 0, 4, 8, 12, 16 en 20 uur. Weigert Steam Ladder, dan probeert de app het elke minuut opnieuw. (3.0.0) |
 | `rank_places` | aan | De volgende plaatsen tonen, ook ver onder de top 100 (2.9.2) |
