@@ -3888,6 +3888,105 @@ Suma na značkách
 Čo zaplatí kupujúci
 Značky až od tejto sumy
 Nárečia""",
+    "lt": """Steam puslapiuose rodo, ką apie žaidimą žino jūsų kompiuterio Steam Idle Automation, ir jį paleidžia arba sustabdo.
+Veikia
+Laukia
+Tikslas pasiektas
+Praleista
+Valandos
+Pasiekimai
+Paleisti
+Sustabdyti
+Jūsų nemokamų sąraše, dar nepridėta
+Pridėta per jūsų nemokamų sąrašą
+Dar neprijungta. Spustelėkite plėtinio piktogramą naršyklės viršuje.
+Programa neatsako. Ar ji atidaryta ir ar jos nustatymuose įjungtas naršyklės plėtinys?
+Neteisingas raktas. Dar kartą nukopijuokite prisijungimo kodą iš programos.
+Per daug neteisingų raktų. Palaukite minutę.
+Programa leidžia plėtiniui tik žiūrėti. Tai galite pakeisti jos nustatymuose.
+Šį žaidimą programoje praleidote.
+Programos bibliotekoje šio žaidimo nėra.
+Nepavyko. Daugiau pasako programos žurnalas.
+Tai ne prisijungimo kodas. Jis atrodo taip: 8767:siab_…
+Naršyklė neleido prisijungti. Dar kartą paspauskite „Prijungti“ ir sutikite.
+Prisijungimo kodas
+Programoje: „Nustatymai“, „Naršyklės plėtinys“, „Kopijuoti“.
+Prijungti
+Atjungti
+Prijungta prie versijos $1
+Žaidimo laikas
+Paleisti viską
+Sustabdyti viską
+Dabar veikia
+Niekas neveikia.
+Baigs po
+Įkelti biblioteką iš naujo
+Nustatymai
+Kur
+Parduotuvės žaidimų puslapiuose
+Bendruomenės ir kolekcinių kortelių puslapiuose
+Maži ženklai ant paveikslėlių sąrašuose ir paieškoje
+Kas rodoma
+Eigos juosta
+Paleidimo ir stabdymo mygtukas
+Ar žaidimas yra nemokamų sąraše
+Išplėstiniai
+Langelio vieta
+Puslapyje
+Apatinis dešinys kampas
+Apatinis kairys kampas
+Slėpti langelį, kai tikslas pasiektas
+Prieš sustabdant paklausti
+Klausti programos kas … s
+Skaičius ant piktogramos
+Veikiantys žaidimai
+Dar nebaigti žaidimai
+Jokio
+Ženklai sąrašuose
+Visiems žaidimams
+Nebaigtiems žaidimams
+Tikrai sustabdyti?
+Pristabdyta
+Išsaugota
+Kaina
+Mažiausia kaina
+Mažiausia čia matyta nuo $1
+Dabar už mažiausią kainą
+$1 daugiau už mažiausią kainą
+Kaina ir mažiausia kaina parduotuvėje
+Kainos ir prie turimų žaidimų
+Paryškinti iki … % virš mažiausios kainos
+Turguje
+Gaunate atėmus mokesčius
+Turite
+Paskutinės 30 dienų
+Paskutiniai metai
+Ribos per paskutinius metus
+Parduota per 24 valandas
+Daiktų jūsų inventoriuje
+Vertė atėmus mokesčius
+Daiktų be kainos
+Programa skaito korteles …
+Steam prašo pertraukos. Tęsiama po $1 min.
+Steam prašo pertraukos. Bandykite po kelių minučių.
+Programa neprisijungusi Steam svetainėje.
+Steam šiam žaidimui nerodo ženkliuko su kortelėmis.
+Gauti kortelių kainas
+Trūksta iki lygio $1
+nieko, turite visas korteles
+Trūksta iki pat lygio $1
+Kortelės, kurių dabar niekas neparduoda
+Trūkstamos kortelės
+Atidaryti Steam pirkimo puslapį
+Daikto, kurio puslapis atidarytas, vertė turguje
+Maži ženklai su verte ant turgaus ir inventoriaus daiktų
+Jūsų inventoriaus vertė inventoriaus puslapyje
+Kiek kainuoja trūkstamos kortelės ženkliukų puslapiuose
+Suma ant ženklų
+Ką gaunate atėmus mokesčius
+Ką moka pirkėjas
+Ženklai tik nuo šios sumos
+Tarmės""",
 }
 
 

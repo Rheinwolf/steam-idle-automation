@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Steam puslapiuose rodo, ką apie žaidimą žino jūsų kompiuterio Steam Idle Automation, ir jį paleidžia arba sustabdo."
+ },
+ "running": {
+  "message": "Veikia"
+ },
+ "waiting": {
+  "message": "Laukia"
+ },
+ "done": {
+  "message": "Tikslas pasiektas"
+ },
+ "excluded": {
+  "message": "Praleista"
+ },
+ "hours": {
+  "message": "Valandos"
+ },
+ "ach": {
+  "message": "Pasiekimai"
+ },
+ "start": {
+  "message": "Paleisti"
+ },
+ "stop": {
+  "message": "Sustabdyti"
+ },
+ "free_wait": {
+  "message": "Jūsų nemokamų sąraše, dar nepridėta"
+ },
+ "free_done": {
+  "message": "Pridėta per jūsų nemokamų sąrašą"
+ },
+ "not_linked": {
+  "message": "Dar neprijungta. Spustelėkite plėtinio piktogramą naršyklės viršuje."
+ },
+ "offline": {
+  "message": "Programa neatsako. Ar ji atidaryta ir ar jos nustatymuose įjungtas naršyklės plėtinys?"
+ },
+ "e_key": {
+  "message": "Neteisingas raktas. Dar kartą nukopijuokite prisijungimo kodą iš programos."
+ },
+ "e_locked": {
+  "message": "Per daug neteisingų raktų. Palaukite minutę."
+ },
+ "e_control": {
+  "message": "Programa leidžia plėtiniui tik žiūrėti. Tai galite pakeisti jos nustatymuose."
+ },
+ "e_excluded": {
+  "message": "Šį žaidimą programoje praleidote."
+ },
+ "e_unknown": {
+  "message": "Programos bibliotekoje šio žaidimo nėra."
+ },
+ "e_failed": {
+  "message": "Nepavyko. Daugiau pasako programos žurnalas."
+ },
+ "e_code": {
+  "message": "Tai ne prisijungimo kodas. Jis atrodo taip: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Naršyklė neleido prisijungti. Dar kartą paspauskite „Prijungti“ ir sutikite."
+ },
+ "code": {
+  "message": "Prisijungimo kodas"
+ },
+ "code_help": {
+  "message": "Programoje: „Nustatymai“, „Naršyklės plėtinys“, „Kopijuoti“."
+ },
+ "connect": {
+  "message": "Prijungti"
+ },
+ "disconnect": {
+  "message": "Atjungti"
+ },
+ "connected": {
+  "message": "Prijungta prie versijos $1"
+ },
+ "playtime": {
+  "message": "Žaidimo laikas"
+ },
+ "start_all": {
+  "message": "Paleisti viską"
+ },
+ "stop_all": {
+  "message": "Sustabdyti viską"
+ },
+ "active": {
+  "message": "Dabar veikia"
+ },
+ "none": {
+  "message": "Niekas neveikia."
+ },
+ "eta": {
+  "message": "Baigs po"
+ },
+ "reload": {
+  "message": "Įkelti biblioteką iš naujo"
+ },
+ "settings": {
+  "message": "Nustatymai"
+ },
+ "o_where": {
+  "message": "Kur"
+ },
+ "o_store": {
+  "message": "Parduotuvės žaidimų puslapiuose"
+ },
+ "o_community": {
+  "message": "Bendruomenės ir kolekcinių kortelių puslapiuose"
+ },
+ "o_lists": {
+  "message": "Maži ženklai ant paveikslėlių sąrašuose ir paieškoje"
+ },
+ "o_what": {
+  "message": "Kas rodoma"
+ },
+ "o_progress": {
+  "message": "Eigos juosta"
+ },
+ "o_button": {
+  "message": "Paleidimo ir stabdymo mygtukas"
+ },
+ "o_free": {
+  "message": "Ar žaidimas yra nemokamų sąraše"
+ },
+ "o_adv": {
+  "message": "Išplėstiniai"
+ },
+ "o_place": {
+  "message": "Langelio vieta"
+ },
+ "p_page": {
+  "message": "Puslapyje"
+ },
+ "p_right": {
+  "message": "Apatinis dešinys kampas"
+ },
+ "p_left": {
+  "message": "Apatinis kairys kampas"
+ },
+ "o_hide_done": {
+  "message": "Slėpti langelį, kai tikslas pasiektas"
+ },
+ "o_confirm": {
+  "message": "Prieš sustabdant paklausti"
+ },
+ "o_refresh": {
+  "message": "Klausti programos kas … s"
+ },
+ "o_badge": {
+  "message": "Skaičius ant piktogramos"
+ },
+ "b_running": {
+  "message": "Veikiantys žaidimai"
+ },
+ "b_open": {
+  "message": "Dar nebaigti žaidimai"
+ },
+ "b_off": {
+  "message": "Jokio"
+ },
+ "o_signs": {
+  "message": "Ženklai sąrašuose"
+ },
+ "s_all": {
+  "message": "Visiems žaidimams"
+ },
+ "s_open": {
+  "message": "Nebaigtiems žaidimams"
+ },
+ "sure": {
+  "message": "Tikrai sustabdyti?"
+ },
+ "paused": {
+  "message": "Pristabdyta"
+ },
+ "saved": {
+  "message": "Išsaugota"
+ },
+ "price": {
+  "message": "Kaina"
+ },
+ "low_ever": {
+  "message": "Mažiausia kaina"
+ },
+ "low_seen": {
+  "message": "Mažiausia čia matyta nuo $1"
+ },
+ "low_now": {
+  "message": "Dabar už mažiausią kainą"
+ },
+ "above": {
+  "message": "$1 daugiau už mažiausią kainą"
+ },
+ "o_price": {
+  "message": "Kaina ir mažiausia kaina parduotuvėje"
+ },
+ "o_price_owned": {
+  "message": "Kainos ir prie turimų žaidimų"
+ },
+ "o_price_near": {
+  "message": "Paryškinti iki … % virš mažiausios kainos"
+ },
+ "m_price": {
+  "message": "Turguje"
+ },
+ "m_net": {
+  "message": "Gaunate atėmus mokesčius"
+ },
+ "m_owned": {
+  "message": "Turite"
+ },
+ "m_month": {
+  "message": "Paskutinės 30 dienų"
+ },
+ "m_year": {
+  "message": "Paskutiniai metai"
+ },
+ "m_range": {
+  "message": "Ribos per paskutinius metus"
+ },
+ "m_sold": {
+  "message": "Parduota per 24 valandas"
+ },
+ "m_pieces": {
+  "message": "Daiktų jūsų inventoriuje"
+ },
+ "m_worth": {
+  "message": "Vertė atėmus mokesčius"
+ },
+ "m_unpriced": {
+  "message": "Daiktų be kainos"
+ },
+ "c_reading": {
+  "message": "Programa skaito korteles …"
+ },
+ "c_wait": {
+  "message": "Steam prašo pertraukos. Tęsiama po $1 min."
+ },
+ "c_limit": {
+  "message": "Steam prašo pertraukos. Bandykite po kelių minučių."
+ },
+ "c_login": {
+  "message": "Programa neprisijungusi Steam svetainėje."
+ },
+ "c_none": {
+  "message": "Steam šiam žaidimui nerodo ženkliuko su kortelėmis."
+ },
+ "c_read": {
+  "message": "Gauti kortelių kainas"
+ },
+ "c_next": {
+  "message": "Trūksta iki lygio $1"
+ },
+ "c_all": {
+  "message": "nieko, turite visas korteles"
+ },
+ "c_full": {
+  "message": "Trūksta iki pat lygio $1"
+ },
+ "c_nowhere": {
+  "message": "Kortelės, kurių dabar niekas neparduoda"
+ },
+ "c_list": {
+  "message": "Trūkstamos kortelės"
+ },
+ "c_open": {
+  "message": "Atidaryti Steam pirkimo puslapį"
+ },
+ "o_market": {
+  "message": "Daikto, kurio puslapis atidarytas, vertė turguje"
+ },
+ "o_market_signs": {
+  "message": "Maži ženklai su verte ant turgaus ir inventoriaus daiktų"
+ },
+ "o_inventory": {
+  "message": "Jūsų inventoriaus vertė inventoriaus puslapyje"
+ },
+ "o_cards": {
+  "message": "Kiek kainuoja trūkstamos kortelės ženkliukų puslapiuose"
+ },
+ "o_market_amount": {
+  "message": "Suma ant ženklų"
+ },
+ "a_net": {
+  "message": "Ką gaunate atėmus mokesčius"
+ },
+ "a_price": {
+  "message": "Ką moka pirkėjas"
+ },
+ "o_market_from": {
+  "message": "Ženklai tik nuo šios sumos"
+ },
+ "o_dialect": {
+  "message": "Tarmės"
+ }
+}

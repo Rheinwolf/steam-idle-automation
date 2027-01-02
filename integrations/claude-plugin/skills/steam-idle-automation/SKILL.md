@@ -13,7 +13,7 @@ description: Answer questions about and control the user's Steam Idle Automation
 | `achievements` | unlocks achievements one after another with pauses; off by default |
 | `free` | finds free Steam packages by filters and adds them to the account slowly |
 
-Around that it has time-left estimates, schedules, rules and filters for large libraries, savegame backups, a phone remote and 36 languages. For anything more, call `about_program` (works even while the program is closed) or read the manual with `get_help`.
+Around that it has time-left estimates, schedules, rules and filters for large libraries, savegame backups, a phone remote and 37 languages. For anything more, call `about_program` (works even while the program is closed) or read the manual with `get_help`.
 
 It is connected as the MCP server `steam-idle`: `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help`, and – only if the user allowed control – `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game`. The plugin itself adds `about_program` and `check_connection`.
 

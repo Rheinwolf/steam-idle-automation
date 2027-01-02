@@ -66,7 +66,7 @@ enum Voice {
     static let languages: [(app: String, speech: String)] = [
         ("en", "en-US"), ("de", "de-DE"), ("fr", "fr-FR"), ("es", "es-ES"), ("it", "it-IT"), ("pt-BR", "pt-BR"), ("nl", "nl-NL"), ("pl", "pl-PL"), ("ru", "ru-RU"),
         ("uk", "uk-UA"), ("tr", "tr-TR"), ("ja", "ja-JP"), ("zh-CN", "zh-CN"), ("zh-TW", "zh-TW"), ("ko", "ko-KR"), ("ar", "ar-SA"), ("hi", "hi-IN"),
-        ("id", "id-ID"), ("vi", "vi-VN"), ("th", "th-TH"), ("bn", "bn-BD"), ("ur", "ur-PK"), ("es-419", "es-MX"), ("pt-PT", "pt-PT"), ("ms", "ms-MY"), ("cs", "cs-CZ"), ("hu", "hu-HU"), ("ro", "ro-RO"), ("sv", "sv-SE"), ("el", "el-GR"), ("bg", "bg-BG"), ("da", "da-DK"), ("fi", "fi-FI"), ("nb", "nb-NO"), ("hr", "hr-HR"), ("sk", "sk-SK"),
+        ("id", "id-ID"), ("vi", "vi-VN"), ("th", "th-TH"), ("bn", "bn-BD"), ("ur", "ur-PK"), ("es-419", "es-MX"), ("pt-PT", "pt-PT"), ("ms", "ms-MY"), ("cs", "cs-CZ"), ("hu", "hu-HU"), ("ro", "ro-RO"), ("sv", "sv-SE"), ("el", "el-GR"), ("bg", "bg-BG"), ("da", "da-DK"), ("fi", "fi-FI"), ("nb", "nb-NO"), ("hr", "hr-HR"), ("sk", "sk-SK"), ("lt", "lt-LT"),
     ]
     /// When a command runs: `always` after a tap, `soon` by itself after `wait` seconds, `unsure` at once unless the PC has doubts.
     static let asks = ["always", "soon", "unsure"]

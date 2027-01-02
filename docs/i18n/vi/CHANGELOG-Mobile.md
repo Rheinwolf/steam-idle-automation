@@ -4,6 +4,10 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [4.1.0] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
 ## [4.0.9] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

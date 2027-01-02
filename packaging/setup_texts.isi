@@ -11,6 +11,7 @@ Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
 Name: "hr"; MessagesFile: "compiler:Default.isl,setup_languages\hr.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
+Name: "lt"; MessagesFile: "compiler:Default.isl,setup_languages\lt.isl"
 Name: "hu"; MessagesFile: "compiler:Default.isl,compiler:Languages\Hungarian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
 Name: "nb"; MessagesFile: "compiler:Default.isl,compiler:Languages\Norwegian.isl"
@@ -330,6 +331,35 @@ it.UpdateLine=Aggiorna %1 → %2
 it.UpdateReady=Il programma installato verrà aggiornato nella sua cartella attuale. Impostazioni e progressi restano come sono.
 it.UpdateSame=Reinstalla %1
 it.UpdateTasksLabel=Selezionato: il collegamento sul desktop rimane (o viene creato). Non selezionato: viene rimosso.
+lt.SetupCode=lt
+lt.DesignCopied=Nukopijuota failų: %1
+lt.DesignCopiedOne=Nukopijuotas 1 failas
+lt.Failed=%1 įdiegti nepavyko (kodas %2).%n%nSmulkiau: %3
+lt.Installing=Diegiama %1 …
+lt.KeepDesktopIcon=Palikti nuorodą darbalaukyje
+lt.LanguagesHint=Kokias kalbas turi mokėti programa?
+lt.LanguagesMemo=Kalbos:
+lt.LanguagesText=Jūsų Windows kalba pažymėta. Anglų yra visada. Kitų galite pridėti vėliau programos nustatymuose.
+lt.LanguagesTitle=Kalbos
+lt.LaunchPython=Paleisti Steam Idle Automation
+lt.MemoArch=Versija šiam kompiuteriui: %1
+lt.MemoFolder=aplankas
+lt.MemoIconAdd=Nuoroda darbalaukyje: bus sukurta
+lt.MemoIconKeep=Nuoroda darbalaukyje: lieka
+lt.MemoIconRemove=Nuoroda darbalaukyje: bus pašalinta
+lt.MemoNew=naujas diegimas
+lt.MemoSame=įdiegti %1 iš naujo
+lt.MemoTitle=Programa:
+lt.MemoUpdate=naujinimas %1 → %2
+lt.SiaRunningAsk=%1 dabar veikia.%n%nKad atnaujintų, diegyklė pirmiausia turi ją uždaryti. Dabar idlinami žaidimai sustabdomi; jūsų nustatymai ir pažanga lieka išsaugoti.%n%nUždaryti dabar ir tęsti?
+lt.SiaRunningCancelled=Diegimas atšauktas. Niekas nepakeista.
+lt.SiaRunningFailed=%1 uždaryti nepavyko.%n%nUždarykite ją patys ir paleiskite diegyklę iš naujo.
+lt.UpdateCaption=Naujinimas
+lt.UpdateFolder=Aplankas:
+lt.UpdateLine=Atnaujinti %1 → %2
+lt.UpdateReady=Įdiegta programa bus atnaujinta dabartiniame aplanke. Jūsų nustatymai ir pažanga lieka, kokie yra.
+lt.UpdateSame=Įdiegti %1 iš naujo
+lt.UpdateTasksLabel=Pažymėta: nuoroda darbalaukyje lieka (arba sukuriama). Nepažymėta: ji pašalinama.
 hu.SetupCode=hu
 hu.DesignCopied=%1 fájl másolva
 hu.DesignCopiedOne=1 fájl másolva

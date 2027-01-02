@@ -14,6 +14,7 @@ Source: "..\dist\SteamIdleAutomation\languages\es-419.json"; DestDir: "{app}\lan
 Source: "..\dist\SteamIdleAutomation\languages\fr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('fr')
 Source: "..\dist\SteamIdleAutomation\languages\hr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('hr')
 Source: "..\dist\SteamIdleAutomation\languages\it.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('it')
+Source: "..\dist\SteamIdleAutomation\languages\lt.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('lt')
 Source: "..\dist\SteamIdleAutomation\languages\hu.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('hu')
 Source: "..\dist\SteamIdleAutomation\languages\nl.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('nl')
 Source: "..\dist\SteamIdleAutomation\languages\nb.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('nb')
@@ -55,6 +56,7 @@ Type: files; Name: "{app}\languages\es-419.json"; Check: LanguageUnwanted('es-41
 Type: files; Name: "{app}\languages\fr.json"; Check: LanguageUnwanted('fr')
 Type: files; Name: "{app}\languages\hr.json"; Check: LanguageUnwanted('hr')
 Type: files; Name: "{app}\languages\it.json"; Check: LanguageUnwanted('it')
+Type: files; Name: "{app}\languages\lt.json"; Check: LanguageUnwanted('lt')
 Type: files; Name: "{app}\languages\hu.json"; Check: LanguageUnwanted('hu')
 Type: files; Name: "{app}\languages\nl.json"; Check: LanguageUnwanted('nl')
 Type: files; Name: "{app}\languages\nb.json"; Check: LanguageUnwanted('nb')
@@ -93,6 +95,7 @@ Type: files; Name: "{app}\languages\es-419.json"
 Type: files; Name: "{app}\languages\fr.json"
 Type: files; Name: "{app}\languages\hr.json"
 Type: files; Name: "{app}\languages\it.json"
+Type: files; Name: "{app}\languages\lt.json"
 Type: files; Name: "{app}\languages\hu.json"
 Type: files; Name: "{app}\languages\nl.json"
 Type: files; Name: "{app}\languages\nb.json"
@@ -128,7 +131,7 @@ Type: dirifempty; Name: "{app}\languages"
 
 [Code]
 const
-  LanguageCount = 36;
+  LanguageCount = 37;
   Dialects = 'bar,nds,gsw,';
 
 { code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }
@@ -145,32 +148,33 @@ begin
     7: Result := 'fr|Français|French|P0C';
     8: Result := 'hr|Hrvatski|Croatian|041A,101A';
     9: Result := 'it|Italiano|Italian|P10';
-    10: Result := 'hu|Magyar|Hungarian|P0E';
-    11: Result := 'nl|Nederlands|Dutch|P13';
-    12: Result := 'nb|Norsk bokmål|Norwegian|P14';
-    13: Result := 'pl|Polski|Polish|P15';
-    14: Result := 'pt-BR|Português (Brasil)|Portuguese (Brazil)|0416';
-    15: Result := 'pt-PT|Português (Portugal)|Portuguese (Portugal)|0816';
-    16: Result := 'ro|Română|Romanian|P18';
-    17: Result := 'sk|Slovenčina|Slovak|P1B';
-    18: Result := 'fi|Suomi|Finnish|P0B';
-    19: Result := 'sv|Svenska|Swedish|P1D';
-    20: Result := 'vi|Tiếng Việt|Vietnamese|P2A';
-    21: Result := 'tr|Türkçe|Turkish|P1F';
-    22: Result := 'cs|Čeština|Czech|P05';
-    23: Result := 'el|Ελληνικά|Greek|P08';
-    24: Result := 'bg|Български|Bulgarian|P02';
-    25: Result := 'ru|Русский|Russian|P19';
-    26: Result := 'uk|Українська|Ukrainian|P22';
-    27: Result := 'ur|اردو|Urdu|P20';
-    28: Result := 'ar|العربية|Arabic|P01';
-    29: Result := 'hi|हिन्दी|Hindi|P39';
-    30: Result := 'bn|বাংলা|Bengali|P45';
-    31: Result := 'th|ไทย|Thai|P1E';
-    32: Result := 'ja|日本語|Japanese|P11';
-    33: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
-    34: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
-    35: Result := 'ko|한국어|Korean|P12';
+    10: Result := 'lt|Lietuvių|Lithuanian|P27';
+    11: Result := 'hu|Magyar|Hungarian|P0E';
+    12: Result := 'nl|Nederlands|Dutch|P13';
+    13: Result := 'nb|Norsk bokmål|Norwegian|P14';
+    14: Result := 'pl|Polski|Polish|P15';
+    15: Result := 'pt-BR|Português (Brasil)|Portuguese (Brazil)|0416';
+    16: Result := 'pt-PT|Português (Portugal)|Portuguese (Portugal)|0816';
+    17: Result := 'ro|Română|Romanian|P18';
+    18: Result := 'sk|Slovenčina|Slovak|P1B';
+    19: Result := 'fi|Suomi|Finnish|P0B';
+    20: Result := 'sv|Svenska|Swedish|P1D';
+    21: Result := 'vi|Tiếng Việt|Vietnamese|P2A';
+    22: Result := 'tr|Türkçe|Turkish|P1F';
+    23: Result := 'cs|Čeština|Czech|P05';
+    24: Result := 'el|Ελληνικά|Greek|P08';
+    25: Result := 'bg|Български|Bulgarian|P02';
+    26: Result := 'ru|Русский|Russian|P19';
+    27: Result := 'uk|Українська|Ukrainian|P22';
+    28: Result := 'ur|اردو|Urdu|P20';
+    29: Result := 'ar|العربية|Arabic|P01';
+    30: Result := 'hi|हिन्दी|Hindi|P39';
+    31: Result := 'bn|বাংলা|Bengali|P45';
+    32: Result := 'th|ไทย|Thai|P1E';
+    33: Result := 'ja|日本語|Japanese|P11';
+    34: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
+    35: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
+    36: Result := 'ko|한국어|Korean|P12';
   else
     Result := '';
   end;

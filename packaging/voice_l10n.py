@@ -1967,6 +1967,56 @@ Príkaz
 „{0}“ nerozumiem.
 Príkaz pre {0}
 """,
+    "lt": """
+Balso komanda
+Pasakykite, ką turi daryti kompiuteris
+Pavyzdžiui
+Paleisk {0}
+Sustabdyk {0}
+Sustabdyk viską
+Paleisk žaidimo laiką
+12 žaidimų vienu metu
+Parodyk {0}
+Kiek dar liko?
+Kalbėti
+Kalbėti dar kartą
+Arba įrašykite
+Išgirsta
+Klausausi …
+Žaidimų vienu metu: {0}
+Parodyti: {0}
+Šito nesupratau.
+O gal turėjote omenyje
+Jau veikia.
+Dabar neveikia.
+Šis žaidimas yra išimčių sąraše. Jis nepasileis, kol kompiuteryje vėl jo neleisite.
+Vykdyti
+Vykdoma po {0} s
+Šiame telefone nėra kalbos atpažinimo. Komandą galite įrašyti.
+Nieko neišgirdau. Bandykite dar kartą.
+Programėlei neleidžiama naudoti mikrofono arba kalbos atpažinimo. Abu galite leisti iPhone nustatymuose arba įrašykite komandą.
+Mikrofono mygtukas apžvalgoje
+Prieš vykdant komandą
+Visada klausti
+Palaukti 3 sekundes, tada vykdyti
+Klausti tik abejojant
+Atrakinant pasiekimus klausiama visada, nes to anuliuoti negalima.
+Atidarius puslapį iškart klausytis
+Kalba, kuria kalbate
+Kaip programėlės
+Jei įmanoma, atpažinti telefone
+Tada jūsų balsas lieka telefone. Jis gali suprasti kiek mažiau, o kalbą ten reikia parsisiųsti.
+Klausosi jūsų telefono kalbos atpažinimas. Ši programėlė neturi prieigos prie mikrofono: ji gauna tik tekstą ir siunčia jį į jūsų kompiuterį.
+Apple kalbos atpažinimas jūsų balsą paverčia tekstu iPhone arba Apple serveriuose. Ši programėlė įrašo nesaugo ir į kompiuterį siunčia tik tekstą.
+Programėlė klausosi, kol sakote komandą kompiuteriui. Įrašo ji nesaugo.
+Jūsų ištarta komanda paverčiama tekstu, kad kompiuteris ją suprastų.
+Balso komanda
+Pasakykite arba įrašykite, ką turi daryti kompiuteris, pavyzdžiui, „Paleisk Portal 2“. Prieš vykdant paklausiama.
+Komanda
+Ką turi daryti kompiuteris?
+Nesupratau „{0}“.
+Komanda kompiuteriui {0}
+""",
 }
 
 

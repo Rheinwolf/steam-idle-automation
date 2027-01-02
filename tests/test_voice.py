@@ -135,6 +135,7 @@ class EveryLanguage(unittest.TestCase):
         "nb": ("Start Buckshot Roulette", "Stopp Portal 2", "Stopp alt", "Start prestasjonene", "8 spill på én gang", "Hva kjører nå?"),
         "hr": ("Pokreni Buckshot Roulette", "Zaustavi Portal 2", "Zaustavi sve", "Pokreni postignuća", "8 igara istodobno", "Što sada radi?"),
         "sk": ("Spusti Buckshot Roulette", "Vypni hru Portal 2", "Zastav všetko", "Spusti achievementy", "8 hier naraz", "Čo beží?"),
+        "lt": ("Paleisk Buckshot Roulette", "Sustabdyk Portal 2", "Sustabdyk viską", "Paleisk pasiekimus", "8 žaidimai vienu metu", "Kas dabar veikia?"),
         "bar": ("Start Buckshot Roulette", "Mach Portal 2 aus", "Hoit ois o", "Start de Erfolge", "8 Spui gleichzeitig", "Wos laaft grod?"),
         "nds": ("Start Buckshot Roulette", "Maak Portal 2 ut", "Holl allens an", "Start de Achievements", "8 Spelen op eenmal", "Wat löppt jüst?"),
         "gsw": ("Start Buckshot Roulette", "Mach Portal 2 uus", "Stopp alles", "Start d Erfolg", "8 Spiel gliichziitig", "Was lauft grad?"),
