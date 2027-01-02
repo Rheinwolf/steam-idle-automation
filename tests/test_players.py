@@ -269,7 +269,7 @@ class DeskTest(unittest.TestCase):
         self.look()
         self.assertEqual(self.asked, [])                    # ten minutes have not gone by
         self.now += 700
-        self.s.players_tools, self.s.players_family = True, False
+        self.s.players_apps, self.s.players_family = True, False
         self.look()
         self.assertEqual(sorted(self.asked), [10, 20, 30, 40])
         self.asked.clear()

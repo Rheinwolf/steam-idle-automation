@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [4.0.6] – 2027-01-02
+
+### Ditambahkan – Demo tetap di luar dan punya kotak centang sendiri
+- **Aplikasi, alat, dan demo terpisah:** di semua tempat yang dulu dipilih bersama, kini masing-masing punya kotak sendiri. Demo mati secara bawaan, dan catatan kecil muncul saat ada yang menyalakannya.
+- **Pemeriksaan sungguhan:** data Steam sendiri yang menentukan mana demo, bukan namanya. Selama demo mati, tidak ada yang mendapat waktu bermain, bagaimanapun cara menjalankannya. Judul yang tidak dijelaskan Steam juga menunggu, dan kamu melihat jumlahnya.
+- **Paket gratis:** setiap paket diperiksa apakah demo sebelum ditambahkan.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Diperbaiki – Program tidak lagi macet

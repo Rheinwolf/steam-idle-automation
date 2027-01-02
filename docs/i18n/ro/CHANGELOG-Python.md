@@ -4,6 +4,14 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.6] – 2027-01-02
+
+### Adăugat – Demo-urile rămân afară și au propria bifă
+- **Aplicații, instrumente și demo-uri separat:** peste tot unde se alegeau împreună, fiecare are acum propria bifă. Demo-urile sunt oprite implicit, iar o mică notă apare când ceva le pornește.
+- **O verificare adevărată:** datele Steam spun ce este un demo, nu numele. Cât timp demo-urile sunt oprite, niciunul nu primește timp de joc, oricum ar fi pornit. Și titlurile pe care Steam nu le încadrează așteaptă, iar tu vezi câte sunt.
+- **Pachete gratuite:** fiecare pachet este verificat înainte de adăugare, ca să se știe dacă este un demo.
+- **Teste:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Reparat – Programul nu se mai blochează

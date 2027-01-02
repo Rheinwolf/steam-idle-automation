@@ -327,6 +327,8 @@ d_proton_borked	Çalışmıyor
 d_reports	%1$d oyuncu bildirimi
 d_kind_free	Ücretsiz oyun
 d_kind_app	Program
+d_kind_tool	Araç
+d_kind_demo	Demo
 d_kind_family	Ailenden
 d_protected	%1$d tanesi Steam tarafından korunuyor ve açılamaz
 d_ach_all	Tümü

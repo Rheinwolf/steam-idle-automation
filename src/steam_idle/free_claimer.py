@@ -14,7 +14,7 @@ import threading
 import time
 from typing import Any, Callable, Iterable, Iterator, Optional
 
-from . import claim_reason, config as cfg, free_filter as ff, handoff, login_pause, play_detect, problems, steam_login
+from . import claim_reason, config as cfg, demo_check, free_filter as ff, handoff, login_pause, play_detect, problems, steam_login
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .free_live import finds_first
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_OK,
@@ -272,6 +272,19 @@ class ClaimMixin:
             return verdict if verdict is not None and verdict[0] == SKIP_CAT_BASE_GAME else None
         return check
 
+    def _demo_reason(self, session: SteamWebSession, item: FreeItem) -> str:
+        """v4.0.6: why this package is left out while demos are switched off, "" = it is no demo.
+
+        Steam's product database decides, then the Store. It does not depend on ``free_precheck``, because the
+        search and lists from elsewhere say "demo" only some of the time."""
+        if self.settings.free_include_demos or item.playtest_of is not None or demo_check.env_disabled():
+            return ""
+        found = demo_check.package_verdict(item.appid, item.subid)
+        if found == demo_check.UNCLEAR and item.appid is not None:
+            info = self._app_info(session, item.appid)
+            found = demo_check.package_verdict(item.appid, item.subid, info.type if info is not None and info.ok else "")
+        return {demo_check.DEMO: claim_reason.DEMO, demo_check.UNCLEAR: claim_reason.DEMO_UNCLEAR}.get(found, "")
+
     def _precheck(self, session: SteamWebSession, owned_apps: set[int]) -> Callable[[FreeItem], Optional[Verdict]]:
         """Your own filters first (not saved as skipped), then the Store's facts (saved)."""
         def check(item: FreeItem) -> Optional[Verdict]:
@@ -286,6 +299,9 @@ class ClaimMixin:
                                           include_demos=s.free_include_demos)
                 if cost is not None:
                     return SKIP_CAT_OTHER, cost[1], False
+            demo = self._demo_reason(session, item)
+            if demo:
+                return SKIP_CAT_OTHER, demo, False
             if not s.free_precheck:
                 return None
             if item.appid is not None and item.subid is None:
@@ -356,6 +372,10 @@ class ClaimMixin:
     def _single(self, item: FreeItem, session: SteamWebSession) -> None:
         if item.playtest_of is not None:
             self._single_playtest(item, session)
+            return
+        demo = self._demo_reason(session, item)
+        if demo == claim_reason.DEMO:       # picked by hand: only a sure demo is turned away
+            self._single_failed(item, CLAIM_SKIPPED, demo)
             return
         if self.settings.free_precheck and self._needs_base(item, session, "before") is None:
             return

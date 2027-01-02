@@ -4,6 +4,10 @@
 
 Aplikasi HP memakai nomor versi yang sama dengan program PC dan dibangun ulang untuk setiap rilis. Versi yang tidak ada di sini tidak berisi perubahan pada aplikasi.
 
+## [4.0.6] – 2027-01-02
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
 ## [4.0.5] – 2027-01-02
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

@@ -15,7 +15,7 @@ from typing import Callable, Optional
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 
 from .. import beat_times, column_filter, dlc_sets, family
-from ..library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, KIND_GAME
+from ..library import KINDS
 from ..progress import ACH_TAB_ALL, ORDER, ROW_RUNNING, Row, achievement_tab_of
 from .rows import STATE_COLORS, progress_text, state_text
 
@@ -36,13 +36,13 @@ class LibraryModel(QAbstractTableModel):
         self._all: list[Row] = []
         self._rows: list[Row] = []
         self._headers = ["#" if k == "place" else tr("col_" + k) for k in COLUMN_KEYS]
-        self._kind_text = {k: tr("kind_" + k) for k in (KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA, KIND_FAMILY)}
+        self._kind_text = {k: tr("kind_" + k) for k in KINDS}
         self.achievements = False
         self.loading = False
         self.endless = ""
         self.sort_column, self.sort_reverse = NO_SORT, False
         self.needle = ""
-        self.kinds = {KIND_GAME, KIND_FREE, KIND_APP, KIND_EXTRA, KIND_FAMILY}
+        self.kinds = set(KINDS)
         self.tab = ACH_TAB_ALL
         self.pictures = None                   # list_pictures.Pictures: names who made a picture
         self.queries: dict[int, str] = {}      # column -> text of its own search box

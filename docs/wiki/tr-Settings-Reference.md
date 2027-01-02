@@ -179,7 +179,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `dice_weight` | `equal` | Bugün ne oynasam? – Daha sık çıkar: `equal` = hepsi eşit, `new` = az oynanmış, `reviews` = iyi puanlı, `short` = çabuk biten, `forgotten` = uzun süredir oynanmamış |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Bugün ne oynasam? – “Hiç oynanmamış” sınırı: … saat [0–100] / “Unutulmuş”: … gün oynanmayınca [1–3650] / Son … öneriyi tekrarlama [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | açık / açık / açık | Bugün ne oynasam? – Yalnızca gerçek oynamayı say: bu uygulamanın biriktirdiği süreyi düş / Ücretsiz oyunlar da / Steam ailesindeki oyunlar da |
-| `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / açık | Bugün ne oynasam? – Demolar, araçlar ve müzikler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | kapalı / kapalı / kapalı / kapalı / kapalı / açık | Bugün ne oynasam? – Programlar da / Araçlar da / Demolar da / Müzikler ve diğer ekler de / Bilgisi eksik oyunlar da / Zarı yuvarla |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Yakalama hesaplayıcısı – Günlük saatlerim (3.0.8): `nonstop` = gece gündüz, `weeks` = son iki haftadaki gibi, `own` = kendi sayım [1–24] |
 | `chase_lead` | 1 | Yakalama hesaplayıcısı – Geçilmiş sayılmak için gereken fark (saat) |
 | `chase_still` / `chase_same` / `chase_nonstop` | açık / açık / açık | Yakalama hesaplayıcısı – Bu durumları göster: Durursa / Böyle devam ederse / 7/24 çalıştırırsa |
@@ -241,7 +241,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 ## Kütüphane
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | açık | kütüphane sayılanlar |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | açık | kütüphane sayılanlar |
+| `include_demos` | kapalı | Demolar. Kapalı: nasıl başlatılırsa başlatılsın hiçbir demo oynama süresi almaz. Neyin demo olduğunu adı değil, Steam'in kendisi söyler. (4.0.6) |
+| `include_unclear` | kapalı | Steam'in tanımlamadığı ürünler. Steam bunların demo olup olmadığını söylemiyor. Bu kapalı olduğu sürece oynama süresi almazlar. (4.0.6) |
 | `extra_appids` | boş | elle eklenen AppID'ler |
 | `excluded` | hile korumalı oyunlar | asla başlatılmaz |
 | `hidden_games` | `[]` | Gizli oyunlar (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `rank_history_days` | 0 | Ölçülen geçmişi … gün sakla. 0 = sonsuza dek. Geçmiş saatte bir sayıdır, sonra günde bir. |
 | `rank_count_free` | açık | Ücretsiz oyunları say |
 | `rank_count_apps` | açık | Programları say |
+| `rank_count_tools` | açık | Araçları say (4.0.6) |
 | `rank_count_family` | kapalı | Aileden ödünç alınan oyunları say |
 | `rank_paid_unsold` | kapalı | Artık satılmayan oyunları ücretli say (2.4.9) |
 | `rank_ladder` | kapalı | Yerimi Steam Ladder'a sor. Steam kimliğini ve anahtarını steamladder.com'a gönderir, başka hiçbir şey göndermez. Yukarıdakilerin hepsi onsuz da çalışır. (2.1.2) |
@@ -739,7 +742,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `gone_order` | `newest` | Artık satılmıyor – Listenin sırası: `newest` = En son kaybolan önce / `name` = Ada göre / `hours` = En çok oynanan önce (3.4.7) |
 | `gone_wishes` | kapalı | Artık satılmıyor – İstek listemi de izle. Oradan kaybolanı Steam'den artık hiç satın alamazsın. Bu oyunlar listede kalple işaretlidir. (3.4.7) |
 | `gone_elsewhere` | açık | Artık satılmıyor – Başka bir ülkede hâlâ satılıyor mu diye bak. Eksik oyunları ABD mağazasına sorar (ABD'de İngiltere mağazasına). Orada satılanlar listede "ülkende yok" diye geçer. Ülken, istek listesi için ayarlanandır. (3.4.7) |
-| `gone_tools` | kapalı | Artık satılmıyor – Demoları, test sürümlerini ve araçları da göster. Bunlar hiç tek başına satılmadı. Mağaza sayfası yoksa ne olduğunu yalnızca ad söyler, örneğin "Playtest" veya "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | kapalı / kapalı | Artık satılmıyor – Programlar da / Araçlar da (4.0.6) |
+| `gone_demos` | kapalı | Artık satılmıyor – Demolar ve test sürümleri de. Bunlar hiç tek başına satılmadı. Mağaza sayfası yoksa ne olduğunu yalnızca ad söyler, örneğin "Playtest" veya "Demo". (4.0.6) |
 | `gone_family` | kapalı | Artık satılmıyor – Steam ailesinden ödünç alınan oyunları say (3.4.7) |
 | `gone_sure` | 12 | Artık satılmıyor – … saat sonra hâlâ yoksa say [0–72]. Steam mağazasının ara sıra kötü günü olur. 0 = ilk bakış yeterlidir. (3.4.7) |
 | `gone_hours` | 24 | Artık satılmıyor – Her … saatte bir bak [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `players_days` | 14 | Oyuncu sayıları – Olağan, son … günün ortancasıdır [3–60]. Programın bir oyun için neyin olağan olduğunu söyleyebilmesi için kendi kayıtlarından üç gün gerekir. (3.5.2) |
 | `players_sure` | 3 | Oyuncu sayıları – Ancak … saat sonra da öyleyse sayılır [0–72]. Sabahın dördünde her oyun sessizdir. 0 = ilk bakış sayılır. (3.5.2) |
 | `players_played` | kapalı | Oyuncu sayıları – Yalnızca oynadığım oyunlar (3.5.2) |
-| `players_tools` | kapalı | Oyuncu sayıları – Demolar, test sürümleri ve araçlar da (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | kapalı / kapalı / kapalı | Oyuncu sayıları – Programlar da / Araçlar da / Demolar da (4.0.6) |
 | `players_family` | açık | Oyuncu sayıları – Steam ailesinden ödünç alınan oyunları say (3.5.2) |
 | `players_skip` | `[]` | Oyuncu sayıları – Bu oyunları çıkar. Virgülle ayrılmış AppID'ler. Ne listede ne de toplamlarda sayılırlar. (3.5.2) |
 | `players_batch` | 200 | Oyuncu sayıları – Her bakışta oyun sayısı [20–2000]. Otomatik bakış bu kadar oyunu sorar, sonrakiler 15 dakika sonra gelir. Düğme hepsini sorar. (3.5.2) |
@@ -1035,7 +1039,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `boom_real_pause` | 5.0 | Kendini imha modu – Gerçek oyunlar: iki oyun arası (saniye) (3.0.2) |
 | `boom_real_max` | 0 | Kendini imha modu – Gerçek oyunlar: en fazla (0 = hepsi) (3.0.2) |
 | `boom_real_grace` | 10 | Kendini imha modu – Gerçek oyunlar: kendiliğinden kapanma süresi (saniye) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Kendini imha modu – Neler başlar (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Kendini imha modu – Neler başlar (2.6.6) |
 | `boom_excluded` | off | Kendini imha modu – Hariç tutulan oyunları da başlat (2.6.6) |
 | `boom_wave` | 10 | Kendini imha modu – Dalga başına oyun (2.6.6) |
 | `boom_wave_pause` | 1.0 | Kendini imha modu – İki dalga arası (saniye) (2.6.6) |

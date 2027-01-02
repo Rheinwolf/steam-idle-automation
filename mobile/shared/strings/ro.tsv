@@ -296,6 +296,8 @@ d_proton_borked	Nu funcționează
 d_reports	%1$d rapoarte de la jucători
 d_kind_free	Joc gratuit
 d_kind_app	Program
+d_kind_tool	Instrument
+d_kind_demo	Demo
 d_kind_family	Din familia ta
 d_protected	%1$d sunt protejate de Steam și nu pot fi deblocate
 d_ach_all	Toate

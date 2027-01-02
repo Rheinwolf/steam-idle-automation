@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional
 
 from .. import config as cfg
-from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
+from .. import account_switch, ach_extras as ax, ach_sets, beat_times as bt, card_farming, card_watch, list_start, catalog_part, chat_options, demo_check, dlc_sets, downloads, event_helper, family, friend_status, folder_merge, folder_move, giveaways, limit_watch, milestones, morning_report, other_device, outlets, phone_push, playlists, idle_review, play_detect, rgb_sync, setup_guide, steam_replay
 from .. import phone_login, pictures, ping_history, price_target, remote_relay, rank_digits, rank_hunter as rh, rank_places, setup_live, slot_share, start_order, stats_editor, market_catalog, market_history, market_watch, net_history, net_watch, note_bundle, pc_power, perfect_games, phones, play_diary, plans, self_destruct, shame_pile, steam_packages, stop_all, store_pictures, tripwire, update_auto, update_watch, updater
 from .. import addons, bundles, cloud_saves, companions, mod_watch, room_guard, save_guard, shot_guard, steam_check, steam_level, trophies, wish_prices, paid_prices, sale_pace, release_calendar, card_buy, card_swap, friend_achievements, friend_hours, game_night, hidden_games, game_news, gone_games, jotter, other_shops, players_now, launch_options, engine_market_history, free_dlc, free_live, inventory, inventory_log, market, market_desk, unlock_pacing as up
 from ..config import STEAM_PARALLEL_LIMIT, Settings
@@ -1126,7 +1126,9 @@ GROUPS: tuple[Group, ...] = (
             switch("gone_elsewhere", hint="gone_elsewhere_hint"),
             number("gone_hours", *gone_games.LIMITS["gone_hours"][1:], label="trophy_hours", needs=on("gone_on")),
             number("gone_sure", *gone_games.LIMITS["gone_sure"][1:], hint="gone_sure_hint"),
-            switch("gone_tools", hint="gone_tools_hint"),
+            switch("gone_apps"),
+            switch("gone_tools"),
+            switch("gone_demos", hint="gone_tools_hint"),
             switch("gone_family", "pile_family"),
             Field("gone_skip", IDS, "trophy_skip", "trophy_skip_hint", clean=play_detect.parse_ignore_list),
             number("gone_batch", *gone_games.LIMITS["gone_batch"][1:], 10, label="trophy_batch"),
@@ -1200,7 +1202,9 @@ GROUPS: tuple[Group, ...] = (
             number("players_hours", *players_now.LIMITS["players_hours"][1:], label="trophy_hours", needs=on("players_on")),
             number("players_batch", *players_now.LIMITS["players_batch"][1:], 10, hint="players_batch_hint", needs=on("players_on")),
             number("players_pause", *players_now.NUMBERS["players_pause"][1:], 0.5, label="trophy_pause", digits=1),
+            switch("players_apps"),
             switch("players_tools"),
+            switch("players_demos"),
             switch("players_family", "pile_family"),
             Field("players_skip", IDS, "trophy_skip", "trophy_skip_hint", clean=play_detect.parse_ignore_list),
             number("players_keep", *players_now.LIMITS["players_keep"][1:]),
@@ -1367,6 +1371,16 @@ GROUPS: tuple[Group, ...] = (
             choice("limit_watch_action", _pairs("lw_action_", limit_watch.ACTIONS), "lw_action", needs=on("limit_watch")),
             Note(limit_note),
         )),
+        Section("kinds_title", (
+            switch("include_games"),
+            switch("include_free"),
+            switch("include_apps"),
+            switch("include_tools"),
+            switch("include_demos", hint="include_demos_hint"),
+            Note(demo_check.warning, lambda _s: True),
+            switch("include_unclear", hint="include_unclear_hint", when=lambda s: not s.include_demos),
+            switch("include_extra"),
+        )),
         Section("share_title", (
             switch("slot_share", "share_on"),
             _share("slot_share_total", "share_total"),
@@ -1427,6 +1441,7 @@ GROUPS: tuple[Group, ...] = (
             switch("boom_phone", hint="boom_phone_hint"),
             _boom("boom_timer_seconds", 30),
             Field("boom_kinds", MULTI, choices=_pairs("boom_kind_", self_destruct.KINDS)),
+            Note(demo_check.boom_note, lambda _s: True),
             switch("boom_excluded", hint="boom_excluded_hint"),
             _boom("boom_minutes", 5),
             _boom("boom_min_free_mb", 256),
@@ -1624,6 +1639,7 @@ GROUPS: tuple[Group, ...] = (
             _rank("rank_min_hours", needs=lambda s: s.rank_pace == "auto"),
             switch("rank_count_free"),
             switch("rank_count_apps"),
+            switch("rank_count_tools"),
             switch("rank_count_family"),
             switch("rank_paid_unsold"),
             _rank("rank_ladder_rows", needs=on("rank_ladder")),

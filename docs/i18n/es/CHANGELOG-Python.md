@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.6] – 2027-01-02
+
+### Nuevo – Las demos se quedan fuera y tienen su propia casilla
+- **Apps, herramientas y demos por separado:** ahora cada una tiene su propia casilla allí donde antes se elegían juntas. Las demos están desactivadas de serie, y aparece una pequeña nota cuando algo las activa.
+- **Una comprobación de verdad:** son los datos de Steam los que dicen qué es una demo, no el nombre. Mientras las demos estén desactivadas, ninguna recibe tiempo de juego, se inicie como se inicie. Los títulos que Steam no clasifica también esperan, y ves cuántos son.
+- **Paquetes gratuitos:** antes de añadir un paquete se comprueba si es una demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Corregido – El programa ya no se congela

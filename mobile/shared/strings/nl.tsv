@@ -327,6 +327,8 @@ d_proton_borked	Werkt niet
 d_reports	%1$d meldingen van spelers
 d_kind_free	Gratis game
 d_kind_app	Programma
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	Van je familie
 d_protected	%1$d zijn door Steam beschermd en kunnen niet worden ontgrendeld
 d_ach_all	Alle

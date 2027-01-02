@@ -413,3 +413,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 4.0.3 | Turning the phone no longer loses anything | ✅ |
 | 4.0.4 | 404: New features not found | ✅ |
 | 4.0.5 | The program no longer freezes | ✅ |
+| 4.0.6 | Demos stay out, and have a box of their own | ✅ |

@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QGridLayout, QLabel, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import FluentIcon as FIF, LineEdit, PushButton
 
-from .. import config as cfg, free_dlc, free_filter as ff, free_live, free_watch
+from .. import config as cfg, demo_check, free_dlc, free_filter as ff, free_live, free_watch
 from ..freepackages import SORT_MOST_ACHIEVEMENTS, STORE_SORTS, normalize_store_sort, preset_filter
 from .common import mnemonic_safe, plain
 from .side_panel import CheckLine, PickDialog, SidePanel, name_of
@@ -68,6 +68,9 @@ class FilterPanel(SidePanel):
         for kind in TYPES:
             self._check(fold, f"free_include_{kind}", f"free_type_{kind}")
         self._check(fold, "free_playtest_request", "ff_playtest_request")
+        self.demo_note = self._label(fold, "")          # v4.0.6
+        self.demo_note.setWordWrap(True)
+        self.demo_note.setTextColor("#b3261e", "#ff9c94")
 
         fold = self._fold("search", name_of(t, "free_features"))
         self._check(fold, "free_only_achievements", "free_only_achievements")
@@ -157,6 +160,9 @@ class FilterPanel(SidePanel):
             nothing = self.t("ff_languages_any") if key == "free_languages" else "–"
             label.setText(f"{title}: {', '.join(names[key]) or nothing}")
         self.folds["refine"].say(self.refine_summary(names))
+        said = demo_check.free_warning(self.t, s)
+        self.demo_note.setText(said)
+        self.demo_note.setVisible(bool(said))
         self.checks["free_playtest_request"].setEnabled(s.free_include_playtests)
         self.numbers["free_pause_resume_minutes"].setEnabled(s.free_pause_when_playing)
         self.numbers["free_live_recheck_hours"].setEnabled(s.free_live_unreleased)

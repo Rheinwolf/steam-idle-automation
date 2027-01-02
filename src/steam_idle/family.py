@@ -27,9 +27,9 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import cache_store, community_login, dlc_sets, licence
+from . import cache_store, community_login, demo_check, dlc_sets, licence
 from .debug_log import dlog_debug, dlog_warn
-from .library import KIND_APP, KIND_FAMILY, KIND_GAME, SYSTEM_APPIDS, SYSTEM_NAME, Game
+from .library import KIND_APP, KIND_DEMO, KIND_FAMILY, KIND_GAME, KIND_TOOL, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .other_device import SUMMARY_URL, Denied, Prober, parse_names, token_from_login
 
 SERVICE = "https://api.steampowered.com/IFamilyGroupsService/{method}/v1/"
@@ -404,7 +404,7 @@ def apply_to_library(games: Iterable[Game], share: Optional[Share], opts: Mappin
         return share.play.get(appid, {}).get(share.steam_id, (0, 0))[0] // 60
 
     out = [replace(g, kind=KIND_FAMILY, has_stats=True, playtime_minutes=max(g.playtime_minutes, minutes(g.appid)))
-           if g.kind in (KIND_GAME, KIND_APP) and g.appid not in own and share.is_borrowed(g.appid) else g
+           if g.kind in (KIND_GAME, KIND_APP, KIND_TOOL, KIND_DEMO) and g.appid not in own and share.is_borrowed(g.appid) else g
            for g in rows]
     if opts["family_show_all"]:
         out += [Game(a.appid, a.name, minutes(a.appid), kind=KIND_FAMILY) for a in share.apps.values()
@@ -469,6 +469,7 @@ def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = Non
     """Work out once which games stay out of the runs; :func:`held` is then a plain lookup."""
     opts, share, rows = options_from(settings), _share, list(games)
     licence.update(rows, settings)
+    demo_check.update(settings)
     dlc_sets.update(settings)
     for mode in (False, True):
         _held[mode] = {g.appid: why for g in rows
@@ -477,8 +478,8 @@ def update_held(games: Iterable[Game], settings: Any, now: Optional[float] = Non
 
 
 def held(appid: int, achievements: bool = False) -> str:
-    """Why the game stays out of the runs; no licence (v1.7.5) comes before every family rule."""
-    return licence.held(appid) or _held[achievements].get(appid, "")
+    """Why the game stays out of the runs; no licence (v1.7.5) and demos (v4.0.6) come before every family rule."""
+    return licence.held(appid) or demo_check.held(appid) or _held[achievements].get(appid, "")
 
 
 def is_borrowed(appid: int) -> bool:
@@ -494,13 +495,13 @@ def tip(t: Callable[..., str], appid: int) -> str:
     """Owner and who played it last, for a borrowed game or an own one that others play; or the missing licence."""
     share = _share
     if share is None or appid not in share.apps:
-        return licence.tip(t, appid)
+        return demo_check.tip(t, appid) or licence.tip(t, appid)
     last, lines = share.last_other(appid), []
     if share.is_borrowed(appid):
         lines.append(t("fam_tip_owners", names=owner_text(appid)))
     if last:
         lines.append(t("fam_tip_last", name=last[0], date=time.strftime("%Y-%m-%d", time.localtime(last[1]))))
-    return "\n".join(filter(None, (*lines, licence.tip(t, appid))))
+    return "\n".join(filter(None, (*lines, demo_check.tip(t, appid) or licence.tip(t, appid))))
 
 
 def shows_owner(settings: Any) -> bool:

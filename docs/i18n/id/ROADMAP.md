@@ -413,3 +413,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 4.0.3 | Memutar ponsel tidak lagi menghilangkan apa pun | ✅ |
 | 4.0.4 | 404: fitur baru tidak ditemukan | ✅ |
 | 4.0.5 | Program tidak lagi macet | ✅ |
+| 4.0.6 | Demo tetap di luar dan punya kotak centang sendiri | ✅ |

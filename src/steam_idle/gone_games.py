@@ -35,9 +35,10 @@ NO_PAGE = frozenset({9, 15, 42})                    # Steam's numbers for "not f
 GAMES = frozenset({0, 2, 6})                        # game, mod, software; the rest was never for sale by itself
 CROWD = 10                                          # so many on sale before, and most of them gone at once: that is no news but a hiccup
 # A page that is gone says nothing about what it was, so the name has to. "Test" alone would take the Test Drive games away.
+_TOOLS = re.compile(r"server|sdk|benchmark|editor", re.I)
 _TRIALS = re.compile(r"\b(play ?test|(public|closed|open|technical|beta|alpha|network|stress) test|test (server|branch|realm)|beta|demo|ptb|pts|dedicated server|sdk|benchmark|editor)\b", re.I)
 
-SWITCHES = {"gone_on": True, "gone_elsewhere": True, "gone_wishes": False, "gone_tools": False, "gone_family": False, "gone_desktop": True, "gone_phone": True}
+SWITCHES = {"gone_on": True, "gone_elsewhere": True, "gone_wishes": False, "gone_apps": False, "gone_tools": False, "gone_demos": False, "gone_family": False, "gone_desktop": True, "gone_phone": True}
 CHOICES = {"gone_tell": (TELL, NONE), "gone_order": (ORDERS, NEWEST)}
 # key: (default, least, most)
 LIMITS = {"gone_hours": (24, 6, 336), "gone_sure": (12, 0, 72), "gone_batch": (200, 20, 200)}
@@ -249,9 +250,16 @@ class Shelf:
         return sum(r.state == state for r in self.rows)
 
 
-def trial(kind: int, name: str) -> bool:
-    """Never for sale by itself: a demo, a test version, a tool."""
-    return kind not in GAMES if kind >= 0 else bool(_TRIALS.search(name))
+def trial(kind: int, name: str) -> str:
+    """What was never for sale by itself: "tools", or "demos" for demos and test versions. "" = a game, "apps" = a program."""
+    if kind in (1, 12):
+        return "demos"
+    if kind == 6:
+        return "apps"
+    if kind >= 0:
+        return "" if kind in GAMES else "tools"
+    found = _TRIALS.search(name)
+    return "" if found is None else "tools" if _TOOLS.search(found[0]) else "demos"
 
 
 def shelf(book: Book, o: Mapping[str, Any], names: Mapping[int, str], minutes: Mapping[int, int], gone: Collection[int] = ()) -> Shelf:
@@ -262,7 +270,8 @@ def shelf(book: Book, o: Mapping[str, Any], names: Mapping[int, str], minutes: M
     def fits(appid: int, f: Fact) -> bool:
         if appid in left or appid not in names and not (o["gone_wishes"] and appid in book.wished):
             return False
-        return o["gone_tools"] or not trial(f.kind, names.get(appid) or f.name)
+        kind = trial(f.kind, names.get(appid) or f.name)
+        return not kind or o["gone_" + kind]
 
     for appid, f in book.facts.items():
         if not fits(appid, f):

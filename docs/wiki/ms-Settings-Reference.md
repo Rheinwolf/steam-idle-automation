@@ -179,7 +179,7 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `dice_weight` | `equal` | Main apa hari ini? – Lebih sering keluar: `equal` = semua sama, `new` = jarang dimainkan, `reviews` = ulasannya bagus, `short` = cepat tamat, `forgotten` = lama tidak disentuh |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Main apa hari ini? – “Tidak pernah sungguh dimainkan” hingga … jam [0–100] / “Terlupakan” selepas … hari tanpa bermain [1–3650] / Jangan ulangi … cadangan terakhir [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | aktif / aktif / aktif | Main apa hari ini? – Kira hanya bermain betul-betul: kurangkan masa yang di-idle aplikasi ini / Juga permainan percuma / Juga permainan daripada Steam Family |
-| `dice_other` / `dice_unknown` / `dice_animate` | mati / mati / aktif | Main apa hari ini? – Juga demo, alat, dan soundtrack / Juga permainan yang butirannya kurang / Biarkan dadunya bergolek |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | mati / mati / mati / mati / mati / aktif | Main apa hari ini? – Juga program / Juga alat / Juga demo / Juga runut bunyi dan tambahan lain / Juga permainan yang butirannya kurang / Biarkan dadunya bergolek |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator kejar-mengejar – Jam saya per hari (3.0.8): `nonstop` = tanpa henti, `weeks` = seperti dua minggu terakhir, `own` = angka sendiri [1–24] |
 | `chase_lead` | 1 | Kalkulator kejar-mengejar – Unggul sekian jam dianggap sudah memintas |
 | `chase_still` / `chase_same` / `chase_nonstop` | aktif / aktif / aktif | Kalkulator kejar-mengejar – Paparkan kes ini: Jika dia berhenti / Jika mereka disambung seperti sebelumnya / Jika dia menjalankannya 24/7 |
@@ -241,7 +241,9 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 ## Pustaka
 | Kunci | Lalai | Maksud |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | aktif | apa yang dikira sebagai pustaka |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | aktif | apa yang dikira sebagai pustaka |
+| `include_demos` | mati | Demo. Mati: tiada demo mendapat masa bermain, walau bagaimana pun ia dimulakan. Steam sendiri yang menyatakan apa itu demo, bukan namanya. (4.0.6) |
+| `include_unclear` | mati | Tajuk yang tidak dinyatakan Steam. Steam tidak menyatakan sama ada ini demo. Selagi ini dimatikan, tajuk ini tidak mendapat masa bermain. (4.0.6) |
 | `extra_appids` | kosong | AppID yang ditambah secara manual |
 | `excluded` | permainan anti-cheat | tidak pernah dimulakan |
 | `hidden_games` | `[]` | Permainan tersembunyi (AppID) (3.2.2) |
@@ -386,6 +388,7 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `rank_history_days` | 0 | Simpan sejarah pengukuran selama … hari. 0 = selamanya. Sejarahnya satu angka per jam, kebelakangan satu per hari. |
 | `rank_count_free` | aktif | Kira permainan percuma |
 | `rank_count_apps` | aktif | Kira program |
+| `rank_count_tools` | aktif | Kira alat (4.0.6) |
 | `rank_count_family` | mati | Kira permainan keluarga yang dipinjam |
 | `rank_paid_unsold` | mati | Kira permainan yang tidak dijual lagi sebagai berbayar (2.4.9) |
 | `rank_ladder` | mati | Tanyakan tempat saya ke Steam Ladder. Menghantar Steam ID dan kunci anda ke steamladder.com, tiada yang lain. Semua yang di atas berfungsi tanpa ini. (2.1.2) |
@@ -739,7 +742,8 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `gone_order` | `newest` | Tidak dijual lagi – Susunan senarai: `newest` = Yang terakhir hilang dahulu / `name` = Menurut nama / `hours` = Paling banyak dimainkan dahulu (3.4.7) |
 | `gone_wishes` | mati | Tidak dijual lagi – Pantau juga senarai hajat saya. Yang hilang di sana sama sekali tidak dapat anda beli lagi daripada Steam. Permainan seperti itu ditandakan dengan hati dalam senarai. (3.4.7) |
 | `gone_elsewhere` | aktif | Tidak dijual lagi – Semak sama ada masih dijual di negara lain. Bertanya tentang permainan yang hilang ke gedung AS (jika di AS, ke gedung Britain). Yang dijual di sana tersenarai sebagai "Tidak di negara anda". Negara anda sendiri adalah yang ditetapkan untuk senarai hajat. (3.4.7) |
-| `gone_tools` | mati | Tidak dijual lagi – Paparkan juga demo, versi uji, dan alat. Semua itu memang tidak pernah dijual sendiri. Jika halaman gedungnya hilang, hanya namanya yang memberitahu apa itu dahulu, contohnya "Playtest" atau "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | mati / mati | Tidak dijual lagi – Juga program / Juga alat (4.0.6) |
+| `gone_demos` | mati | Tidak dijual lagi – Juga demo dan versi ujian. Yang seperti itu memang tidak pernah dijual tersendiri. Jika halaman gedungnya hilang, hanya namanya yang menunjukkan apa itu dahulu, contohnya "Playtest" atau "Demo". (4.0.6) |
 | `gone_family` | mati | Tidak dijual lagi – Kira permainan pinjaman daripada Steam Family (3.4.7) |
 | `gone_sure` | 12 | Tidak dijual lagi – Semak kedua kalinya selepas … jam sebelum dikira [0–72]. Gedung Steam sekali-sekala mempunyai hari yang buruk. 0 = semakan pertama terus dikira. (3.4.7) |
 | `gone_hours` | 24 | Tidak dijual lagi – Semak setiap … jam [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `players_days` | 14 | Jumlah pemain – “Biasanya” adalah nilai tengah daripada … hari terakhir [3–60]. Program memerlukan tiga hari datanya sendiri sebelum boleh mengatakan apa yang biasa untuk sebuah permainan. (3.5.2) |
 | `players_sure` | 3 | Jumlah pemain – Baru dikira jika masih begitu selepas … jam [0–72]. Pukul empat pagi semua permainan sepi. 0 = semakan pertama terus dikira. (3.5.2) |
 | `players_played` | mati | Jumlah pemain – Hanya permainan yang pernah saya main (3.5.2) |
-| `players_tools` | mati | Jumlah pemain – Demo, versi percubaan, dan alat juga (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | mati / mati / mati | Jumlah pemain – Juga program / Juga alat / Juga demo (4.0.6) |
 | `players_family` | aktif | Jumlah pemain – Kira permainan pinjaman daripada Steam Family (3.5.2) |
 | `players_skip` | `[]` | Jumlah pemain – Langkau permainan ini. AppID dengan koma di antaranya. Permainan ini tidak dikira dalam senarai mahupun di jumlah keseluruhannya. (3.5.2) |
 | `players_batch` | 200 | Jumlah pemain – Permainan per semakan [20–2000]. Semakan automatik bertanya tentang sekian permainan, yang berikutnya menyusul 15 minit kemudian. Butangnya bertanya tentang semuanya. (3.5.2) |

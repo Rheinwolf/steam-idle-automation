@@ -413,3 +413,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registo de alteraçõe
 | 4.0.3 | Rodar o telemóvel já não apaga nada | ✅ |
 | 4.0.4 | 404: novidades não encontradas | ✅ |
 | 4.0.5 | O programa já não bloqueia | ✅ |
+| 4.0.6 | As demos ficam de fora e têm a sua própria caixa | ✅ |

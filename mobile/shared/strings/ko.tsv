@@ -327,6 +327,8 @@ d_proton_borked	작동 안 함
 d_reports	플레이어 보고 %1$d건
 d_kind_free	무료 게임
 d_kind_app	프로그램
+d_kind_tool	도구
+d_kind_demo	데모
 d_kind_family	가족에게서 공유됨
 d_protected	%1$d개는 Steam이 보호하여 해제할 수 없습니다
 d_ach_all	전체

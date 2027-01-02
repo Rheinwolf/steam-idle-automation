@@ -8,7 +8,7 @@ up later count as new.
 
 A game is held back while all of this is true:
 
-* it is a bought game (``kind == "game"``, not a free license, tool or extra ID),
+* it is a bought game (not a free license, a demo or an extra ID),
 * it was first seen less than ``days`` ago,
 * it has less than ``hours`` of playtime.
 
@@ -93,7 +93,7 @@ def compute_held(games: Iterable, first_seen: Mapping[int, float], *, days: floa
     """``appid -> held until`` for every bought game that still qualifies for a refund."""
     out: dict[int, float] = {}
     for game in games:
-        if getattr(game, "kind", "game") != "game":
+        if getattr(game, "kind", "game") not in ("game", "app"):
             continue
         until = held_until(first_seen.get(game.appid, 0.0), float(getattr(game, "playtime_minutes", 0) or 0),
                            days=days, hours=hours, now=now)

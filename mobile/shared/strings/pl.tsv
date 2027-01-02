@@ -327,6 +327,8 @@ d_proton_borked	Nie działa
 d_reports	Zgłoszenia graczy: %1$d
 d_kind_free	Darmowa gra
 d_kind_app	Program
+d_kind_tool	Narzędzie
+d_kind_demo	Demo
 d_kind_family	Od twojej rodziny
 d_protected	Chronione przez Steam, nie do odblokowania: %1$d
 d_ach_all	Wszystkie

@@ -413,3 +413,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 4.0.3 | Tourner le téléphone ne fait plus rien perdre | ✅ |
 | 4.0.4 | 404 : nouveautés introuvables | ✅ |
 | 4.0.5 | Le programme ne se fige plus | ✅ |
+| 4.0.6 | Les démos restent dehors et ont leur propre case | ✅ |

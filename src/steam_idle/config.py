@@ -19,7 +19,7 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotat
 from .playlists import PAID_DEFAULTS as _PAID_DEFAULTS, SPLIT_DEFAULTS as _SPLIT_DEFAULTS
 from .stop_all import PARTS as _STOP_PARTS
 
-_BOOM_KINDS = ("game", "free", "app", "extra", "family")      # self_destruct.KINDS, which must not be imported here
+_BOOM_KINDS = ("game", "free", "app", "tool", "extra", "family")      # self_destruct.KINDS, which must not be imported here
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -543,6 +543,7 @@ class Settings:
     rank_history_days: int = 0
     rank_count_free: bool = True
     rank_count_apps: bool = True
+    rank_count_tools: bool = True         # v4.0.6
     rank_count_family: bool = False
     rank_ladder: bool = False
     rank_ladder_area: str = "country"
@@ -717,7 +718,10 @@ class Settings:
     # What counts as "library" (all on by default = really everything)
     include_games: bool = True
     include_free: bool = True       # free licenses (free-to-play, free weekends kept, …)
-    include_apps: bool = True       # installed apps, tools and software found in the Steam folder
+    include_apps: bool = True       # programs (until v4.0.5 tools as well)
+    include_tools: bool = True      # v4.0.6: what Steam calls a tool (dedicated servers, editors, SDKs)
+    include_demos: bool = False     # v4.0.6: demos get playtime, see demo_check.py
+    include_unclear: bool = False   # v4.0.6: titles Steam does not call anything; only counts while demos are off
     include_extra: bool = True      # AppIDs typed in by hand
     extra_appids: list[int] = field(default_factory=list)
     name_filter: str = ""           # only titles whose name contains this text
@@ -824,7 +828,10 @@ class Settings:
     dice_repeat: int = 20                 # the last … suggestions do not come up again, 0-500
     dice_free: bool = True                # free games too
     dice_family: bool = True              # games of the Steam family too
-    dice_other: bool = False              # demos, tools, soundtracks too
+    dice_apps: bool = False               # programs too (v4.0.6, until then together with the next ones)
+    dice_tools: bool = False              # tools too
+    dice_demos: bool = False              # demos too
+    dice_other: bool = False              # soundtracks and the rest too
     dice_unknown: bool = False            # also games Steam or IGDB tells nothing about
     dice_match: str = "all"               # own conditions: all | any
     dice_conds: list = field(default_factory=list)      # own conditions, like in collections_auto_rules
@@ -1183,7 +1190,9 @@ class Settings:
     gone_order: str = "newest"             # newest | name | hours
     gone_elsewhere: bool = True            # ask whether it is still sold in another country
     gone_sure: int = 12                    # counts only when a second look … hours later agrees, 0-72
-    gone_tools: bool = False               # demos, test versions and tools as well
+    gone_apps: bool = False                # programs as well (v4.0.6, until then together with the next ones)
+    gone_tools: bool = False               # tools as well
+    gone_demos: bool = False               # demos and test versions as well
     gone_family: bool = False              # games borrowed from the Steam family as well
     gone_skip: list[int] = field(default_factory=list)      # leave these games out
     gone_batch: int = 200                  # games per question, 20-200
@@ -1222,7 +1231,9 @@ class Settings:
     players_days: int = 14                 # usual is the middle of the last … days, 3-60
     players_sure: int = 3                  # counts only when a second look … hours later agrees, 0-72
     players_played: bool = False           # only games that were played
-    players_tools: bool = False            # demos, test versions and tools as well
+    players_apps: bool = False             # programs as well (v4.0.6, until then together with the next ones)
+    players_tools: bool = False            # tools as well
+    players_demos: bool = False            # demos as well
     players_family: bool = True            # games borrowed from the Steam family as well
     players_skip: list[int] = field(default_factory=list)   # leave these games out
     players_batch: int = 200               # games per look, 20-2000; the next ones follow 15 minutes later
@@ -2307,6 +2318,17 @@ def _migrate_steam_check(settings: Settings, data: dict) -> None:
         settings.sc_probes = [*settings.sc_probes, "mods"]
 
 
+def _migrate_kinds(settings: Settings, data: dict) -> None:
+    """v4.0.6: tools have a choice of their own. Whoever had "apps and tools" off, or out of the self-destruction, keeps both so."""
+    if "include_tools" in data or not data:
+        return
+    settings.include_tools, settings.rank_count_tools = settings.include_apps, settings.rank_count_apps
+    settings.dice_apps = settings.dice_tools = settings.dice_other          # demos have to be ticked on purpose
+    settings.gone_apps, settings.players_apps = settings.gone_tools, settings.players_tools
+    if "boom_kinds" in data and isinstance(settings.boom_kinds, list) and "app" in settings.boom_kinds and "tool" not in settings.boom_kinds:
+        settings.boom_kinds = [*settings.boom_kinds, "tool"]
+
+
 def _migrate_free_window(settings: Settings, data: dict) -> None:
     """Existing installs (config written before v0.6.0) keep the old 50-per-hour assumption.
 
@@ -2343,6 +2365,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
     _migrate_steam_check(settings, data)
+    _migrate_kinds(settings, data)
     from . import setup_guide
     setup_guide.normalize(settings, data)
     from . import limit_watch

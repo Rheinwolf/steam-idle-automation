@@ -413,3 +413,4 @@ Fiecare versiune cu ce a adus. Detaliile sunt în [jurnalul modificărilor](CHAN
 | 4.0.3 | Rotirea telefonului nu mai pierde nimic | ✅ |
 | 4.0.4 | 404: noutățile nu au fost găsite | ✅ |
 | 4.0.5 | Programul nu se mai blochează | ✅ |
+| 4.0.6 | Demo-urile rămân afară și au propria bifă | ✅ |

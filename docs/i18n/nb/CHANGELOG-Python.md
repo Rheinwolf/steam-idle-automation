@@ -4,6 +4,14 @@
 
 En versjon som mangler her, inneholder ingen endringer i dette programmet.
 
+## [4.0.6] – 2027-01-02
+
+### Lagt til – Demoer blir utenfor og har sin egen avkrysningsboks
+- **Apper, verktøy og demoer hver for seg:** overalt der de før ble valgt sammen, har hver nå sin egen boks. Demoer er av som standard, og en liten merknad dukker opp når noe slår dem på.
+- **En ekte sjekk:** Steams egne data sier hva som er en demo, ikke navnet. Så lenge demoer er av, får ingen spilletid, uansett hvordan den ville blitt startet. Titler Steam ikke plasserer, venter også, og du ser hvor mange det er.
+- **Gratispakker:** hver pakke sjekkes for demoer før den legges til.
+- **Tester:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Rettet – Programmet fryser ikke lenger

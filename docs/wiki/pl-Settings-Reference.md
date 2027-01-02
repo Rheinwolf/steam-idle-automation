@@ -179,7 +179,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `dice_weight` | `equal` | W co dziś zagram? – Wypada częściej: `equal` = wszystkie równo, `new` = mało grane, `reviews` = dobrze oceniane, `short` = szybkie do ukończenia, `forgotten` = dawno niegrane |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | W co dziś zagram? – „Nigdy naprawdę niegrane” do … godzin [0–100] / „Zapomniane” po … dniach bez grania [1–3650] / Nie powtarzaj ostatnich … propozycji [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | wł. / wł. / wł. | W co dziś zagram? – Licz tylko prawdziwe granie: odejmij czas nabity przez tę aplikację / Także darmowe gry / Także gry z rodziny Steam |
-| `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wł. | W co dziś zagram? – Także dema, narzędzia i ścieżki dźwiękowe / Także gry bez pełnych danych / Animuj toczenie kostki |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | wył. / wył. / wył. / wył. / wył. / wł. | W co dziś zagram? – Także programy / Także narzędzia / Także dema / Także ścieżki dźwiękowe i inne dodatki / Także gry bez pełnych danych / Animuj toczenie kostki |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Kalkulator pościgu – Moje godziny dziennie (3.0.8): `nonstop` = całą dobę, `weeks` = jak w ostatnich dwóch tygodniach, `own` = własna liczba [1–24] |
 | `chase_lead` | 1 | Kalkulator pościgu – Tyle godzin przewagi liczy się jako wyprzedzenie |
 | `chase_still` / `chase_same` / `chase_nonstop` | wł. / wł. / wł. | Kalkulator pościgu – Pokaż te przypadki: Jeśli przestanie / Jeśli gra jak dotąd / Jeśli gra całą dobę |
@@ -241,7 +241,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | wł. | co liczy się do biblioteki |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | wł. | co liczy się do biblioteki |
+| `include_demos` | wył. | Wersje demo. Wyłączone: żadne demo nie dostaje czasu gry, niezależnie od sposobu uruchomienia. To Steam mówi, co jest demem, a nie nazwa. (4.0.6) |
+| `include_unclear` | wył. | Tytuły, których Steam nie określa. Steam nie mówi, czy to dema. Dopóki to jest wyłączone, nie dostają czasu gry. (4.0.6) |
 | `extra_appids` | puste | ręcznie dodane AppID |
 | `excluded` | gry z anty-cheatem | nigdy nie uruchamiane |
 | `hidden_games` | `[]` | Ukryte gry (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_history_days` | 0 | Przechowuj zmierzoną historię przez … dni. 0 = na zawsze. Historia to jedna liczba na godzinę, później jedna na dzień. |
 | `rank_count_free` | wł. | Licz darmowe gry |
 | `rank_count_apps` | wł. | Licz programy |
+| `rank_count_tools` | wł. | Licz narzędzia (4.0.6) |
 | `rank_count_family` | wył. | Licz pożyczone gry rodzinne |
 | `rank_paid_unsold` | wył. | Licz gry, których już się nie sprzedaje, jako płatne (2.4.9) |
 | `rank_ladder` | wył. | Pytaj Steam Ladder o moje miejsce. Wysyła twój identyfikator Steam i klucz do steamladder.com, nic więcej. Wszystko powyżej działa też bez tego. (2.1.2) |
@@ -739,7 +742,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `gone_order` | `newest` | Już nie do kupienia – Kolejność listy: `newest` = Najpierw ostatnio zniknięte / `name` = Według nazwy / `hours` = Najpierw najczęściej grane (3.4.7) |
 | `gone_wishes` | wył. | Już nie do kupienia – Obserwuj też moją listę życzeń. Tego, co stamtąd zniknie, nie kupisz już na Steam. Takie gry mają na liście serce. (3.4.7) |
 | `gone_elsewhere` | wł. | Już nie do kupienia – Sprawdzaj, czy jest jeszcze sprzedawana w innym kraju. Pyta o brakujące gry sklep w USA (w USA brytyjski). To, co jest tam w sprzedaży, ma na liście opis "nie w twoim kraju". Twój kraj to ten ustawiony przy liście życzeń. (3.4.7) |
-| `gone_tools` | wył. | Już nie do kupienia – Pokazuj też dema, wersje testowe i narzędzia. Nigdy nie były sprzedawane osobno. Gdy strony już nie ma, tylko nazwa mówi, co to było, na przykład "Playtest" lub "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | wył. / wył. | Już nie do kupienia – Także programy / Także narzędzia (4.0.6) |
+| `gone_demos` | wył. | Już nie do kupienia – Także dema i wersje testowe. Nigdy nie były sprzedawane osobno. Gdy strony już nie ma, tylko nazwa mówi, co to było, na przykład "Playtest" lub "Demo". (4.0.6) |
 | `gone_family` | wył. | Już nie do kupienia – Licz gry pożyczone z rodziny Steam (3.4.7) |
 | `gone_sure` | 12 | Już nie do kupienia – Licz dopiero, gdy po … godzinach nadal jej brak [0–72]. Sklep Steam miewa gorsze dni. 0 = liczy się pierwsze sprawdzenie. (3.4.7) |
 | `gone_hours` | 24 | Już nie do kupienia – Sprawdzaj co … godzin [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `players_days` | 14 | Liczba graczy – Zwykle to mediana z ostatnich … dni [3–60]. Program potrzebuje trzech własnych dni, zanim powie, co jest zwykłe dla gry. (3.5.2) |
 | `players_sure` | 3 | Liczba graczy – Liczy się dopiero, gdy po … godzinach nadal tak jest [0–72]. O czwartej nad ranem każda gra jest cicha. 0 = liczy się pierwsze spojrzenie. (3.5.2) |
 | `players_played` | wył. | Liczba graczy – Tylko gry z moimi godzinami (3.5.2) |
-| `players_tools` | wył. | Liczba graczy – Także dema, wersje testowe i narzędzia (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | wył. / wył. / wył. | Liczba graczy – Także programy / Także narzędzia / Także dema (4.0.6) |
 | `players_family` | wł. | Liczba graczy – Licz gry pożyczone z rodziny Steam (3.5.2) |
 | `players_skip` | `[]` | Liczba graczy – Pomijaj te gry. AppID oddzielone przecinkami. Nie liczą się ani na liście, ani w sumach. (3.5.2) |
 | `players_batch` | 200 | Liczba graczy – Gier na jedno sprawdzenie [20–2000]. Automatyczne sprawdzenie pyta o tyle gier, następne idą 15 minut później. Przycisk pyta o wszystkie. (3.5.2) |
@@ -1035,7 +1039,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `boom_real_pause` | 5.0 | Tryb samozniszczenia – Prawdziwe gry: przerwa między dwiema (sekundy) (3.0.2) |
 | `boom_real_max` | 0 | Tryb samozniszczenia – Prawdziwe gry: najwyżej (0 = wszystkie) (3.0.2) |
 | `boom_real_grace` | 10 | Tryb samozniszczenia – Prawdziwe gry: czas na samodzielne zamknięcie (sekundy) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Tryb samozniszczenia – Co się uruchamia (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Tryb samozniszczenia – Co się uruchamia (2.6.6) |
 | `boom_excluded` | off | Tryb samozniszczenia – Uruchamiaj też wykluczone gry (2.6.6) |
 | `boom_wave` | 10 | Tryb samozniszczenia – Gier na falę (2.6.6) |
 | `boom_wave_pause` | 1.0 | Tryb samozniszczenia – Przerwa między falami (sekundy) (2.6.6) |

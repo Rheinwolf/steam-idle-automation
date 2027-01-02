@@ -16,7 +16,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import ach_sets, config as cfg, dlc_sets, env_paths, licence, net_watch
+from . import ach_sets, config as cfg, demo_check, dlc_sets, env_paths, licence, net_watch
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .give_way import breathe
 
@@ -27,10 +27,19 @@ TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchiev
 # Where a title comes from
 KIND_GAME = "game"    # owned game (Web API or local Steam license)
 KIND_FREE = "free"    # free license (Web API include_free_sub or local FreeOnDemand license)
-KIND_APP = "app"      # app, tool or software (local Steam library or installed manifest)
+KIND_APP = "app"      # program (local Steam library or installed manifest)
+KIND_TOOL = "tool"    # v4.0.6: what Steam calls a tool (dedicated servers, editors, SDKs)
+KIND_DEMO = "demo"    # v4.0.6: a demo by Steam's own word, see demo_check.py
 KIND_EXTRA = "extra"  # AppID typed in by hand
 KIND_FAMILY = "family"  # v1.6.9: borrowed from the Steam family (family.py)
-KINDS = (KIND_GAME, KIND_FREE, KIND_APP, KIND_FAMILY, KIND_EXTRA)
+KINDS = (KIND_GAME, KIND_FREE, KIND_APP, KIND_TOOL, KIND_DEMO, KIND_FAMILY, KIND_EXTRA)
+NO_GAMES = frozenset({KIND_APP, KIND_TOOL, KIND_DEMO})     # left out wherever only games are meant
+
+
+def wanted_kind(kind: str, options: Mapping[str, Any], prefix: str) -> bool:
+    """v4.0.6: programs, tools and demos have a switch each (``gone_apps``, ``gone_tools``, ``gone_demos``); everything else may stay."""
+    return kind not in NO_GAMES or bool(options[f"{prefix}_{kind}s"])
+
 
 # Steam's own helpers that are installed like apps but are no titles to idle
 SYSTEM_APPIDS = {228980, 1070560, 1391110, 1628350, 1493710, 1826330, 2180100, 2230260, 961940, 1420170}
@@ -50,7 +59,7 @@ _SHARD_BLOB_SKIP = 20        # every app blob starts with a 20-byte SHA-1, then 
 _PKGINFO_V27 = 0x06565527
 _PKGINFO_V28 = 0x06565528
 _BILLING_FREE_ON_DEMAND = 12
-_PLAYABLE_TYPES = {"game", "application", "tool"}
+_PLAYABLE_TYPES = {"game", "application", "tool", "demo"}
 
 
 class LibraryError(RuntimeError):
@@ -734,15 +743,17 @@ def _local_app_blocks(text: str) -> Iterable[tuple[int, str]]:
                 cur_id = int(val) if val.isdigit() else None
 
 
-def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list[Game], dict[int, int], dict[int, str]]:
+def local_steam_library(steam: Optional[Path], steam_id: str = "", types: Optional[dict[int, str]] = None) -> tuple[list[Game], dict[int, int], dict[int, str]]:
     """Build titles from the local Steam client cache (packages + appinfo + local playtimes).
 
     Catches everything Steam's Web API omits: unplayed or low-playtime free-to-play
-    licenses, mods, software/tools and titles missing from ``GetOwnedGames``.
+    licenses, mods, software/tools and titles missing from ``GetOwnedGames``. ``types`` (v4.0.6) learns what Steam calls each app.
     """
     if steam is None:
         return [], {}, {}
     appinfo = read_appinfo(steam)
+    if types is not None:
+        types.update({aid: info["type"] for aid, info in appinfo.items() if info["type"]})
     weekends: dict[int, float] = {}
     packages = read_packageinfo(steam, weekends)
     licence.set_library(cfg.DATA_DIR, steam_id, set(packages) - set(weekends), weekends)
@@ -764,7 +775,9 @@ def local_steam_library(steam: Optional[Path], steam_id: str = "") -> tuple[list
         if SYSTEM_NAME.search(name):
             continue
         if info["type"] in ("application", "tool"):
-            kind = KIND_APP
+            kind = KIND_APP if info["type"] == "application" else KIND_TOOL
+        elif info["type"] == "demo":
+            kind = KIND_DEMO
         else:
             billings = packages.get(appid)
             is_free_license = info["free"] or not billings or billings == {_BILLING_FREE_ON_DEMAND}
@@ -1092,18 +1105,20 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
             )
         log("Local Steam mode (no API key): loading library directly from the local Steam client.")
 
+    types: dict[int, str] = {}
     if steam is None:
         log("Steam folder not found – local library cache and installed apps are skipped.")
         local, local_playtimes, extra_names, installed = [], {}, {}, []
     else:
         t_loc = time.monotonic()
-        local, local_playtimes, extra_names = local_steam_library(steam, effective_sid)
+        local, local_playtimes, extra_names = local_steam_library(steam, effective_sid, types)
         installed = installed_apps(steam)
         dlog_debug("lib", f"Local Steam scan: local_games={len(local)} playtimes={len(local_playtimes)} names={len(extra_names)} installed={len(installed)} in {(time.monotonic() - t_loc) * 1000:.0f}ms")
     merged = merge_library(owned, free, installed, extra_ids, local=local,
                            local_playtimes=local_playtimes, extra_names=extra_names)
     if family is not None:
         merged = family(effective_sid, merged, {g.appid for g in (*owned, *free)})
+    merged = demo_check.classify(merged, types, cfg.DATA_DIR)
     protected = read_protected_counts(steam)
     if protected:
         merged = [replace(g, achievements_protected=protected[g.appid]) if g.appid in protected else g

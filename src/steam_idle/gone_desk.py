@@ -13,7 +13,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import config as cfg, gone_games as gg, hidden_games, kept, wishlist
 from .debug_log import dlog_warn
 from .give_way import breathe
-from .library import KIND_APP, KIND_FAMILY
+from .library import KIND_FAMILY, wanted_kind
 
 LOOK_SECONDS = 30.0         # how often to ask whether something is due
 FIRST_SECONDS = 210.0       # the start of the program has more important things to do
@@ -255,7 +255,7 @@ class GoneDesk:
     def _library(self, o: Mapping[str, Any]) -> dict[int, Any]:
         """The games to ask about."""
         return {g.appid: g for g in self._games() or () if g.appid > 0
-                and (o["gone_tools"] or g.kind != KIND_APP) and (o["gone_family"] or g.kind != KIND_FAMILY)}
+                and wanted_kind(g.kind, o, "gone") and (o["gone_family"] or g.kind != KIND_FAMILY)}
 
     def _begin(self, manual: bool) -> None:
         s, o = dataclasses.replace(self._settings()), self.options

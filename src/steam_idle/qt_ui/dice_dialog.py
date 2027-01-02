@@ -240,6 +240,13 @@ class DiceDialog(ToolDialog):
             box.changed.connect(lambda on, k=key: self._set(k, on))
             self.boxes[key] = box
             more.lay.addWidget(box)
+            if key == "dice_demos":             # v4.0.6: a demo that is really played counts for Steam
+                note = CaptionLabel(t("demo_warn_dice"), more.body)
+                note.setWordWrap(True)
+                note.setTextColor("#b3261e", "#ff9c94")
+                note.setVisible(bool(opts[key]))
+                box.changed.connect(note.setVisible)
+                more.lay.addWidget(note)
         self.own_btn, self.never_btn, self.forget_btn = (PushButton("", more.body) for _i in range(3))
         for btn, fn in ((self.own_btn, self.edit_conds), (self.never_btn, self.edit_never), (self.forget_btn, self.forget)):
             btn.clicked.connect(lambda _c=False, f=fn: f())

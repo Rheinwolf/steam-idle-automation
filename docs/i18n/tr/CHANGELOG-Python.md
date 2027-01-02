@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.6] – 2027-01-02
+
+### Yeni – Demolar dışarıda kalıyor ve kendi kutuları var
+- **Uygulamalar, araçlar ve demolar ayrı ayrı:** eskiden birlikte seçildikleri her yerde artık her birinin kendi kutusu var. Demolar varsayılan olarak kapalı; bir şey onları açarsa küçük bir not görünür.
+- **Gerçek bir kontrol:** neyin demo olduğunu adı değil, Steam’in kendi verileri söyler. Demolar kapalıyken, nasıl başlatılırsa başlatılsın hiçbiri oynama süresi almaz. Steam’in tanımlamadığı ürünler de bekler ve kaç tane olduklarını görürsünüz.
+- **Ücretsiz paketler:** her paket eklenmeden önce demo olup olmadığı kontrol edilir.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Düzeltildi – Program artık donmuyor

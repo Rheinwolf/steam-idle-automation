@@ -4,6 +4,14 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [4.0.6] – 2027-01-02
+
+### Tillagt – Demon stannar utanför och har en egen kryssruta
+- **Appar, verktyg och demon var för sig:** överallt där de förr valdes tillsammans har var och en nu sin egen ruta. Demon är avstängda från början, och en liten notis visas när något slår på dem.
+- **En riktig kontroll:** Steams egna data säger vad som är en demo, inte namnet. Så länge demon är avstängda får ingen speltid, hur den än skulle startas. Titlar som Steam inte klassar väntar också, och du ser hur många de är.
+- **Gratispaket:** varje paket kontrolleras om det är en demo innan det läggs till.
+- **Tester:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Rättat – Programmet hänger sig inte längre

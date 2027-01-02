@@ -179,7 +179,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `dice_weight` | `equal` | O que eu jogo hoje? – Sai com mais frequência: `equal` = todos por igual, `new` = pouco jogados, `reviews` = bem avaliados, `short` = rápidos de concluir, `forgotten` = parados há muito tempo |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | O que eu jogo hoje? – “Nunca jogado de verdade” até … horas [0–100] / “Esquecido” após … dias sem jogar [1–3650] / Não repetir as últimas … sugestões [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | sim / sim / sim | O que eu jogo hoje? – Contar só o jogo de verdade: descontar o tempo acumulado por este app / Também jogos gratuitos / Também jogos da família Steam |
-| `dice_other` / `dice_unknown` / `dice_animate` | não / não / sim | O que eu jogo hoje? – Também demos, ferramentas e trilhas sonoras / Também jogos sem dados / Fazer o dado girar |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | não / não / não / não / não / sim | O que eu jogo hoje? – Também programas / Também ferramentas / Também demos / Também trilhas sonoras e outros extras / Também jogos sem dados / Fazer o dado girar |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Calculadora de ultrapassagem – Minhas horas por dia (3.0.8): `nonstop` = 24 horas por dia, `weeks` = como nas últimas duas semanas, `own` = número próprio [1–24] |
 | `chase_lead` | 1 | Calculadora de ultrapassagem – Horas de vantagem que contam como ultrapassado |
 | `chase_still` / `chase_same` / `chase_nonstop` | sim / sim / sim | Calculadora de ultrapassagem – Mostrar estes casos: Se ele parar / Se continuar assim / Se jogar 24 h por dia |
@@ -241,7 +241,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 ## Biblioteca
 | Chave | Padrão | Significado |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | sim | o que conta como biblioteca |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | sim | o que conta como biblioteca |
+| `include_demos` | não | Demos. Desligado: nenhuma demo recebe tempo de jogo, seja como for iniciada. Quem diz o que é uma demo é o próprio Steam, não o nome. (4.0.6) |
+| `include_unclear` | não | Títulos que o Steam não classifica. O Steam não diz se são demos. Enquanto isto estiver desligado, eles não recebem tempo de jogo. (4.0.6) |
 | `extra_appids` | vazio | AppIDs adicionados à mão |
 | `excluded` | jogos com anti-cheat | nunca abertos |
 | `hidden_games` | `[]` | Jogos ocultos (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `rank_history_days` | 0 | Guardar o histórico medido por … dias. 0 = para sempre. O histórico é um número por hora, depois um por dia. |
 | `rank_count_free` | sim | Contar jogos gratuitos |
 | `rank_count_apps` | sim | Contar programas |
+| `rank_count_tools` | sim | Contar ferramentas (4.0.6) |
 | `rank_count_family` | não | Contar jogos emprestados da família |
 | `rank_paid_unsold` | não | Contar como pagos os jogos que não são mais vendidos (2.4.9) |
 | `rank_ladder` | não | Perguntar minha posição ao Steam Ladder. Envia seu ID Steam e sua chave para steamladder.com, nada mais. Tudo acima funciona sem isso. (2.1.2) |
@@ -739,7 +742,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `gone_order` | `newest` | Fora de venda – Ordem da lista: `newest` = Primeiro os que sumiram por último / `name` = Por nome / `hours` = Primeiro os mais jogados (3.4.7) |
 | `gone_wishes` | não | Fora de venda – Vigiar também minha lista de desejos. O que some de lá você não consegue mais comprar na Steam. Esses jogos têm um coração na lista. (3.4.7) |
 | `gone_elsewhere` | sim | Fora de venda – Verificar se ainda é vendido em outro país. Pergunta à loja dos EUA (nos EUA, à britânica) sobre os jogos que faltam. O que é vendido lá aparece como "não no seu país". Seu país é o definido para a lista de desejos. (3.4.7) |
-| `gone_tools` | não | Fora de venda – Mostrar também demos, versões de teste e ferramentas. Nunca foram vendidos sozinhos. Quando a página some, só o nome diz o que era, por exemplo "Playtest" ou "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | não / não | Fora de venda – Também programas / Também ferramentas (4.0.6) |
+| `gone_demos` | não | Fora de venda – Também demos e versões de teste. Nunca foram vendidos sozinhos. Quando a página some, só o nome diz o que era, por exemplo "Playtest" ou "Demo". (4.0.6) |
 | `gone_family` | não | Fora de venda – Contar jogos emprestados da família Steam (3.4.7) |
 | `gone_sure` | 12 | Fora de venda – Verificar de novo após … horas antes de contar [0–72]. A loja da Steam tem um dia ruim de vez em quando. 0 = vale a primeira verificação. (3.4.7) |
 | `gone_hours` | 24 | Fora de venda – Verificar a cada … horas [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `players_days` | 14 | Número de jogadores – Habitual é a mediana dos últimos … dias [3–60]. O programa precisa de três dias próprios antes de poder dizer o que é habitual em um jogo. (3.5.2) |
 | `players_sure` | 3 | Número de jogadores – Só conta se continuar assim após … horas [0–72]. Às quatro da manhã todo jogo está calmo. 0 = a primeira olhada já conta. (3.5.2) |
 | `players_played` | não | Número de jogadores – Só jogos que já joguei (3.5.2) |
-| `players_tools` | não | Número de jogadores – Também demos, versões de teste e ferramentas (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | não / não / não | Número de jogadores – Também programas / Também ferramentas / Também demos (4.0.6) |
 | `players_family` | sim | Número de jogadores – Contar jogos emprestados da família Steam (3.5.2) |
 | `players_skip` | `[]` | Número de jogadores – Deixar de fora estes jogos. AppIDs separados por vírgulas. Não contam nem na lista nem nas somas. (3.5.2) |
 | `players_batch` | 200 | Número de jogadores – Jogos por verificação [20–2000]. Uma verificação automática pergunta por essa quantidade de jogos, os próximos vêm 15 minutos depois. O botão pergunta por todos. (3.5.2) |
@@ -1035,7 +1039,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `boom_real_pause` | 5.0 | Modo autodestruição – Jogos reais: pausa entre dois (segundos) (3.0.2) |
 | `boom_real_max` | 0 | Modo autodestruição – Jogos reais: no máximo (0 = todos) (3.0.2) |
 | `boom_real_grace` | 10 | Modo autodestruição – Jogos reais: tempo para fechar sozinhos (segundos) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Modo autodestruição – O que inicia (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Modo autodestruição – O que inicia (2.6.6) |
 | `boom_excluded` | off | Modo autodestruição – Iniciar também jogos excluídos (2.6.6) |
 | `boom_wave` | 10 | Modo autodestruição – Jogos por onda (2.6.6) |
 | `boom_wave_pause` | 1.0 | Modo autodestruição – Pausa entre ondas (segundos) (2.6.6) |

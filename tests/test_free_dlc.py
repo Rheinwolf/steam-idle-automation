@@ -200,6 +200,7 @@ class EngineTests(FreeEngineCase):
 
     def setUp(self) -> None:
         super().setUp()
+        self.patch(fc.demo_check, "package_verdict", lambda *_a: fc.demo_check.NOT_DEMO)      # no test asks the real Steam
         patcher = mock.patch.dict("os.environ", {"STEAM_IDLE_NO_STREAM": ""})
         patcher.start()
         self.addCleanup(patcher.stop)

@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.0.6] – 2027-01-02
+
+### Added – Demos stay out, and have a box of their own
+- **Apps, tools and demos separately:** each has its own box now, wherever they used to be chosen together. Demos are off by default, and a small note appears when something switches them on.
+- **A real check:** Steam's own data says what is a demo, not the name. While demos are off, none gets playtime, however it would be started. Titles Steam does not identify wait as well, and you see how many there are.
+- **Free packages:** every package is checked for demos before it is added.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Fixed – The program no longer freezes

@@ -4,6 +4,14 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [4.0.6] – 2027-01-02
+
+### Ditambah – Demo kekal di luar dan ada kotak sendiri
+- **Aplikasi, alat dan demo berasingan:** di semua tempat yang dahulunya dipilih bersama, kini setiap satu ada kotak sendiri. Demo dimatikan secara lalai, dan nota kecil muncul apabila sesuatu menghidupkannya.
+- **Semakan sebenar:** data Steam sendiri yang menyatakan apa itu demo, bukan namanya. Selagi demo dimatikan, tiada satu pun mendapat masa bermain, walau bagaimana pun ia dimulakan. Tajuk yang tidak dinyatakan Steam juga menunggu, dan anda nampak bilangannya.
+- **Pakej percuma:** setiap pakej disemak sama ada demo sebelum ditambah.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Dibaiki – Program tidak lagi tersekat

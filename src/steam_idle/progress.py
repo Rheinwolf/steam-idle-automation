@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
-from . import dlc_sets, family, hidden_games, licence, plans, playlists
+from . import demo_check, dlc_sets, family, hidden_games, licence, plans, playlists
 from .config import Settings
 from .give_way import breathe
 from .library import Game
@@ -213,7 +213,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         else:
             fraction = job.fraction if job else 0.0
         why = family.held(game.appid) if job is None and game.appid not in pending else ""
-        if why == licence.NO_LICENCE and fraction >= 1.0:
+        if why in (licence.NO_LICENCE, demo_check.HOLD_UNCLEAR) and fraction >= 1.0:
             why = ""  # already done: the missing licence changes nothing
         if why or not passes_filter(game, settings) or (job is None and only is not None and game.appid not in only) \
                 or (job is None and lacks_price(game, settings)):
@@ -325,7 +325,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
 
         why = family.held(game.appid, True) if job is None and game.appid not in pending_pos else ""
         no_licence = why == licence.NO_LICENCE
-        if no_licence and (is_complete or not has_ach):
+        if (no_licence or why == demo_check.HOLD_UNCLEAR) and (is_complete or not has_ach):
             why = ""
         if (why and not no_licence) or not passes_filter(game, settings):
             state = ROW_FILTERED

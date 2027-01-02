@@ -413,3 +413,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 4.0.3 | Girando il telefono non si perde più nulla | ✅ |
 | 4.0.4 | 404: novità non trovate | ✅ |
 | 4.0.5 | Il programma non si blocca più | ✅ |
+| 4.0.6 | Le demo restano fuori e hanno una casella tutta loro | ✅ |

@@ -712,7 +712,7 @@ class Compiled:
         self.stages = [Stage(i, b, base, excluded) for i, b in enumerate(plan["blocks"])]
         self._sides = pl.groups() or {}
         self._unknown = plan["unknown"]
-        self._kinds = {"game": base.include_games, "free": base.include_free, "app": base.include_apps, "extra": base.include_extra,
+        self._kinds = {"game": base.include_games, "free": base.include_free, "app": base.include_apps, "tool": base.include_tools, "demo": base.include_demos, "extra": base.include_extra,
                        "family": base.include_family}
         self._needle = str(base.name_filter or "").strip().lower()
         places = [s.parallel for s in self.stages]
@@ -919,7 +919,7 @@ def compiled(base: Any) -> Optional[Compiled]:
     if not ident:
         return None
     objects = (base, base.plans, base.playlists, base.excluded, base.hidden_games, pl.groups(), _done)
-    values = (ident, len(base.excluded), len(base.hidden_games), base.hide_alone, base.max_parallel, base.name_filter, base.include_games, base.include_free, base.include_apps,
+    values = (ident, len(base.excluded), len(base.hidden_games), base.hide_alone, base.max_parallel, base.name_filter, base.include_games, base.include_free, base.include_apps, base.include_tools, base.include_demos,
               base.include_extra, base.include_family, len(_done), base.target_mode, base.skip_above_hours, base.hours_per_game, _change)
     kept = _kept
     if kept is not None and kept[1] == values and all(a is b for a, b in zip(kept[0], objects)) \
