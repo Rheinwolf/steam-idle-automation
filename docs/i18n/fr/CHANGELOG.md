@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Nouveau – Steam Ladder : une option pour les mécènes, et le classement complet
+- **Mécène de Steam Ladder ?** Votre profil y est alors de toute façon actualisé toutes les heures. Avec la nouvelle option, l’application ne le déclenche plus, elle charge seulement les chiffres.
+- **Un bouton rien que pour charger :** « Recharger le classement » récupère les chiffres actuels et rien d’autre, dans le programme PC et dans les deux applications mobiles.
+- **Le classement complet dans une fenêtre :** le programme PC montre tous les noms fournis par Steam Ladder, avec les heures, l’écart avec vous et les heures par jour, et une recherche. Le nombre de noms dépend de Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corrigé – Tourner le téléphone ne fait plus rien perdre

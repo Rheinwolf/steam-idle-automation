@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Novo – Steam Ladder: uma opção para apoiadores e o ranking completo
+- **Apoiador do Steam Ladder?** Então seu perfil já é atualizado lá a cada hora. Com a nova opção, o aplicativo não aciona mais isso, só carrega os números.
+- **Um botão só para carregar:** “Recarregar o ranking” busca os números atuais e nada mais, no programa de PC e nos dois aplicativos de celular.
+- **O ranking completo em uma janela:** o programa de PC mostra todos os nomes que o Steam Ladder fornece, com horas, distância até você e horas por dia, e com busca. Quantos nomes chegam, quem decide é o Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corrigido – Girar o celular não apaga mais nada

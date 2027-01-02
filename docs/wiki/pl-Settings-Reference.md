@@ -393,6 +393,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `rank_ladder_area` | `country` | Pokaż rywali: `country` = z mojego kraju / `region` = z mojego regionu (3.0.0) / `world` = z całego świata |
 | `rank_ladder_minutes` | 10 | Wczytuj liczby ze Steam Ladder ponownie co … minut. 0 = tylko przyciskiem. (3.0.0) |
 | `rank_ladder_rows` | 5 | Ilu rywali pokazać |
+| `rank_ladder_patron` | wył. | Jestem patronem Steam Ladder. Steam Ladder sam aktualizuje wtedy twój profil co godzinę. Aplikacja już tego nie wywołuje, tylko wczytuje liczby. (4.0.7) |
 | `rank_ladder_refresh` | wł. | Przed zapytaniem każ Steam Ladder ponownie odczytać mój profil. Bez tego twoje miejsce może opierać się na starych godzinach. Najwyżej co 4 godziny. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Każ ponownie odczytać moje godziny co … godz. O stałych porach, liczonych od północy. 4 = o 0, 4, 8, 12, 16 i 20. Gdy Steam Ladder odmówi, aplikacja próbuje ponownie co minutę. (3.0.0) |
 | `rank_places` | wł. | Pokazuj następne miejsca, także daleko poniżej pierwszej setki (2.9.2) |

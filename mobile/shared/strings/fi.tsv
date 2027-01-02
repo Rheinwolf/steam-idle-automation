@@ -927,25 +927,6 @@ fleet_add_minutes	Voimassa (minuuttia)
 fleet_add_count	Montako puhelinta se päästää sisään
 fleet_add_go	Tee QR-koodi
 fleet_add_send	Lähetä linkki
-d_places	Seuraavat sijat
-d_place_up	▲ %1$s alkaen %2$s
-d_place_down	▼ %1$s alkaen %2$s
-d_place_same	ennallaan alkaen %1$s
-d_place_estimated	Arvioitu sijoituksestasi, tunneistasi ja kärjen pelaajista. Heti kun olet noussut yhden päivän ajan, lasketaan todellinen nousu.
-d_place_measured	Laskettu todellisesta noususta alkaen %1$s.
-d_area_country	Maa
-d_area_region	Alue
-d_area_world	Maailma
-d_rank_ladder	Steam Ladder %1$s: se tuntee tunneistasi %2$s.
-d_ladder_ask	Kysy Steam Ladderilta uudelleen
-d_ladder_fresh	Steam Ladder lukee tuntisi uudelleen klo %1$s alkaen.
-d_ladder_wait	Voit kysyä uudelleen klo %1$s.
-d_ladder_asking	Kysytään Steam Ladderilta …
-d_ladder_limit	Raja: %1$s / %2$s pyyntöä viimeisen tunnin aikana.
-d_ladder_key	Steam Ladder ei hyväksy avainta.
-d_ladder_unknown	Steam Ladder ei tunne tätä profiilia. Avaa se kerran osoitteessa steamladder.com.
-d_ladder_throttled	Steam Ladder pyytää taukoa. Sovellus yrittää myöhemmin uudelleen.
-d_ladder_network	Steam Ladderia ei juuri nyt tavoiteta.
 boom_name	Itsetuhotila
 boom_warning	VAROITUS! Tämä tila käynnistää KOKO KIRJASTOSI YHTÄ AIKAA!! (Sinulla: %1$s sovellusta)
 boom_warning_real	VAROITUS! Tämä tila KÄYNNISTÄÄ OIKEASTI KAIKKI ASENNETUT PELIT, KAIKKI YHTÄ AIKAA!! (Sinulla: %1$s peliä)
@@ -1931,3 +1912,23 @@ ng_me	minä
 dialect	Murre
 dialects	Murteet
 dialects_hint	Vähän hupia siinä sivussa. Ohjelma ei koskaan ehdota niitä itse.
+d_places	Seuraavat sijat
+d_place_up	▲ %1$s alkaen %2$s
+d_place_down	▼ %1$s alkaen %2$s
+d_place_same	ennallaan alkaen %1$s
+d_place_estimated	Arvioitu sijoituksestasi, tunneistasi ja kärjen pelaajista. Heti kun olet noussut yhden päivän ajan, lasketaan todellinen nousu.
+d_place_measured	Laskettu todellisesta noususta alkaen %1$s.
+d_area_country	Maa
+d_area_region	Alue
+d_area_world	Maailma
+d_rank_ladder	Steam Ladder %1$s: se tuntee tunneistasi %2$s.
+d_ladder_ask	Kysy Steam Ladderilta uudelleen
+d_ladder_load	Lataa rankinglista uudelleen
+d_ladder_fresh	Steam Ladder lukee tuntisi uudelleen klo %1$s alkaen.
+d_ladder_wait	Voit kysyä uudelleen klo %1$s.
+d_ladder_asking	Kysytään Steam Ladderilta …
+d_ladder_limit	Raja: %1$s / %2$s pyyntöä viimeisen tunnin aikana.
+d_ladder_key	Steam Ladder ei hyväksy avainta.
+d_ladder_unknown	Steam Ladder ei tunne tätä profiilia. Avaa se kerran osoitteessa steamladder.com.
+d_ladder_throttled	Steam Ladder pyytää taukoa. Sovellus yrittää myöhemmin uudelleen.
+d_ladder_network	Steam Ladderia ei juuri nyt tavoiteta.

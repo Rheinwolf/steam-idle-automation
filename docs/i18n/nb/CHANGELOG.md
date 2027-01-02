@@ -8,6 +8,13 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Lagt til – Steam Ladder: en bryter for støttespillere, og hele topplisten
+- **Støtter du Steam Ladder på Patreon?** Da oppdateres profilen din der uansett hver time. Med den nye bryteren setter appen det ikke lenger i gang, den laster bare inn tallene.
+- **En knapp bare for å laste inn:** «Last inn topplisten på nytt» henter de gjeldende tallene og ingenting annet, i PC-programmet og i begge telefonappene.
+- **Hele topplisten i ett vindu:** PC-programmet viser hvert navn Steam Ladder leverer, med timer, avstand til deg og timer per dag, og med søk. Hvor mange navn som kommer, bestemmer Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Rettet – Ingenting går tapt lenger når du snur telefonen

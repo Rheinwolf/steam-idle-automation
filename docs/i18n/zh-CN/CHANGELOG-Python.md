@@ -4,6 +4,12 @@
 
 此处缺少的版本表示该程序在该版本中没有变化。
 
+## [4.0.7] – 2027-01-02
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+
+- **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.3] – 2027-01-02
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

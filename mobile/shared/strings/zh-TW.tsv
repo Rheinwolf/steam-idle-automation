@@ -927,25 +927,6 @@ fleet_add_minutes	有效時間（分鐘）
 fleet_add_count	可配對的手機數
 fleet_add_go	建立 QR 碼
 fleet_add_send	傳送連結
-d_places	接下來的名次
-d_place_up	▲ %1$s（自 %2$s 起）
-d_place_down	▼ %1$s（自 %2$s 起）
-d_place_same	自 %1$s 起沒有變化
-d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
-d_place_measured	根據你自 %1$s 以來的真實攀升計算。
-d_area_country	國家
-d_area_region	地區
-d_area_world	世界
-d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
-d_ladder_ask	重新詢問 Steam Ladder
-d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
-d_ladder_wait	%1$s 起可以再次詢問。
-d_ladder_asking	正在詢問 Steam Ladder …
-d_ladder_limit	限額：過去一小時已用 %1$s / %2$s 次請求。
-d_ladder_key	Steam Ladder 不接受該金鑰。
-d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
-d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
-d_ladder_network	目前無法連線到 Steam Ladder。
 boom_name	自毀模式
 boom_warning	警告！此模式會同時啟動您的整個收藏庫！！（您共有 %1$s 個應用程式）
 boom_warning_real	警告！此模式會真正啟動所有已安裝的遊戲，而且是同時啟動！！（您共有 %1$s 款遊戲）
@@ -1931,3 +1912,23 @@ ng_me	我
 dialect	方言
 dialects	方言
 dialects_hint	只是一點小樂趣。程式絕不會主動推薦它們。
+d_places	接下來的名次
+d_place_up	▲ %1$s（自 %2$s 起）
+d_place_down	▼ %1$s（自 %2$s 起）
+d_place_same	自 %1$s 起沒有變化
+d_place_estimated	根據你的名次、你的時數和榜首玩家估算。等你攀升滿一天後，就會按你的真實速度計算。
+d_place_measured	根據你自 %1$s 以來的真實攀升計算。
+d_area_country	國家
+d_area_region	地區
+d_area_world	世界
+d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
+d_ladder_ask	重新詢問 Steam Ladder
+d_ladder_load	重新載入排行榜
+d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
+d_ladder_wait	%1$s 起可以再次詢問。
+d_ladder_asking	正在詢問 Steam Ladder …
+d_ladder_limit	限額：過去一小時已用 %1$s / %2$s 次請求。
+d_ladder_key	Steam Ladder 不接受該金鑰。
+d_ladder_unknown	Steam Ladder 不認識這個個人檔案。請在 steamladder.com 上開啟一次。
+d_ladder_throttled	Steam Ladder 要求休息一下。應用程式稍後會再試。
+d_ladder_network	目前無法連線到 Steam Ladder。

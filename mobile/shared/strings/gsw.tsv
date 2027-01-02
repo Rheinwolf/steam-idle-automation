@@ -927,25 +927,6 @@ fleet_add_minutes	Gültig für (Minute)
 fleet_add_count	So vil Handys laat er ine
 fleet_add_go	QR-Code mache
 fleet_add_send	Link schicke
-d_places	Nächschti Plätz
-d_place_up	▲ %1$s sit %2$s
-d_place_down	▼ %1$s sit %2$s
-d_place_same	unveränderet sit %1$s
-d_place_estimated	Gschätzt us dim Platz, dine Stunde und de Spiler a de Spitze. Sobald du en Tag lang ufeklätteret bisch, zellt dis ächte Tämpo.
-d_place_measured	Usgrächnet us dim ächte Ufstiig sit %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Wält
-d_rank_ladder	Steam Ladder am %1$s: kännt %2$s vo dir.
-d_ladder_ask	Steam Ladder neu abfröge
-d_ladder_fresh	Neui Stunde list Steam Ladder erscht ab %1$s wider ii.
-d_ladder_wait	Abfröge gaat wider ab %1$s.
-d_ladder_asking	Steam Ladder wird gfröget …
-d_ladder_limit	Limit: %1$s vo %2$s Aafrage i de letschte Stund.
-d_ladder_key	Steam Ladder nimmt de Schlüssel nöd aa.
-d_ladder_unknown	Steam Ladder kännt das Profil nöd. Mach s eimal uf steamladder.com uf.
-d_ladder_throttled	Steam Ladder bittet um e Pause. D App probiert s spöter namal.
-d_ladder_network	Steam Ladder isch grad nöd erreichbar.
 boom_name	Sälbschtzerstörigsmodus
 boom_warning	ACHTIG! De Modus startet dini GANZ BIBLIOTHEK GLIICHZIITIG!! (Bi dir: %1$s Apps)
 boom_warning_real	ACHTIG! De Modus startet ALLI INSTALLIERTE SPIEL IN ÄCHT, ALLI GLIICHZIITIG!! (Bi dir: %1$s Spiel)
@@ -1931,3 +1912,23 @@ ng_me	mir
 dialect	Dialäkt
 dialects	Dialäkt
 dialects_hint	En chliine Spass am Rand. S Programm schlaat si nie vo sälber vor.
+d_places	Nächschti Plätz
+d_place_up	▲ %1$s sit %2$s
+d_place_down	▼ %1$s sit %2$s
+d_place_same	unveränderet sit %1$s
+d_place_estimated	Gschätzt us dim Platz, dine Stunde und de Spiler a de Spitze. Sobald du en Tag lang ufeklätteret bisch, zellt dis ächte Tämpo.
+d_place_measured	Usgrächnet us dim ächte Ufstiig sit %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Wält
+d_rank_ladder	Steam Ladder am %1$s: kännt %2$s vo dir.
+d_ladder_ask	Steam Ladder neu abfröge
+d_ladder_load	Ranglischte neu lade
+d_ladder_fresh	Neui Stunde list Steam Ladder erscht ab %1$s wider ii.
+d_ladder_wait	Abfröge gaat wider ab %1$s.
+d_ladder_asking	Steam Ladder wird gfröget …
+d_ladder_limit	Limit: %1$s vo %2$s Aafrage i de letschte Stund.
+d_ladder_key	Steam Ladder nimmt de Schlüssel nöd aa.
+d_ladder_unknown	Steam Ladder kännt das Profil nöd. Mach s eimal uf steamladder.com uf.
+d_ladder_throttled	Steam Ladder bittet um e Pause. D App probiert s spöter namal.
+d_ladder_network	Steam Ladder isch grad nöd erreichbar.

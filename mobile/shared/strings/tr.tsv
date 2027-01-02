@@ -927,25 +927,6 @@ fleet_add_minutes	Geçerlilik (dakika)
 fleet_add_count	İçeri aldığı telefon sayısı
 fleet_add_go	QR kodu oluştur
 fleet_add_send	Bağlantıyı gönder
-d_places	Sıradaki yerler
-d_place_up	▲ %1$s (%2$s tarihinden beri)
-d_place_down	▼ %1$s (%2$s tarihinden beri)
-d_place_same	%1$s tarihinden beri aynı
-d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
-d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
-d_area_country	Ülke
-d_area_region	Bölge
-d_area_world	Dünya
-d_rank_ladder	Steam Ladder, %1$s: senden %2$s biliyor.
-d_ladder_ask	Steam Ladder'a yeniden sor
-d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
-d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
-d_ladder_asking	Steam Ladder'a soruluyor …
-d_ladder_limit	Sınır: son bir saatte %2$s istekten %1$s tanesi kullanıldı.
-d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
-d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
-d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
-d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.
 boom_name	Kendini imha modu
 boom_warning	DİKKAT! Bu mod TÜM KÜTÜPHANENİZİ AYNI ANDA başlatır!! (Sizde: %1$s uygulama)
 boom_warning_real	DİKKAT! Bu mod YÜKLÜ TÜM OYUNLARI GERÇEKTEN, HEPSİNİ AYNI ANDA başlatır!! (Sizde: %1$s oyun)
@@ -1931,3 +1912,23 @@ ng_me	ben
 dialect	Lehçe
 dialects	Lehçeler
 dialects_hint	İşin küçük eğlencesi. Program bunları asla kendiliğinden önermez.
+d_places	Sıradaki yerler
+d_place_up	▲ %1$s (%2$s tarihinden beri)
+d_place_down	▼ %1$s (%2$s tarihinden beri)
+d_place_same	%1$s tarihinden beri aynı
+d_place_estimated	Sıran, saatlerin ve zirvedeki oyuncular üzerinden tahmin edildi. Bir gün boyunca yükseldiğinde gerçek hızın sayılır.
+d_place_measured	%1$s tarihinden beri gerçek yükselişinden hesaplandı.
+d_area_country	Ülke
+d_area_region	Bölge
+d_area_world	Dünya
+d_rank_ladder	Steam Ladder, %1$s: senden %2$s biliyor.
+d_ladder_ask	Steam Ladder'a yeniden sor
+d_ladder_load	Sıralamayı yeniden yükle
+d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
+d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
+d_ladder_asking	Steam Ladder'a soruluyor …
+d_ladder_limit	Sınır: son bir saatte %2$s istekten %1$s tanesi kullanıldı.
+d_ladder_key	Steam Ladder anahtarı kabul etmiyor.
+d_ladder_unknown	Steam Ladder bu profili tanımıyor. Onu bir kez steamladder.com'da aç.
+d_ladder_throttled	Steam Ladder ara istiyor. Uygulama daha sonra yeniden dener.
+d_ladder_network	Steam Ladder'a şu anda ulaşılamıyor.

@@ -21,6 +21,7 @@ from ..rank_words import Board, CLOCK_PARTS, REFRESH_SECONDS, Words, live_total
 from . import font_use
 from .ach_table import AchTable
 from .chase_dialog import open_chase
+from .ladder_dialog import open_ladder
 from .common import add_tabs, in_background, locale_of, mnemonic_safe, plain
 
 GREY = ("#606060", "#a5a5a5")
@@ -309,10 +310,16 @@ class RankCard(SimpleCardWidget):
         again.setSpacing(12)
         self.ask_btn = PushButton(FIF.SYNC, mnemonic_safe(plain(t("rk_ladder_btn"))), self)     # right where its numbers are (v3.0.0)
         self.ask_btn.clicked.connect(lambda _c=False: self.ask())
+        self.load_btn = PushButton(FIF.DOWNLOAD, mnemonic_safe(plain(t("rk_ladder_load"))), self)   # the numbers as they are there (v4.0.7)
+        self.load_btn.clicked.connect(lambda _c=False: self.ask(only_load=True))
+        self.all_btn = PushButton(FIF.PEOPLE, mnemonic_safe(plain(t("rk_all_title"))), self)
+        self.all_btn.clicked.connect(lambda _c=False: open_ladder(win))
         self.again = CaptionLabel("", self)
         self.again.setTextColor(*GREY)
         self.again.setWordWrap(True)
+        again.addWidget(self.load_btn)
         again.addWidget(self.ask_btn)
+        again.addWidget(self.all_btn)
         again.addWidget(self.link)
         again.addWidget(self.again, 1)
         lay.addLayout(again)
@@ -393,22 +400,24 @@ class RankCard(SimpleCardWidget):
             self._stale = self._loading     # what is being read right now is still about the old one
             self.refresh()
 
-    def ask(self) -> None:
+    def ask(self, only_load: bool = False) -> None:
+        """``only_load``: take the numbers as they are, without having the profile read again."""
         s = self.win.settings
         if not s.rank_ladder or not s.ladder_key.strip():
             self.win.open_settings("rank")
             return
-        if self.win.live.engine.ask_ladder():
+        if self.win.live.engine.ask_ladder(only_load):
             self._asking = True
             self._show_asking()
 
     def _show_asking(self) -> None:
         """The button and what stands next to it."""
         keeper = self.win.live.engine.rank
-        self.ask_btn.setEnabled(keeper.can_ask())
+        for button in (self.load_btn, self.ask_btn):
+            button.setEnabled(keeper.can_ask())
         text = self.t("rk_ladder_asking") if keeper.busy else self.words.ladder_again(keeper.wait(), self._fresh_at, time.time(), self._clock_time)
         limit = self.words.ladder_limit(self._requests)
-        self.again.setText(f"{text}\n{limit}".strip() if self.ask_btn.isVisibleTo(self) else "")
+        self.again.setText(f"{text}\n{limit}".strip() if self.load_btn.isVisibleTo(self) else "")
 
     def _clock_time(self, at: float) -> str:
         return self.locale_.toString(_dt.datetime.fromtimestamp(at).time(), QLocale.FormatType.ShortFormat)
@@ -516,7 +525,10 @@ class RankCard(SimpleCardWidget):
         if ladder and ladder.code:
             self.tiles["country"].heading.setText(f"{t('rk_country')} ({ladder.code})")
         self.link.setVisible(s.rank_ladder or ladder is not None)
-        self.ask_btn.setVisible(s.rank_ladder and bool(s.ladder_key.strip()))
+        ready = s.rank_ladder and bool(s.ladder_key.strip())
+        self.load_btn.setVisible(ready)
+        self.ask_btn.setVisible(ready and rh.may_refresh(rh.options_from(s)))      # not for patrons: Steam Ladder does it by itself
+        self.all_btn.setVisible(ladder is not None and any(ladder.of(area).players for area in rh.AREAS))
         self._show_asking()
         self._say(self.ladder, self.words.ladder(s, self.win.live.engine.rank.error, ladder, self._when))
         self.area_pick.setVisible(bool(r.places and r.places.spots) and len(r.areas) > 1)

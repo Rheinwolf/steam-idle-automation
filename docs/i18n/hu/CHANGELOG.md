@@ -8,6 +8,13 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [4.0.7] – 2027-01-02
+
+### Hozzáadva – Steam Ladder: kapcsoló a támogatóknak és a teljes ranglista
+- **Támogatod a Steam Laddert a Patreonon?** Akkor ott a profilod amúgy is óránként frissül. Az új kapcsolóval az alkalmazás ezt már nem indítja el, csak a számokat tölti be.
+- **Gomb csak a betöltéshez:** a „Ranglista újratöltése” a pillanatnyi számokat kéri le, semmi mást, a PC-s programban és mindkét telefonos alkalmazásban.
+- **A teljes ranglista egy ablakban:** a PC-s program minden nevet megmutat, amelyet a Steam Ladder átad, órákkal, a hozzád mért különbséggel és napi órákkal, keresővel együtt. Hogy hány név érkezik, azt a Steam Ladder dönti el.
+
 ## [4.0.3] – 2027-01-02
 
 ### Javítva – A telefon elforgatásakor többé semmi sem vész el

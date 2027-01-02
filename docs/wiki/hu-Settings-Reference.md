@@ -393,6 +393,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `rank_ladder_area` | `country` | Riválisok innen: `country` = a saját országomból / `region` = a régiómból (3.0.0) / `world` = az egész világról |
 | `rank_ladder_minutes` | 10 | A Steam Ladder számainak újratöltése ennyi percenként. 0 = csak a gombbal. (3.0.0) |
 | `rank_ladder_rows` | 5 | Ennyi riválist mutasson |
+| `rank_ladder_patron` | ki | Steam Ladder-támogató vagyok a Patreonon. A Steam Ladder ilyenkor óránként magától frissíti a profilodat. Az alkalmazás ezt már nem indítja el, csak a számokat tölti be. (4.0.7) |
 | `rank_ladder_refresh` | be | A Steam Ladder olvassa be újra a profilomat a kérdés előtt. E nélkül a helyezésed régi órákon alapulhat. Legfeljebb 4 óránként. (2.9.2) |
 | `rank_ladder_refresh_hours` | 4 | Az óráim újbóli beolvastatása ennyi óránként. Rögzített időpontokban, éjféltől számolva. 4 = 0, 4, 8, 12, 16 és 20 órakor. Ha a Steam Ladder elutasítja, a program percenként újra próbálja. (3.0.0) |
 | `rank_places` | be | A következő helyezések megjelenítése, messze a legjobb 100 alatt is (2.9.2) |

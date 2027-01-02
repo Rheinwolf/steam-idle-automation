@@ -736,6 +736,8 @@ final class CoreTests: XCTestCase {
         let read = Date(timeIntervalSince1970: 1798000000)
         XCTAssertFalse(ask.free(since: read, now: read.addingTimeInterval(11)))
         XCTAssertTrue(ask.free(since: read, now: read.addingTimeInterval(12)))
+        XCTAssertTrue(ask.rereads)
+        XCTAssertEqual(Details(["rank": ["ladder_ask": ["rereads": false] as JSON] as JSON]).ladderAsk?.rereads, false)     // v4.0.7: a patron
         XCTAssertNil(Details(["rank": ["ladder": known] as JSON]).ladderAsk)     // an older PC, or switched off there
     }
 

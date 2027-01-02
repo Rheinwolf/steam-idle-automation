@@ -4,6 +4,12 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.7] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
+- **Test:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.3] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

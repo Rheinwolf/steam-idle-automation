@@ -8,6 +8,13 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Ditambah – Steam Ladder: suis untuk penyokong, dan kedudukan penuh
+- **Penyokong Steam Ladder?** Kalau begitu profil anda di sana memang dikemas kini setiap jam. Dengan suis baharu, aplikasi tidak lagi mencetuskannya, hanya memuatkan angkanya.
+- **Butang khas untuk memuatkan:** “Muatkan lagi kedudukan” mengambil angka semasa dan tidak lebih, dalam program PC dan kedua-dua aplikasi telefon.
+- **Kedudukan penuh dalam satu tetingkap:** program PC memaparkan setiap nama yang diberikan Steam Ladder, dengan jam, jurang dengan anda dan jam sehari, serta carian. Berapa banyak nama yang datang ditentukan oleh Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Dibaiki – Memutar telefon tidak lagi menghilangkan apa-apa

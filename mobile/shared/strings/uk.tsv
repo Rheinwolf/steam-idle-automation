@@ -927,25 +927,6 @@ fleet_add_minutes	Термін дії (хвилини)
 fleet_add_count	Скільки телефонів впускає
 fleet_add_go	Створити QR-код
 fleet_add_send	Надіслати посилання
-d_places	Наступні місця
-d_place_up	▲ %1$s з %2$s
-d_place_down	▼ %1$s з %2$s
-d_place_same	без змін з %1$s
-d_place_estimated	Оцінка за вашим місцем, вашими годинами та гравцями на вершині. Щойно ви підніматиметеся цілий день, рахуватиметься ваш справжній темп.
-d_place_measured	Обчислено за вашим справжнім підйомом з %1$s.
-d_area_country	Країна
-d_area_region	Регіон
-d_area_world	Світ
-d_rank_ladder	Steam Ladder, %1$s: знає про ваші %2$s.
-d_ladder_ask	Запитати Steam Ladder знову
-d_ladder_fresh	Steam Ladder знову прочитає ваші години після %1$s.
-d_ladder_wait	Запитати знову можна після %1$s.
-d_ladder_asking	Запит до Steam Ladder …
-d_ladder_limit	Ліміт: %1$s із %2$s запитів за останню годину.
-d_ladder_key	Steam Ladder не приймає ключ.
-d_ladder_unknown	Steam Ladder не знає цього профілю. Відкрийте його один раз на steamladder.com.
-d_ladder_throttled	Steam Ladder просить перерву. Застосунок спробує пізніше.
-d_ladder_network	Steam Ladder зараз недоступний.
 boom_name	Режим самознищення
 boom_warning	УВАГА! Цей режим запускає ВСЮ ВАШУ БІБЛІОТЕКУ ОДНОЧАСНО!! (У вас застосунків: %1$s)
 boom_warning_real	УВАГА! Цей режим СПРАВДІ ЗАПУСКАЄ ВСІ ВСТАНОВЛЕНІ ІГРИ, УСІ ОДРАЗУ!! (У вас ігор: %1$s)
@@ -1931,3 +1912,23 @@ ng_me	я
 dialect	Діалект
 dialects	Діалекти
 dialects_hint	Маленька забавка. Програма ніколи не пропонує їх сама.
+d_places	Наступні місця
+d_place_up	▲ %1$s з %2$s
+d_place_down	▼ %1$s з %2$s
+d_place_same	без змін з %1$s
+d_place_estimated	Оцінка за вашим місцем, вашими годинами та гравцями на вершині. Щойно ви підніматиметеся цілий день, рахуватиметься ваш справжній темп.
+d_place_measured	Обчислено за вашим справжнім підйомом з %1$s.
+d_area_country	Країна
+d_area_region	Регіон
+d_area_world	Світ
+d_rank_ladder	Steam Ladder, %1$s: знає про ваші %2$s.
+d_ladder_ask	Запитати Steam Ladder знову
+d_ladder_load	Завантажити рейтинг знову
+d_ladder_fresh	Steam Ladder знову прочитає ваші години після %1$s.
+d_ladder_wait	Запитати знову можна після %1$s.
+d_ladder_asking	Запит до Steam Ladder …
+d_ladder_limit	Ліміт: %1$s із %2$s запитів за останню годину.
+d_ladder_key	Steam Ladder не приймає ключ.
+d_ladder_unknown	Steam Ladder не знає цього профілю. Відкрийте його один раз на steamladder.com.
+d_ladder_throttled	Steam Ladder просить перерву. Застосунок спробує пізніше.
+d_ladder_network	Steam Ladder зараз недоступний.

@@ -335,7 +335,7 @@ class FakeBridge:
     def _ladder_ask(self) -> dict:
         """v3.0.0: a look takes three seconds here, and new hours are possible in two."""
         left = self.asked + 15 - time.time()
-        return {"busy": left > 12, "error": "", "wait": max(0, round(left)), "fresh_at": int(self.start) + 7200, "requests": 14 + 2 * (self.asked > 0), "most": 1000}
+        return {"busy": left > 12, "error": "", "wait": max(0, round(left)), "fresh_at": int(self.start) + 7200, "requests": 14 + 2 * (self.asked > 0), "most": 1000, "rereads": True}
 
     def remote_review(self, year: int) -> dict:
         """v2.7.7: 32 games since the summer, with a break; the real program turns them into the numbers."""
@@ -912,7 +912,7 @@ class FakeBridge:
             self.sale["pause"] = float(body["seconds"])
         elif action == "sale_stop":
             pass                                                  # the tests beside this one still need it
-        elif action == "ladder_ask":
+        elif action in ("ladder_ask", "ladder_load"):
             self.asked = time.time()
         elif action in ("inv_show", "inv_hide"):
             self.shown = action == "inv_show"

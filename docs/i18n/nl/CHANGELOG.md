@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Nieuw – Steam Ladder: een schakelaar voor patrons en de hele ranglijst
+- **Steam Ladder-patron?** Dan wordt je profiel daar toch al elk uur bijgewerkt. Met de nieuwe schakelaar zet de app dat niet meer in gang en laadt alleen nog de cijfers.
+- **Een knop alleen om te laden:** ‘Ranglijst opnieuw laden’ haalt de actuele cijfers op en verder niets, in het pc-programma en in beide telefoon-apps.
+- **De hele ranglijst in één venster:** het pc-programma toont elke naam die Steam Ladder levert, met uren, afstand tot jou en uren per dag, en met een zoekveld. Hoeveel namen er komen, bepaalt Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Opgelost – Bij het draaien van je telefoon gaat niets meer verloren

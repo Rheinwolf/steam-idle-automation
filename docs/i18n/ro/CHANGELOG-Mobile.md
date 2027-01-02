@@ -4,6 +4,10 @@
 
 Aplicația de telefon împarte numărul versiunii cu programele pentru PC și este construită din nou la fiecare lansare. O versiune care lipsește aici nu conține schimbări în aplicație.
 
+## [4.0.7] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

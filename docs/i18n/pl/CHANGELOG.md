@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Nowość – Steam Ladder: przełącznik dla patronów i cały ranking
+- **Jesteś patronem Steam Ladder?** Wtedy twój profil i tak jest tam aktualizowany co godzinę. Z nowym przełącznikiem aplikacja już tego nie wywołuje, tylko wczytuje liczby.
+- **Przycisk tylko do wczytywania:** „Wczytaj ranking ponownie” pobiera aktualne liczby i nic więcej, w programie na PC i w obu aplikacjach na telefon.
+- **Cały ranking w jednym oknie:** program na PC pokazuje każdą nazwę, którą podaje Steam Ladder, z godzinami, różnicą do ciebie i godzinami dziennie, oraz z wyszukiwarką. Ile nazw przyjdzie, decyduje Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Naprawiono – Obrót telefonu niczego już nie gubi

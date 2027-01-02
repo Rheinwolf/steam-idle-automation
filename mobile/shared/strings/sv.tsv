@@ -927,25 +927,6 @@ fleet_add_minutes	Gäller i (minuter)
 fleet_add_count	Telefoner den släpper in
 fleet_add_go	Skapa QR-kod
 fleet_add_send	Skicka länken
-d_places	Nästa platser
-d_place_up	▲ %1$s sedan %2$s
-d_place_down	▼ %1$s sedan %2$s
-d_place_same	oförändrat sedan %1$s
-d_place_estimated	Uppskattat från din plats, dina timmar och spelarna i toppen. Så snart du har klättrat i en dag räknas din verkliga klättring.
-d_place_measured	Räknat från din verkliga klättring sedan %1$s.
-d_area_country	Land
-d_area_region	Region
-d_area_world	Världen
-d_rank_ladder	Steam Ladder %1$s: där är %2$s av dina kända.
-d_ladder_ask	Fråga Steam Ladder igen
-d_ladder_fresh	Steam Ladder läser dina timmar igen från %1$s.
-d_ladder_wait	Du kan fråga igen %1$s.
-d_ladder_asking	Frågar Steam Ladder …
-d_ladder_limit	Gräns: %1$s av %2$s förfrågningar den senaste timmen.
-d_ladder_key	Steam Ladder godtar inte nyckeln.
-d_ladder_unknown	Steam Ladder känner inte till den här profilen. Öppna den en gång på steamladder.com.
-d_ladder_throttled	Steam Ladder ber om en paus. Appen försöker igen senare.
-d_ladder_network	Steam Ladder går inte att nå just nu.
 boom_name	Självförstöringsläge
 boom_warning	VARNING! Det här läget startar HELA DITT BIBLIOTEK PÅ EN GÅNG!! (För dig: %1$s appar)
 boom_warning_real	VARNING! Det här läget STARTAR VERKLIGEN ALLA INSTALLERADE SPEL, ALLA PÅ EN GÅNG!! (För dig: %1$s spel)
@@ -1931,3 +1912,23 @@ ng_me	mig
 dialect	Dialekt
 dialects	Dialekter
 dialects_hint	Lite skoj vid sidan av. Programmet föreslår dem aldrig av sig självt.
+d_places	Nästa platser
+d_place_up	▲ %1$s sedan %2$s
+d_place_down	▼ %1$s sedan %2$s
+d_place_same	oförändrat sedan %1$s
+d_place_estimated	Uppskattat från din plats, dina timmar och spelarna i toppen. Så snart du har klättrat i en dag räknas din verkliga klättring.
+d_place_measured	Räknat från din verkliga klättring sedan %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Världen
+d_rank_ladder	Steam Ladder %1$s: där är %2$s av dina kända.
+d_ladder_ask	Fråga Steam Ladder igen
+d_ladder_load	Läs in topplistan igen
+d_ladder_fresh	Steam Ladder läser dina timmar igen från %1$s.
+d_ladder_wait	Du kan fråga igen %1$s.
+d_ladder_asking	Frågar Steam Ladder …
+d_ladder_limit	Gräns: %1$s av %2$s förfrågningar den senaste timmen.
+d_ladder_key	Steam Ladder godtar inte nyckeln.
+d_ladder_unknown	Steam Ladder känner inte till den här profilen. Öppna den en gång på steamladder.com.
+d_ladder_throttled	Steam Ladder ber om en paus. Appen försöker igen senare.
+d_ladder_network	Steam Ladder går inte att nå just nu.

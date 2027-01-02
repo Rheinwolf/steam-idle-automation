@@ -48,7 +48,7 @@ CAPABILITIES = (
     "pings", "net",
     "log_page", "log_live",
     "boom", "action:boom_arm", "action:boom_start", "action:boom_cancel", "action:boom_stop", "action:boom_seen",
-    "action:ladder_ask",
+    "action:ladder_ask", "action:ladder_load",
     "action:inv_show", "action:inv_hide",
     "action:perfect_look", "action:perfect_again", "action:perfect_mute",
     "paid", "action:paid_look",

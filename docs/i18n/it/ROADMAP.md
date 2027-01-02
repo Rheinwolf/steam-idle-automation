@@ -411,3 +411,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 4.0.1 | Compra le carte mancanti: completare i set iniziati e vedere quanto valgono per il livello di Steam | ✅ |
 | 4.0.2 | L’app per il telefono segnala le nuove versioni | ✅ |
 | 4.0.3 | Girando il telefono non si perde più nulla | ✅ |
+| 4.0.7 | Steam Ladder: un interruttore per i sostenitori e la classifica completa | ✅ |

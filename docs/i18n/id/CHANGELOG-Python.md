@@ -4,6 +4,12 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [4.0.7] – 2027-01-02
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
+- **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
+
 ## [4.0.3] – 2027-01-02
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

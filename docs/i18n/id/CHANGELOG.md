@@ -8,6 +8,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Ditambahkan – Steam Ladder: sakelar untuk pendukung, dan peringkat lengkap
+- **Pendukung Steam Ladder?** Kalau begitu profilmu di sana memang diperbarui setiap jam. Dengan sakelar baru, aplikasi tidak lagi memicunya, hanya memuat angkanya.
+- **Tombol khusus untuk memuat:** “Muat lagi peringkat” mengambil angka terkini dan tidak lebih, di program PC dan di kedua aplikasi ponsel.
+- **Peringkat lengkap dalam satu jendela:** program PC menampilkan setiap nama yang diberikan Steam Ladder, dengan jam, selisih denganmu, dan jam per hari, serta pencarian. Berapa banyak nama yang datang ditentukan Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Diperbaiki – Memutar ponsel tidak lagi menghilangkan apa pun

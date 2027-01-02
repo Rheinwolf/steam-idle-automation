@@ -459,7 +459,8 @@ class CoreTest {
         assertEquals(Places("world", 7, emptyList(), listOf(NextPlace(199000, 0.5))), all.of("world"))
         assertEquals(listOf(8650L), all.of("").next.map { it.place })
         val ask = LadderAsk(JSONObject("""{"busy":false,"error":"network","wait":12,"fresh_at":1798000000,"requests":14,"most":1000}""")) // v3.0.0
-        assertEquals(LadderAsk(false, "network", 12, 1798000000, 14, 1000), ask)
+        assertEquals(LadderAsk(false, "network", 12, 1798000000, 14, 1000, rereads = true), ask)
+        assertFalse(LadderAsk(JSONObject("""{"rereads":false}""")).rereads) // v4.0.7: a patron
         assertEquals(listOf(12_000L, 2_000L, 0L), listOf(0L, 10_000L, 60_000L).map { ask.left(1_000_000, 1_000_000 + it) })
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
         assertEquals(100.75, r.live(0, 30_000), 1e-9)

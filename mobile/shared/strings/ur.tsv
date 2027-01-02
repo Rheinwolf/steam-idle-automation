@@ -927,25 +927,6 @@ fleet_add_minutes	کتنی دیر درست (منٹ)
 fleet_add_count	اتنے فون آنے دے
 fleet_add_go	QR کوڈ بنائیں
 fleet_add_send	لنک بھیجیں
-d_places	اگلے مقام
-d_place_up	▲ %1$s، %2$s سے
-d_place_down	▼ %1$s، %2$s سے
-d_place_same	%1$s سے کوئی تبدیلی نہیں
-d_place_estimated	آپ کے مقام، گھنٹوں اور اوپر کے کھلاڑیوں سے اندازہ۔ ایک دن کی چڑھائی کے بعد آپ کی اصل چڑھائی گنی جاتی ہے۔
-d_place_measured	%1$s سے آپ کی اصل چڑھائی سے حساب لگایا گیا۔
-d_area_country	ملک
-d_area_region	خطہ
-d_area_world	دنیا
-d_rank_ladder	Steam Ladder، %1$s: اسے آپ کے %2$s معلوم ہیں۔
-d_ladder_ask	Steam Ladder سے پھر پوچھیں
-d_ladder_fresh	Steam Ladder آپ کے گھنٹے %1$s سے پھر پڑھے گا۔
-d_ladder_wait	آپ %1$s پر پھر پوچھ سکتے ہیں۔
-d_ladder_asking	Steam Ladder سے پوچھا جا رہا ہے …
-d_ladder_limit	حد: پچھلے گھنٹے میں %2$s میں سے %1$s درخواستیں۔
-d_ladder_key	Steam Ladder یہ کلید قبول نہیں کرتا۔
-d_ladder_unknown	Steam Ladder اس پروفائل کو نہیں جانتا۔ اسے ایک بار steamladder.com پر کھولیں۔
-d_ladder_throttled	Steam Ladder وقفہ مانگ رہا ہے۔ ایپ بعد میں پھر کوشش کرے گی۔
-d_ladder_network	Steam Ladder سے ابھی رابطہ نہیں ہو رہا۔
 boom_name	خود تباہی موڈ
 boom_warning	خبردار! یہ موڈ آپ کی پوری لائبریری ایک ساتھ شروع کر دیتا ہے!! (آپ کے لیے: %1$s ایپس)
 boom_warning_real	خبردار! یہ موڈ تمام انسٹال شدہ گیمز سچ مچ شروع کر دیتا ہے، سب ایک ساتھ!! (آپ کے لیے: %1$s گیمز)
@@ -1931,3 +1912,23 @@ ng_me	میں
 dialect	بولی
 dialects	بولیاں
 dialects_hint	بس تھوڑی سی تفریح۔ پروگرام خود سے انہیں کبھی تجویز نہیں کرتا۔
+d_places	اگلے مقام
+d_place_up	▲ %1$s، %2$s سے
+d_place_down	▼ %1$s، %2$s سے
+d_place_same	%1$s سے کوئی تبدیلی نہیں
+d_place_estimated	آپ کے مقام، گھنٹوں اور اوپر کے کھلاڑیوں سے اندازہ۔ ایک دن کی چڑھائی کے بعد آپ کی اصل چڑھائی گنی جاتی ہے۔
+d_place_measured	%1$s سے آپ کی اصل چڑھائی سے حساب لگایا گیا۔
+d_area_country	ملک
+d_area_region	خطہ
+d_area_world	دنیا
+d_rank_ladder	Steam Ladder، %1$s: اسے آپ کے %2$s معلوم ہیں۔
+d_ladder_ask	Steam Ladder سے پھر پوچھیں
+d_ladder_load	رینکنگ پھر لوڈ کریں
+d_ladder_fresh	Steam Ladder آپ کے گھنٹے %1$s سے پھر پڑھے گا۔
+d_ladder_wait	آپ %1$s پر پھر پوچھ سکتے ہیں۔
+d_ladder_asking	Steam Ladder سے پوچھا جا رہا ہے …
+d_ladder_limit	حد: پچھلے گھنٹے میں %2$s میں سے %1$s درخواستیں۔
+d_ladder_key	Steam Ladder یہ کلید قبول نہیں کرتا۔
+d_ladder_unknown	Steam Ladder اس پروفائل کو نہیں جانتا۔ اسے ایک بار steamladder.com پر کھولیں۔
+d_ladder_throttled	Steam Ladder وقفہ مانگ رہا ہے۔ ایپ بعد میں پھر کوشش کرے گی۔
+d_ladder_network	Steam Ladder سے ابھی رابطہ نہیں ہو رہا۔

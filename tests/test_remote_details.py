@@ -90,7 +90,10 @@ class DetailsTest(unittest.TestCase):
         self.assertIsNone(rd.overview(self.snap())["rank"]["ladder_ask"])       # v3.0.0: no key, no button
         self.settings.ladder_key = "abcdefgh12345678"
         self.assertEqual(rd.overview(self.snap())["rank"]["ladder_ask"],
-                         {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000})
+                         {"busy": False, "error": "", "wait": 0, "fresh_at": 0, "requests": 0, "most": 1000, "rereads": True})
+        self.settings.rank_ladder_patron = True             # v4.0.7
+        self.assertFalse(rd.overview(self.snap())["rank"]["ladder_ask"]["rereads"])
+        self.assertIn("action:ladder_load", rs.CAPABILITIES)
         self.settings.ladder_key = ""
         self.settings.rank_decimals = 5
         price_target.save_own(self.dir / price_target.OWN_FILE_NAME, {10: 20.0})

@@ -301,7 +301,9 @@ private fun AskLadder(m: AppModel, ask: LadderAsk) {
     val busy = m.askingLadder || ask.busy
     val free by produceState(ask.left(m.read) == 0L, ask, m.read) { value = ask.left(m.read) == 0L; delay(ask.left(m.read)); value = true }
     if (ask.error.isNotEmpty() && !busy) Note(t("d_ladder_${ask.error}"), warn = true)
-    if (m.can("ladder_ask")) FilledTonalButton(m::askLadder, enabled = free && !busy, shapes = ButtonDefaults.shapes()) { Text(t(if (busy) "d_ladder_asking" else "d_ladder_ask")) }
+    // the numbers as they are there (PC v4.0.7); the PC of a patron never has the profile read again
+    if (m.can("ladder_load")) FilledTonalButton({ m.askLadder(onlyLoad = true) }, enabled = free && !busy, shapes = ButtonDefaults.shapes()) { Text(t(if (busy) "d_ladder_asking" else "d_ladder_load")) }
+    if (m.can("ladder_ask") && (ask.rereads || !m.can("ladder_load")) && !(busy && m.can("ladder_load"))) FilledTonalButton({ m.askLadder() }, enabled = free && !busy, shapes = ButtonDefaults.shapes()) { Text(t(if (busy) "d_ladder_asking" else "d_ladder_ask")) }
     val now = System.currentTimeMillis()
     if (!busy) when {
         !free && ask.wait > 15 -> Note(t("d_ladder_wait", clock((m.read + ask.wait * 1000L) / 1000)))

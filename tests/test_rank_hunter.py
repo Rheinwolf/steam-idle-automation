@@ -302,6 +302,29 @@ class KeeperTest(unittest.TestCase):
                 rh.fetch_ladder(key, sid, "world", get=get)
             self.assertEqual(e.exception.code, code)
 
+    def test_a_patron_never_has_the_profile_read(self):
+        """v4.0.7: Steam Ladder does it by itself, so nothing here sets it off; neither the button nor the clock."""
+        opts = rh.normalize_options({"rank_ladder": True, "rank_ladder_patron": True})
+        self.assertFalse(rh.may_refresh(opts))
+        self.path.write_text(json.dumps({SID: {"ladder_from": 1}}), encoding="utf-8")
+        self.assertEqual(self.keeper.next_reading(SID, opts), float("inf"))
+        self.assertTrue(self.keeper.look_due(SID, opts))                    # the numbers are still loaded
+        for more, by_hand, only_load, sent in (({}, True, False, True), ({}, True, True, False), ({}, False, False, True),
+                                               ({"rank_ladder_patron": True}, True, False, False), ({"rank_ladder_patron": True}, False, False, False)):
+            s = Settings(steam_id=SID, rank_ladder=True, ladder_key=KEY, **more)
+            with mock.patch.object(self.keeper, "fetch", return_value=True) as fetch:
+                self.assertTrue(rank_engine.ask_ladder(self.keeper, s, by_hand, only_load))
+            self.assertEqual(fetch.call_args.kwargs["refresh"] is not None, sent, (more, by_hand, only_load))
+            self.assertTrue(fetch.call_args.kwargs["look"])
+
+    def test_a_thousand_names(self):
+        """v4.0.7: as many players as the answer names, and they are still there after a restart."""
+        rows = [{"steam_user": {"steam_id": str(n), "steam_name": f"P{n}"}, "steam_stats": {"games": {"total_playtime_min": (5000 - n) * 60}}}
+                for n in range(1000)]
+        ladder = rh.fetch_ladder(KEY, SID, "world", get=lambda path, _k: {"ladder": rows} if "ladder/" in path else {}, now=1000.0)
+        self.keeper.save_ladder(SID, ladder)
+        self.assertEqual(len(self.keeper.ladder(SID).players), 1000)
+
     def test_odd_answers(self):
         for answer in (None, [], "x", {"ladder": [None, 5, {"steam_user": 7}]}):
             ladder = rh.fetch_ladder(KEY, SID, "country", get=lambda _p, _k, a=answer: a, now=5)

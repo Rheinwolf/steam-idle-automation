@@ -411,3 +411,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 4.0.1 | Mua thẻ còn thiếu: hoàn thành các bộ đã bắt đầu và xem điều đó mang lại gì cho cấp Steam của bạn | ✅ |
 | 4.0.2 | Ứng dụng điện thoại báo khi có phiên bản mới | ✅ |
 | 4.0.3 | Xoay điện thoại không còn làm mất gì nữa | ✅ |
+| 4.0.7 | Steam Ladder: công tắc cho người ủng hộ và toàn bộ bảng xếp hạng | ✅ |

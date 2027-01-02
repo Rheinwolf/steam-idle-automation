@@ -411,3 +411,4 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 4.0.1 | Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu | ✅ |
 | 4.0.2 | Mobilní aplikace hlásí nové verze | ✅ |
 | 4.0.3 | Otočením telefonu se už nic neztratí | ✅ |
+| 4.0.7 | Steam Ladder: přepínač pro podporovatele a celý žebříček | ✅ |

@@ -8,6 +8,13 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Lisätty – Steam Ladder: kytkin tukijoille ja koko rankinglista
+- **Tuetko Steam Ladderia Patreonissa?** Silloin profiilisi päivittyy siellä joka tapauksessa joka tunti. Uuden kytkimen kanssa sovellus ei enää käynnistä sitä, se vain lataa luvut.
+- **Painike pelkkään lataamiseen:** ”Lataa rankinglista uudelleen” hakee nykyiset luvut eikä tee muuta, PC-ohjelmassa ja molemmissa puhelinsovelluksissa.
+- **Koko rankinglista yhdessä ikkunassa:** PC-ohjelma näyttää jokaisen nimen, jonka Steam Ladder antaa, tunteineen, erona sinuun ja tunteina päivässä, ja mukana on haku. Nimien määrän päättää Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Korjattu – Puhelimen kääntäminen ei enää hävitä mitään

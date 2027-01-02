@@ -8,6 +8,13 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.7] – 2027-01-02
+
+### Přidáno – Steam Ladder: přepínač pro podporovatele a celý žebříček
+- **Podporujete Steam Ladder na Patreonu?** Pak se tam váš profil stejně aktualizuje každou hodinu. S novým přepínačem to aplikace už nespouští, jen načítá čísla.
+- **Tlačítko jen k načtení:** „Načíst žebříček znovu“ stáhne aktuální čísla a nic víc, v programu pro PC i v obou aplikacích pro telefon.
+- **Celý žebříček v jednom okně:** program pro PC ukáže každé jméno, které Steam Ladder dodá, s hodinami, odstupem od vás a hodinami denně, a s hledáním. Kolik jmen přijde, určuje Steam Ladder.
+
 ## [4.0.3] – 2027-01-02
 
 ### Opraveno – Otočením telefonu se už nic neztratí

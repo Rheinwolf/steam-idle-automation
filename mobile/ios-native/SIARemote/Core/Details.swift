@@ -268,9 +268,9 @@ struct LadderPlaces: Equatable {
 
 /// The button of Steam Ladder (PC v3.0.0+). The PC asks, the phone only shows it.
 struct LadderAsk: Equatable {
-    /// `wait`: seconds until it works again, `freshAt`: when Steam Ladder reads the hours again (0 = right away), `error`: how the last look went, `requests` of `most` were sent in the last hour.
-    var busy = false, error = "", wait = 0, freshAt = 0, requests = 0, most = 0
-    init(_ j: JSON) { busy = J.b(j["busy"]); error = J.s(j["error"]); wait = J.i(j["wait"]); freshAt = J.i(j["fresh_at"]); requests = J.i(j["requests"]); most = J.i(j["most"]) }
+    /// `wait`: seconds until it works again, `freshAt`: when Steam Ladder reads the hours again (0 = right away), `error`: how the last look went, `requests` of `most` were sent in the last hour, `rereads`: the button may have the profile read again (off for patrons, PC v4.0.7).
+    var busy = false, error = "", wait = 0, freshAt = 0, requests = 0, most = 0, rereads = true
+    init(_ j: JSON) { busy = J.b(j["busy"]); error = J.s(j["error"]); wait = J.i(j["wait"]); freshAt = J.i(j["fresh_at"]); requests = J.i(j["requests"]); most = J.i(j["most"]); rereads = j["rereads"] as? Bool ?? true }
 
     /// Whether a tap works at `now`, when the PC said this at `read`.
     func free(since read: Date, now: Date = .now) -> Bool { now.timeIntervalSince(read) >= Double(wait) }

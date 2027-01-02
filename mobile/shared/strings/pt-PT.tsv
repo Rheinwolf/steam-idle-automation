@@ -927,25 +927,6 @@ fleet_add_minutes	Validade (minutos)
 fleet_add_count	Telemóveis que deixa entrar
 fleet_add_go	Criar Código QR
 fleet_add_send	Enviar link
-d_places	Próximas posições
-d_place_up	▲ %1$s desde %2$s
-d_place_down	▼ %1$s desde %2$s
-d_place_same	sem mudança desde %1$s
-d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que tiver subido por um dia, vale a sua subida real.
-d_place_measured	Calculado a partir da sua subida real desde %1$s.
-d_area_country	País
-d_area_region	Região
-d_area_world	Mundo
-d_rank_ladder	Steam Ladder em %1$s: conhece %2$s suas.
-d_ladder_ask	Perguntar de novo ao Steam Ladder
-d_ladder_fresh	O Steam Ladder lê as suas horas de novo a partir de %1$s.
-d_ladder_wait	Pode perguntar de novo a partir de %1$s.
-d_ladder_asking	A perguntar ao Steam Ladder …
-d_ladder_limit	Limite: %1$s de %2$s consultas na última hora.
-d_ladder_key	O Steam Ladder não aceita a chave.
-d_ladder_unknown	O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
-d_ladder_throttled	O Steam Ladder pede uma pausa. A aplicação tentará mais tarde.
-d_ladder_network	O Steam Ladder está inacessível de momento.
 boom_name	Modo autodestruição
 boom_warning	ATENÇÃO! Este modo inicia TODA A SUA BIBLIOTECA AO MESMO TEMPO!! (No seu caso: %1$s apps)
 boom_warning_real	ATENÇÃO! Este modo inicia DE VERDADE TODOS OS JOGOS INSTALADOS, TODOS AO MESMO TEMPO!! (No seu caso: %1$s jogos)
@@ -1931,3 +1912,23 @@ ng_me	mim
 dialect	Dialeto
 dialects	Dialetos
 dialects_hint	Uma brincadeira à parte. O programa nunca os sugere sozinho.
+d_places	Próximas posições
+d_place_up	▲ %1$s desde %2$s
+d_place_down	▼ %1$s desde %2$s
+d_place_same	sem mudança desde %1$s
+d_place_estimated	Estimado a partir da sua posição, das suas horas e dos jogadores no topo. Assim que tiver subido por um dia, vale a sua subida real.
+d_place_measured	Calculado a partir da sua subida real desde %1$s.
+d_area_country	País
+d_area_region	Região
+d_area_world	Mundo
+d_rank_ladder	Steam Ladder em %1$s: conhece %2$s suas.
+d_ladder_ask	Perguntar de novo ao Steam Ladder
+d_ladder_load	Recarregar o ranking
+d_ladder_fresh	O Steam Ladder lê as suas horas de novo a partir de %1$s.
+d_ladder_wait	Pode perguntar de novo a partir de %1$s.
+d_ladder_asking	A perguntar ao Steam Ladder …
+d_ladder_limit	Limite: %1$s de %2$s consultas na última hora.
+d_ladder_key	O Steam Ladder não aceita a chave.
+d_ladder_unknown	O Steam Ladder não conhece este perfil. Abra-o uma vez em steamladder.com.
+d_ladder_throttled	O Steam Ladder pede uma pausa. A aplicação tentará mais tarde.
+d_ladder_network	O Steam Ladder está inacessível de momento.

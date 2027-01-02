@@ -578,12 +578,13 @@ class AppModel(
         }
     }
 
-    fun askLadder() {
+    /** [onlyLoad]: the numbers as they are, without a new reading of the profile (PC v4.0.7). */
+    fun askLadder(onlyLoad: Boolean = false) {
         if (askingLadder) return
         askingLadder = true
         viewModelScope.launch {
             try {
-                if (command("ladder_ask", quiet = true)) for (i in 1..40) {
+                if (command(if (onlyLoad) "ladder_load" else "ladder_ask", quiet = true)) for (i in 1..40) {
                     delay(1500)
                     loadDetails()
                     if (ladderAsk?.busy != true) break

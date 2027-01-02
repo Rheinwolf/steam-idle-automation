@@ -240,6 +240,60 @@ class QtRankTest(unittest.TestCase):
         self.assertRegex(first, r"\d{1,2}:\d\d")
         self.assertEqual(limit, "Limit: 3 von 1.000 Anfragen in der letzten Stunde.")
 
+    def test_patron(self):
+        """v4.0.7: only the button that loads is left, and it sets nothing off."""
+        s = self.settings
+        s.rank_ladder, s.ladder_key = True, KEY
+        self.card.refresh()
+        self.assertTrue(self.card.load_btn.isVisible() and self.card.ask_btn.isVisible())
+        self.assertFalse(self.card.all_btn.isVisible())                     # nobody is named yet
+        s.rank_ladder_patron = True
+        self.engine.rank.save_ladder(SID, shared_ladder())
+        self.card.refresh()
+        self.assertEqual([b.isVisible() for b in (self.card.load_btn, self.card.ask_btn, self.card.all_btn)], [True, False, True])
+        with mock.patch.object(self.engine.rank, "fetch", return_value=True) as fetch:
+            self.card.load_btn.click()
+        self.assertIsNone(fetch.call_args.kwargs["refresh"])
+
+    def test_whole_ranking(self):
+        """v4.0.7: every name of the last answer, the own line, what is missing, and another area."""
+        from steam_idle.qt_ui import ladder_dialog
+        s, now = self.settings, time.time()
+        s.rank_ladder, s.ladder_key, s.rank_ladder_patron, s.rank_ladder_area = True, KEY, True, "world"
+        names = ("Nordlicht", "Kaffeekanne", "zzz", "Idle Hans", "Pixelpanda", "Frau Holle", "404 Schlaf", "Dauerläufer")
+        world = tuple(rh.Player(str(76561190000000000 + n), f"{names[n % 8]} {n + 1}", 180000.0 - n * 120.5) for n in range(1000))
+        home = (rh.Player("1", "A", 20000.0), rh.Player(SID, "Ich", 10000.0), rh.Player("3", "C", 9000.0))
+        before = {p.steam_id: p.hours - 24 - n % 700 for n, p in enumerate(world) if n % 5}
+        ladder = rh.Ladder(now, 10000.0, 199000, 0, 2, "DE", "world", world, now - 86400, before, others={"country": rh.Ladder(now, area="country", players=home)})
+        self.engine.rank.save_ladder(SID, ladder)
+        with mock.patch.object(ladder_dialog, "in_background", lambda _o, work, done: done(work())):
+            d = ladder_dialog.open_ladder(self.win)
+            self.spin()
+            rows = d.table.model.rows()
+            self.assertEqual((len(rows), rows[999].place), (1000, 1000))
+            self.assertIn("1.000 Namen", d.status.text())
+            self.assertIn("Bis Platz #1.000 fehlen dir", d.status.text())
+            self.assertFalse(d.areas.widget("region").isVisible())
+            if os.environ.get("RANK_SHOT"):
+                self.spin(0.6)                                              # the window fades in
+                self.win.grab().save(os.environ["RANK_SHOT"])
+            d.search.setText("hans 4")
+            self.assertTrue(0 < len(d.table.model.rows()) < 125)
+            d.search.clear()
+            d.areas.widget("country").click()
+            rows = d.table.model.rows()
+            self.assertEqual([(r.name, r.gap, r.me) for r in rows], [("A", 10000, False), ("Ich", 0, True), ("C", -1000, False)])
+            self.assertEqual([c.text(rows[2]) for c in d.table.model.columns][:4], ["#3", "C", "9.000 h", "\u22121.000 h"])
+            self.assertNotIn("fehlen", d.status.text())
+            with mock.patch.object(ladder_dialog.webbrowser, "open") as opened:
+                d.open_profile(rows[1])
+            opened.assert_called_once_with(f"https://steamcommunity.com/profiles/{SID}")
+            with mock.patch.object(self.engine.rank, "fetch", return_value=True) as fetch:
+                d.load_btn.click()
+            self.assertIsNone(fetch.call_args.kwargs["refresh"])
+            d.done(0)
+            self.spin()
+
     def test_steam_ladder_has_its_own_pace(self):
         """v3.0.0: every ten minutes from the last look, apart from the samples."""
         s, engine = self.settings, self.engine

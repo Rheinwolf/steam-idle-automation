@@ -507,7 +507,15 @@ private struct AskLadder: View {
             let free = ask.free(since: read, now: tick.date)
             VStack(spacing: 8) {
                 if !ask.error.isEmpty, !busy { Text(t("d_ladder_\(ask.error)")).foregroundStyle(Sia.warn).multilineTextAlignment(.center) }
-                if model.can("ladder_ask") {
+                // the numbers as they are there (PC v4.0.7); the PC of a patron never has the profile read again
+                let loads = model.can("ladder_load")
+                if loads {
+                    Button { Task { await model.askLadder(onlyLoad: true) } } label: {
+                        Label(t(busy ? "d_ladder_asking" : "d_ladder_load"), systemImage: "arrow.down.circle").frame(maxWidth: .infinity)
+                    }
+                    .siaButton(d, tint: d.accent).controlSize(.large).disabled(busy || !free)
+                }
+                if model.can("ladder_ask"), !loads || ask.rereads && !busy {
                     Button { Task { await model.askLadder() } } label: {
                         Label(t(busy ? "d_ladder_asking" : "d_ladder_ask"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
                     }

@@ -927,25 +927,6 @@ fleet_add_minutes	Érvényes (perc)
 fleet_add_count	Ennyi telefont enged be
 fleet_add_go	QR-kód készítése
 fleet_add_send	Hivatkozás küldése
-d_places	Következő helyezések
-d_place_up	▲ %1$s, %2$s óta
-d_place_down	▼ %1$s, %2$s óta
-d_place_same	változatlan %1$s óta
-d_place_estimated	Becslés a helyezésedből, az óráidból és a lista elején álló játékosokból. Ha egy napja már kapaszkodsz felfelé, a valódi emelkedésed számít.
-d_place_measured	A %1$s óta tartó valódi emelkedésedből számolva.
-d_area_country	Ország
-d_area_region	Régió
-d_area_world	Világ
-d_rank_ladder	Steam Ladder ekkor: %1$s: ennyit ismer a tieidből: %2$s.
-d_ladder_ask	A Steam Ladder megkérdezése újra
-d_ladder_fresh	A Steam Ladder ekkortól olvassa be újra az óráidat: %1$s.
-d_ladder_wait	Ekkor kérdezhetsz újra: %1$s.
-d_ladder_asking	A Steam Ladder megkérdezése …
-d_ladder_limit	Korlát: %1$s / %2$s kérés az elmúlt órában.
-d_ladder_key	A Steam Ladder nem fogadja el a kulcsot.
-d_ladder_unknown	A Steam Ladder nem ismeri ezt a profilt. Nyisd meg egyszer a steamladder.com oldalon.
-d_ladder_throttled	A Steam Ladder szünetet kér. A program később újra megpróbálja.
-d_ladder_network	A Steam Ladder most nem érhető el.
 boom_name	Önmegsemmisítő mód
 boom_warning	FIGYELEM! Ez a mód EGYSZERRE INDÍTJA EL A TELJES KÖNYVTÁRADAT!! (Nálad: %1$s alkalmazás)
 boom_warning_real	FIGYELEM! Ez a mód TÉNYLEG ELINDÍTJA AZ ÖSSZES TELEPÍTETT JÁTÉKOT, MINDET EGYSZERRE!! (Nálad: %1$s játék)
@@ -1931,3 +1912,23 @@ ng_me	nekem
 dialect	Nyelvjárás
 dialects	Nyelvjárások
 dialects_hint	Egy kis mókás ráadás. A program soha nem ajánlja fel őket magától.
+d_places	Következő helyezések
+d_place_up	▲ %1$s, mióta: %2$s
+d_place_down	▼ %1$s, mióta: %2$s
+d_place_same	változatlan, mióta: %1$s
+d_place_estimated	Becslés a helyezésedből, az óráidból és a lista elején álló játékosokból. Ha egy napja már kapaszkodsz felfelé, a valódi emelkedésed számít.
+d_place_measured	A valódi emelkedésedből számolva, mióta: %1$s.
+d_area_country	Ország
+d_area_region	Régió
+d_area_world	Világ
+d_rank_ladder	Steam Ladder, %1$s: ennyiről tud nálad: %2$s.
+d_ladder_ask	A Steam Ladder megkérdezése újra
+d_ladder_load	Ranglista újratöltése
+d_ladder_fresh	A Steam Ladder ettől olvassa be újra az óráidat: %1$s.
+d_ladder_wait	Újra kérdezhetsz ekkor: %1$s.
+d_ladder_asking	A Steam Ladder megkérdezése …
+d_ladder_limit	Korlát: %1$s / %2$s kérés az utolsó órában.
+d_ladder_key	A Steam Ladder nem fogadja el a kulcsot.
+d_ladder_unknown	A Steam Ladder nem ismeri ezt a profilt. Nyisd meg egyszer a steamladder.com oldalon.
+d_ladder_throttled	A Steam Ladder szünetet kér. A program később újra megpróbálja.
+d_ladder_network	A Steam Ladder most nem érhető el.
