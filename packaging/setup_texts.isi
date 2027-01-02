@@ -11,6 +11,7 @@ Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
 Name: "hr"; MessagesFile: "compiler:Default.isl,setup_languages\hr.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
+Name: "lv"; MessagesFile: "compiler:Default.isl,setup_languages\lv.isl"
 Name: "lt"; MessagesFile: "compiler:Default.isl,setup_languages\lt.isl"
 Name: "hu"; MessagesFile: "compiler:Default.isl,compiler:Languages\Hungarian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
@@ -332,6 +333,35 @@ it.UpdateLine=Aggiorna %1 → %2
 it.UpdateReady=Il programma installato verrà aggiornato nella sua cartella attuale. Impostazioni e progressi restano come sono.
 it.UpdateSame=Reinstalla %1
 it.UpdateTasksLabel=Selezionato: il collegamento sul desktop rimane (o viene creato). Non selezionato: viene rimosso.
+lv.SetupCode=lv
+lv.DesignCopied=nokopēti faili: %1
+lv.DesignCopiedOne=nokopēts 1 fails
+lv.Failed=%1 neizdevās instalēt (kods %2).%n%nSīkāk: %3
+lv.Installing=Instalē %1 …
+lv.KeepDesktopIcon=Paturēt darbvirsmas īsceļu
+lv.LanguagesHint=Kuras valodas programmai jāprot?
+lv.LanguagesMemo=Valodas:
+lv.LanguagesText=Jūsu Windows valoda ir atzīmēta. Angļu ir vienmēr. Pārējās varat pievienot vēlāk programmas iestatījumos.
+lv.LanguagesTitle=Valodas
+lv.LaunchPython=Palaist Steam Idle Automation
+lv.MemoArch=Būvējums šim datoram: %1
+lv.MemoFolder=mape
+lv.MemoIconAdd=Darbvirsmas īsceļš: tiks izveidots
+lv.MemoIconKeep=Darbvirsmas īsceļš: paliek
+lv.MemoIconRemove=Darbvirsmas īsceļš: tiks noņemts
+lv.MemoNew=jauna instalācija
+lv.MemoSame=instalēt %1 vēlreiz
+lv.MemoTitle=Programma:
+lv.MemoUpdate=atjaunināt %1 → %2
+lv.SiaRunningAsk=%1 pašlaik darbojas.%n%nLai to atjauninātu, instalētājam tā vispirms jāaizver. Spēles, kas pašlaik idlo, tiek apturētas; jūsu iestatījumi un progress paliek saglabāti.%n%nAizvērt tagad un turpināt?
+lv.SiaRunningCancelled=Instalēšana tika atcelta. Nekas netika mainīts.
+lv.SiaRunningFailed=%1 neizdevās aizvērt.%n%nLūdzu, aizveriet to pats un palaidiet instalētāju vēlreiz.
+lv.UpdateCaption=Atjauninājums
+lv.UpdateFolder=Mape:
+lv.UpdateLine=Atjaunināt %1 → %2
+lv.UpdateReady=Instalētā programma tiks atjaunināta tās pašreizējā mapē. Jūsu iestatījumi un progress paliek, kā ir.
+lv.UpdateSame=Instalēt %1 vēlreiz
+lv.UpdateTasksLabel=Atzīmēts: darbvirsmas īsceļš paliek (vai tiek izveidots). Neatzīmēts: tas tiek noņemts.
 lt.SetupCode=lt
 lt.DesignCopied=Nukopijuota failų: %1
 lt.DesignCopiedOne=Nukopijuotas 1 failas

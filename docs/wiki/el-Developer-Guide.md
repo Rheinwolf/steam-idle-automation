@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## Κανόνες του έργου
 
-- Όλα στα **αγγλικά**, συν 37 μεταφράσεις: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl`.
+- Όλα στα **αγγλικά**, συν 38 μεταφράσεις: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
 - Ένας κοινός αριθμός έκδοσης στα `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Ποτέ διψήφια μέρη (όχι 2.10.0)· μικρά πράγματα = βήμα patch.
-- Κάθε έκδοση: εγγραφές στα `CHANGELOG.md`, `CHANGELOG-Python.md` (και `CHANGELOG-Mobile.md` αν άλλαξε η εφαρμογή κινητού) συν οι 37 μεταφράσεις τους.
+- Κάθε έκδοση: εγγραφές στα `CHANGELOG.md`, `CHANGELOG-Python.md` (και `CHANGELOG-Mobile.md` αν άλλαξε η εφαρμογή κινητού) συν οι 38 μεταφράσεις τους.
 - Το αποθετήριο χρησιμοποιεί **αναγνωριστικά αντικειμένων SHA-256**: το `actions/checkout` δεν λειτουργεί, οι ροές εργασίας χρησιμοποιούν `git init --object-format=sha256`.
 - Αποθηκεύετε αρχεία δεδομένων μόνο μέσω του **safe_store** (`src/steam_idle/safe_store.py`): μοναδικό προσωρινό αρχείο, έλεγχος, `.bak`, κλείδωμα και συγχώνευση όταν αποθηκεύουν πολλά προγράμματα (παράθυρο, λειτουργία διακομιστή). Κοινά δεδομένα δοκιμών: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - Αγγλικές σελίδες: `docs/wiki/<Page>.md`
 - Μεταφράσεις: `docs/wiki/<lang>-<Page>.md` (τα ονόματα σελίδων του wiki πρέπει να είναι μοναδικά)
-- Κάθε αλλαγή σε λειτουργία ή ρύθμιση → ενημερώστε την αγγλική σελίδα **και** τις 37 μεταφράσεις στο ίδιο pull request.
-- Το `tests/test_wiki.py` ελέγχει ότι κάθε σελίδα υπάρχει και στις 38 γλώσσες και ότι οι σύνδεσμοι του wiki δείχνουν σε σελίδες που υπάρχουν.
+- Κάθε αλλαγή σε λειτουργία ή ρύθμιση → ενημερώστε την αγγλική σελίδα **και** τις 38 μεταφράσεις στο ίδιο pull request.
+- Το `tests/test_wiki.py` ελέγχει ότι κάθε σελίδα υπάρχει και στις 39 γλώσσες και ότι οι σύνδεσμοι του wiki δείχνουν σε σελίδες που υπάρχουν.

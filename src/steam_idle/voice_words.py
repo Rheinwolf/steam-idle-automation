@@ -740,6 +740,23 @@ fill: prosim, prosim te, prosim vas, hvala, zdaj, takoj, hitro, samo, v, na, s, 
 not: ne, nikar, nikoli, ne zaženi, ne ustavi, ne ustavljaj, ne odpiraj, ne odklepaj, ne zaganjaj
 numbers: ena|en|eno, dva|dve, tri|trije, štiri|štirje, pet, šest, sedem, osem, devet, deset, enajst, dvanajst
 """,
+    "lv": """
+start: palaid, palaidiet, palaist, palaiž, sāc, sāciet, sākt, sākums, ieslēdz, ieslēdziet, ieslēgt, iedarbini, iedarbināt, startē, startēt, spēlē, spēlējiet, spēlēt, turpini, turpiniet, turpināt, idlo, idlojiet, idlot, starts
+stop: apturi, apturiet, apturēt, aptur, apstādini, apstādiniet, apstādināt, pārtrauc, pārtrauciet, pārtraukt, beidz, beidziet, beigt, pabeidz, pabeigt, izslēdz, izslēdziet, izslēgt, aizver, aizveriet, aizvērt, pauze, stop
+open: parādi, parādi man, parādiet, parādīt, rādi, rādīt, atver, atveriet, atvērt, cik tālu ir, sīkāk, sīkāk par, informācija, informācija par, apskati
+all: visu, viss, visas, visi, visas spēles, visām spēlēm, katru spēli, pilnīgi visu, visu uzreiz
+playtime: spēles laiks, spēles laiku, spēles laika, spēļu laiks, spēļu laiku, stundas, stundu, stundu krāšana, stundu krāšanu, krāt stundas, krāj stundas, idlošana, idlošanu, idlošanas
+achievements: sasniegumi, sasniegumus, sasniegumu, sasniegums, trofejas, trofeju, trofeja, sasniegumu režīms, sasniegumu režīmu, sasniegumu atbloķēšana, sasniegumu atbloķēšanu, achievements
+unlock: atbloķē, atbloķējiet, atbloķēt, atslēdz, atslēdziet, atslēgt, atbloķēšana, atbloķēšanu
+free: bezmaksas pakotnes, bezmaksas pakotņu, bezmaksas pakotni, bezmaksas spēles, bezmaksas spēļu, bezmaksas licences, bezmaksas licenču, free packages, par brīvu, bez maksas
+slots: vienlaikus, vienlaicīgi, reizē, kopā, paralēli, vietas, vietu
+around: spēles, spēļu, spēle, spēli, spēlēm, iestati, iestatiet, iestatīt, uzstādi, uzstādīt, maini, mainiet, mainīt, pārslēdz, pārslēdz uz, uz, līdz, lai darbojas, palaid, spēlē, skaits, skaitu
+status: statuss, statusu, stāvoklis, stāvokli, kas darbojas, kas tagad darbojas, kas darbojas tagad, kas pašlaik darbojas, kas šobrīd darbojas, kas notiek, kas tagad notiek, ko tas tagad dara, kā iet, kā sokas, cik palicis, cik vēl palicis, cik ilgi vēl, vai vēl ilgi, ko tu dari, ko tu tagad dari, cik vēl ilgi, cik vēl ilgi būs
+reload: pārlādē bibliotēku, pārlādēt bibliotēku, ielādē bibliotēku no jauna, no jauna ielādē bibliotēku, ielādēt bibliotēku no jauna, atjaunini bibliotēku, atjaunināt bibliotēku, atsvaidzini bibliotēku, bibliotēkas pārlāde, atjaunini spēles, ielādē spēles no jauna
+fill: lūdzu, paldies, tagad, tūlīt, uzreiz, ātri, tikai, datorā, dators, datoru, pc, man, manu, manas, mans, mūsu, spēli, spēle, spēles, vai vari, vai varat, vari, varētu, varētu lūdzu, gribu, vēlos, gribētu, es, un, bet, vēl, jau, sveiks, čau, ei, labi, ok, nu, ar, krāt, krāj
+not: ne, nevajag, nekad, nepalaid, nesāc, neapturi, neapstādini, neizslēdz, neatver, neatbloķē
+numbers: viens|viena|vienu, divi|divas|divus, trīs, četri|četras|četrus, pieci|piecas|piecus, seši|sešas|sešus, septiņi|septiņas|septiņus, astoņi|astoņas|astoņus, deviņi|deviņas|deviņus, desmit, vienpadsmit, divpadsmit
+""",
 }
 
 

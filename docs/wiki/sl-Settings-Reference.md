@@ -9,7 +9,7 @@ Na širokem zaslonu stran z nastavitvami pokaže svoje skupine v največ treh st
 |---|---|---|
 | `api_key` | prazno | Ključ Steam Web API (po želji, 32 znakov) |
 | `steam_id` | samodejno | vaš 17-mestni SteamID64 |
-| `language` | samodejno | jezik programa: prazno = jezik sistema (sicer angleščina) ali eden od `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl`; velja po ponovnem zagonu (1.4.0) |
+| `language` | samodejno | jezik programa: prazno = jezik sistema (sicer angleščina) ali eden od `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv`; velja po ponovnem zagonu (1.4.0) |
 | `language_autofetch` | vklop | Manjkajoče jezike prenesi samodejno. Izbrani jezik, jezik, ki je po posodobitvi zastarel, in jezik telefona, ki vpraša. Brez tega samo, ko to zahtevate. (3.6.0) |
 | `setup_show` | `first` | Pokaži pomočnika za nastavitev: `first` (Samo prvič), `always` (Ob vsakem zagonu), `never` (Nikoli). Korak za korakom gre skozi najpomembnejše nastavitve. Po zagonu z računalnikom ali po posodobitvi se nikoli ne odpre sam. (2.9.1) |
 | `steam_path` | samodejno | Mapa Steam |

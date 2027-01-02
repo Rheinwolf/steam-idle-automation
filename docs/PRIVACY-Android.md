@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -761,3 +761,23 @@ Klausimai: <support@rheinwolf.net>
 - Brisanje: v aplikaciji odstranite računalnik in njegovih podatkov na tem telefonu ni več. Odstranitev aplikacije izbriše vse, kar je tu shranila.
 
 Vprašanja: <support@rheinwolf.net>
+
+## Android lietotnes “SIA: Remote Control” privātuma politika
+
+- Mēs neko nevācam. Nav mūsu servera, nav konta, nav reklāmas un nav izsekošanas.
+- Lietotne runā tieši ar jūsu pašu datoru, šifrēti, ja vien to datorā neizslēdzat. Savienojuma dati, iestatījumi un ziņas paliek šajā tālrunī, šifrēti ar atslēgu no Android Keystore, un netiek iekļauti rezerves kopijās.
+- Kamera: tikai jūsu datora QR koda skenēšanai. Attēli netiek glabāti. Vietējais tīkls: tikai lai sasniegtu jūsu datoru.
+- Balss komandas: Klausās jūsu tālruņa runas atpazīšana. Šai lietotnei nav piekļuves mikrofonam: tā saņem tikai tekstu un nosūta to jūsu datoram. Atkarībā no tālruņa tā runas atpazīšana var nosūtīt jūsu balsi tā ražotājam, piemēram, Google. Slēdzis lietotnē lūdz tai palikt tālrunī.
+- Spēļu attēli nāk no Steam attēlu servera, kas redz jūsu IP adresi un to, kurš attēls tika pieprasīts. Attēlus varat izslēgt dizaina iestatījumos.
+- Paziņojumi ir pēc izvēles. Lietotne to vajadzībām uztur savu līniju ar jūsu datoru, bez Google push pakalpojuma. Atsevišķā lietotne ntfy ir cits ceļš ar saviem noteikumiem.
+- Logrīks sākuma ekrānā pats jautā jūsu datoram jaunos skaitļus un pēdējos glabā šifrētus šajā tālrunī. Kas redz jūsu sākuma ekrānu, redz arī tos; datora nosaukumu var paslēpt.
+- Salīdzinājums ar Steam draugiem rāda vārdus un stundas, ko jūsu pašu dators nolasījis platformā Steam, kur tos var redzēt ikviens. Šajā tālrunī tie nonāk tikai pa šifrēto līniju un šeit netiek glabāti. To varat izslēgt datorā.
+- Sasniegumu salīdzinājums rāda Steam draugu vārdus un to, kurus sasniegumus viņi atbloķējuši un kad – atkal tikai tā, kā to jūsu pašu dators nolasījis platformā Steam. Šajā tālrunī tas nonāk tikai pa šifrēto līniju un šeit netiek glabāts. Datorā tam ir savs slēdzis.
+- Jūsu pašu dators saņem šī tālruņa nosaukumu, modeli, Android versiju un drošības atjauninājuma datumu, kā arī lietotnes versiju, lai varat savus tālruņus atšķirt.
+- Ziņas starp jūsu ierīcēm ir šifrētas no gala līdz galam. Ja iestatāt savu Cloudflare pastkasti, tai cauri iet tikai aizzīmogoti dati; Cloudflare redz interneta adreses, laiku un lielumu, ne saturu.
+- Izmaiņu žurnāls tiek ielādēts no GitHub, kad to atverat. GitHub tad redz jūsu IP adresi; nekas par jums vai jūsu datoru līdzi netiek sūtīts. Versija no GitHub tur pajautā arī jaunāko versiju, un to var izslēgt; versija no Google Play to nedara. Kopš 4.0.2 lietotne to ielādē arī tad, kad jūsu dators paziņo par jaunu versiju, rindiņai par to, kas jauns. Ja šo ziņojumu izslēdzat, tā to nedara.
+- IP adrešu pārskats jautā Cloudflare, ar kādu adresi internets redz šo tālruni; nekas cits līdzi netiek sūtīts. Jūsu pašu dators saņem šī tālruņa adreses, lai var tās parādīt. Abus tur var izslēgt.
+- Demo lieto izdomātus datus un neko nesūta.
+- Dzēšana: noņemiet datoru lietotnē, un tā datu šajā tālrunī vairs nav. Lietotnes atinstalēšana izdzēš visu, ko tā šeit glabāja.
+
+Jautājumi: <support@rheinwolf.net>

@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Steam lapās rāda, ko par spēli zina Steam Idle Automation jūsu datorā, un sāk vai aptur to."
+ },
+ "running": {
+  "message": "Darbojas"
+ },
+ "waiting": {
+  "message": "Gaida"
+ },
+ "done": {
+  "message": "Mērķis sasniegts"
+ },
+ "excluded": {
+  "message": "Izslēgta"
+ },
+ "hours": {
+  "message": "Stundas"
+ },
+ "ach": {
+  "message": "Sasniegumi"
+ },
+ "start": {
+  "message": "Sākt"
+ },
+ "stop": {
+  "message": "Apturēt"
+ },
+ "free_wait": {
+  "message": "Jūsu bezmaksas sarakstā, vēl nav pievienota"
+ },
+ "free_done": {
+  "message": "Pievienota caur jūsu bezmaksas sarakstu"
+ },
+ "not_linked": {
+  "message": "Vēl nav savienots. Noklikšķiniet uz paplašinājuma ikonas pārlūka augšpusē."
+ },
+ "offline": {
+  "message": "Programma neatbild. Vai tā ir atvērta un vai tās iestatījumos ir ieslēgts pārlūka paplašinājums?"
+ },
+ "e_key": {
+  "message": "Atslēga ir nepareiza. Vēlreiz nokopējiet savienojuma kodu no programmas."
+ },
+ "e_locked": {
+  "message": "Par daudz nepareizu atslēgu. Pagaidiet minūti."
+ },
+ "e_control": {
+  "message": "Programma paplašinājumam ļauj tikai skatīties. To var mainīt tās iestatījumos."
+ },
+ "e_excluded": {
+  "message": "Šo spēli programmā esat izslēdzis."
+ },
+ "e_unknown": {
+  "message": "Programmas bibliotēkā šīs spēles nav."
+ },
+ "e_failed": {
+  "message": "Tas neizdevās. Vairāk teikts programmas žurnālā."
+ },
+ "e_code": {
+  "message": "Tas nav savienojuma kods. Tas izskatās šādi: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Pārlūks savienojumu nav atļāvis. Vēlreiz nospiediet “Savienot” un piekrītiet."
+ },
+ "code": {
+  "message": "Savienojuma kods"
+ },
+ "code_help": {
+  "message": "Programmā: Iestatījumi, “Pārlūka paplašinājums”, “Kopēt”."
+ },
+ "connect": {
+  "message": "Savienot"
+ },
+ "disconnect": {
+  "message": "Atvienot"
+ },
+ "connected": {
+  "message": "Savienots ar versiju $1"
+ },
+ "playtime": {
+  "message": "Spēles laiks"
+ },
+ "start_all": {
+  "message": "Sākt visas"
+ },
+ "stop_all": {
+  "message": "Apturēt visas"
+ },
+ "active": {
+  "message": "Pašlaik darbojas"
+ },
+ "none": {
+  "message": "Nekas nedarbojas."
+ },
+ "eta": {
+  "message": "Gatavs pēc"
+ },
+ "reload": {
+  "message": "Pārlādēt bibliotēku"
+ },
+ "settings": {
+  "message": "Iestatījumi"
+ },
+ "o_where": {
+  "message": "Kur"
+ },
+ "o_store": {
+  "message": "Spēļu lapās veikalā"
+ },
+ "o_community": {
+  "message": "Kopienas un kolekcijas kāršu lapās"
+ },
+ "o_lists": {
+  "message": "Mazas zīmes uz attēliem sarakstos un meklēšanā"
+ },
+ "o_what": {
+  "message": "Ko rādīt"
+ },
+ "o_progress": {
+  "message": "Progresa josla"
+ },
+ "o_button": {
+  "message": "Poga sākšanai un apturēšanai"
+ },
+ "o_free": {
+  "message": "Vai spēle ir bezmaksas sarakstā"
+ },
+ "o_adv": {
+  "message": "Papildu"
+ },
+ "o_place": {
+  "message": "Lodziņa vieta"
+ },
+ "p_page": {
+  "message": "Lapā"
+ },
+ "p_right": {
+  "message": "Apakšējais labais stūris"
+ },
+ "p_left": {
+  "message": "Apakšējais kreisais stūris"
+ },
+ "o_hide_done": {
+  "message": "Paslēpt lodziņu, kad mērķis ir sasniegts"
+ },
+ "o_confirm": {
+  "message": "Pirms apturēšanas pajautāt"
+ },
+ "o_refresh": {
+  "message": "Vaicāt programmai ik pēc … sekundēm"
+ },
+ "o_badge": {
+  "message": "Skaitlis uz ikonas"
+ },
+ "b_running": {
+  "message": "Darbojošās spēles"
+ },
+ "b_open": {
+  "message": "Vēl atvērtās spēles"
+ },
+ "b_off": {
+  "message": "Nav"
+ },
+ "o_signs": {
+  "message": "Zīmes sarakstos"
+ },
+ "s_all": {
+  "message": "Visām spēlēm"
+ },
+ "s_open": {
+  "message": "Spēlēm, kas nav pabeigtas"
+ },
+ "sure": {
+  "message": "Tiešām apturēt?"
+ },
+ "paused": {
+  "message": "Pauzē"
+ },
+ "saved": {
+  "message": "Saglabāts"
+ },
+ "price": {
+  "message": "Cena"
+ },
+ "low_ever": {
+  "message": "Zemākā cena"
+ },
+ "low_seen": {
+  "message": "Zemākā šeit redzētā kopš $1"
+ },
+ "low_now": {
+  "message": "Tieši tagad par zemāko cenu"
+ },
+ "above": {
+  "message": "$1 virs zemākās cenas"
+ },
+ "o_price": {
+  "message": "Cena un zemākā cena veikalā"
+ },
+ "o_price_owned": {
+  "message": "Cenas arī spēlēm, kas jums pieder"
+ },
+ "o_price_near": {
+  "message": "Izcelt līdz … % virs zemākās cenas"
+ },
+ "m_price": {
+  "message": "Tirgū"
+ },
+ "m_net": {
+  "message": "Pēc maksas atskaitīšanas saņemat"
+ },
+ "m_owned": {
+  "message": "Jums ir"
+ },
+ "m_month": {
+  "message": "Pēdējās 30 dienas"
+ },
+ "m_year": {
+  "message": "Pēdējais gads"
+ },
+ "m_range": {
+  "message": "Diapazons pēdējā gadā"
+ },
+ "m_sold": {
+  "message": "Pārdoti 24 stundās"
+ },
+ "m_pieces": {
+  "message": "Priekšmeti jūsu inventārā"
+ },
+ "m_worth": {
+  "message": "Vērtība pēc maksas atskaitīšanas"
+ },
+ "m_unpriced": {
+  "message": "Priekšmeti bez cenas"
+ },
+ "c_reading": {
+  "message": "Programma nolasa kārtis …"
+ },
+ "c_wait": {
+  "message": "Steam grib pauzi. Turpināsies pēc $1 min."
+ },
+ "c_limit": {
+  "message": "Steam grib pauzi. Mēģiniet vēlreiz pēc dažām minūtēm."
+ },
+ "c_login": {
+  "message": "Programma nav pierakstījusies Steam tīmekļa vietnē."
+ },
+ "c_none": {
+  "message": "Steam šai spēlei nerāda nozīmīti ar kārtīm."
+ },
+ "c_read": {
+  "message": "Iegūt kāršu cenas"
+ },
+ "c_next": {
+  "message": "Trūkst $1. līmenim"
+ },
+ "c_all": {
+  "message": "nekas, jums ir visas kārtis"
+ },
+ "c_full": {
+  "message": "Trūkst līdz $1. līmenim"
+ },
+ "c_nowhere": {
+  "message": "Kārtis, ko pašlaik neviens nepārdod"
+ },
+ "c_list": {
+  "message": "Trūkstošās kārtis"
+ },
+ "c_open": {
+  "message": "Atvērt Steam pirkuma lapu"
+ },
+ "o_market": {
+  "message": "Priekšmeta, kura lapa ir atvērta, tirgus vērtība"
+ },
+ "o_market_signs": {
+  "message": "Mazas zīmes ar vērtību uz tirgus un inventāra priekšmetiem"
+ },
+ "o_inventory": {
+  "message": "Jūsu inventāra vērtība inventāra lapā"
+ },
+ "o_cards": {
+  "message": "Cik maksā trūkstošās kārtis nozīmīšu lapās"
+ },
+ "o_market_amount": {
+  "message": "Summa uz zīmēm"
+ },
+ "a_net": {
+  "message": "Ko saņemat pēc maksas atskaitīšanas"
+ },
+ "a_price": {
+  "message": "Ko maksā pircējs"
+ },
+ "o_market_from": {
+  "message": "Zīmes tikai no šīs summas"
+ },
+ "o_dialect": {
+  "message": "Dialekti"
+ }
+}

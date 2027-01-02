@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -571,3 +571,18 @@ Klausimai: <support@rheinwolf.net>
 - Demo uporablja izmišljene podatke in ne pošilja ničesar.
 
 Vprašanja: <support@rheinwolf.net>
+
+## iPhone lietotnes “SIA: Remote Control” privātuma politika
+
+- Mēs neko nevācam. Nav mūsu servera, nav konta, nav reklāmas un nav izsekošanas.
+- Lietotne runā tieši ar jūsu pašu datoru. Savienojuma dati un iestatījumi paliek jūsu iPhone atslēgu saišķī (Keychain) un pazūd, kad datoru lietotnē noņemat.
+- Kamera: tikai jūsu datora QR koda skenēšanai. Attēli netiek glabāti. Vietējais tīkls: tikai lai sasniegtu jūsu datoru.
+- Balss komandas: Apple runas atpazīšana pārvērš jūsu balsi tekstā – iPhone tālrunī vai pie Apple. Šī lietotne ierakstu neglabā un datoram sūta tikai tekstu.
+- Spēļu attēli nāk no Steam attēlu servera, kas redz jūsu IP adresi un to, kurš attēls tika pieprasīts. Attēlus varat izslēgt dizaina iestatījumos.
+- Logrīki un Live Activity pēdējo statusu un mazos spēļu attēlus glabā tikai šajā iPhone, līdz lietotni izdzēšat. Logrīks pats jautā jūsu datoram jaunos skaitļus. Tam lietotne savienojuma datus nodod caur šī iPhone aizsargāto atslēgu saišķi (Keychain).
+- Paziņojumi ir pēc izvēles. Lietotne pati jautā jūsu datoram, kas jauns. Tikai ja savā Cloudflare pastkastē ieliekat Apple push atslēgu, šī pastkaste glabā šī iPhone push adresi un Apple piegādā īsu, vispārīgu ziņu; spēļu nosaukumu tajā nav. Atsevišķā lietotne ntfy ir cits ceļš ar saviem noteikumiem.
+- Izmaiņu žurnāls tiek ielādēts no GitHub, kad to atverat. GitHub tad redz jūsu IP adresi; nekas par jums vai jūsu datoru līdzi netiek sūtīts. Ja lietotni instalējāt no datora, tā, atverot savus iestatījumus, pajautā GitHub arī jaunāko versiju; to var izslēgt. Kopš 4.0.2 lietotne to ielādē arī tad, kad jūsu dators paziņo par jaunu versiju, rindiņai par to, kas jauns. Ja šo ziņojumu izslēdzat, tā to nedara.
+- IP adrešu pārskats jautā Cloudflare, ar kādu adresi internets redz šo iPhone; nekas cits līdzi netiek sūtīts. Jūsu pašu dators saņem šī iPhone adreses, lai var tās parādīt. Abus tur var izslēgt.
+- Demo lieto izdomātus datus un neko nesūta.
+
+Jautājumi: <support@rheinwolf.net>

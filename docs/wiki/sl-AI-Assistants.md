@@ -41,7 +41,7 @@ Spletne strani v oblaku (chatgpt.com, gemini.google.com) vašega računalnika ne
 
 ## Kaj zmore UI
 
-**Vedno (samo branje):** stanje vseh treh načinov s preostalim časom · iskanje po velikih seznamih (na tisoče iger) po imenu, stanju, napredku, urah ali odprtih dosežkih · statistika seznama · iskanje ene igre povsod · dnevnik (skrivnosti so izločene) · dogodki (tek končan, cilj dosežen, paketi dodani) · ta priročnik v 38 jezikih.
+**Vedno (samo branje):** stanje vseh treh načinov s preostalim časom · iskanje po velikih seznamih (na tisoče iger) po imenu, stanju, napredku, urah ali odprtih dosežkih · statistika seznama · iskanje ene igre povsod · dnevnik (skrivnosti so izločene) · dogodki (tek končan, cilj dosežen, paketi dodani) · ta priročnik v 39 jezikih.
 
 **Samo z možnostjo *Dovoli upravljanje*:** zagon/ustavitev časa igranja, dosežkov in brezplačnih paketov · ponovno nalaganje knjižnice · iger hkrati · zagon/ustavitev posamezne igre. Dosežki dodatno potrebujejo vaš *da* v klepetu: UI mora najprej vprašati.
 

@@ -701,6 +701,7 @@
       "sk": "🎮 Cheaty a zrozumiteľný text",
       "lt": "🎮 Kodai ir paprasta kalba",
       "sl": "🎮 Goljufije in razumljivo besedilo",
+      "lv": "🎮 Kodi un vienkārši vārdi",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -744,6 +745,7 @@
       "sk": "Hodnoty uložených hier a cheaty",
       "lt": "Išsaugojimų reikšmės ir kodai",
       "sl": "Vrednosti shranjenih iger in goljufije",
+      "lv": "Saglabājumu vērtības un kodi",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -787,6 +789,7 @@
       "sk": "Meňte uložené hry zrozumiteľnými slovami a pozrite si cheaty, ktoré má hra sama. Len offline hry pre jedného hráča.",
       "lt": "Keiskite išsaugojimus paprastais žodžiais ir pažiūrėkite, kokius kodus turi pats žaidimas. Tik neprisijungus žaidžiami vieno žaidėjo žaidimai.",
       "sl": "Shranjene igre spreminjajte z razumljivimi besedami in poiščite goljufije, ki jih ima igra sama. Samo za igre za enega igralca brez povezave.",
+      "lv": "Mainiet saglabājumus ar vienkāršiem vārdiem un uzmeklējiet kodus, kas ir pašā spēlē. Tikai bezsaistes viena spēlētāja spēlēm.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -830,6 +833,7 @@
       "sk": "Hľadať hru …",
       "lt": "Ieškoti žaidimo …",
       "sl": "Išči igro …",
+      "lv": "Meklēt spēli …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -873,6 +877,7 @@
       "sk": "Len moje hry",
       "lt": "Tik mano žaidimų",
       "sl": "Samo moje igre",
+      "lv": "Tikai manas spēles",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -916,6 +921,7 @@
       "sk": "Uložená hra",
       "lt": "Išsaugojimas",
       "sl": "Shranjena igra",
+      "lv": "Saglabājums",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -959,6 +965,7 @@
       "sk": "Na tomto PC sa nenašla žiadna uložená hra. Raz hru spustite a uložte.",
       "lt": "Šiame kompiuteryje išsaugojimo nerasta. Kartą paleiskite žaidimą ir išsaugokite.",
       "sl": "V tem računalniku ni najdene shranjene igre. Igro enkrat zaženite in shranite.",
+      "lv": "Šajā datorā saglabājums nav atrasts. Vienreiz palaidiet spēli un saglabājiet.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -1002,6 +1009,7 @@
       "sk": "Hľadajú sa uložené hry …",
       "lt": "Ieškoma išsaugojimų …",
       "sl": "Iskanje shranjenih iger …",
+      "lv": "Meklē saglabājumus …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -1045,6 +1053,7 @@
       "sk": "Vyberte hru vľavo.",
       "lt": "Kairėje pasirinkite žaidimą.",
       "sl": "Na levi izberite igro.",
+      "lv": "Izvēlieties spēli pa kreisi.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -1088,6 +1097,7 @@
       "sk": "Hodnoty",
       "lt": "Reikšmės",
       "sl": "Vrednosti",
+      "lv": "Vērtības",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -1131,6 +1141,7 @@
       "sk": "Hotové cheaty",
       "lt": "Paruošti kodai",
       "sl": "Pripravljene goljufije",
+      "lv": "Gatavi kodi",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1174,6 +1185,7 @@
       "sk": "Cheaty zabudované v hre",
       "lt": "Į žaidimą įdėti kodai",
       "sl": "Goljufije, vgrajene v igro",
+      "lv": "Spēlē iebūvētie kodi",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1217,6 +1229,7 @@
       "sk": "Toto zadajte",
       "lt": "Įveskite tai",
       "sl": "Vnesite to",
+      "lv": "Ievadīt šo",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1260,6 +1273,7 @@
       "sk": "Čo to urobí",
       "lt": "Kas nutinka",
       "sl": "Kaj naredi",
+      "lv": "Ko tas dara",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1303,6 +1317,7 @@
       "sk": "Kde",
       "lt": "Kur",
       "sl": "Kje",
+      "lv": "Kur",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1346,6 +1361,7 @@
       "sk": "Kopírovať",
       "lt": "Kopijuoti",
       "sl": "Kopiraj",
+      "lv": "Kopēt",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1389,6 +1405,7 @@
       "sk": "Skopírované: {code}",
       "lt": "Nukopijuota: {code}",
       "sl": "Kopirano: {code}",
+      "lv": "Nokopēts: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1432,6 +1449,7 @@
       "sk": "Vložiť hotovú uloženú hru …",
       "lt": "Įdėti paruoštą išsaugojimą …",
       "sl": "Vstavi dokončano shranjeno igro …",
+      "lv": "Ievietot gatavu saglabājumu …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1475,6 +1493,7 @@
       "sk": "Nahradiť „{file}“ vybraným súborom? Vaša súčasná uložená hra sa najprv zálohuje.",
       "lt": "Pakeisti „{file}“ pasirinktu failu? Pirmiausia padaroma dabartinio išsaugojimo atsarginė kopija.",
       "sl": "Zamenjati »{file}« z izbrano datoteko? Vaša trenutna shranjena igra se najprej varnostno kopira.",
+      "lv": "Aizstāt “{file}” ar izvēlēto failu? Vispirms tiek izveidota jūsu pašreizējā saglabājuma rezerves kopija.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1518,6 +1537,7 @@
       "sk": "Uložená hra vložená. Vaša stará je v zálohách.",
       "lt": "Išsaugojimas įdėtas. Senasis yra tarp atsarginių kopijų.",
       "sl": "Shranjena igra je vstavljena. Vaša stara je med varnostnimi kopijami.",
+      "lv": "Saglabājums ievietots. Vecais ir rezerves kopijās.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1561,6 +1581,7 @@
       "sk": "Uložiť zmeny",
       "lt": "Išsaugoti pakeitimus",
       "sl": "Shrani spremembe",
+      "lv": "Saglabāt izmaiņas",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1604,6 +1625,7 @@
       "sk": "Vrátiť späť",
       "lt": "Anuliuoti",
       "sl": "Razveljavi",
+      "lv": "Atsaukt",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1647,6 +1669,7 @@
       "sk": "Posledná záloha bola obnovená.",
       "lt": "Sugrąžinta paskutinė atsarginė kopija.",
       "sl": "Zadnja varnostna kopija je bila obnovljena.",
+      "lv": "Pēdējā rezerves kopija ir atjaunota.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1690,6 +1713,7 @@
       "sk": "Táto uložená hra ešte nemá zálohu.",
       "lt": "Šio išsaugojimo atsarginės kopijos dar nėra.",
       "sl": "Za to shranjeno igro še ni varnostne kopije.",
+      "lv": "Šim saglabājumam vēl nav rezerves kopijas.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1733,6 +1757,7 @@
       "sk": "Zobrazenie pre expertov",
       "lt": "Eksperto rodinys",
       "sl": "Pogled za strokovnjake",
+      "lv": "Eksperta skats",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1776,6 +1801,7 @@
       "sk": "Načítať znova",
       "lt": "Įkelti iš naujo",
       "sl": "Znova naloži",
+      "lv": "Pārlādēt",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1819,6 +1845,7 @@
       "sk": "Neuložené zmeny: {n}",
       "lt": "Neišsaugotų pakeitimų: {n}",
       "sl": "Neshranjenih sprememb: {n}",
+      "lv": "Nesaglabātas izmaiņas: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1862,6 +1889,7 @@
       "sk": "Zahodiť neuložené zmeny?",
       "lt": "Atmesti neišsaugotus pakeitimus?",
       "sl": "Zavreči neshranjene spremembe?",
+      "lv": "Atmest nesaglabātās izmaiņas?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1905,6 +1933,7 @@
       "sk": "Zapísať tieto zmeny do uloženej hry?",
       "lt": "Įrašyti šiuos pakeitimus į išsaugojimą?",
       "sl": "Zapisati te spremembe v shranjeno igro?",
+      "lv": "Ierakstīt šīs izmaiņas saglabājumā?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1948,6 +1977,7 @@
       "sk": "Uložené. Stará uložená hra bola zálohovaná.",
       "lt": "Išsaugota. Padaryta senojo išsaugojimo atsarginė kopija.",
       "sl": "Shranjeno. Stara shranjena igra je bila varnostno kopirana.",
+      "lv": "Saglabāts. Vecajam saglabājumam ir izveidota rezerves kopija.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1991,6 +2021,7 @@
       "sk": "Zamknuté: táto hra sa hrá online. Za zmenené uložené hry by váš účet mohol dostať ban.",
       "lt": "Užrakinta: šis žaidimas žaidžiamas internetu. Dėl pakeistų išsaugojimų jūsų paskyra gali būti užblokuota.",
       "sl": "Zaklenjeno: ta igra se igra prek spleta. Zaradi spremenjenih shranjenih iger bi lahko bil vaš račun blokiran.",
+      "lv": "Bloķēts: šo spēli spēlē tiešsaistē. Par mainītiem saglabājumiem jūsu kontu var bloķēt.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -2034,6 +2065,7 @@
       "sk": "Zamknuté: táto hra má softvér proti podvádzaniu.",
       "lt": "Užrakinta: šis žaidimas turi anti-cheat programinę įrangą.",
       "sl": "Zaklenjeno: ta igra ima zaščito proti goljufanju.",
+      "lv": "Bloķēts: šai spēlei ir anti-cheat programmatūra.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -2077,6 +2109,7 @@
       "sk": "Hra beží. Najprv ju, prosím, ukončite.",
       "lt": "Žaidimas veikia. Pirmiausia jį uždarykite.",
       "sl": "Igra teče. Najprej jo zaprite.",
+      "lv": "Spēle darbojas. Lūdzu, vispirms izejiet no tās.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -2120,6 +2153,7 @@
       "sk": "Zadajte, prosím, číslo od {min} do {max}.",
       "lt": "Įveskite skaičių nuo {min} iki {max}.",
       "sl": "Vnesite število od {min} do {max}.",
+      "lv": "Lūdzu, ievadiet skaitli no {min} līdz {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -2163,6 +2197,7 @@
       "sk": "Túto uloženú hru sa nedá ukázať zrozumiteľnými slovami: {error}",
       "lt": "Šio išsaugojimo paprastais žodžiais parodyti nepavyksta: {error}",
       "sl": "Te shranjene igre ni mogoče pokazati z razumljivimi besedami: {error}",
+      "lv": "Šo saglabājumu nevar parādīt ar vienkāršiem vārdiem: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -2206,6 +2241,7 @@
       "sk": "Kontrola po zápise nevyšla. Vaša stará uložená hra bola vrátená.",
       "lt": "Patikra po įrašymo nepavyko. Senasis išsaugojimas grąžintas.",
       "sl": "Preverjanje po zapisu ni uspelo. Vaša stara shranjena igra je bila vrnjena.",
+      "lv": "Pārbaude pēc ierakstīšanas neizdevās. Jūsu vecais saglabājums ir atlikts atpakaļ.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -2249,6 +2285,7 @@
       "sk": "Hra medzitým tento súbor zmenila. Načítajte ho, prosím, znova.",
       "lt": "Žaidimas tuo tarpu pakeitė šį failą. Įkelkite iš naujo.",
       "sl": "Igra je medtem spremenila to datoteko. Znova jo naložite.",
+      "lv": "Spēle šo failu pa to laiku ir mainījusi. Lūdzu, pārlādējiet.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -2292,6 +2329,7 @@
       "sk": "Ak sa Steam Cloud pri najbližšom spustení opýta, zvoľte miestne súbory.",
       "lt": "Jei kitą kartą paleidus Steam Cloud paklaus, pasirinkite vietinius failus.",
       "sl": "Če Steam Cloud ob naslednjem zagonu vpraša, izberite lokalne datoteke.",
+      "lv": "Ja Steam mākonis nākamajā palaišanas reizē jautā, izvēlieties lokālos failus.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -2335,6 +2373,7 @@
       "sk": "V bežiacej hre ešte nevyskúšané. Ak niečo vyzerá zle, použite „Vrátiť späť“.",
       "lt": "Veikiančiame žaidime dar neišbandyta. Jei kas atrodo negerai, naudokite „Anuliuoti“.",
       "sl": "Še ni preizkušeno v tekoči igri. Če je kaj videti narobe, uporabite razveljavitev.",
+      "lv": "Darbojošā spēlē vēl nav izmēģināts. Ja kaut kas izskatās nepareizi, izmantojiet “Atsaukt”.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -2378,6 +2417,7 @@
       "sk": "Navrhnúť hru",
       "lt": "Pasiūlyti žaidimą",
       "sl": "Predlagaj igro",
+      "lv": "Ieteikt spēli",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -2421,6 +2461,7 @@
       "sk": "Nepodarilo sa: {error}",
       "lt": "Nepavyko: {error}",
       "sl": "To ni uspelo: {error}",
+      "lv": "Tas neizdevās: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -2464,6 +2505,7 @@
       "sk": "Max",
       "lt": "Maks.",
       "sl": "Največ",
+      "lv": "Maks.",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -2507,6 +2549,7 @@
       "sk": "Rozšírené",
       "lt": "Išplėstiniai",
       "sl": "Napredno",
+      "lv": "Papildu",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -2550,6 +2593,7 @@
       "sk": "„Upraviť uloženú hru“ otvorí najprv toto zobrazenie, ak je hra podporovaná",
       "lt": "„Redaguoti išsaugojimą“ pirmiausia atidaro šį rodinį, kai žaidimas palaikomas",
       "sl": "»Uredi shranjeno igro« najprej odpre ta pogled, če je igra podprta",
+      "lv": "“Rediģēt saglabājumu” vispirms atver šo skatu, ja spēle tiek atbalstīta",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2593,6 +2637,7 @@
       "sk": "Pred zápisom vypísať zmeny a opýtať sa",
       "lt": "Prieš įrašant išvardyti pakeitimus ir paklausti",
       "sl": "Pred zapisom naštej spremembe in vprašaj",
+      "lv": "Parādīt izmaiņas un pirms ierakstīšanas pajautāt",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2636,6 +2681,7 @@
       "sk": "Po zápise súbor znova prečítať a porovnať",
       "lt": "Įrašius failą perskaityti iš naujo ir palyginti",
       "sl": "Po zapisu datoteko znova preberi in primerjaj",
+      "lv": "Pēc ierakstīšanas failu nolasīt vēlreiz un salīdzināt",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2679,6 +2725,7 @@
       "sk": "Povoliť len hodnoty, ktoré hra zvládne",
       "lt": "Leisti tik žaidimui tinkamas reikšmes",
       "sl": "Dovoli samo vrednosti, ki jih igra zmore",
+      "lv": "Atļaut tikai vērtības, ar ko spēle tiek galā",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2722,6 +2769,7 @@
       "sk": "Nezapisovať, kým hra beží",
       "lt": "Neįrašyti, kol žaidimas veikia",
       "sl": "Ne zapisuj, medtem ko igra teče",
+      "lv": "Nerakstīt, kamēr spēle darbojas",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2765,6 +2813,7 @@
       "sk": "Písať veľké čísla s oddeľovačmi",
       "lt": "Didelius skaičius rašyti su skirtukais",
       "sl": "Velika števila piši z ločili",
+      "lv": "Lielus skaitļus rakstīt ar atdalītājiem",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2808,6 +2857,7 @@
       "sk": "Vlastné popisy hier (súbor JSON)",
       "lt": "Savi žaidimų aprašai (JSON failas)",
       "sl": "Lastni opisi iger (datoteka JSON)",
+      "lv": "Savi spēļu apraksti (JSON fails)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2851,6 +2901,7 @@
       "sk": "Vybrať …",
       "lt": "Pasirinkti …",
       "sl": "Izberi …",
+      "lv": "Izvēlēties …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2894,6 +2945,7 @@
       "sk": "Preskočené z vášho vlastného súboru: {error}",
       "lt": "Praleista iš jūsų pačių failo: {error}",
       "sl": "Preskočeno iz vaše datoteke: {error}",
+      "lv": "No jūsu faila izlaists: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2937,6 +2989,7 @@
       "sk": "Peniaze",
       "lt": "Pinigai",
       "sl": "Denar",
+      "lv": "Nauda",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2980,6 +3033,7 @@
       "sk": "Skúsenostné body",
       "lt": "Patirties taškai",
       "sl": "Izkustvene točke",
+      "lv": "Pieredzes punkti",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -3023,6 +3077,7 @@
       "sk": "Schopnosť: nebezpečný náklad (ADR)",
       "lt": "Įgūdis: pavojingi kroviniai (ADR)",
       "sl": "Veščina: nevarno blago (ADR)",
+      "lv": "Prasme: bīstamās kravas (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -3066,6 +3121,7 @@
       "sk": "Schopnosť: dlhé trasy",
       "lt": "Įgūdis: tolimi reisai",
       "sl": "Veščina: dolge razdalje",
+      "lv": "Prasme: tālie reisi",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -3109,6 +3165,7 @@
       "sk": "Schopnosť: cenný náklad",
       "lt": "Įgūdis: vertingi kroviniai",
       "sl": "Veščina: dragocen tovor",
+      "lv": "Prasme: vērtīgas kravas",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -3152,6 +3209,7 @@
       "sk": "Schopnosť: krehký náklad",
       "lt": "Įgūdis: dužūs kroviniai",
       "sl": "Veščina: lomljiv tovor",
+      "lv": "Prasme: trauslas kravas",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -3195,6 +3253,7 @@
       "sk": "Schopnosť: expresné doručenie",
       "lt": "Įgūdis: skubus pristatymas",
       "sl": "Veščina: nujna dostava",
+      "lv": "Prasme: steidzama piegāde",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -3238,6 +3297,7 @@
       "sk": "Schopnosť: úsporná jazda",
       "lt": "Įgūdis: taupus vairavimas",
       "sl": "Veščina: varčna vožnja",
+      "lv": "Prasme: ekonomiska braukšana",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -3281,6 +3341,7 @@
       "sk": "Sušienky v banke",
       "lt": "Sausainiai banke",
       "sl": "Piškotki v banki",
+      "lv": "Cepumi bankā",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -3324,6 +3385,7 @@
       "sk": "Nebeské čipsy",
       "lt": "Dangiškieji traškučiai",
       "sl": "Nebeški čipi",
+      "lv": "Debesu čipi",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -3367,6 +3429,7 @@
       "sk": "Hrudky cukru",
       "lt": "Cukraus gabalėliai",
       "sl": "Sladkorne kepe",
+      "lv": "Cukura graudi",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -3410,6 +3473,7 @@
       "sk": "Orby many",
       "lt": "Manos rutuliai",
       "sl": "Manine krogle",
+      "lv": "Manas lodes",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -3453,6 +3517,7 @@
       "sk": "Vystrelené náboje",
       "lt": "Paleista šūvių",
       "sl": "Oddani streli",
+      "lv": "Izdarītie šāvieni",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -3496,6 +3561,7 @@
       "sk": "Vyhodené nábojnice",
       "lt": "Iškritusios tūtelės",
       "sl": "Izvrženi tulci",
+      "lv": "Izmestās čaulas",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -3539,6 +3605,7 @@
       "sk": "Vykopnuté dvere",
       "lt": "Išspirtos durys",
       "sl": "Vlomljena vrata",
+      "lv": "Izspertās durvis",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -3582,6 +3649,7 @@
       "sk": "Vyfajčené cigarety",
       "lt": "Surūkyta cigarečių",
       "sl": "Pokajene cigarete",
+      "lv": "Izsmēķētās cigaretes",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -3625,6 +3693,7 @@
       "sk": "Vyhraté kolá",
       "lt": "Įveikta raundų",
       "sl": "Premagani krogi",
+      "lv": "Uzvarētie raundi",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -3668,6 +3737,7 @@
       "sk": "Vypité pivo (ml)",
       "lt": "Išgerta alaus (ml)",
       "sl": "Popito pivo (ml)",
+      "lv": "Izdzertais alus (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -3711,6 +3781,7 @@
       "sk": "Celková výhra",
       "lt": "Iš viso laimėta",
       "sl": "Skupni dobiček",
+      "lv": "Kopējais laimests",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -3754,6 +3825,7 @@
       "sk": "{what}: +{x}",
       "lt": "{what}: +{x}",
       "sl": "{what}: +{x}",
+      "lv": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -3797,6 +3869,7 @@
       "sk": "Všetky vodičské schopnosti na maximum",
       "lt": "Visi vairavimo įgūdžiai iki maksimumo",
       "sl": "Vse vozniške veščine na najvišjo raven",
+      "lv": "Visas braukšanas prasmes uz maksimumu",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -3840,6 +3913,7 @@
       "sk": "Úplne opraviť ťahač, náves aj náklad",
       "lt": "Visiškai suremontuoti vilkiką, priekabą ir krovinį",
       "sl": "V celoti popravi tovornjak, prikolico in tovor",
+      "lv": "Pilnībā salabot kravas auto, piekabi un kravu",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -3883,6 +3957,7 @@
       "sk": "Natankovať doplna",
       "lt": "Pripilti pilną baką",
       "sl": "Napolni rezervoar",
+      "lv": "Piepildīt degvielas bāku",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -3926,6 +4001,7 @@
       "sk": "Pekárov jackpot: 1 000-krát viac sušienok a 100 hrudiek cukru",
       "lt": "Kepėjo aukso puodas: 1 000 kartų daugiau sausainių ir 100 cukraus gabalėlių",
       "sl": "Pekov glavni dobitek: 1.000-krat toliko piškotkov in 100 sladkornih kep",
+      "lv": "Maiznieka džekpots: 1000 reižu vairāk cepumu un 100 cukura graudu",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -3969,6 +4045,7 @@
       "sk": "Plné zdravie, pancier a munícia",
       "lt": "Visa sveikata, šarvai ir šaudmenys",
       "sl": "Polno zdravje, oklep in strelivo",
+      "lv": "Pilna veselība, bruņas un munīcija",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -4012,6 +4089,7 @@
       "sk": "Plné zdravie a pancier",
       "lt": "Visa sveikata ir šarvai",
       "sl": "Polno zdravje in oklep",
+      "lv": "Pilna veselība un bruņas",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -4055,6 +4133,7 @@
       "sk": "Sada zbraní 1 (jednoduchá)",
       "lt": "1 ginklų rinkinys (paprastas)",
       "sl": "Nabor orožja 1 (preprost)",
+      "lv": "1. ieroču komplekts (vienkāršs)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -4098,6 +4177,7 @@
       "sk": "Sada zbraní 2 (lepšia)",
       "lt": "2 ginklų rinkinys (geresnis)",
       "sl": "Nabor orožja 2 (boljši)",
+      "lv": "2. ieroču komplekts (labāks)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -4141,6 +4221,7 @@
       "sk": "Zruší úroveň hľadanosti",
       "lt": "Panaikina ieškomumo lygį",
       "sl": "Odstrani stopnjo iskanosti",
+      "lv": "Noņem meklēšanas līmeni",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -4184,6 +4265,7 @@
       "sk": "Zvýši úroveň hľadanosti",
       "lt": "Padidina ieškomumo lygį",
       "sl": "Zviša stopnjo iskanosti",
+      "lv": "Paaugstina meklēšanas līmeni",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -4227,6 +4309,7 @@
       "sk": "Zmení počasie",
       "lt": "Pakeičia orą",
       "sl": "Spremeni vreme",
+      "lv": "Maina laikapstākļus",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -4270,6 +4353,7 @@
       "sk": "Vyvolá vrtuľník",
       "lt": "Atsiranda sraigtasparnis",
       "sl": "Prikliče helikopter",
+      "lv": "Izsauc helikopteru",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -4313,6 +4397,7 @@
       "sk": "+{x} peňazí",
       "lt": "+{x} pinigų",
       "sl": "+{x} denarja",
+      "lv": "+{x} naudas",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -4356,6 +4441,7 @@
       "sk": "Odomkne všetky odmenové budovy",
       "lt": "Atrakina visus apdovanojimo pastatus",
       "sl": "Odklene vse nagradne stavbe",
+      "lv": "Atbloķē visas balvu ēkas",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -4399,6 +4485,7 @@
       "sk": "Budovy nepotrebujú elektrinu",
       "lt": "Pastatams nereikia elektros",
       "sl": "Stavbe ne potrebujejo elektrike",
+      "lv": "Ēkām nevajag elektrību",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -4442,6 +4529,7 @@
       "sk": "Budovy nepotrebujú vodu",
       "lt": "Pastatams nereikia vandens",
       "sl": "Stavbe ne potrebujejo vode",
+      "lv": "Ēkām nevajag ūdeni",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -4485,6 +4573,7 @@
       "sk": "Nezraniteľnosť",
       "lt": "Nepažeidžiamumas",
       "sl": "Neranljivost",
+      "lv": "Neievainojamība",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -4528,6 +4617,7 @@
       "sk": "Lietanie cez steny (opätovným zadaním sa vypne)",
       "lt": "Skraidyti kiaurai sienas (įvedus dar kartą išjungiama)",
       "sl": "Letenje skozi zidove (za izklop vnesite znova)",
+      "lv": "Lidot cauri sienām (lai izslēgtu, ievadiet vēlreiz)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -4571,6 +4661,7 @@
       "sk": "Pridá 1 000 zlatých; číslo na konci je množstvo",
       "lt": "Prideda 1 000 aukso; skaičius gale yra kiekis",
       "sl": "Doda 1.000 zlata; številka na koncu je količina",
+      "lv": "Pieliek 1000 zelta; skaitlis beigās ir daudzums",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -4614,6 +4705,7 @@
       "sk": "Pridá 1 000 zátok; číslo na konci je množstvo",
       "lt": "Prideda 1 000 butelių kamštelių; skaičius gale yra kiekis",
       "sl": "Doda 1.000 zamaškov; številka na koncu je količina",
+      "lv": "Pieliek 1000 pudeļu korķu; skaitlis beigās ir daudzums",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -4657,6 +4749,7 @@
       "sk": "Všetky zbrane a munícia",
       "lt": "Visi ginklai ir šaudmenys",
       "sl": "Vse orožje in strelivo",
+      "lv": "Visi ieroči un munīcija",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -4700,6 +4793,7 @@
       "sk": "Odomkne ďalšie cheaty: držte Shift a kliknite na Sima alebo predmet",
       "lt": "Atrakina daugiau kodų: laikykite Shift ir spustelėkite simsą ar daiktą",
       "sl": "Odklene dodatne goljufije: držite Shift in kliknite Sima ali predmet",
+      "lv": "Atbloķē papildu kodus: turiet Shift un noklikšķiniet uz simiņa vai priekšmeta",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -4743,6 +4837,7 @@
       "sk": "Zapne vývojársku konzolu",
       "lt": "Įjungia kūrėjų konsolę",
       "sl": "Vklopi razvijalsko konzolo",
+      "lv": "Ieslēdz izstrādātāja konsoli",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -4786,6 +4881,7 @@
       "sk": "Povolí cheaty; toto zadajte ako prvé",
       "lt": "Leidžia kodus; įveskite tai pirmiausia",
       "sl": "Dovoli goljufije; to vnesite najprej",
+      "lv": "Atļauj kodus; vispirms ievadiet šo",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -4829,6 +4925,7 @@
       "sk": "Presunie kameru do mesta; Ctrl+F9 tam potom prenesie ťahač",
       "lt": "Perkelia kamerą į miestą; tada Ctrl+F9 ten atgabena vilkiką",
       "sl": "Premakne kamero v mesto; Ctrl+F9 nato tja pripelje tovornjak",
+      "lv": "Pārvieto kameru uz pilsētu; Ctrl+F9 pēc tam turp nogādā kravas auto",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -4872,6 +4969,7 @@
       "sk": "Nastaví čas dňa, tu 12 hodín",
       "lt": "Nustato paros laiką, čia 12 valandą",
       "sl": "Nastavi uro dneva, tukaj 12.00",
+      "lv": "Iestata diennakts laiku, šeit pulksten 12",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -4915,6 +5013,7 @@
       "sk": "Pekné počasie",
       "lt": "Gražus oras",
       "sl": "Lepo vreme",
+      "lv": "Labs laiks",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -4958,6 +5057,7 @@
       "sk": "Rýchlosť hry, tu dvojnásobná; 1 je normálna",
       "lt": "Žaidimo greitis, čia dvigubas; 1 yra įprastas",
       "sl": "Hitrost igre, tukaj dvojna; 1 je običajna",
+      "lv": "Spēles ātrums, šeit divkāršs; parastais ir 1",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -5001,6 +5101,7 @@
       "sk": "Odomkne: {x}",
       "lt": "Atrakina: {x}",
       "sl": "Odklene: {x}",
+      "lv": "Atbloķē: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -5044,6 +5145,7 @@
       "sk": "Nedá sa vyvinúť žiadny liek",
       "lt": "Vaisto sukurti neįmanoma",
       "sl": "Zdravila ni mogoče razviti",
+      "lv": "Zāles nevar izstrādāt",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -5087,6 +5189,7 @@
       "sk": "Vlády si mor nikdy nevšimnú",
       "lt": "Vyriausybės niekada nepastebi maro",
       "sl": "Vlade kuge nikoli ne opazijo",
+      "lv": "Valdības sērgu nekad nepamana",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -5130,6 +5233,7 @@
       "sk": "Neobmedzené body DNA",
       "lt": "Neriboti DNR taškai",
       "sl": "Neomejene točke DNK",
+      "lv": "Neierobežoti DNS punkti",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -5173,6 +5277,7 @@
       "sk": "Náskok: mor sa vyvíja rýchlejšie",
       "lt": "Pranašumas pradžioje: maras vystosi greičiau",
       "sl": "Prednost na začetku: kuga se razvija hitreje",
+      "lv": "Priekšrocība: sērga attīstās ātrāk",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -5216,6 +5321,7 @@
       "sk": "Poprehadzuje schopnosti v strome evolúcie",
       "lt": "Sumaišo gebėjimus evoliucijos medyje",
       "sl": "Premeša sposobnosti v drevesu razvoja",
+      "lv": "Samaina spējas evolūcijas kokā",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -5259,6 +5365,7 @@
       "sk": "Začne s 5 náhodnými evolúciami",
       "lt": "Pradedama su 5 atsitiktinėmis evoliucijomis",
       "sl": "Začne s 5 naključnimi razvoji",
+      "lv": "Sākas ar 5 nejaušām evolūcijām",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -5302,6 +5409,7 @@
       "sk": "Začne v dvoch krajinách naraz",
       "lt": "Pradedama dviejose šalyse iškart",
       "sl": "Začne v dveh državah hkrati",
+      "lv": "Sākas divās valstīs uzreiz",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -5345,6 +5453,7 @@
       "sk": "Otvorí ladiacu ponuku (len webová verzia)",
       "lt": "Atidaro derinimo meniu (tik žiniatinklio versijoje)",
       "sl": "Odpre meni za odpravljanje napak (samo spletna različica)",
+      "lv": "Atver atkļūdošanas izvēlni (tikai tīmekļa versijā)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -5388,6 +5497,7 @@
       "sk": "Konzola",
       "lt": "Konsolė",
       "sl": "Konzola",
+      "lv": "Konsole",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -5431,6 +5541,7 @@
       "sk": "Steam: kliknite pravým na hru → Vlastnosti → Možnosti spustenia",
       "lt": "Steam: dešiniuoju mygtuku spustelėkite žaidimą → „Savybės“ → „Paleidimo parametrai“",
       "sl": "Steam: desni klik na igro → Lastnosti → Možnosti zagona",
+      "lv": "Steam: labais klikšķis uz spēles → Rekvizīti → Palaišanas opcijas",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -5474,6 +5585,7 @@
       "sk": "V súbore config.cfg v priečinku „Euro Truck Simulator 2“ alebo „American Truck Simulator“ vo vašich dokumentoch",
       "lt": "Faile config.cfg aplanke „Euro Truck Simulator 2“ arba „American Truck Simulator“ jūsų dokumentuose",
       "sl": "V config.cfg v mapi »Euro Truck Simulator 2« ali »American Truck Simulator« med vašimi dokumenti",
+      "lv": "Failā config.cfg mapē “Euro Truck Simulator 2” vai “American Truck Simulator” jūsu dokumentos",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -5517,6 +5629,7 @@
       "sk": "Vytočiť na telefóne v hre",
       "lt": "Surinkti žaidimo telefonu",
       "sl": "Pokličite s telefonom v igri",
+      "lv": "Spēlē sastādīt ar tālruni",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -5560,6 +5673,7 @@
       "sk": "Okno cheatov: {keys}",
       "lt": "Kodų langas: {keys}",
       "sl": "Okno za goljufije: {keys}",
+      "lv": "Kodu logs: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -5603,6 +5717,7 @@
       "sk": "Konzola: {keys}",
       "lt": "Konsolė: {keys}",
       "sl": "Konzola: {keys}",
+      "lv": "Konsole: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -5646,6 +5761,7 @@
       "sk": "The Vault (od 10 user coins)",
       "lt": "The Vault (nuo 10 naudotojo monetų)",
       "sl": "The Vault (od 10 user coins)",
+      "lv": "The Vault (no 10 user coins)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -5689,6 +5805,7 @@
       "sk": "Vault of Secrets (od 50 diamantov)",
       "lt": "Vault of Secrets (nuo 50 deimantų)",
       "sl": "Vault of Secrets (od 50 diamantov)",
+      "lv": "Vault of Secrets (no 50 dimantiem)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -5732,6 +5849,7 @@
       "sk": "Chamber of Time",
       "lt": "Chamber of Time",
       "sl": "Chamber of Time",
+      "lv": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -5775,6 +5893,7 @@
       "sk": "Výber cheatov pri začatí novej hry",
       "lt": "Kodų pasirinkimas pradedant naują žaidimą",
       "sl": "Izbira goljufij ob začetku nove igre",
+      "lv": "Kodu izvēle, sākot jaunu spēli",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -5818,6 +5937,7 @@
       "sk": "Pridať na koniec názvu pekárne",
       "lt": "Pridėkite kepyklos pavadinimo gale",
       "sl": "Dodajte na konec imena pekarne",
+      "lv": "Pielieciet to maiznīcas nosaukuma beigās",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -5861,6 +5981,7 @@
       "sk": "Cheaty vypínajú achievementy.",
       "lt": "Kodai išjungia pasiekimus.",
       "sl": "Goljufije izklopijo dosežke.",
+      "lv": "Kodi izslēdz sasniegumus.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -5904,6 +6025,7 @@
       "sk": "Pred zmenou uloženej hry hru ukončite, potom načítajte presne túto uloženú hru.",
       "lt": "Prieš keisdami išsaugojimą išeikite iš žaidimo, paskui įkelkite būtent šį išsaugojimą.",
       "sl": "Pred spreminjanjem shranjene igre zaprite igro, nato naložite natanko to shranjeno igro.",
+      "lv": "Pirms saglabājuma mainīšanas izejiet no spēles, pēc tam ielādējiet tieši šo saglabājumu.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -5947,6 +6069,7 @@
       "sk": "Prvé štyri sa odomknú výhrou s každým druhom moru na obtiažnosti Normal, ostatné na Mega Brutal. S cheatmi žiadne skóre ani achievementy.",
       "lt": "Pirmieji keturi atrakinami laimėjus su kiekviena maro rūšimi Normal sunkumu, kiti – Mega Brutal. Su kodais nėra nei taškų, nei pasiekimų.",
       "sl": "Prvi štirje se odklenejo z zmago z vsemi vrstami kuge na težavnosti Normal, drugi na Mega Brutal. Z goljufijami ni rezultatov ali dosežkov.",
+      "lv": "Pirmos četrus atbloķē uzvara ar katru sērgas veidu grūtībā Normal, pārējos – grūtībā Mega Brutal. Ar kodiem nav ne punktu, ne sasniegumu.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -5990,6 +6113,7 @@
       "sk": "Meniť sa dajú len orby. Hviezdy, mesiace a démoni sa porovnávajú online, preto zostávajú nedotknuté.",
       "lt": "Keisti galima tik rutulius. Žvaigždės, mėnuliai ir demonai lyginami internete, todėl lieka neliesti.",
       "sl": "Spremeniti je mogoče samo krogle. Zvezde, lune in demoni se primerjajo prek spleta, zato ostanejo nedotaknjeni.",
+      "lv": "Mainīt var tikai lodes. Zvaigznes, mēneši un dēmoni tiek salīdzināti tiešsaistē, tāpēc tie paliek neskarti.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -6033,6 +6157,7 @@
       "sk": "Hodnoty v tejto uloženej hre ešte nie sú rozlúštené. Namiesto toho môžete vložiť hotovú uloženú hru z internetu, napríklad s celou výbavou.",
       "lt": "Šio išsaugojimo reikšmės dar neiššifruotos. Vietoj to galite įdėti paruoštą išsaugojimą iš interneto, pavyzdžiui, su visa įranga.",
       "sl": "Vrednosti v tej shranjeni igri še niso dekodirane. Namesto tega lahko vstavite dokončano shranjeno igro z interneta, na primer z vso opremo.",
+      "lv": "Šī saglabājuma vērtības vēl nav atšifrētas. Tā vietā varat ievietot gatavu saglabājumu no interneta, piemēram, ar visu ekipējumu.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -6076,6 +6201,7 @@
       "sk": "Najprv raz uložte vlastnú hru a potom ju nahraďte hotovou uloženou hrou. Súbor s koncovkou 00 je automatické uloženie.",
       "lt": "Pirmiausia kartą išsaugokite savo žaidimą, tada pakeiskite jį paruoštu išsaugojimu. Failas, kuris baigiasi 00, yra automatinis išsaugojimas.",
       "sl": "Najprej enkrat shranite lastno igro, nato jo zamenjajte z dokončano shranjeno igro. Datoteka, ki se konča na 00, je samodejno shranjena.",
+      "lv": "Vispirms vienreiz saglabājiet savu spēli, tad aizstājiet to ar gatavu saglabājumu. Fails, kas beidzas ar 00, ir automātiskais saglabājums.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -6119,6 +6245,7 @@
       "sk": "Táto hra nemá vlastné cheaty. Existujú len trainery od tretích strán, ktoré táto aplikácia neponúka.",
       "lt": "Šis žaidimas savų kodų neturi. Yra tik trečiųjų šalių trainer programų, kurių ši programa nesiūlo.",
       "sl": "Ta igra nima lastnih goljufij. Obstajajo samo trenerji tretjih oseb, ki jih ta program ne ponuja.",
+      "lv": "Šai spēlei pašai kodu nav. Ir tikai trešo pušu treneri, un tos šī programma nepiedāvā.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -6162,6 +6289,7 @@
       "sk": "Niektoré kódy zablokujú jednotlivé achievementy, kým znova nenačítate uloženú hru.",
       "lt": "Kai kurie kodai blokuoja atskirus pasiekimus, kol vėl įkeliate išsaugojimą.",
       "sl": "Nekatere kode blokirajo posamezne dosežke, dokler znova ne naložite shranjene igre.",
+      "lv": "Daži kodi bloķē atsevišķus sasniegumus, līdz atkal ielādējat saglabājumu.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -6205,6 +6333,7 @@
       "sk": "Otvorenie ladiacej ponuky prinesie tieňový achievement „Cheated cookies taste awful“.",
       "lt": "Atidarius derinimo meniu gaunamas šešėlinis pasiekimas „Cheated cookies taste awful“.",
       "sl": "Odprtje menija za odpravljanje napak prinese senčni dosežek »Cheated cookies taste awful«.",
+      "lv": "Atkļūdošanas izvēlnes atvēršana dod ēnas sasniegumu “Cheated cookies taste awful”.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -6248,6 +6377,7 @@
       "sk": "Mod",
       "lt": "Modifikacija",
       "sl": "Modifikacija",
+      "lv": "Modifikācija",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -6291,6 +6421,7 @@
       "sk": "Nainštalované: verzia {v}",
       "lt": "Įdiegta: versija {v}",
       "sl": "Nameščeno: različica {v}",
+      "lv": "Instalēta: versija {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -6334,6 +6465,7 @@
       "sk": "Nenainštalované",
       "lt": "Neįdiegta",
       "sl": "Ni nameščeno",
+      "lv": "Nav instalēta",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -6377,6 +6509,7 @@
       "sk": "Najnovšia verzia: {v}",
       "lt": "Naujausia versija: {v}",
       "sl": "Najnovejša različica: {v}",
+      "lv": "Jaunākā versija: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -6420,6 +6553,7 @@
       "sk": "Nainštalovať mod",
       "lt": "Įdiegti modifikaciją",
       "sl": "Namesti modifikacijo",
+      "lv": "Instalēt modifikāciju",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -6463,6 +6597,7 @@
       "sk": "Aktualizovať mod",
       "lt": "Atnaujinti modifikaciją",
       "sl": "Posodobi modifikacijo",
+      "lv": "Atjaunināt modifikāciju",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -6506,6 +6641,7 @@
       "sk": "Odstrániť mod",
       "lt": "Pašalinti modifikaciją",
       "sl": "Odstrani modifikacijo",
+      "lv": "Noņemt modifikāciju",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -6549,6 +6685,7 @@
       "sk": "Stránka projektu",
       "lt": "Projekto puslapis",
       "sl": "Stran projekta",
+      "lv": "Projekta lapa",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -6592,6 +6729,7 @@
       "sk": "Načítať „{name}“ {v} z GitHubu ({repo}) a nainštalovať do hry?",
       "lt": "Parsiųsti „{name}“ {v} iš GitHub ({repo}) ir įdiegti į žaidimą?",
       "sl": "Prenesti »{name}« {v} z GitHuba ({repo}) in namestiti v igro?",
+      "lv": "Lejupielādēt “{name}” {v} no GitHub ({repo}) un instalēt to spēlē?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -6635,6 +6773,7 @@
       "sk": "Odstrániť „{name}“ z hry?",
       "lt": "Pašalinti „{name}“ iš žaidimo?",
       "sl": "Odstraniti »{name}« iz igre?",
+      "lv": "Noņemt “{name}” no spēles?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -6678,6 +6817,7 @@
       "sk": "Nainštalované. Spustite hru a stlačte {key}.",
       "lt": "Įdiegta. Paleiskite žaidimą ir paspauskite {key}.",
       "sl": "Nameščeno. Zaženite igro in pritisnite {key}.",
+      "lv": "Instalēta. Palaidiet spēli un nospiediet {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -6721,6 +6861,7 @@
       "sk": "Mod bol odstránený.",
       "lt": "Modifikacija pašalinta.",
       "sl": "Modifikacija je bila odstranjena.",
+      "lv": "Modifikācija ir noņemta.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -6764,6 +6905,7 @@
       "sk": "Priečinok hry sa nenašiel. Je hra nainštalovaná?",
       "lt": "Žaidimo aplankas nerastas. Ar žaidimas įdiegtas?",
       "sl": "Mapa igre ni bila najdena. Je igra nameščena?",
+      "lv": "Spēles mape nav atrasta. Vai spēle ir instalēta?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -6807,6 +6949,7 @@
       "sk": "Tento mod sa dá nainštalovať len vo Windows.",
       "lt": "Šią modifikaciją galima įdiegti tik sistemoje Windows.",
       "sl": "To modifikacijo je mogoče namestiti samo v Windows.",
+      "lv": "Šo modifikāciju var instalēt tikai sistēmā Windows.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -6850,6 +6993,7 @@
       "sk": "Počkajte, prosím …",
       "lt": "Palaukite …",
       "sl": "Počakajte …",
+      "lv": "Lūdzu, uzgaidiet …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -6893,6 +7037,7 @@
       "sk": "Pri otvorení hry hľadať na GitHube nové verzie modu",
       "lt": "Atidarius žaidimą GitHub ieškoti naujų modifikacijos versijų",
       "sl": "Ob odprtju igre na GitHubu poišči nove različice modifikacij",
+      "lv": "Atverot spēli, meklēt vietnē GitHub jaunas modifikāciju versijas",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -6936,6 +7081,7 @@
       "sk": "Ponuka modu s pomôckou pamäti, cheatmi, vlastnými pravidlami a grafikou až do 8K. Hry s cheatmi sa nepočítajú do rebríčka ani pre achievementy.",
       "lt": "Modifikacijos meniu su atminties pagalba, kodais, savomis taisyklėmis ir iki 8K grafika. Žaidimai su kodais neįskaičiuojami nei į lyderių lentelę, nei į pasiekimus.",
       "sl": "Meni modifikacije s pripomočkom za spomin, goljufijami, lastnimi pravili in grafiko do 8K. Igre z goljufijami ne štejejo ne za lestvico ne za dosežke.",
+      "lv": "Modifikāciju izvēlne ar atmiņas palīgu, kodiem, saviem noteikumiem un grafiku līdz 8K. Izspēles ar kodiem neskaitās ne līderu sarakstā, ne sasniegumiem.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

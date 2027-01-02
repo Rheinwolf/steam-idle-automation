@@ -57,6 +57,7 @@ MORE = {
     "sk": "Prečítajte si všetko",
     "lt": "Perskaitykite viską",
     "sl": "Preberi vse",
+    "lv": "Izlasīt visu",
 }
 MAIN = "📌 Start"
 
@@ -712,6 +713,24 @@ OTHERS = (
             "Steam Idle Automation je ljubiteljski projekt in ni povezan z družbo Valve ali Steamom. Uporabljate ga na lastno odgovornost.",
         ),
         "obvestila", "Samo velike novice."),
+    Language(
+        "docs/i18n/lv/", "🇱🇻", "Latviešu", "noteikumi", "sarunas", "palīdzība", "kļūdas", "idejas",
+        "Īsi un saistoši.",
+        "Katra versija, ievietota automātiski un bez skaņas.",
+        "Viss par Steam un programmu.",
+        "Viens ieraksts katram jautājumam. Nekad nepublicējiet API atslēgas, pilnvaras vai paroles.",
+        "Viens ieraksts katrai kļūdai: versija, sistēma, ko darījāt, kas notika.",
+        "Viens ieraksts katrai idejai, balsojiet ar 👍.",
+        "Gatavs", "Sīkumi zem motora pārsega.", (
+            "**1. Esiet laipni.** Nekādu apvainojumu, nekāda naida, nekā seksuāla.",
+            "**2. Nekāda surogātpasta, nekādas reklāmas,** nekādu nelūgtu privātu ziņu.",
+            "**3. Paturiet noslēpumus noslēpumā.** Nekad nepublicējiet savu Steam API atslēgu, pilnvaras, paroles vai QR kodus. Pirms kopīgojat žurnālu, pārskatiet to. Neviens no komandas to nekad neprasīs.",
+            "**4. Nekādu krāpšanās kodu, uzlaušanas rīku, kreku vai atslēgu.** Discord neļauj tos kopīgot, un mēs arī ne.",
+            "**5. Īstā vieta:** jautājumi kanālā {help}, kļūdas kanālā {bugs}, vēlmes kanālā {ideas}, katrai lietai savs ieraksts.",
+            "",
+            "Steam Idle Automation ir hobija projekts, un tam nav nekāda sakara ar Valve vai Steam. Lietojiet uz savu atbildību.",
+        ),
+        "paziņojumi", "Tikai lielie jaunumi."),
 )
 
 

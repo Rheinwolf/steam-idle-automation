@@ -2067,6 +2067,56 @@ Kaj naj naredi računalnik?
 »{0}« ni bilo razumljeno.
 Ukaz za {0}
 """,
+    "lv": """
+Balss komanda
+Pasakiet, kas datoram jādara
+Piemēram
+Sākt {0}
+Apturēt {0}
+Apturēt visu
+Sākt spēles laiku
+12 spēles vienlaikus
+Parādīt {0}
+Cik vēl ilgi?
+Runāt
+Runāt vēlreiz
+Vai ierakstiet
+Dzirdēts
+Klausos …
+Spēles vienlaikus: {0}
+Parādīt {0}
+To es nesapratu.
+Vai arī domājāt
+Jau darbojas.
+Pašlaik nedarbojas.
+Šī spēle ir izslēgta. Tā nesāksies, līdz datorā to atkal atļausiet.
+Izpildīt
+Izpildīs pēc {0} s
+Šajā tālrunī nav runas atpazīšanas. Komandu varat ierakstīt.
+Neko nedzirdēju. Lūdzu, mēģiniet vēlreiz.
+Lietotne nedrīkst izmantot mikrofonu vai runas atpazīšanu. Abus varat atļaut iPhone iestatījumos vai komandu ierakstīt.
+Mikrofona poga pārskatā
+Pirms komandas izpildes
+Vienmēr pajautāt
+Pagaidīt 3 sekundes, tad izpildīt
+Jautāt tikai tad, ja nav skaidrs
+Pirms sasniegumu atbloķēšanas vienmēr jautā, jo to nevar atsaukt.
+Klausīties uzreiz, kad lapa atveras
+Valoda, kurā runājat
+Kā lietotnē
+Ja iespējams, atpazīt tālrunī
+Tad jūsu balss paliek tālrunī. Tas var saprast mazliet mazāk, un valoda tur jālejupielādē.
+Klausās jūsu tālruņa runas atpazīšana. Šai lietotnei nav piekļuves mikrofonam: tā saņem tikai tekstu un nosūta to jūsu datoram.
+Apple runas atpazīšana pārvērš jūsu balsi tekstā – iPhone tālrunī vai pie Apple. Šī lietotne ierakstu neglabā un datoram sūta tikai tekstu.
+Lietotne klausās, kamēr sakāt komandu savam datoram. Ierakstu tā neglabā.
+Jūsu pateiktā komanda kļūst par tekstu, lai dators to saprastu.
+Balss komanda
+Pasakiet vai ierakstiet, kas datoram jādara, piemēram, “Sākt Portal 2”. Pirms izpildes tas pajautā.
+Komanda
+Kas datoram jādara?
+Es nesapratu “{0}”.
+Komanda datoram {0}
+""",
 }
 
 

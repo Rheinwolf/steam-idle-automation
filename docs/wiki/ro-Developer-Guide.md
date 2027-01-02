@@ -25,9 +25,9 @@ Procesul de lucru scrie `STATUS starting|achievements|running|finished|stopped|e
 
 ## Regulile proiectului
 
-- Totul în **engleză**, plus 37 de traduceri: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl`.
+- Totul în **engleză**, plus 38 de traduceri: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
 - Un singur număr de versiune comun în `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Niciodată părți cu două cifre (fără 2.10.0); lucrurile mici = ultimul număr.
-- Fiecare versiune: intrări în `CHANGELOG.md`, `CHANGELOG-Python.md` (și `CHANGELOG-Mobile.md` dacă s-a schimbat aplicația de telefon), plus cele 37 de traduceri ale lor.
+- Fiecare versiune: intrări în `CHANGELOG.md`, `CHANGELOG-Python.md` (și `CHANGELOG-Mobile.md` dacă s-a schimbat aplicația de telefon), plus cele 38 de traduceri ale lor.
 - Depozitul folosește **ID-uri de obiecte SHA-256**: `actions/checkout` nu funcționează, fluxurile de lucru folosesc `git init --object-format=sha256`.
 - Salvează fișierele de date doar prin **safe_store** (`src/steam_idle/safe_store.py`): fișier temporar unic, verificare, `.bak`, blocare și îmbinare când salvează mai multe programe (fereastră, mod server). Date de test comune: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki-ul stă în **`docs/wiki/`** din depozit. Fluxul de lucru `wiki.yml` îl co
 
 - Pagini în engleză: `docs/wiki/<Page>.md`
 - Traduceri: `docs/wiki/<lang>-<Page>.md` (numele paginilor wiki trebuie să fie unice)
-- Orice schimbare a unei funcții sau setări → actualizează pagina în engleză **și** cele 37 de traduceri în același pull request.
-- `tests/test_wiki.py` verifică dacă fiecare pagină există în toate cele 38 de limbi și dacă linkurile wiki duc spre pagini existente.
+- Orice schimbare a unei funcții sau setări → actualizează pagina în engleză **și** cele 38 de traduceri în același pull request.
+- `tests/test_wiki.py` verifică dacă fiecare pagină există în toate cele 39 de limbi și dacă linkurile wiki duc spre pagini existente.

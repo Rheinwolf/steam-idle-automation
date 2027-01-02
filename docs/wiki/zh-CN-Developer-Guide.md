@@ -25,9 +25,9 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 ## 项目规则
 
-- 一切用**英语**，外加 37 种翻译：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl`。
+- 一切用**英语**，外加 38 种翻译：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`。
 - 一个共同的版本号，位于 `VERSION`、`src/steam_idle/__init__.py`、`mobile/ios-native/project.yml`。绝不使用两位数部分（不要 2.10.0）；小改动 = 补丁号。
-- 每个版本：在 `CHANGELOG.md`、`CHANGELOG-Python.md`（手机应用有变化时还有 `CHANGELOG-Mobile.md`）中添加条目，外加它们的 37 种翻译。
+- 每个版本：在 `CHANGELOG.md`、`CHANGELOG-Python.md`（手机应用有变化时还有 `CHANGELOG-Mobile.md`）中添加条目，外加它们的 38 种翻译。
 - 仓库使用 **SHA-256 对象 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
 - 数据文件只能通过 **safe_store**（`src/steam_idle/safe_store.py`）保存：唯一的临时文件、校验、`.bak`、加锁，以及多个程序（窗口、服务器模式）同时保存时的合并。共用的测试数据：`tests/fixtures/shared/`。
 
@@ -64,5 +64,5 @@ Wiki 位于仓库的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `do
 
 - 英文页面：`docs/wiki/<Page>.md`
 - 翻译：`docs/wiki/<lang>-<Page>.md`（Wiki 页面名称必须唯一）
-- 每次修改功能或设置 → 在同一个 pull request 中更新英文页面**和** 37 种翻译。
-- `tests/test_wiki.py` 检查每个页面都存在于全部 38 种语言中，并且 Wiki 链接指向已存在的页面。
+- 每次修改功能或设置 → 在同一个 pull request 中更新英文页面**和** 38 种翻译。
+- `tests/test_wiki.py` 检查每个页面都存在于全部 39 种语言中，并且 Wiki 链接指向已存在的页面。
