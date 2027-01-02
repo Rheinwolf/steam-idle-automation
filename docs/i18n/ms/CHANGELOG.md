@@ -8,6 +8,12 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.8] – 2027-01-02
+
+### Ditambah – Bahasa baru: Croatia
+- **Lengkap sejak hari pertama:** aplikasi desktop, kedua-dua pemasang, kedua-dua aplikasi telefon dengan arahan suaranya, pelanjutan pelayar, plugin, halaman depan, wiki dan semua log perubahan lama. Kini ada 35 bahasa.
+- **Steam tidak menggunakan bahasa ini:** teks yang datang terus daripada Steam kekal dalam bahasa Inggeris.
+
 ## [4.0.7] – 2027-01-02
 
 ### Ditambah – Steam Ladder: suis untuk penyokong, dan kedudukan penuh

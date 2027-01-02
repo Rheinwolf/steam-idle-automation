@@ -4,6 +4,10 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [4.0.8] – 2027-01-02
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
 ## [4.0.7] – 2027-01-02
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

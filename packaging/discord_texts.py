@@ -53,6 +53,7 @@ MORE = {
     "da": "Læs det hele",
     "fi": "Lue kaikki",
     "nb": "Les alt",
+    "hr": "Pročitaj sve",
 }
 MAIN = "📌 Start"
 
@@ -636,6 +637,24 @@ OTHERS = (
             "Steam Idle Automation er et hobbyprosjekt og har ingen forbindelse til Valve eller Steam. Bruk det på egen risiko.",
         ),
         "kunngjøringer", "Bare de store nyhetene."),
+    Language(
+        "docs/i18n/hr/", "🇭🇷", "Hrvatski", "pravila", "razgovor", "pomoć", "greške", "ideje",
+        "Kratko i obvezujuće.",
+        "Svaka verzija, objavljuje se sama i bez zvuka.",
+        "Sve oko Steama i aplikacije.",
+        "Jedna objava po pitanju. Nikad ne objavljuj API ključeve, tokene ni lozinke.",
+        "Jedna objava po grešci: verzija, sustav, što se radilo, što se dogodilo.",
+        "Jedna objava po ideji, glasaj s 👍.",
+        "Gotovo", "Sitnice ispod haube.", (
+            "**1. Ljubaznost prije svega.** Bez uvreda, bez mržnje, ništa seksualno.",
+            "**2. Bez spama, bez reklama,** bez neželjenih privatnih poruka.",
+            "**3. Čuvaj svoje tajne.** Nikad ne objavljuj svoj Steam API ključ, tokene, lozinke ni QR kodove. Pregledaj zapisnik prije nego što ga podijeliš. Nitko iz tima nikad to neće tražiti.",
+            "**4. Bez varanja, hakova, crackova i ključeva.** Discord ne dopušta njihovo dijeljenje, a ne dopuštamo ni mi.",
+            "**5. Pravo mjesto:** pitanja u {help}, greške u {bugs}, želje u {ideas}, po jedna objava za svaku.",
+            "",
+            "Steam Idle Automation je hobi-projekt i nema veze s tvrtkom Valve ni sa Steamom. Koristiš ga na vlastitu odgovornost.",
+        ),
+        "najave", "Samo velike novosti."),
 )
 
 

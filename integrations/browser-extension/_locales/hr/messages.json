@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Na Steamovim stranicama prikazuje što Steam Idle Automation na tvojem računalu zna o igri te je pokreće ili zaustavlja."
+ },
+ "running": {
+  "message": "Radi"
+ },
+ "waiting": {
+  "message": "Čeka"
+ },
+ "done": {
+  "message": "Cilj dosegnut"
+ },
+ "excluded": {
+  "message": "Izuzeto"
+ },
+ "hours": {
+  "message": "Sati"
+ },
+ "ach": {
+  "message": "Postignuća"
+ },
+ "start": {
+  "message": "Pokreni"
+ },
+ "stop": {
+  "message": "Zaustavi"
+ },
+ "free_wait": {
+  "message": "Na tvojem besplatnom popisu, još nije dodano"
+ },
+ "free_done": {
+  "message": "Dodano preko tvojeg besplatnog popisa"
+ },
+ "not_linked": {
+  "message": "Još nije povezano. Klikni ikonu proširenja na vrhu preglednika."
+ },
+ "offline": {
+  "message": "Program ne odgovara. Je li otvoren i je li proširenje preglednika uključeno u njegovim postavkama?"
+ },
+ "e_key": {
+  "message": "Ključ je pogrešan. Ponovno kopiraj kod za povezivanje iz programa."
+ },
+ "e_locked": {
+  "message": "Previše pogrešnih ključeva. Pričekaj minutu."
+ },
+ "e_control": {
+  "message": "Program proširenju dopušta samo gledanje. To možeš promijeniti u njegovim postavkama."
+ },
+ "e_excluded": {
+  "message": "Ova je igra u programu izuzeta."
+ },
+ "e_unknown": {
+  "message": "Program nema ovu igru u svojoj biblioteci."
+ },
+ "e_failed": {
+  "message": "To nije uspjelo. Zapisnik programa kaže više."
+ },
+ "e_code": {
+  "message": "To nije kod za povezivanje. Izgleda kao 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Preglednik nije dopustio vezu. Ponovno pritisni „Poveži” i pristani."
+ },
+ "code": {
+  "message": "Kod za povezivanje"
+ },
+ "code_help": {
+  "message": "U programu: Postavke, „Proširenje preglednika”, „Kopiraj”."
+ },
+ "connect": {
+  "message": "Poveži"
+ },
+ "disconnect": {
+  "message": "Prekini vezu"
+ },
+ "connected": {
+  "message": "Povezano s verzijom $1"
+ },
+ "playtime": {
+  "message": "Vrijeme igranja"
+ },
+ "start_all": {
+  "message": "Pokreni sve"
+ },
+ "stop_all": {
+  "message": "Zaustavi sve"
+ },
+ "active": {
+  "message": "Sada radi"
+ },
+ "none": {
+  "message": "Ništa ne radi."
+ },
+ "eta": {
+  "message": "Gotovo za"
+ },
+ "reload": {
+  "message": "Ponovno učitaj biblioteku"
+ },
+ "settings": {
+  "message": "Postavke"
+ },
+ "o_where": {
+  "message": "Gdje"
+ },
+ "o_store": {
+  "message": "Na stranicama igara u trgovini"
+ },
+ "o_community": {
+  "message": "Na stranicama zajednice i kolekcionarskih kartica"
+ },
+ "o_lists": {
+  "message": "Mali znakovi na slikama u popisima i u pretrazi"
+ },
+ "o_what": {
+  "message": "Što se prikazuje"
+ },
+ "o_progress": {
+  "message": "Traka napretka"
+ },
+ "o_button": {
+  "message": "Gumb za pokretanje i zaustavljanje"
+ },
+ "o_free": {
+  "message": "Je li igra na besplatnom popisu"
+ },
+ "o_adv": {
+  "message": "Napredno"
+ },
+ "o_place": {
+  "message": "Mjesto okvira"
+ },
+ "p_page": {
+  "message": "Na stranici"
+ },
+ "p_right": {
+  "message": "Donji desni kut"
+ },
+ "p_left": {
+  "message": "Donji lijevi kut"
+ },
+ "o_hide_done": {
+  "message": "Sakrij okvir kad je cilj dosegnut"
+ },
+ "o_confirm": {
+  "message": "Pitaj prije zaustavljanja"
+ },
+ "o_refresh": {
+  "message": "Pitaj program svakih … sekundi"
+ },
+ "o_badge": {
+  "message": "Broj na ikoni"
+ },
+ "b_running": {
+  "message": "Igre koje rade"
+ },
+ "b_open": {
+  "message": "Još otvorene igre"
+ },
+ "b_off": {
+  "message": "Ništa"
+ },
+ "o_signs": {
+  "message": "Znakovi u popisima za"
+ },
+ "s_all": {
+  "message": "Sve igre"
+ },
+ "s_open": {
+  "message": "Igre koje nisu gotove"
+ },
+ "sure": {
+  "message": "Stvarno zaustaviti?"
+ },
+ "paused": {
+  "message": "Pauzirano"
+ },
+ "saved": {
+  "message": "Spremljeno"
+ },
+ "price": {
+  "message": "Cijena"
+ },
+ "low_ever": {
+  "message": "Najniža cijena"
+ },
+ "low_seen": {
+  "message": "Najniža cijena viđena ovdje od $1"
+ },
+ "low_now": {
+  "message": "Upravo sada po najnižoj cijeni"
+ },
+ "above": {
+  "message": "$1 iznad najniže cijene"
+ },
+ "o_price": {
+  "message": "Cijena i najniža cijena u trgovini"
+ },
+ "o_price_owned": {
+  "message": "Cijene i za igre koje već imaš"
+ },
+ "o_price_near": {
+  "message": "Istakni do … % iznad najniže cijene"
+ },
+ "m_price": {
+  "message": "Na tržištu"
+ },
+ "m_net": {
+  "message": "Dobivaš nakon naknada"
+ },
+ "m_owned": {
+  "message": "Imaš"
+ },
+ "m_month": {
+  "message": "Zadnjih 30 dana"
+ },
+ "m_year": {
+  "message": "Zadnja godina"
+ },
+ "m_range": {
+  "message": "Raspon u zadnjoj godini"
+ },
+ "m_sold": {
+  "message": "Prodano u 24 sata"
+ },
+ "m_pieces": {
+  "message": "Predmeti u tvojem inventaru"
+ },
+ "m_worth": {
+  "message": "Vrijednost nakon naknada"
+ },
+ "m_unpriced": {
+  "message": "Predmeti bez cijene"
+ },
+ "c_reading": {
+  "message": "Program čita kartice …"
+ },
+ "c_wait": {
+  "message": "Steam želi stanku. Nastavlja se za $1 min."
+ },
+ "c_limit": {
+  "message": "Steam želi stanku. Pokušaj ponovno za nekoliko minuta."
+ },
+ "c_login": {
+  "message": "Program nije prijavljen na Steamovu web-stranicu."
+ },
+ "c_none": {
+  "message": "Steam za ovu igru ne navodi značku s karticama."
+ },
+ "c_read": {
+  "message": "Dohvati cijene kartica"
+ },
+ "c_next": {
+  "message": "Nedostaje do razine $1"
+ },
+ "c_all": {
+  "message": "ništa, imaš svaku karticu"
+ },
+ "c_full": {
+  "message": "Nedostaje sve do razine $1"
+ },
+ "c_nowhere": {
+  "message": "Kartice koje trenutačno nitko ne prodaje"
+ },
+ "c_list": {
+  "message": "Kartice koje nedostaju"
+ },
+ "c_open": {
+  "message": "Otvori Steamovu stranicu za kupnju"
+ },
+ "o_market": {
+  "message": "Tržišna vrijednost predmeta čija je stranica otvorena"
+ },
+ "o_market_signs": {
+  "message": "Mali znakovi s vrijednošću na predmetima na tržištu i u inventaru"
+ },
+ "o_inventory": {
+  "message": "Vrijednost tvojeg inventara na stranici inventara"
+ },
+ "o_cards": {
+  "message": "Cijena kartica koje nedostaju na stranicama znački"
+ },
+ "o_market_amount": {
+  "message": "Iznos na znakovima"
+ },
+ "a_net": {
+  "message": "Što dobivaš nakon naknada"
+ },
+ "a_price": {
+  "message": "Što plaća kupac"
+ },
+ "o_market_from": {
+  "message": "Znakovi tek od ovog iznosa"
+ },
+ "o_dialect": {
+  "message": "Dijalekti"
+ }
+}

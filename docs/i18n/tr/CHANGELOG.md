@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [4.0.8] – 2027-01-02
+
+### Yeni – Yeni dil: Hırvatça
+- **İlk günden itibaren eksiksiz:** masaüstü uygulaması, iki kurulum programı, sesli komutlarıyla birlikte iki telefon uygulaması, tarayıcı eklentisi, eklentiler, ana sayfa, wiki ve eski değişiklik günlüklerinin tamamı. Böylece dil sayısı 35 oldu.
+- **Steam bu dili konuşmuyor:** doğrudan Steam’den gelen metinler bu dilde İngilizce kalır.
+
 ## [4.0.7] – 2027-01-02
 
 ### Yeni – Steam Ladder: destekçiler için bir anahtar ve tüm sıralama

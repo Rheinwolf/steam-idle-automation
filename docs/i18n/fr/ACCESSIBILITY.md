@@ -1,6 +1,6 @@
 # Accessibilité
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · **Français** · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md) · [Norsk bokmål](../nb/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · **Français** · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md) · [Norsk bokmål](../nb/ACCESSIBILITY.md) · [Hrvatski](../hr/ACCESSIBILITY.md)
 
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
@@ -10,7 +10,7 @@ Nous voulons que tout le monde puisse utiliser Steam Idle Automation.
 - **Couleurs :** thèmes sombres avec un fort contraste du texte.
 - **Clavier :** les fonctions principales sont accessibles au clavier (Tab, Entrée, Espace, flèches dans les tableaux).
 - **Textes clairs :** langage court et simple, explications au survol.
-- **Langues :** le programme, l'installation, les applis mobiles et la documentation en 34 langues.
+- **Langues :** le programme, l'installation, les applis mobiles et la documentation en 35 langues.
 - **Mise à l'échelle :** les programmes suivent la mise à l'échelle de Windows, macOS et Linux.
 - **Application mobile :** suit la taille du texte système d'Android et de l'iPhone.
 

@@ -1867,6 +1867,56 @@ Hva skal PC-en gjøre?
 Jeg forstod ikke «{0}».
 Kommando til {0}
 """,
+    "hr": """
+Glasovna naredba
+Reci što računalo treba učiniti
+Na primjer
+Pokreni {0}
+Zaustavi {0}
+Zaustavi sve
+Pokreni vrijeme igranja
+12 igara istodobno
+Prikaži {0}
+Koliko još?
+Govori
+Govori ponovno
+Ili upiši
+Čulo se
+Slušam …
+Igara istodobno: {0}
+Prikaži {0}
+To nije bilo razumljivo.
+Ili misliš na
+Već radi.
+Trenutačno ne radi.
+Ova je igra izuzeta. Neće se pokrenuti dok je opet ne dopustiš na računalu.
+Izvrši
+Kreće za {0} s
+Ovaj telefon nema prepoznavanje govora. Umjesto toga naredbu možeš upisati.
+Ništa se nije čulo. Pokušaj ponovno.
+Aplikacija ne smije koristiti mikrofon ili prepoznavanje govora. Oboje možeš dopustiti u postavkama iPhonea ili upisati naredbu.
+Gumb mikrofona na pregledu
+Prije nego što se naredba izvrši
+Uvijek pitaj
+Čekaj 3 sekunde, zatim izvrši
+Pitaj samo kad nije sigurno
+Otključavanje postignuća uvijek pita jer se ne može poništiti.
+Slušaj odmah kad se stranica otvori
+Jezik kojim govoriš
+Kao aplikacija
+Ako je moguće, prepoznaj na telefonu
+Tada tvoj glas ostaje na telefonu. Možda razumije malo manje, a jezik ondje mora biti preuzet.
+Sluša prepoznavanje govora tvojeg telefona. Ova aplikacija nema pristup mikrofonu: dobiva samo tekst i šalje ga tvojem računalu.
+Appleovo prepoznavanje govora pretvara tvoj glas u tekst, na iPhoneu ili kod Applea. Ova aplikacija ne čuva nikakvu snimku i tvojem računalu šalje samo tekst.
+Aplikacija sluša dok izgovaraš naredbu za svoje računalo. Ne čuva nikakvu snimku.
+Tvoja izgovorena naredba postaje tekst da bi je računalo moglo razumjeti.
+Glasovna naredba
+Reci ili upiši što računalo treba učiniti, na primjer „Pokreni Portal 2”. Prije izvršenja pita.
+Naredba
+Što računalo treba učiniti?
+„{0}” nije bilo razumljivo.
+Naredba za {0}
+""",
 }
 
 

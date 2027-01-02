@@ -9,7 +9,7 @@ På en bred skjerm viser innstillingssiden gruppene sine i opptil tre kolonner: 
 |---|---|---|
 | `api_key` | tomt | Steam Web API-nøkkel (valgfri, 32 tegn) |
 | `steam_id` | auto | den 17-sifrede SteamID64-en din |
-| `language` | auto | språket til programmet: tom = systemspråket (ellers engelsk), eller ett av `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb`; gjelder etter en omstart (1.4.0) |
+| `language` | auto | språket til programmet: tom = systemspråket (ellers engelsk), eller ett av `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr`; gjelder etter en omstart (1.4.0) |
 | `language_autofetch` | på | Hent språk som mangler, automatisk. Det valgte språket, et som er utdatert etter en oppdatering, og språket til en telefon som spør. Uten dette bare når du sier fra. (3.6.0) |
 | `setup_show` | `first` | Vis oppsettveiviseren: `first` (Bare første gang), `always` (Ved hver start), `never` (Aldri). Den går gjennom de viktigste innstillingene trinn for trinn. Etter en start sammen med datamaskinen eller en oppdatering åpnes den aldri av seg selv. (2.9.1) |
 | `steam_path` | auto | Steam-mappe |

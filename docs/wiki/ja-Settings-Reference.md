@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
-| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` のいずれか。再起動後に反映 (1.4.0) |
+| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` のいずれか。再起動後に反映 (1.4.0) |
 | `language_autofetch` | オン | 足りない言語を自動で取得する. 選んだ言語、更新後に古くなった言語、スマホが求めた言語が対象です。オフのときは指示した場合だけ取得します。 (3.6.0) |
 | `setup_show` | `first` | セットアップアシスタントを表示: `first` (初回のみ), `always` (起動のたびに), `never` (表示しない). いちばん大事な設定を順番に確認します。自動起動時と更新後に勝手に開くことはありません。 (2.9.1) |
 | `steam_path` | 自動 | Steam フォルダー |

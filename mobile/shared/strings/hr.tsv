@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Tvoja računala
+pcs_empty	Još nije upareno nijedno računalo. Na računalu otvori Postavke → Telefonski daljinski upravljač, uključi ga i skeniraj QR kod.
+add_pc	Dodaj računalo
+pair_title	Upari računalo
+pair_scan	Skeniraj QR kod
+pair_or_manual	…ili upiši ručno
+pair_link	Poveznica s računala (http://…/?t=…)
+pair_host	Adresa (IP ili naziv)
+pair_port	Port
+pair_code	Kod za uparivanje
+pair_connect	Poveži
+pair_checking	Provjerava se…
+pair_tailscale	Nije li ovaj telefon na Wi-Fiju računala ili smeta VPN? Na računalu otvori Postavke → Telefonski daljinski upravljač → „Kod kuće i u pokretu” i skeniraj taj QR kod. Za to treba sandučić na tvojem Cloudflare računu. S Tailscaleom na oba uređaja radi i 100.x adresa računala.
+err_offline	Računalo nije dostupno. Je li uključeno i na istoj mreži? U pokretu treba sandučić ili Tailscale.
+err_vpn	Računalo ne odgovara, a na ovom je telefonu aktivan VPN. VPN-ovi često blokiraju put do računala na vlastitom Wi-Fiju. Što pomaže: na računalu odaberi „Kod kuće i u pokretu” i skeniraj taj QR kod, ili u VPN aplikaciji dopusti veze u lokalnoj mreži (LAN), ili pauziraj VPN dok uparuješ. Uzrok može biti i VPN na računalu.
+err_invite	Ovaj QR kod više ne vrijedi. Napravi novi na računalu.
+err_auth	Pogrešan kod za uparivanje. Ponovno upari računalo.
+err_locked	Previše pogrešnih kodova. Pričekaj minutu i pokušaj ponovno.
+err_api	Ovo računalo govori noviju verziju daljinskog upravljača. Ažuriraj ovu aplikaciju.
+err_server	Računalo je odgovorilo: %1$s
+err_link	To ne izgleda kao poveznica ili adresa za uparivanje.
+err_scan	Skener nije dostupan. Upiši poveznicu ili kod ručno.
+tab_home	Pregled
+tab_lists	Popisi
+tab_log	Zapisnik
+tab_settings	Postavke
+sec_playtime	Vrijeme igranja
+sec_achievements	Postignuća
+sec_free	Besplatni paketi
+sec_library	Biblioteka
+state_live	radi
+state_standby	pripravnost
+state_idle	zaustavljeno
+k_active	U radu
+k_open	Otvoreno
+k_eta	Preostalo
+k_eta_now	Trenutačne igre
+k_eta_all	Sa svim besplatnim paketima
+k_eta_new	Besplatni paketi koji tek dolaze: oko %1$s.
+k_waiting	Čeka
+k_claimed	Preuzeto
+k_session	Ovaj prolaz
+progress_done	%1$d %% · gotovo %2$d od %3$d
+ach_progress	otključano %1$d / %2$d
+start	Pokreni
+stop	Zaustavi
+reload_library	Ponovno učitaj biblioteku
+lib_titles	Naslova: %1$d
+lib_loading	učitava se…
+lib_source	Izvor: %1$s
+free_no_session	Steam prijava još nije postavljena na računalu.
+free_pause_until	do %1$s
+active_title	Sada radi
+nothing_running	Trenutačno ništa ne radi.
+ach_confirm_title	Otključati postignuća?
+ach_confirm_text	Ovo na tvojem Steam računu otključava stvarna postignuća. Ne može se poništiti.
+ach_confirm_ok	Otključaj
+cancel	Odustani
+f_all	Sve
+f_running	U radu
+f_open	Otvoreno
+f_done	Gotovo
+f_checked	Provjereno
+f_skipped	Preskočeno
+f_waiting	Čeka
+f_claimed	Preuzeto
+f_cooldown	Čekanje
+search_hint	Naziv ili AppID
+load_more	Učitaj još
+list_count	Unosa: %1$d
+st_running	radi
+st_queued	u redu
+st_done	gotovo
+st_excluded	izuzeto
+st_waiting	čeka
+st_claiming	preuzima se
+st_cooldown	čekanje
+st_claimed	preuzeto
+st_skipped	preskočeno
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	Postignuća: %1$d / %2$d
+slots	Igara istodobno
+notifications	Obavijesti
+notifications_text	Provjerava ovo računalo otprilike svakih 15 minuta i javlja kad nešto završi ili stane.
+forget_pc	Ukloni ovo računalo
+forget_confirm	Ukloniti %1$s s ovog telefona? U svakom ga trenutku možeš ponovno upariti.
+remove	Ukloni
+offline_banner	Veza je prekinuta – pokušava se ponovno…
+sent	Poslano
+game_toggle	Pokreni ili zaustavi ovu igru
+about	O aplikaciji
+app_version	Verzija aplikacije %1$s · remote API v1
+pc_program	Program na računalu
+app_desktop	Aplikacija za računalo
+app_phone	Aplikacija za telefon
+n_channel	Aktivnost računala
+n_started	%1$s: pokrenuto
+n_finished	%1$s: gotovo – ništa više ne preostaje
+n_stopped	%1$s: zaustavljeno, a još ima posla
+n_standby	%1$s: čeka nove igre
+n_game_finished	%1$s: cilj dosegnut
+n_free_claimed	Dodano novih besplatnih paketa: %1$d
+n_free_many	Stigli su novi besplatni paketi: %1$d 💸
+n_games_many	Igre koje su dosegnule cilj: %1$d 🎮
+nt_direct	Izravno s tvojeg računala u ovu aplikaciju, druga nije potrebna.
+nt_what	O čemu želiš čuti?
+nt_free	Novi besplatni paketi
+nt_game	Igra je dosegnula cilj
+nt_done	Sve gotovo, ništa više ne preostaje
+nt_stopped	Zaustavljeno iako još nešto preostaje
+nt_standby	Čeka nove igre
+nt_started	Nešto je pokrenuto
+nt_news	Druge novosti s računala: Steam događanja, cijene, prekidi interneta …
+nt_version	Nove verzije ovog programa
+nt_version_hint	Tvoje računalo traži nove verzije i javlja ovdje čim je neka gotova, uz redak o tome što je novo. Dodir otvara promjene. Ako ih je u jednom danu mnogo, dobivaš malo poruka.
+nt_version_ios	Na iPhoneu može stići kasnije, ponekad satima kasnije: iOS odlučuje kada ova aplikacija smije pogledati.
+nt_ver_pace	Prva odmah, sljedeće zajedno (preporučeno)
+nt_ver_hours	Sljedeća poruka najranije nakon (sati)
+vn_many	Novih verzija: %1$d, najnovija je v%2$s
+vn_tap	Dodirni da vidiš što je novo.
+nt_when_hint	Za nove besplatne pakete i gotove igre. Objedinjeno znači jedna poruka, kao „Stigli su novi besplatni paketi: 29 💸”. Vrijedi za sve telefone ovog računala; sve druge novosti stižu odmah.
+nt_other_android	Na Androidu ti ovo ne treba: aplikacija sve javlja sama. ntfy je samo za one koji poruke žele bez ove aplikacije.
+nt_other_ios	Potrebno samo na iPhoneu ako poruke moraju stići odmah: iOS ovoj aplikaciji dopušta da pogleda samo povremeno.
+nt_when	Kada treba doći poruka?
+nt_way_calm	Spojeno, čim više ne stiže ništa novo (preporučeno)
+nt_way_every	Spojeno, u stalnom razmaku
+nt_way_daily	Spojeno, jednom dnevno
+nt_way_each	Odmah, svaka pojedinačno (mnogo poruka)
+nt_quiet	Ništa novo već (minuta)
+nt_max	Ali ne čekaj dulje od (minuta)
+nt_every	Razmak (minute)
+nt_hour	U ovaj sat (0–23)
+err_cert	Certifikat računala ne odgovara QR kodu. Ponovno skeniraj trenutačni QR kod na računalu.
+conn_cert	Računalo pokazuje novi certifikat koji ovaj telefon ne može provjeriti. Ponovno upari računalo (Dodaj računalo).
+fp_title	Usporedi otisak
+fp_text	Računalo svoj otisak pokazuje pod Postavke → Telefonski daljinski upravljač. Nastavi samo ako počinje jednako:
+fp_ok	Jednako – poveži
+enc_on	Šifrirano
+enc_off	Nije šifrirano (na računalu uključi „Šifriraj”)
+offline_alarm_text	Alarm kad ovo računalo izgubi vezu: prije je odgovaralo, a zatim ostaje nedostupno (nestanak struje, rušenje, ponovno pokretanje zbog ažuriranja Windowsa).
+offline_after	Alarm nakon
+minutes_n	%1$d min
+n_offline	Nedostupno već %1$d min – je li računalo još uključeno?
+n_back	Opet dostupno
+n_channel_offline	Alarm za računalo bez veze
+settings_title	Postavke aplikacije
+start_title	Početni zaslon
+start_hint	S kojim se zaslonom aplikacija otvara.
+start_auto	Automatski – izravno računalo ako se prikazuje samo jedno
+start_overview	Uvijek pregled računala
+start_last	Zadnje korišteno računalo
+start_pc	Izravno otvori %1$s
+ov_show	Prikaži pregled računala
+ov_hint	Kad je isključeno, aplikacija se uvijek otvara s tvojim glavnim računalom, a strelica gore lijevo nestaje. Tvoja druga računala i „Dodaj računalo” tada su na kartici Postavke.
+main_pc	Glavno računalo
+via_home	Kućna mreža
+via_direct	Izravno
+via_now	Povezano preko: %1$s
+shown_title	Računala u pregledu
+shown_hint	Skrivena računala ostaju uparena i dalje šalju obavijesti.
+hidden_show	Prikaži skrivena računala (%1$d)
+hidden_hide	Opet ih sakrij
+ios_recommended	(preporučeno)
+ios_stop_confirm	Stvarno zaustaviti: %1$s?
+ios_design	Dizajn
+ios_design_hint	Kako aplikacija izgleda. Ništa se ne nameće: preporučene vrijednosti samo su označene.
+ios_advanced	Napredno
+ios_look	Izgled
+ios_look_auto	Automatski
+ios_look_glass	Liquid Glass
+ios_look_material	Mliječno staklo
+ios_look_solid	Pune kartice
+ios_look_glass_note	Liquid Glass treba iOS 26. Ovaj iPhone ima iOS %1$s, pa se koristi mliječno staklo.
+ios_glass_variant	Staklo
+ios_glass_regular	Obično
+ios_glass_clear	Prozirno
+ios_tint	Oboji staklo bojom stanja
+ios_accent	Boja isticanja
+ios_acc_steam	Steam plava
+ios_acc_purple	Ljubičasta
+ios_acc_green	Zelena
+ios_acc_orange	Narančasta
+ios_acc_pink	Ružičasta
+ios_acc_teal	Tirkizna
+ios_background	Pozadina
+ios_bg_aurora	Animirana polarna svjetlost
+ios_bg_gradient	Mirni prijelaz boja
+ios_bg_art	Slika igre koja radi
+ios_bg_plain	Jednobojno
+ios_scheme	Prikaz
+ios_scheme_dark	Tamno
+ios_scheme_light	Svijetlo
+ios_scheme_system	Kao iPhone
+ios_haptics	Vibriraj pri dodiru
+ios_interactive	Staklo reagira na dodir
+ios_morph	Animacije stapanja stakla
+ios_radius	Zaobljenost kutova
+ios_spacing	Razmak između kartica
+ios_bg_speed	Brzina animacije pozadine
+ios_tab_minimize	Smanji traku s karticama pri pomicanju (iOS 26)
+ios_accessory	Statusna traka iznad kartica (iOS 26)
+ios_covers	Prikaži slike igara
+ios_progress	Prikaz napretka
+ios_progress_ring	Prsten
+ios_progress_bar	Traka
+now_title	Ažuriranje u stvarnom vremenu
+now_on	Uvijek
+now_home	Samo na izravnom putu
+now_off	Isključeno
+now_hint	Računalo svaku promjenu šalje odmah, najviše jednom u sekundi. Ako program na računalu ili tvoj sandučić još nije ažuran, aplikacija umjesto toga pita u razmaku postavljenom ispod.
+ios_refresh	Osvježi svakih
+ios_seconds_n	%1$d s
+ios_log_lines	Redaka zapisnika
+ios_log_size	Veličina teksta zapisnika
+ios_confirm_stop	Pitaj prije zaustavljanja
+ios_reset_design	Vrati dizajn na preporučeno
+ios_preview	Pretpregled
+ios_done	Gotovo
+d_store	Stranica trgovine
+d_share	Podijeli poveznicu na trgovinu
+notify_blocked_ios	iOS blokira obavijesti ove aplikacije. Dopusti ih u Postavkama.
+d_old_pc	Tvoje računalo još ima verziju %1$s. Ažuriraj ga da ovdje vidiš sve pojedinosti.
+d_done_of	Gotovo %1$d od %2$d
+d_of_n	od %1$s
+d_games	igre
+d_games_n	Igara: %1$d
+d_hours	Ukupno sati
+d_tripwire	Spoticaljka
+d_events	Steam događanja
+d_wait_own	Čeka: upravo igraš
+d_wait_device	Čeka: tvoj račun igra na drugom uređaju
+d_wait_schedule	Čeka raspored
+d_wait_steam	Čeka Steam
+d_tw_ok	Steam broji ispravno (provjereno igara: %1$d)
+d_tw_bad	Steam broji manje od očekivanog
+d_tw_no_key	Treba Steam Web API ključ na računalu
+d_tw_error	Steam nije odgovorio na zadnju provjeru
+d_tw_wait	Prva provjera još traje
+d_tw_off	Isključeno
+d_tw_idle	Provjerava čim igre rade
+d_tw_hint	Računalo uspoređuje vlastiti sat s vremenom igranja koje javlja Steam. Ako se to dvoje razilazi, vidiš to ovdje.
+d_ev_items	Prikupljeno predmeta: %1$d od %2$d
+d_ev_none	Trenutačno nema događanja
+d_ev_dates	Datumi
+d_rate	Sati igranja svakog sata: %1$d
+d_schedule	Raspored
+d_sched_on	Dopušteno do
+d_sched_off	Pauzirano do
+d_stats	Statistika
+d_perfect	Završene igre
+d_started	Započeto
+d_ach_avg	Prosjek
+d_played_sub	igrano: %1$s, nikad pokrenuto: %2$s
+d_buckets	Igre po vremenu igranja
+d_buckets_unit	Odigrani sati
+d_nonstop	Igrano bez prestanka
+d_days_n	%1$s d.
+d_two_weeks	Zadnja dva tjedna
+d_avg	Prosjek po igri
+d_value	Vrijednost biblioteke
+d_regular	Redovna cijena
+d_now	Cijena danas
+d_lowest	Najniža cijena svih vremena
+d_shame	Nikad igrano
+d_per_hour	Cijena po satu
+d_at_goal	Igre na tvojem cilju cijene
+d_top	Najigranije
+d_closest	Blizu cilja cijene
+d_worst	Najskuplje po satu
+d_more	Prikaži više
+d_less	Prikaži manje
+d_per_day	oko %1$s h dnevno
+d_goals	Sljedeće etape
+d_rank_all	Sve
+d_rank_paid	Samo plaćene igre
+d_rank_now	Igre koje tome upravo pridonose: %1$d
+d_checked	Zadnja provjera
+d_goal	Cilj
+d_left	Preostalo
+d_price	Cijena
+d_paid	Plaćeno
+d_zero_at	Cilj cijene dosegnut kod
+d_length	Vrijeme prelaska
+d_beat_main	Glavna priča
+d_beat_extra	Priča i dodaci
+d_beat_full	Sve
+d_own	Tvoja vlastita vrijednost
+d_proton_native	Radi izvorno
+d_proton_platinum	Platina
+d_proton_gold	Zlato
+d_proton_silver	Srebro
+d_proton_bronze	Bronca
+d_proton_borked	Ne radi
+d_reports	Izvještaja igrača: %1$d
+d_kind_free	Besplatna igra
+d_kind_app	Program
+d_kind_tool	Alat
+d_kind_demo	Demoverzija
+d_kind_family	Iz tvoje obitelji
+d_protected	Zaštićeno na Steamu i ne može se otključati: %1$d
+d_ach_all	Sve
+d_ach_got	Otključano
+d_ach_open	Otvoreno
+d_ach_hidden	Skriveno postignuće
+d_ach_none	Ovdje nema postignuća
+d_tap_reveal	Dodirni za otkrivanje
+ios_app_name	SIA: Remote Control
+ios_not_valve	Nije službeni proizvod tvrtke Valve. Steam je zaštitni znak tvrtke Valve Corporation.
+ios_what_title	Što ova aplikacija radi
+ios_what_text	Ovo je daljinski upravljač za besplatni program Steam Idle Automation na tvojem vlastitom računalu. Program čini da Steam broji vrijeme igranja tvojih igara a da ih nitko ne igra, može otključavati postignuća i preuzimati besplatne igre. Ova aplikacija pokazuje što program radi te ga pokreće ili zaustavlja.
+ios_terms_text	Steamova pravila ne dopuštaju ovakvu automatizaciju. Steam može ograničiti tvoj račun. Koristiš je na vlastitu odgovornost.
+ios_demo_start	Isprobaj demo
+ios_demo_hint	Pokazuje svaku stranicu s izmišljenim računalom i izmišljenim igrama. Ništa se ne šalje na Steam ni na stvarno računalo, a jedna sekunda vrijedi kao jedna minuta.
+ios_demo_banner	Demo · izmišljeni podaci
+ios_demo_pc	Demo računalo
+ios_demo_done	Gotovo (samo u demu)
+ios_privacy	Pravila privatnosti
+ios_source	Izvorni kod na GitHubu
+login_title	Steam prijava telefonom
+login_plain	Prijava telefonom radi samo preko šifrirane veze. Na računalu uključi šifriranje za telefonski daljinski upravljač.
+login_needed	„%1$s” je odjavljeno sa Steama, a Besplatni paketi čekaju.
+login_none	„%1$s” nije prijavljeno na Steam.
+login_open	Prijavi se na Steam
+login_again	Otvori Steam aplikaciju
+login_renew	Obnovi Steam prijavu
+login_starting	Računalo pita Steam …
+login_wait	Čeka se skeniranje …
+login_check	Steam pokazuje uređaj „%1$s”. Odobri samo ako je dodir ovdje upravo bio tvoj.
+login_scanned	Skenirano. Sada odobri u Steam aplikaciji.
+login_pc	Tvoje računalo pokazuje QR kod. Dodirni gumb, Steam aplikacija otvara svoj skener. Usmjeri ga na zaslon računala i odobri.
+login_here	Prikaži kod ovdje
+login_here_hint	Steam prihvaća samo kod skeniran s drugog zaslona. Ovo pomaže kad je Steam aplikacija na drugom telefonu ili tabletu.
+login_ends	„%1$s” više ne može samo obnoviti svoju Steam prijavu. Traje još oko %2$s h. Najbolje se prijavi ponovno sada.
+login_finishing	Odobreno. Računalo se prijavljuje …
+login_done	Gotovo, „%1$s” je opet prijavljeno na Steam.
+login_offline	Računalo sada ne može doći do Steama i nastavlja pokušavati.
+login_noapp	Steam aplikacija se nije otvorila. Instaliraj je, prijavi se u njoj i ponovno dodirni.
+lv_title	Zaključani zaslon i Dynamic Island
+lv_on	Prikaži aktivnost uživo dok računalo radi
+lv_button	Gumb za zaustavljanje
+lv_clock	Sat koji teče za sljedeću igru
+lv_hint	Kreće kad pogledaš u aplikaciju i ostaje do osam sati. Sat broji sam; ostali brojevi slijede kad iOS dopusti aplikaciji da provjeri, obično nekoliko puta na sat.
+lv_sentence	%1$s je na %2$d posto, gotovih igara: %3$d od %4$d.
+lv_left	Preostalo oko %1$s.
+lv_nothing	Trenutačno ništa ne radi.
+lv_stop	Zaustavi sve
+lv_old	Stanje: %1$s
+ios_haptic_strength	Jačina vibracije
+w_title	Napredak
+w_text	Dokle je stiglo tvoje računalo i koje igre rade.
+w_choice	Što prikazati
+w_covers	Prikaži slike
+w_open_once	Jednom otvori aplikaciju da se widget popuni.
+w_no_group	Ova je kopija aplikacije potpisana bez ladice koju dijele aplikacija i njezini widgeti, pa će widget vjerojatno ostati prazan. To je uobičajeno sa Sideloadlyjem i besplatnim Apple ID-om. Kopija instalirana AltStoreom ili SideStoreom trebala bi imati ladicu, a ona iz TestFlighta uvijek je ima. Aktivnost uživo, Siri i Kontrolni centar ionako rade.
+w_group_ok	Widgeti su spremni: drži prst na praznom mjestu početnog zaslona i potraži ovu aplikaciju.
+in_part	Područje
+in_on	Uključeno
+in_no_pc	Još nije upareno nijedno računalo. Otvori aplikaciju i najprije upari jedno.
+in_stop_all	Zaustavi sve
+in_stop_all_text	Zaustavlja vrijeme igranja, postignuća i besplatne pakete na računalu.
+in_switch_playtime	Vrijeme igranja uključeno ili isključeno
+in_switch_free	Besplatni paketi uključeni ili isključeni
+in_start	Pokreni
+in_start_text	Pokreće vrijeme igranja, postignuća ili besplatne pakete na računalu.
+in_start_sum	Pokreni %1$s
+in_stop	Zaustavi
+in_stop_text	Zaustavlja vrijeme igranja, postignuća ili besplatne pakete na računalu.
+in_stop_sum	Zaustavi %1$s
+in_status	Dokle je stiglo moje računalo?
+in_status_text	Kaže koliko je gotovo, što radi i koliko još traje.
+in_slots	Postavi broj igara istodobno
+in_slots_text	Mijenja koliko igara istodobno skuplja vrijeme igranja.
+in_number	Broj
+in_game	Igra
+in_open_game	Otvori igru
+in_open_game_text	Otvara stranicu igre u aplikaciji.
+in_start_playtime	Pokreni vrijeme igranja
+in_stop_playtime	Zaustavi vrijeme igranja
+say_status	Dokle je stigao %1$s
+say_status2	Stanje za %1$s
+say_start	Pokreni vrijeme igranja s %1$s
+say_start2	Pokreni %1$s
+say_stop	Zaustavi vrijeme igranja s %1$s
+say_stop_all	Zaustavi sve s %1$s
+say_stop_all2	Zaustavi %1$s
+say_game	Otvori igru u %1$s
+# v2.2.6
+ping_title	Ping do računala
+ping_go	Ping!
+ping_hint	Pritisni, pričekaj i vidi koliko milisekundi tvoje računalo treba za odgovor.
+ping_wait	Na putu …
+ping_none	Nema odgovora. Računalo je isključeno, spava ili se pravi mrtvo.
+ping_avg	Prosjek od %1$s
+ping_history	Zadnja mjerenja
+ping_best	Najbrže
+ping_mean	Prosjek
+ping_slowest	Najsporije
+ping_what	Što se mjeri?
+ping_what_text	Cijeli put: telefon zove računalo, oba se dogovore o šifriranju, program na računalu odgovara i odgovor se vraća. Svaki dodir u ovoj aplikaciji ide istim putem. Ping u igri je manji jer je njezina veza već otvorena.
+ping_far_text	Trenutačno ide preko tvojeg sandučića kod Cloudflarea. Računalo prema njemu drži otvorenu vezu, pa se pismo odmah prosljeđuje i ne leži uokolo. Vrijeme odlazi na zaobilaznicu, a VPN na telefonu ili računalu dodaje još jednu.
+ping_options	Opcije
+ping_count	Mjerenja po pritisku
+ping_jokes	Smiješni komentari
+ping_j1	Brže od treptaja. Sjediš li možda na računalu?
+ping_j2	Vrlo brzo. Računalu je očito bilo dosadno.
+ping_j3	Dobro. Otprilike koliko čovjeku treba da se prepadne.
+ping_j4	U redu. Signal je išao panoramskom cestom.
+ping_j5	Sporo. Negdje golub pismonoša hvata dah.
+ping_j6	Jao. Golub je uginuo, šaljemo nasljednike.
+cl_title	Što je novo
+cl_installed	na ovom telefonu
+cl_on_pc	na računalu
+cl_offline	GitHub trenutačno nije dostupan. Vidiš ono što ovaj telefon već ima.
+cl_nothing	U ovoj se verziji promijenila samo aplikacija za računalo.
+cl_others	Prikaži i aplikaciju za računalo
+cl_tests	Prikaži i retke o testovima
+cl_search	Pretraži popis promjena
+cl_new	novo
+cl_preview	Pretpregled
+cl_loading	Učitava se popis promjena…
+cl_english	Dio trenutačno nije dostupan na tvojem jeziku i prikazuje se na engleskom.
+cl_empty	Ništa nije nađeno.
+# v2.3.3
+ping_up	Telefon do računala
+ping_down	Računalo do telefona
+ping_dir	Smjer
+ping_dir_both	Oba
+ping_period	Razdoblje
+ping_day	24 sata
+ping_week	7 dana
+ping_everything	Sve
+ping_both	Mjeri i od računala do telefona
+ping_both_text	Oba su broja putovanja tamo i natrag. Prvo mjeri telefon. Drugo mjeri računalo: baci telefonu loptu i čeka da se vrati. Za vrijeme samo jednog smjera trebala bi dva sata koja se slažu u milisekundu, a takvi se nikad ne slažu.
+ping_kept	Spremljeno na računalu: %1$s
+ping_list	Pojedinačna mjerenja
+ping_empty	U ovom razdoblju još ništa nije izmjereno.
+ping_off	Računalo trenutačno ništa ne zapisuje. To je isključeno u njegovim postavkama.
+push_title	Drugi način: aplikacija ntfy
+push_hint	Stiže na telefon i kad je aplikacija za telefon zatvorena ili nisi kod kuće. Poruke pokazuje besplatna aplikacija ntfy. Prolaze kroz njezin poslužitelj, koji ih može čitati i vidi internetsku adresu ovog računala.
+push_enable	Šalji poruke na telefon
+push_topic	Privatni kanal (drži ga u tajnosti kao lozinku)
+push_copy	Kopiraj kanal
+push_test	Pošalji test
+push_step1	1. Nabavi besplatnu aplikaciju ntfy.
+push_step2	2. Kopiraj kanal, u ntfy dodirni + i zalijepi ga.
+push_step3	3. Pošalji test.
+push_get	Nabavi ntfy
+push_open	Otvori kanal u ntfy
+push_copied	Kanal je kopiran
+push_plain	Kanal je tajan i prikazuje se samo šifriranom vezom. Uključi šifriranje na računalu ili kanal pročitaj ondje.
+push_twice	Vlastite obavijesti ove aplikacije za ovo računalo isključene su da ništa ne stiže dvaput.
+push_own_text	Javlja kad nešto završi ili stane.
+push_own_ios	Javlja kad nešto završi ili stane. iOS odlučuje kada aplikacija smije pogledati, pa poruka može kasniti. Odmah radi samo kad aplikacija ima Appleov push pristup.
+push_own_on	ntfy je isključen. Ova aplikacija opet javlja sama.
+push_double	Uključen je i ntfy, pa iste novosti stižu dvaput.
+push_live	Javi odmah
+push_live_hint	Aplikacija drži otvorenu vezu s računalom. Android za to pokazuje malu tihu poruku, koju možeš sakriti u postavkama sustava za ovu aplikaciju. Bez toga aplikacija gleda samo otprilike svakih 15 minuta.
+push_live_road	I u pokretu, preko tvojeg sandučića
+push_live_every	U pokretu bez otvorene veze gledaj svakih
+push_live_awake	Drži procesor budnim (najsigurnije, troši više baterije)
+push_battery	Android može prekinuti vezu radi štednje baterije, osobito noću. Dopusti ovoj aplikaciji iznimku da poruke stižu odmah.
+push_battery_allow	Dopusti iznimku
+push_line	Otvorena veza s računalom
+push_line_on	Sluša: %1$s
+push_line_wait	Nedostupno: %1$s
+term_way	Put do računala: %1$s
+term_sealed	Šifriranje: %1$s
+term_unsealed	nema
+term_answer	Računalo je odgovorilo nakon %1$s ms
+term_found	Redaka na računalu: %1$s, učitava se %2$s
+term_done	Učitano redaka: %1$s za %2$s s
+term_failed	Nije učitano: %1$s
+term_gone	Prekid pri učitavanju: %1$s
+term_back	Veza se vratila, nastavlja se nakon retka %1$s
+term_go_on	Nastavi učitavati
+term_live	uživo
+term_reload	Učitaj ponovno
+term_pause	Prestani pratiti
+term_resume	Na najnoviji redak
+term_copy	Kopiraj zapisnik
+term_title	Zapisnik kao terminal
+term_replay	Učitaj i projuri kroza nj
+term_once	Jednom po posjetu računalu
+term_always	Svaki put kad se zapisnik otvori
+term_speed	Brzina
+term_slow	Čitljivo
+term_normal	Jurnjava
+term_fast	Matrix
+term_instant	Odmah, bez predstave
+term_color	Boje
+term_green	Hakerska zelena
+term_amber	Jantarna kao 1983.
+term_white	Bijela
+term_app	Boja aplikacije
+term_wrap	Prelomi duge retke
+term_all	Sve
+term_all_long	Sve iz datoteke zapisnika
+term_source	Čitaj iz
+term_src_file	Cijela datoteka zapisnika
+term_src_app	Samo redci u prozoru programa
+term_new	Novi redci
+term_now	Uživo, u stvarnom vremenu
+term_every_s	Svakih %1$s s
+term_by_hand	Samo kad ponovno učitam
+term_file	Datoteka zapisnika: %1$s MB
+term_important	Računalo u nju piše samo važne retke
+term_no_file	Računalo ne piše datoteku zapisnika, ovo su redci iz njegova prozora
+term_copied	Kopirano redaka: %1$s
+# v2.5.0
+back	Natrag
+allow	Dopusti
+pair_again	Ova je aplikacija izgrađena iz temelja iznova. Još jednom upari svoje računalo: na računalu otvori Postavke → Telefonski daljinski upravljač i skeniraj QR kod. Na računalu sve ostaje kako jest.
+upd_title	Ažuriranja aplikacije
+upd_auto	Instaliraj automatski (preporučeno)
+upd_load	Preuzmi, zatim me pitaj
+upd_tell	Samo mi javi
+upd_off	Isključeno
+upd_new	Stigla je verzija %1$s
+upd_current	Aplikacija je ažurna
+upd_checked	Zadnji put gledano: %1$s
+upd_look	Pogledaj sada
+upd_looking	Traži se nova verzija…
+upd_get	Preuzmi i instaliraj
+upd_loading	Preuzima se… %1$s
+upd_ready	Preuzeto i provjereno
+upd_install	Instaliraj sada
+upd_installing	Instalira se… Aplikacija se na trenutak zatvara.
+upd_skip	Preskoči ovu verziju
+upd_allow	Da bi se aplikacija mogla sama ažurirati, jednom joj dopusti instaliranje aplikacija.
+upd_silent	Nakon toga Android više ne pita.
+upd_asks	Ova verzija Androida i dalje pita prije svakog ažuriranja.
+upd_tap	Verzija %1$s je preuzeta. Dodirni za instalaciju.
+upd_done	Aplikacija se sama ažurirala na verziju %1$s.
+upd_every	Gledaj svakih
+upd_wifi	Preuzimaj samo na Wi-Fiju
+upd_when	Instaliraj automatski
+upd_unused	Čim ne koristiš aplikaciju
+upd_night	Noću, od 2 do 5 sati
+upd_charging	Instaliraj samo tijekom punjenja
+upd_tell_after	Javi mi nakon ažuriranja
+upd_err_net	GitHub trenutačno nije dostupan.
+upd_err_file	Preuzeta datoteka nije izvorna ili je oštećena. Izbrisana je.
+upd_err_space	Nema dovoljno slobodnog prostora za ažuriranje.
+upd_err_install	Android nije instalirao ažuriranje. %1$s
+upd_iphone	iPhone ne dopušta da se aplikacija s računala sama ažurira. Preuzmi datoteku na računalo i instaliraj je kao i prvi put, na primjer Sideloadlyjem. Tvoja uparena računala ostaju.
+upd_file	Preuzmi datoteku
+upd_tell_new	Javi mi o novim verzijama aplikacije
+back_btn	Vrati na v%1$s …
+back_head	Stvarno se vratiti s v%1$s na v%2$s?
+back_looking	Traži se v%1$s na GitHubu …
+back_next	Nastavi
+back_updates	Automatska ažuriranja nakon vraćanja na stariju verziju
+back_updates_stay	Isključi, ali mi i dalje javljaj o novim verzijama
+back_updates_quiet	Isključi i ne traži nove verzije
+back_updates_keep	Ostavi kako jesu (može aplikaciju odmah opet povući naviše)
+back_data	Ova stara verzija možda ne poznaje novije postavke. Mogla bi neke zanemariti, pokazivati pogrešne vrijednosti ili se ne pokrenuti kako treba.
+back_swap	Aplikacija dohvaća v%1$s i zamjenjuje se njome. Tvoja uparena računala, postavke i poruke ostaju. Aplikacija se pritom zatvara.
+back_note	Prije toga aplikacija zapisuje tvoje postavke. Kad se vratiš na v%1$s ili noviju, popunjava sve što je stara verzija ispustila.
+back_gone	Android ne dopušta da v%1$s zamijeni ovu aplikaciju: to radi tek od v%2$s. Aplikacija se najprije mora deinstalirati. Time se brišu SVI njezini podaci na ovom telefonu: uparena računala, postavke i poruke.
+back_again	Poslije ponovno uparuješ svako računalo njegovim QR kodom. Na samom računalu ništa se ne mijenja: njegove igre, vremena igranja i postavke ostaju.
+back_climb	v%1$s se opet ažurira sama ako joj dopustiš instaliranje aplikacija. Da na njoj ostaneš, ondje postavi „Ažuriranja aplikacije” na „Isključeno”.
+back_missing	GitHub nema gotovu Android datoteku za v%1$s.
+back_ready	v%1$s: ostaju tri koraka
+back_step_file	Provjerena datoteka %1$s je u mapi „Downloads” ovog telefona. Ostaje ondje i kad aplikacije više nema.
+back_step_web	Tvoj preglednik dohvaća datoteku %1$s. Pričekaj dok ne stigne u cijelosti.
+back_step_remove	Deinstaliraj aplikaciju gumbom ispod. Najprije pročitaj 3. korak: ova stranica nestaje zajedno s aplikacijom.
+back_step_open	Otvori aplikaciju za datoteke na telefonu, idi u „Downloads”, dodirni datoteku i dopusti instalaciju. Zatim ponovno upari svoja računala.
+back_remove	Deinstaliraj aplikaciju
+back_retry	Pokušaj ponovno
+back_done	Aplikacija je opet na verziji %1$s.
+notify_blocked	Android blokira obavijesti ove aplikacije. Dopusti ih u postavkama telefona.
+live_update	Napredak uživo
+live_update_hint	U statusnoj traci i na zaključanom zaslonu pokazuje dokle je računalo stiglo dok igre rade. Isključeno: ostaje samo mala tiha poruka od „Javi odmah”.
+wallpaper	Boje s pozadinske slike
+scheme_system	Kao telefon
+d_rank_known	Steam broji
+d_rank_learning	Izostavljene su igre o kojima Steam još uči: %1$d.
+name_title	Naziv ovog uređaja
+name_auto	Automatski: naziv iz Postavki, inače model
+name_model	Uvijek model
+name_own	Moj vlastiti naziv
+name_maker	Prikaži proizvođača ispred modela
+name_maker_off	Trenutačno ništa ne mijenja jer se model ne prikazuje.
+name_hint	Ovako računalo navodi ovaj uređaj. Naziv zadan na računalu ima prednost.
+name_sys	Naziv iz Postavki
+name_none	još nepoznato
+name_why	Apple aplikacijama umjesto pravog naziva kaže samo „iPhone”. Aplikacija Prečaci ga ipak smije pročitati i predati. Da se sam održava ažurnim, u Prečacima napravi automatizaciju: Aplikacija, ova aplikacija, Otvorena je, Pokreni odmah, zatim ovaj prečac.
+name_step1	Napravi novi prečac (gumb ispod).
+name_step2	Dodaj radnju „Dohvati pojedinosti o uređaju” i odaberi „Naziv uređaja”.
+name_step3	Ispod nje dodaj „Postavi naziv ovog uređaja” iz ove aplikacije i u njezino polje stavi naziv uređaja.
+name_step4	Jednom dodirni Reproduciraj. Gotovo.
+name_open	Otvori Prečace
+name_forget	Zaboravi ovaj naziv
+in_name	Postavi naziv ovog uređaja
+in_name_text	Preuzima naziv ovog uređaja iz prethodne radnje, da računalo ne pokazuje samo „iPhone”.
+in_name_is	Naziv
+in_name_sum	Nazovi ovaj uređaj %1$s
+rv_button	Godišnji pregled
+rv_title	Osobni dosje %s
+rv_year	Godina:
+rv_file	OSOBNI DOSJE
+rv_name	Ime
+rv_name_value	Tvoje računalo
+rv_dept	Odjel
+rv_dept_value	Noćna smjena
+rv_since	U evidenciji od
+rv_hours_big	%s h
+rv_hours_sub	odidlanog vremena igranja, sve igre zajedno
+rv_clock_sub	u %s h koliko je doista prošlo
+rv_note_none	Za ovu godinu nema zabilježenih prolaza.
+rv_note_since	Sati se broje od %s. Prije toga aplikacija nije vodila zapise, pa se ništa ne dodaje.
+rv_note_log	Najstariji prolazi dolaze iz zapisnika.
+rv_tab_card	Radni karton
+rv_tab_shift	Smjene
+rv_tab_duty	Zaduženja
+rv_tab_medal	Priznanja
+rv_tab_letter	Preporuka
+rv_card_less	malo sati
+rv_card_more	mnogo
+rv_card_none	nema zapisa
+rv_best_day	Najmarljiviji dan
+rv_day_hours	%1$s h na dan %2$s
+rv_days_worked	Dana u službi
+rv_shift_hint	Prikupljeni sati po dobu dana
+rv_most	Najviše igara istodobno
+rv_factor	Sati po stvarnom satu
+rv_longest	Najdulja smjena bez stanke
+rv_games	Igre u službi
+rv_game_n	Igra %s
+rv_unlocked	otključanih postignuća
+rv_unlock_games	U igrama
+rv_unlock_day	Najbolji dan
+rv_unlock_value	%1$s na dan %2$s
+rv_unlock_read	Datumi sa Steama, pročitano igara: %1$s od %2$s.
+rv_free	Dodani besplatni paketi
+rv_letter_title	Radna preporuka
+rv_l_start	Tvoje je računalo radilo u našem odjelu noćne smjene od %1$s do %2$s.
+rv_l_hours	U tom je vremenu odradilo %1$s h, iako je prošlo samo %2$s h. Odlučili smo ne pitati kako.
+rv_l_most	Brinulo se istodobno za najviše %s igara i nije igralo nijednu.
+rv_l_long	Njegova najdulja smjena bez stanke trajala je %s h. Radničko vijeće je obaviješteno.
+rv_l_unlocked	U dosjeu su postignuća, ukupno %s. Tko ih je zaslužio, nije posao našeg odjela.
+rv_l_free	Usput je kući odnijelo besplatne pakete: %s. Nikad nije platilo, a nitko se nije žalio.
+rv_l_end	Radilo je uvijek na naše potpuno zadovoljstvo i bilo vrlo tiho, ako se izuzme ventilator.
+rv_sign	Uprava (u to vrijeme na spavanju)
+rv_stamp	PRODUŽENO
+rv_tab_replay	Steam Replay
+rv_rp_from	Broji se od
+rv_rp_hours	Sati svih igara
+rv_rp_games	Igre
+rv_rp_ach	Postignuća
+rv_rp_streak	Dana zaredom
+rv_rp_sessions	Broj pokretanja
+rv_rp_new	Nove igre
+rv_rp_months	Sati po mjesecu, prema Steamu
+rv_rp_top	Najigranije igre, prema Steamu
+rv_rp_note	Steam broji od 1. siječnja do 14. prosinca na svim tvojim uređajima, bez igranja izvan mreže i privatnih igara. Aplikacija broji samo ono što je pokrenula na ovom računalu. Zato se brojevi razlikuju.
+rv_rp_loading	Pita se Steam …
+rv_rp_signin	Steam tvoj Replay pokazuje samo tebi. Prijavi se na Steam na stranici „Besplatni paketi”, zatim ponovno otvori ovaj dosje. Gumb ispod otvara Replay na Steamovoj vlastitoj stranici.
+rv_rp_none	Steam za ovu godinu ne daje Replay. Ili ga nema ili ga Steam ne pokazuje aplikaciji. Gumb ispod otvara Steamovu vlastitu stranicu.
+rv_rp_network	Steam trenutačno nije dostupan. Pokušaj ponovno kasnije.
+rv_rp_changed	Steam je odgovorio na način koji aplikacija ne razumije. Gumb ispod otvara Steamovu vlastitu stranicu.
+rv_rp_open	Otvori Steam Replay
+tw_missing	Na Steamu nedostaje %s
+tw_count_app	U aplikaciji
+tw_count_steam	Na Steamu
+tw_offset	Odstupanje
+tw_since	Steam više ne broji od
+tw_why	Vjerojatni uzrok
+tw_why_outage	Interneta nije bilo od %1$s do %2$s. Igra je radila dalje, ali od tada vjerojatno više ne dolazi do Steama.
+tw_why_one	Steam broji ostale igre, ali ne i ovu. Vjerojatno je izgubila vezu sa Steamom.
+tw_why_all	Steam ne broji nijednu od igara koje rade. Ili Steam jako kasni ili Steam na računalu nema vezu.
+tw_why_ahead	Steam ima više nego što aplikacija pokazuje. Ništa nije izgubljeno, samo treba ponovno učitati biblioteku.
+tw_what	Što pomaže
+tw_help_auto	Aplikacija završava igru, ponovno je pokreće i nadoknađuje vrijeme koje nedostaje. To radi sama.
+tw_help_you	Jednom završi igru i ponovno je pokreni. Gumb čini upravo to i nadoknađuje vrijeme koje nedostaje.
+tw_help_ended	Igra je već završila. Aplikacija je može ponovno pustiti točno onoliko koliko nedostaje.
+tw_help_tried	Popravljeno %1$s×. Sada se čeka sljedeća dojava sa Steama, što može trajati do %2$s.
+tw_help_gave_up	Pokušaja bez uspjeha: %s. Potpuno zatvori Steam na računalu, ponovno ga pokreni i zatim ovdje pokušaj još jednom.
+tw_fix	Ponovno pokreni igru
+tw_fix_ended	Nadoknadi vrijeme
+tw_fix_all	Popravi sve
+tw_never	Nikad ne provjeravaj ovu igru
+tw_auto	Popravi automatski
+tw_fixed	Nedavno popravljeno
+tw_fixed_restart	ponovno pokrenuto
+tw_fixed_time	nadoknađuje %s
+tw_fixed_ok	Steam opet broji
+tw_fixed_wait	čeka Steam
+tw_unknown	Ne može se provjeriti, Steam ne daje broj: %s
+tw_wait_hint	Steam javlja kasno i u koracima. Zato alarm dolazi tek nakon %s bez nove minute.
+tw_check	Provjeri sada
+vo_title	Glasovna naredba
+vo_say	Reci što računalo treba učiniti
+vo_examples	Na primjer
+vo_ex_start	Pokreni %1$s
+vo_ex_stop	Zaustavi %1$s
+vo_ex_all	Zaustavi sve
+vo_ex_part	Pokreni vrijeme igranja
+vo_ex_slots	12 igara istodobno
+vo_ex_open	Prikaži %1$s
+vo_ex_status	Koliko još?
+vo_speak	Govori
+vo_again	Govori ponovno
+vo_type	Ili upiši
+vo_heard	Čulo se
+vo_listening	Slušam …
+vo_slots	Igara istodobno: %1$s
+vo_open	Prikaži %1$s
+vo_unknown	To nije bilo razumljivo.
+vo_else	Ili misliš na
+vo_running	Već radi.
+vo_idle	Trenutačno ne radi.
+vo_excluded	Ova je igra izuzeta. Neće se pokrenuti dok je opet ne dopustiš na računalu.
+vo_go	Izvrši
+vo_in	Kreće za %1$s s
+vo_none	Ovaj telefon nema prepoznavanje govora. Umjesto toga naredbu možeš upisati.
+vo_nothing	Ništa se nije čulo. Pokušaj ponovno.
+vo_denied	Aplikacija ne smije koristiti mikrofon ili prepoznavanje govora. Oboje možeš dopustiti u postavkama iPhonea ili upisati naredbu.
+vo_button	Gumb mikrofona na pregledu
+vo_ask	Prije nego što se naredba izvrši
+vo_ask_always	Uvijek pitaj
+vo_ask_soon	Čekaj 3 sekunde, zatim izvrši
+vo_ask_unsure	Pitaj samo kad nije sigurno
+vo_ask_hint	Otključavanje postignuća uvijek pita jer se ne može poništiti.
+vo_auto	Slušaj odmah kad se stranica otvori
+vo_lang	Jezik kojim govoriš
+vo_lang_app	Kao aplikacija
+vo_local	Ako je moguće, prepoznaj na telefonu
+vo_local_hint	Tada tvoj glas ostaje na telefonu. Možda razumije malo manje, a jezik ondje mora biti preuzet.
+vo_privacy	Sluša prepoznavanje govora tvojeg telefona. Ova aplikacija nema pristup mikrofonu: dobiva samo tekst i šalje ga tvojem računalu.
+vo_privacy_ios	Appleovo prepoznavanje govora pretvara tvoj glas u tekst, na iPhoneu ili kod Applea. Ova aplikacija ne čuva nikakvu snimku i tvojem računalu šalje samo tekst.
+vo_mic	Aplikacija sluša dok izgovaraš naredbu za svoje računalo. Ne čuva nikakvu snimku.
+vo_speech	Tvoja izgovorena naredba postaje tekst da bi je računalo moglo razumjeti.
+in_voice	Glasovna naredba
+in_voice_text	Reci ili upiši što računalo treba učiniti, na primjer „Pokreni Portal 2”. Prije izvršenja pita.
+in_voice_say	Naredba
+in_voice_ask	Što računalo treba učiniti?
+in_voice_no	„%1$s” nije bilo razumljivo.
+say_voice	Naredba za %1$s
+pcset_title	Sve postavke računala
+pcset_sub	Mijenjaj postavke programa na računalu odavde
+pcset_search	Pretraži postavke
+pcset_none	Nijedna postavka nije nađena.
+pcset_only_pc	Može se promijeniti samo na računalu
+pcset_only_admin	To smiju mijenjati samo administratorski telefoni
+pcset_look	Ovaj telefon ovdje može samo gledati. Njegova se prava postavljaju na računalu ili administratorskim telefonom.
+pcset_hidden	Stranice samo za administratorske telefone: %1$s
+pcset_rest	Tablice, prijave i gumbi ove stranice i dalje su samo na računalu.
+pcset_long	Predugo za telefon, promijeni na računalu
+pcset_set	Spremljeno
+pcset_unset	Prazno
+pcset_default	Preporučeno: %1$s
+pcset_back	Uzmi preporuku
+pcset_more	Napredno
+pcset_old	Računalo za ovo treba verziju 2.9.8 ili noviju.
+pcset_range	Od %1$s do %2$s
+pcset_save	Spremi
+pcset_open	Još nije spremljeno: %1$s
+pcset_open_hint	Na računalu se ništa ne mijenja dok ne spremiš.
+pcset_drop	Odbaci
+pcset_sure	Promijeni
+pcset_many	Ima još. Dodaj riječ u pretragu.
+play_plan	Što igrati i koliko dugo
+play_plan_sub	Koje igre, koliko sati i kojim redom
+buy_title	Kupi kartice koje nedostaju
+buy_hint	Izračunava koliko ti još treba od svake kartice do odabrane razine značke i otvara Steamovu stranicu s upisanim točnim brojevima. Gumb tamo pritišćeš osobno; program nikad ništa ne kupuje.
+buy_load	Učitaj moje značke
+buy_prices	Izračunaj cijene
+buy_cart	U košaru na Steamu
+buy_next	Otvori sljedeću stranicu (%1$s od %2$s)
+buy_col_need	Za kupiti
+buy_col_cost	Otprilike
+buy_col_owned	Imaš
+buy_sum	Odgovarajućih skupova: %1$s. Predloženo: skupova %2$s, kartica %3$s, oko %4$s.
+buy_picked	Odabrano: skupova %1$s, kartica %2$s, oko %3$s.
+buy_never	Još nije učitano. Program najprije gleda tvoje značke. Zatim malo-pomalo učitava cijene svih odgovarajućih skupova.
+buy_reading	Učitavaju se kartice i cijene: %1$s od %2$s …
+buy_none	Nijedan skup ne odgovara ovim postavkama.
+buy_nothing	Kartice koje nedostaju u ovim skupovima trenutačno nitko ne prodaje.
+buy_confirm	Otvoriti Steamovu stranicu s %1$s kartica iz %2$s skupova za oko %3$s?
+buy_yes	Otvori na Steamu
+buy_pages	To je više nego što stane na jednu stranicu. Stranica ima %s, jedna za drugom.
+buy_note	Na Steamu provjeri cijene i tamo pritisni gumb. Steam postavlja naloge za kupnju i treba dovoljno novca u tvojem Steam novčaniku. Kupljene kartice ne mogu se tjedan dana prodati ni zamijeniti. Nalozi za kupnju koji su još otvoreni ovdje se ne broje.
+buy_opened	Steam je otvoren u pregledniku. Hoćeš li kupiti, odlučuješ ti.
+buy_state_new	cijena nepoznata
+buy_state_ready	spremno
+buy_state_short	nije u ponudi: %s
+buy_state_opened	otvoreno %s
+buy_gone	nije u ponudi
+buy_library	Najprije učitaj svoju biblioteku: bez nje se ne znaju sati tvojih igara.
+buy_all_done	Učitane cijene skupova: %1$s od %2$s.
+buy_all_run	Računalo ostatak učitava malo-pomalo. To traje oko %s.
+buy_all_renew	Računalo osvježava starije cijene.
+buy_all_limit	Steam usporava. Nastavlja se u %s.
+buy_all_busy	Čeka se da računalo završi svoje druge upite Steamu.
+buy_all_failed	Skupovi bez upotrebljivog odgovora: %s. Sljedeći pokušaj je za jedan dan.
+buy_all_trouble	Steam trenutačno ne odgovara kako treba. Računalo će pokušati ponovno kasnije.
+buy_all_off	Učitavanje u pozadini isključeno je u postavkama.
+buy_all_rest	Zaustavljeno. „%s” nastavlja.
+buy_state_soon	tek treba učitati
+buy_state_failed	nema odgovora od Steama
+buy_state_from	cijena od %s
+buy_goal	Cilj:
+buy_goal_hint	„Svaki skup dovrši jednom” pokazuje samo što još nedostaje za sljedeću značku skupa, pa popis ostaje kratak i jeftin. „Do odabrane razine značke” odjednom broji kartice za sve razine.
+buy_goal_set	svaki skup dovrši jednom
+buy_goal_level	do odabrane razine značke
+buy_order	Koji skupovi dolaze prvi:
+buy_order_fewest	najmanje kartica nedostaje
+buy_order_cheap	najjeftiniji
+buy_order_name	po nazivu
+buy_gain_next	Sljedeća Steam razina %1$s: još %2$s XP. Potrebno znački: %3$s, kartice za oko %4$s.
+buy_gain_next_open	Sljedeća Steam razina %1$s: još %2$s XP. Potrebno znački: %3$s. Za to još nema potpune cijene.
+buy_gain_all	Skupova ukupno: %1$s. Svi zajedno daju +%2$s XP za oko %3$s.
+buy_gain_reach	Time stižeš do razine %s.
+buy_gain_open	Još bez cijene: %s.
+buy_gain_short	S karticom koju trenutačno nitko ne prodaje: %s.
+buy_gain_made	Već potpuno: %1$s. Izrada tih znački daje +%2$s XP bez ikakve kupnje.
+buy_gain_drops	Kartice koje se još mogu dobiti besplatno: %1$s. Igre koje ih daju: %2$s.
+buy_gain_full	Uz malo sreće njima se dovršava skupova: %1$s (+%2$s XP).
+buy_err_login	Steam zajednica ne vidi tvoju prijavu. Ponovno se prijavi na kartici Besplatni paketi.
+buy_err_limit	Steam kaže: previše zahtjeva. Pokušaj kasnije.
+buy_err_offline	Nema veze sa Steamom.
+buy_err_refused	Steam je odbio:
+buy_err_unknown	Steam nije dao upotrebljiv odgovor.
+buy_err_changed	Steam: stranica sada izgleda drukčije, ova je verzija ne može pročitati
+buy_waiting	Steam kaže: previše zahtjeva. Čeka se %s min, zatim ide dalje.
+buy_loading	Pita se Steam …
+buy_level	Razina
+buy_foil	Sjajna kartica
+buy_order_played	najviše igrano prvo
+fc_title	Usporedi s prijateljima
+fc_view_friends	Prijatelji
+fc_view_games	Igra po igra
+fc_load	Učitaj ponovno
+fc_col_total	Ukupno sati
+fc_col_recent	Zadnja 2 tjedna
+fc_col_games	Igre
+fc_col_shared	Zajedničko
+fc_col_ahead	U usporedbi s tobom
+fc_col_best	Najviše sati
+fc_me	Ti
+fc_state_private	privatno
+fc_state_no_hours	skriva sate
+fc_line_place	Na mjestu si %1$s od %2$s.
+fc_line_above	%1$s je %2$s ispred tebe.
+fc_line_below	%1$s je %2$s iza tebe.
+fc_line_two	Zajedničkih igara: %1$s. Ti imaš više sati u %2$s, %3$s u %4$s.
+fc_reading	Učitava se %1$s od %2$s …
+fc_done	Prijatelji sa satima: %1$s. Bez: %2$s.
+fc_never	Još ništa nije učitano. Počinje s „Učitaj ponovno”.
+fc_err_key	Ovo treba tvoj Steam Web API ključ (Postavke → Račun).
+fc_err_closed	Steam ne daje tvoj popis prijatelja. Je li javan i je li Web API ključ ispravan?
+fc_why_private	%1$s ne pokazuje igre i sate svima. To može promijeniti samo %1$s, u Steamovim postavkama privatnosti.
+fc_why_no_hours	%s pokazuje igre, ali skriva sate.
+fc_by_total	svi sati
+fc_by_recent	zadnja dva tjedna
+fc_played	Samo igre koje ste oboje igrali
+fc_search	Traži po imenu
+fc_show_ahead	Ti imaš više
+fc_show_behind	Prijatelj ima više
+fc_phone_note	Računalo ovo čita sa Steama, a Steam to pokazuje svima. Ovaj telefon samo prikazuje i ništa od toga ne sprema.
+fa_title	Usporedi postignuća
+fa_col_unlocked	Otključano
+fa_col_perfect	Igre na 100 %%
+fa_col_average	Prosjek
+fa_col_started	Započeto
+fa_col_best	Najbolji prijatelj ovdje
+fa_col_rare	U svijetu
+fa_by_unlocked	otključana postignuća
+fa_by_perfect	igre na 100 %%
+fa_by_average	prosječni napredak
+fa_started	Samo igre koje ste oboje započeli
+fa_line_above	Odmah iznad tebe: %1$s (+%2$s).
+fa_line_below	Odmah ispod tebe: %1$s (−%2$s).
+fa_line_two	Zajedničkih igara: %1$s. Ti imaš više postignuća u %2$s, %3$s u %4$s.
+fa_done	Prijatelji s postignućima: %1$s. Bez: %2$s.
+fa_why_private	%1$s ne pokazuje postignuća svima. To može promijeniti samo %1$s, u Steamovim postavkama privatnosti.
+fa_yes	da
+fa_loading	Čitaju se postignuća …
+fa_no_achievements	Ova igra nema postignuća.
+fa_line_game	Od %1$s postignuća ti imaš %2$s, a %3$s %4$s. Oboje imate %5$s.
+fa_mine_closed	Steam ne pokazuje tvoja vlastita: je li tvoj profil otvoren za igre?
+fa_has_all	sva postignuća
+fa_has_theirs	ima ga samo prijatelj
+fa_has_mine	imaš ga samo ti
+fa_has_both	imate ga oboje
+fa_has_nobody	nema ga nitko
+fc_state_new	još nije pročitano
+fc_state_error	nije se moglo pročitati
+fc_err_limit	Steam kaže: previše zahtjeva. Pokušaj kasnije.
+fc_err_offline	Nema veze sa Steamom.
+fc_err_unknown	Steam nije dao upotrebljiv odgovor.
+fc_loading	Učitava se popis prijatelja …
+fc_checked	Zadnje gledanje: %s
+fc_profile	Otvori Steam profil
+fc_again	Pročitaj ponovno
+fa_secret	(skriveno postignuće)
+fleet_role_read	Samo gledanje
+fleet_role_control	Upravljanje
+fleet_role_admin	Administrator
+fleet_roles	Samo gledanje: vidi sve, ništa ne mijenja. Upravljanje: pokreće i zaustavlja stvari na ovom računalu. Administrator: smije upravljati i drugim telefonima.
+fleet_shared	Preglednik ili starija aplikacija (zajednički kod)
+fleet_seen	Zadnji put viđen %1$s · %2$s
+fleet_never	Još nije viđen
+fleet_rename	Preimenuj
+fleet_name	Naziv ovog telefona
+fleet_remove	Odjavi
+fleet_remove_ask	Odjaviti %1$s? Odmah ostaje vani, i u pokretu. Drugi telefoni ostaju. Kod za uparivanje se mijenja, pa preglednici i starije aplikacije trebaju novi.
+fleet_shared_ask	Obnoviti zajednički kod? Preglednici i starije aplikacije tada trebaju novi. Telefoni s vlastitim ključem ostaju.
+fleet_removed	%1$s je odjavljen.
+fleet_admin_ask	Postaviti %1$s za administratora? Tada smije odjavljivati druge telefone i mijenjati njihova prava.
+fleet_way_home	Wi-Fi (kod kuće)
+fleet_way_other	druga mreža
+fleet_add_left	Vrijedi do %1$s. Telefona koje još pušta: %2$s.
+fleet_add_used	Telefon je uparen. Ovaj QR kod više nikoga ne pušta.
+fleet_add_end	Poništi ovaj QR kod
+fleet_out_title	Ovaj je telefon odjavljen
+fleet_out_text	%1$s više ne pušta ovaj telefon. Ništa nije pokvareno: upari ga ponovno kad god želiš ili ukloni računalo ovdje.
+fleet_title	Upravljaj telefonima
+fleet_mine	Prava ovog telefona
+fleet_me	ovaj telefon
+fleet_add	Upari drugi telefon
+fleet_add_hint	Ovaj telefon stvara QR kod koji pušta još jedan, s bilo kojeg mjesta preko tvojeg sandučića kod Cloudflarea. Nitko ne mora biti za računalom. Novi telefon poslije na popisu ispod možeš postaviti za administratora.
+fleet_add_scan	Na drugom telefonu: otvori ovu aplikaciju, dodirni „Dodaj računalo” i skeniraj ovaj QR kod. Ako nije kraj tebe, pošalji mu poveznicu, koja se ondje zalijepi. Daj je samo ljudima kojima vjeruješ jer pušta telefon unutra.
+fleet_add_role	Prava novog telefona
+fleet_add_minutes	Vrijedi (minuta)
+fleet_add_count	Broj telefona koje pušta
+fleet_add_go	Napravi QR kod
+fleet_add_send	Pošalji poveznicu
+boom_name	Način samouništenja
+boom_warning	UPOZORENJE! Ovaj način pokreće tvoju CIJELU BIBLIOTEKU ODJEDNOM!! (Kod tebe: %1$s aplikacija)
+boom_warning_real	UPOZORENJE! Ovaj način ZAISTA POKREĆE SVE INSTALIRANE IGRE, SVE ODJEDNOM!! (Kod tebe: %1$s igara)
+boom_warning_both	UPOZORENJE! Ovaj način pokreće tvoju CIJELU BIBLIOTEKU ODJEDNOM!! (Kod tebe: %1$s aplikacija, od toga %2$s ZAISTA)
+boom_real_note	Prave igre otvaraju se s prozorima, grafikom i zvukom. Zaustavljanje ih zatvara, po potrebi prisilno: nespremljeni napredak je izgubljen.
+boom_safe_title	Uh, koja sreća!
+boom_safe_text	Ovaj način ne možeš pokrenuti izdaleka. Tvoje računalo živi dalje.
+boom_safe_how	Tko to zaista želi, mora to dopustiti na računalu: Postavke → Vrijeme igranja → Način samouništenja.
+boom_safe_ok	Pusti ga da živi
+boom_text	Ovo nije simulacija. Tvoje vrijeme igranja možda će se spremiti, ali računalo se može zamrznuti ili srušiti s plavim zaslonom. Spremi sve i zatvori sve druge programe PRIJE početka.
+boom_unproven	Poznato je da Steam broji 32 igre istodobno. Broji li više, nije dokazano. Igre koje su izuzete, posuđene ili se još mogu vratiti za povrat novca ostaju izvan toga.
+boom_ram	Potrebna memorija: oko %1$s GB. Trenutačno slobodno: %2$s od %3$s GB.
+boom_wait	„Pokreni” se otključava za %1$s. Iskoristi to vrijeme da sve spremiš.
+boom_open	„Pokreni” je otključano. Je li sve spremljeno?
+boom_go	Pokreni sve
+boom_stop	Završi samouništenje
+boom_live	Radi %1$s od %2$s, neuspjelo %3$s, slobodno %4$s GB memorije
+boom_clearing	Priprema: igre koje rade završavaju, radi se sigurnosna kopija postavki …
+boom_stopping	Samouništenje završava. Sve se igre zatvaraju …
+boom_crash_pc	Prošli put računalo nije preživjelo.
+boom_crash_app	Prošli put program nije preživio.
+boom_crash_facts	Početak %1$s, preživljeno %2$s, pokrenuto najviše %3$s od %4$s igara, slobodna memorija na kraju: %5$s, zadnja pokrenuta igra: %6$s.
+boom_seen	Razumijem
+cards_open	Kolekcionarske kartice
+cards_start	Pokreni skupljanje
+cards_stop	Zaustavi skupljanje
+cards_title	Skupi sve otvorene kolekcionarske kartice
+cards_loading	Čita se tvoja stranica znački …
+cards_stopping	Skupljanje kartica se zaustavlja …
+cards_hint	Prolazi svaku igru koja još ima otvorene kolekcionarske kartice, zatvara je nakon zadnje kartice i pokreće sljedeću. Steam gotovo ne daje kartice dok radi više igara, pa ih obilazak pokreće jednu za drugom.
+cards_hold_note	Vrijeme igranja i Postignuća pauziraju dok se skupljaju kartice, a zatim sami nastavljaju.
+cards_state_warm	zagrijava se, još %1$s
+cards_state_next	sljedeća kartica za otprilike %1$s
+cards_state_soon	sljedeća kartica svakog trena
+cards_state_wait	čeka
+cards_sum	Igre: %1$s · kartica još dolazi: %2$s
+cards_sum_time	sve gotovo za otprilike %1$s
+cards_sum_now	stiglo u ovom prolazu: %1$s
+cards_sum_paused	pauzirano
+cards_came	Pristigle kartice
+cards_came_none	Još nije stigla nijedna kartica.
+cards_none	Nema otvorenih kolekcionarskih kartica.
+cards_paused	Pauzirano dok se skupljaju kolekcionarske kartice
+cards_login	Računalo još nije prijavljeno na Steam u dijelu s preglednikom. To možeš učiniti pod Besplatni paketi.
+cards_col_drops	Preostalo kartica
+pty_title	%1$s dosegnuto!
+pty_joke_0	Računalo je odradilo posao. Zasluge idu tebi.
+pty_joke_1	Račun za struju nitko nije pitao što misli o ovome.
+pty_joke_2	Negdje jedna grafička kartica moli za slobodan dan.
+pty_line	%1$s dosegnuto %2$s
+pty_line_old	%1$s dosegnuto
+pty_show	Prikaži sliku
+pty_window	Dosegnuti ciljevi
+pty_hint	Svaki se cilj slavi jednom. Slika ostaje na ovom uređaju dok je ne spremiš ili ne podijeliš.
+pty_share	Podijeli sliku
+pty_none	Još nijedan cilj nije dosegnut. Prvo slavlje tek dolazi.
+pty_pic_total	Ukupno vrijeme igranja na Steamu
+pty_pic_days	%1$s bez prestanka
+pty_pic_games	igranih igara: %1$s
+pty_form_wide	široko
+pty_form_square	kvadratno
+pty_form_story	uspravno
+pty_day	1 dan
+pty_days	%1$s d.
+d_chase	Kalkulator sustizanja
+d_chase_pace	Moji sati na dan
+d_chase_still	Ako prestane
+d_chase_same	Ako nastavi kao dosad
+d_chase_nonstop	Ako radi neprekidno (24/7)
+d_chase_passed	već prestignuto
+d_chase_keeps	nikad, razmak ostaje
+d_chase_grows	nikad, razmak raste
+d_chase_unknown	tempo nepoznat
+d_cost	Troškovi struje
+d_cost_today	Danas
+d_cost_week	Zadnjih 7 dana
+d_cost_month	Ovaj mjesec
+d_cost_year	Ova godina
+d_cost_all	Sve zabilježeno
+d_cost_estimate	Procijenjeno s %1$s W i %2$s po kWh.
+d_cost_typical	Ovo su tipične vrijednosti, ne tvoje. Upiši svoje u postavkama.
+d_cost_since	Bilježi se od %1$s.
+d_cost_none	Još nije zabilježeno vrijeme rada.
+d_cost_around	Dan i noć to bi u 30 dana bilo oko %1$s.
+d_cost_thousand	1000 sati igranja stoji oko %1$s.
+d_cost_extra	Dok bi računalo ionako bilo uključeno, računa se samo %1$s W.
+wg_title	Widget za početni zaslon
+wg_hint	Na početnom zaslonu pokazuje što tvoje računalo radi, bez otvaranja aplikacije. Možeš i dugo držati prazno mjesto ondje, dodirnuti Widgeti i potražiti SIA Remote.
+wg_add	Dodaj widget
+wg_one	Widget %1$d
+wg_pc	Računalo
+wg_all	Sve na prvi pogled
+wg_main	Glavno računalo
+wg_button	Gumb za pokretanje i zaustavljanje
+wg_button_ach	Widget postignuća samo zaustavlja. Njihovo pokretanje ostaje u aplikaciji jer ondje najprije pita.
+wg_clear	Prozirnost
+wg_size	Veličina teksta
+wg_games	Najviše igara
+wg_order	Redoslijed igara
+wg_order_soon	Najprije gotovo završene
+wg_order_far	Najprije s najmanje napretka
+wg_order_pc	Kao na računalu
+wg_value	Broj uz svaku igru
+wg_value_share	Postotak
+wg_value_hours	Sati i cilj
+wg_value_left	Preostali sati
+wg_fill	Naslovnice se pune napretkom
+wg_name	Naziv računala
+wg_time	Vrijeme brojki
+wg_refresh	Gumb za osvježavanje
+wg_now	Osvježi sada
+wg_tap	Dodir otvara
+wg_tap_page	Odgovarajuću stranicu
+wg_tap_home	Početnu stranicu
+wg_every	Dohvati nove brojke
+wg_every_hint	Android to može malo pomaknuti radi štednje baterije. Kad su uključene trenutačne obavijesti, i one održavaju widget ažurnim.
+wg_never	Samo na dodir
+wg_spare	Pauziraj kad je baterija slaba
+wg_off	Računalo nije dostupno
+wg_as_of	Stanje: %1$s
+wg_loading	Učitava se …
+wi_closed	Nema pristupa podacima aplikacije. Dodirni da vidiš zašto.
+wi_like_app	Kao aplikacija
+wi_spare	Pauziraj u načinu niske potrošnje
+wi_how	Drži prazno mjesto na početnom zaslonu, dodirni Uredi pa Dodaj widget i potraži SIA Remote. Poslije drži widget i odaberi Uredi widget: svaki ima vlastite postavke.
+wi_buttons	Gumbi rade bez otvaranja aplikacije. Widget postignuća samo zaustavlja; njihovo pokretanje ostaje u aplikaciji jer ondje najprije pita.
+wi_every_hint	Widget sam pita tvoje računalo, svakih 30 minuta ako ne odabereš drukčije. O točnom trenutku odlučuje iOS. Dok je aplikacija otvorena, ona predaje svoje brojke.
+wi_ready	Spremno
+wi_unsure	Možda ostane prazan
+ch_title	Messenger
+ch_hint	Piši s računala na telefone i natrag, jedan na jedan ili u grupi. Nikome to ne treba. Svejedno je tu.
+ch_empty	Još nemaš kome pisati. Upari telefon i tamo jednom otvori Messenger.
+ch_no_msgs	Ovdje još nema ničega. Reci nešto povijesno.
+ch_input	Poruka
+ch_send	Pošalji
+ch_secret	Strogo povjerljivo
+ch_covered	Strogo povjerljivo. Dodirni za čitanje.
+ch_burn	Samouništenje
+ch_burn_0	Nikad
+ch_burn_10	10 sekundi
+ch_burn_60	1 minuta
+ch_burn_3600	1 sat
+ch_burn_86400	1 dan
+ch_day_7	7 dana
+ch_day_14	14 dana
+ch_day_30	30 dana
+ch_day_90	90 dana
+ch_day_365	1 godina
+ch_waiting	Čeka
+ch_sent	Poslano
+ch_failed	Nije isporučeno
+ch_read	Pročitano
+ch_group_new	Nova grupa
+ch_group_name	Naziv grupe
+ch_group_edit	Uredi grupu
+ch_group_left	Više nisi u ovoj grupi.
+ch_group_owner	Grupu može mijenjati samo uređaj koji ju je napravio ili onaj koji ima iste postavke kao taj uređaj.
+ch_delete_chat	Izbriši razgovor
+ch_delete_chat_ask	Izbrisati ovaj razgovor na ovom uređaju? Ostali zadržavaju svoj. Grupu time napuštaš.
+ch_delete_msg	Izbriši poruku
+ch_delete_msg_ask	Izbrisati ovu poruku? Ako je tvoja, nestaje i na drugim uređajima.
+ch_copy	Kopiraj
+ch_you	Ti
+ch_gone	Ovaj uređaj više nije uparen. Razgovor i dalje možeš čitati.
+ch_no_rights	Računalo ne dopušta ovom telefonu da piše.
+ch_number	Sigurnosni broj
+ch_number_hint	Usporedi ove znamenke na oba uređaja. Ako su iste, nitko ne sjedi između.
+ch_number_same	Brojevi su isti
+ch_unchecked	Šifrirano, broj još nije uspoređen
+ch_checked	Šifrirano i uspoređeno
+ch_key_new	%1$s pokazuje novi ključ. Nakon ponovne instalacije to je normalno, inače je sumnjivo. Ništa se ne šalje dok ne pristaneš.
+ch_key_accept	Prihvati novi ključ
+ch_safe	Što je zaštićeno
+ch_safe_1	Svaka se poruka zapečati na uređaju koji je šalje i otvara se samo na onima koji je primaju (HPKE s X25519 i AES-256, potpisano s Ed25519). Ne može je pročitati ni Cloudflare, a između dvaju telefona ni računalo u sredini.
+ch_safe_2	Računalo vidi tko kome piše i kada, te otprilike koliko. Cloudflare vidi samo da nešto prolazi.
+ch_safe_3	Ključevi pisama redovito se mijenjaju i bacaju. Ono što netko danas snimi nekoliko se tjedana kasnije više ne može otvoriti, čak ni ukradenim uređajem.
+ch_safe_4	Nije zaštićeno: otključan ili zaražen uređaj, snimke zaslona, netko tko ti gleda preko ramena. Dok ne usporediš sigurnosni broj, prvi ključ prihvaća se na povjerenje. Buduća kvantna računala mogla bi otvoriti snimljena pisma.
+ch_safe_5	Nijedan vanjski stručnjak nije provjerio ovaj Messenger. Za prave kodove za lansiranje i dalje koristi crveni telefon.
+ch_off_pc	Messenger je isključen na računalu.
+ch_missing	Računalo ne nudi Messenger. Treba verziju 2.5.8 ili noviju, šifriranu vezu i Messenger uključen u postavkama.
+ch_note_one	Nova poruka
+ch_note_from	Nova poruka od %1$s
+ch_note_many	Nove poruke: %1$s
+ch_wipe	Uništi sve poruke
+ch_wipe_ask	Izbrisati sve poruke na ovom uređaju? Nema povratka, čak ni za špijune.
+ch_earlier	Ranije poruke
+chat_note	Obavijest o novim porukama
+chat_note_off	Nijedna
+chat_note_some	Samo da je stigla
+chat_note_name	Tko je pisao
+chat_note_full	I tekst
+chat_receipts	Javi drugima što je pročitano
+chat_secret	Prekrij nove poruke (strogo povjerljivo)
+chat_burn	Nove poruke same se uništavaju nakon čitanja
+chat_key_days	Novi ključ pisama nakon
+chat_keep_days	Izbriši poruke na ovom uređaju nakon
+ch_sync	Iste postavke na svim uređajima
+ch_sync_hint	Promijeni postavku ovdje i mijenja se i na drugima, u Messengeru i u svemu što odabereš ispod. Dizajn, boje, prijave i mape uvijek ostaju na svakom uređaju. Između tvojeg računala i njegovih telefona ovo je uključeno od početka (preporučeno); svaki drugi uređaj pita te jednom. Za početak vrijede postavke uređaja na kojem ovo uključiš. Svugdje treba verziju 2.9.7.
+ch_sync_ask	„%1$s” želi iste postavke na svim uređajima. Pridružiti se s ovim uređajem? Postavke se ovdje mogu promijeniti, ali ne i dizajn.
+ch_sync_new	Ovaj telefon sada ima iste postavke kao tvoje računalo. Dizajn i boje ostaju kakvi su ovdje.
+ch_sync_ok	Dobro, neka ostane
+ch_sync_undo	Poništi i izađi
+chat_sync_pick	Odaberi što se dijeli
+chat_sync_pick_sub	I pogledaj koji uređaji sudjeluju
+ch_sync_yes	Pridruži se
+ch_sync_no	Ne, hvala
+ch_sync_in	Sudjeluje
+ch_sync_wait	Čeka tvoj pristanak na tom uređaju
+ch_sync_out	Ne sudjeluje
+ch_sync_invite	Pitaj
+chat_sync_what	Dijeli se iz Messengera
+chat_sync_more	Dijeli se iz ostalih postavki
+ch_sync_more	Osim Messengera, sada i ostale postavke mogu biti svugdje iste, na primjer one za popis promjena i ažuriranja. Ako ih drugi uređaj već dijeli, ovdje vrijede njegove postavke.
+ch_sync_more_yes	Uključi i ostale postavke
+ch_sync_need	Ovo ide preko Messengera. Otvori računalo na kojem je Messenger uključen.
+ch_sync_groups	Mijenjaj grupe sa svakog uređaja
+ch_sync_sent	Promjena ide na „%1$s”, gdje je grupa napravljena, i vrijedi čim je taj uređaj primi.
+ch_safe_6	S istim postavkama na svim uređajima oni koji sudjeluju javljaju jedni drugima svoje postavke, zapečaćene kao i svaka poruka. Nitko ne sudjeluje bez pristanka na samom uređaju. Tko sudjeluje, može mijenjati postavke i drugima, na primjer kada se brišu stare poruke.
+ch_day_1	1 dan
+ch_shut	Privjesak ključeva trenutačno ne izdaje ključ za tvoje razgovore. Otključaj iPhone i ponovno otvori aplikaciju. Ništa nije izgubljeno.
+chat_shots	Bez snimki zaslona razgovora
+chat_shade	Prekrij razgovore u pregledu aplikacija
+net_ask	Android pita prije nego što aplikacija smije pristupiti uređajima u tvojoj kućnoj mreži. Bez tog dopuštenja aplikacija ne može kod kuće pronaći tvoje računalo.
+net_state_offline	Nema interneta već %s. Igre rade dalje.
+net_good	Računalo je bilo bez interneta, ali sve je u redu
+net_good_sub	Igre nisu ništa ni primijetile.
+net_partly	Računalo je bilo bez interneta i Steamu je nešto promaklo
+net_partly_sub	Steam je trepnuo. Aplikacija nije.
+net_unsure	Računalo je bilo bez interneta, a Steam o tome šuti
+net_unsure_sub	Nije se sve moglo provjeriti.
+net_off_for	Bez interneta %s
+net_li_games	Igre koje su radile dalje: %s
+net_li_time_ok	Vrijeme igranja stiglo je na Steam
+net_li_time_wait	Vrijeme igranja koje Steam još nije javio, igara: %s
+net_li_time_missing	Vrijeme igranja koje nije stiglo, minuta: %s
+net_li_time_unsure	Vrijeme igranja koje se ne može provjeriti, igara: %s
+net_li_time_short	Prekratko za mjerenje vremena igranja
+net_li_time_nokey	Vrijeme igranja nije provjereno: nema Steam Web API ključa
+net_li_ach_ok	Postignuća koja su stigla: %s
+net_li_ach_wait	Postignuća koja su još na putu: %s
+net_li_ach_missing	Postignuća koja nisu stigla: %s
+net_li_ach_unsure	Postignuća koja se ne mogu provjeriti: %s
+net_li_catch_up	Aplikacija nadoknađuje ono što nedostaje
+net_li_free	Besplatni paketi su čekali i nastavljaju
+net_close	U redu
+net_checking	Računalo je bilo bez interneta. Uspoređuje se sa Steamom …
+net_title	Prekid interneta
+net_group	Internet i IP adrese
+net_read	Označi kao pročitano
+net_hist	Dosadašnji prekidi
+net_hist_none	Još nije zapisan nijedan prekid.
+net_hist_count	Prekidi
+net_hist_total	Ukupno bez interneta
+net_hist_long	Najdulji
+net_hist_off	Računalo trenutačno ništa ne zapisuje. Prekidač je u postavkama programa na računalu pod Međuspremnik.
+net_hist_all	Prikaži sve
+net_res_good	sve je stiglo
+net_res_partly	nešto je nedostajalo
+net_res_unsure	nije se moglo provjeriti
+net_res_checking	još se uspoređuje
+net_ip_title	IP adrese
+net_ip_pc	Računalo
+net_ip_phone	Ovaj telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Mrežni kabel
+net_ip_home	Kućna mreža
+net_ip_mobile	Mobilni podaci
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Drugi adapter
+net_ip_public	Na internetu
+net_ip_hint	„Na internetu” je adresa koju vide web-stranice. S VPN-om pripada VPN poslužitelju, a ne vlastitoj vezi. Ostale adrese postoje samo unutar vlastite mreže. Dodir kopira adresu.
+net_ip_none	nije nađeno
+net_ip_copied	Adresa kopirana
+net_ip_ask	Potraži adresu na internetu (pita Cloudflare)
+net_ip_share	Prikaži adrese ovog telefona na računalu
+net_old_pc	Program na računalu za to treba v2.8.5 ili noviju.
+pf_title	Izgubljenih 100 %%
+pf_hint	Razvojni programer doda postignuća igri koja je kod tebe odavno završena, a igra tiho padne ispod 100 %%. Program pamti tvoje savršene igre, uspoređuje ih sa Steamom i javlja kad se to dogodi. S Web API ključem pita se sam Steam; bez njega čitaju se samo datoteke Steam klijenta na ovom računalu, pa se neke promjene vide kasno.
+pf_sum	Na 100 %%: %1$s, izgubljeno: %2$s
+pf_none	Nijedna igra nije izgubila svojih 100 %%. Razvojni programeri se pristojno ponašaju.
+pf_never	Još nije provjereno. Prva provjera samo bilježi što je danas na 100 %%; sve nakon toga se javlja.
+pf_look	Pogledaj sada
+pf_looking	Pita se Steam o tvojim savršenim igrama …
+pf_net	Steam nije odgovorio. Novi pokušaj kasnije.
+pf_hidden	Steam ne pokazuje baš nijedno otključano postignuće. Je li profil privatan? Ništa nije promijenjeno.
+pf_unlock	Otključaj ponovno
+pf_ask	Predaj načinu za postignuća: %1$s. On na Steamu stvarno otključava postignuća koja nedostaju, odmah ako radi, inače kad ga sljedeći put pokreneš.
+pf_what_new	Nova postignuća
+pf_what_gone	Vraćeno na nulu
+pf_what_old	Otvoreno još od prije praćenja
+pf_state_back	Opet 100 %% od %1$s
+pf_state_free	S načinom Postignuća
+pf_state_wait	Čeka do %1$s
+pf_state_hand	Čeka tebe
+pf_checked	Zadnja provjera: %1$s
+pf_mute	Bez poruka o ovoj igri
+pf_unmute	Opet mi javljaj o ovoj igri
+pf_muted	utišano
+hide_title	Skrivene igre
+hide_btn	Sakrij igru
+hide_back	Prikaži ponovno
+hide_back_all	Prikaži sve ponovno
+hide_none	Nijedna igra nije skrivena.
+hide_count	Skriveno: %1$d
+hide_hint	Ove igre nedostaju na popisima. I dalje idlaju i broje se, osim ako postavke tvojeg računala ne kažu drukčije.
+nw_title	Novosti o tvojim igrama
+nw_game	Novosti o ovoj igri
+nw_look	Pogledaj sada
+nw_read_all	Označi sve kao pročitano
+nw_unread	Samo nepročitano
+nw_stars	Samo igre sa zvjezdicom
+nw_all	Sve
+nw_patch	Bilješke o ažuriranju
+nw_news	Novosti
+nw_press	Mediji
+nw_web	Otvori na Steamu
+nw_star	Daj ovoj igri zvjezdicu
+nw_unstar	Oduzmi zvjezdicu
+nw_mark_read	Označi kao pročitano
+nw_mark_unread	Označi kao nepročitano
+nw_sum	Objava: %1$s, nepročitano: %2$s
+nw_progress	Dosad pitano za igre: %1$s od %2$s
+nw_reading	Pita se Steam: %1$s od %2$s …
+nw_empty	Ovdje još nema ničega. Velikoj biblioteci treba dan-dva dok se za svaku igru jednom ne pita. „Pogledaj sada” počinje s igrama koje igraš.
+nw_none	Steam nema novosti za ovu igru.
+nw_loading	Učitava se tekst …
+nw_no_text	Za ovu objavu ovdje nema teksta. Pokazuje ga stranica na Steamu.
+nw_cut	Objava je duža. Ostatak je na Steamu.
+nw_err_net	Steam nije dostupan, kasnije novi pokušaj
+nw_err_busy	Steam trenutačno ne odgovara, program neko vrijeme čeka
+nw_err_changed	Steam odgovara drukčije nego što se očekivalo
+sp_sale	Prodaja inventara
+sp_state	u prodaji: %1$s od %2$s
+sp_next	sljedeća za %1$s
+sp_rest	na stanci, nastavlja za %1$s
+sp_full	čeka tebe: ponuda za potvrdu u Steam aplikaciji: %1$s, nastavlja se ispod %2$s
+sp_held	pauzirano
+sp_left	preostalo oko %1$s
+sp_hold	Pauziraj
+sp_go_on	Nastavi
+sp_every	jedna svakih %1$s s
+sp_title	Brzina
+iv_title	Nevidljivo prijateljima
+iv_show	Pokaži me sada
+iv_hide	Sakrij me ponovno
+iv_unsure	(Steam to ne potvrđuje.)
+iv_st_idle	Spremno: tvoj se status mijenja čim se nešto idla.
+iv_st_busy	Tvoj se status mijenja …
+iv_st_hidden	Skriveno od tvojih prijatelja. Steam status: %1$s.
+iv_st_back	Stari se vraća za %1$s s.
+iv_st_skip	Vidljivo je do kraja ovog prolaza. Zatim te opet skriva.
+iv_why_unknown	Steam ne govori tvoj trenutačni status, pa ništa nije skriveno: nitko ga ne bi mogao vratiti. Odaberi stalni status za poslije.
+iv_why_refused	Steam nije prihvatio status. Prijatelji možda vide igre.
+iv_why_open	Steam nije bio dostupan za promjenu statusa. Prijatelji možda vide igre.
+iv_why_stuck	Tvoj Steam status nije se mogao vratiti. Na popisu prijatelja odaberi %1$s ručno.
+iv_s_invisible	Nevidljivo
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Odsutan/na
+iv_s_busy	Zauzet/a
+pay_title	Plaćene cijene
+pay_hint	Čita tvoju povijest kupnji sa Steama, pa cijena po satu računa s onim što je stvarno plaćeno. Treba web-prijavu (sessionid i steamLoginSecure). Program samo čita: nikad ništa ne kupuje i ne vraća, a popis ostaje na ovom računalu.
+pay_never	Povijest kupnji još nije pročitana.
+pay_look	Pročitaj povijest kupnji
+pay_looking	Čita se povijest kupnji …
+pay_sum	potrošeno %1$s · cijena poznata za igara: %2$s
+pay_refunded	vraćeno %1$s
+pay_per_hour	%1$s po odigranom satu
+pay_unknown	Naziva bez pripadajuće igre: %1$s
+pay_err_login	Steam ne prepoznaje web-prijavu. Prijavi se ponovno u Postavkama (sessionid i steamLoginSecure).
+pay_err_page	Steamova stranica izgleda drukčije od očekivanog. Dosad pročitane kupnje ostaju.
+pay_err_net	Steam nije odgovorio. Program pokušava ponovno kasnije.
+pay_err_other	Web-prijava pripada drugom Steam računu, a ne ovoj biblioteci.
+pay_refundable	Povrat moguć
+pay_state_until	Povrat do %1$s
+pay_state_back	Novac vraćen
+pay_state_unknown	Igra nije nađena
+pay_state_none	Nije moja igra
+pay_state_extra	Dodatak za %1$s
+pay_kind_gift	Dar za nekoga
+pay_kind_ingame	Kupljeno unutar igre
+pay_checked	Zadnja provjera: %1$s
+pay_phone	Što je kupljeno i koliko je tada stajalo ide s ovog računala na te telefone, samo šifriranom vezom. Podaci o plaćanju se ne čitaju i ne šalju.
+cw_title	Čuvar kartica
+cw_next	Sljedeća provjera: %1$s
+cw_soon	Prva provjera dolazi za nekoliko minuta.
+cw_none_new	Od zadnje provjere nema novih kolekcionarskih kartica.
+cw_why_play	Počinje čim vrijeme igranja i postignuća završe.
+cw_why_schedule	Čeka raspored.
+cw_why_refund	Čeka: za ove je igre još moguć povrat novca.
+cw_why_few	Čeka dok otvorenih kartica ne bude %1$s.
+cw_why_stopped	Ručno zaustavljeno: ove igre miruju dok ne stigne još kartica ili ih ne pokreneš ručno.
+cw_checked	Zadnja provjera: %1$s
+cw_off	Isključeno. Možeš ga uključiti u postavkama na računalu, pod kolekcionarskim karticama.
+wp_sum	igara: %1$s, na popustu: %2$s, odgovara: %3$s
+wp_until	do %1$s
+wp_today	Danas: %1$s
+wp_low_ever	Najniža cijena svih vremena: %1$s
+wp_low_seen	Najniža cijena viđena od %1$s: %2$s
+wp_col_low	Najniža
+wp_set	Željena cijena
+wp_most	Najviše
+wp_cut	Od ovog popusta u %%
+wp_at_low	Po najnižoj cijeni
+wp_mute	Nikad mi ne javljaj o ovoj igri
+wp_own_hint	Dovoljno je jedno od ovoga, 0 znači da se ne računa. Igra s vlastitom željom više ne slijedi pravila za sve igre.
+wp_clear	Ukloni želju
+wp_silent	tiho
+wp_show_all	Sve
+wp_show_sale	Na popustu
+wp_show_fits	Odgovara
+wp_show_own	S mojom željom
+wp_title	Popis želja i alarm za ponude
+wp_look	Provjeri sada
+wp_looking	učitavaju se popis želja i cijene …
+wp_err_net	Popis želja nije se mogao učitati (mreža?).
+wp_err_empty	Popis želja je prazan ili privatan – učini ga javnim u Steam › Profil › Privatnost ili upiši Web API ključ.
+wp_err_noid	Nije nađen SteamID64 – upiši ga u Postavkama.
+wp_checked	Zadnja provjera: %1$s
+wp_phone	Popis dolazi s tvojeg računala šifriranom vezom, a telefon ništa od njega ne čuva. Nikad se ništa ne kupuje.
+sv_title	Spremljene igre
+sv_off	Automatske kopije su isključene. Možeš ih uključiti u postavkama na računalu.
+sv_show_all	Sve
+sv_show_auto	Automatske
+sv_show_hand	Ručne
+sv_count	Kopija: %1$s, automatskih: %2$s
+sv_files	Datoteka: %1$s
+sv_none	Još nema sigurnosnih kopija.
+sv_one	Napravi kopiju ove igre sada
+sv_now	Kopiraj što se promijenilo
+sv_running	Rade se sigurnosne kopije spremljenih igara …
+sv_waits	Čeka se da nešto zaigraš.
+sv_cannot	Na ovom sustavu Steam ne kaže koja igra radi, pa se sigurnosne kopije rade samo gumbom.
+sv_result	Kopirano: %1$s (%2$s), nepromijenjeno: %3$s
+sv_problems	problema: %1$s
+sv_tag_auto	Automatski
+sv_tag_manual	Sigurnosna kopija
+sv_tag_before	Prije vraćanja
+sv_err_nosteam	Mapa Steama nije nađena.
+sv_playing	Jedna igra radi. Njezine se spremljene igre kopiraju kad prestaneš igrati.
+sv_err_failed	Kopije se nisu mogle pročitati ili zapisati. Zapisnik na računalu kaže zašto.
+sv_phone	S računala dolaze samo nazivi, datumi i veličine, uvijek šifriranom vezom, nikad datoteka. Kopiju vraćaš na samom računalu.
+sl_title	Steam razina
+sl_goal	Cilj
+sl_goal_next	Sljedeća razina
+sl_goal_ten	Sljedeća puna desetica (novi izlog)
+sl_goal_own	Vlastita razina
+sl_own	Moj cilj: razina
+sl_look	Pitaj Steam sada
+sl_prices	Potraži jeftinije skupove
+sl_reading	Pita se Steam za tvoju razinu …
+sl_now	Razina %1$s · %2$s XP
+sl_left	još %1$s XP do razine %2$s
+sl_pace	+%1$s XP u %2$s d.
+sl_when	ovim tempom razina %1$s dana %2$s
+sl_gives	Razina %1$s znači: %2$s mjesta više na popisu prijatelja nego na razini 0, izloga: %3$s, paketi kartica %4$s %% češće.
+sl_from	Znački: %1$s; %2$s XP od kartica, %3$s XP od sjajnih kartica, %4$s XP od svega ostalog
+sl_rare	Tvoja najrjeđa značka: %1$s, ljudi koji je imaju: %2$s
+sl_need	Razina znački koje nedostaju do razine %1$s: %2$s
+sl_reached	Razina %1$s je dosegnuta.
+sl_plan	Na popisu: %1$s, od toga bez ikakve kupnje: %2$s. Trošak: %3$s. To daje razinu %4$s.
+sl_held	Ovdje popis završava tvoje ograničenje potrošnje.
+sl_opened	Skupova čija je stranica na Steamu otvorena: %1$s. Prije sljedeće kupnje čitaju se ponovno, pa se ništa ne kupuje dvaput.
+sl_unknown	Skupova bez poznate cijene: %1$s. Neki bi od njih mogao biti jeftiniji.
+sl_first	Tvoje kartice još nisu pročitane. To čini „Potraži jeftinije skupove”.
+sl_login	Put s karticama treba tvoju prijavu na Steamovoj web-stranici na računalu (kartica Besplatni paketi).
+sl_free	ništa za kupiti, izradi na Steamu
+sl_old	cijena je stara
+sl_ask	Još nisu poznate cijene. „Potraži jeftinije skupove” dohvaća ih.
+sl_none	Trenutačno nema značke kojoj nedostaju samo kartice. Gotove značke (najviša razina, uglavnom 5) ne mogu dalje. Nova igra s kolekcionarskim karticama otvara novi put.
+sl_out_dear	Skuplje od tvojeg ograničenja za jednu razinu značke: %1$s.
+sl_out_drops	Izostavljeno jer te igre još daju besplatne kartice: %1$s. Najprije skupi njih ili u postavkama isključi „Izostavi igre koje još besplatno daju kartice”.
+sl_out_foil	Sjajne značke, isključene u postavkama: %1$s.
+sl_out_level	Završeno zbog tvojeg vlastitog ograničenja razine znački u postavkama: %1$s.
+sl_out_sale	Trenutačno se ne prodaje dovoljno njihovih kartica: %1$s. Pogledaj ponovno kasnije.
+sl_out_skipped	Izostavljeno tvojom odlukom: %1$s.
+sl_err_noid	Ne zna se čiji je ovo Steam račun. Upiši svoj SteamID64 (Postavke → Račun).
+sl_err_key	Steam ne prihvaća Web API ključ.
+sl_err_net	Steam nije odgovorio. Program pokušava ponovno kasnije.
+sl_err_private	Steam za ovaj račun ne pokazuje značke. Profil mora biti javan.
+sl_err_nokey	Ovo treba tvoj Steam Web API ključ (Postavke → Račun).
+ck_title	Steam provjera
+ck_hint	Steam katkad bez riječi preuredi svoje stranice i tada nešto u ovom programu ostane prazno. Provjera postavlja Steamu svako pitanje koje program ikad postavlja i kaže koji se odgovor promijenio. Samo čita: ništa se ne kupuje, ne prodaje i ne preuzima.
+ck_look	Provjeri sada
+ck_copy	Kopiraj izvještaj
+ck_running	Pita se Steam …
+ck_step	Pitanje %1$s od %2$s: %3$s
+ck_sum_good	Odgovori prema očekivanju: %1$s od %2$s
+ck_sum_changed	drukčije: %1$s
+ck_sum_trouble	bez upotrebljivog odgovora: %1$s
+ck_sum_skipped	nije pitano: %1$s
+ck_col_uses	Što to treba
+ck_col_good	Zadnji put u redu
+ck_slow_tag	sporo
+ck_s_new	Još nije pitano
+ck_p_price	Cijene u trgovini
+ck_p_search	Traženje besplatnih igara
+ck_p_market	Cijene na tržištu
+ck_p_library	Tvoje igre i njihovi sati
+ck_p_level	Tvoja razina i značke
+ck_p_friends	Tvoj popis prijatelja
+ck_p_history	Tvoja povijest kupnji
+ck_p_badges	Tvoja stranica znački s karticama
+ck_s_ok	Kako se očekuje
+ck_s_changed	Steam odgovara drukčije
+ck_s_down	Steam ima kvar
+ck_w_changed	Steam je vjerojatno nešto preuredio. Što treba ovaj odgovor moglo bi ostati prazno do ažuriranja programa. Kopirani izvještaj pomaže u popravku.
+ck_w_down	Kvar je kod Steama. Osobito utorkom Steam održava svoje poslužitelje.
+ck_g_public	Otvoreno svima
+ck_g_key	S tvojim Web API ključem
+ck_g_login	S tvojom prijavom na Steamovoj web-stranici
+ck_at	Zadnja provjera: %1$s
+ck_phone	Stranica samo pokazuje koji su odgovori očekivani, nikad što u njima piše.
+sh_title	Snimke zaslona
+sh_off	Automatsko kopiranje je isključeno. Možeš ga uključiti u postavkama na računalu.
+sh_show_all	Sve
+sh_show_open	Još nije kopirano
+sh_show_saved	Kopirano
+sh_count	Na Steamu: %1$s, kopirano: %2$s
+sh_kept	Izbrisano na Steamu, ali još postoji kao kopija: %1$s
+sh_none	Još nema snimki zaslona. U igri ih Steam radi tipkom F12.
+sh_now	Kopiraj nove slike sada
+sh_running	Kopiraju se snimke zaslona …
+sh_result	Kopirano: %1$s (%2$s)
+sh_problems	problema: %1$s
+sh_sum	Snimki zaslona na Steamu: %1$s, kopirano: %2$s
+sh_err_nosteam	Mapa Steama nije nađena.
+sh_err_account	Nije jasno kojem Steam računu slike pripadaju. Upiši svoj SteamID u postavkama.
+sh_on	Tvoje računalo samo kopira nove snimke zaslona.
+sh_err_full	Disk za kopije gotovo je pun, pa se više ništa ne kopira.
+sh_err_failed	Snimke zaslona nisu se mogle kopirati. Zapisnik na računalu kaže zašto.
+sh_phone	S računala dolaze samo nazivi, brojevi, datumi i veličine. Male slike možeš dopustiti na računalu, pod „Telefonski daljinski upravljač”.
+sh_phone_pics	S računala dolaze samo male slike, šifriranom vezom, i ovaj ih telefon ne sprema. Velike ostaju na računalu.
+sh_no_pics	Tvoje računalo slike zadržava za sebe. Male možeš dopustiti ondje, pod „Telefonski daljinski upravljač”.
+rm_title	Oslobodi prostor
+rm_look	Pogledaj sada
+rm_reading	Čitaju se instalirane igre …
+rm_all_drives	Svi diskovi
+rm_drive	%1$s: slobodno %2$s od %3$s
+rm_need	nedostaje %1$s do %2$s
+rm_fine	ništa ne mora otići, %1$s treba biti slobodno
+rm_left	ostataka: %1$s
+rm_picks	označenih igara: %1$s (%2$s)
+rm_short	to je još uvijek %1$s premalo
+rm_pick	Mogla bi otići
+rm_never	Nikad ne predlaži
+rm_again	Opet predlaži
+rm_played	Zadnji put stvarno igrano
+rm_hours	Vlastiti sati
+rm_backup	Kopija spremljenih igara
+rm_backup_none	nema
+rm_date_lately	u zadnja 2 tjedna
+rm_date_idled	nepoznato, od tada idlano
+rm_date_none	nikad, koliko je poznato
+rm_err_nosteam	Mapa Steama nije nađena.
+rm_err_stopped	Još nije gledano.
+rm_show_picks	Prijedlozi
+rm_show_could	Sve što bi moglo otići
+rm_show_all	Sve instalirane igre
+rm_keep_tool	Ostaje: Steam je treba
+rm_keep_running	Ostaje: upravo radi
+rm_keep_updating	Ostaje: ažurira se
+rm_keep_never	Ostaje: tvoja želja
+rm_keep_recent	Ostaje: nedavno igrana
+rm_keep_fresh	Ostaje: nova, još neisprobana
+rm_keep_hours	Ostaje: mnogo vlastitih sati
+rm_keep_small	Ostaje: premalena da pomogne
+rm_on	Tvoje računalo pazi na svoje diskove.
+rm_off	Tvoje računalo ne pazi na svoje diskove. To možeš uključiti u njegovim postavkama.
+rm_err_failed	Diskovi se nisu mogli pročitati. Zapisnik na računalu kaže zašto.
+rm_phone	Tvoje računalo šalje nazive svojih diskova, slobodan prostor te naziv, veličinu, vlastite sate, zadnje igranje i kopiju spremljenih igara svake igre. Nikakve mape, a ovaj telefon ništa od toga ne sprema. Igre se deinstaliraju samo na računalu, putem Steama.
+dy_title	Dnevnik igranja
+dy_look	Ponovno izračunaj stvarne sate
+dy_reading	Računaju se stvarni sati …
+dy_failed	Sati tvoje biblioteke još nisu tu. Učitaj popis igara na računalu pa pogledaj ponovno.
+dy_off	Dnevnik je isključen, ništa se ne bilježi.
+dy_watch	Na ovom sustavu Steam ne javlja koja igra radi, pa se sesije ne mogu bilježiti. Stvarni sati biblioteke svejedno rade.
+dy_now	Sada radi: %1$s, od %2$s (%3$s)
+dy_since	Dnevnik je počeo %1$s.
+dy_empty	U ovom razdoblju nema ničega što je osobno odigrano.
+dy_sum	Vlastito igranje: %1$s
+dy_days	dana s igranjem: %1$s
+dy_most	najdulja sesija: %1$s
+dy_before	isto razdoblje prije: %1$s
+dy_library	Cijela tvoja biblioteka: Steam kaže %1$s h, od toga je idlano %2$s h, a kao stvarno odigrano ostaje %3$s h.
+dy_unknown	Idlanje prije %1$s nije poznato i računa se kao odigrano.
+dy_sessions	Sesije
+dy_longest	Najduža sesija
+dy_last	Zadnje igrano
+dy_own	Stvarni sati ukupno
+dy_idled	Od toga idlano
+dy_steam	Sati na Steamu
+dy_played	Igrano
+dy_period_today	Danas
+dy_period_week	7 dana
+dy_period_month	30 dana
+dy_period_year	Jedna godina
+dy_period_all	Sve
+dy_show_games	Igre
+dy_show_days	Dani
+dy_show_sessions	Sesije
+dy_show_library	Stvarni sati biblioteke
+dy_phone	Tvoje računalo šalje kada se koja igra igrala i koliko dugo te sate tvoje biblioteke. Ovaj telefon ništa od toga ne sprema. Sesije se mogu brisati samo na računalu.
+tr_title	Ormar s trofejima
+tr_points	Najrjeđa postignuća cijele tvoje biblioteke. Steam kaže koliki postotak svih igrača ima pojedino. Što rjeđe, to više bodova: 1 bod ako ga imaju svi, 100 bodova na 1 %%, 1000 bodova od 0,1 %% naniže.
+tr_look	Pitaj Steam sada
+tr_reading	Steam se pita …
+tr_progress	Pita se Steam: igara %1$s od %2$s
+tr_at	Stanje: %1$s.
+tr_never	Steam još nije pitan.
+tr_sum	Postignuća: %1$s · bodova: %2$s · igara: %3$s · od toga na 100 %%: %4$s
+tr_first	do %1$s
+tr_step	%1$s do %2$s
+tr_left_out	Igre izostavljene opcijama: %1$s
+tr_empty	Ovdje još nema ništa.
+tr_own	Samo igre bez pomoći ovog programa
+tr_own_hint	Izostavlja svaku igru u kojoj je način Postignuća ikad radio ili koju je dovršio, koliko ovaj program pamti.
+tr_rare	Rijetka (do 5 %%)
+tr_rarest	Najrjeđe
+tr_col_points	Bodovi
+tr_show_rarest	Najrjeđa postignuća
+tr_show_games	Igre
+tr_show_news	Nedavno dodano
+tr_err_nokey	Ovo treba tvoj Steam Web API ključ (Postavke → Račun).
+tr_err_noid	Ne zna se čiji je ovo Steam račun. Upiši svoj SteamID64 (Postavke → Račun).
+tr_err_nogames	Biblioteka još nije učitana.
+tr_err_key	Steam ne prihvaća Web API ključ.
+tr_err_net	Steam nije odgovorio. Program pokušava ponovno kasnije.
+tr_err_limit	Steamu je zasad dosta pitanja. Može se nastaviti za 15 minuta.
+tr_err_changed	Steam odgovara, ali više ne kaže koliko su postignuća rijetka.
+tr_err_private	Steam ne pokazuje postignuća. U postavkama privatnosti na Steamu postavi „Pojedinosti o igrama” na Javno.
+tr_phone	Tvoje računalo pita Steam i šalje popis. Ovaj telefon ništa od toga ne sprema.
+pl_title	Gomila srama
+pl_look	Izračunaj iznova
+pl_reading	Gomila se broji …
+pl_failed	Sati tvoje biblioteke još nisu tu. Učitaj popis igara na računalu pa pogledaj ponovno.
+pl_empty	Gomila je prazna. Ili je sve gotovo ili brojanje nije pošteno.
+pl_sum	Igara na gomili: %1$s, preostalo vrijeme: %2$s
+pl_unknown	bez poznatog vremena: %1$s
+pl_pace	uz %1$s h tjedno to traje %2$s
+pl_never	tvojim sadašnjim tempom: nikad
+pl_trend	od %1$s: igara %2$s
+pl_share	Prijeđeno: %1$s %%
+pl_no_times	Još nisu poznata nikakva vremena prelaska. Upiši besplatni IGDB ključ u postavkama biblioteke ili desnim klikom na igru upiši njezino vrijeme.
+pl_order	Redoslijed: %1$s. Može se promijeniti u postavkama.
+pl_own	Vlastiti sati
+pl_need	Vrijeme prelaska
+pl_left	Preostalo vrijeme
+pl_played	Zadnji put stvarno igrano
+pl_mark	Postavi stanje …
+pl_date_lately	u zadnja 2 tjedna
+pl_date_idled	nepoznato, od tada idlano
+pl_date_none	nikad, koliko je poznato
+pl_order_near	Najdalje odmaklo prvo
+pl_order_short	Najmanje preostalog vremena prvo
+pl_order_old	Najdulje čeka prvo
+pl_order_long	Najviše preostalog vremena prvo
+pl_show_next	Što prijeći sljedeće
+pl_show_all	Sve igre
+pl_state_new	Nikad dotaknuto
+pl_state_going	Igra se
+pl_state_stalled	Ostalo ležati
+pl_state_done	Prijeđeno
+pl_state_full	Savladano
+pl_state_dropped	Odustalo se
+pl_state_endless	Nikad ne završava
+pl_state_auto	Odluči automatski
+pl_phone	Tvoje računalo šalje koje igre nikad nisu pokrenute ili prijeđene i koliko bi trajale. Ovaj telefon ništa od toga ne sprema.
+dn_title	Steamova preuzimanja
+dn_look	Pogledaj sada
+dn_failed	Steamove datoteke preuzimanja nisu se mogle pročitati.
+dn_none	Sve je ažurno, Steam nema što preuzeti.
+dn_open	Otvoreno: %1$s
+dn_of	%1$s od %2$s
+dn_left	još %1$s
+dn_off	Nitko ne pazi na preuzimanja; to je isključeno u postavkama.
+dn_wait	Pravi mjesta za Steamova preuzimanja
+dn_way_on	Idlanje pravi mjesta.
+dn_way_until	Najkasnije do %1$s.
+dn_way_now	Napravi mjesta sada
+dn_way_stop	Nastavi idlati
+dn_held_now	Steam čeka jer nešto radi.
+dn_rule_yes	Steam smije preuzimati dok igra radi.
+dn_rule_no	Steam ne preuzima dok igra radi. To možeš dopustiti u Steamu pod Postavke, Preuzimanja.
+dn_rule_hours	Ažuriranja samo između %1$s i %2$s.
+dn_rule_limit	Na Steamu ograničeno na %1$s.
+dn_done_sum	Gotovo: %1$s · ukupno %2$s · najveće: %3$s (%4$s)
+dn_done_none	Otkad ovaj popis postoji, još ništa nije završeno.
+dn_state_running	Preuzima se
+dn_state_unpacking	Instalira se
+dn_state_held	Zadržano: nešto radi
+dn_state_waiting	Čeka
+dn_state_paused	Pauzirano u Steamu
+dn_planned	Steam planira za %1$s
+dn_install	Novo
+dn_update	Ažuriranje
+dn_phone	Tvoje računalo šalje nazive i veličine onoga što Steam preuzima i što je preuzeo. Ovaj telefon ništa od toga ne sprema.
+go_title	Više se ne prodaje
+go_hint	Tvoje igre koje su nestale iz Steam trgovine. Ostaju tvoje i mogu se i dalje igrati, ali ih ondje više nitko drugi ne može kupiti. Steam ne kaže kada se to dogodilo, pa je datum dan kad je ovaj program to primijetio.
+go_look	Pitaj Steam sada
+go_reading	Steam se pita …
+go_progress	Pita se Steam: igara %1$s od %2$s
+go_at	Stanje: %1$s.
+go_never	Steam još nije pitan.
+go_empty	Ovdje još nema ništa.
+go_sum	Više se ne prodaje: igara %1$s od %2$s.
+go_waiting	Trenutačno nedostaje, odlučuje druga provjera: %1$s.
+go_since	Od
+go_before	prije %1$s
+go_wish	na tvojem popisu želja
+go_show_all	Sve
+go_show_news	Nedavno primijećeno
+go_state_unsold	Više se ne prodaje
+go_state_page	Stranica trgovine nestala
+go_state_region	Nije u tvojoj zemlji
+go_state_back	Opet se prodaje
+go_err_nogames	Biblioteka još nije učitana.
+go_err_net	Steam nije odgovorio. Program pokušava ponovno kasnije.
+go_err_limit	Steamu je zasad dosta pitanja. Može se nastaviti za 15 minuta.
+go_err_changed	Steam trgovina upravo ne govori gotovo ništa o tvojim igrama ili tvrdi da je većina nestala. To je vrlo vjerojatno štucanje, pa ništa nije zabilježeno.
+go_phone	Tvoje računalo pita Steam i šalje popis. Ovaj telefon ništa od toga ne sprema.
+ad_title	DLC-ovi tvojih igara
+ad_hint	Pokazuje koji DLC-ovi nedostaju tvojim igrama, koliko danas stoje i koji su na popustu. Program nikad ništa ne kupuje; samo otvara stranicu trgovine.
+ad_progress	Pita se Steam: igara i DLC-ova %1$s od %2$s
+ad_sum	DLC-ova koji nedostaju: %1$s, u igrama: %2$s, od toga na popustu: %3$s.
+ad_sum_cost	Svi zajedno: %1$s.
+ad_sum_save	Svi zajedno: %1$s umjesto %2$s.
+ad_unsure	Ovo računalo ne zna koje DLC-ove posjeduješ jer nedostaje Steamov popis licenci. Zato popis navodi i neke koje već imaš.
+ad_show_all	Svi koji nedostaju
+ad_show_sale	Na popustu
+ad_show_free	Besplatno
+ad_show_news	Novo
+ad_show_games	Igre
+ad_state_free	besplatno
+ad_state_soon	najavljeno
+ad_state_off	ne može se kupiti
+ad_have	%1$s od %2$s
+ad_left	Nedostaje
+ad_err_changed	Steamova trgovina trenutačno ne govori gotovo ništa o DLC-ovima. To je vrlo vjerojatno samo štucanje, pa ostaje zadnji poznati popis.
+ln_title	Opcije pokretanja
+ln_hint	Steamove opcije pokretanja svih tvojih igara na jednom popisu, za čitanje, promjenu i vraćanje. Postoje samo na ovom računalu, pa novo računalo počinje bez njih. Steam tu datoteku sam zapisuje kad se zatvara, zato promjena čeka dok Steam nije zatvoren.
+ln_phone	Samo za čitanje: opcije pokretanja mogu pokrenuti bilo koji program, zato se mijenjaju samo na računalu. Lozinke i ključevi u njima su zacrnjeni, skrivene igre ostaju vani.
+ln_look	Učitaj ponovno
+ln_reading	Čita se Steamova datoteka …
+ln_at	Stanje: %1$s.
+ln_never	Steamova datoteka još nije pročitana.
+ln_empty	Na ovom popisu nema igara.
+ln_sum	Igara s opcijama pokretanja: %1$s od %2$s
+ln_waits	Promjena na čekanju: %1$s. Zapisuju se čim se Steam zatvori.
+ln_waits_hand	Promjena na čekanju: %1$s. Zatvori Steam, zatim pritisni „Zapiši sada”.
+ln_will	postat će: %1$s
+ln_will_none	uklonit će se
+ln_show_set	S opcijama pokretanja
+ln_show_planned	Čeka
+ln_show_odd	Izgleda čudno
+ln_hint_quote	navodnik nije zatvoren
+ln_hint_twice	jedna riječ je dvaput
+ln_hint_command	nedostaje %%command%%
+ln_hint_linux	radi samo na Linuxu
+ln_err_nosteam	Mapa Steama nije nađena.
+ln_err_noaccount	Na ovom se računalu još nitko nije prijavio na Steam.
+ln_err_nofile	Steamova datoteka s opcijama pokretanja ne postoji ili se ne može pročitati.
+ln_err_changed	Steamova datoteka izgleda drukčije od očekivanog. Nije dirana.
+ln_err_write	Steamova datoteka nije se mogla zapisati. Nepromijenjena je, promjena i dalje čeka.
+ln_err_running	Steam još radi. Najprije ga zatvori, inače bi prepisao promjenu.
+pn_title	Brojevi igrača
+pn_hint	Koliko ljudi diljem svijeta u ovom trenutku igra tvoje igre. Steam uvijek kaže samo trenutačni broj. Što je uobičajeno i najviši broj dolaze iz vlastitih bilježaka ovog programa, pa su svakim danom sve bolji.
+pn_look	Pitaj Steam sada
+pn_reading	Steam se pita …
+pn_progress	Pita se Steam: igara %1$s od %2$s
+pn_at	Stanje: %1$s.
+pn_never	Steam još nije pitan.
+pn_empty	Ovdje još nema ništa.
+pn_sum	Igrača upravo sada: %1$s, u tvojim igrama: %2$s.
+pn_sum_empty	Igre bez ijedne žive duše: %1$s.
+pn_sum_alone	Igre u kojima je tvoje računalo cijela zajednica: %1$s.
+pn_waiting	Daleko od uobičajenog, odlučuje druga provjera: %1$s.
+pn_usual	Uobičajeno
+pn_peak	Najviše viđeno
+pn_show_all	Sve
+pn_show_news	Nedavno primijećeno
+pn_state_crowd	Gužva
+pn_state_alive	Živo
+pn_state_tiny	Jedva itko
+pn_state_alone	Samo ti
+pn_state_empty	Nitko
+pn_state_unknown	Steam to ne broji
+pn_state_wake	Budi se
+pn_state_fall	Tone u san
+pn_err_nogames	Biblioteka još nije učitana.
+pn_err_net	Steam nije odgovorio. Program pokušava ponovno kasnije.
+pn_err_limit	Steamu je zasad dosta pitanja. Može se nastaviti za 15 minuta.
+pn_err_changed	Steam je odgovorio na način koji ovaj program ne razumije. Pokušat će ponovno kasnije.
+pn_phone	Tvoje računalo pita Steam i šalje popis. Ovaj telefon ništa od toga ne sprema.
+cf_title	Spremljene igre u Steam Cloudu
+cf_hint	Mnoge igre čuvaju svoje spremljene igre na Steamovim poslužiteljima. Ovdje vidiš koje, koliko datoteka i koliko velikih, i za igre koje nisu instalirane. Program ih može kopirati u mapu na ovom računalu. Samo čita: u oblaku se ništa ne mijenja, ne briše i ne prenosi.
+cf_sum	U oblaku: igara %1$s, datoteka %2$s, %3$s. S ažurnom kopijom: %4$s.
+cf_progress	Kopira se: igara %1$s od %2$s. %3$s
+cf_now	Kopiraj nove datoteke sada
+cf_these	Kopiraj datoteke ove igre
+cf_copy	Kopija
+cf_none	još nema
+cf_new	%1$s, otad promijenjeno
+cf_show_all	Sve igre
+cf_show_open	Bez ažurne kopije
+cf_show_absent	Nije instalirano
+cf_show_gone	Samo još u mojim kopijama
+cf_err_page	Steamova stranica izgleda drukčije nego što se očekivalo. Ništa nije promijenjeno.
+cf_err_failed	Nešto je pošlo po zlu pri kopiranju iz Steam Clouda. Pojedinosti su u zapisniku na računalu.
+cf_phone	Telefoni vide igre s brojem i veličinom njihovih datoteka, nikad nazive datoteka ni sadržaj. Kopije uvijek idu na računalo. Skrivene igre ostaju izvan toga.
+jo_title	Bilješke o igrama
+jo_hint	Zapiši gdje je igra stala, ocijeni je i reci je li za tebe gotova. Bilješke ostaju u mapi ovog programa i nikad se ne šalju Steamu.
+jo_empty	Još nema bilješki. Odaberi „Sve”, zatim igru i napiši prvu.
+jo_sum	Igre s bilješkom: %1$s
+jo_sum_rated	ocijenjeno: %1$s, prosječno %2$s
+jo_show_noted	S bilješkom
+jo_show_pinned	Prikvačeno
+jo_show_rated	Ocijenjeno
+jo_show_open	Završeno, još bez ocjene
+jo_text	Gdje je stalo? Što želiš sljedeće?
+jo_no_rating	Bez ocjene
+jo_pin	Prikvači na vrh
+jo_date	Umetni datum
+jo_clear	Izbriši bilješku i ocjenu
+jo_letters	znakova: %1$s od %2$s
+jo_show_all	Sve
+jo_note	Bilješka
+jo_rating	Ocjena
+jo_at	Promijenjeno
+jo_state	Stanje
+jo_auto	Odluči automatski
+jo_phone	Tvoje su bilješke na računalu. Ovaj ih telefon prikazuje i nijednu ne sprema.
+jo_failed	Računalo ovo nije spremilo. Tvoj je tekst još ovdje: kopiraj ga prije nego što ponovno otvoriš bilješku.
+jo_demo_1	Zadnje mjesto: most s dvojicom stražara. Sljedeće: pronaći ključ u podrumu.
+jo_demo_2	Spremiti prije šefa. Ozbiljno.
+jo_demo_3	Gotovo. Kraj nema smisla, koze su bile sjajne.
+os_title	Igre iz drugih trgovina
+os_hint	Pokazuje što imaš na Epicu, GOG-u, Amazonu i drugdje te što od toga imaš i na Steamu ili ondje još želiš kupiti. Čita samo datoteke pokretača na ovom računalu: bez prijave, bez interneta, i ništa se ondje ne mijenja.
+os_look	Pročitaj ponovno sada
+os_reading	Čitaju se datoteke pokretača …
+os_at	Stanje: %1$s.
+os_never	Još ništa nije pročitano.
+os_failed	Čitanje nije uspjelo. Stari popis ostaje.
+os_empty	Ovdje još nema ništa.
+os_sum	Igara iz drugih trgovina: %1$s, od toga i na Steamu: %2$s, na tvojem Steam popisu želja: %3$s.
+os_library	u tvojoj biblioteci
+os_wish	na tvojem popisu želja
+os_maybe	vjerojatno %1$s
+os_here	Instalirano
+os_show_all	Sve
+os_show_steam	I na Steamu
+os_show_wish	Na Steam popisu želja
+os_show_only	Samo u drugim trgovinama
+os_show_twice	U više drugih trgovina
+os_show_here	Instalirano
+os_state_ok	igara: %1$s
+os_state_missing	nije nađeno na ovom računalu
+os_state_broken	trenutačno se ne može pročitati, igara od prošlog puta: %1$s
+os_phone	Tvoje računalo čita datoteke i šalje popis. Ovaj telefon ništa od toga ne sprema.
+cp_title	Programi za tvoje igre
+cp_hint	Snimanje, glasovni razgovor, upravitelj modovima: ti se programi pokreću kad zaista igraš i zatvaraju kad završiš. Igre koje samo idlaju ne broje se. Zatvara se uvijek samo ono što je odavde pokrenuto.
+cp_no_watch	Na ovom sustavu Steam ne javlja koja igra radi, pa se ništa ne pokreće samo. Programe i dalje možeš pokrenuti ručno.
+cp_paused	Isključeno u postavkama: ništa se ne pokreće samo.
+cp_more	i još %1$s
+cp_games_but	Sve igre osim %1$s
+cp_games_none	Još nije odabrana nijedna igra
+cp_after	%1$s s kasnije
+cp_state_running	radi
+cp_state_ready	spremno
+cp_state_off	isključeno
+cp_when_start	Zajedno s igrom
+cp_when_stop	Nakon igre
+cp_end_leave	Ostavi ga otvorenim
+cp_end_close	Zatvori ga pristojno
+cp_end_force	Zatvori ga, po potrebi prisilno
+cp_what_started	pokrenut
+cp_what_there	već je radio
+cp_what_closed	zatvoren
+cp_what_forced	prisilno zatvoren
+cp_what_stays	nije se htio zatvoriti
+cp_what_missing	datoteka ili mapa nije pronađena
+cp_what_denied	sustav to ne dopušta
+cp_what_admin	traži administratorska prava
+cp_what_args	opcije pokretanja imaju navodnik koji se nigdje ne zatvara
+cp_what_broken	nije se pokrenuo
+cp_games_all	Sve igre
+cp_past	Povijest
+cp_state_waiting	čeka
+cp_state_failed	nije se pokrenuo
+cp_empty	Još nema programa. Dodaju se na računalu, pod „Programi za tvoje igre”.
+cp_phone	Datoteke i mape ostaju na tvojem računalu. Ovaj telefon može program uključiti ili isključiti, ali ga ne može pokrenuti.
+mo_title	Modovi iz Radionice
+mo_hint	Koji tvoji modovi imaju ažuriranje, a koji su nestali iz Radionice. Kad mod ondje nestane, Steam ga prije ili kasnije briše i s ovog računala. Program može prije toga staviti kopije tvojih modova u mapu. Kopira samo ono što je Steam već preuzeo i ništa ne mijenja u Steamovim mapama.
+mo_sum	Na ovom računalu: modova %1$s za igara %2$s, %3$s. Nestalo iz Radionice: %4$s. S ažurnom kopijom: %5$s.
+mo_progress	Kopira se: modova %1$s od %2$s. %3$s
+mo_now	Kopiraj nove modove sada
+mo_this	Kopiraj ovaj mod
+mo_web	Stranica Radionice
+mo_none	Na ovom računalu nema modova iz Radionice. Neke starije igre drže svoje u vlastitoj mapi, a njih program ne vidi.
+mo_show_all	Svi modovi
+mo_show_gone	Nestalo
+mo_show_waits	Ažuriranje još nije ovdje
+mo_show_fresh	Nedavno ažurirano
+mo_show_since	Promijenjeno od zadnjeg igranja
+mo_show_left	Samo još u mojim kopijama
+mo_state_gone	nestalo
+mo_state_unsure	trenutačno se ne može naći
+mo_state_lost	nestalo, i s ovog računala
+mo_state_waits	ažuriranje postoji, još nije ovdje
+mo_state_fresh	nedavno ažurirano
+mo_state_unknown	još nije pitano
+mo_state_ok	ažurno
+mo_state_left	pretplata više nije aktivna
+mo_err_page	Steamov odgovor izgleda drukčije od očekivanog. Ništa nije promijenjeno.
+mo_err_doubt	Steam kaže da su svi tvoji modovi odjednom nestali. To je najvjerojatnije štucanje, pa popis ostaje kakav je bio.
+mo_err_nosteam	Mapa Steama nije nađena.
+mo_err_failed	Nešto je pošlo po zlu pri kopiranju modova. Pojedinosti su u zapisniku na računalu.
+mo_phone	Telefoni vide modove s njihovim stanjem i veličinom, nikad mapu ovog računala. Kopije uvijek završavaju na računalu. Skrivene igre ostaju skrivene.
+road_title	Telefonski daljinski upravljač u pokretu (bez VPN-a)
+road_hint	Kod kuće aplikacija razgovara izravno s računalom. U pokretu koristi sandučić na tvojem vlastitom Cloudflare računu; ono što kroz njega prolazi mogu čitati samo ovaj telefon i računalo.
+road_auto	Odaberi samostalno (preporučeno)
+road_home	Samo izravno (kućna mreža ili VPN)
+road_only	Samo preko sandučića
+road_none	Na računalu još nije postavljeno: Postavke → „Kod kuće i u pokretu”.
+road_ready	Ovaj telefon zna put i smije izaći iz kuće.
+road_direct	Povezano izravno.
+road_relay	Povezano preko tvojeg sandučića.
+road_offline	Sandučić odgovara, ali računalo ne. Isključeno je ili nema internet.
+road_key	Računalo ima novi kod za uparivanje. Jednom otvori aplikaciju kod kuće ili ponovno upari računalo.
+road_limit	Besplatno dnevno ograničenje tvojeg sandučića je potrošeno. Ponovno počinje u ponoć po UTC-u.
+road_gone	Sandučića više nema ili je ponovno postavljen. Jednom otvori aplikaciju kod kuće, tada zna za novi. Ili na računalu skeniraj QR kod „Kod kuće i u pokretu”.
+ng_title	Večer igranja
+ng_hint	Označi tko večeras igra, a popis pokazuje što svi imate. Aplikacija vidi samo ono što Steam pokazuje svima, a trgovinu pita za igre, nikad za ljude.
+ng_who	Tko igra?
+ng_groups	Spremljene grupe
+ng_save	Spremi grupu
+ng_save_name	Naziv grupe
+ng_forget	Izbriši grupu
+ng_find	Pronađi prijatelja
+ng_pick_one	Označi barem jednog prijatelja.
+ng_full	Više od %s prijatelja odjednom nije moguće.
+ng_unknown	Steam ne pokazuje igre za: %s. Ovdje se ne broje jer bi aplikacija samo nagađala.
+ng_kind	Što može
+ng_show	Tko je ima
+ng_played	Dosad igrano
+ng_sort	Redoslijed
+ng_no_max	Steam ne govori koliko ljudi stane u igru. Pogled na stranicu trgovine otkrit će ti to prije nego što je svi instalirate.
+ng_state_all	Svi je imaju
+ng_state_share	Dovoljan je jedan primjerak
+ng_lacks	Nedostaje: %s
+ng_free_game	besplatno
+ng_sum	Svi je imaju: %1$s. Dovoljan je jedan primjerak: %2$s. Nekome nedostaje: %3$s.
+ng_left	Izostavljeno zbog ograničenja u postavkama: %s igara.
+ng_reading_store	Trgovina se pita za igre: %1$s od %2$s …
+ng_reading_prices	Trgovina se pita za cijene: %1$s od %2$s …
+ng_draw	Izvuci igru
+ng_drawn	Večeras: %s.
+ng_copy	Kopiraj kao tekst
+ng_copied	Popis je u međuspremniku za kopiranje. Zalijepi ga u svoj razgovor.
+ng_phone	Tvoje računalo ovo čita sa Steama, koji to pokazuje svima. Ovaj telefon ništa od toga ne sprema, ostaju samo spremljene grupe, a one su na računalu.
+ng_col_hours	Sati zajedno
+ng_col_reviews	Recenzije
+ng_kind_any	Sve igre za više igrača
+ng_kind_online	Na internetu
+ng_kind_coop	Zajedno (suradnja)
+ng_kind_versus	Jedni protiv drugih
+ng_kind_couch	Na istom kauču
+ng_kind_lan	U lokalnoj mreži
+ng_show_any	Sve što može
+ng_show_all	Svi je imaju
+ng_show_share	Dovoljan je jedan primjerak
+ng_show_buy	Nekome nedostaje
+ng_played_any	Novo i poznato
+ng_played_new	Nova za sve
+ng_played_known	Svi je poznaju
+ng_sort_played	Najviše sati zajedno
+ng_sort_fresh	Jedva igrano prvo
+ng_sort_liked	Najbolje recenzije prvo
+ng_sort_name	Po nazivu
+ng_sort_price	Najjeftinije prvo
+ng_me	meni
+dialect	Dijalekt
+dialects	Dijalekti
+dialects_hint	Malo zabave usput. Program ih nikad ne predlaže sam.
+d_places	Sljedeća mjesta
+d_place_up	▲ %1$s od %2$s
+d_place_down	▼ %1$s od %2$s
+d_place_same	nepromijenjeno od %1$s
+d_place_estimated	Procjena iz tvojeg mjesta, tvojih sati i igrača na vrhu. Čim prođe dan uspona, računa se tvoj stvarni uspon.
+d_place_measured	Izračunato iz tvojeg stvarnog uspona od %1$s.
+d_area_country	Zemlja
+d_area_region	Regija
+d_area_world	Svijet
+d_rank_ladder	Steam Ladder %1$s: zna za %2$s tvojih.
+d_ladder_ask	Ponovno pitaj Steam Ladder
+d_ladder_load	Ponovno učitaj ljestvicu
+d_ladder_all	Cijela ljestvica
+d_ladder_state	Imena: %1$s, stanje %2$s.
+d_ladder_missing	Za %1$s. mjesto nedostaje ti još %2$s.
+d_ladder_gap	Razmak
+d_ladder_speed	Sati na dan
+d_ladder_none	Ovdje još nema ništa.
+d_ladder_fresh	Steam Ladder tvoje sate ponovno čita od %1$s.
+d_ladder_wait	Ponovno možeš pitati u %1$s.
+d_ladder_asking	Pita se Steam Ladder …
+d_ladder_limit	Ograničenje: %1$s od %2$s upita u zadnjih sat vremena.
+d_ladder_key	Steam Ladder ne prihvaća ključ. Ako je ondje obnovljen, upiši novi u postavkama.
+d_ladder_unknown	Steam Ladder ne poznaje ovaj profil. Otvori ga jednom na steamladder.com.
+d_ladder_throttled	Steam Ladder traži stanku. Aplikacija pokušava ponovno kasnije.
+d_ladder_network	Steam Ladder trenutačno nije dostupan.

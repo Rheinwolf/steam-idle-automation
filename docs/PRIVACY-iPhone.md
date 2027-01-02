@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -511,3 +511,18 @@ Kysymykset: <support@rheinwolf.net>
 - Demoen bruker oppdiktede data og sender ingenting.
 
 Spørsmål: <support@rheinwolf.net>
+
+## Pravila privatnosti aplikacije za iPhone „SIA: Remote Control”
+
+- Ne prikupljamo ništa. Nema našeg poslužitelja, nema računa, nema oglasa ni praćenja.
+- Aplikacija razgovara izravno s tvojim računalom. Podaci uparivanja i postavke ostaju u Keychainu tvojeg iPhonea i nestaju kad ukloniš računalo u aplikaciji.
+- Kamera: samo za skeniranje QR koda tvojeg računala. Slike se ne spremaju. Lokalna mreža: samo za vezu s tvojim računalom.
+- Glasovne naredbe: Appleovo prepoznavanje govora pretvara tvoj glas u tekst, na iPhoneu ili kod Applea. Ova aplikacija ne čuva nikakvu snimku i tvojem računalu šalje samo tekst.
+- Slike igara dolaze sa Steamova poslužitelja slika, koji vidi tvoju IP adresu i koja je slika zatražena. Slike možeš isključiti u postavkama dizajna.
+- Widgeti i Live Activity zadnje stanje i male slike igara čuvaju samo na ovom iPhoneu, dok ne izbrišeš aplikaciju. Widget sam pita tvoje računalo za nove brojeve. Za to mu aplikacija daje podatke uparivanja kroz zaštićeni Keychain ovog iPhonea.
+- Obavijesti su po želji. Aplikacija sama pita tvoje računalo ima li novosti. Samo ako u vlastiti Cloudflare sandučić staviš Appleov push ključ, sandučić čuva push adresu ovog iPhonea, a Apple dostavlja kratku općenitu poruku; nazivi igara nisu u njoj. Zasebna aplikacija ntfy drugi je put, s vlastitim pravilima.
+- Popis promjena učitava se s GitHuba kad ga otvoriš. GitHub tada vidi tvoju IP adresu; ništa o tebi ni o tvojem računalu ne šalje se uz to. Ako je aplikacija instalirana s računala, pri otvaranju svojih postavki pita GitHub i za najnoviju verziju; to se može isključiti. Od 4.0.2 aplikacija ga učitava i kad tvoje računalo javi novu verziju, za redak o tome što je novo. Ako tu poruku isključiš, ne čini to.
+- Pregled IP adresa pita Cloudflare pod kojom adresom internet vidi ovaj iPhone; ništa se drugo ne šalje uz to. Tvoje računalo dobiva adrese ovog iPhonea da ih može prikazati. Oboje se ondje može isključiti.
+- Demo koristi izmišljene podatke i ne šalje ništa.
+
+Pitanja: <support@rheinwolf.net>

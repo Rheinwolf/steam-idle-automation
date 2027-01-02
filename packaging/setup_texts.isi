@@ -9,6 +9,7 @@ Name: "german"; MessagesFile: "compiler:Default.isl,compiler:Languages\German.is
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
+Name: "hr"; MessagesFile: "compiler:Default.isl,setup_languages\hr.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
 Name: "hu"; MessagesFile: "compiler:Default.isl,compiler:Languages\Hungarian.isl"
 Name: "nl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Dutch.isl"
@@ -270,6 +271,35 @@ fr.UpdateLine=Mise à jour %1 → %2
 fr.UpdateReady=Le programme installé sera mis à jour dans son dossier actuel. Tes réglages et progrès restent tels quels.
 fr.UpdateSame=Réinstaller %1
 fr.UpdateTasksLabel=Coché : le raccourci du bureau reste (ou est créé). Décoché : il est supprimé.
+hr.SetupCode=hr
+hr.DesignCopied=Kopirano datoteka: %1
+hr.DesignCopiedOne=Kopirana 1 datoteka
+hr.Failed=%1 se nije mogao instalirati (kod %2).%n%nPojedinosti: %3
+hr.Installing=Instalira se %1 …
+hr.KeepDesktopIcon=Zadrži prečac na radnoj površini
+hr.LanguagesHint=Koje jezike program treba znati?
+hr.LanguagesMemo=Jezici:
+hr.LanguagesText=Označen je jezik tvojeg Windowsa. Engleski je uvijek tu. Ostale možeš poslije dodati u postavkama programa.
+hr.LanguagesTitle=Jezici
+hr.LaunchPython=Pokreni Steam Idle Automation
+hr.MemoArch=Izvedba za ovo računalo: %1
+hr.MemoFolder=mapa
+hr.MemoIconAdd=Prečac na radnoj površini: bit će napravljen
+hr.MemoIconKeep=Prečac na radnoj površini: ostaje
+hr.MemoIconRemove=Prečac na radnoj površini: bit će uklonjen
+hr.MemoNew=nova instalacija
+hr.MemoSame=ponovno instaliraj %1
+hr.MemoTitle=Program:
+hr.MemoUpdate=ažuriranje %1 → %2
+hr.SiaRunningAsk=%1 upravo radi.%n%nDa bi ga ažurirao, Setup ga najprije mora zatvoriti. Igre koje se upravo idlaju se zaustavljaju; tvoje postavke i napredak ostaju spremljeni.%n%nZatvoriti ga sada i nastaviti?
+hr.SiaRunningCancelled=Setup je prekinut. Ništa nije promijenjeno.
+hr.SiaRunningFailed=%1 se nije mogao zatvoriti.%n%nZatvori ga ručno i ponovno pokreni Setup.
+hr.UpdateCaption=Ažuriranje
+hr.UpdateFolder=Mapa:
+hr.UpdateLine=Ažuriraj %1 → %2
+hr.UpdateReady=Instalirani program ažurira se u svojoj sadašnjoj mapi. Tvoje postavke i napredak ostaju kakvi jesu.
+hr.UpdateSame=Ponovno instaliraj %1
+hr.UpdateTasksLabel=Označeno: prečac na radnoj površini ostaje (ili se napravi). Neoznačeno: uklanja se.
 it.SetupCode=it
 it.DesignCopied=%1 file copiati
 it.DesignCopiedOne=1 file copiato

@@ -25,9 +25,9 @@ Arbeideren skriver `STATUS starting|achievements|running|finished|stopped|error`
 
 ## Prosjektets regler
 
-- Alt på **engelsk**, pluss 33 oversettelser: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
+- Alt på **engelsk**, pluss 34 oversettelser: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr`.
 - Ett felles versjonsnummer i `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Aldri tosifrede deler (ingen 2.10.0); småting = et patch-trinn.
-- Hver versjon: oppføringer i `CHANGELOG.md`, `CHANGELOG-Python.md` (og `CHANGELOG-Mobile.md` hvis telefonappen er endret) pluss de 33 oversettelsene deres.
+- Hver versjon: oppføringer i `CHANGELOG.md`, `CHANGELOG-Python.md` (og `CHANGELOG-Mobile.md` hvis telefonappen er endret) pluss de 34 oversettelsene deres.
 - Repositoriet bruker **SHA-256-objekt-ID-er**: `actions/checkout` virker ikke, arbeidsflytene bruker `git init --object-format=sha256`.
 - Lagre datafiler bare gjennom **safe_store** (`src/steam_idle/safe_store.py`): unik midlertidig fil, kontroll, `.bak`, lås og sammenslåing når flere programmer lagrer (vindu, servermodus). Felles testdata: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wikien ligger i **`docs/wiki/`** i repositoriet. Arbeidsflyten `wiki.yml` kopier
 
 - Engelske sider: `docs/wiki/<Page>.md`
 - Oversettelser: `docs/wiki/<lang>-<Page>.md` (navn på wikisider må være unike)
-- Hver endring av en funksjon eller innstilling → oppdater den engelske siden **og** de 33 oversettelsene i samme pull request.
-- `tests/test_wiki.py` kontrollerer at hver side finnes på alle 34 språkene, og at wikilenkene peker på sider som finnes.
+- Hver endring av en funksjon eller innstilling → oppdater den engelske siden **og** de 34 oversettelsene i samme pull request.
+- `tests/test_wiki.py` kontrollerer at hver side finnes på alle 35 språkene, og at wikilenkene peker på sider som finnes.

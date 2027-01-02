@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## প্রজেক্টের নিয়ম
 
-- সবকিছু এই ভাষায়: **ইংরেজি**, সঙ্গে 33টি অনুবাদ: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
+- সবকিছু এই ভাষায়: **ইংরেজি**, সঙ্গে 34টি অনুবাদ: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr`.
 - `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`-এ একটিই অভিন্ন সংস্করণ নম্বর। কোনো অংশ কখনও দুই অঙ্কের নয় (2.10.0 নয়); ছোট জিনিস = প্যাচ ধাপ।
-- প্রতিটি সংস্করণে: `CHANGELOG.md`, `CHANGELOG-Python.md`-এ (আর ফোন অ্যাপ বদলালে `CHANGELOG-Mobile.md`-এ) এন্ট্রি, সঙ্গে তাদের 33টি অনুবাদ।
+- প্রতিটি সংস্করণে: `CHANGELOG.md`, `CHANGELOG-Python.md`-এ (আর ফোন অ্যাপ বদলালে `CHANGELOG-Mobile.md`-এ) এন্ট্রি, সঙ্গে তাদের 34টি অনুবাদ।
 - রিপোজিটরিটি **SHA-256 অবজেক্ট ID** ব্যবহার করে: `actions/checkout` কাজ করে না, ওয়ার্কফ্লোগুলো `git init --object-format=sha256` ব্যবহার করে।
 - ডেটা ফাইল শুধু **safe_store** (`src/steam_idle/safe_store.py`) দিয়ে সংরক্ষণ করুন: আলাদা অস্থায়ী ফাইল, যাচাই, `.bak`, আর একাধিক প্রোগ্রাম (উইন্ডো, সার্ভার মোড) সংরক্ষণ করলে লক ও একত্র করা। অভিন্ন পরীক্ষার ডেটা: `tests/fixtures/shared/`।
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - ইংরেজি পেজ: `docs/wiki/<Page>.md`
 - অনুবাদ: `docs/wiki/<lang>-<Page>.md` (উইকি পেজের নাম আলাদা আলাদা হতে হবে)
-- কোনো ফিচার বা সেটিংয়ে প্রতিটি পরিবর্তন → একই পুল রিকোয়েস্টে ইংরেজি পেজ **এবং** 33টি অনুবাদ আপডেট করুন।
-- `tests/test_wiki.py` যাচাই করে প্রতিটি পেজ 34টি ভাষাতেই আছে কি না আর উইকির লিংকগুলো থাকা পেজে যায় কি না।
+- কোনো ফিচার বা সেটিংয়ে প্রতিটি পরিবর্তন → একই পুল রিকোয়েস্টে ইংরেজি পেজ **এবং** 34টি অনুবাদ আপডেট করুন।
+- `tests/test_wiki.py` যাচাই করে প্রতিটি পেজ 35টি ভাষাতেই আছে কি না আর উইকির লিংকগুলো থাকা পেজে যায় কি না।
