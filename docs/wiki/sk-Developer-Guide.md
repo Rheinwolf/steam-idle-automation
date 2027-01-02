@@ -25,9 +25,9 @@ Pomocný proces vypisuje `STATUS starting|achievements|running|finished|stopped|
 
 ## Pravidlá projektu
 
-- Všetko po **anglicky** a k tomu 39 prekladov: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Všetko po **anglicky** a k tomu 40 prekladov: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Jedno spoločné číslo verzie v `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nikdy dvojciferné časti (žiadne 2.10.0); malé veci = krok na konci.
-- Každá verzia: záznamy v `CHANGELOG.md`, `CHANGELOG-Python.md` (a v `CHANGELOG-Mobile.md`, ak sa zmenila aplikácia v telefóne) a ich 39 prekladov.
+- Každá verzia: záznamy v `CHANGELOG.md`, `CHANGELOG-Python.md` (a v `CHANGELOG-Mobile.md`, ak sa zmenila aplikácia v telefóne) a ich 40 prekladov.
 - Repozitár používa **identifikátory objektov SHA-256**: `actions/checkout` nefunguje, postupy používajú `git init --object-format=sha256`.
 - Súbory s údajmi ukladajte len cez **safe_store** (`src/steam_idle/safe_store.py`): jedinečný dočasný súbor, kontrola, `.bak`, zámok a zlúčenie, keď ukladá viac programov (okno, režim servera). Spoločné testovacie údaje: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki je v repozitári v **`docs/wiki/`**. Postup `wiki.yml` ju skopíruje do wik
 
 - Anglické stránky: `docs/wiki/<Page>.md`
 - Preklady: `docs/wiki/<lang>-<Page>.md` (názvy stránok wiki musia byť jedinečné)
-- Každá zmena funkcie alebo nastavenia → upravte anglickú stránku **aj** 39 prekladov v tom istom pull requeste.
-- `tests/test_wiki.py` kontroluje, či každá stránka existuje vo všetkých 40 jazykoch a či odkazy wiki vedú na existujúce stránky.
+- Každá zmena funkcie alebo nastavenia → upravte anglickú stránku **aj** 40 prekladov v tom istom pull requeste.
+- `tests/test_wiki.py` kontroluje, či každá stránka existuje vo všetkých 41 jazykoch a či odkazy wiki vedú na existujúce stránky.

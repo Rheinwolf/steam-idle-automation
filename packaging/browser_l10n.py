@@ -4284,6 +4284,105 @@ Mis te pärast tasusid saate
 Mis ostja maksab
 Märgised alles alates sellest summast
 Murded""",
+    "ga": """Taispeánann ar leathanaigh Steam a bhfuil ar eolas ag Steam Idle Automation faoi chluiche, agus tosaíonn nó stopann é.
+Ag rith
+Ag fanacht
+Sprioc sroichte
+Fágtha ar lár
+Uaireanta
+Éachtaí
+Tosaigh
+Stop
+Ar do liosta saor in aisce, gan cur leis fós
+Curtha leis trí do liosta saor in aisce
+Gan cheangal fós. Cliceáil deilbhín na heisínteachta ag barr an bhrabhsálaí.
+Ní fhreagraíonn an clár. An bhfuil sé oscailte, agus an bhfuil an eisínteacht brabhsálaí air ina shocruithe?
+Tá an eochair mícheart. Cóipeáil an cód ceangail ón gclár arís.
+An iomarca eochracha míchearta. Fan nóiméad.
+Ní ligeann an clár don eisínteacht ach féachaint. Is féidir leat é sin a athrú ina shocruithe.
+D’fhág tú an cluiche seo ar lár sa chlár.
+Níl an cluiche seo ag an gclár ina leabharlann.
+Níor oibrigh sé sin. Insíonn loga an chláir níos mó.
+Ní cód ceangail é sin. Tá cuma 8767:siab_… air
+Níor cheadaigh an brabhsálaí an nasc. Brúigh “Ceangail” arís agus aontaigh.
+Cód ceangail
+Sa chlár: Socruithe, “Eisínteacht brabhsálaí”, “Cóip”.
+Ceangail
+Dícheangail
+Ceangailte le leagan $1
+Am imeartha
+Tosaigh gach ceann
+Stop gach ceann
+Ag rith anois
+Níl aon rud ag rith.
+Déanta i gceann
+Athlódáil an leabharlann
+Socruithe
+Cá háit
+Ar leathanaigh chluichí sa siopa
+Ar leathanaigh phobail agus chártaí trádála
+Comharthaí beaga ar phictiúir i liostaí agus sa chuardach
+Cad atá ar taispeáint
+Barra dul chun cinn
+Cnaipe chun tosú agus stopadh
+An bhfuil an cluiche ar an liosta saor in aisce
+Casta
+Áit an bhosca
+Sa leathanach
+An cúinne ag bun ar dheis
+An cúinne ag bun ar chlé
+Folaigh an bosca nuair a shroichtear an sprioc
+Fiafraigh roimh stopadh
+Fiafraigh den chlár gach … soicind
+Uimhir ar an deilbhín
+Cluichí ag rith
+Cluichí fós oscailte
+Dada
+Comharthaí i liostaí do
+Gach cluiche
+Cluichí nach bhfuil déanta
+Stopadh i ndáiríre?
+Ar sos
+Sábháilte
+Praghas
+An praghas is ísle
+An ceann is ísle a facthas anseo ó $1
+Ag a phraghas is ísle faoi láthair
+$1 os cionn an phraghais is ísle
+Praghas agus an praghas is ísle sa siopa
+Praghsanna do chluichí atá agat freisin
+Aibhsigh suas go … % os cionn an phraghais is ísle
+Ar an margadh
+Faigheann tú tar éis táillí
+Tá agat
+Na 30 lá seo caite
+An bhliain seo caite
+Raon thar an mbliain seo caite
+Díolta i 24 uair
+Míreanna i d’fhardal
+Luach tar éis táillí
+Míreanna gan phraghas
+Tá an clár ag léamh na gcártaí …
+Teastaíonn sos ó Steam. Leantar ar aghaidh i gceann $1 nóim.
+Teastaíonn sos ó Steam. Bain triail eile as i gceann cúpla nóiméad.
+Níl an clár logáilte isteach ar shuíomh gréasáin Steam.
+Ní liostaíonn Steam aon suaitheantas le cártaí don chluiche seo.
+Faigh praghsanna na gcártaí
+Ar iarraidh do leibhéal $1
+dada, tá gach cárta agat
+Ar iarraidh suas go leibhéal $1
+Cártaí nach bhfuil duine ar bith ag díol faoi láthair
+Cártaí ar iarraidh
+Oscail leathanach ceannaigh Steam
+Margadhluach na míre a bhfuil a leathanach oscailte
+Comharthaí beaga leis an luach ar mhíreanna margaidh agus fardail
+Luach d’fhardail ar leathanach an fhardail
+Costas na gcártaí ar iarraidh ar leathanaigh suaitheantas
+Méid ar na comharthaí
+A bhfaigheann tú tar éis táillí
+A n-íocann an ceannaitheoir
+Comharthaí ón méid seo ar aghaidh amháin
+Canúintí""",
 }
 
 

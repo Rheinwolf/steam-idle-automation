@@ -25,9 +25,9 @@ Proces izpisuje `STATUS starting|achievements|running|finished|stopped|error`; i
 
 ## Pravila projekta
 
-- Vse v **angleščini** in še 39 prevodov: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Vse v **angleščini** in še 40 prevodov: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Ena skupna številka različice v `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nikoli dvomestni deli (nič 2.10.0); majhne stvari = zadnja številka.
-- Vsaka različica: vnosi v `CHANGELOG.md`, `CHANGELOG-Python.md` (in `CHANGELOG-Mobile.md`, če se je aplikacija za telefon spremenila) ter njihovih 39 prevodov.
+- Vsaka različica: vnosi v `CHANGELOG.md`, `CHANGELOG-Python.md` (in `CHANGELOG-Mobile.md`, če se je aplikacija za telefon spremenila) ter njihovih 40 prevodov.
 - Repozitorij uporablja **ID-je objektov SHA-256**: `actions/checkout` ne deluje, poteki dela uporabljajo `git init --object-format=sha256`.
 - Podatkovne datoteke shranjujte samo prek **safe_store** (`src/steam_idle/safe_store.py`): enolična začasna datoteka, preverjanje, `.bak`, zaklep in združevanje, kadar shranjuje več programov (okno, strežniški način). Skupni testni podatki: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki je v **`docs/wiki/`** v repozitoriju. Potek dela `wiki.yml` ga kopira v wik
 
 - Angleške strani: `docs/wiki/<Page>.md`
 - Prevodi: `docs/wiki/<lang>-<Page>.md` (imena strani wikija morajo biti enolična)
-- Vsaka sprememba funkcije ali nastavitve → v istem pull requestu posodobite angleško stran **in** 39 prevodov.
-- `tests/test_wiki.py` preveri, ali vsaka stran obstaja v vseh 40 jezikih in ali povezave wikija kažejo na obstoječe strani.
+- Vsaka sprememba funkcije ali nastavitve → v istem pull requestu posodobite angleško stran **in** 40 prevodov.
+- `tests/test_wiki.py` preveri, ali vsaka stran obstaja v vseh 41 jezikih in ali povezave wikija kažejo na obstoječe strani.

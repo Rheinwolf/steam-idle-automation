@@ -4,6 +4,10 @@
 
 Telefonirakendusel on sama versiooninumber mis arvutiprogrammidel ja see ehitatakse iga väljalaske jaoks uuesti. Kui versiooni siin pole, ei sisalda see rakenduse muudatusi.
 
+## [4.1.4] – 2027-01-02
+
+Üksikuid muudatusi pole – vaadake [ühist muudatuste logi](CHANGELOG.md).
+
 ## [4.1.3] – 2027-01-02
 
 Üksikuid muudatusi pole – vaadake [ühist muudatuste logi](CHANGELOG.md).

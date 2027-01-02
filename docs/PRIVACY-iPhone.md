@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti · Gaeilge
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -601,3 +601,18 @@ Jautājumi: <support@rheinwolf.net>
 - Demo kasutab väljamõeldud andmeid ega saada midagi.
 
 Küsimused: <support@rheinwolf.net>
+
+## Polasaí príobháideachais na haipe iPhone “SIA: Remote Control”
+
+- Ní bhailímid aon rud. Níl freastalaí dár gcuid, cuntas, fógraíocht ná rianú ann.
+- Labhraíonn an aip go díreach le do ríomhaire féin. Fanann sonraí péireála agus socruithe i Keychain d’iPhone agus imíonn siad nuair a bhaineann tú an ríomhaire san aip.
+- Ceamara: chun cód QR do ríomhaire a scanadh amháin. Ní stóráiltear pictiúir. Líonra logánta: chun teacht ar do ríomhaire amháin.
+- Orduithe gutha: Déanann aithint cainte Apple téacs de do ghuth, ar an iPhone nó ag Apple. Ní choinníonn an aip seo aon taifeadadh agus ní sheolann sí ach an téacs chuig do ríomhaire.
+- Tagann pictiúir chluichí ó fhreastalaí pictiúr Steam, a fheiceann do sheoladh IP agus cén pictiúr a iarradh. Is féidir leat pictiúir a mhúchadh i socruithe an dearaidh.
+- Ní choinníonn giuirléidí agus an Live Activity an stádas deireanach agus pictiúir bheaga chluichí ach ar an iPhone seo, go dtí go scriosann tú an aip. Fiafraíonn an ghiuirléid de do ríomhaire féin faoi uimhreacha nua léi féin. Chuige sin tugann an aip na sonraí péireála di trí Keychain cosanta an iPhone seo.
+- Tá fógraí roghnach. Fiafraíonn an aip de do ríomhaire faoi nuacht léi féin. Ach amháin má chuireann tú eochair bhrú Apple i do bhosca poist Cloudflare féin, coinníonn an bosca poist sin seoladh brú an iPhone seo agus seachadann Apple teachtaireacht ghearr ghinearálta; níl ainmneacha cluichí inti. Is bealach eile í an aip ar leith ntfy, lena rialacha féin.
+- Lódáiltear an loga athruithe ó GitHub nuair a osclaíonn tú é. Feiceann GitHub do sheoladh IP ansin; ní sheoltar aon rud fút féin ná faoi do ríomhaire leis. Má shuiteáil tú an aip ó ríomhaire, fiafraíonn sí de GitHub faoin leagan is nuaí freisin nuair a osclaíonn tú a socruithe; is féidir é seo a mhúchadh. Ó 4.0.2 i leith lódálann an aip é freisin nuair a thuairiscíonn do ríomhaire leagan nua, don líne faoina bhfuil nua. Má mhúchann tú an teachtaireacht sin, ní dhéanann sí é.
+- Fiafraíonn forbhreathnú na seoltaí IP de Cloudflare cén seoladh ag a bhfeiceann an t-idirlíon an iPhone seo; ní sheoltar aon rud eile leis. Faigheann do ríomhaire féin seoltaí an iPhone seo ionas gur féidir leis iad a thaispeáint. Is féidir an dá rud a mhúchadh ansin.
+- Úsáideann an taispeántas sonraí cumtha agus ní sheolann sé aon rud.
+
+Ceisteanna: <support@rheinwolf.net>

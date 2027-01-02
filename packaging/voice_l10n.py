@@ -2167,6 +2167,56 @@ Mida arvuti peaks tegema?
 Ma ei saanud käsust „{0}“ aru.
 Käsk rakendusele {0}
 """,
+    "ga": """
+Ordú gutha
+Abair cad ba cheart don ríomhaire a dhéanamh
+Mar shampla
+Tosaigh {0}
+Stop {0}
+Stop gach rud
+Tosaigh am imeartha
+12 cluiche ag an am céanna
+Taispeáin {0}
+Cá fhad eile?
+Labhair
+Labhair arís
+Nó clóscríobh é
+Cloiste
+Tá mé ag éisteacht …
+Cluichí ag an am céanna: {0}
+Taispeáin {0}
+Níor thuig mé é sin.
+Nó ar mhian leat a rá
+Tá sé ag rith cheana.
+Níl sé ag rith faoi láthair.
+Tá an cluiche seo eisiata. Ní thosóidh sé go dtí go gceadóidh tú arís é ar an ríomhaire.
+Déan é
+Ritheann sé i gceann {0} s
+Níl aon aithint cainte ag an bhfón seo. Is féidir leat an t-ordú a chlóscríobh ina ionad.
+Níor chuala mé aon rud. Bain triail eile as.
+Níl cead ag an aip an micreafón ná an aithint cainte a úsáid. Is féidir leat an dá rud a cheadú i socruithe an iPhone, nó an t-ordú a chlóscríobh.
+Cnaipe micreafóin ar an bhforbhreathnú
+Sula ritheann ordú
+Fiafraigh i gcónaí
+Fan 3 soicind, ansin rith
+Ná fiafraigh ach nuair nach bhfuil sé cinnte
+Fiafraítear i gcónaí roimh éachtaí a dhíghlasáil, mar ní féidir é a chealú.
+Éist láithreach nuair a osclaítear an leathanach
+An teanga a labhraíonn tú
+Cosúil leis an aip
+Aithin ar an bhfón más féidir
+Ansin fanann do ghuth ar an bhfón. D’fhéadfadh sé beagán níos lú a thuiscint, agus caithfear an teanga a íoslódáil ansin.
+Is í aithint cainte d’fhóin a dhéanann an éisteacht. Níl aon rochtain ag an aip seo ar an micreafón: ní fhaigheann sí ach an téacs agus seolann sí chuig do ríomhaire é.
+Déanann aithint cainte Apple téacs de do ghuth, ar an iPhone nó ag Apple. Ní choinníonn an aip seo aon taifeadadh agus ní sheolann sí ach an téacs chuig do ríomhaire.
+Éisteann an aip fad a deir tú ordú do do ríomhaire. Ní choinníonn sí aon taifeadadh.
+Déantar téacs d’ordú labhartha, ionas gur féidir le do ríomhaire é a thuiscint.
+Ordú gutha
+Abair nó clóscríobh cad ba cheart don ríomhaire a dhéanamh, mar shampla “Tosaigh Portal 2”. Fiafraíonn sé sula ritheann sé.
+Ordú
+Cad ba cheart don ríomhaire a dhéanamh?
+Níor thuig mé “{0}”.
+Ordú do {0}
+""",
 }
 
 

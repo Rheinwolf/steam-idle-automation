@@ -112,7 +112,7 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 
 - **Sagen oder tippen:** Ein Mikrofon-Knopf in der Übersicht öffnet die Seite. „Starte Portal 2“, „Stopp alles“ und „12 Spiele gleichzeitig“ klappen, und der PC findet das Spiel auch, wenn der Name nur halb verstanden wurde.
 - **Erst zeigen, dann ausführen:** Du siehst, was gehört wurde und was der PC tun würde, und erst dein Tipp führt es aus. Auf Wunsch läuft es nach 3 Sekunden oder es wird nur bei Zweifeln gefragt. Erfolge freischalten braucht immer einen eigenen Tipp.
-- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 40 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
+- **Kein neuer Dienst, keine Kosten:** Zuhören tut die Spracherkennung des Handys, den Satz versteht dein PC, in 41 Sprachen. Die Android-App bekommt keinen Zugriff auf das Mikrofon, das iPhone fragt einmal.
 - **iPhone: auch mit Siri und Kurzbefehlen:** „Befehl für GAMING-PC“ fragt nach dem Satz, wiederholt, was verstanden wurde, und führt es dann aus.
 
 ## Android-App: von Grund auf neu im Pixel-Look (2.5.0)

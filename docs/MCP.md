@@ -103,7 +103,7 @@ Item fields are those of the phone API (`appid`, `name`, `state`, `hours`, `targ
 ## Resources and prompts
 
 - `sia://status` – live overview (JSON).
-- `sia://help/<lang>/<page>` – manual pages from `docs/wiki/`, 40 languages (bundled into the executable); `resources/list` names the English ones.
+- `sia://help/<lang>/<page>` – manual pages from `docs/wiki/`, 41 languages (bundled into the executable); `resources/list` names the English ones.
 - Prompts: `status_report`, `what_next` (read-only suggestion).
 
 ## Try it

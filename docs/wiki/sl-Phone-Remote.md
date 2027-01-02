@@ -112,7 +112,7 @@ Ikona zobnika v aplikaciji: **Začetni zaslon** – samodejno (naravnost na rač
 
 - **Povejte ali vtipkajte:** gumb z mikrofonom na pregledu odpre stran. Delujejo »Zaženi Portal 2«, »Ustavi vse« in »12 iger hkrati«, računalnik pa igro najde tudi, če je bilo ime razumljeno samo napol.
 - **Najprej pokazano, potem izvedeno:** vidite, kaj je bilo slišano in kaj bi računalnik naredil, in to izvede samo vaš dotik. Če želite, se izvede po 3 sekundah ali vpraša samo, kadar ni gotovo. Odklepanje dosežkov vedno potrebuje lasten dotik.
-- **Nobene nove storitve, nobenih stroškov:** posluša prepoznavanje govora v telefonu, stavek razume vaš računalnik, v 40 jezikih. Aplikacija za Android ne dobi dostopa do mikrofona; iPhone vpraša enkrat.
+- **Nobene nove storitve, nobenih stroškov:** posluša prepoznavanje govora v telefonu, stavek razume vaš računalnik, v 41 jezikih. Aplikacija za Android ne dobi dostopa do mikrofona; iPhone vpraša enkrat.
 - **iPhone: tudi s Siri in Bližnjicami:** »Ukaz za GAMING-PC« vpraša po stavku, ponovi, kar je razumel, in to potem naredi.
 
 ## Aplikacija za Android: zgrajena povsem na novo v videzu Pixel (2.5.0)

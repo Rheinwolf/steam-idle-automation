@@ -41,7 +41,7 @@ A felhőben futó weboldalak (chatgpt.com, gemini.google.com) nem érik el közv
 
 ## Mit tud az MI
 
-**Mindig (csak olvasás):** mindhárom mód állapota a hátralévő idővel · keresés a nagy listákban (több ezer játék) név, állapot, készültség, órák vagy nyitott teljesítmények szerint · egy lista statisztikája · egy játék megkeresése mindenütt · a napló (titkok kiszűrve) · események (futás befejezve, cél elérve, csomagok hozzáadva) · ez a kézikönyv 40 nyelven.
+**Mindig (csak olvasás):** mindhárom mód állapota a hátralévő idővel · keresés a nagy listákban (több ezer játék) név, állapot, készültség, órák vagy nyitott teljesítmények szerint · egy lista statisztikája · egy játék megkeresése mindenütt · a napló (titkok kiszűrve) · események (futás befejezve, cél elérve, csomagok hozzáadva) · ez a kézikönyv 41 nyelven.
 
 **Csak ha az irányítást is engedélyezed:** a Játékidő, a Teljesítmények és a Free Packages indítása/leállítása · a könyvtár újratöltése · az egyidejű játékok száma · egyetlen játék indítása/leállítása. A teljesítményekhez ezenfelül kell egy *igen* tőled a csevegésben: az MI-nek előbb meg kell kérdeznie.
 

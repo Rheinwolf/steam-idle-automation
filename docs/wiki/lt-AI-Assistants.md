@@ -41,7 +41,7 @@ Svetainės debesyje (chatgpt.com, gemini.google.com) tiesiogiai pasiekti jūsų 
 
 ## Ką gali DI
 
-**Visada (tik skaityti):** visų trijų režimų būsena su likusiu laiku · paieška dideliuose sąrašuose (tūkstančiai žaidimų) pagal pavadinimą, būseną, pažangą, valandas ar atvirus pasiekimus · sąrašo statistika · vieno žaidimo paieška visur · žurnalas (paslaptys išfiltruotos) · įvykiai (eiga baigta, tikslas pasiektas, paketai pridėti) · šis vadovas 40 kalbomis.
+**Visada (tik skaityti):** visų trijų režimų būsena su likusiu laiku · paieška dideliuose sąrašuose (tūkstančiai žaidimų) pagal pavadinimą, būseną, pažangą, valandas ar atvirus pasiekimus · sąrašo statistika · vieno žaidimo paieška visur · žurnalas (paslaptys išfiltruotos) · įvykiai (eiga baigta, tikslas pasiektas, paketai pridėti) · šis vadovas 41 kalbomis.
 
 **Tik su *Leisti valdyti*:** paleisti ar sustabdyti žaidimo laiką, pasiekimus ir nemokamus paketus · įkelti biblioteką iš naujo · žaidimų skaičius vienu metu · paleisti ar sustabdyti vieną žaidimą. Pasiekimams dar reikia jūsų *taip* pokalbyje: DI pirma turi paklausti.
 

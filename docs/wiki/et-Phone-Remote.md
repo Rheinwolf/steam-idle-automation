@@ -112,7 +112,7 @@ Hammasratta ikoon rakenduses: **Avakuva** – automaatne (otse arvutisse, kui n�
 
 - **Öelge või trükkige:** mikrofoninupp ülevaates avab lehe. „Käivita Portal 2“, „Peata kõik“ ja „12 mängu korraga“ töötavad ning arvuti leiab mängu üles ka siis, kui nimest saadi ainult pooleldi aru.
 - **Enne näidatakse, siis tehakse:** näete, mida kuuldi ja mida arvuti teeks, ja alles teie puudutus viib selle ellu. Soovi korral tehakse see 3 sekundi pärast või küsitakse ainult kahtluse korral. Saavutuste avamine vajab alati omaette puudutust.
-- **Uut teenust pole, kulusid pole:** kuulab telefoni kõnetuvastus, teie arvuti mõistab lauset 40 keeles. Androidi rakendus ei saa mikrofonile juurdepääsu; iPhone küsib üks kord.
+- **Uut teenust pole, kulusid pole:** kuulab telefoni kõnetuvastus, teie arvuti mõistab lauset 41 keeles. Androidi rakendus ei saa mikrofonile juurdepääsu; iPhone küsib üks kord.
 - **iPhone: ka Siri ja otseteedega:** „Käsk rakendusele GAMING-PC“ küsib lauset, kordab, millest aru sai, ja teeb selle siis ära.
 
 ## Androidi rakendus: täiesti uuesti üles ehitatud Pixeli ilmes (2.5.0)

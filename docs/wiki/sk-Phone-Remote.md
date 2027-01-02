@@ -112,7 +112,7 @@ Ikona ozubeného kolieska v aplikácii: **Úvodná obrazovka** – automaticky (
 
 - **Povedzte to alebo napíšte:** tlačidlo s mikrofónom na prehľade otvorí stránku. Funguje „Spusti Portal 2“, „Zastav všetko“ aj „12 hier naraz“ a PC nájde hru, aj keď názov rozumel len napoly.
 - **Najprv ukázať, potom vykonať:** uvidíte, čo bolo počuť a čo by PC urobil, a vykoná sa to až po vašom ťuknutí. Ak chcete, vykoná sa to po 3 sekundách, alebo sa opýta, len keď si nie je istý. Odomykanie achievementov vždy potrebuje vlastné ťuknutie.
-- **Žiadna nová služba, žiadne náklady:** počúva rozpoznávanie reči v telefóne a vete rozumie váš PC, v 40 jazykoch. Aplikácia pre Android nemá prístup k mikrofónu; iPhone sa opýta raz.
+- **Žiadna nová služba, žiadne náklady:** počúva rozpoznávanie reči v telefóne a vete rozumie váš PC, v 41 jazykoch. Aplikácia pre Android nemá prístup k mikrofónu; iPhone sa opýta raz.
 - **iPhone: aj so Siri a Skratkami:** „Príkaz pre GAMING-PC“ sa opýta na vetu, zopakuje, čo pochopil, a potom to urobí.
 
 ## Aplikácia pre Android: postavená úplne nanovo vo vzhľade Pixel (2.5.0)

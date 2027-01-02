@@ -774,6 +774,23 @@ fill: palun, aitäh, nüüd, praegu, kohe, kiiresti, ainult, arvutis, arvuti, ar
 not: ei, ära, ärge, mitte, mitte kunagi, ära käivita, ära alusta, ära peata, ära ava, ära lülita
 numbers: üks|ühe|üht, kaks|kahe|kaht, kolm|kolme, neli|nelja, viis|viie|viit, kuus|kuue|kuut, seitse|seitsme|seitset, kaheksa|kaheksat, üheksa|üheksat, kümme|kümne|kümmet, üksteist|üheteist, kaksteist|kaheteist
 """,
+    "ga": """
+start: tosaigh, tosaígí, tosú, a thosú, cuir ar siúl, cuir ag rith, cuir tús le, cas air, castar air, rith, lean ar aghaidh le, lean ar aghaidh, atosaigh, seol, imir, start, idláil, oscail an cluiche
+stop: stop, stopaigí, stopadh, a stopadh, stad, stadadh, críochnaigh, cuir deireadh le, múch, cuir as, cas as, dún, sos, cuir ar sos, cealaigh
+open: taispeáin, taispeáin dom, oscail, a oscailt, cé chomh fada is atá, sonraí, tuilleadh faoi, eolas, eolas faoi, féach ar, féach
+all: gach rud, gach ceann, iad uile, iad go léir, uile, gach cluiche, na cluichí go léir, na cluichí uile, gach aon rud, gach aon chluiche
+playtime: am imeartha, an t-am imeartha, ama imeartha, t-am imeartha, amanna imeartha, uaireanta, na huaireanta, bailiú uaireanta, bailigh uaireanta, idláil uaireanta
+achievements: éachtaí, na héachtaí, héachtaí, éacht, n-éachtaí, trófaithe, na trófaithe, trófaí, mód éachtaí, díghlasáil éachtaí, achievements
+unlock: díghlasáil, díghlasáiltear, a dhíghlasáil, bain an glas de, bain an glas
+free: pacáistí saor in aisce, na pacáistí saor in aisce, pacáiste saor in aisce, cluichí saor in aisce, na cluichí saor in aisce, ceadúnais saor in aisce, free packages, saor in aisce, in aisce
+slots: ag an am céanna, san am céanna, in éineacht, le chéile, taobh le taobh, áit, áiteanna, sliotán, sliotáin
+around: cluiche, cluichí, chluiche, gcluiche, socraigh, socrú, athraigh, athraigh go, go, chuig, le, suas le, lig do, rith, líon, uimhir
+status: stádas, an stádas, cad atá ag rith, cad atá ag rith anois, cad atá ag rith faoi láthair, céard atá ag rith, céard atá ag rith anois, cad atá ar siúl, céard atá ar siúl, cad atá ag tarlú, cá fhad eile, cé mhéad ama eile, cé mhéad ama atá fágtha, cé mhéad atá fágtha, cad atá fágtha, am fágtha, conas atá ag éirí leis, cad atá á dhéanamh agat, conas atá cúrsaí
+reload: athlódáil an leabharlann, athlódáil mo leabharlann, athlódáil leabharlann, an leabharlann a athlódáil, athnuaigh an leabharlann, athnuaigh mo leabharlann, an leabharlann a athnuachan, lódáil an leabharlann arís, nuashonraigh an leabharlann, athlódáil na cluichí, athnuaigh na cluichí
+fill: le do thoil, más é do thoil é, go raibh maith agat, anois, faoi láthair, láithreach, go tapa, amháin, ar an ríomhaire, an ríomhaire, ríomhaire, pc, dom, mo, an, na, a, cluiche, an cluiche, cluichí, an féidir leat, an bhféadfá, ba mhaith liom, teastaíonn uaim, tá mé ag iarraidh, agus, ach, fós, dia duit, haigh, ceart go leor, ok, bhuel
+not: ná, ní, níl, ná déan, gan, riamh, ná tosaigh, ná stop, ná hoscail, ná cas air, ná cuir ar siúl
+numbers: aon|ceann|amháin, dó|dhá|dhó, trí, ceathair|ceithre|cheithre, cúig|chúig, sé|shé, seacht, ocht, naoi, deich, aon déag|aon cheann déag, dó dhéag|dhá cheann déag|dhá déag
+""",
 }
 
 

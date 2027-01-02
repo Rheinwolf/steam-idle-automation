@@ -9,7 +9,7 @@ Laial ekraanil näitab sätete leht oma rühmi kuni kolmes veerus: Python alates
 |---|---|---|
 | `api_key` | tühi | Steam Web API võti (valikuline, 32 märki) |
 | `steam_id` | automaatne | teie 17-kohaline SteamID64 |
-| `language` | automaatne | programmi keel: tühi = süsteemi keel (muidu inglise) või üks järgmistest: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et`; kehtib pärast taaskäivitust (1.4.0) |
+| `language` | automaatne | programmi keel: tühi = süsteemi keel (muidu inglise) või üks järgmistest: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et` `ga`; kehtib pärast taaskäivitust (1.4.0) |
 | `language_autofetch` | sees | Too puuduvad keeled ise. Valitud keel, pärast värskendust aegunud keel ja küsiva telefoni keel. Ilma selleta ainult siis, kui teie ütlete. (3.6.0) |
 | `setup_show` | `first` | Näita seadistusabilist: `first` (Ainult esimesel korral), `always` (Igal käivitamisel), `never` (Mitte kunagi). See käib olulisimad sätted samm-sammult läbi. Koos arvutiga käivitudes või pärast värskendust ei avane see kunagi ise. (2.9.1) |
 | `steam_path` | automaatne | Steami kaust |
