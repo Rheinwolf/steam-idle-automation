@@ -83,6 +83,7 @@ import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -98,6 +99,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.asking
 import io.github.rheinwolf.steamidle.remote.core.canChange
 import io.github.rheinwolf.steamidle.remote.core.circleRows
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
 
@@ -296,7 +298,7 @@ private fun Bubble(m: AppModel, s: ChatState, id: String, msg: Msg, first: Boole
         ) {
             Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                 if (covered) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Sym(R.drawable.ic_visibility_off, Modifier.size(20.dp)); Text(t("ch_covered")) }
-                else Text(msg.text, style = MaterialTheme.typography.bodyLarge)
+                else Text(msg.text, style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content))
                 Row(Modifier.align(Alignment.End), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
                     if (msg.secret) Sym(R.drawable.ic_lock, Modifier.size(12.dp), t("ch_secret"))
                     if (msg.burn > 0) {
@@ -380,7 +382,7 @@ private fun GroupDialog(title: String, s: ChatState, old: String, inside: Set<St
         onDismissRequest = close, title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), label = { Text(t("ch_group_name")) }, singleLine = true)
+                OutlinedTextField(name, { name = it.short(40) }, Modifier.fillMaxWidth(), label = { Text(t("ch_group_name")) }, singleLine = true)
                 s.people.filter { it.value.canGet }.forEach { (id, p) ->
                     fun turn() { who = if (id in who) who - id else who + id }
                     val free = id != owner // without the one who made it there is no group

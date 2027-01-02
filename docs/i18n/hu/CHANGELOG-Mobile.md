@@ -4,6 +4,12 @@
 
 A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden kiadáshoz újra elkészül. Az itt hiányzó verziókban nem változott az alkalmazás.
 
+## [4.0.3] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+- **Tesztek:** +10 (`mobile/android-native/app/src/test`)
+
 ## [4.0.2] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

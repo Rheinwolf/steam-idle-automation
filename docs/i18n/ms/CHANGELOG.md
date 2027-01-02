@@ -8,6 +8,14 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Dibaiki – Memutar telefon tidak lagi menghilangkan apa-apa
+- **Android, memutar dan membuka lipatan:** memutar atau membuka lipatan telefon, membesarkan tulisan atau menghidupkan mod gelap membawa anda kembali ke halaman pertama dan memadamkan teks yang ditaip. Kini halaman dan teks kekal.
+- **Nama dengan emoji kekal utuh:** nama panjang dipotong di antara dua emoji, bukan lagi di tengah-tengahnya, dan keluarga tidak berpecah. Mengetik “Sambungkan” dua kali hanya memasangkan sekali.
+- **Mudah dibaca di Android:** dengan tulisan yang sangat besar, tab dan suis pilihan tetap muat, jam kelihatan dalam mod gelap, dan masa kekal mengikut susunan dalam bahasa Arab dan Urdu.
+- **Aplikasi desktop:** dalam tetingkap sempit, sesetengah butang tetapan terpotong di tepi, kini ia berpindah ke baris seterusnya. Tanpa akaun Steam yang dipilih, pembantu persediaan menunjukkan sengkang dan bukannya ruang kosong.
+
 ## [4.0.2] – 2027-01-02
 
 ### Ditambah – Aplikasi telefon memaklumkan versi baharu

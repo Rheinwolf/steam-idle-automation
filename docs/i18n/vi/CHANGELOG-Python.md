@@ -4,6 +4,12 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.3] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_break_it.py`)
+
 ## [4.0.2] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

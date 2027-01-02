@@ -8,6 +8,14 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Rettet – Ingenting går tapt lenger når du snur telefonen
+- **Android, snu og brette ut:** når du snudde eller brettet ut telefonen, gjorde skriften større eller slo på mørk modus, havnet du på første side igjen, og det du hadde skrevet, var borte. Nå blir side og tekst stående.
+- **Navn med emojier forblir hele:** lange navn kortes mellom to emojier, ikke lenger midt i en, og familier faller ikke fra hverandre. To trykk på «Koble til» parer bare én gang.
+- **Lett å lese på Android:** med svært stor skrift er det plass til faner og velgere, klokken synes i mørk modus, og tider beholder rekkefølgen på arabisk og urdu.
+- **PC-programmet:** i et smalt vindu var noen knapper i innstillingene kuttet ved kanten, nå flyttes de til neste linje. Uten valgt Steam-konto viser oppsettsveiviseren en strek i stedet for et tomrom.
+
 ## [4.0.2] – 2027-01-02
 
 ### Lagt til – Mobilappen forteller om nye versjoner

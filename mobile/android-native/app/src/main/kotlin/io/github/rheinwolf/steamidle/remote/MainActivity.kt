@@ -18,6 +18,7 @@ import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.ui.App
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.BarsLike
 import io.github.rheinwolf.steamidle.remote.ui.LocalAsksToStop
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.watch.LineService
@@ -58,6 +59,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) { Updater.sync(applicationContext); Shortcuts.offer(applicationContext) }
         setContent {
             val dark = when (model.prefs.scheme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
+            BarsLike(dark)
             val feel = if (model.prefs.haptics) LocalHapticFeedback.current else Still
             CompositionLocalProvider(LocalHapticFeedback provides feel, LocalAsksToStop provides model.prefs.confirmStop) {
                 AppTheme(dark, wallpaper = model.prefs.wallpaper) { App(model) }

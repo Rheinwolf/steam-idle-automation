@@ -143,10 +143,15 @@ def options_from(source: Any) -> dict[str, Any]:
     return {**rights_from(source), "remote_phones": dump(parse(text)) if text else ""}
 
 
+JOINERS = "\u200c\u200d"  # not "printable" to Python, but part of 👨‍👩‍👧 and of می‌خواهم
+
+
 def clean_name(text: Any, limit: int = NAME_MAX) -> str:
-    """One line without control characters or direction marks."""
+    """One line without control characters or direction marks. The joiners stay: they hold an emoji family together and
+    shape Persian words, and only at the ends they would be invisible."""
     words = re.sub(r"\s+", " ", str(text or ""))
-    return "".join(ch for ch in words if ch.isprintable()).strip()[:limit].strip()
+    ends = " " + JOINERS
+    return "".join(ch for ch in words if ch.isprintable() or ch in JOINERS).strip(ends)[:limit].strip(ends)
 
 
 def clean_patch(text: Any) -> str:

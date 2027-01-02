@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -130,7 +131,7 @@ private fun LaunchLine(r: LaunchRow) {
     Row(side.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
             Text(r.name, style = MaterialTheme.typography.bodyLarge)
-            if (r.text.isNotEmpty()) SelectionContainer { Text(r.text, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace) }
+            if (r.text.isNotEmpty()) SelectionContainer { Text(r.text, style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr), fontFamily = FontFamily.Monospace) }
             r.planned?.let { Text(if (it.isEmpty()) t("ln_will_none") else t("ln_will", it), style = MaterialTheme.typography.bodyMedium, color = c.primary) }
             if (r.hints.isNotEmpty()) Text(r.hints.joinToString(" · ") { t("ln_hint_$it") }, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
         }

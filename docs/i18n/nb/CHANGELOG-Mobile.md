@@ -4,6 +4,12 @@
 
 Telefonappen deler versjonsnummer med PC-programmene og bygges på nytt for hver utgivelse. En versjon som mangler her, inneholder ingen endringer i appen.
 
+## [4.0.3] – 2027-01-02
+
+Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).
+
+- **Tester:** +10 (`mobile/android-native/app/src/test`)
+
 ## [4.0.2] – 2027-01-02
 
 Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).

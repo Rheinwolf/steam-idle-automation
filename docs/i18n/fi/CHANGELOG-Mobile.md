@@ -4,6 +4,12 @@
 
 Puhelinsovellus jakaa versionumeron tietokoneohjelmien kanssa ja koostetaan uudelleen jokaiseen julkaisuun. Versio, joka puuttuu täältä, ei sisällä muutoksia sovellukseen.
 
+## [4.0.3] – 2027-01-02
+
+Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
+
+- **Testit:** +10 (`mobile/android-native/app/src/test`)
+
 ## [4.0.2] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

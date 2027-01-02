@@ -410,3 +410,4 @@ Jokainen versio ja mitä se toi. Yksityiskohdat ovat [muutoslokissa](CHANGELOG.m
 | 4.0.0 | Elävä solmu yleisnäkymässä ja uusi sovelluskuvake | ✅ |
 | 4.0.1 | Osta puuttuvat kortit: viimeistele aloitetut sarjat ja katso, mitä se tekee Steam-tasollesi | ✅ |
 | 4.0.2 | Puhelinsovellus kertoo uusista versioista | ✅ |
+| 4.0.3 | Puhelimen kääntäminen ei enää hävitä mitään | ✅ |

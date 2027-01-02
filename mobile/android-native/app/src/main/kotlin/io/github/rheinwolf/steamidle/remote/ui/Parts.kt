@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,11 +45,13 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.RoundedPolygon
 import coil3.compose.AsyncImage
 import io.github.rheinwolf.steamidle.remote.core.Demo
@@ -55,7 +59,9 @@ import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.Rank
 import io.github.rheinwolf.steamidle.remote.core.RankDigits
 import io.github.rheinwolf.steamidle.remote.core.Texts
+import io.github.rheinwolf.steamidle.remote.core.firstSign
 import io.github.rheinwolf.steamidle.remote.core.t
+import io.github.rheinwolf.steamidle.remote.core.whole
 import java.text.DateFormat
 import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
@@ -97,7 +103,7 @@ fun Art(urls: List<String>, name: String, modifier: Modifier = Modifier, filter:
 
 /** Every name has a colour of its own, always the same. */
 fun hue(seed: String): Float = seed.fold(0) { sum, c -> (sum * 31 + c.code) and 0xFFFF } % 360f
-fun initials(name: String) = name.split(' ').filter { it.isNotEmpty() }.take(2).joinToString("") { it.take(1) }.uppercase()
+fun initials(name: String) = name.split(' ').filter { it.isNotEmpty() }.take(2).joinToString("") { it.firstSign() }.uppercase()
 
 @Composable
 private fun Tile(seed: String, name: String, modifier: Modifier, grey: Boolean) {
@@ -196,7 +202,7 @@ fun waitText(reason: String): String = when (reason) {
 fun number(v: Number): String = NumberFormat.getIntegerInstance(Texts.locale).format(v)
 fun hours(h: Double): String = if (h >= 100) number(h) else String.format(Texts.locale, "%.1f", h)
 /** The hours that count live, with the decimals chosen on the PC. */
-fun exactHours(h: Double, decimals: Int = 2): String = String.format(Texts.locale, "%,.${decimals}f h", h)
+fun exactHours(h: Double, decimals: Int = 2): String = String.format(Texts.locale, "%,.${decimals}f h", h).whole()
 /** The big number of this very moment and the line below it for everything finer than a second. */
 fun exactTotal(r: Rank, read: Long, now: Long): Pair<String, String> {
     if (r.decimals <= RankDigits.PLAIN) return exactHours(r.live(read, now), r.decimals) to ""
@@ -206,16 +212,16 @@ fun exactTotal(r: Rank, read: Long, now: Long): Pair<String, String> {
     return "${number(s.hours)} h · ${s.clock}" to s.small
 }
 /** "3 days", or hours and minutes when it is less than one. */
-fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
+fun span(days: Double): String = if (days >= 1) t("d_days_n", number(ceil(days).toLong())) else (days * 1440).toInt().let { m -> if (m >= 60) "${m / 60} h ${m % 60} min".whole() else "$m min" }
 /** How long something lasted, in seconds: "41 s", "13 min", "2 h 5 min". */
 fun lasted(seconds: Long): String = when {
     seconds < 60 -> "$seconds s"
     seconds < 3600 -> "${seconds / 60} min"
-    seconds < 86400 -> "${seconds / 3600} h ${seconds / 60 % 60} min"
+    seconds < 86400 -> "${seconds / 3600} h ${seconds / 60 % 60} min".whole()
     else -> t("d_days_n", seconds / 86400) + " ${seconds / 3600 % 24} h"
 }
 /** Minutes as "26 h 6 min", never in days: such numbers are compared with each other. */
-fun hoursMinutes(minutes: Int): String = if (minutes < 60) "$minutes min" else "${number(minutes / 60)} h ${minutes % 60} min"
+fun hoursMinutes(minutes: Int): String = if (minutes < 60) "$minutes min" else "${number(minutes / 60)} h ${minutes % 60} min".whole()
 /** Today only the time. */
 fun recent(unix: Long): String = if (day(unix) == day(System.currentTimeMillis() / 1000)) clock(unix) else moment(unix)
 /** A time the PC names in seconds, as the phone writes dates. */
@@ -240,3 +246,8 @@ fun gameLine(g: Game): String = listOfNotNull(
     if (g.achTotal > 0) t("ach_of", g.achUnlocked, g.achTotal) else null,
     g.detail.ifEmpty { null },
 ).joinToString(" · ")
+
+/** The word on a button or a tab: with very large writing it gets a little smaller, before it would be cut off. */
+@Composable
+fun OneLine(text: String, style: TextStyle = LocalTextStyle.current) =
+    Text(text, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = TextAutoSize.StepBased(style.fontSize * 0.5f, style.fontSize, 0.5.sp))

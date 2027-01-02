@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -83,6 +84,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.rheinwolf.steamidle.remote.AppModel
@@ -315,9 +317,11 @@ private fun TimeCard(r: YearReview) {
     Canvas(Modifier.fillMaxWidth().aspectRatio(1f)) {
         val left = 40.dp.toPx(); val step = (size.width - left) / 31; val row = size.height / 13; val ring = step * 0.4f
         for (d in listOf(1, 5, 10, 15, 20, 25, 31)) write(measure, "$d", Offset(left + (d - 0.5f) * step, row * 0.4f), word.copy(color = Faded, fontSize = 10.sp))
+        // with very large writing the names would lie on each other and on the first days: then they take the room there is
+        val fit = names.map { measure.measure(it, word, maxLines = 1).size }.minOf { minOf((left - 4.dp.toPx()) / it.width, row * 1.25f / it.height) }.coerceAtMost(1f)
         for (month in 1..12) {
             val y = row * (month + 0.5f)
-            val laid = measure.measure(names[month - 1], word.copy(color = Ink), maxLines = 1)
+            val laid = measure.measure(names[month - 1], word.copy(color = Ink, fontSize = word.fontSize * fit, lineHeight = TextUnit.Unspecified), maxLines = 1)
             drawText(laid, topLeft = Offset(0f, y - laid.size.height / 2))
             for (d in 1..Day.length(r.year, month)) {
                 val day = Day(r.year, month, d); val c = Offset(left + (d - 0.5f) * step, y)
@@ -328,9 +332,9 @@ private fun TimeCard(r: YearReview) {
         }
     }
     val mark = Modifier.size(12.dp)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
         Canvas(mark) { drawLine(Ink.copy(alpha = 0.4f), Offset(size.width * 0.3f, size.height * 0.7f), Offset(size.width * 0.7f, size.height * 0.3f), 1.dp.toPx()) }
-        Small(t("rv_card_none"), Modifier.weight(1f))
+        Small(t("rv_card_none")); Spacer(Modifier.weight(1f))
         Small(t("rv_card_less"))
         for (share in listOf(0.03f, 0.25f, 0.6f, 1f)) Canvas(mark) { hole(center, size.width * 0.4f, share) }
         Small(t("rv_card_more"))

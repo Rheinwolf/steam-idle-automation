@@ -4,6 +4,12 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.3] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+- **Tesztek:** +5 (`tests/test_break_it.py`)
+
 ## [4.0.2] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

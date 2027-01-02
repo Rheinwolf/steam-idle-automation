@@ -410,3 +410,4 @@ Minden verzió, és amit hozott. A részletek a [változásnaplóban](CHANGELOG.
 | 4.0.0 | Élő csomó az áttekintésen és új alkalmazásikon | ✅ |
 | 4.0.1 | Hiányzó kártyák megvétele: fejezd be a megkezdett szetteket, és nézd meg, mit ad a Steam-szintedhez | ✅ |
 | 4.0.2 | A mobilalkalmazás jelzi az új verziókat | ✅ |
+| 4.0.3 | A telefon elforgatásakor többé semmi sem vész el | ✅ |

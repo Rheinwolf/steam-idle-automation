@@ -196,7 +196,7 @@ fun PartyPage(m: AppModel, padding: PaddingValues) {
                                 all.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                                 else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                             },
-                        ) { Text(t("pty_form_${x.name.lowercase()}"), maxLines = 1) }
+                        ) { OneLine(t("pty_form_${x.name.lowercase()}")) }
                     }
                 }
                 Button({ scope.launch { share(context, image, "steam-${goal.hours.toLong()}-h.png", t("pty_title", goalText(goal))) } }, shapes = ButtonDefaults.shapes()) {

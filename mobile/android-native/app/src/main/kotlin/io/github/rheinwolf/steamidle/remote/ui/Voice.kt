@@ -51,6 +51,7 @@ import io.github.rheinwolf.steamidle.remote.core.Heard
 import io.github.rheinwolf.steamidle.remote.core.Order
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Voice
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
@@ -97,7 +98,7 @@ fun VoicePage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         }
         item {
             OutlinedTextField(
-                typed, { typed = it.take(200) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), label = { Text(t("vo_type")) }, singleLine = true, shape = MaterialTheme.shapes.large,
+                typed, { typed = it.short(200) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), label = { Text(t("vo_type")) }, singleLine = true, shape = MaterialTheme.shapes.large,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { ask(typed) }),
                 trailingIcon = if (typed.isBlank()) null else ({ IconButton({ ask(typed) }, shapes = IconButtonDefaults.shapes()) { Sym(R.drawable.ic_send, label = t("vo_type")) } }),
             )

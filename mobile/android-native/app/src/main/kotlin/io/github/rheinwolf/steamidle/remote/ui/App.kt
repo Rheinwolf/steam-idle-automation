@@ -59,6 +59,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -240,7 +241,11 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                 if (page !in alone && page !is Page.Talk) ShortNavigationBar {
                     tabs.forEach { tab ->
                         val on = tab.page == stack.first()
-                        ShortNavigationBarItem(on, { stack.clear(); stack.add(tab.page) }, { Sym(if (on) tab.chosen else tab.icon) }, { Text(t(tab.title), maxLines = 1, overflow = TextOverflow.Ellipsis) })
+                        ShortNavigationBarItem(on, { stack.clear(); stack.add(tab.page) }, { Sym(if (on) tab.chosen else tab.icon) }, {
+                            // As Android's own bars do: past 1.2 the names of the tabs stop growing, so that all four stay whole and equal.
+                            val own = LocalTextStyle.current; val grown = LocalDensity.current.fontScale
+                            OneLine(t(tab.title), own.copy(fontSize = own.fontSize * (1.2f / grown).coerceAtMost(1f), letterSpacing = 0.sp))
+                        })
                     }
                 }
             },

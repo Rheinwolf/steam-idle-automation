@@ -4,6 +4,12 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.3] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
+- **Test:** +5 (`tests/test_break_it.py`)
+
 ## [4.0.2] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Fixed – Turning the phone no longer loses anything
+- **Android, turning and unfolding:** turning the phone, unfolding it, a larger font or dark mode threw you back to the first page and wiped what you had typed. Now page and text stay.
+- **Names with emojis stay whole:** long names are cut between two emojis, no longer through one, and a family no longer falls apart. Tapping “Connect” twice pairs only once.
+- **Easy to read on Android:** with very large writing the tabs and switches fit, the clock stays visible in dark mode, and times keep their order in Arabic and Urdu.
+- **Desktop app:** in a narrow window some buttons in the settings were cut off at the edge, now they move to the next line. Without a chosen Steam account the setup assistant shows a dash instead of a gap.
+
 ## [4.0.2] – 2027-01-02
 
 ### Added – The phone app tells you about new versions

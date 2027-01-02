@@ -98,12 +98,12 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                 ) {
                     Sym(if (row.running) R.drawable.ic_stop else R.drawable.ic_play_arrow)
                     Spacer(Modifier.width(8.dp))
-                    Text(t(if (row.running) "stop" else "start"), style = MaterialTheme.typography.titleMedium)
+                    OneLine(t(if (row.running) "stop" else "start"), MaterialTheme.typography.titleMedium)
                 }
                 if (!m.demo) FilledTonalButton({ links.openUri(store) }, modifier = Modifier.weight(1f).height(h), shapes = ButtonDefaults.shapesFor(h)) {
                     Sym(R.drawable.ic_shopping_cart)
                     Spacer(Modifier.width(8.dp))
-                    Text(t("d_store"), style = MaterialTheme.typography.titleMedium)
+                    OneLine(t("d_store"), MaterialTheme.typography.titleMedium)
                 }
             }
         }
@@ -113,7 +113,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
                     FillCover(row, Modifier.width(104.dp).height(156.dp).clip(MaterialTheme.shapes.large))
                     Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.Bottom) {
-                            Text(hours(row.hours ?: 0.0), style = figure(44))
+                            Box(Modifier.weight(1f, fill = false)) { OneLine(hours(row.hours ?: 0.0), figure(44)) }
                             Text(" h", style = MaterialTheme.typography.titleLarge)
                         }
                         LinearWavyProgressIndicator({ row.progress }, Modifier.fillMaxWidth(), color = c.primary, trackColor = c.onPrimaryContainer.copy(alpha = 0.16f))

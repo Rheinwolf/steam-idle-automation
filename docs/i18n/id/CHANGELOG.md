@@ -8,6 +8,14 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Diperbaiki – Memutar ponsel tidak lagi menghilangkan apa pun
+- **Android, memutar dan membuka lipatan:** memutar atau membuka lipatan ponsel, memperbesar huruf, atau menyalakan mode gelap mengembalikan Anda ke halaman pertama dan menghapus ketikan. Sekarang halaman dan teks tetap ada.
+- **Nama dengan emoji tetap utuh:** nama panjang dipotong di antara dua emoji, tidak lagi di tengahnya, dan keluarga tidak tercerai-berai. Mengetuk “Hubungkan” dua kali hanya memasangkan sekali.
+- **Mudah dibaca di Android:** dengan huruf sangat besar, tab dan tombol pilihan tetap muat, jam terlihat dalam mode gelap, dan waktu tetap berurutan dalam bahasa Arab dan Urdu.
+- **Aplikasi desktop:** di jendela sempit beberapa tombol pengaturan terpotong di tepi, sekarang pindah ke baris berikutnya. Tanpa akun Steam yang dipilih, asisten penyiapan menampilkan tanda pisah, bukan ruang kosong.
+
 ## [4.0.2] – 2027-01-02
 
 ### Ditambahkan – Aplikasi ponsel memberi tahu versi baru

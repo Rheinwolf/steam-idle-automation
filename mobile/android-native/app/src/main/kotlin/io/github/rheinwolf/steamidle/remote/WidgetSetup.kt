@@ -16,6 +16,7 @@ import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.WidgetLook
 import io.github.rheinwolf.steamidle.remote.ui.AppTheme
+import io.github.rheinwolf.steamidle.remote.ui.BarsLike
 import io.github.rheinwolf.steamidle.remote.ui.WidgetPage
 import io.github.rheinwolf.steamidle.remote.watch.Widgets
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +42,7 @@ class WidgetSetup : ComponentActivity() {
         setContent {
             val n = now ?: return@setContent
             val dark = when (n.prefs.scheme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
+            BarsLike(dark)
             AppTheme(dark, wallpaper = n.prefs.wallpaper) {
                 WidgetPage(id, n.look, n.pcs, ::finish) { look ->
                     now = Now(n.prefs, n.pcs, look)

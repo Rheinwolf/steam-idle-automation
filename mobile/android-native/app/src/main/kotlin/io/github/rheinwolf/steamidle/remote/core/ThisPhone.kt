@@ -3,6 +3,7 @@ package io.github.rheinwolf.steamidle.remote.core
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import java.text.BreakIterator
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
@@ -56,7 +57,7 @@ object ThisPhone {
         return if (own) model else clean("$maker $model")
     }
 
-    fun clean(text: String) = text.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim().take(LIMIT).trim()
+    fun clean(text: String) = text.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim().short(LIMIT).trim()
 
     fun model(number: String, device: String): String {
         val listed = runCatching { app?.assets?.open("phones.txt")?.bufferedReader()?.useLines { find(it, number, device) } }.getOrNull()
@@ -77,3 +78,13 @@ object ThisPhone {
         p.inputStream.bufferedReader().use { it.readText() }.trim().ifEmpty { null }
     }.getOrNull()
 }
+
+/** At most [limit] long, and never with half an emoji at the end: one family is eleven characters to Kotlin. */
+fun String.short(limit: Int): String {
+    if (length <= limit) return this
+    val signs = BreakIterator.getCharacterInstance().also { it.setText(this) }
+    return substring(0, if (signs.isBoundary(limit)) limit else signs.preceding(limit).coerceAtLeast(0))
+}
+
+/** The first thing the eye reads as one sign, a whole emoji too. */
+fun String.firstSign(): String = if (isEmpty()) "" else substring(0, BreakIterator.getCharacterInstance().also { it.setText(this) }.next())

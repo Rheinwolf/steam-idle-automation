@@ -8,6 +8,14 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Corrigé – Tourner le téléphone ne fait plus rien perdre
+- **Android, rotation et pliage :** tourner ou déplier le téléphone, agrandir la police ou passer en mode sombre ramenait à la première page et effaçait le texte saisi. La page et le texte restent maintenant en place.
+- **Les noms avec des émojis restent entiers :** les noms longs sont coupés entre deux émojis, plus au milieu, et les familles ne se séparent plus. Toucher deux fois « Connecter » n’associe qu’une seule fois.
+- **Bien lisible sur Android :** avec une très grande police, les onglets et les sélecteurs tiennent, l’heure reste visible en mode sombre et les durées gardent leur ordre en arabe et en ourdou.
+- **Application de bureau :** dans une fenêtre étroite, certains boutons des réglages étaient coupés au bord, ils passent maintenant à la ligne. Sans compte Steam choisi, l’assistant de configuration affiche un tiret au lieu d’un vide.
+
 ## [4.0.2] – 2027-01-02
 
 ### Nouveau – L’app mobile signale les nouvelles versions

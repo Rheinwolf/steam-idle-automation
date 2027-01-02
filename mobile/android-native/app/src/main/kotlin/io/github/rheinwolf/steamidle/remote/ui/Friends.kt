@@ -117,10 +117,10 @@ fun FriendsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                 Search(words, t("fc_search")) { words = it }
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                     ToggleButton(!games, { view = FriendAsk.FRIENDS }, Modifier.weight(1f), shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        Text(t("fc_view_friends"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        OneLine(t("fc_view_friends"))
                     }
                     ToggleButton(games, { view = FriendAsk.GAMES }, Modifier.weight(1f), shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        Text(t("fc_view_games"), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        OneLine(t("fc_view_games"))
                     }
                 }
                 Measures(p, { by = it }, if (games) ({ both = it }) else null)

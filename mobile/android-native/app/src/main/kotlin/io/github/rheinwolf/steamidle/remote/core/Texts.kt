@@ -70,3 +70,12 @@ object Texts {
 }
 
 fun t(key: String, vararg args: Any?): String = Texts.get(key, args)
+
+private val rightToLeft = setOf("ar", "fa", "ur", "he", "iw")
+
+/** Is the language written from right to left? */
+val Texts.mirrored: Boolean get() = locale.language in rightToLeft
+
+/** Keeps "2 d 3 h" in its order inside Arabic, Persian and Urdu, where it reads "d 3 h 2" otherwise. */
+fun String.whole(): String =
+    if (isEmpty() || !Texts.mirrored) this else "\u2066$this\u2069"

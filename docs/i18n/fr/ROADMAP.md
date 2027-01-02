@@ -410,3 +410,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 4.0.0 | Un nœud vivant dans la vue d’ensemble et une nouvelle icône | ✅ |
 | 4.0.1 | Acheter les cartes manquantes : terminer les séries commencées et voir ce que cela apporte au niveau Steam | ✅ |
 | 4.0.2 | L’app mobile signale les nouvelles versions | ✅ |
+| 4.0.3 | Tourner le téléphone ne fait plus rien perdre | ✅ |

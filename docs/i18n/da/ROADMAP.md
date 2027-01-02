@@ -410,3 +410,4 @@ Hver version med det, den bragte. Detaljerne står i [ændringsloggen](CHANGELOG
 | 4.0.0 | En levende knude på oversigten og et nyt appikon | ✅ |
 | 4.0.1 | Køb manglende kort: gør påbegyndte sæt færdige, og se, hvad det giver til dit Steam-niveau | ✅ |
 | 4.0.2 | Mobilappen fortæller om nye versioner | ✅ |
+| 4.0.3 | Intet går længere tabt, når du drejer telefonen | ✅ |

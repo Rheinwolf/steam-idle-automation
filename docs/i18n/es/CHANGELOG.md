@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Corregido – Al girar el móvil ya no se pierde nada
+- **Android, girar y desplegar:** girar o desplegar el móvil, agrandar la letra o activar el modo oscuro te devolvía a la primera página y borraba lo escrito. Ahora la página y el texto se quedan.
+- **Los nombres con emojis siguen enteros:** los nombres largos se cortan entre dos emojis, ya no por la mitad, y las familias no se separan. Tocar dos veces «Conectar» empareja una sola vez.
+- **Fácil de leer en Android:** con letra muy grande caben las pestañas y los selectores, la hora se ve en modo oscuro y los tiempos mantienen su orden en árabe y urdu.
+- **Aplicación de escritorio:** en una ventana estrecha algunos botones de los ajustes quedaban cortados en el borde, ahora pasan a la línea siguiente. Sin cuenta de Steam elegida, el asistente muestra una raya en lugar de un hueco.
+
 ## [4.0.2] – 2027-01-02
 
 ### Nuevo – La app del móvil avisa de versiones nuevas

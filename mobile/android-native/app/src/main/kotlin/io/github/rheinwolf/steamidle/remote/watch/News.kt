@@ -15,6 +15,7 @@ import io.github.rheinwolf.steamidle.remote.core.RoadError
 import io.github.rheinwolf.steamidle.remote.core.SignedOut
 import io.github.rheinwolf.steamidle.remote.core.Store
 import io.github.rheinwolf.steamidle.remote.core.Watch
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -32,7 +33,7 @@ data class Letter(val chat: String, val title: String, val text: String) {
             else -> news.groupBy { it.chat }.filterKeys { it in s.chats }.map { (chat, all) ->
                 val msg = all.last().msg
                 val from = listOf(s.title(msg.from), if (chat == msg.from) "" else s.title(chat)).filter { it.isNotEmpty() }.joinToString(" · ")
-                if (note == "full" && !msg.secret) Letter(chat, from, msg.text.take(200))
+                if (note == "full" && !msg.secret) Letter(chat, from, msg.text.short(200))
                 else Letter(chat, t("ch_title"), if (all.size > 1) "$from: ${t("ch_note_many", all.size)}" else t("ch_note_from", from))
             }
         }

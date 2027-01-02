@@ -1571,6 +1571,7 @@ final class AppModel {
     @discardableResult
     func pair(_ target: PairTarget?) async -> Bool {
         guard var target else { pairError = t("err_link"); return false }
+        if pairBusy { return false } // a second tap in the same moment: one try is enough
         pairBusy = true; pairError = ""; pairConfirmFp = ""; pairConfirmTarget = nil
         defer { pairBusy = false }
         do {
