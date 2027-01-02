@@ -4,6 +4,14 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.0] – 2027-01-02
+
+### Adăugat – Nod viu în prezentarea generală
+- **O privire arată ce rulează:** fiecare joc care rulează este un punct de lumină ce călătorește pe firele de oțel, portocaliu pentru ore și albastru pentru realizări. Un punct verde este pe drum cât timp se adaugă pachete gratuite. Cât timp rulează ceva, nodul însuși se leagănă în spațiu; dacă nu rulează nimic, stă nemișcat ca oțelul rece și nu consumă putere de calcul.
+- **Noutățile vin ca lumină:** fiecare realizare nouă trimite un inel de lumină albastru prin tot nodul, fiecare pachet gratuit nou unul verde.
+- **Tu alegi:** în setări, la „Design”, nodul se poate mișca, poate sta pe loc sau poate fi oprit. Într-o fereastră mică se mută în caseta „Rulează acum”, așa că lista nu pierde niciun rând.
+- **Teste:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

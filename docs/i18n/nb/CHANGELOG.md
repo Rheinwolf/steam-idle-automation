@@ -8,6 +8,11 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Lagt til – Nytt appikon
+- **Nytt appikon:** knuten fra banneret er nå ikonet for programmet på PC-en og for begge telefonappene.
+
 ## [3.9.9] – 2027-01-02
 
 ### Rettet – Bare én liveaktivitet per PC på iPhone

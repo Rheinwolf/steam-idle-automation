@@ -163,6 +163,9 @@ class ListDelegate(TableItemDelegate):
         return width + 9
 
 
+PICTURE_GAP, PICTURE_TEXT = 5, 120     # around the picture of a card, and what its words keep
+
+
 class StatCard(SimpleCardWidget):
     def __init__(self, title: str, parent=None) -> None:
         super().__init__(parent)
@@ -176,6 +179,24 @@ class StatCard(SimpleCardWidget):
             lay.addWidget(w)
         self.sub.hide()
         self.low = False
+        self.picture: Optional[QWidget] = None
+
+    def set_picture(self, picture: Optional[QWidget]) -> None:
+        """A square picture at the far end of the card. It takes no height of its own."""
+        self.picture = picture
+        self._place_picture()
+
+    def resizeEvent(self, e) -> None:  # noqa: N802
+        super().resizeEvent(e)
+        self._place_picture()
+
+    def _place_picture(self) -> None:
+        if self.picture is None:
+            return
+        side = max(0, min(self.height() - 2 * PICTURE_GAP, self.width() - PICTURE_TEXT))
+        self.picture.set_side(side)
+        left = self.isLeftToRight()
+        self.picture.move(self.width() - side - 2 * PICTURE_GAP if left else 2 * PICTURE_GAP, (self.height() - side) // 2)
 
     def set_low(self, low: bool) -> None:
         """Without the second line and with a smaller number, for a low window."""

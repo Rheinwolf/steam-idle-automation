@@ -45,6 +45,12 @@ Możesz w każdej chwili zamknąć okno. Uruchomione gry zatrzymają się czysto
 
 Szczegóły każdego pola: [Spis ustawień](pl-Settings-Reference).
 
+## Żywy węzeł na przeglądzie (4.0.0)
+
+- **Jedno spojrzenie mówi, co działa:** każda uruchomiona gra to punkt światła wędrujący po stalowych drutach, pomarańczowy dla godzin i niebieski dla osiągnięć. Zielony punkt jest w drodze, gdy dodawane są darmowe pakiety. Dopóki coś działa, sam węzeł kołysze się w przestrzeni; gdy nic nie działa, stoi nieruchomo jak zimna stal i nie zużywa mocy obliczeniowej.
+- **Nowości jako światło:** każde nowe osiągnięcie wysyła przez cały węzeł niebieski pierścień światła, każdy nowy darmowy pakiet zielony.
+- **Wybór należy do ciebie:** w ustawieniach w części „Motyw” węzeł może się poruszać, stać w miejscu albo być wyłączony. W małym oknie przenosi się na kafelek „Działa teraz”, więc lista nie traci żadnego wiersza.
+
 ## Nowe okno działa płynnie (2.0.7)
 
 - **Motywy i strony:** nowy motyw nie zamraża już okna. To, co widzisz, zmienia się od razu, reszta podąża za tym. Strony i menu otwierają się bez wolnej animacji, a duże grupy ustawień budują się stopniowo.

@@ -8,6 +8,11 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Added – New app icon
+- **New app icon:** the knot from the banner is now the icon of the program on the PC and of both phone apps.
+
 ## [3.9.9] – 2027-01-02
 
 ### Fixed – Only one Live Activity per PC on the iPhone

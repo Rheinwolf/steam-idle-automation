@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.0.0] – 2027-01-02
+
+### Added – Living knot on the overview
+- **One look tells what runs:** every running game is a point of light that travels along the steel wires, orange for hours and blue for achievements. A green point is on its way while free packages are being added. While anything runs, the knot itself sways in space; with nothing running it stands still as cold steel and uses no computing power.
+- **News as light:** every new achievement sends a blue ring of light once through the whole knot, every new free package a green one.
+- **Your choice:** in the settings under “Design” the knot can move, stand still or be switched off. In a small window it moves into the tile “Running now”, so the list loses no row.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

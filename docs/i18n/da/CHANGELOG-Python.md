@@ -4,6 +4,14 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.0] – 2027-01-02
+
+### Tilføjet – Levende knude på oversigten
+- **Ét blik viser, hvad der kører:** hvert spil i gang er et lyspunkt, der vandrer langs ståltrådene, orange for timer og blåt for præstationer. Et grønt punkt er på vej, mens gratispakker bliver tilføjet. Så længe noget kører, gynger selve knuden i rummet; kører intet, står den stille som koldt stål og bruger ingen regnekraft.
+- **Nyt som lys:** hver ny præstation sender en blå lysring gennem hele knuden, hver ny gratispakke en grøn.
+- **Du vælger:** i indstillingerne under „Design“ kan knuden bevæge sig, stå stille eller være slået fra. I et lille vindue rykker den ind i feltet „Kører nu“, så listen ikke mister en eneste række.
+- **Test:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

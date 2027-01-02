@@ -8,6 +8,11 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Ditambah – Ikon aplikasi baharu
+- **Ikon aplikasi baharu:** simpulan daripada sepanduk kini menjadi ikon program pada PC dan kedua-dua aplikasi telefon.
+
 ## [3.9.9] – 2027-01-02
 
 ### Dibaiki – Hanya satu Aktiviti Terus bagi setiap PC pada iPhone

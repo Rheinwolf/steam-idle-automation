@@ -45,6 +45,12 @@ Puoi chiudere la finestra quando vuoi. I giochi in corso si fermano in modo puli
 
 Dettagli di ogni campo: [Riferimento impostazioni](it-Settings-Reference).
 
+## Nodo vivo nella panoramica (4.0.0)
+
+- **Uno sguardo dice che cosa è in corso:** ogni gioco attivo è un punto di luce che viaggia lungo i fili d’acciaio, arancione per le ore e blu per gli obiettivi. Un punto verde è in viaggio mentre si aggiungono pacchetti gratuiti. Finché qualcosa è in corso, il nodo stesso ondeggia nello spazio; altrimenti resta fermo, acciaio freddo, e non usa potenza di calcolo.
+- **Le novità come luce:** ogni nuovo obiettivo manda un anello di luce blu attraverso tutto il nodo, ogni nuovo pacchetto gratuito uno verde.
+- **Scegli tu:** nelle impostazioni, sotto “Design”, il nodo può muoversi, stare fermo o essere disattivato. In una finestra piccola passa nel riquadro “In corso ora”, così l’elenco non perde nessuna riga.
+
 ## La nuova finestra è fluida (2.0.7)
 
 - **Temi e pagine:** un nuovo tema non blocca più la finestra. Ciò che vedi cambia subito, il resto segue. Pagine e menu si aprono senza animazioni lente, e i gruppi grandi di impostazioni si formano poco a poco.

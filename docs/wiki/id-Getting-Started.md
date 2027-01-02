@@ -45,6 +45,12 @@ Kamu bisa menutup jendela kapan saja. Game yang berjalan berhenti dengan rapi, d
 
 Rincian setiap kolom: [Referensi pengaturan](id-Settings-Reference).
 
+## Simpul hidup di ikhtisar (4.0.0)
+
+- **Sekali lihat langsung tahu apa yang berjalan:** setiap game yang berjalan adalah titik cahaya yang menyusuri kawat baja, oranye untuk jam main dan biru untuk pencapaian. Titik hijau ikut bergerak selama paket gratis ditambahkan. Selama ada yang berjalan, simpulnya sendiri berayun di ruang; jika tidak ada, ia diam seperti baja dingin dan tidak memakai daya komputasi.
+- **Kabar baru sebagai cahaya:** setiap pencapaian baru mengirim cincin cahaya biru melewati seluruh simpul, setiap paket gratis baru cincin hijau.
+- **Terserah kamu:** di setelan bagian “Desain”, simpul bisa bergerak, diam, atau dimatikan. Di jendela kecil ia pindah ke kotak “Sedang berjalan”, jadi daftar tidak kehilangan satu baris pun.
+
 ## Jendela baru berjalan mulus (2.0.7)
 
 - **Desain dan halaman:** desain baru tidak lagi membekukan jendela. Yang kamu lihat langsung berubah, sisanya menyusul. Halaman dan menu terbuka tanpa animasi lambat, dan kelompok pengaturan yang besar tersusun sedikit demi sedikit.

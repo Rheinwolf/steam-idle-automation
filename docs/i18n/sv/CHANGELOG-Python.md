@@ -4,6 +4,14 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [4.0.0] – 2027-01-02
+
+### Tillagt – Levande knut på översikten
+- **En blick visar vad som körs:** varje spel som körs är en ljuspunkt som vandrar längs ståltrådarna, orange för timmar och blå för prestationer. En grön punkt är på väg medan gratispaket läggs till. Så länge något körs gungar själva knuten i rummet; körs inget står den still som kallt stål och kostar ingen datorkraft.
+- **Nyheter som ljus:** varje ny prestation skickar en blå ljusring genom hela knuten, varje nytt gratispaket en grön.
+- **Du väljer:** i inställningarna under ”Design” kan knuten röra sig, stå still eller vara avstängd. I ett litet fönster flyttar den in i rutan ”Körs nu”, så listan förlorar ingen rad.
+- **Tester:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

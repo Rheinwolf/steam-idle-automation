@@ -407,3 +407,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.9.7 | Novo idioma: bokmål norueguês | ✅ |
 | 3.9.8 | Comprar cartas que faltam: o PC lê os preços de todos os conjuntos | ✅ |
 | 3.9.9 | Só uma Atividade ao Vivo por PC no iPhone | ✅ |
+| 4.0.0 | Um nó vivo na visão geral e um novo ícone | ✅ |

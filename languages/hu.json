@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Hol fusson",
       "qt_glow_where_hint": "Színes fény, amely körbejár a kereten",
       "qt_glow_width": "Vonalszélesség (képpont)",
-      "qt_glow_window": "Ablak"
+      "qt_glow_window": "Ablak",
+      "qt_knot": "Élő csomó az áttekintésen",
+      "qt_knot_hint": "Amíg fut valami, ringatózik. A narancssárga pontok az óragyűjtő játékok, a kékek a teljesítményeket oldják fel, a zöld ingyenes csomagokat ad hozzá. Minden új teljesítmény vagy csomag fénygyűrűt küld végig rajta.",
+      "qt_knot_alive": "Mozog",
+      "qt_knot_still": "Izzik, de áll",
+      "qt_knot_off": "Ki",
+      "knot_tip_play": "Narancs = órák, futó játékok: {n}",
+      "knot_tip_ach": "Kék = teljesítmények, futó játékok: {n}",
+      "knot_tip_free": "Zöld = ingyenes csomagok hozzáadása folyik",
+      "knot_tip_cold": "Hideg acél: most semmi sem fut",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "{n} játékkal akarsz egyszerre játszani, játék nélkül.\nBiztos, hogy ÉN vagyok a probléma?"
     },
     "qt_layout": {
       "nav_games": "Játékok",

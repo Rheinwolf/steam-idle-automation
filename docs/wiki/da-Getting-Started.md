@@ -45,6 +45,12 @@ Du kan lukke vinduet når som helst. Kørende spil stopper rent, og næste start
 
 Detaljer om hvert felt: [Indstillingsoversigt](da-Settings-Reference).
 
+## Levende knude på oversigten (4.0.0)
+
+- **Ét blik viser, hvad der kører:** hvert spil i gang er et lyspunkt, der vandrer langs ståltrådene, orange for timer og blåt for præstationer. Et grønt punkt er på vej, mens gratispakker bliver tilføjet. Så længe noget kører, gynger selve knuden i rummet; kører intet, står den stille som koldt stål og bruger ingen regnekraft.
+- **Nyt som lys:** hver ny præstation sender en blå lysring gennem hele knuden, hver ny gratispakke en grøn.
+- **Du vælger:** i indstillingerne under „Design“ kan knuden bevæge sig, stå stille eller være slået fra. I et lille vindue rykker den ind i feltet „Kører nu“, så listen ikke mister en eneste række.
+
 ## Det nye vindue kører jævnt (2.0.7)
 
 - **Designs og sider:** Et nyt design får ikke længere vinduet til at fryse. Det, du ser, skifter straks, resten følger efter. Sider og menuer åbner uden en langsom animation, og store grupper af indstillinger bygges op lidt efter lidt.

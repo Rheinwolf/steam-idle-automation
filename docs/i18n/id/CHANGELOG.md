@@ -8,6 +8,11 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Ditambahkan – Ikon aplikasi baru
+- **Ikon aplikasi baru:** simpul dari banner kini menjadi ikon program di PC dan kedua aplikasi ponsel.
+
 ## [3.9.9] – 2027-01-02
 
 ### Diperbaiki – Hanya satu Aktivitas Langsung per PC di iPhone

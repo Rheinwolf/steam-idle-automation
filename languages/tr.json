@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Nerede dönsün",
       "qt_glow_where_hint": "Çerçevenin etrafında dolaşan renkli bir ışık",
       "qt_glow_width": "Çizgi genişliği (piksel)",
-      "qt_glow_window": "Pencere"
+      "qt_glow_window": "Pencere",
+      "qt_knot": "Genel bakışta canlı düğüm",
+      "qt_knot_hint": "Bir şey çalıştığı sürece salınır. Turuncu noktalar saat kazanan oyunlar, maviler başarım açanlar, yeşil ise ücretsiz paketleri ekler. Her yeni başarım ya da paket içinden bir ışık halkası geçirir.",
+      "qt_knot_alive": "Hareket eder",
+      "qt_knot_still": "Parlar ama yerinde durur",
+      "qt_knot_off": "Kapalı",
+      "knot_tip_play": "Turuncu = saat, çalışan oyun: {n}",
+      "knot_tip_ach": "Mavi = başarımlar, çalışan oyun: {n}",
+      "knot_tip_free": "Yeşil = ücretsiz paketler ekleniyor",
+      "knot_tip_cold": "Soğuk çelik: şu an hiçbir şey çalışmıyor",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Aynı anda {n} oyunu, oynamadan oynamak istiyorsun.\nSorunun BEN olduğuma emin misin?"
     },
     "qt_layout": {
       "nav_games": "Oyunlar",

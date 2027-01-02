@@ -45,6 +45,12 @@ Du kan lukke vinduet når som helst. Spill som kjører, stopper pent, og neste s
 
 Detaljer om hvert felt: [Oversikt over innstillingene](nb-Settings-Reference).
 
+## Levende knute på oversikten (4.0.0)
+
+- **Ett blikk viser hva som kjører:** hvert spill som kjører, er et lyspunkt som vandrer langs ståltrådene, oransje for timer og blått for prestasjoner. Et grønt punkt er på vei mens gratispakker legges til. Så lenge noe kjører, gynger selve knuten i rommet; kjører ingenting, står den stille som kaldt stål og bruker ingen regnekraft.
+- **Nytt som lys:** hver ny prestasjon sender en blå lysring gjennom hele knuten, hver ny gratispakke en grønn.
+- **Du velger:** i innstillingene under «Design» kan knuten bevege seg, stå stille eller være slått av. I et lite vindu flytter den inn i flisen «Kjører nå», så listen ikke mister en eneste rad.
+
 ## Det nye vinduet går jevnt (2.0.7)
 
 - **Design og sider:** et nytt design fryser ikke lenger vinduet. Det du ser, endres med en gang, resten følger etter. Sider og menyer åpnes uten en langsom animasjon, og store grupper med innstillinger bygges opp bit for bit.

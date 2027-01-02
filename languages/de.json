@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Wo er läuft",
       "qt_glow_where_hint": "Ein farbiges Licht, das um den Rahmen wandert",
       "qt_glow_width": "Linienbreite (Pixel)",
-      "qt_glow_window": "Fenster"
+      "qt_glow_window": "Fenster",
+      "qt_knot": "Lebendiger Knoten auf der Übersicht",
+      "qt_knot_hint": "Solange etwas läuft, wiegt er sich. Orange Punkte sind Spiele für Stunden, blaue für Achievements, der grüne holt Gratis-Pakete. Jedes neue Achievement oder Paket schickt einen Ring aus Licht hindurch.",
+      "qt_knot_alive": "Bewegt sich",
+      "qt_knot_still": "Glüht, steht aber still",
+      "qt_knot_off": "Aus",
+      "knot_tip_play": "Orange = Stunden, laufende Spiele: {n}",
+      "knot_tip_ach": "Blau = Achievements, laufende Spiele: {n}",
+      "knot_tip_free": "Grün = Gratis-Pakete werden hinzugefügt",
+      "knot_tip_cold": "Kalter Stahl: Gerade läuft nichts",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Du willst {n} Spiele gleichzeitig spielen, ohne zu spielen.\nBist du sicher, dass ICH das Problem bin?"
     },
     "qt_layout": {
       "nav_games": "Spiele",

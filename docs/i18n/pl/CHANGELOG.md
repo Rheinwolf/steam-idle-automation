@@ -8,6 +8,11 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Nowość – Nowa ikona aplikacji
+- **Nowa ikona aplikacji:** węzeł z banera jest teraz ikoną programu na komputerze i obu aplikacji na telefon.
+
 ## [3.9.9] – 2027-01-02
 
 ### Naprawiono – Tylko jedna aktywność na żywo na komputer na iPhonie

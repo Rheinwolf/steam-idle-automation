@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Onde ela corre",
       "qt_glow_where_hint": "Uma luz colorida que percorre a moldura",
       "qt_glow_width": "Largura da linha (píxeis)",
-      "qt_glow_window": "Janela"
+      "qt_glow_window": "Janela",
+      "qt_knot": "Nó vivo na vista geral",
+      "qt_knot_hint": "Balança enquanto algo estiver a correr. Os pontos laranja são jogos para horas, os azuis para proezas e o verde adiciona pacotes grátis. Cada nova proeza ou pacote envia um anel de luz através dele.",
+      "qt_knot_alive": "Move-se",
+      "qt_knot_still": "Brilha, mas fica parado",
+      "qt_knot_off": "Desligada",
+      "knot_tip_play": "Laranja = horas, jogos a correr: {n}",
+      "knot_tip_ach": "Azul = proezas, jogos a correr: {n}",
+      "knot_tip_free": "Verde = a adicionar pacotes grátis",
+      "knot_tip_cold": "Aço frio: nada está a correr",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Queres jogar {n} jogos ao mesmo tempo sem jogar.\nTens a certeza de que o problema sou EU?"
     },
     "qt_layout": {
       "nav_games": "Jogos",

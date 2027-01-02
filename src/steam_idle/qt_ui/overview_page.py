@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication, QHBoxLayout, QHeaderView, QVBoxLayou
 
 with contextlib.redirect_stdout(io.StringIO()):
     from qfluentwidgets import (Action, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, HyperlinkButton, InfoBar,
-                                InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
+                                InfoBarIcon, InfoBarPosition, MessageBox, PrimaryPushButton, ProgressBar, PushButton,
                                 RoundMenu, SearchLineEdit, SegmentedWidget, SpinBox, StrongBodyLabel,
                                 TitleLabel, ToggleButton)
 
@@ -33,6 +33,7 @@ from .common import add_tabs, flow_row, in_background, mnemonic_safe, plain, tel
 from .extras_view import open_quickest
 from .fast_table import FastTable
 from .news_dialog import open_news
+from .knot import ACHIEVEMENT, PACKAGE, Knot
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_BEAT, COL_KIND, COL_NAME, COL_OWNER, COL_PLACE, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      COLUMNS, NO_SORT, ROW_ROLE, LibraryModel)
@@ -94,6 +95,7 @@ class OverviewPage(QWidget):
     TIGHT = 740         # below this height the notes of that table move into its tooltip
     LIST_LEFT = 110     # what the list keeps before the table of achievements comes up by itself
     LOW = 640           # below this height the numbers above the list get smaller
+    WIDE, KNOT = 1180, 212      # from this width on the knot is big, and how big
     mode_changed = Signal(str)
 
     def __init__(self, win) -> None:
@@ -118,7 +120,13 @@ class OverviewPage(QWidget):
 
         self.names = {PLAYTIME: plain(t("view_playtime")), ACHIEVEMENTS: plain(t("view_achievements"))}
         self.title = TitleLabel(self.names[self.mode], self)
-        root.addWidget(self.title)
+        self.head = QHBoxLayout()               # title, buttons and numbers; in a wide window the big knot beside them
+        self.head.setSpacing(24)
+        top = QVBoxLayout()
+        top.setSpacing(10)
+        top.addWidget(self.title)
+        self.head.addLayout(top, 1)
+        root.addLayout(self.head)
 
         # start / stop
         line = QHBoxLayout()
@@ -165,7 +173,7 @@ class OverviewPage(QWidget):
         line.addLayout(run, 1)
         self.state_label = StrongBodyLabel("", self)
         line.addWidget(self.state_label)
-        root.addLayout(line)
+        top.addLayout(line)
 
         # numbers
         cards = QHBoxLayout()
@@ -177,7 +185,14 @@ class OverviewPage(QWidget):
         self.cards = (self.card_running, self.card_queue, self.card_done, self.card_eta)
         for c in self.cards:
             cards.addWidget(c, 1)
-        root.addLayout(cards)
+        top.addLayout(cards)
+        self.knot = Knot(self.card_running, may_move=self._knot_may_move)      # v4.0.0
+        self.knot.set_mode(s.qt_knot)
+        self.knot.annoyed.connect(self._bad_request)
+        self._knot_seen: dict[int, int] = {}            # what the last ring was for: achievements, packages
+        win.live.free_status.connect(self._knot_free)
+        self.card_running.set_picture(self.knot)
+        self.knot_big = False
         self.overall = ProgressBar(self)
         self.overall.setRange(0, 1000)
         self.overall.setFixedHeight(6)
@@ -421,6 +436,7 @@ class OverviewPage(QWidget):
 
     def resizeEvent(self, e) -> None:  # noqa: N802
         super().resizeEvent(e)
+        self._place_knot()
         low = self.height() < self.LOW
         if low != self.cards[0].low:
             for card in self.cards:
@@ -468,6 +484,63 @@ class OverviewPage(QWidget):
 
     def refresh(self) -> None:
         self.win.live.ask(self.mode)
+
+    def _place_knot(self) -> None:
+        """A wide window has room beside the buttons: there the knot is as high as title, buttons and numbers together."""
+        big = self.width() >= self.WIDE and self.height() >= self.LOW and self.knot.mode != "off"
+        if big != self.knot_big:
+            self.knot_big = big
+            if big:
+                self.card_running.set_picture(None)
+                self.head.addWidget(self.knot, 0, Qt.AlignmentFlag.AlignCenter)
+                self.knot.set_side(self.KNOT)
+                self.knot.show()
+            else:
+                self.head.removeWidget(self.knot)
+                self.knot.setParent(self.card_running)
+                self.card_running.set_picture(self.knot)
+                self.knot.set_mode(self.knot.mode)
+
+    def _feed_knot(self) -> None:
+        """The knot shows all that runs, whichever list is open: both kinds of run share the 32 places at Steam."""
+        states = [self._state(mode) for mode in (PLAYTIME, ACHIEVEMENTS)]
+        self.knot.set_work(*(0 if state.standby else state.active for state in states))
+        if self.last is not None:
+            self._knot_ring(ACHIEVEMENT, self.last.unlocked)
+        self._knot_tip()
+
+    def _knot_free(self, status) -> None:
+        self.knot.set_work(self.knot.play, self.knot.achievements, bool(status.claiming))
+        self._knot_ring(PACKAGE, status.claimed)
+        self._knot_tip()
+
+    def _knot_ring(self, what: int, count: int) -> None:
+        before = self._knot_seen.get(what)
+        self._knot_seen[what] = count
+        if before is not None and count > before:
+            self.knot.ring(what, count - before)
+
+    def _knot_tip(self) -> None:
+        t, k = self.win.t, self.knot
+        lines = [t(key, n=n) for key, n in (("knot_tip_play", k.play), ("knot_tip_ach", k.achievements)) if n]
+        if k.packages:
+            lines.append(t("knot_tip_free"))
+        k.setToolTip("\n".join(lines) or t("knot_tip_cold"))
+
+    def _knot_may_move(self) -> bool:
+        win, s = self.window(), self.win.settings
+        return not (win.isMinimized() or (s.qt_glow_only_active and not win.isActiveWindow())
+                    or (s.qt_glow_pause_scroll and self._scrolling()))
+
+    def _bad_request(self) -> None:
+        """Four quick clicks on the knot, in version 4.0.0: the answer of the web to a request that makes no sense."""
+        t = self.win.t
+        bar = InfoBar(InfoBarIcon.ERROR, t("knot_400_title"), t("knot_400_text", n=self._state(self.mode).slots or STEAM_PARALLEL_LIMIT),
+                      orient=Qt.Orientation.Vertical, duration=12000, position=InfoBarPosition.NONE, parent=self)
+        bar.show()
+        bar.adjustSize()
+        spot = self.knot.mapTo(self, self.knot.rect().bottomLeft())         # right below the knot, and inside the page
+        bar.move(max(8, min(spot.x(), self.width() - bar.width() - 28)), spot.y() + 8)
 
     def _scrolling(self) -> bool:
         return any(scrolling.is_moving(table.scrollDelagate) for table in self.tables())
@@ -612,6 +685,7 @@ class OverviewPage(QWidget):
             if snap.loading:
                 text += "  ·  " + t("library_loading")
             self.overall_text.setText(text)
+        self._feed_knot()
         self._show_ach_table()
         every = self._all_rows()
         counts = count_achievement_tabs(every)

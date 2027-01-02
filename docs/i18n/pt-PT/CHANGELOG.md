@@ -8,6 +8,11 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Adicionado – Novo ícone
+- **Novo ícone:** o nó do banner é agora o ícone do programa no PC e das duas aplicações para telemóvel.
+
 ## [3.9.9] – 2027-01-02
 
 ### Corrigido – Só uma Atividade em direto por PC no iPhone

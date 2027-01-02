@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Gdzie krąży",
       "qt_glow_where_hint": "Kolorowe światło biegnące wokół ramki",
       "qt_glow_width": "Szerokość linii (piksele)",
-      "qt_glow_window": "Okno"
+      "qt_glow_window": "Okno",
+      "qt_knot": "Żywy węzeł na przeglądzie",
+      "qt_knot_hint": "Kołysze się, dopóki coś działa. Pomarańczowe punkty to gry nabijające godziny, niebieskie odblokowują osiągnięcia, a zielony dodaje darmowe pakiety. Każde nowe osiągnięcie i każdy pakiet wysyła przez niego pierścień światła.",
+      "qt_knot_alive": "Porusza się",
+      "qt_knot_still": "Świeci, ale stoi w miejscu",
+      "qt_knot_off": "Wyłączone",
+      "knot_tip_play": "Pomarańczowy = godziny, działające gry: {n}",
+      "knot_tip_ach": "Niebieski = osiągnięcia, działające gry: {n}",
+      "knot_tip_free": "Zielony = trwa dodawanie darmowych pakietów",
+      "knot_tip_cold": "Zimna stal: nic teraz nie działa",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Chcesz grać w {n} gier naraz, nie grając.\nNa pewno to JA jestem problemem?"
     },
     "qt_layout": {
       "nav_games": "Gry",

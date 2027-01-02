@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Wo er lafft",
       "qt_glow_where_hint": "A farbigs Liacht, des um an Rahma wandert",
       "qt_glow_width": "Linienbroadn (Pixl)",
-      "qt_glow_window": "Fensta"
+      "qt_glow_window": "Fensta",
+      "qt_knot": "Lebendiger Knotn auf da Übersicht",
+      "qt_knot_hint": "Solang wos lafft, wiagt er si. Orange Punkt san Spuin fia Stundn, blaue fia Achievements, da greane hoit Gratis-Pakl. Jeds neie Achievement oder Pakl schickt an Ring aus Liacht durch.",
+      "qt_knot_alive": "Bewegt si",
+      "qt_knot_still": "Glüaht, steht aba stad",
+      "qt_knot_off": "Aus",
+      "knot_tip_play": "Orange = Stundn, laffade Spuin: {n}",
+      "knot_tip_ach": "Blau = Achievements, laffade Spuin: {n}",
+      "knot_tip_free": "Grea = Gratis-Pakl wern grod dazuado",
+      "knot_tip_cold": "Koida Stoi: Grod lafft nix",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Du wuist {n} Spuin auf oamoi spuin, ohne dass d’ spuist.\nBist da sicha, dass I des Problem bin?"
     },
     "qt_layout": {
       "nav_games": "Spui",

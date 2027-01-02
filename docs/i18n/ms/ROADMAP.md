@@ -407,3 +407,4 @@ Setiap versi dan apa yang dibawanya. Butirannya ada di [log perubahan](CHANGELOG
 | 3.9.7 | Bahasa baru: Bokmal Norway | ✅ |
 | 3.9.8 | Beli kad yang kurang: PC membaca harga semua set | ✅ |
 | 3.9.9 | Hanya satu Aktiviti Terus bagi setiap PC pada iPhone | ✅ |
+| 4.0.0 | Simpulan hidup pada gambaran keseluruhan dan ikon aplikasi baharu | ✅ |

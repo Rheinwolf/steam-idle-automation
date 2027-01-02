@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.0.0] – 2027-01-02
+
+### Novità – Nodo vivo nella panoramica
+- **Uno sguardo dice che cosa è in corso:** ogni gioco attivo è un punto di luce che viaggia lungo i fili d’acciaio, arancione per le ore e blu per gli obiettivi. Un punto verde è in viaggio mentre si aggiungono pacchetti gratuiti. Finché qualcosa è in corso, il nodo stesso ondeggia nello spazio; altrimenti resta fermo, acciaio freddo, e non usa potenza di calcolo.
+- **Le novità come luce:** ogni nuovo obiettivo manda un anello di luce blu attraverso tutto il nodo, ogni nuovo pacchetto gratuito uno verde.
+- **Scegli tu:** nelle impostazioni, sotto “Design”, il nodo può muoversi, stare fermo o essere disattivato. In una finestra piccola passa nel riquadro “In corso ora”, così l’elenco non perde nessuna riga.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

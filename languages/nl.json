@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Waar het loopt",
       "qt_glow_where_hint": "Een gekleurd licht dat langs de rand beweegt",
       "qt_glow_width": "Lijnbreedte (pixels)",
-      "qt_glow_window": "Venster"
+      "qt_glow_window": "Venster",
+      "qt_knot": "Levende knoop op het overzicht",
+      "qt_knot_hint": "Hij deint zolang er iets draait. Oranje punten zijn games voor uren, blauwe voor prestaties, de groene voegt gratis pakketten toe. Elke nieuwe prestatie en elk nieuw pakket stuurt er een ring van licht doorheen.",
+      "qt_knot_alive": "Beweegt",
+      "qt_knot_still": "Gloeit, maar staat stil",
+      "qt_knot_off": "Uit",
+      "knot_tip_play": "Oranje = uren, actieve games: {n}",
+      "knot_tip_ach": "Blauw = prestaties, actieve games: {n}",
+      "knot_tip_free": "Groen = gratis pakketten worden toegevoegd",
+      "knot_tip_cold": "Koud staal: er draait niets",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Je wilt {n} games tegelijk spelen zonder te spelen.\nWeet je zeker dat IK het probleem ben?"
     },
     "qt_layout": {
       "nav_games": "Games",

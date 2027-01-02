@@ -102,6 +102,7 @@ class Snapshot:
     hidden: int = 0           # v3.2.2: games that ``view`` leaves out
     hidden_open: int = 0      # those of them that still wait: they count as well
     loads: bool = False       # v3.4.6: the runs make way for Steam's downloads
+    unlocked: int = 0         # v4.0.0: achievements unlocked since the run began, for the knot
 
 
 class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesMixin, PackagesMixin, MarketCatalogMixin, MarketHistoryMixin, MarketWatchMixin, ExtrasMixin,
@@ -938,7 +939,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._other_games() if mode in self._other_paused() else "", self._total(snap_p, snap_a),
             0.0 if self.games is not None else self.kept.fetched, time.perf_counter() - began,
             self.slot_pool.counts()[0], bool(self._cards_held()), len(out),
-            sum(1 for r in out if r.counts and r.fraction < 1.0 and r.state in ("open", "waiting")), loads=self.downloads.way.on)
+            sum(1 for r in out if r.counts and r.fraction < 1.0 and r.state in ("open", "waiting")), loads=self.downloads.way.on,
+            unlocked=ach.unlocked + sum(j.unlocked_now for j in snap_a.running) if snap_a is not None else 0)
 
 
 class Live(QObject):

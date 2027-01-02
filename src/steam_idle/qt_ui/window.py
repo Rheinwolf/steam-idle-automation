@@ -24,7 +24,7 @@ from .. import __version__, autostart, control, folder_desk, font_store, handoff
 from ..config import Settings, save_settings
 from ..debug_log import LVL_WARN, dlog_debug, dlog_info, get_logger
 from ..library import Game
-from . import achievements_dialog, designs, font_use, part_languages, quick_styles, scrolling
+from . import achievements_dialog, designs, font_use, knot, part_languages, quick_styles, scrolling
 from .background import Background
 from .boom import BoomBar
 from .phone_login_dialog import CodeWatch
@@ -216,6 +216,16 @@ class LookSettingsPage(ScrollArea):
                                              designs.GLOW_TARGETS))
         glow.addSettingCard(self._combo_card(glow, FIF.PALETTE, "qt_glow_colors", "qt_glow_colors_hint",
                                              "qt_glow_colors", designs.GLOW_COLORS))
+        card = self._combo_card(glow, FIF.LINK, "qt_knot", "qt_knot_hint", "qt_knot", knot.MODES)
+        card.contentLabel.setWordWrap(True)         # what the colours mean takes more than one line
+        for box, item in ((card.vBoxLayout, card.contentLabel), (card.hBoxLayout, card.vBoxLayout)):
+            box.setAlignment(Qt.AlignmentFlag(0))
+            box.setAlignment(item, Qt.AlignmentFlag(0))
+        card.vBoxLayout.insertStretch(0, 1)
+        card.vBoxLayout.addStretch(1)
+        card.hBoxLayout.setStretchFactor(card.vBoxLayout, 100)
+        card.setFixedHeight(92)
+        glow.addSettingCard(card)
         lay.addWidget(glow)
         more = ExpandGroupSettingCard(FIF.SPEED_HIGH, t("qt_glow_more"), t("qt_glow_more_hint"), body)
         more.addGroupWidget(self._combo_row(more, "qt_glow_style", "qt_glow_style", designs.GLOW_STYLES))
@@ -862,6 +872,9 @@ class MainWindow(FluentWindow):
             self.font_dice.set(attr)
         elif attr == "font_folders":
             self.font_dice.fonts_changed()
+        if attr == "qt_knot":
+            self.overview.knot.set_mode(value)
+            self.overview._place_knot()
         if attr.startswith("qt_glow") or attr in ("qt_design", "qt_accent"):
             self.glow.configure(self.settings)
         if self.pages.made("settings") is not None:

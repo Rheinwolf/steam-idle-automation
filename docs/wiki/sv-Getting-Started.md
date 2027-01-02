@@ -45,6 +45,12 @@ Du kan stänga fönstret när som helst. Spel som körs avslutas snyggt, och nä
 
 Detaljer om varje fält: [Inställningsreferens](sv-Settings-Reference).
 
+## Levande knut på översikten (4.0.0)
+
+- **En blick visar vad som körs:** varje spel som körs är en ljuspunkt som vandrar längs ståltrådarna, orange för timmar och blå för prestationer. En grön punkt är på väg medan gratispaket läggs till. Så länge något körs gungar själva knuten i rummet; körs inget står den still som kallt stål och kostar ingen datorkraft.
+- **Nyheter som ljus:** varje ny prestation skickar en blå ljusring genom hela knuten, varje nytt gratispaket en grön.
+- **Du väljer:** i inställningarna under ”Design” kan knuten röra sig, stå still eller vara avstängd. I ett litet fönster flyttar den in i rutan ”Körs nu”, så listan förlorar ingen rad.
+
 ## Det nya fönstret går mjukt (2.0.7)
 
 - **Utseenden och sidor:** ett nytt utseende fryser inte längre fönstret. Det du ser ändras direkt, resten följer. Sidor och menyer öppnas utan långsam animering, och stora inställningsgrupper byggs upp bit för bit.

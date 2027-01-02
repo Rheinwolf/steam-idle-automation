@@ -407,3 +407,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.9.7 | Nuevo idioma: noruego bokmal | ✅ |
 | 3.9.8 | Comprar los cromos que faltan: el PC lee los precios de todas las colecciones | ✅ |
 | 3.9.9 | Una sola actividad en directo por PC en el iPhone | ✅ |
+| 4.0.0 | Un nudo vivo en la vista general y un icono nuevo | ✅ |

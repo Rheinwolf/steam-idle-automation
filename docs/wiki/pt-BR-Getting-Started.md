@@ -45,6 +45,12 @@ Você pode fechar a janela a qualquer momento. Os jogos em andamento param de fo
 
 Detalhes de cada campo: [Referência de configurações](pt-BR-Settings-Reference).
 
+## Nó vivo na visão geral (4.0.0)
+
+- **Um olhar mostra o que está rodando:** cada jogo ativo é um ponto de luz que percorre os fios de aço, laranja para horas e azul para conquistas. Um ponto verde está a caminho enquanto pacotes grátis são adicionados. Enquanto algo roda, o próprio nó balança no espaço; sem nada rodando, ele fica parado como aço frio e não gasta processamento.
+- **Novidades em forma de luz:** cada nova conquista manda um anel de luz azul por todo o nó, cada novo pacote grátis um verde.
+- **Você escolhe:** nas configurações, em “Design”, o nó pode se mover, ficar parado ou ser desligado. Em uma janela pequena ele vai para o quadro “Rodando agora”, e a lista não perde nenhuma linha.
+
 ## A nova janela está fluida (2.0.7)
 
 - **Temas e páginas:** um novo tema não congela mais a janela. O que você vê muda na hora, o resto vem em seguida. Páginas e menus abrem sem animação lenta, e grupos grandes de configurações se montam aos poucos.

@@ -8,6 +8,11 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Nouveau – Nouvelle icône
+- **Nouvelle icône :** le nœud de la bannière est maintenant l’icône du programme sur PC et des deux applications mobiles.
+
 ## [3.9.9] – 2027-01-02
 
 ### Corrigé – Une seule activité en direct par PC sur l’iPhone

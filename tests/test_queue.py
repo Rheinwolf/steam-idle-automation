@@ -321,18 +321,14 @@ class AchievementSelectionTests(unittest.TestCase):
                 home / ".config" / "steam-idle-automation",
             )
 
-            # Verify stdlib icon generator produces valid ICO, PNG, and Apple ICNS files
-            sys.path.insert(0, str(ROOT / "packaging"))
-            import make_icon  # noqa: E402
-            ico = make_icon.build_ico(home / "icon.ico")
-            png = make_icon.build_png(home / "icon.png", size=64)
-            icns = make_icon.build_icns(home / "icon.icns")
-            self.assertEqual(ico.read_bytes()[:4], b"\x00\x00\x01\x00")
-            self.assertEqual(png.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
-            icns_bytes = icns.read_bytes()
-            self.assertEqual(icns_bytes[:4], b"icns")
-            for tag in (b"icp4", b"icp5", b"icp6", b"ic07", b"ic08", b"ic09"):
-                self.assertIn(tag, icns_bytes)
+            # The icon files of the program are complete
+            ico, icns = (ROOT / "assets" / "icon.ico").read_bytes(), (ROOT / "assets" / "icon.icns").read_bytes()
+            self.assertEqual(ico[:4], b"\x00\x00\x01\x00")
+            self.assertEqual({ico[6 + 16 * i] or 256 for i in range(ico[4])}, {16, 20, 24, 32, 40, 48, 64, 128, 256})
+            self.assertEqual((ROOT / "assets" / "icon.png").read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(icns[:4], b"icns")
+            for tag in (b"ic07", b"ic08", b"ic09", b"ic10"):
+                self.assertIn(tag, icns)
 
 
 class EstimateTests(unittest.TestCase):

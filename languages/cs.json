@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Kde běží",
       "qt_glow_where_hint": "Barevné světlo, které putuje kolem rámečku",
       "qt_glow_width": "Šířka čáry (pixelů)",
-      "qt_glow_window": "Okno"
+      "qt_glow_window": "Okno",
+      "qt_knot": "Živý uzel na přehledu",
+      "qt_knot_hint": "Dokud něco běží, pohupuje se. Oranžové body jsou hry na hodiny, modré na achievementy a zelený přidává balíčky zdarma. Každý nový achievement nebo balíček jím pošle prstenec světla.",
+      "qt_knot_alive": "Hýbe se",
+      "qt_knot_still": "Září, ale stojí",
+      "qt_knot_off": "Vypnuto",
+      "knot_tip_play": "Oranžová = hodiny, běžící hry: {n}",
+      "knot_tip_ach": "Modrá = achievementy, běžící hry: {n}",
+      "knot_tip_free": "Zelená = přidávají se balíčky zdarma",
+      "knot_tip_cold": "Studená ocel: teď nic neběží",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Chceš hrát {n} her najednou, aniž bys hrál.\nOpravdu si myslíš, že problém jsem JÁ?"
     },
     "qt_layout": {
       "nav_games": "Hry",

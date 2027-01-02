@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Hvor det løber",
       "qt_glow_where_hint": "Et farvet lys, der bevæger sig rundt om rammen",
       "qt_glow_width": "Stregbredde (pixels)",
-      "qt_glow_window": "Vindue"
+      "qt_glow_window": "Vindue",
+      "qt_knot": "Levende knude på oversigten",
+      "qt_knot_hint": "Den gynger, så længe noget kører. Orange punkter er spil til timer, blå til præstationer, og den grønne tilføjer gratispakker. Hver ny præstation eller pakke sender en ring af lys igennem den.",
+      "qt_knot_alive": "Bevæger sig",
+      "qt_knot_still": "Gløder, men står stille",
+      "qt_knot_off": "Fra",
+      "knot_tip_play": "Orange = timer, spil i gang: {n}",
+      "knot_tip_ach": "Blå = præstationer, spil i gang: {n}",
+      "knot_tip_free": "Grøn = gratispakker bliver tilføjet",
+      "knot_tip_cold": "Koldt stål: lige nu kører intet",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Du vil spille {n} spil på én gang uden at spille.\nEr du sikker på, at det er MIG, der er problemet?"
     },
     "qt_layout": {
       "nav_games": "Spil",

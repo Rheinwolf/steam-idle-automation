@@ -4,6 +4,10 @@
 
 A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden kiadáshoz újra elkészül. Az itt hiányzó verziókban nem változott az alkalmazás.
 
+## [4.0.0] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
 ## [3.9.9] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

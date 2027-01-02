@@ -5703,7 +5703,18 @@
       "qt_glow_where": "Var det löper",
       "qt_glow_where_hint": "Ett färgat ljus som vandrar runt ramen",
       "qt_glow_width": "Linjebredd (pixlar)",
-      "qt_glow_window": "Fönster"
+      "qt_glow_window": "Fönster",
+      "qt_knot": "Levande knut på översikten",
+      "qt_knot_hint": "Den gungar så länge något körs. Orange punkter är spel för timmar, blå för prestationer och den gröna lägger till gratispaket. Varje ny prestation eller nytt paket skickar en ring av ljus genom den.",
+      "qt_knot_alive": "Rör sig",
+      "qt_knot_still": "Glöder men står still",
+      "qt_knot_off": "Av",
+      "knot_tip_play": "Orange = timmar, spel som körs: {n}",
+      "knot_tip_ach": "Blått = prestationer, spel som körs: {n}",
+      "knot_tip_free": "Grönt = gratispaket läggs till",
+      "knot_tip_cold": "Kallt stål: inget körs just nu",
+      "knot_400_title": "400 Bad Request",
+      "knot_400_text": "Du vill spela {n} spel samtidigt utan att spela.\nÄr du säker på att det är JAG som är problemet?"
     },
     "qt_layout": {
       "nav_games": "Spel",

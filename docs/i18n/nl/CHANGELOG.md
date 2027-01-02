@@ -8,6 +8,11 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Nieuw – Nieuw app-pictogram
+- **Nieuw app-pictogram:** de knoop uit de banner is nu het pictogram van het programma op de pc en van beide telefoon-apps.
+
 ## [3.9.9] – 2027-01-02
 
 ### Opgelost – Nog maar één live-activiteit per pc op de iPhone

@@ -8,6 +8,11 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Tilføjet – Nyt appikon
+- **Nyt appikon:** knuden fra banneret er nu ikonet for programmet på pc’en og for begge telefonapps.
+
 ## [3.9.9] – 2027-01-02
 
 ### Rettet – Kun én Live Activity pr. pc på iPhone

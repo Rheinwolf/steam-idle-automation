@@ -407,3 +407,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.9.7 | Nieuwe taal: Noors - Bokmål | ✅ |
 | 3.9.8 | Ontbrekende kaarten kopen: de pc leest de prijzen van alle sets | ✅ |
 | 3.9.9 | Nog maar één live-activiteit per pc op de iPhone | ✅ |
+| 4.0.0 | Een levende knoop op het overzicht en een nieuw app-pictogram | ✅ |

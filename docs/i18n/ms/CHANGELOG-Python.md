@@ -4,6 +4,14 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [4.0.0] – 2027-01-02
+
+### Ditambah – Simpulan hidup pada gambaran keseluruhan
+- **Sekali pandang sudah tahu apa yang berjalan:** setiap permainan yang berjalan ialah titik cahaya yang menyusuri dawai keluli, jingga untuk jam main dan biru untuk pencapaian. Titik hijau bergerak selagi pakej percuma sedang ditambah. Selagi ada yang berjalan, simpulan itu sendiri berayun di ruang; jika tiada, ia pegun seperti keluli sejuk dan tidak menggunakan kuasa pengkomputeran.
+- **Berita baharu sebagai cahaya:** setiap pencapaian baharu menghantar gelang cahaya biru melalui seluruh simpulan, setiap pakej percuma baharu gelang hijau.
+- **Pilihan anda:** dalam tetapan di bawah “Reka bentuk”, simpulan boleh bergerak, pegun atau dimatikan. Dalam tetingkap kecil ia berpindah ke jubin “Sedang berjalan”, jadi senarai tidak kehilangan satu baris pun.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

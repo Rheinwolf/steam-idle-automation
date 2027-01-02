@@ -2518,6 +2518,7 @@ LOOK = Group("look", "qt_settings_title", "PALETTE", (
     Section("qt_glow", items=(
         choice("qt_glow", _pairs("qt_glow_", designs.GLOW_TARGETS), "qt_glow_where", "qt_glow_where_hint"),
         choice("qt_glow_colors", _pairs("qt_glow_colors_", designs.GLOW_COLORS), hint="qt_glow_colors_hint"),
+        choice("qt_knot", _pairs("qt_knot_", ("alive", "still", "off")), hint="qt_knot_hint"),
     )),
     Section("qt_glow_more", items=(
         choice("qt_glow_style", _pairs("qt_glow_style_", designs.GLOW_STYLES)),

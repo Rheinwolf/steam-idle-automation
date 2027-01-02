@@ -8,6 +8,11 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Neu – Neues App-Symbol
+- **Neues App-Symbol:** Der Knoten aus dem Banner ist jetzt das Symbol des Programms am PC und beider Handy-Apps.
+
 ## [3.9.9] – 2027-01-02
 
 ### Behoben – Nur noch eine Live-Aktivität je PC auf dem iPhone

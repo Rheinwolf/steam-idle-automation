@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.0] – 2027-01-02
+
+### Yeni – Genel bakışta canlı düğüm
+- **Neyin çalıştığı bir bakışta belli:** çalışan her oyun, çelik teller boyunca ilerleyen bir ışık noktasıdır; saatler için turuncu, başarımlar için mavi. Ücretsiz paketler eklenirken yeşil bir nokta yoldadır. Bir şey çalıştığı sürece düğümün kendisi de boşlukta salınır; hiçbir şey çalışmıyorsa soğuk çelik gibi durur ve işlem gücü harcamaz.
+- **Yenilikler ışık olarak:** her yeni başarım tüm düğümden bir kez mavi bir ışık halkası geçirir, her yeni ücretsiz paket yeşil bir halka.
+- **Seçim senin:** ayarlarda “Tasarım” altında düğüm hareket edebilir, yerinde durabilir ya da kapatılabilir. Küçük pencerede “Şu an çalışan” kutusuna geçer, böylece liste hiç satır kaybetmez.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
