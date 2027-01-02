@@ -296,6 +296,8 @@ d_proton_borked	Broken
 d_reports	%1$d reports from players
 d_kind_free	Free game
 d_kind_app	Program
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	From your family
 d_protected	%1$d are protected by Steam and cannot be unlocked
 d_ach_all	All

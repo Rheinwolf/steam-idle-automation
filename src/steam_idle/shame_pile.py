@@ -18,7 +18,7 @@ from typing import Any, Collection, Iterable, Mapping, Optional
 
 from . import beat_times, safe_store
 from .game_dice import PLAYED_LATELY, own_play
-from .library import KIND_APP, KIND_EXTRA, KIND_FAMILY, KIND_FREE, SYSTEM_APPIDS, SYSTEM_NAME, Game
+from .library import KIND_EXTRA, KIND_FAMILY, KIND_FREE, NO_GAMES, SYSTEM_APPIDS, SYSTEM_NAME, Game
 from .play_diary import NONE, REPORTS, day_of
 from .play_history import ACH, UNKNOWN, History
 
@@ -170,7 +170,7 @@ def facts(games: Iterable[Game], played: Mapping[int, int], seen: Mapping[int, i
 
 def counts(f: Fact, o: Mapping[str, Any]) -> bool:
     """Does this game belong in the list at all?"""
-    if f.appid in o["pile_never"] or f.appid in SYSTEM_APPIDS or f.kind in (KIND_APP, KIND_EXTRA) or SYSTEM_NAME.search(f.name):
+    if f.appid in o["pile_never"] or f.appid in SYSTEM_APPIDS or (f.kind in NO_GAMES or f.kind == KIND_EXTRA) or SYSTEM_NAME.search(f.name):
         return False
     return not (f.kind == KIND_FREE and not o["pile_free"] or f.kind == KIND_FAMILY and not o["pile_family"])
 

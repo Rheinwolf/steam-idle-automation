@@ -78,7 +78,7 @@ class OptionTests(unittest.TestCase):
         got = sd.options_from({"boom_timer_seconds": 5, "boom_kinds": ["nope"], "boom_wave": "abc", "boom_wave_pause": "2,5",
                                "boom_minutes": float("nan"), "boom_excluded": "yes", "boom_keep_logs": 10 ** 9})
         self.assertEqual(got["boom_timer_seconds"], 120)
-        self.assertEqual(got["boom_kinds"], list(sd.KINDS))
+        self.assertEqual(got["boom_kinds"], list(sd.USUAL))
         self.assertEqual((got["boom_wave"], got["boom_wave_pause"], got["boom_minutes"]), (10, 2.5, 0))
         self.assertIs(got["boom_excluded"], False)
         self.assertEqual(got["boom_keep_logs"], 200)

@@ -541,7 +541,7 @@
   },
   {
    "name": "tool without a price",
-   "kind": "app",
+   "kind": "tool",
    "store": {
     "regular": null,
     "final": null,
@@ -550,6 +550,18 @@
    "own": 0,
    "unsold": true,
    "out": false
+  },
+  {
+   "name": "program without a price",
+   "kind": "app",
+   "store": {
+    "regular": null,
+    "final": null,
+    "free": false
+   },
+   "own": 0,
+   "unsold": true,
+   "out": true
   }
  ],
  "runs": [

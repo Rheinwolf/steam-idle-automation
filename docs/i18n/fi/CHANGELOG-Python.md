@@ -4,6 +4,14 @@
 
 Versio, joka täältä puuttuu, ei sisällä muutoksia tähän ohjelmaan.
 
+## [4.0.6] – 2027-01-02
+
+### Lisätty – Demot jäävät ulkopuolelle ja saavat oman valintaruudun
+- **Sovellukset, työkalut ja demot erikseen:** kaikkialla, missä ne valittiin ennen yhdessä, jokaisella on nyt oma ruutunsa. Demot ovat oletuksena pois päältä, ja pieni huomautus ilmestyy, kun jokin kytkee ne päälle.
+- **Oikea tarkistus:** Steamin omat tiedot kertovat, mikä on demo, ei nimi. Kun demot ovat pois päältä, yksikään ei saa peliaikaa, käynnistettiinpä se miten tahansa. Myös nimikkeet, joita Steam ei luokittele, odottavat, ja näet niiden määrän.
+- **Ilmaiset paketit:** jokainen paketti tarkistetaan demojen varalta ennen lisäämistä.
+- **Testit:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Korjattu – Ohjelma ei enää jäädy

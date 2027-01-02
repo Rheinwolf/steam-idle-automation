@@ -19,7 +19,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QAbstractEventDispatcher, QObject, Signal
 
-from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, dlc_sets, give_way, hidden_games, kept, licence, market, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
+from .. import (__version__, beat_times, browser_link, card_farming, config as cfg, demo_check, dlc_sets, give_way, hidden_games, kept, licence, market, mcp_setup, other_device, pc_power, plans, play_history, playlists, price_target, remote_details, remote_server, remote_settings, safe_store,
                slot_share, steam_state, update_auto)
 from ..config import STEAM_PARALLEL_LIMIT, Settings
 from ..debug_log import get_logger
@@ -118,6 +118,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         self._protected_retry: set[int] = set()
         self._cert_seen = self._beat_busy = False
         self._schedule_first = False   # a schedule may start a run right away
+        self._demo_asked: set[int] = set()       # started by hand, Steam is being asked whether it is a demo
         self._new_games: dict[int, Game] = {}    # just added free games Steam does not list yet
         self._feed_at = self._reload_at = 0.0    # 0 = nothing planned
         self.login_busy = False        # set by the window while it reads or asks for the sign-in
@@ -322,7 +323,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return
         total = item.achievements
         game = Game(appid=item.appid, name=item.display_name, playtime_minutes=0, has_stats=total is None or total > 0,
-                    kind="free", achievements_unlocked=0, achievements_total=total)
+                    kind=demo_check.kind_for("free", item.appid), achievements_unlocked=0, achievements_total=total)
+        if demo_check.type_of(item.appid) == "" and not demo_check.env_disabled():
+            self._ask_type(item.appid)
         self._new_games[game.appid] = game
         if total is None:
             self._reload_at = self._reload_at or now + 20.0
@@ -334,6 +337,25 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self._emit("library", self.games)
         # Steam needs a moment until its client knows the new licence.
         self._feed_at = self._feed_at or now + 2.5
+
+    def _ask_type(self, appid: int) -> None:
+        """v4.0.6: is the new one a demo? Until Steam has said so it waits."""
+        def ready() -> None:
+            if self.games is None or not demo_check.type_of(appid):
+                return
+            self.games = demo_check.sort_kinds(self.games)
+            self._new_games = {g.appid: g for g in demo_check.sort_kinds(self._new_games.values())}
+            self._family_rules(False)
+            self._emit("library", self.games)
+            self._feed_at = self._feed_at or time.monotonic() + 2.5
+
+        def work() -> None:
+            try:
+                demo_check.look([appid])
+            finally:
+                self.post(ready)
+
+        threading.Thread(target=work, daemon=True, name="demo-check").start()
 
     def _merge(self, fresh: list[Game]) -> list[Game]:
         merged = super()._merge(fresh)
@@ -624,7 +646,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         if "ai_control" in keys and self.settings.ai_enabled:
             self.log(self.t("ai_log_control_on" if self.settings.ai_control else "ai_log_control_off"))
         # v3.1.6: the list is built once, however many of these settings have changed
-        rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" for k in keys)
+        rules = self.games is not None and any(k.startswith(("family_", "licence_", "dlc_")) and k != "family_owner_column" or k in ("include_demos", "include_unclear") for k in keys)
         lists = bool(keys & {*playlists.KEYS, *plans.KEYS})
         if keys & LOAD_KEYS and self.games is not None:
             self._load_library(lambda _games: self._playlist_changed(True) if lists else self._retarget(), silent=True)
@@ -758,6 +780,31 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.demo = demo_games(count)
 
     # -- single games -----------------------------------------------------------
+    def _demo_first(self, appid: int, name: str, again: Callable[[], str]) -> str:
+        """v4.0.6: the answer when this title must not start, or not yet: what nobody has asked Steam about is asked first,
+        in the background, and then started. "" = go ahead."""
+        if demo_check.unsure(appid) and appid not in self._demo_asked:
+            self._demo_asked.add(appid)
+
+            def ready() -> None:
+                text = again()
+                self._demo_asked.discard(appid)
+                if demo_check.held(appid):
+                    self.log(text)
+                self._emit("answer", text)
+
+            def work() -> None:
+                try:
+                    demo_check.look([appid], force=True)
+                finally:
+                    self.post(ready)
+
+            threading.Thread(target=work, daemon=True, name="demo-check").start()
+            return self.t("demo_checking", name=name)
+        if demo_check.unsure(appid):
+            return f"{name}: " + self.t("demo_tip_unclear")
+        return demo_check.refusal(self.t, appid, name)
+
     def start_single(self, mode: str, appid: int) -> str:
         """"Idle this game now" / "unlock this game now". Returns the text for the user."""
         t = self.t
@@ -773,6 +820,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
         runner = self.runners.get(mode)
         if runner is not None and any(j.appid == appid for j in runner.snapshot().running):
             return t("single_already_running", name=game.name)
+        no = self._demo_first(appid, game.name, lambda: self.start_single(mode, appid))
+        if no:
+            return no
         library = None if runner is not None else self._library_file()
         if runner is None and library is None:
             return t("dll_missing")
@@ -833,6 +883,9 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             return self.t("dll_missing")
         name = next((g.name for g in self.games or [] if g.appid == appid),
                     "Spacewar" if appid == 480 else f"App {appid}")
+        no = self._demo_first(appid, name, self.start_test)
+        if no:
+            return no
         self.by_hand(PLAYTIME)
         self._run(PLAYTIME, Scheduler([Game(appid, name)], self.settings, self.done, log=self._show,
                                       on_change=lambda *_a: None, dll=library, on_cleanup=self._cleanup(),

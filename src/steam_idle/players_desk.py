@@ -14,7 +14,7 @@ from typing import Any, Callable, Collection, Iterable, Mapping, Optional
 from . import config as cfg, hidden_games, players_now as pn
 from .debug_log import dlog_warn
 from .give_way import breathe
-from .library import KIND_APP, KIND_FAMILY
+from .library import KIND_FAMILY, wanted_kind
 from .trophies_desk import count
 
 LOOK_SECONDS = 30.0         # how often to ask whether something is due
@@ -206,7 +206,7 @@ class PlayersDesk:
     # -- one look ------------------------------------------------------------------------------------
     def _library(self, o: Mapping[str, Any]) -> dict[int, Any]:
         """The games to ask about. Any thread."""
-        return {g.appid: g for g in self._games() or () if g.appid > 0 and (o["players_tools"] or g.kind != KIND_APP)
+        return {g.appid: g for g in self._games() or () if g.appid > 0 and wanted_kind(g.kind, o, "players")
                 and (o["players_family"] or g.kind != KIND_FAMILY) and (not o["players_played"] or g.playtime_minutes > 0)}
 
     def _begin(self, manual: bool) -> None:

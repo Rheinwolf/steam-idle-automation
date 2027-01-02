@@ -179,7 +179,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `dice_weight` | `equal` | Was spiele ich heute? – Fällt öfter: `equal` = alle gleich, `new` = wenig gespielt, `reviews` = gut bewertet, `short` = schnell durch, `forgotten` = lange nicht gespielt |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Was spiele ich heute? – „Nie richtig gespielt“ bis … Stunden [0–100] / „Vergessen“ nach … Tagen ohne Spielen [1–3650] / Die letzten … Vorschläge nicht wiederholen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | an / an / an | Was spiele ich heute? – Nur echtes Spielen zählen: die Idle-Zeit dieser App abziehen / Auch kostenlose Spiele / Auch Spiele der Steam-Familie |
-| `dice_other` / `dice_unknown` / `dice_animate` | aus / aus / an | Was spiele ich heute? – Auch Demos, Werkzeuge und Soundtracks / Auch Spiele, zu denen Angaben fehlen / Würfel rollen lassen |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | aus / aus / aus / aus / aus / an | Was spiele ich heute? – Auch Programme / Auch Werkzeuge / Auch Demos / Auch Soundtracks und anderes Beiwerk / Auch Spiele, zu denen Angaben fehlen / Würfel rollen lassen |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Aufholrechner – Meine Stunden am Tag (3.0.8): `nonstop` = rund um die Uhr, `weeks` = wie in den letzten zwei Wochen, `own` = eigene Zahl [1–24] |
 | `chase_lead` | 1 | Aufholrechner – So viele Stunden Vorsprung gelten als überholt |
 | `chase_still` / `chase_same` / `chase_nonstop` | an / an / an | Aufholrechner – Diese Fälle zeigen: Wenn er aufhört / Wenn er so weitermacht / Wenn er 24/7 läuft |
@@ -241,7 +241,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 ## Bibliothek
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | an | was zur Bibliothek zählt |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | an | was zur Bibliothek zählt |
+| `include_demos` | aus | Demos. Aus: Keine Demo bekommt Spielzeit, egal wie sie gestartet würde. Was eine Demo ist, sagt Steam selbst, nicht der Name. (4.0.6) |
+| `include_unclear` | aus | Titel, die Steam nicht einordnet. Steam verrät nicht, ob das Demos sind. Solange das hier aus ist, bekommen sie keine Spielzeit. (4.0.6) |
 | `extra_appids` | leer | von Hand ergänzte AppIDs |
 | `excluded` | Anti-Cheat-Spiele | werden nie gestartet |
 | `hidden_games` | `[]` | Ausgeblendete Spiele (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `rank_history_days` | 0 | Gemessenen Verlauf … Tage behalten. 0 = für immer. Der Verlauf ist eine Zahl pro Stunde, später eine pro Tag. |
 | `rank_count_free` | an | Kostenlose Spiele mitzählen |
 | `rank_count_apps` | an | Programme mitzählen |
+| `rank_count_tools` | an | Werkzeuge mitzählen (4.0.6) |
 | `rank_count_family` | aus | Geliehene Familienspiele mitzählen |
 | `rank_paid_unsold` | aus | Nicht mehr verkaufte Spiele als bezahlt zählen (2.4.9) |
 | `rank_ladder` | aus | Steam Ladder nach meinem Platz fragen. Schickt deine Steam-ID und deinen Schlüssel an steamladder.com, sonst nichts. Alles oben funktioniert auch ohne. (2.1.2) |
@@ -739,7 +742,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `gone_order` | `newest` | Nicht mehr zu kaufen – Reihenfolge der Liste: `newest` = Zuletzt Verschwundenes zuerst / `name` = Nach Name / `hours` = Meistgespieltes zuerst (3.4.7) |
 | `gone_wishes` | aus | Nicht mehr zu kaufen – Auch meine Wunschliste beobachten. Was dort verschwindet, kannst du bei Steam gar nicht mehr kaufen. Solche Spiele tragen in der Liste ein Herz. (3.4.7) |
 | `gone_elsewhere` | an | Nicht mehr zu kaufen – Prüfen, ob es in einem anderen Land noch verkauft wird. Fragt zu den fehlenden Spielen den Shop der USA (in den USA den britischen). Was es dort gibt, steht als "nicht in deinem Land" in der Liste. Dein Land ist das, das bei der Wunschliste eingestellt ist. (3.4.7) |
-| `gone_tools` | aus | Nicht mehr zu kaufen – Auch Demos, Testversionen und Werkzeuge zeigen. Die gab es nie einzeln zu kaufen. Ist die Shopseite weg, verrät nur noch der Name, was es war, zum Beispiel "Playtest" oder "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | aus / aus | Nicht mehr zu kaufen – Auch Programme / Auch Werkzeuge (4.0.6) |
+| `gone_demos` | aus | Nicht mehr zu kaufen – Auch Demos und Testversionen. Die gab es nie einzeln zu kaufen. Ist die Shopseite weg, verrät nur noch der Name, was es war, zum Beispiel "Playtest" oder "Demo". (4.0.6) |
 | `gone_family` | aus | Nicht mehr zu kaufen – Aus der Steam-Familie geliehene Spiele mitzählen (3.4.7) |
 | `gone_sure` | 12 | Nicht mehr zu kaufen – Erst zählen, wenn es nach … Stunden immer noch fehlt [0–72]. Steams Shop hat ab und zu einen schlechten Tag. 0 = schon der erste Blick zählt. (3.4.7) |
 | `gone_hours` | 24 | Nicht mehr zu kaufen – Alle … Stunden nachsehen [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `players_days` | 14 | Spielerzahlen – Üblich ist die Mitte der letzten … Tage [3–60]. Das Programm braucht erst drei eigene Tage, bevor es sagen kann, was für ein Spiel üblich ist. (3.5.2) |
 | `players_sure` | 3 | Spielerzahlen – Erst zählen, wenn es nach … Stunden immer noch so ist [0–72]. Um vier Uhr morgens ist jedes Spiel still. 0 = schon der erste Blick zählt. (3.5.2) |
 | `players_played` | aus | Spielerzahlen – Nur Spiele, die ich schon gespielt habe (3.5.2) |
-| `players_tools` | aus | Spielerzahlen – Auch Demos, Testversionen und Werkzeuge (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | aus / aus / aus | Spielerzahlen – Auch Programme / Auch Werkzeuge / Auch Demos (4.0.6) |
 | `players_family` | an | Spielerzahlen – Aus der Steam-Familie geliehene Spiele mitzählen (3.5.2) |
 | `players_skip` | `[]` | Spielerzahlen – Diese Spiele weglassen. AppIDs, mit Komma getrennt. Sie zählen weder in der Liste noch in den Summen. (3.5.2) |
 | `players_batch` | 200 | Spielerzahlen – Spiele je Durchgang [20–2000]. So viele Spiele fragt ein automatischer Durchgang ab, die nächsten folgen 15 Minuten später. Der Knopf fragt alle ab. (3.5.2) |
@@ -1035,7 +1039,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `boom_real_pause` | 5.0 | Selbstzerstörungsmodus – Echte Spiele: Pause zwischen zwei (Sekunden) (3.0.2) |
 | `boom_real_max` | 0 | Selbstzerstörungsmodus – Echte Spiele: höchstens (0 = alle) (3.0.2) |
 | `boom_real_grace` | 10 | Selbstzerstörungsmodus – Echte Spiele: Zeit zum freiwilligen Schließen (Sekunden) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Selbstzerstörungsmodus – Was startet (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Selbstzerstörungsmodus – Was startet (2.6.6) |
 | `boom_excluded` | off | Selbstzerstörungsmodus – Auch ausgeschlossene Spiele starten (2.6.6) |
 | `boom_wave` | 10 | Selbstzerstörungsmodus – Spiele je Welle (2.6.6) |
 | `boom_wave_pause` | 1.0 | Selbstzerstörungsmodus – Pause zwischen zwei Wellen (Sekunden) (2.6.6) |

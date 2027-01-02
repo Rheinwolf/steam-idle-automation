@@ -296,6 +296,8 @@ d_proton_borked	Fungerar inte
 d_reports	%1$d rapporter från spelare
 d_kind_free	Gratisspel
 d_kind_app	Program
+d_kind_tool	Verktyg
+d_kind_demo	Demo
 d_kind_family	Från din familj
 d_protected	%1$d skyddas av Steam och kan inte låsas upp
 d_ach_all	Alla

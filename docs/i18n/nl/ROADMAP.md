@@ -413,3 +413,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 4.0.3 | Bij het draaien van je telefoon gaat niets meer verloren | ✅ |
 | 4.0.4 | 404: nieuwe functies niet gevonden | ✅ |
 | 4.0.5 | Het programma loopt niet meer vast | ✅ |
+| 4.0.6 | Demo's blijven buiten en hebben een eigen vinkje | ✅ |

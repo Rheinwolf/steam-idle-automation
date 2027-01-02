@@ -5,7 +5,7 @@
     "rank_step_hours": 2000, "rank_step_rows": 5, "rank_far_goal": 100000, "rank_clock": "seconds", "rank_titles": true,
     "rank_decimals": 3, "rank_split": true, "rank_live_rate": 10, "rank_days": "total",
     "rank_pace": "auto", "rank_window_days": 7, "rank_min_hours": 12, "rank_history_days": 0,
-    "rank_count_free": true, "rank_count_apps": true, "rank_count_family": false,
+    "rank_count_free": true, "rank_count_apps": true, "rank_count_tools": true, "rank_count_family": false,
     "rank_ladder": false, "rank_ladder_area": "country", "rank_ladder_minutes": 10, "rank_ladder_rows": 5, "rank_ladder_refresh": true, "rank_ladder_refresh_hours": 4,
     "rank_places": true, "rank_stripes": "rows", "rank_cards_first": true, "rank_place_step": 0, "rank_place_rows": 5, "rank_place_since": "day"
   },

@@ -4,6 +4,14 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.0.6] – 2027-01-02
+
+### Novità – Le demo restano fuori e hanno una casella tutta loro
+- **App, strumenti e demo separati:** ora ognuno ha la propria casella, ovunque prima si sceglievano insieme. Le demo sono disattivate di serie, e una piccola nota appare quando qualcosa le attiva.
+- **Un controllo vero:** sono i dati di Steam a dire che cosa è una demo, non il nome. Finché le demo sono disattivate, nessuna riceve tempo di gioco, in qualunque modo venga avviata. Anche i titoli che Steam non classifica aspettano, e vedi quanti sono.
+- **Pacchetti gratuiti:** prima di essere aggiunto, ogni pacchetto viene controllato per capire se è una demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Corretto – Il programma non si blocca più

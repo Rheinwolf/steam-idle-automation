@@ -35,7 +35,7 @@ NONE, BOTH = "none", "both"
 TELL = (NONE, WAKE, FALL, BOTH)
 MOST, LEAST, CHANGE, NAME, HOURS = ORDERS = ("most", "least", "change", "name", "hours")
 
-SWITCHES = {"players_on": True, "players_played": False, "players_tools": False, "players_family": True, "players_desktop": True, "players_phone": True}
+SWITCHES = {"players_on": True, "players_played": False, "players_apps": False, "players_tools": False, "players_demos": False, "players_family": True, "players_desktop": True, "players_phone": True}
 CHOICES = {"players_tell": (TELL, NONE), "players_order": (ORDERS, MOST)}
 # key: (default, least, most)
 LIMITS = {"players_hours": (24, 3, 336), "players_batch": (200, 20, 2000), "players_tiny": (20, 2, 1000), "players_big": (10_000, 100, 1_000_000), "players_rise": (200, 20, 5000),

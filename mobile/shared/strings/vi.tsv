@@ -296,6 +296,8 @@ d_proton_borked	Không chạy được
 d_reports	%1$d báo cáo từ người chơi
 d_kind_free	Game miễn phí
 d_kind_app	Phần mềm
+d_kind_tool	Công cụ
+d_kind_demo	Demo
 d_kind_family	Từ gia đình bạn
 d_protected	%1$d cái được Steam bảo vệ và không mở khóa được
 d_ach_all	Tất cả

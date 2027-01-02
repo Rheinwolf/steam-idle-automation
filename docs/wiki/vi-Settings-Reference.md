@@ -179,7 +179,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `dice_weight` | `equal` | Hôm nay chơi gì đây? – Dễ trúng hơn: `equal` = như nhau, `new` = hầu như chưa chơi, `reviews` = được đánh giá tốt, `short` = phá đảo nhanh, `forgotten` = lâu không đụng tới |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Hôm nay chơi gì đây? – “Chưa chơi thật sự” là đến … giờ [0–100] / “Bị lãng quên” sau … ngày không chơi [1–3650] / Không lặp lại … gợi ý gần nhất [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | bật / bật / bật | Hôm nay chơi gì đây? – Chỉ tính chơi thật: trừ đi thời gian ứng dụng này đã treo / Cả game miễn phí / Cả game của gia đình Steam |
-| `dice_other` / `dice_unknown` / `dice_animate` | tắt / tắt / bật | Hôm nay chơi gì đây? – Cả demo, công cụ và nhạc nền / Cả game còn thiếu thông tin / Cho xúc xắc lăn |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | tắt / tắt / tắt / tắt / tắt / bật | Hôm nay chơi gì đây? – Cả chương trình / Cả công cụ / Cả demo / Cả nhạc nền và nội dung phụ khác / Cả game còn thiếu thông tin / Cho xúc xắc lăn |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Máy tính đuổi kịp – Giờ mỗi ngày của tôi (3.0.8): `nonstop` = suốt ngày đêm, `weeks` = như hai tuần vừa qua, `own` = số tự đặt [1–24] |
 | `chase_lead` | 1 | Máy tính đuổi kịp – Hơn chừng này giờ thì tính là đã vượt |
 | `chase_still` / `chase_same` / `chase_nonstop` | bật / bật / bật | Máy tính đuổi kịp – Hiện các trường hợp này: Nếu họ dừng / Nếu họ cứ như trước giờ / Nếu họ chạy 24/7 |
@@ -241,7 +241,9 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 ## Thư viện
 | Khóa | Mặc định | Ý nghĩa |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | bật | cái gì được tính là thư viện |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | bật | cái gì được tính là thư viện |
+| `include_demos` | tắt | Demo. Tắt: không demo nào nhận giờ chơi, dù được khởi động bằng cách nào. Chính Steam cho biết đâu là demo, không phải cái tên. (4.0.6) |
+| `include_unclear` | tắt | Mục mà Steam không phân loại. Steam không cho biết đây có phải demo không. Khi tùy chọn này tắt, chúng không nhận giờ chơi. (4.0.6) |
 | `extra_appids` | trống | AppID tự thêm bằng tay |
 | `excluded` | game có chống gian lận | không bao giờ được chạy |
 | `hidden_games` | `[]` | Game đã ẩn (AppID) (3.2.2) |
@@ -386,6 +388,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `rank_history_days` | 0 | Giữ lịch sử đo trong … ngày. 0 = mãi mãi. Lịch sử là mỗi giờ một con số, về sau là mỗi ngày một con số. |
 | `rank_count_free` | bật | Tính cả game miễn phí |
 | `rank_count_apps` | bật | Tính cả chương trình |
+| `rank_count_tools` | bật | Tính cả công cụ (4.0.6) |
 | `rank_count_family` | tắt | Tính cả game mượn từ gia đình |
 | `rank_paid_unsold` | tắt | Tính game không còn bán là game trả phí (2.4.9) |
 | `rank_ladder` | tắt | Hỏi Steam Ladder về hạng của tôi. Gửi Steam ID và khóa của bạn tới steamladder.com, ngoài ra không gì khác. Mọi thứ ở trên vẫn hoạt động mà không cần nó. (2.1.2) |
@@ -739,7 +742,8 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `gone_order` | `newest` | Không còn bán – Thứ tự danh sách: `newest` = Biến mất gần đây nhất trước / `name` = Theo tên / `hours` = Chơi nhiều nhất trước (3.4.7) |
 | `gone_wishes` | tắt | Không còn bán – Theo dõi cả danh sách ước của tôi. Cái gì biến mất ở đó thì bạn không còn mua được từ Steam nữa. Những game như vậy được đánh dấu bằng một trái tim trong danh sách. (3.4.7) |
 | `gone_elsewhere` | bật | Không còn bán – Kiểm tra xem nó có còn được bán ở quốc gia khác không. Hỏi cửa hàng Mỹ về các game bị thiếu (ở Mỹ thì hỏi cửa hàng Anh). Cái gì còn bán ở đó được ghi là "không có ở quốc gia của bạn". Quốc gia của bạn là quốc gia được đặt cho danh sách ước. (3.4.7) |
-| `gone_tools` | tắt | Không còn bán – Hiện cả demo, bản thử và công cụ. Chúng vốn chưa từng được bán riêng. Khi trang cửa hàng đã mất, chỉ còn cái tên cho biết nó từng là gì, ví dụ "Playtest" hoặc "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | tắt / tắt | Không còn bán – Cả chương trình / Cả công cụ (4.0.6) |
+| `gone_demos` | tắt | Không còn bán – Cả demo và bản thử nghiệm. Chúng vốn chưa bao giờ được bán riêng. Khi trang cửa hàng đã mất, chỉ cái tên cho biết nó từng là gì, ví dụ "Playtest" hoặc "Demo". (4.0.6) |
 | `gone_family` | tắt | Không còn bán – Tính cả game mượn từ Gia đình Steam (3.4.7) |
 | `gone_sure` | 12 | Không còn bán – Xem lại lần hai sau … giờ rồi mới tính [0–72]. Cửa hàng Steam thỉnh thoảng cũng có ngày xấu trời. 0 = lần xem đầu đã tính. (3.4.7) |
 | `gone_hours` | 24 | Không còn bán – Xem mỗi … giờ [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `players_days` | 14 | Số người chơi – Thường lệ là mức giữa của … ngày gần nhất [3–60]. Chương trình cần ba ngày số liệu của riêng mình rồi mới nói được thế nào là thường lệ với một game. (3.5.2) |
 | `players_sure` | 3 | Số người chơi – Chỉ tính khi vẫn như vậy sau … giờ [0–72]. Bốn giờ sáng thì game nào cũng vắng. 0 = lần xem đầu đã tính. (3.5.2) |
 | `players_played` | tắt | Số người chơi – Chỉ game tôi đã chơi (3.5.2) |
-| `players_tools` | tắt | Số người chơi – Cả demo, bản thử và công cụ (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | tắt / tắt / tắt | Số người chơi – Cả chương trình / Cả công cụ / Cả demo (4.0.6) |
 | `players_family` | bật | Số người chơi – Tính cả game mượn từ Gia đình Steam (3.5.2) |
 | `players_skip` | `[]` | Số người chơi – Bỏ qua các game này. AppID, có dấu phẩy ở giữa. Chúng không được tính trong danh sách lẫn trong tổng. (3.5.2) |
 | `players_batch` | 200 | Số người chơi – Số game mỗi lần xem [20–2000]. Một lần tự xem hỏi về ngần này game, các game tiếp theo đến lượt sau 15 phút. Nút bấm thì hỏi về tất cả. (3.5.2) |
@@ -1035,7 +1039,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `boom_real_pause` | 5.0 | Chế độ tự hủy – Game thật: nghỉ giữa hai game (giây) (3.0.2) |
 | `boom_real_max` | 0 | Chế độ tự hủy – Game thật: nhiều nhất (0 = tất cả) (3.0.2) |
 | `boom_real_grace` | 10 | Chế độ tự hủy – Game thật: thời gian để tự đóng (giây) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Chế độ tự hủy – Chạy những gì (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Chế độ tự hủy – Chạy những gì (2.6.6) |
 | `boom_excluded` | tắt | Chế độ tự hủy – Chạy cả game bị loại trừ (2.6.6) |
 | `boom_wave` | 10 | Chế độ tự hủy – Số game mỗi đợt (2.6.6) |
 | `boom_wave_pause` | 1.0 | Chế độ tự hủy – Nghỉ giữa hai đợt (giây) (2.6.6) |

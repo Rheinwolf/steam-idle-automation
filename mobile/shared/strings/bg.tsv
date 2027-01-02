@@ -296,6 +296,8 @@ d_proton_borked	Не работи
 d_reports	%1$d отзива от играчи
 d_kind_free	Безплатна игра
 d_kind_app	Програма
+d_kind_tool	Инструмент
+d_kind_demo	Демо
 d_kind_family	От семейството Ви
 d_protected	%1$d са защитени от Steam и не могат да се отключат
 d_ach_all	Всички

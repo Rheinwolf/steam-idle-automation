@@ -188,7 +188,7 @@ fun GameInfoPage(m: AppModel, page: Page.GameInfo, padding: PaddingValues, back:
     }
 }
 
-private fun kind(info: JSONObject?) = info?.text("kind").let { if (it in setOf("free", "app", "family")) t("d_kind_$it") else "" }
+private fun kind(info: JSONObject?) = info?.text("kind").let { if (it in setOf("free", "app", "tool", "demo", "family")) t("d_kind_$it") else "" }
 
 /** One player of the catch-up calculator (v3.0.8): name, hours, and when he is passed in each case the PC sends. */
 @Composable

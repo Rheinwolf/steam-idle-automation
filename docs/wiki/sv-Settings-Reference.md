@@ -179,7 +179,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `dice_weight` | `equal` | Vad ska jag spela i dag? – Kommer upp oftare: `equal` = alla lika, `new` = knappt spelade, `reviews` = bra recensioner, `short` = snabbt genomspelade, `forgotten` = länge orörda |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Vad ska jag spela i dag? – ”Aldrig riktigt spelat” upp till … timmar [0–100] / ”Bortglömt” efter … dagar utan att spelas [1–3650] / Upprepa inte de senaste … förslagen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | på / på / på | Vad ska jag spela i dag? – Räkna bara riktigt spelande: dra bort tiden som den här appen idlat / Gratisspel också / Spel från Steam-familjen också |
-| `dice_other` / `dice_unknown` / `dice_animate` | av / av / på | Vad ska jag spela i dag? – Demon, verktyg och soundtrack också / Även spel vars uppgifter saknas / Låt tärningen rulla |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | av / av / av / av / av / på | Vad ska jag spela i dag? – Program också / Verktyg också / Demon också / Soundtrack och annat extra också / Även spel vars uppgifter saknas / Låt tärningen rulla |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Ikappräknare – Mina timmar per dag (3.0.8): `nonstop` = dygnet runt, `weeks` = som de senaste två veckorna, `own` = eget antal [1–24] |
 | `chase_lead` | 1 | Ikappräknare – Så många timmar före räknas som omkörning |
 | `chase_still` / `chase_same` / `chase_nonstop` | på / på / på | Ikappräknare – Visa de här fallen: Om det upphör / Om det fortsätter som förut / Om det körs dygnet runt |
@@ -241,7 +241,9 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 ## Bibliotek
 | Nyckel | Standard | Betydelse |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | på | vad som räknas som bibliotek |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | på | vad som räknas som bibliotek |
+| `include_demos` | av | Demon. Av: Ingen demo får speltid, hur den än skulle startas. Det är Steam självt som säger vad som är en demo, inte namnet. (4.0.6) |
+| `include_unclear` | av | Titlar som Steam inte klassar. Steam säger inte om det här är demon. Så länge detta är av får de ingen speltid. (4.0.6) |
 | `extra_appids` | tomt | AppID tillagda för hand |
 | `excluded` | spel med anti-cheat | startas aldrig |
 | `hidden_games` | `[]` | Dolda spel (AppID) (3.2.2) |
@@ -386,6 +388,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `rank_history_days` | 0 | Behåll den uppmätta historiken i … dagar. 0 = för alltid. Historiken är en siffra i timmen, senare en om dagen. |
 | `rank_count_free` | på | Räkna gratisspel |
 | `rank_count_apps` | på | Räkna program |
+| `rank_count_tools` | på | Räkna verktyg (4.0.6) |
 | `rank_count_family` | av | Räkna lånade familjespel |
 | `rank_paid_unsold` | av | Räkna spel som inte längre säljs som köpta (2.4.9) |
 | `rank_ladder` | av | Fråga Steam Ladder om min plats. Skickar ditt Steam-ID och din nyckel till steamladder.com, inget annat. Allt ovanför fungerar utan det. (2.1.2) |
@@ -739,7 +742,8 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `gone_order` | `newest` | Inte längre till salu – Listans ordning: `newest` = Senast försvunna kommer först / `name` = Efter namn / `hours` = Mest spelade först (3.4.7) |
 | `gone_wishes` | av | Inte längre till salu – Håll koll på min önskelista också. Det som försvinner där kan du inte längre köpa av Steam alls. Sådana spel märks i listan med ett hjärta. (3.4.7) |
 | `gone_elsewhere` | på | Inte längre till salu – Kontrollera om det fortfarande säljs i ett annat land. Frågar USA:s butik om de saknade spelen (i USA den brittiska). Det som säljs där listas som ”inte i ditt land”. Ditt eget land är det som är inställt för önskelistan. (3.4.7) |
-| `gone_tools` | av | Inte längre till salu – Visa även demon, testversioner och verktyg. De har aldrig varit till salu för sig. När butikssidan är borta avslöjar bara namnet vad det var, till exempel ”Playtest” eller ”Demo”. (3.4.7) |
+| `gone_apps` / `gone_tools` | av / av | Inte längre till salu – Program också / Verktyg också (4.0.6) |
+| `gone_demos` | av | Inte längre till salu – Demon och testversioner också. De har aldrig varit till salu för sig. När butikssidan är borta avslöjar bara namnet vad det var, till exempel ”Playtest” eller ”Demo”. (4.0.6) |
 | `gone_family` | av | Inte längre till salu – Räkna spel lånade från Steam-familjen (3.4.7) |
 | `gone_sure` | 12 | Inte längre till salu – Titta en andra gång efter … timmar innan det räknas [0–72]. Steams butik har en dålig dag då och då. 0 = den första titten räknas. (3.4.7) |
 | `gone_hours` | 24 | Inte längre till salu – Titta med … timmars mellanrum [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `players_days` | 14 | Spelarantal – Vanligt är mitten av de senaste … dagarna [3–60]. Programmet behöver tre egna dagar innan det kan säga vad som är vanligt för ett spel. (3.5.2) |
 | `players_sure` | 3 | Spelarantal – Räknas bara när det fortfarande är så efter … timmar [0–72]. Klockan fyra på morgonen är varje spel tyst. 0 = den första titten räknas. (3.5.2) |
 | `players_played` | av | Spelarantal – Bara spel jag har spelat (3.5.2) |
-| `players_tools` | av | Spelarantal – Även demon, testversioner och verktyg (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | av / av / av | Spelarantal – Program också / Verktyg också / Demon också (4.0.6) |
 | `players_family` | på | Spelarantal – Räkna spel lånade från Steam-familjen (3.5.2) |
 | `players_skip` | `[]` | Spelarantal – Utelämna de här spelen. AppID med komma emellan. De räknas varken i listan eller i summorna. (3.5.2) |
 | `players_batch` | 200 | Spelarantal – Spel per titt [20–2000]. En titt av sig självt frågar om så här många spel, nästa följer 15 minuter senare. Knappen frågar om alla. (3.5.2) |
@@ -1035,7 +1039,7 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `boom_real_pause` | 5.0 | Självförstöringsläge – Riktiga spel: paus mellan två (sekunder) (3.0.2) |
 | `boom_real_max` | 0 | Självförstöringsläge – Riktiga spel: högst (0 = alla) (3.0.2) |
 | `boom_real_grace` | 10 | Självförstöringsläge – Riktiga spel: tid att stänga av sig själva (sekunder) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Självförstöringsläge – Vad som startar (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Självförstöringsläge – Vad som startar (2.6.6) |
 | `boom_excluded` | av | Självförstöringsläge – Starta även undantagna spel (2.6.6) |
 | `boom_wave` | 10 | Självförstöringsläge – Spel per våg (2.6.6) |
 | `boom_wave_pause` | 1.0 | Självförstöringsläge – Paus mellan två vågor (sekunder) (2.6.6) |

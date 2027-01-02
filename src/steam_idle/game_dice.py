@@ -17,7 +17,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Iterable, Mapping, Optional
 
 from . import collection_rules as cr
-from .library import KIND_APP, KIND_FAMILY, KIND_FREE, Game
+from .library import KIND_FAMILY, KIND_FREE, NO_GAMES, Game, wanted_kind
 from .play_history import History, idled, idled_minutes
 
 ANY = "any"
@@ -38,7 +38,7 @@ LIMITS: dict[str, tuple[float, float, float]] = {
     "dice_rest_days": (180, 1, 3650),       # "forgotten": not touched for so long
     "dice_repeat": (20, 0, 500),            # the last … suggestions do not come up again
 }
-SWITCHES = {"dice_real": True, "dice_free": True, "dice_family": True, "dice_other": False, "dice_unknown": False, "dice_animate": True}
+SWITCHES = {"dice_real": True, "dice_free": True, "dice_family": True, "dice_apps": False, "dice_tools": False, "dice_demos": False, "dice_other": False, "dice_unknown": False, "dice_animate": True}
 CHOICES = {"dice_state": STATES, "dice_players": tuple(PLAYERS), "dice_installed": INSTALLED, "dice_weight": WEIGHTS, "dice_match": ("all", "any")}
 KEEP = 500                      # that many suggestions are remembered
 IDLE_EDGE = 900.0               # Steam notes the end of an idle run a little before or after we do
@@ -157,10 +157,14 @@ def _state(opts: Mapping[str, Any], g: Game, facts: cr.Facts) -> bool:
 def _kind(opts: Mapping[str, Any], g: Game, facts: cr.Facts) -> bool:
     if g.kind == KIND_FREE and not opts["dice_free"] or g.kind == KIND_FAMILY and not opts["dice_family"]:
         return False
-    if opts["dice_other"]:
-        return True
+    if not wanted_kind(g.kind, opts, "dice"):
+        return False
     app = facts.known(g.appid)
-    return g.kind != KIND_APP and (app is None or app.kind_name in ("game", "no_store"))
+    name = "game" if app is None or g.kind in NO_GAMES else app.kind_name
+    if name in ("game", "no_store"):
+        return True
+    key = {"software": "dice_apps", "tool": "dice_tools", "demo": "dice_demos"}.get(name, "dice_other")
+    return opts[key]
 
 
 def base(games: Iterable[Game], opts: Mapping[str, Any], facts: cr.Facts) -> list[Game]:

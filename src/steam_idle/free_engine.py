@@ -21,7 +21,7 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable, Optional
 
-from . import cache_store, catalog, claim_reason, config as cfg, dlc_sets, free_dlc, free_filter as ff, free_live, free_watch, play_detect, safe_store, steam_login
+from . import cache_store, catalog, claim_reason, config as cfg, demo_check, dlc_sets, free_dlc, free_filter as ff, free_live, free_watch, play_detect, safe_store, steam_login
 from .debug_log import dlog_debug, dlog_warn
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_free_eta, estimate_scan_eta, format_eta_duration,
                   format_eta_finish, save_eta_stats)
@@ -38,7 +38,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            stream_all_kinds)
 from .give_way import breathe
 from .library import Game, find_steam_folder, own_appids, owned_packages
-from .store_userdata import AppDetailsCache, UserData, list_filter_reason
+from .store_userdata import FILTER_DEMO, AppDetailsCache, UserData, list_filter_reason
 
 WAITING = "waiting"
 Entry = tuple[FreeItem, str, str]      # package, status code, detail
@@ -439,6 +439,8 @@ class FreeEngine(ClaimMixin):
         s = self.settings
         hit = list_filter_reason(item.filter_appid, item.subid, self._userdata, skip_ignored=s.free_skip_ignored,
                                  only_wishlist=s.free_only_wishlist)
+        if hit is None and not s.free_include_demos and item.appid is not None and demo_check.type_of(item.appid) == "demo":
+            hit = FILTER_DEMO, claim_reason.DEMO         # v4.0.6: known from Steam, whatever the search thought
         return hit if hit is not None else self.refine.reason(item.filter_appid)
 
     def _classify(self, item: FreeItem, state: Optional[tuple[str, str]], owned_apps: set[int], owned_subs: set[int],

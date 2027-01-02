@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.6] – 2027-01-02
+
+### Đã thêm – Demo ở ngoài cửa và có ô chọn riêng
+- **Ứng dụng, công cụ và demo tách riêng:** ở mọi nơi trước đây phải chọn chung, giờ mỗi loại có ô riêng. Demo tắt theo mặc định, và một ghi chú nhỏ hiện ra khi có gì đó bật chúng.
+- **Kiểm tra thật sự:** dữ liệu của chính Steam cho biết đâu là demo, không phải cái tên. Khi demo tắt, không demo nào nhận giờ chơi, dù được khởi động bằng cách nào. Những mục Steam không phân loại cũng phải chờ, và bạn thấy có bao nhiêu mục.
+- **Gói miễn phí:** mỗi gói được kiểm tra có phải demo không trước khi thêm.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Đã sửa – Chương trình không còn bị treo

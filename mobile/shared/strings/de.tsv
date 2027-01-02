@@ -296,6 +296,8 @@ d_proton_borked	Läuft nicht
 d_reports	%1$d Berichte von Spielern
 d_kind_free	Gratis-Spiel
 d_kind_app	Programm
+d_kind_tool	Tool
+d_kind_demo	Demo
 d_kind_family	Aus der Familie
 d_protected	%1$d sind von Steam geschützt und lassen sich nicht freischalten
 d_ach_all	Alle

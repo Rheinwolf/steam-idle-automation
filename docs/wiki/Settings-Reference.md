@@ -179,7 +179,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `dice_weight` | `equal` | What do I play today? – Comes up more often: `equal` = all alike, `new` = hardly played, `reviews` = well reviewed, `short` = quickly finished, `forgotten` = long untouched |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | What do I play today? – “Never really played” up to … hours [0–100] / “Forgotten” after … days without playing [1–3650] / Do not repeat the last … suggestions [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | on / on / on | What do I play today? – Only count real playing: take off the time this app idled / Free games too / Games of the Steam family too |
-| `dice_other` / `dice_unknown` / `dice_animate` | off / off / on | What do I play today? – Demos, tools and soundtracks too / Also games whose details are missing / Let the die tumble |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | off / off / off / off / off / on | What do I play today? – Programs too / Tools too / Demos too / Soundtracks and other extras too / Also games whose details are missing / Let the die tumble |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Catch-up calculator – My hours a day (3.0.8): `nonstop` = around the clock, `weeks` = as in the last two weeks, `own` = own number [1–24] |
 | `chase_lead` | 1 | Catch-up calculator – So many hours ahead count as passed |
 | `chase_still` / `chase_same` / `chase_nonstop` | on / on / on | Catch-up calculator – Show these cases: If they stop / If they go on as before / If they run it 24/7 |
@@ -241,7 +241,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 ## Library
 | Key | Default | Meaning |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | on | what counts as library |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | on | what counts as library |
+| `include_demos` | off | Demos. Off: no demo gets playtime, however it would be started. Steam itself says what is a demo, not the name. (4.0.6) |
+| `include_unclear` | off | Titles Steam does not identify. Steam does not say whether these are demos. As long as this is off, they get no playtime. (4.0.6) |
 | `extra_appids` | empty | AppIDs added by hand |
 | `excluded` | anti-cheat games | never started |
 | `hidden_games` | `[]` | Hidden games (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `rank_history_days` | 0 | Keep the measured history for … days. 0 = forever. The history is one number an hour, later one a day. |
 | `rank_count_free` | on | Count free games |
 | `rank_count_apps` | on | Count programs |
+| `rank_count_tools` | on | Count tools (4.0.6) |
 | `rank_count_family` | off | Count borrowed family games |
 | `rank_paid_unsold` | off | Count games that are no longer sold as paid (2.4.9) |
 | `rank_ladder` | off | Ask Steam Ladder for my place. Sends your Steam ID and your key to steamladder.com, nothing else. Everything above works without it. (2.1.2) |
@@ -739,7 +742,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `gone_order` | `newest` | No longer for sale – Order of the list: `newest` = Vanished last comes first / `name` = By name / `hours` = Most played first (3.4.7) |
 | `gone_wishes` | off | No longer for sale – Watch my wishlist, too. What vanishes there you can no longer buy from Steam at all. Such games are marked in the list with a heart. (3.4.7) |
 | `gone_elsewhere` | on | No longer for sale – Check whether it is still sold in another country. Asks the shop of the USA about the missing games (in the USA the British one). What is sold there is listed as "not in your country". Your own country is the one set for the wishlist. (3.4.7) |
-| `gone_tools` | off | No longer for sale – Show demos, test versions and tools, too. They were never for sale by themselves. When the store page is gone, only the name tells what it was, for example "Playtest" or "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | off / off | No longer for sale – Programs too / Tools too (4.0.6) |
+| `gone_demos` | off | No longer for sale – Demos and test versions too. They were never for sale by themselves. When the store page is gone, only the name tells what it was, for example "Playtest" or "Demo". (4.0.6) |
 | `gone_family` | off | No longer for sale – Count games borrowed from the Steam family (3.4.7) |
 | `gone_sure` | 12 | No longer for sale – Look a second time after … hours before it counts [0–72]. Steam's shop has a bad day now and then. 0 = the first look counts. (3.4.7) |
 | `gone_hours` | 24 | No longer for sale – Look every … hours [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `players_days` | 14 | Player numbers – Usual is the middle of the last … days [3–60]. The program needs three days of its own before it can say what is usual for a game. (3.5.2) |
 | `players_sure` | 3 | Player numbers – Counts only when it is still so after … hours [0–72]. At four in the morning every game is quiet. 0 = the first look counts. (3.5.2) |
 | `players_played` | off | Player numbers – Only games I have played (3.5.2) |
-| `players_tools` | off | Player numbers – Demos, test versions and tools, too (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | off / off / off | Player numbers – Programs too / Tools too / Demos too (4.0.6) |
 | `players_family` | on | Player numbers – Count games borrowed from the Steam family (3.5.2) |
 | `players_skip` | `[]` | Player numbers – Leave out these games. AppIDs with commas in between. They count neither in the list nor in the sums. (3.5.2) |
 | `players_batch` | 200 | Player numbers – Games per look [20–2000]. A look by itself asks about so many games, the next ones follow 15 minutes later. The button asks about all of them. (3.5.2) |
@@ -1035,7 +1039,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `boom_real_pause` | 5.0 | Self-destruct mode – Real games: pause between two (seconds) (3.0.2) |
 | `boom_real_max` | 0 | Self-destruct mode – Real games: at most (0 = all) (3.0.2) |
 | `boom_real_grace` | 10 | Self-destruct mode – Real games: time to close by themselves (seconds) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Self-destruct mode – What starts (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Self-destruct mode – What starts (2.6.6) |
 | `boom_excluded` | off | Self-destruct mode – Also start excluded games (2.6.6) |
 | `boom_wave` | 10 | Self-destruct mode – Games per wave (2.6.6) |
 | `boom_wave_pause` | 1.0 | Self-destruct mode – Pause between two waves (seconds) (2.6.6) |

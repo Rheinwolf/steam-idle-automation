@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MOST, ACH_ORDER_NAME_ASC,  # noqa: E402
                                ACH_ORDER_NAME_DESC, ACH_ORDER_RANDOM, Settings)
-from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEAMID64_BASE, Game,  # noqa: E402
+from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, KIND_TOOL, STEAMID64_BASE, Game,  # noqa: E402
                                 apply_achievement_progress, detect_local_steam_id, fetch_library,
                                 find_steam_folder, installed_apps, library_folders,
                                 local_steam_library, merge_library, parse_achievement_progress,
@@ -243,7 +243,7 @@ class LocalSteamCacheTests(unittest.TestCase):
             self.assertEqual(set(info), {77, 100, 101, 200, 300})
             games, _playtimes, _names = local_steam_library(steam)
             kinds = {g.appid: g.kind for g in games}
-            self.assertEqual(kinds, {100: KIND_GAME, 200: KIND_FREE, 300: KIND_APP})
+            self.assertEqual(kinds, {100: KIND_GAME, 200: KIND_FREE, 300: KIND_TOOL})
 
     def test_broken_appinfo_shard_is_skipped(self):
         with tempfile.TemporaryDirectory() as tmp:

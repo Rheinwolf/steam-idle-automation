@@ -296,6 +296,8 @@ d_proton_borked	نہیں چلتی
 d_reports	کھلاڑیوں کی %1$d رپورٹیں
 d_kind_free	مفت گیم
 d_kind_app	پروگرام
+d_kind_tool	ٹول
+d_kind_demo	ڈیمو
 d_kind_family	آپ کی فیملی سے
 d_protected	%1$d کو Steam نے محفوظ کر رکھا ہے، یہ ان لاک نہیں ہو سکتیں
 d_ach_all	سب

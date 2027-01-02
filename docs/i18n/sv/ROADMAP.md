@@ -413,3 +413,4 @@ Varje version med det den förde med sig. Detaljerna står i [ändringsloggen](C
 | 4.0.3 | Inget försvinner längre när du vrider telefonen | ✅ |
 | 4.0.4 | 404: nyheterna hittades inte | ✅ |
 | 4.0.5 | Programmet hänger sig inte längre | ✅ |
+| 4.0.6 | Demon stannar utanför och har en egen kryssruta | ✅ |

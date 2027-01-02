@@ -23,7 +23,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from . import play_detect
 from .cleanup import _linux_steam_command
 from .debug_log import dlog_warn
-from .library import KIND_APP, Game, library_folders
+from .library import NO_GAMES, Game, library_folders
 from .storage import parse_manifest
 
 REAL_MB = 2048                  # memory for one real game; a rough guess, the span is enormous
@@ -55,7 +55,7 @@ def installed(steam: Optional[Path]) -> dict[int, Path]:
 
 def pick(games: Iterable[Game], ready: Mapping[int, Path]) -> list[Game]:
     """The ones out of ``games`` (already checked by :func:`self_destruct.pick`) that start for real; no tools."""
-    return [g for g in games if g.appid in ready and g.kind != KIND_APP]
+    return [g for g in games if g.appid in ready and g.kind not in NO_GAMES]
 
 
 def launch(appid: int, steam: Optional[Path]) -> None:

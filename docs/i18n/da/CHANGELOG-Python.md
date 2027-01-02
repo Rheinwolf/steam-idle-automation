@@ -4,6 +4,14 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.6] – 2027-01-02
+
+### Tilføjet – Demoer bliver udenfor og har deres eget flueben
+- **Apps, værktøjer og demoer hver for sig:** alle steder, hvor de før blev valgt sammen, har hver nu sit eget flueben. Demoer er slået fra som standard, og en lille note dukker op, når noget slår dem til.
+- **Et rigtigt tjek:** Steams egne data siger, hvad der er en demo, ikke navnet. Så længe demoer er slået fra, får ingen spilletid, uanset hvordan den ville blive startet. Titler, Steam ikke placerer, venter også, og du ser, hvor mange der er.
+- **Gratis pakker:** hver pakke tjekkes for demoer, før den tilføjes.
+- **Test:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Rettet – Programmet fryser ikke længere

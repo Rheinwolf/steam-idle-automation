@@ -179,7 +179,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `dice_weight` | `equal` | Wat speel ik vandaag? – Valt vaker: `equal` = alles gelijk, `new` = weinig gespeeld, `reviews` = goed beoordeeld, `short` = snel uit, `forgotten` = lang niet gespeeld |
 | `dice_new_hours` / `dice_rest_days` / `dice_repeat` | 1 / 180 / 20 | Wat speel ik vandaag? – “Nooit echt gespeeld” tot … uur [0–100] / “Vergeten” na … dagen niet spelen [1–3650] / De laatste … voorstellen niet herhalen [0–500] |
 | `dice_real` / `dice_free` / `dice_family` | aan / aan / aan | Wat speel ik vandaag? – Alleen echt spelen tellen: de idle-tijd van deze app aftrekken / Ook gratis games / Ook games van de Steam-familie |
-| `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / aan | Wat speel ik vandaag? – Ook demo's, tools en soundtracks / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
+| `dice_apps` / `dice_tools` / `dice_demos` / `dice_other` / `dice_unknown` / `dice_animate` | uit / uit / uit / uit / uit / aan | Wat speel ik vandaag? – Ook programma's / Ook tools / Ook demo's / Ook soundtracks en andere extra's / Ook games waarvan gegevens ontbreken / Dobbelsteen laten rollen |
 | `chase_pace` / `chase_pace_hours` | `nonstop` / 12 | Inhaalcalculator – Mijn uren per dag (3.0.8): `nonstop` = de klok rond, `weeks` = zoals in de laatste twee weken, `own` = eigen getal [1–24] |
 | `chase_lead` | 1 | Inhaalcalculator – Zoveel uren voorsprong gelden als ingehaald |
 | `chase_still` / `chase_same` / `chase_nonstop` | aan / aan / aan | Inhaalcalculator – Deze gevallen tonen: Als hij stopt / Als hij zo doorgaat / Als hij 24/7 draait |
@@ -241,7 +241,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 ## Bibliotheek
 | Sleutel | Standaard | Betekenis |
 |---|---|---|
-| `include_games` / `include_free` / `include_apps` / `include_extra` | aan | wat als bibliotheek telt |
+| `include_games` / `include_free` / `include_apps` / `include_tools` / `include_extra` | aan | wat als bibliotheek telt |
+| `include_demos` | uit | Demo's. Uit: geen enkele demo krijgt speeltijd, hoe hij ook gestart zou worden. Steam zelf zegt wat een demo is, niet de naam. (4.0.6) |
+| `include_unclear` | uit | Titels die Steam niet indeelt. Steam zegt niet of dit demo's zijn. Zolang dit uit staat, krijgen ze geen speeltijd. (4.0.6) |
 | `extra_appids` | leeg | handmatig toegevoegde AppID's |
 | `excluded` | anti-cheat-games | worden nooit gestart |
 | `hidden_games` | `[]` | Verborgen games (AppIDs) (3.2.2) |
@@ -386,6 +388,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `rank_history_days` | 0 | Gemeten verloop … dagen bewaren. 0 = voor altijd. Het verloop is één getal per uur, later één per dag. |
 | `rank_count_free` | aan | Gratis spellen meetellen |
 | `rank_count_apps` | aan | Programma's meetellen |
+| `rank_count_tools` | aan | Tools meetellen (4.0.6) |
 | `rank_count_family` | uit | Geleende gezinsspellen meetellen |
 | `rank_paid_unsold` | uit | Games die niet meer verkocht worden als betaald tellen (2.4.9) |
 | `rank_ladder` | uit | Steam Ladder naar mijn plaats vragen. Stuurt je Steam-ID en je sleutel naar steamladder.com, verder niets. Alles hierboven werkt ook zonder. (2.1.2) |
@@ -739,7 +742,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `gone_order` | `newest` | Niet meer te koop – Volgorde van de lijst: `newest` = Laatst verdwenen eerst / `name` = Op naam / `hours` = Meest gespeeld eerst (3.4.7) |
 | `gone_wishes` | uit | Niet meer te koop – Ook mijn verlanglijst in de gaten houden. Wat daar verdwijnt, kun je bij Steam helemaal niet meer kopen. Zulke games hebben in de lijst een hartje. (3.4.7) |
 | `gone_elsewhere` | aan | Niet meer te koop – Nagaan of hij in een ander land nog te koop is. Vraagt de winkel van de VS (in de VS de Britse) naar de ontbrekende games. Wat daar te koop is, staat in de lijst als "niet in jouw land". Jouw land is dat wat bij de verlanglijst is ingesteld. (3.4.7) |
-| `gone_tools` | uit | Niet meer te koop – Ook demo's, testversies en tools tonen. Die waren nooit los te koop. Is de winkelpagina weg, dan zegt alleen de naam nog wat het was, bijvoorbeeld "Playtest" of "Demo". (3.4.7) |
+| `gone_apps` / `gone_tools` | uit / uit | Niet meer te koop – Ook programma's / Ook tools (4.0.6) |
+| `gone_demos` | uit | Niet meer te koop – Ook demo's en testversies. Die waren nooit los te koop. Is de winkelpagina weg, dan zegt alleen de naam nog wat het was, bijvoorbeeld "Playtest" of "Demo". (4.0.6) |
 | `gone_family` | uit | Niet meer te koop – Games geleend uit de Steam-familie meetellen (3.4.7) |
 | `gone_sure` | 12 | Niet meer te koop – Pas tellen als hij na … uur nog steeds ontbreekt [0–72]. De winkel van Steam heeft af en toe een slechte dag. 0 = de eerste keer telt al. (3.4.7) |
 | `gone_hours` | 24 | Niet meer te koop – Elke … uur kijken [6–336] (3.4.7) |
@@ -790,7 +794,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `players_days` | 14 | Spelersaantallen – Gebruikelijk is het midden van de laatste … dagen [3–60]. Het programma heeft drie eigen dagen nodig voordat het kan zeggen wat voor een game gebruikelijk is. (3.5.2) |
 | `players_sure` | 3 | Spelersaantallen – Telt pas als het na … uur nog zo is [0–72]. Om vier uur 's nachts is elke game stil. 0 = de eerste blik telt. (3.5.2) |
 | `players_played` | uit | Spelersaantallen – Alleen games die ik heb gespeeld (3.5.2) |
-| `players_tools` | uit | Spelersaantallen – Ook demo's, testversies en hulpprogramma's (3.5.2) |
+| `players_apps` / `players_tools` / `players_demos` | uit / uit / uit | Spelersaantallen – Ook programma's / Ook tools / Ook demo's (4.0.6) |
 | `players_family` | aan | Spelersaantallen – Games geleend uit de Steam-familie meetellen (3.5.2) |
 | `players_skip` | `[]` | Spelersaantallen – Deze games weglaten. AppID's met komma's ertussen. Ze tellen niet mee in de lijst en de totalen. (3.5.2) |
 | `players_batch` | 200 | Spelersaantallen – Games per ronde [20–2000]. Een automatische ronde vraagt zoveel games op, de volgende komen 15 minuten later. De knop vraagt ze allemaal op. (3.5.2) |
@@ -1035,7 +1039,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `boom_real_pause` | 5.0 | Zelfvernietigingsmodus – Echte games: pauze ertussen (seconden) (3.0.2) |
 | `boom_real_max` | 0 | Zelfvernietigingsmodus – Echte games: hoogstens (0 = alle) (3.0.2) |
 | `boom_real_grace` | 10 | Zelfvernietigingsmodus – Echte games: tijd om zelf te sluiten (seconden) (3.0.2) |
-| `boom_kinds` | game, free, app, extra, family | Zelfvernietigingsmodus – Wat start (2.6.6) |
+| `boom_kinds` | game, free, app, tool, extra, family | Zelfvernietigingsmodus – Wat start (2.6.6) |
 | `boom_excluded` | off | Zelfvernietigingsmodus – Ook uitgesloten games starten (2.6.6) |
 | `boom_wave` | 10 | Zelfvernietigingsmodus – Games per golf (2.6.6) |
 | `boom_wave_pause` | 1.0 | Zelfvernietigingsmodus – Pauze tussen twee golven (seconden) (2.6.6) |

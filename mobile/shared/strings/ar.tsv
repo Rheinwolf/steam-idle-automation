@@ -327,6 +327,8 @@ d_proton_borked	لا يعمل
 d_reports	تقارير اللاعبين: %1$d
 d_kind_free	لعبة مجانية
 d_kind_app	برنامج
+d_kind_tool	أداة
+d_kind_demo	عرض تجريبي
 d_kind_family	من عائلتك
 d_protected	محمية من Steam ولا يمكن فتحها: %1$d
 d_ach_all	الكل

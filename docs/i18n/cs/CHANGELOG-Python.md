@@ -4,6 +4,14 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.6] – 2027-01-02
+
+### Přidáno – Dema zůstávají venku a mají vlastní zaškrtávátko
+- **Aplikace, nástroje a dema zvlášť:** všude, kde se dosud vybíraly společně, má teď každé své zaškrtávátko. Dema jsou od začátku vypnutá, a když je něco zapne, objeví se malá poznámka.
+- **Opravdová kontrola:** co je demo, říkají data samotného Steamu, ne název. Dokud jsou dema vypnutá, žádné nedostane herní čas, ať by se spustilo jakkoli. Tituly, které Steam nezařadil, také čekají a vidíš, kolik jich je.
+- **Balíčky zdarma:** každý balíček se před přidáním zkontroluje, zda nejde o demo.
+- **Testy:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Opraveno – Program už nezamrzá

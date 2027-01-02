@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.6] – 2027-01-02
+
+### Nowość – Dema zostają na zewnątrz i mają własne pole wyboru
+- **Aplikacje, narzędzia i dema osobno:** wszędzie tam, gdzie wybierało się je razem, każde ma teraz własne pole. Dema są domyślnie wyłączone, a gdy coś je włączy, pojawia się mała uwaga.
+- **Prawdziwe sprawdzenie:** to dane Steam mówią, co jest demem, a nie nazwa. Dopóki dema są wyłączone, żadne nie dostaje czasu gry, niezależnie od sposobu uruchomienia. Tytuły, których Steam nie określa, też czekają, i widać, ile ich jest.
+- **Darmowe pakiety:** każdy pakiet jest przed dodaniem sprawdzany, czy to demo.
+- **Tests:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Naprawiono – Program już się nie zawiesza

@@ -413,3 +413,4 @@ Setiap versi dan apa yang dibawanya. Butirannya ada di [log perubahan](CHANGELOG
 | 4.0.3 | Memutar telefon tidak lagi menghilangkan apa-apa | ✅ |
 | 4.0.4 | 404: ciri baharu tidak ditemui | ✅ |
 | 4.0.5 | Program tidak lagi tersekat | ✅ |
+| 4.0.6 | Demo kekal di luar dan ada kotak sendiri | ✅ |

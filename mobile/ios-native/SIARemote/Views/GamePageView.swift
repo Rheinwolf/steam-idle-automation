@@ -85,7 +85,7 @@ struct GamePageView: View {
 
     private var kindLine: String {
         var parts = [stateLabel(row.state)]
-        if let k = game?.kind, ["free", "app", "family"].contains(k) { parts.append(t("d_kind_\(k)")) }
+        if let k = game?.kind, ["free", "app", "tool", "demo", "family"].contains(k) { parts.append(t("d_kind_\(k)")) }
         return parts.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 

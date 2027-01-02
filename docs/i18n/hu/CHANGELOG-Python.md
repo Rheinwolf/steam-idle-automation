@@ -4,6 +4,14 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.6] – 2027-01-02
+
+### Hozzáadva – A demók kint maradnak, és saját jelölőnégyzetük van
+- **Alkalmazások, eszközök és demók külön:** mindenhol, ahol eddig együtt lehetett kiválasztani őket, most mindegyiknek saját jelölőnégyzete van. A demók alapból ki vannak kapcsolva, és egy kis megjegyzés jelenik meg, ha valami bekapcsolja őket.
+- **Valódi ellenőrzés:** hogy mi demó, azt a Steam saját adatai mondják meg, nem a név. Amíg a demók ki vannak kapcsolva, egyik sem kap játékidőt, bárhogyan is indulna. Azok a címek is várnak, amelyeket a Steam nem sorol be, és látod, hány ilyen van.
+- **Ingyenes csomagok:** hozzáadás előtt minden csomagról kiderül, hogy demó-e.
+- **Tesztek:** +15 (`tests/test_demo_check.py`)
+
 ## [4.0.5] – 2027-01-02
 
 ### Javítva – A program már nem fagy le

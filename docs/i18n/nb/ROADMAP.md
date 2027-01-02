@@ -413,3 +413,4 @@ Hver versjon med det den brakte. Detaljene står i [endringsloggen](CHANGELOG.md
 | 4.0.3 | Ingenting går tapt lenger når du snur telefonen | ✅ |
 | 4.0.4 | 404: nyhetene ble ikke funnet | ✅ |
 | 4.0.5 | Programmet fryser ikke lenger | ✅ |
+| 4.0.6 | Demoer blir utenfor og har sin egen avkrysningsboks | ✅ |
