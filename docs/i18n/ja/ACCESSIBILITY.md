@@ -1,6 +1,6 @@
 # アクセシビリティ
 
-> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · **日本語** · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md) · [Norsk bokmål](../nb/ACCESSIBILITY.md) · [Hrvatski](../hr/ACCESSIBILITY.md) · [Slovenčina](../sk/ACCESSIBILITY.md) · [Lietuvių](../lt/ACCESSIBILITY.md) · [Slovenščina](../sl/ACCESSIBILITY.md) · [Latviešu](../lv/ACCESSIBILITY.md)
+> 🌍 [English](../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · **日本語** · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md) · [Bahasa Indonesia](../id/ACCESSIBILITY.md) · [Tiếng Việt](../vi/ACCESSIBILITY.md) · [ไทย](../th/ACCESSIBILITY.md) · [বাংলা](../bn/ACCESSIBILITY.md) · [اردو](../ur/ACCESSIBILITY.md) · [Español (Latinoamérica)](../es-419/ACCESSIBILITY.md) · [Português (Portugal)](../pt-PT/ACCESSIBILITY.md) · [Bahasa Melayu](../ms/ACCESSIBILITY.md) · [Čeština](../cs/ACCESSIBILITY.md) · [Magyar](../hu/ACCESSIBILITY.md) · [Română](../ro/ACCESSIBILITY.md) · [Svenska](../sv/ACCESSIBILITY.md) · [Ελληνικά](../el/ACCESSIBILITY.md) · [Български](../bg/ACCESSIBILITY.md) · [Dansk](../da/ACCESSIBILITY.md) · [Suomi](../fi/ACCESSIBILITY.md) · [Norsk bokmål](../nb/ACCESSIBILITY.md) · [Hrvatski](../hr/ACCESSIBILITY.md) · [Slovenčina](../sk/ACCESSIBILITY.md) · [Lietuvių](../lt/ACCESSIBILITY.md) · [Slovenščina](../sl/ACCESSIBILITY.md) · [Latviešu](../lv/ACCESSIBILITY.md) · [Eesti](../et/ACCESSIBILITY.md)
 
 > ℹ️ これは翻訳です。英語版が正式なものとなります。
 
@@ -10,7 +10,7 @@
 - **色:** 文字のコントラストが強いダークデザイン。
 - **キーボード:** 主な機能はキーボードで操作できます（Tab、Enter、スペース、表では矢印キー）。
 - **わかりやすい文章:** 短く平易な言葉と、マウスを重ねたときの説明。
-- **言語:** プログラム、セットアップ、スマホアプリ、ドキュメントは 39 言語。
+- **言語:** プログラム、セットアップ、スマホアプリ、ドキュメントは 40 言語。
 - **拡大縮小:** Windows、macOS、Linux の表示倍率に従います。
 - **スマホアプリ:** Android と iPhone のシステム文字サイズに従います。
 

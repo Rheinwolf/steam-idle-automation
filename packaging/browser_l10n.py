@@ -4185,6 +4185,105 @@ Ko saņemat pēc maksas atskaitīšanas
 Ko maksā pircējs
 Zīmes tikai no šīs summas
 Dialekti""",
+    "et": """Näitab Steami lehtedel, mida Steam Idle Automation teie arvutis mängust teab, ning käivitab või peatab selle.
+Käib
+Ootab
+Siht käes
+Välja jäetud
+Tunnid
+Saavutused
+Käivita
+Peata
+Teie tasuta loendis, veel lisamata
+Lisatud teie tasuta loendi kaudu
+Veel ühendamata. Klõpsake brauseri ülaosas laienduse ikoonil.
+Programm ei vasta. Kas see on avatud ja kas brauserilaiendus on selle sätetes sisse lülitatud?
+Võti on vale. Kopeerige ühenduskood programmist uuesti.
+Liiga palju valesid võtmeid. Oodake minut.
+Programm lubab laiendusel ainult vaadata. Saate seda selle sätetes muuta.
+Jätsite selle mängu programmis välja.
+Programmi teegis seda mängu pole.
+See ei õnnestunud. Programmi logi ütleb rohkem.
+See pole ühenduskood. See näeb välja selline: 8767:siab_…
+Brauser pole ühendust lubanud. Vajutage uuesti „Ühenda“ ja nõustuge.
+Ühenduskood
+Programmis: Sätted, „Brauserilaiendus“, „Kopeeri“.
+Ühenda
+Katkesta ühendus
+Ühendatud versiooniga $1
+Mänguaeg
+Käivita kõik
+Peata kõik
+Mis käib
+Midagi ei käi.
+Valmis
+Laadi teek uuesti
+Sätted
+Kus
+Poe mängulehtedel
+Kogukonna ja kogumiskaartide lehtedel
+Väikesed märgised piltidel loendites ja otsingus
+Mida näidatakse
+Edenemisriba
+Nupp käivitamiseks ja peatamiseks
+Kas mäng on tasuta loendis
+Täpsemalt
+Kasti koht
+Lehe sees
+Alumine parem nurk
+Alumine vasak nurk
+Peida kast, kui siht on käes
+Küsi enne peatamist
+Küsi programmilt iga … sekundi järel
+Arv ikoonil
+Käivad mängud
+Veel lõpetamata mängud
+Mitte midagi
+Märgised loendites
+Kõik mängud
+Mängud, mis pole valmis
+Kas tõesti peatada?
+Pausil
+Salvestatud
+Hind
+Madalaim hind
+Madalaim siin nähtud hind alates $1
+Praegu madalaima hinnaga
+$1 üle madalaima hinna
+Hind ja madalaim hind poes
+Hinnad ka mängudel, mis teil olemas on
+Tõsta esile kuni … % üle madalaima hinna
+Turul
+Pärast tasusid saate
+Teil on
+Viimased 30 päeva
+Viimane aasta
+Vahemik viimase aasta jooksul
+Müüdud 24 tunniga
+Esemeid teie inventaris
+Väärtus pärast tasusid
+Hinnata esemeid
+Programm loeb kaarte …
+Steam tahab pausi. Jätkub $1 min pärast.
+Steam tahab pausi. Proovige mõne minuti pärast uuesti.
+Programm pole Steami veebilehele sisse logitud.
+Steam ei loetle sellel mängul kaartidega märki.
+Hangi kaartide hinnad
+Tasemeks $1 on puudu
+mitte midagi, teil on kõik kaardid
+Puudu kuni tasemeni $1
+Kaardid, mida praegu keegi ei müü
+Puuduvad kaardid
+Ava Steami ostuleht
+Selle eseme turuväärtus, mille leht on avatud
+Väikesed väärtusega märgised turu ja inventari esemetel
+Inventari väärtus inventari lehel
+Mida puuduvad kaardid maksavad, märkide lehtedel
+Summa märgistel
+Mis te pärast tasusid saate
+Mis ostja maksab
+Märgised alles alates sellest summast
+Murded""",
 }
 
 

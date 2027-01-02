@@ -9,7 +9,7 @@ Platā ekrānā iestatījumu lapa rāda savas grupas līdz trim kolonnām: Pytho
 |---|---|---|
 | `api_key` | tukšs | Steam Web API atslēga (pēc izvēles, 32 zīmes) |
 | `steam_id` | automātiski | jūsu 17 ciparu SteamID64 |
-| `language` | automātiski | programmas valoda: tukšs = sistēmas valoda (citādi angļu) vai viena no `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv`; stājas spēkā pēc restartēšanas (1.4.0) |
+| `language` | automātiski | programmas valoda: tukšs = sistēmas valoda (citādi angļu) vai viena no `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et`; stājas spēkā pēc restartēšanas (1.4.0) |
 | `language_autofetch` | ieslēgta | Trūkstošās valodas iegūt automātiski. Izvēlēto valodu, valodu, kas pēc atjaunināšanas novecojusi, un tālruņa valodu, kas to prasa. Bez šī tikai tad, kad pats to liekat. (3.6.0) |
 | `setup_show` | `first` | Rādīt iestatīšanas palīgu: `first` (Tikai pirmajā reizē), `always` (Katrā palaišanas reizē), `never` (Nekad). Tas soli pa solim izved cauri svarīgākajiem iestatījumiem. Pēc palaišanas kopā ar datoru vai pēc atjauninājuma tas pats nekad neatveras. (2.9.1) |
 | `steam_path` | automātiski | Steam mape |

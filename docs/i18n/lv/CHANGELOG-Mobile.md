@@ -4,6 +4,10 @@
 
 Tālruņa lietotnei ir tas pats versijas numurs, kas datora programmām, un tā katram laidienam tiek uzbūvēta no jauna. Ja versijas šeit nav, tajā nav lietotnes izmaiņu.
 
+## [4.1.3] – 2027-01-02
+
+Atsevišķu izmaiņu nav – skatiet [kopīgo izmaiņu žurnālu](CHANGELOG.md).
+
 ## [4.1.2] – 2027-01-02
 
 Atsevišķu izmaiņu nav – skatiet [kopīgo izmaiņu žurnālu](CHANGELOG.md).

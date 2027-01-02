@@ -41,7 +41,7 @@ Vietnes mākonī (chatgpt.com, gemini.google.com) jūsu datoru tieši sasniegt n
 
 ## Ko MI prot
 
-**Vienmēr (tikai lasīt):** visu trīs režīmu statuss ar atlikušo laiku · meklēšana lielajos sarakstos (tūkstošiem spēļu) pēc nosaukuma, stāvokļa, progresa, stundām vai atlikušajiem sasniegumiem · saraksta statistika · vienas spēles atrašana visur · žurnāls (noslēpumi izfiltrēti) · notikumi (izpilde pabeigta, mērķis sasniegts, pakotnes pievienotas) · šī rokasgrāmata 39 valodās.
+**Vienmēr (tikai lasīt):** visu trīs režīmu statuss ar atlikušo laiku · meklēšana lielajos sarakstos (tūkstošiem spēļu) pēc nosaukuma, stāvokļa, progresa, stundām vai atlikušajiem sasniegumiem · saraksta statistika · vienas spēles atrašana visur · žurnāls (noslēpumi izfiltrēti) · notikumi (izpilde pabeigta, mērķis sasniegts, pakotnes pievienotas) · šī rokasgrāmata 40 valodās.
 
 **Tikai ar *Atļaut vadību*:** sākt/apturēt spēles laiku, sasniegumus un bezmaksas pakotnes · pārlādēt bibliotēku · spēļu skaits reizē · sākt/apturēt vienu spēli. Sasniegumiem papildus vajag jūsu *jā* sarakstē: MI vispirms ir jāpajautā.
 

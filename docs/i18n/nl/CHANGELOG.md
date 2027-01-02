@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.1.3] – 2027-01-02
+
+### Nieuw – Nieuwe taal: Estisch
+- **Compleet vanaf de eerste dag:** de desktop-app, beide installatieprogramma’s, beide telefoon-apps met hun spraakopdrachten, de browserextensie, de plug-ins, de startpagina, de wiki en elk oud wijzigingslogboek. Daarmee zijn het 40 talen.
+- **Steam spreekt deze taal niet:** teksten die rechtstreeks van Steam komen, blijven Engels.
+
 ## [4.1.2] – 2027-01-02
 
 ### Nieuw – Nieuwe taal: Lets

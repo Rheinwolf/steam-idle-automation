@@ -112,7 +112,7 @@ Zobrata ikona lietotnē: **Sākuma ekrāns** – automātiski (tieši uz datoru,
 
 - **Pasakiet vai ierakstiet:** mikrofona poga pārskatā atver lapu. Darbojas “Sākt Portal 2”, “Apturēt visu” un “12 spēles vienlaikus”, un dators atrod spēli arī tad, ja nosaukums saprasts tikai pa pusei.
 - **Vispirms parādīts, tad izpildīts:** redzat, kas tika sadzirdēts un ko dators darītu, un to izpilda tikai jūsu pieskāriens. Ja gribat, tas notiek pēc 3 sekundēm vai jautā tikai šaubu gadījumā. Sasniegumu atbloķēšanai vienmēr vajag atsevišķu pieskārienu.
-- **Nekāda jauna pakalpojuma, nekādu izmaksu:** klausās tālruņa runas atpazīšana, teikumu saprot jūsu dators, 39 valodās. Android lietotne piekļuvi mikrofonam nesaņem; iPhone pajautā vienreiz.
+- **Nekāda jauna pakalpojuma, nekādu izmaksu:** klausās tālruņa runas atpazīšana, teikumu saprot jūsu dators, 40 valodās. Android lietotne piekļuvi mikrofonam nesaņem; iPhone pajautā vienreiz.
 - **iPhone: arī ar Siri un lietotni Shortcuts:** “Komanda datoram GAMING-PC” pajautā teikumu, atkārto, ko saprata, un tad to izdara.
 
 ## Android lietotne: no pamatiem pārbūvēta Pixel izskatā (2.5.0)

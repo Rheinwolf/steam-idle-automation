@@ -25,9 +25,9 @@ Fona process izvada `STATUS starting|achievements|running|finished|stopped|error
 
 ## Projekta noteikumi
 
-- Viss **angliski** un 38 tulkojumā: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
+- Viss **angliski** un 39 tulkojumā: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
 - Viens kopīgs versijas numurs failos `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nekad divciparu daļas (ne 2.10.0); sīkumi = pēdējais cipars.
-- Katra versija: ieraksti failos `CHANGELOG.md`, `CHANGELOG-Python.md` (un `CHANGELOG-Mobile.md`, ja mainījusies tālruņa lietotne), kā arī to 38 tulkojums.
+- Katra versija: ieraksti failos `CHANGELOG.md`, `CHANGELOG-Python.md` (un `CHANGELOG-Mobile.md`, ja mainījusies tālruņa lietotne), kā arī to 39 tulkojums.
 - Repozitorijs lieto **SHA-256 objektu ID**: `actions/checkout` nedarbojas, darbplūsmas lieto `git init --object-format=sha256`.
 - Datu failus saglabājiet tikai caur **safe_store** (`src/steam_idle/safe_store.py`): unikāls pagaidu fails, pārbaude, `.bak`, slēdzene un apvienošana, ja saglabā vairākas programmas (logs, servera režīms). Kopīgie testa dati: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Viki dzīvo repozitorija mapē **`docs/wiki/`**. Darbplūsma `wiki.yml` to kopē
 
 - Angļu lapas: `docs/wiki/<Page>.md`
 - Tulkojumi: `docs/wiki/<lang>-<Page>.md` (viki lapu nosaukumiem jābūt unikāliem)
-- Katra funkcijas vai iestatījuma izmaiņa → tajā pašā izmaiņu pieprasījumā atjauniniet angļu lapu **un** 38 tulkojumu.
-- `tests/test_wiki.py` pārbauda, vai katra lapa ir visās 39 valodās un vai viki saites ved uz esošām lapām.
+- Katra funkcijas vai iestatījuma izmaiņa → tajā pašā izmaiņu pieprasījumā atjauniniet angļu lapu **un** 39 tulkojumu.
+- `tests/test_wiki.py` pārbauda, vai katra lapa ir visās 40 valodās un vai viki saites ved uz esošām lapām.

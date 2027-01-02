@@ -41,7 +41,7 @@ Websteder i skyen (chatgpt.com, gemini.google.com) kan ikke nå din pc direkte. 
 
 ## Det kan AI'en
 
-**Altid (kun læsning):** status for alle tre tilstande med resttid · søg i de store lister (tusinder af spil) efter navn, tilstand, fremskridt, timer eller åbne præstationer · statistik for en liste · find ét spil overalt · loggen (hemmeligheder filtreret) · hændelser (kørsel færdig, mål nået, pakker tilføjet) · denne manual på 39 sprog.
+**Altid (kun læsning):** status for alle tre tilstande med resttid · søg i de store lister (tusinder af spil) efter navn, tilstand, fremskridt, timer eller åbne præstationer · statistik for en liste · find ét spil overalt · loggen (hemmeligheder filtreret) · hændelser (kørsel færdig, mål nået, pakker tilføjet) · denne manual på 40 sprog.
 
 **Kun med *Tillad styring*:** start/stop Spilletid, Præstationer og Gratispakker · genindlæs biblioteket · spil på én gang · start/stop ét spil. Præstationer kræver desuden et *ja* fra dig i chatten: AI'en skal spørge først.
 

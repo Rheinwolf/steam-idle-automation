@@ -4,6 +4,10 @@
 
 Telefonappen deler versionsnummer med pc-programmerne og bygges på ny til hver udgivelse. En version, der mangler her, indeholder ingen ændringer af appen.
 
+## [4.1.3] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
 ## [4.1.2] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

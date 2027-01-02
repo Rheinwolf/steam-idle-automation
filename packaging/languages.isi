@@ -9,6 +9,7 @@ Source: "..\dist\SteamIdleAutomation\languages\id.json"; DestDir: "{app}\languag
 Source: "..\dist\SteamIdleAutomation\languages\ms.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('ms')
 Source: "..\dist\SteamIdleAutomation\languages\da.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('da')
 Source: "..\dist\SteamIdleAutomation\languages\de.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('de')
+Source: "..\dist\SteamIdleAutomation\languages\et.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('et')
 Source: "..\dist\SteamIdleAutomation\languages\es.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('es')
 Source: "..\dist\SteamIdleAutomation\languages\es-419.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('es-419')
 Source: "..\dist\SteamIdleAutomation\languages\fr.json"; DestDir: "{app}\languages"; Flags: ignoreversion; Check: LanguageWanted('fr')
@@ -53,6 +54,7 @@ Type: files; Name: "{app}\languages\id.json"; Check: LanguageUnwanted('id')
 Type: files; Name: "{app}\languages\ms.json"; Check: LanguageUnwanted('ms')
 Type: files; Name: "{app}\languages\da.json"; Check: LanguageUnwanted('da')
 Type: files; Name: "{app}\languages\de.json"; Check: LanguageUnwanted('de')
+Type: files; Name: "{app}\languages\et.json"; Check: LanguageUnwanted('et')
 Type: files; Name: "{app}\languages\es.json"; Check: LanguageUnwanted('es')
 Type: files; Name: "{app}\languages\es-419.json"; Check: LanguageUnwanted('es-419')
 Type: files; Name: "{app}\languages\fr.json"; Check: LanguageUnwanted('fr')
@@ -94,6 +96,7 @@ Type: files; Name: "{app}\languages\id.json"
 Type: files; Name: "{app}\languages\ms.json"
 Type: files; Name: "{app}\languages\da.json"
 Type: files; Name: "{app}\languages\de.json"
+Type: files; Name: "{app}\languages\et.json"
 Type: files; Name: "{app}\languages\es.json"
 Type: files; Name: "{app}\languages\es-419.json"
 Type: files; Name: "{app}\languages\fr.json"
@@ -137,7 +140,7 @@ Type: dirifempty; Name: "{app}\languages"
 
 [Code]
 const
-  LanguageCount = 39;
+  LanguageCount = 40;
   Dialects = 'bar,nds,gsw,';
 
 { code | name in the language itself | English name | what Windows calls it (primary language, or language and country in hex) }
@@ -149,40 +152,41 @@ begin
     2: Result := 'ms|Bahasa Melayu|Malay|P3E';
     3: Result := 'da|Dansk|Danish|P06';
     4: Result := 'de|Deutsch|German|P07,P84';
-    5: Result := 'es|Español|Spanish|040A,0C0A';
-    6: Result := 'es-419|Español (Latinoamérica)|Spanish (Latin America)|080A,100A,140A,180A,1C0A,200A,240A,280A,2C0A,300A,340A,380A,3C0A,400A,440A,480A,4C0A,500A,540A,580A,5C0A';
-    7: Result := 'fr|Français|French|P0C';
-    8: Result := 'hr|Hrvatski|Croatian|041A,101A';
-    9: Result := 'it|Italiano|Italian|P10';
-    10: Result := 'lv|Latviešu|Latvian|P26';
-    11: Result := 'lt|Lietuvių|Lithuanian|P27';
-    12: Result := 'hu|Magyar|Hungarian|P0E';
-    13: Result := 'nl|Nederlands|Dutch|P13';
-    14: Result := 'nb|Norsk bokmål|Norwegian|P14';
-    15: Result := 'pl|Polski|Polish|P15';
-    16: Result := 'pt-BR|Português (Brasil)|Portuguese (Brazil)|0416';
-    17: Result := 'pt-PT|Português (Portugal)|Portuguese (Portugal)|0816';
-    18: Result := 'ro|Română|Romanian|P18';
-    19: Result := 'sk|Slovenčina|Slovak|P1B';
-    20: Result := 'sl|Slovenščina|Slovenian|P24';
-    21: Result := 'fi|Suomi|Finnish|P0B';
-    22: Result := 'sv|Svenska|Swedish|P1D';
-    23: Result := 'vi|Tiếng Việt|Vietnamese|P2A';
-    24: Result := 'tr|Türkçe|Turkish|P1F';
-    25: Result := 'cs|Čeština|Czech|P05';
-    26: Result := 'el|Ελληνικά|Greek|P08';
-    27: Result := 'bg|Български|Bulgarian|P02';
-    28: Result := 'ru|Русский|Russian|P19';
-    29: Result := 'uk|Українська|Ukrainian|P22';
-    30: Result := 'ur|اردو|Urdu|P20';
-    31: Result := 'ar|العربية|Arabic|P01';
-    32: Result := 'hi|हिन्दी|Hindi|P39';
-    33: Result := 'bn|বাংলা|Bengali|P45';
-    34: Result := 'th|ไทย|Thai|P1E';
-    35: Result := 'ja|日本語|Japanese|P11';
-    36: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
-    37: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
-    38: Result := 'ko|한국어|Korean|P12';
+    5: Result := 'et|Eesti|Estonian|P25';
+    6: Result := 'es|Español|Spanish|040A,0C0A';
+    7: Result := 'es-419|Español (Latinoamérica)|Spanish (Latin America)|080A,100A,140A,180A,1C0A,200A,240A,280A,2C0A,300A,340A,380A,3C0A,400A,440A,480A,4C0A,500A,540A,580A,5C0A';
+    8: Result := 'fr|Français|French|P0C';
+    9: Result := 'hr|Hrvatski|Croatian|041A,101A';
+    10: Result := 'it|Italiano|Italian|P10';
+    11: Result := 'lv|Latviešu|Latvian|P26';
+    12: Result := 'lt|Lietuvių|Lithuanian|P27';
+    13: Result := 'hu|Magyar|Hungarian|P0E';
+    14: Result := 'nl|Nederlands|Dutch|P13';
+    15: Result := 'nb|Norsk bokmål|Norwegian|P14';
+    16: Result := 'pl|Polski|Polish|P15';
+    17: Result := 'pt-BR|Português (Brasil)|Portuguese (Brazil)|0416';
+    18: Result := 'pt-PT|Português (Portugal)|Portuguese (Portugal)|0816';
+    19: Result := 'ro|Română|Romanian|P18';
+    20: Result := 'sk|Slovenčina|Slovak|P1B';
+    21: Result := 'sl|Slovenščina|Slovenian|P24';
+    22: Result := 'fi|Suomi|Finnish|P0B';
+    23: Result := 'sv|Svenska|Swedish|P1D';
+    24: Result := 'vi|Tiếng Việt|Vietnamese|P2A';
+    25: Result := 'tr|Türkçe|Turkish|P1F';
+    26: Result := 'cs|Čeština|Czech|P05';
+    27: Result := 'el|Ελληνικά|Greek|P08';
+    28: Result := 'bg|Български|Bulgarian|P02';
+    29: Result := 'ru|Русский|Russian|P19';
+    30: Result := 'uk|Українська|Ukrainian|P22';
+    31: Result := 'ur|اردو|Urdu|P20';
+    32: Result := 'ar|العربية|Arabic|P01';
+    33: Result := 'hi|हिन्दी|Hindi|P39';
+    34: Result := 'bn|বাংলা|Bengali|P45';
+    35: Result := 'th|ไทย|Thai|P1E';
+    36: Result := 'ja|日本語|Japanese|P11';
+    37: Result := 'zh-CN|简体中文|Chinese (Simplified)|0804,1004';
+    38: Result := 'zh-TW|繁體中文|Chinese (Traditional)|0404,0C04,1404';
+    39: Result := 'ko|한국어|Korean|P12';
   else
     Result := '';
   end;

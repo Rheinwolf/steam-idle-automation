@@ -25,9 +25,9 @@ The worker prints `STATUS starting|achievements|running|finished|stopped|error`;
 
 ## Rules of the project
 
-- Everything in **English**, plus 38 translations: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
+- Everything in **English**, plus 39 translations: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
 - One shared version number in `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Never two-digit parts (no 2.10.0); small things = patch step.
-- Every version: entries in `CHANGELOG.md`, `CHANGELOG-Python.md` (and `CHANGELOG-Mobile.md` if the phone app changed) plus their 38 translations.
+- Every version: entries in `CHANGELOG.md`, `CHANGELOG-Python.md` (and `CHANGELOG-Mobile.md` if the phone app changed) plus their 39 translations.
 - The repository uses **SHA-256 object IDs**: `actions/checkout` doesn't work, the workflows use `git init --object-format=sha256`.
 - Save data files only through **safe_store** (`src/steam_idle/safe_store.py`): unique temporary file, check, `.bak`, lock and merge when several programs save (window, server mode). Shared test data: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ The wiki lives in **`docs/wiki/`** in the repository. The workflow `wiki.yml` co
 
 - English pages: `docs/wiki/<Page>.md`
 - Translations: `docs/wiki/<lang>-<Page>.md` (wiki page names must be unique)
-- Every change to a feature or setting → update the English page **and** the 38 translations in the same pull request.
-- `tests/test_wiki.py` checks that every page exists in all 39 languages and that wiki links point to existing pages.
+- Every change to a feature or setting → update the English page **and** the 39 translations in the same pull request.
+- `tests/test_wiki.py` checks that every page exists in all 40 languages and that wiki links point to existing pages.
