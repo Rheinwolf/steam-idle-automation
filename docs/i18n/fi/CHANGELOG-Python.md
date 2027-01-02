@@ -4,6 +4,10 @@
 
 Versio, joka täältä puuttuu, ei sisällä muutoksia tähän ohjelmaan.
 
+## [3.9.9] – 2027-01-02
+
+Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Korjattu – Osta puuttuvat kortit: tietokone lukee kaikkien sarjojen hinnat

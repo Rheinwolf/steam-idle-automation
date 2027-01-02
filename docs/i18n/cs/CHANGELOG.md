@@ -8,6 +8,13 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Opraveno – Na iPhonu už jen jedna živá aktivita na každé PC
+- **Jedna karta místo dvou:** iOS ukončí živou aktivitu po osmi hodinách, ale nechá ji na zamčené obrazovce až další čtyři. Aplikace spustila novou, aniž by starou uklidila, a tak vedle aktuální karty stála zamrzlá. Teď stará zmizí, jakmile se objeví nová, a stejně tak pozůstatky dřívějších verzí.
+- **Nic netvrdí, že běží, když už stojí:** pokud se PC mezitím zastavilo, zmizí i zamrzlá karta. Androidu se to netýkalo.
+- **Android, žádný pád hned po spárování:** ve vzácných případech se aplikace v tu chvíli sama zavřela, protože se její trvalé oznámení příliš rychle spustilo a zase zastavilo. Teď se zastaví, až když tam opravdu je.
+
 ## [3.9.7] – 2027-01-02
 
 ### Přidáno – Nový jazyk: norština (bokmål)

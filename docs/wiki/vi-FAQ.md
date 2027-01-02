@@ -39,6 +39,7 @@ Chương trình Python nói 17 ngôn ngữ: Anh, Đức, Pháp, Tây Ban Nha, Ý
 
 | Sự cố | Cách giải quyết |
 |---|---|
+| Có hai Hoạt động trực tiếp trên iPhone và một cái đứng yên | Mở ứng dụng một lần, cái cũ sẽ biến mất. (3.9.9) |
 | Mua thẻ còn thiếu: chưa rõ giá | PC giờ đọc dần giá của mọi bộ thẻ phù hợp, dù điện thoại có đang mở hay không. PC hỏi Steam đủ chậm, nên danh sách dài mất vài giờ. Sau khi khởi động lại, PC tiếp tục từ chỗ đã dừng. (3.9.8) |
 | Không di chuyển được cửa sổ sau khi bật màn hình | Nó tự trở lại sau khoảng ba giây. Nếu không: Esc, rồi Windows + mũi tên trái. (3.9.4) |
 | Cửa sổ che kín cả màn hình | **Thoát toàn màn hình** – Quay lại cửa sổ: nút này, F11, Esc, nhấp đúp vào thanh tiêu đề hoặc kéo thanh tiêu đề. (3.7.7) |

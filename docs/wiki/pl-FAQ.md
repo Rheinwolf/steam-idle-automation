@@ -39,6 +39,7 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 
 | Problem | Rozwiązanie |
 |---|---|
+| Dwie aktywności na żywo na iPhonie, jedna zamrożona | Otwórz aplikację raz, a stara zniknie. (3.9.9) |
 | Kup brakujące karty: cena nieznana | Komputer odczytuje teraz po kolei ceny wszystkich pasujących zestawów, niezależnie od tego, czy telefon jest otwarty. Pyta Steam wystarczająco wolno, więc długa lista trwa kilka godzin. Po ponownym uruchomieniu kontynuuje tam, gdzie przerwał. (3.9.8) |
 | Okna nie da się przesunąć po włączeniu monitora | Samo wraca po około trzech sekundach. Jeśli nie: Esc, a potem Windows + strzałka w lewo. (3.9.4) |
 | Okno zakrywa cały ekran | **Wyjdź z pełnego ekranu** – Powrót do okna: ten przycisk, F11, Esc, dwukrotne kliknięcie paska tytułu albo przeciągnięcie paska tytułu. (3.7.7) |

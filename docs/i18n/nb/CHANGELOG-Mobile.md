@@ -4,6 +4,12 @@
 
 Telefonappen deler versjonsnummer med PC-programmene og bygges på nytt for hver utgivelse. En versjon som mangler her, inneholder ingen endringer i appen.
 
+## [3.9.9] – 2027-01-02
+
+Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).
+
+- **Tester:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Rettet – Kjøp kort som mangler: PC-en leser prisene på alle sett

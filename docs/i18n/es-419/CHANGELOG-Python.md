@@ -4,6 +4,10 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.9.9] – 2027-01-02
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Corregido – Comprar las tarjetas que faltan: la PC lee los precios de todas las colecciones

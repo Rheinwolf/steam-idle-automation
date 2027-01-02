@@ -4,6 +4,10 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.9.9] – 2027-01-02
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Naprawiono – Kup brakujące karty: komputer odczytuje ceny wszystkich zestawów

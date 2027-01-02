@@ -4,6 +4,10 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [3.9.9] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Opraveno – Koupit chybějící karty: počítač načte ceny všech sad

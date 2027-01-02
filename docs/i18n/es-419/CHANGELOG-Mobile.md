@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas de la PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.9.9] – 2027-01-02
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Corregido – Comprar las tarjetas que faltan: la PC lee los precios de todas las colecciones

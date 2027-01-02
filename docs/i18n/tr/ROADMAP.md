@@ -406,3 +406,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.9.6 | Yeni dil: Fince | ✅ |
 | 3.9.7 | Yeni dil: Norveççe Bokmål | ✅ |
 | 3.9.8 | Eksik kartları satın al: bilgisayar tüm setlerin fiyatlarını okuyor | ✅ |
+| 3.9.9 | iPhone’da bilgisayar başına yalnızca bir Canlı Etkinlik | ✅ |

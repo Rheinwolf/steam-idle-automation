@@ -8,6 +8,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [3.9.9] – 2027-01-02
+
+### Düzeltildi – iPhone’da bilgisayar başına yalnızca bir Canlı Etkinlik
+- **İki yerine tek kart:** iOS bir Canlı Etkinliği sekiz saat sonra bitirir, ama onu kilit ekranında dört saate kadar daha bırakır. Uygulama eskisini kaldırmadan yenisini başlatıyordu ve donmuş bir kart güncel olanın yanında duruyordu. Artık yenisi gelir gelmez eskisi gidiyor, önceki sürümlerden kalanlar da.
+- **Durmuş olan hiçbir şey çalışıyor gibi görünmüyor:** bilgisayar bu arada durduysa donmuş kart da kayboluyor. Android etkilenmemişti.
+- **Android, eşleştirmeden hemen sonra çökme yok:** nadir durumlarda uygulama o anda kendiliğinden kapanıyordu, çünkü kalıcı bildirimi çok hızlı başlatılıp durduruluyordu. Artık ancak gerçekten göründükten sonra durduruluyor.
+
 ## [3.9.7] – 2027-01-02
 
 ### Yeni – Yeni dil: Norveççe Bokmål

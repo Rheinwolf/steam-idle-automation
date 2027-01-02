@@ -39,6 +39,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 
 | Problema | Solución |
 |---|---|
+| Dos actividades en directo en el iPhone, una de ellas congelada | Abre la app una vez y la antigua desaparece. (3.9.9) |
 | Comprar los cromos que faltan: precio desconocido | El PC lee ahora poco a poco los precios de todas las colecciones que encajan, esté o no abierto el móvil. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Tras un reinicio sigue donde lo dejó. (3.9.8) |
 | La ventana no se puede mover después de encender un monitor | Vuelve sola después de unos tres segundos. Si no: Esc y luego Windows + flecha izquierda. (3.9.4) |
 | La ventana cubre toda la pantalla | **Salir de pantalla completa** – Volver a la ventana: este botón, F11, Esc, doble clic en la barra de título o arrastrar la barra de título. (3.7.7) |

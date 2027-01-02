@@ -406,3 +406,4 @@ Varje version med det den förde med sig. Detaljerna står i [ändringsloggen](C
 | 3.9.6 | Nytt språk: finska | ✅ |
 | 3.9.7 | Nytt språk: norskt bokmål | ✅ |
 | 3.9.8 | Köp kort som saknas: datorn läser priserna för alla set | ✅ |
+| 3.9.9 | Bara en liveaktivitet per dator på iPhone | ✅ |

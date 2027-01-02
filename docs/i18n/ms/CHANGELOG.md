@@ -8,6 +8,13 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Dibaiki – Hanya satu Aktiviti Terus bagi setiap PC pada iPhone
+- **Satu kad, bukan dua:** iOS menamatkan Aktiviti Terus selepas lapan jam, tetapi membiarkannya pada Skrin Kunci sehingga empat jam lagi. Aplikasi memulakan yang baharu tanpa mengemas yang lama, lalu kad yang beku berada di sebelah kad semasa. Kini yang lama hilang sebaik sahaja yang baharu muncul, begitu juga sisa versi terdahulu.
+- **Yang sudah berhenti tidak lagi kelihatan berjalan:** jika PC telah berhenti sementara itu, kad yang beku turut hilang. Android tidak terjejas.
+- **Android, tiada lagi ranap sejurus selepas digandingkan:** dalam kes yang jarang berlaku, aplikasi tertutup sendiri pada saat itu kerana pemberitahuan tetapnya dimulakan dan dihentikan terlalu cepat. Kini ia hanya dihentikan selepas benar-benar muncul.
+
 ## [3.9.7] – 2027-01-02
 
 ### Ditambah – Bahasa baru: Bokmal Norway

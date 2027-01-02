@@ -1,3 +1,4 @@
+import ActivityKit
 import CoreImage
 import CryptoKit
 import UIKit
@@ -882,6 +883,67 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(LiveKeeper.wanted(g, p))
         p.liveActivity = false
         XCTAssertFalse(LiveKeeper.wanted(g, p))
+    }
+
+    // MARK: - v3.9.9: one Live Activity per PC
+
+    @MainActor func testOnePCHasOneCard() {
+        func card(_ id: String, _ pc: String = "a", live: Bool = true, seen: Double = 0) -> LiveKeeper.Card {
+            .init(id: id, pc: pc, live: live, seen: Date(timeIntervalSince1970: seen), busy: true)
+        }
+        var t = LiveKeeper.tidy([card("old", live: false, seen: 1), card("new", seen: 2)], pc: "a") // the picture of January 1st
+        XCTAssertEqual(t.keep, "new"); XCTAssertEqual(t.drop, ["old"]); XCTAssertEqual(t.old, [])
+        t = LiveKeeper.tidy([card("x", seen: 5), card("y", seen: 9), card("z", seen: 1)], pc: "a") // the freshest one stays
+        XCTAssertEqual(t.keep, "y"); XCTAssertEqual(t.drop, ["x", "z"])
+        t = LiveKeeper.tidy([card("old", live: false)], pc: "a") // better an old card than none, until the new one is there
+        XCTAssertNil(t.keep); XCTAssertEqual(t.drop, []); XCTAssertEqual(t.old, ["old"])
+        t = LiveKeeper.tidy([card("b1", "b"), card("b2", "b", live: false), card("mine")], pc: "a") // another PC was open before
+        XCTAssertEqual(t.keep, "mine"); XCTAssertEqual(t.drop, ["b1", "b2"])
+        t = LiveKeeper.tidy([], pc: "a")
+        XCTAssertNil(t.keep); XCTAssertEqual(t.drop + t.old, [])
+    }
+
+    /// With the real lock screen of the simulator: what iOS ended stays there, and the keeper has to clear it away.
+    @MainActor func testAnEndedCardMakesRoomForTheNewOne() async throws {
+        try XCTSkipUnless(ActivityAuthorizationInfo().areActivitiesEnabled, "Live Activities are off here")
+        typealias Live = Activity<IdleActivity>
+        func there() -> [Live] { Live.activities.filter { $0.activityState != .dismissed } }
+        func settle(_ count: Int) async throws { for _ in 0..<50 where there().count != count { try await Task.sleep(for: .milliseconds(100)) } }
+        func clear() async throws { for a in Live.activities { await a.end(nil, dismissalPolicy: .immediate) }; try await settle(0) }
+        try await clear()
+        LiveKeeper.reset()
+        let pc = PC(id: "one", host: "h", port: 1, token: "t"), prefs = AppPrefs()
+        let busy = Status(["playtime": ["running": true, "progress": 0.82]]), idle = Status(["playtime": ["running": false, "progress": 0.9]])
+
+        await LiveKeeper.news(pc, busy, prefs: prefs)
+        try await settle(1)
+        let first = try XCTUnwrap(there().first)
+        await first.end(nil, dismissalPolicy: .default) // what iOS does after eight hours
+        for _ in 0..<50 where first.activityState != .ended { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertEqual(first.activityState, .ended)
+        XCTAssertEqual(there().map(\.id), [first.id], "it still stands on the lock screen")
+
+        LiveKeeper.reset() // the eight hours are over
+        await LiveKeeper.news(pc, busy, prefs: prefs)
+        try await settle(1)
+        XCTAssertEqual(there().count, 1)
+        XCTAssertNotEqual(there().first?.id, first.id)
+        XCTAssertEqual(first.activityState, .dismissed)
+
+        // two at once, as an earlier version could leave them
+        _ = try Live.request(attributes: IdleActivity(pcId: "one", accent: prefs.accent), content: .init(state: .init(glance: Glance(busy, pc: "PC")), staleDate: nil), pushType: nil)
+        try await settle(2)
+        await LiveKeeper.news(pc, busy, prefs: prefs)
+        try await settle(1)
+        XCTAssertEqual(there().count, 1)
+
+        // ended by iOS, and then the PC stopped as well: nothing may go on claiming that it runs
+        await there().first?.end(nil, dismissalPolicy: .default)
+        await LiveKeeper.news(pc, idle, prefs: prefs)
+        try await settle(0)
+        XCTAssertEqual(there().count, 0)
+        try await clear()
+        LiveKeeper.reset()
     }
 
     func testGroupNameFromTheProfile() {

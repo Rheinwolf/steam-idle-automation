@@ -8,6 +8,13 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [3.9.9] – 2027-01-02
+
+### Javítva – PC-nként csak egy élő tevékenység az iPhone-on
+- **Egy kártya kettő helyett:** az iOS nyolc óra után befejezi az élő tevékenységet, de még legfeljebb négy órán át a zárolási képernyőn hagyja. Az alkalmazás újat indított anélkül, hogy a régit eltakarította volna, így egy befagyott kártya állt az aktuális mellett. Most a régi eltűnik, amint az új megjelenik, és a korábbi verziók maradványai is.
+- **Semmi sem állítja, hogy fut, ha már leállt:** ha a PC közben leállt, a befagyott kártya is eltűnik. Az Androidot ez nem érintette.
+- **Android, nincs több összeomlás közvetlenül a párosítás után:** ritkán az alkalmazás ekkor magától bezárult, mert az állandó értesítése túl gyorsan indult el és állt le. Mostantól csak akkor áll le, ha már tényleg megjelent.
+
 ## [3.9.7] – 2027-01-02
 
 ### Hozzáadva – Új nyelv: norvég (bokmål)

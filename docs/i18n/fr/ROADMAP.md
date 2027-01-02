@@ -406,3 +406,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.9.6 | Nouvelle langue : finnois | ✅ |
 | 3.9.7 | Nouvelle langue : norvégien bokmål | ✅ |
 | 3.9.8 | Acheter les cartes manquantes : le PC lit les prix de toutes les séries | ✅ |
+| 3.9.9 | Une seule activité en direct par PC sur l’iPhone | ✅ |

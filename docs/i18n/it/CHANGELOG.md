@@ -8,6 +8,13 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Corretto – Una sola attività in tempo reale per PC sull’iPhone
+- **Una scheda invece di due:** iOS termina un’attività in tempo reale dopo otto ore, ma la lascia sulla schermata di blocco fino ad altre quattro. L’app ne avviava una nuova senza togliere la vecchia, così una scheda bloccata restava accanto a quella attuale. Ora la vecchia se ne va appena arriva la nuova, e con lei i resti delle versioni precedenti.
+- **Niente finge di essere in corso quando è fermo:** se nel frattempo il PC si è fermato, sparisce anche la scheda bloccata. Android non era interessato.
+- **Android, nessun arresto anomalo subito dopo l’associazione:** in rari casi l’app si chiudeva da sola in quel momento, perché la sua notifica permanente veniva avviata e fermata troppo in fretta. Ora viene fermata solo quando è davvero presente.
+
 ## [3.9.7] – 2027-01-02
 
 ### Novità – Nuova lingua: norvegese bokmål

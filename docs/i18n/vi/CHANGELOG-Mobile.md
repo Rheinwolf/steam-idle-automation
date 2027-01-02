@@ -4,6 +4,12 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [3.9.9] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Đã sửa – Mua thẻ còn thiếu: PC đọc giá của mọi bộ thẻ

@@ -8,6 +8,13 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 - 📱 [Telefonappen](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andra datorprogrammet, avslutat med v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Rättat – Bara en liveaktivitet per dator på iPhone
+- **Ett kort i stället för två:** iOS avslutar en liveaktivitet efter åtta timmar men låter den stå kvar på låsskärmen i upp till fyra till. Appen startade en ny utan att städa bort den gamla, så ett fruset kort stod bredvid det aktuella. Nu försvinner den gamla så fort den nya är där, och likaså rester från tidigare versioner.
+- **Inget påstår sig köra när det har stannat:** har datorn stannat under tiden försvinner det frusna kortet också. Android påverkades inte.
+- **Android, ingen krasch direkt efter parkopplingen:** i sällsynta fall stängdes appen av sig själv just då, eftersom dess fasta avisering startades och stoppades för snabbt. Nu stoppas den först när den verkligen syns.
+
 ## [3.9.7] – 2027-01-02
 
 ### Tillagt – Nytt språk: norskt bokmål

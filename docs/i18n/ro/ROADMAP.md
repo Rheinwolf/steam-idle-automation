@@ -406,3 +406,4 @@ Fiecare versiune cu ce a adus. Detaliile sunt în [jurnalul modificărilor](CHAN
 | 3.9.6 | Limbă nouă: finlandeză | ✅ |
 | 3.9.7 | Limbă nouă: norvegiană bokmål | ✅ |
 | 3.9.8 | Cumpără cartonașele lipsă: PC-ul citește prețurile tuturor seturilor | ✅ |
+| 3.9.9 | O singură activitate live pentru fiecare PC pe iPhone | ✅ |

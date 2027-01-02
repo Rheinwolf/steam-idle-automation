@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Corrigido – Só uma Atividade ao Vivo por PC no iPhone
+- **Um cartão em vez de dois:** o iOS encerra uma Atividade ao Vivo depois de oito horas, mas a deixa na Tela Bloqueada por até mais quatro. O app iniciava uma nova sem retirar a antiga, e um cartão congelado ficava ao lado do atual. Agora a antiga sai assim que a nova chega, e também as sobras de versões anteriores.
+- **Nada diz que está rodando depois de parar:** se o PC parou nesse meio-tempo, o cartão congelado também desaparece. O Android não foi afetado.
+- **Android, sem fechamento logo após parear:** em casos raros o app fechava sozinho nesse momento, porque sua notificação permanente era iniciada e parada rápido demais. Agora ela só é parada quando já está mesmo lá.
+
 ## [3.9.7] – 2027-01-02
 
 ### Novo – Novo idioma: bokmål norueguês

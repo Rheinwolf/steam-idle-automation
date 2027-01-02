@@ -4,6 +4,10 @@
 
 En versjon som mangler her, inneholder ingen endringer i dette programmet.
 
+## [3.9.9] – 2027-01-02
+
+Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Rettet – Kjøp kort som mangler: PC-en leser prisene på alle sett

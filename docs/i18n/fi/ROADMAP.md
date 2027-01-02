@@ -406,3 +406,4 @@ Jokainen versio ja mitä se toi. Yksityiskohdat ovat [muutoslokissa](CHANGELOG.m
 | 3.9.6 | Uusi kieli: suomi | ✅ |
 | 3.9.7 | Uusi kieli: norjan bokmål | ✅ |
 | 3.9.8 | Osta puuttuvat kortit: tietokone lukee kaikkien sarjojen hinnat | ✅ |
+| 3.9.9 | Vain yksi live-aktiviteetti tietokonetta kohti iPhonessa | ✅ |

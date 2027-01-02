@@ -39,6 +39,7 @@ Python-programmet taler 17: engelsk, tysk, fransk, spansk, italiensk, portugisis
 
 | Problem | Løsning |
 |---|---|
+| To Live Activities på iPhone, og den ene er frosset | Åbn appen én gang, så forsvinder den gamle. (3.9.9) |
 | Køb manglende kort: pris ukendt | Pc’en læser nu lidt efter lidt priserne på alle sæt, der passer, uanset om telefonen er åben. Den spørger langsomt nok til Steam, så en lang liste tager nogle timer. Efter en genstart fortsætter den, hvor den slap. (3.9.8) |
 | Vinduet kan ikke flyttes, efter at en skærm blev tændt | Det kommer af sig selv tilbage efter cirka tre sekunder. Hvis ikke: Esc, og så Windows + venstre piletast. (3.9.4) |
 | Vinduet dækker hele skærmen | **Forlad fuld skærm** – Tilbage til vinduet: denne knap, F11, Esc, et dobbeltklik på titellinjen, eller træk i titellinjen. (3.7.7) |

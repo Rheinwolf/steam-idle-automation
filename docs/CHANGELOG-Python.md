@@ -4,6 +4,10 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.9.9] – 2027-01-02
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Fixed – Buy missing cards: the PC reads the prices of every set

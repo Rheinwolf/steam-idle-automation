@@ -14,6 +14,7 @@ import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Command
 import io.github.rheinwolf.steamidle.remote.watch.Desk
 import io.github.rheinwolf.steamidle.remote.watch.Line
+import io.github.rheinwolf.steamidle.remote.watch.LineService
 import io.github.rheinwolf.steamidle.remote.watch.News
 import io.github.rheinwolf.steamidle.remote.watch.Notes
 import io.github.rheinwolf.steamidle.remote.watch.Shortcuts
@@ -32,8 +33,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import org.json.JSONObject
@@ -52,7 +55,7 @@ class WatchTest {
     @Before fun texts() = Texts.load(app)
     /** All tests share one demo: another class may have stopped everything there, and what is stopped here must run for the next one. */
     @Before fun running() { kotlinx.coroutines.runBlocking { Demo.one.answer("POST", "action", body = JSONObject().put("action", "playtime_start")) } }
-    @After fun end() { scope.cancel(); running() }
+    @After fun end() { scope.cancel(); Store.pretend(null); running() }
 
     private fun wait(until: () -> Boolean) { for (i in 0 until 300) { ShadowLooper.idleMainLooper(); if (until()) return; Thread.sleep(20) }; assertTrue(until()) }
     private fun Store.ids() = inView().filter { it.watched }.map { it.id }
@@ -69,6 +72,27 @@ class WatchTest {
         s.save(s.prefs().copy(live = false)); assertFalse(Watching.lineWanted(s))
         s.change { listOf(demo) }
         assertEquals(listOf(Demo.ID), s.ids()) // nothing else is there
+    }
+
+    /** Stopped between its start and its note, the line would take the whole app down with it (v3.9.9). */
+    @Test fun aLineThatIsStillStartingIsNotStopped() {
+        val s = store(temp.root); Store.pretend(s); val phone = shadowOf(app)
+        if (!androidx.work.WorkManager.isInitialized()) androidx.work.WorkManager.initialize(app, androidx.work.Configuration.Builder().setExecutor { }.build())
+        s.change { listOf(real.copy(notify = true)) }
+        Watching.sync(app); val start = phone.nextStartedService
+        assertEquals(LineService::class.java.name, start.component?.className)
+        s.change { emptyList() }; Watching.sync(app) // its note is not up yet
+        assertNull(phone.nextStoppedService)
+        val early = Robolectric.buildService(LineService::class.java, start).create().startCommand(0, 1)
+        wait { shadowOf(early.get()).isStoppedBySelf } // it finds out by itself
+        early.destroy(); assertFalse(LineService.running)
+
+        s.change { listOf(real.copy(notify = true)) }
+        val line = Robolectric.buildService(LineService::class.java, start).create()
+        assertTrue(LineService.running); assertFalse(shadowOf(line.get()).isStoppedBySelf)
+        s.change { emptyList() }; Watching.sync(app) // the note is up: now it may go at once
+        assertTrue(shadowOf(line.get()).isStoppedBySelf)
+        line.destroy(); assertFalse(LineService.running)
     }
 
     /** Hours in the demo are no outage of the real PC. */

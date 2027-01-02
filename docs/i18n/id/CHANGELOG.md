@@ -8,6 +8,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Diperbaiki – Hanya satu Aktivitas Langsung per PC di iPhone
+- **Satu kartu, bukan dua:** iOS mengakhiri Aktivitas Langsung setelah delapan jam, tetapi membiarkannya di Layar Terkunci hingga empat jam lagi. Aplikasi memulai yang baru tanpa membersihkan yang lama, sehingga kartu yang membeku berdiri di samping kartu terkini. Kini yang lama pergi begitu yang baru muncul, begitu juga sisa versi sebelumnya.
+- **Yang sudah berhenti tidak lagi tampak berjalan:** jika PC sudah berhenti sementara itu, kartu yang membeku juga hilang. Android tidak terpengaruh.
+- **Android, tidak lagi mogok tepat setelah dipasangkan:** dalam kasus yang jarang, aplikasi menutup sendiri saat itu karena notifikasi tetapnya dimulai lalu dihentikan terlalu cepat. Kini notifikasi baru dihentikan setelah benar-benar muncul.
+
 ## [3.9.7] – 2027-01-02
 
 ### Ditambahkan – Bahasa baru: Bokmål Norwegia

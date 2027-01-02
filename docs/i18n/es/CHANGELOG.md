@@ -8,6 +8,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Corregido – Una sola actividad en directo por PC en el iPhone
+- **Una tarjeta en lugar de dos:** iOS termina una actividad en directo a las ocho horas, pero la deja en la pantalla bloqueada hasta cuatro horas más. La app iniciaba una nueva sin retirar la antigua, y una tarjeta congelada quedaba junto a la actual. Ahora la antigua se va en cuanto llega la nueva, y también los restos de versiones anteriores.
+- **Nada dice estar en marcha si ya se detuvo:** si el PC se ha detenido mientras tanto, la tarjeta congelada también desaparece. Android no estaba afectado.
+- **Android, sin cierres justo después de emparejar:** en casos raros la app se cerraba sola en ese momento, porque su notificación permanente se iniciaba y se detenía demasiado rápido. Ahora solo se detiene cuando ya está realmente ahí.
+
 ## [3.9.7] – 2027-01-02
 
 ### Nuevo – Nuevo idioma: noruego bokmal

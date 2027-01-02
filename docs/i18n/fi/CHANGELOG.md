@@ -8,6 +8,13 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Korjattu – Vain yksi live-aktiviteetti tietokonetta kohti iPhonessa
+- **Yksi kortti kahden sijaan:** iOS päättää live-aktiviteetin kahdeksan tunnin jälkeen mutta jättää sen lukitulle näytölle vielä enintään neljäksi tunniksi. Sovellus käynnisti uuden siivoamatta vanhaa pois, joten jähmettynyt kortti näkyi nykyisen vieressä. Nyt vanha poistuu heti, kun uusi on paikalla, samoin aiempien versioiden jäänteet.
+- **Mikään pysähtynyt ei väitä olevansa käynnissä:** jos tietokone on sillä välin pysähtynyt, myös jähmettynyt kortti katoaa. Ongelma ei koskenut Androidia.
+- **Android, ei enää kaatumista heti laiteparin muodostamisen jälkeen:** harvoin sovellus sulkeutui silloin itsestään, koska sen pysyvä ilmoitus käynnistettiin ja pysäytettiin liian nopeasti. Nyt se pysäytetään vasta, kun se on todella näkyvissä.
+
 ## [3.9.7] – 2027-01-02
 
 ### Lisätty – Uusi kieli: norjan bokmål

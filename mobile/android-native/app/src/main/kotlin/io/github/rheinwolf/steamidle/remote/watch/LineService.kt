@@ -48,7 +48,7 @@ class LineService : Service() {
         super.onCreate()
         val store = Store.of(this)
         ServiceCompat.startForeground(this, NOTE, Notes.line(this, emptyList(), Prefs()), if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0)
-        running = true
+        here = this
         desk = Desk(store, news(this, store), scope, Widgets.glances(this)) { lines ->
             val note = Notes.line(this, lines, store.prefs())
             // never after the end: that would bring back a note nobody can get rid of
@@ -72,7 +72,7 @@ class LineService : Service() {
     }
 
     override fun onDestroy() {
-        running = false
+        here = null
         scope.cancel()
         synchronized(this) { alive = false; awake?.release(); awake = null }
         super.onDestroy()
@@ -80,7 +80,15 @@ class LineService : Service() {
 
     companion object {
         private const val NOTE = 4707
-        @Volatile var running = false; private set
+        @SuppressLint("StaticFieldLeak") // let go in onDestroy
+        @Volatile private var here: LineService? = null
+        val running get() = here != null
+
+        /**
+         * Only a line whose note is up is stopped from outside. Stopped between its start and its note, Android ends the whole app;
+         * one that is still starting looks by itself whether it is wanted.
+         */
+        fun stop() { here?.stopSelf() }
     }
 }
 
@@ -98,7 +106,8 @@ object Watching {
 
     fun lineWanted(store: Store) = store.prefs().live && store.inView().any { it.watched }
 
-    fun sync(context: Context) {
+    /** One at a time: a round that saw no PC yet must not stop the line a later one has just started. */
+    @Synchronized fun sync(context: Context) {
         val store = Store.of(context)
         val any = store.pcs().any { it.watched } // also while the demo is open: this round is what finds a forgotten one
         val work = WorkManager.getInstance(context)
@@ -106,11 +115,10 @@ object Watching {
             "news", ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<Check>(15, TimeUnit.MINUTES).setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).build(),
         ) else work.cancelUniqueWork("news")
-        val service = Intent(context, LineService::class.java)
         if (lineWanted(store)) try {
-            ContextCompat.startForegroundService(context, service)
+            ContextCompat.startForegroundService(context, Intent(context, LineService::class.java))
         } catch (_: IllegalStateException) { // not allowed from the background right now: the check every 15 minutes goes on
-        } else context.stopService(service)
+        } else LineService.stop()
         Widgets.sync(context)
     }
 }
