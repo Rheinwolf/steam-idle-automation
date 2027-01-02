@@ -405,3 +405,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.9.5 | Novo idioma: dinamarquês | ✅ |
 | 3.9.6 | Novo idioma: finlandês | ✅ |
 | 3.9.7 | Novo idioma: bokmål norueguês | ✅ |
+| 3.9.8 | Comprar cartas que faltam: o PC lê os preços de todos os conjuntos | ✅ |

@@ -4,6 +4,14 @@
 
 A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden kiadáshoz újra elkészül. Az itt hiányzó verziókban nem változott az alkalmazás.
 
+## [3.9.8] – 2027-01-02
+
+### Javítva – Hiányzó kártyák megvétele: a PC minden szett árát beolvassa
+- **Látod, hol tart:** a PC és a telefon például ezt mutatja: „120 / 507”, és megmondja, miért hiányzik még egy ár.
+- **Mindet, nem csak az első tízet:** a PC mostantól apránként beolvassa az összes megfelelő szett árát, akár nyitva van a telefon, akár nem. Elég lassan kérdezi a Steamet, ezért egy hosszú lista néhány óráig tart. Újraindítás után ott folytatja, ahol abbahagyta.
+- **A régi ár látható marad, dátummal:** korábban hat óra után eltűnt, és újra „ismeretlen ár” lett belőle. A kosár továbbra sem telik meg soha régi árak alapján; a PC előbb újra megkérdezi a Steamet.
+- **Tesztek:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

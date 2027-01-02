@@ -405,3 +405,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 3.9.5 | Nieuwe taal: Deens | ✅ |
 | 3.9.6 | Nieuwe taal: Fins | ✅ |
 | 3.9.7 | Nieuwe taal: Noors - Bokmål | ✅ |
+| 3.9.8 | Ontbrekende kaarten kopen: de pc leest de prijzen van alle sets | ✅ |

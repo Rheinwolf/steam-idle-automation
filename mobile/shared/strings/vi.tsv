@@ -766,7 +766,7 @@ buy_col_cost	Khoảng
 buy_col_owned	Bạn có
 buy_sum	Bộ phù hợp: %1$s. Gợi ý: %2$s bộ, %3$s thẻ, khoảng %4$s.
 buy_picked	Đã chọn: %1$s bộ, %2$s thẻ, khoảng %3$s.
-buy_never	Chưa đọc. Chương trình xem huy hiệu của bạn trước và chỉ hỏi giá ở chỗ bạn muốn.
+buy_never	Chưa đọc. Chương trình xem huy hiệu của bạn trước. Sau đó nó đọc dần giá của mọi bộ phù hợp.
 buy_reading	Đang đọc thẻ và giá: %1$s/%2$s …
 buy_none	Không có bộ nào khớp với các thiết lập này.
 buy_nothing	Hiện không có ai bán thẻ còn thiếu của các bộ này.
@@ -781,6 +781,18 @@ buy_state_short	không có bán: %s
 buy_state_opened	đã mở ngày %s
 buy_gone	không có bán
 buy_library	Hãy tải thư viện trước: thiếu nó thì không biết số giờ của các game.
+buy_all_done	Đã đọc giá: %1$s/%2$s bộ.
+buy_all_run	PC đang đọc dần phần còn lại. Mất khoảng %s.
+buy_all_renew	PC đang làm mới các giá cũ hơn.
+buy_all_limit	Steam đang hãm lại. Tiếp tục lúc %s.
+buy_all_busy	Chờ đến khi PC hỏi Steam xong những việc khác.
+buy_all_failed	Số bộ không có câu trả lời dùng được: %s. Lần thử tiếp theo là sau một ngày.
+buy_all_trouble	Steam hiện không trả lời đúng. PC sẽ thử lại sau.
+buy_all_off	Việc đọc ở chế độ nền đang tắt trong cài đặt.
+buy_all_rest	Đã dừng. Bấm "%s" để tiếp tục.
+buy_state_soon	sẽ được đọc
+buy_state_failed	Steam không trả lời
+buy_state_from	giá ngày %s
 buy_err_login	Cộng đồng Steam không thấy đăng nhập của bạn. Hãy đăng nhập lại trong tab Free Packages.
 buy_err_limit	Steam nói: quá nhiều yêu cầu. Vui lòng thử lại sau.
 buy_err_offline	Không có kết nối tới Steam.

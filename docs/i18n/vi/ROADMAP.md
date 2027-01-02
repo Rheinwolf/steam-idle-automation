@@ -405,3 +405,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.9.5 | Ngôn ngữ mới: Tiếng Đan Mạch | ✅ |
 | 3.9.6 | Ngôn ngữ mới: Tiếng Phần Lan | ✅ |
 | 3.9.7 | Ngôn ngữ mới: Tiếng Na Uy (Bokmål) | ✅ |
+| 3.9.8 | Mua thẻ còn thiếu: PC đọc giá của mọi bộ thẻ | ✅ |

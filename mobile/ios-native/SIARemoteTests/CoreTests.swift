@@ -1369,6 +1369,16 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Route(url: Route.buy.url), .buy); XCTAssertEqual(Route(url: Route.buySet(key: "620f", name: "Portal 2").url), .buySet(key: "620f", name: ""))
     }
 
+    /// v3.9.8: the PC reads the prices of every set by itself; an older one says nothing about it.
+    func testRoundOfAllPrices() {
+        let far: JSON = ["state": "wait", "why": "limit", "done": 120, "total": 507, "failed": 3, "left": 300, "until": 99], sets: [JSON] = [["key": "10", "cost": 5, "at": 7, "failed": true]]
+        let p = BuyList(["round": far, "items": sets])
+        XCTAssertEqual([p.round.done, p.round.total, p.round.failed, p.round.left, p.round.until, p.round.open], [120, 507, 3, 300, 99, 384]); XCTAssertEqual(p.round.why, "limit")
+        XCTAssertTrue(p.round.alive); XCTAssertEqual(p.items[0].at, 7); XCTAssertTrue(p.items[0].failed)
+        let old = BuyList([:]); XCTAssertEqual(old.round.state, ""); XCTAssertFalse(old.round.alive); XCTAssertEqual(old.round.open, 0)
+        for s in ["off", "never", "held", "rest", "done"] { let some: JSON = ["state": s]; XCTAssertFalse(BuyList(["round": some]).round.alive, s) }
+    }
+
     /// v3.3.2: a tick may only go when the whole list says that its set is gone.
     func testTicksOfCompleteSets() {
         func list(_ more: JSON = [:]) -> BuyList {
@@ -1399,6 +1409,13 @@ final class CoreTests: XCTestCase {
         _ = try await api.buyDo("opened", [row.key])
         let after = try await api.buy(key: row.key)
         XCTAssertEqual(after.set?.take, false)
+        XCTAssertEqual(p.round.state, "run"); XCTAssertEqual([p.round.done, p.round.total], [p.sets - 1, p.sets]) // v3.9.8
+        _ = try await api.buyDo("stop")
+        let rests = try await api.buy()
+        XCTAssertEqual(rests.round.state, "rest")
+        _ = try await api.buyDo("round")
+        let again = try await api.buy()
+        XCTAssertEqual(again.round.state, "run")
     }
 
     func testFriendsAndTheirAchievements() {

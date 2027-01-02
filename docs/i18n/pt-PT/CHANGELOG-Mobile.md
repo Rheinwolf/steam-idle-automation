@@ -4,6 +4,14 @@
 
 A app de telemóvel tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças na app.
 
+## [3.9.8] – 2027-01-02
+
+### Corrigido – Comprar cartas que faltam: o PC lê os preços de todos os conjuntos
+- **Vê até onde chegou:** o PC e o telemóvel mostram, por exemplo, «120 de 507» e dizem porque é que ainda falta um preço.
+- **Todos, não só os dez primeiros:** o PC lê agora pouco a pouco os preços de todos os conjuntos adequados, com o telemóvel aberto ou não. Pergunta devagar o suficiente para a Steam, por isso uma lista longa demora algumas horas. Depois de reiniciar, continua onde parou.
+- **Um preço antigo continua visível, com a data:** antes desaparecia ao fim de seis horas e voltava a ser «preço desconhecido». O carrinho continua a nunca ser preenchido com preços antigos: antes disso, o PC volta a perguntar à Steam.
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

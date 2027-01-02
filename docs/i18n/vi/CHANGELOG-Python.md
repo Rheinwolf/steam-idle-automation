@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [3.9.8] – 2027-01-02
+
+### Đã sửa – Mua thẻ còn thiếu: PC đọc giá của mọi bộ thẻ
+- **Tất cả, không chỉ mười bộ đầu:** PC giờ đọc dần giá của mọi bộ thẻ phù hợp, dù điện thoại có đang mở hay không. PC hỏi Steam đủ chậm, nên danh sách dài mất vài giờ. Sau khi khởi động lại, PC tiếp tục từ chỗ đã dừng.
+- **Giá cũ vẫn hiện, kèm ngày:** trước đây giá biến mất sau sáu giờ và lại thành “chưa rõ giá”. Giỏ hàng vẫn không bao giờ được điền theo giá cũ; PC hỏi lại Steam trước.
+- **Bạn thấy đã đến đâu:** PC và điện thoại hiện chẳng hạn “120 trên 507” và cho biết vì sao còn thiếu giá.
+- **Tests:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

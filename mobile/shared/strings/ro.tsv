@@ -766,7 +766,7 @@ buy_col_cost	Circa
 buy_col_owned	Ai
 buy_sum	Seturi potrivite: %1$s. Propunere: %2$s seturi, %3$s cartonașe, circa %4$s.
 buy_picked	Selectate: %1$s seturi, %2$s cartonașe, circa %3$s.
-buy_never	Necitit încă. Programul se uită întâi la insignele tale și întreabă de prețuri doar unde vrei tu.
+buy_never	Necitit încă. Programul se uită întâi la insignele tale. Apoi citește treptat prețurile tuturor seturilor potrivite.
 buy_reading	Se citesc cartonașe și prețuri: %1$s din %2$s …
 buy_none	Niciun set nu se potrivește cu aceste setări.
 buy_nothing	Nimeni nu vinde acum cartonașele lipsă din aceste seturi.
@@ -781,6 +781,18 @@ buy_state_short	nu e de vânzare: %s
 buy_state_opened	deschis la %s
 buy_gone	nu e de vânzare
 buy_library	Te rog încarcă întâi biblioteca: fără ea nu se știu orele jocurilor tale.
+buy_all_done	Prețuri citite: %1$s din %2$s seturi.
+buy_all_run	PC-ul citește restul treptat. Durează circa %s.
+buy_all_renew	PC-ul reîmprospătează acum prețurile mai vechi.
+buy_all_limit	Steam încetinește acum. Se continuă la %s.
+buy_all_busy	Se așteaptă până când PC-ul termină alte întrebări către Steam.
+buy_all_failed	Seturi fără răspuns utilizabil: %s. Următoarea încercare este peste o zi.
+buy_all_trouble	Steam nu răspunde corect acum. PC-ul încearcă din nou mai târziu.
+buy_all_off	Citirea în fundal este oprită în setări.
+buy_all_rest	Oprit. Cu „%s” se continuă.
+buy_state_soon	urmează să fie citit
+buy_state_failed	niciun răspuns de la Steam
+buy_state_from	preț din %s
 buy_err_login	Comunitatea Steam nu vede autentificarea ta. Autentifică-te din nou în fila Free Packages.
 buy_err_limit	Steam spune: prea multe cereri. Te rog încearcă din nou mai târziu.
 buy_err_offline	Nu există conexiune la Steam.

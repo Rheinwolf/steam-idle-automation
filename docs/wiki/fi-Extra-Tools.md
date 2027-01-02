@@ -82,6 +82,9 @@ Laskee, montako kutakin korttia tarvitset vielä valitsemaasi merkkitasoon asti,
 - Tarkista hinnat Steamissä ja paina siellä painiketta. Steam tekee ostotarjouksia, ja Steam-lompakossasi on oltava riittävästi rahaa. Ostamiasi kortteja ei voi myydä eikä vaihtaa viikkoon. Vielä avoimia ostotarjouksia ei lasketa tässä mukaan.
 - **Mistä sen löytää:** painike ”Osta puuttuvat kortit” tavaraluettelossa, ilmaistyökalujen joukossa ja ikkunassa *Tavaraluettelo, merkit ja kauppapaikka*. ”Steamin ostoskoriin” avaa Steamin sivun kaikki valmiiksi täytettynä; jos se ei mahdu yhdelle sivulle, sivut seuraavat toisiaan.
 - **Myös Androidissa ja iPhonessa:** ”Osta puuttuvat kortit” tilastoissa ja keräilykorttien sivulla. Tietokone laskee, puhelin avaa Steamin sivun selaimessaan, jossa sinun on oltava kirjautuneena.
+- **Kaikkien, ei vain kymmenen ensimmäisen:** tietokone lukee nyt vähitellen kaikkien sopivien sarjojen hinnat, oli puhelin auki tai ei. Se kysyy Steamilta riittävän hitaasti, joten pitkä luettelo kestää muutaman tunnin. Uudelleenkäynnistyksen jälkeen se jatkaa siitä, mihin jäi. (3.9.8)
+- **Vanha hinta pysyy näkyvissä päivämäärän kanssa:** aiemmin se katosi kuuden tunnin jälkeen ja oli taas ”hinta ei tiedossa”. Ostoskoria ei edelleenkään koskaan täytetä vanhojen hintojen mukaan, vaan tietokone kysyy ensin Steamilta uudelleen. (3.9.8)
+- **Näet, kuinka pitkällä ollaan:** tietokone ja puhelin näyttävät esimerkiksi ”120/507” ja kertovat, miksi jokin hinta vielä puuttuu. (3.9.8)
 
 ## 🏅 Steam-tasosi ja halvin tie ylöspäin (3.3.5)
 

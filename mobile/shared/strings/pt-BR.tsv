@@ -766,7 +766,7 @@ buy_col_cost	Cerca de
 buy_col_owned	Você tem
 buy_sum	Conjuntos que servem: %1$s. Sugestão: %2$s conjuntos, %3$s cartas, cerca de %4$s.
 buy_picked	Selecionados: %1$s conjuntos, %2$s cartas, cerca de %3$s.
-buy_never	Ainda não lido. O programa olha primeiro suas insígnias e só pergunta preços onde você quiser.
+buy_never	Ainda não lido. O programa olha primeiro suas insígnias. Depois lê aos poucos os preços de todos os conjuntos que servem.
 buy_reading	Lendo cartas e preços: %1$s de %2$s …
 buy_none	Nenhum conjunto combina com estas configurações.
 buy_nothing	Ninguém está vendendo as cartas que faltam destes conjuntos agora.
@@ -781,6 +781,18 @@ buy_state_short	sem oferta: %s
 buy_state_opened	aberto em %s
 buy_gone	sem oferta
 buy_library	Carregue primeiro sua biblioteca: sem ela, as horas dos seus jogos são desconhecidas.
+buy_all_done	Preços lidos: %1$s de %2$s conjuntos.
+buy_all_run	O PC lê o resto aos poucos. Leva cerca de %s.
+buy_all_renew	O PC está atualizando preços mais antigos.
+buy_all_limit	O Steam está freando. Continua às %s.
+buy_all_busy	Esperando o PC terminar as outras perguntas ao Steam.
+buy_all_failed	Conjuntos sem resposta útil: %s. A próxima tentativa é daqui a um dia.
+buy_all_trouble	O Steam não está respondendo direito agora. O PC tenta de novo mais tarde.
+buy_all_off	A leitura em segundo plano está desativada nas configurações.
+buy_all_rest	Parado. Com "%s" continua.
+buy_state_soon	ainda será lido
+buy_state_failed	sem resposta do Steam
+buy_state_from	preço de %s
 buy_err_login	A Comunidade Steam não vê seu login. Entre novamente na aba Pacotes grátis.
 buy_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
 buy_err_offline	Sem conexão com o Steam.

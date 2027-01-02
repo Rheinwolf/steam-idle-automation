@@ -4,6 +4,14 @@
 
 Telefonappen delar versionsnummer med datorprogrammen och byggs om för varje release. En version som saknas här innehåller inga ändringar i appen.
 
+## [3.9.8] – 2027-01-02
+
+### Rättat – Köp kort som saknas: datorn läser priserna för alla set
+- **Du ser hur långt den har kommit:** dator och telefon visar till exempel ”120 av 507” och säger varför ett pris fortfarande saknas.
+- **Alla, inte bara de tio första:** datorn läser nu steg för steg priserna för alla set som passar, oavsett om telefonen är öppen. Den frågar tillräckligt långsamt för Steam, så en lång lista tar några timmar. Efter en omstart fortsätter den där den slutade.
+- **Ett gammalt pris syns kvar, med datum:** tidigare försvann det efter sex timmar och blev ”priset okänt” igen. Korgen fylls fortfarande aldrig efter gamla priser; datorn frågar Steam igen först.
+- **Tester:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

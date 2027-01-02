@@ -987,6 +987,9 @@ På en bred skjerm viser innstillingssiden gruppene sine i opptil tre kolonner: 
 | `buy_open` | på | Kjøp kort som mangler – Les det som er for gammelt, når siden åpnes (3.2.7) |
 | `buy_pause` | 3 | Kjøp kort som mangler – Pause mellom to spørsmål (sekunder) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Kjøp kort som mangler – Kort og priser regnes som ferske i så mange timer [1–720] (3.2.7) |
+| `buy_all` | på | Kjøp kort som mangler – Les inn prisene på alle sett som passer i bakgrunnen, litt etter litt (3.9.8) |
+| `buy_all_pause` | 8 | Kjøp kort som mangler – Pause mellom to spørsmål i bakgrunnen (sekunder) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Kjøp kort som mangler – Les inn priser i bakgrunnen igjen etter så mange dager [1–90] (3.9.8) |
 | `fc_by` | `total` | Sammenlign med venner – Plassene teller: `total` = alle timer / `recent` = de siste to ukene (3.1.2) |
 | `fc_view` | `friends` | Sammenlign med venner – Vis først: `friends` = Venner / `together` = Én venn / `games` = Spill for spill (3.1.2) |
 | `fc_open` | på | Sammenlign med venner – Les det som er for gammelt, når siden åpnes (3.1.2) |

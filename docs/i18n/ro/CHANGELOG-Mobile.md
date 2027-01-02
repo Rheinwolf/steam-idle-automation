@@ -4,6 +4,14 @@
 
 Aplicația de telefon împarte numărul versiunii cu programele pentru PC și este construită din nou la fiecare lansare. O versiune care lipsește aici nu conține schimbări în aplicație.
 
+## [3.9.8] – 2027-01-02
+
+### Reparat – Cumpără cartonașele lipsă: PC-ul citește prețurile tuturor seturilor
+- **Vezi cât a ajuns:** PC-ul și telefonul arată, de exemplu, „120 din 507” și spun de ce lipsește încă un preț.
+- **Toate, nu doar primele zece:** PC-ul citește acum treptat prețurile tuturor seturilor potrivite, fie că telefonul este deschis sau nu. Întreabă Steam destul de încet, așa că o listă lungă durează câteva ore. După o repornire continuă de unde a rămas.
+- **Un preț vechi rămâne vizibil, cu data lui:** înainte dispărea după șase ore și devenea din nou „preț necunoscut”. Coșul tot nu este umplut niciodată după prețuri vechi; PC-ul întreabă mai întâi din nou Steam.
+- **Teste:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

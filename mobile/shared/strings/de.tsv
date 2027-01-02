@@ -766,7 +766,7 @@ buy_col_cost	Ungefähr
 buy_col_owned	Du hast
 buy_sum	Passende Sets: %1$s. Vorschlag: %2$s Sets, %3$s Karten, etwa %4$s.
 buy_picked	Ausgewählt: %1$s Sets, %2$s Karten, etwa %3$s.
-buy_never	Noch nicht eingelesen. Das Programm schaut sich zuerst deine Abzeichen an und fragt nur dort nach Preisen, wo du willst.
+buy_never	Noch nicht eingelesen. Das Programm schaut sich zuerst deine Abzeichen an. Danach liest es nach und nach die Preise aller passenden Sets ein.
 buy_reading	Lese Karten und Preise: %1$s von %2$s …
 buy_none	Kein Set passt zu diesen Einstellungen.
 buy_nothing	Die fehlenden Karten dieser Sets verkauft gerade niemand.
@@ -781,6 +781,18 @@ buy_state_short	nicht im Angebot: %s
 buy_state_opened	geöffnet am %s
 buy_gone	nicht im Angebot
 buy_library	Bitte zuerst deine Bibliothek laden: Ohne sie sind die Stunden deiner Spiele unbekannt.
+buy_all_done	Preise eingelesen: %1$s von %2$s Sets.
+buy_all_run	Der PC liest den Rest nach und nach ein, Dauer etwa %s.
+buy_all_renew	Der PC frischt gerade ältere Preise auf.
+buy_all_limit	Steam bremst gerade. Weiter geht es um %s.
+buy_all_busy	Wartet, bis der PC andere Fragen an Steam erledigt hat.
+buy_all_failed	Keine brauchbare Antwort bei so vielen Sets: %s. Der nächste Versuch folgt in einem Tag.
+buy_all_trouble	Steam antwortet gerade nicht richtig. Der PC versucht es später noch einmal.
+buy_all_off	Das Einlesen im Hintergrund ist in den Einstellungen ausgeschaltet.
+buy_all_rest	Angehalten. Mit „%s“ geht es weiter.
+buy_state_soon	wird noch eingelesen
+buy_state_failed	keine Antwort von Steam
+buy_state_from	Preis vom %s
 buy_err_login	Die Steam Community sieht deinen Login nicht. Melde dich im Gratis-Pakete-Tab neu an.
 buy_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
 buy_err_offline	Keine Verbindung zu Steam.

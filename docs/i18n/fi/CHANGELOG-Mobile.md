@@ -4,6 +4,14 @@
 
 Puhelinsovellus jakaa versionumeron tietokoneohjelmien kanssa ja koostetaan uudelleen jokaiseen julkaisuun. Versio, joka puuttuu täältä, ei sisällä muutoksia sovellukseen.
 
+## [3.9.8] – 2027-01-02
+
+### Korjattu – Osta puuttuvat kortit: tietokone lukee kaikkien sarjojen hinnat
+- **Näet, kuinka pitkällä ollaan:** tietokone ja puhelin näyttävät esimerkiksi ”120/507” ja kertovat, miksi jokin hinta vielä puuttuu.
+- **Kaikkien, ei vain kymmenen ensimmäisen:** tietokone lukee nyt vähitellen kaikkien sopivien sarjojen hinnat, oli puhelin auki tai ei. Se kysyy Steamilta riittävän hitaasti, joten pitkä luettelo kestää muutaman tunnin. Uudelleenkäynnistyksen jälkeen se jatkaa siitä, mihin jäi.
+- **Vanha hinta pysyy näkyvissä päivämäärän kanssa:** aiemmin se katosi kuuden tunnin jälkeen ja oli taas ”hinta ei tiedossa”. Ostoskoria ei edelleenkään koskaan täytetä vanhojen hintojen mukaan, vaan tietokone kysyy ensin Steamilta uudelleen.
+- **Testit:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

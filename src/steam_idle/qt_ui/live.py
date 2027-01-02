@@ -259,6 +259,7 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.paid.stop()
             self.wishes.stop()
             self.level.stop()
+            self.card_buy.stop_round()
             self.trophies.stop()
             self.gone.stop()
             self.addons.stop()
@@ -586,6 +587,8 @@ class QtEngine(StopMixin, AccountsMixin, LifecycleMixin, CatalogMixin, PicturesM
             self.mods.options_changed()
         if keys & {"steam_id", "api_key"} or any(k.startswith("lv_") for k in keys):
             self.level.options_changed()
+        if any(k.startswith("buy_") for k in keys):
+            self.card_buy.options_changed()
         if keys & {"steam_id", "api_key", "free_sessionid", "free_steam_login_secure"} or any(k.startswith("sc_") for k in keys):
             self.steam_check.options_changed()
         if any(k.startswith("gn_") for k in keys):

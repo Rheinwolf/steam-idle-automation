@@ -4,6 +4,14 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [3.9.8] – 2027-01-02
+
+### Opraveno – Koupit chybějící karty: počítač načte ceny všech sad
+- **Všech, nejen prvních deseti:** počítač teď postupně načítá ceny všech vyhovujících sad, ať je telefon otevřený, nebo ne. Ptá se Steamu dost pomalu, takže dlouhý seznam trvá několik hodin. Po restartu pokračuje tam, kde skončil.
+- **Stará cena zůstává vidět, s datem:** dříve po šesti hodinách zmizela a byla z ní zase „cena neznámá“. Košík se dál nikdy neplní podle starých cen; počítač se Steamu nejdřív zeptá znovu.
+- **Vidíte, jak daleko to je:** počítač i telefon ukazují například „120 z 507“ a říkají, proč nějaká cena ještě chybí.
+- **Testy:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

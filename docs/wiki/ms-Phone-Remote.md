@@ -336,6 +336,9 @@ Ikon roda gear dalam aplikasi: **Skrin awal** – automatik (terus ke PC jika ha
 
 - **Juga di Android dan iPhone:** “Beli kad yang kurang” di statistik dan di halaman kad dagangan. PC yang mengira, telefon membuka halaman Steam di pelayarnya, dan di sana anda perlu sudah masuk.
 - Di Steam, semak harganya kemudian tekan butang di sana. Steam memasang pesanan beli dan perlu baki yang cukup di Dompet Steam anda. Kad yang anda beli tidak dapat dijual atau ditukar selama seminggu. Pesanan beli yang masih terbuka tidak dikira di sini.
+- **Semuanya, bukan sepuluh yang pertama sahaja:** PC kini membaca harga semua set yang sesuai sedikit demi sedikit, sama ada telefon dibuka atau tidak. PC bertanya cukup perlahan untuk Steam, jadi senarai yang panjang mengambil masa beberapa jam. Selepas dimulakan semula, PC menyambung dari tempat ia berhenti. (3.9.8)
+- **Harga lama kekal kelihatan bersama tarikhnya:** dahulu harga itu hilang selepas enam jam dan kembali menjadi “harga tidak diketahui”. Troli tetap tidak pernah diisi mengikut harga lama; PC bertanya kepada Steam sekali lagi dahulu. (3.9.8)
+- **Anda nampak sejauh mana kemajuannya:** PC dan telefon menunjukkan contohnya “120 daripada 507” dan memberitahu sebab sesuatu harga masih tiada. (3.9.8)
 
 ## Tidak kelihatan oleh rakan (3.2.9)
 

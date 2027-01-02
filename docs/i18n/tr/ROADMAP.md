@@ -405,3 +405,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.9.5 | Yeni dil: Danca | ✅ |
 | 3.9.6 | Yeni dil: Fince | ✅ |
 | 3.9.7 | Yeni dil: Norveççe Bokmål | ✅ |
+| 3.9.8 | Eksik kartları satın al: bilgisayar tüm setlerin fiyatlarını okuyor | ✅ |

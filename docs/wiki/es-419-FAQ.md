@@ -39,6 +39,7 @@ El programa Python habla 17: inglés, alemán, francés, español, italiano, por
 
 | Problema | Solución |
 |---|---|
+| Comprar las tarjetas que faltan: precio desconocido | La PC lee ahora poco a poco los precios de todas las colecciones que coinciden, esté o no abierto el celular. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Después de un reinicio sigue donde se quedó. (3.9.8) |
 | La ventana no se puede mover después de encender un monitor | Regresa sola después de unos tres segundos. Si no: Esc y luego Windows + flecha izquierda. (3.9.4) |
 | La ventana cubre toda la pantalla | **Salir de pantalla completa** – Volver a la ventana: este botón, F11, Esc, doble clic en la barra de título o arrastrar la barra de título. (3.7.7) |
 | La prueba no muestra nada en Steam | ¿Steam abierto y con sesión? ¿Mismo usuario de Windows? Mira la pestaña 📜 Registro. |

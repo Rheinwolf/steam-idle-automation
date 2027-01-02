@@ -766,7 +766,7 @@ buy_col_cost	Yaklaşık
 buy_col_owned	Sizde
 buy_sum	Uyan setler: %1$s. Öneri: %2$s set, %3$s kart, yaklaşık %4$s.
 buy_picked	Seçilen: %1$s set, %2$s kart, yaklaşık %3$s.
-buy_never	Henüz okunmadı. Program önce rozetlerinize bakar ve yalnızca istediğiniz yerde fiyat sorar.
+buy_never	Henüz okunmadı. Program önce rozetlerinize bakar. Ardından uyan tüm setlerin fiyatlarını yavaş yavaş okur.
 buy_reading	Kartlar ve fiyatlar okunuyor: %1$s / %2$s …
 buy_none	Bu ayarlara uyan set yok.
 buy_nothing	Bu setlerin eksik kartlarını şu anda kimse satmıyor.
@@ -781,6 +781,18 @@ buy_state_short	satışta yok: %s
 buy_state_opened	%s tarihinde açıldı
 buy_gone	satışta yok
 buy_library	Lütfen önce kütüphanenizi yükleyin: onsuz oyunlarınızın saatleri bilinmez.
+buy_all_done	Okunan fiyatlar: %1$s / %2$s set.
+buy_all_run	Bilgisayar kalanını yavaş yavaş okuyor. Yaklaşık süre: %s.
+buy_all_renew	Bilgisayar eski fiyatları yeniliyor.
+buy_all_limit	Steam şu anda yavaşlatıyor. Devam saati: %s.
+buy_all_busy	Bilgisayarın Steam'e diğer soruları bitene kadar bekliyor.
+buy_all_failed	Kullanılabilir yanıt alınamayan setler: %s. Sonraki deneme bir gün sonra.
+buy_all_trouble	Steam şu anda düzgün yanıt vermiyor. Bilgisayar daha sonra yeniden dener.
+buy_all_off	Arka planda okuma ayarlarda kapalı.
+buy_all_rest	Durduruldu. "%s" ile devam eder.
+buy_state_soon	daha okunacak
+buy_state_failed	Steam yanıt vermedi
+buy_state_from	fiyat tarihi: %s
 buy_err_login	Steam Topluluğu oturumunu görmüyor. Ücretsiz Paketler sekmesinde yeniden giriş yap.
 buy_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
 buy_err_offline	Steam'e bağlantı yok.

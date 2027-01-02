@@ -987,6 +987,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `buy_open` | sì | Compra le carte mancanti – All'apertura della pagina leggi ciò che è troppo vecchio (3.2.7) |
 | `buy_pause` | 3 | Compra le carte mancanti – Pausa tra due domande (secondi) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Compra le carte mancanti – Carte e prezzi valgono come aggiornati per queste ore [1–720] (3.2.7) |
+| `buy_all` | sì | Compra le carte mancanti – Leggi a poco a poco in background i prezzi di tutti i set adatti (3.9.8) |
+| `buy_all_pause` | 8 | Compra le carte mancanti – Pausa tra due domande in background (secondi) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Compra le carte mancanti – Rileggi i prezzi in background dopo questi giorni [1–90] (3.9.8) |
 | `fc_by` | `total` | Confronta con gli amici – I posti contano: `total` = tutte le ore / `recent` = le ultime due settimane (3.1.2) |
 | `fc_view` | `friends` | Confronta con gli amici – Mostra per primo: `friends` = Amici / `together` = Un amico / `games` = Gioco per gioco (3.1.2) |
 | `fc_open` | sì | Confronta con gli amici – All'apertura della pagina leggi ciò che è troppo vecchio (3.1.2) |

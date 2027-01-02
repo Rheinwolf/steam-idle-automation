@@ -987,6 +987,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `buy_open` | an | Fehlende Karten kaufen – Beim Öffnen der Seite einlesen, was zu alt ist (3.2.7) |
 | `buy_pause` | 3 | Fehlende Karten kaufen – Pause zwischen zwei Fragen (Sekunden) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Fehlende Karten kaufen – Karten und Preise gelten so viele Stunden als aktuell [1–720] (3.2.7) |
+| `buy_all` | an | Fehlende Karten kaufen – Preise aller passenden Sets nach und nach im Hintergrund einlesen (3.9.8) |
+| `buy_all_pause` | 8 | Fehlende Karten kaufen – Pause zwischen zwei Fragen im Hintergrund (Sekunden) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Fehlende Karten kaufen – Preise im Hintergrund nach so vielen Tagen neu einlesen [1–90] (3.9.8) |
 | `fc_by` | `total` | Mit Freunden vergleichen – Die Plätze zählen: `total` = alle Stunden / `recent` = die letzten zwei Wochen (3.1.2) |
 | `fc_view` | `friends` | Mit Freunden vergleichen – Zuerst zeigen: `friends` = Freunde / `together` = Ein Freund / `games` = Spiel für Spiel (3.1.2) |
 | `fc_open` | an | Mit Freunden vergleichen – Beim Öffnen der Seite einlesen, was zu alt ist (3.1.2) |

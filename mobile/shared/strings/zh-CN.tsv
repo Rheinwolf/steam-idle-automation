@@ -766,7 +766,7 @@ buy_col_cost	约
 buy_col_owned	已有
 buy_sum	符合的套组：%1$s。推荐：%2$s 套，%3$s 张，约 %4$s。
 buy_picked	已选择：%1$s 套，%2$s 张，约 %3$s。
-buy_never	尚未读取。程序会先查看你的徽章，只在你需要的地方查询价格。
+buy_never	尚未读取。程序会先查看你的徽章，然后逐步读取所有符合的套组的价格。
 buy_reading	正在读取卡牌和价格：%1$s / %2$s …
 buy_none	没有套组符合这些设置。
 buy_nothing	目前没有人出售这些套组缺少的卡牌。
@@ -781,6 +781,18 @@ buy_state_short	无人出售：%s
 buy_state_opened	于 %s 打开
 buy_gone	无人出售
 buy_library	请先加载你的游戏库：否则无法得知游戏时长。
+buy_all_done	已读取价格：%1$s / %2$s 套。
+buy_all_run	电脑正在逐步读取其余部分，大约需要 %s。
+buy_all_renew	电脑正在更新较旧的价格。
+buy_all_limit	Steam 正在限制速度，%s 继续。
+buy_all_busy	正在等待电脑完成对 Steam 的其他询问。
+buy_all_failed	没有得到可用回答的套组：%s。一天后再试。
+buy_all_trouble	Steam 目前没有正常回答。电脑稍后会再试。
+buy_all_off	后台读取已在设置中关闭。
+buy_all_rest	已停止。按“%s”继续。
+buy_state_soon	尚待读取
+buy_state_failed	Steam 没有回答
+buy_state_from	%s 的价格
 buy_err_login	Steam 社区未识别你的登录。请在“免费包”标签页重新登录。
 buy_err_limit	Steam 提示：请求过多。请稍后再试。
 buy_err_offline	无法连接 Steam。

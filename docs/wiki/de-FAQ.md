@@ -39,6 +39,7 @@ Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Itali
 
 | Problem | Lösung |
 |---|---|
+| Fehlende Karten kaufen: Preis unbekannt | Der PC liest jetzt nach und nach die Preise aller passenden Sets ein, egal ob das Handy offen ist. Er fragt langsam genug für Steam, deshalb dauert eine lange Liste ein paar Stunden. Nach einem Neustart macht er dort weiter, wo er aufgehört hat. (3.9.8) |
 | Das Fenster lässt sich nach dem Einschalten eines Monitors nicht verschieben | Es kommt nach etwa drei Sekunden von selbst zurück. Falls nicht: Esc, dann Windows + Pfeil links. (3.9.4) |
 | Das Fenster bedeckt den ganzen Bildschirm | **Vollbild verlassen** – Zurück zum Fenster: dieser Knopf, F11, Esc, ein Doppelklick auf die Titelleiste oder an der Titelleiste ziehen. (3.7.7) |
 | Test zeigt nichts in Steam | Läuft Steam und bist du angemeldet? Gleicher Windows-Benutzer? Im 📜-Protokoll nachsehen. |

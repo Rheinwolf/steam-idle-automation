@@ -336,6 +336,9 @@ Pictograma rotiță din aplicație: **Ecran de pornire** – automat (direct la 
 
 - **Și pe Android și iPhone:** „Cumpără cartonașele lipsă” în statistici și pe pagina cartonașelor de schimb. Socotelile le face PC-ul, telefonul deschide pagina Steam în browserul lui, unde trebuie să fii autentificat.
 - Verifică prețurile pe Steam și apasă butonul acolo. Steam plasează ordine de cumpărare și are nevoie de destui bani în Portofelul Steam. Cartonașele cumpărate nu pot fi vândute sau schimbate timp de o săptămână. Ordinele de cumpărare încă deschise nu sunt socotite aici.
+- **Toate, nu doar primele zece:** PC-ul citește acum treptat prețurile tuturor seturilor potrivite, fie că telefonul este deschis sau nu. Întreabă Steam destul de încet, așa că o listă lungă durează câteva ore. După o repornire continuă de unde a rămas. (3.9.8)
+- **Un preț vechi rămâne vizibil, cu data lui:** înainte dispărea după șase ore și devenea din nou „preț necunoscut”. Coșul tot nu este umplut niciodată după prețuri vechi; PC-ul întreabă mai întâi din nou Steam. (3.9.8)
+- **Vezi cât a ajuns:** PC-ul și telefonul arată, de exemplu, „120 din 507” și spun de ce lipsește încă un preț. (3.9.8)
 
 ## Invizibil pentru prieteni (3.2.9)
 

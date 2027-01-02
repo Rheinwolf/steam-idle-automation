@@ -336,6 +336,9 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 
 - **Juga di Android dan iPhone:** “Beli kartu yang kurang” di statistik dan di halaman kartu trading. PC yang menghitung, HP membuka halaman Steam di browser-nya, dan di sana kamu harus sudah masuk.
 - Di Steam, periksa harganya lalu tekan tombol di sana. Steam memasang pesanan beli dan butuh saldo yang cukup di Dompet Steam-mu. Kartu yang kamu beli tidak bisa dijual atau ditukar selama seminggu. Pesanan beli yang masih terbuka tidak dihitung di sini.
+- **Semuanya, bukan hanya sepuluh yang pertama:** PC kini membaca harga semua set yang cocok sedikit demi sedikit, baik ponsel terbuka maupun tidak. PC bertanya cukup pelan untuk Steam, jadi daftar yang panjang memerlukan beberapa jam. Setelah dimulai ulang, PC melanjutkan dari tempat terakhir. (3.9.8)
+- **Harga lama tetap terlihat beserta tanggalnya:** dulu harga itu hilang setelah enam jam dan kembali menjadi “harga tidak diketahui”. Keranjang tetap tidak pernah diisi berdasarkan harga lama; PC bertanya lagi ke Steam terlebih dahulu. (3.9.8)
+- **Kemajuannya terlihat:** PC dan ponsel menampilkan misalnya “120 dari 507” dan mengatakan mengapa suatu harga belum ada. (3.9.8)
 
 ## Tidak terlihat oleh teman (3.2.9)
 

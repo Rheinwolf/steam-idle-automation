@@ -405,3 +405,4 @@ Minden verzió, és amit hozott. A részletek a [változásnaplóban](CHANGELOG.
 | 3.9.5 | Új nyelv: dán | ✅ |
 | 3.9.6 | Új nyelv: finn | ✅ |
 | 3.9.7 | Új nyelv: norvég (bokmål) | ✅ |
+| 3.9.8 | Hiányzó kártyák megvétele: a PC minden szett árát beolvassa | ✅ |

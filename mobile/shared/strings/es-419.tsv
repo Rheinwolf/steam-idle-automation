@@ -766,7 +766,7 @@ buy_col_cost	Aprox.
 buy_col_owned	Tienes
 buy_sum	Colecciones que encajan: %1$s. Propuesta: %2$s colecciones, %3$s tarjetas, unos %4$s.
 buy_picked	Seleccionado: %1$s colecciones, %2$s tarjetas, unos %3$s.
-buy_never	Aún sin leer. El programa mira primero tus insignias y solo pregunta precios donde tú quieras.
+buy_never	Aún sin leer. El programa mira primero tus insignias. Después lee poco a poco los precios de todas las colecciones que encajan.
 buy_reading	Leyendo tarjetas y precios: %1$s de %2$s …
 buy_none	Ninguna colección encaja con estos ajustes.
 buy_nothing	Ahora mismo nadie vende las tarjetas que faltan de estas colecciones.
@@ -781,6 +781,18 @@ buy_state_short	sin ofertas: %s
 buy_state_opened	abierto el %s
 buy_gone	sin ofertas
 buy_library	Carga primero tu biblioteca: sin ella no se conocen las horas de tus juegos.
+buy_all_done	Precios leídos: %1$s de %2$s colecciones.
+buy_all_run	La PC lee el resto poco a poco. Tardará unos %s.
+buy_all_renew	La PC está actualizando precios más antiguos.
+buy_all_limit	Steam está frenando. Sigue a las %s.
+buy_all_busy	Espera a que la PC termine sus otras preguntas a Steam.
+buy_all_failed	Colecciones sin respuesta útil: %s. El próximo intento será dentro de un día.
+buy_all_trouble	Steam no responde bien en este momento. La PC lo intentará más tarde.
+buy_all_off	La lectura en segundo plano está desactivada en la configuración.
+buy_all_rest	Detenido. Con "%s" continúa.
+buy_state_soon	aún por leer
+buy_state_failed	sin respuesta de Steam
+buy_state_from	precio del %s
 buy_err_login	La comunidad de Steam no ve tu sesión. Vuelve a iniciar sesión en la pestaña Paquetes gratis.
 buy_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
 buy_err_offline	Sin conexión con Steam.

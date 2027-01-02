@@ -39,6 +39,7 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 
 | Problème | Solution |
 |---|---|
+| Acheter les cartes manquantes : prix inconnu | Le PC lit désormais peu à peu les prix de toutes les séries qui conviennent, que le téléphone soit ouvert ou non. Il interroge Steam assez lentement, donc une longue liste prend quelques heures. Après un redémarrage, il reprend là où il s’était arrêté. (3.9.8) |
 | La fenêtre ne peut plus être déplacée après l’allumage d’un écran | Elle revient d’elle-même après environ trois secondes. Sinon : Échap, puis Windows + flèche gauche. (3.9.4) |
 | La fenêtre couvre tout l’écran | **Quitter le plein écran** – Revenir à la fenêtre : ce bouton, F11, Échap, un double-clic sur la barre de titre, ou tirez la barre de titre. (3.7.7) |
 | Le test n'affiche rien dans Steam | Steam est-il lancé et connecté ? Même utilisateur Windows ? Regardez l'onglet 📜 Journal. |

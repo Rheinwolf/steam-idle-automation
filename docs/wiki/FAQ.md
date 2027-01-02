@@ -39,6 +39,7 @@ The Python program speaks 17: English, German, French, Spanish, Italian, Portugu
 
 | Problem | Solution |
 |---|---|
+| Buy missing cards: price unknown | The PC now reads the prices of all matching sets bit by bit, whether or not the phone is open. It asks slowly enough for Steam, so a long list takes some hours, and after a restart it carries on where it stopped. (3.9.8) |
 | The window cannot be moved after a monitor was switched on | It comes back by itself after about three seconds. If it does not: Esc, then Windows + left arrow. (3.9.4) |
 | The window covers the whole screen | **Leave full screen** – Back to the window: this button, F11, Esc, a double click on the title bar, or pull the title bar. (3.7.7) |
 | Test shows nothing in Steam | Is Steam running and logged in? Same Windows user? Look in the 📜 Log tab. |

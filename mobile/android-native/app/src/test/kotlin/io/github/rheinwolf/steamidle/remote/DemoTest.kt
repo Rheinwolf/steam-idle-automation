@@ -451,6 +451,9 @@ class DemoTest {
         val open = p.items.first { it.cents == null }.key; assertEquals(listOf(open), BuyBasket(tell("cart", open)).missing)
         tell("prices", open); assertEquals("prices", list().job); time += 5_000; assertFalse(list().busy); assertTrue(BuyBasket(tell("cart", open)).ready)
         tell("opened", row.key); assertFalse(list("key" to row.key).set!!.take)
+        assertEquals("run", p.round.state); assertEquals(listOf(p.sets - 1, p.sets), listOf(p.round.done, p.round.total)); assertEquals("done", list().round.state) // v3.9.8
+        val other = Demo { time }; suspend fun state() = BuyList(other.answer("GET", "buy", emptyMap())).round.state
+        for ((what, then) in listOf("stop" to "rest", "round" to "run")) { other.answer("POST", "buy", body = JSONObject().put("do", what)); assertEquals(then, state()) }
     }
 
     /** v3.2.1: the ranking, the games and one friend, in the same words as a PC. */

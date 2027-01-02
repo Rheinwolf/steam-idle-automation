@@ -766,7 +766,7 @@ buy_col_cost	Noin
 buy_col_owned	Sinulla on
 buy_sum	Sopivia sarjoja: %1$s. Ehdotus: %2$s sarjaa, %3$s korttia, noin %4$s.
 buy_picked	Valittu: %1$s sarjaa, %2$s korttia, noin %3$s.
-buy_never	Ei vielä luettu. Ohjelma katsoo ensin merkkisi ja kysyy hintoja vain sieltä, mistä haluat.
+buy_never	Ei vielä luettu. Ohjelma katsoo ensin merkkisi. Sen jälkeen se lukee vähitellen kaikkien sopivien sarjojen hinnat.
 buy_reading	Luetaan kortteja ja hintoja: %1$s / %2$s …
 buy_none	Mikään sarja ei vastaa näitä asetuksia.
 buy_nothing	Kukaan ei myy juuri nyt näiden sarjojen puuttuvia kortteja.
@@ -781,6 +781,18 @@ buy_state_short	ei myynnissä: %s
 buy_state_opened	avattu %s
 buy_gone	ei myynnissä
 buy_library	Lataa ensin kirjastosi: ilman sitä peliesi tunnit eivät ole tiedossa.
+buy_all_done	Hinnat luettu: %1$s / %2$s sarjaa.
+buy_all_run	Tietokone lukee loput vähitellen. Kesto on noin %s.
+buy_all_renew	Tietokone päivittää vanhempia hintoja.
+buy_all_limit	Steam hidastaa juuri nyt. Lukeminen jatkuu klo %s.
+buy_all_busy	Odotetaan, kunnes tietokone on saanut muut kysymykset Steamille valmiiksi.
+buy_all_failed	Sarjoja ilman kelvollista vastausta: %s. Seuraava yritys on vuorokauden kuluttua.
+buy_all_trouble	Steam ei juuri nyt vastaa kunnolla. Tietokone yrittää myöhemmin uudelleen.
+buy_all_off	Taustalla lukeminen on poistettu käytöstä asetuksissa.
+buy_all_rest	Pysäytetty. ”%s” jatkaa.
+buy_state_soon	luetaan vielä
+buy_state_failed	ei vastausta Steamilta
+buy_state_from	hinta: %s
 buy_err_login	Steam-yhteisö ei näe kirjautumistasi. Kirjaudu uudelleen Ilmaispaketit-välilehdellä.
 buy_err_limit	Steam sanoo: liikaa pyyntöjä. Yritä myöhemmin uudelleen.
 buy_err_offline	Ei yhteyttä Steamiin.

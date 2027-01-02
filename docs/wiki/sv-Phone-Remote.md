@@ -336,6 +336,9 @@ Kugghjulet i appen: **Startskärm** – automatisk (direkt till datorn när bara
 
 - **Även i Android och iPhone:** ”Köp kort som saknas” i statistiken och på sidan för samlarkorten. Datorn räknar, telefonen öppnar Steams sida i sin webbläsare, där du måste vara inloggad.
 - Kontrollera priserna hos Steam och tryck på knappen där. Steam lägger köporder och behöver tillräckligt med pengar i din Steam-plånbok. Kort du köper kan inte säljas eller bytas på en vecka. Köporder som fortfarande är öppna räknas inte med här.
+- **Alla, inte bara de tio första:** datorn läser nu steg för steg priserna för alla set som passar, oavsett om telefonen är öppen. Den frågar tillräckligt långsamt för Steam, så en lång lista tar några timmar. Efter en omstart fortsätter den där den slutade. (3.9.8)
+- **Ett gammalt pris syns kvar, med datum:** tidigare försvann det efter sex timmar och blev ”priset okänt” igen. Korgen fylls fortfarande aldrig efter gamla priser; datorn frågar Steam igen först. (3.9.8)
+- **Du ser hur långt den har kommit:** dator och telefon visar till exempel ”120 av 507” och säger varför ett pris fortfarande saknas. (3.9.8)
 
 ## Osynlig för vänner (3.2.9)
 

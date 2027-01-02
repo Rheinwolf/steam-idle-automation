@@ -766,7 +766,7 @@ buy_col_cost	So bi
 buy_col_owned	Du hest
 buy_sum	Passen Sets: %1$s. Vörslag: %2$s Sets, %3$s Koorten, so bi %4$s.
 buy_picked	Utsöcht: %1$s Sets, %2$s Koorten, so bi %3$s.
-buy_never	Noch nich inleest. Dat Programm kickt sik toeerst dien Afteken an un fraagt blots dor na Priesen, wo du dat wullt.
+buy_never	Noch nich inleest. Dat Programm kickt sik toeerst dien Afteken an. Denn leest dat Stück för Stück de Priesen vun all de passen Sets in.
 buy_reading	Lees Koorten un Priesen: %1$s vun %2$s …
 buy_none	Keen Set passt to disse Instellungen.
 buy_nothing	De fehlen Koorten vun disse Sets verköfft jüst keeneen.
@@ -781,6 +781,18 @@ buy_state_short	nich in’n Anbott: %s
 buy_state_opened	opmaakt an’n %s
 buy_gone	nich in’n Anbott
 buy_library	Bitte laad toeerst dien Bibliothek: Ahn ehr sünd de Stünnen vun dien Spelen nich bekannt.
+buy_all_done	Priesen inleest: %1$s vun %2$s Sets.
+buy_all_run	De PC leest den Rest Stück för Stück in. Dat duert so bi %s.
+buy_all_renew	De PC frischt jüst öllere Priesen op.
+buy_all_limit	Steam bremst jüst. Wieder geiht dat Klock %s.
+buy_all_busy	Töövt, bet de PC mit anner Fragen an Steam fardig is.
+buy_all_failed	Sets ahn bruukbore Antwoord: %s. Dat nächste Maal versöcht he dat in een Dag.
+buy_all_trouble	Steam antert jüst nich richtig. De PC versöcht dat later noch mal.
+buy_all_off	Dat Inlesen in’n Achtergrund is in de Instellen utschalt.
+buy_all_rest	Anhollen. Mit „%s“ geiht dat wieder.
+buy_state_soon	warrt noch inleest
+buy_state_failed	keen Antwoord vun Steam
+buy_state_from	Pries vun’n %s
 buy_err_login	De Steam Community süht dien Login nich. Mell di in’n Gratis-Paketen-Tab nieg an.
 buy_err_limit	Steam mellt: to veel Anfragen. Bitte later nochmal versöken.
 buy_err_offline	Keen Verbinnen to Steam.

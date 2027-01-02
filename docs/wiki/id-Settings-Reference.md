@@ -987,6 +987,9 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `buy_open` | aktif | Beli kartu yang kurang – Baca yang sudah terlalu lama saat halaman dibuka (3.2.7) |
 | `buy_pause` | 3 | Beli kartu yang kurang – Jeda di antara dua pertanyaan (detik) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Beli kartu yang kurang – Kartu dan harga dianggap terbaru selama sekian jam [1–720] (3.2.7) |
+| `buy_all` | aktif | Beli kartu yang kurang – Baca harga semua set yang cocok sedikit demi sedikit di latar belakang (3.9.8) |
+| `buy_all_pause` | 8 | Beli kartu yang kurang – Jeda di antara dua pertanyaan di latar belakang (detik) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Beli kartu yang kurang – Baca ulang harga di latar belakang setelah sekian hari [1–90] (3.9.8) |
 | `fc_by` | `total` | Bandingkan dengan teman – Peringkat dihitung dari: `total` = semua jam / `recent` = dua minggu terakhir (3.1.2) |
 | `fc_view` | `friends` | Bandingkan dengan teman – Tampilkan dulu: `friends` = Teman / `together` = Satu teman / `games` = Game demi game (3.1.2) |
 | `fc_open` | aktif | Bandingkan dengan teman – Baca yang sudah terlalu lama saat halaman dibuka (3.1.2) |

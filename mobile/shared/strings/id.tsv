@@ -766,7 +766,7 @@ buy_col_cost	Sekitar
 buy_col_owned	Kamu punya
 buy_sum	Set yang cocok: %1$s. Disarankan: %2$s set, %3$s kartu, sekitar %4$s.
 buy_picked	Dipilih: %1$s set, %2$s kartu, sekitar %3$s.
-buy_never	Belum dibaca. Program melihat lencanamu dulu dan hanya menanyakan harga di tempat yang kamu mau.
+buy_never	Belum dibaca. Program melihat lencanamu dulu. Setelah itu harga semua set yang cocok dibaca sedikit demi sedikit.
 buy_reading	Membaca kartu dan harga: %1$s dari %2$s …
 buy_none	Tidak ada set yang cocok dengan pengaturan ini.
 buy_nothing	Saat ini tidak ada yang menjual kartu yang kurang dari set ini.
@@ -781,6 +781,18 @@ buy_state_short	tidak dijual: %s
 buy_state_opened	dibuka pada %s
 buy_gone	tidak dijual
 buy_library	Muat dulu pustakamu: tanpa itu, jam bermain game-gamemu tidak diketahui.
+buy_all_done	Harga terbaca: %1$s dari %2$s set.
+buy_all_run	PC membaca sisanya sedikit demi sedikit. Perlu sekitar %s.
+buy_all_renew	PC sedang memperbarui harga yang lebih lama.
+buy_all_limit	Steam sedang mengerem. Lanjut pukul %s.
+buy_all_busy	Menunggu sampai PC selesai dengan pertanyaan lain ke Steam.
+buy_all_failed	Set tanpa jawaban yang bisa dipakai: %s. Percobaan berikutnya sehari lagi.
+buy_all_trouble	Steam sedang tidak menjawab dengan benar. PC akan mencoba lagi nanti.
+buy_all_off	Pembacaan di latar belakang dimatikan di pengaturan.
+buy_all_rest	Dihentikan. "%s" untuk melanjutkan.
+buy_state_soon	masih akan dibaca
+buy_state_failed	tidak ada jawaban dari Steam
+buy_state_from	harga per %s
 buy_err_login	Komunitas Steam tidak melihat loginmu. Masuk lagi di tab Free Packages.
 buy_err_limit	Steam bilang: terlalu banyak permintaan. Silakan coba lagi nanti.
 buy_err_offline	Tidak ada koneksi ke Steam.

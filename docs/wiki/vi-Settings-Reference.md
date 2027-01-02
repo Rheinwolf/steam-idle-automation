@@ -987,6 +987,9 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `buy_open` | bật | Mua thẻ còn thiếu – Khi mở trang, đọc lại những gì đã quá cũ (3.2.7) |
 | `buy_pause` | 3 | Mua thẻ còn thiếu – Nghỉ giữa hai câu hỏi (giây) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Mua thẻ còn thiếu – Thẻ và giá được coi là còn mới trong chừng này giờ [1–720] (3.2.7) |
+| `buy_all` | bật | Mua thẻ còn thiếu – Đọc dần giá của mọi bộ phù hợp ở chế độ nền (3.9.8) |
+| `buy_all_pause` | 8 | Mua thẻ còn thiếu – Nghỉ giữa hai câu hỏi ở chế độ nền (giây) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Mua thẻ còn thiếu – Đọc lại giá ở chế độ nền sau chừng này ngày [1–90] (3.9.8) |
 | `fc_by` | `total` | So sánh với bạn bè – Thứ hạng tính theo: `total` = tổng số giờ / `recent` = hai tuần vừa qua (3.1.2) |
 | `fc_view` | `friends` | So sánh với bạn bè – Hiện trước: `friends` = Bạn bè / `together` = Một người bạn / `games` = Từng game (3.1.2) |
 | `fc_open` | bật | So sánh với bạn bè – Khi mở trang, đọc lại những gì đã quá cũ (3.1.2) |

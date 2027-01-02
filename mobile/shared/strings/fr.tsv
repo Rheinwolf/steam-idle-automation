@@ -766,7 +766,7 @@ buy_col_cost	Environ
 buy_col_owned	Vous avez
 buy_sum	Séries correspondantes : %1$s. Proposition : %2$s séries, %3$s cartes, environ %4$s.
 buy_picked	Sélection : %1$s séries, %2$s cartes, environ %3$s.
-buy_never	Pas encore lu. Le programme regarde d'abord vos badges et ne demande les prix que là où vous le voulez.
+buy_never	Pas encore lu. Le programme regarde d'abord vos badges. Ensuite, il lit peu à peu les prix de toutes les séries correspondantes.
 buy_reading	Lecture des cartes et des prix : %1$s sur %2$s …
 buy_none	Aucune série ne correspond à ces réglages.
 buy_nothing	Personne ne vend les cartes manquantes de ces séries en ce moment.
@@ -781,6 +781,18 @@ buy_state_short	pas en vente : %s
 buy_state_opened	ouvert le %s
 buy_gone	pas en vente
 buy_library	Chargez d'abord votre bibliothèque : sans elle, les heures de vos jeux sont inconnues.
+buy_all_done	Prix lus : %1$s séries sur %2$s.
+buy_all_run	Le PC lit le reste peu à peu. Durée : environ %s.
+buy_all_renew	Le PC actualise les prix plus anciens.
+buy_all_limit	Steam freine en ce moment. La suite à %s.
+buy_all_busy	Attend que le PC ait fini ses autres questions à Steam.
+buy_all_failed	Séries sans réponse exploitable : %s. Prochain essai dans un jour.
+buy_all_trouble	Steam ne répond pas correctement en ce moment. Le PC réessaiera plus tard.
+buy_all_off	La lecture en arrière-plan est désactivée dans les paramètres.
+buy_all_rest	Arrêté. « %s » relance la lecture.
+buy_state_soon	pas encore lu
+buy_state_failed	pas de réponse de Steam
+buy_state_from	prix du %s
 buy_err_login	La communauté Steam ne voit pas ta connexion. Reconnecte-toi dans l'onglet Packs gratuits.
 buy_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
 buy_err_offline	Pas de connexion à Steam.

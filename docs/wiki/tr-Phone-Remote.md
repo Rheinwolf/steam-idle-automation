@@ -336,6 +336,9 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 
 - **Android ve iPhone'da da:** istatistiklerde ve kart sayfasında “Eksik kartları satın al”. Hesabı PC yapar, telefon Steam'in sayfasını kendi tarayıcısında açar; orada oturum açmış olman gerekir.
 - Steam'de fiyatları kontrol edin ve oradaki düğmeye basın. Steam satın alma emirleri oluşturur ve Steam Cüzdanınızda yeterli bakiye gerekir. Aldığınız kartlar bir hafta satılamaz veya takas edilemez. Hâlâ açık satın alma emirleri burada sayılmaz.
+- **Yalnızca ilk on değil, hepsi:** bilgisayar artık telefon açık olsun olmasın, uygun tüm setlerin fiyatlarını azar azar okuyor. Steam’e yeterince yavaş soruyor, bu yüzden uzun bir liste birkaç saat sürüyor. Yeniden başlatmadan sonra kaldığı yerden devam ediyor. (3.9.8)
+- **Eski fiyat tarihiyle birlikte görünür kalıyor:** eskiden altı saat sonra kayboluyor ve yine “fiyat bilinmiyor” oluyordu. Sepet hâlâ asla eski fiyatlara göre doldurulmaz; bilgisayar önce Steam’e yeniden sorar. (3.9.8)
+- **Ne kadar ilerlediğini görüyorsun:** bilgisayar ve telefon örneğin “507 setten 120’si” gibi gösteriyor ve bir fiyatın neden hâlâ eksik olduğunu söylüyor. (3.9.8)
 
 ## Arkadaşlara görünmez (3.2.9)
 

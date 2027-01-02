@@ -2206,6 +2206,7 @@ GROUPS: tuple[Group, ...] = (
             choice("buy_order", (("fewest", "buy_order_fewest"), ("cheap", "buy_order_cheap"), ("played", "cards_order_most_played"),
                                  ("name", "buy_order_name"))),
             _buy("buy_budget", digits=2),
+            switch("buy_all", hint="buy_all_hint"),
         )),
         Section(advanced=True, items=(
             _buy("buy_min_share", 5),
@@ -2217,6 +2218,7 @@ GROUPS: tuple[Group, ...] = (
             _buy("buy_again_days"),
             _buy("buy_per_page"),
             _buy("buy_pause", label="mkt_pause"),
+            _buy("buy_all_pause", needs=lambda s: s.buy_all),
             switch("buy_open", "fc_open"),
         )),
     ), hint="buy_hint"),
@@ -2330,6 +2332,7 @@ GROUPS: tuple[Group, ...] = (
               for key, _kind in market_desk.CACHE_OPTIONS),
             _swap("swap_hours"),
             _buy("buy_hours"),
+            _buy("buy_all_days", needs=lambda s: s.buy_all),
             _friends("fc_hours"),
             _friend_ach("fa_hours", 12),
             _game_night("ng_hours"),

@@ -82,6 +82,9 @@ Oblicza, ilu sztuk każdej karty brakuje ci do wybranego poziomu odznaki, i otwi
 - W Steam sprawdź ceny i naciśnij tam przycisk. Steam składa zlecenia kupna i potrzebuje wystarczających środków w portfelu Steam. Kupionych kart nie można przez tydzień sprzedać ani wymienić. Otwarte zlecenia kupna nie są tu wliczone.
 - **Gdzie to jest:** przycisk „Kup brakujące karty” w ekwipunku, wśród darmowych narzędzi i w oknie *Ekwipunek, odznaki i rynek*. „Do koszyka w Steam” otwiera wypełnioną stronę Steam; jeśli wszystko nie mieści się na jednej, strony otwierają się po kolei.
 - **Także na Androidzie i iPhonie:** „Kup brakujące karty” w statystykach i na stronie kart. Liczy komputer, a telefon otwiera stronę Steam w przeglądarce, w której trzeba być zalogowanym.
+- **Wszystkich, nie tylko pierwszych dziesięciu:** komputer odczytuje teraz po kolei ceny wszystkich pasujących zestawów, niezależnie od tego, czy telefon jest otwarty. Pyta Steam wystarczająco wolno, więc długa lista trwa kilka godzin. Po ponownym uruchomieniu kontynuuje tam, gdzie przerwał. (3.9.8)
+- **Stara cena pozostaje widoczna, z datą:** wcześniej znikała po sześciu godzinach i znów była „cena nieznana”. Koszyk nadal nigdy nie jest wypełniany według starych cen; komputer najpierw pyta Steam jeszcze raz. (3.9.8)
+- **Widać, ile już zrobione:** komputer i telefon pokazują na przykład „120 z 507” i mówią, dlaczego jakiejś ceny jeszcze brakuje. (3.9.8)
 
 ## 🏅 Twój poziom Steam i najtańsza droga w górę (3.3.5)
 

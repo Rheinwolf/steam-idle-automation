@@ -113,6 +113,34 @@ class CardBuyWindowTests(unittest.TestCase):
         self.assertEqual(self.opened, [])
         self.assertIn(self.win.t("mk_err_login"), d.status.text())
 
+    def test_how_far_the_background_is_and_why_a_price_is_missing(self):
+        """v3.9.8: the list says it itself, not only "price unknown"."""
+        from steam_idle import card_round as cr
+        d, t, r = self.open(), self.win.t, self.buy.round
+        r.state = cr.RUN
+        d.refresh()
+        self.assertIn(t("buy_all_done", done=0, total=2), d.status.text())
+        self.assertTrue(d.stop_btn.isEnabled())
+        row = self.buy.rows()[0]
+        self.assertEqual(self.cd.state_text(t, self.buy, row), t("buy_state_soon"))
+        r.failed[row.key] = self.buy._clock()
+        self.assertEqual(self.cd.state_text(t, self.buy, row), t("buy_state_failed"))
+        d.stop_btn.click()
+        self.assertEqual(r.state, cr.REST)
+        self.wait()
+        self.assertIn(t("buy_all_rest", button=t("buy_prices").replace("&", "")), d.status.text())
+        d.prices()
+        self.wait()
+        self.assertFalse(r.rested, "asking for prices wakes it up")
+        row = next(x for x in self.buy.rows() if x.ready)
+        self.assertEqual(self.cd.state_text(t, self.buy, row), t("buy_state_ready"))
+        later = self.buy._clock() + 7 * 3600
+        self.buy._clock = lambda: later
+        row = next(x for x in self.buy.rows() if x.key == row.key)
+        self.assertTrue(row.ready, "an old price stays on the screen")
+        self.assertEqual(self.cd.state_text(t, self.buy, row), t("buy_state_from", date=self.cd.day(self.buy.priced_at(row))))
+        self.assertFalse(self.buy.current(row), "but never goes into the basket")
+
     def test_options_filter_at_once(self):
         d = self.open()
         d.boxes["buy_min_have"].setValue(0)
@@ -127,7 +155,7 @@ class CardBuyWindowTests(unittest.TestCase):
         from steam_idle.qt_ui import settings_fields as sf
         group = next(g for g in sf.GROUPS if g.key == "buy")
         have = {i.key for s in group.sections for i in s.items if hasattr(i, "key")}
-        self.assertEqual(set(cb.DEFAULTS) - have, {"buy_hours"})
+        self.assertEqual(set(cb.DEFAULTS) - have, {"buy_hours", "buy_all_days"}, "these two sit with the cache")
 
 
 if __name__ == "__main__":

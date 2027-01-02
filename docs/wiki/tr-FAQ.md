@@ -39,6 +39,7 @@ Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, 
 
 | Sorun | Çözüm |
 |---|---|
+| Eksik kartları satın al: fiyat bilinmiyor | Bilgisayar artık telefon açık olsun olmasın, uygun tüm setlerin fiyatlarını azar azar okuyor. Steam’e yeterince yavaş soruyor, bu yüzden uzun bir liste birkaç saat sürüyor. Yeniden başlatmadan sonra kaldığı yerden devam ediyor. (3.9.8) |
 | Bir monitör açıldıktan sonra pencere taşınamıyor | Yaklaşık üç saniye sonra kendiliğinden geri gelir. Gelmezse: Esc, ardından Windows + sol ok. (3.9.4) |
 | Pencere tüm ekranı kaplıyor | **Tam ekrandan çık** – Pencereye dön: bu düğme, F11, Esc, başlık çubuğuna çift tıklama veya başlık çubuğunu sürükleme. (3.7.7) |
 | Test Steam'de hiçbir şey göstermiyor | Steam açık ve oturum açılmış mı? Aynı Windows kullanıcısı mı? 📜 Günlük sekmesine bakın. |

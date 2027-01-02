@@ -4,6 +4,14 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.9.8] – 2027-01-02
+
+### Düzeltildi – Eksik kartları satın al: bilgisayar tüm setlerin fiyatlarını okuyor
+- **Ne kadar ilerlediğini görüyorsun:** bilgisayar ve telefon örneğin “507 setten 120’si” gibi gösteriyor ve bir fiyatın neden hâlâ eksik olduğunu söylüyor.
+- **Yalnızca ilk on değil, hepsi:** bilgisayar artık telefon açık olsun olmasın, uygun tüm setlerin fiyatlarını azar azar okuyor. Steam’e yeterince yavaş soruyor, bu yüzden uzun bir liste birkaç saat sürüyor. Yeniden başlatmadan sonra kaldığı yerden devam ediyor.
+- **Eski fiyat tarihiyle birlikte görünür kalıyor:** eskiden altı saat sonra kayboluyor ve yine “fiyat bilinmiyor” oluyordu. Sepet hâlâ asla eski fiyatlara göre doldurulmaz; bilgisayar önce Steam’e yeniden sorar.
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

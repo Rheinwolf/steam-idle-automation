@@ -987,6 +987,9 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `buy_open` | päällä | Osta puuttuvat kortit – Lue liian vanhat tiedot, kun sivu avataan (3.2.7) |
 | `buy_pause` | 3 | Osta puuttuvat kortit – Tauko kahden kysymyksen välillä (sekuntia) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Osta puuttuvat kortit – Kortit ja hinnat ovat ajantasaisia näin monta tuntia [1–720] (3.2.7) |
+| `buy_all` | päällä | Osta puuttuvat kortit – Lue kaikkien sopivien sarjojen hinnat vähitellen taustalla (3.9.8) |
+| `buy_all_pause` | 8 | Osta puuttuvat kortit – Tauko kahden kysymyksen välillä taustalla (sekuntia) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Osta puuttuvat kortit – Lue hinnat taustalla uudelleen näin monen päivän jälkeen [1–90] (3.9.8) |
 | `fc_by` | `total` | Vertaa kavereihin – Sijoitukset lasketaan: `total` = kaikista tunneista / `recent` = kahdesta viime viikosta (3.1.2) |
 | `fc_view` | `friends` | Vertaa kavereihin – Näytä ensin: `friends` = Kaverit / `together` = Yksi kaveri / `games` = Peli kerrallaan (3.1.2) |
 | `fc_open` | päällä | Vertaa kavereihin – Lue liian vanhat tiedot, kun sivu avataan (3.1.2) |

@@ -987,6 +987,9 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `buy_open` | be | Hiányzó kártyák megvétele – Ami túl régi, azt olvassa be az oldal megnyitásakor (3.2.7) |
 | `buy_pause` | 3 | Hiányzó kártyák megvétele – Szünet két kérdés között (másodperc) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Hiányzó kártyák megvétele – A kártyák és az árak ennyi óráig számítanak frissnek [1–720] (3.2.7) |
+| `buy_all` | be | Hiányzó kártyák megvétele – Az összes megfelelő szett árának beolvasása apránként, a háttérben (3.9.8) |
+| `buy_all_pause` | 8 | Hiányzó kártyák megvétele – Szünet két kérdés között a háttérben (másodperc) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Hiányzó kártyák megvétele – Az árak újraolvasása a háttérben ennyi nap után [1–90] (3.9.8) |
 | `fc_by` | `total` | Összehasonlítás barátokkal – A helyezés alapja: `total` = minden óra / `recent` = az elmúlt két hét (3.1.2) |
 | `fc_view` | `friends` | Összehasonlítás barátokkal – Ez látszódjon először: `friends` = Barátok / `together` = Egy barát / `games` = Játékról játékra (3.1.2) |
 | `fc_open` | be | Összehasonlítás barátokkal – Ami túl régi, azt olvassa be az oldal megnyitásakor (3.1.2) |

@@ -82,6 +82,9 @@ Rekent uit hoeveel je van elke kaart nog mist tot het gekozen badge-level en ope
 - Controleer bij Steam de prijzen en druk daar op de knop. Steam plaatst kooporders en heeft genoeg saldo in je Steam Wallet nodig. Gekochte kaarten kun je een week lang niet verkopen of ruilen. Kooporders die nog openstaan zijn hier niet meegeteld.
 - **Waar je het vindt:** de knop ‘Ontbrekende kaarten kopen’ in de inventaris, bij de gratis hulpmiddelen en in het venster *Inventaris, badges en markt*. ‘Bij Steam in het mandje’ opent Steams pagina volledig ingevuld; past niet alles op één pagina, dan volgen de pagina's elkaar op.
 - **Ook op Android en iPhone:** ‘Ontbrekende kaarten kopen’ bij de statistieken en op de pagina van de ruilkaarten. De pc rekent, de telefoon opent Steams pagina in de browser, waar je ingelogd moet zijn.
+- **Allemaal, niet alleen de eerste tien:** de pc leest nu stap voor stap de prijzen van alle passende sets, of de telefoon nu open is of niet. Hij vraagt langzaam genoeg voor Steam, dus een lange lijst duurt een paar uur. Na een herstart gaat hij verder waar hij was gebleven. (3.9.8)
+- **Een oude prijs blijft zichtbaar, met datum:** eerder verdween die na zes uur en werd het weer ‘prijs onbekend’. Het mandje wordt nog steeds nooit met oude prijzen gevuld; de pc vraagt het eerst opnieuw aan Steam. (3.9.8)
+- **Je ziet hoe ver het is:** pc en telefoon tonen bijvoorbeeld ‘120 van 507’ en zeggen waarom een prijs nog ontbreekt. (3.9.8)
 
 ## 🏅 Je Steam-level en de goedkoopste weg omhoog (3.3.5)
 

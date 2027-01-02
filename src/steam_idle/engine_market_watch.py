@@ -97,7 +97,7 @@ class MarketWatchMixin:
             return mw.BUSY_INVENTORY
         now = time.time()
         resting = any(st.state == rest and st.until > now for st, rest in (
-            (self.market.status, mc.RESTING), (self.market_history.status, mh.RESTING)))
+            (self.market.status, mc.RESTING), (self.market_history.status, mh.RESTING))) or self.card_buy.resting
         return mw.BUSY_LINE if resting else ""
 
     def _watch_tick(self, now: float) -> None:

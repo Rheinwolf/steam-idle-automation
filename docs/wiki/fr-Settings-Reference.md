@@ -987,6 +987,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `buy_open` | activé | Acheter les cartes manquantes – Lire ce qui est trop ancien à l'ouverture de la page (3.2.7) |
 | `buy_pause` | 3 | Acheter les cartes manquantes – Pause entre deux questions (secondes) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Acheter les cartes manquantes – Cartes et prix sont considérés à jour pendant ce nombre d'heures [1–720] (3.2.7) |
+| `buy_all` | activé | Acheter les cartes manquantes – Lire peu à peu en arrière-plan les prix de toutes les séries correspondantes (3.9.8) |
+| `buy_all_pause` | 8 | Acheter les cartes manquantes – Pause entre deux questions en arrière-plan (secondes) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Acheter les cartes manquantes – Relire les prix en arrière-plan après ce nombre de jours [1–90] (3.9.8) |
 | `fc_by` | `total` | Comparer avec les amis – Les places comptent: `total` = toutes les heures / `recent` = les deux dernières semaines (3.1.2) |
 | `fc_view` | `friends` | Comparer avec les amis – Afficher d'abord: `friends` = Amis / `together` = Un ami / `games` = Jeu par jeu (3.1.2) |
 | `fc_open` | activé | Comparer avec les amis – Lire ce qui est trop ancien à l'ouverture de la page (3.1.2) |

@@ -987,6 +987,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `buy_open` | wł. | Kup brakujące karty – Przy otwarciu strony wczytuj to, co jest za stare (3.2.7) |
 | `buy_pause` | 3 | Kup brakujące karty – Przerwa między pytaniami (sekundy) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Kup brakujące karty – Karty i ceny uchodzą za aktualne przez tyle godzin [1–720] (3.2.7) |
+| `buy_all` | wł. | Kup brakujące karty – Stopniowo wczytuj w tle ceny wszystkich pasujących zestawów (3.9.8) |
+| `buy_all_pause` | 8 | Kup brakujące karty – Przerwa między pytaniami w tle (sekundy) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Kup brakujące karty – Wczytuj ceny w tle ponownie po tylu dniach [1–90] (3.9.8) |
 | `fc_by` | `total` | Porównaj ze znajomymi – Miejsca liczą: `total` = wszystkie godziny / `recent` = ostatnie dwa tygodnie (3.1.2) |
 | `fc_view` | `friends` | Porównaj ze znajomymi – Pokaż najpierw: `friends` = Znajomi / `together` = Jeden znajomy / `games` = Gra po grze (3.1.2) |
 | `fc_open` | wł. | Porównaj ze znajomymi – Przy otwarciu strony wczytuj to, co jest za stare (3.1.2) |

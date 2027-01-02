@@ -82,6 +82,9 @@ Kiszámolja, hogy az egyes kártyákból mennyi kell még a választott kitűző
 - A Steamen ellenőrizd az árakat, és ott nyomd meg a gombot. A Steam vételi ajánlatokat ad fel, és ehhez elég pénz kell a Steam Pénztárcádban. A megvett kártyák egy hétig nem adhatók el és nem cserélhetők. A még nyitott vételi ajánlatok itt nem számítanak bele.
 - **Hol találod:** a „Hiányzó kártyák megvétele” gomb a raktárban, az ingyenes eszközök között és a *Raktár, kitűzők és piac* ablakban van. „A Steam kosarába” megnyitja a Steam oldalát mindennel kitöltve; ha nem fér egy oldalra, az oldalak egymás után jönnek.
 - **Androidon és iPhone-on is:** „Hiányzó kártyák megvétele” a statisztikákban és a játékkártyák oldalán. A PC számol, a telefon a böngészőjében nyitja meg a Steam oldalát, ahol be kell jelentkezve lenned.
+- **Mindet, nem csak az első tízet:** a PC mostantól apránként beolvassa az összes megfelelő szett árát, akár nyitva van a telefon, akár nem. Elég lassan kérdezi a Steamet, ezért egy hosszú lista néhány óráig tart. Újraindítás után ott folytatja, ahol abbahagyta. (3.9.8)
+- **A régi ár látható marad, dátummal:** korábban hat óra után eltűnt, és újra „ismeretlen ár” lett belőle. A kosár továbbra sem telik meg soha régi árak alapján; a PC előbb újra megkérdezi a Steamet. (3.9.8)
+- **Látod, hol tart:** a PC és a telefon például ezt mutatja: „120 / 507”, és megmondja, miért hiányzik még egy ár. (3.9.8)
 
 ## 🏅 A Steam-szinted és a legolcsóbb út felfelé (3.3.5)
 

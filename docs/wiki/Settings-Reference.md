@@ -987,6 +987,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `buy_open` | on | Buy missing cards – Read what is too old when the page opens (3.2.7) |
 | `buy_pause` | 3 | Buy missing cards – Pause between two questions (seconds) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Buy missing cards – Cards and prices count as current for this many hours [1–720] (3.2.7) |
+| `buy_all` | on | Buy missing cards – Read the prices of all matching sets in the background, bit by bit (3.9.8) |
+| `buy_all_pause` | 8 | Buy missing cards – Pause between two questions in the background (seconds) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Buy missing cards – Read prices in the background again after this many days [1–90] (3.9.8) |
 | `fc_by` | `total` | Compare with friends – The places count: `total` = all hours / `recent` = the last two weeks (3.1.2) |
 | `fc_view` | `friends` | Compare with friends – Show first: `friends` = Friends / `together` = One friend / `games` = Game by game (3.1.2) |
 | `fc_open` | on | Compare with friends – Read what is too old when the page opens (3.1.2) |
