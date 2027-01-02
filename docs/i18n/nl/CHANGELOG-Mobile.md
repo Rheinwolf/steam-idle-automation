@@ -4,6 +4,14 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.9.8] – 2027-01-02
+
+### Opgelost – Ontbrekende kaarten kopen: de pc leest de prijzen van alle sets
+- **Je ziet hoe ver het is:** pc en telefoon tonen bijvoorbeeld ‘120 van 507’ en zeggen waarom een prijs nog ontbreekt.
+- **Allemaal, niet alleen de eerste tien:** de pc leest nu stap voor stap de prijzen van alle passende sets, of de telefoon nu open is of niet. Hij vraagt langzaam genoeg voor Steam, dus een lange lijst duurt een paar uur. Na een herstart gaat hij verder waar hij was gebleven.
+- **Een oude prijs blijft zichtbaar, met datum:** eerder verdween die na zes uur en werd het weer ‘prijs onbekend’. Het mandje wordt nog steeds nooit met oude prijzen gevuld; de pc vraagt het eerst opnieuw aan Steam.
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

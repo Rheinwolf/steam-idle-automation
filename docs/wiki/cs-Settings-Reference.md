@@ -987,6 +987,9 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `buy_open` | zapnuto | Koupit chybějící karty – Při otevření stránky načíst, co je příliš staré (3.2.7) |
 | `buy_pause` | 3 | Koupit chybějící karty – Pauza mezi dvěma dotazy (sekund) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Koupit chybějící karty – Karty a ceny platí za aktuální tolik hodin [1–720] (3.2.7) |
+| `buy_all` | zapnuto | Koupit chybějící karty – Postupně načítat na pozadí ceny všech odpovídajících sad (3.9.8) |
+| `buy_all_pause` | 8 | Koupit chybějící karty – Pauza mezi dvěma dotazy na pozadí (sekund) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Koupit chybějící karty – Načíst ceny na pozadí znovu po tolika dnech [1–90] (3.9.8) |
 | `fc_by` | `total` | Porovnat s přáteli – Pořadí podle: `total` = všech hodin / `recent` = posledních dvou týdnů (3.1.2) |
 | `fc_view` | `friends` | Porovnat s přáteli – Nejprve zobrazit: `friends` = Přátelé / `together` = Jeden přítel / `games` = Hra po hře (3.1.2) |
 | `fc_open` | zapnuto | Porovnat s přáteli – Při otevření stránky načíst, co je příliš staré (3.1.2) |

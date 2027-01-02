@@ -6,10 +6,35 @@ private func pieces(_ n: Int?) -> String { n?.formatted() ?? "?" }
 /// nil as soon as one of them is unknown.
 private func sum(_ all: [Int?]) -> Int? { all.reduce(Int?(0)) { so, x in so.flatMap { a in x.map { a + $0 } } } }
 
-private func stateText(_ r: BuySet) -> String {
+private func stateText(_ r: BuySet, _ round: BuyRound) -> String {
     if r.opened > 0, !r.current { return t("buy_state_opened", fmtDay(r.opened)) }
-    if r.cents == nil || !r.current { return t("buy_state_new") }
-    return r.nowhere > 0 ? t("buy_state_short", r.nowhere.formatted()) : t("buy_state_ready")
+    if r.cents == nil { return t(r.failed ? "buy_state_failed" : round.alive ? "buy_state_soon" : "buy_state_new") }
+    if r.nowhere > 0, r.current || r.at > 0 { return t("buy_state_short", r.nowhere.formatted()) }
+    return r.current ? t("buy_state_ready") : r.at > 0 ? t("buy_state_from", fmtDay(r.at)) : t("buy_state_new")
+}
+
+/// How far the background is with the whole list, and why prices are still missing. "" = nothing to say, or an older PC.
+private func roundText(_ r: BuyRound) -> String {
+    if r.total == 0 || r.state.isEmpty || r.state == "never" { return "" }
+    var all = [t("buy_all_done", r.done.formatted(), r.total.formatted())]
+    if r.failed > 0 { all.append(t("buy_all_failed", r.failed.formatted())) }
+    switch r.state {
+    case "run":
+        let time = shortTime(Double(r.left) / 60)
+        all.append(r.open > 0 ? t("buy_all_run", time.hasSuffix(".") ? String(time.dropLast()) : time) : t("buy_all_renew")) // "11 min." at the end of a sentence
+    case "wait":
+        switch r.why {
+        case "limit": if r.until > 0 { all.append(t("buy_all_limit", Date(timeIntervalSince1970: TimeInterval(r.until)).formatted(date: .omitted, time: .shortened))) }
+        case "busy": all.append(t("buy_all_busy"))
+        case "failed": all.append(t("buy_all_trouble"))
+        case "login", "offline": all.append(t("buy_err_\(r.why)"))
+        default: break
+        }
+    case "off": all.append(t("buy_all_off"))
+    case "rest": all.append(t("buy_all_rest", t("buy_prices")))
+    default: break
+    }
+    return all.joined(separator: " ")
 }
 
 /// What the PC said about the sets, as long as the page is open.
@@ -53,8 +78,9 @@ private func stateText(_ r: BuySet) -> String {
         let pulse = Pulse()
         while !Task.isCancelled, model.buyOn {
             let p = await pulse.next { await load(model, words, key: key) }
-            if let p, !p.busy, !model.basketBusy, !pulse.follows { return }
-            await pulse.rest(model.reach == .cloudflare ? 6000 : 2000)
+            let quick = p?.busy ?? true || model.basketBusy
+            if let p, !quick, !p.round.alive, !pulse.follows { return }
+            await pulse.rest(!quick ? 30_000 : model.reach == .cloudflare ? 6000 : 2000) // the background needs a minute for a set
         }
     }
 
@@ -78,7 +104,7 @@ struct BuyView: View {
             LazyVStack(spacing: 10) {
                 standing
                 ForEach(Array(table.items.enumerated()), id: \.element.id) { i, r in
-                    SetRow(row: r, currency: table.page?.currency ?? "EUR", ticked: model.mayBuy ? ticked.contains(r.key) : nil) {
+                    SetRow(row: r, state: table.page.map { stateText(r, $0.round) } ?? "", currency: table.page?.currency ?? "EUR", ticked: model.mayBuy ? ticked.contains(r.key) : nil) {
                         if let at = ticked.firstIndex(of: r.key) { ticked.remove(at: at) } else { ticked.append(r.key) }
                     }
                     .onAppear { Task { await table.more(model, at: i) } }
@@ -120,7 +146,11 @@ struct BuyView: View {
     @ViewBuilder private var standing: some View {
         let keys = ticked.isEmpty ? nil : ticked
         DetailCard(title: "") {
-            if let p = table.page { BuyState(page: p) }
+            if let p = table.page {
+                BuyState(page: p)
+                let far = roundText(p.round)
+                if !far.isEmpty { Text(far).font(.footnote).foregroundStyle(Color.soft).fixedSize(horizontal: false, vertical: true) }
+            }
             if !line.isEmpty { Text(line).font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true) }
             if let p = table.page, model.mayBuy, p.error != "login" {
                 BuyButtons(table: table, page: p, keys: keys, some: p.sets > 0, badges: true)
@@ -146,7 +176,7 @@ struct BuySetView: View {
                             FactRow(label: t("buy_level"), value: "\(r.level) → \(r.target)", icon: "star")
                             FactRow(label: t("buy_col_need"), value: pieces(r.need), icon: "square.stack")
                             FactRow(label: t("buy_col_cost"), value: price(r.cents, p.currency), icon: "eurosign.circle")
-                            Text(stateText(r)).font(.footnote).foregroundStyle(Color.soft)
+                            Text(stateText(r, p.round)).font(.footnote).foregroundStyle(Color.soft)
                             if model.mayBuy { BuyButtons(table: table, page: p, keys: [key], some: true, badges: false) }
                         } else {
                             Text(t("buy_none")).font(.subheadline)
@@ -206,9 +236,10 @@ private struct BuyButtons: View {
         } else if some, !busy {
             Button(t("buy_cart"), systemImage: "cart.fill") { model.fillBasket(keys) }.siaButton(d, tint: d.accent)
         }
-        if busy {
+        if busy || badges && page.round.alive {
             Button(t("stop"), systemImage: "stop.fill") { model.dropBasket(); Task { await table.tell(model, "stop") } }.siaButton(d)
-        } else {
+        }
+        if !busy {
             if some { Button(t("buy_prices"), systemImage: "eurosign.circle") { Task { await table.tell(model, "prices", keys) } }.siaButton(d) }
             if badges { Button(t("buy_load"), systemImage: "arrow.clockwise") { Task { await table.tell(model, "load") } }.siaButton(d) }
         }
@@ -217,7 +248,7 @@ private struct BuyButtons: View {
 
 private struct SetRow: View {
     @Environment(\.design) private var d
-    var row: BuySet, currency: String
+    var row: BuySet, state: String, currency: String
     /// nil = this phone may only look.
     var ticked: Bool?
     var tick: () -> Void
@@ -226,7 +257,7 @@ private struct SetRow: View {
         var all = ["\(row.have) / \(row.total)"]
         if let h = row.hours { all.append(shortTime(h)) }
         if row.foil { all.append(t("buy_foil")) }
-        all.append(stateText(row))
+        all.append(state)
         return all.joined(separator: " · ")
     }
 

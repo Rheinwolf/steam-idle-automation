@@ -766,7 +766,7 @@ buy_col_cost	About
 buy_col_owned	You have
 buy_sum	Matching sets: %1$s. Suggested: %2$s sets, %3$s cards, about %4$s.
 buy_picked	Selected: %1$s sets, %2$s cards, about %3$s.
-buy_never	Not read yet. The program looks at your badges first and asks for prices only where you want them.
+buy_never	Not read yet. The program looks at your badges first. Then it reads the prices of all matching sets bit by bit.
 buy_reading	Reading cards and prices: %1$s of %2$s …
 buy_none	No set matches these settings.
 buy_nothing	Nobody is selling the missing cards of these sets right now.
@@ -781,6 +781,18 @@ buy_state_short	not for sale: %s
 buy_state_opened	opened on %s
 buy_gone	not for sale
 buy_library	Please load your library first: without it, the hours of your games are unknown.
+buy_all_done	Prices read: %1$s of %2$s sets.
+buy_all_run	The PC is reading the rest bit by bit. This takes about %s.
+buy_all_renew	The PC is refreshing older prices.
+buy_all_limit	Steam is slowing things down. It goes on at %s.
+buy_all_busy	Waiting until the PC has finished its other questions to Steam.
+buy_all_failed	No usable answer for this many sets: %s. The next try is in a day.
+buy_all_trouble	Steam is not answering properly right now. The PC will try again later.
+buy_all_off	Reading in the background is switched off in the settings.
+buy_all_rest	Stopped. "%s" goes on.
+buy_state_soon	still to be read
+buy_state_failed	no answer from Steam
+buy_state_from	price of %s
 buy_err_login	Steam Community does not see your login. Log in again in the Free Packages tab.
 buy_err_limit	Steam says: too many requests. Please try again later.
 buy_err_offline	No connection to Steam.

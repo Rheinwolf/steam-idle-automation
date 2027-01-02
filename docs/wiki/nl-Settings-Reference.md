@@ -987,6 +987,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `buy_open` | aan | Ontbrekende kaarten kopen – Bij het openen van de pagina lezen wat te oud is (3.2.7) |
 | `buy_pause` | 3 | Ontbrekende kaarten kopen – Pauze tussen twee vragen (seconden) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Ontbrekende kaarten kopen – Kaarten en prijzen gelden zoveel uren als actueel [1–720] (3.2.7) |
+| `buy_all` | aan | Ontbrekende kaarten kopen – Prijzen van alle passende sets beetje bij beetje op de achtergrond inlezen (3.9.8) |
+| `buy_all_pause` | 8 | Ontbrekende kaarten kopen – Pauze tussen twee vragen op de achtergrond (seconden) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Ontbrekende kaarten kopen – Prijzen op de achtergrond opnieuw inlezen na zoveel dagen [1–90] (3.9.8) |
 | `fc_by` | `total` | Vergelijken met vrienden – De plaatsen tellen: `total` = alle uren / `recent` = de laatste twee weken (3.1.2) |
 | `fc_view` | `friends` | Vergelijken met vrienden – Eerst tonen: `friends` = Vrienden / `together` = Eén vriend / `games` = Spel voor spel (3.1.2) |
 | `fc_open` | aan | Vergelijken met vrienden – Bij het openen van de pagina lezen wat te oud is (3.1.2) |

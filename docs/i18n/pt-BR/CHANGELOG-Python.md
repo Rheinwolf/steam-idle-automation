@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.8] – 2027-01-02
+
+### Corrigido – Comprar cartas que faltam: o PC lê os preços de todos os conjuntos
+- **Todos, não só os dez primeiros:** o PC agora lê aos poucos os preços de todos os conjuntos que servem, com o celular aberto ou não. Ele pergunta devagar o bastante para a Steam, então uma lista longa leva algumas horas. Depois de reiniciar, continua de onde parou.
+- **Um preço antigo continua visível, com a data:** antes ele sumia depois de seis horas e voltava a ser “preço desconhecido”. O carrinho continua nunca sendo preenchido com preços antigos: antes disso o PC pergunta de novo à Steam.
+- **Você vê até onde chegou:** PC e celular mostram, por exemplo, “120 de 507” e dizem por que um preço ainda falta.
+- **Tests:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

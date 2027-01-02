@@ -336,6 +336,9 @@ Tannhjulet i appen: **Startskjerm** – automatisk (rett til PC-en når bare én
 
 - **Også på Android og iPhone:** «Kjøp kort som mangler» i statistikken og på siden for samlekort. PC-en regner, telefonen åpner Steams side i nettleseren sin, der du må være logget inn.
 - Kontroller prisene hos Steam og trykk på knappen der. Steam legger inn kjøpsordrer og trenger nok penger i Steam-lommeboken din. Kort du kjøper, kan ikke selges eller byttes på en uke. Kjøpsordrer som fortsatt er åpne, telles ikke med her.
+- **Alle, ikke bare de ti første:** PC-en leser nå litt etter litt prisene på alle sett som passer, enten telefonen er åpen eller ikke. Den spør sakte nok for Steam, så en lang liste tar noen timer. Etter en omstart fortsetter den der den slapp. (3.9.8)
+- **En gammel pris blir stående, med dato:** før forsvant den etter seks timer og ble «ukjent pris» igjen. Kurven fylles fortsatt aldri etter gamle priser; PC-en spør Steam på nytt først. (3.9.8)
+- **Du ser hvor langt den er:** PC og telefon viser for eksempel «120 av 507» og sier hvorfor en pris fortsatt mangler. (3.9.8)
 
 ## Usynlig for venner (3.2.9)
 

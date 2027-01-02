@@ -82,6 +82,9 @@ Tính xem mỗi loại thẻ bạn còn cần bao nhiêu để đạt cấp huy 
 - Trên Steam, hãy kiểm tra giá và bấm nút ở đó. Steam đặt lệnh mua và cần đủ tiền trong Ví Steam. Thẻ đã mua không thể bán hay trao đổi trong một tuần. Lệnh mua còn đang mở không được tính ở đây.
 - **Tìm nó ở đâu:** nút “Mua thẻ còn thiếu” trong kho đồ, trong các công cụ miễn phí và trong cửa sổ *Kho đồ, huy hiệu và chợ*. “Vào giỏ trên Steam” mở trang của Steam với mọi thứ đã điền sẵn; nếu không vừa một trang, các trang lần lượt nối tiếp nhau.
 - **Cả trên Android và iPhone:** “Mua thẻ còn thiếu” trong thống kê và trên trang thẻ bài. PC làm phép tính, điện thoại mở trang của Steam trong trình duyệt của nó, nơi bạn phải đã đăng nhập.
+- **Tất cả, không chỉ mười bộ đầu:** PC giờ đọc dần giá của mọi bộ thẻ phù hợp, dù điện thoại có đang mở hay không. PC hỏi Steam đủ chậm, nên danh sách dài mất vài giờ. Sau khi khởi động lại, PC tiếp tục từ chỗ đã dừng. (3.9.8)
+- **Giá cũ vẫn hiện, kèm ngày:** trước đây giá biến mất sau sáu giờ và lại thành “chưa rõ giá”. Giỏ hàng vẫn không bao giờ được điền theo giá cũ; PC hỏi lại Steam trước. (3.9.8)
+- **Bạn thấy đã đến đâu:** PC và điện thoại hiện chẳng hạn “120 trên 507” và cho biết vì sao còn thiếu giá. (3.9.8)
 
 ## 🏅 Cấp độ Steam của bạn và cách lên cấp rẻ nhất (3.3.5)
 

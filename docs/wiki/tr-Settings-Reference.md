@@ -987,6 +987,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `buy_open` | açık | Eksik kartları satın al – Sayfa açılınca eskimiş olanları oku (3.2.7) |
 | `buy_pause` | 3 | Eksik kartları satın al – İki soru arasındaki ara (saniye) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Eksik kartları satın al – Kartlar ve fiyatlar bu kadar saat güncel sayılır [1–720] (3.2.7) |
+| `buy_all` | açık | Eksik kartları satın al – Uyan tüm setlerin fiyatlarını arka planda yavaş yavaş oku (3.9.8) |
+| `buy_all_pause` | 8 | Eksik kartları satın al – Arka planda iki soru arasındaki ara (saniye) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Eksik kartları satın al – Fiyatları arka planda bu kadar gün sonra yeniden oku [1–90] (3.9.8) |
 | `fc_by` | `total` | Arkadaşlarla karşılaştır – Sıralama ölçüsü: `total` = tüm saatler / `recent` = son iki hafta (3.1.2) |
 | `fc_view` | `friends` | Arkadaşlarla karşılaştır – İlk gösterilecek: `friends` = Arkadaşlar / `together` = Bir arkadaş / `games` = Oyun oyun (3.1.2) |
 | `fc_open` | açık | Arkadaşlarla karşılaştır – Sayfa açılınca eskimiş olanları oku (3.1.2) |

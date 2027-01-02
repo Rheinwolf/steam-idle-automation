@@ -766,7 +766,7 @@ buy_col_cost	Ungefär
 buy_col_owned	Du har
 buy_sum	Set som passar: %1$s. Förslag: %2$s set, %3$s kort, ungefär %4$s.
 buy_picked	Valt: %1$s set, %2$s kort, ungefär %3$s.
-buy_never	Inte inläst än. Programmet tittar på dina märken först och frågar bara efter priser där du vill ha dem.
+buy_never	Inte inläst än. Programmet tittar på dina märken först. Sedan läser det in priserna på alla set som passar, lite i taget.
 buy_reading	Läser kort och priser: %1$s av %2$s …
 buy_none	Inget set passar de här inställningarna.
 buy_nothing	Ingen säljer just nu de kort som saknas i de här seten.
@@ -781,6 +781,18 @@ buy_state_short	inte till salu: %s
 buy_state_opened	öppnat %s
 buy_gone	inte till salu
 buy_library	Läs in ditt bibliotek först: utan det är timmarna i dina spel okända.
+buy_all_done	Inlästa priser: %1$s av %2$s set.
+buy_all_run	Datorn läser in resten lite i taget. Det tar ungefär %s.
+buy_all_renew	Datorn uppdaterar äldre priser.
+buy_all_limit	Steam bromsar just nu. Det fortsätter kl. %s.
+buy_all_busy	Väntar tills datorn är klar med andra frågor till Steam.
+buy_all_failed	Set utan användbart svar: %s. Nästa försök görs om ett dygn.
+buy_all_trouble	Steam svarar inte som det ska just nu. Datorn försöker igen senare.
+buy_all_off	Inläsning i bakgrunden är avstängd i inställningarna.
+buy_all_rest	Stoppad. ”%s” fortsätter.
+buy_state_soon	läses in senare
+buy_state_failed	inget svar från Steam
+buy_state_from	pris från %s
 buy_err_login	Steams gemenskap ser inte din inloggning. Logga in igen på fliken Free Packages.
 buy_err_limit	Steam säger: för många förfrågningar. Försök igen senare.
 buy_err_offline	Ingen anslutning till Steam.

@@ -39,6 +39,7 @@ Program Python berbicara 17 bahasa: Inggris, Jerman, Prancis, Spanyol, Italia, P
 
 | Masalah | Solusi |
 |---|---|
+| Beli kartu yang kurang: harga tidak diketahui | PC kini membaca harga semua set yang cocok sedikit demi sedikit, baik ponsel terbuka maupun tidak. PC bertanya cukup pelan untuk Steam, jadi daftar yang panjang memerlukan beberapa jam. Setelah dimulai ulang, PC melanjutkan dari tempat terakhir. (3.9.8) |
 | Jendela tidak bisa dipindahkan setelah monitor dinyalakan | Jendela kembali sendiri setelah sekitar tiga detik. Kalau tidak: Esc, lalu Windows + panah kiri. (3.9.4) |
 | Jendela menutupi seluruh layar | **Keluar dari layar penuh** – Kembali ke jendela: tombol ini, F11, Esc, klik ganda pada bilah judul, atau tarik bilah judul. (3.7.7) |
 | Tes tidak menampilkan apa pun di Steam | Apakah Steam berjalan dan sudah masuk? Pengguna Windows yang sama? Lihat di tab 📜 Log. |

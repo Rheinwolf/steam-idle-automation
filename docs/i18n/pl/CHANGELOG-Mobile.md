@@ -4,6 +4,14 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.9.8] – 2027-01-02
+
+### Naprawiono – Kup brakujące karty: komputer odczytuje ceny wszystkich zestawów
+- **Widać, ile już zrobione:** komputer i telefon pokazują na przykład „120 z 507” i mówią, dlaczego jakiejś ceny jeszcze brakuje.
+- **Wszystkich, nie tylko pierwszych dziesięciu:** komputer odczytuje teraz po kolei ceny wszystkich pasujących zestawów, niezależnie od tego, czy telefon jest otwarty. Pyta Steam wystarczająco wolno, więc długa lista trwa kilka godzin. Po ponownym uruchomieniu kontynuuje tam, gdzie przerwał.
+- **Stara cena pozostaje widoczna, z datą:** wcześniej znikała po sześciu godzinach i znów była „cena nieznana”. Koszyk nadal nigdy nie jest wypełniany według starych cen; komputer najpierw pyta Steam jeszcze raz.
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

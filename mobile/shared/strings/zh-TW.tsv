@@ -766,7 +766,7 @@ buy_col_cost	約
 buy_col_owned	已有
 buy_sum	符合的套組：%1$s。推薦：%2$s 套，%3$s 張，約 %4$s。
 buy_picked	已選擇：%1$s 套，%2$s 張，約 %3$s。
-buy_never	尚未讀取。程式會先查看你的徽章，只在你需要的地方查詢價格。
+buy_never	尚未讀取。程式會先查看你的徽章，然後逐步讀取所有符合的套組的價格。
 buy_reading	正在讀取卡片和價格：%1$s / %2$s …
 buy_none	沒有套組符合這些設定。
 buy_nothing	目前沒有人出售這些套組缺少的卡片。
@@ -781,6 +781,18 @@ buy_state_short	無人出售：%s
 buy_state_opened	於 %s 開啟
 buy_gone	無人出售
 buy_library	請先載入你的遊戲庫：否則無法得知遊戲時數。
+buy_all_done	已讀取價格：%1$s / %2$s 套。
+buy_all_run	電腦正在逐步讀取其餘部分，大約需要 %s。
+buy_all_renew	電腦正在更新較舊的價格。
+buy_all_limit	Steam 正在限制速度，%s 繼續。
+buy_all_busy	正在等待電腦完成對 Steam 的其他詢問。
+buy_all_failed	沒有得到可用回答的套組：%s。一天後再試。
+buy_all_trouble	Steam 目前沒有正常回答。電腦稍後會再試。
+buy_all_off	背景讀取已在設定中關閉。
+buy_all_rest	已停止。按「%s」繼續。
+buy_state_soon	尚待讀取
+buy_state_failed	Steam 沒有回答
+buy_state_from	%s 的價格
 buy_err_login	Steam 社群未辨識你的登入。請在「免費套件」分頁重新登入。
 buy_err_limit	Steam 提示：請求過多。請稍後再試。
 buy_err_offline	無法連線到 Steam。

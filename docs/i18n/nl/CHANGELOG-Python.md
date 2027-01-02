@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.9.8] – 2027-01-02
+
+### Opgelost – Ontbrekende kaarten kopen: de pc leest de prijzen van alle sets
+- **Allemaal, niet alleen de eerste tien:** de pc leest nu stap voor stap de prijzen van alle passende sets, of de telefoon nu open is of niet. Hij vraagt langzaam genoeg voor Steam, dus een lange lijst duurt een paar uur. Na een herstart gaat hij verder waar hij was gebleven.
+- **Een oude prijs blijft zichtbaar, met datum:** eerder verdween die na zes uur en werd het weer ‘prijs onbekend’. Het mandje wordt nog steeds nooit met oude prijzen gevuld; de pc vraagt het eerst opnieuw aan Steam.
+- **Je ziet hoe ver het is:** pc en telefoon tonen bijvoorbeeld ‘120 van 507’ en zeggen waarom een prijs nog ontbreekt.
+- **Tests:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

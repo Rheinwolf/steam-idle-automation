@@ -39,6 +39,7 @@ Program Python bercakap 17 bahasa: Inggeris, Jerman, Perancis, Sepanyol, Itali, 
 
 | Masalah | Penyelesaian |
 |---|---|
+| Beli kad yang kurang: harga tidak diketahui | PC kini membaca harga semua set yang sesuai sedikit demi sedikit, sama ada telefon dibuka atau tidak. PC bertanya cukup perlahan untuk Steam, jadi senarai yang panjang mengambil masa beberapa jam. Selepas dimulakan semula, PC menyambung dari tempat ia berhenti. (3.9.8) |
 | Tetingkap tidak boleh dialihkan selepas monitor dihidupkan | Tetingkap kembali sendiri selepas kira-kira tiga saat. Jika tidak: Esc, kemudian Windows + anak panah kiri. (3.9.4) |
 | Tetingkap menutupi seluruh skrin | **Keluar dari skrin penuh** – Kembali ke tetingkap: butang ini, F11, Esc, klik berganda pada bar tajuk, atau tarik bar tajuk. (3.7.7) |
 | Ujian tidak memaparkan apa pun di Steam | Adakah Steam berjalan dan sudah masuk? Pengguna Windows yang sama? Lihat di tab 📜 Log. |

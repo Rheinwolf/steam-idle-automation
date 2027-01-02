@@ -39,6 +39,7 @@ Python-programmet talar 17: engelska, tyska, franska, spanska, italienska, portu
 
 | Problem | Lösning |
 |---|---|
+| Köp kort som saknas: priset okänt | Datorn läser nu steg för steg priserna för alla set som passar, oavsett om telefonen är öppen. Den frågar tillräckligt långsamt för Steam, så en lång lista tar några timmar. Efter en omstart fortsätter den där den slutade. (3.9.8) |
 | Fönstret går inte att flytta efter att en skärm har slagits på | Det kommer tillbaka av sig självt efter ungefär tre sekunder. Om inte: Esc, sedan Windows + vänsterpil. (3.9.4) |
 | Fönstret täcker hela skärmen | **Lämna helskärm** – Tillbaka till fönstret: den här knappen, F11, Esc, ett dubbelklick på titelraden, eller dra i titelraden. (3.7.7) |
 | Testet visar inget i Steam | Är Steam igång och inloggat? Samma Windows-användare? Titta på fliken 📜 Logg. |

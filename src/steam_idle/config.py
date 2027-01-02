@@ -1612,6 +1612,9 @@ class Settings:
     buy_open: bool = True                  # opening the list reads what is too old
     buy_pause: int = 3                     # seconds between two questions, 1-60
     buy_hours: int = 6                     # what was read counts this long, 1-720
+    buy_all: bool = True                   # v3.9.8 reads the prices of the whole list bit by bit in the background
+    buy_all_pause: int = 8                 # … with so many seconds between two questions, 3-120
+    buy_all_days: int = 7                  # … and again after so many days, 1-90
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
     # v1.5.2 playing on another device (see other_device.py)

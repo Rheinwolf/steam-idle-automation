@@ -39,6 +39,7 @@ Python-ohjelma puhuu 17:ää: englantia, saksaa, ranskaa, espanjaa, italiaa, por
 
 | Ongelma | Ratkaisu |
 |---|---|
+| Osta puuttuvat kortit: hinta ei tiedossa | Tietokone lukee nyt vähitellen kaikkien sopivien sarjojen hinnat, oli puhelin auki tai ei. Se kysyy Steamilta riittävän hitaasti, joten pitkä luettelo kestää muutaman tunnin. Uudelleenkäynnistyksen jälkeen se jatkaa siitä, mihin jäi. (3.9.8) |
 | Ikkunaa ei voi siirtää sen jälkeen, kun näyttö on käynnistetty | Se palaa itsestään noin kolmen sekunnin kuluttua. Jos ei palaa: Esc, sitten Windows + vasen nuolinäppäin. (3.9.4) |
 | Ikkuna peittää koko näytön | **Poistu koko näytöstä** – Takaisin ikkunaan: tämä painike, F11, Esc, otsikkorivin kaksoisnapsautus tai otsikkorivin vetäminen. (3.7.7) |
 | Testi ei näytä Steamissä mitään | Onko Steam käynnissä ja kirjautuneena? Sama Windows-käyttäjä? Katso välilehdeltä 📜 Loki. |

@@ -23,7 +23,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, catalog_part,
+from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, card_round, catalog_part,
                community_login, config as cfg,
                control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, game_night, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
                safe_store, schedule, secret_box, slot_share, steam_state, wishlist)
@@ -430,6 +430,7 @@ class Engine(BoomMixin, RankMixin):
         self.cloud.options_changed()
         self.mods.options_changed()
         self.level.options_changed()
+        self.card_buy.options_changed()
         self.steam_check.options_changed()
         self.power.options_changed()
         self.invisible.options_changed()
@@ -759,6 +760,7 @@ class Engine(BoomMixin, RankMixin):
         self.cloud.close()
         self.mods.close()
         self.level.stop()
+        self.card_buy.close()
         self.steam_check.stop()
         for th in threads:
             th.start()
@@ -827,6 +829,7 @@ class Engine(BoomMixin, RankMixin):
             self.players.tick(now)
             self.cloud.tick(now)
             self.mods.tick(now)
+        self.card_buy.tick(self._cards_block())
         self.save_guard.tick(now)
         self.shot_guard.tick(now)
         self.room.tick(now)
@@ -870,6 +873,14 @@ class Engine(BoomMixin, RankMixin):
                 and not self.power.due:
             self.log("Everything is done.")
             self.request_stop()
+
+    def _cards_block(self) -> str:
+        """v3.9.8: why the prices of the missing cards may not be read right now, "" = they may."""
+        return card_round.HELD if self._holds("scans") else card_round.OFFLINE if self.net.offline else card_round.BUSY if self._market_busy() else ""
+
+    def _market_busy(self) -> bool:
+        """Somebody else asks Steam's market. Only the program with a window reads more of it."""
+        return False
 
     def _check_account(self, now: float) -> None:
         """v1.5.9: a window switched the Steam account. Stop, then load that account's lists.

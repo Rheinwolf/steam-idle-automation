@@ -44,7 +44,7 @@ def estimate_text(t: Any, e: mh.Estimate) -> str:
 
 def busy(st: mh.Status) -> bool:
     return st.state in (mh.RUNNING, mh.RESTING) or st.state == mh.WAITING and st.waits in (
-        mh.LISTING, mh.BUSY_INVENTORY, mh.BUSY_MARKET, mh.BUSY_WATCH)
+        mh.LISTING, mh.BUSY_INVENTORY, mh.BUSY_MARKET, mh.BUSY_WATCH, mh.BUSY_CARDS)
 
 
 def share(st: mh.Status) -> int:
@@ -82,7 +82,13 @@ class MarketHistoryMixin:
     def _history_waits(self) -> str:
         """Steam counts the questions of the whole line, and this run is the one nobody is waiting for."""
         return mh.BUSY_INVENTORY if self._inventory_busy() else mh.BUSY_MARKET if self.market.running else \
-            mh.BUSY_WATCH if self.market_watch.status.state in (mw.RUNNING, mw.RESTING) else ""
+            mh.BUSY_WATCH if self.market_watch.status.state in (mw.RUNNING, mw.RESTING) else \
+            mh.BUSY_CARDS if self.card_buy.reading else ""
+
+    def _market_busy(self) -> bool:
+        """v3.9.8: the prices of the missing cards wait for these. The price history waits for the cards: it takes weeks, they take hours."""
+        return bool(self._inventory_busy() or self.market.running or self.market_watch.status.state in (mw.RUNNING, mw.RESTING)
+                    or self.market_history.status.state == mh.RESTING)
 
     @staticmethod
     def _own_things() -> list[str]:

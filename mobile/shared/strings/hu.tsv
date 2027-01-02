@@ -766,7 +766,7 @@ buy_col_cost	Nagyjából
 buy_col_owned	Megvan
 buy_sum	Megfelelő szettek: %1$s. Ajánlva: %2$s szett, %3$s kártya, nagyjából %4$s.
 buy_picked	Kiválasztva: %1$s szett, %2$s kártya, nagyjából %3$s.
-buy_never	Még nincs beolvasva. A program előbb a kitűzőidet nézi meg, és csak ott kérdez árakat, ahol te akarod.
+buy_never	Még nincs beolvasva. A program előbb a kitűzőidet nézi meg. Utána apránként beolvassa az összes megfelelő szett árát.
 buy_reading	Kártyák és árak beolvasása: %1$s / %2$s …
 buy_none	Egyetlen szett sem felel meg ezeknek a beállításoknak.
 buy_nothing	Ezeknek a szetteknek a hiányzó kártyáit most senki sem árulja.
@@ -781,6 +781,18 @@ buy_state_short	nem eladó: %s
 buy_state_opened	megnyitva: %s
 buy_gone	nem eladó
 buy_library	Előbb töltsd be a könyvtáradat: nélküle nem ismertek a játékaid órái.
+buy_all_done	Beolvasott árak: %1$s / %2$s szett.
+buy_all_run	A számítógép apránként beolvassa a többit. Ez nagyjából ennyi idő: %s.
+buy_all_renew	A számítógép most a régebbi árakat frissíti.
+buy_all_limit	A Steam most fékez. A folytatás időpontja: %s.
+buy_all_busy	Vár, amíg a számítógép befejezi a többi kérdést a Steamnek.
+buy_all_failed	Szettek használható válasz nélkül: %s. A következő próbálkozás egy nap múlva lesz.
+buy_all_trouble	A Steam most nem válaszol rendesen. A számítógép később újra megpróbálja.
+buy_all_off	A háttérben történő beolvasás ki van kapcsolva a beállításokban.
+buy_all_rest	Leállítva. A(z) „%s” gombbal folytatódik.
+buy_state_soon	még beolvasásra vár
+buy_state_failed	a Steam nem válaszolt
+buy_state_from	ár ekkorról: %s
 buy_err_login	A Steam Közösség nem látja a bejelentkezésedet. Jelentkezz be újra a Free Packages lapon.
 buy_err_limit	A Steam szerint: túl sok kérés. Próbáld újra később.
 buy_err_offline	Nincs kapcsolat a Steammel.

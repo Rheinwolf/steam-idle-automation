@@ -336,6 +336,9 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 
 - **Aussi sur Android et iPhone :** « Acheter les cartes manquantes » dans les statistiques et sur la page des cartes. Le PC calcule, le téléphone ouvre la page de Steam dans son navigateur, où vous devez être connecté.
 - Chez Steam, vérifiez les prix puis appuyez sur le bouton. Steam place des ordres d'achat et il faut assez d'argent dans votre porte-monnaie Steam. Les cartes achetées ne peuvent être ni vendues ni échangées pendant une semaine. Les ordres d'achat encore ouverts ne sont pas comptés ici.
+- **Toutes, pas seulement les dix premières :** le PC lit désormais peu à peu les prix de toutes les séries qui conviennent, que le téléphone soit ouvert ou non. Il interroge Steam assez lentement, donc une longue liste prend quelques heures. Après un redémarrage, il reprend là où il s’était arrêté. (3.9.8)
+- **Un ancien prix reste visible, avec sa date :** avant, il disparaissait au bout de six heures et redevenait « prix inconnu ». Le panier n’est toujours jamais rempli avec d’anciens prix : le PC redemande d’abord à Steam. (3.9.8)
+- **Vous voyez où il en est :** le PC et le téléphone affichent par exemple « 120 sur 507 » et disent pourquoi un prix manque encore. (3.9.8)
 
 ## Invisible pour les amis (3.2.9)
 

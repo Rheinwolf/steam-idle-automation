@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.9.8] – 2027-01-02
+
+### Corregido – Comprar los cromos que faltan: el PC lee los precios de todas las colecciones
+- **Todas, no solo las diez primeras:** el PC lee ahora poco a poco los precios de todas las colecciones que encajan, esté o no abierto el móvil. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Tras un reinicio sigue donde lo dejó.
+- **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser «precio desconocido». La cesta sigue sin llenarse nunca con precios antiguos: el PC pregunta antes a Steam otra vez.
+- **Ves por dónde va:** el PC y el móvil muestran, por ejemplo, «120 de 507» y dicen por qué falta todavía un precio.
+- **Tests:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -987,6 +987,9 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `buy_open` | pornit | Cumpără cartonașele lipsă – Citește ce e prea vechi când se deschide pagina (3.2.7) |
 | `buy_pause` | 3 | Cumpără cartonașele lipsă – Pauză între două întrebări (secunde) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Cumpără cartonașele lipsă – Cartonașele și prețurile sunt considerate actuale atâtea ore [1–720] (3.2.7) |
+| `buy_all` | pornit | Cumpără cartonașele lipsă – Citește treptat, în fundal, prețurile tuturor seturilor potrivite (3.9.8) |
+| `buy_all_pause` | 8 | Cumpără cartonașele lipsă – Pauză între două întrebări în fundal (secunde) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Cumpără cartonașele lipsă – Citește din nou prețurile în fundal după atâtea zile [1–90] (3.9.8) |
 | `fc_by` | `total` | Compară cu prietenii – Locurile se socotesc după: `total` = toate orele / `recent` = ultimele două săptămâni (3.1.2) |
 | `fc_view` | `friends` | Compară cu prietenii – Arată întâi: `friends` = Prieteni / `together` = Un prieten / `games` = Joc cu joc (3.1.2) |
 | `fc_open` | pornit | Compară cu prietenii – Citește ce e prea vechi când se deschide pagina (3.1.2) |

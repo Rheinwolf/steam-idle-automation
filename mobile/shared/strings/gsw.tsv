@@ -766,7 +766,7 @@ buy_col_cost	Öppe
 buy_col_owned	Du häsch
 buy_sum	Passendi Sets: %1$s. Vorschlag: %2$s Sets, %3$s Charte, öppe %4$s.
 buy_picked	Usgwählt: %1$s Sets, %2$s Charte, öppe %3$s.
-buy_never	No nöd iigläse. S Programm lueget zerscht dini Abzeiche aa und fröget nume det nach Priis, wo du wotsch.
+buy_never	No nöd iigläse. S Programm lueget zerscht dini Abzeiche aa. Nachher list s nadisnaa d Priis vo allne passende Sets ii.
 buy_reading	Lise Charte und Priis: %1$s vo %2$s …
 buy_none	Keis Set passt zu dene Iistellige.
 buy_nothing	Di fählende Charte vo dene Sets verchauft grad niemer.
@@ -781,6 +781,18 @@ buy_state_short	nöd im Aagebot: %s
 buy_state_opened	ufgmacht am %s
 buy_gone	nöd im Aagebot
 buy_library	Bitte zerscht dini Bibliothek lade: Ohni si sind d Stunde vo dine Spiel unbekannt.
+buy_all_done	Priis iigläse: %1$s vo %2$s Sets.
+buy_all_run	De PC list de Räscht nadisnaa ii. Das gaat öppe %s.
+buy_all_renew	De PC früscht grad elteri Priis uf.
+buy_all_limit	Steam brämst grad. Wiiter gaat s am %s.
+buy_all_busy	Wartet, bis de PC mit andere Frage a Steam fertig isch.
+buy_all_failed	Sets ohni bruuchbari Antwort: %s. De nächscht Versuech chunnt imene Tag.
+buy_all_trouble	Steam git grad kei rächti Antwort. De PC probiert s spöter namal.
+buy_all_off	S Iiläse im Hindergrund isch i de Iistellige usgschaltet.
+buy_all_rest	Aaghalte. Mit «%s» gaat s wiiter.
+buy_state_soon	wird no iigläse
+buy_state_failed	kei Antwort vo Steam
+buy_state_from	Priis vom %s
 buy_err_login	D Steam Community gseht din Login nöd. Mäld dich im Gratis-Pakete-Tab neu aa.
 buy_err_limit	Steam mäldet: z vil Aafrage. Bitte spöter namal probiere.
 buy_err_offline	Kei Verbindig zu Steam.

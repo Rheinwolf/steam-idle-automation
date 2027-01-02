@@ -336,6 +336,9 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Proeza
 
 - **Também no Android e no iPhone:** “Comprar cartas que faltam” nas estatísticas e na página das cartas. O PC faz as contas, o telemóvel abre a página do Steam no navegador, onde precisa de estar ligado.
 - No Steam, verifique os preços e prima o botão lá. O Steam cria ordens de compra e precisa de saldo suficiente na sua Carteira Steam. As cartas compradas não podem ser vendidas nem trocadas por uma semana. Ordens de compra ainda abertas não são contadas aqui.
+- **Todos, não só os dez primeiros:** o PC lê agora pouco a pouco os preços de todos os conjuntos adequados, com o telemóvel aberto ou não. Pergunta devagar o suficiente para a Steam, por isso uma lista longa demora algumas horas. Depois de reiniciar, continua onde parou. (3.9.8)
+- **Um preço antigo continua visível, com a data:** antes desaparecia ao fim de seis horas e voltava a ser «preço desconhecido». O carrinho continua a nunca ser preenchido com preços antigos: antes disso, o PC volta a perguntar à Steam. (3.9.8)
+- **Vê até onde chegou:** o PC e o telemóvel mostram, por exemplo, «120 de 507» e dizem porque é que ainda falta um preço. (3.9.8)
 
 ## Invisível para os amigos (3.2.9)
 

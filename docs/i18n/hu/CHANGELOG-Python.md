@@ -4,6 +4,14 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [3.9.8] – 2027-01-02
+
+### Javítva – Hiányzó kártyák megvétele: a PC minden szett árát beolvassa
+- **Mindet, nem csak az első tízet:** a PC mostantól apránként beolvassa az összes megfelelő szett árát, akár nyitva van a telefon, akár nem. Elég lassan kérdezi a Steamet, ezért egy hosszú lista néhány óráig tart. Újraindítás után ott folytatja, ahol abbahagyta.
+- **A régi ár látható marad, dátummal:** korábban hat óra után eltűnt, és újra „ismeretlen ár” lett belőle. A kosár továbbra sem telik meg soha régi árak alapján; a PC előbb újra megkérdezi a Steamet.
+- **Látod, hol tart:** a PC és a telefon például ezt mutatja: „120 / 507”, és megmondja, miért hiányzik még egy ár.
+- **Tesztek:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

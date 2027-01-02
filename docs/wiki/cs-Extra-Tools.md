@@ -82,6 +82,9 @@ Spočítá, kolik které karty ještě potřebujete do zvolené úrovně odznaku
 - Na Steamu zkontrolujte ceny a stiskněte tam tlačítko. Steam zadá nákupní objednávky a potřebuje dost peněz ve vaší peněžence Steam. Koupené karty nelze týden prodat ani vyměnit. Nákupní objednávky, které ještě čekají, se tu nepočítají.
 - **Kde to najdete:** tlačítko „Koupit chybějící karty“ v inventáři, mezi nástroji zdarma a v okně *Inventář, odznaky a trh*. „Do košíku na Steamu“ otevře stránku Steamu se vším vyplněným; když se to nevejde na jednu, stránky následují jedna po druhé.
 - **I na Androidu a iPhonu:** „Koupit chybějící karty“ ve statistikách a na stránce sběratelských karet. Počítá PC, telefon otevře stránku Steamu ve svém prohlížeči, kde musíte být přihlášení.
+- **Všech, nejen prvních deseti:** počítač teď postupně načítá ceny všech vyhovujících sad, ať je telefon otevřený, nebo ne. Ptá se Steamu dost pomalu, takže dlouhý seznam trvá několik hodin. Po restartu pokračuje tam, kde skončil. (3.9.8)
+- **Stará cena zůstává vidět, s datem:** dříve po šesti hodinách zmizela a byla z ní zase „cena neznámá“. Košík se dál nikdy neplní podle starých cen; počítač se Steamu nejdřív zeptá znovu. (3.9.8)
+- **Vidíte, jak daleko to je:** počítač i telefon ukazují například „120 z 507“ a říkají, proč nějaká cena ještě chybí. (3.9.8)
 
 ## 🏅 Vaše úroveň na Steamu a nejlevnější cesta nahoru (3.3.5)
 

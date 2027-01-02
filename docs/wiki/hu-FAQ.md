@@ -39,6 +39,7 @@ A Python-program 17 nyelven beszél: angol, német, francia, spanyol, olasz, por
 
 | Probléma | Megoldás |
 |---|---|
+| Hiányzó kártyák megvétele: ismeretlen ár | A PC mostantól apránként beolvassa az összes megfelelő szett árát, akár nyitva van a telefon, akár nem. Elég lassan kérdezi a Steamet, ezért egy hosszú lista néhány óráig tart. Újraindítás után ott folytatja, ahol abbahagyta. (3.9.8) |
 | Az ablak nem mozgatható egy monitor bekapcsolása után | Körülbelül három másodperc múlva magától visszajön. Ha nem: Esc, majd Windows + balra nyíl. (3.9.4) |
 | Az ablak az egész képernyőt elfoglalja | **Kilépés a teljes képernyőből**: vissza az ablakhoz: ez a gomb, F11, Esc, dupla kattintás a címsorra, vagy húzd el a címsort. (3.7.7) |
 | A próba semmit sem mutat a Steamben | Fut a Steam, és be vagy jelentkezve? Ugyanaz a Windows-felhasználó? Nézd meg a 📜 Napló lapot. |

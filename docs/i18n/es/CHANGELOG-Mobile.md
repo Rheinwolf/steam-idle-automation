@@ -4,6 +4,14 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.9.8] – 2027-01-02
+
+### Corregido – Comprar los cromos que faltan: el PC lee los precios de todas las colecciones
+- **Ves por dónde va:** el PC y el móvil muestran, por ejemplo, «120 de 507» y dicen por qué falta todavía un precio.
+- **Todas, no solo las diez primeras:** el PC lee ahora poco a poco los precios de todas las colecciones que encajan, esté o no abierto el móvil. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Tras un reinicio sigue donde lo dejó.
+- **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser «precio desconocido». La cesta sigue sin llenarse nunca con precios antiguos: el PC pregunta antes a Steam otra vez.
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

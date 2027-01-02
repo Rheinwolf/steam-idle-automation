@@ -1336,15 +1336,18 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
 
     private fun json(s: DemoSet) = rows[s.row].let { r ->
         j("key" to key(s), "appid" to r.appid, "name" to r.name, "foil" to s.foil, "level" to s.level, "target" to s.target, "have" to s.have, "total" to s.total, "drops" to 0, "hours" to round(r.hours * 10) / 10,
-            "need" to s.need, "cost" to if (s.priced) s.cost else null, "nowhere" to s.gone, "current" to (s.priced && s.opened == 0L), "opened" to s.opened, "take" to (s in offered()))
+            "need" to s.need, "cost" to if (s.priced) s.cost else null, "nowhere" to s.gone, "current" to (s.priced && s.opened == 0L), "opened" to s.opened, "take" to (s in offered()),
+            "at" to if (s.priced) now - 1800 else 0, "failed" to false)
     }
 
+    private var shopRests = false
     private fun shop(one: String, words: String, offset: Int, limit: Int): JSONObject {
         val many = if (shopJob == "prices") shopKeys.size else shelf.size; val done = ((clock() - shopAt) / 700).toInt()
         if (shopJob.isNotEmpty() && done >= many) { if (shopJob == "prices") shelf.filter { key(it) in shopKeys }.forEach { it.priced = true; it.opened = 0 }; shopJob = "" }
         val take = offered()
         val all = j("ok" to true, "login" to true, "job" to shopJob, "done" to if (shopJob.isEmpty()) 0 else done, "total" to if (shopJob.isEmpty()) 0 else many, "wait" to 0, "error" to "", "at" to now - 1800, "now" to now,
-            "currency" to "EUR", "level" to 5, "sets" to shelf.size, "library" to true, "suggest" to j("sets" to take.size, "pieces" to take.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cost" to take.sumOf { it.cost }))
+            "currency" to "EUR", "level" to 5, "sets" to shelf.size, "library" to true, "suggest" to j("sets" to take.size, "pieces" to take.sumOf { it.need - (0 until it.gone).sumOf(it::need) }, "cost" to take.sumOf { it.cost }),
+            "round" to shelf.count { it.priced }.let { far -> j("state" to if (far == shelf.size) "done" else if (shopRests) "rest" else "run", "why" to "", "done" to far, "total" to shelf.size, "failed" to 0, "left" to 2 * (shelf.size - far), "until" to 0) })
         if (one.isNotEmpty()) {
             val s = shelf.firstOrNull { key(it) == one }
             return all.put("set", plain(s?.let(::json))).put("cards", plain(s?.let { x -> List(x.total) { i ->
@@ -1410,8 +1413,9 @@ class Demo(private val clock: () -> Long = System::currentTimeMillis) {
         val keys = b.optJSONArray("keys")?.let { a -> List(a.length()) { a.optString(it) } }
         val chosen = if (keys == null) offered() else shelf.filter { key(it) in keys }
         when (b.text("do")) {
-            "load", "prices" -> { shopJob = b.text("do"); shopAt = clock(); shopKeys = chosen.map(::key).toSet() }
-            "stop" -> shopJob = ""
+            "round" -> shopRests = false
+            "load", "prices" -> { shopRests = false; shopJob = b.text("do"); shopAt = clock(); shopKeys = chosen.map(::key).toSet() }
+            "stop" -> { shopJob = ""; shopRests = true }
             "opened" -> chosen.forEach { it.opened = now }
             "cart" -> {
                 val old = chosen.filter { !it.priced || it.opened > 0 }

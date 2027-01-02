@@ -8,7 +8,7 @@ import contextlib
 import io
 import time
 import webbrowser
-from typing import Any, Optional
+from typing import Any, Iterable, Optional
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
@@ -16,7 +16,8 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, CaptionLabel, ComboBox, ScrollArea, StrongBodyLabel
 
-from .. import card_buy as cb, market as mk
+from .. import card_buy as cb, card_round as cr, market as mk
+from ..eta import format_eta_duration
 from ..i18n import decimal_comma
 from .common import DecimalBox, IntBox, apply_scrolling, guard_wheel, mnemonic_safe, plain, tell
 from .market_dialog import PlanDialog
@@ -38,8 +39,36 @@ def state_text(t, desk: cb.Desk, row: cb.Row) -> str:
     if row.opened and not desk.current(row):
         return t("buy_state_opened", date=day(row.opened))
     if not row.ready:
-        return t("buy_state_new")
-    return t("buy_state_short", n=row.nowhere) if row.nowhere else t("buy_state_ready")
+        return t("buy_state_failed" if row.key in desk.round.failed else "buy_state_soon" if desk.round.state in (cr.RUN, cr.WAIT) else "buy_state_new")
+    return t("buy_state_short", n=row.nowhere) if row.nowhere else \
+        t("buy_state_ready") if desk.current(row) else t("buy_state_from", date=day(desk.priced_at(row) or desk.age_from(row)))
+
+
+WAITS = {cr.BUSY: "buy_all_busy", cr.OFFLINE: "mk_err_offline", cr.LOGIN: "mk_err_login", cr.FAILED: "buy_all_trouble"}
+
+
+def round_text(t, desk: cb.Desk, rows: Iterable[cb.Row]) -> str:
+    """How far the background is with the prices of the list, and why some are still missing."""
+    info = desk.round.info(rows)
+    if not info["total"] or info["state"] == cr.NEVER:
+        return ""
+    lines = [t("buy_all_done", done=info["done"], total=info["total"])]
+    missing = info["done"] + info["failed"] < info["total"]
+    if info["failed"]:
+        lines.append(t("buy_all_failed", n=info["failed"]))
+    if info["state"] == cr.RUN:
+        lines.append(t("buy_all_run", time=format_eta_duration(t, info["left"] * 60).rstrip(".")) if missing else t("buy_all_renew"))
+    elif info["state"] == cr.WAIT and info["why"] == cr.LIMIT:
+        lines.append(t("buy_all_limit", time=time.strftime("%H:%M", time.localtime(info["until"]))))
+    elif info["state"] == cr.WAIT and info["why"] in WAITS:
+        lines.append(t(WAITS[info["why"]]))
+    elif info["state"] == cr.HELD:
+        lines.append(t("stopall_held"))
+    elif info["state"] == cr.REST:
+        lines.append(t("buy_all_rest", button=plain(t("buy_prices"))))
+    elif info["state"] == cr.OFF:
+        lines.append(t("buy_all_off"))
+    return " ".join(lines)
 
 
 def status_text(t, desk: cb.Desk) -> str:
@@ -73,7 +102,7 @@ class CardBuyDialog(ToolDialog):
         self.viewLayout.addWidget(self.status)
         self.cart_btn = self.button("buy_cart", self.cart, primary=True)
         self.price_btn = self.button("buy_prices", self.prices)
-        self.load_btn = self.button("buy_load", desk.load)
+        self.load_btn = self.button("buy_load", self.load)
         self.stop_btn = self.button("mk_stop", self.stop)
         self.button("tab_settings", self.open_options)
         self.soon = QTimer(self, singleShot=True, interval=SOON_MS)
@@ -213,7 +242,7 @@ class CardBuyDialog(ToolDialog):
         t, desk = self.t, self.desk
         rows = desk.rows()
         self.table.set_rows(rows)
-        self.status.setText(status_text(t, desk))
+        self.status.setText("\n".join(filter(None, (status_text(t, desk), round_text(t, desk, rows)))))
         if not desk.running and not rows:
             hours_unknown = self.s.buy_min_hours and not any(r.hours is not None for r in desk.every())
             text = "buy_never" if not desk.book.badges_time else "buy_library" if hours_unknown else "buy_none"
@@ -238,14 +267,18 @@ class CardBuyDialog(ToolDialog):
         for btn in (self.cart_btn, self.price_btn):
             btn.setEnabled(bool(rows) and not busy or bool(self.queue) and btn is self.cart_btn)
         self.load_btn.setEnabled(not busy)
-        self.stop_btn.setEnabled(busy)
+        self.stop_btn.setEnabled(busy or desk.round.state in (cr.RUN, cr.WAIT))
         self.cart_btn.setText(mnemonic_safe(plain(
             t("buy_next", n=self.page_count - len(self.queue) + 1, total=self.page_count) if self.queue else t("buy_cart"))))
 
     # -- reading and opening ----------------------------------------------------------------------
     def stop(self) -> None:
         self.going = False
-        self.desk.stop()
+        self.desk.rest()
+
+    def load(self) -> None:
+        self.desk.round.resume()
+        self.desk.load()
 
     def forget_pages(self) -> None:
         self.queue, self.going = [], False
@@ -255,6 +288,7 @@ class CardBuyDialog(ToolDialog):
 
     def prices(self) -> None:
         self.forget_pages()
+        self.desk.round.resume()
         self.desk.ask_prices(r.key for r in self.table.selected() or self.desk.suggested())
 
     def cart(self) -> None:

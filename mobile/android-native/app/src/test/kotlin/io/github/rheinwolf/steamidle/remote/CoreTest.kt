@@ -4,6 +4,7 @@ import io.github.rheinwolf.steamidle.remote.ui.countryName
 import io.github.rheinwolf.steamidle.remote.ui.outageLine
 import io.github.rheinwolf.steamidle.remote.core.BuyBasket
 import io.github.rheinwolf.steamidle.remote.core.BuyList
+import io.github.rheinwolf.steamidle.remote.core.BuyRound
 import io.github.rheinwolf.steamidle.remote.core.BuySum
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
@@ -934,6 +935,15 @@ class CoreTest {
         assertEquals(listOf(good, good), b.pages.map { it.url }); assertEquals(listOf(7, 57, 2), listOf(b.pieces, b.cents, b.sets)); assertEquals("USD", b.currency)
         assertEquals(listOf(listOf("10"), listOf("20"), emptyList()), List(3) { b.through(it) }) // 20 goes on over the second page
         assertEquals(listOf("10", "20f"), BuyBasket(JSONObject("""{"ready":false,"missing":["10","20f"],"pages":[]}""")).missing)
+    }
+
+    /** v3.9.8: the PC reads the prices of every set by itself; an older one says nothing about it. */
+    @Test fun roundOfAllPrices() {
+        val p = BuyList(JSONObject("""{"round":{"state":"wait","why":"limit","done":120,"total":507,"failed":3,"left":300,"until":99},"items":[{"key":"10","cost":5,"at":7,"failed":true}]}"""))
+        assertEquals(BuyRound("wait", "limit", 120, 507, 3, 300, 99), p.round); assertTrue(p.round.alive); assertEquals(384, p.round.open)
+        assertEquals(7L, p.items[0].at); assertTrue(p.items[0].failed)
+        val old = BuyList(JSONObject("""{"items":[{"key":"10"}]}""")); assertEquals("", old.round.state); assertFalse(old.round.alive); assertEquals(0, old.round.open); assertEquals(0L, old.items[0].at)
+        for (s in listOf("off", "never", "held", "rest", "done")) assertFalse(s, BuyList(JSONObject("""{"round":{"state":"$s"}}""")).round.alive)
     }
 
     /** v3.3.2: a tick may only go when the whole list says that its set is gone. */

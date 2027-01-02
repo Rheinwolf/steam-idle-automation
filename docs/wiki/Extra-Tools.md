@@ -82,6 +82,9 @@ Works out how many of each card you still need up to the badge level you chose, 
 - At Steam, check the prices and press the button there. Steam places buy orders and needs enough money in your Steam Wallet. Cards you buy cannot be sold or traded for a week. Buy orders that are still open are not counted here.
 - **Where to find it:** the button “Buy missing cards” in the inventory, among the free tools and in the window *Inventory, badges and market*. “Into the basket at Steam” opens Steam's page with everything filled in; if it does not fit on one page, the pages follow one after another.
 - **On Android and iPhone, too:** “Buy missing cards” in the statistics and on the page of the trading cards. The PC does the sums, the phone opens Steam's page in its browser, where you have to be signed in.
+- **All of them, not just the first ten:** the PC now reads the prices of all matching sets bit by bit, whether or not the phone is open. It asks slowly enough for Steam, so a long list takes some hours, and after a restart it carries on where it stopped. (3.9.8)
+- **An old price stays visible, with its date:** it used to vanish after six hours and came back as “price unknown”. The basket is still never filled by old prices; the PC asks Steam again first. (3.9.8)
+- **You can see how far it is:** PC and phone show, for example, “120 of 507” and say why a price is still missing. (3.9.8)
 
 ## 🏅 Your Steam level and the cheapest way up (3.3.5)
 

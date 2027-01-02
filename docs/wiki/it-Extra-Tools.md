@@ -82,6 +82,9 @@ Calcola quante copie di ogni carta ti mancano fino al livello di medaglia scelto
 - Su Steam controlla i prezzi e premi lì il pulsante. Steam crea ordini di acquisto e serve abbastanza credito nel Portafoglio di Steam. Le carte comprate non si possono vendere né scambiare per una settimana. Gli ordini di acquisto ancora aperti qui non sono contati.
 - **Dove si trova:** il pulsante «Compra le carte mancanti» nell'inventario, tra gli strumenti gratuiti e nella finestra *Inventario, medaglie e mercato*. «Nel carrello su Steam» apre la pagina di Steam già compilata; se non entra tutto in una pagina, le pagine arrivano una dopo l'altra.
 - **Anche su Android e iPhone:** «Compra le carte mancanti» nelle statistiche e nella pagina delle carte. Il PC fa i conti, il telefono apre la pagina di Steam nel suo browser, dove devi aver effettuato l'accesso.
+- **Tutti, non solo i primi dieci:** ora il PC legge poco a poco i prezzi di tutti i set adatti, che il telefono sia aperto o no. Interroga Steam abbastanza lentamente, quindi una lista lunga richiede alcune ore. Dopo un riavvio riprende da dove si era fermato. (3.9.8)
+- **Un vecchio prezzo resta visibile, con la data:** prima spariva dopo sei ore e tornava «prezzo sconosciuto». Il carrello continua a non essere mai riempito con prezzi vecchi: prima il PC chiede di nuovo a Steam. (3.9.8)
+- **Vedi a che punto è:** PC e telefono mostrano per esempio «120 di 507» e dicono perché un prezzo manca ancora. (3.9.8)
 
 ## 🏅 Il tuo livello Steam e la via più economica per salire (3.3.5)
 

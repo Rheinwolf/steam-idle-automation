@@ -336,6 +336,9 @@ Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC
 
 - **También en Android y iPhone:** «Comprar los cromos que faltan» en las estadísticas y en la página de los cromos. El PC calcula y el móvil abre la página de Steam en su navegador, donde debes haber iniciado sesión.
 - En Steam, revisa los precios y pulsa allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Los cromos comprados no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+- **Todas, no solo las diez primeras:** el PC lee ahora poco a poco los precios de todas las colecciones que encajan, esté o no abierto el móvil. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Tras un reinicio sigue donde lo dejó. (3.9.8)
+- **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser «precio desconocido». La cesta sigue sin llenarse nunca con precios antiguos: el PC pregunta antes a Steam otra vez. (3.9.8)
+- **Ves por dónde va:** el PC y el móvil muestran, por ejemplo, «120 de 507» y dicen por qué falta todavía un precio. (3.9.8)
 
 ## Invisible para los amigos (3.2.9)
 

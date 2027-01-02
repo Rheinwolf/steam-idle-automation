@@ -4,6 +4,14 @@
 
 A version that is missing here contains no changes to this program.
 
+## [3.9.8] – 2027-01-02
+
+### Fixed – Buy missing cards: the PC reads the prices of every set
+- **All of them, not just the first ten:** the PC now reads the prices of all matching sets bit by bit, whether or not the phone is open. It asks slowly enough for Steam, so a long list takes some hours, and after a restart it carries on where it stopped.
+- **An old price stays visible, with its date:** it used to vanish after six hours and came back as “price unknown”. The basket is still never filled by old prices; the PC asks Steam again first.
+- **You can see how far it is:** PC and phone show, for example, “120 of 507” and say why a price is still missing.
+- **Tests:** +24 (`tests/test_card_round.py`, `tests/test_qt_card_buy.py`)
+
 ## [3.9.7] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

@@ -766,7 +766,7 @@ buy_col_cost	Cirka
 buy_col_owned	Du har
 buy_sum	Passende sæt: %1$s. Foreslået: %2$s sæt, %3$s kort, cirka %4$s.
 buy_picked	Valgt: %1$s sæt, %2$s kort, cirka %3$s.
-buy_never	Ikke læst endnu. Programmet ser først på dine emblemer og spørger kun om priser der, hvor du vil have dem.
+buy_never	Ikke læst endnu. Programmet ser først på dine emblemer. Derefter læser det lidt efter lidt priserne på alle passende sæt.
 buy_reading	Læser kort og priser: %1$s af %2$s …
 buy_none	Intet sæt passer til disse indstillinger.
 buy_nothing	Ingen sælger de manglende kort fra disse sæt lige nu.
@@ -781,6 +781,18 @@ buy_state_short	ikke til salg: %s
 buy_state_opened	åbnet den %s
 buy_gone	ikke til salg
 buy_library	Indlæs først dit bibliotek: Uden det er timerne i dine spil ukendte.
+buy_all_done	Priser læst: %1$s af %2$s sæt.
+buy_all_run	Pc'en læser resten lidt efter lidt. Det tager cirka %s.
+buy_all_renew	Pc'en opdaterer ældre priser.
+buy_all_limit	Steam bremser lige nu. Det fortsætter kl. %s.
+buy_all_busy	Venter, til pc'en er færdig med andre spørgsmål til Steam.
+buy_all_failed	Sæt uden brugbart svar: %s. Næste forsøg er om et døgn.
+buy_all_trouble	Steam svarer ikke rigtigt lige nu. Pc'en prøver igen senere.
+buy_all_off	Læsning i baggrunden er slået fra i indstillingerne.
+buy_all_rest	Stoppet. "%s" fortsætter.
+buy_state_soon	bliver læst endnu
+buy_state_failed	intet svar fra Steam
+buy_state_from	pris fra %s
 buy_err_login	Steam-fællesskabet kan ikke se dit login. Log på igen på fanen Gratispakker.
 buy_err_limit	Steam siger: for mange forespørgsler. Prøv igen senere.
 buy_err_offline	Ingen forbindelse til Steam.

@@ -43,6 +43,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.BuyList
+import io.github.rheinwolf.steamidle.remote.core.BuyRound
 import io.github.rheinwolf.steamidle.remote.core.BuySet
 import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
@@ -95,7 +96,12 @@ private fun asking(m: AppModel, words: String = "", key: String = ""): Sets {
         if (m.buyOn) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (words.isNotEmpty()) delay(250) // still typing
             val pulse = Pulse()
-            while (pulse.next { sets.load(words) }?.busy != false || pulse.follows || m.basketBusy) pulse.rest(if (m.reach == Reach.Cloudflare) 6000 else 2000)
+            while (true) {
+                val p = pulse.next { sets.load(words) }
+                val quick = p == null || p.busy || m.basketBusy
+                if (!quick && !p!!.round.alive && !pulse.follows) break
+                pulse.rest(if (!quick) 30_000 else if (m.reach == Reach.Cloudflare) 6000 else 2000) // the background needs a minute for a set
+            }
         }
     }
     return sets
@@ -106,6 +112,23 @@ private fun RowsScope.state(p: BuyList) {
     if (p.wait > 0) note(t("buy_waiting", number(p.wait)))
     else if (p.busy) note(if (p.total > 0) t("buy_reading", number(p.done), number(p.total)) else t("buy_loading"))
     else if (p.error.isNotEmpty()) note(t("buy_err_${p.error}"), warn = true)
+}
+
+/** How far the background is with the whole list, and why prices are still missing. */
+private fun roundText(r: BuyRound): String? {
+    if (r.total == 0 || r.state == "never" || r.state.isEmpty()) return null // nothing to say, or an older PC
+    return listOfNotNull(
+        t("buy_all_done", number(r.done), number(r.total)),
+        if (r.failed > 0) t("buy_all_failed", number(r.failed)) else null,
+        when (r.state) {
+            "run" -> if (r.open > 0) t("buy_all_run", shortTime(r.left / 60.0).removeSuffix(".")) else t("buy_all_renew")
+            "wait" -> when (r.why) {
+                "limit" -> if (r.until > 0) t("buy_all_limit", clock(r.until)) else null
+                "busy" -> t("buy_all_busy"); "failed" -> t("buy_all_trouble"); "login", "offline" -> t("buy_err_${r.why}"); else -> null
+            }
+            "off" -> t("buy_all_off"); "rest" -> t("buy_all_rest", t("buy_prices")); else -> null
+        },
+    ).joinToString(" ")
 }
 
 /** The basket: ticked sets, one set, or the PC's suggestion. Once a page is open, the next one. */
@@ -154,21 +177,22 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
             Rows(modifier = side.padding(bottom = 12.dp)) {
                 if (p == null) return@Rows note(t("buy_loading"))
                 state(p)
+                roundText(p.round)?.let { note(it) }
                 val mine = ticked.map { sets.seen[it] }
                 if (mine.isNotEmpty()) note(t("buy_picked", number(mine.size), pieces(mine.sum { it?.need }), price(mine.sum { it?.cents }, p.currency)))
                 else if (p.sets > 0) note(t("buy_sum", number(p.sets), number(p.suggest.sets), pieces(p.suggest.pieces), price(p.suggest.cents, p.currency)))
                 else if (!p.busy && p.error.isEmpty()) note(t(if (p.at == 0L) "buy_never" else if (!p.library) "buy_library" else "buy_none"))
                 if (!m.mayBuy || p.error == "login") return@Rows
                 basket(m, p, ticked.ifEmpty { null }, p.sets > 0, go)
-                if (p.busy || m.basketBusy) row(t("stop"), icon = R.drawable.ic_stop, end = 0) { m.dropBasket(); scope.launch { sets.tell("stop") } }
-                else {
+                if (p.busy || m.basketBusy || p.round.alive) row(t("stop"), icon = R.drawable.ic_stop, end = 0) { m.dropBasket(); scope.launch { sets.tell("stop") } }
+                if (!p.busy && !m.basketBusy) {
                     if (p.sets > 0) row(t("buy_prices"), icon = R.drawable.ic_search, end = 0) { scope.launch { sets.tell("prices", ticked.ifEmpty { null }) } }
                     row(t("buy_load"), icon = R.drawable.ic_refresh, end = 0) { scope.launch { sets.tell("load") } }
                 }
             }
         }
         if (p != null) itemsIndexed(sets.items, key = { _, r -> r.key }) { i, r ->
-            SetRow(r, p.currency, i, sets.items.size, if (m.mayBuy) r.key in ticked else null, { on -> ticked = if (on) ticked + r.key else ticked - r.key }) { open(Page.BuyOne(r.key, r.name)) }
+            SetRow(r, p, i, sets.items.size, if (m.mayBuy) r.key in ticked else null, { on -> ticked = if (on) ticked + r.key else ticked - r.key }) { open(Page.BuyOne(r.key, r.name)) }
             if (i >= sets.items.size - 5) LaunchedEffect(sets.items.size) { sets.more() }
         }
         item { Column(side.padding(top = 12.dp), Arrangement.spacedBy(8.dp)) { Note(t("buy_hint")); Note(t("buy_note")) } }
@@ -178,21 +202,22 @@ fun BuyPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
 /** null as soon as one of them is unknown. */
 private fun List<BuySet?>.sum(of: (BuySet?) -> Int?): Int? = fold(0 as Int?) { all, x -> of(x)?.let { all?.plus(it) } }
 
-private fun stateOf(r: BuySet) = when {
+private fun stateOf(r: BuySet, round: BuyRound) = when {
     r.opened > 0 && !r.current -> t("buy_state_opened", day(r.opened))
-    r.cents == null || !r.current -> t("buy_state_new")
-    r.nowhere > 0 -> t("buy_state_short", number(r.nowhere))
+    r.cents == null -> t(if (r.failed) "buy_state_failed" else if (round.alive) "buy_state_soon" else "buy_state_new")
+    r.nowhere > 0 && (r.current || r.at > 0) -> t("buy_state_short", number(r.nowhere))
+    !r.current -> if (r.at > 0) t("buy_state_from", day(r.at)) else t("buy_state_new")
     else -> t("buy_state_ready")
 }
 
 @Composable
-private fun SetRow(r: BuySet, currency: String, index: Int, count: Int, ticked: Boolean?, tick: (Boolean) -> Unit, open: () -> Unit) = SegmentedListItem(
+private fun SetRow(r: BuySet, p: BuyList, index: Int, count: Int, ticked: Boolean?, tick: (Boolean) -> Unit, open: () -> Unit) = SegmentedListItem(
     onClick = open, shapes = ListItemDefaults.segmentedShapes(index, count), modifier = side, colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     leadingContent = { if (ticked == null) Art(small(r.appid), r.name, Modifier.width(80.dp).height(38.dp).clip(MaterialTheme.shapes.medium)) else Checkbox(ticked, tick) },
-    supportingContent = { Text(listOfNotNull("${r.have} / ${r.total}", r.hours?.let(::shortTime), if (r.foil) t("buy_foil") else null, stateOf(r)).joinToString(" · ")) },
+    supportingContent = { Text(listOfNotNull("${r.have} / ${r.total}", r.hours?.let(::shortTime), if (r.foil) t("buy_foil") else null, stateOf(r, p.round)).joinToString(" · ")) },
     trailingContent = {
         Column(horizontalAlignment = Alignment.End) {
-            Text(price(r.cents, currency), style = MaterialTheme.typography.titleMedium)
+            Text(price(r.cents, p.currency), style = MaterialTheme.typography.titleMedium)
             Text("${pieces(r.need)} ×", style = MaterialTheme.typography.bodyMedium)
         }
     },
@@ -215,7 +240,7 @@ fun BuyOnePage(m: AppModel, key: String, padding: PaddingValues, open: (Page) ->
                     Fact(t("buy_level"), "${r.level} → ${r.target}")
                     Fact(t("buy_col_need"), pieces(r.need))
                     Fact(t("buy_col_cost"), price(r.cents, p.currency))
-                    Note(stateOf(r))
+                    Note(stateOf(r, p.round))
                 }
                 if (m.mayBuy) {
                     basket(m, p, listOf(key), true, go)

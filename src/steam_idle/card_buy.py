@@ -9,7 +9,8 @@ it and presses the button there. Nothing here can buy, and nothing confirms anyt
 One name that does not exist breaks that page for all the others. So a card only gets on it under a name that Steam used itself
 (its own link on the badge page) or that has an order book.
 
-``Desk`` does the reading on a thread of its own and is shared by the window and the phones. Checked with ``tests/test_card_buy.py``.
+``Desk`` does the reading on a thread of its own and is shared by the window and the phones. What nobody clicked is read bit by
+bit by its :class:`card_round.Round` (v3.9.8). Checked with ``tests/test_card_buy.py``.
 """
 from __future__ import annotations
 
@@ -22,7 +23,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Collection, Iterable, Mapping, Optional
 
-from . import cache_store, card_farming as cf, community_login, hidden_games, market as mk
+from . import cache_store, card_farming as cf, card_round, community_login, hidden_games, market as mk
+from .card_round import Stopped
 from .debug_log import dlog_warn
 
 DOC_FILE = "card_buy.json"              # a document in steam_cache.db
@@ -52,10 +54,14 @@ DEFAULTS: dict[str, Any] = {
     "buy_open": True,           # opening the list reads what is too old
     "buy_pause": 3,             # seconds between two questions
     "buy_hours": 6,             # what was read counts this long
+    "buy_all": True,            # v3.9.8: reads the prices of every set of the list bit by bit, also while nobody looks
+    "buy_all_pause": 8,         # … with so many seconds between two questions; Steam never minded eight
+    "buy_all_days": 7,          # … and again after so many days
 }
 RANGES = {"buy_level": (1, 5), "buy_min_have": (0, 20), "buy_min_share": (0, 100), "buy_min_hours": (0.0, 100000.0), "buy_max_sets": (0, 500),
           "buy_max_card": (0.0, 1000.0), "buy_max_set": (0.0, 10000.0), "buy_budget": (0.0, 100000.0), "buy_again_days": (0, 60),
-          "buy_per_page": (1, 100), "buy_pause": (1, 60), "buy_hours": (1, 720)}
+          "buy_per_page": (1, 100), "buy_pause": (1, 60), "buy_hours": (1, 720),
+          "buy_all_pause": (3, 120), "buy_all_days": (1, 90)}
 
 
 def options_from(source: Any) -> dict[str, Any]:
@@ -394,10 +400,6 @@ def client_for(settings: Any) -> Optional[Client]:
     return Client(session, steamid) if session.is_configured and steamid is not None else None
 
 
-class Stopped(Exception):
-    pass
-
-
 LOAD, PRICES = "load", "prices"
 
 
@@ -418,6 +420,7 @@ class Desk:
         self._halt = threading.Event()
         self._lock = threading.Lock()
         self._thread: Optional[threading.Thread] = None
+        self.round = card_round.Round(self)
 
     @property
     def options(self) -> dict[str, Any]:
@@ -464,6 +467,12 @@ class Desk:
         return in_order((r for r in self.every() if not left_out(r.badge, r.hours, opts, gone) and not too_dear(r, opts)
                          and r.pieces != 0), opts["buy_order"])
 
+    def wanted(self) -> list[Row]:
+        """Every set the round reads: the list of the window or of the phones, and also what was too dear the last time."""
+        opts, s = self.options, self._settings()
+        gone = hidden_games.gone(s, hidden_games.TOOLS) & hidden_games.gone(s, hidden_games.PHONE)
+        return in_order((r for r in self.every() if not left_out(r.badge, r.hours, opts, gone) and r.pieces != 0), opts["buy_order"])
+
     def suggested(self, place: str = hidden_games.TOOLS) -> list[Row]:
         return suggested(self.rows(place), self.options, self._clock())
 
@@ -476,6 +485,16 @@ class Desk:
         found = self.book.sets.get(row.key)
         return row.ready and found is not None and self.young(found.time) and all(
             n.offers is None or self.young(n.offers.time) for n in row.needs)
+
+    def age_from(self, row: Row) -> float:
+        """When its oldest number was read, 0 = there is none. A set that was opened at Steam counts as not read at all."""
+        found = self.book.sets.get(row.key)
+        return min([n.offers.time for n in row.needs if n.offers is not None] + [found.time if found is not None else 0.0])
+
+    def priced_at(self, row: Row) -> float:
+        """The day next to its price, 0 = there is no price."""
+        times = [n.offers.time for n in row.needs if n.offers is not None]
+        return min(times) if times and row.ready else 0.0
 
     @property
     def currency(self) -> int:
@@ -501,7 +520,7 @@ class Desk:
     # -- the thread
     def load(self) -> bool:
         """Read the badges."""
-        return self._begin(LOAD, self._load)
+        return self._begin(LOAD, lambda: self._load(self._patient, lambda: self._pause(self.options["buy_pause"])))
 
     def ask_prices(self, keys: Iterable[str], level: int = 0) -> bool:
         """Read these sets and what their missing cards cost, up to this badge level (0 = as the options say)."""
@@ -510,6 +529,12 @@ class Desk:
 
     def stop(self) -> None:
         self._halt.set()
+        self.round.halt()
+
+    def rest(self) -> None:
+        """The person's own stop: the round does not go on behind their back either."""
+        self.stop()
+        self.round.rest()
 
     def join(self, seconds: float = 30.0) -> None:
         thread = self._thread
@@ -522,9 +547,11 @@ class Desk:
                 return False
             self.job, self.done, self.total, self.wait, self.error = job, 0, 0, 0, ""
             self._halt.clear()
+        self.round.halt()                       # whoever clicked goes first
 
         def body() -> None:
             try:
+                self.round.join()
                 self.book.look_again()
                 work()
             except Stopped:
@@ -532,6 +559,8 @@ class Desk:
             except mk.MarketError as exc:
                 self.error = exc.code if exc.code in ("login", "limit", "offline", "refused", "changed") else "unknown"
                 dlog_warn("card_buy", f"{job}: {exc.code}")
+                if exc.code == "limit":
+                    self.round.limited()
             except Exception as exc:  # noqa: BLE001 - a broken answer must not leave the page waiting for ever
                 self.error = "unknown"
                 dlog_warn("card_buy", f"{job}: {exc.__class__.__name__}")
@@ -574,9 +603,9 @@ class Desk:
         except OSError as exc:                  # a full disk must not hide what Steam said
             dlog_warn("card_buy", f"not kept: {exc.__class__.__name__}")
 
-    def _load(self) -> None:
+    def _load(self, ask: Callable[[Callable[[], Any]], Any], pause: Callable[[], None]) -> None:
         self._asked = False
-        found = self._patient(lambda: self.client.badges(pause=lambda: self._pause(self.options["buy_pause"])))
+        found = ask(lambda: self.client.badges(pause=pause))
         book = self.book
         for b in found:
             old = book.badges.get(b.key)
@@ -592,40 +621,45 @@ class Desk:
         self._asked = False
         if not self.fresh:
             self.job = LOAD
-            self._load()
+            self._load(self._patient, lambda: self._pause(self.options["buy_pause"]))
             self.job = PRICES
         book = self.book
         keys = [k for k in keys if k in book.badges]
         self.total = len(keys)
         self.changed()
         for key in keys:
-            badge = book.badges[key]
-            found = book.sets.get(key)
-            if found is None or not self.young(found.time) or found.level != badge.level:
-                cards, names, level = self._patient(lambda b=badge: self.client.set_page(b))
-                if level != badge.level:        # made since the badges were read
-                    badge = book.badges[key] = replace(badge, level=level)
-                found = CardSet(with_names(cards, names, badge.appid, badge.foil, found.cards if found is not None else ()),
-                                badge.level, self._clock())
-            target = min(level_wanted or self.options["buy_level"], TOP_LEVEL[badge.foil])
-            cards_now = list(found.cards)
-            try:
-                for i, card in enumerate(cards_now):
-                    if needed(card.owned, badge.level, target):
-                        cards_now[i] = self._ask_card(badge, card)
-            finally:                            # also half a set is worth keeping
-                book.sets[key] = replace(found, cards=tuple(cards_now))
-                self._save()
+            self._read_set(key, level_wanted, self.young, self._patient, self._save)
             self.done += 1
             self.changed()
 
-    def _ask_card(self, badge: mk.Badge, card: Card) -> Card:
+    def _read_set(self, key: str, level_wanted: int, young: Callable[[float], bool], ask: Callable[[Callable[[], Any]], Any],
+                  keep: Callable[[], None]) -> None:
+        """One set and the offers of its missing cards; what is ``young`` is not asked for again."""
+        book = self.book
+        badge, found = book.badges[key], book.sets.get(key)
+        if found is None or not young(found.time) or found.level != badge.level:
+            cards, names, level = ask(lambda: self.client.set_page(badge))
+            if level != badge.level:            # made since the badges were read
+                badge = book.badges[key] = replace(badge, level=level)
+            found = CardSet(with_names(cards, names, badge.appid, badge.foil, found.cards if found is not None else ()),
+                            badge.level, self._clock())
+        target = min(level_wanted or self.options["buy_level"], TOP_LEVEL[badge.foil])
+        cards_now = list(found.cards)
+        try:
+            for i, card in enumerate(cards_now):
+                if needed(card.owned, badge.level, target):
+                    cards_now[i] = self._ask_card(badge, card, young, ask)
+        finally:                                # also half a set is worth keeping
+            book.sets[key] = replace(found, cards=tuple(cards_now))
+            keep()
+
+    def _ask_card(self, badge: mk.Badge, card: Card, young: Callable[[float], bool], ask: Callable[[Callable[[], Any]], Any]) -> Card:
         """What it costs. Its name on the market is found out on the way."""
         old = self.book.offers.get(card.hash_name) if card.hash_name else None
-        if old is not None and self.young(old.time):
+        if old is not None and young(old.time):
             return card
         for name in dict.fromkeys(n for n in (card.hash_name, *mk.card_hash_names(badge.appid, card.name, badge.foil)) if n):
-            offers = self._patient(lambda n=name: self.client.offers(n))
+            offers = ask(lambda n=name: self.client.offers(n))      # type: ignore[misc]
             if offers is not None:
                 self.book.offers[name] = replace(offers, time=self._clock())
                 return replace(card, hash_name=name, gone=False)
@@ -642,7 +676,7 @@ class Desk:
             "ok": True, "login": True, "job": self.job, "done": self.done, "total": self.total, "wait": self.wait, "error": self.error,
             "at": int(self.book.badges_time), "now": int(self._clock()), "currency": mk.CURRENCIES[self.currency],
             "level": opts["buy_level"], "sets": len(rows), "library": any(True for _g in self._live()),
-            "suggest": self._sum(r for r in rows if r.key in take)}
+            "suggest": self._sum(r for r in rows if r.key in take), "round": self.round.info(rows)}
         if ask.get("key"):
             row = next((r for r in rows if r.key == ask["key"]), None)
             return {**out, "set": None if row is None else self._row(row, take), "cards": [] if row is None else [
@@ -662,10 +696,12 @@ class Desk:
         b = r.badge
         return {"key": r.key, "appid": b.appid, "name": b.name, "foil": b.foil, "level": b.level, "target": r.target, "have": b.have, "total": b.total,
                 "drops": b.drops, "hours": None if r.hours is None else round(r.hours, 1), "need": r.pieces, "cost": r.cost, "nowhere": r.nowhere,
-                "current": self.current(r), "opened": int(r.opened), "take": r.key in take}
+                "current": self.current(r), "opened": int(r.opened), "take": r.key in take,
+                "at": int(self.priced_at(r)), "failed": not r.ready and r.key in self.round.failed}
 
     def change(self, body: Mapping[str, Any]) -> dict[str, Any]:
-        """``POST /api/v1/buy``: ``load``, ``prices``, ``stop``, ``cart`` (the addresses of Steam's pages) and ``opened``.
+        """``POST /api/v1/buy``: ``load``, ``prices``, ``stop``, ``round`` (read on in the background), ``cart`` (the addresses of
+        Steam's pages) and ``opened``.
 
         Nothing of it buys: the phone opens the address, and the person presses the button at Steam."""
         what = body.get("do")
@@ -673,8 +709,12 @@ class Desk:
         if keys is not None and (not isinstance(keys, list) or not all(isinstance(k, str) and re.fullmatch(r"\d{1,10}f?", k, re.A) for k in keys)):
             return {"ok": False, "error": "keys"}
         if what == "stop":
-            self.stop()
+            self.rest()
             return {"ok": True}
+        if what in ("round", "load", "prices"):
+            self.round.resume()
+            if what == "round":
+                return {"ok": True}
         if what == "load":
             self.load()                         # already reading: the phone sees how far it is
             return {"ok": True}
@@ -696,7 +736,8 @@ class Desk:
 
 NO_LOGIN: dict[str, Any] = {"ok": True, "login": False, "job": "", "done": 0, "total": 0, "wait": 0, "error": "login", "at": 0, "now": 0,
                             "currency": "EUR", "level": 5, "sets": 0, "library": False,
-                            "suggest": {"sets": 0, "pieces": 0, "cost": 0}, "rows": 0, "offset": 0, "items": []}
+                            "suggest": {"sets": 0, "pieces": 0, "cost": 0}, "rows": 0, "offset": 0, "items": [],
+                            "round": {"state": card_round.OFF, "why": "", "done": 0, "total": 0, "failed": 0, "left": 0, "until": 0}}
 
 
 class Seat:
@@ -709,6 +750,8 @@ class Seat:
         self._login = ("", "")
         self.desk: Optional[Desk] = None
         self.changed: Callable[[], Any] = lambda: None
+        self._closed = False
+        self._opening: Optional[threading.Thread] = None
 
     def get(self) -> Optional[Desk]:
         """``None`` = nobody is signed in at Steam's website."""
@@ -719,6 +762,7 @@ class Seat:
                 client = self._client(s)
                 if client is not None and str(client.steamid) == self.desk.me:      # only the cookies are new
                     self.desk.client = client
+                    self.desk.round.look_again()
                 else:
                     self.desk.stop()
                     self.desk = None
@@ -743,3 +787,40 @@ class Seat:
     @property
     def running(self) -> bool:
         return (desk := self.desk) is not None and desk.running
+
+    # -- the round in the background
+    def tick(self, block: str = "") -> None:
+        """From the engine, about once a second. ``block``: why nothing may be read right now."""
+        if self._closed:
+            return
+        s, desk = self._settings(), self.desk
+        if desk is not None and (s.free_sessionid, s.free_steam_login_secure) == self._login:
+            desk.round.tick(block)
+        elif not block and s.free_steam_login_secure and s.buy_all and (self._opening is None or not self._opening.is_alive()):
+            self._opening = threading.Thread(target=self.get, name="card-seat", daemon=True)        # it reads the cache: not on the engine's thread
+            self._opening.start()
+
+    def stop_round(self) -> None:
+        if (desk := self.desk) is not None:
+            desk.round.halt()
+
+    def options_changed(self) -> None:
+        if (desk := self.desk) is not None:
+            desk.round.look_again()
+
+    def close(self) -> None:
+        """The program ends: what was read gets to the disk."""
+        self._closed = True
+        if (desk := self.desk) is not None:
+            desk.stop()
+            desk.round.close()
+
+    @property
+    def reading(self) -> bool:
+        """The round asks Steam right now."""
+        return (desk := self.desk) is not None and desk.round.running
+
+    @property
+    def resting(self) -> bool:
+        """Steam has asked the round for a break."""
+        return (desk := self.desk) is not None and desk.round.resting

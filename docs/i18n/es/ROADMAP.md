@@ -405,3 +405,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 3.9.5 | Nuevo idioma: danés | ✅ |
 | 3.9.6 | Nuevo idioma: finés | ✅ |
 | 3.9.7 | Nuevo idioma: noruego bokmal | ✅ |
+| 3.9.8 | Comprar los cromos que faltan: el PC lee los precios de todas las colecciones | ✅ |

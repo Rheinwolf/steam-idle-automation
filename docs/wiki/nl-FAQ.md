@@ -39,6 +39,7 @@ Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Por
 
 | Probleem | Oplossing |
 |---|---|
+| Ontbrekende kaarten kopen: prijs onbekend | De pc leest nu stap voor stap de prijzen van alle passende sets, of de telefoon nu open is of niet. Hij vraagt langzaam genoeg voor Steam, dus een lange lijst duurt een paar uur. Na een herstart gaat hij verder waar hij was gebleven. (3.9.8) |
 | Het venster kan niet worden verplaatst nadat een monitor is aangezet | Het komt na ongeveer drie seconden vanzelf terug. Zo niet: Esc, daarna Windows + pijl-links. (3.9.4) |
 | Het venster bedekt het hele scherm | **Volledig scherm verlaten** – Terug naar het venster: deze knop, F11, Esc, dubbelklikken op de titelbalk of aan de titelbalk trekken. (3.7.7) |
 | Test toont niets in Steam | Draait Steam en ben je ingelogd? Zelfde Windows-gebruiker? Kijk in het 📜 Logboek. |

@@ -339,7 +339,7 @@ class ServerModeTest(unittest.TestCase):
         e = self.engine
         self.addCleanup(plans.forget)
         plans.forget()
-        for part in ("tripwire", "net", "giveaways", "releases", "news", "milestones", "power", "perfect", "paid", "wishes", "save_guard", "level", "steam_check", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "phone_push", "outlets", "chat", "invisible", "languages"):
+        for part in ("tripwire", "net", "giveaways", "releases", "news", "milestones", "power", "perfect", "paid", "wishes", "save_guard", "card_buy", "level", "steam_check", "shot_guard", "room", "diary", "trophies", "pile", "downloads", "gone", "addons", "launch", "players", "cloud", "mods", "jotter", "companions", "shops", "phone_push", "outlets", "chat", "invisible", "languages"):
             setattr(e, part, mock.Mock())
         for goal, asked in (("price", True), ("hours", False)):
             plan = plans.clean_plan({"name": "p", "blocks": [{"goal": goal}]}, "p1")

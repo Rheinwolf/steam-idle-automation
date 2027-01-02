@@ -405,3 +405,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.9.5 | Neue Sprache: Dänisch | ✅ |
 | 3.9.6 | Neue Sprache: Finnisch | ✅ |
 | 3.9.7 | Neue Sprache: Norwegisch (Bokmål) | ✅ |
+| 3.9.8 | Fehlende Karten kaufen: Der PC liest die Preise aller Sets ein | ✅ |

@@ -4,6 +4,14 @@
 
 Aplikace do telefonu má stejné číslo verze jako programy pro PC a pro každé vydání se sestavuje znovu. Verze, která tu chybí, neobsahuje žádné změny aplikace.
 
+## [3.9.8] – 2027-01-02
+
+### Opraveno – Koupit chybějící karty: počítač načte ceny všech sad
+- **Vidíte, jak daleko to je:** počítač i telefon ukazují například „120 z 507“ a říkají, proč nějaká cena ještě chybí.
+- **Všech, nejen prvních deseti:** počítač teď postupně načítá ceny všech vyhovujících sad, ať je telefon otevřený, nebo ne. Ptá se Steamu dost pomalu, takže dlouhý seznam trvá několik hodin. Po restartu pokračuje tam, kde skončil.
+- **Stará cena zůstává vidět, s datem:** dříve po šesti hodinách zmizela a byla z ní zase „cena neznámá“. Košík se dál nikdy neplní podle starých cen; počítač se Steamu nejdřív zeptá znovu.
+- **Testy:** +1 (`mobile/android-native/app/src/test`), +1 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.7] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

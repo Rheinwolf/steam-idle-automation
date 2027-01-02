@@ -766,7 +766,7 @@ buy_col_cost	Ongeveer
 buy_col_owned	Je hebt
 buy_sum	Passende sets: %1$s. Voorstel: %2$s sets, %3$s kaarten, ongeveer %4$s.
 buy_picked	Geselecteerd: %1$s sets, %2$s kaarten, ongeveer %3$s.
-buy_never	Nog niet ingelezen. Het programma bekijkt eerst je badges en vraagt alleen prijzen op waar jij dat wilt.
+buy_never	Nog niet ingelezen. Het programma bekijkt eerst je badges. Daarna leest het beetje bij beetje de prijzen van alle passende sets in.
 buy_reading	Kaarten en prijzen lezen: %1$s van %2$s …
 buy_none	Geen set past bij deze instellingen.
 buy_nothing	Niemand verkoopt nu de ontbrekende kaarten van deze sets.
@@ -781,6 +781,18 @@ buy_state_short	niet te koop: %s
 buy_state_opened	geopend op %s
 buy_gone	niet te koop
 buy_library	Laad eerst je bibliotheek: zonder is het aantal uren van je games onbekend.
+buy_all_done	Prijzen ingelezen: %1$s van %2$s sets.
+buy_all_run	De pc leest de rest beetje bij beetje in. Dat duurt ongeveer %s.
+buy_all_renew	De pc ververst nu oudere prijzen.
+buy_all_limit	Steam remt even af. Het gaat verder om %s.
+buy_all_busy	Wacht tot de pc klaar is met andere vragen aan Steam.
+buy_all_failed	Sets zonder bruikbaar antwoord: %s. De volgende poging is over een dag.
+buy_all_trouble	Steam antwoordt nu niet goed. De pc probeert het later opnieuw.
+buy_all_off	Inlezen op de achtergrond staat uit in de instellingen.
+buy_all_rest	Gestopt. Met "%s" gaat het verder.
+buy_state_soon	wordt nog ingelezen
+buy_state_failed	geen antwoord van Steam
+buy_state_from	prijs van %s
 buy_err_login	De Steam Community ziet je login niet. Log opnieuw in op het tabblad Gratis pakketten.
 buy_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
 buy_err_offline	Geen verbinding met Steam.

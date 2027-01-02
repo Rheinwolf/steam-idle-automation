@@ -987,6 +987,9 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `buy_open` | aktif | Beli kad yang kurang – Baca yang sudah terlalu lama semasa halaman dibuka (3.2.7) |
 | `buy_pause` | 3 | Beli kad yang kurang – Jeda di antara dua pertanyaan (saat) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Beli kad yang kurang – Kad dan harga dianggap terbaru selama sekian jam [1–720] (3.2.7) |
+| `buy_all` | aktif | Beli kad yang kurang – Baca harga semua set yang sesuai sedikit demi sedikit di latar belakang (3.9.8) |
+| `buy_all_pause` | 8 | Beli kad yang kurang – Jeda di antara dua pertanyaan di latar belakang (saat) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Beli kad yang kurang – Baca semula harga di latar belakang selepas sekian hari [1–90] (3.9.8) |
 | `fc_by` | `total` | Bandingkan dengan rakan – Kedudukan dikira daripada: `total` = semua jam / `recent` = dua minggu terakhir (3.1.2) |
 | `fc_view` | `friends` | Bandingkan dengan rakan – Paparkan dahulu: `friends` = Rakan / `together` = Satu rakan / `games` = Permainan demi permainan (3.1.2) |
 | `fc_open` | aktif | Bandingkan dengan rakan – Baca yang sudah terlalu lama semasa halaman dibuka (3.1.2) |

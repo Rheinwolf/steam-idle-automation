@@ -136,6 +136,7 @@ class FakeBridge:
         self.buy = card_buy.Desk(Path(self.folder.name) / card_buy.DOC_FILE, FakeMarket(), lambda: account,
                                  lambda: [SimpleNamespace(appid=a, playtime_minutes=90 * i) for i, (a, _) in enumerate(GAMES)])
         self.buy._pause = lambda seconds: None
+        self.buy.round._say("run")  # v3.9.8: nobody ticks it here, so it stays like this
         self.paid = paid_desk.PaidDesk(lambda: account, lambda: lambda key, **_: key, games=self._owned, live=self._owned, log=self.feed.append,  # v3.3.0
                                        post=lambda fn: fn(), changed=lambda: None, history=lambda _s, _known, _stop: (self._bought(), True), prices=lambda _s, _a: {},
                                        login=lambda _s: ME, owner=lambda _s: ME)

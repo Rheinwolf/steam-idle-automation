@@ -987,6 +987,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `buy_open` | sí | Comprar los cromos que faltan – Leer lo que esté anticuado al abrir la página (3.2.7) |
 | `buy_pause` | 3 | Comprar los cromos que faltan – Pausa entre dos preguntas (segundos) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Comprar los cromos que faltan – Cromos y precios se consideran actuales durante estas horas [1–720] (3.2.7) |
+| `buy_all` | sí | Comprar los cromos que faltan – Leer poco a poco en segundo plano los precios de todas las colecciones que encajan (3.9.8) |
+| `buy_all_pause` | 8 | Comprar los cromos que faltan – Pausa entre dos preguntas en segundo plano (segundos) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Comprar los cromos que faltan – Volver a leer los precios en segundo plano después de estos días [1–90] (3.9.8) |
 | `fc_by` | `total` | Comparar con amigos – Los puestos cuentan: `total` = todas las horas / `recent` = las dos últimas semanas (3.1.2) |
 | `fc_view` | `friends` | Comparar con amigos – Mostrar primero: `friends` = Amigos / `together` = Un amigo / `games` = Juego por juego (3.1.2) |
 | `fc_open` | sí | Comparar con amigos – Leer lo que esté anticuado al abrir la página (3.1.2) |

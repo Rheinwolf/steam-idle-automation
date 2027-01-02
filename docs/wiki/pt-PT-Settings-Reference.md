@@ -987,6 +987,9 @@ Num ecrã largo a página de Definições mostra os seus grupos em até três co
 | `buy_open` | sim | Comprar cartas que faltam – Ao abrir a página, ler o que estiver demasiado antigo (3.2.7) |
 | `buy_pause` | 3 | Comprar cartas que faltam – Pausa entre duas perguntas (segundos) [1–60] (3.2.7) |
 | `buy_hours` | 6 | Comprar cartas que faltam – Cartas e preços valem como atuais por estas horas [1–720] (3.2.7) |
+| `buy_all` | sim | Comprar cartas que faltam – Ler aos poucos, em segundo plano, os preços de todos os conjuntos que servem (3.9.8) |
+| `buy_all_pause` | 8 | Comprar cartas que faltam – Pausa entre duas perguntas em segundo plano (segundos) [3–120] (3.9.8) |
+| `buy_all_days` | 7 | Comprar cartas que faltam – Ler os preços de novo em segundo plano depois destes dias [1–90] (3.9.8) |
 | `fc_by` | `total` | Comparar com amigos – As posições contam: `total` = todas as horas / `recent` = as últimas duas semanas (3.1.2) |
 | `fc_view` | `friends` | Comparar com amigos – Mostrar primeiro: `friends` = Amigos / `together` = Um amigo / `games` = Jogo a jogo (3.1.2) |
 | `fc_open` | sim | Comparar com amigos – Ao abrir a página, ler o que estiver demasiado antigo (3.1.2) |

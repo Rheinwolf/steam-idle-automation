@@ -336,6 +336,9 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 
 - **También en Android y iPhone:** “Comprar las tarjetas que faltan” en las estadísticas y en la página de las tarjetas. La PC calcula y el celular abre la página de Steam en su navegador, donde debes haber iniciado sesión.
 - En Steam, revisa los precios y presiona allí el botón. Steam crea órdenes de compra y necesita saldo suficiente en tu cartera de Steam. Las tarjetas compradas no se pueden vender ni intercambiar durante una semana. Las órdenes de compra aún abiertas no se cuentan aquí.
+- **Todas, no solo las diez primeras:** la PC lee ahora poco a poco los precios de todas las colecciones que coinciden, esté o no abierto el celular. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Después de un reinicio sigue donde se quedó. (3.9.8)
+- **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser “precio desconocido”. El carrito sigue sin llenarse nunca con precios antiguos: la PC le pregunta antes a Steam otra vez. (3.9.8)
+- **Ves por dónde va:** la PC y el celular muestran, por ejemplo, “120 de 507” y dicen por qué todavía falta un precio. (3.9.8)
 
 ## Invisible para los amigos (3.2.9)
 

@@ -405,3 +405,4 @@ Varje version med det den förde med sig. Detaljerna står i [ändringsloggen](C
 | 3.9.5 | Nytt språk: danska | ✅ |
 | 3.9.6 | Nytt språk: finska | ✅ |
 | 3.9.7 | Nytt språk: norskt bokmål | ✅ |
+| 3.9.8 | Köp kort som saknas: datorn läser priserna för alla set | ✅ |

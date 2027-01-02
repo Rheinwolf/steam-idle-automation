@@ -82,6 +82,9 @@ Rechnet aus, wie viele von jeder Karte dir bis zum gewählten Abzeichen-Level no
 - Prüfe bei Steam die Preise und drücke dort den Knopf. Steam legt Kaufaufträge an und braucht genug Guthaben im Steam-Konto. Gekaufte Karten kannst du eine Woche lang nicht verkaufen oder tauschen. Noch offene Kaufaufträge sind hier nicht mitgezählt.
 - **Wo du es findest:** Knopf „Fehlende Karten kaufen“ im Inventar, bei den Gratis-Werkzeugen und im Fenster *Inventar, Abzeichen und Markt*. „Bei Steam in den Korb“ öffnet Steams Seite fertig ausgefüllt; passt nicht alles auf eine Seite, kommen die Seiten nacheinander.
 - **Auch auf Android und iPhone:** „Fehlende Karten kaufen“ in der Statistik und auf der Seite der Sammelkarten. Gerechnet wird am PC, das Handy öffnet Steams Seite in seinem Browser. Dort musst du angemeldet sein.
+- **Alle, nicht nur die ersten zehn:** Der PC liest jetzt nach und nach die Preise aller passenden Sets ein, egal ob das Handy offen ist. Er fragt langsam genug für Steam, deshalb dauert eine lange Liste ein paar Stunden. Nach einem Neustart macht er dort weiter, wo er aufgehört hat. (3.9.8)
+- **Ein alter Preis bleibt sichtbar, mit Datum:** Bisher verschwand er nach sechs Stunden und hieß wieder „Preis unbekannt“. Der Korb wird weiterhin nie nach alten Preisen gefüllt, vorher fragt der PC noch einmal bei Steam nach. (3.9.8)
+- **Du siehst, wie weit es ist:** PC und Handy zeigen zum Beispiel „120 von 507“ und sagen, warum ein Preis noch fehlt. (3.9.8)
 
 ## 🏅 Dein Steam-Level und der billigste Weg nach oben (3.3.5)
 

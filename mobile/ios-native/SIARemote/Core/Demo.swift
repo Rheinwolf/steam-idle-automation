@@ -346,9 +346,11 @@ final class Demo: @unchecked Sendable {
     private func json(_ s: Shelf) -> JSON {
         let r = rows[s.row], cost: Any = s.priced ? s.cost as Any : NSNull()
         return ["key": key(s), "appid": r.appid, "name": r.name, "foil": s.foil, "level": s.level, "target": s.target, "have": s.have, "total": s.total, "drops": 0,
-                "hours": (r.hours * 10).rounded() / 10, "need": s.need, "cost": cost, "nowhere": s.gone, "current": s.priced && s.opened == 0, "opened": s.opened, "take": offered(s)]
+                "hours": (r.hours * 10).rounded() / 10, "need": s.need, "cost": cost, "nowhere": s.gone, "current": s.priced && s.opened == 0, "opened": s.opened, "take": offered(s),
+                "at": s.priced ? Int(Date().timeIntervalSince1970) - 1800 : 0, "failed": false]
     }
 
+    private var shopRests = false
     private func shop(_ q: (String) -> String) -> JSON {
         let many = shopJob == "prices" ? shopKeys.count : shelf.count, done = Int(Date().timeIntervalSince(shopAt) / 0.7), now = Int(Date().timeIntervalSince1970)
         if !shopJob.isEmpty, done >= many {
@@ -359,6 +361,8 @@ final class Demo: @unchecked Sendable {
         let sum: JSON = ["sets": take.count, "pieces": take.reduce(0) { $0 + $1.onSale }, "cost": take.reduce(0) { $0 + $1.cost }]
         var out: JSON = ["ok": true, "login": true, "job": shopJob, "done": busy ? done : 0, "total": busy ? many : 0, "wait": 0, "error": "", "at": now - 1800, "now": now,
                          "currency": "EUR", "level": 5, "sets": shelf.count, "library": true, "suggest": sum]
+        let far = shelf.filter(\.priced).count
+        out["round"] = ["state": far == shelf.count ? "done" : shopRests ? "rest" : "run", "why": "", "done": far, "total": shelf.count, "failed": 0, "left": 2 * (shelf.count - far), "until": 0] as JSON
         if !q("key").isEmpty {
             guard let s = shelf.first(where: { key($0) == q("key") }) else { out["set"] = NSNull(); out["cards"] = [JSON](); return out }
             var cards: [JSON] = []
@@ -378,8 +382,9 @@ final class Demo: @unchecked Sendable {
         let keys = b["keys"] as? [String]
         let chosen = shelf.indices.filter { i in keys.map { $0.contains(key(shelf[i])) } ?? offered(shelf[i]) }
         switch J.s(b["do"]) {
-        case "load", "prices": shopJob = J.s(b["do"]); shopAt = Date(); shopKeys = Set(chosen.map { key(shelf[$0]) })
-        case "stop": shopJob = ""
+        case "round": shopRests = false
+        case "load", "prices": shopRests = false; shopJob = J.s(b["do"]); shopAt = Date(); shopKeys = Set(chosen.map { key(shelf[$0]) })
+        case "stop": shopJob = ""; shopRests = true
         case "opened": for i in chosen { shelf[i].opened = Int(Date().timeIntervalSince1970) }
         case "cart":
             let old = chosen.filter { !shelf[$0].priced || shelf[$0].opened > 0 }.map { key(shelf[$0]) }
