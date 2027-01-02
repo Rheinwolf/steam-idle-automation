@@ -3,7 +3,7 @@
 ## Pitanja
 
 **Mogu li dobiti zabranu?**
-Samo idlanje isto je što Steam vidi kad igra radi u pozadini. Valveov VAC služi protiv varanja u igrama za više igrača – zato su igre sa zaštitom od varanja zadano izuzete. Otključavanje postignuća može kršiti pravila pojedinih igara. Koristi program samo s vlastitim računom i na vlastitu odgovornost.
+Da, to se može dogoditi. Odjeljak 4 [ugovora za Steam pretplatnike](https://store.steampowered.com/subscriber_agreement/) zabranjuje automatizirane programe i kao primjer navodi lažirano vrijeme igranja. Valve zato može ograničiti ili zatvoriti račun, i bez upozorenja. I pojedine igre mogu imati vlastita pravila. Zato program koristi samo s **vlastitim** računom i **nikad s igrama koje imaju zaštitu protiv varanja**: ondje može dovesti do zabrane. Otključavanje postignuća je prema zadanim postavkama isključeno.
 
 **Mora li igra biti instalirana?**
 Ne. Korisna je samo *jedna* instalirana igra jer se posuđuje njezin `steam_api64.dll` – a od verzije 0.7.3 ni to više ne treba (Steamov vlastiti `steamclient64.dll`).

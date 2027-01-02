@@ -189,13 +189,66 @@ class SetupHomeState extends State<SetupHome> {
     });
   }
 
+  /// v4.1.9: a new installation says first what Steam thinks of the program. An update does not: the program
+  /// shows the same notice once to everybody.
+  Future<void> leaveWelcome() async {
+    if (!(apps?.any((a) => a.installed) ?? false)) {
+      final read = await _ask<bool>(
+        width: 620,
+        icon: Icons.info_outline_rounded,
+        children: [
+          Text(
+            s.riskTitle,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 14),
+          Flexible(
+            child: SingleChildScrollView(child: Text(s.riskText, style: const TextStyle(fontSize: 15, height: 1.5))),
+          ),
+          const SizedBox(height: 14),
+          Text(s.riskNotValve, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, color: Sia.muted)),
+          const SizedBox(height: 22),
+          Builder(
+            builder: (context) => GlowButton(label: s.riskOk, onPressed: () => Navigator.pop(context, true)),
+          ),
+        ],
+      );
+      if (read != true || !mounted) return;
+    }
+    go(1);
+  }
+
   Future<void> askCancel() async {
     if (installing) return;
     if (page == 4) {
       await finish();
       return;
     }
-    final yes = await showGeneralDialog<bool>(
+    final yes = await _ask<bool>(
+      width: 380,
+      icon: Icons.help_outline_rounded,
+      children: [
+        Text(s.confirmCancel, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 22),
+        Builder(
+          builder: (context) => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              GlowButton(label: s.no, primary: false, onPressed: () => Navigator.pop(context, false)),
+              const SizedBox(width: 12),
+              GlowButton(label: s.yes, onPressed: () => Navigator.pop(context, true)),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (yes == true) await widget.backend.quit(10);
+  }
+
+  /// A question over the page; a click beside it is no answer.
+  Future<T?> _ask<T>({required double width, required IconData icon, required List<Widget> children}) {
+    return showGeneralDialog<T>(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'cancel',
@@ -206,35 +259,24 @@ class SetupHomeState extends State<SetupHome> {
         child: Opacity(opacity: a.value, child: child),
       ),
       pageBuilder: (context, _, _) => Center(
-        child: SizedBox(
-          width: 380,
-          child: Material(
-            color: Colors.transparent,
-            child: Glass(
-              padding: const EdgeInsets.all(26),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.help_outline_rounded, color: Sia.amber, size: 40),
-                  const SizedBox(height: 14),
-                  Text(s.confirmCancel, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 22),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      GlowButton(label: s.no, primary: false, onPressed: () => Navigator.pop(context, false)),
-                      const SizedBox(width: 12),
-                      GlowButton(label: s.yes, onPressed: () => Navigator.pop(context, true)),
-                    ],
-                  ),
-                ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 30),
+          child: SizedBox(
+            width: width,
+            child: Material(
+              color: Colors.transparent,
+              child: Glass(
+                padding: const EdgeInsets.all(26),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [Icon(icon, color: Sia.amber, size: 40), const SizedBox(height: 14), ...children],
+                ),
               ),
             ),
           ),
         ),
       ),
     );
-    if (yes == true) await widget.backend.quit(10);
   }
 
   @override
@@ -601,7 +643,7 @@ class WelcomePage extends StatelessWidget {
           ),
         ),
         _BottomBar(
-          children: [GlowButton(label: s.letsGo, icon: Icons.arrow_forward_rounded, onPressed: () => state.go(1))],
+          children: [GlowButton(label: s.letsGo, icon: Icons.arrow_forward_rounded, onPressed: state.leaveWelcome)],
         ),
       ],
     );

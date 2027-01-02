@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Bloß solang Spui laffa",
       "rgb_when_window": "Bloß solang des Fensta vorn is"
     },
+    "risk": {
+      "risk_licences": "Lizenzn",
+      "risk_not_valve": "Koa offiziells Produkt vo Valve. Steam is a Markn vo da Valve Corporation.",
+      "risk_ok": "I hob's glesn",
+      "risk_rules": "De Regln vo Steam",
+      "risk_text": "Nix. Da Nutzungsvertrag vo Steam vabiat im Abschnitt 4 automatische Programm und nennt a vorgmachte Spuizeit ausdrücklich ois Beispui. Valve derf a Konto deswegn eischränkn oda zuasperrn, aa ohne Vorwarnung. Aa oanzlne Spui kenna eigne Regln ham. Nimm des Programm drum bloß mid deim eigna Konto und nia mid Spui, de wo an Anti-Cheat-Schutz ham: Do ko's a Sperrn gebn. As Freischoitn vo Achievements is ab Werk ausgschoit.",
+      "risk_title": "Wos Steam davo hoit"
+    },
     "room": {
       "ph_no_room": "Des Handy derf de Laufwerke ned seng.",
       "ph_room": "Wer de Laufwerke und installiertn Spui siehgt",

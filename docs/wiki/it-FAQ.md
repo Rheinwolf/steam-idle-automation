@@ -3,7 +3,7 @@
 ## Domande
 
 **Posso essere bannato?**
-Per Steam l'idle equivale a un gioco in background. Il VAC di Valve riguarda i cheat nel multigiocatore – per questo i giochi anti-cheat sono esclusi per impostazione predefinita. Sbloccare obiettivi può violare le regole di singoli giochi. Solo con il tuo account, a tuo rischio.
+Sì, può succedere. La sezione 4 del [Contratto di sottoscrizione a Steam](https://store.steampowered.com/subscriber_agreement/) vieta i programmi automatizzati e cita come esempio il tempo di gioco simulato. Valve può quindi limitare o chiudere un account, anche senza preavviso. Anche singoli giochi possono avere regole proprie. Usa perciò il programma solo con il **tuo** account e **mai con giochi che hanno una protezione anti-cheat**: lì può portare a un ban. Lo sblocco degli achievement è disattivato di serie.
 
 **Il gioco deve essere installato?**
 No. È utile solo *un* gioco installato, perché si prende in prestito il suo `steam_api64.dll` – e dalla 0.7.3 nemmeno quello serve più (`steamclient64.dll` di Steam).

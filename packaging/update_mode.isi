@@ -24,6 +24,7 @@ Type: files; Name: "{autodesktop}\{#ShortName}.lnk"; Tasks: not desktopicon
 #include "close_running.isi"
 #include "languages.isi"
 #include "language_page.isi"
+#include "risk_page.isi"
 
 [Code]
 var

@@ -72,7 +72,8 @@ CreateAppDir=no
 Uninstallable=no
 DisableProgramGroupPage=yes
 DisableReadyPage=no
-LicenseFile=..\LICENSE
+; v4.1.9: source code MIT, finished program GPLv3; the full texts are in {app}\licenses
+LicenseFile=setup_license.txt
 OutputDir=..\dist
 OutputBaseFilename={#Base}-Windows-Setup
 SetupIconFile=..\assets\icon.ico
@@ -114,6 +115,7 @@ Filename: "{code:InstalledExe}"; Description: "{cm:LaunchPython}"; Check: ExeExi
 #include "close_running.isi"
 #include "languages.isi"
 #include "language_page.isi"
+#include "risk_page.isi"
 
 [Code]
 const

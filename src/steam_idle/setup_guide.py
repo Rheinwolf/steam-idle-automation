@@ -22,7 +22,9 @@ from . import config as cfg, folder_move
 
 EDITION = 1                             # higher = everybody sees the assistant once more
 FIRST, ALWAYS, NEVER = SHOWS = ("first", "always", "never")
-OFF_SWITCH = "SIA_NO_GUIDE"             # environment variable of the build checks: no assistant at the start
+RISK_EDITION = 1                        # v4.1.9: higher = everybody has to confirm the notice about Steam's rules once more
+RULES_PAGE = "https://store.steampowered.com/subscriber_agreement/"
+OFF_SWITCH = "SIA_NO_GUIDE"             # environment variable of the build checks: no assistant and no notice at the start
 
 AI, PICTURES, PROGRAM = "ai", "pictures", "program"
 OFF = "off"
@@ -46,6 +48,11 @@ def wanted(settings: Any, env: Any = None) -> bool:
     if (os.environ if env is None else env).get(OFF_SWITCH):
         return False
     return settings.setup_show == ALWAYS or settings.setup_show == FIRST and settings.setup_seen < EDITION
+
+
+def risk_wanted(settings: Any, env: Any = None) -> bool:
+    """Does the notice about Steam's rules open at this start? Everybody sees it once, also who has had the program for long."""
+    return not (os.environ if env is None else env).get(OFF_SWITCH) and settings.risk_seen < RISK_EDITION
 
 
 def read(settings: Any) -> dict[str, str]:
@@ -104,6 +111,7 @@ def normalize(settings: Any, data: Any) -> None:
     if "setup_seen" not in data:
         s.setup_seen = EDITION
     s.setup_seen = s.setup_seen if type(s.setup_seen) is int else 0
+    s.risk_seen = s.risk_seen if type(s.risk_seen) is int else 0
     s.setup_show = s.setup_show if s.setup_show in SHOWS else FIRST
     s.setup_todo = clean_todo(s.setup_todo)
     if not isinstance(s.setup_folder, str) or s.setup_folder and cfg.check_cache_dir(s.setup_folder) is None:

@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Jen když běží hry",
       "rgb_when_window": "Jen když je toto okno vpředu"
     },
+    "risk": {
+      "risk_licences": "Licence",
+      "risk_not_valve": "Není to oficiální produkt společnosti Valve. Steam je ochranná známka společnosti Valve Corporation.",
+      "risk_ok": "Přečetl jsem si to",
+      "risk_rules": "Pravidla Steamu",
+      "risk_text": "Nic dobrého. Oddíl 4 Smlouvy o užívání služby Steam automatické programy zakazuje a jako příklad uvádí předstíranou herní dobu. Valve proto může účet omezit nebo zrušit, i bez varování. Vlastní pravidla mohou mít i jednotlivé hry. Používejte proto program jen se svým vlastním účtem a nikdy s hrami, které mají ochranu anti-cheat: tam to může skončit banem. Odemykání achievementů je ve výchozím stavu vypnuté.",
+      "risk_title": "Co si o tom myslí Steam"
+    },
     "room": {
       "ph_no_room": "Tento telefon nesmí vidět disky.",
       "ph_room": "Kdo vidí disky a nainstalované hry",

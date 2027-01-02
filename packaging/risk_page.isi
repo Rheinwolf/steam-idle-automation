@@ -1,0 +1,15 @@
+[Setup]
+; (Section first: this file is included right after a [Code] section, where comment lines would be read as Pascal.)
+; Part of installer.iss (through update_mode.isi) and installer_combo.iss (#include), v4.1.9.
+; A new installation says what Steam thinks of the program, before anything is copied. An update does not ask
+; again: the program itself shows the same notice once to everybody (src/steam_idle/qt_ui/risk_dialog.py).
+; Needs: close_running.isi, setup_texts.isi, #define LanguageKey "{xxxxxxxx-...}_is1".
+
+[Code]
+<event('InitializeWizard')>
+procedure RiskInitializeWizard();
+begin
+  if SiaInstallDir('{#LanguageKey}') <> '' then exit;
+  CreateOutputMsgPage(wpLicense, CustomMessage('RiskTitle'), CustomMessage('RiskNotValve'),
+    CustomMessage('RiskText') + #13#10#13#10 + 'https://store.steampowered.com/subscriber_agreement/');
+end;

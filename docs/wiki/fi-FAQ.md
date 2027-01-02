@@ -3,7 +3,7 @@
 ## Kysymykset
 
 **Voinko saada porttikiellon?**
-Itse idlaus on sama asia, jonka Steam näkee, kun peli on käynnissä taustalla. Valven VAC on tarkoitettu huijaamiseen moninpeleissä – siksi huijauksenestoa käyttävät pelit on oletuksena suljettu pois. Saavutusten avaaminen voi rikkoa yksittäisten pelien sääntöjä. Käytä vain omaa tiliäsi, omalla vastuullasi.
+Kyllä, niin voi käydä. [Steamin tilaajasopimuksen](https://store.steampowered.com/subscriber_agreement/) kohta 4 kieltää automatisoidut ohjelmat ja mainitsee väärennetyn peliajan esimerkkinä. Valve voi siis rajoittaa tiliä tai sulkea sen, jopa ilman varoitusta. Yksittäisillä peleillä voi lisäksi olla omia sääntöjään. Käytä ohjelmaa siksi vain **omalla** tililläsi ja **älä koskaan peleissä, joissa on huijauksenesto**: niissä se voi johtaa porttikieltoon. Saavutusten avaaminen on oletuksena pois käytöstä.
 
 **Onko pelin oltava asennettuna?**
 Ei. Vain *yksi* asennettu peli on hyödyksi, koska sen `steam_api64.dll` lainataan – eikä sitäkään enää tarvita versiosta 0.7.3 alkaen (Steamin oma `steamclient64.dll`).

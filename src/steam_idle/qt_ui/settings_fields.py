@@ -1704,6 +1704,7 @@ GROUPS: tuple[Group, ...] = (
         Section(items=(
             choice("setup_show", _pairs("setup_show_", setup_guide.SHOWS), hint="setup_show_hint"),
             Part("setup_guide", ("sg_again",)),
+            Part("risk", ("risk_title", "risk_licences")),
         )),
         Section("autostart", (
             Part("autostart", ("autostart",)),

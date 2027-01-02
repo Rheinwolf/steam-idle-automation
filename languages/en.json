@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Only while games are running",
       "rgb_when_window": "Only while this window is in front"
     },
+    "risk": {
+      "risk_licences": "Licences",
+      "risk_not_valve": "Not an official product of Valve. Steam is a trademark of Valve Corporation.",
+      "risk_ok": "I have read this",
+      "risk_rules": "Steam's rules",
+      "risk_text": "Nothing good. Section 4 of the Steam Subscriber Agreement forbids automated programs and names faked playtime as an example. Valve may therefore restrict or close an account, even without a warning. Single games can have rules of their own, too. So use the program only with your own account and never with games that have anti-cheat protection: there it can lead to a ban. Unlocking achievements is switched off by default.",
+      "risk_title": "What Steam thinks of it"
+    },
     "room": {
       "ph_no_room": "This phone may not see the drives.",
       "ph_room": "Who sees the drives and the installed games",

@@ -6260,6 +6260,14 @@
       "rgb_when_games": "僅當有遊戲執行時",
       "rgb_when_window": "僅當此視窗位於最前面時"
     },
+    "risk": {
+      "risk_licences": "授權條款",
+      "risk_not_valve": "非 Valve 官方產品。Steam 是 Valve Corporation 的商標。",
+      "risk_ok": "我已閱讀",
+      "risk_rules": "Steam 的規則",
+      "risk_text": "不怎麼高興。Steam 訂戶協議第 4 節禁止自動化程式，並把虛假的遊戲時間列為例子。因此 Valve 可以限制或關閉帳戶，甚至不事先警告。個別遊戲也可能有自己的規則。所以請只用你自己的帳戶，並且絕不要用於帶有反作弊保護的遊戲：那裡可能導致封禁。解鎖成就預設是關閉的。",
+      "risk_title": "Steam 怎麼看"
+    },
     "room": {
       "ph_no_room": "這支手機不能查看硬碟。",
       "ph_room": "誰能看到硬碟和已安裝的遊戲",

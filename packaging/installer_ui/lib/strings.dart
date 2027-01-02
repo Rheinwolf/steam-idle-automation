@@ -132,6 +132,10 @@ class S {
   String get confirmCancel => _('confirm_cancel');
   String get yes => _('yes');
   String get no => _('no');
+  String get riskTitle => _('risk_title');
+  String get riskText => _('risk_text');
+  String get riskNotValve => _('risk_not_valve');
+  String get riskOk => _('risk_ok');
   String get stepWelcome => _('step_welcome');
   String get stepChoose => _('step_choose');
   String get stepSummary => _('step_summary');

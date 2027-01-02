@@ -45,6 +45,9 @@ def _self_check() -> int:
     from steam_idle import language_files
     # what came with the program has to be complete; what somebody else put there is their business
     failed += [f"language {code}" for code in {"en", *language_files.offers()} & {"en", *TEXTS} if len(TEXTS.get(code, {})) < 1000]
+    from steam_idle import licences
+    if getattr(sys, "frozen", False) and licences.folder() is None:
+        failed.append("the folder with the licences is missing")
     if failed or not ok:
         print("SELF-CHECK FAILED " + "; ".join(failed or ["steam_cache.db round trip"]), flush=True)
         return 1

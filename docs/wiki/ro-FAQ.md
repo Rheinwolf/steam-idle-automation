@@ -3,7 +3,7 @@
 ## Întrebări
 
 **Pot fi banat?**
-Idle-ul în sine este exact ce vede Steam când un joc rulează în fundal. VAC-ul de la Valve este pentru trișatul în jocuri multiplayer – de aceea jocurile cu antitrișare sunt excluse implicit. Deblocarea realizărilor poate încălca regulile unor jocuri. Folosește programul doar cu propriul tău cont și pe propriul tău risc.
+Da, se poate întâmpla. Secțiunea 4 din [Acordul de abonare Steam](https://store.steampowered.com/subscriber_agreement/) interzice programele automate și dă ca exemplu timpul de joc falsificat. Valve poate deci să restricționeze sau să închidă un cont, chiar și fără avertisment. Și unele jocuri pot avea propriile reguli. Așa că folosește programul doar cu **propriul** tău cont și **niciodată cu jocuri care au protecție antitrișare**: acolo poate duce la blocare. Deblocarea realizărilor este oprită implicit.
 
 **Trebuie ca jocul să fie instalat?**
 Nu. Doar *un singur* joc instalat este util, pentru că `steam_api64.dll` este împrumutat de la el – și nici măcar asta nu mai este necesar din 0.7.3 (propriul `steamclient64.dll` al lui Steam).

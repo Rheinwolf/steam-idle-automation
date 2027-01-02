@@ -18,6 +18,13 @@ class _QuitBackend extends DemoBackend {
   Future<void> quit(int code) async => codes.add(code);
 }
 
+/// v4.1.9: a PC without the program.
+class _NewPcBackend extends DemoBackend {
+  _NewPcBackend({super.info}) : super(speed: 50);
+  @override
+  Future<List<AppState>> detect() async => [AppState(kind: AppKind.python, setupBytes: 1, expectedFiles: 60)];
+}
+
 void main() {
   group('reading the PC', () {
     test('registry value from reg query output', () {
@@ -216,6 +223,38 @@ void main() {
       });
     }
   });
+
+  for (final (code, _, _) in setupLanguages) {
+    testWidgets('v4.1.9: $code: a new installation says what Steam thinks of the program', (tester) async {
+      tester.view.physicalSize = const Size(1040, 680);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final s = S(code);
+      await tester.pumpWidget(
+        SetupApp(
+          backend: _NewPcBackend(
+            info: SetupInfo(version: '1.2.3', arch: 'x64', osName: 'Windows 11 Pro', language: code),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(find.text(s.letsGo));
+      await tester.pump(const Duration(seconds: 1));
+      for (final text in [s.riskTitle, s.riskText, s.riskNotValve]) {
+        expect(find.text(text), findsOneWidget);
+      }
+      await tester.tapAt(const Offset(5, 400)); // beside it: not read, still on the first page
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text(s.riskText), findsNothing);
+      expect(find.text(s.welcomeHeadline), findsOneWidget);
+      await tester.tap(find.text(s.letsGo));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text(s.riskOk));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text(s.chooseHeadline), findsWidgets);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('walks through all pages with a pretend PC', (tester) async {
     tester.view.physicalSize = const Size(1040, 680);

@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Hanya selama ada game yang berjalan",
       "rgb_when_window": "Hanya selama jendela ini di depan"
     },
+    "risk": {
+      "risk_licences": "Lisensi",
+      "risk_not_valve": "Bukan produk resmi Valve. Steam adalah merek dagang Valve Corporation.",
+      "risk_ok": "Aku sudah membacanya",
+      "risk_rules": "Aturan Steam",
+      "risk_text": "Tidak bagus. Bagian 4 dari Perjanjian Pelanggan Steam melarang program otomatis dan menyebut waktu bermain palsu sebagai contoh. Karena itu Valve boleh membatasi atau menutup akun, bahkan tanpa peringatan. Game tertentu juga bisa punya aturan sendiri. Jadi gunakan program ini hanya dengan akunmu sendiri dan jangan pernah dengan game yang punya perlindungan anti-cheat: di sana bisa berujung banned. Membuka pencapaian dimatikan sejak awal.",
+      "risk_title": "Apa pendapat Steam"
+    },
     "room": {
       "ph_no_room": "HP ini tidak boleh melihat drive.",
       "ph_room": "Siapa yang melihat drive dan game yang terpasang",

@@ -59,7 +59,8 @@ DefaultDirName={code:NewProgramDir}
 DefaultGroupName={#ShortName}
 UsePreviousGroup=no
 DisableProgramGroupPage=yes
-LicenseFile=..\LICENSE
+; v4.1.9: source code MIT, finished program GPLv3; the full texts are in {app}\licenses
+LicenseFile=setup_license.txt
 OutputDir=..\dist
 OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}{#ArchTag}-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico

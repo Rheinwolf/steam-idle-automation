@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Samo dok igre rade",
       "rgb_when_window": "Samo dok je ovaj prozor naprijed"
     },
+    "risk": {
+      "risk_licences": "Licence",
+      "risk_not_valve": "Nije službeni proizvod tvrtke Valve. Steam je zaštitni znak tvrtke Valve Corporation.",
+      "risk_ok": "Pročitano",
+      "risk_rules": "Pravila Steama",
+      "risk_text": "Ništa dobro. Odjeljak 4 ugovora za Steam pretplatnike zabranjuje automatizirane programe i kao primjer navodi lažirano vrijeme igranja. Valve zato može ograničiti ili zatvoriti račun, i bez upozorenja. I pojedine igre mogu imati vlastita pravila. Zato program koristi samo s vlastitim računom i nikad s igrama koje imaju zaštitu protiv varanja: ondje može dovesti do zabrane. Otključavanje postignuća je prema zadanim postavkama isključeno.",
+      "risk_title": "Što Steam misli o tome"
+    },
     "room": {
       "ph_no_room": "Ovaj telefon ne smije vidjeti diskove.",
       "ph_room": "Tko vidi diskove i instalirane igre",

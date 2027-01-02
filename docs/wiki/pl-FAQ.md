@@ -3,7 +3,7 @@
 ## Pytania
 
 **Czy mogę dostać bana?**
-Dla Steam idle to to samo, co gra działająca w tle. VAC od Valve dotyczy oszukiwania w multiplayerze – dlatego gry z anty-cheatem są domyślnie wykluczone. Odblokowywanie osiągnięć może łamać zasady niektórych gier. Tylko z własnym kontem, na własne ryzyko.
+Tak, to możliwe. Punkt 4 [Umowy użytkownika Steam](https://store.steampowered.com/subscriber_agreement/) zabrania zautomatyzowanych programów i jako przykład podaje udawany czas gry. Valve może więc ograniczyć lub zamknąć konto, także bez ostrzeżenia. Poszczególne gry też mogą mieć własne zasady. Używaj więc programu tylko na **własnym** koncie i **nigdy z grami, które mają zabezpieczenie przed oszustwami**: tam może się to skończyć banem. Odblokowywanie osiągnięć jest domyślnie wyłączone.
 
 **Czy gra musi być zainstalowana?**
 Nie. Przydaje się tylko *jedna* zainstalowana gra, bo pożyczany jest jej `steam_api64.dll` – a od 0.7.3 nawet to nie jest potrzebne (`steamclient64.dll` od Steam).

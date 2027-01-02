@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Só enquanto há jogos rodando",
       "rgb_when_window": "Só enquanto esta janela está na frente"
     },
+    "risk": {
+      "risk_licences": "Licenças",
+      "risk_not_valve": "Não é um produto oficial da Valve. Steam é uma marca da Valve Corporation.",
+      "risk_ok": "Li e entendi",
+      "risk_rules": "Regras da Steam",
+      "risk_text": "Nada de bom. A seção 4 do Acordo de Assinatura do Steam proíbe programas automatizados e cita o tempo de jogo simulado como exemplo. Por isso a Valve pode restringir ou encerrar uma conta, mesmo sem aviso. Alguns jogos também têm regras próprias. Use o programa somente com a sua própria conta e nunca com jogos que têm proteção anti-cheat: nesses, pode dar banimento. O desbloqueio de conquistas vem desativado de fábrica.",
+      "risk_title": "O que a Steam acha disso"
+    },
     "room": {
       "ph_no_room": "Este celular não pode ver os discos.",
       "ph_room": "Quem vê os discos e os jogos instalados",

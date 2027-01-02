@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "packaging"))
 
 import languages  # noqa: E402 - the language files, packaging/languages.py
+import licences  # noqa: E402 - the licence texts, packaging/licences.py
 
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
@@ -56,7 +57,6 @@ GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
 PLAYTIME_NET = ROOT / "src" / "steam_idle" / "playtime_net.json"
 FONTS = ROOT / "fonts"
 RELAY_WORKER = ROOT / "src" / "steam_idle" / "relay_worker.js"
-QR_LICENSE = ROOT / "packaging" / "third_party" / "qrcodegen" / "LICENSE.md"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
@@ -175,8 +175,9 @@ def _pyinstaller_common(version: str, *, windowed: bool = True, all_languages: b
     # The manual (wiki, 35 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
-    # QR code of the phone remote; its licence text has to travel with it
-    cmd += ["--hidden-import", "qrcodegen", "--add-data", f"{QR_LICENSE}{os.pathsep}licenses/qrcodegen"]
+    cmd += ["--hidden-import", "qrcodegen"]  # QR code of the phone remote
+    # v4.1.9: the licence of every part has to travel with it (opened by steam_idle.licences)
+    cmd += ["--add-data", f"{licences.write(BUILD / 'licenses', version)}{os.pathsep}licenses"]
     # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
     cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     # Browser extension, unpacked into the user's folder by the settings page (read by steam_idle.browser_link)
@@ -224,7 +225,7 @@ def version_info_text(version: str, *, description: str, original_filename: str)
         ("FileDescription", description),
         ("FileVersion", version),
         ("InternalName", PRODUCT),
-        ("LegalCopyright", f"Copyright (c) {PUBLISHER} - MIT License - {REPO_URL}"),
+        ("LegalCopyright", f"Copyright (c) {PUBLISHER} - GPLv3, source code MIT - {REPO_URL}"),
         ("OriginalFilename", original_filename),
         ("ProductName", PRODUCT),
         ("ProductVersion", version),
@@ -354,16 +355,17 @@ def build_onedir(version: str, *, windowed: bool = True) -> Path:
         languages.put_into(DIST / "SteamIdleAutomation" / "languages", set(languages.codes()))
     if sys.platform == "win32":
         (DIST / "SteamIdleAutomation" / "steam-idle.cmd").write_bytes(STEAM_IDLE_CMD.encode("ascii"))
-    fonts_beside(DIST / "SteamIdleAutomation")
+    for folder in ("fonts", "licenses"):
+        beside(DIST / "SteamIdleAutomation", folder)
     return DIST / "SteamIdleAutomation"
 
 
-def fonts_beside(program: Path) -> None:
-    """v3.6.1: the folder "fonts" lies in plain sight next to the program, not in ``_internal``."""
-    inside, beside = program / "_internal" / "fonts", program / "fonts"
+def beside(program: Path, name: str) -> None:
+    """v3.6.1: the folder "fonts" lies in plain sight next to the program, not in ``_internal``; v4.1.9: "licenses" too."""
+    inside, target = program / "_internal" / name, program / name
     if inside.is_dir():
-        shutil.rmtree(beside, ignore_errors=True)
-        inside.replace(beside)
+        shutil.rmtree(target, ignore_errors=True)
+        inside.replace(target)
 
 
 def build_installer(version: str, require_iscc: bool = True) -> Path | None:

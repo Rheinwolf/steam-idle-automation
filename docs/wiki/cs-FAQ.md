@@ -3,7 +3,7 @@
 ## Otázky
 
 **Můžu dostat ban?**
-Samotné idlování je pro Steam totéž, jako když hra běží na pozadí. VAC od Valve je na podvádění ve hrách pro více hráčů – proto jsou hry s ochranou proti podvádění ve výchozím stavu vyloučené. Odemykání achievementů může porušovat pravidla jednotlivých her. Používejte ho jen s vlastním účtem a na vlastní riziko.
+Ano, může se to stát. Oddíl 4 [Smlouvy o užívání služby Steam](https://store.steampowered.com/subscriber_agreement/) automatické programy zakazuje a jako příklad uvádí předstíranou herní dobu. Valve proto může účet omezit nebo zrušit, i bez varování. Vlastní pravidla mohou mít i jednotlivé hry. Používejte proto program jen se **svým vlastním** účtem a **nikdy s hrami, které mají ochranu anti-cheat**: tam to může skončit banem. Odemykání achievementů je ve výchozím stavu vypnuté.
 
 **Musí být hra nainstalovaná?**
 Ne. Hodí se jen *jedna* nainstalovaná hra, protože si půjčujeme její `steam_api64.dll` – a ani ta už od 0.7.3 není potřeba (stačí vlastní `steamclient64.dll` Steamu).

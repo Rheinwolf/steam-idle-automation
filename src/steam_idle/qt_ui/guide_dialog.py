@@ -28,6 +28,7 @@ from .common import Radio, keep_ltr, mnemonic_safe, plain, tell
 from .part_ai import ConnectDialog
 from .part_pair import PairPart
 from .part_relay import RelayPart
+from .risk_dialog import open_risk
 from .settings_page import Row
 from .setup_rest import SetupRest
 from .tool_dialogs import show
@@ -485,31 +486,45 @@ def open_guide(win) -> GuideDialog:
 
 
 class _Waiting(QObject):
-    """Opens the assistant as soon as nothing else stands in the way, e.g. a question of the start."""
+    """Opens one of ``steps`` after the other, as soon as nothing else stands in the way, e.g. a question of the start.
 
-    def __init__(self, win) -> None:
+    The assistant gives up after a while. The notice about Steam's rules does not: with the autostart the window
+    may stay next to the clock for hours, and it is there when somebody opens it."""
+
+    def __init__(self, win, steps: tuple[Callable[[Any], Any], ...]) -> None:
         super().__init__(win)
-        self.win, self.left = win, 60
+        self.win, self.steps, self.left = win, list(steps), 60
+        self.busy = False       # the dialogs lie inside the window, so Qt does not know them as modal windows
         self.timer = QTimer(self, interval=700)
         self.timer.timeout.connect(self.look)
         self.timer.start()
 
     def look(self) -> None:
-        self.left -= 1
         win = self.win
-        if win.isVisible() and not win.isMinimized() and QApplication.activeModalWidget() is None:
-            open_guide(win)
-        elif self.left > 0:
+        if self.busy:
             return
-        self.timer.stop()
-        self.deleteLater()
+        if win.isVisible() and not win.isMinimized() and QApplication.activeModalWidget() is None:
+            dialog, self.left = self.steps.pop(0)(win), 60
+            if self.steps:
+                self.busy = True
+                dialog.finished.connect(self.go_on)
+        elif self.steps[0] is not open_risk:
+            self.left -= 1
+        if not self.steps or self.left <= 0:
+            self.timer.stop()
+            self.deleteLater()
+
+    def go_on(self, _code: int = 0) -> None:
+        self.busy = False
 
 
 def begin(win, argv: list[str]) -> None:
-    """At every start: the assistant for new users, or the points it left behind."""
+    """At every start: the notice about Steam's rules until it is confirmed, then the assistant for new users, or the points it left behind."""
     rest = _rest(win)
     quiet = autostart.started_by_autostart(argv) or "--after-update" in argv
-    if not quiet and sg.wanted(win.settings):
-        _Waiting(win)
-    elif not autostart.started_by_autostart(argv):
+    guide = not quiet and sg.wanted(win.settings)
+    steps = (*((open_risk,) if sg.risk_wanted(win.settings) else ()), *((open_guide,) if guide else ()))
+    if steps:
+        _Waiting(win, steps)
+    if not guide and not autostart.started_by_autostart(argv):
         QTimer.singleShot(1500, rest.show)

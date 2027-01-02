@@ -154,6 +154,31 @@ class SetupLanguagesTest(unittest.TestCase):
         self.assertIn("Pos('/SIALANGS=',", self.page)
 
 
+class RiskPageTest(unittest.TestCase):
+    """v4.1.9: what Steam thinks of the program is said before anything is installed."""
+
+    def test_both_setups_have_the_page_and_the_right_licence(self):
+        page = (PACK / "risk_page.isi").read_text(encoding="utf-8")
+        self.assertEqual(page.split("\n")[0], "[Setup]")           # included after [Code], see test_no_comment_is_read_as_code
+        self.assertLess(page.index("SiaInstallDir"), page.index("CreateOutputMsgPage"))    # an update does not ask
+        for name in ("update_mode.isi", "installer_combo.iss"):
+            text = (PACK / name).read_text(encoding="utf-8")
+            self.assertLess(text.index('#include "language_page.isi"'), text.index('#include "risk_page.isi"'))
+        for name in ("installer.iss", "installer_combo.iss"):
+            self.assertIn("\nLicenseFile=setup_license.txt\n", (PACK / name).read_text(encoding="utf-8"))
+        shown = (PACK / "setup_license.txt").read_text(encoding="utf-8")
+        self.assertIn("GPLv3", shown)
+        self.assertTrue(shown.endswith((ROOT / "LICENSE").read_text(encoding="utf-8").partition("\n\n")[2]))
+
+    def test_the_words_are_those_of_the_program(self):
+        texts = (PACK / "setup_texts.isi").read_text(encoding="utf-8-sig")
+        for code in languages.setup_codes():
+            risk = languages.load(code)["risk"]
+            for name, key in (("RiskTitle", "risk_title"), ("RiskText", "risk_text"), ("RiskNotValve", "risk_not_valve")):
+                self.assertNotIn("\n", risk[key])
+                self.assertIn(f"\n{languages.inno_name(code)}.{name}={risk[key].replace('%', '%%')}\n", texts)
+
+
 class SetupTextsTest(unittest.TestCase):
     """v3.6.3: both Setups speak every language of the program, not only offer it."""
 
@@ -165,7 +190,7 @@ class SetupTextsTest(unittest.TestCase):
         self.assertEqual([name for name, _ in names], [languages.inno_name(code) for code in languages.setup_codes()])
         self.assertEqual([name for name, more in names if not more], ["english"])
         asked = set()
-        for name in ("installer.iss", "installer_combo.iss", "update_mode.isi", "design.isi", "close_running.isi", "language_page.isi", "languages.isi"):
+        for name in ("installer.iss", "installer_combo.iss", "update_mode.isi", "design.isi", "close_running.isi", "language_page.isi", "languages.isi", "risk_page.isi"):
             script = (PACK / name).read_text(encoding="utf-8-sig")
             self.assertNotRegex(script, r"(?m)^(english|german)\.", name)
             asked |= set(re.findall(r"CustomMessage\('(\w+)'\)|\{cm:(\w+)", script))

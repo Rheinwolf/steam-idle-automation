@@ -3,7 +3,7 @@
 ## Vragen
 
 **Kan ik verbannen worden?**
-Voor Steam is idlen hetzelfde als een game die op de achtergrond draait. Valves VAC is gericht op valsspelen in multiplayer – daarom zijn anti-cheat-games standaard uitgesloten. Prestaties ontgrendelen kan tegen de regels van sommige games ingaan. Alleen met je eigen account, op eigen risico.
+Ja, dat kan gebeuren. Artikel 4 van de [Steam-abonneeovereenkomst](https://store.steampowered.com/subscriber_agreement/) verbiedt geautomatiseerde programma's en noemt voorgewende speeltijd als voorbeeld. Valve mag een account daarom beperken of sluiten, ook zonder waarschuwing. Ook losse games kunnen eigen regels hebben. Gebruik het programma dus alleen met **je eigen** account en **nooit met games die anti-cheatbeveiliging hebben**: daar kan het tot een ban leiden. Achievements ontgrendelen staat standaard uit.
 
 **Moet de game geïnstalleerd zijn?**
 Nee. Alleen *één* geïnstalleerde game is nuttig, omdat zijn `steam_api64.dll` wordt geleend – en zelfs dat is sinds 0.7.3 niet meer nodig (Steams eigen `steamclient64.dll`).

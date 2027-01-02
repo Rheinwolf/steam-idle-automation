@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Blots, so lang as Spelen loopt",
       "rgb_when_window": "Blots, so lang as dit Finster vörn is"
     },
+    "risk": {
+      "risk_licences": "Lizenzen",
+      "risk_not_valve": "Keen offiziell Produkt vun Valve. Steam is en Mark vun de Valve Corporation.",
+      "risk_ok": "Ik heff dat leest",
+      "risk_rules": "De Regeln vun Steam",
+      "risk_text": "Nix. De Nutzensverdrag vun Steam verbütt in Afsnitt 4 automaatsche Programmen un nöömt vörtüüschte Speeltied utdrücklich as Bispeel. Valve dröff en Konto dorüm inschränken oder dichtmaken, ok ahn Vörwohrschau. Ok enkelte Spelen köönt egen Regeln hebben. Bruuk dat Programm dorüm blots mit dien egen Konto un nienich mit Spelen, de en Anti-Cheat-Schutz hebbt: Dor kann dat en Sparr geven. Dat Freeschalten vun Achievements is af Wark utschalt.",
+      "risk_title": "Wat Steam dorvun höllt"
+    },
     "room": {
       "ph_no_room": "Dit Handy dröff de Loopwarken nich sehn.",
       "ph_room": "Well de Loopwarken un installeerten Spelen süht",

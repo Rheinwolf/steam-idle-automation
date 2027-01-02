@@ -3,7 +3,7 @@
 ## Preguntas
 
 **¿Me pueden banear?**
-Para Steam, el idle es lo mismo que un juego en segundo plano. El VAC de Valve va contra las trampas en multijugador – por eso los juegos con antitrampas están excluidos por defecto. Desbloquear logros puede incumplir las normas de algunos juegos. Solo con tu propia cuenta, bajo tu responsabilidad.
+Sí, puede pasar. La sección 4 del [Acuerdo de Suscriptor a Steam](https://store.steampowered.com/subscriber_agreement/) prohíbe los programas automatizados y pone el tiempo de juego simulado como ejemplo. Por eso Valve puede restringir o cerrar una cuenta, incluso sin aviso. Algunos juegos tienen además sus propias reglas. Usa el programa solo con **tu propia** cuenta y **nunca con juegos que tengan protección antitrampas**: ahí puede acabar en un baneo. Desbloquear logros viene desactivado de serie.
 
 **¿El juego tiene que estar instalado?**
 No. Solo es útil *un* juego instalado, porque se toma prestado su `steam_api64.dll` – e incluso eso ya no hace falta desde 0.7.3 (`steamclient64.dll` de Steam).

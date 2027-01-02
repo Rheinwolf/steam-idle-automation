@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Solo mientras hay juegos en marcha",
       "rgb_when_window": "Solo mientras esta ventana está delante"
     },
+    "risk": {
+      "risk_licences": "Licencias",
+      "risk_not_valve": "No es un producto oficial de Valve. Steam es una marca de Valve Corporation.",
+      "risk_ok": "Lo he leído",
+      "risk_rules": "Reglas de Steam",
+      "risk_text": "Nada bueno. La sección 4 del Acuerdo de Suscriptor a Steam prohíbe los programas automatizados y pone el tiempo de juego simulado como ejemplo. Por eso Valve puede restringir o cerrar una cuenta, incluso sin aviso. Algunos juegos tienen además sus propias reglas. Usa el programa solo con tu propia cuenta y nunca con juegos que tengan protección antitrampas: ahí puede acabar en un baneo. Desbloquear logros viene desactivado de serie.",
+      "risk_title": "Qué opina Steam"
+    },
     "room": {
       "ph_no_room": "Este móvil no puede ver las unidades.",
       "ph_room": "Quién ve las unidades y los juegos instalados",

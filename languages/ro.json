@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Doar cât timp rulează jocuri",
       "rgb_when_window": "Doar cât timp această fereastră este în față"
     },
+    "risk": {
+      "risk_licences": "Licențe",
+      "risk_not_valve": "Nu este un produs oficial Valve. Steam este o marcă a Valve Corporation.",
+      "risk_ok": "Am citit",
+      "risk_rules": "Regulile Steam",
+      "risk_text": "Nimic bun. Secțiunea 4 din Acordul de abonare Steam interzice programele automate și dă ca exemplu timpul de joc falsificat. Valve poate deci să restricționeze sau să închidă un cont, chiar și fără avertisment. Și unele jocuri pot avea propriile reguli. Așa că folosește programul doar cu propriul tău cont și niciodată cu jocuri care au protecție antitrișare: acolo poate duce la blocare. Deblocarea realizărilor este oprită implicit.",
+      "risk_title": "Ce crede Steam despre asta"
+    },
     "room": {
       "ph_no_room": "Acest telefon nu are voie să vadă unitățile.",
       "ph_room": "Cine vede unitățile și jocurile instalate",

@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Chỉ khi có game đang chạy",
       "rgb_when_window": "Chỉ khi cửa sổ này ở phía trước"
     },
+    "risk": {
+      "risk_licences": "Giấy phép",
+      "risk_not_valve": "Không phải sản phẩm chính thức của Valve. Steam là nhãn hiệu của Valve Corporation.",
+      "risk_ok": "Tôi đã đọc",
+      "risk_rules": "Quy định của Steam",
+      "risk_text": "Không hay ho gì. Mục 4 của Thỏa thuận người đăng ký Steam cấm chương trình tự động và nêu giờ chơi giả làm ví dụ. Vì vậy Valve có thể hạn chế hoặc đóng tài khoản, kể cả không báo trước. Từng game cũng có thể có quy định riêng. Do đó chỉ dùng chương trình với tài khoản của chính bạn và không bao giờ dùng với game có bảo vệ chống gian lận: ở đó có thể bị cấm. Việc mở khóa thành tựu được tắt sẵn.",
+      "risk_title": "Steam nghĩ gì"
+    },
     "room": {
       "ph_no_room": "Điện thoại này không được xem các ổ đĩa.",
       "ph_room": "Ai được xem các ổ đĩa và game đã cài",

@@ -3,7 +3,7 @@
 ## Sorular
 
 **Ban yiyebilir miyim?**
-Idle, Steam için arka planda çalışan bir oyunla aynı şeydir. Valve'ın VAC'ı çok oyunculu oyunlarda hile içindir – bu yüzden hile korumalı oyunlar varsayılan olarak hariç tutulur. Başarımların kilidini açmak bazı oyunların kurallarını çiğneyebilir. Yalnızca kendi hesabınızla, kendi sorumluluğunuzda kullanın.
+Evet, bu olabilir. [Steam Abonelik Sözleşmesi](https://store.steampowered.com/subscriber_agreement/) 4. bölümde otomatik programları yasaklar ve sahte oynama süresini örnek olarak verir. Bu yüzden Valve bir hesabı uyarmadan bile kısıtlayabilir veya kapatabilir. Tek tek oyunların da kendi kuralları olabilir. Programı yalnızca **kendi** hesabınla kullan ve **hile koruması olan oyunlarla asla kullanma**: orada yasaklanmaya yol açabilir. Başarım açma başlangıçta kapalıdır.
 
 **Oyunun kurulu olması gerekir mi?**
 Hayır. Yalnızca *bir* kurulu oyun işe yarar, çünkü onun `steam_api64.dll` dosyası ödünç alınır – 0.7.3'den beri bu bile gerekmez (Steam'in kendi `steamclient64.dll` dosyası).

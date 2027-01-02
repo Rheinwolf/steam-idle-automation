@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Tylko gdy działają gry",
       "rgb_when_window": "Tylko gdy to okno jest na wierzchu"
     },
+    "risk": {
+      "risk_licences": "Licencje",
+      "risk_not_valve": "To nie jest oficjalny produkt Valve. Steam jest znakiem towarowym Valve Corporation.",
+      "risk_ok": "Przeczytane",
+      "risk_rules": "Zasady Steam",
+      "risk_text": "Nic dobrego. Punkt 4 Umowy użytkownika Steam zabrania zautomatyzowanych programów i jako przykład podaje udawany czas gry. Valve może więc ograniczyć lub zamknąć konto, także bez ostrzeżenia. Poszczególne gry też mogą mieć własne zasady. Używaj więc programu tylko na własnym koncie i nigdy z grami, które mają zabezpieczenie przed oszustwami: tam może się to skończyć banem. Odblokowywanie osiągnięć jest domyślnie wyłączone.",
+      "risk_title": "Co na to Steam"
+    },
     "room": {
       "ph_no_room": "Ten telefon nie może widzieć dysków.",
       "ph_room": "Kto widzi dyski i zainstalowane gry",

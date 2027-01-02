@@ -3,7 +3,7 @@
 ## Pertanyaan
 
 **Apa saya boleh kena ban?**
-Idle itu sendiri sama dengan yang dilihat Steam apabila sebuah permainan berjalan di latar belakang. VAC milik Valve ditujukan untuk penipuan dalam permainan berbilang pemain – kerana itu permainan dengan anti-cheat dikecualikan secara lalai. Membuka pencapaian boleh melanggar peraturan permainan tertentu. Guna hanya dengan akaun anda sendiri, dengan risiko sendiri.
+Ya, itu boleh berlaku. Bahagian 4 [Perjanjian Pelanggan Steam](https://store.steampowered.com/subscriber_agreement/) melarang program automatik dan menyebut masa bermain palsu sebagai contoh. Oleh itu Valve boleh mengehadkan atau menutup akaun, malah tanpa amaran. Sesetengah permainan juga mempunyai peraturannya sendiri. Jadi gunakan program ini hanya dengan akaun anda **sendiri** dan **jangan sekali-kali dengan permainan yang mempunyai perlindungan anti-cheat**: di sana anda boleh disekat. Pembukaan pencapaian dimatikan secara lalai.
 
 **Apa permainannya perlu dipasang?**
 Tidak. Hanya *satu* permainan dipasang yang berguna, kerana `steam_api64.dll` miliknya dipinjam – dan itu pun tidak diperlukan lagi sejak 0.7.3 (`steamclient64.dll` milik Steam sendiri).

@@ -3,7 +3,7 @@
 ## Câu hỏi
 
 **Tôi có thể bị cấm không?**
-Bản thân việc treo game cũng giống hệt những gì Steam thấy khi một game chạy nền. VAC của Valve dành cho gian lận trong game nhiều người chơi – vì vậy game có chống gian lận mặc định bị loại trừ. Mở khóa thành tựu có thể vi phạm quy định của từng game. Chỉ dùng với tài khoản của chính bạn, và bạn tự chịu rủi ro.
+Có, điều đó có thể xảy ra. Mục 4 của [Thỏa thuận người đăng ký Steam](https://store.steampowered.com/subscriber_agreement/) cấm chương trình tự động và nêu giờ chơi giả làm ví dụ. Vì vậy Valve có thể hạn chế hoặc đóng tài khoản, kể cả không báo trước. Từng game cũng có thể có quy định riêng. Do đó chỉ dùng chương trình với tài khoản **của chính bạn** và **không bao giờ dùng với game có bảo vệ chống gian lận**: ở đó có thể bị cấm. Việc mở khóa thành tựu được tắt sẵn.
 
 **Có phải cài game không?**
 Không. Chỉ *một* game đã cài là có ích, vì `steam_api64.dll` của nó được mượn – và từ 0.7.3 thì cả điều đó cũng không cần nữa (`steamclient64.dll` của chính Steam).

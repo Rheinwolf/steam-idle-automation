@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Nume, solang Spiel laufed",
       "rgb_when_window": "Nume, solang das Fänschter vorne isch"
     },
+    "risk": {
+      "risk_licences": "Lizänze",
+      "risk_not_valve": "Keis offiziells Produkt vo Valve. Steam isch e Marke vo de Valve Corporation.",
+      "risk_ok": "Ich ha das gläse",
+      "risk_rules": "D Regle vo Steam",
+      "risk_text": "Nüüt. De Nutzigsvertrag vo Steam verbüütet im Abschnitt 4 automatischi Programm und nännt vortüüschti Spielziit usdrücklich als Biispiel. Valve darf es Konto drum iischränke oder zuemache, au ohni Vorwarnig. Au einzelni Spiel chönd eigeti Regle ha. Bruuch s Programm drum nume mit dim eigete Konto und nie mit Spiel, wo en Anti-Cheat-Schutz händ: Det chas e Sperri gäh. S Freischalte vo Achievements isch ab Werk usgschaltet.",
+      "risk_title": "Was Steam devo haltet"
+    },
     "room": {
       "ph_no_room": "Das Handy dörf d Laufwärch nöd gsee.",
       "ph_room": "Wer d Laufwärch und installierte Spiel gseht",

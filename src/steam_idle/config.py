@@ -763,6 +763,7 @@ class Settings:
     setup_live_wait_minutes: int = 10     # v1.7.3: longest wait for that Setup, 1-60 (setup_live.WAIT_RANGE)
     setup_show: str = "first"             # v2.9.1: setup assistant: "first" start only · "always" · "never" (setup_guide)
     setup_seen: int = 0                   # v2.9.1: edition of the assistant that was closed last (0 = never seen)
+    risk_seen: int = 0                    # v4.1.9: edition of the notice about Steam's rules that was confirmed (0 = never)
     setup_todo: list[str] = field(default_factory=list)   # v2.9.1: what it leaves for afterwards (setup_guide.TODO)
     setup_folder: str = ""                # v2.9.1: where the caches shall move to, "" = the standard folder
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)

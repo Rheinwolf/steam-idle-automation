@@ -40,6 +40,7 @@ class VersionInfoTests(unittest.TestCase):
         self.assertIn("StringStruct('FileVersion', '1.1.5')", text)
         self.assertIn("StringStruct('OriginalFilename', 'X.exe')", text)
         self.assertIn("filevers=(1, 1, 5, 0)", text)
+        self.assertIn("GPLv3, source code MIT", text)
 
     def test_text_is_valid_python_for_pyinstaller(self):
         # PyInstaller eval()s the file with its versioninfo classes; mimic that.

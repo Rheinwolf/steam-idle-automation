@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Kun mens spil kører",
       "rgb_when_window": "Kun mens dette vindue er forrest"
     },
+    "risk": {
+      "risk_licences": "Licenser",
+      "risk_not_valve": "Ikke et officielt produkt fra Valve. Steam er et varemærke tilhørende Valve Corporation.",
+      "risk_ok": "Jeg har læst det",
+      "risk_rules": "Steams regler",
+      "risk_text": "Intet godt. Afsnit 4 i Steam-abonnentaftalen forbyder automatiserede programmer og nævner forfalsket spilletid som eksempel. Valve kan derfor begrænse eller lukke en konto, også uden varsel. Enkelte spil kan desuden have deres egne regler. Brug derfor kun programmet med din egen konto og aldrig med spil, der har anti-cheat-beskyttelse: Dér kan det føre til en udelukkelse. Oplåsning af præstationer er slået fra som standard.",
+      "risk_title": "Hvad Steam synes om det"
+    },
     "room": {
       "ph_no_room": "Denne telefon må ikke se drevene.",
       "ph_room": "Hvem der ser drevene og de installerede spil",

@@ -3,7 +3,7 @@
 ## Spørsmål
 
 **Kan jeg bli utestengt?**
-Selve idlingen er det samme som Steam ser når et spill kjører i bakgrunnen. Valves VAC er mot juks i flerspillerspill – derfor er spill med antijuks utelukket som standard. Å låse opp prestasjoner kan bryte reglene i enkelte spill. Bruk det bare med din egen konto, på egen risiko.
+Ja, det kan skje. Avsnitt 4 i [Steams abonnementsavtale](https://store.steampowered.com/subscriber_agreement/) forbyr automatiserte programmer og nevner forfalsket spilletid som eksempel. Valve kan derfor begrense eller stenge en konto, også uten advarsel. Enkelte spill kan dessuten ha egne regler. Bruk derfor programmet bare med **din egen** konto og **aldri med spill som har antijuksbeskyttelse**: der kan det føre til utestengelse. Opplåsing av prestasjoner er slått av som standard.
 
 **Må spillet være installert?**
 Nei. Bare *ett* installert spill er nyttig, fordi dets `steam_api64.dll` lånes – og selv det trengs ikke lenger siden 0.7.3 (Steams egen `steamclient64.dll`).

@@ -3,7 +3,7 @@
 ## Questions
 
 **Can I get banned?**
-Idling itself is the same thing Steam sees when a game runs in the background. Valve's VAC is for cheating in multiplayer games – that's why anti-cheat games are excluded by default. Unlocking achievements may break the rules of single games. Use it only with your own account, at your own risk.
+Yes, that can happen. Section 4 of the [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/) forbids automated programs and names faked playtime as an example. Valve may therefore restrict or close an account, even without a warning. Single games can have rules of their own, too. So use the program only with **your own** account and **never with games that have anti-cheat protection**: there it can lead to a ban. Unlocking achievements is switched off by default.
 
 **Does the game have to be installed?**
 No. Only *one* installed game is useful, because its `steam_api64.dll` is borrowed – and even that isn't needed any more since 0.7.3 (Steam's own `steamclient64.dll`).

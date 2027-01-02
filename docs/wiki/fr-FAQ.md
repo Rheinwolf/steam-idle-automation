@@ -3,7 +3,7 @@
 ## Questions
 
 **Puis-je être banni ?**
-L'idle, pour Steam, est la même chose qu'un jeu tournant en arrière-plan. Le VAC de Valve vise la triche en multijoueur – c'est pourquoi les jeux anti-triche sont exclus par défaut. Débloquer des succès peut enfreindre les règles de certains jeux. Uniquement avec votre propre compte, à vos risques.
+Oui, cela peut arriver. La section 4 de l'[accord de souscription Steam](https://store.steampowered.com/subscriber_agreement/) interdit les programmes automatisés et cite le temps de jeu simulé comme exemple. Valve peut donc restreindre ou fermer un compte, même sans avertissement. Certains jeux ont aussi leurs propres règles. N'utilisez donc le programme qu'avec **votre propre** compte et **jamais avec des jeux protégés par un anti-triche** : cela peut y mener à un bannissement. Le déblocage des succès est désactivé par défaut.
 
 **Le jeu doit-il être installé ?**
 Non. Un *seul* jeu installé est utile, car son `steam_api64.dll` est emprunté – et même cela n'est plus nécessaire depuis 0.7.3 (le `steamclient64.dll` de Steam).

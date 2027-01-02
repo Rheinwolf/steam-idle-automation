@@ -3,7 +3,7 @@
 ## Spørgsmål
 
 **Kan jeg blive udelukket?**
-Selve idlingen er det samme, som Steam ser, når et spil kører i baggrunden. Valves VAC er til snyd i multiplayerspil – derfor er spil med anti-cheat udelukket som standard. At låse præstationer op kan være i strid med enkelte spils regler. Brug det kun med din egen konto og på eget ansvar.
+Ja, det kan ske. Afsnit 4 i [Steam-abonnentaftalen](https://store.steampowered.com/subscriber_agreement/) forbyder automatiserede programmer og nævner forfalsket spilletid som eksempel. Valve kan derfor begrænse eller lukke en konto, også uden varsel. Enkelte spil kan desuden have deres egne regler. Brug derfor kun programmet med **din egen** konto og **aldrig med spil, der har anti-cheat-beskyttelse**: Dér kan det føre til en udelukkelse. Oplåsning af præstationer er slået fra som standard.
 
 **Skal spillet være installeret?**
 Nej. Kun *ét* installeret spil er nyttigt, fordi dets `steam_api64.dll` lånes – og selv det er ikke nødvendigt siden 0.7.3 (Steams egen `steamclient64.dll`).

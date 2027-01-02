@@ -3,7 +3,7 @@
 ## Frågor
 
 **Kan jag bli avstängd?**
-Själva idlandet är samma sak som Steam ser när ett spel körs i bakgrunden. Valves VAC gäller fusk i flerspelarspel – därför är spel med fuskskydd undantagna som standard. Att låsa upp prestationer kan bryta mot enskilda spels regler. Använd det bara med ditt eget konto, på egen risk.
+Ja, det kan hända. Avsnitt 4 i [Steams abonnentavtal](https://store.steampowered.com/subscriber_agreement/) förbjuder automatiserade program och nämner fejkad speltid som exempel. Valve kan därför begränsa eller stänga ett konto, även utan förvarning. Enskilda spel kan dessutom ha egna regler. Använd alltså programmet bara med **ditt eget** konto och **aldrig med spel som har fuskskydd**: där kan det leda till avstängning. Upplåsning av prestationer är avstängd från början.
 
 **Måste spelet vara installerat?**
 Nej. Bara *ett* installerat spel är till nytta, eftersom dess `steam_api64.dll` lånas – och inte ens det behövs längre sedan 0.7.3 (Steams egen `steamclient64.dll`).

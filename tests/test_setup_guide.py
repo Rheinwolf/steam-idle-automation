@@ -78,6 +78,15 @@ class WhoSeesItTest(unittest.TestCase):
         cfg.save_settings(s, self.file)
         self.assertFalse(sg.wanted(cfg.load_settings(self.file), {}))
 
+    def test_everybody_gets_the_notice_about_the_rules_once(self):
+        self.file.write_text(json.dumps({"language": "de", "hours_per_game": 5, "setup_seen": 1, "risk_seen": "x"}), "utf-8")
+        s = cfg.load_settings(self.file)
+        self.assertTrue(sg.risk_wanted(s, {}))
+        self.assertFalse(sg.risk_wanted(s, {sg.OFF_SWITCH: "1"}))
+        s.risk_seen = sg.RISK_EDITION
+        cfg.save_settings(s, self.file)
+        self.assertFalse(sg.risk_wanted(cfg.load_settings(self.file), {}))
+
     def test_somebody_who_knows_the_program_is_left_alone(self):
         self.file.write_text(json.dumps({"language": "de", "hours_per_game": 5}), "utf-8")
         s = cfg.load_settings(self.file)

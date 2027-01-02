@@ -34,7 +34,7 @@ class GuideTest(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         os.environ.pop(sg.OFF_SWITCH, None)
-        self.s = Settings(language="en")
+        self.s = Settings(language="en", risk_seen=sg.RISK_EDITION)
         self.win = qw.MainWindow(self.s, Translator("en"))
         self.win.resize(1100, 760)
         self.win.show()
@@ -197,6 +197,90 @@ class GuideTest(unittest.TestCase):
         self.win.open_settings("program")
         self.win.settings_page.group_page("program").parts()["setup_guide"]._open()
         self.assertIsNotNone(self.win.guide)
+
+    # -- v4.1.9: what Steam thinks of the program
+    def risk(self, *argv):
+        self.gd.begin(self.win, list(argv))
+        return self.notice(1.5)
+
+    def notice(self, seconds=0.0):
+        from steam_idle.qt_ui.risk_dialog import RiskDialog
+        find = lambda: next((d for d in self.win.findChildren(RiskDialog) if d.isVisible()), None)  # noqa: E731
+        self.pump(seconds, find)
+        return find()
+
+    def test_the_notice_comes_first_and_then_the_assistant(self):
+        self.s.risk_seen = 0
+        dialog = self.risk()
+        self.assertEqual((dialog.title.text(), self.win.guide), (self.win.t("risk_title"), None))
+        with mock.patch("webbrowser.open") as browser:
+            dialog.cancelButton.click()
+        browser.assert_called_once_with(sg.RULES_PAGE)
+        self.pump(2)
+        self.assertTrue(dialog.isVisible() and self.win.guide is None)      # looking at the rules is not yet an answer
+        dialog.yesButton.click()
+        self.pump(3, lambda: self.win.guide is not None)
+        self.assertEqual(self.s.risk_seen, sg.RISK_EDITION)
+        self.assertIsNotNone(self.win.guide)
+
+    def test_esc_is_not_an_answer(self):
+        self.s.risk_seen, self.s.setup_seen = 0, sg.EDITION
+        dialog = self.risk()
+        dialog.reject()
+        self.pump(0.5)
+        self.assertEqual(self.s.risk_seen, 0)
+
+    def test_people_who_have_the_program_see_it_after_the_update(self):
+        self.s.risk_seen, self.s.setup_seen = 0, sg.EDITION
+        self.risk("--after-update", "1").yesButton.click()
+        self.pump(0.5)
+        self.assertEqual((self.s.risk_seen, self.win.guide), (sg.RISK_EDITION, None))
+        self.assertIsNone(self.risk())
+
+    def test_next_to_the_clock_it_waits_for_the_window(self):
+        self.s.risk_seen = 0
+        self.win.hide()
+        waiting = self.gd._Waiting(self.win, (self.gd.open_risk,))
+        for _ in range(200):
+            waiting.look()
+        self.assertEqual(len(waiting.steps), 1)
+        self.win.show()
+        self.pump()
+        waiting.look()
+        self.assertEqual(waiting.steps, [])
+        self.notice().reject()
+        self.pump(0.3)
+
+    def test_the_notice_fits_in_every_language(self):
+        from steam_idle.qt_ui.risk_dialog import RiskDialog
+        self.win.resize(900, 600)
+        for lang in TEXTS:
+            self.s.language = lang
+            dialog = RiskDialog(self.win)
+            self.assertNotIn("risk_", dialog.title.text() + dialog.text.text() + dialog.mark.text() + dialog.yesButton.text())
+            dialog.show()
+            self.pump()
+            self.assertLessEqual(dialog.widget.height(), self.win.height(), lang)
+            self.assertGreaterEqual(dialog.text.height(), dialog.text.heightForWidth(dialog.text.width()), lang)
+            for button in (dialog.yesButton, dialog.cancelButton):
+                self.assertGreaterEqual(button.width(), button.fontMetrics().horizontalAdvance(button.text()), (lang, button.text()))
+            dialog.close()
+            dialog.deleteLater()
+        self.s.language = "en"
+
+    def test_the_settings_show_notice_and_licences(self):
+        from steam_idle.qt_ui import risk_dialog
+        self.win.open_settings("program")
+        part = self.win.settings_page.group_page("program").parts()["risk"]
+        part._open()
+        self.notice().reject()
+        with mock.patch("webbrowser.open") as browser, mock.patch.object(risk_dialog, "open_path") as folder:
+            part._licences()
+            browser.assert_called_once_with(risk_dialog.licences.PAGE)
+            with mock.patch.object(risk_dialog.licences, "folder", return_value="here"):
+                part._licences()
+            folder.assert_called_once_with("here")
+        self.pump(0.3)
 
     # -- afterwards
     def test_leftovers_one_after_the_other(self):

@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Yalnızca oyunlar çalışırken",
       "rgb_when_window": "Yalnızca bu pencere öndeyken"
     },
+    "risk": {
+      "risk_licences": "Lisanslar",
+      "risk_not_valve": "Valve'ın resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır.",
+      "risk_ok": "Bunu okudum",
+      "risk_rules": "Steam'in kuralları",
+      "risk_text": "İyi bir şey değil. Steam Abonelik Sözleşmesi 4. bölümde otomatik programları yasaklar ve sahte oynama süresini örnek olarak verir. Bu yüzden Valve bir hesabı uyarmadan bile kısıtlayabilir veya kapatabilir. Tek tek oyunların da kendi kuralları olabilir. Programı yalnızca kendi hesabınla kullan ve hile koruması olan oyunlarla asla kullanma: orada yasaklanmaya yol açabilir. Başarım açma başlangıçta kapalıdır.",
+      "risk_title": "Steam bu konuda ne düşünüyor"
+    },
     "room": {
       "ph_no_room": "Bu telefon sürücüleri göremez.",
       "ph_room": "Sürücüleri ve yüklü oyunları kim görür",

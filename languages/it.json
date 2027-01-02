@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Solo mentre sono in corso dei giochi",
       "rgb_when_window": "Solo quando questa finestra è in primo piano"
     },
+    "risk": {
+      "risk_licences": "Licenze",
+      "risk_not_valve": "Non è un prodotto ufficiale di Valve. Steam è un marchio di Valve Corporation.",
+      "risk_ok": "Ho letto",
+      "risk_rules": "Regole di Steam",
+      "risk_text": "Niente di buono. La sezione 4 del Contratto di sottoscrizione a Steam vieta i programmi automatizzati e cita come esempio il tempo di gioco simulato. Valve può quindi limitare o chiudere un account, anche senza preavviso. Anche singoli giochi possono avere regole proprie. Usa perciò il programma solo con il tuo account e mai con giochi che hanno una protezione anti-cheat: lì può portare a un ban. Lo sblocco degli achievement è disattivato di serie.",
+      "risk_title": "Che cosa ne pensa Steam"
+    },
     "room": {
       "ph_no_room": "Questo telefono non può vedere i dischi.",
       "ph_room": "Chi vede i dischi e i giochi installati",

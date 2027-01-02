@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Bara medan spel körs",
       "rgb_when_window": "Bara medan det här fönstret ligger överst"
     },
+    "risk": {
+      "risk_licences": "Licenser",
+      "risk_not_valve": "Ingen officiell produkt från Valve. Steam är ett varumärke som tillhör Valve Corporation.",
+      "risk_ok": "Jag har läst detta",
+      "risk_rules": "Steams regler",
+      "risk_text": "Inget gott. Avsnitt 4 i Steams abonnentavtal förbjuder automatiserade program och nämner fejkad speltid som exempel. Valve kan därför begränsa eller stänga ett konto, även utan förvarning. Enskilda spel kan dessutom ha egna regler. Använd alltså programmet bara med ditt eget konto och aldrig med spel som har fuskskydd: där kan det leda till avstängning. Upplåsning av prestationer är avstängd från början.",
+      "risk_title": "Vad Steam tycker om det"
+    },
     "room": {
       "ph_no_room": "Den här telefonen får inte se enheterna.",
       "ph_room": "Vem som ser enheterna och de installerade spelen",

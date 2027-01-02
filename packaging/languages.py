@@ -46,6 +46,9 @@ WINDOW = ROOT / "packaging" / "installer_ui" / "lib" / "languages.dart"
 # v3.6.3: the area "setup" speaks for both Setups: setup_win_* in the classic Windows wizard, setup_sh_* in the
 # terminal and in simple Linux dialogs, setup_mac_* in the README of the Mac image, everything else in the animated window
 SETUP_AREA = "setup"
+# v4.1.9: both Setups show the notice about Steam's rules, with the words of the program
+RISK_AREA = "risk"
+RISK_TEXTS = ("risk_title", "risk_text", "risk_not_valve", "risk_ok")
 SETUP_TEXTS = ROOT / "packaging" / "setup_texts.isi"
 WINDOW_TEXTS = ROOT / "packaging" / "installer_ui" / "lib" / "texts.dart"
 # The wizard's own sentences ("Welcome to the … Setup Wizard"). Inno Setup brings those languages along; for the
@@ -313,6 +316,9 @@ def setup_texts() -> str:
                 name = "".join(part.capitalize() for part in key.removeprefix("setup_win_").split("_"))
                 text = re.sub(r"\{a(\d)\}", r"%\1", text.replace("%", "%%")).replace("\n", "%n")
                 lines.append(f"{inno_name(code)}.{name}={text}")
+        for key in RISK_TEXTS[:3]:
+            name, text = "".join(part.capitalize() for part in key.split("_")), load(code)[RISK_AREA][key]
+            lines.append(f"{inno_name(code)}.{name}={text.replace('%', '%%')}")
     return "\n".join([*lines, ""])
 
 
@@ -339,6 +345,7 @@ def window_texts() -> str:
         lines.append(f"  {dart(code)}: {{")
         lines += [f"    {dart(key.removeprefix('setup_'))}: {dart(text)}," for key, text in load(code)[SETUP_AREA].items()
                   if not key.startswith(("setup_win_", "setup_sh_", "setup_mac_"))]
+        lines += [f"    {dart(key)}: {dart(load(code)[RISK_AREA][key])}," for key in RISK_TEXTS]
         lines.append("  },")
     return "\n".join([*lines, "};", ""])
 

@@ -3,7 +3,7 @@
 ## Kérdések
 
 **Kitilthatnak?**
-Maga a pörgetés ugyanaz, mint amit a Steam akkor lát, amikor egy játék a háttérben fut. A Valve VAC-ja a többjátékos csalásra való, ezért a csalásvédelmes játékok alapból ki vannak zárva. A teljesítmények feloldása megsértheti egyes játékok szabályait. Csak a saját fiókoddal, a saját felelősségedre használd.
+Igen, ez előfordulhat. A [Steam Előfizetői Szerződés](https://store.steampowered.com/subscriber_agreement/) 4. pontja tiltja az automatizált programokat, és példaként a megtévesztő játékidőt említi. A Valve ezért korlátozhat vagy megszüntethet egy fiókot, akár figyelmeztetés nélkül is. Egyes játékoknak saját szabályaik is lehetnek. A programot ezért csak a **saját** fiókoddal használd, és **soha ne csalásellenes védelemmel ellátott játékokkal**: ott kitiltás lehet a vége. A teljesítmények feloldása alapból ki van kapcsolva.
 
 **Telepítve kell lennie a játéknak?**
 Nem. Csak *egy* telepített játék hasznos, mert a `steam_api64.dll` fájlját kölcsönveszi, és a 0.7.3 óta már ez sem kell (a Steam saját `steamclient64.dll` fájlja).

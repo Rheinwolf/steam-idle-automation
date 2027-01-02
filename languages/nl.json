@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Alleen zolang er games draaien",
       "rgb_when_window": "Alleen zolang dit venster vooraan staat"
     },
+    "risk": {
+      "risk_licences": "Licenties",
+      "risk_not_valve": "Geen officieel product van Valve. Steam is een merk van Valve Corporation.",
+      "risk_ok": "Ik heb dit gelezen",
+      "risk_rules": "Regels van Steam",
+      "risk_text": "Niets goeds. Artikel 4 van de Steam-abonneeovereenkomst verbiedt geautomatiseerde programma's en noemt voorgewende speeltijd als voorbeeld. Valve mag een account daarom beperken of sluiten, ook zonder waarschuwing. Ook losse games kunnen eigen regels hebben. Gebruik het programma dus alleen met je eigen account en nooit met games die anti-cheatbeveiliging hebben: daar kan het tot een ban leiden. Achievements ontgrendelen staat standaard uit.",
+      "risk_title": "Wat Steam ervan vindt"
+    },
     "room": {
       "ph_no_room": "Deze telefoon mag de schijven niet zien.",
       "ph_room": "Wie de schijven en geïnstalleerde games ziet",

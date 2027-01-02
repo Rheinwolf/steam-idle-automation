@@ -379,6 +379,21 @@ class SetupGuide(Part):
         open_guide(self.win)
 
 
+class RiskPart(Part):
+    """v4.1.9: what Steam thinks of the program, and the licences of everything in it."""
+
+    def build(self) -> None:
+        self.row(self.button("risk_title", self._open, FIF.INFO), self.button("risk_licences", self._licences, FIF.CERTIFICATE))
+
+    def _open(self) -> None:
+        from .risk_dialog import open_risk
+        open_risk(self.win)
+
+    def _licences(self) -> None:
+        from .risk_dialog import open_licences
+        open_licences()
+
+
 class TrayIconPlace(Part):
     """Windows decides which icons are visible; the button opens the page where the user can change that."""
 
@@ -621,7 +636,7 @@ PARTS: dict[str, type[Part]] = {
     "store_pictures": StorePicturesPart, "packages": PackagesPart, "market": MarketPart, "market_history": MarketHistoryPart, "market_watch": MarketWatchPart,
     "cache_index": CacheIndex, "inventory_log": InventoryLogPart, "card_swap": CardSwapPart,
     "pace_friend": PaceFriend, "pace_templates": PaceTemplates, "ach_count": AchievementCount, "folders": FoldersPart, "done_lists": DoneLists,
-    "autostart": Autostart, "setup_guide": SetupGuide, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
+    "autostart": Autostart, "setup_guide": SetupGuide, "risk": RiskPart, "tray_icon": TrayIconPlace, "update_check": UpdateCheck, "update_permission": UpdatePermission, "steam_tools": SteamTools, "schedule": ScheduleRules, "other_device": OtherDevice,
     "remote": PairPart, "remote_code": CodePart, "ai": Ai, "ai_rules": AiRules, "browser": Browser, "browser_rules": BrowserRules, "cli": CommandLine, "cache_place": CachePlace, "cache_table": CacheTable,
     "catalog": CatalogPart, "profile_check": ProfileCheck, "catalog_stats": CatalogStatistics, "security": Security,
     "accounts": Accounts, "account_backups": AccountBackups, "events": SteamEvents, "friends": FriendHours, "card_buy": CardBuyPart, "card_watch": CardWatch, "invisible": InvisibleState, "hidden": HiddenGames, "friend_achievements": FriendAchievements, "game_night": GameNight, "giveaways": Giveaways, "releases": Releases, "perfect": Perfect, "paid": Paid, "wishes": Wishes, "level": SteamLevel, "steam_check": SteamCheck, "save_guard": SaveGuard, "shot_guard": ShotGuard, "room": Room, "diary": Diary, "trophies": Trophies, "pile": Pile, "downloads": Downloads, "gone": Gone, "addons": Addons, "launch": Launch, "players": Players, "cloud": Cloud, "mods": Mods, "jotter": Jotter, "companions": Companions, "shops": Shops, "news": GameNews, "milestones": Milestones, "tripwire": Tripwire, "net": Net, "net_history": NetHistoryPart, "net_ip": NetAddresses, "power": PowerState, "morning": MorningReport, "rgb": RgbDevices, "family": SteamFamily,

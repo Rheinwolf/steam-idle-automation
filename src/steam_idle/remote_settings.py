@@ -55,7 +55,7 @@ HERE_ONLY = {
     "account_backups": ("acc_open_backups",), "net_history": ("net_hist_clear",), "events": ("ev_run",), "releases": ("cal_export",), "news": ("gn_unhide",),
     "prices": ("itad_get_key", "price_import_csv"), "beat_times": ("igdb_get_key", "beat_import_csv"), "pace_friend": ("pace_check",),
     "rank_key": ("rk_key_btn",), "done_lists": ("reset",), "hidden": ("hide_title", "hide_back_all"), "rgb": ("rgb_search", "rgb_devices"), "tray_icon": ("tray_taskbar_btn",),
-    "setup_guide": ("sg_again",), "autostart": ("autostart",), "steam_tools": ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open"),
+    "setup_guide": ("sg_again",), "risk": ("risk_title", "risk_licences"), "autostart": ("autostart",), "steam_tools": ("cleanup_now_btn", "restart_steam_btn", "storage_win_open", "coll_open"),
     "update_check": ("check_updates_now_btn",), "schedule": ("schedule_rules", "schedule_presets", "schedule_per_mode"),
     "other_device": ("od_test",), "relay": ("rl_set_up",), "relay_tools": ("rl_remove",), "remote_code": ("remote_new_code", "remote_otp_password"),
     "tailscale": ("rl_ts_test",), "chat": ("ch_wipe",), "push": ("pp_new",), "ai": ("ai_wiz_title", "ai_new_key"), "ai_rules": ("ai_tools_title", "ai_test"),

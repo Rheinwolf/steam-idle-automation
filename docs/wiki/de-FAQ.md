@@ -3,7 +3,7 @@
 ## Fragen
 
 **Kann ich gebannt werden?**
-Idlen ist für Steam dasselbe wie ein Spiel, das im Hintergrund läuft. Valves VAC richtet sich gegen Cheaten in Multiplayer-Spielen – deshalb sind Anti-Cheat-Spiele standardmäßig ausgeschlossen. Achievements freischalten kann gegen die Regeln einzelner Spiele verstoßen. Nur mit deinem eigenen Konto, auf eigenes Risiko.
+Ja, das kann passieren. Der [Nutzungsvertrag von Steam](https://store.steampowered.com/subscriber_agreement/) verbietet in Abschnitt 4 automatisierte Programme und nennt vorgetäuschte Spielzeit ausdrücklich als Beispiel. Valve darf ein Konto deshalb einschränken oder schließen, auch ohne Vorwarnung. Auch einzelne Spiele können eigene Regeln haben. Benutze das Programm darum nur mit **deinem eigenen** Konto und **niemals mit Spielen, die einen Anti-Cheat-Schutz haben**: Dort kann es zu einer Sperre kommen. Das Freischalten von Achievements ist ab Werk ausgeschaltet.
 
 **Muss das Spiel installiert sein?**
 Nein. Nur *ein* installiertes Spiel ist nützlich, weil dessen `steam_api64.dll` ausgeliehen wird – und selbst das ist seit 0.7.3 nicht mehr nötig (Steams eigene `steamclient64.dll`).

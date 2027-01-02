@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Csak amíg játékok futnak",
       "rgb_when_window": "Csak amíg ez az ablak elöl van"
     },
+    "risk": {
+      "risk_licences": "Licencek",
+      "risk_not_valve": "Nem a Valve hivatalos terméke. A Steam a Valve Corporation védjegye.",
+      "risk_ok": "Elolvastam",
+      "risk_rules": "A Steam szabályai",
+      "risk_text": "Semmi jót. A Steam Előfizetői Szerződés 4. pontja tiltja az automatizált programokat, és példaként a megtévesztő játékidőt említi. A Valve ezért korlátozhat vagy megszüntethet egy fiókot, akár figyelmeztetés nélkül is. Egyes játékoknak saját szabályaik is lehetnek. A programot ezért csak a saját fiókoddal használd, és soha ne csalásellenes védelemmel ellátott játékokkal: ott kitiltás lehet a vége. A teljesítmények feloldása alapból ki van kapcsolva.",
+      "risk_title": "Mit szól hozzá a Steam"
+    },
     "room": {
       "ph_no_room": "Ez a telefon nem láthatja a meghajtókat.",
       "ph_room": "Ki láthatja a meghajtókat és a telepített játékokat",

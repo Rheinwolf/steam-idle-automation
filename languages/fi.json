@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Vain kun pelejä on käynnissä",
       "rgb_when_window": "Vain kun tämä ikkuna on etualalla"
     },
+    "risk": {
+      "risk_licences": "Lisenssit",
+      "risk_not_valve": "Ei Valven virallinen tuote. Steam on Valve Corporationin tavaramerkki.",
+      "risk_ok": "Olen lukenut tämän",
+      "risk_rules": "Steamin säännöt",
+      "risk_text": "Ei mitään hyvää. Steamin tilaajasopimuksen kohta 4 kieltää automatisoidut ohjelmat ja mainitsee väärennetyn peliajan esimerkkinä. Valve voi siis rajoittaa tiliä tai sulkea sen, jopa ilman varoitusta. Yksittäisillä peleillä voi lisäksi olla omia sääntöjään. Käytä ohjelmaa siksi vain omalla tililläsi ja älä koskaan peleissä, joissa on huijauksenesto: niissä se voi johtaa porttikieltoon. Saavutusten avaaminen on oletuksena pois käytöstä.",
+      "risk_title": "Mitä Steam siitä ajattelee"
+    },
     "room": {
       "ph_no_room": "Tämä puhelin ei saa nähdä asemia.",
       "ph_room": "Kuka näkee asemat ja asennetut pelit",

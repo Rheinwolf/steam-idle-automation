@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Bare mens spill kjører",
       "rgb_when_window": "Bare mens dette vinduet er fremst"
     },
+    "risk": {
+      "risk_licences": "Lisenser",
+      "risk_not_valve": "Ikke et offisielt produkt fra Valve. Steam er et varemerke som tilhører Valve Corporation.",
+      "risk_ok": "Jeg har lest dette",
+      "risk_rules": "Steams regler",
+      "risk_text": "Ikke noe godt. Avsnitt 4 i Steams abonnementsavtale forbyr automatiserte programmer og nevner forfalsket spilletid som eksempel. Valve kan derfor begrense eller stenge en konto, også uten advarsel. Enkelte spill kan dessuten ha egne regler. Bruk derfor programmet bare med din egen konto og aldri med spill som har antijuksbeskyttelse: der kan det føre til utestengelse. Opplåsing av prestasjoner er slått av som standard.",
+      "risk_title": "Hva Steam synes om det"
+    },
     "room": {
       "ph_no_room": "Denne telefonen får ikke se diskene.",
       "ph_room": "Hvem som ser diskene og de installerte spillene",

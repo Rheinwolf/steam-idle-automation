@@ -3,7 +3,7 @@
 ## Perguntas
 
 **Posso ser banido?**
-Para o Steam, idle é o mesmo que um jogo a correr em segundo plano. O VAC da Valve combate batota em multijogador – por isso jogos com anti-cheat ficam excluídos por predefinição. Desbloquear proezas pode quebrar regras de alguns jogos. Só com a sua própria conta, pela sua conta e risco.
+Sim, isso pode acontecer. A secção 4 do [Acordo de Subscrição do Steam](https://store.steampowered.com/subscriber_agreement/) proíbe programas automatizados e dá o tempo de jogo simulado como exemplo. Por isso, a Valve pode restringir ou encerrar uma conta, mesmo sem aviso. Alguns jogos têm ainda regras próprias. Use o programa apenas com **a sua própria** conta e **nunca com jogos que têm proteção anti-cheat**: nesses, pode ser banido. O desbloqueio de proezas vem desativado de fábrica.
 
 **O jogo precisa de estar instalado?**
 Não. Só *um* jogo instalado é útil, porque o `steam_api64.dll` dele é emprestado – e desde a 0.7.3 nem isso é necessário (`steamclient64.dll` do Steam).

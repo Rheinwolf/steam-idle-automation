@@ -6260,6 +6260,14 @@
       "rgb_when_games": "Seulement quand des jeux tournent",
       "rgb_when_window": "Seulement quand cette fenêtre est au premier plan"
     },
+    "risk": {
+      "risk_licences": "Licences",
+      "risk_not_valve": "Ce n'est pas un produit officiel de Valve. Steam est une marque de Valve Corporation.",
+      "risk_ok": "J'ai lu ceci",
+      "risk_rules": "Règles de Steam",
+      "risk_text": "Rien de bon. La section 4 de l'accord de souscription Steam interdit les programmes automatisés et cite le temps de jeu simulé comme exemple. Valve peut donc restreindre ou fermer un compte, même sans avertissement. Certains jeux ont aussi leurs propres règles. N'utilisez donc le programme qu'avec votre propre compte et jamais avec des jeux protégés par un anti-triche : cela peut y mener à un bannissement. Le déblocage des succès est désactivé par défaut.",
+      "risk_title": "Ce que Steam en pense"
+    },
     "room": {
       "ph_no_room": "Ce téléphone ne peut pas voir les disques.",
       "ph_room": "Qui voit les disques et les jeux installés",
