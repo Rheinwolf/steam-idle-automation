@@ -3,8 +3,10 @@ package io.github.rheinwolf.steamidle.remote
 import io.github.rheinwolf.steamidle.remote.ui.countryName
 import io.github.rheinwolf.steamidle.remote.ui.outageLine
 import io.github.rheinwolf.steamidle.remote.core.BuyBasket
+import io.github.rheinwolf.steamidle.remote.core.BuyGain
 import io.github.rheinwolf.steamidle.remote.core.BuyList
 import io.github.rheinwolf.steamidle.remote.core.BuyRound
+import io.github.rheinwolf.steamidle.remote.core.BuySteam
 import io.github.rheinwolf.steamidle.remote.core.BuySum
 import io.github.rheinwolf.steamidle.remote.core.Address
 import io.github.rheinwolf.steamidle.remote.core.Addresses
@@ -920,6 +922,15 @@ class CoreTest {
         assertTrue(listOf("x", ".", "-1", "1,234", "1.2.3", "10000,01").all { Wish.cents(it) == null })
         assertEquals(listOf(0, 50, null, null, null), listOf("", "50", "101", "-1", "x").map(Wish::percent))
         assertTrue(WishPage(JSONObject("{}")).items.isEmpty()); assertFalse(Me(JSONObject("""{"id":"a","role":"admin"}""")).wishes)
+    }
+
+    /** v4.0.1: what the list is for, what it brings, and the way to the next Steam level. An older PC says nothing of it. */
+    @Test fun whatMissingCardsBring() {
+        val p = BuyList(JSONObject("""{"goal":"set","order":"cheap","items":[{"key":"10","xp":100}],"gain":{"sets":3,"xp":300,"cost":60,"open":1,"short":2,"made":1,"made_xp":100,"cards":4,"games":2,"full":1,"full_xp":100},
+            "steam":{"level":57,"xp":17340,"next":58,"left":1460,"badges":15,"cost":null,"reaches":58}}"""))
+        assertEquals(listOf("set", "cheap"), listOf(p.goal, p.order)); assertEquals(100, p.items[0].xp)
+        assertEquals(BuyGain(3, 300, 60, 1, 2, 1, 100, 4, 2, 1, 100), p.gain); assertEquals(BuySteam(57, 17340, 58, 1460, 15, null, 58), p.steam)
+        val old = BuyList(JSONObject("{}")); assertEquals("", old.goal); assertNull(old.gain); assertNull(old.steam)
     }
 
     /** v3.2.7: missing cards. Unknown is not zero, and only Steam's own page for several items is ever opened. */

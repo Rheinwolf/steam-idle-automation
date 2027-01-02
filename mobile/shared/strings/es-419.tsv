@@ -793,6 +793,23 @@ buy_all_rest	Detenido. Con "%s" continúa.
 buy_state_soon	aún por leer
 buy_state_failed	sin respuesta de Steam
 buy_state_from	precio del %s
+buy_goal	Objetivo:
+buy_goal_hint	“Completar cada colección una vez” solo muestra lo que le falta a la próxima insignia, así la lista queda corta y barata. “Hasta el nivel de insignia elegido” cuenta las tarjetas de todos los niveles a la vez.
+buy_goal_set	completar cada colección una vez
+buy_goal_level	hasta el nivel de insignia elegido
+buy_order	Qué colecciones van primero:
+buy_order_fewest	menos tarjetas por conseguir
+buy_order_cheap	las más baratas
+buy_order_name	por nombre
+buy_gain_next	Próximo nivel de Steam %1$s: faltan %2$s XP. Insignias necesarias: %3$s, tarjetas por unos %4$s.
+buy_gain_next_open	Próximo nivel de Steam %1$s: faltan %2$s XP. Insignias necesarias: %3$s. Todavía no hay un precio completo para eso.
+buy_gain_all	Colecciones en total: %1$s. Todas juntas dan +%2$s XP por unos %3$s.
+buy_gain_reach	Con eso llegas al nivel %s.
+buy_gain_open	Todavía sin precio: %s.
+buy_gain_short	Con una tarjeta que nadie vende ahora: %s.
+buy_gain_made	Ya completas: %1$s. Esas insignias dan +%2$s XP sin comprar nada.
+buy_gain_drops	Tarjetas que aún pueden salir gratis: %1$s. Juegos que las dan: %2$s.
+buy_gain_full	Con suerte se completan estas colecciones: %1$s (+%2$s XP).
 buy_err_login	La comunidad de Steam no ve tu sesión. Vuelve a iniciar sesión en la pestaña Paquetes gratis.
 buy_err_limit	Steam dice: demasiadas solicitudes. Inténtalo más tarde.
 buy_err_offline	Sin conexión con Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam dice: demasiadas solicitudes. Espero %s min y sigo.
 buy_loading	Preguntando a Steam …
 buy_level	Nivel
 buy_foil	Tarjeta reflectante
+buy_order_played	primero los más jugados
 fc_title	Comparar con amigos
 fc_view_friends	Amigos
 fc_view_games	Juego por juego

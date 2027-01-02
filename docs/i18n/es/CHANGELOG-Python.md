@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.1] – 2027-01-02
+
+### Nuevo – Comprar los cromos que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam
+- **Primero, terminar lo empezado:** la lista muestra ahora solo lo que le falta a la próxima insignia de cada colección, así que 22 cromos por colección se quedan en unos pocos. El cálculo hasta el nivel de insignia elegido está a un toque.
+- **Ordena como quieras:** menos cromos que faltan, más baratos, más jugados o por nombre, ahora también en el móvil.
+- **Lo que aporta:** la página dice cuántas insignias, y más o menos cuánto dinero, pide el próximo nivel de Steam, y cuántos XP dan juntas todas las colecciones abiertas. Las colecciones completas y los cromos que aún caen gratis se cuentan aparte.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Nuevo – Nudo vivo en la vista general

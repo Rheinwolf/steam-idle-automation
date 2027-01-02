@@ -355,6 +355,7 @@ class Engine(BoomMixin, RankMixin):
             lambda: self.settings, lambda: self.t, self.card_buy, log=self.log, post=self.post, changed=lambda: self._emit("level", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("level", *note),
             name=lambda appid: self.save_guard.tools.namer()(appid), blocked=lambda: getattr(self, "account_busy", False))
+        self.card_buy.level = self.level        # v4.0.1: the list of missing cards says what it does for the level
         self.steam_check = CheckDesk(
             lambda: self.settings, lambda: self.t, log=self.log, post=self.post, changed=lambda: self._emit("steam_check", None),
             desktop=lambda *note: self._emit("event_note", note), phone=self._release_phone, out=lambda *note: self.outlets.send("steam", *note),

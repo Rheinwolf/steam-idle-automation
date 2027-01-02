@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.1] – 2027-01-02
+
+### Adicionado – Comprar cartas que faltam: terminar os conjuntos começados e ver o que isso rende para o nível do Steam
+- **Primeiro, terminar o que foi começado:** a lista mostra agora apenas o que falta à próxima medalha de cada conjunto, por isso 22 cartas por conjunto passam a uma mão-cheia. A conta até ao nível de medalha escolhido fica a um toque.
+- **Ordenar à sua maneira:** menos cartas em falta, mais baratos, mais jogados ou por nome, agora também no telemóvel.
+- **O que isso rende:** a página diz quantas medalhas, e mais ou menos quanto dinheiro, exige o próximo nível do Steam, e quantos XP dão juntos todos os conjuntos abertos. Os conjuntos completos e as cartas que ainda podem cair de graça são contados à parte.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Adicionado – Nó vivo na vista geral

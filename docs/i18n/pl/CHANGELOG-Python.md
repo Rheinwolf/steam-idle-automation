@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.1] – 2027-01-02
+
+### Nowość – Kup brakujące karty: dokończ zaczęte zestawy i zobacz, co to daje dla poziomu Steam
+- **Najpierw dokończyć to, co zaczęte:** lista pokazuje teraz tylko to, czego brakuje do następnej odznaki każdego zestawu, więc z 22 kart na zestaw robi się garść. Obliczenie do wybranego poziomu odznaki jest o jedno dotknięcie dalej.
+- **Sortowanie po twojemu:** najmniej brakujących kart, najtańsze, najczęściej grane albo według nazwy, teraz także w telefonie.
+- **Co to daje:** strona mówi, ilu odznak i mniej więcej ilu pieniędzy wymaga następny poziom Steam oraz ile XP dają razem wszystkie otwarte zestawy. Kompletne zestawy i karty, które mogą jeszcze wypaść za darmo, są liczone osobno.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Nowość – Żywy węzeł na przeglądzie

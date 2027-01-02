@@ -793,6 +793,23 @@ buy_all_rest	Arrêté. « %s » relance la lecture.
 buy_state_soon	pas encore lu
 buy_state_failed	pas de réponse de Steam
 buy_state_from	prix du %s
+buy_goal	Objectif :
+buy_goal_hint	« Finir chaque série une fois » ne montre que ce qui manque au prochain badge d'une série : la liste reste courte et peu chère. « Jusqu'au niveau de badge choisi » compte d'un coup les cartes de tous les niveaux.
+buy_goal_set	finir chaque série une fois
+buy_goal_level	jusqu'au niveau de badge choisi
+buy_order	Quelles séries d'abord :
+buy_order_fewest	le moins de cartes manquantes
+buy_order_cheap	les moins chères
+buy_order_name	par nom
+buy_gain_next	Prochain niveau Steam %1$s : encore %2$s XP. Badges nécessaires : %3$s, cartes pour environ %4$s.
+buy_gain_next_open	Prochain niveau Steam %1$s : encore %2$s XP. Badges nécessaires : %3$s. Il n'y a pas encore de prix complet pour cela.
+buy_gain_all	Séries au total : %1$s. Toutes ensemble, elles rapportent +%2$s XP pour environ %3$s.
+buy_gain_reach	Cela mène au niveau %s.
+buy_gain_open	Encore sans prix : %s.
+buy_gain_short	Avec une carte que personne ne vend en ce moment : %s.
+buy_gain_made	Déjà complètes : %1$s. Ces badges rapportent +%2$s XP sans rien acheter.
+buy_gain_drops	Cartes qui peuvent encore tomber gratuitement : %1$s. Jeux qui les donnent : %2$s.
+buy_gain_full	Avec de la chance, elles complètent ce nombre de séries : %1$s (+%2$s XP).
 buy_err_login	La communauté Steam ne voit pas ta connexion. Reconnecte-toi dans l'onglet Packs gratuits.
 buy_err_limit	Steam signale : trop de requêtes. Réessaie plus tard.
 buy_err_offline	Pas de connexion à Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam signale : trop de requêtes. Attente de %s min, puis reprise.
 buy_loading	Interrogation de Steam …
 buy_level	Niveau
 buy_foil	Carte brillante
+buy_order_played	plus joués d'abord
 fc_title	Comparer avec les amis
 fc_view_friends	Amis
 fc_view_games	Jeu par jeu

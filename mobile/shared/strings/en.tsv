@@ -793,6 +793,23 @@ buy_all_rest	Stopped. "%s" goes on.
 buy_state_soon	still to be read
 buy_state_failed	no answer from Steam
 buy_state_from	price of %s
+buy_goal	Goal:
+buy_goal_hint	"Finish each set once" only shows what the next badge of a set still lacks, so the list stays short and cheap. "Up to the chosen badge level" counts the cards for all levels at once.
+buy_goal_set	finish each set once
+buy_goal_level	up to the chosen badge level
+buy_order	Which sets come first:
+buy_order_fewest	fewest missing cards
+buy_order_cheap	cheapest
+buy_order_name	by name
+buy_gain_next	Next Steam level %1$s: %2$s XP to go. Badges needed: %3$s, cards for about %4$s.
+buy_gain_next_open	Next Steam level %1$s: %2$s XP to go. Badges needed: %3$s. There is no full price for that yet.
+buy_gain_all	Sets in total: %1$s. All of them together give +%2$s XP for about %3$s.
+buy_gain_reach	That takes you to level %s.
+buy_gain_open	Still without a price: %s.
+buy_gain_short	With a card nobody is selling right now: %s.
+buy_gain_made	Complete already: %1$s. Making these badges gives +%2$s XP without buying anything.
+buy_gain_drops	Cards that can still drop for free: %1$s. Games that drop them: %2$s.
+buy_gain_full	With luck they complete this many sets: %1$s (+%2$s XP).
 buy_err_login	Steam Community does not see your login. Log in again in the Free Packages tab.
 buy_err_limit	Steam says: too many requests. Please try again later.
 buy_err_offline	No connection to Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam says: too many requests. Waiting %s min, then it goes on.
 buy_loading	Asking Steam …
 buy_level	Level
 buy_foil	Foil card
+buy_order_played	most played first
 fc_title	Compare with friends
 fc_view_friends	Friends
 fc_view_games	Game by game

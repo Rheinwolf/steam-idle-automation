@@ -52,7 +52,7 @@ class RoundTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.addCleanup(cache_store.close_all)
         self.path, self.steam, self.now = Path(tmp.name) / cb.DOC_FILE, Many(25), 1_000_000.0
-        self.s = cfg.Settings(buy_pause=1)
+        self.s = cfg.Settings(buy_pause=1, buy_goal="level")
         self.desk = self.open()
 
     def open(self) -> cb.Desk:
@@ -83,6 +83,13 @@ class RoundTests(unittest.TestCase):
 
     def test_nobody_who_never_opened_the_list_is_asked_for(self):
         self.assertEqual((self.go()["state"], self.steam.asked), (cr.NEVER, []))
+
+    def test_it_reads_all_levels_also_when_the_list_only_finishes_sets(self):
+        self.s.buy_goal = "set"
+        self.badges()
+        self.assertEqual(self.info()["left"], 12)
+        self.assertEqual((self.go()["done"], len(self.desk.rows())), (25, 25))
+        self.assertTrue(all(r.ready for r in self.desk.rows(goal="level")))
 
     def test_every_set_gets_its_price_and_not_only_ten(self):
         self.badges()

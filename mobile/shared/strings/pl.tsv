@@ -793,6 +793,23 @@ buy_all_rest	Zatrzymano. „%s” wznawia wczytywanie.
 buy_state_soon	jeszcze do wczytania
 buy_state_failed	brak odpowiedzi od Steam
 buy_state_from	cena z %s
+buy_goal	Cel:
+buy_goal_hint	„Ukończ każdy zestaw raz” pokazuje tylko to, czego brakuje do następnej odznaki zestawu, więc lista jest krótka i tania. „Do wybranego poziomu odznaki” liczy od razu karty na wszystkie poziomy.
+buy_goal_set	ukończ każdy zestaw raz
+buy_goal_level	do wybranego poziomu odznaki
+buy_order	Które zestawy najpierw:
+buy_order_fewest	najmniej brakujących kart
+buy_order_cheap	najtańsze
+buy_order_name	według nazwy
+buy_gain_next	Następny poziom Steam %1$s: jeszcze %2$s XP. Potrzebne odznaki: %3$s, karty za około %4$s.
+buy_gain_next_open	Następny poziom Steam %1$s: jeszcze %2$s XP. Potrzebne odznaki: %3$s. Pełna cena nie jest jeszcze znana.
+buy_gain_all	Zestawy łącznie: %1$s. Wszystkie razem dają +%2$s XP za około %3$s.
+buy_gain_reach	To daje poziom %s.
+buy_gain_open	Jeszcze bez ceny: %s.
+buy_gain_short	Z kartą, której nikt teraz nie sprzedaje: %s.
+buy_gain_made	Już kompletne: %1$s. Te odznaki dają +%2$s XP bez kupowania.
+buy_gain_drops	Karty, które mogą jeszcze wypaść za darmo: %1$s. Gry, z których wypadają: %2$s.
+buy_gain_full	Przy odrobinie szczęścia uzupełnią tyle zestawów: %1$s (+%2$s XP).
 buy_err_login	Społeczność Steam nie widzi twojego logowania. Zaloguj się ponownie na karcie Darmowe pakiety.
 buy_err_limit	Steam zgłasza: zbyt wiele zapytań. Spróbuj później.
 buy_err_offline	Brak połączenia ze Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam zgłasza: zbyt wiele zapytań. Czekam %s min, potem kontynuuj�
 buy_loading	Pytam Steam …
 buy_level	Poziom
 buy_foil	Karta foliowana
+buy_order_played	najpierw najdłużej grane
 fc_title	Porównaj ze znajomymi
 fc_view_friends	Znajomi
 fc_view_games	Gra po grze

@@ -970,6 +970,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `swap_hours` | 12 | Schimbă cartonașe – Cartonașele prietenilor contează ca actuale atâtea ore (2.6.5) |
 | `swap_people` | [] | Schimbă cartonașe – Adaugă persoană (2.6.5) |
 | `swap_hidden` | [] | Schimbă cartonașe – Nu întreba niciodată această persoană (2.6.5) |
+| `buy_goal` | `set` | Cumpără cartonașele lipsă – Țintă: `set` = termină fiecare set o dată / `level` = până la nivelul de insignă ales (4.0.1) |
 | `buy_level` | 5 | Cumpără cartonașele lipsă – Strânge cartonașe până la acest nivel de insignă [1–5] (3.2.7) |
 | `buy_foil` | oprit | Cumpără cartonașele lipsă – Și insigne înfoliate (scumpe) (3.2.7) |
 | `buy_min_have` | 1 | Cumpără cartonașele lipsă – Doar seturi cu cel puțin atâtea cartonașe diferite (0 = și seturi neîncepute) [0–20] (3.2.7) |

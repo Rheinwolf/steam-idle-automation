@@ -339,6 +339,9 @@ Pictograma rotiță din aplicație: **Ecran de pornire** – automat (direct la 
 - **Toate, nu doar primele zece:** PC-ul citește acum treptat prețurile tuturor seturilor potrivite, fie că telefonul este deschis sau nu. Întreabă Steam destul de încet, așa că o listă lungă durează câteva ore. După o repornire continuă de unde a rămas. (3.9.8)
 - **Un preț vechi rămâne vizibil, cu data lui:** înainte dispărea după șase ore și devenea din nou „preț necunoscut”. Coșul tot nu este umplut niciodată după prețuri vechi; PC-ul întreabă mai întâi din nou Steam. (3.9.8)
 - **Vezi cât a ajuns:** PC-ul și telefonul arată, de exemplu, „120 din 507” și spun de ce lipsește încă un preț. (3.9.8)
+- **Întâi ce este deja început:** lista arată acum doar ce îi lipsește următoarei insigne din fiecare set, așa că din 22 de cartonașe pe set rămân doar câteva. Calculul până la nivelul de insignă ales este la o atingere distanță. (4.0.1)
+- **Sortează cum vrei:** cele mai puține cartonașe lipsă, cele mai ieftine, cele mai jucate sau după nume, acum și pe telefon. (4.0.1)
+- **Ce aduce:** pagina spune câte insigne și cam câți bani cere următorul nivel Steam și câte XP dau împreună toate seturile deschise. Seturile complete și cartonașele care mai pot pica gratuit sunt numărate separat. (4.0.1)
 
 ## Invizibil pentru prieteni (3.2.9)
 

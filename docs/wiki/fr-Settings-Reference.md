@@ -970,6 +970,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `swap_hours` | 12 | Échanger des cartes – Les cartes des amis restent à jour pendant tant d'heures (2.6.5) |
 | `swap_people` | [] | Échanger des cartes – Ajouter une personne (2.6.5) |
 | `swap_hidden` | [] | Échanger des cartes – Ne jamais demander à cette personne (2.6.5) |
+| `buy_goal` | `set` | Acheter les cartes manquantes – Objectif: `set` = finir chaque série une fois / `level` = jusqu'au niveau de badge choisi (4.0.1) |
 | `buy_level` | 5 | Acheter les cartes manquantes – Réunir les cartes jusqu'à ce niveau de badge [1–5] (3.2.7) |
 | `buy_foil` | désactivé | Acheter les cartes manquantes – Aussi les badges brillants (chers) (3.2.7) |
 | `buy_min_have` | 1 | Acheter les cartes manquantes – Seulement les séries avec au moins ce nombre de cartes différentes (0 = aussi celles jamais commencées) [0–20] (3.2.7) |

@@ -2199,6 +2199,7 @@ GROUPS: tuple[Group, ...] = (
     Group("buy", "buy_title", "SHOPPING_CART", (
         Section(items=(
             Part("card_buy", ("buy_btn",)),
+            choice("buy_goal", (("set", "buy_goal_set"), ("level", "buy_goal_level")), hint="buy_goal_hint"),
             _buy("buy_level"),
             _buy("buy_min_have"),
             _buy("buy_min_hours", digits=1),

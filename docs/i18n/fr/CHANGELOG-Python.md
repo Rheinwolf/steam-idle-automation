@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.1] – 2027-01-02
+
+### Nouveau – Acheter les cartes manquantes : terminer les séries commencées et voir ce que cela apporte au niveau Steam
+- **Terminer d’abord ce qui est commencé :** la liste ne montre plus que ce qui manque au prochain badge de chaque série. De 22 cartes par série, il n’en reste qu’une poignée. Le calcul jusqu’au niveau de badge choisi reste à portée d’un geste.
+- **Trier à votre façon :** le moins de cartes manquantes, le moins cher, le plus joué ou par nom, maintenant aussi sur le téléphone.
+- **Ce que cela apporte :** la page indique combien de badges, et environ combien d’argent, demande le prochain niveau Steam, et combien d’XP donnent toutes les séries ouvertes ensemble. Les séries complètes et les cartes encore gratuites sont comptées à part.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Nouveau – Nœud vivant dans la vue d’ensemble

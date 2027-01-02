@@ -793,6 +793,23 @@ buy_all_rest	已停止。按「%s」繼續。
 buy_state_soon	尚待讀取
 buy_state_failed	Steam 沒有回答
 buy_state_from	%s 的價格
+buy_goal	目標：
+buy_goal_hint	「每套各完成一次」只顯示該套組下一枚徽章還缺什麼，清單更短也更便宜。「直到所選徽章等級」會一次算出所有等級需要的卡片。
+buy_goal_set	每套各完成一次
+buy_goal_level	直到所選徽章等級
+buy_order	優先選擇的套組：
+buy_order_fewest	缺少的卡片最少
+buy_order_cheap	最便宜
+buy_order_name	依名稱
+buy_gain_next	下一個 Steam 等級 %1$s：還差 %2$s XP。需要徽章：%3$s，卡片約 %4$s。
+buy_gain_next_open	下一個 Steam 等級 %1$s：還差 %2$s XP。需要徽章：%3$s。目前還沒有完整的價格。
+buy_gain_all	套組總數：%1$s。全部完成可得 +%2$s XP，約需 %3$s。
+buy_gain_reach	完成後為 %s 級。
+buy_gain_open	尚無價格：%s。
+buy_gain_short	含有目前無人出售的卡片：%s。
+buy_gain_made	已經集齊：%1$s。合成這些徽章可得 +%2$s XP，無需購買。
+buy_gain_drops	仍可免費掉落的卡片：%1$s。會掉落的遊戲：%2$s。
+buy_gain_full	運氣好的話可集齊的套組：%1$s（+%2$s XP）。
 buy_err_login	Steam 社群未辨識你的登入。請在「免費套件」分頁重新登入。
 buy_err_limit	Steam 提示：請求過多。請稍後再試。
 buy_err_offline	無法連線到 Steam。
@@ -803,6 +820,7 @@ buy_waiting	Steam 提示：請求過多。等待 %s 分鐘後繼續。
 buy_loading	正在詢問 Steam …
 buy_level	等級
 buy_foil	閃亮卡片
+buy_order_played	遊玩最多的優先
 fc_title	與好友比較
 fc_view_friends	好友
 fc_view_games	逐款遊戲

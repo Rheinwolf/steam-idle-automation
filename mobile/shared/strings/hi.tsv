@@ -793,6 +793,23 @@ buy_all_rest	रोका गया। "%s" से आगे बढ़ेगा�
 buy_state_soon	अभी पढ़ना बाक़ी
 buy_state_failed	Steam से जवाब नहीं मिला
 buy_state_from	%s का दाम
+buy_goal	लक्ष्य:
+buy_goal_hint	“हर सेट एक बार पूरा करें” सिर्फ़ यह दिखाता है कि सेट के अगले बैज में क्या बाकी है, इसलिए सूची छोटी और सस्ती रहती है। “चुने हुए बैज लेवल तक” सभी लेवल के कार्ड एक साथ गिनता है।
+buy_goal_set	हर सेट एक बार पूरा करें
+buy_goal_level	चुने हुए बैज लेवल तक
+buy_order	कौन से सेट पहले:
+buy_order_fewest	सबसे कम कार्ड बाक़ी
+buy_order_cheap	सबसे सस्ते
+buy_order_name	नाम के अनुसार
+buy_gain_next	अगला Steam लेवल %1$s: %2$s XP बाकी। ज़रूरी बैज: %3$s, कार्ड लगभग %4$s के।
+buy_gain_next_open	अगला Steam लेवल %1$s: %2$s XP बाकी। ज़रूरी बैज: %3$s। इसकी पूरी कीमत अभी पता नहीं है।
+buy_gain_all	कुल सेट: %1$s। सब मिलाकर +%2$s XP, लगभग %3$s में।
+buy_gain_reach	इससे लेवल %s होगा।
+buy_gain_open	अभी बिना कीमत के: %s।
+buy_gain_short	ऐसे कार्ड वाले, जो अभी कोई नहीं बेच रहा: %s।
+buy_gain_made	पहले से पूरे: %1$s। ये बैज बिना कुछ खरीदे +%2$s XP देते हैं।
+buy_gain_drops	कार्ड जो अब भी मुफ़्त मिल सकते हैं: %1$s। उन्हें देने वाले गेम: %2$s।
+buy_gain_full	किस्मत अच्छी रही तो इतने सेट पूरे होंगे: %1$s (+%2$s XP)।
 buy_err_login	Steam समुदाय को आपका लॉगिन नहीं दिखता। मुफ़्त पैकेज टैब में फिर से लॉगिन करें।
 buy_err_limit	Steam कहता है: बहुत अधिक अनुरोध। कृपया बाद में कोशिश करें।
 buy_err_offline	Steam से कनेक्शन नहीं है।
@@ -803,6 +820,7 @@ buy_waiting	Steam कहता है: बहुत अधिक अनुरो
 buy_loading	Steam से पूछा जा रहा है …
 buy_level	स्तर
 buy_foil	फ़ॉइल कार्ड
+buy_order_played	सबसे अधिक खेले गए पहले
 fc_title	दोस्तों से तुलना
 fc_view_friends	दोस्त
 fc_view_games	गेम के अनुसार

@@ -970,6 +970,7 @@ Num ecrã largo a página de Definições mostra os seus grupos em até três co
 | `swap_hours` | 12 | Trocar cartas – As cartas dos amigos valem como atuais por tantas horas (2.6.5) |
 | `swap_people` | [] | Trocar cartas – Adicionar pessoa (2.6.5) |
 | `swap_hidden` | [] | Trocar cartas – Nunca perguntar a esta pessoa (2.6.5) |
+| `buy_goal` | `set` | Comprar cartas que faltam – Objetivo: `set` = completar cada conjunto uma vez / `level` = até ao nível de medalha escolhido (4.0.1) |
 | `buy_level` | 5 | Comprar cartas que faltam – Juntar cartas até este nível de medalha [1–5] (3.2.7) |
 | `buy_foil` | desligado | Comprar cartas que faltam – Também medalhas brilhantes (caras) (3.2.7) |
 | `buy_min_have` | 1 | Comprar cartas que faltam – Só conjuntos com pelo menos esta quantidade de cartas diferentes (0 = também os nunca iniciados) [0–20] (3.2.7) |

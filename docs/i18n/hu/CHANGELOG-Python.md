@@ -4,6 +4,14 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.1] – 2027-01-02
+
+### Hozzáadva – Hiányzó kártyák megvétele: fejezd be a megkezdett szetteket, és nézd meg, mit ad a Steam-szintedhez
+- **Előbb az, ami már elkezdődött:** a lista most csak azt mutatja, ami az egyes szettek következő kitűzőjéhez hiányzik, így a szettenkénti 22 kártyából egy maréknyi marad. A választott kitűzőszintig tartó számítás egy koppintásra van.
+- **Rendezés kedved szerint:** legkevesebb hiányzó kártya, legolcsóbb, legtöbbet játszott vagy név szerint, most már a telefonon is.
+- **Mit hoz:** az oldal megmondja, hány kitűző és nagyjából mennyi pénz kell a következő Steam-szinthez, és hány XP-t ad együtt az összes nyitott szett. A teljes szetteket és a még ingyen eshető kártyákat külön számolja.
+- **Tesztek:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Hozzáadva – Élő csomó az áttekintésen

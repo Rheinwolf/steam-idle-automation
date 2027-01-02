@@ -408,3 +408,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.9.8 | Compra le carte mancanti: il PC legge i prezzi di tutti i set | ✅ |
 | 3.9.9 | Una sola attività in tempo reale per PC sull’iPhone | ✅ |
 | 4.0.0 | Un nodo vivo nella panoramica e una nuova icona | ✅ |
+| 4.0.1 | Compra le carte mancanti: completare i set iniziati e vedere quanto valgono per il livello di Steam | ✅ |

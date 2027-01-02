@@ -970,6 +970,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `swap_hours` | 12 | Cambiar tarjetas – Las tarjetas de amigos valen como actuales tantas horas (2.6.5) |
 | `swap_people` | [] | Cambiar tarjetas – Añadir persona (2.6.5) |
 | `swap_hidden` | [] | Cambiar tarjetas – No preguntar nunca a esta persona (2.6.5) |
+| `buy_goal` | `set` | Comprar las tarjetas que faltan – Objetivo: `set` = completar cada colección una vez / `level` = hasta el nivel de insignia elegido (4.0.1) |
 | `buy_level` | 5 | Comprar las tarjetas que faltan – Reunir tarjetas hasta este nivel de insignia [1–5] (3.2.7) |
 | `buy_foil` | desactivado | Comprar las tarjetas que faltan – También insignias brillantes (caras) (3.2.7) |
 | `buy_min_have` | 1 | Comprar las tarjetas que faltan – Solo colecciones con al menos esta cantidad de tarjetas distintas (0 = también las no empezadas) [0–20] (3.2.7) |

@@ -4,6 +4,14 @@
 
 Telefonappen deler versionsnummer med pc-programmerne og bygges på ny til hver udgivelse. En version, der mangler her, indeholder ingen ændringer af appen.
 
+## [4.0.1] – 2027-01-02
+
+### Tilføjet – Køb manglende kort: gør påbegyndte sæt færdige, og se, hvad det giver til dit Steam-niveau
+- **Hvad det giver:** siden siger, hvor mange emblemer og cirka hvor mange penge det næste Steam-niveau kræver, og hvor mange XP alle åbne sæt giver tilsammen. Komplette sæt og kort, der stadig kan falde gratis, tælles for sig.
+- **Først det, der er påbegyndt:** listen viser nu kun, hvad der mangler til det næste emblem i hvert sæt, så 22 kort pr. sæt bliver til en håndfuld. Beregningen op til det valgte emblemniveau er ét tryk væk.
+- **Sortér, som du vil:** færrest manglende kort, billigst, mest spillet eller efter navn, nu også på telefonen.
+- **Test:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

@@ -339,6 +339,9 @@ Rataskuvake sovelluksessa: **Aloitusnäyttö** – automaattinen (suoraan tietok
 - **Kaikkien, ei vain kymmenen ensimmäisen:** tietokone lukee nyt vähitellen kaikkien sopivien sarjojen hinnat, oli puhelin auki tai ei. Se kysyy Steamilta riittävän hitaasti, joten pitkä luettelo kestää muutaman tunnin. Uudelleenkäynnistyksen jälkeen se jatkaa siitä, mihin jäi. (3.9.8)
 - **Vanha hinta pysyy näkyvissä päivämäärän kanssa:** aiemmin se katosi kuuden tunnin jälkeen ja oli taas ”hinta ei tiedossa”. Ostoskoria ei edelleenkään koskaan täytetä vanhojen hintojen mukaan, vaan tietokone kysyy ensin Steamilta uudelleen. (3.9.8)
 - **Näet, kuinka pitkällä ollaan:** tietokone ja puhelin näyttävät esimerkiksi ”120/507” ja kertovat, miksi jokin hinta vielä puuttuu. (3.9.8)
+- **Ensin aloitetut valmiiksi:** lista näyttää nyt vain sen, mitä kunkin sarjan seuraavasta merkistä puuttuu, joten 22 kortista sarjaa kohti jää kourallinen. Laskelma valittuun merkkitasoon asti on yhden napautuksen päässä. (4.0.1)
+- **Järjestä mielesi mukaan:** vähiten puuttuvia kortteja, halvimmat, eniten pelatut tai nimen mukaan, nyt myös puhelimessa. (4.0.1)
+- **Mitä siitä saa:** sivu kertoo, montako merkkiä ja suunnilleen paljonko rahaa seuraava Steam-taso vaatii ja montako XP:tä kaikki avoimet sarjat antavat yhteensä. Valmiit sarjat ja kortit, joita voi vielä saada ilmaiseksi, lasketaan erikseen. (4.0.1)
 
 ## Näkymätön kavereille (3.2.9)
 

@@ -793,6 +793,23 @@ buy_all_rest	Fermato. Con «%s» si riprende.
 buy_state_soon	ancora da leggere
 buy_state_failed	nessuna risposta da Steam
 buy_state_from	prezzo del %s
+buy_goal	Obiettivo:
+buy_goal_hint	«Completa ogni set una volta» mostra solo ciò che manca alla prossima medaglia di un set, così l'elenco resta breve ed economico. «Fino al livello di medaglia scelto» conta in una volta le carte di tutti i livelli.
+buy_goal_set	completa ogni set una volta
+buy_goal_level	fino al livello di medaglia scelto
+buy_order	Quali set per primi:
+buy_order_fewest	meno carte mancanti
+buy_order_cheap	più economici
+buy_order_name	per nome
+buy_gain_next	Prossimo livello di Steam %1$s: ancora %2$s XP. Medaglie necessarie: %3$s, carte per circa %4$s.
+buy_gain_next_open	Prossimo livello di Steam %1$s: ancora %2$s XP. Medaglie necessarie: %3$s. Non c'è ancora un prezzo completo.
+buy_gain_all	Set in totale: %1$s. Tutti insieme danno +%2$s XP per circa %3$s.
+buy_gain_reach	Così arrivi al livello %s.
+buy_gain_open	Ancora senza prezzo: %s.
+buy_gain_short	Con una carta che ora nessuno vende: %s.
+buy_gain_made	Già completi: %1$s. Queste medaglie danno +%2$s XP senza comprare nulla.
+buy_gain_drops	Carte che possono ancora arrivare gratis: %1$s. Giochi che le danno: %2$s.
+buy_gain_full	Con un po' di fortuna si completano questi set: %1$s (+%2$s XP).
 buy_err_login	La Comunità di Steam non vede il tuo accesso. Accedi di nuovo nella scheda Pacchetti gratuiti.
 buy_err_limit	Steam dice: troppe richieste. Riprova più tardi.
 buy_err_offline	Nessuna connessione a Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam dice: troppe richieste. Attendo %s min, poi continuo.
 buy_loading	Chiedo a Steam …
 buy_level	Livello
 buy_foil	Carta foil
+buy_order_played	prima i più giocati
 fc_title	Confronta con gli amici
 fc_view_friends	Amici
 fc_view_games	Gioco per gioco

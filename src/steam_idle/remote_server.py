@@ -1261,7 +1261,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 # v3.2.7: missing trading cards; the seat has its own lock, Steam is asked on a thread of its own
                 control = ph.may(who.role, ph.CONTROL)
                 if method == "GET":
-                    ask = {k: q(k)[:200] for k in ("q", "offset", "limit", "key", "open")}
+                    ask = {k: q(k)[:200] for k in ("q", "offset", "limit", "key", "open", "goal", "order")}
+                    ask["xp"] = "1" if server.may_level(who) else ""        # v4.0.1: the own level has a right of its own
                     self._json(200, bridge.remote_buy().answer(ask if control else {**ask, "open": ""}))
                     return
                 if not control:

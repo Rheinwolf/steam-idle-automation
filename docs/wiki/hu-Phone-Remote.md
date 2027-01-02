@@ -339,6 +339,9 @@ Fogaskerék az alkalmazásban: **Kezdőképernyő**: automatikus (egyenesen a PC
 - **Mindet, nem csak az első tízet:** a PC mostantól apránként beolvassa az összes megfelelő szett árát, akár nyitva van a telefon, akár nem. Elég lassan kérdezi a Steamet, ezért egy hosszú lista néhány óráig tart. Újraindítás után ott folytatja, ahol abbahagyta. (3.9.8)
 - **A régi ár látható marad, dátummal:** korábban hat óra után eltűnt, és újra „ismeretlen ár” lett belőle. A kosár továbbra sem telik meg soha régi árak alapján; a PC előbb újra megkérdezi a Steamet. (3.9.8)
 - **Látod, hol tart:** a PC és a telefon például ezt mutatja: „120 / 507”, és megmondja, miért hiányzik még egy ár. (3.9.8)
+- **Előbb az, ami már elkezdődött:** a lista most csak azt mutatja, ami az egyes szettek következő kitűzőjéhez hiányzik, így a szettenkénti 22 kártyából egy maréknyi marad. A választott kitűzőszintig tartó számítás egy koppintásra van. (4.0.1)
+- **Rendezés kedved szerint:** legkevesebb hiányzó kártya, legolcsóbb, legtöbbet játszott vagy név szerint, most már a telefonon is. (4.0.1)
+- **Mit hoz:** az oldal megmondja, hány kitűző és nagyjából mennyi pénz kell a következő Steam-szinthez, és hány XP-t ad együtt az összes nyitott szett. A teljes szetteket és a még ingyen eshető kártyákat külön számolja. (4.0.1)
 
 ## Láthatatlan a barátoknak (3.2.9)
 

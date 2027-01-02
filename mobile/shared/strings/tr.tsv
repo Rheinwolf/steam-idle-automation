@@ -793,6 +793,23 @@ buy_all_rest	Durduruldu. "%s" ile devam eder.
 buy_state_soon	daha okunacak
 buy_state_failed	Steam yanıt vermedi
 buy_state_from	fiyat tarihi: %s
+buy_goal	Hedef:
+buy_goal_hint	“Her seti bir kez tamamla” yalnızca setin sonraki rozeti için eksik olanları gösterir; liste kısa ve ucuz kalır. “Seçilen rozet seviyesine kadar” tüm seviyelerin kartlarını birden sayar.
+buy_goal_set	her seti bir kez tamamla
+buy_goal_level	seçilen rozet seviyesine kadar
+buy_order	Önce hangi setler:
+buy_order_fewest	en az eksik kart
+buy_order_cheap	en ucuz
+buy_order_name	ada göre
+buy_gain_next	Sonraki Steam seviyesi %1$s: %2$s XP kaldı. Gereken rozet: %3$s, kartlar yaklaşık %4$s.
+buy_gain_next_open	Sonraki Steam seviyesi %1$s: %2$s XP kaldı. Gereken rozet: %3$s. Bunun tam fiyatı henüz belli değil.
+buy_gain_all	Toplam set: %1$s. Hepsi birlikte yaklaşık %3$s karşılığında +%2$s XP verir.
+buy_gain_reach	Böylece seviye %s olursun.
+buy_gain_open	Henüz fiyatı yok: %s.
+buy_gain_short	Şu an kimsenin satmadığı bir kartı olan: %s.
+buy_gain_made	Zaten tamam: %1$s. Bu rozetler hiçbir şey almadan +%2$s XP verir.
+buy_gain_drops	Hâlâ ücretsiz düşebilecek kart: %1$s. Bunları düşüren oyun: %2$s.
+buy_gain_full	Şansın varsa tamamlanacak set: %1$s (+%2$s XP).
 buy_err_login	Steam Topluluğu oturumunu görmüyor. Ücretsiz Paketler sekmesinde yeniden giriş yap.
 buy_err_limit	Steam diyor ki: çok fazla istek. Lütfen daha sonra dene.
 buy_err_offline	Steam'e bağlantı yok.
@@ -803,6 +820,7 @@ buy_waiting	Steam diyor ki: çok fazla istek. %s dk bekleniyor, sonra devam edil
 buy_loading	Steam'e soruluyor …
 buy_level	Seviye
 buy_foil	Parlak kart
+buy_order_played	önce en çok oynananlar
 fc_title	Arkadaşlarla karşılaştır
 fc_view_friends	Arkadaşlar
 fc_view_games	Oyun oyun

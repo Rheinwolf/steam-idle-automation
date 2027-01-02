@@ -4,6 +4,14 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [4.0.1] – 2027-01-02
+
+### Tillagt – Köp kort som saknas: gör klart påbörjade set och se vad det ger för din Steam-nivå
+- **Först det som är påbörjat:** listan visar nu bara vad nästa märke i varje set saknar, så 22 kort per set blir en handfull. Uträkningen upp till vald märkesnivå är ett tryck bort.
+- **Sortera som du vill:** minst antal saknade kort, billigast, mest spelat eller efter namn, nu även i telefonen.
+- **Vad det ger:** sidan säger hur många märken, och ungefär hur mycket pengar, nästa Steam-nivå kräver och hur många XP alla öppna set ger tillsammans. Kompletta set och kort som fortfarande kan falla gratis räknas för sig.
+- **Tester:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Tillagt – Levande knut på översikten

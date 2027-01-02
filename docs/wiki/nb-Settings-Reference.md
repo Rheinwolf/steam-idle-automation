@@ -970,6 +970,7 @@ På en bred skjerm viser innstillingssiden gruppene sine i opptil tre kolonner: 
 | `swap_hours` | 12 | Bytt kort – Kortene til venner regnes som ferske i så mange timer (2.6.5) |
 | `swap_people` | [] | Bytt kort – Legg til person (2.6.5) |
 | `swap_hidden` | [] | Bytt kort – Spør aldri denne personen (2.6.5) |
+| `buy_goal` | `set` | Kjøp kort som mangler – Mål: `set` = fullfør hvert sett én gang / `level` = opp til valgt merkenivå (4.0.1) |
 | `buy_level` | 5 | Kjøp kort som mangler – Samle kort opp til dette merkenivået [1–5] (3.2.7) |
 | `buy_foil` | av | Kjøp kort som mangler – Også foliemerker (dyrt) (3.2.7) |
 | `buy_min_have` | 1 | Kjøp kort som mangler – Bare sett med minst så mange forskjellige kort (0 = også sett du aldri har begynt på) [0–20] (3.2.7) |

@@ -793,6 +793,23 @@ buy_all_rest	Stoppet. "%s" fortsætter.
 buy_state_soon	bliver læst endnu
 buy_state_failed	intet svar fra Steam
 buy_state_from	pris fra %s
+buy_goal	Mål:
+buy_goal_hint	»Gør hvert sæt færdigt én gang« viser kun, hvad sættets næste emblem mangler, så listen forbliver kort og billig. »Op til det valgte emblemniveau« tæller kortene til alle niveauer på én gang.
+buy_goal_set	gør hvert sæt færdigt én gang
+buy_goal_level	op til det valgte emblemniveau
+buy_order	Hvilke sæt der kommer først:
+buy_order_fewest	færrest manglende kort
+buy_order_cheap	billigste
+buy_order_name	efter navn
+buy_gain_next	Næste Steam-niveau %1$s: %2$s XP tilbage. Nødvendige emblemer: %3$s, kort for cirka %4$s.
+buy_gain_next_open	Næste Steam-niveau %1$s: %2$s XP tilbage. Nødvendige emblemer: %3$s. Der er ingen samlet pris for det endnu.
+buy_gain_all	Sæt i alt: %1$s. Alle tilsammen giver +%2$s XP for cirka %3$s.
+buy_gain_reach	Så når du niveau %s.
+buy_gain_open	Stadig uden pris: %s.
+buy_gain_short	Med et kort, som ingen sælger lige nu: %s.
+buy_gain_made	Allerede komplette: %1$s. De emblemer giver +%2$s XP uden at købe noget.
+buy_gain_drops	Kort, der stadig kan falde gratis: %1$s. Spil, der giver dem: %2$s.
+buy_gain_full	Med lidt held gør de så mange sæt færdige: %1$s (+%2$s XP).
 buy_err_login	Steam-fællesskabet kan ikke se dit login. Log på igen på fanen Gratispakker.
 buy_err_limit	Steam siger: for mange forespørgsler. Prøv igen senere.
 buy_err_offline	Ingen forbindelse til Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam siger: for mange forespørgsler. Venter %s min, så går det v
 buy_loading	Spørger Steam …
 buy_level	Level
 buy_foil	Foliekort
+buy_order_played	mest spillede først
 fc_title	Sammenlign med venner
 fc_view_friends	Venner
 fc_view_games	Spil for spil

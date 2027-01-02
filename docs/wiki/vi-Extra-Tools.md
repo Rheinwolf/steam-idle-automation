@@ -85,6 +85,9 @@ Tính xem mỗi loại thẻ bạn còn cần bao nhiêu để đạt cấp huy 
 - **Tất cả, không chỉ mười bộ đầu:** PC giờ đọc dần giá của mọi bộ thẻ phù hợp, dù điện thoại có đang mở hay không. PC hỏi Steam đủ chậm, nên danh sách dài mất vài giờ. Sau khi khởi động lại, PC tiếp tục từ chỗ đã dừng. (3.9.8)
 - **Giá cũ vẫn hiện, kèm ngày:** trước đây giá biến mất sau sáu giờ và lại thành “chưa rõ giá”. Giỏ hàng vẫn không bao giờ được điền theo giá cũ; PC hỏi lại Steam trước. (3.9.8)
 - **Bạn thấy đã đến đâu:** PC và điện thoại hiện chẳng hạn “120 trên 507” và cho biết vì sao còn thiếu giá. (3.9.8)
+- **Hoàn thành thứ đã bắt đầu trước:** danh sách giờ chỉ hiện những gì huy hiệu kế tiếp của mỗi bộ còn thiếu, nên 22 thẻ mỗi bộ chỉ còn vài thẻ. Cách tính đến cấp huy hiệu đã chọn chỉ cách một lần chạm. (4.0.1)
+- **Sắp xếp theo ý bạn:** ít thẻ thiếu nhất, rẻ nhất, chơi nhiều nhất hoặc theo tên, giờ có cả trên điện thoại. (4.0.1)
+- **Nó mang lại gì:** trang cho biết cấp Steam kế tiếp cần bao nhiêu huy hiệu và khoảng bao nhiêu tiền, và tất cả các bộ đang mở cho tổng cộng bao nhiêu XP. Các bộ đã đủ và những thẻ còn có thể rơi miễn phí được tính riêng. (4.0.1)
 
 ## 🏅 Cấp độ Steam của bạn và cách lên cấp rẻ nhất (3.3.5)
 

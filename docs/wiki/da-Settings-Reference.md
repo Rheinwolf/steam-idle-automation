@@ -970,6 +970,7 @@ På en bred skærm viser siden Indstillinger sine grupper i op til tre kolonner:
 | `swap_hours` | 12 | Byt kort – Venners kort tæller som aktuelle i så mange timer (2.6.5) |
 | `swap_people` | [] | Byt kort – Tilføj person (2.6.5) |
 | `swap_hidden` | [] | Byt kort – Spørg aldrig denne person (2.6.5) |
+| `buy_goal` | `set` | Køb manglende kort – Mål: `set` = gør hvert sæt færdigt én gang / `level` = op til det valgte emblemniveau (4.0.1) |
 | `buy_level` | 5 | Køb manglende kort – Saml kort op til dette emblemniveau [1–5] (3.2.7) |
 | `buy_foil` | fra | Køb manglende kort – Også folieemblemer (dyrt) (3.2.7) |
 | `buy_min_have` | 1 | Køb manglende kort – Kun sæt med mindst så mange forskellige kort (0 = også sæt, der aldrig er påbegyndt) [0–20] (3.2.7) |

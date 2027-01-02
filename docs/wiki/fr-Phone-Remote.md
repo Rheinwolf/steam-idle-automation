@@ -339,6 +339,9 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Toutes, pas seulement les dix premières :** le PC lit désormais peu à peu les prix de toutes les séries qui conviennent, que le téléphone soit ouvert ou non. Il interroge Steam assez lentement, donc une longue liste prend quelques heures. Après un redémarrage, il reprend là où il s’était arrêté. (3.9.8)
 - **Un ancien prix reste visible, avec sa date :** avant, il disparaissait au bout de six heures et redevenait « prix inconnu ». Le panier n’est toujours jamais rempli avec d’anciens prix : le PC redemande d’abord à Steam. (3.9.8)
 - **Vous voyez où il en est :** le PC et le téléphone affichent par exemple « 120 sur 507 » et disent pourquoi un prix manque encore. (3.9.8)
+- **Terminer d’abord ce qui est commencé :** la liste ne montre plus que ce qui manque au prochain badge de chaque série. De 22 cartes par série, il n’en reste qu’une poignée. Le calcul jusqu’au niveau de badge choisi reste à portée d’un geste. (4.0.1)
+- **Trier à votre façon :** le moins de cartes manquantes, le moins cher, le plus joué ou par nom, maintenant aussi sur le téléphone. (4.0.1)
+- **Ce que cela apporte :** la page indique combien de badges, et environ combien d’argent, demande le prochain niveau Steam, et combien d’XP donnent toutes les séries ouvertes ensemble. Les séries complètes et les cartes encore gratuites sont comptées à part. (4.0.1)
 
 ## Invisible pour les amis (3.2.9)
 

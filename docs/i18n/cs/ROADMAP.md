@@ -408,3 +408,4 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 3.9.8 | Koupit chybějící karty: počítač načte ceny všech sad | ✅ |
 | 3.9.9 | Na iPhonu už jen jedna živá aktivita na každé PC | ✅ |
 | 4.0.0 | Živý uzel na přehledu a nová ikona aplikace | ✅ |
+| 4.0.1 | Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu | ✅ |

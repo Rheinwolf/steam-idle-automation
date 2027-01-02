@@ -793,6 +793,23 @@ buy_all_rest	멈췄습니다. "%s"을(를) 누르면 계속합니다.
 buy_state_soon	아직 읽을 차례
 buy_state_failed	Steam 답변 없음
 buy_state_from	%s 가격
+buy_goal	목표:
+buy_goal_hint	‘세트마다 한 번씩 완성’은 세트의 다음 배지에 부족한 카드만 보여 주어 목록이 짧고 저렴합니다. ‘선택한 배지 레벨까지’는 모든 레벨의 카드를 한꺼번에 계산합니다.
+buy_goal_set	세트마다 한 번씩 완성
+buy_goal_level	선택한 배지 레벨까지
+buy_order	먼저 고를 세트:
+buy_order_fewest	부족한 카드가 적은 순
+buy_order_cheap	저렴한 순
+buy_order_name	이름순
+buy_gain_next	다음 Steam 레벨 %1$s: %2$s XP 남음. 필요한 배지: %3$s, 카드 비용 약 %4$s.
+buy_gain_next_open	다음 Steam 레벨 %1$s: %2$s XP 남음. 필요한 배지: %3$s. 아직 전체 가격을 알 수 없습니다.
+buy_gain_all	전체 세트: %1$s. 모두 합치면 +%2$s XP, 약 %3$s.
+buy_gain_reach	완료하면 레벨 %s입니다.
+buy_gain_open	아직 가격 없음: %s.
+buy_gain_short	지금 아무도 팔지 않는 카드가 있음: %s.
+buy_gain_made	이미 완성: %1$s. 이 배지들은 아무것도 사지 않아도 +%2$s XP를 줍니다.
+buy_gain_drops	아직 무료로 나올 수 있는 카드: %1$s. 카드가 나오는 게임: %2$s.
+buy_gain_full	운이 좋으면 완성되는 세트: %1$s (+%2$s XP).
 buy_err_login	Steam 커뮤니티가 로그인을 인식하지 못합니다. 무료 패키지 탭에서 다시 로그인하세요.
 buy_err_limit	Steam 응답: 요청이 너무 많습니다. 나중에 다시 시도하세요.
 buy_err_offline	Steam에 연결할 수 없습니다.
@@ -803,6 +820,7 @@ buy_waiting	Steam 응답: 요청이 너무 많습니다. %s분 기다린 뒤 계
 buy_loading	Steam에 문의 중 …
 buy_level	레벨
 buy_foil	은박 카드
+buy_order_played	많이 플레이한 순
 fc_title	친구와 비교
 fc_view_friends	친구
 fc_view_games	게임별

@@ -793,6 +793,23 @@ buy_all_rest	Dihentikan. "%s" untuk menyambung.
 buy_state_soon	masih akan dibaca
 buy_state_failed	tiada jawapan daripada Steam
 buy_state_from	harga pada %s
+buy_goal	Matlamat:
+buy_goal_hint	“Siapkan setiap set sekali” hanya menunjukkan apa yang kurang untuk lencana seterusnya, jadi senarai kekal pendek dan murah. “Hingga tahap lencana yang dipilih” mengira kad untuk semua tahap sekali gus.
+buy_goal_set	siapkan setiap set sekali
+buy_goal_level	hingga tahap lencana yang dipilih
+buy_order	Set mana yang didahulukan:
+buy_order_fewest	paling sedikit kad kurang
+buy_order_cheap	termurah
+buy_order_name	menurut nama
+buy_gain_next	Tahap Steam seterusnya %1$s: %2$s XP lagi. Lencana yang diperlukan: %3$s, kad kira-kira %4$s.
+buy_gain_next_open	Tahap Steam seterusnya %1$s: %2$s XP lagi. Lencana yang diperlukan: %3$s. Belum ada harga penuh untuk itu.
+buy_gain_all	Jumlah set: %1$s. Semuanya memberi +%2$s XP dengan kos kira-kira %3$s.
+buy_gain_reach	Dengan itu anda mencapai tahap %s.
+buy_gain_open	Masih tanpa harga: %s.
+buy_gain_short	Dengan kad yang tiada sesiapa menjual sekarang: %s.
+buy_gain_made	Sudah lengkap: %1$s. Lencana ini memberi +%2$s XP tanpa membeli apa pun.
+buy_gain_drops	Kad yang masih boleh didapati percuma: %1$s. Permainan yang memberikannya: %2$s.
+buy_gain_full	Jika bernasib baik, sebanyak ini set menjadi lengkap: %1$s (+%2$s XP).
 buy_err_login	Komuniti Steam tidak melihat daftar masuk anda. Masuk lagi di tab Free Packages.
 buy_err_limit	Steam mengatakan: terlalu banyak permintaan. Sila cuba lagi nanti.
 buy_err_offline	Tiada sambungan ke Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam mengatakan: terlalu banyak permintaan. Menunggu %s minit, kemu
 buy_loading	Bertanya kepada Steam …
 buy_level	Tahap
 buy_foil	Kad foil
+buy_order_played	paling sering dimainkan dahulu
 fc_title	Bandingkan dengan rakan
 fc_view_friends	Rakan
 fc_view_games	Permainan demi permainan

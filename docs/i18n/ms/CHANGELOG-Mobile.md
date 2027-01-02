@@ -4,6 +4,14 @@
 
 Aplikasi telefon menggunakan nombor versi yang sama dengan program PC dan dibina semula untuk setiap keluaran. Versi yang tiada di sini tidak mengandungi perubahan pada aplikasi.
 
+## [4.0.1] – 2027-01-02
+
+### Ditambah – Beli kad yang kurang: siapkan set yang telah dimulakan dan lihat kesannya pada tahap Steam anda
+- **Hasilnya:** halaman ini menyatakan berapa lencana, dan lebih kurang berapa wang, yang diperlukan untuk tahap Steam seterusnya, serta berapa XP yang diberi oleh semua set terbuka bersama-sama. Set yang lengkap dan kad yang masih boleh jatuh percuma dikira berasingan.
+- **Siapkan dahulu yang telah dimulakan:** senarai kini hanya menunjukkan apa yang masih kurang untuk lencana seterusnya bagi setiap set, jadi 22 kad setiap set tinggal segenggam. Kiraan hingga tahap lencana yang dipilih hanya satu ketikan jauhnya.
+- **Susun ikut kemahuan anda:** kad kurang paling sedikit, termurah, paling banyak dimainkan atau mengikut nama, kini di telefon juga.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

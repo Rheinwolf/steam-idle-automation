@@ -85,6 +85,9 @@ Spočítá, kolik které karty ještě potřebujete do zvolené úrovně odznaku
 - **Všech, nejen prvních deseti:** počítač teď postupně načítá ceny všech vyhovujících sad, ať je telefon otevřený, nebo ne. Ptá se Steamu dost pomalu, takže dlouhý seznam trvá několik hodin. Po restartu pokračuje tam, kde skončil. (3.9.8)
 - **Stará cena zůstává vidět, s datem:** dříve po šesti hodinách zmizela a byla z ní zase „cena neznámá“. Košík se dál nikdy neplní podle starých cen; počítač se Steamu nejdřív zeptá znovu. (3.9.8)
 - **Vidíte, jak daleko to je:** počítač i telefon ukazují například „120 z 507“ a říkají, proč nějaká cena ještě chybí. (3.9.8)
+- **Nejdřív dokončit, co je rozdělané:** seznam teď ukazuje jen to, co chybí k dalšímu odznaku každé sady, takže z 22 karet na sadu zbude hrstka. Výpočet až do zvolené úrovně odznaku je vzdálený jedno klepnutí. (4.0.1)
+- **Řazení podle vás:** nejméně chybějících karet, nejlevnější, nejhranější nebo podle názvu, teď i v telefonu. (4.0.1)
+- **Co to přinese:** stránka říká, kolik odznaků a zhruba kolik peněz stojí další úroveň na Steamu a kolik XP dají všechny otevřené sady dohromady. Kompletní sady a karty, které ještě mohou padnout zdarma, se počítají zvlášť. (4.0.1)
 
 ## 🏅 Vaše úroveň na Steamu a nejlevnější cesta nahoru (3.3.5)
 

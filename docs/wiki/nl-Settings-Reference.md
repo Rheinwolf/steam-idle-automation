@@ -970,6 +970,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `swap_hours` | 12 | Kaarten ruilen – Kaarten van vrienden gelden zoveel uur als actueel (2.6.5) |
 | `swap_people` | [] | Kaarten ruilen – Persoon toevoegen (2.6.5) |
 | `swap_hidden` | [] | Kaarten ruilen – Deze persoon nooit vragen (2.6.5) |
+| `buy_goal` | `set` | Ontbrekende kaarten kopen – Doel: `set` = elke set één keer afmaken / `level` = tot het gekozen badge-level (4.0.1) |
 | `buy_level` | 5 | Ontbrekende kaarten kopen – Kaarten verzamelen tot dit badge-level [1–5] (3.2.7) |
 | `buy_foil` | uit | Ontbrekende kaarten kopen – Ook glimmende badges (duur) (3.2.7) |
 | `buy_min_have` | 1 | Ontbrekende kaarten kopen – Alleen sets met minstens zoveel verschillende kaarten (0 = ook nooit begonnen sets) [0–20] (3.2.7) |

@@ -793,6 +793,23 @@ buy_all_rest	Đã dừng. Bấm "%s" để tiếp tục.
 buy_state_soon	sẽ được đọc
 buy_state_failed	Steam không trả lời
 buy_state_from	giá ngày %s
+buy_goal	Mục tiêu:
+buy_goal_hint	“Hoàn thành mỗi bộ một lần” chỉ hiện những gì còn thiếu cho huy hiệu kế tiếp của bộ, nên danh sách ngắn và rẻ. “Đến cấp huy hiệu đã chọn” tính thẻ cho mọi cấp cùng lúc.
+buy_goal_set	hoàn thành mỗi bộ một lần
+buy_goal_level	đến cấp huy hiệu đã chọn
+buy_order	Bộ nào đứng trước:
+buy_order_fewest	thiếu ít thẻ nhất
+buy_order_cheap	rẻ nhất
+buy_order_name	theo tên
+buy_gain_next	Cấp Steam kế tiếp %1$s: còn %2$s XP. Số huy hiệu cần: %3$s, thẻ khoảng %4$s.
+buy_gain_next_open	Cấp Steam kế tiếp %1$s: còn %2$s XP. Số huy hiệu cần: %3$s. Chưa có giá đầy đủ cho phần này.
+buy_gain_all	Tổng số bộ: %1$s. Tất cả cộng lại cho +%2$s XP với khoảng %3$s.
+buy_gain_reach	Như vậy đạt cấp %s.
+buy_gain_open	Chưa có giá: %s.
+buy_gain_short	Có thẻ hiện không ai bán: %s.
+buy_gain_made	Đã đủ bộ: %1$s. Các huy hiệu này cho +%2$s XP mà không cần mua gì.
+buy_gain_drops	Thẻ vẫn có thể rớt miễn phí: %1$s. Số game còn rớt thẻ: %2$s.
+buy_gain_full	Nếu may mắn, số bộ sẽ đủ: %1$s (+%2$s XP).
 buy_err_login	Cộng đồng Steam không thấy đăng nhập của bạn. Hãy đăng nhập lại trong tab Free Packages.
 buy_err_limit	Steam nói: quá nhiều yêu cầu. Vui lòng thử lại sau.
 buy_err_offline	Không có kết nối tới Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam nói: quá nhiều yêu cầu. Chờ %s phút rồi chạy ti�
 buy_loading	Đang hỏi Steam …
 buy_level	Cấp
 buy_foil	Thẻ foil
+buy_order_played	chơi nhiều nhất trước
 fc_title	So sánh với bạn bè
 fc_view_friends	Bạn bè
 fc_view_games	Từng game

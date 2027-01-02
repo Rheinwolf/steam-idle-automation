@@ -793,6 +793,23 @@ buy_all_rest	Parado. Com "%s" continua.
 buy_state_soon	ainda será lido
 buy_state_failed	sem resposta do Steam
 buy_state_from	preço de %s
+buy_goal	Objetivo:
+buy_goal_hint	“Completar cada conjunto uma vez” mostra só o que falta para a próxima insígnia, e a lista fica curta e barata. “Até o nível de insígnia escolhido” conta de uma vez as cartas de todos os níveis.
+buy_goal_set	completar cada conjunto uma vez
+buy_goal_level	até o nível de insígnia escolhido
+buy_order	Quais conjuntos vêm primeiro:
+buy_order_fewest	menos cartas faltando
+buy_order_cheap	mais baratos
+buy_order_name	por nome
+buy_gain_next	Próximo nível do Steam %1$s: faltam %2$s XP. Insígnias necessárias: %3$s, cartas por cerca de %4$s.
+buy_gain_next_open	Próximo nível do Steam %1$s: faltam %2$s XP. Insígnias necessárias: %3$s. Ainda não há um preço completo para isso.
+buy_gain_all	Conjuntos no total: %1$s. Todos juntos dão +%2$s XP por cerca de %3$s.
+buy_gain_reach	Com isso você chega ao nível %s.
+buy_gain_open	Ainda sem preço: %s.
+buy_gain_short	Com uma carta que ninguém está vendendo agora: %s.
+buy_gain_made	Já completos: %1$s. Essas insígnias dão +%2$s XP sem comprar nada.
+buy_gain_drops	Cartas que ainda podem vir de graça: %1$s. Jogos que as dão: %2$s.
+buy_gain_full	Com sorte, estes conjuntos ficam completos: %1$s (+%2$s XP).
 buy_err_login	A Comunidade Steam não vê seu login. Entre novamente na aba Pacotes grátis.
 buy_err_limit	O Steam diz: solicitações demais. Tente mais tarde.
 buy_err_offline	Sem conexão com o Steam.
@@ -803,6 +820,7 @@ buy_waiting	O Steam diz: solicitações demais. Aguardando %s min, depois contin
 buy_loading	Consultando o Steam …
 buy_level	Nível
 buy_foil	Carta brilhante
+buy_order_played	mais jogados primeiro
 fc_title	Comparar com amigos
 fc_view_friends	Amigos
 fc_view_games	Jogo a jogo

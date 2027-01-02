@@ -970,6 +970,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `swap_hours` | 12 | Kart takası – Arkadaş kartları bu kadar saat güncel sayılır (2.6.5) |
 | `swap_people` | [] | Kart takası – Kişi ekle (2.6.5) |
 | `swap_hidden` | [] | Kart takası – Bu kişiye hiç sorma (2.6.5) |
+| `buy_goal` | `set` | Eksik kartları satın al – Hedef: `set` = her seti bir kez tamamla / `level` = seçilen rozet seviyesine kadar (4.0.1) |
 | `buy_level` | 5 | Eksik kartları satın al – Bu rozet seviyesine kadar kart topla [1–5] (3.2.7) |
 | `buy_foil` | kapalı | Eksik kartları satın al – Parlak rozetler de (pahalı) (3.2.7) |
 | `buy_min_have` | 1 | Eksik kartları satın al – Yalnızca en az bu kadar farklı kartı olan setler (0 = hiç başlanmamışlar da) [0–20] (3.2.7) |

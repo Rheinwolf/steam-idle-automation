@@ -4,6 +4,14 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [4.0.1] – 2027-01-02
+
+### Novità – Compra le carte mancanti: completare i set iniziati e vedere quanto valgono per il livello di Steam
+- **Che cosa porta:** la pagina dice quante medaglie, e circa quanto denaro, servono per il prossimo livello di Steam e quanti XP danno insieme tutti i set aperti. I set completi e le carte che possono ancora arrivare gratis sono contati a parte.
+- **Prima si finisce ciò che è iniziato:** ora la lista mostra solo ciò che manca alla prossima medaglia di ogni set, così 22 carte per set diventano una manciata. Il conto fino al livello di medaglia scelto è a un tocco di distanza.
+- **Ordina come vuoi:** meno carte mancanti, più economici, più giocati o per nome, ora anche sul telefono.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.0.1] – 2027-01-02
+
+### Neu – Fehlende Karten kaufen: angefangene Sets fertig machen und sehen, was das fürs Steam-Level bringt
+- **Erst fertig machen, was angefangen ist:** Die Liste zeigt jetzt nur noch, was dem nächsten Abzeichen jedes Sets fehlt. Aus 22 Karten je Set wird so eine Handvoll. Die Rechnung bis zum gewählten Abzeichen-Level ist einen Tipp entfernt.
+- **Sortieren, wie du willst:** wenigste fehlende Karten, günstigste, am meisten gespielt oder nach Name, jetzt auch am Handy.
+- **Was es bringt:** Die Seite sagt, wie viele Abzeichen und ungefähr wie viel Geld das nächste Steam-Level braucht und wie viele XP alle offenen Sets zusammen geben. Vollständige Sets und Karten, die noch gratis kommen, stehen extra da.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Neu – Lebendiger Knoten auf der Übersicht

@@ -339,6 +339,9 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 - **Semuanya, bukan hanya sepuluh yang pertama:** PC kini membaca harga semua set yang cocok sedikit demi sedikit, baik ponsel terbuka maupun tidak. PC bertanya cukup pelan untuk Steam, jadi daftar yang panjang memerlukan beberapa jam. Setelah dimulai ulang, PC melanjutkan dari tempat terakhir. (3.9.8)
 - **Harga lama tetap terlihat beserta tanggalnya:** dulu harga itu hilang setelah enam jam dan kembali menjadi “harga tidak diketahui”. Keranjang tetap tidak pernah diisi berdasarkan harga lama; PC bertanya lagi ke Steam terlebih dahulu. (3.9.8)
 - **Kemajuannya terlihat:** PC dan ponsel menampilkan misalnya “120 dari 507” dan mengatakan mengapa suatu harga belum ada. (3.9.8)
+- **Selesaikan dulu yang sudah dimulai:** daftar kini hanya menampilkan yang masih kurang untuk lencana berikutnya dari tiap set, jadi 22 kartu per set tinggal segenggam. Hitungan sampai level lencana yang dipilih hanya satu ketukan jauhnya. (4.0.1)
+- **Urutkan sesuka Anda:** kartu kurang paling sedikit, termurah, paling sering dimainkan, atau menurut nama, sekarang juga di ponsel. (4.0.1)
+- **Hasilnya:** halaman ini menyebutkan berapa lencana, dan kira-kira berapa uang, yang dibutuhkan level Steam berikutnya, serta berapa XP dari semua set terbuka bersama-sama. Set yang sudah lengkap dan kartu yang masih bisa jatuh gratis dihitung terpisah. (4.0.1)
 
 ## Tidak terlihat oleh teman (3.2.9)
 

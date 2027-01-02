@@ -4,6 +4,14 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [4.0.1] – 2027-01-02
+
+### Ditambah – Beli kad yang kurang: siapkan set yang telah dimulakan dan lihat kesannya pada tahap Steam anda
+- **Siapkan dahulu yang telah dimulakan:** senarai kini hanya menunjukkan apa yang masih kurang untuk lencana seterusnya bagi setiap set, jadi 22 kad setiap set tinggal segenggam. Kiraan hingga tahap lencana yang dipilih hanya satu ketikan jauhnya.
+- **Susun ikut kemahuan anda:** kad kurang paling sedikit, termurah, paling banyak dimainkan atau mengikut nama, kini di telefon juga.
+- **Hasilnya:** halaman ini menyatakan berapa lencana, dan lebih kurang berapa wang, yang diperlukan untuk tahap Steam seterusnya, serta berapa XP yang diberi oleh semua set terbuka bersama-sama. Set yang lengkap dan kad yang masih boleh jatuh percuma dikira berasingan.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Ditambah – Simpulan hidup pada gambaran keseluruhan

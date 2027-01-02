@@ -339,6 +339,9 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 - **Todas, no solo las diez primeras:** la PC lee ahora poco a poco los precios de todas las colecciones que coinciden, esté o no abierto el celular. Pregunta lo bastante despacio para Steam, así que una lista larga tarda unas horas. Después de un reinicio sigue donde se quedó. (3.9.8)
 - **Un precio antiguo sigue visible, con su fecha:** antes desaparecía a las seis horas y volvía a ser “precio desconocido”. El carrito sigue sin llenarse nunca con precios antiguos: la PC le pregunta antes a Steam otra vez. (3.9.8)
 - **Ves por dónde va:** la PC y el celular muestran, por ejemplo, “120 de 507” y dicen por qué todavía falta un precio. (3.9.8)
+- **Primero, terminar lo empezado:** la lista muestra ahora solo lo que le falta a la próxima insignia de cada colección, así que 22 tarjetas por colección se reducen a unas pocas. El cálculo hasta el nivel de insignia elegido está a un toque. (4.0.1)
+- **Ordena como quieras:** menos tarjetas que faltan, más baratas, más jugadas o por nombre, ahora también en el celular. (4.0.1)
+- **Lo que aporta:** la página dice cuántas insignias, y más o menos cuánto dinero, pide el próximo nivel de Steam, y cuántos XP dan juntas todas las colecciones abiertas. Las colecciones completas y las tarjetas que todavía caen gratis se cuentan aparte. (4.0.1)
 
 ## Invisible para los amigos (3.2.9)
 

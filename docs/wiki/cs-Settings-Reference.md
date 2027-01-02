@@ -970,6 +970,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `swap_hours` | 12 | Vyměnit karty – Karty přátel platí za aktuální tolik hodin (2.6.5) |
 | `swap_people` | [] | Vyměnit karty – Přidat osobu (2.6.5) |
 | `swap_hidden` | [] | Vyměnit karty – Této osoby se nikdy neptat (2.6.5) |
+| `buy_goal` | `set` | Koupit chybějící karty – Cíl: `set` = dokončit každou sadu jednou / `level` = do zvolené úrovně odznaku (4.0.1) |
 | `buy_level` | 5 | Koupit chybějící karty – Sbírat karty do této úrovně odznaku [1–5] (3.2.7) |
 | `buy_foil` | vypnuto | Koupit chybějící karty – I lesklé odznaky (drahé) (3.2.7) |
 | `buy_min_have` | 1 | Koupit chybějící karty – Jen sady s alespoň tolika různými kartami (0 = i sady, které jste nezačali) [0–20] (3.2.7) |

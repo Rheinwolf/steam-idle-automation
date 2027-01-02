@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.0.1] – 2027-01-02
+
+### Nieuw – Ontbrekende kaarten kopen: begonnen sets afmaken en zien wat dat voor je Steam-level doet
+- **Eerst afmaken wat begonnen is:** de lijst toont nu alleen wat de volgende badge van elke set nog mist, dus 22 kaarten per set worden een handvol. De telling tot het gekozen badgelevel is één tik verwijderd.
+- **Sorteren zoals jij wilt:** minste ontbrekende kaarten, goedkoopste, meest gespeeld of op naam, nu ook op de telefoon.
+- **Wat het oplevert:** de pagina zegt hoeveel badges, en ongeveer hoeveel geld, het volgende Steam-level kost en hoeveel XP alle open sets samen geven. Volledige sets en kaarten die nog gratis kunnen vallen, worden apart geteld.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Nieuw – Levende knoop op het overzicht

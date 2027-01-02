@@ -4,6 +4,14 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.1] – 2027-01-02
+
+### Yeni – Eksik kartları satın al: başlanmış setleri tamamlayın ve bunun Steam seviyenize ne kattığını görün
+- **Önce başlananı bitirmek:** liste artık yalnızca her setin sıradaki rozeti için eksik olanı gösteriyor, böylece set başına 22 kart bir avuca iniyor. Seçilen rozet seviyesine kadar olan hesap tek dokunuş uzakta.
+- **İstediğiniz gibi sıralayın:** en az eksik kart, en ucuz, en çok oynanan veya ada göre, artık telefonda da.
+- **Ne kazandırır:** sayfa, sonraki Steam seviyesi için kaç rozet ve yaklaşık ne kadar para gerektiğini ve tüm açık setlerin birlikte kaç XP verdiğini söyler. Tamamlanmış setler ve hâlâ ücretsiz düşebilecek kartlar ayrı sayılır.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Yeni – Genel bakışta canlı düğüm

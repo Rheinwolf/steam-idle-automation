@@ -4,6 +4,14 @@
 
 A app de telemóvel tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças na app.
 
+## [4.0.1] – 2027-01-02
+
+### Adicionado – Comprar cartas que faltam: terminar os conjuntos começados e ver o que isso rende para o nível do Steam
+- **O que isso rende:** a página diz quantas medalhas, e mais ou menos quanto dinheiro, exige o próximo nível do Steam, e quantos XP dão juntos todos os conjuntos abertos. Os conjuntos completos e as cartas que ainda podem cair de graça são contados à parte.
+- **Primeiro, terminar o que foi começado:** a lista mostra agora apenas o que falta à próxima medalha de cada conjunto, por isso 22 cartas por conjunto passam a uma mão-cheia. A conta até ao nível de medalha escolhido fica a um toque.
+- **Ordenar à sua maneira:** menos cartas em falta, mais baratos, mais jogados ou por nome, agora também no telemóvel.
+- **Tests:** +2 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [4.0.0] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

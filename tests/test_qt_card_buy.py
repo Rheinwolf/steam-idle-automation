@@ -24,7 +24,9 @@ class CardBuyWindowTests(unittest.TestCase):
                   mock.patch.object(card_buy_dialog.CardBuyDialog, "preview", lambda _d, head, lines: self.previews.append((head, lines)) or self.yes)):
             p.start()
             self.addCleanup(p.stop)
+        self.win.settings.buy_goal = "level"
         engine = self.win.live.engine
+        engine.level.wake = lambda _look=False: None        # the level is asked at Steam, too
         self.buy = engine.card_buy.desk = cb.Desk(cfg.CACHE_DIR / cb.DOC_FILE, self.steam, lambda: self.win.settings, engine.rank_games)
         self.buy._pause = lambda _s: None
         self.buy.changed = lambda: engine.card_buy.changed()
@@ -140,6 +142,27 @@ class CardBuyWindowTests(unittest.TestCase):
         self.assertTrue(row.ready, "an old price stays on the screen")
         self.assertEqual(self.cd.state_text(t, self.buy, row), t("buy_state_from", date=self.cd.day(self.buy.priced_at(row))))
         self.assertFalse(self.buy.current(row), "but never goes into the basket")
+
+    def test_finish_sets_and_what_it_does_for_the_level(self):
+        """v4.0.1"""
+        d, t, level = self.open(), self.win.t, self.win.live.engine.level
+        self.assertIn("All of them together give +700 XP for about ?.", d.gain.text())
+        self.assertNotIn("Next Steam level", d.gain.text())
+        d.boxes["buy_goal"].setCurrentIndex(0)
+        self.assertEqual(self.win.settings.buy_goal, "set")
+        d.prices()
+        self.wait()
+        self.assertEqual([r.pieces for r in d.table.model.rows()], [1, 5])
+        level.with_more = lambda _place, xp: {"level": 57, "xp": 17340, "next": 58, "left": 1460, "badges": 15, "cost": 123, "reaches": 58}
+        d.refresh()
+        lines = d.gain.text().split("\n")
+        self.assertEqual(lines[0], t("buy_gain_next", left="1,460", next=58, need=15, cost="1.23 EUR"))
+        self.assertEqual(lines[1], t("buy_gain_all", sets=2, xp=200, cost="0.60 EUR") + " " + t("buy_gain_reach", level=58))
+        self.assertEqual(lines[2], t("buy_gain_drops", cards=2, games=1) + " " + t("buy_gain_full", n=1, xp=100))
+        level.with_more = lambda _place, _xp: {"level": 57, "xp": 17340, "next": 58, "left": 460, "badges": 5, "cost": None, "reaches": 57}
+        d.boxes["buy_order"].setCurrentIndex(3)
+        self.assertEqual(self.keys(d), ["10", "20"])
+        self.assertIn(t("buy_gain_next_open", left=460, next=58, need=5), d.gain.text())
 
     def test_options_filter_at_once(self):
         d = self.open()

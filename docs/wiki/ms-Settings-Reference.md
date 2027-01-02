@@ -970,6 +970,7 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `swap_hours` | 12 | Tukar kad – Kad rakan dianggap terbaru selama sekian jam (2.6.5) |
 | `swap_people` | [] | Tukar kad – Tambah orang (2.6.5) |
 | `swap_hidden` | [] | Tukar kad – Jangan pernah tanya orang ini (2.6.5) |
+| `buy_goal` | `set` | Beli kad yang kurang – Matlamat: `set` = siapkan setiap set sekali / `level` = hingga tahap lencana yang dipilih (4.0.1) |
 | `buy_level` | 5 | Beli kad yang kurang – Kumpulkan kad hingga tahap lencana ini [1–5] (3.2.7) |
 | `buy_foil` | mati | Beli kad yang kurang – Juga lencana foil (mahal) (3.2.7) |
 | `buy_min_have` | 1 | Beli kad yang kurang – Hanya set dengan minimum sekian kad berbeza (0 = juga set yang belum dimulakan) [0–20] (3.2.7) |

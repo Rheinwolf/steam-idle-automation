@@ -793,6 +793,23 @@ buy_all_rest	Gestopt. Met "%s" gaat het verder.
 buy_state_soon	wordt nog ingelezen
 buy_state_failed	geen antwoord van Steam
 buy_state_from	prijs van %s
+buy_goal	Doel:
+buy_goal_hint	‘Elke set één keer afmaken’ toont alleen wat de volgende badge van een set nog mist, zodat de lijst kort en goedkoop blijft. ‘Tot het gekozen badge-level’ telt de kaarten voor alle levels in één keer.
+buy_goal_set	elke set één keer afmaken
+buy_goal_level	tot het gekozen badge-level
+buy_order	Welke sets eerst:
+buy_order_fewest	minste ontbrekende kaarten
+buy_order_cheap	goedkoopste
+buy_order_name	op naam
+buy_gain_next	Volgend Steam-level %1$s: nog %2$s XP. Benodigde badges: %3$s, kaarten voor ongeveer %4$s.
+buy_gain_next_open	Volgend Steam-level %1$s: nog %2$s XP. Benodigde badges: %3$s. Daarvoor is er nog geen volledige prijs.
+buy_gain_all	Sets in totaal: %1$s. Alles bij elkaar geeft +%2$s XP voor ongeveer %3$s.
+buy_gain_reach	Daarmee kom je op level %s.
+buy_gain_open	Nog zonder prijs: %s.
+buy_gain_short	Met een kaart die nu niemand verkoopt: %s.
+buy_gain_made	Al compleet: %1$s. Deze badges geven +%2$s XP zonder iets te kopen.
+buy_gain_drops	Kaarten die nog gratis kunnen komen: %1$s. Games die ze geven: %2$s.
+buy_gain_full	Met wat geluk worden zoveel sets compleet: %1$s (+%2$s XP).
 buy_err_login	De Steam Community ziet je login niet. Log opnieuw in op het tabblad Gratis pakketten.
 buy_err_limit	Steam meldt: te veel verzoeken. Probeer het later nog eens.
 buy_err_offline	Geen verbinding met Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam meldt: te veel verzoeken. Ik wacht %s min., daarna gaat het ve
 buy_loading	Steam wordt gevraagd …
 buy_level	Niveau
 buy_foil	Glimmende kaart
+buy_order_played	meest gespeeld eerst
 fc_title	Vergelijken met vrienden
 fc_view_friends	Vrienden
 fc_view_games	Spel voor spel

@@ -970,6 +970,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `swap_hours` | 12 | Swap cards – Cards of friends count as current for so many hours (2.6.5) |
 | `swap_people` | [] | Swap cards – Add person (2.6.5) |
 | `swap_hidden` | [] | Swap cards – Never ask this person (2.6.5) |
+| `buy_goal` | `set` | Buy missing cards – Goal: `set` = finish each set once / `level` = up to the chosen badge level (4.0.1) |
 | `buy_level` | 5 | Buy missing cards – Collect cards up to this badge level [1–5] (3.2.7) |
 | `buy_foil` | off | Buy missing cards – Foil badges, too (expensive) (3.2.7) |
 | `buy_min_have` | 1 | Buy missing cards – Only sets with at least this many different cards (0 = also sets never started) [0–20] (3.2.7) |

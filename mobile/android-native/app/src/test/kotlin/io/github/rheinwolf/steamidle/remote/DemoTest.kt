@@ -444,7 +444,8 @@ class DemoTest {
         suspend fun tell(what: String, vararg keys: String) = demo.answer("POST", "buy", body = JSONObject().put("do", what).apply { if (keys.isNotEmpty()) put("keys", JSONArray(keys.toList())) })
         assertTrue(Api(Demo.pc()).ping().has("buy"))
         val p = list(); assertEquals(p.sets, p.items.size); assertEquals(p.suggest.sets, p.items.count { it.take })
-        val row = p.items.first { it.level == 0 && it.have == 5 && it.total == 10 }; assertEquals(5 * 5 + 5 * 4, row.need) // five of the missing ones, four of the others
+        val row = p.items.first { it.level == 0 && it.have == 5 && it.total == 10 }; assertEquals(5, row.need) // v4.0.1: only what the next badge lacks
+        val whole = list("goal" to "level").items.first { it.key == row.key }; assertEquals(5 * 5 + 5 * 4, whole.need); assertEquals(listOf(100, 500), listOf(row.xp, whole.xp)) // five of the missing ones, four of the others
         val one = list("key" to row.key); assertEquals(row, one.set); assertEquals(row.need, one.cards.sumOf { it.need }); assertEquals(row.cents, one.cards.sumOf { it.cents ?: 0 })
         assertEquals(listOf(row.key), list("q" to row.name.lowercase()).items.map { it.key })
         val b = BuyBasket(tell("cart")); assertTrue(b.ready && b.pages.size > 1); assertEquals(listOf(p.suggest.sets, p.suggest.pieces, p.suggest.cents), listOf(b.sets, b.pieces, b.cents))
@@ -454,6 +455,20 @@ class DemoTest {
         assertEquals("run", p.round.state); assertEquals(listOf(p.sets - 1, p.sets), listOf(p.round.done, p.round.total)); assertEquals("done", list().round.state) // v3.9.8
         val other = Demo { time }; suspend fun state() = BuyList(other.answer("GET", "buy", emptyMap())).round.state
         for ((what, then) in listOf("stop" to "rest", "round" to "run")) { other.answer("POST", "buy", body = JSONObject().put("do", what)); assertEquals(then, state()) }
+    }
+
+    /** v4.0.1: the goal, the order, the XP of all sets and the way to the next Steam level. */
+    @Test fun setsToFinishInTheDemo() = runBlocking {
+        val demo = Demo { System.currentTimeMillis() }
+        suspend fun list(vararg q: Pair<String, String>) = BuyList(demo.answer("GET", "buy", mapOf(*q)))
+        val p = list(); assertEquals(listOf("set", "fewest"), listOf(p.goal, p.order)); assertEquals(p.items.map { it.need }, p.items.map { it.need }.sortedBy { it })
+        val cheap = list("order" to "cheap").items; assertEquals(cheap.map { it.cents }, cheap.map { it.cents }.sortedBy { it ?: Int.MAX_VALUE }); assertEquals(p.items.toSet(), cheap.toSet())
+        assertEquals(list("order" to "name").items.map { it.name }, p.items.map { it.name }.sortedBy { it.lowercase() })
+        val g = p.gain!!; assertEquals(listOf(p.items.size, p.items.sumOf { it.xp }, p.items.sumOf { it.cents ?: 0 }, 1), listOf(g.sets, g.xp, g.cents, g.open)); assertTrue(g.cards >= g.games && g.games > 0 && g.full == 1)
+        val s = p.steam!!; val plan = LevelPage(demo.answer("GET", "level", mapOf("goal" to "59")))
+        assertEquals(listOf(58, 59, 300, 3, plan.cents), listOf(s.level, s.next, s.left, s.badges, s.cents)); assertEquals(59, s.reaches)
+        assertTrue(list("goal" to "level").let { it.gain!!.xp > g.xp && it.steam!!.reaches > s.reaches })
+        val b = BuyBasket(demo.answer("POST", "buy", body = JSONObject().put("do", "cart").put("goal", "level"))); assertEquals(list("goal" to "level").suggest.pieces, b.pieces)
     }
 
     /** v3.2.1: the ranking, the games and one friend, in the same words as a PC. */

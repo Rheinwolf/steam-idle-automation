@@ -793,6 +793,23 @@ buy_all_rest	Angehalten. Mit „%s“ geht es weiter.
 buy_state_soon	wird noch eingelesen
 buy_state_failed	keine Antwort von Steam
 buy_state_from	Preis vom %s
+buy_goal	Ziel:
+buy_goal_hint	„Jedes Set einmal fertig machen“ zeigt nur, was dem nächsten Abzeichen eines Sets noch fehlt. So bleibt die Liste kurz und billig. „Bis zum gewählten Abzeichen-Level“ zählt die Karten für alle Stufen auf einmal.
+buy_goal_set	jedes Set einmal fertig machen
+buy_goal_level	bis zum gewählten Abzeichen-Level
+buy_order	Welche Sets zuerst kommen:
+buy_order_fewest	wenigste fehlende Karten
+buy_order_cheap	günstigste
+buy_order_name	nach Name
+buy_gain_next	Nächstes Steam-Level %1$s: noch %2$s XP. Nötige Abzeichen: %3$s, Karten dafür etwa %4$s.
+buy_gain_next_open	Nächstes Steam-Level %1$s: noch %2$s XP. Nötige Abzeichen: %3$s. Dafür gibt es noch keinen vollständigen Preis.
+buy_gain_all	Sets insgesamt: %1$s. Alle zusammen bringen +%2$s XP für etwa %3$s.
+buy_gain_reach	Damit kommst du auf Level %s.
+buy_gain_open	Noch ohne Preis: %s.
+buy_gain_short	Mit einer Karte, die gerade niemand verkauft: %s.
+buy_gain_made	Schon vollständig: %1$s. Diese Abzeichen bringen +%2$s XP, ganz ohne Kauf.
+buy_gain_drops	Karten, die noch gratis kommen können: %1$s. Spiele, die sie abwerfen: %2$s.
+buy_gain_full	Mit Glück werden damit so viele Sets fertig: %1$s (+%2$s XP).
 buy_err_login	Die Steam Community sieht deinen Login nicht. Melde dich im Gratis-Pakete-Tab neu an.
 buy_err_limit	Steam meldet: zu viele Anfragen. Bitte später noch einmal versuchen.
 buy_err_offline	Keine Verbindung zu Steam.
@@ -803,6 +820,7 @@ buy_waiting	Steam meldet: zu viele Anfragen. Ich warte %s Min., dann geht es wei
 buy_loading	Frage Steam …
 buy_level	Stufe
 buy_foil	Glanzkarte
+buy_order_played	am meisten gespielt zuerst
 fc_title	Mit Freunden vergleichen
 fc_view_friends	Freunde
 fc_view_games	Spiel für Spiel

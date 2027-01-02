@@ -339,6 +339,9 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Alle, nicht nur die ersten zehn:** Der PC liest jetzt nach und nach die Preise aller passenden Sets ein, egal ob das Handy offen ist. Er fragt langsam genug für Steam, deshalb dauert eine lange Liste ein paar Stunden. Nach einem Neustart macht er dort weiter, wo er aufgehört hat. (3.9.8)
 - **Ein alter Preis bleibt sichtbar, mit Datum:** Bisher verschwand er nach sechs Stunden und hieß wieder „Preis unbekannt“. Der Korb wird weiterhin nie nach alten Preisen gefüllt, vorher fragt der PC noch einmal bei Steam nach. (3.9.8)
 - **Du siehst, wie weit es ist:** PC und Handy zeigen zum Beispiel „120 von 507“ und sagen, warum ein Preis noch fehlt. (3.9.8)
+- **Erst fertig machen, was angefangen ist:** Die Liste zeigt jetzt nur noch, was dem nächsten Abzeichen jedes Sets fehlt. Aus 22 Karten je Set wird so eine Handvoll. Die Rechnung bis zum gewählten Abzeichen-Level ist einen Tipp entfernt. (4.0.1)
+- **Sortieren, wie du willst:** wenigste fehlende Karten, günstigste, am meisten gespielt oder nach Name, jetzt auch am Handy. (4.0.1)
+- **Was es bringt:** Die Seite sagt, wie viele Abzeichen und ungefähr wie viel Geld das nächste Steam-Level braucht und wie viele XP alle offenen Sets zusammen geben. Vollständige Sets und Karten, die noch gratis kommen, stehen extra da. (4.0.1)
 
 ## Für Freunde unsichtbar (3.2.9)
 

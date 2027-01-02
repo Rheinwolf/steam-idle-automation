@@ -793,6 +793,23 @@ buy_all_rest	متوقف. يواصل بالزر «%s».
 buy_state_soon	لم يُقرأ بعد
 buy_state_failed	لا إجابة من Steam
 buy_state_from	سعر يوم %s
+buy_goal	الهدف:
+buy_goal_hint	يعرض خيار «إكمال كل مجموعة مرة واحدة» ما ينقص الشارة التالية فقط، فتبقى القائمة قصيرة ورخيصة. أما خيار «حتى مستوى الشارة المختار» فيحسب بطاقات كل المستويات دفعة واحدة.
+buy_goal_set	إكمال كل مجموعة مرة واحدة
+buy_goal_level	حتى مستوى الشارة المختار
+buy_order	أي المجموعات أولًا:
+buy_order_fewest	الأقل بطاقات ناقصة
+buy_order_cheap	الأرخص
+buy_order_name	حسب الاسم
+buy_gain_next	مستوى Steam التالي %1$s: بقي %2$s XP. الشارات اللازمة: %3$s، والبطاقات بنحو %4$s.
+buy_gain_next_open	مستوى Steam التالي %1$s: بقي %2$s XP. الشارات اللازمة: %3$s. لا يوجد سعر كامل لذلك بعد.
+buy_gain_all	إجمالي المجموعات: %1$s. كلها معًا تمنح +%2$s XP مقابل نحو %3$s.
+buy_gain_reach	وبذلك تصل إلى المستوى %s.
+buy_gain_open	ما زالت بلا سعر: %s.
+buy_gain_short	فيها بطاقة لا يبيعها أحد الآن: %s.
+buy_gain_made	مكتملة بالفعل: %1$s. صنع هذه الشارات يمنح +%2$s XP دون شراء أي شيء.
+buy_gain_drops	بطاقات ما زال يمكن الحصول عليها مجانًا: %1$s. الألعاب التي تمنحها: %2$s.
+buy_gain_full	ومع الحظ تكتمل بها مجموعات عددها: %1$s (+%2$s XP).
 buy_err_login	لا يرى مجتمع Steam تسجيل دخولك. سجّل الدخول من جديد في تبويب الحزم المجانية.
 buy_err_limit	يقول Steam: طلبات كثيرة جدًا. حاول لاحقًا.
 buy_err_offline	لا يوجد اتصال بـ Steam.
@@ -803,6 +820,7 @@ buy_waiting	يقول Steam: طلبات كثيرة جدًا. الانتظار %s 
 buy_loading	جارٍ سؤال Steam …
 buy_level	المستوى
 buy_foil	بطاقة لامعة
+buy_order_played	الأكثر لعبًا أولًا
 fc_title	المقارنة مع الأصدقاء
 fc_view_friends	الأصدقاء
 fc_view_games	لعبة بلعبة

@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.1] – 2027-01-02
+
+### Đã thêm – Mua thẻ còn thiếu: hoàn thành các bộ đã bắt đầu và xem điều đó mang lại gì cho cấp Steam của bạn
+- **Hoàn thành thứ đã bắt đầu trước:** danh sách giờ chỉ hiện những gì huy hiệu kế tiếp của mỗi bộ còn thiếu, nên 22 thẻ mỗi bộ chỉ còn vài thẻ. Cách tính đến cấp huy hiệu đã chọn chỉ cách một lần chạm.
+- **Sắp xếp theo ý bạn:** ít thẻ thiếu nhất, rẻ nhất, chơi nhiều nhất hoặc theo tên, giờ có cả trên điện thoại.
+- **Nó mang lại gì:** trang cho biết cấp Steam kế tiếp cần bao nhiêu huy hiệu và khoảng bao nhiêu tiền, và tất cả các bộ đang mở cho tổng cộng bao nhiêu XP. Các bộ đã đủ và những thẻ còn có thể rơi miễn phí được tính riêng.
+- **Tests:** +9 (`tests/test_card_buy.py`, `tests/test_card_round.py`, `tests/test_steam_level.py`, `tests/test_qt_card_buy.py`)
+
 ## [4.0.0] – 2027-01-02
 
 ### Đã thêm – Nút thắt sống động ở trang tổng quan

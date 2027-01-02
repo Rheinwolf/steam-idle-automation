@@ -339,6 +339,9 @@ Ikon roda gear dalam aplikasi: **Skrin awal** – automatik (terus ke PC jika ha
 - **Semuanya, bukan sepuluh yang pertama sahaja:** PC kini membaca harga semua set yang sesuai sedikit demi sedikit, sama ada telefon dibuka atau tidak. PC bertanya cukup perlahan untuk Steam, jadi senarai yang panjang mengambil masa beberapa jam. Selepas dimulakan semula, PC menyambung dari tempat ia berhenti. (3.9.8)
 - **Harga lama kekal kelihatan bersama tarikhnya:** dahulu harga itu hilang selepas enam jam dan kembali menjadi “harga tidak diketahui”. Troli tetap tidak pernah diisi mengikut harga lama; PC bertanya kepada Steam sekali lagi dahulu. (3.9.8)
 - **Anda nampak sejauh mana kemajuannya:** PC dan telefon menunjukkan contohnya “120 daripada 507” dan memberitahu sebab sesuatu harga masih tiada. (3.9.8)
+- **Siapkan dahulu yang telah dimulakan:** senarai kini hanya menunjukkan apa yang masih kurang untuk lencana seterusnya bagi setiap set, jadi 22 kad setiap set tinggal segenggam. Kiraan hingga tahap lencana yang dipilih hanya satu ketikan jauhnya. (4.0.1)
+- **Susun ikut kemahuan anda:** kad kurang paling sedikit, termurah, paling banyak dimainkan atau mengikut nama, kini di telefon juga. (4.0.1)
+- **Hasilnya:** halaman ini menyatakan berapa lencana, dan lebih kurang berapa wang, yang diperlukan untuk tahap Steam seterusnya, serta berapa XP yang diberi oleh semua set terbuka bersama-sama. Set yang lengkap dan kad yang masih boleh jatuh percuma dikira berasingan. (4.0.1)
 
 ## Tidak kelihatan oleh rakan (3.2.9)
 

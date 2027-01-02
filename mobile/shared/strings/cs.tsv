@@ -793,6 +793,23 @@ buy_all_rest	Zastaveno. Tlačítko „%s“ pokračuje.
 buy_state_soon	ještě se načte
 buy_state_failed	Steam neodpověděl
 buy_state_from	cena z %s
+buy_goal	Cíl:
+buy_goal_hint	„Dokončit každou sadu jednou“ ukazuje jen to, co chybí k dalšímu odznaku sady, takže seznam zůstane krátký a levný. „Do zvolené úrovně odznaku“ počítá karty pro všechny úrovně najednou.
+buy_goal_set	dokončit každou sadu jednou
+buy_goal_level	do zvolené úrovně odznaku
+buy_order	Které sady přijdou první:
+buy_order_fewest	nejméně chybějících karet
+buy_order_cheap	nejlevnější
+buy_order_name	podle názvu
+buy_gain_next	Další úroveň Steamu %1$s: zbývá %2$s XP. Potřebné odznaky: %3$s, karty asi za %4$s.
+buy_gain_next_open	Další úroveň Steamu %1$s: zbývá %2$s XP. Potřebné odznaky: %3$s. Úplná cena zatím není známá.
+buy_gain_all	Sad celkem: %1$s. Všechny dohromady dají +%2$s XP asi za %3$s.
+buy_gain_reach	Tím se dostanete na úroveň %s.
+buy_gain_open	Zatím bez ceny: %s.
+buy_gain_short	S kartou, kterou teď nikdo neprodává: %s.
+buy_gain_made	Už kompletní: %1$s. Tyto odznaky dají +%2$s XP bez jakéhokoli nákupu.
+buy_gain_drops	Karty, které ještě můžou padnout zdarma: %1$s. Hry, ze kterých padají: %2$s.
+buy_gain_full	Při troše štěstí se tím dokončí tolik sad: %1$s (+%2$s XP).
 buy_err_login	Komunita Steamu vaše přihlášení nevidí. Přihlaste se znovu na kartě Free Packages.
 buy_err_limit	Steam říká: příliš mnoho požadavků. Zkuste to prosím později.
 buy_err_offline	Žádné spojení se Steamem.
@@ -803,6 +820,7 @@ buy_waiting	Steam říká: příliš mnoho požadavků. Čeká se %s min, pak se
 buy_loading	Steam se ptá …
 buy_level	Úroveň
 buy_foil	Lesklá karta
+buy_order_played	nejvíce hrané první
 fc_title	Porovnat s přáteli
 fc_view_friends	Přátelé
 fc_view_games	Hra po hře

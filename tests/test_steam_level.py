@@ -238,6 +238,21 @@ class DeskTest(Sets):
         self.assertTrue(self.level.start())
         self.work()
 
+    def test_what_more_xp_would_do(self):
+        """v4.0.1: the list of missing cards asks for it."""
+        self.assertIsNone(self.level.with_more(hidden_games.TOOLS, 500), "not asked yet")
+        self.level.soon()
+        self.jobs.pop(0)()
+        self.work()
+        now = self.level.with_more(hidden_games.TOOLS, 500)
+        self.assertEqual(now, {"level": 5, "xp": 550, "next": 6, "left": 50, "badges": 1, "cost": None, "reaches": 10})
+        self.s = dataclasses.replace(self.s, lv_skip_drops=False)
+        self.ask("10", "20")
+        plan = self.level.plan(hidden_games.TOOLS, 6)
+        self.assertEqual((self.level.with_more(hidden_games.TOOLS, 0)["cost"], plan.short), (plan.cost, 0))
+        self.steam.steamid = self.desk.me = "76561198000000009"
+        self.assertIsNone(self.level.with_more(hidden_games.TOOLS, 500), "somebody else's cards")
+
     def test_off_by_default(self):
         for second in range(0, 1000, 10):
             self.level.tick(second)

@@ -793,6 +793,23 @@ buy_all_rest	停止しました。「%s」で再開します。
 buy_state_soon	これから読み込み
 buy_state_failed	Steam から回答なし
 buy_state_from	%s の価格
+buy_goal	目標：
+buy_goal_hint	「各セットを1回ずつ完成」は、次のバッジに足りない分だけを表示するので、リストが短く安く済みます。「選んだバッジレベルまで」は、全レベル分のカードをまとめて数えます。
+buy_goal_set	各セットを1回ずつ完成
+buy_goal_level	選んだバッジレベルまで
+buy_order	先に選ぶセット：
+buy_order_fewest	足りないカードが少ない順
+buy_order_cheap	安い順
+buy_order_name	名前順
+buy_gain_next	次のSteamレベル %1$s：あと %2$s XP。必要なバッジ：%3$s、カード代は約 %4$s。
+buy_gain_next_open	次のSteamレベル %1$s：あと %2$s XP。必要なバッジ：%3$s。合計金額はまだわかりません。
+buy_gain_all	セット合計：%1$s。全部で +%2$s XP、約 %3$s。
+buy_gain_reach	これでレベル %s になります。
+buy_gain_open	まだ価格なし：%s。
+buy_gain_short	今は誰も売っていないカードを含む：%s。
+buy_gain_made	すでに完成：%1$s。このバッジを作ると、何も買わずに +%2$s XP。
+buy_gain_drops	まだ無料で出るカード：%1$s。出るゲーム：%2$s。
+buy_gain_full	運がよければ完成するセット：%1$s（+%2$s XP）。
 buy_err_login	Steamコミュニティがログインを認識していません。無料パッケージのタブでログインし直してください。
 buy_err_limit	Steamの応答：リクエストが多すぎます。後でもう一度お試しください。
 buy_err_offline	Steamに接続できません。
@@ -803,6 +820,7 @@ buy_waiting	Steamの応答：リクエストが多すぎます。%s分待って�
 buy_loading	Steamに問い合わせ中 …
 buy_level	レベル
 buy_foil	フォイルカード
+buy_order_played	プレイ時間が長い順
 fc_title	フレンドと比較
 fc_view_friends	フレンド
 fc_view_games	ゲームごと
