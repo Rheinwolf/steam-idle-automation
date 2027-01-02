@@ -112,7 +112,7 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 
 - **Decirlo o escribirlo:** un botón de micrófono en el resumen abre la página. “Inicia Portal 2”, “Detén todo” y “12 juegos a la vez” funcionan, y la PC encuentra el juego aunque el nombre se haya entendido a medias.
 - **Primero se muestra, luego se ejecuta:** ves lo que se oyó y lo que haría la PC, y solo tu toque lo ejecuta. Si quieres, se ejecuta tras 3 segundos o solo pregunta si hay dudas. Desbloquear logros siempre necesita su propio toque.
-- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 36 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
+- **Sin servicio nuevo ni costes:** escucha el reconocimiento de voz del teléfono y tu PC entiende la frase, en 37 idiomas. La app de Android no tiene acceso al micrófono; el iPhone pregunta una vez.
 - **iPhone: también con Siri y Atajos:** “Comando para GAMING-PC” pide la frase, repite lo que entendió y luego lo hace.
 
 ## App de Android: rehecha desde cero con el aspecto Pixel (2.5.0)

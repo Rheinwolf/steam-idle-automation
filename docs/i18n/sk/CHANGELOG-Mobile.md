@@ -4,6 +4,10 @@
 
 Aplikácia v telefóne má rovnaké číslo verzie ako programy pre PC a zostavuje sa pre každé vydanie. Verzia, ktorá tu chýba, neobsahuje žiadne zmeny aplikácie.
 
+## [4.1.0] – 2027-01-02
+
+Žiadne jednotlivé zmeny – pozrite si [spoločný zoznam zmien](CHANGELOG.md).
+
 ## [4.0.9] – 2027-01-02
 
 Žiadne jednotlivé zmeny – pozrite si [spoločný zoznam zmien](CHANGELOG.md).

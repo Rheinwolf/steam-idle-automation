@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## प्रोजेक्ट के नियम
 
-- सब कुछ **अंग्रेज़ी** में, साथ में 35 अनुवाद: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk`।
+- सब कुछ **अंग्रेज़ी** में, साथ में 36 अनुवाद: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt`।
 - एक साझा संस्करण संख्या `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml` में। कभी दो अंकों वाले हिस्से नहीं (2.10.0 नहीं); छोटी चीज़ें = पैच कदम।
-- हर संस्करण: `CHANGELOG.md`, `CHANGELOG-Python.md` (और फ़ोन ऐप बदला हो तो `CHANGELOG-Mobile.md`) में प्रविष्टियाँ और उनके 35 अनुवाद।
+- हर संस्करण: `CHANGELOG.md`, `CHANGELOG-Python.md` (और फ़ोन ऐप बदला हो तो `CHANGELOG-Mobile.md`) में प्रविष्टियाँ और उनके 36 अनुवाद।
 - रिपॉज़िटरी **SHA-256 ऑब्जेक्ट ID** इस्तेमाल करती है: `actions/checkout` काम नहीं करता, वर्कफ़्लो `git init --object-format=sha256` इस्तेमाल करते हैं।
 - डेटा फ़ाइलें सिर्फ़ **safe_store** (`src/steam_idle/safe_store.py`) से सहेजें: अनोखी अस्थायी फ़ाइल, जाँच, `.bak`, लॉक और कई प्रोग्राम (विंडो, सर्वर मोड) के सहेजने पर मिलान। साझा टेस्ट डेटा: `tests/fixtures/shared/`।
 
@@ -64,5 +64,5 @@ Store खोज हर सामग्री-प्रकार के लिए
 
 - अंग्रेज़ी पेज: `docs/wiki/<Page>.md`
 - अनुवाद: `docs/wiki/<lang>-<Page>.md` (विकी पेज नाम अद्वितीय होने चाहिए)
-- किसी सुविधा या सेटिंग में हर बदलाव → उसी pull request में अंग्रेज़ी पेज **और** 35 अनुवाद अपडेट करें।
-- `tests/test_wiki.py` जाँचता है कि हर पेज सभी 36 भाषाओं में मौजूद है और विकी लिंक मौजूद पेजों की ओर जाते हैं।
+- किसी सुविधा या सेटिंग में हर बदलाव → उसी pull request में अंग्रेज़ी पेज **और** 36 अनुवाद अपडेट करें।
+- `tests/test_wiki.py` जाँचता है कि हर पेज सभी 37 भाषाओं में मौजूद है और विकी लिंक मौजूद पेजों की ओर जाते हैं।

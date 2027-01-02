@@ -2,7 +2,7 @@
 
 A plugin for [Decky Loader](https://decky.xyz/): shows in Game Mode what Steam Idle Automation is doing on your PC, starts and stops it and tells you when something is finished. The idling itself happens on the PC.
 
-**Install and use:** see the [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/Phone-Remote#steam-deck-192) (36 languages). The ZIP is attached to every [release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest).
+**Install and use:** see the [wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/Phone-Remote#steam-deck-192) (37 languages). The ZIP is attached to every [release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest).
 
 **Needs** version 1.2.2 or newer of the PC program with the phone remote switched on. The reason for a pause is shown from 1.9.2 on.
 
@@ -11,7 +11,7 @@ A plugin for [Decky Loader](https://decky.xyz/): shows in Game Mode what Steam I
 | | |
 |---|---|
 | `main.py`, `py_modules/sia_deck/` | backend: encrypted connection ([remote API](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md)), pairing, settings, messages. Standard library only |
-| `src/` | panel (TypeScript/React), texts in 36 languages in `texts.json` |
+| `src/` | panel (TypeScript/React), texts in 37 languages in `texts.json` |
 | `dist/` | the built panel, kept in the repository so that a release needs no npm |
 | `preview/` | tries everything in a browser, without a Deck |
 

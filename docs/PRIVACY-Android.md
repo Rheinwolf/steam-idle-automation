@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -721,3 +721,23 @@ Pitanja: <support@rheinwolf.net>
 - Mazanie: odstráňte PC v aplikácii a jeho údaje v tomto telefóne sú preč. Odinštalovanie aplikácie zmaže všetko, čo si tu uložila.
 
 Otázky: <support@rheinwolf.net>
+
+## Android programėlės „SIA: Remote Control“ privatumo politika
+
+- Mes nerenkame nieko. Nėra jokio mūsų serverio, jokios paskyros, jokios reklamos ir jokio sekimo.
+- Programėlė kalbasi tiesiai su jūsų pačių kompiuteriu, šifruotai, jei kompiuteryje to neišjungiate. Susiejimo duomenys, nustatymai ir žinutės lieka šiame telefone, užšifruoti Android Keystore raktu, ir į atsargines kopijas nepatenka.
+- Kamera: tik jūsų kompiuterio QR kodui nuskenuoti. Vaizdai nesaugomi. Vietinis tinklas: tik jūsų kompiuteriui pasiekti.
+- Balso komandos: Klausosi jūsų telefono kalbos atpažinimas. Ši programėlė neturi prieigos prie mikrofono: ji gauna tik tekstą ir siunčia jį į jūsų kompiuterį. Priklausomai nuo telefono, jo kalbos atpažinimas gali siųsti jūsų balsą gamintojui, pavyzdžiui, Google. Jungiklis programėlėje prašo, kad jis liktų telefone.
+- Žaidimų paveikslai ateina iš Steam paveikslų serverio, kuris mato jūsų IP adresą ir kurio paveikslo prašyta. Paveikslus galite išjungti dizaino nustatymuose.
+- Pranešimai nebūtini. Jiems programėlė laiko savo ryšį su jūsų kompiuteriu, be Google tiesioginių pranešimų paslaugos. Atskira programėlė ntfy yra kitas kelias, su savo taisyklėmis.
+- Pradžios ekrano valdiklis pats klausia jūsų kompiuterio naujų skaičių ir paskutinius laiko šiame telefone užšifruotus. Kas mato jūsų pradžios ekraną, mato ir juos; kompiuterio pavadinimą galima paslėpti.
+- Palyginimas su Steam draugais rodo vardus ir valandas, kuriuos jūsų pačių kompiuteris perskaitė iš Steam, kur juos mato visi. Šį telefoną jie pasiekia tik šifruotu ryšiu ir čia nesaugomi. Kompiuteryje tai galite išjungti.
+- Pasiekimų palyginimas rodo Steam draugų vardus ir kuriuos pasiekimus bei kada jie atrakino, vėlgi tik tai, ką jūsų pačių kompiuteris perskaitė iš Steam. Šį telefoną tai pasiekia tik šifruotu ryšiu ir čia nesaugoma. Kompiuteryje tam yra atskiras jungiklis.
+- Jūsų pačių kompiuteris gauna šio telefono pavadinimą, modelį, Android versiją ir saugos naujinimo datą bei programėlės versiją, kad galėtumėte atskirti savo telefonus.
+- Žinutės tarp jūsų įrenginių šifruojamos nuo galo iki galo. Jei nusistatote savo Cloudflare pašto dėžutę, per ją keliauja tik užantspauduoti duomenys; Cloudflare mato interneto adresus, laiką ir dydį, bet ne turinį.
+- Pakeitimų sąrašas įkeliamas iš GitHub, kai jį atidarote. GitHub tada mato jūsų IP adresą; apie jus ar jūsų kompiuterį nieko nesiunčiama. Versija iš GitHub ten pat klausia ir naujausios versijos, tai galima išjungti; versija iš Google Play to nedaro. Nuo 4.0.2 programėlė jį įkelia ir tada, kai jūsų kompiuteris praneša apie naują versiją, dėl eilutės apie tai, kas nauja. Jei tą pranešimą išjungsite, ji to nedarys.
+- IP adresų apžvalga klausia Cloudflare, kokiu adresu internetas mato šį telefoną; daugiau nieko nesiunčiama. Jūsų pačių kompiuteris gauna šio telefono adresus, kad galėtų juos parodyti. Abu dalykus ten galima išjungti.
+- Demonstracija naudoja išgalvotus duomenis ir nieko nesiunčia.
+- Trynimas: pašalinkite kompiuterį programėlėje, ir jo duomenų šiame telefone nebelieka. Išdiegus programėlę ištrinama viskas, ką ji čia išsaugojo.
+
+Klausimai: <support@rheinwolf.net>

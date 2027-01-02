@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## กฎของโปรเจกต์
 
-- ทุกอย่างใน **ภาษาอังกฤษ**, พร้อมคำแปล 35 ภาษา: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk`.
+- ทุกอย่างใน **ภาษาอังกฤษ**, พร้อมคำแปล 36 ภาษา: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt`.
 - หมายเลขเวอร์ชันเดียวใช้ร่วมกันใน `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml` แต่ละส่วนไม่เคยมีสองหลัก (ไม่มี 2.10.0) เรื่องเล็ก = ขยับเลขท้าย
-- ทุกเวอร์ชัน: เขียนรายการใน `CHANGELOG.md`, `CHANGELOG-Python.md` (และ `CHANGELOG-Mobile.md` ถ้าแอปมือถือเปลี่ยน) พร้อมคำแปล 35 ภาษา
+- ทุกเวอร์ชัน: เขียนรายการใน `CHANGELOG.md`, `CHANGELOG-Python.md` (และ `CHANGELOG-Mobile.md` ถ้าแอปมือถือเปลี่ยน) พร้อมคำแปล 36 ภาษา
 - repository ใช้ **SHA-256 object ID**: `actions/checkout` ใช้ไม่ได้ เวิร์กโฟลว์จึงใช้ `git init --object-format=sha256`
 - บันทึกไฟล์ข้อมูลผ่าน **safe_store** เท่านั้น (`src/steam_idle/safe_store.py`): ไฟล์ชั่วคราวชื่อไม่ซ้ำ ตรวจสอบ `.bak` ล็อกและรวมเมื่อหลายโปรแกรมบันทึกพร้อมกัน (หน้าต่าง โหมดเซิร์ฟเวอร์) ข้อมูลทดสอบที่ใช้ร่วมกัน: `tests/fixtures/shared/`
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - หน้าภาษาอังกฤษ: `docs/wiki/<Page>.md`
 - คำแปล: `docs/wiki/<lang>-<Page>.md` (ชื่อหน้าวิกิต้องไม่ซ้ำกัน)
-- ทุกการเปลี่ยนแปลงของฟีเจอร์หรือการตั้งค่า → อัปเดตหน้าภาษาอังกฤษ **และ** คำแปล 35 ภาษาใน pull request เดียวกัน
-- `tests/test_wiki.py` ตรวจว่าทุกหน้ามีครบทั้ง 36 ภาษา และลิงก์วิกิชี้ไปยังหน้าที่มีอยู่จริง
+- ทุกการเปลี่ยนแปลงของฟีเจอร์หรือการตั้งค่า → อัปเดตหน้าภาษาอังกฤษ **และ** คำแปล 36 ภาษาใน pull request เดียวกัน
+- `tests/test_wiki.py` ตรวจว่าทุกหน้ามีครบทั้ง 37 ภาษา และลิงก์วิกิชี้ไปยังหน้าที่มีอยู่จริง

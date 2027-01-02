@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -541,3 +541,18 @@ Pitanja: <support@rheinwolf.net>
 - Demo používa vymyslené údaje a nič neposiela.
 
 Otázky: <support@rheinwolf.net>
+
+## iPhone programėlės „SIA: Remote Control“ privatumo politika
+
+- Mes nerenkame nieko. Nėra jokio mūsų serverio, jokios paskyros, jokios reklamos ir jokio sekimo.
+- Programėlė kalbasi tiesiai su jūsų pačių kompiuteriu. Susiejimo duomenys ir nustatymai lieka jūsų iPhone raktinėje (Keychain) ir išnyksta, kai programėlėje pašalinate kompiuterį.
+- Kamera: tik jūsų kompiuterio QR kodui nuskenuoti. Vaizdai nesaugomi. Vietinis tinklas: tik jūsų kompiuteriui pasiekti.
+- Balso komandos: Apple kalbos atpažinimas jūsų balsą paverčia tekstu iPhone arba Apple serveriuose. Ši programėlė įrašo nesaugo ir į kompiuterį siunčia tik tekstą.
+- Žaidimų paveikslai ateina iš Steam paveikslų serverio, kuris mato jūsų IP adresą ir kurio paveikslo prašyta. Paveikslus galite išjungti dizaino nustatymuose.
+- Valdikliai ir tiesioginė veikla paskutinę būseną bei mažus žaidimų paveikslus laiko tik šiame iPhone, kol ištrinate programėlę. Valdiklis pats klausia jūsų kompiuterio naujų skaičių. Tam programėlė perduoda jam susiejimo duomenis per apsaugotą šio iPhone raktinę (Keychain).
+- Pranešimai nebūtini. Programėlė naujienų klausia jūsų kompiuterio pati. Tik jei į savo Cloudflare pašto dėžutę įdedate Apple tiesioginių pranešimų raktą, ta dėžutė laiko šio iPhone pranešimų adresą ir Apple pristato trumpą bendro pobūdžio žinutę; žaidimų pavadinimų joje nėra. Atskira programėlė ntfy yra kitas kelias, su savo taisyklėmis.
+- Pakeitimų sąrašas įkeliamas iš GitHub, kai jį atidarote. GitHub tada mato jūsų IP adresą; apie jus ar jūsų kompiuterį nieko nesiunčiama. Jei programėlę įdiegėte iš kompiuterio, atidarius jos nustatymus ji klausia GitHub ir naujausios versijos; tai galima išjungti. Nuo 4.0.2 programėlė jį įkelia ir tada, kai jūsų kompiuteris praneša apie naują versiją, dėl eilutės apie tai, kas nauja. Jei tą pranešimą išjungsite, ji to nedarys.
+- IP adresų apžvalga klausia Cloudflare, kokiu adresu internetas mato šį iPhone; daugiau nieko nesiunčiama. Jūsų pačių kompiuteris gauna šio iPhone adresus, kad galėtų juos parodyti. Abu dalykus ten galima išjungti.
+- Demonstracija naudoja išgalvotus duomenis ir nieko nesiunčia.
+
+Klausimai: <support@rheinwolf.net>

@@ -706,6 +706,23 @@ fill: prosím, prosím ťa, teraz, hneď, hru, hra, hry, tú hru, v hre, moju, m
 not: nie, nikdy, nespúšťaj, nezapínaj, nezastavuj, nevypínaj
 numbers: jeden, dva, tri, štyri, päť, šesť, sedem, osem, deväť, desať, jedenásť, dvanásť
 """,
+    "lt": """
+start: paleisk, paleiskite, paleisti, paleidžia, leisk, leiskite, leisti, įjunk, įjunkite, įjungti, pradėk, pradėkite, pradėti, startuok, žaisk, žaiskite, žaisti, tęsk, tęskite, tęsti, idlink, idlinkite, idlinti, startas
+stop: sustabdyk, sustabdykite, sustabdyti, stabdyk, stabdykite, stabdyti, stok, sustok, išjunk, išjunkite, išjungti, baik, baikite, baigti, užbaik, užbaikite, užbaigti, uždaryk, uždarykite, uždaryti, nutrauk, nutraukite, nutraukti, pristabdyk, pristabdykite, pristabdyti, pauzė, stop
+open: parodyk, parodykite, parodyk man, rodyk, rodyti, parodyti, atidaryk, atidarykite, atidaryti, atverk, atverkite, kaip toli, kiek pažengė, išsamiau, informacija, informacija apie
+all: viską, viskas, visus, visi, visus žaidimus, visi žaidimai, visų žaidimų, kiekvieną žaidimą, visiškai viską, viską iš karto
+playtime: žaidimo laikas, žaidimo laiką, žaidimo laiko, valandas, valandos, valandų, valandų rinkimas, valandų rinkimą, rinkti valandas, rink valandas, idlinimas, idlinimą, idlinimo
+achievements: pasiekimai, pasiekimus, pasiekimų, pasiekimas, pasiekimą, trofėjai, trofėjus, trofėjų, pasiekimų režimas, pasiekimų režimą, pasiekimų atrakinimas, pasiekimų atrakinimą, achievements
+unlock: atrakink, atrakinkite, atrakinti, atrakina, atrakinimas, atrakinimą
+free: nemokami paketai, nemokamus paketus, nemokamų paketų, nemokami žaidimai, nemokamus žaidimus, nemokamų žaidimų, nemokamos licencijos, nemokamas licencijas, nemokamų licencijų, free packages, nemokamai
+slots: vienu metu, tuo pačiu metu, iš karto, iškart, kartu, lygiagrečiai, vietų, vietos
+around: žaidimų, žaidimai, žaidimus, žaidimas, žaidimą, nustatyk, nustatykite, nustatyti, pakeisk, pakeiskite, pakeisti, perjunk, į, iki, tegul veikia, paleisk, leisk, žaisk, skaičius, skaičių
+status: būsena, būseną, statusas, kas veikia, kas dabar veikia, kas veikia dabar, kas šiuo metu veikia, kas vyksta, kas dabar vyksta, ką dabar daro, ką daro dabar, ką jis dabar daro, kaip sekasi, kaip einasi, kiek liko, kiek dar liko, kiek dar truks, ar dar ilgai, ką darai, ką dabar darai
+reload: įkelk biblioteką iš naujo, iš naujo įkelk biblioteką, įkelti biblioteką iš naujo, iš naujo įkelti biblioteką, atnaujink biblioteką, atnaujinti biblioteką, bibliotekos įkėlimas iš naujo, atnaujink žaidimus, įkelk žaidimus iš naujo
+fill: prašau, prašom, ačiū, dabar, tuoj, tuojau, greitai, tik, kompiuteryje, kompiuteris, kompiuteri, pc, man, mano, mūsų, žaidimą, žaidimas, žaidimus, ar gali, ar galite, gal gali, galėtum, galėtumėte, noriu, norėčiau, ir, o, dar, jau, labas, sveikas, ei, gerai, ok, na, su, rinkti, rink
+not: ne, nereikia, niekada, nepaleisk, neleisk, nesustabdyk, nestabdyk, neišjunk, neatidaryk, neatrakink
+numbers: vienas|vieną, du|dvi, trys|tris, keturi|keturis, penki|penkis, šeši|šešis, septyni|septynis, aštuoni|aštuonis, devyni|devynis, dešimt, vienuolika, dvylika
+""",
 }
 
 

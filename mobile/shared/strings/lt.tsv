@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Jūsų kompiuteriai
+pcs_empty	Dar nesusietas nė vienas kompiuteris. Kompiuteryje atidarykite „Nustatymai“ → „Valdymas telefonu“, įjunkite jį ir nuskaitykite QR kodą.
+add_pc	Pridėti kompiuterį
+pair_title	Susieti kompiuterį
+pair_scan	Nuskaityti QR kodą
+pair_or_manual	…arba įveskite ranka
+pair_link	Nuoroda iš kompiuterio (http://…/?t=…)
+pair_host	Adresas (IP arba pavadinimas)
+pair_port	Prievadas
+pair_code	Susiejimo kodas
+pair_connect	Prisijungti
+pair_checking	Tikrinama…
+pair_tailscale	Šis telefonas ne kompiuterio Wi-Fi tinkle arba trukdo VPN? Kompiuteryje atidarykite „Nustatymai“ → „Valdymas telefonu“ → „Namuose ir kitur“ ir nuskaitykite tą QR kodą. Tam reikia pašto dėžutės jūsų Cloudflare paskyroje. Jei abiejuose įrenginiuose yra Tailscale, tinka ir kompiuterio 100.x adresas.
+err_offline	Kompiuteris nepasiekiamas. Ar jis įjungtas ir tame pačiame tinkle? Ne namuose reikia pašto dėžutės arba Tailscale.
+err_vpn	Kompiuteris neatsako, o šiame telefone veikia VPN. VPN dažnai užtveria kelią iki kompiuterio jūsų pačių Wi-Fi tinkle. Kas padeda: kompiuteryje pasirinkite „Namuose ir kitur“ ir nuskaitykite tą QR kodą, arba VPN programoje leiskite vietinio tinklo (LAN) ryšius, arba susiejimo metu pristabdykite VPN. Priežastis gali būti ir VPN kompiuteryje.
+err_invite	Šis QR kodas nebegalioja. Kompiuteryje sukurkite naują.
+err_auth	Neteisingas susiejimo kodas. Susiekite kompiuterį iš naujo.
+err_locked	Per daug neteisingų kodų. Palaukite minutę ir bandykite vėl.
+err_api	Šis kompiuteris kalba naujesne valdymo versija. Atnaujinkite šią programėlę.
+err_server	Kompiuteris atsakė: %1$s
+err_link	Tai nepanašu į susiejimo nuorodą ar adresą.
+err_scan	Skaitytuvo nėra. Įveskite nuorodą arba kodą ranka.
+tab_home	Apžvalga
+tab_lists	Sąrašai
+tab_log	Žurnalas
+tab_settings	Nustatymai
+sec_playtime	Žaidimo laikas
+sec_achievements	Pasiekimai
+sec_free	Nemokami paketai
+sec_library	Biblioteka
+state_live	veikia
+state_standby	budi
+state_idle	sustabdyta
+k_active	Veikia
+k_open	Liko
+k_eta	Liko laiko
+k_eta_now	Dabar turimi žaidimai
+k_eta_all	Su visais nemokamais paketais
+k_eta_new	Dar laukia nemokamų paketų: maždaug %1$s.
+k_waiting	Laukia
+k_claimed	Pasiimta
+k_session	Ši eiga
+progress_done	%1$d %% · atlikta %2$d iš %3$d
+ach_progress	%1$d / %2$d atrakinta
+start	Paleisti
+stop	Sustabdyti
+reload_library	Įkelti biblioteką iš naujo
+lib_titles	Pavadinimų: %1$d
+lib_loading	įkeliama…
+lib_source	Šaltinis: %1$s
+free_no_session	Steam prisijungimas kompiuteryje dar nenustatytas.
+free_pause_until	iki %1$s
+active_title	Dabar veikia
+nothing_running	Dabar niekas neveikia.
+ach_confirm_title	Atrakinti pasiekimus?
+ach_confirm_text	Taip jūsų Steam paskyroje atrakinami tikri pasiekimai. To anuliuoti negalima.
+ach_confirm_ok	Atrakinti
+cancel	Atšaukti
+f_all	Visi
+f_running	Veikia
+f_open	Liko
+f_done	Atlikta
+f_checked	Patikrinta
+f_skipped	Praleista
+f_waiting	Laukia
+f_claimed	Pasiimta
+f_cooldown	Poilsis
+search_hint	Pavadinimas arba AppID
+load_more	Įkelti daugiau
+list_count	Įrašų: %1$d
+st_running	veikia
+st_queued	eilėje
+st_done	atlikta
+st_excluded	išimtis
+st_waiting	laukia
+st_claiming	pasiimama
+st_cooldown	poilsis
+st_claimed	pasiimta
+st_skipped	praleista
+hours_of	%1$s / %2$s val.
+hours	%1$s val.
+ach_of	%1$d / %2$d pasiekimų
+slots	Žaidimų vienu metu
+notifications	Pranešimai
+notifications_text	Maždaug kas 15 minučių patikrina šį kompiuterį ir praneša, kai kas nors baigiasi ar sustoja.
+forget_pc	Pašalinti šį kompiuterį
+forget_confirm	Pašalinti %1$s iš šio telefono? Bet kada galėsite susieti iš naujo.
+remove	Pašalinti
+offline_banner	Ryšys nutrūko – bandoma vėl…
+sent	Išsiųsta
+game_toggle	Paleisti arba sustabdyti šį žaidimą
+about	Apie
+app_version	Programėlės versija %1$s · nuotolinė API v1
+pc_program	Kompiuterio programa
+app_desktop	Kompiuterio programa
+app_phone	Telefono programėlė
+n_channel	Kompiuterio veikla
+n_started	%1$s: paleista
+n_finished	%1$s: baigta – daugiau nėra ką daryti
+n_stopped	%1$s: sustabdyta, nors darbo dar yra
+n_standby	%1$s: laukiama naujų žaidimų
+n_game_finished	%1$s: tikslas pasiektas
+n_free_claimed	Pridėta naujų nemokamų paketų: %1$d
+n_free_many	Atkeliavo naujų nemokamų paketų: %1$d 💸
+n_games_many	Tikslą pasiekė žaidimų: %1$d 🎮
+nt_direct	Tiesiai iš jūsų kompiuterio į šią programėlę, kitos programėlės nereikia.
+nt_what	Apie ką man pranešti?
+nt_free	Nauji nemokami paketai
+nt_game	Žaidimas pasiekė tikslą
+nt_done	Viskas baigta, daugiau nėra ką daryti
+nt_stopped	Sustabdyta, nors dar kai kas liko
+nt_standby	Laukiama naujų žaidimų
+nt_started	Kas nors paleista
+nt_news	Kitos naujienos iš kompiuterio: Steam renginiai, kainos, interneto sutrikimai …
+nt_version	Naujos šios programos versijos
+nt_version_hint	Jūsų kompiuteris ieško naujų versijų ir praneša čia, kai tik kuri nors baigta, su eilute apie tai, kas nauja. Bakstelėjus atidaromi pakeitimai. Jei per dieną jų daug, gaunate mažai pranešimų.
+nt_version_ios	iPhone telefone jis gali ateiti vėliau, kartais net keliomis valandomis: iOS sprendžia, kada ši programėlė gali pasižiūrėti.
+nt_ver_pace	Pirma iškart, kitos kartu (rekomenduojama)
+nt_ver_hours	Kitas pranešimas ne anksčiau kaip po (valandų)
+vn_many	Naujų versijų: %1$d, naujausia – v%2$s
+vn_tap	Bakstelėkite ir pamatysite, kas nauja.
+nt_when_hint	Naujiems nemokamiems paketams ir baigtiems žaidimams. Sujungta reiškia vieną pranešimą, pavyzdžiui, „Atkeliavo naujų nemokamų paketų: 29 💸“. Galioja visiems šio kompiuterio telefonams; visos kitos naujienos ateina iškart.
+nt_other_android	Sistemoje Android to nereikia: ši programėlė viską praneša pati. ntfy skirta tik tiems, kas nori pranešimų be šios programėlės.
+nt_other_ios	iPhone to reikia tik tada, kai pranešimai turi ateiti iškart: iOS šiai programėlei leidžia pažiūrėti tik retkarčiais.
+nt_when	Kada turi ateiti pranešimas?
+nt_way_calm	Kartu, kai tik nebeateina nieko naujo (rekomenduojama)
+nt_way_every	Kartu, pastoviu tarpu
+nt_way_daily	Kartu, vieną kartą per dieną
+nt_way_each	Iškart, kiekvieną atskirai (daug pranešimų)
+nt_quiet	Nieko naujo jau (minučių)
+nt_max	Bet laukti ne ilgiau kaip (minučių)
+nt_every	Tarpas (minutėmis)
+nt_hour	Kelintą valandą (0–23)
+err_cert	Kompiuterio sertifikatas neatitinka QR kodo. Dar kartą nuskaitykite dabartinį QR kodą kompiuteryje.
+conn_cert	Kompiuteris rodo naują sertifikatą, kurio šis telefonas negali patikrinti. Susiekite kompiuterį iš naujo („Pridėti kompiuterį“).
+fp_title	Palyginkite piršto atspaudą
+fp_text	Kompiuteris savo piršto atspaudą rodo skiltyje „Nustatymai“ → „Valdymas telefonu“. Tęskite tik tada, jei pradžia tokia pati:
+fp_ok	Sutampa – prisijungti
+enc_on	Užšifruota
+enc_off	Neužšifruota (kompiuteryje įjunkite „Šifruoti“)
+offline_alarm_text	Pavojaus signalas, kai šis kompiuteris dingsta iš tinklo: anksčiau atsakė, o paskui lieka nepasiekiamas (dingo elektra, strigtis, paleidimas iš naujo po Windows naujinimo).
+offline_after	Signalas po
+minutes_n	%1$d min.
+n_offline	Nepasiekiamas jau %1$d min. – ar kompiuteris dar įjungtas?
+n_back	Vėl pasiekiamas
+n_channel_offline	Signalas, kai kompiuteris nepasiekiamas
+settings_title	Programėlės nustatymai
+start_title	Pradžios ekranas
+start_hint	Kokiu ekranu atsidaro programėlė.
+start_auto	Savaime – iškart kompiuteris, kai rodomas tik vienas
+start_overview	Visada kompiuterių apžvalga
+start_last	Paskutinis naudotas kompiuteris
+start_pc	Iškart atidaryti %1$s
+ov_show	Rodyti kompiuterių apžvalgą
+ov_hint	Išjungus programėlė visada atsidaro su pagrindiniu kompiuteriu, o rodyklės viršuje kairėje nebėra. Kiti kompiuteriai ir „Pridėti kompiuterį“ tada yra kortelėje „Nustatymai“.
+main_pc	Pagrindinis kompiuteris
+via_home	Namų tinklas
+via_direct	Tiesiogiai
+via_now	Prisijungta per: %1$s
+shown_title	Kompiuteriai apžvalgoje
+shown_hint	Paslėpti kompiuteriai lieka susieti ir toliau siunčia pranešimus.
+hidden_show	Rodyti paslėptus kompiuterius (%1$d)
+hidden_hide	Vėl juos slėpti
+ios_recommended	(rekomenduojama)
+ios_stop_confirm	Tikrai sustabdyti: %1$s?
+ios_design	Dizainas
+ios_design_hint	Kaip atrodo programėlė. Nieko neprimetama: rekomenduojamos reikšmės tik pažymėtos.
+ios_advanced	Išplėstiniai
+ios_look	Išvaizda
+ios_look_auto	Automatiškai
+ios_look_glass	Liquid Glass
+ios_look_material	Matinis stiklas
+ios_look_solid	Vientisos kortelės
+ios_look_glass_note	Liquid Glass reikia iOS 26. Šiame iPhone yra iOS %1$s, todėl naudojamas matinis stiklas.
+ios_glass_variant	Stiklas
+ios_glass_regular	Įprastas
+ios_glass_clear	Skaidrus
+ios_tint	Nudažyti stiklą būsenos spalva
+ios_accent	Pabrėžimo spalva
+ios_acc_steam	Steam mėlyna
+ios_acc_purple	Violetinė
+ios_acc_green	Žalia
+ios_acc_orange	Oranžinė
+ios_acc_pink	Rožinė
+ios_acc_teal	Žalsvai mėlyna
+ios_background	Fonas
+ios_bg_aurora	Judanti pašvaistė
+ios_bg_gradient	Ramus perėjimas
+ios_bg_art	Veikiančio žaidimo viršelis
+ios_bg_plain	Vienspalvis
+ios_scheme	Tema
+ios_scheme_dark	Tamsi
+ios_scheme_light	Šviesi
+ios_scheme_system	Kaip iPhone
+ios_haptics	Vibruoti bakstelėjus
+ios_interactive	Stiklas reaguoja į prisilietimą
+ios_morph	Susiliejančio stiklo animacijos
+ios_radius	Kampų apvalumas
+ios_spacing	Tarpas tarp kortelių
+ios_bg_speed	Fono animacijos greitis
+ios_tab_minimize	Slenkant sumažinti kortelių juostą (iOS 26)
+ios_accessory	Būsenos juosta virš kortelių (iOS 26)
+ios_covers	Rodyti žaidimų viršelius
+ios_progress	Eigos rodymas
+ios_progress_ring	Žiedas
+ios_progress_bar	Juosta
+now_title	Atnaujinti tikruoju laiku
+now_on	Visada
+now_home	Tik tiesioginiu keliu
+now_off	Išjungta
+now_hint	Kompiuteris kiekvieną pakeitimą siunčia iškart, daugiausia kartą per sekundę. Jei kompiuterio programa ar jūsų pašto dėžutė dar neatnaujinta, programėlė klausia toliau nurodytu dažniu.
+ios_refresh	Atnaujinti kas
+ios_seconds_n	%1$d s
+ios_log_lines	Žurnalo eilutės
+ios_log_size	Žurnalo teksto dydis
+ios_confirm_stop	Prieš sustabdant paklausti
+ios_reset_design	Grąžinti rekomenduojamą dizainą
+ios_preview	Peržiūra
+ios_done	Atlikta
+d_store	Parduotuvės puslapis
+d_share	Bendrinti parduotuvės nuorodą
+notify_blocked_ios	iOS blokuoja šios programėlės pranešimus. Leiskite juos sistemos nustatymuose.
+d_old_pc	Jūsų kompiuteryje dar veikia versija %1$s. Atnaujinkite ją, kad čia matytumėte visą informaciją.
+d_done_of	baigta %1$d iš %2$d
+d_of_n	iš %1$s
+d_games	žaidimai
+d_games_n	Žaidimų: %1$d
+d_hours	Iš viso valandų
+d_tripwire	Įspėjamoji viela
+d_events	Steam renginiai
+d_wait_own	Laukia: žaidžiate patys
+d_wait_device	Laukia: jūsų paskyra žaidžia kitame įrenginyje
+d_wait_schedule	Laukia tvarkaraščio
+d_wait_steam	Laukia Steam
+d_tw_ok	Steam skaičiuoja teisingai (patikrinta žaidimų: %1$d)
+d_tw_bad	Steam skaičiuoja mažiau, nei tikėtasi
+d_tw_no_key	Kompiuteryje reikia Steam Web API rakto
+d_tw_error	Į paskutinę patikrą Steam neatsakė
+d_tw_wait	Pirmoji patikra dar vyksta
+d_tw_off	Išjungta
+d_tw_idle	Tikrina, kai tik veikia žaidimai
+d_tw_hint	Kompiuteris lygina savo laikrodį su žaidimo laiku, kurį praneša Steam. Jei jie išsiskiria, matote tai čia.
+d_ev_items	Surinkta daiktų: %1$d iš %2$d
+d_ev_none	Dabar renginio nėra
+d_ev_dates	Datos
+d_rate	Kas valandą – %1$d val. žaidimo laiko
+d_schedule	Tvarkaraštis
+d_sched_on	Leidžiama iki
+d_sched_off	Pauzė iki
+d_stats	Statistika
+d_perfect	Visiškai užbaigti žaidimai
+d_started	Pradėti
+d_ach_avg	Vidurkis
+d_played_sub	žaista: %1$s, niekada nepaleista: %2$s
+d_buckets	Žaidimai pagal žaidimo laiką
+d_buckets_unit	Sužaistos valandos
+d_nonstop	Žaista be perstojo
+d_days_n	%1$s d.
+d_two_weeks	Paskutinės dvi savaitės
+d_avg	Vidurkis vienam žaidimui
+d_value	Bibliotekos vertė
+d_regular	Įprasta kaina
+d_now	Šiandienos kaina
+d_lowest	Mažiausia kaina
+d_shame	Niekada nežaista
+d_per_hour	Kaina už valandą
+d_at_goal	Žaidimai, pasiekę kainos tikslą
+d_top	Daugiausia žaista
+d_closest	Arti kainos tikslo
+d_worst	Brangiausia valanda
+d_more	Rodyti daugiau
+d_less	Rodyti mažiau
+d_per_day	maždaug %1$s val. per dieną
+d_goals	Kiti tikslai
+d_rank_all	Viskas
+d_rank_paid	Tik mokami žaidimai
+d_rank_now	Dabar prie to prideda žaidimų: %1$d
+d_checked	Paskutinė patikra
+d_goal	Tikslas
+d_left	Liko
+d_price	Kaina
+d_paid	Sumokėjote
+d_zero_at	Kainos tikslas pasiekiamas ties
+d_length	Perėjimo laikas
+d_beat_main	Istorija
+d_beat_extra	Istorija su priedais
+d_beat_full	Viskas
+d_own	Jūsų pačių reikšmė
+d_proton_native	Veikia tiesiogiai
+d_proton_platinum	Platina
+d_proton_gold	Auksas
+d_proton_silver	Sidabras
+d_proton_bronze	Bronza
+d_proton_borked	Neveikia
+d_reports	Žaidėjų atsiliepimų: %1$d
+d_kind_free	Nemokamas žaidimas
+d_kind_app	Programa
+d_kind_tool	Įrankis
+d_kind_demo	Demonstracinė versija
+d_kind_family	Iš jūsų šeimos
+d_protected	Steam apsaugotų, kurių atrakinti negalima: %1$d
+d_ach_all	Visi
+d_ach_got	Atrakinta
+d_ach_open	Neatrakinta
+d_ach_hidden	Paslėptas pasiekimas
+d_ach_none	Čia pasiekimų nėra
+d_tap_reveal	Bakstelėkite, kad parodytų
+ios_app_name	SIA: Remote Control
+ios_not_valve	Tai nėra oficialus Valve produktas. Steam yra Valve Corporation prekių ženklas.
+ios_what_title	Ką daro ši programėlė
+ios_what_text	Tai nemokamos programos Steam Idle Automation, veikiančios jūsų pačių kompiuteryje, valdymo pultas. Ta programa priverčia Steam skaičiuoti jūsų žaidimų laiką niekam jų nežaidžiant, gali atrakinti pasiekimus ir pasiimti nemokamus žaidimus. Ši programėlė rodo, ką ji daro, ir ją paleidžia arba sustabdo.
+ios_terms_text	Steam taisyklės tokio automatizavimo neleidžia. Steam gali apriboti jūsų paskyrą. Naudojatės savo rizika.
+ios_demo_start	Išbandyti demonstraciją
+ios_demo_hint	Rodo visus puslapius su išgalvotu kompiuteriu ir išgalvotais žaidimais. Niekas nesiunčiama nei į Steam, nei į tikrą kompiuterį, o viena sekundė skaičiuojama kaip minutė.
+ios_demo_banner	Demonstracija · išgalvoti duomenys
+ios_demo_pc	Demonstracinis kompiuteris
+ios_demo_done	Atlikta (tik demonstracijoje)
+ios_privacy	Privatumo politika
+ios_source	Pirminis kodas platformoje GitHub
+login_title	Steam prisijungimas telefonu
+login_plain	Prisijungti telefonu galima tik užšifruotu ryšiu. Kompiuteryje įjunkite valdymo telefonu šifravimą.
+login_needed	„%1$s“ atsijungęs nuo Steam, ir nemokami paketai laukia.
+login_none	„%1$s“ neprisijungęs prie Steam.
+login_open	Prisijungti prie Steam
+login_again	Atidaryti programėlę Steam
+login_renew	Atnaujinti Steam prisijungimą
+login_starting	Kompiuteris klausia Steam …
+login_wait	Laukiama nuskaitymo …
+login_check	Steam rodo įrenginį „%1$s“. Patvirtinkite tik tada, jei ką tik čia bakstelėjote patys.
+login_scanned	Nuskaityta. Dabar patvirtinkite Steam programėlėje.
+login_pc	Jūsų kompiuteris rodo QR kodą. Bakstelėkite mygtuką, ir programėlė Steam atidarys skaitytuvą. Nukreipkite jį į kompiuterio ekraną ir patvirtinkite.
+login_here	Rodyti kodą čia
+login_here_hint	Steam priima tik iš kito ekrano nuskaitytą kodą. Tai praverčia, kai programėlė Steam yra antrame telefone ar planšetėje.
+login_ends	„%1$s“ nebegali pats atnaujinti savo Steam prisijungimo. Jo dar užteks maždaug %2$s val. Geriausia prisijungti iš naujo dabar.
+login_finishing	Patvirtinta. Kompiuteris jungiasi …
+login_done	Atlikta, „%1$s“ vėl prisijungęs prie Steam.
+login_offline	Kompiuteris dabar nepasiekia Steam ir bando toliau.
+login_noapp	Programėlė Steam neatsidarė. Įdiekite ją, prisijunkite ir bakstelėkite dar kartą.
+lv_title	Užrakto ekranas ir Dynamic Island
+lv_on	Rodyti Live Activity, kol kompiuteris dirba
+lv_button	Stabdymo mygtukas
+lv_clock	Bėgantis kito žaidimo laikrodis
+lv_hint	Ji prasideda, kai pažiūrite į programėlę, ir lieka iki aštuonių valandų. Laikrodis eina pats; kiti skaičiai atsinaujina, kai iOS leidžia programėlei pasitikrinti, paprastai kelis kartus per valandą.
+lv_sentence	%1$s: %2$d procentų, baigta žaidimų: %3$d iš %4$d.
+lv_left	Liko maždaug %1$s.
+lv_nothing	Dabar niekas neveikia.
+lv_stop	Sustabdyti viską
+lv_old	Duomenys: %1$s
+ios_haptic_strength	Vibracijos stiprumas
+w_title	Pažanga
+w_text	Kiek pažengė jūsų kompiuteris ir kurie žaidimai veikia.
+w_choice	Ką rodyti
+w_covers	Rodyti viršelius
+w_open_once	Vieną kartą atidarykite programėlę, kad valdiklis užsipildytų.
+w_no_group	Ši programėlės kopija pasirašyta be stalčiaus, kuriuo dalijasi programėlė ir jos valdikliai, todėl valdiklis tikriausiai liks tuščias. Taip paprastai būna su Sideloadly ir nemokamu Apple ID. Kopija, įdiegta su AltStore ar SideStore, stalčių turėtų turėti, o iš TestFlight jį turi visada. Live Activity, Siri ir valdymo centras veikia bet kuriuo atveju.
+w_group_ok	Valdikliai paruošti: pradžios ekrane palaikykite pirštą ant laisvos vietos ir suraskite šią programėlę.
+in_part	Sritis
+in_on	Įjungta
+in_no_pc	Dar nesusietas nė vienas kompiuteris. Atidarykite programėlę ir pirmiausia susiekite.
+in_stop_all	Sustabdyti viską
+in_stop_all_text	Kompiuteryje sustabdo žaidimo laiką, pasiekimus ir nemokamus paketus.
+in_switch_playtime	Įjungti arba išjungti žaidimo laiką
+in_switch_free	Įjungti arba išjungti nemokamus paketus
+in_start	Paleisti
+in_start_text	Kompiuteryje paleidžia žaidimo laiką, pasiekimus arba nemokamus paketus.
+in_start_sum	Paleisti: %1$s
+in_stop	Sustabdyti
+in_stop_text	Kompiuteryje sustabdo žaidimo laiką, pasiekimus arba nemokamus paketus.
+in_stop_sum	Sustabdyti: %1$s
+in_status	Kiek pažengė mano kompiuteris?
+in_status_text	Pasako, kiek atlikta, kas veikia ir kiek dar truks.
+in_slots	Nustatyti žaidimų vienu metu skaičių
+in_slots_text	Keičia, kiek žaidimų vienu metu renka žaidimo laiką.
+in_number	Skaičius
+in_game	Žaidimas
+in_open_game	Atidaryti žaidimą
+in_open_game_text	Programėlėje atidaro žaidimo puslapį.
+in_start_playtime	Paleisti žaidimo laiką
+in_stop_playtime	Sustabdyti žaidimo laiką
+say_status	Kiek pažengė %1$s
+say_status2	%1$s būsena
+say_start	Paleisk žaidimo laiką su %1$s
+say_start2	Paleisk %1$s
+say_stop	Sustabdyk žaidimo laiką su %1$s
+say_stop_all	Sustabdyk viską su %1$s
+say_stop_all2	Sustabdyk %1$s
+say_game	Atidaryk žaidimą su %1$s
+# v2.2.6
+ping_title	Ping į kompiuterį
+ping_go	Ping!
+ping_hint	Paspauskite, palaukite ir pamatysite, per kiek milisekundžių atsako jūsų kompiuteris.
+ping_wait	Pakeliui …
+ping_none	Atsakymo nėra. Kompiuteris išjungtas, miega arba apsimeta negyvas.
+ping_avg	Vidurkis iš %1$s
+ping_history	Paskutiniai matavimai
+ping_best	Greičiausias
+ping_mean	Vidurkis
+ping_slowest	Lėčiausias
+ping_what	Kas matuojama?
+ping_what_text	Visa kelionė: telefonas skambina kompiuteriui, abu susitaria dėl šifravimo, kompiuterio programa atsako, ir atsakymas grįžta. Kiekvienas bakstelėjimas šioje programėlėje keliauja tuo pačiu keliu. Žaidimo ping mažesnis, nes ten ryšys jau atviras.
+ping_far_text	Dabar einama per jūsų pašto dėžutę Cloudflare. Kompiuteris laiko su ja atvirą ryšį, todėl laiškas perduodamas iškart ir niekur nesimėto. Laikas dingsta aplinkkelyje, o VPN telefone ar kompiuteryje prideda dar vieną.
+ping_options	Parinktys
+ping_count	Matavimų vienam paspaudimui
+ping_jokes	Juokingos pastabos
+ping_j1	Greičiau nei mirksnis. Ar sėdite ant kompiuterio?
+ping_j2	Labai greitai. Kompiuteriui akivaizdžiai buvo nuobodu.
+ping_j3	Gerai. Maždaug tiek žmogui reikia, kad išsigąstų.
+ping_j4	Pakenčiamai. Signalas pasirinko vaizdingą maršrutą.
+ping_j5	Lėtai. Kažkur pašto balandis gaudo kvapą.
+ping_j6	Ajajai. Balandis mirė, siunčiame įpėdinius.
+cl_title	Kas nauja
+cl_installed	šiame telefone
+cl_on_pc	kompiuteryje
+cl_offline	GitHub dabar nepasiekiama. Matote tai, ką šis telefonas jau turi.
+cl_nothing	Šioje versijoje pasikeitė tik kompiuterio programa.
+cl_others	Rodyti ir kompiuterio programą
+cl_tests	Rodyti ir testų eilutes
+cl_search	Ieškoti pakeitimų sąraše
+cl_new	nauja
+cl_preview	Peržiūra
+cl_loading	Įkeliamas pakeitimų sąrašas…
+cl_english	Dalies jūsų kalba dabar nėra, ji rodoma angliškai.
+cl_empty	Nieko nerasta.
+# v2.3.3
+ping_up	Iš telefono į kompiuterį
+ping_down	Iš kompiuterio į telefoną
+ping_dir	Kryptis
+ping_dir_both	Abi
+ping_period	Laikotarpis
+ping_day	24 valandas
+ping_week	7 dienos
+ping_everything	Viskas
+ping_both	Matuoti ir iš kompiuterio į telefoną
+ping_both_text	Abu skaičiai yra kelionės pirmyn ir atgal. Pirmąją matuoja telefonas. Antrąją matuoja kompiuteris: jis meta telefonui kamuolį ir laukia, kol šis grįš. Vien tik kelio į vieną pusę laikui reikėtų dviejų laikrodžių, sutampančių milisekundės tikslumu, o tokių nebūna.
+ping_kept	Saugoma kompiuteryje: %1$s
+ping_list	Atskiri matavimai
+ping_empty	Per šį laikotarpį dar nieko neišmatuota.
+ping_off	Kompiuteris dabar nieko neužsirašo. Tai išjungta jo nustatymuose.
+push_title	Kitas kelias: programėlė ntfy
+push_hint	Pasiekia telefoną net tada, kai telefono programėlė uždaryta arba esate ne namie. Pranešimus rodo nemokama programėlė ntfy. Jie eina per jos serverį, kuris gali juos skaityti ir mato šio kompiuterio interneto adresą.
+push_enable	Siųsti pranešimus į telefoną
+push_topic	Privatus kanalas (laikykite paslaptyje kaip slaptažodį)
+push_copy	Kopijuoti kanalą
+push_test	Siųsti bandomąjį
+push_step1	1. Parsisiųskite nemokamą programėlę ntfy.
+push_step2	2. Nukopijuokite kanalą, programėlėje ntfy bakstelėkite + ir įklijuokite.
+push_step3	3. Išsiųskite bandomąjį pranešimą.
+push_get	Gauti ntfy
+push_open	Atidaryti kanalą programėlėje ntfy
+push_copied	Kanalas nukopijuotas
+push_plain	Kanalas slaptas ir rodomas tik užšifruotu ryšiu. Kompiuteryje įjunkite šifravimą arba perskaitykite kanalą ten.
+push_twice	Šios programėlės pačios pranešimai apie šį kompiuterį išjungti, kad niekas neateitų du kartus.
+push_own_text	Praneša, kai kas nors baigiasi ar sustoja.
+push_own_ios	Praneša, kai kas nors baigiasi ar sustoja. Kada programėlė gali pažiūrėti, sprendžia iOS, todėl pranešimas gali vėluoti. Iškart pavyksta tik tada, kai programėlė turi Apple prieigą prie push pranešimų.
+push_own_on	ntfy išjungta. Ši programėlė vėl praneša pati.
+push_double	ntfy irgi įjungta, todėl ta pati naujiena ateina du kartus.
+push_live	Pranešti iškart
+push_live_hint	Programėlė laiko atvirą ryšį su kompiuteriu. Android dėl to rodo mažą tylų pranešimą, kurį galite paslėpti šios programėlės sistemos nustatymuose. Be to programėlė pažiūri tik maždaug kas 15 minučių.
+push_live_road	Ir ne namuose, per jūsų pašto dėžutę
+push_live_every	Ne namuose be atviro ryšio žiūrėti kas
+push_live_awake	Neleisti procesoriui užmigti (patikimiausia, naudoja daugiau baterijos)
+push_battery	Taupydama bateriją Android gali nutraukti ryšį, ypač naktį. Suteikite šiai programėlei išimtį, kad pranešimai ateitų iškart.
+push_battery_allow	Leisti išimtį
+push_line	Atviras ryšys su kompiuteriu
+push_line_on	Klausomasi: %1$s
+push_line_wait	Nepasiekiama: %1$s
+term_way	Kelias į kompiuterį: %1$s
+term_sealed	Šifravimas: %1$s
+term_unsealed	nėra
+term_answer	Kompiuteris atsakė po %1$s ms
+term_found	Eilučių kompiuteryje: %1$s, įkeliama %2$s
+term_done	Įkelta eilučių: %1$s per %2$s s
+term_failed	Neįkelta: %1$s
+term_gone	Įkeliant nutrūko: %1$s
+term_back	Ryšys grįžo, tęsiama po %1$s eilutės
+term_go_on	Įkelti toliau
+term_live	tiesiogiai
+term_reload	Įkelti iš naujo
+term_pause	Nebesekti
+term_resume	Prie naujausios eilutės
+term_copy	Kopijuoti žurnalą
+term_title	Žurnalas kaip terminalas
+term_replay	Įkelti ir prašvilpti
+term_once	Kartą per apsilankymą kompiuteryje
+term_always	Kaskart atidarius žurnalą
+term_speed	Greitis
+term_slow	Spėjant skaityti
+term_normal	Švilpiant
+term_fast	Matrix
+term_instant	Iškart, be šou
+term_color	Spalvos
+term_green	Programišių žalia
+term_amber	Gintarinė kaip 1983-iaisiais
+term_white	Balta
+term_app	Programėlės spalva
+term_wrap	Laužyti ilgas eilutes
+term_all	Visos
+term_all_long	Viskas, kas yra žurnalo faile
+term_source	Skaitoma iš
+term_src_file	Visas žurnalo failas
+term_src_app	Tik programos lango eilutės
+term_new	Naujos eilutės
+term_now	Tiesiogiai, tikruoju laiku
+term_every_s	Kas %1$s s
+term_by_hand	Tik kai įkeliu iš naujo
+term_file	Žurnalo failas: %1$s MB
+term_important	Kompiuteris į jį rašo tik svarbias eilutes
+term_no_file	Kompiuteris nerašo žurnalo failo, tai eilutės iš jo lango
+term_copied	Nukopijuota eilučių: %1$s
+# v2.5.0
+back	Atgal
+allow	Leisti
+pair_again	Ši programėlė perdaryta nuo pamatų. Susiekite kompiuterį dar kartą: kompiuteryje atidarykite „Nustatymai“ → „Valdymas telefonu“ ir nuskaitykite QR kodą. Kompiuteryje viskas lieka, kaip yra.
+upd_title	Programėlės naujinimai
+upd_auto	Įdiegti savaime (rekomenduojama)
+upd_load	Parsiųsti, tada paklausti manęs
+upd_tell	Tik pranešti
+upd_off	Išjungta
+upd_new	Yra versija %1$s
+upd_current	Programėlė naujausia
+upd_checked	Paskutinį kartą žiūrėta: %1$s
+upd_look	Žiūrėti dabar
+upd_looking	Ieškoma naujos versijos…
+upd_get	Parsiųsti ir įdiegti
+upd_loading	Parsiunčiama… %1$s
+upd_ready	Parsiųsta ir patikrinta
+upd_install	Įdiegti dabar
+upd_installing	Diegiama… Programėlė trumpam užsidarys.
+upd_skip	Praleisti šią versiją
+upd_allow	Kad programėlė galėtų pati atsinaujinti, vieną kartą leiskite jai diegti programėles.
+upd_silent	Paskui Android nebeklausia.
+upd_asks	Ši Android versija vis dar klausia prieš kiekvieną naujinimą.
+upd_tap	Versija %1$s parsiųsta. Bakstelėkite, kad įdiegtumėte.
+upd_done	Programėlė pati atsinaujino į versiją %1$s.
+upd_every	Žiūrėti kas
+upd_wifi	Siųsti tik per Wi-Fi
+upd_when	Įdiegti savaime
+upd_unused	Kai tik nesinaudojate programėle
+upd_night	Naktį, nuo 2 iki 5 valandos
+upd_charging	Diegti tik įkraunant
+upd_tell_after	Pranešti po naujinimo
+upd_err_net	GitHub dabar nepasiekiama.
+upd_err_file	Parsiųstas failas netikras arba sugadintas. Jis ištrintas.
+upd_err_space	Naujinimui trūksta laisvos vietos.
+upd_err_install	Android naujinimo neįdiegė. %1$s
+upd_iphone	iPhone neleidžia iš kompiuterio įdiegtai programėlei atsinaujinti pačiai. Parsisiųskite failą į kompiuterį ir įdiekite taip, kaip pirmą kartą, pavyzdžiui, su Sideloadly. Susieti kompiuteriai lieka.
+upd_file	Gauti failą
+upd_tell_new	Pranešti apie naujas programėlės versijas
+back_btn	Grįžti į v%1$s …
+back_head	Tikrai grįžti iš v%1$s į v%2$s?
+back_looking	GitHub ieškoma v%1$s …
+back_next	Tęsti
+back_updates	Automatiniai naujinimai grįžus į senesnę versiją
+back_updates_stay	Išjungti, bet toliau pranešti apie naujas versijas
+back_updates_quiet	Išjungti ir neieškoti naujų versijų
+back_updates_keep	Palikti kaip yra (gali iškart vėl pakelti programėlę)
+back_data	Ši sena versija gali nežinoti naujesnių nustatymų. Ji gali kai kurių nepaisyti, rodyti neteisingas reikšmes arba tinkamai nepasileisti.
+back_swap	Programėlė parsiunčia v%1$s ir pasikeičia į ją. Susieti kompiuteriai, nustatymai ir pranešimai lieka. Tuo metu programėlė užsidaro.
+back_note	Prieš tai programėlė užsirašo jūsų nustatymus. Kai grįšite į v%1$s ar naujesnę, ji užpildys tai, ką senoji versija pametė.
+back_gone	Android neleidžia v%1$s pakeisti šios programėlės: tai veikia tik nuo v%2$s. Pirmiausia programėlę reikia pašalinti. Taip ištrinami VISI jos duomenys šiame telefone: susieti kompiuteriai, nustatymai ir pranešimai.
+back_again	Paskui kiekvieną kompiuterį vėl susiesite jo QR kodu. Pačiame kompiuteryje niekas nesikeičia: jo žaidimai, žaidimo laikas ir nustatymai lieka.
+back_climb	v%1$s vėl atsinaujins pati, jei leisite jai diegti programėles. Kad liktumėte prie jos, ten nustatykite „Programėlės naujinimai“ į „Išjungta“.
+back_missing	GitHub nėra baigto v%1$s Android failo.
+back_ready	v%1$s: liko trys žingsniai
+back_step_file	Patikrintas failas %1$s yra šio telefono aplanke „Atsisiuntimai“. Jis ten liks ir programėlei dingus.
+back_step_web	Naršyklė parsiunčia failą %1$s. Palaukite, kol jis bus visas.
+back_step_remove	Pašalinkite programėlę mygtuku žemiau. Pirmiausia perskaitykite 3 žingsnį: šis puslapis dings kartu su programėle.
+back_step_open	Atidarykite telefono failų programėlę, eikite į „Atsisiuntimai“, bakstelėkite failą ir leiskite diegti. Tada vėl susiekite kompiuterius.
+back_remove	Pašalinti programėlę
+back_retry	Bandyti dar kartą
+back_done	Programėlė vėl yra %1$s versijos.
+notify_blocked	Android blokuoja šios programėlės pranešimus. Leiskite juos telefono nustatymuose.
+live_update	Eiga tiesiogiai
+live_update_hint	Būsenos juostoje ir užrakto ekrane rodo, kiek pažengė kompiuteris, kol veikia žaidimai. Išjungus lieka tik mažas tylus „Pranešti iškart“ pranešimas.
+wallpaper	Spalvos iš ekrano fono
+scheme_system	Kaip telefono
+d_rank_known	Steam skaičiuoja
+d_rank_learning	Praleista žaidimų, apie kuriuos Steam dar mokosi: %1$d.
+name_title	Šio įrenginio pavadinimas
+name_auto	Automatiškai: pavadinimas iš sistemos nustatymų, kitaip modelis
+name_model	Visada modelis
+name_own	Mano pasirinktas pavadinimas
+name_maker	Prieš modelį rodyti gamintoją
+name_maker_off	Dabar nieko nekeičia, nes modelis nerodomas.
+name_hint	Taip šį įrenginį sąraše rodo kompiuteris. Kompiuteryje duotas pavadinimas svarbesnis.
+name_sys	Pavadinimas iš sistemos nustatymų
+name_none	dar nežinomas
+name_why	Apple programėlėms vietoj tikrojo pavadinimo pasako tik „iPhone“. Tačiau programėlė Shortcuts gali jį perskaityti ir perduoti. Kad jis atsinaujintų pats, programėlėje Shortcuts sukurkite automatizavimą: App, ši programėlė, Is Opened, Run Immediately, tada šią nuorodą.
+name_step1	Sukurkite naują nuorodą (mygtukas žemiau).
+name_step2	Pridėkite veiksmą „Get Device Details“ ir pasirinkite „Device Name“.
+name_step3	Po juo pridėkite šios programėlės veiksmą „Nustatyti šio įrenginio pavadinimą“ ir į jo lauką įdėkite įrenginio pavadinimą.
+name_step4	Vieną kartą bakstelėkite paleidimo mygtuką. Atlikta.
+name_open	Atidaryti Shortcuts
+name_forget	Pamiršti šį pavadinimą
+in_name	Nustatyti šio įrenginio pavadinimą
+in_name_text	Paima šio įrenginio pavadinimą iš ankstesnio veiksmo, kad kompiuteris nerodytų vien „iPhone“.
+in_name_is	Pavadinimas
+in_name_sum	Pavadinti šį įrenginį %1$s
+rv_button	Metų apžvalga
+rv_title	Asmens byla %s
+rv_year	Metai:
+rv_file	ASMENS BYLA
+rv_name	Vardas
+rv_name_value	Jūsų kompiuteris
+rv_dept	Skyrius
+rv_dept_value	Naktinė pamaina
+rv_since	Byla vedama nuo
+rv_hours_big	%s val.
+rv_hours_sub	žaidimo laiko idlinant, visi žaidimai kartu
+rv_clock_sub	per %s iš tikrųjų praėjusių valandų
+rv_note_none	Šiais metais eigų neužrašyta.
+rv_note_since	Valandos skaičiuojamos nuo %s. Iki tol programa nieko neužrašinėjo, todėl nieko ir nepridedama.
+rv_note_log	Seniausios eigos paimtos iš žurnalo.
+rv_tab_card	Darbo laiko kortelė
+rv_tab_shift	Pamainos
+rv_tab_duty	Budėjimai
+rv_tab_medal	Apdovanojimai
+rv_tab_letter	Rekomendacija
+rv_card_less	mažai valandų
+rv_card_more	daug
+rv_card_none	įrašų nėra
+rv_best_day	Darbščiausia diena
+rv_day_hours	%1$s val. %2$s
+rv_days_worked	Dienos tarnyboje
+rv_shift_hint	Surinktos valandos pagal paros laiką
+rv_most	Daugiausia žaidimų vienu metu
+rv_factor	Valandos per tikrą valandą
+rv_longest	Ilgiausia pamaina be pertraukos
+rv_games	Budėję žaidimai
+rv_game_n	Žaidimas %s
+rv_unlocked	atrakinta pasiekimų
+rv_unlock_games	Žaidimuose
+rv_unlock_day	Geriausia diena
+rv_unlock_value	%1$s, %2$s
+rv_unlock_read	Datos iš Steam, perskaityta žaidimų: %1$s iš %2$s.
+rv_free	Pridėta nemokamų paketų
+rv_letter_title	Rekomendacinis laiškas
+rv_l_start	Jūsų kompiuteris dirbo mūsų naktinės pamainos skyriuje nuo %1$s iki %2$s.
+rv_l_hours	Per tą laiką nudirbo %1$s val., nors praėjo tik %2$s val. Nusprendėme neklausti, kaip.
+rv_l_most	Vienu metu prižiūrėjo žaidimų iki %s ir nežaidė nė vieno.
+rv_l_long	Ilgiausia jo pamaina be pertraukos truko %s val. Darbo taryba informuota.
+rv_l_unlocked	Byloje įrašyta pasiekimų: %s. Kas juos užsidirbo – ne mūsų skyriaus reikalas.
+rv_l_free	Pakeliui parsinešė namo nemokamų paketų: %s. Nė karto nemokėjo, ir niekas nesiskundė.
+rv_l_end	Jis visada dirbo mums visiškai patenkinamai ir labai tyliai, neskaitant ventiliatoriaus.
+rv_sign	Vadovybė (tuo metu miegojo)
+rv_stamp	PRATĘSTA
+rv_tab_replay	Steam Replay
+rv_rp_from	Skaičiuojama nuo
+rv_rp_hours	Visų žaidimų valandos
+rv_rp_games	Žaidimai
+rv_rp_ach	Pasiekimai
+rv_rp_streak	Dienos iš eilės
+rv_rp_sessions	Kiek kartų paleista
+rv_rp_new	Nauji žaidimai
+rv_rp_months	Valandos per mėnesį, Steam skaičiavimu
+rv_rp_top	Daugiausia žaisti žaidimai, Steam skaičiavimu
+rv_rp_note	Steam skaičiuoja nuo sausio 1 iki gruodžio 14 d. visuose jūsų įrenginiuose, be žaidimo neprisijungus ir privačių žaidimų. Programa skaičiuoja tik tai, ką paleido šiame kompiuteryje. Todėl skaičiai skiriasi.
+rv_rp_loading	Klausiama Steam …
+rv_rp_signin	Savo Replay Steam rodo tik jums. Prisijunkite prie Steam puslapyje „Nemokami paketai“, tada vėl atidarykite šią bylą. Žemiau esantis mygtukas atidaro Replay pačios Steam puslapyje.
+rv_rp_none	Steam už šiuos metus Replay neduoda. Arba jos nėra, arba Steam jos programai nerodo. Žemiau esantis mygtukas atidaro pačios Steam puslapį.
+rv_rp_network	Steam dabar nepasiekiama. Bandykite vėliau.
+rv_rp_changed	Steam atsakė taip, kad programa nesupranta. Žemiau esantis mygtukas atidaro pačios Steam puslapį.
+rv_rp_open	Atidaryti Steam Replay
+tw_missing	Steam trūksta %s
+tw_count_app	Programoje
+tw_count_steam	Platformoje Steam
+tw_offset	Poslinkis
+tw_since	Steam nebeskaičiuoja nuo
+tw_why	Tikėtina priežastis
+tw_why_outage	Interneto nebuvo nuo %1$s iki %2$s. Žaidimas veikė toliau, bet nuo tada tikriausiai nebepasiekia Steam.
+tw_why_one	Kitus žaidimus Steam skaičiuoja, o šio ne. Tikriausiai jis prarado ryšį su Steam.
+tw_why_all	Steam neskaičiuoja nė vieno veikiančio žaidimo. Arba Steam labai vėluoja, arba Steam kompiuteryje neturi ryšio.
+tw_why_ahead	Steam turi daugiau, nei rodo programa. Niekas neprarasta, tik reikia iš naujo įkelti biblioteką.
+tw_what	Kas padeda
+tw_help_auto	Programa baigia žaidimą, paleidžia jį iš naujo ir atidirba trūkstamą laiką. Ji tai daro pati.
+tw_help_you	Vieną kartą baikite žaidimą ir paleiskite iš naujo. Mygtukas tai padaro ir atidirba trūkstamą laiką.
+tw_help_ended	Žaidimas jau baigtas. Programa gali leisti jam veikti dar kartą tiksliai tiek, kiek trūksta.
+tw_help_tried	Pataisyta: %1$s×. Dabar laukiama kito Steam pranešimo, tai gali trukti iki %2$s.
+tw_help_gave_up	Bandymai nepadėjo (%s). Kompiuteryje visiškai uždarykite Steam, paleiskite iš naujo ir tada pabandykite čia dar kartą.
+tw_fix	Paleisti žaidimą iš naujo
+tw_fix_ended	Atidirbti laiką
+tw_fix_all	Pataisyti visus
+tw_never	Niekada netikrinti šio žaidimo
+tw_auto	Taisyti savaime
+tw_fixed	Pataisyta neseniai
+tw_fixed_restart	paleista iš naujo
+tw_fixed_time	atidirbama %s
+tw_fixed_ok	Steam vėl skaičiuoja
+tw_fixed_wait	laukiama Steam
+tw_unknown	Patikrinti negalima, Steam nepateikia skaičiaus: %s
+tw_wait_hint	Steam praneša vėlai ir šuoliais. Todėl pavojus skelbiamas tik po %s be naujos minutės.
+tw_check	Tikrinti dabar
+vo_title	Balso komanda
+vo_say	Pasakykite, ką turi daryti kompiuteris
+vo_examples	Pavyzdžiui
+vo_ex_start	Paleisk %1$s
+vo_ex_stop	Sustabdyk %1$s
+vo_ex_all	Sustabdyk viską
+vo_ex_part	Paleisk žaidimo laiką
+vo_ex_slots	12 žaidimų vienu metu
+vo_ex_open	Parodyk %1$s
+vo_ex_status	Kiek dar liko?
+vo_speak	Kalbėti
+vo_again	Kalbėti dar kartą
+vo_type	Arba įrašykite
+vo_heard	Išgirsta
+vo_listening	Klausausi …
+vo_slots	Žaidimų vienu metu: %1$s
+vo_open	Parodyti: %1$s
+vo_unknown	Šito nesupratau.
+vo_else	O gal turėjote omenyje
+vo_running	Jau veikia.
+vo_idle	Dabar neveikia.
+vo_excluded	Šis žaidimas yra išimčių sąraše. Jis nepasileis, kol kompiuteryje vėl jo neleisite.
+vo_go	Vykdyti
+vo_in	Vykdoma po %1$s s
+vo_none	Šiame telefone nėra kalbos atpažinimo. Komandą galite įrašyti.
+vo_nothing	Nieko neišgirdau. Bandykite dar kartą.
+vo_denied	Programėlei neleidžiama naudoti mikrofono arba kalbos atpažinimo. Abu galite leisti iPhone nustatymuose arba įrašykite komandą.
+vo_button	Mikrofono mygtukas apžvalgoje
+vo_ask	Prieš vykdant komandą
+vo_ask_always	Visada klausti
+vo_ask_soon	Palaukti 3 sekundes, tada vykdyti
+vo_ask_unsure	Klausti tik abejojant
+vo_ask_hint	Atrakinant pasiekimus klausiama visada, nes to anuliuoti negalima.
+vo_auto	Atidarius puslapį iškart klausytis
+vo_lang	Kalba, kuria kalbate
+vo_lang_app	Kaip programėlės
+vo_local	Jei įmanoma, atpažinti telefone
+vo_local_hint	Tada jūsų balsas lieka telefone. Jis gali suprasti kiek mažiau, o kalbą ten reikia parsisiųsti.
+vo_privacy	Klausosi jūsų telefono kalbos atpažinimas. Ši programėlė neturi prieigos prie mikrofono: ji gauna tik tekstą ir siunčia jį į jūsų kompiuterį.
+vo_privacy_ios	Apple kalbos atpažinimas jūsų balsą paverčia tekstu iPhone arba Apple serveriuose. Ši programėlė įrašo nesaugo ir į kompiuterį siunčia tik tekstą.
+vo_mic	Programėlė klausosi, kol sakote komandą kompiuteriui. Įrašo ji nesaugo.
+vo_speech	Jūsų ištarta komanda paverčiama tekstu, kad kompiuteris ją suprastų.
+in_voice	Balso komanda
+in_voice_text	Pasakykite arba įrašykite, ką turi daryti kompiuteris, pavyzdžiui, „Paleisk Portal 2“. Prieš vykdant paklausiama.
+in_voice_say	Komanda
+in_voice_ask	Ką turi daryti kompiuteris?
+in_voice_no	Nesupratau „%1$s“.
+say_voice	Komanda kompiuteriui %1$s
+pcset_title	Visi kompiuterio nustatymai
+pcset_sub	Iš čia keiskite kompiuterio programos nustatymus
+pcset_search	Ieškoti nustatymų
+pcset_none	Nustatymas nerastas.
+pcset_only_pc	Keičiama tik kompiuteryje
+pcset_only_admin	Tai keisti gali tik administratorių telefonai
+pcset_look	Šis telefonas čia gali tik žiūrėti. Jo teisės nustatomos kompiuteryje arba administratoriaus telefone.
+pcset_hidden	Puslapiai tik administratoriaus telefonams: %1$s
+pcset_rest	Šio puslapio lentelės, prisijungimai ir mygtukai kol kas yra tik kompiuteryje.
+pcset_long	Telefonui per ilgas, pakeiskite kompiuteryje
+pcset_set	Įrašyta
+pcset_unset	Tuščia
+pcset_default	Rekomenduojama: %1$s
+pcset_back	Naudoti rekomendaciją
+pcset_more	Išplėstiniai
+pcset_old	Tam kompiuteriui reikia 2.9.8 ar naujesnės versijos.
+pcset_range	Nuo %1$s iki %2$s
+pcset_save	Išsaugoti
+pcset_open	Dar neišsaugota: %1$s
+pcset_open_hint	Kol neišsaugote, kompiuteryje niekas nesikeičia.
+pcset_drop	Atmesti
+pcset_sure	Keisti
+pcset_many	Yra daugiau. Pridėkite prie paieškos žodį.
+play_plan	Ką idlinti ir kiek laiko
+play_plan_sub	Kurie žaidimai, kiek valandų ir kokia tvarka
+buy_title	Pirkti trūkstamas korteles
+buy_hint	Apskaičiuoja, kiek kiekvienos kortelės dar reikia iki pasirinkto ženkliuko lygio, ir atidaro Steam puslapį su jau įrašytais skaičiais. Mygtuką ten spaudžiate patys; programa niekada nieko neperka.
+buy_load	Skaityti mano ženkliukus
+buy_prices	Apskaičiuoti kainas
+buy_cart	Į Steam krepšelį
+buy_next	Atidaryti kitą puslapį (%1$s iš %2$s)
+buy_col_need	Pirkti
+buy_col_cost	Apie
+buy_col_owned	Jūs turite
+buy_sum	Tinkami rinkiniai: %1$s. Siūloma: rinkinių %2$s, kortelių %3$s, apie %4$s.
+buy_picked	Pasirinkta: rinkinių %1$s, kortelių %2$s, apie %3$s.
+buy_never	Dar neskaityta. Pirmiausia programa pažiūri jūsų ženkliukus. Paskui po truputį perskaito visų tinkamų rinkinių kainas.
+buy_reading	Skaitomos kortelės ir kainos: %1$s iš %2$s …
+buy_none	Nė vienas rinkinys neatitinka šių nustatymų.
+buy_nothing	Šiuo metu niekas neparduoda trūkstamų šių rinkinių kortelių.
+buy_confirm	Atidaryti Steam puslapį: kortelių %1$s, rinkinių %2$s, apie %3$s?
+buy_yes	Atidaryti Steam puslapyje
+buy_pages	Tai netelpa viename puslapyje. Puslapių yra %s, vienas po kito.
+buy_note	Steam puslapyje patikrinkite kainas ir paspauskite mygtuką. Steam pateikia pirkimo užsakymus, todėl jūsų Steam piniginėje turi pakakti pinigų. Pirktų kortelių savaitę negalima parduoti ar mainyti. Dar atviri pirkimo užsakymai čia neskaičiuojami.
+buy_opened	Steam atidaryta naršyklėje. Ar pirkti, sprendžiate jūs.
+buy_state_new	kaina nežinoma
+buy_state_ready	paruošta
+buy_state_short	neparduodama: %s
+buy_state_opened	atidaryta %s
+buy_gone	neparduodama
+buy_library	Pirmiausia įkelkite biblioteką: be jos nežinomos jūsų žaidimų valandos.
+buy_all_done	Perskaitytos rinkinių kainos: %1$s iš %2$s.
+buy_all_run	Likusias kompiuteris skaito po truputį. Tai trunka apie %s.
+buy_all_renew	Kompiuteris atnaujina senesnes kainas.
+buy_all_limit	Steam lėtina. Tęsiama %s.
+buy_all_busy	Laukiama, kol kompiuteris baigs kitus klausimus Steam.
+buy_all_failed	Rinkiniai be tinkamo atsakymo: %s. Kitas bandymas po dienos.
+buy_all_trouble	Steam dabar neatsako kaip reikiant. Kompiuteris vėliau bandys dar kartą.
+buy_all_off	Skaitymas fone nustatymuose išjungtas.
+buy_all_rest	Sustabdyta. „%s“ tęsia.
+buy_state_soon	dar bus skaitoma
+buy_state_failed	nėra atsakymo iš Steam
+buy_state_from	%s kaina
+buy_goal	Tikslas:
+buy_goal_hint	„Kiekvieną rinkinį užbaigti kartą“ rodo tik tai, ko dar trūksta kitam rinkinio ženkliukui, todėl sąrašas lieka trumpas ir pigus. „Iki pasirinkto ženkliuko lygio“ iš karto skaičiuoja visų lygių korteles.
+buy_goal_set	kiekvieną rinkinį užbaigti kartą
+buy_goal_level	iki pasirinkto ženkliuko lygio
+buy_order	Kurie rinkiniai eina pirmi:
+buy_order_fewest	mažiausiai trūkstamų kortelių
+buy_order_cheap	pigiausi
+buy_order_name	pagal pavadinimą
+buy_gain_next	Kitas Steam lygis %1$s: dar %2$s XP. Reikia ženkliukų: %3$s, kortelių už maždaug %4$s.
+buy_gain_next_open	Kitas Steam lygis %1$s: dar %2$s XP. Reikia ženkliukų: %3$s. Visos kainos tam dar nėra.
+buy_gain_all	Rinkinių iš viso: %1$s. Visi kartu duoda +%2$s XP už maždaug %3$s.
+buy_gain_reach	Taip pasieksite lygį %s.
+buy_gain_open	Dar be kainos: %s.
+buy_gain_short	Su kortele, kurios dabar niekas neparduoda: %s.
+buy_gain_made	Jau pilni: %1$s. Pagaminus šiuos ženkliukus gaunama +%2$s XP nieko neperkant.
+buy_gain_drops	Kortelės, kurios dar gali iškristi nemokamai: %1$s. Žaidimai, iš kurių jos krenta: %2$s.
+buy_gain_full	Jei pasiseks, jos užbaigs tiek rinkinių: %1$s (+%2$s XP).
+buy_err_login	Steam Community nemato jūsų prisijungimo. Prisijunkite iš naujo kortelėje „Nemokami paketai“.
+buy_err_limit	Steam sako: per daug užklausų. Bandykite vėliau.
+buy_err_offline	Nėra ryšio su Steam.
+buy_err_refused	Steam atsisakė:
+buy_err_unknown	Steam nedavė tinkamo atsakymo.
+buy_err_changed	Steam: puslapis dabar atrodo kitaip, ši versija jo perskaityti negali
+buy_waiting	Steam sako: per daug užklausų. Laukiama %s min, paskui tęsiama.
+buy_loading	Klausiama Steam …
+buy_level	Lygis
+buy_foil	Blizganti kortelė
+buy_order_played	pirmiausia daugiausia žaisti
+fc_title	Palyginti su draugais
+fc_view_friends	Draugai
+fc_view_games	Žaidimas po žaidimo
+fc_load	Skaityti iš naujo
+fc_col_total	Iš viso valandų
+fc_col_recent	Paskutinės 2 savaitės
+fc_col_games	Žaidimai
+fc_col_shared	Bendri
+fc_col_ahead	Palyginti su jumis
+fc_col_best	Daugiausia valandų
+fc_me	Jūs
+fc_state_private	privatus
+fc_state_no_hours	slepia valandas
+fc_line_place	Jūsų vieta: %1$s iš %2$s.
+fc_line_above	%1$s lenkia jus: %2$s.
+fc_line_below	%1$s atsilieka nuo jūsų: %2$s.
+fc_line_two	Bendrų žaidimų: %1$s. Daugiau valandų turite jūs: %2$s, %3$s: %4$s.
+fc_reading	Skaitoma %1$s iš %2$s …
+fc_done	Draugų su valandomis: %1$s. Be jų: %2$s.
+fc_never	Dar nieko neskaityta. Pradeda „Skaityti iš naujo“.
+fc_err_key	Tam reikia jūsų Steam Web API rakto (Nustatymai → Paskyra).
+fc_err_closed	Steam neatiduoda jūsų draugų sąrašo. Ar jis viešas ir ar Web API raktas teisingas?
+fc_why_private	%1$s žaidimų ir valandų visiems nerodo. Tai pakeisti gali tik %1$s Steam privatumo nustatymuose.
+fc_why_no_hours	%s žaidimus rodo, bet valandas slepia.
+fc_by_total	visas valandas
+fc_by_recent	paskutines dvi savaites
+fc_played	Tik žaidimai, kuriuos žaidėte abu
+fc_search	Ieškoti pagal vardą
+fc_show_ahead	Daugiau turite jūs
+fc_show_behind	Daugiau turi draugas
+fc_phone_note	Kompiuteris tai skaito iš Steam, o Steam tai rodo visiems. Šis telefonas tik rodo ir nieko iš to nesaugo.
+fa_title	Palyginti pasiekimus
+fa_col_unlocked	Atrakinta
+fa_col_perfect	100 %% žaidimai
+fa_col_average	Vidurkis
+fa_col_started	Pradėta
+fa_col_best	Geriausias draugas čia
+fa_col_rare	Pasaulyje
+fa_by_unlocked	atrakintus pasiekimus
+fa_by_perfect	žaidimus su 100 %%
+fa_by_average	vidutinį užbaigtumą
+fa_started	Tik žaidimai, kuriuos pradėjote abu
+fa_line_above	Tiesiai virš jūsų: %1$s (+%2$s).
+fa_line_below	Tiesiai po jumis: %1$s (−%2$s).
+fa_line_two	Bendrų žaidimų: %1$s. Daugiau pasiekimų turite jūs: %2$s, %3$s: %4$s.
+fa_done	Draugų su pasiekimais: %1$s. Be jų: %2$s.
+fa_why_private	%1$s pasiekimų visiems nerodo. Tai pakeisti gali tik %1$s Steam privatumo nustatymuose.
+fa_yes	taip
+fa_loading	Skaitomi pasiekimai …
+fa_no_achievements	Šis žaidimas pasiekimų neturi.
+fa_line_game	Iš viso pasiekimų: %1$s. Jūs turite %2$s, %3$s turi %4$s. Abu turite: %5$s.
+fa_mine_closed	Jūsų pasiekimų Steam nerodo: ar jūsų profilis žaidimams atviras?
+fa_has_all	visi pasiekimai
+fa_has_theirs	turi tik jūsų draugas
+fa_has_mine	turite tik jūs
+fa_has_both	turite abu
+fa_has_nobody	neturi nė vienas
+fc_state_new	dar neskaityta
+fc_state_error	perskaityti nepavyko
+fc_err_limit	Steam sako: per daug užklausų. Bandykite vėliau.
+fc_err_offline	Nėra ryšio su Steam.
+fc_err_unknown	Steam nedavė tinkamo atsakymo.
+fc_loading	Įkeliamas draugų sąrašas …
+fc_checked	Paskutinį kartą žiūrėta: %s
+fc_profile	Atidaryti Steam profilį
+fc_again	Skaityti iš naujo
+fa_secret	(paslėptas pasiekimas)
+fleet_role_read	Tik žiūrėti
+fleet_role_control	Valdyti
+fleet_role_admin	Administratorius
+fleet_roles	Tik žiūrėti: mato viską, nieko nekeičia. Valdyti: paleidžia ir sustabdo šiame kompiuteryje. Administratorius: dar gali tvarkyti kitus telefonus.
+fleet_shared	Naršyklė arba senesnė programėlė (bendras kodas)
+fleet_seen	Paskutinį kartą matytas %1$s · %2$s
+fleet_never	Dar nematytas
+fleet_rename	Pervadinti
+fleet_name	Šio telefono pavadinimas
+fleet_remove	Atsieti
+fleet_remove_ask	Atsieti %1$s? Jis iškart netenka prieigos, ir ne namuose. Kiti telefonai lieka. Pasikeičia susiejimo kodas, todėl naršyklėms ir senesnėms programėlėms reikės naujo.
+fleet_shared_ask	Atnaujinti bendrą kodą? Naršyklėms ir senesnėms programėlėms tada reikės naujo. Telefonai su savo raktu lieka.
+fleet_removed	%1$s atsietas.
+fleet_admin_ask	Padaryti %1$s administratoriumi? Tada jis galės atsieti kitus telefonus ir keisti jų teises.
+fleet_way_home	Wi-Fi (namuose)
+fleet_way_other	kitas tinklas
+fleet_add_left	Galioja iki %1$s. Dar įleidžia telefonų: %2$s.
+fleet_add_used	Telefonas susietas. Šis QR kodas nieko daugiau neįleidžia.
+fleet_add_end	Padaryti šį QR kodą negaliojantį
+fleet_out_title	Šis telefonas atsietas
+fleet_out_text	%1$s šio telefono nebeįleidžia. Niekas nesugedo: kada norite, susiekite jį iš naujo arba pašalinkite kompiuterį čia.
+fleet_title	Tvarkyti telefonus
+fleet_mine	Šio telefono teisės
+fleet_me	šis telefonas
+fleet_add	Susieti dar vieną telefoną
+fleet_add_hint	Šis telefonas sukuria QR kodą, kuris įleidžia kitą iš bet kur per jūsų Cloudflare pašto dėžutę. Prie kompiuterio niekam būti nereikia. Naują telefoną paskui galite padaryti administratoriumi žemiau esančiame sąraše.
+fleet_add_scan	Kitame telefone: atidarykite šią programėlę, bakstelėkite „Pridėti kompiuterį“ ir nuskaitykite šį QR kodą. Jei jis ne šalia, nusiųskite jam nuorodą, kurią ten reikia įklijuoti. Duokite ją tik tiems, kuriais pasitikite, nes ji įleidžia telefoną.
+fleet_add_role	Naujo telefono teisės
+fleet_add_minutes	Galioja (minučių)
+fleet_add_count	Kiek telefonų įleidžia
+fleet_add_go	Sukurti QR kodą
+fleet_add_send	Siųsti nuorodą
+boom_name	Susinaikinimo režimas
+boom_warning	DĖMESIO! Šis režimas paleidžia VISĄ JŪSŲ BIBLIOTEKĄ VIENU METU!! (Jums tai programos: %1$s)
+boom_warning_real	DĖMESIO! Šis režimas IŠ TIKRŲJŲ PALEIDŽIA VISUS ĮDIEGTUS ŽAIDIMUS, VISUS VIENU METU!! (Jums tai žaidimai: %1$s)
+boom_warning_both	DĖMESIO! Šis režimas paleidžia VISĄ JŪSŲ BIBLIOTEKĄ VIENU METU!! (Jums tai programos: %1$s, iš jų TIKROS: %2$s)
+boom_real_note	Tikri žaidimai atsidaro su langais, grafika ir garsu. Stabdant jie uždaromi, prireikus jėga: neišsaugota pažanga dingsta.
+boom_safe_title	Uf, pasisekė!
+boom_safe_text	Šio režimo iš toli paleisti negalima. Jūsų kompiuteris gyvens toliau.
+boom_safe_how	Kas tikrai to nori, turi leisti prie kompiuterio: Nustatymai → Žaidimo laikas → Susinaikinimo režimas.
+boom_safe_ok	Palikti gyvą
+boom_text	Tai ne pratybos. Jūsų žaidimo laikas gal ir bus įskaitytas, bet kompiuteris gali užstrigti arba nulūžti su mėlynu ekranu. PRIEŠ pradėdami viską išsaugokite ir uždarykite visas kitas programas.
+boom_unproven	Žinoma, kad Steam skaičiuoja 32 žaidimus vienu metu. Ar skaičiuoja daugiau, neįrodyta. Žaidimai iš išimčių sąrašo, pasiskolinti ir tie, už kuriuos dar galite atgauti pinigus, lieka nuošalyje.
+boom_ram	Reikia atminties: apie %1$s GB. Dabar laisva: %2$s iš %3$s GB.
+boom_wait	„Paleisti“ atsirakins po %1$s. Per tą laiką viską išsaugokite.
+boom_open	„Paleisti“ atrakinta. Ar viskas išsaugota?
+boom_go	Paleisti viską
+boom_stop	Baigti susinaikinimą
+boom_live	Veikia %1$s iš %2$s, nepavyko: %3$s, laisvos atminties: %4$s GB
+boom_clearing	Ruošiamasi: veikiantys žaidimai užsidaro, daromos nustatymų atsarginės kopijos …
+boom_stopping	Susinaikinimas baigiamas. Visi žaidimai užsidaro …
+boom_crash_pc	Praeitą kartą kompiuteris neišgyveno.
+boom_crash_app	Praeitą kartą programa neišgyveno.
+boom_crash_facts	Pradžia %1$s, išgyventa %2$s, veikė iki %3$s žaidimų iš %4$s, pabaigoje laisvos atminties: %5$s, paskutinis paleistas žaidimas: %6$s.
+boom_seen	Supratau
+cards_open	Kolekcinės kortelės
+cards_start	Pradėti rinkti
+cards_stop	Baigti rinkti
+cards_title	Surinkti visas likusias kolekcines korteles
+cards_loading	Skaitomas jūsų ženkliukų puslapis …
+cards_stopping	Kortelių rinkimas stabdomas …
+cards_hint	Pereina visus žaidimus, kuriuose dar liko kolekcinių kortelių, su paskutine kortele žaidimą uždaro ir paleidžia kitą. Kai veikia keli žaidimai, Steam kortelių beveik neduoda, todėl apėjimas juos paleidžia vieną po kito.
+cards_hold_note	Kol renkamos kortelės, žaidimo laikas ir pasiekimai pristabdomi, o po to tęsiasi patys.
+cards_state_warm	apšyla, liko %1$s
+cards_state_next	kita kortelė maždaug po %1$s
+cards_state_soon	kita kortelė bet kurią akimirką
+cards_state_wait	laukia
+cards_sum	Žaidimai: %1$s · dar liko kortelių: %2$s
+cards_sum_time	viskas bus baigta maždaug po %1$s
+cards_sum_now	gauta šioje eigoje: %1$s
+cards_sum_paused	pristabdyta
+cards_came	Gautos kortelės
+cards_came_none	Dar negauta nė vienos kortelės.
+cards_none	Likusių kolekcinių kortelių nėra.
+cards_paused	Pristabdyta, kol renkamos kolekcinės kortelės
+cards_login	Kompiuteris naršyklės dalyje dar neprisijungęs prie Steam. Tai padarysite skiltyje „Nemokami paketai“.
+cards_col_drops	Liko iškristi
+pty_title	%1$s pasiekta!
+pty_joke_0	Dirbo kompiuteris. Nuopelnai jūsų.
+pty_joke_1	Elektros sąskaitos niekas nepaklausė, kaip ji dėl to jaučiasi.
+pty_joke_2	Kažkur vaizdo plokštė prašo laisvos dienos.
+pty_line	%1$s pasiekta %2$s
+pty_line_old	%1$s pasiekta
+pty_show	Rodyti paveikslėlį
+pty_window	Pasiekti tikslai
+pty_hint	Kiekvienas tikslas švenčiamas vieną kartą. Paveikslėlis lieka šiame įrenginyje, kol jo neišsaugote ar nepasidalijate.
+pty_share	Dalytis paveikslėliu
+pty_none	Joks tikslas dar nepasiektas. Pirmoji šventė dar tik laukia.
+pty_pic_total	Visas žaidimo laikas platformoje Steam
+pty_pic_days	%1$s be pertraukos
+pty_pic_games	žaista žaidimų: %1$s
+pty_form_wide	platus
+pty_form_square	kvadratinis
+pty_form_story	stačias
+pty_day	1 diena
+pty_days	%1$s d.
+d_chase	Pasivijimo skaičiuoklė
+d_chase_pace	Mano valandų per dieną
+d_chase_still	Jei sustos
+d_chase_same	Jei tęs kaip iki šiol
+d_chase_nonstop	Jei jis veikia visą parą
+d_chase_passed	jau aplenktas
+d_chase_keeps	niekada, skirtumas nesikeičia
+d_chase_grows	niekada, skirtumas didėja
+d_chase_unknown	tempas nežinomas
+d_cost	Elektros kaina
+d_cost_today	Šiandien
+d_cost_week	Paskutinės 7 dienos
+d_cost_month	Šį mėnesį
+d_cost_year	Šiais metais
+d_cost_all	Viskas užrašyta
+d_cost_estimate	Apskaičiuota pagal %1$s W ir %2$s už kWh.
+d_cost_typical	Tai įprastos reikšmės, ne jūsų. Savąsias įrašykite nustatymuose.
+d_cost_since	Registruojama nuo %1$s.
+d_cost_none	Veikimo laikas dar neužrašytas.
+d_cost_around	Dieną ir naktį per 30 dienų tai būtų maždaug %1$s.
+d_cost_thousand	1 000 žaidimo valandų kainuoja maždaug %1$s.
+d_cost_extra	Kol kompiuteris ir taip būtų įjungtas, skaičiuojama tik %1$s W.
+wg_title	Pradžios ekrano valdiklis
+wg_hint	Pradžios ekrane rodo, ką veikia jūsų kompiuteris, neatidarius programėlės. Taip pat galite ten palaikyti pirštą ant laisvos vietos, bakstelėti valdiklius ir surasti SIA Remote.
+wg_add	Pridėti valdiklį
+wg_one	Valdiklis %1$d
+wg_pc	Kompiuteris
+wg_all	Viskas vienu žvilgsniu
+wg_main	Pagrindinis kompiuteris
+wg_button	Paleidimo ir stabdymo mygtukas
+wg_button_ach	Pasiekimus valdiklis tik sustabdo. Paleisti juos galima tik programėlėje, nes ten pirmiausia paklausiama.
+wg_clear	Skaidrumas
+wg_size	Teksto dydis
+wg_games	Daugiausia žaidimų
+wg_order	Žaidimų tvarka
+wg_order_soon	Pirmiausia beveik baigti
+wg_order_far	Pirmiausia mažiausiai pažengę
+wg_order_pc	Kaip kompiuteryje
+wg_value	Skaičius prie kiekvieno žaidimo
+wg_value_share	Procentai
+wg_value_hours	Valandos ir tikslas
+wg_value_left	Liko valandų
+wg_fill	Viršeliai pildosi pagal eigą
+wg_name	Kompiuterio pavadinimas
+wg_time	Skaičių laikas
+wg_refresh	Atnaujinimo mygtukas
+wg_now	Atnaujinti dabar
+wg_tap	Bakstelėjus atidaroma
+wg_tap_page	Atitinkamas puslapis
+wg_tap_home	Pradžios puslapis
+wg_every	Gauti naujus skaičius
+wg_every_hint	Taupydama bateriją Android gali tai šiek tiek pastumti. Kai įjungti momentiniai pranešimai, valdiklį atnaujina ir jie.
+wg_never	Tik bakstelėjus
+wg_spare	Pristabdyti, kai baterija senka
+wg_off	Kompiuteris nepasiekiamas
+wg_as_of	Duomenys: %1$s
+wg_loading	Įkeliama …
+wi_closed	Nėra prieigos prie programėlės duomenų. Bakstelėkite, kad sužinotumėte kodėl.
+wi_like_app	Kaip programėlės
+wi_spare	Pristabdyti taupant energiją
+wi_how	Pradžios ekrane palaikykite pirštą ant laisvos vietos, bakstelėkite redagavimo mygtuką, tada valdiklio pridėjimą ir suraskite SIA Remote. Vėliau palaikykite valdiklį ir pasirinkite jo redagavimą: kiekvienas valdiklis turi savo nustatymus.
+wi_buttons	Mygtukai veikia neatidarius programėlės. Pasiekimus valdiklis tik sustabdo; paleisti juos galima tik programėlėje, nes ten pirmiausia paklausiama.
+wi_every_hint	Valdiklis pats klausia jūsų kompiuterio kas 30 minučių, jei nepasirenkate kitaip. Tikslią akimirką parenka iOS. Kol programėlė atidaryta, ji perduoda savo skaičius.
+wi_ready	Paruošta
+wi_unsure	Gali likti tuščias
+ch_title	Žinutės
+ch_hint	Rašykite iš kompiuterio į telefonus ir atgal, dviese arba grupėje. Niekam to nereikia. Bet štai, yra.
+ch_empty	Dar nėra kam rašyti. Susiekite telefoną ir vieną kartą atidarykite jame žinučių programą.
+ch_no_msgs	Čia dar nieko nėra. Pasakykite ką nors istoriško.
+ch_input	Žinutė
+ch_send	Siųsti
+ch_secret	Visiškai slapta
+ch_covered	Visiškai slapta. Palieskite, kad perskaitytumėte.
+ch_burn	Susinaikinimas
+ch_burn_0	Niekada
+ch_burn_10	10 sekundžių
+ch_burn_60	1 minutė
+ch_burn_3600	1 valanda
+ch_burn_86400	1 diena
+ch_day_7	7 dienos
+ch_day_14	14 dienų
+ch_day_30	30 dienų
+ch_day_90	90 dienų
+ch_day_365	1 metai
+ch_waiting	Laukia
+ch_sent	Išsiųsta
+ch_failed	Nepristatyta
+ch_read	Perskaityta
+ch_group_new	Nauja grupė
+ch_group_name	Grupės pavadinimas
+ch_group_edit	Redaguoti grupę
+ch_group_left	Jūs nebesate šioje grupėje.
+ch_group_owner	Grupę gali keisti tik ją sukūręs įrenginys arba toks, kurio nustatymai tokie pat kaip ano.
+ch_delete_chat	Ištrinti pokalbį
+ch_delete_chat_ask	Ištrinti šį pokalbį šiame įrenginyje? Kitiems jų pokalbis lieka. Grupę taip paliekate.
+ch_delete_msg	Ištrinti žinutę
+ch_delete_msg_ask	Ištrinti šią žinutę? Jūsų pačių žinutė dings ir kituose įrenginiuose.
+ch_copy	Kopijuoti
+ch_you	Jūs
+ch_gone	Šis įrenginys nebesusietas. Pokalbį vis dar galite skaityti.
+ch_no_rights	Kompiuteris neleidžia šiam telefonui rašyti.
+ch_number	Saugos numeris
+ch_number_hint	Palyginkite šiuos skaitmenis abiejuose įrenginiuose. Jei jie vienodi, tarp jų niekas nesėdi.
+ch_number_same	Skaičiai vienodi
+ch_unchecked	Užšifruota, numeris dar nepalygintas
+ch_checked	Užšifruota ir palyginta
+ch_key_new	%1$s rodo naują raktą. Įdiegus iš naujo tai normalu, kitu atveju įtartina. Kol nesutiksite, niekas nesiunčiama.
+ch_key_accept	Priimti naują raktą
+ch_safe	Kas apsaugota
+ch_safe_1	Kiekviena žinutė užantspauduojama siunčiančiame įrenginyje ir atsidaro tik gaunančiuosiuose (HPKE su X25519 ir AES-256, pasirašyta Ed25519). Jos negali perskaityti nei Cloudflare, nei, tarp dviejų telefonų, viduryje esantis kompiuteris.
+ch_safe_2	Kompiuteris mato, kas kam ir kada rašo ir maždaug kiek. Cloudflare mato tik tai, kad kažkas praeina pro šalį.
+ch_safe_3	Laiškų raktai reguliariai keičiami ir išmetami. To, ką kas nors įrašys šiandien, po kelių savaičių atidaryti nebegalės, net su pavogtu įrenginiu.
+ch_safe_4	Neapsaugota: atrakintas ar užkrėstas įrenginys, ekrano nuotraukos, kas nors, žiūrintis per petį. Kol nepalyginate saugos numerio, pirmuoju raktu tenka pasitikėti. Ateities kvantiniai kompiuteriai įrašytus laiškus galėtų atidaryti.
+ch_safe_5	Šios žinučių programos netikrino joks nepriklausomas ekspertas. Tikriems raketų paleidimo kodams ir toliau naudokite raudonąjį telefoną.
+ch_off_pc	Žinučių programa kompiuteryje išjungta.
+ch_missing	Kompiuteris žinučių programos nesiūlo. Jai reikia 2.5.8 ar naujesnės versijos, šifruoto ryšio ir to, kad ji būtų įjungta nustatymuose.
+ch_note_one	Nauja žinutė
+ch_note_from	Nauja žinutė nuo %1$s
+ch_note_many	Naujos žinutės: %1$s
+ch_wipe	Sunaikinti visas žinutes
+ch_wipe_ask	Ištrinti visas žinutes šiame įrenginyje? Kelio atgal nėra, net šnipams.
+ch_earlier	Ankstesnės žinutės
+chat_note	Pranešimas apie naujas žinutes
+chat_note_off	Jokio
+chat_note_some	Tik tai, kad ji yra
+chat_note_name	Kas parašė
+chat_note_full	Ir tekstas
+chat_receipts	Pranešti kitiems, ką perskaičiau
+chat_secret	Uždengti naujas žinutes (visiškai slapta)
+chat_burn	Perskaitytos naujos žinutės susinaikina pačios
+chat_key_days	Naujas laiškų raktas po
+chat_keep_days	Trinti žinutes šiame įrenginyje po
+ch_sync	Vienodi nustatymai visuose įrenginiuose
+ch_sync_hint	Pakeitus nustatymą čia, jis pasikeičia ir kituose: žinučių programoje ir visame, ką pasirinksite žemiau. Dizainas, spalvos, prisijungimai ir aplankai visada lieka kiekviename įrenginyje. Tarp jūsų kompiuterio ir jo telefonų tai įjungta iš pat pradžių (rekomenduojama); kiekvienas kitas įrenginys jūsų paklaus vieną kartą. Pradžioje galioja nustatymai to įrenginio, kuriame tai įjungiate. Visur reikia 2.9.7 ar naujesnės versijos.
+ch_sync_ask	„%1$s“ nori vienodų nustatymų visuose įrenginiuose. Prisijungti su šiuo įrenginiu? Nustatymai čia gali pasikeisti, bet dizainas ne.
+ch_sync_new	Šio telefono nustatymai dabar tokie pat kaip jūsų kompiuterio. Dizainas ir spalvos lieka tokie, kokie čia yra.
+ch_sync_ok	Gerai, palikti
+ch_sync_undo	Anuliuoti ir pasitraukti
+chat_sync_pick	Pasirinkti, kuo dalijamasi
+chat_sync_pick_sub	Ir pamatyti, kurie įrenginiai dalyvauja
+ch_sync_yes	Prisijungti
+ch_sync_no	Ne, ačiū
+ch_sync_in	Dalyvauja
+ch_sync_wait	Laukia jūsų sutikimo tame įrenginyje
+ch_sync_out	Nedalyvauja
+ch_sync_invite	Klausti
+chat_sync_what	Dalijamasi iš žinučių programos
+chat_sync_more	Dalijamasi iš kitų nustatymų
+ch_sync_more	Be žinučių programos, dabar visur gali būti vienodi ir kiti nustatymai, pavyzdžiui, pakeitimų sąrašo ir naujinimų. Jei kitas įrenginys jais jau dalijasi, čia galioja jo nustatymai.
+ch_sync_more_yes	Įtraukti ir kitus nustatymus
+ch_sync_need	Tai veikia per žinučių programą. Atidarykite kompiuterį, kuriame ji įjungta.
+ch_sync_groups	Keisti grupes iš kiekvieno įrenginio
+ch_sync_sent	Pakeitimas keliauja į „%1$s“, kur grupė buvo sukurta, ir įsigalios, kai tik tas įrenginys jį gaus.
+ch_safe_6	Kai visuose įrenginiuose nustatymai vienodi, dalyvaujantys įrenginiai praneša vieni kitiems savo nustatymus, užantspauduotus kaip kiekviena žinutė. Niekas nedalyvauja be sutikimo pačiame įrenginyje. Dalyvaujantis gali keisti nustatymus ir kitiems, pavyzdžiui, kada trinamos senos žinutės.
+ch_day_1	1 diena
+ch_shut	Raktų pakabukas dabar neatiduoda jūsų pokalbių rakto. Atrakinkite iPhone ir vėl atidarykite programėlę. Niekas neprarasta.
+chat_shots	Neleisti pokalbių ekrano kopijų
+chat_shade	Uždengti pokalbius programėlių perjungiklyje
+net_ask	Prieš leisdama programėlei pasiekti namų tinklo įrenginius, Android paklausia. Be šio leidimo programėlė namuose neranda jūsų kompiuterio.
+net_state_offline	Interneto nėra %s. Žaidimai veikia toliau.
+net_good	Kompiuteris buvo be interneto, bet viskas gerai
+net_good_sub	Žaidimai net nepastebėjo.
+net_partly	Kompiuteris buvo be interneto, ir Steam kai ką praleido
+net_partly_sub	Steam sumirksėjo. Programa – ne.
+net_unsure	Kompiuteris buvo be interneto, o Steam apie tai tyli
+net_unsure_sub	Ne viską pavyko patikrinti.
+net_off_for	Be interneto %s
+net_li_games	Žaidimai, kurie veikė toliau: %s
+net_li_time_ok	Žaidimo laikas pasiekė Steam
+net_li_time_wait	Žaidimo laikas, kurio Steam dar nepranešė, žaidimų: %s
+net_li_time_missing	Žaidimo laikas, kuris nepasiekė, minutės: %s
+net_li_time_unsure	Žaidimo laikas, kurio patikrinti negalima, žaidimų: %s
+net_li_time_short	Per trumpai, kad būtų galima išmatuoti žaidimo laiką
+net_li_time_nokey	Žaidimo laikas netikrintas: nėra Steam Web API rakto
+net_li_ach_ok	Pasiekimai, kurie pasiekė: %s
+net_li_ach_wait	Pasiekimai, kurie dar pakeliui: %s
+net_li_ach_missing	Pasiekimai, kurie nepasiekė: %s
+net_li_ach_unsure	Pasiekimai, kurių patikrinti negalima: %s
+net_li_catch_up	Programa pasiveja, ko trūksta
+net_li_free	„Nemokami paketai“ palaukė ir tęsia
+net_close	Supratau
+net_checking	Kompiuteris buvo be interneto. Lyginama su Steam …
+net_title	Interneto sutrikimas
+net_group	Internetas ir IP adresai
+net_read	Pažymėti kaip skaitytą
+net_hist	Sutrikimai iki šiol
+net_hist_none	Dar neužrašytas nė vienas sutrikimas.
+net_hist_count	Sutrikimai
+net_hist_total	Iš viso be interneto
+net_hist_long	Ilgiausias
+net_hist_off	Dabar kompiuteris nieko neužrašo. Jungiklis yra kompiuterio programos nustatymuose, skiltyje „Podėlis“.
+net_hist_all	Rodyti viską
+net_res_good	viskas pasiekė
+net_res_partly	kai ko trūko
+net_res_unsure	patikrinti nepavyko
+net_res_checking	dar lyginama
+net_ip_title	IP adresai
+net_ip_pc	Kompiuteris
+net_ip_phone	Šis telefonas
+net_ip_wifi	Wi-Fi
+net_ip_lan	Tinklo kabelis
+net_ip_home	Namų tinklas
+net_ip_mobile	Mobilieji duomenys
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Kitas adapteris
+net_ip_public	Internete
+net_ip_hint	„Internete“ yra adresas, kurį mato svetainės. Naudojant VPN jis priklauso VPN serveriui, o ne jūsų ryšiui. Kiti adresai egzistuoja tik jūsų tinkle. Bakstelėjus adresas nukopijuojamas.
+net_ip_none	nerasta
+net_ip_copied	Adresas nukopijuotas
+net_ip_ask	Sužinoti adresą internete (klausia Cloudflare)
+net_ip_share	Rodyti šio telefono adresus kompiuteryje
+net_old_pc	Tam kompiuterio programos reikia v2.8.5 arba naujesnės.
+pf_title	Prarasti 100 %%
+pf_hint	Kūrėjas prideda pasiekimų žaidimui, kurį seniai užbaigėte, ir žaidimas tyliai nukrinta žemiau 100 %%. Programa prisimena jūsų tobulus žaidimus, lygina juos su Steam ir praneša, kai taip nutinka. Su Web API raktu klausiama pačios Steam; be jo skaitomi tik šio kompiuterio Steam programos failai, todėl kai kurie pokyčiai pastebimi vėliau.
+pf_sum	Su 100 %%: %1$s, prarasta: %2$s
+pf_none	Nė vienas žaidimas neprarado savo 100 %%. Kūrėjai elgiasi gražiai.
+pf_never	Dar nežiūrėta. Pirmas žvilgsnis tik užsirašo, kas šiandien turi 100 %%; apie visa, kas po to, pranešama.
+pf_look	Pažiūrėti dabar
+pf_looking	Steam klausiama apie jūsų tobulus žaidimus …
+pf_net	Steam neatsakė. Vėliau bus bandoma vėl.
+pf_hidden	Steam nerodo jokių atrakintų pasiekimų. Gal profilis privatus? Niekas nepakeista.
+pf_unlock	Atrakinti vėl
+pf_ask	Perduoti pasiekimų režimui: %1$s. Jis iš tikrųjų atrakina trūkstamus pasiekimus platformoje Steam – iškart, jei veikia, kitaip kitą kartą jį paleidus.
+pf_what_new	Nauji pasiekimai
+pf_what_gone	Atstatyta
+pf_what_old	Atvira dar prieš stebėjimą
+pf_state_back	Vėl 100 %% nuo %1$s
+pf_state_free	Pas pasiekimų režimą
+pf_state_wait	Laukia iki %1$s
+pf_state_hand	Laukia jūsų
+pf_checked	Paskutinį kartą žiūrėta: %1$s
+pf_mute	Nepranešti apie šį žaidimą
+pf_unmute	Vėl pranešti apie šį žaidimą
+pf_muted	nutildyta
+hide_title	Paslėpti žaidimai
+hide_btn	Slėpti žaidimą
+hide_back	Vėl rodyti
+hide_back_all	Vėl rodyti visus
+hide_none	Nė vienas žaidimas nepaslėptas.
+hide_count	Paslėpta: %1$d
+hide_hint	Šių žaidimų sąrašuose nėra. Jie ir toliau idlinami bei skaičiuojami, jei kompiuterio nustatymuose nenurodyta kitaip.
+nw_title	Jūsų žaidimų naujienos
+nw_game	Šio žaidimo naujienos
+nw_look	Pažiūrėti dabar
+nw_read_all	Pažymėti viską kaip perskaitytą
+nw_unread	Tik neperskaityti
+nw_stars	Tik žaidimai su žvaigždute
+nw_all	Viskas
+nw_patch	Pataisymų aprašai
+nw_news	Naujienos
+nw_press	Spauda
+nw_web	Atidaryti Steam
+nw_star	Duoti šiam žaidimui žvaigždutę
+nw_unstar	Nuimti žvaigždutę
+nw_mark_read	Pažymėti kaip perskaitytą
+nw_mark_unread	Pažymėti kaip neperskaitytą
+nw_sum	Įrašai: %1$s, neperskaityti: %2$s
+nw_progress	Apie žaidimus jau klausta: %1$s iš %2$s
+nw_reading	Klausiama Steam: %1$s iš %2$s …
+nw_empty	Čia dar nieko nėra. Didelei bibliotekai reikia dienos ar dviejų, kol apie kiekvieną žaidimą bus paklausta bent kartą. „Pažiūrėti dabar“ pradeda nuo žaidimų, kuriuos žaidžiate.
+nw_none	Steam apie šį žaidimą naujienų neturi.
+nw_loading	Įkeliamas tekstas …
+nw_no_text	Šio įrašo teksto čia nėra. Jį rodo puslapis Steam.
+nw_cut	Įrašas ilgesnis. Likusi dalis yra Steam.
+nw_err_net	Steam nepasiekiama, vėliau bus bandoma vėl
+nw_err_busy	Steam šiuo metu neatsako, programa kurį laiką palauks
+nw_err_changed	Steam atsako kitaip, nei tikėtasi
+sp_sale	Inventoriaus pardavimas
+sp_state	pasiūlyta %1$s iš %2$s
+sp_next	kitas po %1$s
+sp_rest	daroma pertrauka, tęsiama po %1$s
+sp_full	laukia jūsų: pasiūlymų patvirtinti Steam programėlėje %1$s, tęsiama, kai bus mažiau kaip %2$s
+sp_held	pristabdyta
+sp_left	liko maždaug %1$s
+sp_hold	Pristabdyti
+sp_go_on	Tęsti
+sp_every	po vieną kas %1$s s
+sp_title	Greitis
+iv_title	Nematoma draugams
+iv_show	Rodyti mane dabar
+iv_hide	Vėl mane slėpti
+iv_unsure	(Steam to nepatvirtina.)
+iv_st_idle	Paruošta: būsena pasikeis, kai tik kas nors pradės idlinti.
+iv_st_busy	Jūsų būsena keičiama …
+iv_st_hidden	Paslėpta nuo draugų. Steam būsena: %1$s.
+iv_st_back	Senoji grįš po %1$s s.
+iv_st_skip	Esate rodomi, kol baigsis ši eiga. Paskui vėl būsite paslėpti.
+iv_why_unknown	Steam nesako dabartinės būsenos, todėl niekas nepaslėpta: niekas jos negalėtų grąžinti. Pasirinkite pastovią būseną, kuri bus po to.
+iv_why_refused	Steam būsenos nepriėmė. Draugai gali matyti žaidimus.
+iv_why_open	Nepavyko pasiekti Steam, kad būtų pakeista būsena. Draugai gali matyti žaidimus.
+iv_why_stuck	Jūsų Steam būsenos grąžinti nepavyko. Draugų sąraše patys pasirinkite „%1$s“.
+iv_s_invisible	Nematomi
+iv_s_offline	Neprisijungę
+iv_s_online	Prisijungę
+iv_s_away	Pasitraukę
+iv_s_busy	Užsiėmę
+pay_title	Sumokėtos kainos
+pay_hint	Skaito jūsų pačių Steam pirkimų istoriją, kad kaina už valandą būtų skaičiuojama pagal tai, ką iš tikrųjų sumokėjote. Tam reikia žiniatinklio prisijungimo (sessionid ir steamLoginSecure). Programa tik skaito: niekada nieko neperka ir negrąžina, o sąrašas lieka šiame kompiuteryje.
+pay_never	Pirkimų istorija dar neskaityta.
+pay_look	Skaityti pirkimų istoriją
+pay_looking	Skaitoma pirkimų istorija …
+pay_sum	išleista %1$s · kaina žinoma žaidimams: %2$s
+pay_refunded	grąžinta %1$s
+pay_per_hour	%1$s už sužaistą valandą
+pay_unknown	pavadinimų, nepriskirtų žaidimui: %1$s
+pay_err_login	Steam neatpažįsta žiniatinklio prisijungimo. Prisijunkite iš naujo skiltyje „Nustatymai“ (sessionid ir steamLoginSecure).
+pay_err_page	Steam puslapis atrodo kitaip, nei tikėtasi. Iki šiol nuskaityti pirkimai lieka.
+pay_err_net	Steam neatsakė. Programa vėliau bandys vėl.
+pay_err_other	Žiniatinklio prisijungimas priklauso kitai Steam paskyrai nei ši biblioteka.
+pay_refundable	Galima grąžinti
+pay_state_until	Grąžinti galima iki %1$s
+pay_state_back	Grąžinta
+pay_state_unknown	Žaidimas nerastas
+pay_state_none	Ne mano žaidimas
+pay_state_extra	Priedas prie %1$s
+pay_kind_gift	Dovana kam nors
+pay_kind_ingame	Pirkta žaidime
+pay_checked	Paskutinį kartą žiūrėta: %1$s
+pay_phone	Ką pirkote ir kiek tai tada kainavo, iš šio kompiuterio keliauja į tuos telefonus, tik užšifruota linija. Mokėjimo duomenys neskaitomi ir nesiunčiami.
+cw_title	Kortelių sargas
+cw_next	Kitas žvilgsnis: %1$s
+cw_soon	Pirmas žvilgsnis bus po kelių minučių.
+cw_none_new	Nuo paskutinio žvilgsnio naujų kolekcinių kortelių nėra.
+cw_why_play	Pradeda, kai tik baigia žaidimo laikas ir pasiekimai.
+cw_why_schedule	Laukia tvarkaraščio.
+cw_why_refund	Laukia: už šiuos žaidimus dar galima atgauti pinigus.
+cw_why_few	Laukia, kol bus likusių kortelių: %1$s.
+cw_why_stopped	Sustabdyta ranka: šie žaidimai ilsisi, kol atsiras daugiau kortelių arba kol paleisite juos patys.
+cw_checked	Paskutinį kartą žiūrėta: %1$s
+cw_off	Išjungta. Įjungti galite kompiuterio nustatymuose, skiltyje „Kolekcinės kortelės“.
+wp_sum	Žaidimų: %1$s, su nuolaida: %2$s, tinka: %3$s
+wp_until	iki %1$s
+wp_today	Šiandien: %1$s
+wp_low_ever	Visų laikų mažiausia kaina: %1$s
+wp_low_seen	Mažiausia kaina, matyta nuo %1$s: %2$s
+wp_col_low	Mažiausia
+wp_set	Pageidaujama kaina
+wp_most	Daugiausia
+wp_cut	Nuo šios nuolaidos, %%
+wp_at_low	Mažiausia kaina
+wp_mute	Apie šį žaidimą niekada nepranešti
+wp_own_hint	Pakanka vieno iš šių, 0 reiškia, kad neskaičiuojama. Žaidimui su savo pageidavimu nebegalioja taisyklės visiems žaidimams.
+wp_clear	Pašalinti pageidavimą
+wp_silent	nutildyta
+wp_show_all	Visi
+wp_show_sale	Su nuolaida
+wp_show_fits	Tinka
+wp_show_own	Su mano pageidavimu
+wp_title	Norų sąrašas ir nuolaidų įspėjimas
+wp_look	Tikrinti dabar
+wp_looking	įkeliamas norų sąrašas ir kainos …
+wp_err_net	Norų sąrašo įkelti nepavyko (tinklas?).
+wp_err_empty	Norų sąrašas tuščias arba privatus – padarykite jį viešą Steam › Profile › Privacy arba įveskite Web API raktą.
+wp_err_noid	SteamID64 nerastas – įveskite jį Nustatymuose.
+wp_checked	Paskutinį kartą žiūrėta: %1$s
+wp_phone	Sąrašas ateina iš jūsų kompiuterio užšifruotu ryšiu, ir telefonas nieko iš jo nepasilieka. Niekada nieko neperkama.
+sv_title	Išsaugojimai
+sv_off	Savaiminės kopijos išjungtos. Įjungti galite kompiuterio nustatymuose.
+sv_show_all	Visi
+sv_show_auto	Savaime
+sv_show_hand	Ranka
+sv_count	Kopijų: %1$s, iš jų savaiminių: %2$s
+sv_files	Failų: %1$s
+sv_none	Atsarginių kopijų dar nėra.
+sv_one	Daryti šio žaidimo kopiją dabar
+sv_now	Kopijuoti, kas pasikeitė
+sv_running	Daroma išsaugojimų atsarginė kopija …
+sv_waits	Laukiama, kol ką nors pažaisite.
+sv_cannot	Šioje sistemoje Steam nesako, kuris žaidimas veikia, todėl atsarginės kopijos daromos tik mygtuku.
+sv_result	Nukopijuota: %1$s (%2$s), nepakito: %3$s
+sv_problems	problemų: %1$s
+sv_tag_auto	Savaime
+sv_tag_manual	Atsarginė kopija
+sv_tag_before	Prieš atkūrimą
+sv_err_nosteam	Steam aplankas nerastas.
+sv_playing	Veikia žaidimas. Jo išsaugojimai nukopijuojami, kai baigiate žaisti.
+sv_err_failed	Atsarginių kopijų nepavyko perskaityti arba įrašyti. Kodėl, pasako kompiuterio žurnalas.
+sv_phone	Iš kompiuterio ateina tik pavadinimai, datos ir dydžiai, visada užšifruotu ryšiu, ir niekada joks failas. Atsarginę kopiją grąžinate pačiame kompiuteryje.
+sl_title	Steam lygis
+sl_goal	Tikslas
+sl_goal_next	Kitas lygis
+sl_goal_ten	Kita apvali dešimtis (nauja vitrina)
+sl_goal_own	Mano pasirinktas lygis
+sl_own	Mano tikslas: lygis
+sl_look	Klausti Steam dabar
+sl_prices	Ieškoti pigesnių rinkinių
+sl_reading	Klausiama Steam jūsų lygio …
+sl_now	Lygis %1$s · %2$s XP
+sl_left	%1$s XP iki lygio %2$s
+sl_pace	+%1$s XP per %2$s d.
+sl_when	šiuo tempu lygis %1$s bus %2$s
+sl_gives	Lygis %1$s reiškia: draugų sąraše vietų daugiau nei lygyje 0: %2$s, vitrinų: %3$s, kortelių pakeliai %4$s %% dažniau.
+sl_from	Ženkliukų: %1$s. XP iš kortelių: %2$s, iš blizgančių kortelių: %3$s, iš viso kito: %4$s
+sl_rare	Rečiausias jūsų ženkliukas: %1$s, jį turi žmonių: %2$s
+sl_need	Iki lygio %1$s trūksta ženkliukų lygių: %2$s
+sl_reached	Lygis %1$s pasiektas.
+sl_plan	Sąraše: %1$s, iš jų nieko neperkant: %2$s. Kaina: %3$s. Taip pasiekiamas lygis %4$s.
+sl_held	Čia sąrašą baigia jūsų išlaidų riba.
+sl_opened	Rinkiniai, kurių puslapis platformoje Steam buvo atidarytas: %1$s. Prieš kitą pirkimą jie skaitomi iš naujo, todėl niekas neperkama du kartus.
+sl_unknown	Rinkiniai be žinomos kainos: %1$s. Kuris nors gali būti pigesnis.
+sl_first	Jūsų kortelės dar neskaitytos. Tai padaro „Ieškoti pigesnių rinkinių“.
+sl_login	Keliui su kortelėmis reikia jūsų prisijungimo Steam svetainėje kompiuteryje (kortelė „Nemokami paketai“).
+sl_free	nieko pirkti nereikia, pagaminkite platformoje Steam
+sl_old	kaina sena
+sl_ask	Kainos dar nežinomos. Jas parsiunčia „Ieškoti pigesnių rinkinių“.
+sl_none	Dabar nėra ženkliuko, kuriam trūktų tik kortelių. Baigti ženkliukai (aukščiausio lygio, dažniausiai 5) toliau nekyla. Naują kelią atveria naujas žaidimas su kolekcinėmis kortelėmis.
+sl_out_dear	Brangiau už jūsų vieno ženkliuko lygio ribą: %1$s.
+sl_out_drops	Praleista, nes iš šių žaidimų kortelės dar krenta nemokamai: %1$s. Pirmiausia surinkite jas arba nustatymuose išjunkite „Praleisti žaidimus, iš kurių kortelės dar krenta nemokamai“.
+sl_out_foil	Blizgantys ženkliukai, išjungti nustatymuose: %1$s.
+sl_out_level	Baigta dėl jūsų pačių ženkliuko lygio ribos nustatymuose: %1$s.
+sl_out_sale	Dabar parduodama per mažai jų kortelių: %1$s. Pažiūrėkite vėliau.
+sl_out_skipped	Jūsų praleista: %1$s.
+sl_err_noid	Nežinoma, kieno ši Steam paskyra. Įveskite savo SteamID64 (Nustatymai → Paskyra).
+sl_err_key	Steam nepriima Web API rakto.
+sl_err_net	Steam neatsakė. Programa vėliau bandys vėl.
+sl_err_private	Steam šiai paskyrai nerodo ženkliukų. Profilis turi būti viešas.
+sl_err_nokey	Tam reikia jūsų Steam Web API rakto (Nustatymai → Paskyra).
+ck_title	Steam patikra
+ck_hint	Kartais Steam nieko nesakiusi perdaro savo puslapius, ir tada kas nors šioje programoje lieka tuščia. Patikra užduoda Steam visus klausimus, kuriuos programa kada nors užduoda, ir pasako, kuris atsakymas pasikeitė. Ji tik skaito: nieko neperka, neparduoda ir nepasiima.
+ck_look	Tikrinti dabar
+ck_copy	Kopijuoti ataskaitą
+ck_running	Klausiama Steam …
+ck_step	Klausimas %1$s iš %2$s: %3$s
+ck_sum_good	Atsakymai, kokių tikimasi: %1$s iš %2$s
+ck_sum_changed	pasikeitė: %1$s
+ck_sum_trouble	be naudingo atsakymo: %1$s
+ck_sum_skipped	neklausta: %1$s
+ck_col_uses	Kam to reikia
+ck_col_good	Paskutinį kartą tvarkoje
+ck_slow_tag	lėtai
+ck_s_new	Dar neklausta
+ck_p_price	Parduotuvės kainos
+ck_p_search	Nemokamų žaidimų paieška
+ck_p_market	Turgaus kainos
+ck_p_library	Jūsų žaidimai ir jų valandos
+ck_p_level	Jūsų lygis ir ženkliukai
+ck_p_friends	Jūsų draugų sąrašas
+ck_p_history	Jūsų pirkimų istorija
+ck_p_badges	Jūsų ženkliukų puslapis su krentančiomis kortelėmis
+ck_s_ok	Kaip tikimasi
+ck_s_changed	Steam atsako kitaip
+ck_s_down	Steam turi gedimą
+ck_w_changed	Steam tikriausiai kažką perdarė. Tai, kam reikia šio atsakymo, gali likti tuščia iki programos naujinimo. Nukopijuota ataskaita padeda sutaisyti.
+ck_w_down	Gedimas yra Steam pusėje. Ypač antradieniais Steam prižiūri savo serverius.
+ck_g_public	Atvira visiems
+ck_g_key	Su jūsų Web API raktu
+ck_g_login	Su jūsų prisijungimu Steam svetainėje
+ck_at	Paskutinį kartą žiūrėta: %1$s
+ck_phone	Puslapis rodo tik tai, kurie atsakymai tokie, kokių tikimasi, ir niekada – kas juose parašyta.
+sh_title	Ekrano kopijos
+sh_off	Savaiminis kopijavimas išjungtas. Įjungti galite kompiuterio nustatymuose.
+sh_show_all	Visi
+sh_show_open	Dar nenukopijuota
+sh_show_saved	Nukopijuota
+sh_count	Platformoje Steam: %1$s, nukopijuota: %2$s
+sh_kept	Ištrinta iš Steam, bet kopija dar yra: %1$s
+sh_none	Ekrano kopijų dar nėra. Žaidime Steam ją padaro klavišu F12.
+sh_now	Kopijuoti naujus paveikslėlius dabar
+sh_running	Kopijuojamos ekrano kopijos …
+sh_result	Nukopijuota: %1$s (%2$s)
+sh_problems	problemų: %1$s
+sh_sum	Ekrano kopijų platformoje Steam: %1$s, nukopijuota: %2$s
+sh_err_nosteam	Steam aplankas nerastas.
+sh_err_account	Neaišku, kuriai Steam paskyrai priklauso paveikslėliai. Nustatymuose įveskite savo SteamID.
+sh_on	Kompiuteris naujas ekrano kopijas kopijuoja savaime.
+sh_err_full	Kopijų diskas beveik pilnas, todėl daugiau nekopijuojama.
+sh_err_failed	Ekrano kopijų nukopijuoti nepavyko. Kodėl, pasako kompiuterio žurnalas.
+sh_phone	Iš kompiuterio ateina tik pavadinimai, skaičiai, datos ir dydžiai. Mažus paveikslėlius galima leisti kompiuteryje, skiltyje „Valdymas telefonu“.
+sh_phone_pics	Iš kompiuterio užšifruotu ryšiu ateina tik maži paveikslėliai, ir šis telefonas jų nesaugo. Dideli lieka kompiuteryje.
+sh_no_pics	Kompiuteris paveikslėlius pasilieka sau. Mažus galite leisti ten, skiltyje „Valdymas telefonu“.
+rm_title	Atlaisvinti vietos
+rm_look	Žiūrėti dabar
+rm_reading	Nuskaitomi įdiegti žaidimai …
+rm_all_drives	Visi diskai
+rm_drive	%1$s: laisva %2$s iš %3$s
+rm_need	iki %2$s trūksta %1$s
+rm_fine	nieko šalinti nereikia, laisva turi būti %1$s
+rm_left	likučiai: %1$s
+rm_picks	pažymėti žaidimai: %1$s (%2$s)
+rm_short	vis dar trūksta %1$s
+rm_pick	Galima atsisakyti
+rm_never	Niekada nesiūlyti
+rm_again	Siūlyti vėl
+rm_played	Paskutinį kartą iš tikrųjų žaista
+rm_hours	Jūsų valandos
+rm_backup	Išsaugojimo atsarginė kopija
+rm_backup_none	nėra
+rm_date_lately	per paskutines 2 savaites
+rm_date_idled	nežinoma, nuo tada idlinta
+rm_date_none	niekada, kiek žinoma
+rm_err_nosteam	Steam aplankas nerastas.
+rm_err_stopped	Dar nežiūrėta.
+rm_show_picks	Pasiūlymai
+rm_show_could	Viskas, ko galima atsisakyti
+rm_show_all	Visi įdiegti žaidimai
+rm_keep_tool	Lieka: jo reikia Steam
+rm_keep_running	Lieka: veikia
+rm_keep_updating	Lieka: atnaujinamas
+rm_keep_never	Lieka: taip nurodėte
+rm_keep_recent	Lieka: neseniai žaistas
+rm_keep_fresh	Lieka: naujas, dar neišbandytas
+rm_keep_hours	Lieka: daug jūsų valandų
+rm_keep_small	Lieka: per mažas, kad padėtų
+rm_on	Kompiuteris stebi savo diskus.
+rm_off	Kompiuteris savo diskų nestebi. Tai galite įjungti jo nustatymuose.
+rm_err_failed	Diskų perskaityti nepavyko. Kodėl, pasako kompiuterio žurnalas.
+rm_phone	Kompiuteris siunčia savo diskų pavadinimus, laisvą vietą ir kiekvieno žaidimo pavadinimą, dydį, jūsų valandas, paskutinį žaidimą bei išsaugojimų kopiją. Jokių aplankų, ir šis telefonas nieko iš to nesaugo. Žaidimus pašalina tik Steam prie kompiuterio.
+dy_title	Žaidimų dienoraštis
+dy_look	Apskaičiuoti tikras valandas iš naujo
+dy_reading	Skaičiuojamos tikros valandos …
+dy_failed	Jūsų bibliotekos valandų dar nėra. Kompiuteryje įkelkite žaidimų sąrašą ir pažiūrėkite vėl.
+dy_off	Dienoraštis išjungtas, niekas neužrašoma.
+dy_watch	Šioje sistemoje Steam nesako, kuris žaidimas veikia, todėl seansų užrašyti negalima. Tikros bibliotekos valandos vis tiek veikia.
+dy_now	Dabar veikia: %1$s, nuo %2$s (%3$s)
+dy_since	Dienoraštis pradėtas %1$s.
+dy_empty	Per šį laiką patys nieko nežaidėte.
+dy_sum	Žaista pačių: %1$s
+dy_days	dienų su žaidimais: %1$s
+dy_most	ilgiausias seansas: %1$s
+dy_before	toks pat laikotarpis prieš tai: %1$s
+dy_library	Visa jūsų biblioteka: Steam sako %1$s val., iš jų suidlinta %2$s val., tikrai sužaista lieka %3$s val.
+dy_unknown	Idlinimas iki %1$s nežinomas ir laikomas žaidimu.
+dy_sessions	Seansai
+dy_longest	Ilgiausias seansas
+dy_last	Paskutinį kartą žaista
+dy_own	Iš viso tikrų valandų
+dy_idled	Iš jų idlinta
+dy_steam	Valandos Steam
+dy_played	Žaista
+dy_period_today	Šiandien
+dy_period_week	7 dienos
+dy_period_month	30 dienų
+dy_period_year	Vieni metai
+dy_period_all	Viskas
+dy_show_games	Žaidimai
+dy_show_days	Dienos
+dy_show_sessions	Seansai
+dy_show_library	Tikros bibliotekos valandos
+dy_phone	Kompiuteris siunčia, kada, ką ir kiek laiko žaidėte, bei jūsų bibliotekos valandas. Šis telefonas nieko iš to nesaugo. Seansus ištrinti galima tik kompiuteryje.
+tr_title	Trofėjų spinta
+tr_points	Rečiausi visos jūsų bibliotekos pasiekimai. Steam pasako, kiek procentų visų žaidėjų turi kiekvieną. Kuo retesnis, tuo daugiau taškų: 1 taškas, jei jį turi visi, 100 taškų ties 1 %%, 1000 taškų nuo 0,1 %% ir mažiau.
+tr_look	Klausti Steam dabar
+tr_reading	Klausiama Steam …
+tr_progress	Klausiama Steam: %1$s iš %2$s žaidimų
+tr_at	Duomenys: %1$s.
+tr_never	Steam dar neklausta.
+tr_sum	Pasiekimų: %1$s · taškų: %2$s · žaidimų: %3$s · iš jų 100 %%: %4$s
+tr_first	iki %1$s
+tr_step	nuo %1$s iki %2$s
+tr_left_out	Žaidimai, praleisti dėl parinkčių: %1$s
+tr_empty	Čia dar nieko nėra.
+tr_own	Tik žaidimai be šios programos pagalbos
+tr_own_hint	Praleidžia kiekvieną žaidimą, kuriame kada nors veikė pasiekimų režimas arba kurį jis užbaigė, kiek ši programa prisimena.
+tr_rare	Retas (iki 5 %%)
+tr_rarest	Rečiausias
+tr_col_points	Taškai
+tr_show_rarest	Rečiausi pasiekimai
+tr_show_games	Žaidimai
+tr_show_news	Pridėta neseniai
+tr_err_nokey	Tam reikia jūsų Steam Web API rakto (Nustatymai → Paskyra).
+tr_err_noid	Nežinoma, kieno ši Steam paskyra. Įveskite savo SteamID64 (Nustatymai → Paskyra).
+tr_err_nogames	Biblioteka dar neįkelta.
+tr_err_key	Steam nepriima Web API rakto.
+tr_err_net	Steam neatsakė. Programa vėliau bandys vėl.
+tr_err_limit	Steam kol kas pakanka klausimų. Tęsti galima po 15 minučių.
+tr_err_changed	Steam atsako, bet nebesako, kokie reti pasiekimai.
+tr_err_private	Steam nerodo pasiekimų. Steam privatumo nustatymuose nustatykite „Žaidimų informacija“ kaip viešą.
+tr_phone	Kompiuteris klausia Steam ir siunčia sąrašą. Šis telefonas nieko iš jo nesaugo.
+pl_title	Gėdos krūva
+pl_look	Suskaičiuoti iš naujo
+pl_reading	Skaičiuojama krūva …
+pl_failed	Jūsų bibliotekos valandų dar nėra. Kompiuteryje įkelkite žaidimų sąrašą ir pažiūrėkite vėl.
+pl_empty	Krūva tuščia. Arba viską užbaigėte, arba skaičiuojate nesąžiningai.
+pl_sum	Žaidimų krūvoje: %1$s, liko laiko: %2$s
+pl_unknown	be žinomo laiko: %1$s
+pl_pace	po %1$s val. per savaitę tai truks %2$s
+pl_never	dabartiniu tempu: niekada
+pl_trend	nuo %1$s: %2$s (žaidimais)
+pl_share	Baigta: %1$s %%
+pl_no_times	Dar nežinomas joks perėjimo laikas. Bibliotekos nustatymuose įveskite nemokamą IGDB raktą arba spustelėkite žaidimą dešiniuoju mygtuku ir įrašykite jo laiką.
+pl_order	Tvarka: %1$s. Ją galima pakeisti nustatymuose.
+pl_own	Jūsų valandos
+pl_need	Perėjimo laikas
+pl_left	Likęs laikas
+pl_played	Paskutinį kartą iš tikrųjų žaista
+pl_mark	Nustatyti būseną …
+pl_date_lately	per paskutines 2 savaites
+pl_date_idled	nežinoma, nuo tada idlinta
+pl_date_none	niekada, kiek žinoma
+pl_order_near	Pirmiausia toliausiai pažengę
+pl_order_short	Pirmiausia tie, kuriems liko mažiausia
+pl_order_old	Pirmiausia ilgiausiai laukiantys
+pl_order_long	Pirmiausia tie, kuriems liko daugiausia
+pl_show_next	Ką užbaigti toliau
+pl_show_all	Visi žaidimai
+pl_state_new	Nė karto neliesta
+pl_state_going	Žaidžiama
+pl_state_stalled	Numesta
+pl_state_done	Baigta
+pl_state_full	Įveikta
+pl_state_dropped	Mesta
+pl_state_endless	Niekada nesibaigia
+pl_state_auto	Nustatyti savaime
+pl_phone	Kompiuteris siunčia, kurių žaidimų niekada nelietėte ar nebaigėte ir kiek jie užtruktų. Šis telefonas nieko iš to nesaugo.
+dn_title	Steam atsisiuntimai
+dn_look	Pažiūrėti dabar
+dn_failed	Nepavyko perskaityti Steam atsisiuntimų failų.
+dn_none	Viskas naujausia, Steam nėra ko siųstis.
+dn_open	Liko: %1$s
+dn_of	%1$s iš %2$s
+dn_left	dar %1$s
+dn_off	Atsisiuntimų niekas nestebi; tai išjungta nustatymuose.
+dn_wait	Užleidžia vietą Steam atsisiuntimams
+dn_way_on	Idlinimas užleidžia vietą.
+dn_way_until	Vėliausiai iki %1$s.
+dn_way_now	Užleisti vietą dabar
+dn_way_stop	Idlinti toliau
+dn_held_now	Steam laukia, nes kažkas veikia.
+dn_rule_yes	Steam gali siųstis veikiant žaidimui.
+dn_rule_no	Kol veikia žaidimas, Steam nesisiunčia. Leisti galite programoje Steam: Nustatymai, Atsisiuntimai.
+dn_rule_hours	Naujinimai tik nuo %1$s iki %2$s.
+dn_rule_limit	Platformoje Steam apribota iki %1$s.
+dn_done_sum	Baigta: %1$s · iš viso %2$s · didžiausias: %3$s (%4$s)
+dn_done_none	Nuo šio sąrašo pradžios dar niekas nebaigta.
+dn_state_running	Siunčiama
+dn_state_unpacking	Diegiama
+dn_state_held	Sulaikyta: kažkas veikia
+dn_state_waiting	Laukia
+dn_state_paused	Pristabdyta programoje Steam
+dn_planned	Steam suplanuota: %1$s
+dn_install	Nauja
+dn_update	Naujinimas
+dn_phone	Kompiuteris siunčia pavadinimus ir dydžius to, ką Steam siunčia ir jau parsiuntė. Šis telefonas nieko iš to nesaugo.
+go_title	Nebeparduodami
+go_hint	Jūsų žaidimai, dingę iš Steam parduotuvės. Jūs juos pasiliekate ir galite žaisti toliau, bet niekas kitas ten jų nebenusipirks. Kada tai nutiko, Steam nesako, todėl data yra diena, kai tai pastebėjo ši programa.
+go_look	Klausti Steam dabar
+go_reading	Klausiama Steam …
+go_progress	Klausiama Steam: %1$s iš %2$s žaidimų
+go_at	Duomenys: %1$s.
+go_never	Steam dar neklausta.
+go_empty	Čia dar nieko nėra.
+go_sum	Nebeparduodama žaidimų: %1$s iš %2$s.
+go_waiting	Dabar trūksta, nuspręs antras žvilgsnis: %1$s.
+go_since	Nuo
+go_before	iki %1$s
+go_wish	jūsų norų sąraše
+go_show_all	Visi
+go_show_news	Neseniai pastebėta
+go_state_unsold	Nebeparduodama
+go_state_page	Parduotuvės puslapio nebėra
+go_state_region	Ne jūsų šalyje
+go_state_back	Vėl parduodama
+go_err_nogames	Biblioteka dar neįkelta.
+go_err_net	Steam neatsakė. Programa vėliau bandys vėl.
+go_err_limit	Steam kol kas pakanka klausimų. Tęsti galima po 15 minučių.
+go_err_changed	Steam parduotuvė dabar apie jūsų žaidimus beveik nieko nesako arba teigia, kad dauguma dingo. Tai greičiausiai trumpas sutrikimas, todėl nieko neužrašyta.
+go_phone	Kompiuteris klausia Steam ir siunčia sąrašą. Šis telefonas nieko iš jo nesaugo.
+ad_title	Jūsų žaidimų DLC
+ad_hint	Rodo, kurių DLC trūksta jūsų žaidimams, kiek jie kainuoja šiandien ir kuriems taikoma nuolaida. Programa niekada nieko neperka; ji tik atidaro parduotuvės puslapį.
+ad_progress	Klausiama Steam: %1$s iš %2$s žaidimų ir DLC
+ad_sum	Trūksta DLC: %1$s, žaidimų: %2$s, iš jų su nuolaida: %3$s.
+ad_sum_cost	Visi kartu: %1$s.
+ad_sum_save	Visi kartu: %1$s vietoj %2$s.
+ad_unsure	Šis kompiuteris nežino, kuriuos DLC turite, nes trūksta Steam licencijų sąrašo. Todėl sąraše yra ir tokių, kuriuos turite.
+ad_show_all	Visi trūkstami
+ad_show_sale	Su nuolaida
+ad_show_free	Nemokami
+ad_show_news	Nauji
+ad_show_games	Žaidimai
+ad_state_free	nemokamai
+ad_state_soon	paskelbtas
+ad_state_off	nusipirkti negalima
+ad_have	%1$s iš %2$s
+ad_left	Trūksta
+ad_err_changed	Steam parduotuvė šiuo metu apie DLC beveik nieko nesako. Greičiausiai tai trumpas sutrikimas, todėl lieka paskutinis žinomas sąrašas.
+ln_title	Paleidimo parametrai
+ln_hint	Visų jūsų žaidimų Steam paleidimo parametrai viename sąraše: skaityti, keisti ir susigrąžinti. Jie yra tik šiame kompiuteryje, todėl naujas kompiuteris pradeda be jų. Tą failą Steam išeidama rašo pati, todėl pakeitimas laukia, kol ji bus uždaryta.
+ln_phone	Tik skaityti: paleidimo parametrai gali paleisti bet kokią programą, todėl jie keičiami tik kompiuteryje. Juose esantys slaptažodžiai ir raktai užtušuojami, paslėpti žaidimai neperduodami.
+ln_look	Skaityti iš naujo
+ln_reading	Skaitomas Steam failas …
+ln_at	Duomenys: %1$s.
+ln_never	Steam failas dar neskaitytas.
+ln_empty	Šiame sąraše žaidimų nėra.
+ln_sum	Paleidimo parametrus turi žaidimų: %1$s iš %2$s
+ln_waits	Laukia pakeitimų: %1$s. Jie įrašomi, kai tik uždaroma Steam.
+ln_waits_hand	Laukia pakeitimų: %1$s. Uždarykite Steam, tada paspauskite „Įrašyti dabar“.
+ln_will	bus: %1$s
+ln_will_none	bus pašalinta
+ln_show_set	Su paleidimo parametrais
+ln_show_planned	Laukia
+ln_show_odd	Atrodo keistai
+ln_hint_quote	neuždaryta kabutė
+ln_hint_twice	žodis parašytas du kartus
+ln_hint_command	trūksta %%command%%
+ln_hint_linux	veikia tik su Linux
+ln_err_nosteam	Steam aplankas nerastas.
+ln_err_noaccount	Šiame kompiuteryje prie Steam dar niekas neprisijungė.
+ln_err_nofile	Steam failo su paleidimo parametrais nėra arba jo perskaityti nepavyksta.
+ln_err_changed	Steam failas atrodo kitaip, nei tikėtasi. Jis paliktas neliestas.
+ln_err_write	Steam failo įrašyti nepavyko. Jis nepakeistas, pakeitimas laukia toliau.
+ln_err_running	Steam dar veikia. Pirmiausia ją uždarykite, kitaip ji pakeitimą perrašys.
+pn_title	Žaidėjų skaičius
+pn_hint	Kiek žmonių visame pasaulyje šią akimirką žaidžia jūsų žaidimus. Steam visada pasako tik dabartinį skaičių. Kas įprasta ir koks didžiausias skaičius, programa žino iš savo užrašų, todėl su kiekviena diena jie tikslėja.
+pn_look	Klausti Steam dabar
+pn_reading	Klausiama Steam …
+pn_progress	Klausiama Steam: %1$s iš %2$s žaidimų
+pn_at	Duomenys: %1$s.
+pn_never	Steam dar neklausta.
+pn_empty	Čia dar nieko nėra.
+pn_sum	Dabar žaidėjų: %1$s, jūsų žaidimuose: %2$s.
+pn_sum_empty	Žaidimai be nė vienos gyvos sielos: %1$s.
+pn_sum_alone	Žaidimai, kuriuose visa bendruomenė yra jūsų kompiuteris: %1$s.
+pn_waiting	Toli nuo įprasto, nuspręs antras žvilgsnis: %1$s.
+pn_usual	Įprasta
+pn_peak	Didžiausias matytas
+pn_show_all	Visi
+pn_show_news	Neseniai pastebėta
+pn_state_crowd	Pilna žmonių
+pn_state_alive	Gyvas
+pn_state_tiny	Beveik nė vieno
+pn_state_alone	Tik jūs
+pn_state_empty	Nė vieno
+pn_state_unknown	Steam jo neskaičiuoja
+pn_state_wake	Bunda
+pn_state_fall	Užmiega
+pn_err_nogames	Biblioteka dar neįkelta.
+pn_err_net	Steam neatsakė. Programa vėliau bandys vėl.
+pn_err_limit	Steam kol kas pakanka klausimų. Tęsti galima po 15 minučių.
+pn_err_changed	Steam atsakė taip, kad ši programa nesupranta. Vėliau ji bandys vėl.
+pn_phone	Kompiuteris klausia Steam ir siunčia sąrašą. Šis telefonas nieko iš jo nesaugo.
+cf_title	Išsaugojimai Steam Cloud
+cf_hint	Daugelis žaidimų laiko savo išsaugojimus Steam serveriuose. Čia matote, kurie, kiek failų ir kokio dydžio, ir tų žaidimų, kurie neįdiegti. Programa gali jų kopijas sudėti į aplanką šiame kompiuteryje. Ji tik skaito: debesyje niekas nekeičiama, netrinama ir neįkeliama.
+cf_sum	Debesyje: žaidimų %1$s, failų %2$s, %3$s. Su naujausia kopija: %4$s.
+cf_progress	Kopijuojama: %1$s iš %2$s žaidimų. %3$s
+cf_now	Kopijuoti naujus failus dabar
+cf_these	Kopijuoti šio žaidimo failus
+cf_copy	Kopija
+cf_none	dar nėra
+cf_new	%1$s, nuo tada pakito
+cf_show_all	Visi žaidimai
+cf_show_open	Be naujausios kopijos
+cf_show_absent	Neįdiegti
+cf_show_gone	Tik mano kopijose
+cf_err_page	Steam puslapis atrodo kitaip, nei tikėtasi. Niekas nepakeista.
+cf_err_failed	Kopijuojant iš Steam Cloud kažkas nepavyko. Smulkmenos yra kompiuterio žurnale.
+cf_phone	Telefonai mato žaidimus su jų failų skaičiumi ir dydžiu, bet niekada nemato failų pavadinimų ar turinio. Kopijos visada keliauja į kompiuterį. Paslėpti žaidimai lieka nuošalyje.
+jo_title	Žaidimų pastabos
+jo_hint	Užsirašykite, kur sustojote, įvertinkite žaidimą ir pažymėkite, ar jį baigėte. Pastabos lieka šios programos aplanke ir į Steam niekada nesiunčiamos.
+jo_empty	Pastabų dar nėra. Pasirinkite „Visi“, tada žaidimą ir parašykite pirmąją.
+jo_sum	Žaidimų su pastaba: %1$s
+jo_sum_rated	įvertinta: %1$s, vidutiniškai %2$s
+jo_show_noted	Su pastaba
+jo_show_pinned	Prisegti
+jo_show_rated	Įvertinti
+jo_show_open	Baigti, dar neįvertinti
+jo_text	Kur sustojote? Ką norite daryti toliau?
+jo_no_rating	Be įvertinimo
+jo_pin	Prisegti viršuje
+jo_date	Įterpti datą
+jo_clear	Ištrinti pastabą ir įvertinimą
+jo_letters	%1$s iš %2$s ženklų
+jo_show_all	Visi
+jo_note	Pastaba
+jo_rating	Įvertinimas
+jo_at	Pakeista
+jo_state	Būsena
+jo_auto	Nustatyti savaime
+jo_phone	Jūsų pastabos yra kompiuteryje. Šis telefonas jas rodo ir nė vienos nesaugo.
+jo_failed	Kompiuteris to neišsaugojo. Jūsų tekstas dar čia: nukopijuokite jį prieš vėl atidarydami pastabą.
+jo_demo_1	Sustojau prie tilto su dviem sargybiniais. Toliau: rūsyje surasti raktą.
+jo_demo_2	Prieš bosą išsaugoti. Rimtai.
+jo_demo_3	Baigta. Pabaiga be jokios prasmės, ožkos buvo puikios.
+os_title	Kitų parduotuvių žaidimai
+os_hint	Rodo, ką turite Epic, GOG, Amazon ir kitur, ir ką iš to turite ir Steam ar dar norite ten pirkti. Tik skaito šio kompiuterio paleidyklių failus: be prisijungimo, be interneto, ir ten niekas nekeičiama.
+os_look	Skaityti iš naujo dabar
+os_reading	Skaitomi paleidyklių failai …
+os_at	Duomenys: %1$s.
+os_never	Dar nieko nenuskaityta.
+os_failed	Nuskaityti nepavyko. Senasis sąrašas lieka.
+os_empty	Čia dar nieko nėra.
+os_sum	Žaidimų iš kitų parduotuvių: %1$s, iš jų yra ir platformoje Steam: %2$s, jūsų Steam norų sąraše: %3$s.
+os_library	jūsų bibliotekoje
+os_wish	jūsų norų sąraše
+os_maybe	tikriausiai %1$s
+os_here	Įdiegta
+os_show_all	Visi
+os_show_steam	Ir Steam
+os_show_wish	Steam norų sąraše
+os_show_only	Tik kitose parduotuvėse
+os_show_twice	Keliose kitose parduotuvėse
+os_show_here	Įdiegta
+os_state_ok	Žaidimų: %1$s
+os_state_missing	šiame kompiuteryje nerasta
+os_state_broken	dabar perskaityti nepavyksta, žaidimų iš praeito karto: %1$s
+os_phone	Kompiuteris skaito failus ir siunčia sąrašą. Šis telefonas nieko iš jo nesaugo.
+cp_title	Programos jūsų žaidimams
+cp_hint	Įrašymas, balso pokalbiai, modifikacijų tvarkyklė: šios programos pasileidžia, kai tikrai žaidžiate, ir užsidaro, kai baigiate. Žaidimai, kurie tik idlina, nesiskaito. Uždaroma tik tai, kas paleista iš čia.
+cp_no_watch	Šioje sistemoje Steam nesako, kuris žaidimas veikia, todėl savaime niekas nepasileidžia. Programas vis tiek galite paleisti ranka.
+cp_paused	Išjungta nustatymuose: savaime niekas nepasileidžia.
+cp_more	ir dar %1$s
+cp_games_but	Visi žaidimai, išskyrus %1$s
+cp_games_none	Žaidimas dar nepasirinktas
+cp_after	po %1$s s
+cp_state_running	veikia
+cp_state_ready	paruošta
+cp_state_off	išjungta
+cp_when_start	Kartu su žaidimu
+cp_when_stop	Po žaidimo
+cp_end_leave	Palikti atidarytą
+cp_end_close	Uždaryti mandagiai
+cp_end_force	Uždaryti, prireikus jėga
+cp_what_started	paleista
+cp_what_there	jau veikė
+cp_what_closed	uždaryta
+cp_what_forced	uždaryta jėga
+cp_what_stays	nenorėjo užsidaryti
+cp_what_missing	failas arba aplankas nerastas
+cp_what_denied	sistema to neleidžia
+cp_what_admin	nori administratoriaus teisių
+cp_what_args	paleidimo parametruose yra neuždaryta kabutė
+cp_what_broken	nepasileido
+cp_games_all	Visi žaidimai
+cp_past	Istorija
+cp_state_waiting	laukia
+cp_state_failed	nepasileido
+cp_empty	Programų dar nėra. Jos pridedamos kompiuteryje, skiltyje „Programos jūsų žaidimams“.
+cp_phone	Failai ir aplankai lieka kompiuteryje. Šis telefonas gali programą įjungti arba išjungti, bet negali jos paleisti.
+mo_title	Workshop modifikacijos
+mo_hint	Kurios jūsų modifikacijos turi naujinimą, o kurios dingo iš Workshop. Kai modifikacija ten dingsta, Steam anksčiau ar vėliau ištrina ją ir iš šio kompiuterio. Programa gali iš anksto sudėti jūsų modifikacijų kopijas į aplanką. Ji kopijuoja tik tai, ką Steam jau atsiuntė, ir nieko nekeičia Steam aplankuose.
+mo_sum	Šiame kompiuteryje modifikacijų: %1$s, žaidimų: %2$s, %3$s. Dingo iš Workshop: %4$s. Su naujausia kopija: %5$s.
+mo_progress	Kopijuojama: %1$s iš %2$s modifikacijų. %3$s
+mo_now	Kopijuoti naujas modifikacijas dabar
+mo_this	Kopijuoti šią modifikaciją
+mo_web	Workshop puslapis
+mo_none	Šiame kompiuteryje Workshop modifikacijų nėra. Kai kurie senesni žaidimai savąsias laiko atskirame aplanke, ir programa jų nemato.
+mo_show_all	Visos modifikacijos
+mo_show_gone	Dingusios
+mo_show_waits	Naujinimo čia dar nėra
+mo_show_fresh	Neseniai atnaujintos
+mo_show_since	Pakeista nuo paskutinio žaidimo
+mo_show_left	Tik mano kopijose
+mo_state_gone	dingo
+mo_state_unsure	dabar nerandama
+mo_state_lost	dingo, ir iš šio kompiuterio
+mo_state_waits	naujinimas yra, čia dar ne
+mo_state_fresh	neseniai atnaujinta
+mo_state_unknown	dar neklausta
+mo_state_ok	naujausia
+mo_state_left	nebeprenumeruojama
+mo_err_page	Steam atsakymas atrodo kitaip, nei tikėtasi. Niekas nepakeista.
+mo_err_doubt	Steam sako, kad visos jūsų modifikacijos dingo vienu metu. Greičiausiai tai trumpas žagsulys, todėl sąrašas liko, koks buvo.
+mo_err_nosteam	Steam aplankas nerastas.
+mo_err_failed	Kopijuojant modifikacijas kažkas nepavyko. Smulkiau – žurnale kompiuteryje.
+mo_phone	Telefonai mato modifikacijas su būsena ir dydžiu, bet niekada šio kompiuterio aplanko. Kopijos visada atsiduria kompiuteryje. Paslėpti žaidimai lieka paslėpti.
+road_title	Valdymas telefonu ne namuose (be VPN)
+road_hint	Namuose programėlė su kompiuteriu kalba tiesiogiai. Ne namuose ji naudoja pašto dėžutę jūsų pačių Cloudflare paskyroje; kas per ją eina, perskaityti gali tik šis telefonas ir kompiuteris.
+road_auto	Pasirinkti savaime (rekomenduojama)
+road_home	Tik tiesiogiai (namų tinklas arba VPN)
+road_only	Tik per pašto dėžutę
+road_none	Kompiuteryje dar nenustatyta: „Nustatymai“ → „Namuose ir kitur“.
+road_ready	Šis telefonas žino kelią ir gali palikti namus.
+road_direct	Prisijungta tiesiogiai.
+road_relay	Prisijungta per jūsų pašto dėžutę.
+road_offline	Pašto dėžutė atsako, o kompiuteris ne. Jis išjungtas arba neturi interneto.
+road_key	Kompiuteris turi naują susiejimo kodą. Kartą atidarykite programėlę namuose arba susiekite kompiuterį iš naujo.
+road_limit	Nemokama pašto dėžutės dienos riba išnaudota. Ji atsinaujina vidurnaktį UTC laiku.
+road_gone	Pašto dėžutės nebėra arba ji nustatyta iš naujo. Kartą atidarykite programėlę namuose, tada ji žinos naująją. Arba kompiuteryje nuskaitykite QR kodą „Namuose ir kitur“.
+ng_title	Žaidimų vakaras
+ng_hint	Pažymėkite, kas šį vakarą žaidžia, ir sąrašas parodys, ką turite visi. Programa mato tik tai, ką Steam rodo visiems, o parduotuvės klausia apie žaidimus, niekada apie žmones.
+ng_who	Kas žaidžia?
+ng_groups	Išsaugotos grupės
+ng_save	Išsaugoti grupę
+ng_save_name	Grupės pavadinimas
+ng_forget	Ištrinti grupę
+ng_find	Rasti draugą
+ng_pick_one	Pažymėkite bent vieną draugą.
+ng_full	Daugiau draugų vienu metu negalima, riba: %s.
+ng_unknown	Steam nerodo šių žmonių žaidimų: %s. Jie čia neskaičiuojami, nes programa tik spėliotų.
+ng_kind	Ką moka
+ng_show	Kas jį turi
+ng_played	Žaista iki šiol
+ng_sort	Tvarka
+ng_no_max	Steam nesako, kiek žmonių telpa į žaidimą. Žvilgsnis į parduotuvės puslapį tai pasakys anksčiau, nei visi jį įsidiegsite.
+ng_state_all	Turi visi
+ng_state_share	Užtenka vienos kopijos
+ng_lacks	Trūksta: %s
+ng_free_game	nemokamai
+ng_sum	Turi visi: %1$s. Užtenka vienos kopijos: %2$s. Kažkas neturi: %3$s.
+ng_left	Praleista dėl nustatymų ribos, žaidimų: %s.
+ng_reading_store	Klausiama parduotuvės apie žaidimus: %1$s iš %2$s …
+ng_reading_prices	Klausiama parduotuvės apie kainas: %1$s iš %2$s …
+ng_draw	Ištraukti žaidimą
+ng_drawn	Šį vakarą: %s.
+ng_copy	Kopijuoti kaip tekstą
+ng_copied	Sąrašas yra iškarpinėje. Įklijuokite jį į pokalbį.
+ng_phone	Jūsų kompiuteris tai skaito iš Steam, o ji tai rodo visiems. Šis telefonas nieko iš to nesaugo, lieka tik išsaugotos grupės, ir tos – kompiuteryje.
+ng_col_hours	Valandos kartu
+ng_col_reviews	Apžvalgos
+ng_kind_any	Visi kelių žaidėjų žaidimai
+ng_kind_online	Internetu
+ng_kind_coop	Kartu (bendradarbiaujant)
+ng_kind_versus	Vienas prieš kitą
+ng_kind_couch	Ant vienos sofos
+ng_kind_lan	Vietiniame tinkle
+ng_show_any	Viskas, kas įmanoma
+ng_show_all	Turi visi
+ng_show_share	Užtenka vienos kopijos
+ng_show_buy	Kažkas neturi
+ng_played_any	Nauji ir žinomi
+ng_played_new	Visiems naujas
+ng_played_known	Visi jį žino
+ng_sort_played	Daugiausia valandų kartu
+ng_sort_fresh	Pirmiausia beveik nežaisti
+ng_sort_liked	Pirmiausia geriausios apžvalgos
+ng_sort_name	Pagal pavadinimą
+ng_sort_price	Pirmiausia pigiausi
+ng_me	aš
+dialect	Tarmė
+dialects	Tarmės
+dialects_hint	Truputis smagumo šalia. Programa pati jų niekada nesiūlo.
+d_places	Kitos vietos
+d_place_up	▲ %1$s nuo %2$s
+d_place_down	▼ %1$s nuo %2$s
+d_place_same	nepakito nuo %1$s
+d_place_estimated	Apskaičiuota apytiksliai pagal jūsų vietą, valandas ir viršūnės žaidėjus. Kai kilsite jau dieną, skaičiuojamas tikrasis jūsų kilimas.
+d_place_measured	Apskaičiuota pagal tikrą jūsų kilimą nuo %1$s.
+d_area_country	Šalis
+d_area_region	Regionas
+d_area_world	Pasaulis
+d_rank_ladder	Steam Ladder %1$s: žino apie jūsų %2$s.
+d_ladder_ask	Klausti Steam Ladder iš naujo
+d_ladder_load	Įkelti lyderių lentelę iš naujo
+d_ladder_all	Visa lyderių lentelė
+d_ladder_state	Vardų: %1$s, %2$s duomenys.
+d_ladder_missing	Iki %1$s vietos jums dar trūksta %2$s.
+d_ladder_gap	Skirtumas
+d_ladder_speed	Jo valandų per dieną
+d_ladder_none	Čia dar nieko nėra.
+d_ladder_fresh	Steam Ladder vėl skaitys jūsų valandas nuo %1$s.
+d_ladder_wait	Vėl klausti galėsite %1$s.
+d_ladder_asking	Klausiama Steam Ladder …
+d_ladder_limit	Riba: per pastarąją valandą %1$s iš %2$s užklausų.
+d_ladder_key	Steam Ladder nepriima rakto. Jei jį ten atnaujinote, naują įrašykite nustatymuose.
+d_ladder_unknown	Steam Ladder nepažįsta šio profilio. Vieną kartą atidarykite jį svetainėje steamladder.com.
+d_ladder_throttled	Steam Ladder prašo pertraukos. Programa vėliau bandys vėl.
+d_ladder_network	Steam Ladder dabar nepasiekiama.

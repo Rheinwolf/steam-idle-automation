@@ -112,7 +112,7 @@ Ozubené kolo v aplikaci: **Úvodní obrazovka** – automaticky (rovnou na PC, 
 
 - **Řekněte to, nebo napište:** stránku otevře tlačítko mikrofonu na přehledu. Funguje „Spusť Portal 2“, „Zastav všechno“ i „12 her najednou“ a PC hru najde, i když název slyšelo jen napůl.
 - **Nejdřív ukázat, pak provést:** vidíte, co bylo slyšet a co by PC udělalo, a provede se to až po vašem klepnutí. Pokud chcete, provede se to po 3 sekundách, nebo se ptá jen při nejistotě. Odemykání achievementů vždy potřebuje vlastní klepnutí.
-- **Žádná nová služba, žádné náklady:** poslouchá rozpoznávání řeči v telefonu, větě porozumí vaše PC, a to ve 36 jazycích. Aplikace pro Android k mikrofonu přístup nedostane; iPhone se jednou zeptá.
+- **Žádná nová služba, žádné náklady:** poslouchá rozpoznávání řeči v telefonu, větě porozumí vaše PC, a to ve 37 jazycích. Aplikace pro Android k mikrofonu přístup nedostane; iPhone se jednou zeptá.
 - **iPhone: i se Siri a Zkratkami:** „Příkaz pro GAMING-PC“ se zeptá na větu, zopakuje, čemu rozuměl, a pak to udělá.
 
 ## Aplikace pro Android: od základu přestavěná ve stylu Pixelu (2.5.0)
