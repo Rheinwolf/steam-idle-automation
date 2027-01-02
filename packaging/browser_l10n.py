@@ -3987,6 +3987,105 @@ Ką gaunate atėmus mokesčius
 Ką moka pirkėjas
 Ženklai tik nuo šios sumos
 Tarmės""",
+    "sl": """Na Steamovih straneh pokaže, kaj o igri ve Steam Idle Automation na vašem računalniku, in jo zažene ali ustavi.
+Teče
+Čaka
+Cilj dosežen
+Izpuščeno
+Ure
+Dosežki
+Zaženi
+Ustavi
+Na vašem seznamu brezplačnih, še ni dodano
+Dodano prek vašega seznama brezplačnih
+Še ni povezano. Kliknite ikono razširitve na vrhu brskalnika.
+Program ne odgovarja. Je odprt in je razširitev brskalnika vklopljena v njegovih nastavitvah?
+Ključ je napačen. Iz programa znova kopirajte kodo za povezavo.
+Preveč napačnih ključev. Počakajte minuto.
+Program razširitvi dovoli samo gledati. To lahko spremenite v njegovih nastavitvah.
+To igro ste v programu izpustili.
+Program te igre nima v svoji knjižnici.
+To ni uspelo. Dnevnik programa pove več.
+To ni koda za povezavo. Videti je tako: 8767:siab_…
+Brskalnik povezave ni dovolil. Znova pritisnite »Poveži« in se strinjajte.
+Koda za povezavo
+V programu: Nastavitve, »Razširitev brskalnika«, »Kopiraj«.
+Poveži
+Prekini povezavo
+Povezano z različico $1
+Čas igranja
+Zaženi vse
+Ustavi vse
+Zdaj teče
+Nič ne teče.
+Končano čez
+Znova naloži knjižnico
+Nastavitve
+Kje
+Na straneh iger v trgovini
+Na straneh skupnosti in zbirateljskih kart
+Majhne oznake na slikah v seznamih in pri iskanju
+Kaj se pokaže
+Vrstica napredka
+Gumb za zagon in ustavitev
+Ali je igra na seznamu brezplačnih
+Napredno
+Mesto okvirja
+Na strani
+Spodnji desni kot
+Spodnji levi kot
+Skrij okvir, ko je cilj dosežen
+Vprašaj pred ustavitvijo
+Program vprašaj vsakih … sekund
+Številka na ikoni
+Tekoče igre
+Še odprte igre
+Nobena
+Oznake v seznamih za
+Vse igre
+Igre, ki niso končane
+Res ustaviti?
+Začasno ustavljeno
+Shranjeno
+Cena
+Najnižja cena
+Najnižja, opažena tukaj od $1
+Zdaj po najnižji ceni
+$1 nad najnižjo ceno
+Cena in najnižja cena v trgovini
+Cene tudi pri igrah, ki jih že imate
+Poudari do … % nad najnižjo ceno
+Na tržnici
+Po provizijah dobite
+Imate
+Zadnjih 30 dni
+Zadnje leto
+Razpon v zadnjem letu
+Prodano v 24 urah
+Predmeti v vašem inventarju
+Vrednost po provizijah
+Predmeti brez cene
+Program bere karte …
+Steam želi premor. Nadaljuje se čez $1 min.
+Steam želi premor. Poskusite znova čez nekaj minut.
+Program ni prijavljen na Steamovi spletni strani.
+Steam za to igro ne navaja značke s kartami.
+Naloži cene kart
+Manjka za raven $1
+nič, imate vse karte
+Manjka do ravni $1
+Karte, ki jih trenutno nihče ne prodaja
+Manjkajoče karte
+Odpri Steamovo stran za nakup
+Tržna vrednost predmeta, katerega stran je odprta
+Majhne oznake z vrednostjo na predmetih na tržnici in v inventarju
+Vrednost vašega inventarja na strani inventarja
+Koliko stanejo manjkajoče karte na straneh značk
+Znesek na oznakah
+Kar dobite po provizijah
+Kar plača kupec
+Oznake šele od tega zneska naprej
+Narečja""",
 }
 
 

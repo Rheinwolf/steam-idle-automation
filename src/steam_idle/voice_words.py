@@ -723,6 +723,23 @@ fill: prašau, prašom, ačiū, dabar, tuoj, tuojau, greitai, tik, kompiuteryje,
 not: ne, nereikia, niekada, nepaleisk, neleisk, nesustabdyk, nestabdyk, neišjunk, neatidaryk, neatrakink
 numbers: vienas|vieną, du|dvi, trys|tris, keturi|keturis, penki|penkis, šeši|šešis, septyni|septynis, aštuoni|aštuonis, devyni|devynis, dešimt, vienuolika, dvylika
 """,
+    "sl": """
+start: zaženi, zaženite, zagnati, zagon, poženi, požene, začni, začnite, začeti, vklopi, vklopite, vklopiti, prižgi, igraj, igrajte, igrati, nadaljuj, nadaljujte, aktiviraj, idlaj, idlajte, idlati, štartaj, start
+stop: ustavi, ustavite, ustaviti, ustavitev, nehaj, nehajte, prenehaj, prekini, prekinite, prekiniti, končaj, končajte, končati, zapri, zaprite, zapreti, izklopi, izklopite, izklopiti, ugasni, ugasniti, pavza, premor, stop
+open: pokaži, pokaži mi, pokažite, pokazati, prikaži, prikaži mi, odpri, odpri mi, odprite, odpreti, kako daleč je, podrobnosti, podrobnosti o, poglej
+all: vse, vsi, vse igre, vsako igro, čisto vse, vse skupaj
+playtime: čas igranja, časa igranja, ure, ur, zbiranje ur, zbiraj ure, zbirati ure, nabiranje ur, nabiraj ure, idlanje, idlanja
+achievements: dosežki, dosežke, dosežkov, dosežek, trofeje, trofej, trofeja, način za dosežke, odklepanje dosežkov, achievements
+unlock: odkleni, odklenite, odkleniti, odklepaj, odklepanje
+free: brezplačni paketi, brezplačne pakete, brezplačnih paketov, brezplačne igre, brezplačnih iger, zastonj igre, brezplačne licence, brezplačnih licenc, free packages, brezplačno, zastonj
+slots: hkrati, istočasno, naenkrat, sočasno, vzporedno, mest, mesta, mesto
+around: iger, igre, igra, igro, igri, nastavi, nastavi na, daj, daj na, spremeni, spremeni na, preklopi na, na, naj teče, naj tečejo, zaženi, igraj, število
+status: stanje, status, kaj teče, kaj zdaj teče, kaj teče zdaj, kaj trenutno teče, kaj se dogaja, kako gre, kako kaže, kako daleč si, koliko še, koliko časa še, koliko časa še traja, kako dolgo še, koliko je še ostalo, kaj delaš, kaj zdaj delaš
+reload: znova naloži knjižnico, naloži knjižnico znova, osveži knjižnico, posodobi knjižnico, vnovično nalaganje knjižnice, osveži igre, znova naloži igre
+fill: prosim, prosim te, prosim vas, hvala, zdaj, takoj, hitro, samo, v, na, s, z, za, mi, me, moje, mojo, moj, igro, igra, igre, ali lahko, lahko, bi lahko, želim, hočem, rad bi, rada bi, na računalniku, računalnik, pc, hej, živjo, ok, okej, dobro, in, pa, že, še, zbirati, zbiraj
+not: ne, nikar, nikoli, ne zaženi, ne ustavi, ne ustavljaj, ne odpiraj, ne odklepaj, ne zaganjaj
+numbers: ena|en|eno, dva|dve, tri|trije, štiri|štirje, pet, šest, sedem, osem, devet, deset, enajst, dvanajst
+""",
 }
 
 

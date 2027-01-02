@@ -41,7 +41,7 @@ Webseiten in der Cloud (chatgpt.com, gemini.google.com) erreichen deinen PC nich
 
 ## Was die KI kann
 
-**Immer (nur lesen):** Stand aller drei Modi mit Restzeit · die großen Listen (Tausende Spiele) nach Name, Status, Fortschritt, Stunden oder offenen Achievements durchsuchen · Statistik einer Liste · ein Spiel überall finden · das Protokoll (Geheimnisse gefiltert) · Ereignisse (Lauf fertig, Ziel erreicht, Pakete dazu) · dieses Handbuch in 37 Sprachen.
+**Immer (nur lesen):** Stand aller drei Modi mit Restzeit · die großen Listen (Tausende Spiele) nach Name, Status, Fortschritt, Stunden oder offenen Achievements durchsuchen · Statistik einer Liste · ein Spiel überall finden · das Protokoll (Geheimnisse gefiltert) · Ereignisse (Lauf fertig, Ziel erreicht, Pakete dazu) · dieses Handbuch in 38 Sprachen.
 
 **Nur mit *Steuern erlauben*:** Spielzeit, Achievements und Free Packages starten/stoppen · Bibliothek neu laden · Spiele gleichzeitig · ein Spiel starten/stoppen. Achievements brauchen zusätzlich dein *Ja* im Chat: Die KI muss vorher fragen.
 

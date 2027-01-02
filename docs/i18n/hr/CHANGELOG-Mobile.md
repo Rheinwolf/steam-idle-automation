@@ -4,6 +4,10 @@
 
 Telefonska aplikacija dijeli broj verzije s programima za računalo i gradi se iznova za svako izdanje. Verzija koja ovdje nedostaje ne sadrži promjene aplikacije.
 
+## [4.1.1] – 2027-01-02
+
+Nema zasebnih promjena – vidi [zajednički popis promjena](CHANGELOG.md).
+
 ## [4.1.0] – 2027-01-02
 
 Nema zasebnih promjena – vidi [zajednički popis promjena](CHANGELOG.md).

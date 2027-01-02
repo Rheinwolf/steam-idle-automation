@@ -21,6 +21,7 @@ const setupLanguages = <(String, String, String)>[
   ('pt-PT', 'Português (Portugal)', 'Portuguese (Portugal)'),
   ('ro', 'Română', 'Romanian'),
   ('sk', 'Slovenčina', 'Slovak'),
+  ('sl', 'Slovenščina', 'Slovenian'),
   ('fi', 'Suomi', 'Finnish'),
   ('sv', 'Svenska', 'Swedish'),
   ('vi', 'Tiếng Việt', 'Vietnamese'),

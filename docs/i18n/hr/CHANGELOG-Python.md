@@ -4,6 +4,10 @@
 
 Verzija koja ovdje nedostaje ne sadrži promjene ovog programa.
 
+## [4.1.1] – 2027-01-02
+
+Nema zasebnih promjena – vidi [zajednički popis promjena](CHANGELOG.md).
+
 ## [4.1.0] – 2027-01-02
 
 Nema zasebnih promjena – vidi [zajednički popis promjena](CHANGELOG.md).

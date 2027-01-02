@@ -112,7 +112,7 @@ Krumpliaračio piktograma programėlėje: **Pradžios ekranas** – automatiška
 
 - **Sakykite arba rašykite:** puslapį atidaro mikrofono mygtukas apžvalgoje. Veikia „Paleisk Portal 2“, „Sustabdyk viską“ ir „12 žaidimų vienu metu“, o kompiuteris randa žaidimą, net jei pavadinimas suprastas tik pusiau.
 - **Pirma parodoma, paskui vykdoma:** matote, kas išgirsta ir ką kompiuteris darytų, ir tik jūsų bakstelėjimas tai įvykdo. Jei norite, tai įvyksta po 3 sekundžių arba klausiama tik abejojant. Pasiekimams atrakinti visada reikia atskiro bakstelėjimo.
-- **Jokios naujos paslaugos, jokių išlaidų:** klausosi telefono kalbos atpažinimas, sakinį supranta jūsų kompiuteris, 37 kalbomis. Android programėlė prieigos prie mikrofono negauna; iPhone paklausia vieną kartą.
+- **Jokios naujos paslaugos, jokių išlaidų:** klausosi telefono kalbos atpažinimas, sakinį supranta jūsų kompiuteris, 38 kalbomis. Android programėlė prieigos prie mikrofono negauna; iPhone paklausia vieną kartą.
 - **iPhone: ir su Siri bei „Shortcuts“:** „Komanda kompiuteriui GAMING-PC“ paklausia sakinio, pakartoja, ką suprato, ir tada tai padaro.
 
 ## Android programėlė: perdaryta nuo pamatų su Pixel išvaizda (2.5.0)
