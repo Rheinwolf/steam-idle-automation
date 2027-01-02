@@ -8,6 +8,12 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [4.0.9] – 2027-01-02
+
+### Lagt til – Nytt språk: slovakisk
+- **Komplett fra første dag:** PC-programmet, begge installasjonsprogrammene, begge telefonappene med talekommandoene sine, nettleserutvidelsen, pluginene, forsiden, wikien og alle gamle endringslogger. Dermed er det 36 språk.
+- **Steam snakker det ikke:** Tekster som kommer direkte fra Steam, forblir på engelsk med dette språket.
+
 ## [4.0.8] – 2027-01-02
 
 ### Lagt til – Nytt språk: kroatisk

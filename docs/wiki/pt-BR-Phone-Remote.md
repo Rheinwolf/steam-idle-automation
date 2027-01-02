@@ -112,7 +112,7 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 - **Falar ou digitar:** um botão de microfone na visão geral abre a página. “Inicie Portal 2”, “Pare tudo” e “12 jogos ao mesmo tempo” funcionam, e o PC encontra o jogo mesmo que o nome tenha sido entendido pela metade.
 - **Primeiro mostra, depois executa:** você vê o que foi ouvido e o que o PC faria, e só o seu toque executa. Se quiser, roda após 3 segundos ou só pergunta em caso de dúvida. Desbloquear conquistas sempre precisa de um toque próprio.
-- **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 35 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
+- **Sem serviço novo, sem custos:** o reconhecimento de fala do celular escuta e o seu PC entende a frase, em 36 idiomas. O app Android não tem acesso ao microfone; o iPhone pergunta uma vez.
 - **iPhone: também com Siri e Atalhos:** “Comando para GAMING-PC” pede a frase, repete o que entendeu e então executa.
 
 ## App Android: refeito do zero com o visual do Pixel (2.5.0)

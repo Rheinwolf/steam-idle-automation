@@ -41,7 +41,7 @@ Webbplatser i molnet (chatgpt.com, gemini.google.com) kan inte nå din dator dir
 
 ## Vad AI:n kan göra
 
-**Alltid (bara läsning):** läget för alla tre lägena med tid kvar · sök i de stora listorna (tusentals spel) efter namn, läge, framsteg, timmar eller öppna prestationer · statistik för en lista · hitta ett spel överallt · loggen (hemligheter filtrerade) · händelser (körning klar, mål nått, paket tillagda) · den här handboken på 35 språk.
+**Alltid (bara läsning):** läget för alla tre lägena med tid kvar · sök i de stora listorna (tusentals spel) efter namn, läge, framsteg, timmar eller öppna prestationer · statistik för en lista · hitta ett spel överallt · loggen (hemligheter filtrerade) · händelser (körning klar, mål nått, paket tillagda) · den här handboken på 36 språk.
 
 **Bara med *Tillåt styrning*:** starta/stoppa Speltid, Prestationer och Free Packages · läs in biblioteket igen · spel samtidigt · starta/stoppa ett spel. Prestationer behöver dessutom ett *ja* från dig i chatten: AI:n måste fråga först.
 

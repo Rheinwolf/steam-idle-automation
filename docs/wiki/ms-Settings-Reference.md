@@ -9,7 +9,7 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 |---|---|---|
 | `api_key` | kosong | Kunci Steam Web API (pilihan, 32 aksara) |
 | `steam_id` | automatik | SteamID64 anda yang 17 digit |
-| `language` | automatik | bahasa program: kosong = bahasa sistem (jika tiada, Inggeris), atau salah satu daripada `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr`; berlaku selepas mula semula (1.4.0) |
+| `language` | automatik | bahasa program: kosong = bahasa sistem (jika tiada, Inggeris), atau salah satu daripada `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk`; berlaku selepas mula semula (1.4.0) |
 | `language_autofetch` | aktif | Ambil bahasa yang kurang secara automatik. Bahasa yang dipilih, bahasa yang usang selepas kemas kini, dan bahasa sebuah telefon yang memintanya. Tanpa ini hanya jika anda mengatakan. (3.6.0) |
 | `setup_show` | `first` | Paparkan pembantu penyiapan: `first` (Hanya pertama kali), `always` (Setiap kali dimulakan), `never` (Tidak pernah). Pembantu ini membahas tetapan terpenting selangkah demi selangkah. Selepas dimulakan bersama komputer atau selepas kemas kini, ia tidak pernah terbuka sendiri. (2.9.1) |
 | `steam_path` | automatik | Folder Steam |

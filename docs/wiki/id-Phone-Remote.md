@@ -112,7 +112,7 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 
 - **Ucapkan atau ketik:** tombol mikrofon di ringkasan membuka halamannya. “Mulai Portal 2”, “Hentikan semuanya”, dan “12 game sekaligus” berfungsi, dan PC menemukan game-nya meskipun namanya hanya setengah dipahami.
 - **Ditampilkan dulu, baru dijalankan:** kamu melihat apa yang didengar dan apa yang akan dilakukan PC, dan hanya ketukanmu yang menjalankannya. Kalau kamu mau, perintahnya berjalan setelah 3 detik atau hanya bertanya saat ragu. Membuka pencapaian selalu butuh ketukannya sendiri.
-- **Tanpa layanan baru, tanpa biaya:** pengenalan suara HP yang mendengarkan, PC-mu yang memahami kalimatnya, dalam 35 bahasa. Aplikasi Android tidak mendapat akses ke mikrofon; iPhone bertanya sekali.
+- **Tanpa layanan baru, tanpa biaya:** pengenalan suara HP yang mendengarkan, PC-mu yang memahami kalimatnya, dalam 36 bahasa. Aplikasi Android tidak mendapat akses ke mikrofon; iPhone bertanya sekali.
 - **iPhone: juga dengan Siri dan Pintasan:** “Perintah untuk GAMING-PC” menanyakan kalimatnya, mengulang apa yang dipahami, lalu melakukannya.
 
 ## Aplikasi Android: dibangun ulang dari dasar dengan tampilan Pixel (2.5.0)

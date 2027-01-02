@@ -689,6 +689,23 @@ fill: molim, molim te, molim vas, hvala, sada, sad, odmah, brzo, samo, u, na, s,
 not: ne, nemoj, nemojte, nikad, nikada, ne pokreći, ne zaustavljaj, ne otvaraj, ne otključavaj
 numbers: jedan|jedna|jednu, dva|dvije, tri, četiri, pet, šest, sedam, osam, devet, deset, jedanaest, dvanaest
 """,
+    "sk": """
+start: spusti, spustite, spustiť, pusti, pustite, pustiť, zapni, zapnite, zapnúť, začni, začnite, začať, hraj, zahraj, hrať, rozbehni, štartuj, naštartuj, štart, pokračuj, idluj
+stop: zastav, zastavte, zastaviť, vypni, vypnite, vypnúť, ukonči, ukončite, ukončiť, stop, prestaň, prestaňte, prestať, zavri, zavrieť, pozastav, pozastaviť, pauza, skonči
+open: otvor, otvorte, otvoriť, ukáž, ukáž mi, ukážte, ukázať, zobraz, zobraziť, ako ďaleko je, podrobnosti, detaily
+all: všetko, všetky, všetky hry, všetkých, všetkých hier, každú hru, úplne všetko
+playtime: herný čas, hernú dobu, herná doba, hodiny, zbieranie hodín, nabiehanie hodín, idlovanie, idle
+achievements: achievementy, achievementov, achievement, úspechy, úspechov, trofeje, odomykanie achievementov
+unlock: odomkni, odomknite, odomknúť, odomykaj
+free: bezplatné balíky, bezplatných balíkov, balíky zadarmo, hry zadarmo, bezplatné hry, bezplatné licencie, licencie zadarmo, free packages, zadarmo
+slots: naraz, súčasne, zároveň, súbežne, miest, miesta, slotov, sloty
+around: hier, hry, hra, hru, nastav, na, zmeň, použi, spusti, pusti, zapni, hraj, počet
+status: stav, status, čo beží, čo práve beží, čo teraz beží, ako ďaleko si, ako to ide, koľko ešte zostáva, ako dlho ešte, ako dlho to ešte potrvá, čo robíš
+reload: obnov knižnicu, načítaj knižnicu znova, znova načítaj knižnicu, aktualizuj knižnicu, obnov hry, načítaj hry znova, aktualizuj hry
+fill: prosím, prosím ťa, teraz, hneď, hru, hra, hry, tú hru, v hre, moju, moje, môžeš, mohol by si, mi, pre mňa, a, na pc, na počítači, pc, hej, ahoj, ok, dobre, už, v, zbieranie
+not: nie, nikdy, nespúšťaj, nezapínaj, nezastavuj, nevypínaj
+numbers: jeden, dva, tri, štyri, päť, šesť, sedem, osem, deväť, desať, jedenásť, dvanásť
+""",
 }
 
 

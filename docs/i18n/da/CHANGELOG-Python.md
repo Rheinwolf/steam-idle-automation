@@ -4,6 +4,10 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.9] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
 ## [4.0.8] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

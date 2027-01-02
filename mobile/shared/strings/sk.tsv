@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Vaše PC
+pcs_empty	Zatiaľ nie je spárované žiadne PC. Na PC otvorte Nastavenia → Ovládanie z telefónu, zapnite ho a naskenujte QR kód.
+add_pc	Pridať PC
+pair_title	Spárovať PC
+pair_scan	Naskenovať QR kód
+pair_or_manual	…alebo ho zadajte ručne
+pair_link	Odkaz z PC (http://…/?t=…)
+pair_host	Adresa (IP alebo názov)
+pair_port	Port
+pair_code	Párovací kód
+pair_connect	Pripojiť
+pair_checking	Kontroluje sa…
+pair_tailscale	Nie je tento telefón v rovnakej Wi-Fi ako PC alebo prekáža VPN? Na PC otvorte Nastavenia → Ovládanie z telefónu → „Doma aj na cestách“ a naskenujte ten QR kód. Potrebuje schránku vo vašom účte Cloudflare. S Tailscale na oboch zariadeniach funguje aj adresa PC 100.x.
+err_offline	PC je nedostupné. Je zapnuté a v rovnakej sieti? Na cestách treba schránku alebo Tailscale.
+err_vpn	PC neodpovedá a v tomto telefóne je aktívna VPN. VPN často zahatajú cestu k PC vo vašej vlastnej Wi-Fi. Pomôže: zvoľte na PC „Doma aj na cestách“ a naskenujte ten QR kód, alebo povoľte v aplikácii VPN spojenia v miestnej sieti (LAN), alebo VPN počas párovania pozastavte. Príčinou môže byť aj VPN na PC.
+err_invite	Tento QR kód už neplatí. Vytvorte na PC nový.
+err_auth	Nesprávny párovací kód. Spárujte PC znova.
+err_locked	Priveľa nesprávnych kódov. Počkajte minútu a skúste to znova.
+err_api	Toto PC používa novšiu verziu ovládania. Aktualizujte, prosím, túto aplikáciu.
+err_server	PC odpovedalo: %1$s
+err_link	To nevyzerá ako párovací odkaz ani adresa.
+err_scan	Skener nie je dostupný. Zadajte odkaz alebo kód ručne.
+tab_home	Prehľad
+tab_lists	Zoznamy
+tab_log	Protokol
+tab_settings	Nastavenia
+sec_playtime	Herný čas
+sec_achievements	Achievementy
+sec_free	Bezplatné balíky
+sec_library	Knižnica
+state_live	beží
+state_standby	pohotovosť
+state_idle	zastavené
+k_active	Bežia
+k_open	Otvorené
+k_eta	Zostáva
+k_eta_now	Hry, ktoré máte teraz
+k_eta_all	So všetkými bezplatnými balíkmi
+k_eta_new	Bezplatné balíky, ktoré ešte prídu: asi %1$s.
+k_waiting	Čakajú
+k_claimed	Vyzdvihnuté
+k_session	Tento beh
+progress_done	%1$d %% · hotové %2$d z %3$d
+ach_progress	odomknuté %1$d / %2$d
+start	Spustiť
+stop	Zastaviť
+reload_library	Načítať knižnicu znova
+lib_titles	%1$d titulov
+lib_loading	načítava sa…
+lib_source	Zdroj: %1$s
+free_no_session	Prihlásenie do Steamu ešte nie je na PC nastavené.
+free_pause_until	do %1$s
+active_title	Práve beží
+nothing_running	Práve nič nebeží.
+ach_confirm_title	Odomknúť achievementy?
+ach_confirm_text	Odomknú sa tým skutočné achievementy na vašom účte Steam. Nedá sa to vrátiť.
+ach_confirm_ok	Odomknúť
+cancel	Zrušiť
+f_all	Všetky
+f_running	Bežia
+f_open	Otvorené
+f_done	Hotové
+f_checked	Skontrolované
+f_skipped	Preskočené
+f_waiting	Čakajú
+f_claimed	Vyzdvihnuté
+f_cooldown	Čakanie
+search_hint	Názov alebo ID aplikácie
+load_more	Načítať viac
+list_count	%1$d položiek
+st_running	beží
+st_queued	v poradí
+st_done	hotové
+st_excluded	vylúčené
+st_waiting	čaká
+st_claiming	vyzdvihuje sa
+st_cooldown	čakanie
+st_claimed	vyzdvihnuté
+st_skipped	preskočené
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	achievementy: %1$d / %2$d
+slots	Hier naraz
+notifications	Upozornenia
+notifications_text	Skontroluje toto PC asi každých 15 minút a dá vedieť, keď niečo skončí alebo sa zastaví.
+forget_pc	Odstrániť toto PC
+forget_confirm	Odstrániť %1$s z tohto telefónu? Kedykoľvek ho môžete spárovať znova.
+remove	Odstrániť
+offline_banner	Spojenie sa stratilo – skúša sa znova…
+sent	Odoslané
+game_toggle	Spustiť alebo zastaviť túto hru
+about	O aplikácii
+app_version	Verzia aplikácie %1$s · rozhranie ovládania v1
+pc_program	Program na PC
+app_desktop	Aplikácia pre PC
+app_phone	Aplikácia v telefóne
+n_channel	Dianie na PC
+n_started	%1$s: spustené
+n_finished	%1$s: hotovo – niet čo robiť
+n_stopped	%1$s: zastavené, ešte niečo zostáva
+n_standby	%1$s: čaká na nové hry
+n_game_finished	%1$s: cieľ dosiahnutý
+n_free_claimed	Pridané nové bezplatné balíky: %1$d
+n_free_many	Nové bezplatné balíky sú tu: %1$d 💸
+n_games_many	Hry, ktoré dosiahli cieľ: %1$d 🎮
+nt_direct	Priamo z vášho PC do tejto aplikácie, žiadnu inú netreba.
+nt_what	O čom chcete vedieť?
+nt_free	Nové bezplatné balíky
+nt_game	Hra dosiahla cieľ
+nt_done	Všetko hotové, niet čo robiť
+nt_stopped	Zastavené, hoci ešte niečo zostáva
+nt_standby	Čaká sa na nové hry
+nt_started	Niečo sa spustilo
+nt_news	Ostatné novinky z PC: udalosti Steam, ceny, výpadky internetu …
+nt_version	Nové verzie tohto programu
+nt_version_hint	Vaše PC hľadá nové verzie a dá tu vedieť, hneď ako je niektorá hotová, s riadkom o tom, čo je nové. Ťuknutím sa otvoria zmeny. Ak ich je za jeden deň veľa, dostanete len málo správ.
+nt_version_ios	Na iPhone môže prísť neskôr, niekedy o celé hodiny: iOS rozhoduje, kedy sa táto aplikácia smie pozrieť.
+nt_ver_pace	Prvá hneď, ďalšie spolu (odporúčané)
+nt_ver_hours	Ďalšia správa najskôr po (hodinách)
+vn_many	Nových verzií: %1$d, najnovšia je v%2$s
+vn_tap	Ťuknite a uvidíte, čo je nové.
+nt_when_hint	Pre nové bezplatné balíky a hotové hry. Spolu znamená jedna správa, napríklad „Je tu 29 nových bezplatných balíkov 💸“. Platí pre všetky telefóny tohto PC; všetky ostatné novinky prídu hneď.
+nt_other_android	Na Androide to nepotrebujete: všetko povie táto aplikácia sama. ntfy je len pre tých, ktorí chcú správy bez tejto aplikácie.
+nt_other_ios	Treba to len na iPhone, ak majú správy prísť hneď: iOS dovolí tejto aplikácii pozrieť sa len občas.
+nt_when	Kedy má správa prísť?
+nt_way_calm	Spolu, hneď ako nepribúda nič nové (odporúčané)
+nt_way_every	Spolu, v pevnom intervale
+nt_way_daily	Spolu, raz denne
+nt_way_each	Hneď, každá zvlášť (veľa správ)
+nt_quiet	Nič nové počas (minút)
+nt_max	Ale nečakať dlhšie než (minút)
+nt_every	Interval (minúty)
+nt_hour	O tejto hodine (0–23)
+err_cert	Certifikát PC nesedí s QR kódom. Naskenujte na PC znova aktuálny QR kód.
+conn_cert	PC ukazuje nový certifikát, ktorý tento telefón nevie overiť. Spárujte PC znova (Pridať PC).
+fp_title	Porovnať odtlačok
+fp_text	PC ukazuje svoj odtlačok v Nastavenia → Ovládanie z telefónu. Pokračujte, len ak sa začína rovnako:
+fp_ok	Rovnaký – pripojiť
+enc_on	Šifrované
+enc_off	Nešifrované (zapnite na PC „Šifrovať“)
+offline_alarm_text	Alarm, keď toto PC prejde do offline: predtým odpovedalo a potom zostane nedostupné (výpadok prúdu, pád, reštart po aktualizácii Windows).
+offline_after	Alarm po
+minutes_n	%1$d min
+n_offline	Nedostupné už %1$d minút – je PC ešte zapnuté?
+n_back	Znova dostupné
+n_channel_offline	Alarm pri výpadku PC
+settings_title	Nastavenia aplikácie
+start_title	Úvodná obrazovka
+start_hint	Ktorou obrazovkou sa aplikácia otvorí.
+start_auto	Automaticky – rovno PC, keď je ukázané len jedno
+start_overview	Vždy prehľad PC
+start_last	Naposledy použité PC
+start_pc	Otvoriť rovno %1$s
+ov_show	Ukazovať prehľad PC
+ov_hint	Keď je to vypnuté, aplikácia sa vždy otvorí s vaším hlavným PC a šípka vľavo hore zmizne. Vaše ostatné PC a „Pridať PC“ sú potom na karte Nastavenia.
+main_pc	Hlavné PC
+via_home	Domáca sieť
+via_direct	Priamo
+via_now	Spojené cez: %1$s
+shown_title	PC v prehľade
+shown_hint	Skryté PC zostanú spárované a ďalej posielajú upozornenia.
+hidden_show	Ukázať skryté PC: %1$d
+hidden_hide	Znova ich skryť
+ios_recommended	(odporúčané)
+ios_stop_confirm	Naozaj zastaviť %1$s?
+ios_design	Dizajn
+ios_design_hint	Ako aplikácia vyzerá. Nič nie je vnútené: odporúčané hodnoty sú len označené.
+ios_advanced	Rozšírené
+ios_look	Vzhľad
+ios_look_auto	Automaticky
+ios_look_glass	Liquid Glass
+ios_look_material	Matné sklo
+ios_look_solid	Plné karty
+ios_look_glass_note	Liquid Glass potrebuje iOS 26. Tento iPhone má iOS %1$s, preto sa použije matné sklo.
+ios_glass_variant	Sklo
+ios_glass_regular	Bežné
+ios_glass_clear	Číre
+ios_tint	Zafarbiť sklo farbou stavu
+ios_accent	Farba zvýraznenia
+ios_acc_steam	Steam modrá
+ios_acc_purple	Fialová
+ios_acc_green	Zelená
+ios_acc_orange	Oranžová
+ios_acc_pink	Ružová
+ios_acc_teal	Modrozelená
+ios_background	Pozadie
+ios_bg_aurora	Animovaná polárna žiara
+ios_bg_gradient	Nehybný prechod
+ios_bg_art	Obal bežiacej hry
+ios_bg_plain	Jednofarebné
+ios_scheme	Motív
+ios_scheme_dark	Tmavý
+ios_scheme_light	Svetlý
+ios_scheme_system	Ako iPhone
+ios_haptics	Vibrovať pri ťuknutí
+ios_interactive	Sklo reaguje na dotyk
+ios_morph	Prelínajúce sa sklenené animácie
+ios_radius	Zaoblenie rohov
+ios_spacing	Rozostup medzi kartami
+ios_bg_speed	Rýchlosť animácie pozadia
+ios_tab_minimize	Pri rolovaní zmenšiť panel kariet (iOS 26)
+ios_accessory	Stavový riadok nad kartami (iOS 26)
+ios_covers	Ukazovať obaly hier
+ios_progress	Zobrazenie postupu
+ios_progress_ring	Kruh
+ios_progress_bar	Pruh
+now_title	Aktualizácia v reálnom čase
+now_on	Vždy
+now_home	Len na priamej ceste
+now_off	Vypnuté
+now_hint	PC pošle každú zmenu hneď, najviac raz za sekundu. Ak program na PC alebo vaša schránka ešte nie sú aktuálne, aplikácia sa namiesto toho pýta v intervale nižšie.
+ios_refresh	Obnovovať každých
+ios_seconds_n	%1$d s
+ios_log_lines	Riadkov protokolu
+ios_log_size	Veľkosť textu protokolu
+ios_confirm_stop	Pred zastavením sa opýtať
+ios_reset_design	Vrátiť dizajn na odporúčaný
+ios_preview	Náhľad
+ios_done	Hotovo
+d_store	Stránka v obchode
+d_share	Zdieľať odkaz na obchod
+notify_blocked_ios	iOS blokuje upozornenia tejto aplikácie. Povoľte ich, prosím, v Nastaveniach.
+d_old_pc	Na vašom PC je ešte verzia %1$s. Aktualizujte ju, aby ste tu videli všetky podrobnosti.
+d_done_of	hotové %1$d z %2$d
+d_of_n	z %1$s
+d_games	hier
+d_games_n	%1$d hier
+d_hours	Hodiny spolu
+d_tripwire	Nástražný drôt
+d_events	Udalosti Steam
+d_wait_own	Čaká: práve hráte sami
+d_wait_device	Čaká: váš účet hrá na inom zariadení
+d_wait_schedule	Čaká na časový plán
+d_wait_steam	Čaká na Steam
+d_tw_ok	Steam počíta správne (skontrolované hry: %1$d)
+d_tw_bad	Steam počíta menej, než sa čakalo
+d_tw_no_key	Treba na PC kľúč Steam Web API
+d_tw_error	Pri poslednej kontrole Steam neodpovedal
+d_tw_wait	Prvá kontrola ešte beží
+d_tw_off	Vypnuté
+d_tw_idle	Skontroluje sa, hneď ako pobežia hry
+d_tw_hint	PC porovnáva svoje hodiny s herným časom, ktorý hlási Steam. Ak sa rozídu, uvidíte to tu.
+d_ev_items	Nazbierané predmety: %1$d z %2$d
+d_ev_none	Práve žiadna udalosť
+d_ev_dates	Termíny
+d_rate	%1$d hodín herného času každú hodinu
+d_schedule	Časový plán
+d_sched_on	Povolené do
+d_sched_off	Pozastavené do
+d_stats	Štatistiky
+d_perfect	Dokončené hry
+d_started	Začaté
+d_ach_avg	Priemer
+d_played_sub	hrané: %1$s, nikdy nespustené: %2$s
+d_buckets	Hry podľa herného času
+d_buckets_unit	Odohrané hodiny
+d_nonstop	Hranie bez prestávky
+d_days_n	%1$s dní
+d_two_weeks	Posledné dva týždne
+d_avg	Priemer na hru
+d_value	Hodnota knižnice
+d_regular	Bežná cena
+d_now	Cena dnes
+d_lowest	Najnižšia cena všetkých čias
+d_shame	Nikdy nehrané
+d_per_hour	Cena za hodinu
+d_at_goal	Hry s dosiahnutým cenovým cieľom
+d_top	Najhranejšie
+d_closest	Tesne pred cenovým cieľom
+d_worst	Najdrahšie hodiny
+d_more	Ukázať viac
+d_less	Ukázať menej
+d_per_day	asi %1$s hodín denne
+d_goals	Ďalšie ciele
+d_rank_all	Všetko
+d_rank_paid	Len platené hry
+d_rank_now	Práve k tomu prispievajú hry: %1$d
+d_checked	Posledná kontrola
+d_goal	Cieľ
+d_left	Zostáva
+d_price	Cena
+d_paid	Zaplatili ste
+d_zero_at	Cenový cieľ dosiahnutý pri
+d_length	Čas prejdenia
+d_beat_main	Hlavný príbeh
+d_beat_extra	Príbeh a niečo navyše
+d_beat_full	Všetko
+d_own	Vaša vlastná hodnota
+d_proton_native	Beží natívne
+d_proton_platinum	Platina
+d_proton_gold	Zlato
+d_proton_silver	Striebro
+d_proton_bronze	Bronz
+d_proton_borked	Nefunguje
+d_reports	%1$d hlásení od hráčov
+d_kind_free	Bezplatná hra
+d_kind_app	Program
+d_kind_tool	Nástroj
+d_kind_demo	Demo
+d_kind_family	Z rodiny
+d_protected	Chránené Steamom, nedajú sa odomknúť: %1$d
+d_ach_all	Všetky
+d_ach_got	Odomknuté
+d_ach_open	Otvorené
+d_ach_hidden	Skrytý achievement
+d_ach_none	Tu nie sú žiadne achievementy
+d_tap_reveal	Ťuknutím odkryjete
+ios_app_name	SIA: Remote Control
+ios_not_valve	Nie je to oficiálny produkt spoločnosti Valve. Steam je ochranná známka spoločnosti Valve Corporation.
+ios_what_title	Čo táto aplikácia robí
+ios_what_text	Toto je diaľkové ovládanie bezplatného programu Steam Idle Automation na vašom vlastnom PC. Program necháva Steam počítať herný čas vašich hier bez toho, aby ich niekto hral, vie odomykať achievementy a vyzdvihovať bezplatné hry. Táto aplikácia ukazuje, čo práve robí, a spúšťa ho alebo zastavuje.
+ios_terms_text	Pravidlá Steamu takúto automatizáciu nedovoľujú. Steam môže váš účet obmedziť. Používate ju na vlastné riziko.
+ios_demo_start	Vyskúšať demo
+ios_demo_hint	Ukáže každú stránku s vymysleným PC a vymyslenými hrami. Steamu ani skutočnému PC sa nič neposiela a jedna sekunda sa počíta ako minúta.
+ios_demo_banner	Demo · vymyslené údaje
+ios_demo_pc	Demo PC
+ios_demo_done	Hotovo (len v deme)
+ios_privacy	Zásady ochrany súkromia
+ios_source	Zdrojový kód na GitHube
+login_title	Prihlásenie do Steamu cez telefón
+login_plain	Prihlásenie cez telefón funguje len šifrovaným spojením. Zapnite na PC šifrovanie ovládania z telefónu.
+login_needed	„%1$s“ je odhlásené zo Steamu a Bezplatné balíky čakajú.
+login_none	„%1$s“ nie je prihlásené do Steamu.
+login_open	Prihlásiť sa do Steamu
+login_again	Otvoriť aplikáciu Steam
+login_renew	Obnoviť prihlásenie do Steamu
+login_starting	PC sa pýta Steamu …
+login_wait	Čaká sa na naskenovanie …
+login_check	Steam ukáže zariadenie „%1$s“. Schváľte ho, len ak ste tu práve sami ťukli.
+login_scanned	Naskenované. Teraz to potvrďte v aplikácii Steam.
+login_pc	Vaše PC ukazuje QR kód. Ťuknite na tlačidlo a aplikácia Steam otvorí svoj skener. Namierte ho na obrazovku PC a schváľte.
+login_here	Ukázať kód tu
+login_here_hint	Steam prijme len kód naskenovaný z inej obrazovky. Pomôže to, keď je aplikácia Steam v druhom telefóne alebo tablete.
+login_ends	„%1$s“ si už nevie prihlásenie do Steamu obnoviť samo. Vydrží ešte asi %2$s h. Najlepšie je prihlásiť sa znova hneď.
+login_finishing	Potvrdené. PC sa prihlasuje …
+login_done	Hotovo, „%1$s“ je znova prihlásené do Steamu.
+login_offline	PC sa teraz nevie spojiť so Steamom a skúša to ďalej.
+login_noapp	Aplikácia Steam sa neotvorila. Nainštalujte ju, prihláste sa v nej a ťuknite znova.
+lv_title	Zamknutá obrazovka a Dynamic Island
+lv_on	Ukazovať živú aktivitu, kým PC beží
+lv_button	Tlačidlo Zastaviť
+lv_clock	Bežiace hodiny ďalšej hry
+lv_hint	Začne sa, keď sa pozriete do aplikácie, a zostane najviac osem hodín. Hodiny bežia samy; ostatné čísla prídu, keď iOS dovolí aplikácii pozrieť sa, zvyčajne niekoľkokrát za hodinu.
+lv_sentence	%1$s je na %2$d percentách, hotové hry: %3$d z %4$d.
+lv_left	Zostáva asi %1$s.
+lv_nothing	Práve nič nebeží.
+lv_stop	Zastaviť všetko
+lv_old	Stav k %1$s
+ios_haptic_strength	Sila vibrácie
+w_title	Postup
+w_text	Ako ďaleko je vaše PC a ktoré hry bežia.
+w_choice	Čo ukazovať
+w_covers	Ukazovať obaly
+w_open_once	Raz otvorte aplikáciu, aby sa widget naplnil.
+w_no_group	Táto kópia aplikácie bola podpísaná bez spoločnej zásuvky aplikácie a widgetov, takže widget pravdepodobne zostane prázdny. Pri Sideloadly a bezplatnom Apple ID je to bežné. Kópia nainštalovaná cez AltStore alebo SideStore by zásuvku mať mala, kópia z TestFlightu ju má vždy. Živá aktivita, Siri a Ovládacie centrum fungujú tak či tak.
+w_group_ok	Widgety sú pripravené: podržte voľné miesto na ploche a nájdite túto aplikáciu.
+in_part	Oblasť
+in_on	Zapnuté
+in_no_pc	Zatiaľ nie je spárované žiadne PC. Otvorte aplikáciu a najprv nejaké spárujte.
+in_stop_all	Zastaviť všetko
+in_stop_all_text	Zastaví na PC herný čas, achievementy a bezplatné balíky.
+in_switch_playtime	Herný čas zapnúť alebo vypnúť
+in_switch_free	Bezplatné balíky zapnúť alebo vypnúť
+in_start	Spustiť
+in_start_text	Spustí na PC herný čas, achievementy alebo bezplatné balíky.
+in_start_sum	Spustiť %1$s
+in_stop	Zastaviť
+in_stop_text	Zastaví na PC herný čas, achievementy alebo bezplatné balíky.
+in_stop_sum	Zastaviť %1$s
+in_status	Ako ďaleko je moje PC?
+in_status_text	Povie, koľko je hotové, čo beží a ako dlho to ešte potrvá.
+in_slots	Nastaviť počet hier naraz
+in_slots_text	Zmení, koľko hier zbiera herný čas súčasne.
+in_number	Počet
+in_game	Hra
+in_open_game	Otvoriť hru
+in_open_game_text	Otvorí stránku hry v aplikácii.
+in_start_playtime	Spustiť herný čas
+in_stop_playtime	Zastaviť herný čas
+say_status	Ako ďaleko je %1$s
+say_status2	Stav %1$s
+say_start	Spusti herný čas cez %1$s
+say_start2	Spusti %1$s
+say_stop	Zastav herný čas cez %1$s
+say_stop_all	Zastav všetko cez %1$s
+say_stop_all2	Zastav %1$s
+say_game	Otvor hru v %1$s
+# v2.2.6
+ping_title	Ping k PC
+ping_go	Ping!
+ping_hint	Stlačte ho, počkajte a uvidíte, koľko milisekúnd potrebuje vaše PC na odpoveď.
+ping_wait	Na ceste …
+ping_none	Žiadna odpoveď. PC je vypnuté, spí alebo sa tvári, že je mŕtve.
+ping_avg	Priemer z %1$s
+ping_history	Posledné merania
+ping_best	Najrýchlejší
+ping_mean	Priemer
+ping_slowest	Najpomalší
+ping_what	Čo sa meria?
+ping_what_text	Celá cesta: telefón zavolá PC, obaja sa dohodnú na šifrovaní, program na PC odpovie a odpoveď sa vráti. Rovnakú cestu prejde každé ťuknutie v tejto aplikácii. Ping v hre je menší, lebo jej linka je už otvorená.
+ping_far_text	Práve to ide cez vašu schránku v Cloudflare. PC k nej drží otvorenú linku, takže list sa odovzdá hneď a nikde neleží. Čas sa minie na obchádzku a VPN v telefóne alebo na PC pridá ďalšiu.
+ping_options	Možnosti
+ping_count	Meraní na jedno stlačenie
+ping_jokes	Vtipné poznámky
+ping_j1	Rýchlejšie než žmurknutie. Nesedíte na tom PC?
+ping_j2	Veľmi rýchle. PC sa zjavne nudilo.
+ping_j3	Dobré. Asi toľko, koľko človek potrebuje, aby sa zľakol.
+ping_j4	Ujde to. Signál si zvolil vyhliadkovú trasu.
+ping_j5	Pomalé. Niekde práve vydýchava poštový holub.
+ping_j6	Au. Holub zomrel, posielame dedičov.
+cl_title	Čo je nové
+cl_installed	v tomto telefóne
+cl_on_pc	na PC
+cl_offline	GitHub je teraz nedostupný. Vidíte to, čo už tento telefón má.
+cl_nothing	V tejto verzii sa zmenila len aplikácia pre PC.
+cl_others	Ukazovať aj aplikáciu pre PC
+cl_tests	Ukazovať aj riadky o testoch
+cl_search	Hľadať v zozname zmien
+cl_new	nové
+cl_preview	Náhľad
+cl_loading	Načítava sa zoznam zmien…
+cl_english	Časť teraz nie je dostupná vo vašom jazyku a je ukázaná po anglicky.
+cl_empty	Nič sa nenašlo.
+# v2.3.3
+ping_up	Z telefónu do PC
+ping_down	Z PC do telefónu
+ping_dir	Smer
+ping_dir_both	Oba
+ping_period	Obdobie
+ping_day	24 hodín
+ping_week	7 dní
+ping_everything	Všetko
+ping_both	Merať aj z PC do telefónu
+ping_both_text	Obe čísla sú cesty tam aj späť. Prvú meria telefón. Druhú meria PC: hodí telefónu loptičku a čaká, kým sa vráti. Čas jedinej cesty by potreboval dvoje hodín, ktoré sa zhodnú na milisekundu, a to sa nikdy nestane.
+ping_kept	Uložené na PC: %1$s
+ping_list	Jednotlivé merania
+ping_empty	V tomto období sa ešte nič nemeralo.
+ping_off	PC si momentálne nič nezapisuje. V jeho nastaveniach je to vypnuté.
+push_title	Iná cesta: aplikácia ntfy
+push_hint	Zastihne telefón, aj keď je aplikácia v telefóne zatvorená alebo nie ste doma. Správy ukazuje bezplatná aplikácia ntfy. Idú cez jej server, ktorý ich môže čítať a vidí internetovú adresu tohto PC.
+push_enable	Posielať správy do telefónu
+push_topic	Súkromný kanál (držte ho v tajnosti ako heslo)
+push_copy	Kopírovať kanál
+push_test	Poslať skúšobnú správu
+push_step1	1. Získajte bezplatnú aplikáciu ntfy.
+push_step2	2. Skopírujte kanál, v ntfy ťuknite na + a vložte ho.
+push_step3	3. Pošlite skúšobnú správu.
+push_get	Získať ntfy
+push_open	Otvoriť kanál v ntfy
+push_copied	Kanál skopírovaný
+push_plain	Kanál je tajný a ukazuje sa len cez šifrované spojenie. Zapnite na PC šifrovanie alebo si kanál prečítajte tam.
+push_twice	Vlastné upozornenia tejto aplikácie pre toto PC boli vypnuté, aby nič neprišlo dvakrát.
+push_own_text	Ohlási, keď niečo skončí alebo sa zastaví.
+push_own_ios	Ohlási, keď niečo skončí alebo sa zastaví. Kedy sa táto aplikácia smie pozrieť, rozhoduje iOS, takže správa môže prísť neskoro. Hneď to funguje, len ak má aplikácia od Apple prístup k push správam.
+push_own_on	ntfy je vypnuté. Táto aplikácia opäť hlási sama.
+push_double	ntfy je zapnuté tiež, takže tie isté novinky prídu dvakrát.
+push_live	Hlásiť hneď
+push_live_hint	Aplikácia drží otvorenú linku k PC. Android pre ňu ukazuje malú tichú správu, ktorú môžete skryť v systémových nastaveniach tejto aplikácie. Bez toho sa aplikácia pozrie len asi každých 15 minút.
+push_live_road	Aj na cestách, cez vašu schránku
+push_live_every	Na cestách bez otvorenej linky sa pozrieť každých
+push_live_awake	Nenechať procesor zaspať (najistejšie, berie viac batérie)
+push_battery	Android môže linku prerušiť, aby šetril batériu, najmä v noci. Povoľte tejto aplikácii výnimku, aby správy prichádzali hneď.
+push_battery_allow	Povoliť výnimku
+push_line	Otvorená linka k PC
+push_line_on	Počúva: %1$s
+push_line_wait	Nedostupné: %1$s
+term_way	Cesta k PC: %1$s
+term_sealed	Šifrovanie: %1$s
+term_unsealed	žiadny
+term_answer	PC odpovedalo po %1$s ms
+term_found	Riadkov na PC: %1$s, načítava sa %2$s
+term_done	Načítané riadky: %1$s za %2$s s
+term_failed	Nenačítané: %1$s
+term_gone	Prerušenie pri načítaní: %1$s
+term_back	Spojenie je späť, pokračuje sa za riadkom %1$s
+term_go_on	Načítavať ďalej
+term_live	naživo
+term_reload	Načítať znova
+term_pause	Prestať sledovať
+term_resume	Na najnovší riadok
+term_copy	Kopírovať protokol
+term_title	Protokol ako terminál
+term_replay	Načítať a prehnať obrazovkou
+term_once	Raz za návštevu PC
+term_always	Pri každom otvorení protokolu
+term_speed	Rýchlosť
+term_slow	Na čítanie
+term_normal	Svišťať
+term_fast	Matrix
+term_instant	Hneď, bez predstavenia
+term_color	Farby
+term_green	Hackerská zelená
+term_amber	Jantárová ako v roku 1983
+term_white	Biela
+term_app	Farba aplikácie
+term_wrap	Zalamovať dlhé riadky
+term_all	Všetko
+term_all_long	Všetko zo súboru protokolu
+term_source	Číta sa z
+term_src_file	Celý súbor protokolu
+term_src_app	Len riadky v okne programu
+term_new	Nové riadky
+term_now	Naživo, v reálnom čase
+term_every_s	Každých %1$s sekúnd
+term_by_hand	Len keď načítam znova
+term_file	Súbor protokolu: %1$s MB
+term_important	PC doň zapisuje len dôležité riadky
+term_no_file	PC nezapisuje súbor protokolu, toto sú riadky v jeho okne
+term_copied	Skopírované riadky: %1$s
+# v2.5.0
+back	Späť
+allow	Povoliť
+pair_again	Táto aplikácia bola postavená úplne nanovo. Spárujte, prosím, svoje PC ešte raz: na PC otvorte Nastavenia → Ovládanie z telefónu a naskenujte QR kód. Na PC zostane všetko tak, ako je.
+upd_title	Aktualizácie aplikácie
+upd_auto	Inštalovať samo (odporúčané)
+upd_load	Načítať, potom sa ma opýtať
+upd_tell	Len mi povedať
+upd_off	Vypnuté
+upd_new	Je tu verzia %1$s
+upd_current	Aplikácia je aktuálna
+upd_checked	Naposledy pozreté: %1$s
+upd_look	Pozrieť sa teraz
+upd_looking	Hľadá sa nová verzia…
+upd_get	Načítať a nainštalovať
+upd_loading	Načítava sa… %1$s
+upd_ready	Načítané a overené
+upd_install	Nainštalovať teraz
+upd_installing	Inštaluje sa… Aplikácia sa na chvíľu zatvorí.
+upd_skip	Preskočiť túto verziu
+upd_allow	Aby sa aplikácia vedela aktualizovať sama, povoľte jej raz inštalovať aplikácie.
+upd_silent	Potom sa už Android nepýta.
+upd_asks	Táto verzia Androidu sa aj tak pýta pred každou aktualizáciou.
+upd_tap	Verzia %1$s je načítaná. Ťuknutím ju nainštalujete.
+upd_done	Aplikácia sa sama aktualizovala na verziu %1$s.
+upd_every	Pozerať sa každých
+upd_wifi	Načítať len cez Wi-Fi
+upd_when	Inštalovať samo
+upd_unused	Hneď, ako aplikáciu nepoužívate
+upd_night	V noci, od 2. do 5. hodiny
+upd_charging	Inštalovať len počas nabíjania
+upd_tell_after	Po aktualizácii mi to povedať
+upd_err_net	GitHub je teraz nedostupný.
+upd_err_file	Načítaný súbor nie je pravý alebo je poškodený. Bol zmazaný.
+upd_err_space	Na aktualizáciu nie je dosť voľného miesta.
+upd_err_install	Android aktualizáciu nenainštaloval. %1$s
+upd_iphone	iPhone nedovolí aplikácii z počítača, aby sa aktualizovala sama. Načítajte súbor na počítači a nainštalujte ho rovnako ako prvýkrát, napríklad cez Sideloadly. Spárované PC zostanú.
+upd_file	Získať súbor
+upd_tell_new	Povedať mi o nových verziách aplikácie
+back_btn	Vrátiť sa na v%1$s …
+back_head	Naozaj sa vrátiť z v%1$s na v%2$s?
+back_looking	Hľadá sa v%1$s na GitHube …
+back_next	Pokračovať
+back_updates	Automatické aktualizácie po návrate na staršiu verziu
+back_updates_stay	Vypnuté, ale o nových verziách mi stále povedať
+back_updates_quiet	Vypnuté a nové verzie nehľadať
+back_updates_keep	Nechať, ako sú (môžu aplikáciu hneď zasa vytiahnuť hore)
+back_data	Táto stará verzia nemusí poznať novšie nastavenia. Niektoré môže ignorovať, ukazovať zlé hodnoty alebo sa správne nespustiť.
+back_swap	Aplikácia načíta v%1$s a nahradí ňou samu seba. Spárované PC, nastavenia a správy zostanú. Aplikácia sa pri tom zatvorí.
+back_note	Predtým si aplikácia zapíše vaše nastavenia. Keď sa vrátite na v%1$s alebo novšiu, doplní všetko, čo stará verzia zahodila.
+back_gone	Android nedovolí, aby v%1$s nahradila túto aplikáciu: funguje to až od v%2$s. Aplikáciu treba najprv odinštalovať. Zmaže to VŠETKY jej údaje v tomto telefóne: spárované PC, nastavenia a správy.
+back_again	Potom každé PC spárujete znova jeho QR kódom. Na samotnom PC sa nič nezmení: jeho hry, herné časy a nastavenia zostanú.
+back_climb	v%1$s sa znova aktualizuje sama, ak jej dovolíte inštalovať aplikácie. Ak pri nej chcete zostať, nastavte tam „Aktualizácie aplikácie“ na „Vypnuté“.
+back_missing	GitHub nemá hotový súbor v%1$s pre Android.
+back_ready	v%1$s: zostávajú tri kroky
+back_step_file	Overený súbor %1$s je v priečinku „Stiahnuté“ tohto telefónu. Zostane tam, aj keď aplikácia zmizne.
+back_step_web	Váš prehliadač sťahuje súbor %1$s. Počkajte, kým tam bude celý.
+back_step_remove	Odinštalujte aplikáciu tlačidlom nižšie. Najprv si prečítajte krok 3: táto stránka zmizne spolu s aplikáciou.
+back_step_open	Otvorte v telefóne aplikáciu Súbory, prejdite do „Stiahnuté“, ťuknite na súbor a povoľte inštaláciu. Potom svoje PC spárujte znova.
+back_remove	Odinštalovať aplikáciu
+back_retry	Skúsiť znova
+back_done	Aplikácia je späť na verzii %1$s.
+notify_blocked	Android blokuje upozornenia tejto aplikácie. Povoľte ich, prosím, v nastaveniach telefónu.
+live_update	Postup naživo
+live_update_hint	Kým hry bežia, ukazuje v stavovom riadku a na zamknutej obrazovke, ako ďaleko je PC. Vypnuté: zostane len malá tichá správa od „Hlásiť hneď“.
+wallpaper	Farby podľa tapety
+scheme_system	Ako telefón
+d_rank_known	Steam počíta
+d_rank_learning	Vynechané hry, o ktorých sa Steam ešte len učí: %1$d.
+name_title	Názov tohto zariadenia
+name_auto	Automaticky: názov z Nastavení, inak model
+name_model	Vždy model
+name_own	Môj vlastný názov
+name_maker	Pred modelom ukazovať výrobcu
+name_maker_off	Momentálne nič nemení, lebo model sa neukazuje.
+name_hint	Takto toto zariadenie uvádza PC. Názov zadaný na PC má prednosť.
+name_sys	Názov z Nastavení
+name_none	zatiaľ neznámy
+name_why	Apple hovorí aplikáciám len „iPhone“ namiesto skutočného názvu. Aplikácia Skratky ho však prečítať smie a vie ho odovzdať. Aby zostával aktuálny sám, vytvorte v Skratkách automatizáciu: Aplikácia, táto aplikácia, Je otvorená, Spustiť okamžite a potom túto skratku.
+name_step1	Vytvorte novú skratku (tlačidlo nižšie).
+name_step2	Pridajte akciu „Získať podrobnosti o zariadení“ a zvoľte „Názov zariadenia“.
+name_step3	Pod ňu pridajte „Nastaviť názov tohto zariadenia“ z tejto aplikácie a do jej poľa vložte názov zariadenia.
+name_step4	Raz ťuknite na Prehrať. Hotovo.
+name_open	Otvoriť Skratky
+name_forget	Zabudnúť tento názov
+in_name	Nastaviť názov tohto zariadenia
+in_name_text	Prevezme názov tohto zariadenia z predchádzajúcej akcie, aby PC neukazovalo len „iPhone“.
+in_name_is	Názov
+in_name_sum	Pomenovať toto zariadenie %1$s
+rv_button	Ohliadnutie za rokom
+rv_title	Osobný spis %s
+rv_year	Rok:
+rv_file	OSOBNÝ SPIS
+rv_name	Meno
+rv_name_value	Vaše PC
+rv_dept	Oddelenie
+rv_dept_value	Nočná zmena
+rv_since	V spise od
+rv_hours_big	%s hodín
+rv_hours_sub	naidlovaného herného času, všetky hry spolu
+rv_clock_sub	za %s hodín, ktoré naozaj uplynuli
+rv_note_none	Pre tento rok nie sú zaznamenané žiadne behy.
+rv_note_since	Hodiny sa počítajú od %s. Predtým aplikácia záznamy neviedla, takže sa nič nepridáva.
+rv_note_log	Najstaršie behy pochádzajú z protokolu.
+rv_tab_card	Dochádzka
+rv_tab_shift	Zmeny
+rv_tab_duty	Služby
+rv_tab_medal	Vyznamenania
+rv_tab_letter	Posudok
+rv_card_less	málo hodín
+rv_card_more	veľa
+rv_card_none	žiadne záznamy
+rv_best_day	Najusilovnejší deň
+rv_day_hours	%1$s hodín dňa %2$s
+rv_days_worked	Dní v službe
+rv_shift_hint	Nazbierané hodiny podľa dennej doby
+rv_most	Najviac hier naraz
+rv_factor	Hodín na skutočnú hodinu
+rv_longest	Najdlhšia zmena bez prestávky
+rv_games	Hry v službe
+rv_game_n	Hra %s
+rv_unlocked	odomknuté achievementy
+rv_unlock_games	V hrách
+rv_unlock_day	Najlepší deň
+rv_unlock_value	%1$s dňa %2$s
+rv_unlock_read	Dátumy zo Steamu, prečítané pri %1$s z %2$s hier.
+rv_free	Pridané bezplatné balíky
+rv_letter_title	Pracovný posudok
+rv_l_start	Vaše PC pracovalo v našom oddelení nočných zmien od %1$s do %2$s.
+rv_l_hours	Za ten čas odpracovalo %1$s hodín, hoci uplynulo len %2$s hodín. Radšej sme sa nepýtali, ako to robí.
+rv_l_most	Naraz sa staralo až o %s hier a ani jednu z nich nehralo.
+rv_l_long	Jeho najdlhšia zmena bez prestávky trvala %s hodín. Odbory boli informované.
+rv_l_unlocked	Spis uvádza achievementy: %s. Kto ich získal, to už nie je naše oddelenie.
+rv_l_free	Popritom si odnieslo domov bezplatné balíky: %s. Nikdy nezaplatilo a nikto sa nesťažoval.
+rv_l_end	Vždy pracovalo k našej plnej spokojnosti a bolo veľmi tiché, ak nerátame ventilátor.
+rv_sign	Vedenie (v tom čase spalo)
+rv_stamp	PREDĹŽENÉ
+rv_tab_replay	Steam Replay
+rv_rp_from	Počítané od
+rv_rp_hours	Hodiny všetkých hier
+rv_rp_games	Hry
+rv_rp_ach	Achievementy
+rv_rp_streak	Dní za sebou
+rv_rp_sessions	Počet spustení
+rv_rp_new	Nové hry
+rv_rp_months	Hodiny za mesiac, ako ich počíta Steam
+rv_rp_top	Najhranejšie hry, ako ich počíta Steam
+rv_rp_note	Steam počíta od 1. januára do 14. decembra na všetkých vašich zariadeniach, bez hrania offline a bez súkromných hier. Aplikácia počíta len to, čo spustila na tomto PC. Preto sa čísla líšia.
+rv_rp_loading	Pýtame sa Steamu …
+rv_rp_signin	Steam ukazuje váš Replay len vám. Prihláste sa do Steamu na stránke „Bezplatné balíky“ a potom tento spis otvorte znova. Tlačidlo nižšie otvorí Replay na vlastnej stránke Steamu.
+rv_rp_none	Steam pre tento rok nedáva žiadny Replay. Buď neexistuje, alebo ho Steam aplikácii neukazuje. Tlačidlo nižšie otvorí vlastnú stránku Steamu.
+rv_rp_network	Steam je teraz nedostupný. Skúste to, prosím, neskôr.
+rv_rp_changed	Steam odpovedal tak, že tomu aplikácia nerozumie. Tlačidlo nižšie otvorí vlastnú stránku Steamu.
+rv_rp_open	Otvoriť Steam Replay
+tw_missing	Na Steame chýba %s
+tw_count_app	V aplikácii
+tw_count_steam	Na Steame
+tw_offset	Posun
+tw_since	Steam prestal počítať
+tw_why	Pravdepodobná príčina
+tw_why_outage	Internet nefungoval od %1$s do %2$s. Hra bežala ďalej, ale odvtedy sa asi k Steamu nedostane.
+tw_why_one	Steam počíta ostatné hry, ale túto nie. Pravdepodobne stratila spojenie so Steamom.
+tw_why_all	Steam nepočíta ani jednu z bežiacich hier. Buď Steam veľmi mešká, alebo nemá na PC spojenie.
+tw_why_ahead	Steam má viac, než ukazuje aplikácia. Nič sa nestratilo, len treba znova načítať knižnicu.
+tw_what	Čo pomôže
+tw_help_auto	Aplikácia hru ukončí, spustí znova a dobehne chýbajúci čas. Robí to sama.
+tw_help_you	Hru raz ukončite a spustite znova. Tlačidlo to urobí a dobehne chýbajúci čas.
+tw_help_ended	Hra sa už skončila. Aplikácia ju môže nechať bežať znova presne na chýbajúci čas.
+tw_help_tried	Opravené %1$s×. Teraz sa čaká na ďalšie hlásenie zo Steamu, čo môže trvať až %2$s.
+tw_help_gave_up	Nepomohlo ani toľkoto pokusov: %s. Ukončite Steam na PC úplne, spustite ho znova a potom to tu ešte raz skúste.
+tw_fix	Reštartovať hru
+tw_fix_ended	Dobehnúť čas
+tw_fix_all	Opraviť všetky
+tw_never	Nikdy nekontrolovať túto hru
+tw_auto	Opravovať samo
+tw_fixed	Nedávno opravené
+tw_fixed_restart	reštartované
+tw_fixed_time	dobieha %s
+tw_fixed_ok	Steam zasa počíta
+tw_fixed_wait	čaká na Steam
+tw_unknown	Nedá sa overiť, Steam nedáva číslo: %s
+tw_wait_hint	Steam hlási neskoro a po skokoch. Preto príde alarm až po %s bez novej minúty.
+tw_check	Skontrolovať teraz
+vo_title	Hlasový príkaz
+vo_say	Povedzte, čo má PC urobiť
+vo_examples	Napríklad
+vo_ex_start	Spusti %1$s
+vo_ex_stop	Zastav %1$s
+vo_ex_all	Zastav všetko
+vo_ex_part	Spusti herný čas
+vo_ex_slots	12 hier naraz
+vo_ex_open	Ukáž %1$s
+vo_ex_status	Ako dlho ešte?
+vo_speak	Hovoriť
+vo_again	Hovoriť znova
+vo_type	Alebo to napíšte
+vo_heard	Zachytené
+vo_listening	Počúvam …
+vo_slots	Hier naraz: %1$s
+vo_open	Ukázať %1$s
+vo_unknown	Tomuto nerozumiem.
+vo_else	Alebo ste mysleli
+vo_running	Už beží.
+vo_idle	Práve nebeží.
+vo_excluded	Táto hra je vylúčená. Nespustí sa, kým ju na PC znova nepovolíte.
+vo_go	Vykonať
+vo_in	Spustí sa o %1$s s
+vo_none	Tento telefón nemá rozpoznávanie reči. Príkaz však môžete napísať.
+vo_nothing	Nič nebolo počuť. Skúste to, prosím, znova.
+vo_denied	Aplikácia nesmie používať mikrofón alebo rozpoznávanie reči. Oboje môžete povoliť v nastaveniach iPhonu, alebo príkaz napíšte.
+vo_button	Tlačidlo mikrofónu v prehľade
+vo_ask	Skôr než sa príkaz vykoná
+vo_ask_always	Vždy sa opýtať
+vo_ask_soon	Počkať 3 sekundy, potom vykonať
+vo_ask_unsure	Opýtať sa len pri neistote
+vo_ask_hint	Odomykanie achievementov sa vždy opýta, lebo sa nedá vrátiť.
+vo_auto	Počúvať hneď pri otvorení stránky
+vo_lang	Jazyk, ktorým hovoríte
+vo_lang_app	Ako aplikácia
+vo_local	Ak sa dá, rozpoznávať v telefóne
+vo_local_hint	Váš hlas potom zostane v telefóne. Môže rozumieť o niečo horšie a jazyk tam treba stiahnuť.
+vo_privacy	Počúva rozpoznávanie reči vášho telefónu. Táto aplikácia nemá prístup k mikrofónu: dostane len text a pošle ho vášmu PC.
+vo_privacy_ios	Rozpoznávanie reči od Apple mení váš hlas na text, v iPhone alebo u Apple. Táto aplikácia si neukladá žiadnu nahrávku a vášmu PC posiela len text.
+vo_mic	Aplikácia počúva, kým hovoríte príkaz pre svoje PC. Žiadnu nahrávku si neukladá.
+vo_speech	Váš vyslovený príkaz sa zmení na text, aby mu vaše PC rozumelo.
+in_voice	Hlasový príkaz
+in_voice_text	Povedzte alebo napíšte, čo má PC urobiť, napríklad „Spusti Portal 2“. Pred vykonaním sa opýta.
+in_voice_say	Príkaz
+in_voice_ask	Čo má PC urobiť?
+in_voice_no	„%1$s“ nerozumiem.
+say_voice	Príkaz pre %1$s
+pcset_title	Všetky nastavenia PC
+pcset_sub	Meniť nastavenia programu na PC odtiaľto
+pcset_search	Hľadať v nastaveniach
+pcset_none	Nenašlo sa žiadne nastavenie.
+pcset_only_pc	Dá sa zmeniť len na PC
+pcset_only_admin	Toto smú meniť len telefóny správcu
+pcset_look	Tento telefón sa tu môže len pozerať. Jeho práva sa nastavujú na PC alebo telefónom správcu.
+pcset_hidden	Stránky len pre telefóny správcu: %1$s
+pcset_rest	Tabuľky, prihlásenia a tlačidlá tejto stránky sú zatiaľ len na PC.
+pcset_long	Na telefón pridlhé, zmeňte to, prosím, na PC
+pcset_set	Uložené
+pcset_unset	Prázdne
+pcset_default	Odporúčané: %1$s
+pcset_back	Použiť odporúčanie
+pcset_more	Rozšírené
+pcset_old	PC na to potrebuje verziu 2.9.8 alebo novšiu.
+pcset_range	Od %1$s do %2$s
+pcset_save	Uložiť
+pcset_open	Ešte neuložené: %1$s
+pcset_open_hint	Kým neuložíte, na PC sa nič nezmení.
+pcset_drop	Zahodiť
+pcset_sure	Zmeniť
+pcset_many	Je toho viac. Pridajte do hľadania ďalšie slovo.
+play_plan	Čo má bežať a ako dlho
+play_plan_sub	Ktoré hry, koľko hodín a v akom poradí
+buy_title	Kúpiť chýbajúce karty
+buy_hint	Vypočíta, koľko kusov každej karty vám ešte chýba do zvolenej úrovne odznaku, a otvorí stránku Steamu s vyplnenými počtami. Tlačidlo tam stlačíte sami; program nikdy nič nekupuje.
+buy_load	Načítať moje odznaky
+buy_prices	Vypočítať ceny
+buy_cart	Do košíka na Steame
+buy_next	Otvoriť ďalšiu stránku (%1$s z %2$s)
+buy_col_need	Kúpiť
+buy_col_cost	Približne
+buy_col_owned	Máte
+buy_sum	Vyhovujúcich sád: %1$s. Návrh: sád %2$s, kariet %3$s, asi %4$s.
+buy_picked	Vybrané: sád %1$s, kariet %2$s, asi %3$s.
+buy_never	Ešte nenačítané. Program si najprv pozrie vaše odznaky. Potom postupne načíta ceny všetkých vyhovujúcich sád.
+buy_reading	Čítajú sa karty a ceny: %1$s z %2$s …
+buy_none	Týmto nastaveniam nevyhovuje žiadna sada.
+buy_nothing	Chýbajúce karty týchto sád teraz nikto nepredáva.
+buy_confirm	Otvoriť stránku Steamu s kartami (kusov: %1$s, sád: %2$s) za asi %3$s?
+buy_yes	Otvoriť na Steame
+buy_pages	To je viac, než sa zmestí na jednu stránku. Stránok je %s, jedna po druhej.
+buy_note	Na Steame skontrolujte ceny a stlačte tam tlačidlo. Steam zadá nákupné objednávky a potrebuje dosť peňazí v Peňaženke Steam. Kúpené karty sa týždeň nedajú predať ani vymeniť. Ešte otvorené nákupné objednávky sa tu nepočítajú.
+buy_opened	Steam je otvorený v prehliadači. Či kúpite, je na vás.
+buy_state_new	cena neznáma
+buy_state_ready	pripravené
+buy_state_short	nie je v predaji: %s
+buy_state_opened	otvorené %s
+buy_gone	nie je v predaji
+buy_library	Najprv načítajte svoju knižnicu: bez nej sa nevedia hodiny vašich hier.
+buy_all_done	Načítané ceny sád: %1$s z %2$s.
+buy_all_run	PC číta zvyšok postupne. Trvá to asi %s.
+buy_all_renew	PC obnovuje staršie ceny.
+buy_all_limit	Steam spomaľuje. Pokračuje sa o %s.
+buy_all_busy	Čaká sa, kým PC dokončí svoje ostatné otázky na Steam.
+buy_all_failed	Sady bez použiteľnej odpovede: %s. Ďalší pokus bude o deň.
+buy_all_trouble	Steam práve neodpovedá tak, ako má. PC to skúsi neskôr znova.
+buy_all_off	Čítanie na pozadí je v nastaveniach vypnuté.
+buy_all_rest	Zastavené. „%s“ pokračuje.
+buy_state_soon	ešte sa načíta
+buy_state_failed	žiadna odpoveď zo Steamu
+buy_state_from	cena z %s
+buy_goal	Cieľ:
+buy_goal_hint	„Každú sadu dokončiť raz“ ukazuje len to, čo ešte chýba do ďalšieho odznaku sady, takže zoznam zostane krátky a lacný. „Po zvolenú úroveň odznaku“ ráta karty pre všetky úrovne naraz.
+buy_goal_set	každú sadu dokončiť raz
+buy_goal_level	po zvolenú úroveň odznaku
+buy_order	Ktoré sady idú prvé:
+buy_order_fewest	najmenej chýbajúcich kariet
+buy_order_cheap	najlacnejšie
+buy_order_name	podľa názvu
+buy_gain_next	Ďalšia úroveň Steamu %1$s: ešte %2$s XP. Potrebné odznaky: %3$s, karty za asi %4$s.
+buy_gain_next_open	Ďalšia úroveň Steamu %1$s: ešte %2$s XP. Potrebné odznaky: %3$s. Úplná cena za to zatiaľ nie je.
+buy_gain_all	Sád celkom: %1$s. Všetky spolu dajú +%2$s XP za asi %3$s.
+buy_gain_reach	Tým sa dostanete na úroveň %s.
+buy_gain_open	Ešte bez ceny: %s.
+buy_gain_short	S kartou, ktorú práve nikto nepredáva: %s.
+buy_gain_made	Už kompletné: %1$s. Výroba týchto odznakov dá +%2$s XP bez toho, aby ste niečo kúpili.
+buy_gain_drops	Karty, ktoré ešte môžu padnúť zadarmo: %1$s. Hry, z ktorých padajú: %2$s.
+buy_gain_full	S trochou šťastia dokončia toľkoto sád: %1$s (+%2$s XP).
+buy_err_login	Komunita Steam nevidí vaše prihlásenie. Prihláste sa znova na karte Bezplatné balíky.
+buy_err_limit	Steam hlási: priveľa požiadaviek. Skúste to neskôr.
+buy_err_offline	Bez spojenia so Steamom.
+buy_err_refused	Steam odmietol:
+buy_err_unknown	Steam neposlal použiteľnú odpoveď.
+buy_err_changed	Steam: stránka teraz vyzerá inak, táto verzia ju nevie prečítať
+buy_waiting	Steam hlási: priveľa požiadaviek. Čaká sa %s min, potom sa pokračuje.
+buy_loading	Pýtame sa Steamu …
+buy_level	Úroveň
+buy_foil	Lesklá karta
+buy_order_played	najprv najviac hrané
+fc_title	Porovnať s priateľmi
+fc_view_friends	Priatelia
+fc_view_games	Hra po hre
+fc_load	Načítať znova
+fc_col_total	Hodín spolu
+fc_col_recent	Posledné 2 týždne
+fc_col_games	Hry
+fc_col_shared	Spoločné
+fc_col_ahead	V porovnaní s vami
+fc_col_best	Najviac hodín
+fc_me	Vy
+fc_state_private	súkromné
+fc_state_no_hours	skrýva hodiny
+fc_line_place	Ste na mieste %1$s z %2$s.
+fc_line_above	%1$s je pred vami o %2$s.
+fc_line_below	%1$s je za vami o %2$s.
+fc_line_two	Spoločných hier: %1$s. Viac hodín máte vy v %2$s, %3$s v %4$s.
+fc_reading	Číta sa %1$s z %2$s …
+fc_done	Priatelia s hodinami: %1$s. Bez nich: %2$s.
+fc_never	Zatiaľ nie je nič načítané. Spustí to „Načítať znova“.
+fc_err_key	Toto potrebuje váš kľúč Steam Web API (Nastavenia → Účet).
+fc_err_closed	Steam nevydáva váš zoznam priateľov. Je verejný a je kľúč Web API správny?
+fc_why_private	%1$s neukazuje hry a hodiny každému. Zmeniť to môže len %1$s v nastaveniach súkromia Steamu.
+fc_why_no_hours	%s ukazuje hry, ale skrýva hodiny.
+fc_by_total	všetkých hodín
+fc_by_recent	posledných dvoch týždňov
+fc_played	Len hry, ktoré hrali obaja
+fc_search	Hľadať podľa mena
+fc_show_ahead	Máte viac
+fc_show_behind	Priateľ má viac
+fc_phone_note	PC to číta zo Steamu a Steam to ukazuje každému. Tento telefón to len zobrazuje a nič z toho si neukladá.
+fa_title	Porovnať achievementy
+fa_col_unlocked	Odomknuté
+fa_col_perfect	Hry na 100 %%
+fa_col_average	Priemer
+fa_col_started	Začaté
+fa_col_best	Najlepší priateľ tu
+fa_col_rare	Celosvetovo
+fa_by_unlocked	odomknuté achievementy
+fa_by_perfect	hry na 100 %%
+fa_by_average	priemerné dokončenie
+fa_started	Len hry, ktoré začali obaja
+fa_line_above	Najbližšie nad vami: %1$s (+%2$s).
+fa_line_below	Najbližšie pod vami: %1$s (−%2$s).
+fa_line_two	Spoločných hier: %1$s. Viac achievementov máte vy v %2$s, %3$s v %4$s.
+fa_done	Priatelia s achievementmi: %1$s. Bez nich: %2$s.
+fa_why_private	%1$s neukazuje achievementy každému. Zmeniť to môže len %1$s v nastaveniach súkromia Steamu.
+fa_yes	áno
+fa_loading	Čítajú sa achievementy …
+fa_no_achievements	Táto hra nemá achievementy.
+fa_line_game	Z %1$s achievementov máte vy %2$s a %3$s %4$s. Obaja majú %5$s.
+fa_mine_closed	Steam neukazuje vaše vlastné: je váš profil pre hry verejný?
+fa_has_all	všetky achievementy
+fa_has_theirs	má ho len priateľ
+fa_has_mine	máte ho len vy
+fa_has_both	majú ho obaja
+fa_has_nobody	nemá ho nikto z vás
+fc_state_new	ešte neprečítané
+fc_state_error	nedalo sa prečítať
+fc_err_limit	Steam hlási: priveľa požiadaviek. Skúste to neskôr.
+fc_err_offline	Bez spojenia so Steamom.
+fc_err_unknown	Steam neposlal použiteľnú odpoveď.
+fc_loading	Načítava sa zoznam priateľov …
+fc_checked	Naposledy pozreté: %s
+fc_profile	Otvoriť profil Steam
+fc_again	Prečítať znova
+fa_secret	(skrytý achievement)
+fleet_role_read	Len pozerať
+fleet_role_control	Ovládanie
+fleet_role_admin	Správca
+fleet_roles	Len pozerať: vidí všetko, nemení nič. Ovládanie: spúšťa a zastavuje veci na tomto PC. Správca: smie spravovať aj ostatné telefóny.
+fleet_shared	Prehliadač alebo staršia aplikácia (spoločný kód)
+fleet_seen	Naposledy videný %1$s · %2$s
+fleet_never	Ešte sa neozval
+fleet_rename	Premenovať
+fleet_name	Názov tohto telefónu
+fleet_remove	Odhlásiť
+fleet_remove_ask	Odhlásiť %1$s? Je hneď vonku, aj na cestách. Ostatné telefóny zostanú. Párovací kód sa zmení, takže prehliadače a staršie aplikácie potrebujú nový.
+fleet_shared_ask	Obnoviť spoločný kód? Prehliadače a staršie aplikácie potom budú potrebovať nový. Telefóny s vlastným kľúčom zostanú.
+fleet_removed	%1$s: odhlásené.
+fleet_admin_ask	Urobiť z %1$s správcu? Potom smie odhlasovať iné telefóny a meniť ich práva.
+fleet_way_home	Wi-Fi (doma)
+fleet_way_other	iná sieť
+fleet_add_left	Platí do %1$s. Telefóny, ktoré ešte pustí dnu: %2$s.
+fleet_add_used	Telefón je spárovaný. Tento QR kód už nikoho iného dnu nepustí.
+fleet_add_end	Zneplatniť tento QR kód
+fleet_out_title	Tento telefón bol odhlásený
+fleet_out_text	%1$s už tento telefón nepustí dnu. Nič nie je pokazené: spárujte ho znova, kedy chcete, alebo tu PC odstráňte.
+fleet_title	Spravovať telefóny
+fleet_mine	Práva tohto telefónu
+fleet_me	tento telefón
+fleet_add	Spárovať ďalší telefón
+fleet_add_hint	Tento telefón vytvorí QR kód, ktorý pustí dnu ďalší, odkiaľkoľvek cez vašu schránku Cloudflare. Pri PC nemusí nikto byť. Nový telefón môžete potom v zozname nižšie urobiť správcom.
+fleet_add_scan	V druhom telefóne: otvorte túto aplikáciu, ťuknite na „Pridať PC“ a naskenujte tento QR kód. Ak nie je vedľa vás, pošlite mu odkaz, ktorý sa tam vloží. Dajte ho len ľuďom, ktorým dôverujete, lebo pustí telefón dnu.
+fleet_add_role	Práva nového telefónu
+fleet_add_minutes	Platí (minúty)
+fleet_add_count	Koľko telefónov pustí dnu
+fleet_add_go	Vytvoriť QR kód
+fleet_add_send	Poslať odkaz
+boom_name	Režim sebazničenia
+boom_warning	VAROVANIE! Tento režim spustí CELÚ VAŠU KNIŽNICU NARAZ!! (U vás aplikácií: %1$s)
+boom_warning_real	VAROVANIE! Tento režim NAOZAJ SPUSTÍ VŠETKY NAINŠTALOVANÉ HRY, VŠETKY NARAZ!! (U vás hier: %1$s)
+boom_warning_both	VAROVANIE! Tento režim spustí CELÚ VAŠU KNIŽNICU NARAZ!! (U vás aplikácií: %1$s, z toho NAOZAJ: %2$s)
+boom_real_note	Skutočné hry sa otvoria s oknami, grafikou a zvukom. Zastavenie ich zatvorí, ak treba aj násilím: neuložený postup je preč.
+boom_safe_title	Uf, to bolo šťastie!
+boom_safe_text	Tento režim sa na diaľku spustiť nedá. Vaše PC žije ďalej.
+boom_safe_how	Kto to naozaj chce, musí to povoliť na PC: Nastavenia → Herný čas → Režim sebazničenia.
+boom_safe_ok	Nechať ho žiť
+boom_text	Toto nie je cvičenie. Herný čas sa možno uloží, ale PC môže zamrznúť alebo spadnúť s modrou obrazovkou. SKÔR než začnete, všetko uložte a zatvorte všetky ostatné programy.
+boom_unproven	O Steame je známe, že počíta 32 hier naraz. Či počíta aj viac, nie je dokázané. Hry, ktoré ste vylúčili, požičali si alebo by ste ešte mohli vrátiť, zostávajú mimo.
+boom_ram	Potrebná pamäť: asi %1$s GB. Teraz voľné: %2$s z %3$s GB.
+boom_wait	„Spustiť“ sa odomkne o %1$s. Využite ten čas na uloženie všetkého.
+boom_open	„Spustiť“ je odomknuté. Máte všetko uložené?
+boom_go	Spustiť všetko
+boom_stop	Ukončiť sebazničenie
+boom_live	beží %1$s z %2$s, zlyhalo %3$s, voľná pamäť %4$s GB
+boom_clearing	Príprava: bežiace hry sa končia, nastavenia sa zálohujú …
+boom_stopping	Sebazničenie sa končí. Všetky hry sa zatvárajú …
+boom_crash_pc	Naposledy to PC neprežilo.
+boom_crash_app	Naposledy to program neprežil.
+boom_crash_facts	Štart %1$s, prežité %2$s, bežalo najviac %3$s z %4$s hier, voľná pamäť na konci: %5$s, posledná spustená hra: %6$s.
+boom_seen	Rozumiem
+cards_open	Zberateľské karty
+cards_start	Spustiť zbieranie
+cards_stop	Zastaviť zbieranie
+cards_title	Pozbierať všetky otvorené zberateľské karty
+cards_loading	Číta sa vaša stránka odznakov …
+cards_stopping	Zbieranie kariet sa zastavuje …
+cards_hint	Prejde všetky hry, ktoré ešte majú otvorené zberateľské karty, s poslednou kartou hru zatvorí a spustí ďalšiu. Keď beží viac hier, Steam nerozdáva takmer žiadne karty, preto ich obchôdzka hrá jednu po druhej.
+cards_hold_note	Herný čas a achievementy sa počas zbierania kariet pozastavia a potom samy pokračujú.
+cards_state_warm	zahrieva sa, zostáva %1$s
+cards_state_next	ďalšia karta asi o %1$s
+cards_state_soon	ďalšia karta každú chvíľu
+cards_state_wait	čaká
+cards_sum	Hry: %1$s · karty, ktoré ešte prídu: %2$s
+cards_sum_time	všetko hotové asi o %1$s
+cards_sum_now	získané v tomto behu: %1$s
+cards_sum_paused	pozastavené
+cards_came	Získané karty
+cards_came_none	Zatiaľ neprišla žiadna karta.
+cards_none	Žiadne otvorené zberateľské karty.
+cards_paused	Pozastavené počas zbierania zberateľských kariet
+cards_login	PC ešte nie je prihlásené do Steamu vo webovej časti. Urobíte to v časti Bezplatné balíky.
+cards_col_drops	Zostáva kariet
+pty_title	%1$s dosiahnuté!
+pty_joke_0	Prácu odviedlo PC. Zásluhy sú vaše.
+pty_joke_1	Účtu za elektrinu sa nikto neopýtal, čo si o tom myslí.
+pty_joke_2	Niekde si práve grafická karta pýta deň voľna.
+pty_line	%1$s dosiahnuté %2$s
+pty_line_old	%1$s dosiahnuté
+pty_show	Ukázať obrázok
+pty_window	Dosiahnuté ciele
+pty_hint	Každý cieľ sa oslávi raz. Obrázok zostáva na tomto zariadení, kým ho neuložíte alebo nezdieľate.
+pty_share	Zdieľať obrázok
+pty_none	Zatiaľ nepadol žiadny cieľ. Prvá oslava ešte len príde.
+pty_pic_total	Celkový herný čas na Steame
+pty_pic_days	%1$s bez prestávky
+pty_pic_games	hrané hry: %1$s
+pty_form_wide	na šírku
+pty_form_square	štvorec
+pty_form_story	na výšku
+pty_day	1 deň
+pty_days	%1$s dní
+d_chase	Kalkulačka dobiehania
+d_chase_pace	Moje hodiny denne
+d_chase_still	Ak prestanú
+d_chase_same	Ak to pôjde ako doteraz
+d_chase_nonstop	Ak to beží 24/7
+d_chase_passed	už predbehnuté
+d_chase_keeps	nikdy, odstup zostáva
+d_chase_grows	nikdy, odstup rastie
+d_chase_unknown	tempo neznáme
+d_cost	Náklady na elektrinu
+d_cost_today	Dnes
+d_cost_week	Posledných 7 dní
+d_cost_month	Tento mesiac
+d_cost_year	Tento rok
+d_cost_all	Všetko zaznamenané
+d_cost_estimate	Odhad pri %1$s W a %2$s za kWh.
+d_cost_typical	Toto sú bežné hodnoty, nie vaše. Zadajte vlastné v nastaveniach.
+d_cost_since	Zaznamenané od %1$s.
+d_cost_none	Zatiaľ nie je zaznamenaný žiadny čas behu.
+d_cost_around	Dňom i nocou by to bolo asi %1$s za 30 dní.
+d_cost_thousand	1 000 herných hodín stojí asi %1$s.
+d_cost_extra	Kým by PC bolo aj tak zapnuté, počíta sa len %1$s W.
+wg_title	Widget na plochu
+wg_hint	Ukazuje na ploche, čo vaše PC robí, bez otvárania aplikácie. Môžete tam aj podržať voľné miesto, ťuknúť na Widgety a nájsť SIA Remote.
+wg_add	Pridať widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Všetko na jeden pohľad
+wg_main	Hlavné PC
+wg_button	Tlačidlo na spustenie a zastavenie
+wg_button_ach	Widget vie achievementy len zastaviť. Spúšťanie zostáva v aplikácii, lebo tá sa najprv opýta.
+wg_clear	Priehľadnosť
+wg_size	Veľkosť textu
+wg_games	Najviac hier
+wg_order	Poradie hier
+wg_order_soon	Najprv takmer hotové
+wg_order_far	Najprv najmenší postup
+wg_order_pc	Ako na PC
+wg_value	Číslo vedľa každej hry
+wg_value_share	Percentá
+wg_value_hours	Hodiny a cieľ
+wg_value_left	Zostávajúce hodiny
+wg_fill	Obaly sa plnia podľa postupu
+wg_name	Názov PC
+wg_time	Čas čísel
+wg_refresh	Tlačidlo na obnovenie
+wg_now	Obnoviť teraz
+wg_tap	Ťuknutie otvorí
+wg_tap_page	Príslušnú stránku
+wg_tap_home	Úvodnú stránku
+wg_every	Načítať nové čísla
+wg_every_hint	Android to môže trochu posunúť, aby šetril batériu. Ak máte zapnuté okamžité hlásenia, udržiavajú widget aktuálny aj tie.
+wg_never	Len ťuknutím
+wg_spare	Pauza pri slabej batérii
+wg_off	PC je nedostupné
+wg_as_of	Stav k %1$s
+wg_loading	Načítava sa …
+wi_closed	Žiadny prístup k údajom aplikácie. Ťuknutím zistíte prečo.
+wi_like_app	Ako aplikácia
+wi_spare	Pauza v režime nízkej spotreby
+wi_how	Podržte voľné miesto na ploche, ťuknite na Upraviť, potom na Pridať widget a nájdite SIA Remote. Neskôr widget podržte a zvoľte Upraviť widget: každý widget má vlastné nastavenia.
+wi_buttons	Tlačidlá fungujú bez otvorenia aplikácie. Widget vie achievementy len zastaviť; spúšťanie zostáva v aplikácii, lebo tá sa najprv opýta.
+wi_every_hint	Widget sa pýta vášho PC sám, každých 30 minút, ak nezvolíte inak. O presnej chvíli rozhoduje iOS. Kým je aplikácia otvorená, odovzdáva mu svoje čísla.
+wi_ready	Pripravené
+wi_unsure	Môže zostať prázdny
+ch_title	Messenger
+ch_hint	Píšte z PC do telefónov a späť, jednotlivo alebo v skupine. Nikto to nepotrebuje. Aj tak je to tu.
+ch_empty	Zatiaľ niet komu písať. Spárujte telefón a raz v ňom otvorte messenger.
+ch_no_msgs	Zatiaľ tu nič nie je. Povedzte niečo historické.
+ch_input	Správa
+ch_send	Odoslať
+ch_secret	Prísne tajné
+ch_covered	Prísne tajné. Ťuknutím prečítate.
+ch_burn	Sebazničenie
+ch_burn_0	Nikdy
+ch_burn_10	10 sekúnd
+ch_burn_60	1 minúta
+ch_burn_3600	1 hodina
+ch_burn_86400	1 deň
+ch_day_7	7 dní
+ch_day_14	14 dní
+ch_day_30	30 dní
+ch_day_90	90 dní
+ch_day_365	1 rok
+ch_waiting	Čaká
+ch_sent	Odoslané
+ch_failed	Nedoručené
+ch_read	Prečítané
+ch_group_new	Nová skupina
+ch_group_name	Názov skupiny
+ch_group_edit	Upraviť skupinu
+ch_group_left	V tejto skupine už nie ste.
+ch_group_owner	Skupinu môže meniť len zariadenie, ktoré ju vytvorilo, alebo také, ktoré má rovnaké nastavenia.
+ch_delete_chat	Zmazať chat
+ch_delete_chat_ask	Zmazať tento chat na tomto zariadení? Ostatní si svoj ponechajú. Skupinu tým opustíte.
+ch_delete_msg	Zmazať správu
+ch_delete_msg_ask	Zmazať túto správu? Vaša vlastná zmizne aj z ostatných zariadení.
+ch_copy	Kopírovať
+ch_you	Vy
+ch_gone	Toto zariadenie už nie je spárované. Chat si stále môžete prečítať.
+ch_no_rights	PC nedovoľuje tomuto telefónu písať.
+ch_number	Bezpečnostné číslo
+ch_number_hint	Porovnajte tieto číslice na oboch zariadeniach. Ak sú rovnaké, nikto medzi vami nesedí.
+ch_number_same	Čísla sú rovnaké
+ch_unchecked	Šifrované, číslo ešte neporovnané
+ch_checked	Šifrované a porovnané
+ch_key_new	%1$s ukazuje nový kľúč. Po preinštalovaní je to normálne, inak podozrivé. Kým nebudete súhlasiť, nič sa neodošle.
+ch_key_accept	Prijať nový kľúč
+ch_safe	Čo je chránené
+ch_safe_1	Každá správa sa zapečatí na odosielajúcom zariadení a otvorí sa až na prijímajúcich (HPKE s X25519 a AES-256, podpísané Ed25519). Nevie ju prečítať Cloudflare, ani PC uprostred, keď si píšu dva telefóny.
+ch_safe_2	PC vidí, kto komu a kedy píše a približne koľko. Cloudflare vidí len to, že niečo prechádza.
+ch_safe_3	Kľúče na listy sa pravidelne vymieňajú a zahadzujú. Čo niekto zaznamená dnes, sa o pár týždňov už nedá otvoriť, ani s ukradnutým zariadením.
+ch_safe_4	Nechránené: odomknuté alebo napadnuté zariadenie, snímky obrazovky, niekto, kto vám pozerá cez plece. Kým neporovnáte bezpečnostné číslo, prvému kľúču sa verí na slovo. Budúce kvantové počítače by zaznamenané listy mohli otvoriť.
+ch_safe_5	Tento messenger nepreveril žiadny odborník zvonku. Na skutočné odpaľovacie kódy, prosím, naďalej používajte červený telefón.
+ch_off_pc	Messenger je na PC vypnutý.
+ch_missing	PC messenger neponúka. Potrebuje verziu 2.5.8 alebo novšiu, šifrované spojenie a messenger zapnutý v nastaveniach.
+ch_note_one	Nová správa
+ch_note_from	Nová správa, odosielateľ: %1$s
+ch_note_many	Nové správy: %1$s
+ch_wipe	Zničiť všetky správy
+ch_wipe_ask	Zmazať všetky správy na tomto zariadení? Cesty späť niet, ani pre špiónov.
+ch_earlier	Staršie správy
+chat_note	Upozornenie na nové správy
+chat_note_off	Žiadne
+chat_note_some	Len že nejaká prišla
+chat_note_name	Kto písal
+chat_note_full	Aj text
+chat_receipts	Ukazovať ostatným, čo som si prečítal
+chat_secret	Zakrývať nové správy (prísne tajné)
+chat_burn	Nové správy sa po prečítaní zničia samy
+chat_key_days	Nový kľúč na listy po
+chat_keep_days	Mazať správy na tomto zariadení po
+ch_sync	Rovnaké nastavenia na všetkých zariadeniach
+ch_sync_hint	Zmeňte nastavenie tu a zmení sa aj na ostatných, v messengeri aj vo všetkom, čo vyberiete nižšie. Vzhľad, farby, prihlásenia a priečinky zostávajú vždy na danom zariadení. Medzi vaším PC a jeho telefónmi je to zapnuté od začiatku (odporúčané); každé iné zariadenie sa vás raz opýta. Na začiatku platia nastavenia zariadenia, na ktorom to zapnete. Všade treba verziu 2.9.7.
+ch_sync_ask	„%1$s“ chce rovnaké nastavenia na všetkých zariadeniach. Zapojiť toto zariadenie? Nastavenia sa tu môžu zmeniť, vzhľad nie.
+ch_sync_new	Tento telefón má teraz rovnaké nastavenia ako vaše PC. Vzhľad a farby tu zostávajú.
+ch_sync_ok	Dobre, nechať
+ch_sync_undo	Vrátiť späť a nezapojiť sa
+chat_sync_pick	Vybrať, čo sa zdieľa
+chat_sync_pick_sub	A pozrieť sa, ktoré zariadenia sú zapojené
+ch_sync_yes	Zapojiť sa
+ch_sync_no	Nie, ďakujem
+ch_sync_in	Je zapojené
+ch_sync_wait	Čaká na váš súhlas na tom zariadení
+ch_sync_out	Nie je zapojené
+ch_sync_invite	Opýtať sa
+chat_sync_what	Zdieľané z messengera
+chat_sync_more	Zdieľané z ostatných nastavení
+ch_sync_more	Okrem messengera môžu byť teraz všade rovnaké aj ostatné nastavenia, napríklad pre zoznam zmien a aktualizácie. Ak ich už zdieľa iné zariadenie, platia tu jeho nastavenia.
+ch_sync_more_yes	Zahrnúť ostatné nastavenia
+ch_sync_need	Ide to cez messenger. Otvorte PC, ktoré má messenger zapnutý.
+ch_sync_groups	Meniť skupiny z každého zariadenia
+ch_sync_sent	Zmena ide do „%1$s“, kde skupina vznikla, a platí, len čo ju to zariadenie dostane.
+ch_safe_6	S rovnakými nastaveniami na všetkých zariadeniach si zapojené zariadenia navzájom povedia svoje nastavenia, zapečatené ako každá správa. Nikto sa nezapojí bez súhlasu priamo na zariadení. Kto je zapojený, môže meniť nastavenia aj ostatným, napríklad kedy sa mažú staré správy.
+ch_day_1	1 deň
+ch_shut	Kľúčenka teraz nevydá kľúč k vašim četom. Odomknite iPhone a otvorte aplikáciu znova. Nič sa nestratilo.
+chat_shots	Žiadne snímky obrazovky četov
+chat_shade	Zakryť čety v prepínači aplikácií
+net_ask	Android sa pýta, kým aplikácia smie na zariadenia vo vašej domácej sieti. Bez tohto povolenia aplikácia doma vaše PC nenájde.
+net_state_offline	Bez internetu už %s. Hry bežia ďalej.
+net_good	PC bolo offline, ale všetko je v poriadku
+net_good_sub	Hry si to ani nevšimli.
+net_partly	PC bolo offline a Steamu niečo ušlo
+net_partly_sub	Steam žmurkol. Aplikácia nie.
+net_unsure	PC bolo offline a Steam o tom mlčí
+net_unsure_sub	Nie všetko sa dalo overiť.
+net_off_for	Offline %s
+net_li_games	Hry, ktoré bežali ďalej: %s
+net_li_time_ok	Herný čas do Steamu dorazil
+net_li_time_wait	Herný čas Steam ešte nenahlásil, hry: %s
+net_li_time_missing	Herný čas, ktorý nedorazil, minúty: %s
+net_li_time_unsure	Herný čas sa nedá overiť, hry: %s
+net_li_time_short	Príliš krátke na zmeranie herného času
+net_li_time_nokey	Herný čas neoverený: chýba kľúč Steam Web API
+net_li_ach_ok	Achievementy, ktoré dorazili: %s
+net_li_ach_wait	Achievementy, ktoré sú ešte na ceste: %s
+net_li_ach_missing	Achievementy, ktoré nedorazili: %s
+net_li_ach_unsure	Achievementy, ktoré sa nedajú overiť: %s
+net_li_catch_up	Aplikácia dobehne, čo chýba
+net_li_free	Bezplatné balíky počkali a pokračujú
+net_close	V poriadku
+net_checking	PC bolo offline. Porovnáva sa so Steamom …
+net_title	Výpadok internetu
+net_group	Internet a IP adresy
+net_read	Označiť ako prečítané
+net_hist	Doterajšie výpadky
+net_hist_none	Zatiaľ nie je zapísaný žiadny výpadok.
+net_hist_count	Výpadky
+net_hist_total	Offline spolu
+net_hist_long	Najdlhší
+net_hist_off	PC momentálne nič nezapisuje. Prepínač je v nastaveniach programu na PC v časti Vyrovnávacia pamäť.
+net_hist_all	Ukázať všetky
+net_res_good	všetko dorazilo
+net_res_partly	niečo chýbalo
+net_res_unsure	nedalo sa overiť
+net_res_checking	ešte sa porovnáva
+net_ip_title	IP adresy
+net_ip_pc	PC
+net_ip_phone	Tento telefón
+net_ip_wifi	Wi-Fi
+net_ip_lan	Sieťový kábel
+net_ip_home	Domáca sieť
+net_ip_mobile	Mobilné dáta
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Iný adaptér
+net_ip_public	Na internete
+net_ip_hint	„Na internete“ je adresa, ktorú vidia webové stránky. S VPN patrí serveru VPN, nie vášmu pripojeniu. Ostatné adresy existujú len vo vašej sieti. Ťuknutím adresu skopírujete.
+net_ip_none	nenájdené
+net_ip_copied	Adresa skopírovaná
+net_ip_ask	Zistiť adresu na internete (pýta sa Cloudflare)
+net_ip_share	Ukazovať adresy tohto telefónu na PC
+net_old_pc	Program na PC na to potrebuje v2.8.5 alebo novšiu.
+pf_title	Stratené 100 %%
+pf_hint	Vývojár pridá achievementy do hry, ktorú ste dávno dokončili, a hra potichu klesne pod 100 %%. Program si pamätá vaše dokonalé hry, porovnáva ich so Steamom a povie vám, keď sa to stane. S kľúčom Web API sa pýta priamo Steamu; bez neho číta len súbory klienta Steam na tomto PC, takže niektoré zmeny sa ukážu neskoro.
+pf_sum	Na 100 %%: %1$s, stratené: %2$s
+pf_none	Žiadna hra neprišla o svojich 100 %%. Vývojári sa správajú slušne.
+pf_never	Ešte nepozreté. Prvý pohľad si len zapíše, čo je dnes na 100 %%; všetko potom sa ohlási.
+pf_look	Pozrieť sa teraz
+pf_looking	Pýtame sa Steamu na vaše dokonalé hry …
+pf_net	Steam neodpovedal. Neskôr sa to skúsi znova.
+pf_hidden	Steam neukazuje vôbec žiadne odomknuté achievementy. Je profil súkromný? Nič sa nezmenilo.
+pf_unlock	Znova odomknúť
+pf_ask	Odovzdať režimu achievementov: %1$s. Chýbajúce achievementy na Steame skutočne odomkne, hneď, ak beží, inak pri najbližšom spustení.
+pf_what_new	Nové achievementy
+pf_what_gone	Vynulované
+pf_what_old	Otvorené ešte pred sledovaním
+pf_state_back	Znova 100 %% od %1$s
+pf_state_free	V režime achievementov
+pf_state_wait	Čaká do %1$s
+pf_state_hand	Čaká na vás
+pf_checked	Naposledy pozreté: %1$s
+pf_mute	Žiadne správy o tejto hre
+pf_unmute	Zasa hlásiť správy o tejto hre
+pf_muted	stlmené
+hide_title	Skryté hry
+hide_btn	Skryť hru
+hide_back	Znova ukázať
+hide_back_all	Znova ukázať všetky
+hide_none	Žiadna hra nie je skrytá.
+hide_count	Skryté: %1$d
+hide_hint	Tieto hry v zoznamoch chýbajú. Idlujú a počítajú sa ďalej, ak nastavenia vášho PC nehovoria inak.
+nw_title	Novinky o vašich hrách
+nw_game	Novinky o tejto hre
+nw_look	Pozrieť sa teraz
+nw_read_all	Označiť všetko ako prečítané
+nw_unread	Len neprečítané
+nw_stars	Len hry s hviezdičkou
+nw_all	Všetko
+nw_patch	Poznámky k aktualizácii
+nw_news	Novinky
+nw_press	Tlač
+nw_web	Otvoriť na Steame
+nw_star	Dať tejto hre hviezdičku
+nw_unstar	Odobrať hviezdičku
+nw_mark_read	Označiť ako prečítané
+nw_mark_unread	Označiť ako neprečítané
+nw_sum	Príspevky: %1$s, neprečítané: %2$s
+nw_progress	Hry, na ktoré sme sa už opýtali: %1$s z %2$s
+nw_reading	Pýtame sa Steamu: %1$s z %2$s …
+nw_empty	Zatiaľ tu nič nie je. Veľká knižnica potrebuje deň či dva, kým sa na každú hru raz opýtame. „Pozrieť sa teraz“ začne hrami, ktoré hráte.
+nw_none	Steam nemá k tejto hre žiadne novinky.
+nw_loading	Načítava sa text …
+nw_no_text	K tomuto príspevku tu nie je text. Ukáže ho stránka na Steame.
+nw_cut	Príspevok je dlhší. Zvyšok je na Steame.
+nw_err_net	Steam je nedostupný, skúsime to neskôr
+nw_err_busy	Steam teraz neodpovedá, program chvíľu počká
+nw_err_changed	Steam odpovedá inak, než sa čakalo
+sp_sale	Predaj inventára
+sp_state	ponúknuté: %1$s z %2$s
+sp_next	ďalší o %1$s
+sp_rest	prestávka, pokračuje sa o %1$s
+sp_full	čaká sa na vás: %1$s ponúk na potvrdenie v aplikácii Steam, pokračuje sa pod %2$s
+sp_held	pozastavené
+sp_left	zostáva asi %1$s
+sp_hold	Pozastaviť
+sp_go_on	Pokračovať
+sp_every	jeden každých %1$s s
+sp_title	Rýchlosť
+iv_title	Neviditeľnosť pre priateľov
+iv_show	Ukázať ma teraz
+iv_hide	Znova ma skryť
+iv_unsure	(Steam to nepotvrdil.)
+iv_st_idle	Pripravené: váš stav sa zmení, hneď ako sa niečo idluje.
+iv_st_busy	Váš stav sa mení …
+iv_st_hidden	Skryté pred vašimi priateľmi. Stav na Steame: %1$s.
+iv_st_back	Starý sa vráti o %1$s s.
+iv_st_skip	Ste viditeľní, kým sa tento beh neskončí. Potom vás to znova skryje.
+iv_why_unknown	Steam neprezrádza váš súčasný stav, preto sa nič neskrylo: nikto by ho nevedel vrátiť. Vyberte pre čas potom pevný stav.
+iv_why_refused	Steam stav neprijal. Priatelia môžu hry vidieť.
+iv_why_open	Steam nebol dostupný na zmenu vášho stavu. Priatelia môžu hry vidieť.
+iv_why_stuck	Váš stav na Steame sa nepodarilo vrátiť. Zvoľte, prosím, %1$s v zozname priateľov sami.
+iv_s_invisible	Neviditeľné
+iv_s_offline	Offline
+iv_s_online	Online
+iv_s_away	Preč
+iv_s_busy	Nerušiť
+pay_title	Zaplatené ceny
+pay_hint	Číta zo Steamu vašu vlastnú históriu nákupov, aby cena za hodinu počítala s tým, čo ste naozaj zaplatili. Potrebuje webové prihlásenie (sessionid a steamLoginSecure). Program len číta: nikdy nič nekúpi ani nevráti a zoznam zostáva na tomto PC.
+pay_never	História nákupov sa ešte nečítala.
+pay_look	Prečítať históriu nákupov
+pay_looking	Číta sa história nákupov …
+pay_sum	Minuté: %1$s · cena známa pri hrách: %2$s
+pay_refunded	Vrátené: %1$s
+pay_per_hour	%1$s za odohranú hodinu
+pay_unknown	Názvy nepriradené k hre: %1$s
+pay_err_login	Steam nepoznáva webové prihlásenie. Prihláste sa, prosím, znova v Nastaveniach (sessionid a steamLoginSecure).
+pay_err_page	Stránka Steamu vyzerá inak, než sa čakalo. Doteraz prečítané nákupy zostávajú.
+pay_err_net	Steam neodpovedal. Program to neskôr skúsi znova.
+pay_err_other	Webové prihlásenie patrí inému účtu Steam než táto knižnica.
+pay_refundable	Dá sa vrátiť
+pay_state_until	Vrátenie do %1$s
+pay_state_back	Vrátené
+pay_state_unknown	Hra sa nenašla
+pay_state_none	Nie je to moja hra
+pay_state_extra	Doplnok k %1$s
+pay_kind_gift	Darček pre niekoho
+pay_kind_ingame	Kúpené v hre
+pay_checked	Naposledy pozreté: %1$s
+pay_phone	Čo ste kúpili a koľko to stálo, potom ide z tohto PC do tých telefónov, len šifrovaným spojením. Platobné údaje sa nečítajú ani neposielajú.
+cw_title	Strážca kariet
+cw_next	Ďalší pohľad: %1$s
+cw_soon	Prvý pohľad príde o pár minút.
+cw_none_new	Od posledného pohľadu žiadne nové zberateľské karty.
+cw_why_play	Spustí sa, len čo skončí herný čas a achievementy.
+cw_why_schedule	Čaká na časový plán.
+cw_why_refund	Čaká: tieto hry sa ešte dajú vrátiť.
+cw_why_few	Čaká, kým bude otvorených kariet: %1$s.
+cw_why_stopped	Zastavené ručne: tieto hry odpočívajú, kým nepribudnú ďalšie karty alebo ich nespustíte sami.
+cw_checked	Naposledy pozreté: %1$s
+cw_off	Vypnuté. Zapnúť sa dá v nastaveniach na PC, v časti zberateľské karty.
+wp_sum	hry: %1$s, v zľave: %2$s, vyhovuje: %3$s
+wp_until	do %1$s
+wp_today	Dnes: %1$s
+wp_low_ever	Najnižšia cena všetkých čias: %1$s
+wp_low_seen	Najnižšia cena od %1$s: %2$s
+wp_col_low	Najnižšia
+wp_set	Želaná cena
+wp_most	Najviac
+wp_cut	Od tejto zľavy v %%
+wp_at_low	Za najnižšiu cenu
+wp_mute	O tejto hre mi nikdy nič nehlásiť
+wp_own_hint	Stačí jedno z toho, 0 znamená, že sa to nepočíta. Hra s vlastným želaním sa už neriadi pravidlami pre všetky hry.
+wp_clear	Odobrať želanie
+wp_silent	potichu
+wp_show_all	Všetky
+wp_show_sale	V zľave
+wp_show_fits	Vyhovuje
+wp_show_own	S mojím želaním
+wp_title	Zoznam želaní a alarm zliav
+wp_look	Skontrolovať teraz
+wp_looking	načítava sa zoznam želaní a ceny …
+wp_err_net	Zoznam želaní sa nepodarilo načítať (sieť?).
+wp_err_empty	Zoznam želaní je prázdny alebo súkromný – zverejnite ho v Steam › Profil › Súkromie alebo zadajte kľúč Web API.
+wp_err_noid	SteamID64 sa nenašlo – zadajte ho v Nastaveniach.
+wp_checked	Naposledy pozreté: %1$s
+wp_phone	Zoznam prichádza z vášho PC šifrovanou linkou a telefón si z neho nič nenecháva. Nikdy sa nič nekupuje.
+sv_title	Uložené hry
+sv_off	Automatické zálohy sú vypnuté. Zapnete ich v nastaveniach na PC.
+sv_show_all	Všetky
+sv_show_auto	Automaticky
+sv_show_hand	Ručne
+sv_count	Zálohy: %1$s, z toho automatické: %2$s
+sv_files	Súbory: %1$s
+sv_none	Zatiaľ nie sú žiadne zálohy.
+sv_one	Zálohovať túto hru teraz
+sv_now	Zálohovať, čo sa zmenilo
+sv_running	Zálohujú sa uložené hry …
+sv_waits	Čaká sa, kým si niečo zahráte.
+sv_cannot	Na tomto systéme Steam neprezradí, ktorá hra beží, takže zálohy sa robia len tlačidlom.
+sv_result	Zálohované: %1$s (%2$s), bez zmeny: %3$s
+sv_problems	problémy: %1$s
+sv_tag_auto	Automaticky
+sv_tag_manual	Záloha
+sv_tag_before	Pred obnovením
+sv_err_nosteam	Priečinok Steamu sa nenašiel.
+sv_playing	Beží hra. Jej uložené hry sa zálohujú, keď dohráte.
+sv_err_failed	Zálohy sa nepodarilo prečítať alebo zapísať. Prečo, hovorí protokol na PC.
+sv_phone	Z vášho PC prichádzajú len názvy, dátumy a veľkosti, vždy šifrovanou linkou, nikdy súbor. Zálohu vraciate na samotnom PC.
+sl_title	Úroveň Steam
+sl_goal	Cieľ
+sl_goal_next	Ďalšia úroveň
+sl_goal_ten	Ďalšia celá desiatka (nová vitrína)
+sl_goal_own	Vlastná úroveň
+sl_own	Môj cieľ: úroveň
+sl_look	Opýtať sa Steamu teraz
+sl_prices	Hľadať lacnejšie sady
+sl_reading	Pýtame sa Steamu na vašu úroveň …
+sl_now	Úroveň %1$s · %2$s XP
+sl_left	Do úrovne %2$s zostáva %1$s XP
+sl_pace	+%1$s XP za %2$s dní
+sl_when	týmto tempom úroveň %1$s dňa %2$s
+sl_gives	Úroveň %1$s znamená: o %2$s miest v zozname priateľov viac než na úrovni 0, vitríny: %3$s, balíčky kariet o %4$s %% častejšie.
+sl_from	Odznaky: %1$s. %2$s XP z kariet, %3$s XP z lesklých kariet, %4$s XP zo všetkého ostatného
+sl_rare	Váš najvzácnejší odznak: %1$s, má ho %2$s ľudí
+sl_need	Úrovne odznakov, ktoré chýbajú do úrovne %1$s: %2$s
+sl_reached	Úroveň %1$s je dosiahnutá.
+sl_plan	V zozname: %1$s, z toho bez nákupu: %2$s. Náklady: %3$s. Spolu to dá úroveň %4$s.
+sl_held	Zoznam tu končí kvôli vášmu limitu výdavkov.
+sl_opened	Sady, ktorých stránka na Steame bola otvorená: %1$s. Pred ďalším nákupom sa prečítajú znova, aby sa nič nekúpilo dvakrát.
+sl_unknown	Sady bez známej ceny: %1$s. Niektorá z nich môže byť lacnejšia.
+sl_first	Vaše karty sa ešte nečítali. Urobí to „Hľadať lacnejšie sady“.
+sl_login	Cesta s kartami potrebuje na PC vaše prihlásenie na stránke Steamu (karta Bezplatné balíky).
+sl_free	netreba nič kupovať, vyrobte ho na Steame
+sl_old	cena je stará
+sl_ask	Zatiaľ nie sú známe žiadne ceny. Zistí ich „Hľadať lacnejšie sady“.
+sl_none	Práve nie je žiadny odznak, ktorému by chýbali len karty. Hotové odznaky (najvyššia úroveň, väčšinou 5) už ďalej nemôžu. Novú cestu otvorí nová hra so zberateľskými kartami.
+sl_out_dear	Drahšie než váš limit na jednu úroveň odznaku: %1$s.
+sl_out_drops	Vynechané, lebo z týchto hier ešte padajú karty zadarmo: %1$s. Najprv nazbierajte tie alebo v nastaveniach vypnite „Vynechať hry, z ktorých karty ešte padajú zadarmo“.
+sl_out_foil	Lesklé odznaky, v nastaveniach vypnuté: %1$s.
+sl_out_level	Ukončené vaším vlastným limitom úrovne odznaku v nastaveniach: %1$s.
+sl_out_sale	Ich kariet nie je práve na predaj dosť: %1$s. Pozrite sa neskôr znova.
+sl_out_skipped	Vynechané vami: %1$s.
+sl_err_noid	Nie je známe, komu tento účet Steam patrí. Zadajte svoje SteamID64 (Nastavenia → Účet).
+sl_err_key	Steam kľúč Web API neprijíma.
+sl_err_net	Steam neodpovedal. Program to neskôr skúsi znova.
+sl_err_private	Steam pre tento účet neukazuje žiadne odznaky. Profil musí byť verejný.
+sl_err_nokey	Toto potrebuje váš kľúč Steam Web API (Nastavenia → Účet).
+ck_title	Kontrola Steamu
+ck_hint	Steam niekedy bez slova prestavia svoje stránky a potom niečo v tomto programe zostane prázdne. Kontrola položí Steamu každú otázku, ktorú program kedy kladie, a povie, ktorá odpoveď sa zmenila. Len číta: nič sa nekupuje, nepredáva ani nevyzdvihuje.
+ck_look	Skontrolovať teraz
+ck_copy	Kopírovať správu
+ck_running	Pýtame sa Steamu …
+ck_step	Otázka %1$s z %2$s: %3$s
+ck_sum_good	Odpovede podľa očakávania: %1$s z %2$s
+ck_sum_changed	iné: %1$s
+ck_sum_trouble	bez použiteľnej odpovede: %1$s
+ck_sum_skipped	neopýtané: %1$s
+ck_col_uses	Čo to potrebuje
+ck_col_good	Naposledy v poriadku
+ck_slow_tag	pomalé
+ck_s_new	Ešte sa nepýtalo
+ck_p_price	Ceny v obchode
+ck_p_search	Hľadanie bezplatných hier
+ck_p_market	Ceny na trhu
+ck_p_library	Vaše hry a ich hodiny
+ck_p_level	Vaša úroveň a odznaky
+ck_p_friends	Váš zoznam priateľov
+ck_p_history	Vaša história nákupov
+ck_p_badges	Vaša stránka odznakov s kartami
+ck_s_ok	Podľa očakávania
+ck_s_changed	Steam odpovedá inak
+ck_s_down	Steam má poruchu
+ck_w_changed	Steam pravdepodobne niečo prestaval. Čo túto odpoveď potrebuje, môže zostať prázdne až do aktualizácie programu. Skopírovaná správa pomôže s opravou.
+ck_w_down	Chyba je na strane Steamu. Najmä v utorok Steam robí údržbu serverov.
+ck_g_public	Otvorené pre každého
+ck_g_key	S vaším kľúčom Web API
+ck_g_login	S vaším prihlásením na stránke Steamu
+ck_at	Naposledy pozreté: %1$s
+ck_phone	Stránka ukazuje len to, ktoré odpovede sú podľa očakávania, nikdy nie to, čo v nich je.
+sh_title	Snímky obrazovky
+sh_off	Automatické kopírovanie je vypnuté. Zapnete ho v nastaveniach na PC.
+sh_show_all	Všetky
+sh_show_open	Ešte neskopírované
+sh_show_saved	Skopírované
+sh_count	V Steame: %1$s, skopírované: %2$s
+sh_kept	V Steame zmazané, ale ako kópia stále tu: %1$s
+sh_none	Zatiaľ nie sú žiadne snímky obrazovky. V hre ju Steam urobí klávesom F12.
+sh_now	Kopírovať nové obrázky teraz
+sh_running	Kopírujú sa snímky obrazovky …
+sh_result	Skopírované: %1$s (%2$s)
+sh_problems	problémy: %1$s
+sh_sum	Snímky obrazovky v Steame: %1$s, skopírované: %2$s
+sh_err_nosteam	Priečinok Steamu sa nenašiel.
+sh_err_account	Nie je jasné, ktorému účtu Steam obrázky patria. Zadajte, prosím, svoje SteamID v nastaveniach.
+sh_on	Vaše PC kopíruje nové snímky obrazovky samo.
+sh_err_full	Disk pre kópie je takmer plný, preto sa nič ďalšie nekopíruje.
+sh_err_failed	Snímky obrazovky sa nepodarilo skopírovať. Prečo, hovorí protokol na PC.
+sh_phone	Z vášho PC prichádzajú len názvy, počty, dátumy a veľkosti. Malé obrázky sa dajú povoliť na PC, v časti „Ovládanie z telefónu“.
+sh_phone_pics	Z vášho PC prichádzajú len malé obrázky, šifrovanou linkou, a tento telefón si ich neukladá. Veľké zostávajú na PC.
+sh_no_pics	Vaše PC si obrázky necháva pre seba. Malé môžete povoliť tam, v časti „Ovládanie z telefónu“.
+rm_title	Uvoľniť miesto
+rm_look	Pozrieť sa teraz
+rm_reading	Čítajú sa nainštalované hry …
+rm_all_drives	Všetky disky
+rm_drive	%1$s: voľných %2$s z %3$s
+rm_need	do %2$s chýba %1$s
+rm_fine	nič nemusí preč, voľných má byť %1$s
+rm_left	zvyšky: %1$s
+rm_picks	označené hry: %1$s (%2$s)
+rm_short	to je stále o %1$s málo
+rm_pick	Mohla by preč
+rm_never	Nikdy nenavrhovať
+rm_again	Zasa navrhovať
+rm_played	Naposledy naozaj hrané
+rm_hours	Vlastné hodiny
+rm_backup	Záloha uložených hier
+rm_backup_none	žiadna
+rm_date_lately	za posledné 2 týždne
+rm_date_idled	nevedno, odvtedy idlované
+rm_date_none	nikdy, pokiaľ je známe
+rm_err_nosteam	Priečinok Steamu sa nenašiel.
+rm_err_stopped	Ešte sa nepozeralo.
+rm_show_picks	Návrhy
+rm_show_could	Všetko, čo by mohlo preč
+rm_show_all	Všetky nainštalované hry
+rm_keep_tool	Zostáva: Steam ju potrebuje
+rm_keep_running	Zostáva: práve beží
+rm_keep_updating	Zostáva: práve sa aktualizuje
+rm_keep_never	Zostáva: chcete to tak
+rm_keep_recent	Zostáva: nedávno hraná
+rm_keep_fresh	Zostáva: nová, ešte nevyskúšaná
+rm_keep_hours	Zostáva: veľa vlastných hodín
+rm_keep_small	Zostáva: primalá, nepomôže
+rm_on	Vaše PC stráži svoje disky.
+rm_off	Vaše PC svoje disky nestráži. Môžete to zapnúť v jeho nastaveniach.
+rm_err_failed	Disky sa nepodarilo prečítať. Prečo, hovorí protokol na PC.
+rm_phone	Vaše PC posiela názvy svojich diskov, voľné miesto a pri každej hre názov, veľkosť, vlastné hodiny, posledné hranie a zálohu uložených hier. Žiadne priečinky a tento telefón si z toho nič neukladá. Hry odinštaluje len Steam, pri PC.
+dy_title	Herný denník
+dy_look	Vypočítať skutočné hodiny nanovo
+dy_reading	Počítajú sa skutočné hodiny …
+dy_failed	Hodiny vašej knižnice tu ešte nie sú. Načítajte zoznam hier na PC a potom sa pozrite znova.
+dy_off	Denník je vypnutý, nič sa nezapisuje.
+dy_watch	V tomto systéme Steam neprezradí, ktorá hra beží, takže sa relácie nedajú zapisovať. Skutočné hodiny knižnice fungujú aj tak.
+dy_now	Práve beží: %1$s, od %2$s (%3$s)
+dy_since	Denník sa začal %1$s.
+dy_empty	V tomto čase ste sami nič nehrali.
+dy_sum	Odohrané osobne: %1$s
+dy_days	dni s hraním: %1$s
+dy_most	najdlhšia relácia: %1$s
+dy_before	rovnaké obdobie predtým: %1$s
+dy_library	Celá vaša knižnica: Steam hovorí %1$s h, z toho idlovaných %2$s h, ako skutočne odohrané zostáva %3$s h.
+dy_unknown	Idlovanie pred %1$s nie je známe a počíta sa ako hranie.
+dy_sessions	Relácie
+dy_longest	Najdlhšia relácia
+dy_last	Naposledy hrané
+dy_own	Skutočné hodiny spolu
+dy_idled	Z toho idlované
+dy_steam	Hodiny v Steame
+dy_played	Odohrané
+dy_period_today	Dnes
+dy_period_week	7 dní
+dy_period_month	30 dní
+dy_period_year	Jeden rok
+dy_period_all	Všetko
+dy_show_games	Hry
+dy_show_days	Dni
+dy_show_sessions	Relácie
+dy_show_library	Skutočné hodiny knižnice
+dy_phone	Vaše PC posiela, kedy a ako dlho ste hrali ktorú hru, a hodiny vašej knižnice. Tento telefón si z toho nič neukladá. Relácie sa dajú zmazať len na PC.
+tr_title	Vitrína trofejí
+tr_points	Najvzácnejšie achievementy celej vašej knižnice. Steam hovorí, koľko percent všetkých hráčov má každý z nich. Čím vzácnejší, tým viac bodov: 1 bod, ak ho má každý, 100 bodov pri 1 %%, 1000 bodov od 0,1 %% nižšie.
+tr_look	Opýtať sa Steamu teraz
+tr_reading	Pýtame sa Steamu …
+tr_progress	Pýtame sa Steamu: %1$s z %2$s hier
+tr_at	Stav k %1$s.
+tr_never	Steamu sa ešte nikto nepýtal.
+tr_sum	Achievementy: %1$s · body: %2$s · hry: %3$s · z toho so 100 %%: %4$s
+tr_first	do %1$s
+tr_step	%1$s až %2$s
+tr_left_out	Hry vynechané podľa možností: %1$s
+tr_empty	Zatiaľ tu nič nie je.
+tr_own	Len hry bez pomoci tohto programu
+tr_own_hint	Vynechá každú hru, v ktorej niekedy bežal režim achievementov alebo ktorú dokončil, pokiaľ si to tento program pamätá.
+tr_rare	Vzácne (do 5 %%)
+tr_rarest	Najvzácnejší
+tr_col_points	Body
+tr_show_rarest	Najvzácnejšie achievementy
+tr_show_games	Hry
+tr_show_news	Pribudli naposledy
+tr_err_nokey	Toto potrebuje váš kľúč Steam Web API (Nastavenia → Účet).
+tr_err_noid	Nie je známe, komu tento účet Steam patrí. Zadajte svoje SteamID64 (Nastavenia → Účet).
+tr_err_nogames	Knižnica ešte nebola načítaná.
+tr_err_key	Steam kľúč Web API neprijíma.
+tr_err_net	Steam neodpovedal. Program to neskôr skúsi znova.
+tr_err_limit	Steam má otázok zatiaľ dosť. Pokračovať sa dá o 15 minút.
+tr_err_changed	Steam odpovedá, ale už nehovorí, aké vzácne sú achievementy.
+tr_err_private	Steam neukazuje žiadne achievementy. Nastavte v súkromí Steamu „Podrobnosti o hrách“ na Verejné.
+tr_phone	Vaše PC sa pýta Steamu a posiela zoznam. Tento telefón si z neho nič neukladá.
+pl_title	Hromada hanby
+pl_look	Prepočítať nanovo
+pl_reading	Hromada sa počíta …
+pl_failed	Hodiny vašej knižnice tu ešte nie sú. Načítajte zoznam hier na PC a potom sa pozrite znova.
+pl_empty	Hromada je prázdna. Buď máte hotovo, alebo nepočítate poctivo.
+pl_sum	Hry na hromade: %1$s, zostávajúci čas: %2$s
+pl_unknown	bez známeho času: %1$s
+pl_pace	pri %1$s h týždenne to potrvá %2$s
+pl_never	vaším súčasným tempom: nikdy
+pl_trend	od %1$s: %2$s hier
+pl_share	Dokončené: %1$s %%
+pl_no_times	Zatiaľ nie sú známe žiadne časy prejdenia. Zadajte v nastaveniach knižnice bezplatný kľúč IGDB alebo kliknite na hru pravým tlačidlom a jej čas napíšte sami.
+pl_order	Poradie: %1$s. Dá sa zmeniť v nastaveniach.
+pl_own	Vlastné hodiny
+pl_need	Čas prejdenia
+pl_left	Zostávajúci čas
+pl_played	Naposledy naozaj hrané
+pl_mark	Nastaviť stav …
+pl_date_lately	za posledné 2 týždne
+pl_date_idled	nevedno, odvtedy idlované
+pl_date_none	nikdy, pokiaľ je známe
+pl_order_near	Najprv tie najďalej rozohrané
+pl_order_short	Najprv tie s najmenším zvyškom času
+pl_order_old	Najprv tie, čo čakajú najdlhšie
+pl_order_long	Najprv tie s najväčším zvyškom času
+pl_show_next	Čo dohrať ako ďalšie
+pl_show_all	Všetky hry
+pl_state_new	Nedotknuté
+pl_state_going	Práve hrám
+pl_state_stalled	Ostali ležať
+pl_state_done	Dohrané
+pl_state_full	Zvládnuté
+pl_state_dropped	Vzdané
+pl_state_endless	Nikdy nekončí
+pl_state_auto	Určiť automaticky
+pl_phone	Vaše PC posiela, ktorých hier ste sa nikdy nedotkli alebo ste ich nedohrali a ako dlho by trvali. Tento telefón si z toho nič neukladá.
+dn_title	Sťahovanie v Steame
+dn_look	Pozrieť sa teraz
+dn_failed	Súbory sťahovania Steamu sa nepodarilo prečítať.
+dn_none	Všetko je aktuálne, Steam nemá čo sťahovať.
+dn_open	Otvorené: %1$s
+dn_of	%1$s z %2$s
+dn_left	ešte %1$s
+dn_off	Na sťahovanie nikto nedohliada; v nastaveniach je to vypnuté.
+dn_wait	Uvoľňuje miesto sťahovaniu v Steame
+dn_way_on	Idlovanie uvoľňuje miesto.
+dn_way_until	Najneskôr do %1$s.
+dn_way_now	Uvoľniť miesto teraz
+dn_way_stop	Idlovať ďalej
+dn_held_now	Steam čaká, lebo niečo beží.
+dn_rule_yes	Steam smie sťahovať, kým beží hra.
+dn_rule_no	Steam nesťahuje, kým beží hra. Povoliť to môžete v Steame v Nastavenia, Sťahovanie.
+dn_rule_hours	Aktualizácie len od %1$s do %2$s.
+dn_rule_limit	V Steame obmedzené na %1$s.
+dn_done_sum	Dokončené: %1$s · spolu %2$s · najväčšie: %3$s (%4$s)
+dn_done_none	Odkedy sa tento zoznam začal, ešte sa nič nedokončilo.
+dn_state_running	Sťahuje sa
+dn_state_unpacking	Inštaluje sa
+dn_state_held	Zadržané: niečo beží
+dn_state_waiting	Čaká
+dn_state_paused	Pozastavené v Steame
+dn_planned	Steam naplánoval na %1$s
+dn_install	Nové
+dn_update	Aktualizácia
+dn_phone	Vaše PC posiela názvy a veľkosti toho, čo Steam sťahuje a už stiahol. Tento telefón si z toho nič neukladá.
+go_title	Už sa nepredávajú
+go_hint	Vaše hry, ktoré zmizli z obchodu Steam. Zostávajú vám a môžete ich hrať ďalej, ale nikto iný si ich tam už nekúpi. Steam neuvádza, kedy sa to stalo, preto je dátumom deň, keď si to všimol tento program.
+go_look	Opýtať sa Steamu teraz
+go_reading	Pýtame sa Steamu …
+go_progress	Pýtame sa Steamu: %1$s z %2$s hier
+go_at	Stav k %1$s.
+go_never	Steamu sa ešte nikto nepýtal.
+go_empty	Zatiaľ tu nič nie je.
+go_sum	Už nie je na predaj: %1$s z %2$s hier.
+go_waiting	Práve chýba, rozhodne druhý pohľad: %1$s.
+go_since	Odkedy
+go_before	pred %1$s
+go_wish	na vašom zozname želaní
+go_show_all	Všetky
+go_show_news	Nedávno spozorované
+go_state_unsold	Už sa nepredáva
+go_state_page	Stránka v obchode zmizla
+go_state_region	Nie vo vašej krajine
+go_state_back	Znova v predaji
+go_err_nogames	Knižnica ešte nebola načítaná.
+go_err_net	Steam neodpovedal. Program to neskôr skúsi znova.
+go_err_limit	Steam má otázok zatiaľ dosť. Pokračovať sa dá o 15 minút.
+go_err_changed	Obchod Steam práve o vašich hrách takmer nič nehovorí alebo tvrdí, že väčšina z nich zmizla. To je veľmi pravdepodobne výpadok, preto sa nič nezapísalo.
+go_phone	Vaše PC sa pýta Steamu a posiela zoznam. Tento telefón si z neho nič neukladá.
+ad_title	DLC vašich hier
+ad_hint	Ukazuje, ktoré DLC vašim hrám chýbajú, koľko dnes stoja a ktoré sú v zľave. Program nikdy nič nekupuje, len otvorí stránku v obchode.
+ad_progress	Pýtame sa Steamu: %1$s z %2$s hier a DLC
+ad_sum	Chýbajúce DLC: %1$s v %2$s hrách, z toho v zľave: %3$s.
+ad_sum_cost	Všetky spolu: %1$s.
+ad_sum_save	Všetky spolu: %1$s namiesto %2$s.
+ad_unsure	Toto PC nevie, ktoré DLC vlastníte, lebo chýba zoznam licencií Steamu. Preto zoznam uvádza aj niektoré, ktoré už máte.
+ad_show_all	Všetky chýbajúce
+ad_show_sale	V zľave
+ad_show_free	Zadarmo
+ad_show_news	Nové
+ad_show_games	Hry
+ad_state_free	zadarmo
+ad_state_soon	ohlásené
+ad_state_off	nedá sa kúpiť
+ad_have	%1$s z %2$s
+ad_left	Chýba
+ad_err_changed	Obchod Steamu teraz o DLC nehovorí takmer nič. Najskôr ide len o zaškytanie, takže zostáva posledný známy zoznam.
+ln_title	Možnosti spustenia
+ln_hint	Možnosti spustenia Steamu všetkých vašich hier v jednom zozname: na čítanie, zmenu aj vrátenie. Sú len na tomto PC, takže nové PC začína bez nich. Steam ten súbor pri ukončení zapisuje sám, preto zmena čaká, kým je Steam zatvorený.
+ln_phone	Len na čítanie: možnosti spustenia môžu spustiť akýkoľvek program, preto sa menia iba na PC. Heslá a kľúče v nich sú začiernené, skryté hry zostávajú mimo.
+ln_look	Načítať znova
+ln_reading	Číta sa súbor Steamu …
+ln_at	Stav k %1$s.
+ln_never	Súbor Steamu sa ešte nečítal.
+ln_empty	V tomto zozname nie je žiadna hra.
+ln_sum	Hry s možnosťami spustenia: %1$s z %2$s
+ln_waits	Čakajúce zmeny: %1$s. Zapíšu sa, hneď ako bude Steam zatvorený.
+ln_waits_hand	Čakajúce zmeny: %1$s. Zatvorte Steam a potom stlačte „Zapísať teraz“.
+ln_will	bude: %1$s
+ln_will_none	odstráni sa
+ln_show_set	S možnosťami spustenia
+ln_show_planned	Čaká
+ln_show_odd	Vyzerá zvláštne
+ln_hint_quote	niektorá úvodzovka nie je uzavretá
+ln_hint_twice	niektoré slovo je tam dvakrát
+ln_hint_command	%%command%% chýba
+ln_hint_linux	funguje len na Linuxe
+ln_err_nosteam	Priečinok Steamu sa nenašiel.
+ln_err_noaccount	Na tomto PC sa ešte nikto neprihlásil do Steamu.
+ln_err_nofile	Súbor Steamu s možnosťami spustenia chýba alebo sa nedá prečítať.
+ln_err_changed	Súbor Steamu vyzerá inak, než sa čakalo. Zostal nedotknutý.
+ln_err_write	Súbor Steamu sa nepodarilo zapísať. Je nezmenený, zmena čaká ďalej.
+ln_err_running	Steam ešte beží. Najprv ho zatvorte, inak by zmenu prepísal.
+pn_title	Počty hráčov
+pn_hint	Koľko ľudí na celom svete hrá v tejto chvíli vaše hry. Steam vždy povie len aktuálne číslo. Čo je zvyčajné a najvyššie číslo vychádzajú z vlastných záznamov tohto programu, takže sú každým dňom lepšie.
+pn_look	Opýtať sa Steamu teraz
+pn_reading	Pýtame sa Steamu …
+pn_progress	Pýtame sa Steamu: %1$s z %2$s hier
+pn_at	Stav k %1$s.
+pn_never	Steamu sa ešte nikto nepýtal.
+pn_empty	Zatiaľ tu nič nie je.
+pn_sum	Hráčov práve teraz: %1$s v %2$s z vašich hier.
+pn_sum_empty	Hry bez jedinej duše: %1$s.
+pn_sum_alone	Hry, v ktorých je vaše PC celou komunitou: %1$s.
+pn_waiting	Ďaleko od obvyklého, rozhodne druhý pohľad: %1$s.
+pn_usual	Zvyčajne
+pn_peak	Najviac doteraz
+pn_show_all	Všetky
+pn_show_news	Nedávno spozorované
+pn_state_crowd	Plný dom
+pn_state_alive	Živá
+pn_state_tiny	Takmer nikto
+pn_state_alone	Len vy
+pn_state_empty	Nikto
+pn_state_unknown	Steam to nepočíta
+pn_state_wake	Prebúdza sa
+pn_state_fall	Zaspáva
+pn_err_nogames	Knižnica ešte nebola načítaná.
+pn_err_net	Steam neodpovedal. Program to neskôr skúsi znova.
+pn_err_limit	Steam má otázok zatiaľ dosť. Pokračovať sa dá o 15 minút.
+pn_err_changed	Steam odpovedal tak, že tomu tento program nerozumie. Neskôr to skúsi znova.
+pn_phone	Vaše PC sa pýta Steamu a posiela zoznam. Tento telefón si z neho nič neukladá.
+cf_title	Uložené hry v Steam Cloude
+cf_hint	Veľa hier si drží uložené hry na serveroch Steamu. Tu vidíte, ktoré to sú, koľko je súborov a aké sú veľké, aj pri hrách, ktoré nie sú nainštalované. Program ich kópie dokáže uložiť do priečinka na tomto PC. Len číta: v cloude sa nič nemení, nemaže ani nenahráva.
+cf_sum	V cloude: %1$s hier, %2$s súborov, %3$s. S aktuálnou kópiou: %4$s.
+cf_progress	Kopíruje sa: %1$s z %2$s hier. %3$s
+cf_now	Skopírovať nové súbory teraz
+cf_these	Skopírovať súbory tejto hry
+cf_copy	Kopírovať
+cf_none	zatiaľ žiadna
+cf_new	%1$s, odvtedy zmenené
+cf_show_all	Všetky hry
+cf_show_open	Bez aktuálnej kópie
+cf_show_absent	Nie je nainštalované
+cf_show_gone	Už len v mojich kópiách
+cf_err_page	Stránka Steamu vyzerá inak, než sa čakalo. Nič sa nezmenilo.
+cf_err_failed	Pri kopírovaní zo Steam Cloudu sa niečo pokazilo. Podrobnosti sú v protokole na PC.
+cf_phone	Telefóny vidia hry s počtom a veľkosťou súborov, nikdy nie názvy súborov ani obsah. Kópie idú vždy na PC. Skryté hry zostávajú mimo.
+jo_title	Poznámky o hrách
+jo_hint	Zapíšte si, kde ste skončili, ohodnoťte hru a uveďte, či ju už máte za sebou. Poznámky zostávajú v priečinku tohto programu a do Steamu sa nikdy neposielajú.
+jo_empty	Zatiaľ žiadne poznámky. Vyberte „Všetky“, zvoľte hru a napíšte prvú.
+jo_sum	Hry s poznámkou: %1$s
+jo_sum_rated	ohodnotené: %1$s, priemer %2$s
+jo_show_noted	S poznámkou
+jo_show_pinned	Pripnuté
+jo_show_rated	Hodnotené
+jo_show_open	Dohrané, ešte nehodnotené
+jo_text	Kde ste skončili? Čo chcete robiť ďalej?
+jo_no_rating	Bez hodnotenia
+jo_pin	Pripnúť hore
+jo_date	Vložiť dátum
+jo_clear	Zmazať poznámku a hodnotenie
+jo_letters	%1$s z %2$s znakov
+jo_show_all	Všetky
+jo_note	Poznámka
+jo_rating	Hodnotenie
+jo_at	Zmenené
+jo_state	Stav
+jo_auto	Určiť automaticky
+jo_phone	Vaše poznámky sú na vašom PC. Tento telefón ich ukazuje a žiadnu si neukladá.
+jo_failed	PC to neuložilo. Váš text je stále tu: skopírujte ho, kým poznámku znova otvoríte.
+jo_demo_1	Koniec pri moste s dvoma strážami. Ďalej: nájsť kľúč v pivnici.
+jo_demo_2	Pred bossom uložiť. Myslím to vážne.
+jo_demo_3	Dohrané. Koniec nedáva zmysel, kozy boli skvelé.
+os_title	Hry z iných obchodov
+os_hint	Ukazuje, čo vlastníte na Epicu, GOG, Amazone a inde a čo z toho máte aj na Steame alebo si to tam ešte chcete kúpiť. Číta len súbory launcherov na tomto PC: žiadne prihlásenie, žiadny internet a nič sa tam nemení.
+os_look	Prečítať teraz znova
+os_reading	Čítajú sa súbory launcherov …
+os_at	Stav k %1$s.
+os_never	Zatiaľ sa nič neprečítalo.
+os_failed	Čítanie zlyhalo. Starý zoznam zostáva.
+os_empty	Zatiaľ tu nič nie je.
+os_sum	%1$s hier z iných obchodov, z toho aj na Steame: %2$s, na vašom zozname želaní na Steame: %3$s.
+os_library	vo vašej knižnici
+os_wish	na vašom zozname želaní
+os_maybe	pravdepodobne %1$s
+os_here	Nainštalované
+os_show_all	Všetky
+os_show_steam	Aj na Steame
+os_show_wish	V zozname želaní na Steame
+os_show_only	Len v iných obchodoch
+os_show_twice	Vo viacerých iných obchodoch
+os_show_here	Nainštalované
+os_state_ok	%1$s hier
+os_state_missing	na tomto PC sa nenašiel
+os_state_broken	teraz sa nedá prečítať, %1$s hier z minula
+os_phone	Vaše PC číta súbory a posiela zoznam. Tento telefón si z neho nič neukladá.
+cp_title	Programy pre vaše hry
+cp_hint	Nahrávanie, hlasový chat, správca modov: tieto programy sa spustia, keď naozaj hráte, a po skončení sa zase zatvoria. Hry, ktoré len idlujú, sa nepočítajú. Zatvára sa vždy len to, čo sa spustilo odtiaľto.
+cp_no_watch	V tomto systéme Steam neprezradí, ktorá hra beží, takže sa nič nespúšťa samo. Programy môžete stále spúšťať ručne.
+cp_paused	Vypnuté v nastaveniach: nič sa nespúšťa samo.
+cp_more	a ďalšie: %1$s
+cp_games_but	Všetky hry okrem %1$s
+cp_games_none	Zatiaľ nie je vybraná žiadna hra
+cp_after	o %1$s s neskôr
+cp_state_running	beží
+cp_state_ready	pripravené
+cp_state_off	vypnuté
+cp_when_start	Spolu s hrou
+cp_when_stop	Po hre
+cp_end_leave	Nechať otvorené
+cp_end_close	Zatvoriť slušne
+cp_end_force	Zatvoriť, ak treba aj násilím
+cp_what_started	spustené
+cp_what_there	už bežalo
+cp_what_closed	zatvorené
+cp_what_forced	zatvorené násilím
+cp_what_stays	nechcelo sa zatvoriť
+cp_what_missing	súbor alebo priečinok sa nenašiel
+cp_what_denied	systém to nedovolí
+cp_what_admin	chce práva správcu
+cp_what_args	možnosti spustenia majú neuzavretú úvodzovku
+cp_what_broken	nespustilo sa
+cp_games_all	Všetky hry
+cp_past	História
+cp_state_waiting	čaká
+cp_state_failed	nespustilo sa
+cp_empty	Zatiaľ žiadne programy. Pridávajú sa na PC, v časti „Programy pre vaše hry“.
+cp_phone	Súbory a priečinky zostávajú na vašom PC. Tento telefón vie program zapnúť alebo vypnúť, ale nevie ho spustiť.
+mo_title	Mody z Workshopu
+mo_hint	Ktoré z vašich modov majú aktualizáciu a ktoré zmizli z Workshopu. Keď tam mod zmizne, Steam ho skôr či neskôr zmaže aj z tohto PC. Program môže predtým uložiť kópie vašich modov do priečinka. Kopíruje len to, čo Steam už stiahol, a v priečinkoch Steamu nič nemení.
+mo_sum	Na tomto PC: %1$s modov pre %2$s hier, %3$s. Zmiznuté z Workshopu: %4$s. S aktuálnou kópiou: %5$s.
+mo_progress	Kopíruje sa: %1$s z %2$s modov. %3$s
+mo_now	Kopírovať nové mody teraz
+mo_this	Kopírovať tento mod
+mo_web	Stránka Workshopu
+mo_none	Na tomto PC nie sú žiadne mody z Workshopu. Niektoré staršie hry ich majú vo vlastnom priečinku a tie program nevidí.
+mo_show_all	Všetky mody
+mo_show_gone	Zmiznuté
+mo_show_waits	Aktualizácia tu ešte nie je
+mo_show_fresh	Nedávno aktualizované
+mo_show_since	Zmenené, odkedy ste naposledy hrali
+mo_show_left	Už len v mojich kópiách
+mo_state_gone	zmizol
+mo_state_unsure	práve sa nedá nájsť
+mo_state_lost	zmizol, aj z tohto PC
+mo_state_waits	aktualizácia existuje, tu ešte nie je
+mo_state_fresh	nedávno aktualizovaný
+mo_state_unknown	ešte sme sa nepýtali
+mo_state_ok	aktuálny
+mo_state_left	už sa neodoberá
+mo_err_page	Odpoveď Steamu vyzerá inak, než sa čakalo. Nič sa nezmenilo.
+mo_err_doubt	Steam tvrdí, že všetky vaše mody zmizli naraz. To je najskôr výpadok, preto zoznam zostal, aký bol.
+mo_err_nosteam	Priečinok Steamu sa nenašiel.
+mo_err_failed	Pri kopírovaní modov sa niečo pokazilo. Podrobnosti sú v protokole na PC.
+mo_phone	Telefóny vidia mody s ich stavom a veľkosťou, nikdy priečinok tohto PC. Kópie vždy končia na PC. Skryté hry zostávajú skryté.
+road_title	Ovládanie z telefónu na cestách (bez VPN)
+road_hint	Doma hovorí aplikácia s PC priamo. Na cestách používa schránku vo vašom vlastnom účte Cloudflare; čo ňou prejde, vie prečítať len tento telefón a PC.
+road_auto	Zvoliť samo (odporúčané)
+road_home	Len priamo (domáca sieť alebo VPN)
+road_only	Len cez schránku
+road_none	Na PC ešte nenastavené: Nastavenia → „Doma aj na cestách“.
+road_ready	Tento telefón pozná cestu a môže z domu.
+road_direct	Spojené priamo.
+road_relay	Spojené cez vašu schránku.
+road_offline	Schránka odpovedá, ale PC nie. Je vypnuté alebo nemá internet.
+road_key	PC má nový párovací kód. Otvorte aplikáciu raz doma alebo PC spárujte znova.
+road_limit	Bezplatný denný limit vašej schránky je vyčerpaný. Začne sa znova o polnoci UTC.
+road_gone	Schránka zmizla alebo bola nastavená znova. Otvorte aplikáciu raz doma, potom bude poznať novú. Alebo naskenujte na PC QR kód „Doma aj na cestách“.
+ng_title	Herný večer
+ng_hint	Zaškrtnite, kto dnes večer hrá, a zoznam ukáže, čo máte všetci. Aplikácia vidí len to, čo Steam ukazuje každému, a obchodu sa pýta na hry, nikdy na ľudí.
+ng_who	Kto hrá?
+ng_groups	Uložené skupiny
+ng_save	Uložiť skupinu
+ng_save_name	Názov skupiny
+ng_forget	Zmazať skupinu
+ng_find	Hľadať priateľa
+ng_pick_one	Zaškrtnite aspoň jedného priateľa.
+ng_full	Viac priateľov naraz než %s sa nedá.
+ng_unknown	Steam neukazuje hry týchto ľudí: %s. Nepočítajú sa tu, lebo aplikácia by len hádala.
+ng_kind	Čo vie
+ng_show	Kto ju má
+ng_played	Doteraz hrané
+ng_sort	Poradie
+ng_no_max	Steam neuvádza, koľko ľudí sa do hry zmestí. Pohľad na stránku v obchode to prezradí skôr, než si ju všetci nainštalujete.
+ng_state_all	Majú ju všetci
+ng_state_share	Stačí jeden kus
+ng_lacks	Chýba: %s
+ng_free_game	zadarmo
+ng_sum	Majú všetci: %1$s. Stačí jeden kus: %2$s. Niekomu chýba: %3$s.
+ng_left	Vynechané pre limit v nastaveniach, hry: %s.
+ng_reading_store	Pýtame sa obchodu na hry: %1$s z %2$s …
+ng_reading_prices	Pýtame sa obchodu na ceny: %1$s z %2$s …
+ng_draw	Vylosovať hru
+ng_drawn	Dnes večer: %s.
+ng_copy	Kopírovať ako text
+ng_copied	Zoznam je v schránke. Vložte ho do svojho chatu.
+ng_phone	Vaše PC to číta zo Steamu, ktorý to ukazuje každému. Tento telefón si z toho nič neukladá, zostávajú len uložené skupiny a tie sú na PC.
+ng_col_hours	Hodín spolu
+ng_col_reviews	Recenzie
+ng_kind_any	Všetky hry pre viacerých hráčov
+ng_kind_online	Online
+ng_kind_coop	Spolu (kooperácia)
+ng_kind_versus	Proti sebe
+ng_kind_couch	Na jednom gauči
+ng_kind_lan	V miestnej sieti
+ng_show_any	Všetko, čo sa dá hrať
+ng_show_all	Majú ju všetci
+ng_show_share	Stačí jeden kus
+ng_show_buy	Niekomu chýba
+ng_played_any	Nové aj známe
+ng_played_new	Nová pre všetkých
+ng_played_known	Poznajú ju všetci
+ng_sort_played	Najviac spoločných hodín
+ng_sort_fresh	Najprv sotva hrané
+ng_sort_liked	Najprv najlepšie recenzie
+ng_sort_name	Podľa názvu
+ng_sort_price	Najprv najlacnejšie
+ng_me	ja
+dialect	Nárečie
+dialects	Nárečia
+dialects_hint	Trocha zábavy navyše. Program ich nikdy sám neponúka.
+d_places	Ďalšie miesta
+d_place_up	▲ %1$s od %2$s
+d_place_down	▼ %1$s od %2$s
+d_place_same	bez zmeny od %1$s
+d_place_estimated	Odhad podľa vášho miesta, vašich hodín a hráčov na vrchole. Hneď ako máte za sebou deň stúpania, počíta sa vaše skutočné stúpanie.
+d_place_measured	Vypočítané z vášho skutočného stúpania od %1$s.
+d_area_country	Krajina
+d_area_region	Región
+d_area_world	Svet
+d_rank_ladder	Steam Ladder k %1$s: pozná %2$s z vašich.
+d_ladder_ask	Opýtať sa Steam Ladder znova
+d_ladder_load	Znova načítať rebríček
+d_ladder_all	Celý rebríček
+d_ladder_state	Mená: %1$s, stav %2$s.
+d_ladder_missing	Na %1$s. miesto vám chýba ešte %2$s.
+d_ladder_gap	Odstup
+d_ladder_speed	Ich hodín denne
+d_ladder_none	Zatiaľ tu nič nie je.
+d_ladder_fresh	Steam Ladder číta vaše hodiny znova od %1$s.
+d_ladder_wait	Znova sa dá opýtať o %1$s.
+d_ladder_asking	Pýtame sa Steam Ladder …
+d_ladder_limit	Limit: %1$s z %2$s otázok za poslednú hodinu.
+d_ladder_key	Steam Ladder kľúč neprijíma. Ak ste ho tam obnovili, zadajte nový v nastaveniach.
+d_ladder_unknown	Steam Ladder tento profil nepozná. Otvorte ho raz na steamladder.com.
+d_ladder_throttled	Steam Ladder žiada o prestávku. Aplikácia to skúsi neskôr.
+d_ladder_network	Steam Ladder je teraz nedostupný.

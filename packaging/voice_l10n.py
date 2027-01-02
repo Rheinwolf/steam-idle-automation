@@ -1917,6 +1917,56 @@ Naredba
 „{0}” nije bilo razumljivo.
 Naredba za {0}
 """,
+    "sk": """
+Hlasový príkaz
+Povedzte, čo má PC urobiť
+Napríklad
+Spusti {0}
+Zastav {0}
+Zastav všetko
+Spusti herný čas
+12 hier naraz
+Ukáž {0}
+Ako dlho ešte?
+Hovoriť
+Hovoriť znova
+Alebo to napíšte
+Zachytené
+Počúvam …
+Hier naraz: {0}
+Ukázať {0}
+Tomuto nerozumiem.
+Alebo ste mysleli
+Už beží.
+Práve nebeží.
+Táto hra je vylúčená. Nespustí sa, kým ju na PC znova nepovolíte.
+Vykonať
+Spustí sa o {0} s
+Tento telefón nemá rozpoznávanie reči. Príkaz však môžete napísať.
+Nič nebolo počuť. Skúste to, prosím, znova.
+Aplikácia nesmie používať mikrofón alebo rozpoznávanie reči. Oboje môžete povoliť v nastaveniach iPhonu, alebo príkaz napíšte.
+Tlačidlo mikrofónu v prehľade
+Skôr než sa príkaz vykoná
+Vždy sa opýtať
+Počkať 3 sekundy, potom vykonať
+Opýtať sa len pri neistote
+Odomykanie achievementov sa vždy opýta, lebo sa nedá vrátiť.
+Počúvať hneď pri otvorení stránky
+Jazyk, ktorým hovoríte
+Ako aplikácia
+Ak sa dá, rozpoznávať v telefóne
+Váš hlas potom zostane v telefóne. Môže rozumieť o niečo horšie a jazyk tam treba stiahnuť.
+Počúva rozpoznávanie reči vášho telefónu. Táto aplikácia nemá prístup k mikrofónu: dostane len text a pošle ho vášmu PC.
+Rozpoznávanie reči od Apple mení váš hlas na text, v iPhone alebo u Apple. Táto aplikácia si neukladá žiadnu nahrávku a vášmu PC posiela len text.
+Aplikácia počúva, kým hovoríte príkaz pre svoje PC. Žiadnu nahrávku si neukladá.
+Váš vyslovený príkaz sa zmení na text, aby mu vaše PC rozumelo.
+Hlasový príkaz
+Povedzte alebo napíšte, čo má PC urobiť, napríklad „Spusti Portal 2“. Pred vykonaním sa opýta.
+Príkaz
+Čo má PC urobiť?
+„{0}“ nerozumiem.
+Príkaz pre {0}
+""",
 }
 
 

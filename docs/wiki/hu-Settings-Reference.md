@@ -9,7 +9,7 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 |---|---|---|
 | `api_key` | üres | Steam webes API-kulcs (nem kötelező, 32 karakter) |
 | `steam_id` | auto | a 17 számjegyű SteamID64-ed |
-| `language` | auto | a program nyelve: üres = a rendszer nyelve (különben angol), vagy ezek egyike: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr`; újraindítás után érvényes (1.4.0) |
+| `language` | auto | a program nyelve: üres = a rendszer nyelve (különben angol), vagy ezek egyike: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk`; újraindítás után érvényes (1.4.0) |
 | `language_autofetch` | be | A hiányzó nyelvek automatikus letöltése. A kiválasztott nyelv, a frissítés után elavult nyelv, és egy kérdező telefon nyelve. E nélkül csak akkor, ha te mondod. (3.6.0) |
 | `setup_show` | `first` | A beállítási segéd megjelenítése: `first` (Csak az első alkalommal), `always` (Minden indításkor), `never` (Soha). Lépésről lépésre végigmegy a legfontosabb beállításokon. Ha a program a számítógéppel együtt vagy frissítés után indul, soha nem nyílik meg magától. (2.9.1) |
 | `steam_path` | auto | Steam-mappa |
