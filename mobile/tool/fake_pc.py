@@ -24,7 +24,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, game_night, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, launch_desk, launch_options, market, mod_desk, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
+from steam_idle import addon_desk, addons, beat_times, card_buy, card_farming, cloud_desk, companion_desk, companion_run, companions, diary_desk, downloads, downloads_desk, friend_achievements, friend_hours, game_news, game_night, gone_desk, gone_games, idle_review, jotter, jotter_desk, kept, ladder_list, launch_desk, launch_options, market, mod_desk, note_bundle, other_shops, paid_desk, paid_prices, pile_desk, plans, play_diary, play_history, players_desk, players_now, rank_hunter, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_review, remote_room, remote_saves, remote_shops, remote_shots, remote_steam_check, remote_trophies, remote_wishes, room_desk, room_guard, save_guard_desk, savegames, shame_pile, shops_desk, shot_guard_desk, steam_check, steam_check_desk, steam_level, steam_level_desk, steam_replay, trophies, trophies_desk, voice, wish_desk, wishlist  # noqa: E402
 from steam_idle.catalog import CatalogApp  # noqa: E402
 from steam_idle.config import Settings, set_data_dir  # noqa: E402
 from steam_idle.library import Game  # noqa: E402
@@ -331,6 +331,19 @@ class FakeBridge:
             {"appid": appid, "name": name, "kind": kind, "before": before, "total": total, "unlocked": got, "at": now - days * 86400,
              "back": now - 20 * 86400 if got == total else 0, "free": now if appid in self.freed else 0, "muted": appid in self.hushed}
             for appid, name, kind, before, total, got, days in rows]}
+
+    def remote_ladder(self, ask: dict) -> dict:
+        """v4.0.7: a made-up ranking, a thousand names worldwide and a hundred at home."""
+        names, now = ("Nordlicht", "Kaffeekanne", "zzz", "Idle Hans", "Pixelpanda", "Frau Holle", "404 Schlaf"), self.start - 86400
+
+        def people(n: int, top: float, step: float) -> tuple:
+            return tuple(rank_hunter.Player(str(76561190000000000 + i), f"{names[i % 7]} {i + 1}", top - i * step) for i in range(n))
+        world, home = people(1000, 180_000, 120.5), people(100, 96_000, 640)
+        both = [{p.steam_id: p.hours - 24 - i % 300 for i, p in enumerate(x) if i % 5} for x in (world, home)]
+        ladder = rank_hunter.Ladder(now, 18301.5, 202410, 72765, 8685, "DE", "world", world, now - 86400, both[0],
+                                    others={"country": rank_hunter.Ladder(now, area="country", players=home, before_at=now - 86400, before=both[1])})
+        keeper = type("Keeper", (), {"ladder": lambda _self, _own: ladder})()
+        return ladder_list.answer(remote_details.Snapshot(Settings(steam_id=ME, rank_ladder=True, rank_ladder_area="country"), keeper=keeper), ask)
 
     def _ladder_ask(self) -> dict:
         """v3.0.0: a look takes three seconds here, and new hours are possible in two."""

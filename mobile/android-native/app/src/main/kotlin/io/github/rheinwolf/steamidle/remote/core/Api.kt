@@ -203,6 +203,9 @@ class Api(
     /** The programs that start with the games (PC v3.5.8+). */
     suspend fun companions() = CompanionPage(call("GET", "companions"))
 
+    /** The whole ranking of Steam Ladder (PC v4.0.7+). */
+    suspend fun ladder(ask: LadderList, offset: Int = 0, limit: Int = 50) = LadderPage(call("GET", "ladder", ask.query(offset, limit)))
+
     /** How many people are playing the own games (PC v3.5.2+). [opened]: the page has just been opened. */
     suspend fun players(ask: PlayersAsk, offset: Int = 0, limit: Int = 50, opened: Boolean = false) = PlayersPage(call("GET", "players", ask.query(offset, limit, opened)))
     /** Steam's launch options (PC v3.5.0+). [opened]: the page has just been opened. */

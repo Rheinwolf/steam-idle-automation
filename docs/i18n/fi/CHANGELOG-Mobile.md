@@ -8,6 +8,10 @@ Puhelinsovellus jakaa versionumeron tietokoneohjelmien kanssa ja koostetaan uude
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

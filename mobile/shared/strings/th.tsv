@@ -1924,6 +1924,12 @@ d_area_world	โลก
 d_rank_ladder	Steam Ladder เมื่อ %1$s: รู้จัก %2$s ของคุณ
 d_ladder_ask	ถาม Steam Ladder ใหม่
 d_ladder_load	โหลดอันดับใหม่
+d_ladder_all	อันดับทั้งหมด
+d_ladder_state	%1$s ชื่อ ณ %2$s
+d_ladder_missing	คุณขาดอีก %2$s เพื่อถึงอันดับ %1$s
+d_ladder_gap	ระยะห่าง
+d_ladder_speed	ชั่วโมงต่อวันของเขา
+d_ladder_none	ในนี้ยังไม่มีอะไร
 d_ladder_fresh	Steam Ladder จะอ่านชั่วโมงของคุณใหม่ตั้งแต่ %1$s
 d_ladder_wait	ถามใหม่ได้ %1$s
 d_ladder_asking	กำลังถาม Steam Ladder …

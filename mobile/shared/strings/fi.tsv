@@ -1924,6 +1924,12 @@ d_area_world	Maailma
 d_rank_ladder	Steam Ladder %1$s: se tuntee tunneistasi %2$s.
 d_ladder_ask	Kysy Steam Ladderilta uudelleen
 d_ladder_load	Lataa rankinglista uudelleen
+d_ladder_all	Koko rankinglista
+d_ladder_state	%1$s nimeä, tilanne %2$s.
+d_ladder_missing	Sijaan %1$s puuttuu vielä %2$s.
+d_ladder_gap	Ero
+d_ladder_speed	Pelaajan tunnit päivässä
+d_ladder_none	Täällä ei ole vielä mitään.
 d_ladder_fresh	Steam Ladder lukee tuntisi uudelleen klo %1$s alkaen.
 d_ladder_wait	Voit kysyä uudelleen klo %1$s.
 d_ladder_asking	Kysytään Steam Ladderilta …

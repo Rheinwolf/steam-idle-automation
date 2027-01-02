@@ -10,6 +10,10 @@ Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
 
 - **Testit:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.4] – 2027-01-02
+
+Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

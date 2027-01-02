@@ -13,7 +13,13 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 ### Přidáno – Steam Ladder: přepínač pro podporovatele a celý žebříček
 - **Podporujete Steam Ladder na Patreonu?** Pak se tam váš profil stejně aktualizuje každou hodinu. S novým přepínačem to aplikace už nespouští, jen načítá čísla.
 - **Tlačítko jen k načtení:** „Načíst žebříček znovu“ stáhne aktuální čísla a nic víc, v programu pro PC i v obou aplikacích pro telefon.
-- **Celý žebříček v jednom okně:** program pro PC ukáže každé jméno, které Steam Ladder dodá, s hodinami, odstupem od vás a hodinami denně, a s hledáním. Kolik jmen přijde, určuje Steam Ladder.
+- **Celý žebříček:** program pro PC i obě aplikace pro telefon ukážou každé jméno, které Steam Ladder dodá, s hodinami, odstupem od vás a hodinami denně, a s hledáním. Kolik jmen přijde, určuje Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Přidáno – 404: novinky nenalezeny
+- **Chyba 404:** novinky této verze se nepodařilo najít. Hledali jsme všude, dokonce i v tomto seznamu změn. Verze samotná je skutečná, chybí jen to nové.
+- **Android a iPhone:** hledali jsme i v aplikaci pro telefon, se stejným výsledkem. Všechno ostatní funguje jako dosud.
 
 ## [4.0.3] – 2027-01-02
 

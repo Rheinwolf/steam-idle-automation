@@ -411,4 +411,5 @@ Fiecare versiune cu ce a adus. Detaliile sunt în [jurnalul modificărilor](CHAN
 | 4.0.1 | Cumpără cartonașele lipsă: termină seturile începute și vezi ce aduc pentru nivelul tău Steam | ✅ |
 | 4.0.2 | Aplicația de telefon anunță versiunile noi | ✅ |
 | 4.0.3 | Rotirea telefonului nu mai pierde nimic | ✅ |
+| 4.0.4 | 404: noutățile nu au fost găsite | ✅ |
 | 4.0.7 | Steam Ladder: un comutator pentru susținători și clasamentul întreg | ✅ |

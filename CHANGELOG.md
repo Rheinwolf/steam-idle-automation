@@ -13,7 +13,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 ### Added – Steam Ladder: a switch for patrons, and the whole ranking
 - **Steam Ladder patron?** Then your profile is updated there every hour anyway. With the new switch the app no longer sets that off, it only loads the numbers.
 - **A button just for loading:** “Load the ranking again” fetches the present numbers and nothing else, in the desktop app and in both phone apps.
-- **The whole ranking in one window:** the desktop app shows every name Steam Ladder delivers, with hours, gap to you and hours a day, and with a search. How many names come is up to Steam Ladder.
+- **The whole ranking:** the desktop app and both phone apps show every name Steam Ladder delivers, with hours, gap to you and hours a day, and with a search. How many names come is up to Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Added – 404: New features not found
+- **Error 404:** the new features of this version could not be found. We looked everywhere, even in this change log. The version itself is real, only what is new in it is missing.
+- **Android and iPhone:** we searched the phone app as well, with the same result. Everything else works as before.
 
 ## [4.0.3] – 2027-01-02
 

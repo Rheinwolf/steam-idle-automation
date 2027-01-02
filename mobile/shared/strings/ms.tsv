@@ -1924,6 +1924,12 @@ d_area_world	Dunia
 d_rank_ladder	Steam Ladder pada %1$s: tercatat %2$s milik anda di sana.
 d_ladder_ask	Tanya Steam Ladder lagi
 d_ladder_load	Muatkan lagi kedudukan
+d_ladder_all	Kedudukan penuh
+d_ladder_state	%1$s nama, setakat %2$s.
+d_ladder_missing	Anda perlukan %2$s lagi untuk kedudukan %1$s.
+d_ladder_gap	Beza
+d_ladder_speed	Jam per harinya
+d_ladder_none	Belum ada apa-apa di sini.
 d_ladder_fresh	Steam Ladder membaca jam bermain anda lagi mula %1$s.
 d_ladder_wait	Anda boleh bertanya lagi %1$s.
 d_ladder_asking	Bertanya kepada Steam Ladder …

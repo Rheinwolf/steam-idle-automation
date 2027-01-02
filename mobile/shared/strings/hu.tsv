@@ -1924,6 +1924,12 @@ d_area_world	Világ
 d_rank_ladder	Steam Ladder, %1$s: ennyiről tud nálad: %2$s.
 d_ladder_ask	A Steam Ladder megkérdezése újra
 d_ladder_load	Ranglista újratöltése
+d_ladder_all	Teljes ranglista
+d_ladder_state	%1$s név, állapot: %2$s.
+d_ladder_missing	Ehhez a helyhez: %1$s, még %2$s hiányzik.
+d_ladder_gap	Különbség
+d_ladder_speed	Napi órái
+d_ladder_none	Még üres.
 d_ladder_fresh	A Steam Ladder ettől olvassa be újra az óráidat: %1$s.
 d_ladder_wait	Újra kérdezhetsz ekkor: %1$s.
 d_ladder_asking	A Steam Ladder megkérdezése …

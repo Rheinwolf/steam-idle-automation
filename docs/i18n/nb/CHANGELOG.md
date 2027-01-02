@@ -13,7 +13,13 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 ### Lagt til – Steam Ladder: en bryter for støttespillere, og hele topplisten
 - **Støtter du Steam Ladder på Patreon?** Da oppdateres profilen din der uansett hver time. Med den nye bryteren setter appen det ikke lenger i gang, den laster bare inn tallene.
 - **En knapp bare for å laste inn:** «Last inn topplisten på nytt» henter de gjeldende tallene og ingenting annet, i PC-programmet og i begge telefonappene.
-- **Hele topplisten i ett vindu:** PC-programmet viser hvert navn Steam Ladder leverer, med timer, avstand til deg og timer per dag, og med søk. Hvor mange navn som kommer, bestemmer Steam Ladder.
+- **Hele topplisten:** PC-programmet og begge telefonappene viser hvert navn Steam Ladder leverer, med timer, avstand til deg og timer per dag, og med søk. Hvor mange navn som kommer, bestemmer Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Lagt til – 404: nyhetene ble ikke funnet
+- **Feil 404:** nyhetene i denne versjonen ble ikke funnet. Vi har lett overalt, til og med i denne endringsloggen. Selve versjonen er ekte, det er bare det nye som mangler.
+- **Android og iPhone:** vi lette i telefonappen også, med samme resultat. Alt annet virker som før.
 
 ## [4.0.3] – 2027-01-02
 

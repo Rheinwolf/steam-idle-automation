@@ -1924,6 +1924,12 @@ d_area_world	Världen
 d_rank_ladder	Steam Ladder %1$s: där är %2$s av dina kända.
 d_ladder_ask	Fråga Steam Ladder igen
 d_ladder_load	Läs in topplistan igen
+d_ladder_all	Hela topplistan
+d_ladder_state	%1$s namn, per %2$s.
+d_ladder_missing	Du behöver %2$s till för plats %1$s.
+d_ladder_gap	Avstånd
+d_ladder_speed	Dennes timmar per dag
+d_ladder_none	Här finns inget än.
 d_ladder_fresh	Steam Ladder läser dina timmar igen från %1$s.
 d_ladder_wait	Du kan fråga igen %1$s.
 d_ladder_asking	Frågar Steam Ladder …

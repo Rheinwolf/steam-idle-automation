@@ -10,6 +10,10 @@ Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.m
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.4] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

@@ -13,7 +13,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 ### Neu – Steam Ladder: ein Schalter für Patreons und die ganze Rangliste
 - **Steam-Ladder-Patreon?** Dann wird dein Profil dort ohnehin jede Stunde aktualisiert. Mit dem neuen Schalter stößt die App das nicht mehr an, sie lädt nur noch die Zahlen.
 - **Ein Knopf nur zum Laden:** „Rangliste neu laden“ holt den aktuellen Stand und sonst nichts, im PC-Programm und in beiden Handy-Apps.
-- **Die ganze Rangliste in einem Fenster:** Das PC-Programm zeigt jeden Namen, den Steam Ladder liefert, mit Stunden, Abstand zu dir und Stunden am Tag, samt Suche. Wie viele Namen kommen, bestimmt Steam Ladder.
+- **Die ganze Rangliste:** Das PC-Programm und beide Handy-Apps zeigen jeden Namen, den Steam Ladder liefert, mit Stunden, Abstand zu dir und Stunden am Tag, samt Suche. Wie viele Namen kommen, bestimmt Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Neu – 404: Neuerungen nicht gefunden
+- **Fehler 404:** Die Neuerungen dieser Version konnten nicht gefunden werden. Wir haben überall gesucht, sogar in diesem Änderungsprotokoll. Die Version selbst ist echt, nur das Neue darin fehlt.
+- **Android und iPhone:** Auch in der Handy-App wurde gesucht, mit demselben Ergebnis. Alles andere funktioniert wie bisher.
 
 ## [4.0.3] – 2027-01-02
 

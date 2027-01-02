@@ -1924,6 +1924,12 @@ d_area_world	世界
 d_rank_ladder	Steam Ladder(%1$s): あなたの %2$s を把握しています。
 d_ladder_ask	Steam Ladder にもう一度問い合わせる
 d_ladder_load	ランキングを読み込み直す
+d_ladder_all	ランキング全体
+d_ladder_state	%1$s 人、%2$s 時点。
+d_ladder_missing	%1$s まであと %2$s です。
+d_ladder_gap	差
+d_ladder_speed	相手の1日の時間
+d_ladder_none	まだ何もありません。
 d_ladder_fresh	Steam Ladder が時間を再び読み込むのは %1$s 以降です。
 d_ladder_wait	%1$s 以降にもう一度問い合わせできます。
 d_ladder_asking	Steam Ladder に問い合わせ中 …

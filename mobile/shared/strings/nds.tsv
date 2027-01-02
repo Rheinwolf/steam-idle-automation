@@ -1924,6 +1924,12 @@ d_area_world	Welt
 d_rank_ladder	Steam Ladder an’n %1$s: kennt %2$s vun di.
 d_ladder_ask	Steam Ladder nieg affragen
 d_ladder_load	Ranglist nieg laden
+d_ladder_all	De hele Ranglist
+d_ladder_state	%1$s Naams, Stand %2$s.
+d_ladder_missing	Bet Platz %1$s fehlt di %2$s.
+d_ladder_gap	Afstand
+d_ladder_speed	Stünnen an’n Dag
+d_ladder_none	Hier steiht noch nix.
 d_ladder_fresh	Niege Stünnen leest Steam Ladder eerst af %1$s wedder in.
 d_ladder_wait	Affragen geiht wedder af %1$s.
 d_ladder_asking	Steam Ladder warrt fraagt …

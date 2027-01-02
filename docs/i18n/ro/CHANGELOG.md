@@ -13,7 +13,13 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 ### Adăugat – Steam Ladder: un comutator pentru susținători și clasamentul întreg
 - **Susții Steam Ladder pe Patreon?** Atunci profilul tău se actualizează acolo oricum în fiecare oră. Cu noul comutator, aplicația nu mai declanșează asta, ci doar încarcă cifrele.
 - **Un buton doar pentru încărcare:** „Încarcă din nou clasamentul” aduce cifrele actuale și nimic altceva, în programul de PC și în ambele aplicații de telefon.
-- **Clasamentul întreg într-o fereastră:** programul de PC arată fiecare nume livrat de Steam Ladder, cu ore, distanța față de tine și ore pe zi, și cu căutare. Câte nume vin hotărăște Steam Ladder.
+- **Clasamentul întreg:** programul de PC și ambele aplicații de telefon arată fiecare nume livrat de Steam Ladder, cu ore, distanța față de tine și ore pe zi, și cu căutare. Câte nume vin hotărăște Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Adăugat – 404: noutățile nu au fost găsite
+- **Eroare 404:** noutățile acestei versiuni nu au putut fi găsite. Am căutat peste tot, chiar și în acest jurnal al modificărilor. Versiunea în sine este reală, lipsește doar ce este nou.
+- **Android și iPhone:** am căutat și în aplicația de telefon, cu același rezultat. Toate celelalte funcționează ca înainte.
 
 ## [4.0.3] – 2027-01-02
 

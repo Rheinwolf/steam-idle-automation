@@ -741,6 +741,19 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(Details(["rank": ["ladder": known] as JSON]).ladderAsk)     // an older PC, or switched off there
     }
 
+    /// v4.0.7: the whole ranking of Steam Ladder.
+    func testWholeRanking() {
+        XCTAssertEqual(LadderList().query(offset: 0, limit: 50), "offset=0&limit=50")
+        XCTAssertEqual(LadderList(area: "world", words: " a b ").query(offset: 50, limit: 9), "area=world&q=a%20b&offset=50&limit=9")
+        let first: JSON = ["place": 1, "id": "76561190000000000", "name": "A", "hours": 180000.0, "gap": 170000.0, "speed": 25.5]
+        let second: JSON = ["place": 2, "id": "../x", "name": "B", "me": true, "speed": NSNull()]
+        let p = LadderPage(["at": 5, "area": "world", "areas": ["world", "moon", "country"], "names": 1000, "missing": 49620.0, "total": 2, "items": [first, second]] as JSON)
+        XCTAssertEqual(p.areas, ["country", "world"]); XCTAssertEqual(p.missing, 49620)
+        XCTAssertEqual(p.items.map { $0.profile?.absoluteString }, ["https://steamcommunity.com/profiles/76561190000000000", nil])
+        XCTAssertEqual(p.items.map(\.speed), [25.5, nil]); XCTAssertEqual(p.items.map(\.me), [false, true])
+        XCTAssertEqual(Route(url: Route.ladder.url), .ladder)
+    }
+
     /// v2.7.6: up to 20 decimals, split into units, the same as on the PC.
     func testZeroAndOneAreNumbers() throws {
         let j = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(#"{"zero":0,"one":1,"yes":true,"no":false}"#.utf8)) as? JSON)

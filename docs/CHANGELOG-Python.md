@@ -10,6 +10,10 @@ No individual changes – see the [shared change log](../CHANGELOG.md).
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.4] – 2027-01-02
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

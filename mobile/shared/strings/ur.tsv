@@ -1924,6 +1924,12 @@ d_area_world	دنیا
 d_rank_ladder	Steam Ladder، %1$s: اسے آپ کے %2$s معلوم ہیں۔
 d_ladder_ask	Steam Ladder سے پھر پوچھیں
 d_ladder_load	رینکنگ پھر لوڈ کریں
+d_ladder_all	پوری رینکنگ
+d_ladder_state	%1$s نام، %2$s تک۔
+d_ladder_missing	مقام %1$s کے لیے آپ کو مزید %2$s چاہئیں۔
+d_ladder_gap	فرق
+d_ladder_speed	ان کے روزانہ گھنٹے
+d_ladder_none	یہاں ابھی کچھ نہیں۔
 d_ladder_fresh	Steam Ladder آپ کے گھنٹے %1$s سے پھر پڑھے گا۔
 d_ladder_wait	آپ %1$s پر پھر پوچھ سکتے ہیں۔
 d_ladder_asking	Steam Ladder سے پوچھا جا رہا ہے …

@@ -411,4 +411,5 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 4.0.1 | Comprar las tarjetas que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam | ✅ |
 | 4.0.2 | La app del celular avisa de versiones nuevas | ✅ |
 | 4.0.3 | Al girar el celular ya no se pierde nada | ✅ |
+| 4.0.4 | 404: novedades no encontradas | ✅ |
 | 4.0.7 | Steam Ladder: un interruptor para patrocinadores y la clasificación completa | ✅ |

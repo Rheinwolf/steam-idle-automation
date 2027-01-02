@@ -492,6 +492,8 @@ enum Route: Hashable {
     case launch
     /// How many people are playing the own games (v3.5.2).
     case players
+    /// The whole ranking of Steam Ladder (v4.0.7).
+    case ladder
     /// What several friends can play together (v3.6.7).
     case night
     /// The savegames in the Steam Cloud (v3.5.3).
@@ -550,6 +552,7 @@ enum Route: Hashable {
         case "addons": self = .addons
         case "launch": self = .launch
         case "players": self = .players
+        case "ladder": self = .ladder
         case "night": self = .night
         case "cloud": self = .cloud
         case "jotter": self = .jotter

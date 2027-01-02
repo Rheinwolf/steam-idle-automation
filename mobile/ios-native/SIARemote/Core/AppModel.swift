@@ -716,6 +716,12 @@ final class AppModel {
         }
     }
 
+    /// The whole ranking as Steam Ladder named it (v4.0.7).
+    func ladder(_ ask: LadderList, offset: Int, limit: Int) async -> LadderPage? {
+        guard let pc = current, ping?.canLadder == true, let p = try? await api(pc).ladder(ask, offset: offset, limit: limit), openId == pc.id else { return nil }
+        return p
+    }
+
     /// The PC asks Steam about the games with 100 % on a thread of its own as well.
     private(set) var lookingPerfect = false
 

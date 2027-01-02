@@ -1,4 +1,4 @@
-"""The whole ranking as Steam Ladder named it (v4.0.7): everybody in the last answer, not only the next few. Rules: :mod:`steam_idle.rank_hunter`.
+"""The whole ranking as Steam Ladder named it (v4.0.7): everybody in the last answer, not only the next few. Rules: :mod:`steam_idle.ladder_list`.
 
 It shows what lies on this computer. How many names that are is up to Steam Ladder: 100, more for its supporters.
 """
@@ -8,7 +8,6 @@ import contextlib
 import datetime as _dt
 import io
 import webbrowser
-from dataclasses import dataclass, replace
 from typing import Any, Optional
 
 from PySide6.QtCore import QLocale, QTimer, QUrl
@@ -17,6 +16,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
     from qfluentwidgets import HyperlinkLabel, LineEdit, SegmentedWidget
 
 from .. import rank_hunter as rh
+from ..ladder_list import Row, known, list_of, missing, rows_of
 from ..rank_engine import account_id
 from ..rank_words import Words
 from .common import add_tabs, in_background, locale_of, plain
@@ -24,28 +24,6 @@ from .tables import LIVE, Column
 from .tool_dialogs import GREY, ToolDialog, show
 
 PROFILE = "https://steamcommunity.com/profiles/{}"
-
-
-@dataclass(frozen=True)
-class Row:
-    place: int
-    steam_id: str
-    name: str
-    hours: float
-    gap: float                      # to the own hours, above 0 = ahead of me
-    speed: Optional[float]          # hours a day, None = not known yet
-    me: bool
-
-
-def rows_of(ladder: rh.Ladder, own_id: str) -> list[Row]:
-    """Everybody in this list, best first."""
-    days = (ladder.at - ladder.before_at) / 86400 if ladder.before_at else 0.0
-
-    def speed(p: rh.Player) -> Optional[float]:
-        return max(0.0, p.hours - ladder.before[p.steam_id]) / days if days > 0 and p.steam_id in ladder.before else None
-
-    return [Row(i, p.steam_id, p.name, p.hours, p.hours - ladder.hours, speed(p), bool(own_id) and p.steam_id == own_id)
-            for i, p in enumerate(ladder.players, 1)]
 
 
 class LadderDialog(ToolDialog):
@@ -116,11 +94,11 @@ class LadderDialog(ToolDialog):
         if self.closed or isinstance(got, Exception):
             return
         self.own_id, self.ladder = got
-        known = [name for name in rh.AREAS if self.ladder and self.ladder.of(name).players]
+        areas = known(self.ladder)
         for name in rh.AREAS:
-            self.areas.widget(name).setVisible(name in known)
-        if known and self.area not in known:
-            self.area = known[0]
+            self.areas.widget(name).setVisible(name in areas)
+        if areas and self.area not in areas:
+            self.area = areas[0]
         self.areas.setCurrentItem(self.area)
         self.fill()
 
@@ -129,9 +107,7 @@ class LadderDialog(ToolDialog):
         self.fill()
 
     def fill(self) -> None:
-        ladder = self.ladder.of(self.area) if self.ladder else None
-        if ladder is not None:
-            ladder = replace(ladder, hours=self.ladder.hours)     # the other areas keep only what is theirs
+        ladder = list_of(self.ladder, self.area)
         rows = rows_of(ladder, self.own_id) if ladder else []
         words = self.search.text().casefold().split()
         self.table.set_rows([r for r in rows if all(w in r.name.casefold() for w in words)])
@@ -145,8 +121,8 @@ class LadderDialog(ToolDialog):
             return " ".join([*parts, self.t("trophy_empty")])
         when = self.locale_.toString(_dt.datetime.fromtimestamp(ladder.at), QLocale.FormatType.ShortFormat)
         parts.append(self.t("rk_all_state", n=self.words.number(len(rows)), when=when))
-        if ladder.hours and rows[-1].gap > 0 and not any(r.me for r in rows):
-            parts.append(self.t("rk_all_missing", place=self.words.place(rows[-1].place), hours=self.words.hours(rows[-1].gap)))
+        if hours := missing(ladder, rows):
+            parts.append(self.t("rk_all_missing", place=self.words.place(rows[-1].place), hours=self.words.hours(hours)))
         return " ".join(parts)
 
 

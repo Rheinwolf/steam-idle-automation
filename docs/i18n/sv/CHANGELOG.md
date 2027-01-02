@@ -13,7 +13,13 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 ### Tillagt – Steam Ladder: ett reglage för den som stöder dem, och hela topplistan
 - **Stöder du Steam Ladder på Patreon?** Då uppdateras din profil där ändå varje timme. Med det nya reglaget sätter appen inte längre i gång det, den läser bara in siffrorna.
 - **En knapp bara för att läsa in:** ”Läs in topplistan igen” hämtar de aktuella siffrorna och inget annat, i datorprogrammet och i båda mobilapparna.
-- **Hela topplistan i ett fönster:** datorprogrammet visar varje namn som Steam Ladder lämnar, med timmar, avstånd till dig och timmar per dag, och med sökning. Hur många namn som kommer bestämmer Steam Ladder.
+- **Hela topplistan:** datorprogrammet och båda mobilapparna visar varje namn som Steam Ladder lämnar, med timmar, avstånd till dig och timmar per dag, och med sökning. Hur många namn som kommer bestämmer Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Tillagt – 404: nyheterna hittades inte
+- **Fel 404:** nyheterna i den här versionen kunde inte hittas. Vi har letat överallt, till och med i den här ändringsloggen. Själva versionen är äkta, det är bara det nya som saknas.
+- **Android och iPhone:** vi letade i mobilappen också, med samma resultat. Allt annat fungerar som förut.
 
 ## [4.0.3] – 2027-01-02
 

@@ -91,6 +91,8 @@ import io.github.rheinwolf.steamidle.remote.core.PushInfo
 import io.github.rheinwolf.steamidle.remote.core.NextPlace
 import io.github.rheinwolf.steamidle.remote.core.OwnPlace
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
+import io.github.rheinwolf.steamidle.remote.core.LadderList
+import io.github.rheinwolf.steamidle.remote.core.LadderPage
 import io.github.rheinwolf.steamidle.remote.core.Places
 import io.github.rheinwolf.steamidle.remote.core.Cost
 import io.github.rheinwolf.steamidle.remote.core.Invisible
@@ -462,6 +464,13 @@ class CoreTest {
         assertEquals(LadderAsk(false, "network", 12, 1798000000, 14, 1000, rereads = true), ask)
         assertFalse(LadderAsk(JSONObject("""{"rereads":false}""")).rereads) // v4.0.7: a patron
         assertEquals(listOf(12_000L, 2_000L, 0L), listOf(0L, 10_000L, 60_000L).map { ask.left(1_000_000, 1_000_000 + it) })
+        // v4.0.7: the whole ranking
+        assertEquals(mapOf("offset" to "0", "limit" to "50"), LadderList().query(0, 50))
+        assertEquals(mapOf("area" to "world", "q" to "a b", "offset" to "50", "limit" to "9"), LadderList("world", " a b ").query(50, 9))
+        val ladder = LadderPage(JSONObject("""{"at":5,"area":"world","areas":["world","moon","country"],"names":1000,"missing":49620,"total":2,"items":[{"place":1,"id":"76561190000000000","name":"A","hours":180000,"gap":170000,"speed":25.5},{"place":2,"id":"../x","name":"B","me":true,"speed":null}]}"""))
+        assertEquals(listOf("country", "world"), ladder.areas); assertEquals(49620.0, ladder.missing, 0.0)
+        assertEquals(listOf("https://steamcommunity.com/profiles/76561190000000000", ""), ladder.items.map { it.profile })
+        assertEquals(listOf(25.5, null), ladder.items.map { it.speed }); assertTrue(ladder.items[1].me)
         val r = Rank(JSONObject("""{"total_hours":100.5,"running":30,"reached":100,"steps":[{"hours":105,"place":7},{"hours":200,"name":"x"}]}"""))
         assertEquals(100.75, r.live(0, 30_000), 1e-9)
         assertEquals(105.5, r.live(0, 3_600_000), 1e-9) // ten minutes without news: it stops

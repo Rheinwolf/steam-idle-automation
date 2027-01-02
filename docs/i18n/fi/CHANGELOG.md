@@ -13,7 +13,13 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 ### Lisätty – Steam Ladder: kytkin tukijoille ja koko rankinglista
 - **Tuetko Steam Ladderia Patreonissa?** Silloin profiilisi päivittyy siellä joka tapauksessa joka tunti. Uuden kytkimen kanssa sovellus ei enää käynnistä sitä, se vain lataa luvut.
 - **Painike pelkkään lataamiseen:** ”Lataa rankinglista uudelleen” hakee nykyiset luvut eikä tee muuta, PC-ohjelmassa ja molemmissa puhelinsovelluksissa.
-- **Koko rankinglista yhdessä ikkunassa:** PC-ohjelma näyttää jokaisen nimen, jonka Steam Ladder antaa, tunteineen, erona sinuun ja tunteina päivässä, ja mukana on haku. Nimien määrän päättää Steam Ladder.
+- **Koko rankinglista:** PC-ohjelma ja molemmat puhelinsovellukset näyttävät jokaisen nimen, jonka Steam Ladder antaa, tunteineen, erona sinuun ja tunteina päivässä, ja mukana on haku. Nimien määrän päättää Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Lisätty – 404: uutuuksia ei löytynyt
+- **Virhe 404:** tämän version uutuuksia ei löytynyt. Etsimme kaikkialta, jopa tästä muutoslokista. Itse versio on aito, vain uutuudet puuttuvat.
+- **Android ja iPhone:** etsimme myös puhelinsovelluksesta, tulos oli sama. Kaikki muu toimii kuten ennenkin.
 
 ## [4.0.3] – 2027-01-02
 

@@ -13,7 +13,13 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 ### Ditambahkan – Steam Ladder: sakelar untuk pendukung, dan peringkat lengkap
 - **Pendukung Steam Ladder?** Kalau begitu profilmu di sana memang diperbarui setiap jam. Dengan sakelar baru, aplikasi tidak lagi memicunya, hanya memuat angkanya.
 - **Tombol khusus untuk memuat:** “Muat lagi peringkat” mengambil angka terkini dan tidak lebih, di program PC dan di kedua aplikasi ponsel.
-- **Peringkat lengkap dalam satu jendela:** program PC menampilkan setiap nama yang diberikan Steam Ladder, dengan jam, selisih denganmu, dan jam per hari, serta pencarian. Berapa banyak nama yang datang ditentukan Steam Ladder.
+- **Peringkat lengkap:** program PC dan kedua aplikasi ponsel menampilkan setiap nama yang diberikan Steam Ladder, dengan jam, selisih denganmu, dan jam per hari, serta pencarian. Berapa banyak nama yang datang ditentukan Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Ditambahkan – 404: fitur baru tidak ditemukan
+- **Kesalahan 404:** fitur baru versi ini tidak dapat ditemukan. Kami sudah mencari ke mana-mana, bahkan di catatan perubahan ini. Versinya sendiri asli, hanya hal barunya yang tidak ada.
+- **Android dan iPhone:** aplikasi ponsel juga sudah digeledah, hasilnya sama. Selebihnya berfungsi seperti biasa.
 
 ## [4.0.3] – 2027-01-02
 

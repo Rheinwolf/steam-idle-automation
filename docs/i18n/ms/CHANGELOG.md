@@ -13,7 +13,13 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 ### Ditambah – Steam Ladder: suis untuk penyokong, dan kedudukan penuh
 - **Penyokong Steam Ladder?** Kalau begitu profil anda di sana memang dikemas kini setiap jam. Dengan suis baharu, aplikasi tidak lagi mencetuskannya, hanya memuatkan angkanya.
 - **Butang khas untuk memuatkan:** “Muatkan lagi kedudukan” mengambil angka semasa dan tidak lebih, dalam program PC dan kedua-dua aplikasi telefon.
-- **Kedudukan penuh dalam satu tetingkap:** program PC memaparkan setiap nama yang diberikan Steam Ladder, dengan jam, jurang dengan anda dan jam sehari, serta carian. Berapa banyak nama yang datang ditentukan oleh Steam Ladder.
+- **Kedudukan penuh:** program PC dan kedua-dua aplikasi telefon memaparkan setiap nama yang diberikan Steam Ladder, dengan jam, jurang dengan anda dan jam sehari, serta carian. Berapa banyak nama yang datang ditentukan oleh Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Ditambah – 404: ciri baharu tidak ditemui
+- **Ralat 404:** ciri baharu versi ini tidak dapat ditemui. Kami sudah mencari di merata tempat, malah dalam log perubahan ini. Versi ini memang benar, cuma yang baharu sahaja tiada.
+- **Android dan iPhone:** kami turut mencari dalam aplikasi telefon, hasilnya sama. Yang lain berfungsi seperti biasa.
 
 ## [4.0.3] – 2027-01-02
 

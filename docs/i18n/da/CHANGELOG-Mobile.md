@@ -8,6 +8,10 @@ Telefonappen deler versionsnummer med pc-programmerne og bygges på ny til hver 
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

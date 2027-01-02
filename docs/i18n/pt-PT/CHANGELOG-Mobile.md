@@ -8,6 +8,10 @@ A app de telemóvel tem o mesmo número de versão dos programas do PC e é reco
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

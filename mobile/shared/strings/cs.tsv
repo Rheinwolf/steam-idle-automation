@@ -1924,6 +1924,12 @@ d_area_world	Svět
 d_rank_ladder	Steam Ladder k %1$s: zná vašich %2$s.
 d_ladder_ask	Zeptat se Steam Ladder znovu
 d_ladder_load	Načíst žebříček znovu
+d_ladder_all	Celý žebříček
+d_ladder_state	Počet jmen: %1$s, stav k %2$s.
+d_ladder_missing	Na místo %1$s vám chybí %2$s.
+d_ladder_gap	Odstup
+d_ladder_speed	Hodin denně
+d_ladder_none	Zatím tu nic není.
 d_ladder_fresh	Steam Ladder načte vaše hodiny znovu od %1$s.
 d_ladder_wait	Znovu se můžete zeptat v %1$s.
 d_ladder_asking	Ptám se Steam Ladder …

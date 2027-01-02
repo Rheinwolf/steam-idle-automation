@@ -1924,6 +1924,12 @@ d_area_world	Thế giới
 d_rank_ladder	Steam Ladder ngày %1$s: nó biết %2$s của bạn.
 d_ladder_ask	Hỏi lại Steam Ladder
 d_ladder_load	Tải lại bảng xếp hạng
+d_ladder_all	Toàn bộ bảng xếp hạng
+d_ladder_state	%1$s tên, tính đến %2$s.
+d_ladder_missing	Bạn còn thiếu %2$s để đạt hạng %1$s.
+d_ladder_gap	Khoảng cách
+d_ladder_speed	Giờ mỗi ngày của họ
+d_ladder_none	Ở đây chưa có gì.
 d_ladder_fresh	Steam Ladder đọc lại số giờ của bạn từ %1$s.
 d_ladder_wait	Bạn có thể hỏi lại lúc %1$s.
 d_ladder_asking	Đang hỏi Steam Ladder …

@@ -71,6 +71,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 | GET | `/api/v1/gone?show=…&q=…&offset=…&limit=…` (3.4.7) | ✔ | the games that can no longer be bought (see below) |
 | GET | `/api/v1/addons?show=…&game=…&q=…&offset=…&limit=…` (3.4.9) | ✔ | the DLCs of the own games: missing, on sale, new, and how complete every game is (see below) |
 | GET | `/api/v1/launch?show=…&q=…&offset=…&limit=…` (3.5.0) | ✔ | Steam's launch options, only to read (see below) |
+| GET | `/api/v1/ladder?area=…&q=…&offset=…&limit=…` (4.0.7) | ✔ | the whole ranking of Steam Ladder (see below) |
 | GET | `/api/v1/players?show=…&q=…&offset=…&limit=…` (3.5.2) | ✔ | how many people are playing the own games (see below) |
 | GET | `/api/v1/cloud?show=…&q=…&offset=…&limit=…` (3.5.3) | ✔ | the games with files in the Steam Cloud (see below) |
 | GET | `/api/v1/jotter?show=…&q=…&offset=…&limit=…` (3.5.5) | ✔ | the own notes about the games (see below) |
@@ -462,6 +463,20 @@ been opened. Nothing in the cloud is ever changed, and no file name, content or 
 ```
 
 `copied`: when this game was copied last, `0` = never. `fresh`: nothing has changed in the cloud since.
+
+### `GET /api/v1/ladder` (4.0.7)
+
+Announced as `ladder` in `capabilities`. Everybody Steam Ladder named in its last answer, best first; asking anew is the action `ladder_load`. `area` = `country`, `region` or `world` (one without names: the area
+chosen on the PC, else the first one with names). `q` searches the names, `limit` is at most 200. The page must link to <https://steamladder.com/>.
+
+```jsonc
+{"at": 1798700100, "area": "world", "areas": ["country", "world"],   // at: when Steam Ladder said this, 0 = nothing known; areas: those with names
+ "names": 1000, "missing": 49620.0,                  // all names of this area; hours to the last one, 0 = the own account is among them
+ "total": 1000, "offset": 0,                         // what the search leaves
+ "items": [{"place": 1, "id": "76561190000000000", "name": "Nordlicht 1", "hours": 180000.0, "gap": 170000.0, "speed": 25.0, "me": false}]}
+```
+
+`gap`: to the own hours, above 0 = ahead. `speed`: hours a day, `null` = not known yet.
 
 ### `GET /api/v1/players` (3.5.2)
 

@@ -10,6 +10,10 @@
 
 - **Tests:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.4] – 2027-01-02
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+
 ## [4.0.3] – 2027-01-02
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

@@ -8,6 +8,10 @@ La app móvil comparte el número de versión de los programas del PC y se compi
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -1924,6 +1924,12 @@ d_area_world	Wereld
 d_rank_ladder	Steam Ladder op %1$s: kent %2$s van je.
 d_ladder_ask	Steam Ladder opnieuw vragen
 d_ladder_load	Ranglijst opnieuw laden
+d_ladder_all	Hele ranglijst
+d_ladder_state	%1$s namen, stand van %2$s.
+d_ladder_missing	Voor plaats %1$s kom je nog %2$s tekort.
+d_ladder_gap	Verschil
+d_ladder_speed	Uren per dag
+d_ladder_none	Hier staat nog niets.
 d_ladder_fresh	Steam Ladder leest je uren vanaf %1$s opnieuw.
 d_ladder_wait	Je kunt vanaf %1$s opnieuw vragen.
 d_ladder_asking	Steam Ladder wordt gevraagd …

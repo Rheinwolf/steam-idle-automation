@@ -8,6 +8,10 @@ O app de celular tem o mesmo número de versão dos programas do PC e é recompi
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

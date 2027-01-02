@@ -97,6 +97,7 @@ sealed interface Page {
     data object Free : Page
     data object Library : Page
     data object Rank : Page
+    data object Ladder : Page
     data object Party : Page
     data class Review(val first: Sheet = Sheet.Cover) : Page
     data object Friends : Page
@@ -169,7 +170,7 @@ private val tabs = listOf(
     Tab(Page.PcSettings, "tab_settings", R.drawable.ic_tune_line, R.drawable.ic_tune),
 )
 private val alone = setOf(Page.Pcs, Page.Settings, Page.Same, Page.ChangeLog, Page.Pair, Page.Scan) // no tabs of a PC below
-private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Party, Page.Tripwire, Page.Events, Page.Cards, Page.Perfect) // pull down for new numbers
+private val fresh = setOf(Page.Home, Page.Playtime, Page.Achievements, Page.Free, Page.Library, Page.Rank, Page.Ladder, Page.Party, Page.Tripwire, Page.Events, Page.Cards, Page.Perfect) // pull down for new numbers
 
 @Composable
 fun App(m: AppModel, start: Page = Page.Home) {
@@ -266,6 +267,7 @@ private fun Pages(m: AppModel, start: Page, notes: SnackbarHostState) {
                             Page.Free -> FreePage(m, pad)
                             Page.Library -> LibraryPage(m, pad, open)
                             Page.Rank -> RankPage(m, pad, open)
+                            Page.Ladder -> LadderScreen(m, pad)
                             Page.Party -> PartyPage(m, pad)
                             is Page.Review -> ReviewPage(m, pad, page.first)
                             Page.Friends -> FriendsPage(m, pad, open)
@@ -374,7 +376,7 @@ private fun TopBar(m: AppModel, page: Page, scroll: TopAppBarScrollBehavior, bac
                 Page.Home -> m.current?.name ?: "…"
                 Page.Lists -> t("tab_lists"); Page.Log -> t("tab_log"); Page.PcSettings -> t("tab_settings")
                 Page.Playtime -> t("sec_playtime"); Page.Achievements -> t("sec_achievements"); Page.Free -> t("sec_free"); Page.Library -> t("sec_library")
-                Page.Rank -> t("d_hours"); Page.Party -> t("pty_window"); Page.Friends -> t("fc_title"); is Page.OneFriend -> page.who.name; Page.FriendAch -> t("fa_title"); Page.Night -> t("ng_title"); Page.Paid -> t("pay_title"); Page.Wishes -> t("wp_title"); Page.Saves -> t("sv_title"); Page.Shots -> t("sh_title"); is Page.ShotsOf -> page.name; Page.Room -> t("rm_title"); Page.Diary -> t("dy_title"); Page.Trophies -> t("tr_title"); Page.Pile -> t("pl_title"); Page.Downloads -> t("dn_title"); Page.Gone -> t("go_title"); Page.Addons -> t("ad_title"); Page.Launch -> t("ln_title"); Page.Players -> t("pn_title"); Page.Cloud -> t("cf_title"); Page.Jotter -> t("jo_title"); Page.Shops -> t("os_title"); Page.Companions -> t("cp_title"); Page.Mods -> t("mo_title"); Page.Level -> t("sl_title"); Page.SteamCheck -> t("ck_title"); is Page.OneFriendAch -> page.who.name; is Page.GameAch -> page.name; Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Buy -> t("buy_title"); is Page.BuyOne -> page.name; Page.Perfect -> t("pf_title"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
+                Page.Rank -> t("d_hours"); Page.Ladder -> t("d_ladder_all"); Page.Party -> t("pty_window"); Page.Friends -> t("fc_title"); is Page.OneFriend -> page.who.name; Page.FriendAch -> t("fa_title"); Page.Night -> t("ng_title"); Page.Paid -> t("pay_title"); Page.Wishes -> t("wp_title"); Page.Saves -> t("sv_title"); Page.Shots -> t("sh_title"); is Page.ShotsOf -> page.name; Page.Room -> t("rm_title"); Page.Diary -> t("dy_title"); Page.Trophies -> t("tr_title"); Page.Pile -> t("pl_title"); Page.Downloads -> t("dn_title"); Page.Gone -> t("go_title"); Page.Addons -> t("ad_title"); Page.Launch -> t("ln_title"); Page.Players -> t("pn_title"); Page.Cloud -> t("cf_title"); Page.Jotter -> t("jo_title"); Page.Shops -> t("os_title"); Page.Companions -> t("cp_title"); Page.Mods -> t("mo_title"); Page.Level -> t("sl_title"); Page.SteamCheck -> t("ck_title"); is Page.OneFriendAch -> page.who.name; is Page.GameAch -> page.name; Page.Tripwire -> t("d_tripwire"); Page.Events -> t("d_events"); Page.Cards -> t("cards_open"); Page.Buy -> t("buy_title"); is Page.BuyOne -> page.name; Page.Perfect -> t("pf_title"); Page.Pings -> t("ping_title"); Page.Internet -> t("net_group"); Page.Fleet -> t("fleet_title")
                 Page.Options -> t("pcset_title"); Page.Voice -> t("vo_title"); Page.Hidden -> t("hide_title"); is Page.OptionGroup -> page.title
                 Page.Pcs -> t("pcs_title"); Page.Settings -> t("settings_title"); Page.ChangeLog -> t("cl_title"); Page.Pair -> t("pair_title"); Page.Scan -> t("pair_scan")
                 Page.Chats, Page.ChatSettings -> t("ch_title"); Page.ChatSafe -> t("ch_safe"); Page.Same -> t("ch_sync")

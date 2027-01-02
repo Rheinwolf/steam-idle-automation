@@ -10,6 +10,10 @@ Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
 
 - **Tesztek:** +4 (`tests/test_rank_hunter.py`, `tests/test_qt_rank.py`)
 
+## [4.0.4] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

@@ -1924,6 +1924,12 @@ d_area_world	Dünya
 d_rank_ladder	Steam Ladder, %1$s: senden %2$s biliyor.
 d_ladder_ask	Steam Ladder'a yeniden sor
 d_ladder_load	Sıralamayı yeniden yükle
+d_ladder_all	Tüm sıralama
+d_ladder_state	%1$s ad, %2$s itibarıyla.
+d_ladder_missing	%1$s sırası için %2$s eksiğin var.
+d_ladder_gap	Fark
+d_ladder_speed	Günlük saati
+d_ladder_none	Burada henüz bir şey yok.
 d_ladder_fresh	Steam Ladder saatlerini en erken şu saatte yeniden okur: %1$s.
 d_ladder_wait	Yeniden sorabileceğin saat: %1$s.
 d_ladder_asking	Steam Ladder'a soruluyor …

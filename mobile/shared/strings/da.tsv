@@ -1924,6 +1924,12 @@ d_area_world	Verden
 d_rank_ladder	Steam Ladder den %1$s: Den kender %2$s af dine.
 d_ladder_ask	Spørg Steam Ladder igen
 d_ladder_load	Indlæs ranglisten igen
+d_ladder_all	Hele ranglisten
+d_ladder_state	%1$s navne, pr. %2$s.
+d_ladder_missing	Du mangler %2$s til plads %1$s.
+d_ladder_gap	Afstand
+d_ladder_speed	Deres timer pr. dag
+d_ladder_none	Der er intet her endnu.
 d_ladder_fresh	Steam Ladder læser dine timer igen fra %1$s.
 d_ladder_wait	Du kan spørge igen kl. %1$s.
 d_ladder_asking	Spørger Steam Ladder …

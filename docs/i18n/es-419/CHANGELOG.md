@@ -13,7 +13,13 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 ### Nuevo – Steam Ladder: un interruptor para patrocinadores y la clasificación completa
 - **¿Patrocinador de Steam Ladder?** Entonces tu perfil se actualiza allí cada hora de todos modos. Con el nuevo interruptor la aplicación ya no lo provoca, solo carga los números.
 - **Un botón solo para cargar:** «Volver a cargar la clasificación» trae los números actuales y nada más, en el programa de PC y en las dos aplicaciones móviles.
-- **La clasificación completa en una ventana:** el programa de PC muestra todos los nombres que entrega Steam Ladder, con horas, distancia contigo y horas al día, y con búsqueda. Cuántos nombres llegan lo decide Steam Ladder.
+- **La clasificación completa:** el programa de PC y las dos aplicaciones móviles muestran todos los nombres que entrega Steam Ladder, con horas, distancia contigo y horas al día, y con búsqueda. Cuántos nombres llegan lo decide Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Nuevo – 404: novedades no encontradas
+- **Error 404:** no se pudieron encontrar las novedades de esta versión. Buscamos por todas partes, incluso en este registro de cambios. La versión es real, solo falta lo nuevo.
+- **Android y iPhone:** también buscamos en la app del celular, con el mismo resultado. Todo lo demás funciona como antes.
 
 ## [4.0.3] – 2027-01-02
 

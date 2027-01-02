@@ -20,6 +20,7 @@ import io.github.rheinwolf.steamidle.remote.core.AchAsk
 import io.github.rheinwolf.steamidle.remote.core.FriendAsk
 import io.github.rheinwolf.steamidle.remote.core.Game
 import io.github.rheinwolf.steamidle.remote.core.LadderAsk
+import io.github.rheinwolf.steamidle.remote.core.LadderList
 import io.github.rheinwolf.steamidle.remote.core.GameList
 import io.github.rheinwolf.steamidle.remote.core.Locked
 import io.github.rheinwolf.steamidle.remote.core.LogFetch
@@ -592,6 +593,7 @@ class AppModel(
             } finally { askingLadder = false }
         }
     }
+    suspend fun ladder(ask: LadderList, offset: Int = 0, limit: Int = 50) = ask { it.ladder(ask, offset, limit) }
     suspend fun review(year: Int) = ask { it.review(year) }
     /** The PC hands the comparison with friends to this phone (v3.2.1). */
     val friendsOn get() = has("friends") && status?.me?.friends == true

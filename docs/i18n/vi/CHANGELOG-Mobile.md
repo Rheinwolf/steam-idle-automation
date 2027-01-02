@@ -8,6 +8,10 @@
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

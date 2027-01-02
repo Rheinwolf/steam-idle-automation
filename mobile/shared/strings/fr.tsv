@@ -1924,6 +1924,12 @@ d_area_world	Monde
 d_rank_ladder	Steam Ladder le %1$s : il vous connaît %2$s.
 d_ladder_ask	Interroger à nouveau Steam Ladder
 d_ladder_load	Recharger le classement
+d_ladder_all	Classement complet
+d_ladder_state	%1$s noms, état au %2$s.
+d_ladder_missing	Il vous manque %2$s pour la place %1$s.
+d_ladder_gap	Écart
+d_ladder_speed	Ses heures par jour
+d_ladder_none	Rien ici pour l'instant.
 d_ladder_fresh	Steam Ladder relira vos heures à partir de %1$s.
 d_ladder_wait	Nouvelle demande possible à partir de %1$s.
 d_ladder_asking	Interrogation de Steam Ladder …

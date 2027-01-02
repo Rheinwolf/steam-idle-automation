@@ -1924,6 +1924,12 @@ d_area_world	Lume
 d_rank_ladder	Steam Ladder la %1$s: știe %2$s de la tine.
 d_ladder_ask	Întreabă din nou Steam Ladder
 d_ladder_load	Încarcă din nou clasamentul
+d_ladder_all	Clasamentul întreg
+d_ladder_state	%1$s nume, la %2$s.
+d_ladder_missing	Îți lipsesc %2$s până la locul %1$s.
+d_ladder_gap	Diferență
+d_ladder_speed	Orele lui pe zi
+d_ladder_none	Încă nu este nimic aici.
 d_ladder_fresh	Steam Ladder îți citește din nou orele de la %1$s.
 d_ladder_wait	Poți întreba din nou la %1$s.
 d_ladder_asking	Se întreabă Steam Ladder …

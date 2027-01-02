@@ -13,7 +13,13 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 ### Yeni – Steam Ladder: destekçiler için bir anahtar ve tüm sıralama
 - **Steam Ladder destekçisi misin?** O zaman profilin orada zaten her saat güncellenir. Yeni anahtarla uygulama bunu artık başlatmaz, yalnızca sayıları yükler.
 - **Yalnızca yüklemek için bir düğme:** “Sıralamayı yeniden yükle” güncel sayıları getirir, başka bir şey yapmaz; hem PC programında hem de iki telefon uygulamasında.
-- **Tüm sıralama tek pencerede:** PC programı, Steam Ladder'ın verdiği her adı saatleri, sana olan farkı ve günlük saatleriyle gösterir, arama da var. Kaç ad geleceğine Steam Ladder karar verir.
+- **Tüm sıralama:** PC programı ve iki telefon uygulaması, Steam Ladder'ın verdiği her adı saatleri, sana olan farkı ve günlük saatleriyle gösterir, arama da var. Kaç ad geleceğine Steam Ladder karar verir.
+
+## [4.0.4] – 2027-01-02
+
+### Yeni – 404: Yenilikler bulunamadı
+- **Hata 404:** bu sürümün yenilikleri bulunamadı. Her yere baktık, bu değişiklik listesine bile. Sürümün kendisi gerçek, yalnızca yenilikleri eksik.
+- **Android ve iPhone:** telefon uygulamasında da aradık, sonuç aynı. Geri kalan her şey eskisi gibi çalışıyor.
 
 ## [4.0.3] – 2027-01-02
 

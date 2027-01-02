@@ -13,7 +13,13 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 ### Novo – Steam Ladder: uma opção para apoiantes e o ranking completo
 - **Apoiante do Steam Ladder?** Então o seu perfil já é atualizado lá a cada hora. Com a nova opção, a aplicação já não o desencadeia, apenas carrega os números.
 - **Um botão só para carregar:** “Recarregar o ranking” obtém os números atuais e nada mais, no programa de PC e nas duas aplicações para telemóvel.
-- **O ranking completo numa janela:** o programa de PC mostra todos os nomes que o Steam Ladder fornece, com horas, distância até si e horas por dia, e com pesquisa. Quantos nomes chegam, decide o Steam Ladder.
+- **O ranking completo:** o programa de PC e as duas aplicações para telemóvel mostram todos os nomes que o Steam Ladder fornece, com horas, distância até si e horas por dia, e com pesquisa. Quantos nomes chegam, decide o Steam Ladder.
+
+## [4.0.4] – 2027-01-02
+
+### Novo – 404: novidades não encontradas
+- **Erro 404:** não foi possível encontrar as novidades desta versão. Procurámos em todo o lado, até neste registo de alterações. A versão é real, só falta o que há de novo nela.
+- **Android e iPhone:** também procurámos na app do telemóvel, com o mesmo resultado. Tudo o resto funciona como antes.
 
 ## [4.0.3] – 2027-01-02
 

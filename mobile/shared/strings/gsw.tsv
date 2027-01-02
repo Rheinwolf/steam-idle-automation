@@ -1924,6 +1924,12 @@ d_area_world	Wält
 d_rank_ladder	Steam Ladder am %1$s: kännt %2$s vo dir.
 d_ladder_ask	Steam Ladder neu abfröge
 d_ladder_load	Ranglischte neu lade
+d_ladder_all	Di ganz Ranglischte
+d_ladder_state	%1$s Näme, Stand %2$s.
+d_ladder_missing	Bis Platz %1$s fääled der %2$s.
+d_ladder_gap	Abstand
+d_ladder_speed	Stunde am Tag
+d_ladder_none	Da staat no nüt.
 d_ladder_fresh	Neui Stunde list Steam Ladder erscht ab %1$s wider ii.
 d_ladder_wait	Abfröge gaat wider ab %1$s.
 d_ladder_asking	Steam Ladder wird gfröget …

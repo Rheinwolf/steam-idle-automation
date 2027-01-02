@@ -1924,6 +1924,12 @@ d_area_world	世界
 d_rank_ladder	Steam Ladder(%1$s):它知道你的 %2$s。
 d_ladder_ask	重新詢問 Steam Ladder
 d_ladder_load	重新載入排行榜
+d_ladder_all	完整排行榜
+d_ladder_state	%1$s 個名字，截至 %2$s。
+d_ladder_missing	距離 %1$s 還差 %2$s。
+d_ladder_gap	差距
+d_ladder_speed	對方每天的時數
+d_ladder_none	這裡還沒有內容。
 d_ladder_fresh	Steam Ladder 從 %1$s 起才會重新讀取你的時數。
 d_ladder_wait	%1$s 起可以再次詢問。
 d_ladder_asking	正在詢問 Steam Ladder …

@@ -8,6 +8,10 @@ L'app mobile partage le numéro de version des programmes PC et est reconstruite
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
+## [4.0.4] – 2027-01-02
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

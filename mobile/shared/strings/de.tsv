@@ -1924,6 +1924,12 @@ d_area_world	Welt
 d_rank_ladder	Steam Ladder am %1$s: kennt %2$s von dir.
 d_ladder_ask	Steam Ladder neu abfragen
 d_ladder_load	Rangliste neu laden
+d_ladder_all	Ganze Rangliste
+d_ladder_state	%1$s Namen, Stand %2$s.
+d_ladder_missing	Bis Platz %1$s fehlen dir %2$s.
+d_ladder_gap	Abstand
+d_ladder_speed	Stunden am Tag
+d_ladder_none	Hier steht noch nichts.
 d_ladder_fresh	Neue Stunden liest Steam Ladder erst ab %1$s wieder ein.
 d_ladder_wait	Abfragen geht wieder ab %1$s.
 d_ladder_asking	Steam Ladder wird gefragt …

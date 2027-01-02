@@ -1924,6 +1924,12 @@ d_area_world	Мир
 d_rank_ladder	Steam Ladder, %1$s: знает о ваших %2$s.
 d_ladder_ask	Спросить Steam Ladder снова
 d_ladder_load	Загрузить рейтинг заново
+d_ladder_all	Весь рейтинг
+d_ladder_state	Имён: %1$s, данные на %2$s.
+d_ladder_missing	До места %1$s вам не хватает %2$s.
+d_ladder_gap	Разрыв
+d_ladder_speed	Часов в день
+d_ladder_none	Здесь пока пусто.
 d_ladder_fresh	Steam Ladder снова прочитает ваши часы после %1$s.
 d_ladder_wait	Спросить снова можно после %1$s.
 d_ladder_asking	Запрос к Steam Ladder …
