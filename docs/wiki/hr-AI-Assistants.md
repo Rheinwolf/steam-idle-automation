@@ -41,7 +41,7 @@ Web-stranice u oblaku (chatgpt.com, gemini.google.com) ne mogu izravno doći do 
 
 ## Što AI može
 
-**Uvijek (samo čitanje):** stanje svih triju načina s preostalim vremenom · pretraga velikih popisa (tisuće igara) po nazivu, stanju, napretku, satima ili otvorenim postignućima · statistika popisa · pronalaženje jedne igre svugdje · zapisnik (bez tajni) · događaji (prolaz gotov, cilj dosegnut, paketi dodani) · ovaj priručnik na 37 jezika.
+**Uvijek (samo čitanje):** stanje svih triju načina s preostalim vremenom · pretraga velikih popisa (tisuće igara) po nazivu, stanju, napretku, satima ili otvorenim postignućima · statistika popisa · pronalaženje jedne igre svugdje · zapisnik (bez tajni) · događaji (prolaz gotov, cilj dosegnut, paketi dodani) · ovaj priručnik na 38 jezika.
 
 **Samo uz dopušteno upravljanje:** pokretanje/zaustavljanje vremena igranja, postignuća i besplatnih paketa · ponovno učitavanje biblioteke · broj igara istodobno · pokretanje/zaustavljanje jedne igre. Postignuća uz to trebaju tvoje *Da* u razgovoru: AI mora najprije pitati.
 

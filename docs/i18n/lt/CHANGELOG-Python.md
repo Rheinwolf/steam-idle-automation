@@ -4,6 +4,10 @@
 
 Čia trūkstama versija šios programos pakeitimų neturi.
 
+## [4.1.1] – 2027-01-02
+
+Atskirų pakeitimų nėra – žr. [bendrą pakeitimų sąrašą](CHANGELOG.md).
+
 ## [4.1.0] – 2027-01-02
 
 Atskirų pakeitimų nėra – žr. [bendrą pakeitimų sąrašą](CHANGELOG.md).

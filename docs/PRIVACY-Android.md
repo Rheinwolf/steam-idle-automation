@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -741,3 +741,23 @@ Otázky: <support@rheinwolf.net>
 - Trynimas: pašalinkite kompiuterį programėlėje, ir jo duomenų šiame telefone nebelieka. Išdiegus programėlę ištrinama viskas, ką ji čia išsaugojo.
 
 Klausimai: <support@rheinwolf.net>
+
+## Pravilnik o zasebnosti aplikacije za Android »SIA: Remote Control«
+
+- Ne zbiramo ničesar. Ni našega strežnika, ni računa, ni oglasov in ni sledenja.
+- Aplikacija govori neposredno z vašim lastnim računalnikom, šifrirano, če tega na računalniku ne izklopite. Podatki o seznanitvi, nastavitve in sporočila ostanejo na tem telefonu, šifrirani s ključem iz Android Keystore, in niso vključeni v varnostne kopije.
+- Kamera: samo za skeniranje kode QR vašega računalnika. Slike se ne shranjujejo. Lokalno omrežje: samo za dostop do vašega računalnika.
+- Glasovni ukazi: Posluša prepoznavanje govora vašega telefona. Ta aplikacija nima dostopa do mikrofona: dobi samo besedilo in ga pošlje vašemu računalniku. Odvisno od telefona lahko njegovo prepoznavanje govora vaš glas pošlje izdelovalcu, na primer Googlu. Stikalo v aplikaciji ga prosi, naj ostane na telefonu.
+- Slike iger prihajajo s Steamovega strežnika slik, ki vidi vaš naslov IP in katera slika je bila zahtevana. Slike lahko izklopite v nastavitvah videza.
+- Obvestila so neobvezna. Aplikacija zanje ohranja lastno povezavo z vašim računalnikom, brez Googlove storitve potisnih obvestil. Ločena aplikacija ntfy je druga pot, s svojimi pravili.
+- Gradnik na začetnem zaslonu sam vpraša vaš računalnik po novih številkah in zadnje hrani šifrirano na tem telefonu. Kdor vidi vaš začetni zaslon, vidi tudi njih; ime računalnika je mogoče skriti.
+- Primerjava s prijatelji v Steamu pokaže imena in ure, ki jih je vaš lastni računalnik prebral iz Steama, kjer jih lahko vidi vsak. Na ta telefon pridejo samo po šifrirani povezavi in se tu ne shranijo. To lahko izklopite na računalniku.
+- Primerjava dosežkov pokaže imena prijateljev v Steamu ter katere dosežke so odklenili in kdaj, spet samo tako, kot je to vaš lastni računalnik prebral iz Steama. Na ta telefon pride samo po šifrirani povezavi in se tu ne shrani. Na računalniku ima svoje stikalo.
+- Vaš lastni računalnik prejme ime, model, različico Androida in datum varnostne posodobitve tega telefona ter različico aplikacije, da lahko svoje telefone razlikujete.
+- Sporočila med vašimi napravami so šifrirana od konca do konca. Če nastavite svoj poštni predal Cloudflare, gredo skozenj samo zapečateni podatki; Cloudflare vidi internetne naslove, čas in velikost, ne pa vsebine.
+- Seznam sprememb se naloži z GitHuba, ko ga odprete. GitHub tedaj vidi vaš naslov IP; o vas ali vašem računalniku se ne pošlje nič. Različica z GitHuba tam vpraša tudi po najnovejši različici, kar je mogoče izklopiti; različica iz Google Play tega ne počne. Od 4.0.2 ga aplikacija naloži tudi, ko vaš računalnik sporoči novo različico, za vrstico o tem, kaj je novega. Če to sporočilo izklopite, tega ne počne.
+- Pregled naslovov IP vpraša Cloudflare, na katerem naslovu internet vidi ta telefon; nič drugega se ne pošlje. Vaš lastni računalnik prejme naslove tega telefona, da jih lahko prikaže. Oboje je tam mogoče izklopiti.
+- Demo uporablja izmišljene podatke in ne pošilja ničesar.
+- Brisanje: v aplikaciji odstranite računalnik in njegovih podatkov na tem telefonu ni več. Odstranitev aplikacije izbriše vse, kar je tu shranila.
+
+Vprašanja: <support@rheinwolf.net>

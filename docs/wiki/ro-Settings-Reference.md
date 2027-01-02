@@ -9,7 +9,7 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 |---|---|---|
 | `api_key` | gol | Cheie Steam Web API (opțional, 32 de caractere) |
 | `steam_id` | auto | SteamID64-ul tău de 17 cifre |
-| `language` | auto | limba programului: gol = limba sistemului (altfel engleza) sau una dintre `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt`; se aplică după o repornire (1.4.0) |
+| `language` | auto | limba programului: gol = limba sistemului (altfel engleza) sau una dintre `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl`; se aplică după o repornire (1.4.0) |
 | `language_autofetch` | pornit | Adu automat limbile lipsă. Limba aleasă, una rămasă în urmă după o actualizare și limba unui telefon care o cere. Fără asta, doar când spui tu. (3.6.0) |
 | `setup_show` | `first` | Arată asistentul de configurare: `first` (Doar prima dată), `always` (La fiecare pornire), `never` (Niciodată). Trece pas cu pas prin cele mai importante setări. După o pornire odată cu computerul sau după o actualizare nu se deschide niciodată singur. (2.9.1) |
 | `steam_path` | auto | Folderul Steam |

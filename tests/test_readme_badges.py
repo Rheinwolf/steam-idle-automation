@@ -1,4 +1,4 @@
-"""The badges and pictures of the README (English + 36 translations).
+"""The badges and pictures of the README (English + 37 translations).
 
 shields.io draws them with live values from GitHub. What it cannot know, or what would break silently, is checked
 here: the number of languages, the workflows they name, and that every language shows the same badges.

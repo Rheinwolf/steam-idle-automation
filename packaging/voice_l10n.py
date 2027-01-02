@@ -2017,6 +2017,56 @@ Ką turi daryti kompiuteris?
 Nesupratau „{0}“.
 Komanda kompiuteriui {0}
 """,
+    "sl": """
+Glasovni ukaz
+Povejte, kaj naj naredi računalnik
+Na primer
+Zaženi {0}
+Ustavi {0}
+Ustavi vse
+Zaženi čas igranja
+12 iger hkrati
+Pokaži {0}
+Koliko časa še?
+Govori
+Govori znova
+Ali vtipkajte
+Slišano
+Poslušam …
+Iger hkrati: {0}
+Pokaži {0}
+Tega nisem razumel.
+Ali ste mislili
+Že teče.
+Trenutno ne teče.
+Ta igra je izključena. Ne zažene se, dokler je na računalniku spet ne dovolite.
+Izvedi
+Začne se čez {0} s
+Ta telefon nima prepoznavanja govora. Ukaz lahko namesto tega vtipkate.
+Nič ni bilo slišati. Poskusite znova.
+Aplikacija ne sme uporabljati mikrofona ali prepoznavanja govora. Oboje lahko dovolite v nastavitvah iPhona ali pa ukaz vtipkate.
+Gumb za mikrofon na pregledu
+Preden se ukaz izvede
+Vedno vprašaj
+Počakaj 3 sekunde, nato izvedi
+Vprašaj samo, ko ni gotovo
+Odklepanje dosežkov vedno vpraša, ker ga ni mogoče razveljaviti.
+Poslušaj takoj, ko se stran odpre
+Jezik, ki ga govorite
+Kot aplikacija
+Če je mogoče, prepoznavaj na telefonu
+Takrat vaš glas ostane na telefonu. Morda razume malo manj, jezik pa je treba tja prenesti.
+Posluša prepoznavanje govora vašega telefona. Ta aplikacija nima dostopa do mikrofona: dobi samo besedilo in ga pošlje vašemu računalniku.
+Applovo prepoznavanje govora vaš glas spremeni v besedilo, na iPhonu ali pri Applu. Ta aplikacija ne shrani posnetka in računalniku pošlje samo besedilo.
+Aplikacija posluša, medtem ko izgovarjate ukaz za svoj računalnik. Posnetka ne shrani.
+Vaš izgovorjeni ukaz postane besedilo, da ga računalnik lahko razume.
+Glasovni ukaz
+Povejte ali vtipkajte, kaj naj naredi računalnik, na primer »Zaženi Portal 2«. Pred izvedbo vpraša.
+Ukaz
+Kaj naj naredi računalnik?
+»{0}« ni bilo razumljeno.
+Ukaz za {0}
+""",
 }
 
 

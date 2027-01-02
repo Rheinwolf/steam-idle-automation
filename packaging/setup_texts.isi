@@ -20,6 +20,7 @@ Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianP
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "ro"; MessagesFile: "compiler:Default.isl,setup_languages\ro.isl"
 Name: "sk"; MessagesFile: "compiler:Default.isl,compiler:Languages\Slovak.isl"
+Name: "sl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Slovenian.isl"
 Name: "fi"; MessagesFile: "compiler:Default.isl,compiler:Languages\Finnish.isl"
 Name: "sv"; MessagesFile: "compiler:Default.isl,compiler:Languages\Swedish.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
@@ -592,6 +593,35 @@ sk.UpdateLine=Aktualizácia %1 → %2
 sk.UpdateReady=Nainštalovaný program sa aktualizuje vo svojom súčasnom priečinku. Vaše nastavenia a postup zostanú, ako sú.
 sk.UpdateSame=Preinštalovať %1
 sk.UpdateTasksLabel=Zaškrtnuté: odkaz na ploche zostane (alebo sa vytvorí). Nezaškrtnuté: odstráni sa.
+sl.SetupCode=sl
+sl.DesignCopied=Kopiranih datotek: %1
+sl.DesignCopiedOne=Kopirana 1 datoteka
+sl.Failed=%1: namestitev ni uspela (koda %2).%n%nPodrobnosti: %3
+sl.Installing=Nameščanje %1 …
+sl.KeepDesktopIcon=Obdrži bližnjico na namizju
+sl.LanguagesHint=Katere jezike naj zna program?
+sl.LanguagesMemo=Jeziki:
+sl.LanguagesText=Jezik vašega sistema Windows je odkljukan. Angleščina je vedno tu. Druge lahko dodate pozneje v nastavitvah programa.
+sl.LanguagesTitle=Jeziki
+sl.LaunchPython=Zaženi Steam Idle Automation
+sl.MemoArch=Gradnja za ta računalnik: %1
+sl.MemoFolder=mapa
+sl.MemoIconAdd=Bližnjica na namizju: bo ustvarjena
+sl.MemoIconKeep=Bližnjica na namizju: ostane
+sl.MemoIconRemove=Bližnjica na namizju: bo odstranjena
+sl.MemoNew=nova namestitev
+sl.MemoSame=znova namesti %1
+sl.MemoTitle=Program:
+sl.MemoUpdate=posodobi %1 → %2
+sl.SiaRunningAsk=%1 prav zdaj teče.%n%nZa posodobitev ga mora namestitev najprej zapreti. Igre, ki se trenutno idlajo, se ustavijo; vaše nastavitve in napredek ostanejo shranjeni.%n%nZapreti zdaj in nadaljevati?
+sl.SiaRunningCancelled=Namestitev je bila preklicana. Nič ni bilo spremenjeno.
+sl.SiaRunningFailed=%1: zapiranje ni uspelo.%n%nZaprite program sami in znova zaženite namestitev.
+sl.UpdateCaption=Posodobitev
+sl.UpdateFolder=Mapa:
+sl.UpdateLine=Posodobi %1 → %2
+sl.UpdateReady=Nameščeni program bo posodobljen v svoji sedanji mapi. Vaše nastavitve in napredek ostanejo, kot so.
+sl.UpdateSame=Znova namesti %1
+sl.UpdateTasksLabel=Odkljukano: bližnjica na namizju ostane (ali se ustvari). Neodkljukano: odstrani se.
 fi.SetupCode=fi
 fi.DesignCopied=%1 tiedostoa kopioitu
 fi.DesignCopiedOne=1 tiedosto kopioitu
