@@ -8,6 +8,14 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Behoben – Beim Drehen des Handys geht nichts mehr verloren
+- **Android, Drehen und Aufklappen:** Wer das Handy drehte, aufklappte, die Schrift vergrößerte oder den Dunkelmodus einschaltete, landete wieder auf der ersten Seite, und Getipptes war weg. Jetzt bleiben Seite und Text.
+- **Namen mit Emojis bleiben ganz:** Lange Namen werden zwischen zwei Emojis gekürzt, nicht mehr mittendurch, und Familien fallen nicht mehr auseinander. Zweimal auf „Verbinden“ getippt koppelt nur einmal.
+- **Gut lesbar auf Android:** Mit sehr großer Schrift passen Reiter und Umschalter, die Uhr bleibt im Dunkelmodus sichtbar, und auf Arabisch und Urdu stehen Zeiten in der richtigen Reihenfolge.
+- **Desktop-App:** Im schmalen Fenster waren einige Knöpfe der Einstellungen am Rand abgeschnitten, jetzt rücken sie in die nächste Zeile. Ohne gewähltes Steam-Konto zeigt der Einrichtungsassistent einen Strich statt einer Lücke.
+
 ## [4.0.2] – 2027-01-02
 
 ### Neu – Die Handy-App meldet neue Versionen

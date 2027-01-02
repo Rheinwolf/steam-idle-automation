@@ -410,3 +410,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 4.0.0 | Un nudo vivo en la vista general y un icono nuevo | ✅ |
 | 4.0.1 | Comprar los cromos que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam | ✅ |
 | 4.0.2 | La app del móvil avisa de versiones nuevas | ✅ |
+| 4.0.3 | Al girar el móvil ya no se pierde nada | ✅ |

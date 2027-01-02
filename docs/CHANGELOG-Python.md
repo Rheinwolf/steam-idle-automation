@@ -4,6 +4,12 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.0.3] – 2027-01-02
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
+- **Tests:** +5 (`tests/test_break_it.py`)
+
 ## [4.0.2] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

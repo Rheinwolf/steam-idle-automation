@@ -4,6 +4,12 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.3] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
+- **Teste:** +5 (`tests/test_break_it.py`)
+
 ## [4.0.2] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

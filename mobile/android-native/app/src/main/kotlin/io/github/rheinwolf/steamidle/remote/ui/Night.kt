@@ -54,6 +54,7 @@ import io.github.rheinwolf.steamidle.remote.core.NightPage
 import io.github.rheinwolf.steamidle.remote.core.Pulse
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.joined
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -230,7 +231,7 @@ private fun GroupName(now: String, close: () -> Unit, save: (String) -> Unit) {
     var name by rememberSaveable { mutableStateOf(now) }
     AlertDialog(
         onDismissRequest = close, title = { Text(t("ng_save")) },
-        text = { OutlinedTextField(name, { name = it.take(40) }, label = { Text(t("ng_save_name")) }, singleLine = true) },
+        text = { OutlinedTextField(name, { name = it.short(40) }, label = { Text(t("ng_save_name")) }, singleLine = true) },
         confirmButton = { TextButton({ save(name.trim()) }, enabled = name.isNotBlank()) { Text(t("pcset_save")) } },
         dismissButton = { TextButton(close) { Text(t("cancel")) } },
     )

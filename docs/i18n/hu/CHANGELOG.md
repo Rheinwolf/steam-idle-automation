@@ -8,6 +8,14 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [4.0.3] – 2027-01-02
+
+### Javítva – A telefon elforgatásakor többé semmi sem vész el
+- **Android, elforgatás és kihajtás:** a telefon elforgatása vagy kihajtása, a nagyobb betű vagy a sötét mód visszadobott az első oldalra, és törölte a beírt szöveget. Mostantól az oldal és a szöveg megmarad.
+- **Az emojis nevek egészben maradnak:** a hosszú neveket két emoji között vágjuk le, nem középen, és a családok sem esnek szét. A „Kapcsolódás” kétszeri megérintése csak egyszer párosít.
+- **Jól olvasható Androidon:** nagyon nagy betűvel is elférnek a fülek és a váltógombok, az óra sötét módban is látszik, és az idők sorrendje arabul és urduul is helyes.
+- **Asztali alkalmazás:** keskeny ablakban a beállítások néhány gombja le volt vágva a szélén, most a következő sorba kerülnek. Ha nincs kiválasztott Steam-fiók, a beállítási segéd üres hely helyett kötőjelet mutat.
+
 ## [4.0.2] – 2027-01-02
 
 ### Hozzáadva – A mobilalkalmazás jelzi az új verziókat

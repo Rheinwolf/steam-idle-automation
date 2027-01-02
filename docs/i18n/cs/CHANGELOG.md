@@ -8,6 +8,14 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Opraveno – Otočením telefonu se už nic neztratí
+- **Android, otáčení a rozkládání:** otočení nebo rozložení telefonu, větší písmo či tmavý režim vás vrátily na první stránku a smazaly napsaný text. Teď stránka i text zůstanou.
+- **Jména s emoji zůstávají celá:** dlouhá jména se zkracují mezi dvěma emoji, už ne uprostřed, a rodiny se nerozpadají. Dvojí klepnutí na „Připojit“ spáruje jen jednou.
+- **Dobře čitelné na Androidu:** s velmi velkým písmem se karty a přepínače vejdou, hodiny jsou vidět i v tmavém režimu a časy drží pořadí v arabštině a urdštině.
+- **Aplikace pro počítač:** v úzkém okně byla některá tlačítka nastavení uříznutá u okraje, teď přejdou na další řádek. Bez vybraného účtu Steam ukáže průvodce nastavením pomlčku místo prázdného místa.
+
 ## [4.0.2] – 2027-01-02
 
 ### Přidáno – Mobilní aplikace hlásí nové verze

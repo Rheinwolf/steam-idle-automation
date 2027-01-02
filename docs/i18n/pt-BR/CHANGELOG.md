@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Corrigido – Girar o celular não apaga mais nada
+- **Android, girar e desdobrar:** girar ou desdobrar o celular, aumentar a fonte ou ativar o modo escuro levava de volta à primeira página e apagava o que foi digitado. Agora a página e o texto ficam.
+- **Nomes com emojis ficam inteiros:** nomes longos são cortados entre dois emojis, não mais no meio, e as famílias não se separam. Tocar duas vezes em “Conectar” pareia só uma vez.
+- **Fácil de ler no Android:** com letra muito grande as abas e os seletores cabem, o relógio continua visível no modo escuro e os tempos mantêm a ordem em árabe e urdu.
+- **App para PC:** em uma janela estreita alguns botões das configurações ficavam cortados na borda, agora passam para a linha seguinte. Sem conta Steam escolhida, o assistente mostra um traço em vez de um vazio.
+
 ## [4.0.2] – 2027-01-02
 
 ### Novo – O app do celular avisa sobre novas versões

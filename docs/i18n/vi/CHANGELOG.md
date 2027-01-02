@@ -8,6 +8,14 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Đã sửa – Xoay điện thoại không còn làm mất gì nữa
+- **Android, xoay và mở gập:** xoay hoặc mở điện thoại gập, phóng to chữ hay bật chế độ tối từng đưa bạn về trang đầu và xóa nội dung đã gõ. Giờ trang và chữ vẫn được giữ.
+- **Tên có emoji được giữ nguyên vẹn:** tên dài được cắt giữa hai emoji, không còn cắt ngang một emoji, và emoji gia đình không bị tách rời. Chạm “Kết nối” hai lần chỉ ghép nối một lần.
+- **Dễ đọc trên Android:** với chữ rất lớn, các thẻ và nút chuyển vẫn vừa, đồng hồ vẫn thấy được ở chế độ tối, và thời lượng giữ đúng thứ tự trong tiếng Ả Rập và tiếng Urdu.
+- **Ứng dụng máy tính:** trong cửa sổ hẹp, một số nút cài đặt bị cắt ở mép, giờ chúng xuống dòng. Khi chưa chọn tài khoản Steam, trợ lý thiết lập hiện dấu gạch thay vì khoảng trống.
+
 ## [4.0.2] – 2027-01-02
 
 ### Đã thêm – Ứng dụng điện thoại báo khi có phiên bản mới

@@ -410,3 +410,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 4.0.0 | Żywy węzeł na przeglądzie i nowa ikona aplikacji | ✅ |
 | 4.0.1 | Kup brakujące karty: dokończ zaczęte zestawy i zobacz, co to daje dla poziomu Steam | ✅ |
 | 4.0.2 | Aplikacja na telefon powiadamia o nowych wersjach | ✅ |
+| 4.0.3 | Obrót telefonu niczego już nie gubi | ✅ |

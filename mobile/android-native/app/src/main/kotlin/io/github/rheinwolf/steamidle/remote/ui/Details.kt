@@ -78,7 +78,7 @@ private fun Head(part: Float, value: String, below: String, color: Color, on: Co
                 Text(percent(part), style = figure(22))
             }
             Column {
-                Text(value, style = figure(38), maxLines = 1, autoSize = TextAutoSize.StepBased(14.sp, 38.sp))
+                Text(value, style = figure(38), maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 38.sp))
                 if (fine.isNotEmpty()) Text(fine, style = MaterialTheme.typography.bodyMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold)
                 Text(below, style = MaterialTheme.typography.bodyLarge)
             }
@@ -277,7 +277,7 @@ fun RankPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                                 names.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                                 else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                             },
-                        ) { Text(t("d_area_$area"), maxLines = 1) }
+                        ) { OneLine(t("d_area_$area")) }
                     }
                 }
                 shown.next.forEach { x -> Fact("#${number(x.place)}", x.days?.let { "≈ ${span(it)}" } ?: "–") }

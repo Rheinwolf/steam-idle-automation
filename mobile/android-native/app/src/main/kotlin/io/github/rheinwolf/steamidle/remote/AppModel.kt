@@ -97,6 +97,7 @@ import io.github.rheinwolf.steamidle.remote.core.CloudAsk
 import io.github.rheinwolf.steamidle.remote.core.SaveAsk
 import io.github.rheinwolf.steamidle.remote.core.ShotAsk
 import io.github.rheinwolf.steamidle.remote.core.WishAsk
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.ui.Page
 import io.github.rheinwolf.steamidle.remote.ui.gameLine
 import io.github.rheinwolf.steamidle.remote.ui.Pictures
@@ -827,7 +828,7 @@ class AppModel(
         if (text.isBlank()) return
         understanding = true
         voiceJob = viewModelScope.launch {
-            heard = ask { it.voice(text.trim().take(200), Voice.language(prefs)) }
+            heard = ask { it.voice(text.trim().short(200), Voice.language(prefs)) }
             understanding = false
             if (heard == null && message == null) message = t("err_offline")
         }
@@ -1250,6 +1251,7 @@ class AppModel(
 
     suspend fun pair(wanted: PairTarget?): Boolean {
         if (wanted == null) { pairError = t("err_link"); return false }
+        if (pairing) return false // a second tap in the same moment: one try is enough
         pairing = true; pairError = ""; compare = null
         try {
             var target: PairTarget = wanted

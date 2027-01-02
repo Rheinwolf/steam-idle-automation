@@ -410,3 +410,4 @@ Cada versión y lo que trajo. Los detalles están en el [registro de cambios](CH
 | 4.0.0 | Un nudo vivo en la vista general y un ícono nuevo | ✅ |
 | 4.0.1 | Comprar las tarjetas que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam | ✅ |
 | 4.0.2 | La app del celular avisa de versiones nuevas | ✅ |
+| 4.0.3 | Al girar el celular ya no se pierde nada | ✅ |

@@ -8,6 +8,14 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Korjattu – Puhelimen kääntäminen ei enää hävitä mitään
+- **Android, kääntäminen ja avaaminen:** puhelimen kääntäminen tai avaaminen, suurempi teksti tai tumma tila palautti ensimmäiselle sivulle ja pyyhki kirjoitetun. Nyt sivu ja teksti säilyvät.
+- **Emojeja sisältävät nimet pysyvät ehjinä:** pitkät nimet katkaistaan kahden emojin välistä, ei enää keskeltä, eivätkä perheet hajoa. Kaksi napautusta ”Yhdistä”-painikkeeseen muodostaa vain yhden laiteparin.
+- **Helppolukuinen Androidissa:** hyvin suurella tekstillä välilehdet ja valitsimet mahtuvat, kello näkyy tummassa tilassa ja ajat pysyvät oikeassa järjestyksessä arabiaksi ja urduksi.
+- **Tietokoneohjelma:** kapeassa ikkunassa osa asetusten painikkeista leikkautui reunasta, nyt ne siirtyvät seuraavalle riville. Jos Steam-tiliä ei ole valittu, käyttöönottoavustaja näyttää viivan tyhjän kohdan sijaan.
+
 ## [4.0.2] – 2027-01-02
 
 ### Lisätty – Puhelinsovellus kertoo uusista versioista

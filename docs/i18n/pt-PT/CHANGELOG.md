@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Corrigido – Rodar o telemóvel já não apaga nada
+- **Android, rodar e desdobrar:** rodar ou desdobrar o telemóvel, aumentar a letra ou ativar o modo escuro levava de volta à primeira página e apagava o que tinha sido escrito. Agora a página e o texto ficam.
+- **Os nomes com emojis ficam inteiros:** os nomes longos são cortados entre dois emojis, já não a meio, e as famílias não se separam. Tocar duas vezes em «Ligar» emparelha só uma vez.
+- **Fácil de ler no Android:** com letra muito grande os separadores e os seletores cabem, o relógio continua visível no modo escuro e os tempos mantêm a ordem em árabe e urdu.
+- **Aplicação para PC:** numa janela estreita alguns botões das definições ficavam cortados na margem, agora passam para a linha seguinte. Sem conta Steam escolhida, o assistente mostra um traço em vez de um vazio.
+
 ## [4.0.2] – 2027-01-02
 
 ### Novo – A app do telemóvel avisa sobre novas versões

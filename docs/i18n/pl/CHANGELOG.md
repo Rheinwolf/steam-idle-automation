@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Naprawiono – Obrót telefonu niczego już nie gubi
+- **Android, obracanie i rozkładanie:** obrót lub rozłożenie telefonu, większa czcionka albo tryb ciemny cofały do pierwszej strony i kasowały wpisany tekst. Teraz strona i tekst zostają.
+- **Nazwy z emoji pozostają całe:** długie nazwy są skracane między dwoma emoji, a nie w środku, i rodziny już się nie rozpadają. Dwa stuknięcia w „Połącz” parują tylko raz.
+- **Czytelnie na Androidzie:** przy bardzo dużej czcionce karty i przełączniki się mieszczą, zegar jest widoczny w trybie ciemnym, a czasy zachowują kolejność po arabsku i w urdu.
+- **Aplikacja na PC:** w wąskim oknie niektóre przyciski ustawień były ucięte na krawędzi, teraz przechodzą do następnego wiersza. Bez wybranego konta Steam asystent pokazuje kreskę zamiast pustego miejsca.
+
 ## [4.0.2] – 2027-01-02
 
 ### Nowość – Aplikacja na telefon powiadamia o nowych wersjach

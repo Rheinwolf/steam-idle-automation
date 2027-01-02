@@ -4,6 +4,12 @@
 
 Aplicația de telefon împarte numărul versiunii cu programele pentru PC și este construită din nou la fiecare lansare. O versiune care lipsește aici nu conține schimbări în aplicație.
 
+## [4.0.3] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
+- **Teste:** +10 (`mobile/android-native/app/src/test`)
+
 ## [4.0.2] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

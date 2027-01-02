@@ -66,6 +66,7 @@ HERE_ONLY = {
     "shot_guard": ("ssg_open", "ssg_pick"), "room": ("room_show",), "diary": ("diary_show",), "trophies": ("trophy_show",), "pile": ("pile_show",), "downloads": ("dl_show", "dl_steam"), "gone": ("gone_show",), "addons": ("gone_show",), "launch": ("lo_show", "lo_bring_back"), "players": ("gone_show",), "cloud": ("gone_show", "ssg_open", "ssg_pick"), "mods": ("gone_show", "ssg_open", "ssg_pick"), "jotter": ("gone_show",), "companions": ("gone_show",), "shops": ("gone_show",),
     "cache_table": ("cache_rule", "cache_delete_btn", "cache_export_btn"), "security": ("transfer_export", "transfer_import"),
 }
+SEEN = {ord(ch): " " for ch in "\t" + ph.JOINERS}  # may stand in a text, although Python does not call them printable
 TEXT_MAX = 2000                         # a longer list is edited on the PC
 BODY_MAX = 8192                         # bytes of a change; the mailbox takes little more
 FOUND_MAX = 60
@@ -281,7 +282,7 @@ class Desk:
             values = [v for v, _key in f.choices]
             if isinstance(raw, list) and all(any(type(v) is type(r) and v == r for v in values) for r in raw):
                 return [v for v in values if v in raw]
-        elif isinstance(raw, str) and len(raw) <= TEXT_MAX and raw.replace("\t", " ").isprintable():
+        elif isinstance(raw, str) and len(raw) <= TEXT_MAX and raw.translate(SEEN).isprintable():
             text = raw.strip()
             if f.check is None or f.check(text):
                 return f.clean(text) if f.clean else text

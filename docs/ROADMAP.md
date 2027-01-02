@@ -410,3 +410,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 4.0.0 | A living knot on the overview, and a new app icon | ✅ |
 | 4.0.1 | Buy missing cards: finish the sets you have started, and see what it does for your Steam level | ✅ |
 | 4.0.2 | The phone app tells you about new versions | ✅ |
+| 4.0.3 | Turning the phone no longer loses anything | ✅ |

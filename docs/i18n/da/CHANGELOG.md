@@ -8,6 +8,14 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Rettet – Intet går længere tabt, når du drejer telefonen
+- **Android, dreje og folde ud:** hvis du drejede eller foldede telefonen ud, gjorde skriften større eller slog mørk tilstand til, kom du tilbage til første side, og det skrevne var væk. Nu bliver side og tekst stående.
+- **Navne med emojier forbliver hele:** lange navne afkortes mellem to emojier, ikke længere midt i en, og familier falder ikke fra hinanden. To tryk på “Forbind” parrer kun én gang.
+- **Let at læse på Android:** med meget stor skrift er der plads til faner og vælgere, uret kan ses i mørk tilstand, og tider beholder deres rækkefølge på arabisk og urdu.
+- **Computerprogrammet:** i et smalt vindue var nogle knapper i indstillingerne skåret af ved kanten, nu rykker de ned på næste linje. Uden en valgt Steam-konto viser opsætningsguiden en streg i stedet for et hul.
+
 ## [4.0.2] – 2027-01-02
 
 ### Tilføjet – Mobilappen fortæller om nye versioner

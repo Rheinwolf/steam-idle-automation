@@ -7,12 +7,12 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QFileDialog, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QAbstractButton, QApplication, QFileDialog, QHBoxLayout, QLayout, QVBoxLayout, QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
     from qfluentwidgets import BodyLabel, CaptionLabel, PrimaryPushButton, PushButton
 
-from .common import mnemonic_safe, plain, tell
+from .common import flow_row, mnemonic_safe, plain, tell
 
 
 class Part(QWidget):
@@ -50,8 +50,18 @@ class Part(QWidget):
         b.clicked.connect(lambda _c=False: fn())
         return b
 
-    def row(self, *widgets, title: str = "") -> QHBoxLayout:
-        """Controls side by side; with ``title`` its text stands on the left and the controls on the right."""
+    def row(self, *widgets, title: str = "") -> QLayout:
+        """Controls side by side; with ``title`` its text stands on the left and the controls on the right.
+
+        Buttons go on in a second line in a narrow window: side by side they were wider than the page, and it cut
+        off the last one and every field below it.
+        """
+        if not title and all(isinstance(w, QAbstractButton) for w in widgets):
+            flow = flow_row()
+            for w in widgets:
+                flow.addWidget(w)
+            self.lay.addLayout(flow)
+            return flow
         lay = QHBoxLayout()
         lay.setSpacing(8)
         if title:

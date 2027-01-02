@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Corretto – Girando il telefono non si perde più nulla
+- **Android, rotazione e apertura:** girare o aprire il telefono, ingrandire i caratteri o attivare il tema scuro riportava alla prima pagina e cancellava il testo scritto. Ora pagina e testo restano.
+- **I nomi con emoji restano interi:** i nomi lunghi vengono tagliati tra due emoji, non più a metà, e le famiglie non si dividono. Toccare due volte “Connetti” abbina una volta sola.
+- **Ben leggibile su Android:** con caratteri molto grandi schede e selettori ci stanno, l’ora resta visibile con il tema scuro e i tempi mantengono l’ordine in arabo e urdu.
+- **App desktop:** in una finestra stretta alcuni pulsanti delle impostazioni erano tagliati al bordo, ora vanno a capo. Senza un account Steam scelto, l’assistente mostra un trattino invece di un vuoto.
+
 ## [4.0.2] – 2027-01-02
 
 ### Novità – L’app per il telefono segnala le nuove versioni

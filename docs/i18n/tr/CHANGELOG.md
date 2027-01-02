@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [4.0.3] – 2027-01-02
+
+### Düzeltildi – Telefonu çevirince artık hiçbir şey kaybolmuyor
+- **Android, çevirme ve açma:** telefonu çevirmek veya açmak, yazıyı büyütmek ya da koyu modu açmak sizi ilk sayfaya atıyor ve yazdıklarınızı siliyordu. Artık sayfa ve metin yerinde kalıyor.
+- **Emojili adlar bütün kalıyor:** uzun adlar artık emojinin ortasından değil, iki emojinin arasından kesiliyor ve aileler dağılmıyor. “Bağlan”a iki kez dokunmak yalnızca bir kez eşleştirir.
+- **Android’de rahat okunuyor:** çok büyük yazıda sekmeler ve seçiciler sığıyor, saat koyu modda görünüyor, Arapça ve Urducada süreler sırasını koruyor.
+- **Masaüstü uygulaması:** dar pencerede ayarlardaki bazı düğmeler kenarda kesiliyordu, artık alt satıra geçiyor. Steam hesabı seçilmemişse kurulum yardımcısı boşluk yerine bir çizgi gösteriyor.
+
 ## [4.0.2] – 2027-01-02
 
 ### Yeni – Telefon uygulaması yeni sürümleri bildiriyor

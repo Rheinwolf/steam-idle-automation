@@ -64,7 +64,7 @@ fun ListsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
                                 GameList.entries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                                 else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                             },
-                        ) { Text(t(l.title), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        ) { OneLine(t(l.title)) }
                     }
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {

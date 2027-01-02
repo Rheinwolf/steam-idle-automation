@@ -74,8 +74,8 @@ data class Playtime(
 ) {
     constructor(j: JSONObject) : this(
         j.optBoolean("running"), j.optBoolean("standby"), j.optInt("slots"), j.optInt("active"), j.optInt("open"), j.optInt("done"),
-        j.optInt("total"), (j.num("progress") ?: 0.0).toFloat().coerceIn(0f, 1f), j.text("eta"), j.text("eta_sub"), j.text("paused"),
-        j.text("eta_all"), j.text("eta_all_sub"), j.optInt("coming"), (j.num("progress_all") ?: 0.0).toFloat().coerceIn(0f, 1f),
+        j.optInt("total"), (j.num("progress") ?: 0.0).toFloat().coerceIn(0f, 1f), j.text("eta").whole(), j.text("eta_sub"), j.text("paused"),
+        j.text("eta_all").whole(), j.text("eta_all_sub"), j.optInt("coming"), (j.num("progress_all") ?: 0.0).toFloat().coerceIn(0f, 1f),
     )
 }
 
@@ -84,7 +84,7 @@ data class Achievements(
 ) {
     constructor(j: JSONObject) : this(
         j.optBoolean("running"), j.optBoolean("standby"), j.optInt("slots"), j.optInt("active"), j.optInt("open_games"), j.optInt("unlocked"),
-        j.optInt("total"), j.text("eta"), j.text("paused"),
+        j.optInt("total"), j.text("eta").whole(), j.text("paused"),
     )
     val progress get() = if (total > 0) unlocked.toFloat() / total else 0f
 }

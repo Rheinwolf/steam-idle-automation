@@ -23,7 +23,9 @@
         android:localeConfig="@xml/languages"
         android:networkSecurityConfig="@xml/network"
         android:theme="@style/App">
-        <activity android:name=".MainActivity" android:label="SIA Remote" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+        <!-- turned, unfolded, in larger writing or dark at sunset: the app draws itself anew and keeps the open page and every half-typed word -->
+        <activity android:name=".MainActivity" android:label="SIA Remote" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|keyboard|keyboardHidden|navigation">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

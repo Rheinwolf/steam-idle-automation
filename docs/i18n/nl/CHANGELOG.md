@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Opgelost – Bij het draaien van je telefoon gaat niets meer verloren
+- **Android, draaien en openklappen:** wie de telefoon draaide of openklapte, de letters vergrootte of de donkere modus aanzette, kwam weer op de eerste pagina en was de getypte tekst kwijt. Nu blijven pagina en tekst staan.
+- **Namen met emoji’s blijven heel:** lange namen worden tussen twee emoji’s afgekapt, niet meer er middendoor, en gezinnen vallen niet meer uit elkaar. Twee keer op ‘Verbinden’ tikken koppelt maar één keer.
+- **Goed leesbaar op Android:** met heel grote letters passen de tabbladen en schakelaars, de klok blijft zichtbaar in de donkere modus en tijden houden hun volgorde in het Arabisch en Urdu.
+- **Desktop-app:** in een smal venster waren sommige knoppen van de instellingen aan de rand afgesneden, nu gaan ze naar de volgende regel. Zonder gekozen Steam-account toont de installatiehulp een streepje in plaats van een gat.
+
 ## [4.0.2] – 2027-01-02
 
 ### Nieuw – De telefoon-app meldt nieuwe versies

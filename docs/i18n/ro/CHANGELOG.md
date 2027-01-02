@@ -8,6 +8,14 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [4.0.3] – 2027-01-02
+
+### Reparat – Rotirea telefonului nu mai pierde nimic
+- **Android, rotire și depliere:** rotirea sau deplierea telefonului, un font mai mare ori modul întunecat te trimiteau la prima pagină și ștergeau textul scris. Acum pagina și textul rămân.
+- **Numele cu emoji rămân întregi:** numele lungi sunt tăiate între două emoji, nu prin mijlocul unuia, iar familiile nu se mai despart. Două atingeri pe „Conectează” asociază o singură dată.
+- **Ușor de citit pe Android:** cu scris foarte mare, filele și comutatoarele încap, ceasul rămâne vizibil în modul întunecat, iar duratele își păstrează ordinea în arabă și urdu.
+- **Aplicația pentru PC:** într-o fereastră îngustă, unele butoane din setări erau tăiate la margine, acum trec pe rândul următor. Fără un cont Steam ales, asistentul de configurare arată o liniuță în loc de un gol.
+
 ## [4.0.2] – 2027-01-02
 
 ### Adăugat – Aplicația de telefon anunță versiunile noi

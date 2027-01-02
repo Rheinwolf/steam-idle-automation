@@ -51,6 +51,7 @@ import io.github.rheinwolf.steamidle.remote.AppModel
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Invitation
 import io.github.rheinwolf.steamidle.remote.core.Paired
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.launch
 
@@ -79,7 +80,7 @@ fun FleetPage(m: AppModel, padding: PaddingValues) {
     renaming?.let { p ->
         var name by remember(p.id) { mutableStateOf(p.name) }
         AlertDialog(
-            onDismissRequest = { renaming = null }, title = { Text(t("fleet_name")) }, text = { OutlinedTextField(name, { name = it.take(40) }, singleLine = true) },
+            onDismissRequest = { renaming = null }, title = { Text(t("fleet_name")) }, text = { OutlinedTextField(name, { name = it.short(40) }, singleLine = true) },
             confirmButton = { TextButton({ renaming = null; act("rename", p, "name" to name) }) { Text(t("fleet_rename")) } },
             dismissButton = { TextButton({ renaming = null }) { Text(t("cancel")) } },
         )

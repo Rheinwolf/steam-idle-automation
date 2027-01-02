@@ -388,7 +388,7 @@ class GuideDialog(MessageBoxBase):
                                   (sg.PICTURES, t("sg_n_pictures"), said(sg.PICTURES)),
                                   (sg.PROGRAM, t("sg_n_program"), said(sg.PROGRAM))):
             b = HyperlinkButton(body)
-            b.setText(mnemonic_safe(f"{plain(what).rstrip(':')}: {plain(value)}"))
+            b.setText(mnemonic_safe(f"{plain(what).rstrip(':')}: {value if step == 'account' else plain(value)}"))  # a name keeps its emojis, and without one stands "–"
             b.setAutoDefault(False)
             b.clicked.connect(lambda _c=False, i=STEPS.index(step): self.go(i))
             lay.addWidget(b, 0, Qt.AlignmentFlag.AlignLeft)

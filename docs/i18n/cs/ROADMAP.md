@@ -410,3 +410,4 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 4.0.0 | Živý uzel na přehledu a nová ikona aplikace | ✅ |
 | 4.0.1 | Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu | ✅ |
 | 4.0.2 | Mobilní aplikace hlásí nové verze | ✅ |
+| 4.0.3 | Otočením telefonu se už nic neztratí | ✅ |

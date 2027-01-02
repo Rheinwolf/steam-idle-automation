@@ -47,6 +47,7 @@ import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.ThisPhone
+import io.github.rheinwolf.steamidle.remote.core.short
 import io.github.rheinwolf.steamidle.remote.core.t
 import io.github.rheinwolf.steamidle.remote.watch.Watching
 import io.github.rheinwolf.steamidle.remote.watch.Widgets
@@ -102,7 +103,7 @@ fun SettingsPage(m: AppModel, padding: PaddingValues, open: (Page) -> Unit) {
         var name by remember { mutableStateOf(p.nameOwn) }
         AlertDialog(
             onDismissRequest = { naming = false }, title = { Text(t("name_own")) },
-            text = { OutlinedTextField(name, { name = it.take(ThisPhone.LIMIT) }, placeholder = { Text(phone) }, singleLine = true) },
+            text = { OutlinedTextField(name, { name = it.short(ThisPhone.LIMIT) }, placeholder = { Text(phone) }, singleLine = true) },
             confirmButton = { TextButton({ naming = false; ThisPhone.clean(name).let { put(p.copy(nameFrom = if (it.isEmpty()) "model" else "own", nameOwn = it)) } }) { Text(t("fleet_rename")) } },
             dismissButton = { TextButton({ naming = false }) { Text(t("cancel")) } },
         )
