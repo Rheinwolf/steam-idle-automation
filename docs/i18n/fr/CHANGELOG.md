@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Nouveau – 404 : nouveautés introuvables
+- **Erreur 404 :** les nouveautés de cette version sont introuvables. Nous avons cherché partout, même dans ce journal des modifications. La version, elle, est bien réelle, il n’y manque que le nouveau.
+- **Android et iPhone :** nous avons aussi fouillé l’app mobile, avec le même résultat. Tout le reste fonctionne comme avant.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corrigé – Tourner le téléphone ne fait plus rien perdre

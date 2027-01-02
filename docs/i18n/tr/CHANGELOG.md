@@ -8,6 +8,12 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [4.0.4] – 2027-01-02
+
+### Yeni – 404: Yenilikler bulunamadı
+- **Hata 404:** bu sürümün yenilikleri bulunamadı. Her yere baktık, bu değişiklik listesine bile. Sürümün kendisi gerçek, yalnızca yenilikleri eksik.
+- **Android ve iPhone:** telefon uygulamasında da aradık, sonuç aynı. Geri kalan her şey eskisi gibi çalışıyor.
+
 ## [4.0.3] – 2027-01-02
 
 ### Düzeltildi – Telefonu çevirince artık hiçbir şey kaybolmuyor

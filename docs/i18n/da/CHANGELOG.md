@@ -8,6 +8,12 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Tilføjet – 404: nyhederne blev ikke fundet
+- **Fejl 404:** nyhederne i denne version kunne ikke findes. Vi har ledt overalt, selv i denne ændringslog. Selve versionen er ægte, det er kun det nye, der mangler.
+- **Android og iPhone:** vi ledte også i telefonappen, med samme resultat. Alt andet virker som før.
+
 ## [4.0.3] – 2027-01-02
 
 ### Rettet – Intet går længere tabt, når du drejer telefonen

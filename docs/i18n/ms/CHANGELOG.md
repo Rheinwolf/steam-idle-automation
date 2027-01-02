@@ -8,6 +8,12 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Ditambah – 404: ciri baharu tidak ditemui
+- **Ralat 404:** ciri baharu versi ini tidak dapat ditemui. Kami sudah mencari di merata tempat, malah dalam log perubahan ini. Versi ini memang benar, cuma yang baharu sahaja tiada.
+- **Android dan iPhone:** kami turut mencari dalam aplikasi telefon, hasilnya sama. Yang lain berfungsi seperti biasa.
+
 ## [4.0.3] – 2027-01-02
 
 ### Dibaiki – Memutar telefon tidak lagi menghilangkan apa-apa

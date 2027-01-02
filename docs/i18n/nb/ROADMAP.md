@@ -411,3 +411,4 @@ Hver versjon med det den brakte. Detaljene står i [endringsloggen](CHANGELOG.md
 | 4.0.1 | Kjøp kort som mangler: fullfør påbegynte sett og se hva det gir for Steam-nivået ditt | ✅ |
 | 4.0.2 | Mobilappen forteller om nye versjoner | ✅ |
 | 4.0.3 | Ingenting går tapt lenger når du snur telefonen | ✅ |
+| 4.0.4 | 404: nyhetene ble ikke funnet | ✅ |

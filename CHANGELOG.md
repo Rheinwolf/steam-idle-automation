@@ -8,6 +8,12 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Added – 404: New features not found
+- **Error 404:** the new features of this version could not be found. We looked everywhere, even in this change log. The version itself is real, only what is new in it is missing.
+- **Android and iPhone:** we searched the phone app as well, with the same result. Everything else works as before.
+
 ## [4.0.3] – 2027-01-02
 
 ### Fixed – Turning the phone no longer loses anything

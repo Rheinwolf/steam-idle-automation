@@ -8,6 +8,12 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Nowość – 404: nie znaleziono nowości
+- **Błąd 404:** nie udało się znaleźć nowości w tej wersji. Szukaliśmy wszędzie, nawet na tej liście zmian. Sama wersja jest prawdziwa, brakuje tylko tego, co nowe.
+- **Android i iPhone:** szukaliśmy też w aplikacji na telefon, z tym samym skutkiem. Wszystko inne działa jak dotąd.
+
 ## [4.0.3] – 2027-01-02
 
 ### Naprawiono – Obrót telefonu niczego już nie gubi

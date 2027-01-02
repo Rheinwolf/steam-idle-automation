@@ -4,6 +4,10 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.4] – 2027-01-02
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+
 ## [4.0.3] – 2027-01-02
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

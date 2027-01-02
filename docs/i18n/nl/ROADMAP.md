@@ -411,3 +411,4 @@ Elke versie met wat die bracht. De details staan in het [wijzigingslogboek](CHAN
 | 4.0.1 | Ontbrekende kaarten kopen: begonnen sets afmaken en zien wat dat voor je Steam-level doet | ✅ |
 | 4.0.2 | De telefoon-app meldt nieuwe versies | ✅ |
 | 4.0.3 | Bij het draaien van je telefoon gaat niets meer verloren | ✅ |
+| 4.0.4 | 404: nieuwe functies niet gevonden | ✅ |

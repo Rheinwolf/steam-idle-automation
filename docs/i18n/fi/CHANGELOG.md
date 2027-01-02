@@ -8,6 +8,12 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Lisätty – 404: uutuuksia ei löytynyt
+- **Virhe 404:** tämän version uutuuksia ei löytynyt. Etsimme kaikkialta, jopa tästä muutoslokista. Itse versio on aito, vain uutuudet puuttuvat.
+- **Android ja iPhone:** etsimme myös puhelinsovelluksesta, tulos oli sama. Kaikki muu toimii kuten ennenkin.
+
 ## [4.0.3] – 2027-01-02
 
 ### Korjattu – Puhelimen kääntäminen ei enää hävitä mitään

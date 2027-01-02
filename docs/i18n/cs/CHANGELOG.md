@@ -8,6 +8,12 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Přidáno – 404: novinky nenalezeny
+- **Chyba 404:** novinky této verze se nepodařilo najít. Hledali jsme všude, dokonce i v tomto seznamu změn. Verze samotná je skutečná, chybí jen to nové.
+- **Android a iPhone:** hledali jsme i v aplikaci pro telefon, se stejným výsledkem. Všechno ostatní funguje jako dosud.
+
 ## [4.0.3] – 2027-01-02
 
 ### Opraveno – Otočením telefonu se už nic neztratí

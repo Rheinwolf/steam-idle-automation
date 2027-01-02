@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Novo – 404: novidades não encontradas
+- **Erro 404:** não foi possível encontrar as novidades desta versão. Procuramos em todo lugar, até neste registro de alterações. A versão é real, só falta o que há de novo nela.
+- **Android e iPhone:** também procuramos no app do celular, com o mesmo resultado. Todo o resto funciona como antes.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corrigido – Girar o celular não apaga mais nada
