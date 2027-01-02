@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Terang"
     },
     "qt_design": {
+      "knot_400_text": "Anda mahu bermain {n} permainan serentak tanpa bermain.\nPasti masalahnya SAYA?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Biru = pencapaian, permainan berjalan: {n}",
+      "knot_tip_cold": "Keluli sejuk: tiada apa-apa yang berjalan",
+      "knot_tip_free": "Hijau = pakej percuma sedang ditambah",
+      "knot_tip_play": "Jingga = jam main, permainan berjalan: {n}",
       "qt_bg": "Warna tetingkap",
       "qt_bg_hint": "Digunakan oleh reka bentuk “Warna sendiri”: kiri atas dan kanan bawah",
       "qt_design": "Reka bentuk",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Di mana berjalan",
       "qt_glow_where_hint": "Cahaya berwarna yang mengelilingi bingkai",
       "qt_glow_width": "Lebar garis (piksel)",
-      "qt_glow_window": "Tetingkap"
+      "qt_glow_window": "Tetingkap",
+      "qt_knot": "Simpulan hidup pada gambaran keseluruhan",
+      "qt_knot_alive": "Bergerak",
+      "qt_knot_hint": "Simpulan ini berayun selagi ada yang berjalan. Titik jingga ialah permainan untuk jam main, biru untuk pencapaian, dan hijau menambah pakej percuma. Setiap pencapaian atau pakej baharu menghantar gelang cahaya melaluinya.",
+      "qt_knot_off": "Mati",
+      "qt_knot_still": "Menyala, tetapi pegun"
     },
     "qt_layout": {
       "nav_games": "Permainan",

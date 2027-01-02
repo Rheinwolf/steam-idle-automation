@@ -2131,6 +2131,7 @@ class Settings:
     qt_bg2: str = "#12151f"                 # window colour bottom right (design "custom")
     qt_accent: str = "#66c0f4"              # accent colour (buttons, progress bars, selection)
     qt_mica: bool = True                    # Mica glass background on Windows 11 (drawn by Windows itself)
+    qt_knot: str = "alive"                  # the knot on the overview: alive · still · off
     qt_glow: str = "window"                 # light running around: off · window · cards · table · all
     qt_glow_style: str = "loop"             # loop · comet · pulse · static
     qt_glow_colors: str = "design"          # design · accent · rainbow · custom

@@ -4,6 +4,14 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [4.0.0] – 2027-01-02
+
+### Ditambahkan – Simpul hidup di ikhtisar
+- **Sekali lihat langsung tahu apa yang berjalan:** setiap game yang berjalan adalah titik cahaya yang menyusuri kawat baja, oranye untuk jam main dan biru untuk pencapaian. Titik hijau ikut bergerak selama paket gratis ditambahkan. Selama ada yang berjalan, simpulnya sendiri berayun di ruang; jika tidak ada, ia diam seperti baja dingin dan tidak memakai daya komputasi.
+- **Kabar baru sebagai cahaya:** setiap pencapaian baru mengirim cincin cahaya biru melewati seluruh simpul, setiap paket gratis baru cincin hijau.
+- **Terserah kamu:** di setelan bagian “Desain”, simpul bisa bergerak, diam, atau dimatikan. Di jendela kecil ia pindah ke kotak “Sedang berjalan”, jadi daftar tidak kehilangan satu baris pun.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).

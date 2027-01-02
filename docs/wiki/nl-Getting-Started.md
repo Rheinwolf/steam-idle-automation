@@ -45,6 +45,12 @@ Je kunt het venster altijd sluiten. Lopende games stoppen netjes en de volgende 
 
 Details van elk veld: [Instellingen-overzicht](nl-Settings-Reference).
 
+## Levende knoop op het overzicht (4.0.0)
+
+- **In één oogopslag zien wat er draait:** elke actieve game is een lichtpunt dat langs de staaldraden reist, oranje voor uren en blauw voor prestaties. Een groen punt is onderweg zolang er gratis pakketten worden toegevoegd. Zolang er iets draait, deint de knoop zelf in de ruimte; draait er niets, dan staat hij stil als koud staal en kost hij geen rekenkracht.
+- **Nieuws als licht:** elke nieuwe prestatie stuurt een blauwe lichtring één keer door de hele knoop, elk nieuw gratis pakket een groene.
+- **Jij kiest:** in de instellingen onder ‘Ontwerp’ kan de knoop bewegen, stilstaan of uit zijn. In een klein venster schuift hij in de tegel ‘Nu bezig’, zodat de lijst geen rij verliest.
+
 ## Het nieuwe venster loopt soepel (2.0.7)
 
 - **Thema’s en pagina’s:** een nieuw thema bevriest het venster niet meer. Wat je ziet verandert meteen, de rest volgt. Pagina’s en menu’s openen zonder trage animatie, en grote groepen instellingen worden stukje bij beetje opgebouwd.

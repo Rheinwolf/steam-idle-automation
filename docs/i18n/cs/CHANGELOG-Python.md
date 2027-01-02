@@ -4,6 +4,14 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.0] – 2027-01-02
+
+### Přidáno – Živý uzel na přehledu
+- **Jediný pohled ukáže, co běží:** každá běžící hra je světelný bod, který putuje po ocelových drátech, oranžový pro hodiny a modrý pro achievementy. Zelený bod je na cestě, dokud se přidávají balíčky zdarma. Dokud něco běží, pohupuje se v prostoru i samotný uzel; když neběží nic, stojí jako studená ocel a nespotřebuje žádný výpočetní výkon.
+- **Novinky jako světlo:** každý nový achievement pošle celým uzlem modrý prstenec světla, každý nový balíček zdarma zelený.
+- **Volba je na tobě:** v nastavení pod „Design“ se uzel může hýbat, stát nebo být úplně vypnutý. V malém okně se přesune na dlaždici „Právě běží“, takže seznam nepřijde o žádný řádek.
+- **Testy:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

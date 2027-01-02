@@ -45,6 +45,12 @@ Puedes cerrar la ventana cuando quieras. Los juegos en marcha se detienen limpia
 
 Detalles de cada campo: [Referencia de ajustes](es-Settings-Reference).
 
+## Nudo vivo en la vista general (4.0.0)
+
+- **Un vistazo dice qué está en marcha:** cada juego en marcha es un punto de luz que recorre los alambres de acero, naranja para las horas y azul para los logros. Un punto verde está en camino mientras se añaden paquetes gratuitos. Mientras haya algo en marcha, el propio nudo se mece en el espacio; si no, queda quieto como acero frío y no consume cálculo.
+- **Las novedades como luz:** cada logro nuevo lanza un anillo de luz azul por todo el nudo, cada paquete gratuito nuevo uno verde.
+- **Tú eliges:** en los ajustes, en «Diseño», el nudo puede moverse, quedarse quieto o desactivarse. En una ventana pequeña pasa a la tarjeta «En marcha ahora», así la lista no pierde ninguna fila.
+
 ## La nueva ventana va fluida (2.0.7)
 
 - **Diseños y páginas:** un diseño nuevo ya no congela la ventana. Lo que ves cambia al instante y el resto le sigue. Las páginas y los menús se abren sin animación lenta, y los grupos grandes de ajustes se construyen poco a poco.

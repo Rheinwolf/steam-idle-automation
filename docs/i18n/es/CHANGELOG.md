@@ -8,6 +8,11 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Nuevo – Icono nuevo
+- **Icono nuevo:** el nudo del banner es ahora el icono del programa en el PC y de las dos aplicaciones móviles.
+
 ## [3.9.9] – 2027-01-02
 
 ### Corregido – Una sola actividad en directo por PC en el iPhone

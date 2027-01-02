@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Claro"
     },
     "qt_design": {
+      "knot_400_text": "Quieres jugar {n} juegos a la vez sin jugar.\n¿Seguro que el problema soy YO?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Azul = logros, juegos en marcha: {n}",
+      "knot_tip_cold": "Acero frío: no hay nada en marcha",
+      "knot_tip_free": "Verde = se están agregando paquetes gratuitos",
+      "knot_tip_play": "Naranja = horas, juegos en marcha: {n}",
       "qt_bg": "Colores de la ventana",
       "qt_bg_hint": "Para el diseño “Colores propios”: arriba a la izquierda y abajo a la derecha",
       "qt_design": "Diseño",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Dónde gira",
       "qt_glow_where_hint": "Una luz de color que recorre el marco",
       "qt_glow_width": "Grosor de la línea (píxeles)",
-      "qt_glow_window": "Ventana"
+      "qt_glow_window": "Ventana",
+      "qt_knot": "Nudo vivo en la vista general",
+      "qt_knot_alive": "Se mueve",
+      "qt_knot_hint": "Se mece mientras haya algo en marcha. Los puntos naranjas son juegos para sumar horas, los azules para logros y el verde agrega paquetes gratuitos. Cada logro o paquete nuevo lanza un anillo de luz a través de él.",
+      "qt_knot_off": "Desactivada",
+      "qt_knot_still": "Brilla, pero está quieto"
     },
     "qt_layout": {
       "nav_games": "Juegos",

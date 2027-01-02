@@ -4,6 +4,14 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.0] – 2027-01-02
+
+### Nuevo – Nudo vivo en la vista general
+- **Un vistazo dice qué está en marcha:** cada juego en marcha es un punto de luz que recorre los alambres de acero, naranja para las horas y azul para los logros. Un punto verde está en camino mientras se agregan paquetes gratuitos. Mientras haya algo en marcha, el propio nudo se mece en el espacio; si no, queda quieto como acero frío y no consume cálculo.
+- **Las novedades como luz:** cada logro nuevo lanza un anillo de luz azul por todo el nudo, cada paquete gratuito nuevo uno verde.
+- **Tú eliges:** en la configuración, en “Diseño”, el nudo puede moverse, quedarse quieto o desactivarse. En una ventana pequeña pasa a la tarjeta “En marcha ahora”, así la lista no pierde ninguna fila.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

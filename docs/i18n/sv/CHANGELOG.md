@@ -8,6 +8,11 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 - 📱 [Telefonappen](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andra datorprogrammet, avslutat med v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Tillagt – Ny appikon
+- **Ny appikon:** knuten från bannern är nu ikonen för programmet på datorn och för båda mobilapparna.
+
 ## [3.9.9] – 2027-01-02
 
 ### Rättat – Bara en liveaktivitet per dator på iPhone

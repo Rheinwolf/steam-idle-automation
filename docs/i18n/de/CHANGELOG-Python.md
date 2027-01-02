@@ -4,6 +4,14 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.0.0] – 2027-01-02
+
+### Neu – Lebendiger Knoten auf der Übersicht
+- **Ein Blick zeigt, was läuft:** Jedes laufende Spiel ist ein Lichtpunkt, der durch die Stahldrähte wandert, orange für Stunden und blau für Achievements. Ein grüner Punkt ist unterwegs, solange Gratis-Pakete hinzugefügt werden. Läuft etwas, wiegt sich der Knoten selbst im Raum. Läuft nichts, steht er als kalter Stahl still und braucht keine Rechenleistung.
+- **Neues als Licht:** Jedes neue Achievement schickt einen blauen Lichtring einmal durch den ganzen Knoten, jedes neue Gratis-Paket einen grünen.
+- **Deine Wahl:** In den Einstellungen unter „Design“ kann der Knoten sich bewegen, stillstehen oder ganz aus sein. In einem kleinen Fenster rückt er in die Kachel „Läuft gerade“, damit die Liste keine Zeile verliert.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

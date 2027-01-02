@@ -4,6 +4,14 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.0] – 2027-01-02
+
+### Nouveau – Nœud vivant dans la vue d’ensemble
+- **Un regard suffit pour voir ce qui tourne :** chaque jeu en cours est un point lumineux qui voyage le long des fils d’acier, orange pour les heures, bleu pour les succès. Un point vert circule pendant l’ajout de paquets gratuits. Tant que quelque chose tourne, le nœud lui-même se balance dans l’espace ; sinon il reste immobile, en acier froid, et ne demande aucun calcul.
+- **Les nouveautés en lumière :** chaque nouveau succès envoie un anneau de lumière bleu à travers tout le nœud, chaque nouveau paquet gratuit un anneau vert.
+- **À vous de choisir :** dans les paramètres, sous « Style visuel », le nœud peut bouger, rester immobile ou être désactivé. Dans une petite fenêtre, il se place dans la tuile « En cours », et la liste ne perd aucune ligne.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

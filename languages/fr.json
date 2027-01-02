@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Clair"
     },
     "qt_design": {
+      "knot_400_text": "Vous voulez jouer à {n} jeux à la fois sans jouer.\nVous êtes sûr que c’est MOI le problème ?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Bleu = succès, jeux en cours : {n}",
+      "knot_tip_cold": "Acier froid : rien ne tourne",
+      "knot_tip_free": "Vert = ajout de paquets gratuits en cours",
+      "knot_tip_play": "Orange = heures, jeux en cours : {n}",
       "qt_bg": "Couleurs de la fenêtre",
       "qt_bg_hint": "Pour le style « Couleurs personnalisées » : en haut à gauche et en bas à droite",
       "qt_design": "Style visuel",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Où elle tourne",
       "qt_glow_where_hint": "Une lumière colorée qui parcourt le cadre",
       "qt_glow_width": "Largeur de la ligne (pixels)",
-      "qt_glow_window": "Fenêtre"
+      "qt_glow_window": "Fenêtre",
+      "qt_knot": "Nœud vivant dans la vue d’ensemble",
+      "qt_knot_alive": "Bouge",
+      "qt_knot_hint": "Il se balance tant que quelque chose tourne. Les points orange sont les jeux pour les heures, les bleus ceux pour les succès, le vert ajoute les paquets gratuits. Chaque nouveau succès ou paquet y envoie un anneau de lumière.",
+      "qt_knot_off": "Désactivée",
+      "qt_knot_still": "Brille, mais reste immobile"
     },
     "qt_layout": {
       "nav_games": "Jeux",

@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Hell"
     },
     "qt_design": {
+      "knot_400_text": "Du wullt {n} Spelen op eenmal spelen, ahn to spelen.\nBüst du seker, dat ICK dat Problem bün?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Blau = Achievements, lopen Spelen: {n}",
+      "knot_tip_cold": "Kole Stahl: Jüst löppt nix",
+      "knot_tip_free": "Gröön = Gratis-Paketen warrt tofögt",
+      "knot_tip_play": "Orange = Stünnen, lopen Spelen: {n}",
       "qt_bg": "Finsterfarven",
       "qt_bg_hint": "Gellt för dat Design „Egen Farven“: baven links un ünnen rechts",
       "qt_design": "Design",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Wo he löppt",
       "qt_glow_where_hint": "En bunt Licht, dat üm den Rahmen wannert",
       "qt_glow_width": "Lienenbreed (Pixels)",
-      "qt_glow_window": "Finster"
+      "qt_glow_window": "Finster",
+      "qt_knot": "Lebennige Knütten op de Översicht",
+      "qt_knot_alive": "Röögt sik",
+      "qt_knot_hint": "Solang wat löppt, weegt he sik. Orange Punkten sünd Spelen för Stünnen, blaue för Achievements, de gröne haalt Gratis-Paketen. Elk ne’e Achievement oder Paket schickt en Ring ut Licht dör em.",
+      "qt_knot_off": "Ut",
+      "qt_knot_still": "Glöht, steiht avers still"
     },
     "qt_layout": {
       "nav_games": "Spelen",

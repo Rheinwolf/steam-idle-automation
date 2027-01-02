@@ -407,3 +407,4 @@ Minden verzió, és amit hozott. A részletek a [változásnaplóban](CHANGELOG.
 | 3.9.7 | Új nyelv: norvég (bokmål) | ✅ |
 | 3.9.8 | Hiányzó kártyák megvétele: a PC minden szett árát beolvassa | ✅ |
 | 3.9.9 | PC-nként csak egy élő tevékenység az iPhone-on | ✅ |
+| 4.0.0 | Élő csomó az áttekintésen és új alkalmazásikon | ✅ |

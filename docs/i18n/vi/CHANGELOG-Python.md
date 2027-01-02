@@ -4,6 +4,14 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.0] – 2027-01-02
+
+### Đã thêm – Nút thắt sống động ở trang tổng quan
+- **Nhìn một cái là biết gì đang chạy:** mỗi game đang chạy là một chấm sáng đi dọc theo các sợi thép, cam cho giờ chơi và xanh dương cho thành tựu. Một chấm xanh lá di chuyển khi đang thêm gói miễn phí. Khi có gì đó chạy, chính nút thắt cũng đung đưa trong không gian; khi không có gì, nó đứng yên như thép lạnh và không tốn sức tính toán.
+- **Tin mới bằng ánh sáng:** mỗi thành tựu mới gửi một vòng sáng xanh dương chạy qua cả nút thắt, mỗi gói miễn phí mới là một vòng xanh lá.
+- **Bạn quyết định:** trong cài đặt, mục “Giao diện”, nút thắt có thể chuyển động, đứng yên hoặc tắt hẳn. Trong cửa sổ nhỏ, nó chuyển vào ô “Đang chạy” nên danh sách không mất dòng nào.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

@@ -8,6 +8,11 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Přidáno – Nová ikona aplikace
+- **Nová ikona aplikace:** uzel z banneru je teď ikonou programu na PC i obou aplikací pro telefon.
+
 ## [3.9.9] – 2027-01-02
 
 ### Opraveno – Na iPhonu už jen jedna živá aktivita na každé PC

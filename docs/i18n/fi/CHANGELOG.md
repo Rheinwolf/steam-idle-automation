@@ -8,6 +8,11 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Lisätty – Uusi sovelluskuvake
+- **Uusi sovelluskuvake:** bannerin solmu on nyt tietokoneohjelman ja molempien puhelinsovellusten kuvake.
+
 ## [3.9.9] – 2027-01-02
 
 ### Korjattu – Vain yksi live-aktiviteetti tietokonetta kohti iPhonessa

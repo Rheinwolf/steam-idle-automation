@@ -1,6 +1,6 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
-    <foreground><inset android:drawable="@drawable/ic_launcher_foreground" android:inset="16%" /></foreground>
+    <background android:drawable="@drawable/ic_launcher_picture" />
+    <foreground><color android:color="@android:color/transparent" /></foreground>
     <!-- one colour, for "themed icons" on the Pixel's home screen -->
-    <monochrome><inset android:drawable="@drawable/ic_notification" android:inset="28%" /></monochrome>
+    <monochrome><inset android:drawable="@drawable/ic_knot" android:inset="24%" /></monochrome>
 </adaptive-icon>

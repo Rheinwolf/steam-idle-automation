@@ -5669,6 +5669,12 @@
       "qt_theme_light": "浅色"
     },
     "qt_design": {
+      "knot_400_text": "你想同时玩 {n} 款游戏，却一款都不玩。\n你确定有问题的是我？",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "蓝色 = 成就，正在运行的游戏：{n}",
+      "knot_tip_cold": "冷钢：现在什么都没运行",
+      "knot_tip_free": "绿色 = 正在添加免费包",
+      "knot_tip_play": "橙色 = 时长，正在运行的游戏：{n}",
       "qt_bg": "窗口颜色",
       "qt_bg_hint": "用于“自定义颜色”方案：左上角和右下角",
       "qt_design": "外观方案",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "在哪里运行",
       "qt_glow_where_hint": "沿边框移动的彩色灯光",
       "qt_glow_width": "线条宽度（像素）",
-      "qt_glow_window": "窗口"
+      "qt_glow_window": "窗口",
+      "qt_knot": "概览页上的活绳结",
+      "qt_knot_alive": "会动",
+      "qt_knot_hint": "只要有东西在运行，它就会轻轻摇摆。橙色光点是刷时长的游戏，蓝色是解锁成就的游戏，绿色在添加免费包。每获得一个新成就或新包，就有一圈光穿过绳结。",
+      "qt_knot_off": "关闭",
+      "qt_knot_still": "发光但静止"
     },
     "qt_layout": {
       "nav_games": "游戏",

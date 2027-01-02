@@ -8,6 +8,11 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Đã thêm – Biểu tượng ứng dụng mới
+- **Biểu tượng ứng dụng mới:** nút thắt trên banner giờ là biểu tượng của chương trình trên PC và cả hai ứng dụng điện thoại.
+
 ## [3.9.9] – 2027-01-02
 
 ### Đã sửa – Chỉ một Hoạt động trực tiếp cho mỗi PC trên iPhone

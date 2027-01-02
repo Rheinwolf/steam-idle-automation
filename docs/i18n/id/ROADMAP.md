@@ -407,3 +407,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 3.9.7 | Bahasa baru: Bokmål Norwegia | ✅ |
 | 3.9.8 | Beli kartu yang kurang: PC membaca harga semua set | ✅ |
 | 3.9.9 | Hanya satu Aktivitas Langsung per PC di iPhone | ✅ |
+| 4.0.0 | Simpul hidup di ikhtisar dan ikon aplikasi baru | ✅ |

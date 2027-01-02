@@ -18,6 +18,12 @@ data="$H/.local/share"
 app="$data/steam-idle-automation"
 export HOME="$H" XDG_DATA_HOME="$data"
 fail() { echo "::error::$1"; exit 1; }
+# v4.0.0: the exit code of the window itself. xvfb-run ends with 5 when it cannot tidy up its own folder.
+window() {
+  rm -f "$work/code"
+  timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" sh -c 'rc=0; sh "$1" --autopilot || rc=$?; echo "$rc" > "$2"' - "$run" "$work/code" || true
+  return "$(cat "$work/code" 2>/dev/null || echo 124)"
+}
 
 echo "== in the terminal: no, then yes"
 rc=0; echo n | env -u DISPLAY -u WAYLAND_DISPLAY sh "$run" || rc=$?
@@ -34,7 +40,7 @@ languages() { (cd "$app/languages" && ls *.json | grep -vxF "$dialects" | xargs)
 
 echo "== animated window: updates the program by itself"
 echo 0.0.0 > "$app/.sia-version"
-rc=0; timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" sh "$run" --autopilot || rc=$?
+rc=0; window || rc=$?
 [ "$rc" = 0 ] || fail "the Setup window ended with $rc"
 # only the window writes this log: without it the questions in the terminal did the work
 test -s "$H/.cache/steam-idle-automation-setup/python.log" || fail "the Setup window did not open"
@@ -69,7 +75,7 @@ echo "in the way" > "$data/applications"
 rc=0; sh "$run" --yes > "$work/failed.txt" 2>&1 || rc=$?
 [ "$rc" != 0 ] || fail "the installation failed, but the Setup ended with 0"
 grep -q "The installation failed." "$work/failed.txt"
-rc=0; timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" sh "$run" --autopilot > "$work/failed.txt" 2>&1 || rc=$?
+rc=0; window > "$work/failed.txt" 2>&1 || rc=$?
 [ "$rc" = 3 ] || fail "the installation failed, but the Setup window ended with $rc"
 rm "$data/applications"
 mv "$work/applications" "$data/applications"

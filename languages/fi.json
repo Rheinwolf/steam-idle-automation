@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Vaalea"
     },
     "qt_design": {
+      "knot_400_text": "Haluat pelata {n} peliä yhtä aikaa pelaamatta.\nOletko varma, että vika on MINUSSA?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Sininen = saavutukset, pelejä käynnissä: {n}",
+      "knot_tip_cold": "Kylmää terästä: mitään ei ole käynnissä",
+      "knot_tip_free": "Vihreä = ilmaispaketteja lisätään",
+      "knot_tip_play": "Oranssi = tunnit, pelejä käynnissä: {n}",
       "qt_bg": "Ikkunan värit",
       "qt_bg_hint": "Käytössä teemassa ”Omat värit”: ylhäällä vasemmalla ja alhaalla oikealla",
       "qt_design": "Teema",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Missä se kiertää",
       "qt_glow_where_hint": "Värillinen valo, joka kiertää kehystä pitkin",
       "qt_glow_width": "Viivan leveys (pikseliä)",
-      "qt_glow_window": "Ikkuna"
+      "qt_glow_window": "Ikkuna",
+      "qt_knot": "Elävä solmu yleisnäkymässä",
+      "qt_knot_alive": "Liikkuu",
+      "qt_knot_hint": "Se keinuu, kun jotain on käynnissä. Oranssit pisteet ovat tunteja kerääviä pelejä, siniset saavutuksia avaavia ja vihreä lisää ilmaispaketteja. Jokainen uusi saavutus tai paketti lähettää sen läpi valorenkaan.",
+      "qt_knot_off": "Pois",
+      "qt_knot_still": "Hehkuu, mutta pysyy paikallaan"
     },
     "qt_layout": {
       "nav_games": "Pelit",

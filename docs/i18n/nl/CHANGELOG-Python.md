@@ -4,6 +4,14 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.0.0] – 2027-01-02
+
+### Nieuw – Levende knoop op het overzicht
+- **In één oogopslag zien wat er draait:** elke actieve game is een lichtpunt dat langs de staaldraden reist, oranje voor uren en blauw voor prestaties. Een groen punt is onderweg zolang er gratis pakketten worden toegevoegd. Zolang er iets draait, deint de knoop zelf in de ruimte; draait er niets, dan staat hij stil als koud staal en kost hij geen rekenkracht.
+- **Nieuws als licht:** elke nieuwe prestatie stuurt een blauwe lichtring één keer door de hele knoop, elk nieuw gratis pakket een groene.
+- **Jij kiest:** in de instellingen onder ‘Ontwerp’ kan de knoop bewegen, stilstaan of uit zijn. In een klein venster schuift hij in de tegel ‘Nu bezig’, zodat de lijst geen rij verliest.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

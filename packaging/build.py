@@ -50,6 +50,7 @@ ICON_ICO = ROOT / "assets" / "icon.ico"
 ICON_PNG = ROOT / "assets" / "icon.png"
 REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
+KNOT = ROOT / "assets" / "knot"
 WIKI = ROOT / "docs" / "wiki"
 GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
 PLAYTIME_NET = ROOT / "src" / "steam_idle" / "playtime_net.json"
@@ -157,6 +158,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True, all_languages: b
         cmd += ["--osx-bundle-identifier", MACOS_BUNDLE_ID]
     else:
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
+    # The living knot of the overview (read by steam_idle.qt_ui.knot)
+    cmd += ["--add-data", f"{KNOT}{os.pathsep}assets/knot"]
     # Phone remote control page (served by steam_idle.remote_server)
     cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
     # The texts of the program (read by steam_idle.language_files)

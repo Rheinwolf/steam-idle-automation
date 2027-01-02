@@ -45,6 +45,12 @@ Okno můžete kdykoli zavřít. Běžící hry se čistě zastaví a příští 
 
 Podrobnosti ke každému poli: [Přehled nastavení](cs-Settings-Reference).
 
+## Živý uzel na přehledu (4.0.0)
+
+- **Jediný pohled ukáže, co běží:** každá běžící hra je světelný bod, který putuje po ocelových drátech, oranžový pro hodiny a modrý pro achievementy. Zelený bod je na cestě, dokud se přidávají balíčky zdarma. Dokud něco běží, pohupuje se v prostoru i samotný uzel; když neběží nic, stojí jako studená ocel a nespotřebuje žádný výpočetní výkon.
+- **Novinky jako světlo:** každý nový achievement pošle celým uzlem modrý prstenec světla, každý nový balíček zdarma zelený.
+- **Volba je na tobě:** v nastavení pod „Design“ se uzel může hýbat, stát nebo být úplně vypnutý. V malém okně se přesune na dlaždici „Právě běží“, takže seznam nepřijde o žádný řádek.
+
 ## Nové okno běží plynule (2.0.7)
 
 - **Vzhledy a stránky:** nový vzhled už nezmrazí okno. Co vidíte, se změní hned, zbytek následuje. Stránky a nabídky se otevírají bez pomalé animace a velké skupiny nastavení se skládají postupně.

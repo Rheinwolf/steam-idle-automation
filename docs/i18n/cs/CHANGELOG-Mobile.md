@@ -4,6 +4,10 @@
 
 Aplikace do telefonu má stejné číslo verze jako programy pro PC a pro každé vydání se sestavuje znovu. Verze, která tu chybí, neobsahuje žádné změny aplikace.
 
+## [4.0.0] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
 ## [3.9.9] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

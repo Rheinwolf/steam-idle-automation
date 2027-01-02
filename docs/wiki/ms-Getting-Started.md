@@ -45,6 +45,12 @@ Anda boleh menutup tetingkap bila-bila masa. Permainan yang berjalan berhenti de
 
 Perincian setiap lajur: [Rujukan tetapan](ms-Settings-Reference).
 
+## Simpulan hidup pada gambaran keseluruhan (4.0.0)
+
+- **Sekali pandang sudah tahu apa yang berjalan:** setiap permainan yang berjalan ialah titik cahaya yang menyusuri dawai keluli, jingga untuk jam main dan biru untuk pencapaian. Titik hijau bergerak selagi pakej percuma sedang ditambah. Selagi ada yang berjalan, simpulan itu sendiri berayun di ruang; jika tiada, ia pegun seperti keluli sejuk dan tidak menggunakan kuasa pengkomputeran.
+- **Berita baharu sebagai cahaya:** setiap pencapaian baharu menghantar gelang cahaya biru melalui seluruh simpulan, setiap pakej percuma baharu gelang hijau.
+- **Pilihan anda:** dalam tetapan di bawah “Reka bentuk”, simpulan boleh bergerak, pegun atau dimatikan. Dalam tetingkap kecil ia berpindah ke jubin “Sedang berjalan”, jadi senarai tidak kehilangan satu baris pun.
+
 ## Tetingkap baru berjalan lancar (2.0.7)
 
 - **Reka bentuk dan halaman:** reka bentuk baru tidak lagi membekukan tetingkap. Yang anda lihat terus berubah, bakinya menyusul. Halaman dan menu terbuka tanpa animasi lambat, dan kumpulan tetapan yang besar tersusun sedikit demi sedikit.

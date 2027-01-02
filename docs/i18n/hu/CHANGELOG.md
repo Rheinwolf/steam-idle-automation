@@ -8,6 +8,11 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [4.0.0] – 2027-01-02
+
+### Hozzáadva – Új alkalmazásikon
+- **Új alkalmazásikon:** a banner csomója mostantól a PC-s program és mindkét telefonos alkalmazás ikonja.
+
 ## [3.9.9] – 2027-01-02
 
 ### Javítva – PC-nként csak egy élő tevékenység az iPhone-on

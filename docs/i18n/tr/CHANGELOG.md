@@ -8,6 +8,11 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [4.0.0] – 2027-01-02
+
+### Yeni – Yeni uygulama simgesi
+- **Yeni uygulama simgesi:** afişteki düğüm artık bilgisayardaki programın ve iki telefon uygulamasının simgesi.
+
 ## [3.9.9] – 2027-01-02
 
 ### Düzeltildi – iPhone’da bilgisayar başına yalnızca bir Canlı Etkinlik

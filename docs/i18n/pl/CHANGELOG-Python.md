@@ -4,6 +4,14 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.0] – 2027-01-02
+
+### Nowość – Żywy węzeł na przeglądzie
+- **Jedno spojrzenie mówi, co działa:** każda uruchomiona gra to punkt światła wędrujący po stalowych drutach, pomarańczowy dla godzin i niebieski dla osiągnięć. Zielony punkt jest w drodze, gdy dodawane są darmowe pakiety. Dopóki coś działa, sam węzeł kołysze się w przestrzeni; gdy nic nie działa, stoi nieruchomo jak zimna stal i nie zużywa mocy obliczeniowej.
+- **Nowości jako światło:** każde nowe osiągnięcie wysyła przez cały węzeł niebieski pierścień światła, każdy nowy darmowy pakiet zielony.
+- **Wybór należy do ciebie:** w ustawieniach w części „Motyw” węzeł może się poruszać, stać w miejscu albo być wyłączony. W małym oknie przenosi się na kafelek „Działa teraz”, więc lista nie traci żadnego wiersza.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

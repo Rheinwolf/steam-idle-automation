@@ -8,6 +8,11 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Novità – Nuova icona
+- **Nuova icona:** il nodo del banner è ora l’icona del programma sul PC e di entrambe le app per telefono.
+
 ## [3.9.9] – 2027-01-02
 
 ### Corretto – Una sola attività in tempo reale per PC sull’iPhone

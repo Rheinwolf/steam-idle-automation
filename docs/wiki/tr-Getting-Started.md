@@ -45,6 +45,12 @@ Pencereyi istediğiniz zaman kapatabilirsiniz. Çalışan oyunlar düzgünce dur
 
 Her alanın ayrıntıları: [Ayarlar başvurusu](tr-Settings-Reference).
 
+## Genel bakışta canlı düğüm (4.0.0)
+
+- **Neyin çalıştığı bir bakışta belli:** çalışan her oyun, çelik teller boyunca ilerleyen bir ışık noktasıdır; saatler için turuncu, başarımlar için mavi. Ücretsiz paketler eklenirken yeşil bir nokta yoldadır. Bir şey çalıştığı sürece düğümün kendisi de boşlukta salınır; hiçbir şey çalışmıyorsa soğuk çelik gibi durur ve işlem gücü harcamaz.
+- **Yenilikler ışık olarak:** her yeni başarım tüm düğümden bir kez mavi bir ışık halkası geçirir, her yeni ücretsiz paket yeşil bir halka.
+- **Seçim senin:** ayarlarda “Tasarım” altında düğüm hareket edebilir, yerinde durabilir ya da kapatılabilir. Küçük pencerede “Şu an çalışan” kutusuna geçer, böylece liste hiç satır kaybetmez.
+
 ## Yeni pencere akıcı çalışıyor (2.0.7)
 
 - **Temalar ve sayfalar:** Yeni bir tema artık pencereyi dondurmuyor. Gördüğünüz kısım anında değişir, gerisi ardından gelir. Sayfalar ve menüler yavaş animasyon olmadan açılır, büyük ayar grupları parça parça oluşur.

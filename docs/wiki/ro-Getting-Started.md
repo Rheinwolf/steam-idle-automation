@@ -45,6 +45,12 @@ Poți închide fereastra oricând. Jocurile pornite se opresc curat, iar următo
 
 Detalii pentru fiecare câmp: [Referința setărilor](ro-Settings-Reference).
 
+## Nod viu în prezentarea generală (4.0.0)
+
+- **O privire arată ce rulează:** fiecare joc care rulează este un punct de lumină ce călătorește pe firele de oțel, portocaliu pentru ore și albastru pentru realizări. Un punct verde este pe drum cât timp se adaugă pachete gratuite. Cât timp rulează ceva, nodul însuși se leagănă în spațiu; dacă nu rulează nimic, stă nemișcat ca oțelul rece și nu consumă putere de calcul.
+- **Noutățile vin ca lumină:** fiecare realizare nouă trimite un inel de lumină albastru prin tot nodul, fiecare pachet gratuit nou unul verde.
+- **Tu alegi:** în setări, la „Design”, nodul se poate mișca, poate sta pe loc sau poate fi oprit. Într-o fereastră mică se mută în caseta „Rulează acum”, așa că lista nu pierde niciun rând.
+
 ## Fereastra nouă merge fluid (2.0.7)
 
 - **Designuri și pagini:** un design nou nu mai blochează fereastra. Ce vezi se schimbă imediat, restul urmează. Paginile și meniurile se deschid fără animație lentă, iar grupurile mari de setări se construiesc bucată cu bucată.

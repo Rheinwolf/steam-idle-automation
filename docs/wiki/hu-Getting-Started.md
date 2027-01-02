@@ -45,6 +45,12 @@ Az ablakot bármikor bezárhatod. A futó játékok rendesen leállnak, a követ
 
 Minden mező részletei: [Beállítások leírása](hu-Settings-Reference).
 
+## Élő csomó az áttekintésen (4.0.0)
+
+- **Egy pillantás megmutatja, mi fut:** minden futó játék egy fénypont, amely az acélszálakon vándorol, narancssárga az órákért, kék a teljesítményekért. Zöld pont van úton, amíg ingyenes csomagok kerülnek a fiókba. Amíg fut valami, maga a csomó is ringatózik a térben; ha semmi sem fut, hideg acélként áll, és nem használ számítási teljesítményt.
+- **Az újdonság fényként érkezik:** minden új teljesítmény kék fénygyűrűt küld végig az egész csomón, minden új ingyenes csomag zöldet.
+- **Te döntesz:** a beállításokban a „Dizájn” alatt a csomó mozoghat, állhat vagy ki is kapcsolható. Kis ablakban a „Most fut” csempére kerül, így a lista egyetlen sort sem veszít.
+
 ## Az új ablak simán fut (2.0.7)
 
 - **Dizájnok és oldalak:** egy új dizájn már nem fagyasztja le az ablakot. Ami látszik, azonnal megváltozik, a többi követi. Az oldalak és menük lassú animáció nélkül nyílnak meg, a nagy beállításcsoportok pedig részletekben épülnek fel.

@@ -1,169 +1,157 @@
-"""Generate the multi-size Windows icon ``assets/icon.ico`` using only Python stdlib."""
+"""The app icon in every size and for every place, cut out of the rendered knot. Needs Pillow; the results are committed,
+so a build needs neither.
 
+    python packaging/make_icon.py
+
+Pictures in ``packaging/icon_art``: ``close.webp`` (the knot fills the square), ``wide.webp`` (with more of the sea of wire
+around it, for round icons that cut off the corners) and ``alone.webp`` (only the knot, transparent). Nothing is redrawn:
+small sizes are cut closer, a little brighter and sharper, so that the knot stays readable at 16 pixels.
+Afterwards run ``packaging/make_installer_art.py`` and ``packaging/gen_mcp_files.py``; both use the new icon.
+"""
 from __future__ import annotations
 
 import math
-import struct
-import zlib
 from pathlib import Path
 
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "icon.ico"
-OUT_PNG = ROOT / "assets" / "icon.png"
-OUT_ICNS = ROOT / "assets" / "icon.icns"
-
-# Steam-inspired palette matching app.py
-BG_TOP = (0x1B, 0x28, 0x38)
-BG_BOT = (0x12, 0x18, 0x22)
-ACCENT = (0x66, 0xC0, 0xF4)
-GREEN = (0xA4, 0xD0, 0x07)
-WHITE = (0xE8, 0xF1, 0xF8)
+ART = ROOT / "packaging" / "icon_art"
+ICO_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
+INSTALLER = ROOT / "packaging" / "installer_ui"
+ANDROID = ROOT / "mobile" / "android-native" / "app" / "src" / "main" / "res"
+IOS = ROOT / "mobile" / "ios-native" / "SIARemote" / "Resources"
+DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 
 
-def _png_chunk(tag: bytes, data: bytes) -> bytes:
-    crc = zlib.crc32(tag + data) & 0xFFFFFFFF
-    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+def art(name: str) -> Image.Image:
+    return Image.open(ART / f"{name}.webp")
 
 
-def _encode_png(width: int, height: int, rgba: bytes) -> bytes:
-    stride = width * 4
-    raw = bytearray()
-    for y in range(height):
-        raw.append(0)
-        raw += rgba[y * stride:(y + 1) * stride]
-    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
-    return (b"\x89PNG\r\n\x1a\n"
-            + _png_chunk(b"IHDR", ihdr)
-            + _png_chunk(b"IDAT", zlib.compress(bytes(raw), 9))
-            + _png_chunk(b"IEND", b""))
+def icon(px: int, rounded: float = 0.225) -> Image.Image:
+    """The square icon with round corners (``rounded``: their radius as a part of the side, 0 = none)."""
+    full = art("close").convert("RGB")
+    side = full.width
+    closer = 0.0 if px >= 64 else 0.035 if px >= 40 else 0.055
+    cut = round(side * closer)
+    out = full.crop((cut, cut, side - cut, side - cut)).resize((px, px), Image.Resampling.LANCZOS)
+    if px <= 96:
+        out = ImageEnhance.Contrast(ImageEnhance.Brightness(out).enhance(1.25)).enhance(1.12)
+        out = out.filter(ImageFilter.UnsharpMask(0.6, 70, 0))
+    return clipped(out, rounded) if rounded else out
 
 
-def _blend(dst: tuple[int, int, int, int], src: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
-    sa = src[3] / 255.0
-    da = dst[3] / 255.0
-    out_a = sa + da * (1.0 - sa)
-    if out_a <= 0:
-        return (0, 0, 0, 0)
-    r = int(round((src[0] * sa + dst[0] * da * (1.0 - sa)) / out_a))
-    g = int(round((src[1] * sa + dst[1] * da * (1.0 - sa)) / out_a))
-    b = int(round((src[2] * sa + dst[2] * da * (1.0 - sa)) / out_a))
-    return (r, g, b, int(round(out_a * 255)))
+def clipped(image: Image.Image, rounded: float) -> Image.Image:
+    px = image.width
+    mask = Image.new("L", (px * 8, px * 8), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, px * 8 - 1, px * 8 - 1), rounded * px * 8, fill=255)
+    image = image.convert("RGBA")
+    image.putalpha(mask.resize((px, px), Image.Resampling.LANCZOS))
+    return image
 
 
-def _smoothstep(edge0: float, edge1: float, x: float) -> float:
-    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
-    return t * t * (3.0 - 2.0 * t)
+def wide(px: int) -> Image.Image:
+    return art("wide").convert("RGB").resize((px, px), Image.Resampling.LANCZOS)
 
 
-def _render_icon(size: int) -> bytes:
-    buf = bytearray(size * size * 4)
-    half = size / 2.0
-    aa = 1.4 / size  # anti-aliasing band in normalized coords
-
-    for py in range(size):
-        ny = (py + 0.5) / size * 2.0 - 1.0  # -1..1
-        t_bg = py / max(1, size - 1)
-        bg = (
-            int(BG_TOP[0] * (1 - t_bg) + BG_BOT[0] * t_bg),
-            int(BG_TOP[1] * (1 - t_bg) + BG_BOT[1] * t_bg),
-            int(BG_TOP[2] * (1 - t_bg) + BG_BOT[2] * t_bg),
-        )
-        for px in range(size):
-            nx = (px + 0.5) / size * 2.0 - 1.0
-            # Rounded square SDF (radius 0.36, half-extent 0.90)
-            qx = abs(nx) - 0.54
-            qy = abs(ny) - 0.54
-            d_box = math.hypot(max(qx, 0.0), max(qy, 0.0)) + min(max(qx, qy), 0.0) - 0.36
-            a_box = 1.0 - _smoothstep(-aa, aa, d_box)
-            if a_box <= 0.0:
-                continue
-            col = (*bg, int(round(a_box * 255)))
-
-            # Subtle accent border ring on the rounded square
-            border_alpha = (1.0 - _smoothstep(0.0, aa * 2.5, abs(d_box + 0.045) - 0.018)) * 0.55 * a_box
-            if border_alpha > 0:
-                col = _blend(col, (*ACCENT, int(round(border_alpha * 255))))
-
-            # Progress arc ring (270 degrees, green-to-cyan gradient)
-            r = math.hypot(nx, ny)
-            ring_d = abs(r - 0.58) - 0.095
-            ring_a = 1.0 - _smoothstep(-aa, aa, ring_d)
-            if ring_a > 0:
-                angle = (math.degrees(math.atan2(ny, nx)) + 90.0) % 360.0  # 0 at top, clockwise
-                if angle <= 285.0:
-                    frac = angle / 285.0
-                    rc = int(ACCENT[0] * (1 - frac) + GREEN[0] * frac)
-                    gc = int(ACCENT[1] * (1 - frac) + GREEN[1] * frac)
-                    bc = int(ACCENT[2] * (1 - frac) + GREEN[2] * frac)
-                    col = _blend(col, (rc, gc, bc, int(round(ring_a * 255))))
-                else:
-                    col = _blend(col, (0x2A, 0x3E, 0x56, int(round(ring_a * 220))))
-
-            # Center play triangle pointing right (slightly shifted right for optical balance)
-            tx = nx - 0.04
-            ty = ny
-            # Half-plane inequalities for triangle with vertices (-0.24, -0.28), (-0.24, 0.28), (0.30, 0.0)
-            d1 = -0.24 - tx
-            # top edge from (-0.24, -0.28) to (0.30, 0.0): normal (0.28, -0.54) normalized
-            inv1 = 1.0 / math.hypot(0.28, 0.54)
-            d2 = ((tx - 0.30) * 0.28 - ty * 0.54) * inv1
-            d3 = ((tx - 0.30) * 0.28 + ty * 0.54) * inv1
-            d_tri = max(d1, d2, d3)
-            tri_a = 1.0 - _smoothstep(-aa, aa, d_tri)
-            if tri_a > 0:
-                col = _blend(col, (*WHITE, int(round(tri_a * 255))))
-
-            idx = (py * size + px) * 4
-            buf[idx:idx + 4] = bytes(col)
-    return _encode_png(size, size, bytes(buf))
+def alone(px: int, part: float) -> Image.Image:
+    """Only the knot on transparent ground, ``part`` of the side wide."""
+    knot = art("alone").convert("RGBA")
+    knot = knot.crop(knot.getchannel("A").point(lambda a: 255 * (a > 24)).getbbox())
+    scale = px * part / max(knot.size)
+    knot = knot.resize((round(knot.width * scale), round(knot.height * scale)), Image.Resampling.LANCZOS)
+    out = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+    out.paste(knot, ((px - knot.width) // 2, (px - knot.height) // 2))
+    return out
 
 
-def build_ico(path: Path = OUT) -> Path:
-    sizes = (16, 24, 32, 48, 64, 128, 256)
-    images = [_render_icon(s) for s in sizes]
-    header = struct.pack("<HHH", 0, 1, len(sizes))
-    offset = 6 + 16 * len(sizes)
-    entries = bytearray()
-    for size, png in zip(sizes, images):
-        w = 0 if size == 256 else size
-        entries += struct.pack("<BBBBHHII", w, w, 0, 0, 1, 32, len(png), offset)
-        offset += len(png)
+def save(image: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(header + bytes(entries) + b"".join(images))
+    image.save(path, optimize=True)
+
+
+def ico(path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    images = [icon(px) for px in ICO_SIZES]
+    images[-1].save(path, sizes=[(px, px) for px in ICO_SIZES], append_images=images[:-1])
     return path
 
 
-def build_png(path: Path = OUT_PNG, size: int = 256) -> Path:
-    """Write a standalone PNG icon (used on Linux/macOS window & desktop entries)."""
+def icns(path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(_render_icon(size))
+    icon(1024).save(path, append_images=[icon(px) for px in (32, 64, 128, 256, 512)])
     return path
 
 
-def build_icns(path: Path = OUT_ICNS) -> Path:
-    """Write a modern PNG-backed Apple ICNS icon for macOS ``.app`` bundles (stdlib only)."""
-    # Modern macOS (10.7 through macOS 15+) natively decodes PNG payloads inside these ICNS chunk types.
-    chunks = bytearray()
-    for tag, size in (
-        (b"icp4", 16),
-        (b"icp5", 32),
-        (b"icp6", 64),
-        (b"ic07", 128),
-        (b"ic08", 256),
-        (b"ic09", 512),
-    ):
-        png = _render_icon(size)
-        chunks += tag + struct.pack(">I", 8 + len(png)) + png
-    header = b"icns" + struct.pack(">I", 8 + len(chunks))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(header + bytes(chunks))
-    return path
+def line_art() -> str:
+    """The knot as three strokes, each of which ends where it dives under another one: for one-coloured icons."""
+    turn, steps = 2 * math.pi, 720
+    line = [(math.sin(w) + 2 * math.sin(2 * w), math.cos(w) - 2 * math.cos(2 * w), -math.sin(3 * w))
+            for w in (turn * i / steps for i in range(steps))]
+    under = []
+    for i in range(steps):
+        for j in range(i + 60, min(steps, i + steps - 60)):
+            if math.dist(line[i][:2], line[j][:2]) < 0.045:
+                under.append(i if line[i][2] < line[j][2] else j)
+    middle: list[list[int]] = []
+    for i in sorted(set(under)):
+        if middle and i - middle[-1][-1] < 30:
+            middle[-1].append(i)
+        else:
+            middle.append([i])
+    if len(middle) == 4:            # the one that lies across the start of the line
+        middle[0] += [i - steps for i in middle.pop()]
+    cuts = sorted(round(sum(m) / len(m)) % steps for m in middle)
+    assert len(cuts) == 3, cuts
+    paths = []
+    for at, end in zip(cuts, (*cuts[1:], cuts[0] + steps)):
+        points = [line[i % steps] for i in (*range(at + 17, end - 17, 6), end - 17)]
+        paths.append("M" + " L".join(f"{12 + x * 3.05:.2f},{12.9 - y * 3.05:.2f}" for x, y, _z in points))
+    return " ".join(paths)
 
 
-def build_all() -> tuple[Path, Path, Path]:
-    return build_ico(), build_png(), build_icns()
+def desktop() -> None:
+    save(icon(256), ROOT / "assets" / "icon.png")
+    ico(ROOT / "assets" / "icon.ico")
+    icns(ROOT / "assets" / "icon.icns")
+    save(icon(256), ROOT / "integrations" / "claude-plugin" / "icon.png")
+    for px in (16, 32, 48, 128):
+        save(icon(px), ROOT / "integrations" / "browser-extension" / "icons" / f"icon-{px}.png")
+    for name in ("assets/icon.png", "linux/runner/icon.png"):
+        save(icon(256), INSTALLER / name)
+    ico(INSTALLER / "windows" / "runner" / "resources" / "app_icon.ico")
+    save(icon(16), INSTALLER / "web" / "favicon.png")
+    for px in (192, 512):
+        save(icon(px, 0), INSTALLER / "web" / "icons" / f"Icon-{px}.png")
+        save(wide(px), INSTALLER / "web" / "icons" / f"Icon-maskable-{px}.png")
+
+
+def android() -> None:
+    for name, factor in DENSITIES.items():
+        save(icon(round(48 * factor)), ANDROID / f"mipmap-{name}" / "ic_launcher.png")
+        picture = ANDROID / f"drawable-{name}" / "ic_launcher_picture.webp"
+        wide(round(108 * factor)).save(picture, quality=90, method=6)
+    (ANDROID / "drawable" / "ic_knot.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n<!-- The knot in one colour, made by packaging/make_icon.py -->\n'
+        '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
+        '    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">\n'
+        f'    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.3"\n        android:pathData="{line_art()}"/>\n</vector>\n',
+        encoding="utf-8", newline="\n")
+
+
+def iphone() -> None:
+    icons = IOS / "Assets.xcassets" / "AppIcon.appiconset"
+    save(icon(1024, 0), icons / "AppIcon-1024.png")     # any look: full picture, no transparency (App Store rule)
+    knot = alone(1024, 0.80)
+    save(knot, icons / "AppIcon-1024-dark.png")         # the system puts its own dark ground behind it
+    grey = ImageEnhance.Brightness(knot.convert("LA").convert("RGBA")).enhance(1.5)
+    grey.putalpha(knot.getchannel("A"))
+    save(grey, icons / "AppIcon-1024-tinted.png")       # the system colours it
+    save(knot, IOS / "AppIcon.icon" / "Assets" / "knot.png")
 
 
 if __name__ == "__main__":
-    for out in build_all():
-        print(f"Wrote {out} ({out.stat().st_size} bytes)")
+    desktop()
+    android()
+    iphone()
+    print("ok")

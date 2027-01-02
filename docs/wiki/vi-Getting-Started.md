@@ -45,6 +45,12 @@ Bạn có thể đóng cửa sổ bất cứ lúc nào. Các game đang chạy d
 
 Chi tiết cho từng ô: [Tra cứu cài đặt](vi-Settings-Reference).
 
+## Nút thắt sống động ở trang tổng quan (4.0.0)
+
+- **Nhìn một cái là biết gì đang chạy:** mỗi game đang chạy là một chấm sáng đi dọc theo các sợi thép, cam cho giờ chơi và xanh dương cho thành tựu. Một chấm xanh lá di chuyển khi đang thêm gói miễn phí. Khi có gì đó chạy, chính nút thắt cũng đung đưa trong không gian; khi không có gì, nó đứng yên như thép lạnh và không tốn sức tính toán.
+- **Tin mới bằng ánh sáng:** mỗi thành tựu mới gửi một vòng sáng xanh dương chạy qua cả nút thắt, mỗi gói miễn phí mới là một vòng xanh lá.
+- **Bạn quyết định:** trong cài đặt, mục “Giao diện”, nút thắt có thể chuyển động, đứng yên hoặc tắt hẳn. Trong cửa sổ nhỏ, nó chuyển vào ô “Đang chạy” nên danh sách không mất dòng nào.
+
 ## Cửa sổ mới chạy mượt (2.0.7)
 
 - **Giao diện và trang:** một giao diện mới không còn làm đứng cửa sổ. Những gì bạn thấy đổi ngay, phần còn lại theo sau. Trang và menu mở ra không có hiệu ứng chậm chạp, và các nhóm cài đặt lớn hiện ra từng chút một.

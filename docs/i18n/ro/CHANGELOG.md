@@ -8,6 +8,11 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [4.0.0] – 2027-01-02
+
+### Adăugat – Pictogramă nouă
+- **Pictogramă nouă:** nodul din banner este acum pictograma programului pe PC și a ambelor aplicații de telefon.
+
 ## [3.9.9] – 2027-01-02
 
 ### Reparat – O singură activitate live pentru fiecare PC pe iPhone

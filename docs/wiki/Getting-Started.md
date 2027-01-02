@@ -45,6 +45,12 @@ You can close the window at any time. Running games stop cleanly, and the next s
 
 Details for every field: [Settings reference](Settings-Reference).
 
+## Living knot on the overview (4.0.0)
+
+- **One look tells what runs:** every running game is a point of light that travels along the steel wires, orange for hours and blue for achievements. A green point is on its way while free packages are being added. While anything runs, the knot itself sways in space; with nothing running it stands still as cold steel and uses no computing power.
+- **News as light:** every new achievement sends a blue ring of light once through the whole knot, every new free package a green one.
+- **Your choice:** in the settings under “Design” the knot can move, stand still or be switched off. In a small window it moves into the tile “Running now”, so the list loses no row.
+
 ## The new window runs smoothly (2.0.7)
 
 - **Designs and pages:** a new design no longer freezes the window. What you see changes at once, the rest follows. Pages and menus open without a slow animation, and large groups of settings build up bit by bit.

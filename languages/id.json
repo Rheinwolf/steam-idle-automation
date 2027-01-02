@@ -5669,6 +5669,12 @@
       "qt_theme_light": "Terang"
     },
     "qt_design": {
+      "knot_400_text": "Kamu mau memainkan {n} game sekaligus tanpa bermain.\nYakin masalahnya ada di SAYA?",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "Biru = pencapaian, game berjalan: {n}",
+      "knot_tip_cold": "Baja dingin: tidak ada yang berjalan",
+      "knot_tip_free": "Hijau = paket gratis sedang ditambahkan",
+      "knot_tip_play": "Oranye = jam main, game berjalan: {n}",
       "qt_bg": "Warna jendela",
       "qt_bg_hint": "Dipakai oleh desain “Warna sendiri”: kiri atas dan kanan bawah",
       "qt_design": "Desain",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "Di mana berjalan",
       "qt_glow_where_hint": "Cahaya berwarna yang mengelilingi bingkai",
       "qt_glow_width": "Lebar garis (piksel)",
-      "qt_glow_window": "Jendela"
+      "qt_glow_window": "Jendela",
+      "qt_knot": "Simpul hidup di ikhtisar",
+      "qt_knot_alive": "Bergerak",
+      "qt_knot_hint": "Simpul ini berayun selama ada yang berjalan. Titik oranye adalah game untuk jam main, biru untuk pencapaian, dan hijau menambahkan paket gratis. Setiap pencapaian atau paket baru mengirim cincin cahaya melewatinya.",
+      "qt_knot_off": "Mati",
+      "qt_knot_still": "Menyala, tetapi diam"
     },
     "qt_layout": {
       "nav_games": "Game",

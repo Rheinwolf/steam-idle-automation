@@ -5669,6 +5669,12 @@
       "qt_theme_light": "ライト"
     },
     "qt_design": {
+      "knot_400_text": "{n} 本のゲームを、遊ばずに同時に遊びたいのですね。\n本当に問題は「私」ですか？",
+      "knot_400_title": "400 Bad Request",
+      "knot_tip_ach": "青 = 実績、実行中のゲーム: {n}",
+      "knot_tip_cold": "冷たい鋼: 今は何も動いていません",
+      "knot_tip_free": "緑 = 無料パッケージを追加中",
+      "knot_tip_play": "オレンジ = プレイ時間、実行中のゲーム: {n}",
       "qt_bg": "ウィンドウの色",
       "qt_bg_hint": "デザイン「自分の色」用：左上と右下",
       "qt_design": "デザイン",
@@ -5703,7 +5709,12 @@
       "qt_glow_where": "光らせる場所",
       "qt_glow_where_hint": "枠の周りを走る色付きの光",
       "qt_glow_width": "線の太さ（ピクセル）",
-      "qt_glow_window": "ウィンドウ"
+      "qt_glow_window": "ウィンドウ",
+      "qt_knot": "概要に生きた結び目を表示",
+      "qt_knot_alive": "動く",
+      "qt_knot_hint": "何かが動いている間、ゆらゆら揺れます。オレンジの点はプレイ時間を稼ぐゲーム、青は実績を解除するゲーム、緑は無料パッケージの追加です。新しい実績やパッケージのたびに光の輪が走ります。",
+      "qt_knot_off": "オフ",
+      "qt_knot_still": "光るが静止"
     },
     "qt_layout": {
       "nav_games": "ゲーム",

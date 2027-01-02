@@ -4,6 +4,14 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.0] – 2027-01-02
+
+### Hozzáadva – Élő csomó az áttekintésen
+- **Egy pillantás megmutatja, mi fut:** minden futó játék egy fénypont, amely az acélszálakon vándorol, narancssárga az órákért, kék a teljesítményekért. Zöld pont van úton, amíg ingyenes csomagok kerülnek a fiókba. Amíg fut valami, maga a csomó is ringatózik a térben; ha semmi sem fut, hideg acélként áll, és nem használ számítási teljesítményt.
+- **Az újdonság fényként érkezik:** minden új teljesítmény kék fénygyűrűt küld végig az egész csomón, minden új ingyenes csomag zöldet.
+- **Te döntesz:** a beállításokban a „Dizájn” alatt a csomó mozoghat, állhat vagy ki is kapcsolható. Kis ablakban a „Most fut” csempére kerül, így a lista egyetlen sort sem veszít.
+- **Tesztek:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

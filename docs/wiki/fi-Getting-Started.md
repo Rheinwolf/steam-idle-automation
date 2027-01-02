@@ -45,6 +45,12 @@ Voit sulkea ikkunan milloin vain. Käynnissä olevat pelit pysähtyvät siistist
 
 Jokaisen kentän yksityiskohdat: [Asetusten yleiskatsaus](fi-Settings-Reference).
 
+## Elävä solmu yleisnäkymässä (4.0.0)
+
+- **Yksi vilkaisu kertoo, mitä on käynnissä:** jokainen käynnissä oleva peli on valopiste, joka kulkee teräslankoja pitkin, oranssi tunneille ja sininen saavutuksille. Vihreä piste on matkalla, kun ilmaispaketteja lisätään. Kun jotain on käynnissä, solmu itse keinuu tilassa; kun mitään ei ole, se seisoo paikallaan kylmänä teräksenä eikä käytä laskentatehoa.
+- **Uutuudet valona:** jokainen uusi saavutus lähettää sinisen valorenkaan koko solmun läpi, jokainen uusi ilmaispaketti vihreän.
+- **Sinä valitset:** asetusten kohdassa ”Teema” solmu voi liikkua, pysyä paikallaan tai olla pois päältä. Pienessä ikkunassa se siirtyy ruutuun ”Käynnissä nyt”, joten luettelo ei menetä yhtään riviä.
+
 ## Uusi ikkuna toimii sulavasti (2.0.7)
 
 - **Ulkoasut ja sivut:** uusi ulkoasu ei enää jumita ikkunaa. Näkemäsi muuttuu heti, loput seuraavat. Sivut ja valikot avautuvat ilman hidasta animaatiota, ja suuret asetusryhmät rakentuvat vähitellen.

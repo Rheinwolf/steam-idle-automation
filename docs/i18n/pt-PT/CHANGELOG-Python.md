@@ -4,6 +4,14 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.0] – 2027-01-02
+
+### Adicionado – Nó vivo na vista geral
+- **Um olhar mostra o que está a correr:** cada jogo ativo é um ponto de luz que percorre os fios de aço, laranja para horas e azul para proezas. Um ponto verde está a caminho enquanto são adicionados pacotes grátis. Enquanto algo corre, o próprio nó balança no espaço; sem nada a correr, fica parado como aço frio e não gasta processamento.
+- **Novidades em forma de luz:** cada nova proeza envia um anel de luz azul por todo o nó, cada novo pacote grátis um verde.
+- **A escolha é tua:** nas definições, em “Design”, o nó pode mover-se, ficar parado ou ser desligado. Numa janela pequena passa para o mosaico “A correr agora”, e a lista não perde nenhuma linha.
+- **Tests:** +20 (`tests/test_qt_knot.py`)
+
 ## [3.9.9] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
