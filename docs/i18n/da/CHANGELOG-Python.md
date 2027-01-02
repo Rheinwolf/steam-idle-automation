@@ -4,6 +4,13 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.5] – 2027-01-02
+
+### Rettet – Programmet fryser ikke længere
+- **Ikke mere stilstand:** siden v4.0.0 kunne den levende knude og indlæsningen af spilbilleder vente på hinanden i det uendelige. Vinduet frøs, processoren kørte på næsten 100 %, og telefonappen troede, at pc’en var offline. Nu venter ingen af dem på den anden.
+- **Slog du knuden fra på grund af det?** Du kan slå den til igen.
+- **Test:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).

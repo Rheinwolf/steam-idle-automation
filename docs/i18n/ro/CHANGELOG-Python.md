@@ -4,6 +4,13 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.5] – 2027-01-02
+
+### Reparat – Programul nu se mai blochează
+- **Fără blocaje:** începând cu v4.0.0, nodul viu și încărcarea imaginilor jocurilor se puteau aștepta unul pe altul la nesfârșit. Fereastra îngheța, procesorul lucra aproape de 100 %, iar aplicația de telefon credea că PC-ul este offline. Acum niciunul nu îl mai așteaptă pe celălalt.
+- **Ați oprit nodul din această cauză?** Îl puteți porni din nou.
+- **Teste:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).

@@ -4,6 +4,13 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.0.5] – 2027-01-02
+
+### Corretto – Il programma non si blocca più
+- **Niente più blocchi:** dalla v4.0.0 il nodo vivo e il caricamento delle immagini dei giochi potevano aspettarsi a vicenda all’infinito. La finestra si bloccava, il processore lavorava quasi al 100 % e l’app per telefono considerava il PC offline. Ora nessuno dei due aspetta l’altro.
+- **Hai disattivato il nodo per questo?** Puoi riattivarlo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

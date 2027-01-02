@@ -412,3 +412,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 4.0.2 | Ứng dụng điện thoại báo khi có phiên bản mới | ✅ |
 | 4.0.3 | Xoay điện thoại không còn làm mất gì nữa | ✅ |
 | 4.0.4 | 404: không tìm thấy tính năng mới | ✅ |
+| 4.0.5 | Chương trình không còn bị treo | ✅ |

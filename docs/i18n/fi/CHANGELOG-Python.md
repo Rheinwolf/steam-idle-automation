@@ -4,6 +4,13 @@
 
 Versio, joka täältä puuttuu, ei sisällä muutoksia tähän ohjelmaan.
 
+## [4.0.5] – 2027-01-02
+
+### Korjattu – Ohjelma ei enää jäädy
+- **Ei enää jumiutumista:** versiosta 4.0.0 lähtien elävä solmu ja pelikuvien lataus saattoivat odottaa toisiaan ikuisesti. Ikkuna jäätyi, suoritin kävi lähes 100 prosentilla ja puhelinsovellus luuli tietokoneen olevan offline-tilassa. Nyt kumpikaan ei odota toista.
+- **Poistitko solmun käytöstä tämän vuoksi?** Voit ottaa sen taas käyttöön.
+- **Testit:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ei yksittäisiä muutoksia – katso [yhteinen muutosloki](CHANGELOG.md).

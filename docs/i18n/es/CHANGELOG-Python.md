@@ -4,6 +4,13 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.5] – 2027-01-02
+
+### Corregido – El programa ya no se congela
+- **Se acabó el bloqueo:** desde la v4.0.0, el nudo vivo y la carga de las imágenes de los juegos podían esperarse el uno al otro para siempre. La ventana se congelaba, el procesador trabajaba casi al 100 % y la aplicación móvil daba el PC por desconectado. Ahora ninguno espera al otro.
+- **¿Desactivaste el nudo por eso?** Ya puedes volver a activarlo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

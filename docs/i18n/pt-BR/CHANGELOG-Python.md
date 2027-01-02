@@ -4,6 +4,13 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.5] – 2027-01-02
+
+### Corrigido – O programa não trava mais
+- **Fim do travamento:** desde a v4.0.0, o nó vivo e o carregamento das imagens dos jogos podiam esperar um pelo outro para sempre. A janela travava, o processador ficava perto de 100 % e o aplicativo de celular achava que o PC estava offline. Agora nenhum espera pelo outro.
+- **Desativou o nó por causa disso?** Pode ativá-lo de novo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

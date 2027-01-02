@@ -4,6 +4,13 @@
 
 Ha egy verzió itt hiányzik, abban ehhez a programhoz nem volt változás.
 
+## [4.0.5] – 2027-01-02
+
+### Javítva – A program már nem fagy le
+- **Nincs több leállás:** a v4.0.0 óta az élő csomó és a játékképek betöltése örökké várhatott egymásra. Az ablak lefagyott, a processzor közel 100 %-on dolgozott, a telefonos alkalmazás pedig offline-nak hitte a PC-t. Most már egyik sem vár a másikra.
+- **Emiatt kapcsolta ki a csomót?** Újra bekapcsolhatja.
+- **Tesztek:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).

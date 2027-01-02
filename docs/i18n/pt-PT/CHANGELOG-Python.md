@@ -4,6 +4,13 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.5] – 2027-01-02
+
+### Corrigido – O programa já não bloqueia
+- **Acabou o bloqueio:** desde a v4.0.0, o nó vivo e o carregamento das imagens dos jogos podiam esperar um pelo outro para sempre. A janela bloqueava, o processador trabalhava perto dos 100 % e a aplicação para telemóvel julgava o PC offline. Agora nenhum espera pelo outro.
+- **Desativou o nó por causa disto?** Pode voltar a ativá-lo.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

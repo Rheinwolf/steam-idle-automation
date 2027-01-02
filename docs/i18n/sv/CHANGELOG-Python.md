@@ -4,6 +4,13 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [4.0.5] – 2027-01-02
+
+### Rättat – Programmet hänger sig inte längre
+- **Inga fler stopp:** sedan v4.0.0 kunde den levande knuten och inläsningen av spelbilder vänta på varandra i all evighet. Fönstret frös, processorn gick på nästan 100 % och mobilappen trodde att datorn var offline. Nu väntar ingen på den andra.
+- **Stängde du av knuten på grund av detta?** Du kan slå på den igen.
+- **Tester:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).

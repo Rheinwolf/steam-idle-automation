@@ -4,6 +4,13 @@
 
 Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.5] – 2027-01-02
+
+### Corrigé – Le programme ne se fige plus
+- **Plus de blocage :** depuis la v4.0.0, le nœud vivant et le chargement des images de jeux pouvaient s’attendre l’un l’autre sans fin. La fenêtre se figeait, le processeur tournait à près de 100 % et l’application mobile croyait le PC hors ligne. Désormais, aucun n’attend l’autre.
+- **Nœud désactivé à cause de cela ?** Vous pouvez le réactiver.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

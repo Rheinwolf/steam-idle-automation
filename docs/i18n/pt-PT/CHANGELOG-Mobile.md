@@ -4,6 +4,10 @@
 
 A app de telemóvel tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças na app.
 
+## [4.0.5] – 2027-01-02
+
+Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
+
 ## [4.0.4] – 2027-01-02
 
 Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).

@@ -4,6 +4,13 @@
 
 Versi yang tiada di sini tidak mengandungi perubahan pada program ini.
 
+## [4.0.5] – 2027-01-02
+
+### Dibaiki – Program tidak lagi tersekat
+- **Tiada lagi kebuntuan:** sejak v4.0.0, simpulan hidup dan pemuatan gambar permainan boleh saling menunggu selama-lamanya. Tetingkap membeku, pemproses bekerja hampir 100 %, dan aplikasi telefon menyangka PC di luar talian. Kini tiada yang saling menunggu.
+- **Simpulan dimatikan kerana ini?** Kini boleh dihidupkan semula.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

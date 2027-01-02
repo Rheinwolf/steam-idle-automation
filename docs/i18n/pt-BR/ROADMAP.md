@@ -412,3 +412,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 4.0.2 | O app do celular avisa sobre novas versões | ✅ |
 | 4.0.3 | Girar o celular não apaga mais nada | ✅ |
 | 4.0.4 | 404: novidades não encontradas | ✅ |
+| 4.0.5 | O programa não trava mais | ✅ |

@@ -4,6 +4,13 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.5] – 2027-01-02
+
+### Opraveno – Program už nezamrzá
+- **Konec zaseknutí:** od verze 4.0.0 na sebe živý uzel a načítání obrázků her mohly čekat donekonečna. Okno zamrzlo, procesor běžel téměř na 100 % a aplikace pro telefon považovala PC za offline. Teď už nikdo na nikoho nečeká.
+- **Vypnuli jste kvůli tomu uzel?** Můžete ho zase zapnout.
+- **Testy:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

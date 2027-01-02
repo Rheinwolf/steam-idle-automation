@@ -4,6 +4,13 @@
 
 En versjon som mangler her, inneholder ingen endringer i dette programmet.
 
+## [4.0.5] – 2027-01-02
+
+### Rettet – Programmet fryser ikke lenger
+- **Ikke mer stillstand:** siden v4.0.0 kunne den levende knuten og innlastingen av spillbilder vente på hverandre i all evighet. Vinduet frøs, prosessoren gikk på nesten 100 %, og telefonappen trodde at PC-en var frakoblet. Nå venter ingen av dem på den andre.
+- **Slo du av knuten på grunn av dette?** Du kan slå den på igjen.
+- **Tester:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Ingen egne endringer – se den [felles endringsloggen](CHANGELOG.md).

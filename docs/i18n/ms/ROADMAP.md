@@ -412,3 +412,4 @@ Setiap versi dan apa yang dibawanya. Butirannya ada di [log perubahan](CHANGELOG
 | 4.0.2 | Aplikasi telefon memaklumkan versi baharu | ✅ |
 | 4.0.3 | Memutar telefon tidak lagi menghilangkan apa-apa | ✅ |
 | 4.0.4 | 404: ciri baharu tidak ditemui | ✅ |
+| 4.0.5 | Program tidak lagi tersekat | ✅ |
