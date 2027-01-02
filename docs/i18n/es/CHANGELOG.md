@@ -8,6 +8,12 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Nuevo – 404: novedades no encontradas
+- **Error 404:** no se han podido encontrar las novedades de esta versión. Hemos buscado por todas partes, incluso en este registro de cambios. La versión es real, solo falta lo nuevo.
+- **Android y iPhone:** también hemos buscado en la app del móvil, con el mismo resultado. Todo lo demás funciona como antes.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corregido – Al girar el móvil ya no se pierde nada

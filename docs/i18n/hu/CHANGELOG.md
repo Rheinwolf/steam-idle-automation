@@ -8,6 +8,12 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [4.0.4] – 2027-01-02
+
+### Hozzáadva – 404: az újdonságok nem találhatók
+- **404-es hiba:** ennek a verziónak az újdonságai nem találhatók. Mindenhol kerestük őket, még ebben a változásnaplóban is. Maga a verzió valódi, csak az újdonság hiányzik belőle.
+- **Android és iPhone:** a telefonos alkalmazásban is kerestük, ugyanazzal az eredménnyel. Minden más ugyanúgy működik, mint eddig.
+
 ## [4.0.3] – 2027-01-02
 
 ### Javítva – A telefon elforgatásakor többé semmi sem vész el

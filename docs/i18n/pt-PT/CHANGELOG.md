@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Novo – 404: novidades não encontradas
+- **Erro 404:** não foi possível encontrar as novidades desta versão. Procurámos em todo o lado, até neste registo de alterações. A versão é real, só falta o que há de novo nela.
+- **Android e iPhone:** também procurámos na app do telemóvel, com o mesmo resultado. Tudo o resto funciona como antes.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corrigido – Rodar o telemóvel já não apaga nada

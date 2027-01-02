@@ -8,6 +8,12 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Novità – 404: novità non trovate
+- **Errore 404:** impossibile trovare le novità di questa versione. Abbiamo cercato ovunque, persino in questo registro delle modifiche. La versione è vera, manca solo ciò che c’è di nuovo.
+- **Android e iPhone:** abbiamo cercato anche nell’app per telefono, con lo stesso risultato. Tutto il resto funziona come prima.
+
 ## [4.0.3] – 2027-01-02
 
 ### Corretto – Girando il telefono non si perde più nulla

@@ -8,6 +8,12 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Ditambahkan – 404: fitur baru tidak ditemukan
+- **Kesalahan 404:** fitur baru versi ini tidak dapat ditemukan. Kami sudah mencari ke mana-mana, bahkan di catatan perubahan ini. Versinya sendiri asli, hanya hal barunya yang tidak ada.
+- **Android dan iPhone:** aplikasi ponsel juga sudah digeledah, hasilnya sama. Selebihnya berfungsi seperti biasa.
+
 ## [4.0.3] – 2027-01-02
 
 ### Diperbaiki – Memutar ponsel tidak lagi menghilangkan apa pun

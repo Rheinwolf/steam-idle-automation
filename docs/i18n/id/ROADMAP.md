@@ -411,3 +411,4 @@ Setiap versi dan apa yang dibawanya. Detailnya ada di [catatan perubahan](CHANGE
 | 4.0.1 | Beli kartu yang kurang: selesaikan set yang sudah dimulai dan lihat hasilnya untuk level Steam Anda | ✅ |
 | 4.0.2 | Aplikasi ponsel memberi tahu versi baru | ✅ |
 | 4.0.3 | Memutar ponsel tidak lagi menghilangkan apa pun | ✅ |
+| 4.0.4 | 404: fitur baru tidak ditemukan | ✅ |

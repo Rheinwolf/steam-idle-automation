@@ -8,6 +8,12 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Nieuw – 404: nieuwe functies niet gevonden
+- **Fout 404:** de nieuwe functies van deze versie konden niet worden gevonden. We hebben overal gezocht, zelfs in deze lijst met wijzigingen. De versie zelf is echt, alleen het nieuwe ontbreekt.
+- **Android en iPhone:** ook in de telefoon-app is gezocht, met hetzelfde resultaat. Al het andere werkt zoals voorheen.
+
 ## [4.0.3] – 2027-01-02
 
 ### Opgelost – Bij het draaien van je telefoon gaat niets meer verloren

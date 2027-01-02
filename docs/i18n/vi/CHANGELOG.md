@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Đã thêm – 404: không tìm thấy tính năng mới
+- **Lỗi 404:** không thể tìm thấy tính năng mới của phiên bản này. Chúng tôi đã tìm khắp nơi, kể cả trong nhật ký thay đổi này. Phiên bản là thật, chỉ thiếu điều mới mẻ.
+- **Android và iPhone:** ứng dụng điện thoại cũng đã được lục tìm, kết quả vẫn vậy. Mọi thứ khác hoạt động như trước.
+
 ## [4.0.3] – 2027-01-02
 
 ### Đã sửa – Xoay điện thoại không còn làm mất gì nữa

@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [4.0.4] – 2027-01-02
+
+### Neu – 404: Neuerungen nicht gefunden
+- **Fehler 404:** Die Neuerungen dieser Version konnten nicht gefunden werden. Wir haben überall gesucht, sogar in diesem Änderungsprotokoll. Die Version selbst ist echt, nur das Neue darin fehlt.
+- **Android und iPhone:** Auch in der Handy-App wurde gesucht, mit demselben Ergebnis. Alles andere funktioniert wie bisher.
+
 ## [4.0.3] – 2027-01-02
 
 ### Behoben – Beim Drehen des Handys geht nichts mehr verloren
