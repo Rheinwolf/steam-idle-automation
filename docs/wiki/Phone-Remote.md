@@ -455,6 +455,13 @@ Gear icon in the app: **Start screen** – automatic (straight to the PC when on
 - **Test button:** On the PC and in the phone app. The app ntfy stays as another way, but is no longer needed.
 - **If you use the mailbox:** Set it up once more on the PC, then messages arrive at once on the road too. The phones stay paired.
 
+**The phone app tells you about new versions (4.0.2)**
+
+- **Your phone speaks up when a new version is out:** the message names the version and says in one line what is new, in the language of the app. A tap opens the change log.
+- **No new flood:** the first version is reported at once, everything that follows within six hours comes together in one message. Once a day or each one on its own is possible too, or not at all.
+- **Android and iPhone:** both apps can do it. Without Apple's push, iOS decides when an iPhone may look, so the message can arrive hours late there. The app says so next to the switch.
+- **Your PC finds the version:** the desktop app passes it on once the files are ready, even if it has just updated itself. Its own search for updates has to be on for that.
+
 **Notifications: one message instead of 29, and tidier settings (2.9.6)**
 
 - **One message instead of 29:** new free packages and finished games are collected and arrive together, such as “29 new free packages are here 💸”, with the first names below. Packages that the program adds by itself as soon as they appear are now counted too.

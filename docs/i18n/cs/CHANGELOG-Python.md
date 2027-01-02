@@ -4,6 +4,12 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.2] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
+- **Testy:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Přidáno – Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu

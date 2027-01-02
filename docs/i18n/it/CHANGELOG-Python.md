@@ -4,6 +4,12 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [4.0.2] – 2027-01-02
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Novità – Compra le carte mancanti: completare i set iniziati e vedere quanto valgono per il livello di Steam

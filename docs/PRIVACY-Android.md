@@ -15,7 +15,7 @@
 - The comparison of achievements shows names of Steam friends and which achievements they unlocked and when, again only as your own PC read it from Steam. It reaches this phone only over the encrypted line and is not stored here. It has a switch of its own on the PC.
 - Your own PC receives the name, model, Android version and date of the security update of this phone and the version of the app, so that you can tell your phones apart.
 - Messages between your devices are end-to-end encrypted. If you set up your own Cloudflare mailbox, only sealed data passes through it; Cloudflare sees internet addresses, time and size, not the content.
-- The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. The version from GitHub also asks there for the newest version, which can be switched off; the version from Google Play does not.
+- The change log is loaded from GitHub when you open it. GitHub sees your IP address then; nothing about you or your PC is sent along. The version from GitHub also asks there for the newest version, which can be switched off; the version from Google Play does not. Since 4.0.2 the app also loads it when your PC reports a new version, for the line about what is new. If you switch that message off, it does not.
 - The overview of the IP addresses asks Cloudflare at which address the internet sees this phone; nothing else is sent along. Your own PC receives the addresses of this phone so that it can show them. Both can be switched off there.
 - The demo uses invented data and sends nothing.
 - Deleting: remove the PC in the app and its data on this phone is gone. Uninstalling the app deletes everything it stored here.
@@ -35,7 +35,7 @@ Questions: <support@rheinwolf.net>
 - Der Achievement-Vergleich zeigt Namen von Steam-Freunden und welche Achievements sie wann freigeschaltet haben, wieder nur so, wie dein eigener PC es bei Steam gelesen hat. Das kommt nur über die verschlüsselte Leitung auf dieses Handy und wird hier nicht gespeichert. Am PC gibt es dafür einen eigenen Schalter.
 - Dein eigener PC bekommt Name, Modell und Android-Version dieses Handys und die Version der App, damit du deine Handys unterscheiden kannst.
 - Nachrichten zwischen deinen Geräten sind Ende-zu-Ende-verschlüsselt. Richtest du dein eigenes Cloudflare-Postfach ein, laufen nur versiegelte Daten hindurch; Cloudflare sieht Internet-Adressen, Zeit und Größe, nicht den Inhalt.
-- Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt. Die Fassung von GitHub fragt dort auch nach der neuesten Version, das lässt sich abschalten; die Fassung aus Google Play tut das nicht.
+- Die Änderungsliste wird beim Öffnen von GitHub geladen. GitHub sieht dabei deine IP-Adresse; über dich oder deinen PC wird nichts mitgeschickt. Die Fassung von GitHub fragt dort auch nach der neuesten Version, das lässt sich abschalten; die Fassung aus Google Play tut das nicht. Seit 4.0.2 lädt die App sie auch, wenn dein PC eine neue Version meldet, für die Zeile, was neu ist. Schaltest du diese Meldung aus, passiert das nicht.
 - Die Übersicht der IP-Adressen fragt Cloudflare, unter welcher Adresse das Internet dieses Handy sieht; sonst wird nichts mitgeschickt. Dein eigener PC bekommt die Adressen dieses Handys, damit er sie anzeigen kann. Beides lässt sich dort abschalten.
 - Die Demo benutzt erfundene Daten und sendet nichts.
 - Löschen: Entferne den PC in der App, dann sind seine Daten auf diesem Handy weg. Beim Deinstallieren der App verschwindet alles, was sie hier gespeichert hat.
@@ -55,7 +55,7 @@ Fragen: <support@rheinwolf.net>
 - La comparaison des succès montre des noms d'amis Steam, leurs succès et la date de chacun, là encore seulement tels que votre propre PC les a lus chez Steam. Ils n'arrivent sur ce téléphone que par la ligne chiffrée et n'y sont pas enregistrés. Le PC a un réglage à part pour cela.
 - Votre propre PC reçoit le nom, le modèle et la version d'Android de ce téléphone ainsi que la version de l'app, pour que vous puissiez distinguer vos téléphones.
 - Les messages entre vos appareils sont chiffrés de bout en bout. Si vous installez votre propre boîte aux lettres Cloudflare, seules des données scellées y passent ; Cloudflare voit les adresses internet, l'heure et la taille, pas le contenu.
-- La liste des nouveautés est chargée depuis GitHub quand vous l'ouvrez. GitHub voit alors votre adresse IP ; rien sur vous ou votre PC n'est envoyé. La version de GitHub y demande aussi la dernière version, ce qui peut être désactivé ; la version de Google Play ne le fait pas.
+- La liste des nouveautés est chargée depuis GitHub quand vous l'ouvrez. GitHub voit alors votre adresse IP ; rien sur vous ou votre PC n'est envoyé. La version de GitHub y demande aussi la dernière version, ce qui peut être désactivé ; la version de Google Play ne le fait pas. Depuis la version 4.0.2, l’app la charge aussi quand votre PC signale une nouvelle version, pour la ligne qui dit ce qui est nouveau. Si vous désactivez cette notification, elle ne le fait pas.
 - L'aperçu des adresses IP demande à Cloudflare sous quelle adresse internet voit ce téléphone ; rien d'autre n'est envoyé. Votre propre PC reçoit les adresses de ce téléphone pour pouvoir les afficher. Les deux peuvent y être désactivés.
 - La démo utilise des données inventées et n'envoie rien.
 - Suppression : retirez le PC dans l'app et ses données disparaissent de ce téléphone. Désinstaller l'app supprime tout ce qu'elle y a enregistré.
@@ -75,7 +75,7 @@ Questions: <support@rheinwolf.net>
 - La comparación de logros muestra nombres de amigos de Steam, qué logros han desbloqueado y cuándo, también solo tal como tu propio PC lo leyó en Steam. Solo llega a este teléfono por la línea cifrada y no se guarda aquí. En el PC tiene su propio ajuste.
 - Tu propio PC recibe el nombre, el modelo y la versión de Android de este teléfono y la versión de la app, para que puedas distinguir tus teléfonos.
 - Los mensajes entre tus dispositivos están cifrados de extremo a extremo. Si montas tu propio buzón de Cloudflare, por él solo pasan datos sellados; Cloudflare ve direcciones de internet, hora y tamaño, no el contenido.
-- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace.
+- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace. Desde la 4.0.2 la app también la carga cuando tu PC avisa de una versión nueva, para la línea que dice qué hay de nuevo. Si desactivas ese aviso, no lo hace.
 - El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este teléfono; no se envía nada más. Tu propio PC recibe las direcciones de este teléfono para poder mostrarlas. Ambas cosas se pueden desactivar allí.
 - La demo usa datos inventados y no envía nada.
 - Borrar: quita el PC en la app y sus datos desaparecen de este teléfono. Al desinstalar la app se borra todo lo que guardó aquí.
@@ -95,7 +95,7 @@ Preguntas: <support@rheinwolf.net>
 - Il confronto degli achievement mostra nomi di amici di Steam, quali achievement hanno sbloccato e quando, anche qui solo come il tuo PC li ha letti da Steam. Arrivano su questo telefono solo sulla linea cifrata e non vengono salvati qui. Sul PC c'è un'impostazione apposita.
 - Il tuo PC riceve nome, modello e versione di Android di questo telefono e la versione dell'app, così puoi distinguere i tuoi telefoni.
 - I messaggi tra i tuoi dispositivi sono cifrati end-to-end. Se configuri la tua casella Cloudflare, vi passano solo dati sigillati; Cloudflare vede indirizzi internet, ora e dimensione, non il contenuto.
-- L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC. La versione da GitHub chiede lì anche la versione più recente, e si può disattivare; la versione da Google Play non lo fa.
+- L'elenco delle novità viene caricato da GitHub quando lo apri. GitHub vede allora il tuo indirizzo IP; non viene inviato nulla su di te o sul tuo PC. La versione da GitHub chiede lì anche la versione più recente, e si può disattivare; la versione da Google Play non lo fa. Dalla 4.0.2 l’app lo carica anche quando il tuo PC segnala una nuova versione, per la riga che dice che cosa c’è di nuovo. Se disattivi quella notifica, non lo fa.
 - La panoramica degli indirizzi IP chiede a Cloudflare con quale indirizzo internet vede questo telefono; non viene inviato altro. Il tuo PC riceve gli indirizzi di questo telefono per poterli mostrare. Entrambe le cose si possono disattivare lì.
 - La demo usa dati inventati e non invia nulla.
 - Eliminazione: rimuovi il PC nell'app e i suoi dati spariscono da questo telefono. Disinstallando l'app si cancella tutto ciò che ha salvato qui.
@@ -115,7 +115,7 @@ Domande: <support@rheinwolf.net>
 - A comparação de conquistas mostra nomes de amigos do Steam, quais conquistas eles desbloquearam e quando, também só como o seu próprio PC leu no Steam. Isso só chega a este celular pela linha criptografada e não fica guardado aqui. No PC há uma opção própria para isso.
 - O seu próprio PC recebe o nome, o modelo e a versão do Android deste celular e a versão do app, para você distinguir os seus celulares.
 - As mensagens entre os seus dispositivos são criptografadas de ponta a ponta. Se você configurar a sua própria caixa postal do Cloudflare, só dados lacrados passam por ela; o Cloudflare vê endereços de internet, hora e tamanho, não o conteúdo.
-- A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso.
+- A lista de novidades é carregada do GitHub quando você a abre. O GitHub vê então o seu endereço IP; nada sobre você ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso. Desde a 4.0.2, o app também a carrega quando o seu PC avisa sobre uma nova versão, para a linha que diz o que há de novo. Se você desligar essa notificação, isso não acontece.
 - A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este celular; nada mais é enviado. O seu próprio PC recebe os endereços deste celular para poder mostrá-los. As duas coisas podem ser desligadas ali.
 - A demonstração usa dados inventados e não envia nada.
 - Excluir: remova o PC no app e os dados dele somem deste celular. Desinstalar o app apaga tudo o que ele guardou aqui.
@@ -135,7 +135,7 @@ Perguntas: <support@rheinwolf.net>
 - De vergelijking van prestaties toont namen van Steam-vrienden en welke prestaties ze wanneer hebben ontgrendeld, ook hier alleen zoals je eigen pc het bij Steam heeft gelezen. Het komt alleen over de versleutelde lijn op deze telefoon en wordt hier niet bewaard. Op de pc is er een eigen instelling voor.
 - Je eigen pc krijgt de naam, het model en de Android-versie van deze telefoon en de versie van de app, zodat je je telefoons uit elkaar kunt houden.
 - Berichten tussen je apparaten zijn end-to-end versleuteld. Stel je je eigen Cloudflare-postbus in, dan gaan daar alleen verzegelde gegevens doorheen; Cloudflare ziet internetadressen, tijd en grootte, niet de inhoud.
-- De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd. De versie van GitHub vraagt daar ook naar de nieuwste versie, dat kan uit; de versie uit Google Play doet dat niet.
+- De lijst met wijzigingen wordt van GitHub geladen als je hem opent. GitHub ziet dan je IP-adres; er wordt niets over jou of je pc meegestuurd. De versie van GitHub vraagt daar ook naar de nieuwste versie, dat kan uit; de versie uit Google Play doet dat niet. Sinds 4.0.2 laadt de app hem ook als je pc een nieuwe versie meldt, voor de regel over wat er nieuw is. Zet je die melding uit, dan gebeurt dat niet.
 - Het overzicht van de IP-adressen vraagt Cloudflare onder welk adres het internet deze telefoon ziet; verder wordt niets meegestuurd. Je eigen pc krijgt de adressen van deze telefoon om ze te kunnen tonen. Beide kun je daar uitzetten.
 - De demo gebruikt verzonnen gegevens en verstuurt niets.
 - Verwijderen: verwijder de pc in de app en zijn gegevens zijn van deze telefoon weg. Als je de app verwijdert, verdwijnt alles wat hij hier heeft opgeslagen.
@@ -155,7 +155,7 @@ Vragen: <support@rheinwolf.net>
 - Porównanie osiągnięć pokazuje nazwy znajomych ze Steam oraz to, które osiągnięcia odblokowali i kiedy, również tylko tak, jak odczytał to ze Steam Twój własny PC. Trafia to na ten telefon tylko szyfrowanym łączem i nie jest tu zapisywane. Na PC jest do tego osobne ustawienie.
 - Twój własny komputer dostaje nazwę, model i wersję Androida tego telefonu oraz wersję aplikacji, aby dało się rozróżnić twoje telefony.
 - Wiadomości między twoimi urządzeniami są szyfrowane od końca do końca. Jeśli skonfigurujesz własną skrzynkę Cloudflare, przechodzą przez nią tylko zapieczętowane dane; Cloudflare widzi adresy internetowe, czas i rozmiar, ale nie treść.
-- Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane. Wersja z GitHuba pyta tam także o najnowszą wersję, co można wyłączyć; wersja z Google Play tego nie robi.
+- Lista zmian jest pobierana z GitHuba, gdy ją otwierasz. GitHub widzi wtedy twój adres IP; nic o tobie ani twoim komputerze nie jest wysyłane. Wersja z GitHuba pyta tam także o najnowszą wersję, co można wyłączyć; wersja z Google Play tego nie robi. Od wersji 4.0.2 aplikacja pobiera ją także wtedy, gdy komputer zgłosi nową wersję, na potrzeby wiersza o tym, co nowego. Po wyłączeniu tego powiadomienia tego nie robi.
 - Przegląd adresów IP pyta Cloudflare, pod jakim adresem internet widzi ten telefon; nic więcej nie jest wysyłane. Twój własny komputer dostaje adresy tego telefonu, aby móc je pokazać. Jedno i drugie można tam wyłączyć.
 - Demo używa zmyślonych danych i niczego nie wysyła.
 - Usuwanie: usuń komputer w aplikacji, a jego dane znikną z tego telefonu. Odinstalowanie aplikacji usuwa wszystko, co tu zapisała.
@@ -175,7 +175,7 @@ Pytania: <support@rheinwolf.net>
 - Сравнение достижений показывает имена друзей из Steam, какие достижения они получили и когда, тоже только в том виде, как ваш собственный ПК прочитал это в Steam. Данные попадают на этот телефон только по зашифрованной линии и здесь не сохраняются. На ПК для этого есть отдельная настройка.
 - Ваш собственный ПК получает имя, модель и версию Android этого телефона и версию приложения, чтобы вы могли различать свои телефоны.
 - Сообщения между вашими устройствами защищены сквозным шифрованием. Если вы настроите собственный ящик Cloudflare, через него проходят только запечатанные данные; Cloudflare видит интернет-адреса, время и размер, но не содержимое.
-- Список изменений загружается с GitHub, когда вы его открываете. GitHub при этом видит ваш IP-адрес; о вас или вашем ПК ничего не передаётся. Версия с GitHub также спрашивает там новейшую версию, это можно отключить; версия из Google Play этого не делает.
+- Список изменений загружается с GitHub, когда вы его открываете. GitHub при этом видит ваш IP-адрес; о вас или вашем ПК ничего не передаётся. Версия с GitHub также спрашивает там новейшую версию, это можно отключить; версия из Google Play этого не делает. Начиная с 4.0.2 приложение загружает его и тогда, когда ваш ПК сообщает о новой версии, ради строки о том, что нового. Если отключить это уведомление, этого не происходит.
 - Обзор IP-адресов спрашивает у Cloudflare, под каким адресом интернет видит этот телефон; больше ничего не отправляется. Ваш собственный ПК получает адреса этого телефона, чтобы их показать. И то и другое можно там выключить.
 - Демо использует вымышленные данные и ничего не отправляет.
 - Удаление: удалите ПК в приложении, и его данные исчезнут с этого телефона. При удалении приложения стирается всё, что оно здесь сохранило.
@@ -195,7 +195,7 @@ Pytania: <support@rheinwolf.net>
 - Порівняння досягнень показує імена друзів зі Steam, які досягнення вони отримали й коли, також лише так, як ваш власний ПК прочитав це у Steam. Дані потрапляють на цей телефон лише зашифрованою лінією і тут не зберігаються. На ПК для цього є окреме налаштування.
 - Ваш власний ПК отримує назву, модель і версію Android цього телефона та версію застосунку, щоб ви могли розрізняти свої телефони.
 - Повідомлення між вашими пристроями захищені наскрізним шифруванням. Якщо ви налаштуєте власну скриньку Cloudflare, через неї проходять лише запечатані дані; Cloudflare бачить інтернет-адреси, час і розмір, але не вміст.
-- Список змін завантажується з GitHub, коли ви його відкриваєте. GitHub при цьому бачить вашу IP-адресу; про вас чи ваш ПК нічого не надсилається. Версія з GitHub також питає там найновішу версію, це можна вимкнути; версія з Google Play цього не робить.
+- Список змін завантажується з GitHub, коли ви його відкриваєте. GitHub при цьому бачить вашу IP-адресу; про вас чи ваш ПК нічого не надсилається. Версія з GitHub також питає там найновішу версію, це можна вимкнути; версія з Google Play цього не робить. Починаючи з 4.0.2 застосунок завантажує його і тоді, коли ваш ПК повідомляє про нову версію, заради рядка про те, що нового. Якщо вимкнути це сповіщення, цього не відбувається.
 - Огляд IP-адрес запитує в Cloudflare, під якою адресою інтернет бачить цей телефон; більше нічого не надсилається. Ваш власний ПК отримує адреси цього телефона, щоб їх показати. І те, і те можна там вимкнути.
 - Демо використовує вигадані дані й нічого не надсилає.
 - Видалення: видаліть ПК у застосунку, і його дані зникнуть із цього телефона. Якщо видалити застосунок, зникне все, що він тут зберіг.
@@ -215,7 +215,7 @@ Pytania: <support@rheinwolf.net>
 - Başarım karşılaştırması, Steam arkadaşlarının adlarını, hangi başarımları ne zaman açtıklarını gösterir; bu da yalnızca kendi PC'nin Steam'den okuduğu hâliyle. Bu telefona yalnızca şifreli hat üzerinden gelir ve burada kaydedilmez. PC'de bunun için ayrı bir ayar vardır.
 - Telefonlarınızı ayırt edebilmeniz için kendi bilgisayarınız bu telefonun adını, modelini, Android sürümünü ve uygulamanın sürümünü alır.
 - Cihazlarınız arasındaki mesajlar uçtan uca şifrelidir. Kendi Cloudflare posta kutunuzu kurarsanız içinden yalnızca mühürlü veriler geçer; Cloudflare internet adreslerini, zamanı ve boyutu görür, içeriği görmez.
-- Değişiklik listesi açtığınızda GitHub'dan yüklenir. GitHub bu sırada IP adresinizi görür; siz ya da bilgisayarınız hakkında hiçbir şey gönderilmez. GitHub'daki sürüm orada en yeni sürümü de sorar, bu kapatılabilir; Google Play'deki sürüm bunu yapmaz.
+- Değişiklik listesi açtığınızda GitHub'dan yüklenir. GitHub bu sırada IP adresinizi görür; siz ya da bilgisayarınız hakkında hiçbir şey gönderilmez. GitHub'daki sürüm orada en yeni sürümü de sorar, bu kapatılabilir; Google Play'deki sürüm bunu yapmaz. 4.0.2'den beri uygulama, neyin yeni olduğunu söyleyen satır için, bilgisayarınız yeni bir sürüm bildirdiğinde de listeyi yükler. Bu bildirimi kapatırsanız bunu yapmaz.
 - IP adresleri özeti, internetin bu telefonu hangi adresle gördüğünü Cloudflare’e sorar; başka bir şey gönderilmez. Kendi bilgisayarınız, gösterebilmek için bu telefonun adreslerini alır. İkisi de orada kapatılabilir.
 - Demo uydurma veriler kullanır ve hiçbir şey göndermez.
 - Silme: Bilgisayarı uygulamadan kaldırın, verileri bu telefondan silinir. Uygulamayı kaldırmak burada sakladığı her şeyi siler.
@@ -235,7 +235,7 @@ Sorular: <support@rheinwolf.net>
 - 実績の比較には、Steam フレンドの名前と、どの実績をいつ解除したかが表示されます。これもあなたの PC が Steam から読み取ったものだけです。暗号化された回線だけでこのスマホに届き、ここには保存されません。PC に専用の設定があります。
 - スマートフォンを見分けられるように、このスマートフォンの名前、機種、Androidのバージョンと、アプリのバージョンがご自分のPCに送られます。
 - 端末間のメッセージはエンドツーエンドで暗号化されます。ご自分のCloudflare郵便受けを設定した場合も、そこを通るのは封をしたデータだけです。Cloudflareに見えるのはインターネットアドレス、時刻、サイズで、内容は見えません。
-- 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。GitHub版は最新バージョンもGitHubに問い合わせます（オフにできます）。Google Play版は問い合わせません。
+- 更新情報は、開いたときにGitHubから読み込まれます。その際GitHubにはIPアドレスが見えますが、あなたやPCについての情報は送られません。GitHub版は最新バージョンもGitHubに問い合わせます（オフにできます）。Google Play版は問い合わせません。4.0.2 からは、何が新しいかの一行のために、PCが新しいバージョンを知らせたときにも読み込まれます。この通知をオフにすると読み込まれません。
 - IP アドレスの概要では、インターネットからこのスマートフォンがどのアドレスに見えるかを Cloudflare に照会します。ほかには何も送りません。表示のため、このスマートフォンのアドレスはあなた自身の PC に送られます。どちらもその画面でオフにできます。
 - デモは架空のデータを使い、何も送信しません。
 - 削除：アプリでPCを削除すると、そのデータはこのスマートフォンから消えます。アプリをアンインストールすると、ここに保存したものはすべて消えます。
@@ -255,7 +255,7 @@ Sorular: <support@rheinwolf.net>
 - 成就比较会显示 Steam 好友的名字，以及他们何时解锁了哪些成就，同样只是你自己的电脑从 Steam 读取的内容。它们只经加密线路到达这部手机，不会保存在这里。电脑上有单独的设置。
 - 您自己的电脑会收到这部手机的名称、型号、Android 版本以及应用版本，以便您区分自己的手机。
 - 您的设备之间的消息采用端到端加密。如果您设置自己的 Cloudflare 信箱，经过它的只有密封的数据；Cloudflare 能看到互联网地址、时间和大小，但看不到内容。
-- 打开更新内容时会从 GitHub 加载。GitHub 此时会看到您的 IP 地址；不会发送任何关于您或您电脑的信息。GitHub 版本还会在那里查询最新版本，可以关闭；Google Play 版本不会。
+- 打开更新内容时会从 GitHub 加载。GitHub 此时会看到您的 IP 地址；不会发送任何关于您或您电脑的信息。GitHub 版本还会在那里查询最新版本，可以关闭；Google Play 版本不会。自 4.0.2 起，当您的电脑报告新版本时，应用也会加载更新内容，用于显示有什么新内容的那一行。关闭该通知后则不会。
 - IP 地址概览会向 Cloudflare 查询互联网看到的这部手机的地址；不会发送其他内容。您自己的电脑会收到这部手机的地址以便显示。两者都可以在那里关闭。
 - 演示使用虚构数据，不发送任何内容。
 - 删除：在应用中移除电脑，其数据就会从这部手机上消失。卸载应用会删除它在这里保存的一切。
@@ -275,7 +275,7 @@ Sorular: <support@rheinwolf.net>
 - 成就比較會顯示 Steam 好友的名字，以及他們何時解鎖了哪些成就，同樣只是你自己的電腦從 Steam 讀取的內容。它們只經加密線路到達這支手機，不會儲存在這裡。電腦上有單獨的設定。
 - 您自己的電腦會收到這支手機的名稱、型號、Android 版本以及 App 版本，以便您分辨自己的手機。
 - 您的裝置之間的訊息採用端對端加密。如果您設定自己的 Cloudflare 信箱，經過它的只有密封的資料；Cloudflare 能看到網際網路位址、時間和大小，但看不到內容。
-- 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到您的 IP 位址；不會傳送任何關於您或您電腦的資訊。GitHub 版本還會在那裡查詢最新版本，可以關閉；Google Play 版本不會。
+- 開啟更新內容時會從 GitHub 載入。GitHub 此時會看到您的 IP 位址；不會傳送任何關於您或您電腦的資訊。GitHub 版本還會在那裡查詢最新版本，可以關閉；Google Play 版本不會。自 4.0.2 起，當您的電腦回報新版本時，應用程式也會載入更新內容，用於顯示有什麼新內容的那一行。關閉該通知後則不會。
 - IP 位址總覽會向 Cloudflare 查詢網際網路看到的這支手機的位址；不會傳送其他內容。您自己的電腦會收到這支手機的位址以便顯示。兩者都可以在那裡關閉。
 - 示範使用虛構資料，不傳送任何內容。
 - 刪除：在 App 中移除電腦，其資料就會從這支手機上消失。解除安裝 App 會刪除它在這裡保存的一切。
@@ -295,7 +295,7 @@ Sorular: <support@rheinwolf.net>
 - 도전 과제 비교에는 Steam 친구의 이름과 어떤 도전 과제를 언제 달성했는지가 표시되며, 이 역시 내 PC가 Steam에서 읽은 그대로입니다. 암호화된 회선으로만 이 휴대폰에 도착하며 여기에 저장되지 않습니다. PC에 별도의 설정이 있습니다.
 - 휴대전화를 구분할 수 있도록 본인의 PC가 이 휴대전화의 이름, 모델, Android 버전과 앱 버전을 받습니다.
 - 기기 간 메시지는 종단 간 암호화됩니다. 본인의 Cloudflare 우편함을 설정하면 봉인된 데이터만 그곳을 지나갑니다. Cloudflare는 인터넷 주소, 시간, 크기를 볼 수 있지만 내용은 볼 수 없습니다.
-- 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다. GitHub 버전은 그곳에 최신 버전도 묻으며 끌 수 있습니다. Google Play 버전은 묻지 않습니다.
+- 변경 내역은 열 때 GitHub에서 불러옵니다. 이때 GitHub는 IP 주소를 보게 되며, 사용자나 PC에 대한 정보는 전송되지 않습니다. GitHub 버전은 그곳에 최신 버전도 묻으며 끌 수 있습니다. Google Play 버전은 묻지 않습니다. 4.0.2부터는 PC가 새 버전을 알릴 때에도 무엇이 새로운지 한 줄을 표시하기 위해 불러옵니다. 이 알림을 끄면 불러오지 않습니다.
 - IP 주소 개요는 인터넷이 이 휴대전화를 어떤 주소로 보는지 Cloudflare에 묻습니다. 그 밖에는 아무것도 보내지 않습니다. 표시할 수 있도록 본인의 PC가 이 휴대전화의 주소를 받습니다. 둘 다 그곳에서 끌 수 있습니다.
 - 데모는 가상 데이터를 사용하며 아무것도 전송하지 않습니다.
 - 삭제: 앱에서 PC를 제거하면 그 데이터가 이 휴대전화에서 사라집니다. 앱을 제거하면 여기에 저장된 모든 것이 삭제됩니다.
@@ -315,7 +315,7 @@ Sorular: <support@rheinwolf.net>
 - تعرض مقارنة الإنجازات أسماء أصدقاء Steam والإنجازات التي فتحوها ومتى، وهنا أيضًا فقط كما قرأها كمبيوترك من Steam. لا تصل إلى هذا الهاتف إلا عبر الخط المشفّر ولا تُحفظ هنا. ولها إعداد خاص على الكمبيوتر.
 - يتلقى حاسوبك اسم هذا الهاتف وطرازه وإصدار Android وإصدار التطبيق، لتتمكن من التمييز بين هواتفك.
 - الرسائل بين أجهزتك مشفّرة من طرف إلى طرف. إذا أعددت صندوق بريد Cloudflare الخاص بك فلا تمر عبره إلا بيانات مختومة؛ ترى Cloudflare عناوين الإنترنت والوقت والحجم، لا المحتوى.
-- تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن حاسوبك. النسخة المأخوذة من GitHub تسأل هناك أيضًا عن أحدث إصدار، ويمكن إيقاف ذلك؛ أما نسخة Google Play فلا تفعل.
+- تُحمَّل قائمة التغييرات من GitHub عند فتحها. يرى GitHub حينها عنوان IP الخاص بك، ولا يُرسل أي شيء عنك أو عن حاسوبك. النسخة المأخوذة من GitHub تسأل هناك أيضًا عن أحدث إصدار، ويمكن إيقاف ذلك؛ أما نسخة Google Play فلا تفعل. منذ الإصدار 4.0.2 يحمّلها التطبيق أيضًا عندما يبلّغ حاسوبك عن إصدار جديد، من أجل السطر الذي يقول ما الجديد. إذا أوقفت هذا الإشعار فلن يحدث ذلك.
 - تسأل نظرة عناوين IP خدمة Cloudflare عن العنوان الذي يرى به الإنترنت هذا الهاتف، ولا يُرسل شيء آخر. ويتلقى الكمبيوتر الخاص بك عناوين هذا الهاتف ليعرضها. ويمكن إيقاف الأمرين هناك.
 - يستخدم العرض التجريبي بيانات وهمية ولا يرسل شيئًا.
 - الحذف: أزل الحاسوب من التطبيق فتختفي بياناته من هذا الهاتف. وإلغاء تثبيت التطبيق يحذف كل ما حفظه هنا.
@@ -335,7 +335,7 @@ Sorular: <support@rheinwolf.net>
 - उपलब्धियों की तुलना में Steam दोस्तों के नाम और यह दिखता है कि उन्होंने कौन सी उपलब्धि कब अनलॉक की, यहाँ भी केवल वैसा ही जैसा आपके अपने PC ने Steam से पढ़ा। यह इस फ़ोन पर केवल एन्क्रिप्टेड लाइन से आता है और यहाँ सहेजा नहीं जाता। PC पर इसके लिए अलग सेटिंग है।
 - आपका अपना PC इस फ़ोन का नाम, मॉडल, Android संस्करण और ऐप का संस्करण पाता है, ताकि आप अपने फ़ोन पहचान सकें।
 - आपके डिवाइसों के बीच के संदेश एंड-टू-एंड एन्क्रिप्टेड हैं। यदि आप अपना Cloudflare मेलबॉक्स लगाते हैं, तो उससे केवल सीलबंद डेटा गुज़रता है; Cloudflare इंटरनेट पते, समय और आकार देखता है, सामग्री नहीं।
-- बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता। GitHub वाला संस्करण वहाँ सबसे नया संस्करण भी पूछता है, जिसे बंद किया जा सकता है; Google Play वाला संस्करण ऐसा नहीं करता।
+- बदलावों की सूची खोलने पर GitHub से लोड होती है। तब GitHub को आपका IP पता दिखता है; आपके या आपके PC के बारे में कुछ नहीं भेजा जाता। GitHub वाला संस्करण वहाँ सबसे नया संस्करण भी पूछता है, जिसे बंद किया जा सकता है; Google Play वाला संस्करण ऐसा नहीं करता। 4.0.2 से ऐप इसे तब भी लोड करता है जब आपका PC नए संस्करण की सूचना देता है, ताकि एक पंक्ति में बताया जा सके कि नया क्या है। यह सूचना बंद करने पर ऐसा नहीं होता।
 - IP पतों का अवलोकन Cloudflare से पूछता है कि इंटरनेट इस फ़ोन को किस पते से देखता है; और कुछ नहीं भेजा जाता। आपका अपना PC इस फ़ोन के पते पाता है ताकि उन्हें दिखा सके। दोनों वहीं बंद किए जा सकते हैं।
 - डेमो काल्पनिक डेटा का उपयोग करता है और कुछ नहीं भेजता।
 - हटाना: ऐप में PC हटाएँ, तो उसका डेटा इस फ़ोन से मिट जाता है। ऐप अनइंस्टॉल करने पर यहाँ सहेजा गया सब कुछ मिट जाता है।
@@ -355,7 +355,7 @@ Sorular: <support@rheinwolf.net>
 - Perbandingan pencapaian menampilkan nama teman Steam serta pencapaian mana yang mereka buka dan kapan, juga hanya seperti yang dibaca PC-mu sendiri dari Steam. Data itu sampai ke HP ini hanya lewat sambungan terenkripsi dan tidak disimpan di sini. Untuk ini ada sakelar sendiri di PC.
 - PC-mu sendiri menerima nama, model, versi Android, dan tanggal pembaruan keamanan HP ini serta versi aplikasinya, supaya kamu bisa membedakan HP-HP-mu.
 - Pesan antarperangkatmu terenkripsi ujung ke ujung. Kalau kamu menyiapkan kotak surat Cloudflare sendiri, hanya data tersegel yang melewatinya; Cloudflare melihat alamat internet, waktu, dan ukuran, bukan isinya.
-- Catatan perubahan dimuat dari GitHub saat kamu membukanya. GitHub lalu melihat alamat IP-mu; tidak ada apa pun tentang kamu atau PC-mu yang ikut dikirim. Versi dari GitHub juga menanyakan versi terbaru di sana, dan ini bisa dimatikan; versi dari Google Play tidak melakukannya.
+- Catatan perubahan dimuat dari GitHub saat kamu membukanya. GitHub lalu melihat alamat IP-mu; tidak ada apa pun tentang kamu atau PC-mu yang ikut dikirim. Versi dari GitHub juga menanyakan versi terbaru di sana, dan ini bisa dimatikan; versi dari Google Play tidak melakukannya. Sejak 4.0.2 aplikasi juga memuatnya saat PC-mu melaporkan versi baru, untuk baris tentang apa yang baru. Kalau notifikasi itu kamu matikan, hal ini tidak terjadi.
 - Ikhtisar alamat IP menanyakan ke Cloudflare dengan alamat mana internet melihat HP ini; tidak ada hal lain yang ikut dikirim. PC-mu sendiri menerima alamat HP ini supaya bisa menampilkannya. Keduanya bisa dimatikan di sana.
 - Demo memakai data rekaan dan tidak mengirim apa pun.
 - Menghapus: hapus PC di aplikasi, dan datanya di HP ini hilang. Mencopot aplikasi menghapus semua yang disimpannya di sini.
@@ -375,7 +375,7 @@ Pertanyaan: <support@rheinwolf.net>
 - Phần so sánh thành tựu hiện tên bạn bè Steam cùng việc họ đã mở khóa thành tựu nào và khi nào, cũng chỉ đúng như PC của bạn đọc từ Steam. Dữ liệu chỉ đến điện thoại này qua kết nối mã hóa và không được lưu ở đây. Trên PC có công tắc riêng cho phần này.
 - PC của bạn nhận tên, kiểu máy, phiên bản Android, ngày cập nhật bảo mật của điện thoại này và phiên bản ứng dụng, để bạn phân biệt được các điện thoại của mình.
 - Tin nhắn giữa các thiết bị của bạn được mã hóa đầu cuối. Nếu bạn lập hộp thư Cloudflare của riêng mình thì chỉ dữ liệu niêm phong đi qua đó; Cloudflare thấy địa chỉ internet, thời gian và kích thước, không thấy nội dung.
-- Nhật ký thay đổi được tải từ GitHub khi bạn mở. Khi đó GitHub thấy địa chỉ IP của bạn; không có gì về bạn hay PC của bạn được gửi kèm. Bản từ GitHub cũng hỏi ở đó phiên bản mới nhất, việc này có thể tắt; bản từ Google Play thì không.
+- Nhật ký thay đổi được tải từ GitHub khi bạn mở. Khi đó GitHub thấy địa chỉ IP của bạn; không có gì về bạn hay PC của bạn được gửi kèm. Bản từ GitHub cũng hỏi ở đó phiên bản mới nhất, việc này có thể tắt; bản từ Google Play thì không. Từ 4.0.2, ứng dụng cũng tải nhật ký này khi PC của bạn báo có phiên bản mới, để hiện dòng cho biết có gì mới. Nếu bạn tắt thông báo đó thì không.
 - Phần tổng quan địa chỉ IP hỏi Cloudflare xem internet thấy điện thoại này ở địa chỉ nào; không gửi kèm gì khác. PC của bạn nhận các địa chỉ của điện thoại này để có thể hiển thị. Cả hai đều có thể tắt ở đó.
 - Bản dùng thử dùng dữ liệu bịa ra và không gửi gì.
 - Xóa: gỡ PC khỏi ứng dụng là dữ liệu của nó trên điện thoại này biến mất. Gỡ cài đặt ứng dụng sẽ xóa mọi thứ nó đã lưu ở đây.
@@ -395,7 +395,7 @@ Câu hỏi: <support@rheinwolf.net>
 - การเปรียบเทียบความสำเร็จแสดงชื่อเพื่อนใน Steam และความสำเร็จที่พวกเขาปลดล็อกพร้อมเวลา เท่าที่พีซีของคุณอ่านจาก Steam เช่นกัน ข้อมูลมาถึงมือถือเครื่องนี้ผ่านการเชื่อมต่อที่เข้ารหัสเท่านั้นและไม่ถูกเก็บไว้ที่นี่ มีสวิตช์แยกต่างหากบนพีซี
 - พีซีของคุณได้รับชื่อ รุ่น เวอร์ชัน Android วันที่อัปเดตความปลอดภัยของมือถือเครื่องนี้ และเวอร์ชันของแอป เพื่อให้คุณแยกมือถือแต่ละเครื่องได้
 - ข้อความระหว่างอุปกรณ์ของคุณเข้ารหัสจากต้นทางถึงปลายทาง ถ้าคุณตั้งกล่องจดหมาย Cloudflare ของตัวเอง จะมีเพียงข้อมูลที่ปิดผนึกแล้วผ่านไป Cloudflare เห็นที่อยู่อินเทอร์เน็ต เวลา และขนาด แต่ไม่เห็นเนื้อหา
-- บันทึกการเปลี่ยนแปลงโหลดจาก GitHub เมื่อคุณเปิดดู ตอนนั้น GitHub เห็นที่อยู่ IP ของคุณ แต่ไม่มีการส่งข้อมูลเกี่ยวกับคุณหรือพีซีของคุณไปด้วย เวอร์ชันจาก GitHub จะถามหาเวอร์ชันล่าสุดที่นั่นด้วย ซึ่งปิดได้ ส่วนเวอร์ชันจาก Google Play ไม่ทำเช่นนั้น
+- บันทึกการเปลี่ยนแปลงโหลดจาก GitHub เมื่อคุณเปิดดู ตอนนั้น GitHub เห็นที่อยู่ IP ของคุณ แต่ไม่มีการส่งข้อมูลเกี่ยวกับคุณหรือพีซีของคุณไปด้วย เวอร์ชันจาก GitHub จะถามหาเวอร์ชันล่าสุดที่นั่นด้วย ซึ่งปิดได้ ส่วนเวอร์ชันจาก Google Play ไม่ทำเช่นนั้น ตั้งแต่ 4.0.2 แอปจะโหลดบันทึกนี้เมื่อพีซีของคุณแจ้งว่ามีเวอร์ชันใหม่ด้วย เพื่อแสดงบรรทัดที่บอกว่ามีอะไรใหม่ หากปิดการแจ้งเตือนนี้ก็จะไม่โหลด
 - ภาพรวมที่อยู่ IP ถาม Cloudflare ว่าอินเทอร์เน็ตเห็นมือถือเครื่องนี้จากที่อยู่ใด ไม่มีการส่งอย่างอื่นไปด้วย พีซีของคุณได้รับที่อยู่ของมือถือเครื่องนี้เพื่อนำไปแสดง ปิดได้ทั้งสองอย่างที่นั่น
 - เดโมใช้ข้อมูลสมมติและไม่ส่งอะไรเลย
 - การลบ: ลบพีซีออกจากแอป แล้วข้อมูลของพีซีนั้นบนมือถือเครื่องนี้จะหายไป การถอนการติดตั้งแอปจะลบทุกอย่างที่แอปเก็บไว้ที่นี่
@@ -415,7 +415,7 @@ Câu hỏi: <support@rheinwolf.net>
 - অর্জনের তুলনায় Steam বন্ধুদের নাম এবং তারা কোন অর্জন কখন আনলক করেছে তা দেখা যায়, এখানেও শুধু আপনার নিজের পিসি Steam থেকে যা পড়েছে তা-ই। এটি শুধু এনক্রিপ্ট করা সংযোগ দিয়ে এই ফোনে আসে এবং এখানে সংরক্ষণ করা হয় না। পিসিতে এর জন্য আলাদা সুইচ আছে।
 - আপনার নিজের পিসি এই ফোনের নাম, মডেল, Android সংস্করণ, নিরাপত্তা আপডেটের তারিখ এবং অ্যাপের সংস্করণ পায়, যাতে আপনি আপনার ফোনগুলো আলাদা করতে পারেন।
 - আপনার ডিভাইসগুলোর মধ্যকার বার্তা এন্ড-টু-এন্ড এনক্রিপ্ট করা। আপনি নিজের Cloudflare মেইলবক্স বসালে তার ভেতর দিয়ে শুধু সিল করা তথ্য যায়; Cloudflare ইন্টারনেট ঠিকানা, সময় ও আকার দেখে, বিষয়বস্তু নয়।
-- পরিবর্তন তালিকা খুললে তা GitHub থেকে লোড হয়। তখন GitHub আপনার IP ঠিকানা দেখে; আপনার বা আপনার পিসির বিষয়ে কিছু পাঠানো হয় না। GitHub-এর সংস্করণটি সেখানে সবচেয়ে নতুন সংস্করণও জানতে চায়, যা বন্ধ করা যায়; Google Play-এর সংস্করণ তা করে না।
+- পরিবর্তন তালিকা খুললে তা GitHub থেকে লোড হয়। তখন GitHub আপনার IP ঠিকানা দেখে; আপনার বা আপনার পিসির বিষয়ে কিছু পাঠানো হয় না। GitHub-এর সংস্করণটি সেখানে সবচেয়ে নতুন সংস্করণও জানতে চায়, যা বন্ধ করা যায়; Google Play-এর সংস্করণ তা করে না। 4.0.2 থেকে আপনার পিসি নতুন সংস্করণের খবর দিলেও অ্যাপ এটি লোড করে, কী নতুন তা এক লাইনে জানানোর জন্য। এই বিজ্ঞপ্তি বন্ধ করলে তা হয় না।
 - IP ঠিকানার সারসংক্ষেপ Cloudflare-কে জিজ্ঞেস করে ইন্টারনেট এই ফোনকে কোন ঠিকানায় দেখে; আর কিছু পাঠানো হয় না। আপনার নিজের পিসি এই ফোনের ঠিকানাগুলো পায়, যাতে সেগুলো দেখাতে পারে। দুটোই সেখানে বন্ধ করা যায়।
 - ডেমো বানানো তথ্য ব্যবহার করে এবং কিছুই পাঠায় না।
 - মোছা: অ্যাপে পিসিটি সরান, তাহলে এই ফোনে তার তথ্য মুছে যায়। অ্যাপ আনইনস্টল করলে এখানে সংরক্ষিত সবকিছু মুছে যায়।
@@ -435,7 +435,7 @@ Câu hỏi: <support@rheinwolf.net>
 - اچیومنٹس کا موازنہ Steam دوستوں کے نام اور یہ دکھاتا ہے کہ انہوں نے کون سی اچیومنٹ کب کھولی، یہاں بھی صرف وہی جو آپ کے اپنے پی سی نے Steam سے پڑھا۔ یہ اس فون تک صرف انکرپٹڈ رابطے سے پہنچتا ہے اور یہاں محفوظ نہیں ہوتا۔ پی سی پر اس کا الگ سوئچ ہے۔
 - آپ کے اپنے پی سی کو اس فون کا نام، ماڈل، Android ورژن، سیکیورٹی اپ ڈیٹ کی تاریخ اور ایپ کا ورژن ملتا ہے، تاکہ آپ اپنے فونز میں فرق کر سکیں۔
 - آپ کے آلات کے درمیان پیغامات اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ اگر آپ اپنا Cloudflare میل باکس لگائیں تو اس سے صرف مہر بند ڈیٹا گزرتا ہے؛ Cloudflare انٹرنیٹ پتے، وقت اور حجم دیکھتا ہے، مواد نہیں۔
-- تبدیلیوں کی فہرست کھولنے پر GitHub سے لوڈ ہوتی ہے۔ تب GitHub آپ کا IP پتا دیکھتا ہے؛ آپ یا آپ کے پی سی کے بارے میں کچھ نہیں بھیجا جاتا۔ GitHub والا ورژن وہاں تازہ ترین ورژن بھی پوچھتا ہے، جسے بند کیا جا سکتا ہے؛ Google Play والا ورژن ایسا نہیں کرتا۔
+- تبدیلیوں کی فہرست کھولنے پر GitHub سے لوڈ ہوتی ہے۔ تب GitHub آپ کا IP پتا دیکھتا ہے؛ آپ یا آپ کے پی سی کے بارے میں کچھ نہیں بھیجا جاتا۔ GitHub والا ورژن وہاں تازہ ترین ورژن بھی پوچھتا ہے، جسے بند کیا جا سکتا ہے؛ Google Play والا ورژن ایسا نہیں کرتا۔ 4.0.2 سے ایپ اسے تب بھی لوڈ کرتی ہے جب آپ کا پی سی نئے ورژن کی اطلاع دے، تاکہ ایک سطر میں بتایا جا سکے کہ نیا کیا ہے۔ یہ اطلاع بند کرنے پر ایسا نہیں ہوتا۔
 - IP پتوں کا جائزہ Cloudflare سے پوچھتا ہے کہ انٹرنیٹ اس فون کو کس پتے سے دیکھتا ہے؛ اور کچھ نہیں بھیجا جاتا۔ آپ کے اپنے پی سی کو اس فون کے پتے ملتے ہیں تاکہ وہ انہیں دکھا سکے۔ دونوں وہیں بند کیے جا سکتے ہیں۔
 - ڈیمو فرضی ڈیٹا استعمال کرتا ہے اور کچھ نہیں بھیجتا۔
 - حذف کرنا: ایپ میں پی سی ہٹائیں تو اس فون سے اس کا ڈیٹا ختم ہو جاتا ہے۔ ایپ اَن انسٹال کرنے سے وہ سب مٹ جاتا ہے جو اس نے یہاں محفوظ کیا۔
@@ -455,7 +455,7 @@ Câu hỏi: <support@rheinwolf.net>
 - La comparación de logros muestra nombres de amigos de Steam, qué logros desbloquearon y cuándo, también solo tal como tu propia PC lo leyó en Steam. Solo llega a este teléfono por la línea cifrada y no se guarda aquí. En la PC tiene su propio ajuste.
 - Tu propia PC recibe el nombre, el modelo y la versión de Android de este teléfono y la versión de la app, para que puedas distinguir tus teléfonos.
 - Los mensajes entre tus dispositivos están cifrados de extremo a extremo. Si montas tu propio buzón de Cloudflare, por él solo pasan datos sellados; Cloudflare ve direcciones de internet, hora y tamaño, no el contenido.
-- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace.
+- La lista de novedades se carga de GitHub cuando la abres. GitHub ve entonces tu dirección IP; no se envía nada sobre ti ni sobre tu PC. La versión de GitHub también pregunta allí por la última versión, y se puede desactivar; la versión de Google Play no lo hace. Desde la 4.0.2 la app también la carga cuando tu PC avisa de una versión nueva, para la línea que dice qué hay de nuevo. Si desactivas ese aviso, no lo hace.
 - El resumen de las direcciones IP pregunta a Cloudflare con qué dirección ve internet este teléfono; no se envía nada más. Tu propia PC recibe las direcciones de este teléfono para poder mostrarlas. Ambas cosas se pueden desactivar allí.
 - La demo usa datos inventados y no envía nada.
 - Borrar: quita la PC en la app y sus datos desaparecen de este teléfono. Al desinstalar la app se borra todo lo que guardó aquí.
@@ -475,7 +475,7 @@ Preguntas: <support@rheinwolf.net>
 - A comparação de proezas mostra nomes de amigos do Steam, quais proezas eles desbloquearam e quando, também só como o seu próprio PC leu no Steam. Isso só chega a este telemóvel pela linha encriptada e não fica guardado aqui. No PC há uma opção própria para isso.
 - O seu próprio PC recebe o nome, o modelo e a versão do Android deste telemóvel e a versão da app, para distinguir os seus telemóveis.
 - As mensagens entre os seus dispositivos são encriptadas de ponta a ponta. Se configurar a sua própria caixa de correio do Cloudflare, só dados lacrados passam por ela; o Cloudflare vê endereços de internet, hora e tamanho, não o conteúdo.
-- A lista de novidades é carregada do GitHub quando a abre. O GitHub vê então o seu endereço IP; nada sobre si ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso.
+- A lista de novidades é carregada do GitHub quando a abre. O GitHub vê então o seu endereço IP; nada sobre si ou o seu PC é enviado. A versão do GitHub também pergunta ali pela versão mais recente, o que pode ser desligado; a versão do Google Play não faz isso. Desde a 4.0.2, a app também a carrega quando o seu PC comunica uma nova versão, para a linha que diz o que há de novo. Se desligar essa notificação, isso não acontece.
 - A visão geral dos endereços IP pergunta à Cloudflare com qual endereço a internet vê este telemóvel; nada mais é enviado. O seu próprio PC recebe os endereços deste telemóvel para poder mostrá-los. As duas coisas podem ser desligadas ali.
 - A demonstração usa dados inventados e não envia nada.
 - Eliminar: remova o PC na app e os dados dele desaparecem deste telemóvel. Desinstalar a app apaga tudo o que ela guardou aqui.
@@ -495,7 +495,7 @@ Perguntas: <support@rheinwolf.net>
 - Perbandingan pencapaian memaparkan nama rakan Steam serta pencapaian mana yang mereka buka dan bila, juga hanya seperti yang dibaca PC anda sendiri daripada Steam. Data itu hingga ke telefon ini hanya melalui sambungan disulitkan dan tidak disimpan di sini. Untuk ini ada suis sendiri di PC.
 - PC anda sendiri menerima nama, model, versi Android, dan tarikh kemas kini keselamatan telefon ini serta versi aplikasinya, supaya anda boleh membezakan telefon-telefon anda.
 - Mesej antara peranti anda disulitkan ujung ke ujung. Jika anda menyiapkan peti mel Cloudflare sendiri, hanya data bermeterai yang melepasinya; Cloudflare melihat alamat internet, masa, dan saiz, bukan isinya.
-- Log perubahan dimuatkan daripada GitHub apabila anda membukanya. GitHub kemudian melihat alamat IP anda; tiada apa pun tentang anda atau PC anda yang ikut dihantar. Versi daripada GitHub juga bertanya tentang versi terbaru di sana, dan ini boleh dimatikan; versi daripada Google Play tidak melakukannya.
+- Log perubahan dimuatkan daripada GitHub apabila anda membukanya. GitHub kemudian melihat alamat IP anda; tiada apa pun tentang anda atau PC anda yang ikut dihantar. Versi daripada GitHub juga bertanya tentang versi terbaru di sana, dan ini boleh dimatikan; versi daripada Google Play tidak melakukannya. Sejak 4.0.2 aplikasi juga memuatkannya apabila PC anda melaporkan versi baharu, untuk baris tentang apa yang baharu. Jika anda mematikan pemberitahuan itu, perkara ini tidak berlaku.
 - Gambaran keseluruhan alamat IP bertanya tentang ke Cloudflare dengan alamat mana internet melihat telefon ini; tiada perkara lain yang ikut dihantar. PC anda sendiri menerima alamat telefon ini supaya boleh memaparkannya. Kedua-duanya boleh dimatikan di sana.
 - Demo menggunakan data rekaan dan tidak menghantar apa pun.
 - Memadam: padam PC dalam aplikasi, dan datanya di telefon ini hilang. Menyahpasang aplikasi memadam semua yang disimpannya di sini.
@@ -515,7 +515,7 @@ Pertanyaan: <support@rheinwolf.net>
 - Porovnání achievementů ukazuje jména přátel ze Steamu a to, které achievementy a kdy odemkli, opět jen tak, jak to vaše vlastní PC přečetlo ze Steamu. Do tohoto telefonu se to dostane jen šifrovaným spojením a neukládá se to tu. Na PC to má vlastní přepínač.
 - Vaše vlastní PC dostane název, model, verzi Androidu a datum bezpečnostní aktualizace tohoto telefonu a verzi aplikace, abyste své telefony rozeznali.
 - Zprávy mezi vašimi zařízeními jsou šifrované mezi koncovými body. Pokud si zřídíte vlastní schránku na Cloudflare, procházejí přes ni jen zapečetěná data; Cloudflare vidí internetové adresy, čas a velikost, ne obsah.
-- Seznam změn se načítá z GitHubu, když ho otevřete. GitHub pak vidí vaši IP adresu; nic o vás ani o vašem PC se neposílá. Verze z GitHubu se tam také ptá na nejnovější verzi, což lze vypnout; verze z Google Play ne.
+- Seznam změn se načítá z GitHubu, když ho otevřete. GitHub pak vidí vaši IP adresu; nic o vás ani o vašem PC se neposílá. Verze z GitHubu se tam také ptá na nejnovější verzi, což lze vypnout; verze z Google Play ne. Od verze 4.0.2 ho aplikace načte i tehdy, když váš počítač ohlásí novou verzi, kvůli řádku o tom, co je nového. Pokud toto oznámení vypnete, neděje se to.
 - Přehled IP adres se ptá Cloudflare, na jaké adrese internet vidí tento telefon; nic jiného se neposílá. Vaše vlastní PC dostane adresy tohoto telefonu, aby je mohlo ukázat. Obojí tam lze vypnout.
 - Ukázka používá vymyšlené údaje a nic neposílá.
 - Mazání: odeberte PC v aplikaci a jeho údaje v tomto telefonu jsou pryč. Odinstalování aplikace smaže vše, co si tu uložila.
@@ -535,7 +535,7 @@ Otázky: <support@rheinwolf.net>
 - A teljesítmények összehasonlítása a Steam-barátok nevét mutatja, és hogy mely teljesítményeket mikor oldották fel, szintén csak úgy, ahogy a saját PC-d a Steamről beolvasta. Erre a telefonra csak a titkosított vonalon érkezik, és itt nem tárolódik. Saját kapcsolója van a PC-n.
 - A saját PC-d megkapja ennek a telefonnak a nevét, modelljét, Android-verzióját, a biztonsági frissítésének dátumát és az alkalmazás verzióját, hogy meg tudd különböztetni a telefonjaidat.
 - Az eszközeid közötti üzenetek végpontok között titkosítottak. Ha saját Cloudflare-postafiókot állítasz be, csak lepecsételt adatok haladnak át rajta; a Cloudflare internetcímeket, időt és méretet lát, a tartalmat nem.
-- A változásnapló a GitHubról töltődik be, amikor megnyitod. A GitHub ekkor látja az IP-címedet; rólad vagy a PC-dről semmit sem küld vele. A GitHubról származó változat ott kérdezi le a legújabb verziót is, ami kikapcsolható; a Google Playről származó nem.
+- A változásnapló a GitHubról töltődik be, amikor megnyitod. A GitHub ekkor látja az IP-címedet; rólad vagy a PC-dről semmit sem küld vele. A GitHubról származó változat ott kérdezi le a legújabb verziót is, ami kikapcsolható; a Google Playről származó nem. A 4.0.2 óta az alkalmazás akkor is betölti, amikor a számítógéped új verziót jelez, az újdonságokról szóló sorhoz. Ha kikapcsolod ezt az értesítést, ez nem történik meg.
 - Az IP-címek áttekintése megkérdezi a Cloudflare-t, milyen címen látja az internet ezt a telefont; mást nem küld vele. A saját PC-d megkapja ennek a telefonnak a címeit, hogy megmutathassa őket. Mindkettő kikapcsolható ott.
 - A demó kitalált adatokat használ, és semmit sem küld.
 - Törlés: távolítsd el a PC-t az alkalmazásban, és az adatai eltűnnek erről a telefonról. Az alkalmazás eltávolítása mindent töröl, amit itt tárolt.
@@ -555,7 +555,7 @@ Kérdések: <support@rheinwolf.net>
 - Comparația realizărilor arată numele prietenilor Steam și ce realizări au deblocat și când, tot doar așa cum le-a citit propriul tău PC de la Steam. Ajunge la acest telefon doar pe linia criptată și nu este păstrată aici. Are un comutator propriu pe PC.
 - Propriul tău PC primește numele, modelul, versiunea Android și data actualizării de securitate ale acestui telefon și versiunea aplicației, ca să îți poți deosebi telefoanele.
 - Mesajele dintre dispozitivele tale sunt criptate de la un capăt la altul. Dacă îți configurezi propria cutie poștală Cloudflare, prin ea trec doar date sigilate; Cloudflare vede adrese de internet, ora și mărimea, nu și conținutul.
-- Jurnalul modificărilor este încărcat de pe GitHub când îl deschizi. GitHub îți vede atunci adresa IP; nu se trimite nimic despre tine sau despre PC-ul tău. Versiunea de pe GitHub întreabă tot acolo și de cea mai nouă versiune, ceea ce se poate opri; versiunea din Google Play nu face asta.
+- Jurnalul modificărilor este încărcat de pe GitHub când îl deschizi. GitHub îți vede atunci adresa IP; nu se trimite nimic despre tine sau despre PC-ul tău. Versiunea de pe GitHub întreabă tot acolo și de cea mai nouă versiune, ceea ce se poate opri; versiunea din Google Play nu face asta. Din 4.0.2, aplicația îl încarcă și atunci când PC-ul tău anunță o versiune nouă, pentru rândul care spune ce este nou. Dacă oprești această notificare, nu o face.
 - Prezentarea adreselor IP întreabă Cloudflare la ce adresă vede internetul acest telefon; altceva nu se trimite. Propriul tău PC primește adresele acestui telefon ca să le poată arăta. Ambele se pot opri acolo.
 - Demo-ul folosește date inventate și nu trimite nimic.
 - Ștergere: scoate PC-ul din aplicație și datele lui de pe acest telefon au dispărut. Dezinstalarea aplicației șterge tot ce a păstrat aici.
@@ -575,7 +575,7 @@ Kérdések: <support@rheinwolf.net>
 - Jämförelsen av prestationer visar namn på Steam-vänner och vilka prestationer de låst upp och när, även här bara så som din egen dator läst det från Steam. Det når den här telefonen bara över den krypterade linjen och sparas inte här. Det har en egen knapp på datorn.
 - Din egen dator får den här telefonens namn, modell, Android-version och datum för säkerhetsuppdateringen samt appens version, så att du kan skilja dina telefoner åt.
 - Meddelanden mellan dina enheter är krypterade hela vägen. Har du ställt in en egen Cloudflare-brevlåda passerar bara förseglade data genom den; Cloudflare ser internetadresser, tid och storlek, inte innehållet.
-- Ändringsloggen hämtas från GitHub när du öppnar den. GitHub ser då din IP-adress; ingenting om dig eller din dator skickas med. Versionen från GitHub frågar också där efter den nyaste versionen, vilket går att stänga av; versionen från Google Play gör det inte.
+- Ändringsloggen hämtas från GitHub när du öppnar den. GitHub ser då din IP-adress; ingenting om dig eller din dator skickas med. Versionen från GitHub frågar också där efter den nyaste versionen, vilket går att stänga av; versionen från Google Play gör det inte. Sedan 4.0.2 laddar appen den också när din dator rapporterar en ny version, för raden om vad som är nytt. Stänger du av den aviseringen händer det inte.
 - Översikten över IP-adresserna frågar Cloudflare på vilken adress internet ser den här telefonen; inget annat skickas med. Din egen dator får den här telefonens adresser så att den kan visa dem. Båda går att stänga av där.
 - Demon använder påhittade data och skickar ingenting.
 - Radera: ta bort datorn i appen så är dess data på den här telefonen borta. Avinstallerar du appen raderas allt den sparat här.
@@ -595,7 +595,7 @@ Frågor: <support@rheinwolf.net>
 - Η σύγκριση επιτευγμάτων δείχνει ονόματα φίλων του Steam και ποια επιτεύγματα ξεκλείδωσαν και πότε, πάλι μόνο όπως τα διάβασε ο δικός σας υπολογιστής από το Steam. Φτάνει σε αυτό το κινητό μόνο από την κρυπτογραφημένη γραμμή και δεν αποθηκεύεται εδώ. Έχει δικό της διακόπτη στον υπολογιστή.
 - Ο δικός σας υπολογιστής λαμβάνει το όνομα, το μοντέλο, την έκδοση Android και την ημερομηνία της ενημέρωσης ασφαλείας αυτού του κινητού και την έκδοση της εφαρμογής, ώστε να ξεχωρίζετε τα κινητά σας.
 - Τα μηνύματα ανάμεσα στις συσκευές σας είναι κρυπτογραφημένα από άκρο σε άκρο. Αν ρυθμίσετε το δικό σας γραμματοκιβώτιο Cloudflare, περνούν από εκεί μόνο σφραγισμένα δεδομένα· το Cloudflare βλέπει διευθύνσεις διαδικτύου, ώρα και μέγεθος, όχι το περιεχόμενο.
-- Το αρχείο αλλαγών φορτώνεται από το GitHub όταν το ανοίγετε. Το GitHub βλέπει τότε τη διεύθυνση IP σας· τίποτα για εσάς ή τον υπολογιστή σας δεν στέλνεται μαζί. Η έκδοση από το GitHub ρωτά επίσης εκεί για τη νεότερη έκδοση, κάτι που απενεργοποιείται· η έκδοση από το Google Play δεν το κάνει.
+- Το αρχείο αλλαγών φορτώνεται από το GitHub όταν το ανοίγετε. Το GitHub βλέπει τότε τη διεύθυνση IP σας· τίποτα για εσάς ή τον υπολογιστή σας δεν στέλνεται μαζί. Η έκδοση από το GitHub ρωτά επίσης εκεί για τη νεότερη έκδοση, κάτι που απενεργοποιείται· η έκδοση από το Google Play δεν το κάνει. Από την 4.0.2 η εφαρμογή το φορτώνει και όταν ο υπολογιστής σας αναφέρει νέα έκδοση, για τη γραμμή που λέει τι νέο υπάρχει. Αν απενεργοποιήσετε αυτή την ειδοποίηση, δεν το κάνει.
 - Η επισκόπηση των διευθύνσεων IP ρωτά το Cloudflare με ποια διεύθυνση βλέπει το διαδίκτυο αυτό το κινητό· τίποτα άλλο δεν στέλνεται μαζί. Ο δικός σας υπολογιστής λαμβάνει τις διευθύνσεις αυτού του κινητού για να μπορεί να τις δείχνει. Και τα δύο απενεργοποιούνται εκεί.
 - Το demo χρησιμοποιεί φανταστικά δεδομένα και δεν στέλνει τίποτα.
 - Διαγραφή: αφαιρέστε τον υπολογιστή στην εφαρμογή και τα δεδομένα του σε αυτό το κινητό χάνονται. Η απεγκατάσταση της εφαρμογής διαγράφει όλα όσα αποθήκευσε εδώ.
@@ -615,7 +615,7 @@ Frågor: <support@rheinwolf.net>
 - Сравнението на постиженията показва имената на приятели в Steam и кои постижения и кога са отключили, отново само както собственият Ви компютър ги е прочел от Steam. То стига до този телефон само по шифрованата линия и не се запазва тук. Има собствен превключвател на компютъра.
 - Собственият Ви компютър получава името, модела, версията на Android и датата на обновлението за сигурност на този телефон, както и версията на приложението, за да различавате телефоните си.
 - Съобщенията между устройствата Ви са шифровани от край до край. Ако си направите собствена пощенска кутия в Cloudflare, през нея минават само запечатани данни; Cloudflare вижда интернет адреси, час и размер, но не и съдържанието.
-- Списъкът с промените се зарежда от GitHub, когато го отворите. Тогава GitHub вижда IP адреса Ви; нищо за Вас или за компютъра Ви не се изпраща заедно с това. Версията от GitHub пита там и за най-новата версия, което може да се изключи; версията от Google Play не го прави.
+- Списъкът с промените се зарежда от GitHub, когато го отворите. Тогава GitHub вижда IP адреса Ви; нищо за Вас или за компютъра Ви не се изпраща заедно с това. Версията от GitHub пита там и за най-новата версия, което може да се изключи; версията от Google Play не го прави. От 4.0.2 приложението го зарежда и когато компютърът съобщи за нова версия, заради реда за новостите. Ако изключите това известие, това не се случва.
 - Прегледът на IP адресите пита Cloudflare под кой адрес интернет вижда този телефон; нищо друго не се изпраща. Собственият Ви компютър получава адресите на този телефон, за да може да ги покаже. И двете могат да се изключат там.
 - Демото ползва измислени данни и не изпраща нищо.
 - Изтриване: махнете компютъра в приложението и данните му на този телефон изчезват. Деинсталирането на приложението изтрива всичко, което то е запазило тук.
@@ -635,7 +635,7 @@ Frågor: <support@rheinwolf.net>
 - Sammenligningen af præstationer viser navne på Steam-venner, og hvilke præstationer de låste op og hvornår, igen kun som din egen pc har læst det fra Steam. Det når kun denne telefon over den krypterede linje og gemmes ikke her. Det har sin egen kontakt på pc'en.
 - Din egen pc modtager denne telefons navn, model, Android-version og dato for sikkerhedsopdateringen samt appens version, så du kan kende dine telefoner fra hinanden.
 - Beskeder mellem dine enheder er krypteret fra ende til anden. Hvis du sætter din egen Cloudflare-postkasse op, går kun forseglede data gennem den; Cloudflare ser internetadresser, tidspunkt og størrelse, ikke indholdet.
-- Ændringsloggen hentes fra GitHub, når du åbner den. GitHub ser så din IP-adresse; intet om dig eller din pc sendes med. Versionen fra GitHub spørger også dér efter den nyeste version, hvilket kan slås fra; det gør versionen fra Google Play ikke.
+- Ændringsloggen hentes fra GitHub, når du åbner den. GitHub ser så din IP-adresse; intet om dig eller din pc sendes med. Versionen fra GitHub spørger også dér efter den nyeste version, hvilket kan slås fra; det gør versionen fra Google Play ikke. Siden 4.0.2 henter appen den også, når din pc melder en ny version, til linjen om, hvad der er nyt. Slår du den besked fra, sker det ikke.
 - Oversigten over IP-adresserne spørger Cloudflare, på hvilken adresse internettet ser denne telefon; andet sendes ikke med. Din egen pc modtager denne telefons adresser, så den kan vise dem. Begge dele kan slås fra dér.
 - Demoen bruger opdigtede data og sender intet.
 - Sletning: fjern pc'en i appen, og dens data på denne telefon er væk. Når appen afinstalleres, slettes alt, hvad den har gemt her.
@@ -655,7 +655,7 @@ Spørgsmål: <support@rheinwolf.net>
 - Saavutusten vertailu näyttää Steam-kavereiden nimet sekä sen, mitkä saavutukset he avasivat ja milloin, jälleen vain niin kuin oma tietokoneesi luki ne Steamistä. Tiedot saapuvat tähän puhelimeen vain salattua yhteyttä pitkin, eikä niitä tallenneta tänne. Sillä on oma kytkimensä tietokoneella.
 - Oma tietokoneesi saa tämän puhelimen nimen, mallin, Android-version ja tietoturvapäivityksen päivämäärän sekä sovelluksen version, jotta erotat puhelimesi toisistaan.
 - Laitteidesi väliset viestit ovat päästä päähän salattuja. Jos otat käyttöön oman Cloudflare-postilaatikon, sen läpi kulkee vain suljettua dataa; Cloudflare näkee internetosoitteet, ajan ja koon, mutta ei sisältöä.
-- Muutosloki ladataan GitHubista, kun avaat sen. GitHub näkee silloin IP-osoitteesi; mitään sinusta tai tietokoneestasi ei lähetetä mukana. GitHubista ladattu versio kysyy sieltä myös uusimman version, minkä voi poistaa käytöstä; Google Playn versio ei kysy.
+- Muutosloki ladataan GitHubista, kun avaat sen. GitHub näkee silloin IP-osoitteesi; mitään sinusta tai tietokoneestasi ei lähetetä mukana. GitHubista ladattu versio kysyy sieltä myös uusimman version, minkä voi poistaa käytöstä; Google Playn versio ei kysy. Versiosta 4.0.2 alkaen sovellus lataa sen myös silloin, kun tietokoneesi ilmoittaa uudesta versiosta, jotta se voi kertoa rivillä, mitä uutta on. Jos poistat ilmoituksen käytöstä, näin ei tapahdu.
 - IP-osoitteiden yleiskatsaus kysyy Cloudflarelta, missä osoitteessa internet näkee tämän puhelimen; mitään muuta ei lähetetä mukana. Oma tietokoneesi saa tämän puhelimen osoitteet, jotta se voi näyttää ne. Molemmat voi poistaa siellä käytöstä.
 - Demo käyttää keksittyjä tietoja eikä lähetä mitään.
 - Poistaminen: poista tietokone sovelluksesta, niin sen tiedot häviävät tästä puhelimesta. Sovelluksen asennuksen poistaminen poistaa kaiken, mitä se on tallentanut tänne.
@@ -675,7 +675,7 @@ Kysymykset: <support@rheinwolf.net>
 - Sammenligningen av prestasjoner viser navn på Steam-venner og hvilke prestasjoner de har låst opp og når, igjen bare slik din egen PC har lest det fra Steam. Det kommer til denne telefonen bare over den krypterte forbindelsen og lagres ikke her. Det har sin egen bryter på PC-en.
 - Din egen PC får navnet, modellen, Android-versjonen og datoen for sikkerhetsoppdateringen til denne telefonen og versjonen av appen, så du kan skille telefonene dine fra hverandre.
 - Meldinger mellom enhetene dine er ende-til-ende-kryptert. Setter du opp din egen Cloudflare-postkasse, går bare forseglede data gjennom den; Cloudflare ser internettadresser, tidspunkt og størrelse, ikke innholdet.
-- Endringsloggen lastes ned fra GitHub når du åpner den. GitHub ser da IP-adressen din; ingenting om deg eller PC-en din sendes med. Versjonen fra GitHub spør også der etter den nyeste versjonen, noe som kan slås av; versjonen fra Google Play gjør det ikke.
+- Endringsloggen lastes ned fra GitHub når du åpner den. GitHub ser da IP-adressen din; ingenting om deg eller PC-en din sendes med. Versjonen fra GitHub spør også der etter den nyeste versjonen, noe som kan slås av; versjonen fra Google Play gjør det ikke. Siden 4.0.2 laster appen den også når PC-en din melder om en ny versjon, til linjen om hva som er nytt. Slår du av det varselet, skjer det ikke.
 - Oversikten over IP-adressene spør Cloudflare hvilken adresse internett ser denne telefonen på; ingenting annet sendes med. Din egen PC får adressene til denne telefonen så den kan vise dem. Begge deler kan slås av der.
 - Demoen bruker oppdiktede data og sender ingenting.
 - Sletting: fjern PC-en i appen, og dataene dens på denne telefonen er borte. Avinstallerer du appen, slettes alt den har lagret her.

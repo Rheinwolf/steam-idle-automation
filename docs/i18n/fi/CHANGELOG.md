@@ -8,6 +8,14 @@ Se, mikä koskee työpöytäsovellusta ja puhelinsovellusta yhdessä, on tääll
 - 📱 [Puhelinsovellus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – toinen työpöytäohjelma, päättyi versioon v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Lisätty – Puhelinsovellus kertoo uusista versioista
+- **Puhelin ilmoittaa, kun uusi versio on julkaistu:** ilmoitus kertoo version ja yhdellä rivillä, mitä uutta siinä on, sovelluksen kielellä. Napautus avaa muutoslokin.
+- **Ei uutta ilmoitustulvaa:** ensimmäisestä versiosta kerrotaan heti, ja kaikki seuraavien kuuden tunnin aikana ilmestyvät tulevat yhdessä ilmoituksessa. Myös kerran päivässä, jokainen erikseen tai ei lainkaan on mahdollista.
+- **Android ja iPhone:** molemmat sovellukset osaavat sen. Ilman Applen push-palvelua iOS päättää, milloin iPhone saa tarkistaa, joten siellä ilmoitus voi tulla tuntien viiveellä. Sovellus kertoo sen kytkimen vieressä.
+- **Version löytää tietokoneesi:** työpöytäsovellus välittää tiedon heti, kun tiedostot ovat valmiit, vaikka se olisi juuri päivittänyt itsensä. Sitä varten päivitysten haun on oltava siellä päällä.
+
 ## [4.0.0] – 2027-01-02
 
 ### Lisätty – Uusi sovelluskuvake

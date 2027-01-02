@@ -455,6 +455,13 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 - **Botón de prueba:** En la PC y en la app del celular. La app ntfy queda como otra vía, pero ya no hace falta.
 - **Si usas el buzón:** Configúralo una vez más en la PC y los avisos llegarán al momento también fuera de casa. Los celulares siguen vinculados.
 
+**La app del celular avisa de versiones nuevas (4.0.2)**
+
+- **Tu celular te avisa cuando sale una versión nueva:** el aviso nombra la versión y dice en una línea qué hay de nuevo, en el idioma de la app. Al tocarlo se abre la lista de novedades.
+- **Sin otra avalancha:** la primera versión se avisa al momento y todo lo que llega en las seis horas siguientes viene junto en un solo aviso. También puede ser una vez al día, cada una por separado o nada.
+- **Android y iPhone:** las dos apps saben hacerlo. Sin el push de Apple, iOS decide cuándo puede revisar un iPhone, así que ahí el aviso puede llegar horas más tarde. La app lo dice junto al interruptor.
+- **Tu PC encuentra la versión:** la aplicación de escritorio la comunica en cuanto los archivos están listos, aunque se acabe de actualizar. Para eso su búsqueda de actualizaciones tiene que estar activada.
+
 **Notificaciones: un mensaje en lugar de 29 y ajustes más ordenados (2.9.6)**
 
 - **Un mensaje en lugar de 29:** los nuevos paquetes gratis y los juegos terminados se reúnen y llegan juntos, por ejemplo “29 nuevos paquetes gratis 💸”, con los primeros nombres debajo. Los paquetes que el programa añade solo en cuanto aparecen ahora también se cuentan.

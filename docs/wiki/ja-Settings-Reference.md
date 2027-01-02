@@ -1144,6 +1144,8 @@
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 新着なしの時間（分） / ただし最長の待ち時間（分） |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | 間隔（分） / 時刻（0～23 時） |
 | `nb_names` | 5 | 名前を挙げるパッケージやゲームの数（0＝件数だけ） |
+| `nb_ver_way` (4.0.2) | `pace` | このプログラムの新しいバージョン: `pace` = 最初はすぐに、続きはまとめて（おすすめ）, `daily` = まとめて、1 日 1 回, `each` = すぐに、1件ずつ（通知が多くなります） |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | 次の通知までの最短間隔（時間） / 時刻（0～23 時） |
 | `push_enabled` (1.8.8) | オフ | スマホにメッセージを送る |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 知らせる内容: `game` = ゲームが目標に到達, `finished` = すべて完了, `stopped` = 途中で停止, `standby` = 新しいゲームを待機中, `free` = 新しい無料パッケージを追加, `notice` = Steam イベント（セール、ステッカー、日程）, `offline` = 警報：PC に到達できない, `started` = 何かが開始された |
 | `push_topic` | – | 専用チャンネル（パスワードと同じく秘密に） |

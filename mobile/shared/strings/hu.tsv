@@ -113,6 +113,13 @@ nt_stopped	Leállt, pedig maradt valami
 nt_standby	Új játékokra vár
 nt_started	Valami elindult
 nt_news	Más hírek a PC-ről: Steam-események, árak, internetkimaradások …
+nt_version	A program új verziói
+nt_version_hint	A géped figyeli az új verziókat, és itt szól, amint elkészült egy, egy mondattal arról, mi az újdonság. Koppintásra megnyílnak a változások. Ha egy nap sok jelenik meg, akkor is csak kevés üzenetet kapsz.
+nt_version_ios	iPhone-on később is érkezhet, néha csak órák múlva: az iOS dönti el, mikor nézhet utána az alkalmazás.
+nt_ver_pace	Az első azonnal, a következők együtt (ajánlott)
+nt_ver_hours	A következő üzenet legkorábban ennyi óra múlva
+vn_many	%1$d új verzió, a legfrissebb a v%2$s
+vn_tap	Koppints, és nézd meg, mi az újdonság.
 nt_when_hint	Új ingyenes csomagokhoz és elkészült játékokhoz. Az összevont egyetlen üzenetet jelent, például: „29 új ingyenes csomag van itt 💸”. A PC összes telefonjára érvényes; minden más hír azonnal jön.
 nt_other_android	Androidon erre nincs szükséged: ez az alkalmazás maga is szól mindenről. Az ntfy azoknak való, akik az alkalmazás nélkül szeretnék az üzeneteket.
 nt_other_ios	Az iPhone-on csak akkor kell, ha az üzeneteknek azonnal meg kell érkezniük: az iOS csak néha engedi, hogy ez az alkalmazás körülnézzen.

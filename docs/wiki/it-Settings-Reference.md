@@ -1144,6 +1144,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nulla di nuovo da (minuti) / Ma attendi al massimo (minuti) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervallo (minuti) / A che ora (0–23) |
 | `nb_names` | 5 | Quanti pacchetti o giochi nominare (0 = solo il numero) |
+| `nb_ver_way` (4.0.2) | `pace` | Nuove versioni di questo programma: `pace` = La prima subito, le successive insieme (consigliato), `daily` = Raggruppato, una volta al giorno, `each` = Subito, uno per uno (molti messaggi) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Prossimo messaggio non prima di (ore) / A che ora (0–23) |
 | `push_enabled` (1.8.8) | no | Invia messaggi al telefono |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Che cosa segnalare: `game` = Un gioco ha raggiunto l'obiettivo, `finished` = Tutto finito, `stopped` = Fermato con lavoro rimasto, `standby` = In attesa di nuovi giochi, `free` = Nuovi pacchetti gratuiti aggiunti, `notice` = Eventi di Steam (saldi, adesivi, date), `offline` = Allarme: il PC non è più raggiungibile, `started` = È stato avviato qualcosa |
 | `push_topic` | – | Canale privato (tienilo segreto come una password) |

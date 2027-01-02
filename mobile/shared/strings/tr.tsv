@@ -113,6 +113,13 @@ nt_stopped	Kalan olduğu hâlde durdu
 nt_standby	Yeni oyun bekliyor
 nt_started	Bir şey başlatıldı
 nt_news	PC'den diğer haberler: Steam etkinlikleri, fiyatlar, internet kesintileri…
+nt_version	Bu programın yeni sürümleri
+nt_version_hint	Bilgisayarınız yeni sürümlere bakar ve biri hazır olur olmaz, neyin yeni olduğunu anlatan bir cümleyle burada haber verir. Dokununca yenilikler açılır. Bir günde çok sürüm çıksa bile yalnızca birkaç bildirim alırsınız.
+nt_version_ios	iPhone'da daha geç, bazen saatler sonra gelebilir: bu uygulamanın ne zaman bakabileceğine iOS karar verir.
+nt_ver_pace	İlki hemen, sonrakiler toplu (önerilen)
+nt_ver_hours	Sonraki bildirim en erken (saat) sonra
+vn_many	%1$d yeni sürüm, en yenisi v%2$s
+vn_tap	Neyin yeni olduğunu görmek için dokunun.
 nt_when_hint	Yeni ücretsiz paketler ve biten oyunlar için. Birleşik, tek ileti demektir; örneğin “29 yeni ücretsiz paket 💸”. Bu PC'nin tüm telefonları için geçerlidir; diğer her şey hemen gelir.
 nt_other_android	Android'de buna gerek yok: bu uygulama her şeyi kendisi bildirir. ntfy yalnızca iletileri bu uygulama olmadan isteyenler içindir.
 nt_other_ios	iPhone'da yalnızca iletilerin hemen gelmesi gerekiyorsa lazım: iOS bu uygulamanın ancak ara sıra bakmasına izin verir.

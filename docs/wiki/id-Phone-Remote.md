@@ -455,6 +455,13 @@ Ikon roda gigi di aplikasi: **Layar awal** – otomatis (langsung ke PC kalau ha
 - **Tombol uji:** Di PC dan di aplikasi HP. Aplikasi ntfy tetap ada sebagai jalan lain, tetapi tidak diperlukan lagi.
 - **Kalau kamu memakai kotak surat:** Siapkan sekali lagi di PC, lalu pemberitahuan juga langsung tiba di luar rumah. HP-nya tetap tersanding.
 
+**Aplikasi ponsel memberi tahu versi baru (4.0.2)**
+
+- **Ponselmu memberi tahu saat ada versi baru:** notifikasi menyebut versinya dan dalam satu baris mengatakan apa yang baru, dalam bahasa aplikasi. Ketuk untuk membuka catatan perubahan.
+- **Tidak ada banjir baru:** versi pertama langsung diberitahukan, semua yang menyusul dalam enam jam datang bersama dalam satu notifikasi. Sekali sehari, satu per satu, atau tidak sama sekali juga bisa.
+- **Android dan iPhone:** kedua aplikasi bisa melakukannya. Tanpa push dari Apple, iOS yang menentukan kapan iPhone boleh memeriksa, jadi di sana notifikasi bisa terlambat berjam-jam. Aplikasi mengatakannya di samping sakelar.
+- **PC-mu yang menemukan versinya:** aplikasi desktop meneruskannya begitu berkasnya siap, walaupun baru saja memperbarui dirinya sendiri. Untuk itu pencarian pembaruan di sana harus aktif.
+
 **Pemberitahuan: satu pesan, bukan 29, dan pengaturan yang lebih rapi (2.9.6)**
 
 - **Satu pesan, bukan 29:** paket gratis baru dan game yang selesai dikumpulkan dan tiba bersama, misalnya “29 paket gratis baru sudah ada 💸”, dengan nama-nama pertama di bawahnya. Paket yang ditambahkan program sendiri begitu muncul sekarang juga dihitung.

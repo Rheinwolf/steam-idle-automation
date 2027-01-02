@@ -8,6 +8,14 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 - 📱 [Telefonappen](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andra datorprogrammet, avslutat med v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Tillagt – Mobilappen berättar om nya versioner
+- **Telefonen säger till när det finns en ny version:** aviseringen anger versionen och säger på en rad vad som är nytt, på appens språk. Ett tryck öppnar ändringsloggen.
+- **Ingen ny flod:** den första versionen meddelas direkt, allt som följer inom sex timmar kommer tillsammans i en enda avisering. En gång om dagen eller var och en för sig går också, eller inte alls.
+- **Android och iPhone:** båda apparna kan det. Utan Apples push bestämmer iOS när en iPhone får titta, så där kan aviseringen komma flera timmar senare. Appen säger det intill reglaget.
+- **Din dator hittar versionen:** skrivbordsappen skickar den vidare så snart filerna är klara, även om den just har uppdaterat sig själv. För det måste sökningen efter uppdateringar vara på där.
+
 ## [4.0.0] – 2027-01-02
 
 ### Tillagt – Ny appikon

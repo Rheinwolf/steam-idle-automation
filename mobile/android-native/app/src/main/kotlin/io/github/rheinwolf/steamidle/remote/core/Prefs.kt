@@ -32,6 +32,7 @@ data class Prefs(
     val notifyGameFinished: Boolean = true, val notifyModuleFinished: Boolean = true, val notifyStopped: Boolean = true,
     val notifyStandby: Boolean = true, val notifyFreeClaimed: Boolean = true, val notifyStarted: Boolean = false,
     val notifyNews: Boolean = true, // ready-made messages of the PC: Steam events, prices, …
+    val notifyVersion: Boolean = true, // a new version of the program is finished (v4.0.2)
     /** how far the PC is, in the notification and as a chip in the status bar (Android 16+) */
     val liveUpdate: Boolean = true,
     /** what it is about, and what else is on it (v3.1.4): the stop button and the running clock of the next game */
@@ -81,7 +82,7 @@ data class Prefs(
         .put("termReplay", termReplay).put("termSpeed", termSpeed).put("termColor", termColor).put("termWrap", termWrap)
         .put("live", live).put("liveRoad", liveRoad).put("roadMinutes", roadMinutes).put("liveAwake", liveAwake)
         .put("notifyGameFinished", notifyGameFinished).put("notifyModuleFinished", notifyModuleFinished).put("notifyStopped", notifyStopped)
-        .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews)
+        .put("notifyStandby", notifyStandby).put("notifyFreeClaimed", notifyFreeClaimed).put("notifyStarted", notifyStarted).put("notifyNews", notifyNews).put("notifyVersion", notifyVersion)
         .put("liveUpdate", liveUpdate).put("livePlaytime", livePlaytime).put("liveAchievements", liveAchievements).put("liveFree", liveFree)
         .put("liveButton", liveButton).put("liveClock", liveClock).put("realtime", realtime).put("refreshSeconds", refreshSeconds).put("confirmStop", confirmStop).put("haptics", haptics)
         .put("scheme", scheme).put("wallpaper", wallpaper).put("covers", covers)
@@ -153,6 +154,7 @@ data class Prefs(
                 flag("note_free", { it.notifyFreeClaimed }) { copy(notifyFreeClaimed = it) },
                 flag("note_start", { it.notifyStarted }) { copy(notifyStarted = it) },
                 flag("note_news", { it.notifyNews }) { copy(notifyNews = it) },
+                flag("note_version", { it.notifyVersion }) { copy(notifyVersion = it) },
                 flag("line_live", { it.live }) { copy(live = it) },
                 flag("line_road", { it.liveRoad }) { copy(liveRoad = it) },
                 pick("line_minutes", roadChoices, { it.roadMinutes }) { copy(roadMinutes = it) },
@@ -245,7 +247,7 @@ data class Prefs(
                 notifyGameFinished = j.optBoolean("notifyGameFinished", true), notifyModuleFinished = j.optBoolean("notifyModuleFinished", true),
                 notifyStopped = j.optBoolean("notifyStopped", true), notifyStandby = j.optBoolean("notifyStandby", true),
                 notifyFreeClaimed = j.optBoolean("notifyFreeClaimed", true), notifyStarted = j.optBoolean("notifyStarted"),
-                notifyNews = j.optBoolean("notifyNews", true),
+                notifyNews = j.optBoolean("notifyNews", true), notifyVersion = j.optBoolean("notifyVersion", true),
                 liveUpdate = j.optBoolean("liveUpdate", true), livePlaytime = j.optBoolean("livePlaytime", true), liveAchievements = j.optBoolean("liveAchievements", true),
                 liveFree = j.optBoolean("liveFree"), liveButton = j.optBoolean("liveButton", true), liveClock = j.optBoolean("liveClock", true),
                 realtime = one(j.text("realtime"), setOf("home", "off"), "on"),

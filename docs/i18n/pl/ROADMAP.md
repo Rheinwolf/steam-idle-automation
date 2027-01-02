@@ -409,3 +409,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.9.9 | Tylko jedna aktywność na żywo na komputer na iPhonie | ✅ |
 | 4.0.0 | Żywy węzeł na przeglądzie i nowa ikona aplikacji | ✅ |
 | 4.0.1 | Kup brakujące karty: dokończ zaczęte zestawy i zobacz, co to daje dla poziomu Steam | ✅ |
+| 4.0.2 | Aplikacja na telefon powiadamia o nowych wersjach | ✅ |

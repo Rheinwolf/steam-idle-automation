@@ -1144,6 +1144,8 @@ Leveällä näytöllä Asetukset-sivu näyttää ryhmänsä enintään kolmessa 
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Ei mitään uutta (minuuttiin) / Mutta odota enintään (minuuttia) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Väli (minuuttia) / Kellonaika (tunti 0–23) |
 | `nb_names` | 5 | Mainitse nimeltä näin monta pakettia tai peliä (0 = vain määrä) |
+| `nb_ver_way` (4.0.2) | `pace` | Tämän ohjelman uudet versiot: `pace` = Ensimmäinen heti, seuraavat yhdessä (suositus), `daily` = Yhdistettynä kerran päivässä, `each` = Heti, jokainen erikseen (paljon viestejä) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Seuraava viesti aikaisintaan (tunnin) päästä / Kellonaika (tunti 0–23) |
 | `push_enabled` (1.8.8) | pois | Lähetä viestit puhelimeen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Mistä ilmoitetaan: `game` = Peli saavutti tavoitteensa, `finished` = Kaikki valmista, `stopped` = Pysäytetty, vaikka työtä on jäljellä, `standby` = Odottaa uusia pelejä, `free` = Uusia ilmaispaketteja lisätty, `notice` = Steam-tapahtumat (alet, tarrat, päivämäärät), `offline` = Hälytys: tietokoneeseen ei enää saada yhteyttä, `started` = Jotain käynnistettiin |
 | `push_topic` | – | Yksityinen kanava (pidä salassa kuin salasana) |

@@ -8,6 +8,14 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Přidáno – Mobilní aplikace hlásí nové verze
+- **Telefon se ozve, když vyjde nová verze:** oznámení uvádí verzi a jedním řádkem říká, co je nového, v jazyce aplikace. Klepnutím se otevře seznam změn.
+- **Žádná nová záplava:** první verze se ohlásí hned, všechno, co vyjde během následujících šesti hodin, přijde společně v jednom oznámení. Jde to i jednou denně, každou zvlášť, nebo vůbec.
+- **Android a iPhone:** umí to obě aplikace. Bez push od Applu rozhoduje iOS, kdy se iPhone smí podívat, takže tam může oznámení přijít i o několik hodin později. Aplikace to říká hned vedle přepínače.
+- **Verzi najde váš počítač:** aplikace pro počítač ji předá, jakmile jsou soubory hotové, i když se sama právě aktualizovala. Musí v ní být zapnuté hledání aktualizací.
+
 ## [4.0.0] – 2027-01-02
 
 ### Přidáno – Nová ikona aplikace

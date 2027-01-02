@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [4.0.2] – 2027-01-02
+
+No individual changes – see the [shared change log](../CHANGELOG.md).
+
+- **Tests:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Added – Buy missing cards: finish the sets you have started, and see what it does for your Steam level

@@ -573,6 +573,8 @@ class Relay:
         self._rung = now
         if before[0] is feed or feed.seq:
             news = feed.newer(before[1] if before[0] is feed else 0)
+            if news and all(e.get("again") for e in news):
+                return                  # v4.0.2: told before the restart already, nobody has to be woken for it
             if any("to" not in e for e in news) or not news:
                 line.ring(e["kind"] for e in news if "to" not in e)
             groups: dict[tuple[str, ...], set[str]] = {}

@@ -1144,6 +1144,8 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Không có gì mới trong (phút) / Nhưng chờ không quá (phút) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Khoảng cách (phút) / Vào giờ này (0–23) |
 | `nb_names` | 5 | Nêu tên ngần này gói hoặc game (0 = chỉ con số) |
+| `nb_ver_way` (4.0.2) | `pace` | Phiên bản mới của chương trình này: `pace` = Bản đầu tiên báo ngay, các bản sau gộp lại (khuyên dùng), `daily` = Gộp lại, mỗi ngày một lần, `each` = Ngay lập tức, từng cái một (nhiều thông báo) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Thông báo tiếp theo sớm nhất sau (giờ) / Vào giờ này (0–23) |
 | `push_enabled` (1.8.8) | tắt | Gửi thông báo tới điện thoại |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Những gì được báo: `game` = Một game đã đạt mục tiêu, `finished` = Mọi thứ đã xong, `stopped` = Đã dừng khi vẫn còn việc, `standby` = Đang chờ game mới, `free` = Đã thêm gói miễn phí mới, `notice` = Sự kiện Steam (giảm giá, nhãn dán, ngày tháng), `offline` = Báo giá: không còn liên lạc được với PC, `started` = Có gì đó đã được chạy |
 | `push_topic` | – | Kênh riêng (giữ bí mật như mật khẩu) |

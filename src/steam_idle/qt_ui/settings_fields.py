@@ -2013,6 +2013,11 @@ GROUPS: tuple[Group, ...] = (
                                      ("every_minutes", 5, note_bundle.EVERY), ("hour", 1, note_bundle.DAILY))),
             number("nb_names", *note_bundle.LIMITS["nb_names"][1:]),
         ), hint="nb_hint"),
+        Section("nb_ver_title", items=(
+            choice("nb_ver_way", tuple((way, "nb_ver_way_pace" if way == note_bundle.PACE else f"nb_way_{way}") for way in note_bundle.VERSION_WAYS), label="nb_way"),
+            *(number(key, *note_bundle.LIMITS[key][1:], label=label, when=lambda s, way=way: s.nb_ver_way == way)
+              for key, label, way in (("nb_ver_hours", "", note_bundle.PACE), ("nb_ver_hour", "nb_hour", note_bundle.DAILY))),
+        ), hint="nb_ver_hint"),
         Section("pp_other_title", items=(
             switch("push_enabled", "pp_enable"),
             Part("push", ("pp_steps", "pp_topic", "pp_copy", "pp_new", "pp_test")),

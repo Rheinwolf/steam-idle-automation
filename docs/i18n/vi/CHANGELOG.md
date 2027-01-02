@@ -8,6 +8,14 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Đã thêm – Ứng dụng điện thoại báo khi có phiên bản mới
+- **Điện thoại báo cho bạn khi có phiên bản mới:** thông báo nêu số phiên bản và cho biết trong một dòng có gì mới, bằng ngôn ngữ của ứng dụng. Chạm vào để mở nhật ký thay đổi.
+- **Không có đợt thông báo dồn dập mới:** phiên bản đầu tiên được báo ngay, mọi phiên bản ra trong sáu giờ tiếp theo sẽ đến chung trong một thông báo. Cũng có thể chọn mỗi ngày một lần, từng phiên bản riêng hoặc không báo.
+- **Android và iPhone:** cả hai ứng dụng đều làm được. Khi không có thông báo đẩy của Apple, iOS quyết định khi nào iPhone được kiểm tra, nên ở đó thông báo có thể đến muộn vài giờ. Ứng dụng ghi rõ điều này cạnh công tắc.
+- **PC của bạn tìm ra phiên bản:** ứng dụng máy tính báo cho điện thoại ngay khi các tệp đã sẵn sàng, kể cả khi nó vừa tự cập nhật. Muốn vậy, việc tìm bản cập nhật ở đó phải được bật.
+
 ## [4.0.0] – 2027-01-02
 
 ### Đã thêm – Biểu tượng ứng dụng mới

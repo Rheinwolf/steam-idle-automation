@@ -455,6 +455,13 @@ Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er ma
 - **Testknop:** Op de pc en in de telefoonapp. De app ntfy blijft als andere weg, maar is niet meer nodig.
 - **Als je de postbus gebruikt:** Stel hem op de pc nog één keer in, dan komen meldingen ook onderweg meteen aan. De telefoons blijven gekoppeld.
 
+**De telefoon-app meldt nieuwe versies (4.0.2)**
+
+- **Je telefoon laat het weten als er een nieuwe versie is:** de melding noemt de versie en zegt in één regel wat er nieuw is, in de taal van de app. Een tik opent de lijst met wijzigingen.
+- **Geen nieuwe stortvloed:** de eerste versie wordt meteen gemeld, alles wat binnen zes uur volgt komt samen in één melding. Eén keer per dag of elk apart kan ook, of helemaal niet.
+- **Android en iPhone:** beide apps kunnen het. Zonder de push van Apple bepaalt iOS wanneer een iPhone mag kijken, dus daar kan de melding uren later komen. De app zegt dat naast de schakelaar.
+- **Je pc vindt de versie:** de desktop-app geeft haar door zodra de bestanden klaar zijn, ook als hij zichzelf net heeft bijgewerkt. Daarvoor moet het zoeken naar updates daar aanstaan.
+
 **Meldingen: één bericht in plaats van 29, en opgeruimde instellingen (2.9.6)**
 
 - **Eén bericht in plaats van 29:** nieuwe gratis pakketten en voltooide spellen worden verzameld en komen samen, bijvoorbeeld “29 nieuwe gratis pakketten 💸”, met daaronder de eerste namen. Pakketten die het programma vanzelf toevoegt zodra ze verschijnen, tellen nu ook mee.

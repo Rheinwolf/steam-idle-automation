@@ -455,6 +455,13 @@ Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur
 - **Testknopf:** Am PC und in der Handy-App. Die App ntfy bleibt als anderer Weg, wird aber nicht mehr gebraucht.
 - **Wenn du das Postfach benutzt:** Richte es am PC einmal neu ein, dann kommen Meldungen auch unterwegs sofort. Die Handys bleiben gekoppelt.
 
+**Die Handy-App meldet neue Versionen (4.0.2)**
+
+- **Dein Handy meldet sich, wenn eine neue Version da ist:** Die Meldung nennt die Version und sagt in einer Zeile, was neu ist, in der Sprache der App. Ein Tipp öffnet die Neuerungen.
+- **Keine neue Flut:** Die erste Version kommt sofort, alles, was in den nächsten sechs Stunden folgt, kommt zusammen in einer Meldung. Einmal am Tag oder jede einzeln geht auch, oder gar nicht.
+- **Android und iPhone:** Beide Apps können es. Ohne Apples Push entscheidet iOS, wann ein iPhone nachsehen darf, dort kann die Meldung also Stunden später kommen. Die App sagt das gleich neben dem Schalter.
+- **Dein PC findet die Version:** Die Desktop-App gibt sie weiter, sobald die Dateien fertig sind, auch wenn sie sich gerade selbst aktualisiert hat. Dafür muss dort die Suche nach Updates an sein.
+
 **Benachrichtigungen: eine Meldung statt 29, und aufgeräumte Einstellungen (2.9.6)**
 
 - **Eine Meldung statt 29:** Neue Gratis-Pakete und fertige Spiele werden gesammelt und kommen zusammen, zum Beispiel „29 neue Gratis-Pakete sind da 💸“, darunter die ersten Namen. Pakete, die das Programm von selbst holt, sobald sie auftauchen, werden jetzt auch mitgezählt.

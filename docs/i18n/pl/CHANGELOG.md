@@ -8,6 +8,14 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Nowość – Aplikacja na telefon powiadamia o nowych wersjach
+- **Telefon da znać, gdy pojawi się nowa wersja:** powiadomienie podaje numer wersji i mówi w jednym wierszu, co nowego, w języku aplikacji. Dotknięcie otwiera listę zmian.
+- **Bez nowej powodzi:** o pierwszej wersji dowiesz się od razu, a wszystko, co pojawi się w ciągu kolejnych sześciu godzin, przyjdzie razem w jednym powiadomieniu. Może też przychodzić raz dziennie, osobno dla każdej wersji albo wcale.
+- **Android i iPhone:** potrafią to obie aplikacje. Bez usługi push od Apple to iOS decyduje, kiedy iPhone może sprawdzić, więc powiadomienie może tam przyjść wiele godzin później. Aplikacja mówi o tym obok przełącznika.
+- **Wersję znajduje twój komputer:** aplikacja na komputer przekazuje ją, gdy tylko pliki są gotowe, nawet jeśli właśnie sama się zaktualizowała. Wyszukiwanie aktualizacji musi być w niej włączone.
+
 ## [4.0.0] – 2027-01-02
 
 ### Nowość – Nowa ikona aplikacji

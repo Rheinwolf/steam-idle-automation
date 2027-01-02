@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [4.0.2] – 2027-01-02
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Nuevo – Comprar los cromos que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam

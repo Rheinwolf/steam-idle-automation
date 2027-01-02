@@ -41,6 +41,8 @@ class ChipLock : Lock {
     }
 }
 
+private val version = Regex("\\d{1,9}\\.\\d{1,9}\\.\\d{1,9}")
+
 /** What the watch in the background knows about a PC: the last event, the last sign of life, and whether the alarm has rung. */
 data class Watch(val lastSeq: Int = -1, val lastOkMs: Long = 0, val alerted: Boolean = false)
 
@@ -199,6 +201,16 @@ class Store(private val folder: File, private val lock: Lock, private val old: F
         save(p)
         return p
     }
+
+    /** Those of [versions] this phone has not told about yet, newest first; from now on it has. Several PCs find the same ones. */
+    @Synchronized fun untold(versions: List<String>): List<String> {
+        val told = read("told").text("version")
+        val new = versions.filter { version.matches(it) && Versions.isNewer(it, told) }.distinct().sortedWith(Versions.reversed())
+        if (new.isNotEmpty()) write("told", JSONObject().put("version", new.first()))
+        return new
+    }
+    /** Somebody has read about this version in a notification already. */
+    @Synchronized fun told(one: String): Boolean = read("told").text("version").let { it.isNotEmpty() && !Versions.isNewer(one, it) }
 
     @Synchronized fun watch(id: String): Watch = read("watch").obj(id).let { Watch(it.optInt("seq", -1), it.optLong("ok"), it.optBoolean("alerted")) }
     @Synchronized fun save(id: String, w: Watch?) =

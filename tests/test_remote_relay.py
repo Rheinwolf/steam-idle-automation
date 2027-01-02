@@ -230,6 +230,19 @@ class LineTest(unittest.TestCase):
         self.relay.close()
         self.assertTrue(until(lambda: words[2:] == ["ring", "pc:0"]), words)
 
+    def test_nobody_is_woken_for_what_was_told_already(self):
+        """v4.0.2: after a restart the list names the last new version once more, for phones that were asleep."""
+        words = self.listen()
+        self.on()
+        self.assertTrue(until(lambda: words == ["pc:0", "pc:1"]), words)
+        self.server.feed.emit("version", count=1, names=["4.0.1"], again=True)
+        self.relay.tick()
+        self.assertGreater(self.relay.check(), 0)
+        self.assertEqual(words, ["pc:0", "pc:1"])
+        self.server.feed.emit("version", count=1, names=["4.0.2"])
+        self.relay.tick()
+        self.assertTrue(until(lambda: words[2:] == ["ring"]), words)
+
     @unittest.skipIf(REAL, "only with the stand-in")
     def test_an_old_box(self):
         self.box.version = 1

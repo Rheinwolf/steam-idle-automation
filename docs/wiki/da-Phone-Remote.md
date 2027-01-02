@@ -455,6 +455,13 @@ Tandhjulet i appen: **Startskærm** – automatisk (direkte til pc'en, når kun 
 - **Testknap:** på pc'en og i telefonappen. Appen ntfy er stadig en anden vej, men er ikke længere nødvendig.
 - **Hvis du bruger postkassen:** Sæt den op én gang til på pc'en, så kommer beskeder med det samme også på farten. Telefonerne forbliver parret.
 
+**Mobilappen fortæller om nye versioner (4.0.2)**
+
+- **Din telefon siger til, når der er en ny version:** beskeden nævner versionen og fortæller på én linje, hvad der er nyt, på appens sprog. Et tryk åbner ændringsloggen.
+- **Ingen ny strøm af beskeder:** den første version meldes med det samme, og alt, der følger inden for seks timer, kommer samlet i én besked. Én gang om dagen eller hver for sig er også muligt, eller slet ikke.
+- **Android og iPhone:** begge apps kan det. Uden Apples push bestemmer iOS, hvornår en iPhone må kigge, så dér kan beskeden komme flere timer senere. Det siger appen lige ved kontakten.
+- **Din pc finder versionen:** skrivebordsappen giver den videre, så snart filerne er klar, også hvis den lige har opdateret sig selv. Derfor skal søgningen efter opdateringer være slået til dér.
+
 **Notifikationer: én besked i stedet for 29 og mere ordnede indstillinger (2.9.6)**
 
 - **Én besked i stedet for 29:** Nye gratispakker og færdige spil samles og kommer sammen, for eksempel »29 nye gratispakker er her 💸«, med de første navne nedenunder. Pakker, som programmet selv tilføjer, så snart de dukker op, tælles nu også med.

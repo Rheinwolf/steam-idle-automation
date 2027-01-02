@@ -8,6 +8,14 @@ Apa yang melibatkan aplikasi desktop dan aplikasi telefon sekali gus ada di sini
 - 📱 [Aplikasi telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Ditambah – Aplikasi telefon memaklumkan versi baharu
+- **Telefon anda memberitahu apabila ada versi baharu:** pemberitahuan menyebut versinya dan menyatakan dalam satu baris apa yang baharu, dalam bahasa aplikasi. Ketik untuk membuka log perubahan.
+- **Tiada banjir baharu:** versi pertama dimaklumkan serta-merta, semua yang menyusul dalam masa enam jam datang bersama dalam satu pemberitahuan. Sekali sehari, satu demi satu atau tidak langsung juga boleh.
+- **Android dan iPhone:** kedua-dua aplikasi boleh melakukannya. Tanpa push daripada Apple, iOS yang menentukan bila iPhone boleh memeriksa, jadi di sana pemberitahuan mungkin lewat berjam-jam. Aplikasi menyatakannya di sebelah suis.
+- **PC anda yang menemui versi itu:** aplikasi desktop menyampaikannya sebaik sahaja failnya siap, walaupun ia baru sahaja mengemas kini dirinya sendiri. Untuk itu, carian kemas kini di sana mesti dihidupkan.
+
 ## [4.0.0] – 2027-01-02
 
 ### Ditambah – Ikon aplikasi baharu

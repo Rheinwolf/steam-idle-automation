@@ -455,6 +455,13 @@ Biểu tượng bánh răng trong ứng dụng: **Màn hình bắt đầu** – 
 - **Nút thử:** Trên PC và trong ứng dụng điện thoại. Ứng dụng ntfy vẫn là một cách khác, nhưng không còn cần nữa.
 - **Nếu bạn dùng hộp thư:** Hãy thiết lập nó thêm một lần trên PC, khi đó thông báo cũng đến ngay khi ra ngoài. Các điện thoại vẫn được ghép đôi.
 
+**Ứng dụng điện thoại báo khi có phiên bản mới (4.0.2)**
+
+- **Điện thoại báo cho bạn khi có phiên bản mới:** thông báo nêu số phiên bản và cho biết trong một dòng có gì mới, bằng ngôn ngữ của ứng dụng. Chạm vào để mở nhật ký thay đổi.
+- **Không có đợt thông báo dồn dập mới:** phiên bản đầu tiên được báo ngay, mọi phiên bản ra trong sáu giờ tiếp theo sẽ đến chung trong một thông báo. Cũng có thể chọn mỗi ngày một lần, từng phiên bản riêng hoặc không báo.
+- **Android và iPhone:** cả hai ứng dụng đều làm được. Khi không có thông báo đẩy của Apple, iOS quyết định khi nào iPhone được kiểm tra, nên ở đó thông báo có thể đến muộn vài giờ. Ứng dụng ghi rõ điều này cạnh công tắc.
+- **PC của bạn tìm ra phiên bản:** ứng dụng máy tính báo cho điện thoại ngay khi các tệp đã sẵn sàng, kể cả khi nó vừa tự cập nhật. Muốn vậy, việc tìm bản cập nhật ở đó phải được bật.
+
 **Thông báo: một cái thay vì 29, và cài đặt gọn hơn (2.9.6)**
 
 - **Một thông báo thay vì 29:** gói miễn phí mới và game đã xong được gom lại và đến cùng nhau, ví dụ “29 gói miễn phí mới đã có đây 💸”, với những tên đầu tiên bên dưới. Những gói mà chương trình tự thêm ngay khi chúng xuất hiện giờ cũng được đếm.

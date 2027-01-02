@@ -455,6 +455,13 @@ Rataskuvake sovelluksessa: **Aloitusnäyttö** – automaattinen (suoraan tietok
 - **Testipainike:** Tietokoneella ja puhelinsovelluksessa. Sovellus ntfy säilyy toisena tienä, mutta sitä ei enää tarvita.
 - **Jos käytät postilaatikkoa:** Ota se tietokoneella käyttöön vielä kerran, niin viestit saapuvat heti myös liikkeellä. Puhelimet pysyvät pariksi liitettyinä.
 
+**Puhelinsovellus kertoo uusista versioista (4.0.2)**
+
+- **Puhelin ilmoittaa, kun uusi versio on julkaistu:** ilmoitus kertoo version ja yhdellä rivillä, mitä uutta siinä on, sovelluksen kielellä. Napautus avaa muutoslokin.
+- **Ei uutta ilmoitustulvaa:** ensimmäisestä versiosta kerrotaan heti, ja kaikki seuraavien kuuden tunnin aikana ilmestyvät tulevat yhdessä ilmoituksessa. Myös kerran päivässä, jokainen erikseen tai ei lainkaan on mahdollista.
+- **Android ja iPhone:** molemmat sovellukset osaavat sen. Ilman Applen push-palvelua iOS päättää, milloin iPhone saa tarkistaa, joten siellä ilmoitus voi tulla tuntien viiveellä. Sovellus kertoo sen kytkimen vieressä.
+- **Version löytää tietokoneesi:** työpöytäsovellus välittää tiedon heti, kun tiedostot ovat valmiit, vaikka se olisi juuri päivittänyt itsensä. Sitä varten päivitysten haun on oltava siellä päällä.
+
 **Ilmoitukset: yksi viesti 29:n sijaan ja siistimmät asetukset (2.9.6)**
 
 - **Yksi viesti 29:n sijaan:** uudet ilmaispaketit ja valmiit pelit kerätään ja saapuvat yhdessä, kuten ”29 uutta ilmaispakettia on täällä 💸”, ja ensimmäiset nimet alla. Myös paketit, jotka ohjelma lisää itse heti niiden ilmestyessä, lasketaan nyt mukaan.

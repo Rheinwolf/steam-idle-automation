@@ -455,6 +455,13 @@ Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC 
 - **Pulsante di prova:** Sul PC e nell'app del telefono. L'app ntfy resta un'altra via, ma non serve più.
 - **Se usi la casella:** Configurala ancora una volta sul PC, poi i messaggi arrivano subito anche fuori casa. I telefoni restano associati.
 
+**L’app per il telefono segnala le nuove versioni (4.0.2)**
+
+- **Il telefono ti avvisa quando c’è una nuova versione:** la notifica indica la versione e dice in una riga che cosa c’è di nuovo, nella lingua dell’app. Un tocco apre l’elenco delle novità.
+- **Nessuna nuova valanga:** la prima versione viene segnalata subito, tutto ciò che segue entro sei ore arriva insieme in una sola notifica. È possibile anche una volta al giorno, ognuna da sola oppure mai.
+- **Android e iPhone:** lo sanno fare entrambe le app. Senza il push di Apple è iOS a decidere quando un iPhone può controllare, quindi lì la notifica può arrivare ore dopo. L’app lo dice accanto all’interruttore.
+- **È il tuo PC a trovare la versione:** l’app desktop la comunica appena i file sono pronti, anche se si è appena aggiornata. Per questo la sua ricerca di aggiornamenti deve essere attiva.
+
 **Notifiche: un messaggio invece di 29 e impostazioni più ordinate (2.9.6)**
 
 - **Un messaggio invece di 29:** i nuovi pacchetti gratis e i giochi finiti vengono raccolti e arrivano insieme, per esempio «29 nuovi pacchetti gratis 💸», con i primi nomi sotto. Ora vengono contati anche i pacchetti che il programma aggiunge da solo appena compaiono.

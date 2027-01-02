@@ -2,6 +2,7 @@ package io.github.rheinwolf.steamidle.remote.watch
 
 import io.github.rheinwolf.steamidle.remote.core.asking
 import io.github.rheinwolf.steamidle.remote.core.Api
+import io.github.rheinwolf.steamidle.remote.core.ChangeLogs
 import io.github.rheinwolf.steamidle.remote.core.ChatState
 import io.github.rheinwolf.steamidle.remote.core.EventPage
 import io.github.rheinwolf.steamidle.remote.core.NewMsg
@@ -17,6 +18,7 @@ import io.github.rheinwolf.steamidle.remote.core.Watch
 import io.github.rheinwolf.steamidle.remote.core.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
 
@@ -37,10 +39,28 @@ data class Letter(val chat: String, val title: String, val text: String) {
     }
 }
 
-/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? [changed]: another device has set something here. */
+/** The notification about new versions of the program (v4.0.2), [versions] newest first. */
+data class VersionNote(val versions: List<String>, val title: String, val text: String) {
+    companion object {
+        private const val LINES = 5
+
+        /** [logs]: the change logs by kind. Without them it only says which version it is. */
+        fun of(versions: List<String>, logs: Map<String, String>): VersionNote {
+            val all = listOf("shared", "mobile", "python").map { ChangeLogs.parse(logs[it].orEmpty()) }
+            fun gist(v: String) = all.firstNotNullOfOrNull { log -> log[v]?.let { ChangeLogs.gist(it.second) }?.ifEmpty { null } }.orEmpty()
+            val newest = versions.first()
+            if (versions.size == 1) return VersionNote(versions, t("upd_new", newest), gist(newest).ifEmpty { t("vn_tap") })
+            val lines = versions.take(LINES).mapNotNull { v -> gist(v).ifEmpty { null }?.let { "v$v: $it" } }
+            return VersionNote(versions, t("vn_many", versions.size, newest), if (lines.isEmpty()) t("vn_tap") else lines.joinToString("\n") + if (versions.size > LINES) "\n…" else "")
+        }
+    }
+}
+
+/** Fetches the news of the PCs and turns them into notifications. [connected]: could the phone reach a PC at all right now? [changed]: another device has set something here. [logs]: the change logs, for the one line in [release]. */
 class News(
     private val store: Store, private val connected: (Pc) -> Boolean = { true }, private val ring: (pc: Pc, letter: Letter) -> Unit = { _, _ -> },
-    private val changed: () -> Unit = {}, private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
+    private val changed: () -> Unit = {}, private val logs: suspend () -> Map<String, String> = { emptyMap() }, private val release: (note: VersionNote) -> Unit = {},
+    private val show: (pc: Pc, id: Int, body: String, alarm: Boolean) -> Unit,
 ) {
 
     fun api(pc: Pc) = Api(pc) { work -> store.update(pc.id, work) }
@@ -62,6 +82,7 @@ class News(
             if (seen.lastSeq < 0 || page.seq < seen.lastSeq || page.events.any { it.kind == "chat" && it.seq > seen.lastSeq }) unread += pc.id
             mind(pc, seen.copy(lastSeq = page.seq), true)
             if (pc.own) letters(pc, prefs, api)
+            if (prefs.notifyVersion && seen.lastSeq >= 0) versions(if (page.seq >= seen.lastSeq) page.events.filter { it.seq > seen.lastSeq } else afresh(api))
             return page
         } catch (e: SignedOut) {
             show(pc, OUT, t("fleet_out_text", pc.name), true)
@@ -73,6 +94,18 @@ class News(
             mind(pc, seen, false)
             throw e
         } // wrong code, locked, …: the PC answered, so it is not offline; the app shows the reason
+    }
+
+    /** The PC program was restarted, often because it changed to the very version this is about: its new list names that version once more. */
+    private suspend fun afresh(api: Api): List<RemoteEvent> = try { api.events(0).events } catch (_: IOException) { emptyList() }
+
+    /** One message for all new versions, unless the user wants every one on its own. No version is told twice. */
+    private suspend fun versions(events: List<RemoteEvent>) {
+        val (single, rest) = events.filter { it.kind == "version" }.partition { it.single }
+        val all = (single.map { it.names } + listOf(rest.flatMap { it.names })).map(store::untold).filter { it.isNotEmpty() }
+        if (all.isEmpty()) return
+        val texts = withTimeoutOrNull(LOGS) { logs() }.orEmpty()
+        all.forEach { release(VersionNote.of(it, texts)) }
     }
 
     /** Fetches the letters of the messenger when the PC rang, and brings what still waits here. Not fetched now, it is tried again next time. */
@@ -123,6 +156,7 @@ class News(
         private val unread = ConcurrentHashMap.newKeySet<String>()
         /** PC and chat that lie open in front of the user: no notification for those. */
         @Volatile var looking = ""
+        private const val LOGS = 20_000L
         private const val SETTLE = 6 * 3_600_000L
         private val settled = ConcurrentHashMap<String, Long>()
 

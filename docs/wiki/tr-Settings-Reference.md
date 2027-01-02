@@ -1144,6 +1144,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Yeni bir şey gelmeyen süre (dakika) / Ama en fazla bekle (dakika) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Aralık (dakika) / Saat kaçta (0–23) |
 | `nb_names` | 5 | Adı yazılacak paket veya oyun sayısı (0 = yalnızca sayı) |
+| `nb_ver_way` (4.0.2) | `pace` | Bu programın yeni sürümleri: `pace` = İlki hemen, sonrakiler toplu (önerilen), `daily` = Birleşik, günde bir kez, `each` = Hemen, her biri ayrı (çok sayıda ileti) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Sonraki bildirim en erken (saat) sonra / Saat kaçta (0–23) |
 | `push_enabled` (1.8.8) | kapalı | Telefona ileti gönder |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Neler bildirilsin: `game` = Bir oyun hedefine ulaştı, `finished` = Her şey bitti, `stopped` = İş bitmeden durdu, `standby` = Yeni oyunlar bekleniyor, `free` = Yeni ücretsiz paketler eklendi, `notice` = Steam etkinlikleri (indirimler, çıkartmalar, tarihler), `offline` = Alarm: bilgisayara ulaşılamıyor, `started` = Bir şey başlatıldı |
 | `push_topic` | – | Özel kanal (parola gibi gizli tutun) |

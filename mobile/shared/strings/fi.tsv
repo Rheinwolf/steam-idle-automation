@@ -113,6 +113,13 @@ nt_stopped	Pysäytetty, vaikka jotain on jäljellä
 nt_standby	Odottaa uusia pelejä
 nt_started	Jotain käynnistettiin
 nt_news	Muut uutiset tietokoneelta: Steam-tapahtumat, hinnat, internetkatkokset …
+nt_version	Tämän ohjelman uudet versiot
+nt_version_hint	Tietokoneesi etsii uusia versioita ja kertoo täällä heti, kun yksi on valmis, yhdellä lauseella siitä, mikä on uutta. Napautus avaa muutokset. Vaikka niitä tulisi päivässä monta, saat silti vain muutaman viestin.
+nt_version_ios	iPhonessa viesti voi tulla myöhemmin, joskus vasta tuntien päästä: iOS päättää, milloin tämä sovellus saa tarkistaa.
+nt_ver_pace	Ensimmäinen heti, seuraavat yhdessä (suositus)
+nt_ver_hours	Seuraava viesti aikaisintaan (tunnin) päästä
+vn_many	%1$d uutta versiota, uusin on v%2$s
+vn_tap	Napauta nähdäksesi, mikä on uutta.
 nt_when_hint	Uusille ilmaispaketeille ja valmiille peleille. Yhdistetty tarkoittaa yhtä viestiä, kuten ”29 uutta ilmaispakettia on täällä 💸”. Koskee tämän tietokoneen kaikkia puhelimia; kaikki muut uutiset tulevat heti.
 nt_other_android	Androidissa et tarvitse tätä: tämä sovellus kertoo kaiken itse. ntfy on vain niille, jotka haluavat viestit ilman tätä sovellusta.
 nt_other_ios	Tarvitaan vain iPhonessa, jos viestien on tultava heti: iOS antaa tämän sovelluksen katsoa vain silloin tällöin.

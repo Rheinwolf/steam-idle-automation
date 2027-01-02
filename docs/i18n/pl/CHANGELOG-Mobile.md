@@ -4,6 +4,12 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [4.0.2] – 2027-01-02
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
+- **Tests:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Nowość – Kup brakujące karty: dokończ zaczęte zestawy i zobacz, co to daje dla poziomu Steam

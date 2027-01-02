@@ -455,6 +455,13 @@ Ozubené kolo v aplikaci: **Úvodní obrazovka** – automaticky (rovnou na PC, 
 - **Zkušební tlačítko:** na PC i v aplikaci v telefonu. Aplikace ntfy zůstává jako další cesta, už ale není potřeba.
 - **Pokud používáte schránku:** nastavte ji na PC ještě jednou a zprávy pak dorazí hned i na cestách. Telefony zůstanou spárované.
 
+**Mobilní aplikace hlásí nové verze (4.0.2)**
+
+- **Telefon se ozve, když vyjde nová verze:** oznámení uvádí verzi a jedním řádkem říká, co je nového, v jazyce aplikace. Klepnutím se otevře seznam změn.
+- **Žádná nová záplava:** první verze se ohlásí hned, všechno, co vyjde během následujících šesti hodin, přijde společně v jednom oznámení. Jde to i jednou denně, každou zvlášť, nebo vůbec.
+- **Android a iPhone:** umí to obě aplikace. Bez push od Applu rozhoduje iOS, kdy se iPhone smí podívat, takže tam může oznámení přijít i o několik hodin později. Aplikace to říká hned vedle přepínače.
+- **Verzi najde váš počítač:** aplikace pro počítač ji předá, jakmile jsou soubory hotové, i když se sama právě aktualizovala. Musí v ní být zapnuté hledání aktualizací.
+
 **Upozornění: jedna zpráva místo 29 a uklizenější nastavení (2.9.6)**
 
 - **Jedna zpráva místo 29:** nové balíčky zdarma a dokončené hry se sbírají a dorazí společně, třeba jako „Je tu 29 nových balíčků zdarma 💸“, s prvními názvy pod tím. Nově se započítávají i balíčky, které program přidá sám, jakmile se objeví.

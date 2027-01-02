@@ -4,6 +4,12 @@
 
 A app de telemóvel tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças na app.
 
+## [4.0.2] – 2027-01-02
+
+Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
+
+- **Tests:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Adicionado – Comprar cartas que faltam: terminar os conjuntos começados e ver o que isso rende para o nível do Steam

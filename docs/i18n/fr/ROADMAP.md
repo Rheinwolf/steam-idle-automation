@@ -409,3 +409,4 @@ Chaque version et ce qu'elle a apporté. Les détails sont dans le [journal des 
 | 3.9.9 | Une seule activité en direct par PC sur l’iPhone | ✅ |
 | 4.0.0 | Un nœud vivant dans la vue d’ensemble et une nouvelle icône | ✅ |
 | 4.0.1 | Acheter les cartes manquantes : terminer les séries commencées et voir ce que cela apporte au niveau Steam | ✅ |
+| 4.0.2 | L’app mobile signale les nouvelles versions | ✅ |

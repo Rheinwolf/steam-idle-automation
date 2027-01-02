@@ -455,6 +455,13 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Proeza
 - **Botão de teste:** No PC e na app do telemóvel. A app ntfy continua como outro caminho, mas já não é necessário.
 - **Usa-se a caixa de correio:** Configure-a mais uma vez no PC, e os avisos chegam de imediato também na rua. Os telemóveis continuam emparelhados.
 
+**A app do telemóvel avisa sobre novas versões (4.0.2)**
+
+- **O seu telemóvel avisa quando sai uma nova versão:** a notificação diz qual é a versão e, numa linha, o que há de novo, no idioma da app. Um toque abre a lista de novidades.
+- **Sem outra enxurrada:** a primeira versão é comunicada de imediato, e tudo o que vier nas seis horas seguintes chega junto numa só notificação. Também pode ser uma vez por dia, cada uma em separado ou nenhuma.
+- **Android e iPhone:** ambas as apps o fazem. Sem o push da Apple, é o iOS que decide quando um iPhone pode verificar, por isso a notificação pode chegar lá horas depois. A app di-lo ao lado do interruptor.
+- **É o seu PC que encontra a versão:** a aplicação de ambiente de trabalho transmite-a assim que os ficheiros estão prontos, mesmo que se tenha acabado de atualizar. Para isso, a procura de atualizações tem de estar ligada.
+
 **Notificações: uma mensagem em vez de 29 e definições mais arrumadas (2.9.6)**
 
 - **Uma mensagem em vez de 29:** novos pacotes grátis e jogos concluídos são reunidos e chegam juntos, por exemplo “29 novos pacotes grátis 💸”, com os primeiros nomes em baixo. Os pacotes que o programa adiciona sozinho assim que aparecem agora também são contados.

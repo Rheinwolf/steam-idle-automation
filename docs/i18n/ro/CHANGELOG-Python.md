@@ -4,6 +4,12 @@
 
 O versiune care lipsește aici nu conține schimbări la acest program.
 
+## [4.0.2] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
+- **Teste:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Adăugat – Cumpără cartonașele lipsă: termină seturile începute și vezi ce aduc pentru nivelul tău Steam

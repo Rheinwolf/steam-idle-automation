@@ -4,6 +4,12 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [4.0.2] – 2027-01-02
+
+Sem mudanças próprias – veja o [registo comum](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Adicionado – Comprar cartas que faltam: terminar os conjuntos começados e ver o que isso rende para o nível do Steam

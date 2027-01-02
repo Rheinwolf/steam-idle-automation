@@ -409,3 +409,4 @@ Hver version med det, den bragte. Detaljerne står i [ændringsloggen](CHANGELOG
 | 3.9.9 | Kun én Live Activity pr. pc på iPhone | ✅ |
 | 4.0.0 | En levende knude på oversigten og et nyt appikon | ✅ |
 | 4.0.1 | Køb manglende kort: gør påbegyndte sæt færdige, og se, hvad det giver til dit Steam-niveau | ✅ |
+| 4.0.2 | Mobilappen fortæller om nye versioner | ✅ |

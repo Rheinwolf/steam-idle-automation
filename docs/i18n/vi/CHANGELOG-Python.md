@@ -4,6 +4,12 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.2] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Đã thêm – Mua thẻ còn thiếu: hoàn thành các bộ đã bắt đầu và xem điều đó mang lại gì cho cấp Steam của bạn

@@ -858,6 +858,35 @@ final class CoreTests: XCTestCase {
         XCTAssertNil(PushInfo([:]).whenTo)
     }
 
+    /// v4.0.2: what a version brings in one line, the same in the Android app.
+    func testGistOfAVersion() throws {
+        let url = try XCTUnwrap(Bundle(for: CoreTests.self).url(forResource: "changelog", withExtension: "json"))
+        let fx = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+        let cases = try XCTUnwrap(fx["gist"] as? [[String]])
+        XCTAssertFalse(cases.isEmpty)
+        for c in cases { XCTAssertEqual(ChangeLog.gist(c[0]), c[1]) }
+    }
+
+    func testNewVersions() throws {
+        let logs = ["shared": "# Log\n\n## [4.0.1] – 2027-01-02\n\n### Neu – Kartenmenü\n- a\n\n## [4.0.0] – 2027-01-02\n\n### Neu – Knoten\n- a\n",
+                    "mobile": "## [3.9.4] – 2027-01-01\n\n### Behoben – Handy\n- a\n"]
+        let one = VersionNote(["4.0.1"], logs: logs)
+        XCTAssertEqual([one.title, one.text], [t("upd_new", "4.0.1"), "Kartenmenü"])
+        XCTAssertEqual(VersionNote(["4.0.9"], logs: logs).text, t("vn_tap"))
+        XCTAssertEqual(VersionNote(["3.9.4"], logs: logs).text, "Handy")
+        let three = VersionNote(["4.0.2", "4.0.1", "4.0.0"], logs: logs)
+        XCTAssertEqual([three.title, three.text], [t("vn_many", 3, "4.0.2"), "v4.0.1: Kartenmenü\nv4.0.0: Knoten"])
+        XCTAssertEqual(VersionNote(["4.0.2", "4.0.1"], logs: [:]).text, t("vn_tap"))
+        let box = try XCTUnwrap(UserDefaults(suiteName: "versions-\(UUID().uuidString)"))
+        XCTAssertEqual(VersionNote.untold(["4.0.2", "4.0.10", "4.0.2", "x", "4.0"], in: box), ["4.0.10", "4.0.2"])
+        XCTAssertEqual(VersionNote.untold(["4.0.10", "4.0.1"], in: box), [])
+        XCTAssertTrue(AppPrefs().notifyVersion)
+        XCTAssertEqual(Background.text(RemoteEvent(["kind": "version", "names": ["4.0.1"]])), nil)
+        let at = try XCTUnwrap(PushInfo(["when": ["way": "calm", "ver_way": "daily", "ver_hours": 3, "ver_hour": 7]]).whenTo)
+        XCTAssertEqual(at.versions, "daily"); XCTAssertEqual([at.versionHours, at.versionHour], [3, 7])
+        XCTAssertEqual(PushInfo(["when": ["way": "calm"]]).whenTo?.versions, "") // an older PC
+    }
+
     func testGlanceCountsDownToTheNextGoal() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         func game(_ id: Int, _ hours: Double, _ goal: Double) -> JSON {

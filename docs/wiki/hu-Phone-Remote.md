@@ -455,6 +455,13 @@ Fogaskerék az alkalmazásban: **Kezdőképernyő**: automatikus (egyenesen a PC
 - **Próbagomb:** a PC-n és a telefonos alkalmazásban. Az ntfy alkalmazás másik útként megmarad, de már nincs rá szükség.
 - **Ha használod a postafiókot:** állítsd be még egyszer a PC-n, és az üzenetek útközben is azonnal megérkeznek. A telefonok párosítva maradnak.
 
+**A mobilalkalmazás jelzi az új verziókat (4.0.2)**
+
+- **A telefon szól, ha megjelent egy új verzió:** az értesítés megnevezi a verziót, és egy sorban elmondja, mi az újdonság, az alkalmazás nyelvén. Koppintásra megnyílik a változásnapló.
+- **Nincs újabb értesítésáradat:** az első verzióról azonnal szól, minden, ami a következő hat órában megjelenik, együtt, egyetlen értesítésben érkezik. Lehet naponta egyszer, mindegyikről külön vagy egyáltalán nem is.
+- **Android és iPhone:** mindkét alkalmazás tudja. Az Apple push szolgáltatása nélkül az iOS dönti el, mikor nézhet utána az iPhone, ezért ott az értesítés órákkal később is érkezhet. Az alkalmazás ezt a kapcsoló mellett meg is mondja.
+- **A verziót a számítógéped találja meg:** az asztali alkalmazás továbbítja, amint készen vannak a fájlok, akkor is, ha épp most frissítette magát. Ehhez ott be kell kapcsolni a frissítések keresését.
+
 **Értesítések: egy üzenet 29 helyett, és rendezettebb beállítások (2.9.6)**
 
 - **Egy üzenet 29 helyett:** az új ingyenes csomagokat és az elkészült játékokat összegyűjti, és együtt érkeznek, például „29 új ingyenes csomag érkezett 💸”, alatta az első nevekkel. Most már azok a csomagok is számítanak, amelyeket a program a megjelenésükkor magától ad hozzá.

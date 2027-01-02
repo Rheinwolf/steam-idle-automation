@@ -409,3 +409,4 @@ Setiap versi dan apa yang dibawanya. Butirannya ada di [log perubahan](CHANGELOG
 | 3.9.9 | Hanya satu Aktiviti Terus bagi setiap PC pada iPhone | ✅ |
 | 4.0.0 | Simpulan hidup pada gambaran keseluruhan dan ikon aplikasi baharu | ✅ |
 | 4.0.1 | Beli kad yang kurang: siapkan set yang telah dimulakan dan lihat kesannya pada tahap Steam anda | ✅ |
+| 4.0.2 | Aplikasi telefon memaklumkan versi baharu | ✅ |

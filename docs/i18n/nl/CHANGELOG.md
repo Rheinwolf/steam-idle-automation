@@ -8,6 +8,14 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Nieuw – De telefoon-app meldt nieuwe versies
+- **Je telefoon laat het weten als er een nieuwe versie is:** de melding noemt de versie en zegt in één regel wat er nieuw is, in de taal van de app. Een tik opent de lijst met wijzigingen.
+- **Geen nieuwe stortvloed:** de eerste versie wordt meteen gemeld, alles wat binnen zes uur volgt komt samen in één melding. Eén keer per dag of elk apart kan ook, of helemaal niet.
+- **Android en iPhone:** beide apps kunnen het. Zonder de push van Apple bepaalt iOS wanneer een iPhone mag kijken, dus daar kan de melding uren later komen. De app zegt dat naast de schakelaar.
+- **Je pc vindt de versie:** de desktop-app geeft haar door zodra de bestanden klaar zijn, ook als hij zichzelf net heeft bijgewerkt. Daarvoor moet het zoeken naar updates daar aanstaan.
+
 ## [4.0.0] – 2027-01-02
 
 ### Nieuw – Nieuw app-pictogram

@@ -113,6 +113,13 @@ nt_stopped	Oprit, deși a rămas ceva
 nt_standby	Se așteaptă jocuri noi
 nt_started	A pornit ceva
 nt_news	Alte noutăți de la PC: evenimente Steam, prețuri, căderi de internet …
+nt_version	Versiuni noi ale acestui program
+nt_version_hint	PC-ul tău caută versiuni noi și te anunță aici imediat ce una este gata, cu o propoziție despre ce e nou. O atingere deschide noutățile. Dacă sunt multe într-o zi, primești totuși doar câteva mesaje.
+nt_version_ios	Pe iPhone poate ajunge mai târziu, uneori după câteva ore: iOS decide când poate verifica această aplicație.
+nt_ver_pace	Prima imediat, următoarele împreună (recomandat)
+nt_ver_hours	Următorul mesaj cel mai devreme după (ore)
+vn_many	Versiuni noi: %1$d, cea mai recentă este v%2$s
+vn_tap	Atinge ca să vezi ce e nou.
 nt_when_hint	Pentru pachete gratuite noi și jocuri terminate. Grupat înseamnă un singur mesaj, de exemplu „Au sosit 29 de pachete gratuite noi 💸”. Valabil pentru toate telefoanele acestui PC; toate celelalte noutăți vin imediat.
 nt_other_android	Pe Android nu ai nevoie de asta: aplicația îți spune totul singură. ntfy este doar pentru cine vrea mesajele fără această aplicație.
 nt_other_ios	Necesar doar pe iPhone, dacă mesajele trebuie să sosească imediat: iOS lasă această aplicație să verifice doar din când în când.

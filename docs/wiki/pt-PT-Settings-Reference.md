@@ -1144,6 +1144,8 @@ Num ecrã largo a página de Definições mostra os seus grupos em até três co
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nada de novo há (minutos) / Mas esperar no máximo (minutos) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalo (minutos) / A que horas (0–23) |
 | `nb_names` | 5 | Quantos pacotes ou jogos citar (0 = só a quantidade) |
+| `nb_ver_way` (4.0.2) | `pace` | Novas versões deste programa: `pace` = A primeira de imediato, as seguintes juntas (recomendado), `daily` = Agrupada, uma vez por dia, `each` = De imediato, um por um (muitas mensagens) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Próximo aviso só depois de (horas) / A que horas (0–23) |
 | `push_enabled` (1.8.8) | desligado | Enviar mensagens para o telemóvel |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | O que avisar: `game` = Um jogo atingiu a meta, `finished` = Tudo concluído, `stopped` = Parado com trabalho pendente, `standby` = A aguardar novos jogos, `free` = Novos pacotes grátis adicionados, `notice` = Eventos do Steam (promoções, autocolantes, datas), `offline` = Alarme: o PC já não está acessível, `started` = Algo foi iniciado |
 | `push_topic` | – | Canal privado (mantenha em segredo como uma palavra-passe) |

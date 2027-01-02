@@ -113,6 +113,13 @@ nt_stopped	Berhenti padahal masih ada sisa
 nt_standby	Menunggu game baru
 nt_started	Ada yang dimulai
 nt_news	Kabar lain dari PC: acara Steam, harga, internet terputus …
+nt_version	Versi baru program ini
+nt_version_hint	PC-mu mencari versi baru dan memberi tahu di sini begitu ada yang selesai, dengan satu kalimat tentang apa yang baru. Ketuk untuk membuka perubahannya. Kalau dalam sehari ada banyak, kamu tetap hanya mendapat sedikit pesan.
+nt_version_ios	Di iPhone pesannya bisa datang terlambat, kadang berjam-jam kemudian: iOS yang menentukan kapan aplikasi ini boleh memeriksa.
+nt_ver_pace	Yang pertama langsung, berikutnya digabung (disarankan)
+nt_ver_hours	Pesan berikutnya paling cepat setelah (jam)
+vn_many	%1$d versi baru, yang terbaru v%2$s
+vn_tap	Ketuk untuk melihat apa yang baru.
 nt_when_hint	Untuk paket gratis baru dan game yang selesai. Digabung berarti satu pesan, seperti “29 paket gratis baru sudah datang 💸”. Berlaku untuk semua HP dari PC ini; semua kabar lain langsung datang.
 nt_other_android	Kamu tidak butuh ini di Android: aplikasi ini memberi tahu semuanya sendiri. ntfy hanya untuk yang mau pesannya tanpa aplikasi ini.
 nt_other_ios	Di iPhone hanya diperlukan kalau pesan harus langsung sampai: iOS hanya sesekali mengizinkan aplikasi ini memeriksa.

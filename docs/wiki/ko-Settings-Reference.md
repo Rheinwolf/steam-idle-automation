@@ -1144,6 +1144,8 @@
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 새로운 것이 없는 시간(분) / 단, 최대 대기 시간(분) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | 간격(분) / 몇 시에(0–23) |
 | `nb_names` | 5 | 이름을 표시할 패키지나 게임 수(0 = 개수만) |
+| `nb_ver_way` (4.0.2) | `pace` | 이 프로그램의 새 버전: `pace` = 첫 번째는 바로, 다음은 모아서 (권장), `daily` = 묶어서, 하루에 한 번, `each` = 바로, 하나씩(알림이 많음) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | 다음 알림까지 최소 간격 (시간) / 몇 시에(0–23) |
 | `push_enabled` (1.8.8) | 꺼짐 | 휴대폰으로 메시지 보내기 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 알릴 내용: `game` = 게임이 목표에 도달, `finished` = 모두 완료, `stopped` = 할 일이 남은 채 중지됨, `standby` = 새 게임 대기 중, `free` = 새 무료 패키지 추가됨, `notice` = Steam 이벤트(할인, 스티커, 일정), `offline` = 경보: PC에 연결할 수 없음, `started` = 무언가 시작됨 |
 | `push_topic` | – | 개인 채널(비밀번호처럼 비밀로 유지) |

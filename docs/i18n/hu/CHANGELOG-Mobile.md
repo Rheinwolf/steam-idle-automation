@@ -4,6 +4,12 @@
 
 A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden kiadáshoz újra elkészül. Az itt hiányzó verziókban nem változott az alkalmazás.
 
+## [4.0.2] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+- **Tesztek:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Hozzáadva – Hiányzó kártyák megvétele: fejezd be a megkezdett szetteket, és nézd meg, mit ad a Steam-szintedhez

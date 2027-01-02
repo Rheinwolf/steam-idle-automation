@@ -455,6 +455,13 @@ Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC,
 - **Przycisk testu:** Na komputerze i w aplikacji w telefonie. Aplikacja ntfy zostaje jako inny sposób, ale nie jest już potrzebna.
 - **Jeśli używasz skrzynki:** Skonfiguruj ją jeszcze raz na komputerze, a wiadomości będą docierać od razu także poza domem. Telefony pozostają sparowane.
 
+**Aplikacja na telefon powiadamia o nowych wersjach (4.0.2)**
+
+- **Telefon da znać, gdy pojawi się nowa wersja:** powiadomienie podaje numer wersji i mówi w jednym wierszu, co nowego, w języku aplikacji. Dotknięcie otwiera listę zmian.
+- **Bez nowej powodzi:** o pierwszej wersji dowiesz się od razu, a wszystko, co pojawi się w ciągu kolejnych sześciu godzin, przyjdzie razem w jednym powiadomieniu. Może też przychodzić raz dziennie, osobno dla każdej wersji albo wcale.
+- **Android i iPhone:** potrafią to obie aplikacje. Bez usługi push od Apple to iOS decyduje, kiedy iPhone może sprawdzić, więc powiadomienie może tam przyjść wiele godzin później. Aplikacja mówi o tym obok przełącznika.
+- **Wersję znajduje twój komputer:** aplikacja na komputer przekazuje ją, gdy tylko pliki są gotowe, nawet jeśli właśnie sama się zaktualizowała. Wyszukiwanie aktualizacji musi być w niej włączone.
+
 **Powiadomienia: jedna wiadomość zamiast 29 i uporządkowane ustawienia (2.9.6)**
 
 - **Jedna wiadomość zamiast 29:** nowe darmowe pakiety i ukończone gry są zbierane i przychodzą razem, na przykład „29 nowych darmowych pakietów 💸”, a pod spodem pierwsze nazwy. Pakiety, które program sam dodaje zaraz po pojawieniu się, są teraz też liczone.

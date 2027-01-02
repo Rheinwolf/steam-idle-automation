@@ -1144,6 +1144,8 @@ Pe un ecran lat, pagina Setări își arată grupurile pe până la trei coloane
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nimic nou timp de (minute) / Dar nu aștepta mai mult de (minute) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Interval (minute) / La această oră (0–23) |
 | `nb_names` | 5 | Numește atâtea pachete sau jocuri (0 = doar numărul) |
+| `nb_ver_way` (4.0.2) | `pace` | Versiuni noi ale acestui program: `pace` = Prima imediat, următoarele împreună (recomandat), `daily` = Adunate, o dată pe zi, `each` = Imediat, fiecare separat (multe mesaje) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Următorul mesaj cel mai devreme după (ore) / La această oră (0–23) |
 | `push_enabled` (1.8.8) | oprit | Trimite mesaje pe telefon |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce se anunță: `game` = Un joc și-a atins ținta, `finished` = Totul gata, `stopped` = Oprit, a rămas ceva de făcut, `standby` = Se așteaptă jocuri noi, `free` = Pachete gratuite noi adăugate, `notice` = Evenimente Steam (oferte, stickere, date), `offline` = Alarmă: PC-ul nu mai poate fi contactat, `started` = A pornit ceva |
 | `push_topic` | – | Canal privat (ține-l secret ca pe o parolă) |

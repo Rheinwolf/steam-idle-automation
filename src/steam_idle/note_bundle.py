@@ -26,9 +26,11 @@ STATE_FILE_NAME = "note_bundle.json"
 FREE, GAME, OTHER = KINDS = ("free", "game", "other")
 DEFAULT_KINDS = (FREE, GAME)
 CALM, EVERY, DAILY, EACH = WAYS = ("calm", "every", "daily", "each")
+PACE = "pace"
+VERSION_WAYS = (PACE, DAILY, EACH)       # v4.0.2, new versions of this program (version_news)
 # key: (default, lowest, highest)
 LIMITS = {"nb_quiet_minutes": (5, 1, 120), "nb_max_minutes": (60, 1, 1440), "nb_every_minutes": (60, 5, 1440),
-          "nb_hour": (18, 0, 23), "nb_names": (5, 0, 30)}
+          "nb_hour": (18, 0, 23), "nb_names": (5, 0, 30), "nb_ver_hours": (6, 1, 72), "nb_ver_hour": (18, 0, 23)}
 EVENTS = {"free_claimed": FREE, "game_finished": GAME, "notice": OTHER}
 ENDS = {"free_finished": FREE, "free_stopped": FREE, "playtime_finished": GAME, "playtime_stopped": GAME}
 START_SECONDS = 60.0        # after a start the phones have to find the PC again first
@@ -40,8 +42,8 @@ def options_from(source: Any) -> dict[str, Any]:
     def get(key: str, default: Any) -> Any:
         return source.get(key, default) if isinstance(source, dict) else getattr(source, key, default)
 
-    kinds, way = get("nb_kinds", DEFAULT_KINDS), get("nb_way", CALM)
-    out: dict[str, Any] = {"nb_way": way if way in WAYS else CALM,
+    kinds, way, ver = get("nb_kinds", DEFAULT_KINDS), get("nb_way", CALM), get("nb_ver_way", PACE)
+    out: dict[str, Any] = {"nb_way": way if way in WAYS else CALM, "nb_ver_way": ver if ver in VERSION_WAYS else PACE,
                            "nb_kinds": [k for k in KINDS if k in (kinds if isinstance(kinds, (list, tuple)) else DEFAULT_KINDS)]}
     for key, (default, low, high) in LIMITS.items():
         try:
@@ -188,9 +190,11 @@ class Bundle:
 class PhoneFeed(EventFeed):
     """The event list of the phones: what belongs together arrives together."""
 
-    def __init__(self, bundle: Bundle, maxlen: int = 500) -> None:
+    def __init__(self, bundle: Bundle, maxlen: int = 500, versions: Any = None) -> None:
+        """``versions`` = a ``version_news.VersionNews``."""
         super().__init__(maxlen)
-        self.bundle = bundle
+        self.bundle, self.versions = bundle, versions
+        self._begun = False
         self._ends: Optional[list[tuple[str, dict[str, Any]]]] = None
 
     def emit(self, kind: str, to: Optional[Collection[str]] = None, **data: Any) -> dict:
@@ -227,7 +231,15 @@ class PhoneFeed(EventFeed):
             ends, self._ends = self._ends, None
         calm = self.bundle.options()["nb_way"] == CALM
         out += self._hand_over({ENDS[kind] for kind, _data in ends} if calm else ())
-        return out + [EventFeed.emit(self, kind, None, **data) for kind, data in ends]
+        out += [EventFeed.emit(self, kind, None, **data) for kind, data in ends]
+        return out + [EventFeed.emit(self, "version", None, **data) for data in self._versions()]
+
+    def _versions(self) -> list[dict[str, Any]]:
+        if self.versions is None:
+            return []
+        begun, self._begun = self._begun, True
+        last = None if begun else self.versions.again()
+        return ([last] if last else []) + self.versions.ripe()
 
     def _hand_over(self, now_please: Iterable[str]) -> list[dict]:
         return [EventFeed.emit(self, kind, None, **data) for kind, data in self.bundle.ripe(set(now_please))]

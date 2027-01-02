@@ -1144,6 +1144,8 @@
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 无新内容持续（分钟） / 但最多等待（分钟） |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | 间隔（分钟） / 几点（0–23） |
 | `nb_names` | 5 | 列出多少个包或游戏的名称（0 = 只显示数量） |
+| `nb_ver_way` (4.0.2) | `pace` | 本程序的新版本: `pace` = 第一个立即通知，之后的合并通知（推荐）, `daily` = 合并，每天一次, `each` = 立即，逐条发送（消息很多） |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | 下一条通知至少间隔（小时） / 几点（0–23） |
 | `push_enabled` (1.8.8) | 关 | 向手机发送消息 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知内容: `game` = 某个游戏达到目标, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新游戏, `free` = 已添加新的免费包, `notice` = Steam 活动（特卖、贴纸、日期）, `offline` = 警报：电脑无法连接, `started` = 有任务启动 |
 | `push_topic` | – | 私人频道（像密码一样保密） |

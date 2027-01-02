@@ -1144,6 +1144,8 @@ Pada skrin lebar, halaman Tetapan memaparkan kumpulannya dalam hingga tiga lajur
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Tiada yang baru selama (minit) / Tetapi tunggu paling lama (minit) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Jarak (minit) / Pada jam berapa (0–23) |
 | `nb_names` | 5 | Sebutkan sekian pakej atau permainan (0 = hanya jumlahnya) |
+| `nb_ver_way` (4.0.2) | `pace` | Versi baharu program ini: `pace` = Yang pertama serta-merta, seterusnya digabungkan (disyorkan), `daily` = Digabungkan, sekali sehari, `each` = Terus, satu demi satu (banyak mesej) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Mesej seterusnya paling awal selepas (jam) / Pada jam berapa (0–23) |
 | `push_enabled` (1.8.8) | mati | Hantar mesej ke telefon |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Apa yang dilaporkan: `game` = Sebuah permainan mencapai sasarannya, `finished` = Semuanya selesai, `stopped` = Berhenti walhal masih ada pekerjaan, `standby` = Menunggu permainan baru, `free` = Pakej percuma baru ditambah, `notice` = Acara Steam (jualan murah, pelekat, tarikh), `offline` = Alarm: PC tidak dapat dicapai lagi, `started` = Ada yang dimulakan |
 | `push_topic` | – | Saluran peribadi (rahsiakan seperti kata laluan) |

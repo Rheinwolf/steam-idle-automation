@@ -409,3 +409,4 @@ Từng phiên bản và những gì nó mang lại. Chi tiết nằm trong [nh�
 | 3.9.9 | Chỉ một Hoạt động trực tiếp cho mỗi PC trên iPhone | ✅ |
 | 4.0.0 | Nút thắt sống động ở trang tổng quan và biểu tượng ứng dụng mới | ✅ |
 | 4.0.1 | Mua thẻ còn thiếu: hoàn thành các bộ đã bắt đầu và xem điều đó mang lại gì cho cấp Steam của bạn | ✅ |
+| 4.0.2 | Ứng dụng điện thoại báo khi có phiên bản mới | ✅ |

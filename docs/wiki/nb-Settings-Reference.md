@@ -1144,6 +1144,8 @@ På en bred skjerm viser innstillingssiden gruppene sine i opptil tre kolonner: 
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Ingenting nytt på (minutter) / Men vent ikke lenger enn (minutter) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervall (minutter) / Hvilket klokkeslett (0–23) |
 | `nb_names` | 5 | Nevn så mange pakker eller spill (0 = bare antallet) |
+| `nb_ver_way` (4.0.2) | `pace` | Nye versjoner av dette programmet: `pace` = Den første med en gang, de neste samlet (anbefales), `daily` = Samlet, én gang om dagen, `each` = Med en gang, hver eneste (mange meldinger) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Neste melding tidligst etter (timer) / Hvilket klokkeslett (0–23) |
 | `push_enabled` (1.8.8) | av | Send meldinger til telefonen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Hva som meldes: `game` = Et spill nådde målet sitt, `finished` = Alt er ferdig, `stopped` = Stoppet før alt var gjort, `standby` = Venter på nye spill, `free` = Nye gratispakker er lagt til, `notice` = Steam-arrangementer (salg, klistremerker, datoer), `offline` = Alarm: PC-en kan ikke lenger nås, `started` = Noe ble startet |
 | `push_topic` | – | Privat kanal (hold den hemmelig som et passord) |

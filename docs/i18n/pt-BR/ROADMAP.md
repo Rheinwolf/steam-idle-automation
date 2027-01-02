@@ -409,3 +409,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registro de alteraçõ
 | 3.9.9 | Só uma Atividade ao Vivo por PC no iPhone | ✅ |
 | 4.0.0 | Um nó vivo na visão geral e um novo ícone | ✅ |
 | 4.0.1 | Comprar cartas que faltam: termine os conjuntos começados e veja o que isso rende para o nível do Steam | ✅ |
+| 4.0.2 | O app do celular avisa sobre novas versões | ✅ |

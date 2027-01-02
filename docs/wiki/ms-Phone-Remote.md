@@ -455,6 +455,13 @@ Ikon roda gear dalam aplikasi: **Skrin awal** – automatik (terus ke PC jika ha
 - **Butang uji:** Di PC dan dalam aplikasi telefon. Aplikasi ntfy tetap ada sebagai jalan lain, tetapi tidak diperlukan lagi.
 - **Jika anda menggunakan peti mel:** Siapkan sekali lagi di PC, kemudian pemberitahuan juga terus tiba di luar rumah. telefonnya tetap digandingkan.
 
+**Aplikasi telefon memaklumkan versi baharu (4.0.2)**
+
+- **Telefon anda memberitahu apabila ada versi baharu:** pemberitahuan menyebut versinya dan menyatakan dalam satu baris apa yang baharu, dalam bahasa aplikasi. Ketik untuk membuka log perubahan.
+- **Tiada banjir baharu:** versi pertama dimaklumkan serta-merta, semua yang menyusul dalam masa enam jam datang bersama dalam satu pemberitahuan. Sekali sehari, satu demi satu atau tidak langsung juga boleh.
+- **Android dan iPhone:** kedua-dua aplikasi boleh melakukannya. Tanpa push daripada Apple, iOS yang menentukan bila iPhone boleh memeriksa, jadi di sana pemberitahuan mungkin lewat berjam-jam. Aplikasi menyatakannya di sebelah suis.
+- **PC anda yang menemui versi itu:** aplikasi desktop menyampaikannya sebaik sahaja failnya siap, walaupun ia baru sahaja mengemas kini dirinya sendiri. Untuk itu, carian kemas kini di sana mesti dihidupkan.
+
 **Pemberitahuan: satu mesej, bukan 29, dan tetapan yang lebih kemas (2.9.6)**
 
 - **Satu mesej, bukan 29:** pakej percuma baru dan permainan yang selesai dikumpulkan dan tiba bersama, contohnya “29 pakej percuma baru sudah ada 💸”, dengan nama-nama pertama di bawahnya. Pakej yang ditambah program sendiri sebaik sahaja muncul sekarang juga dikira.

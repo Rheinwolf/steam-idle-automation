@@ -455,6 +455,13 @@ Kugghjulet i appen: **Startskärm** – automatisk (direkt till datorn när bara
 - **Testknapp:** På datorn och i telefonappen. Appen ntfy finns kvar som en annan väg, men behövs inte längre.
 - **Om du använder brevlådan:** Ställ in den en gång till på datorn, sedan kommer meddelanden direkt även på språng. Telefonerna förblir kopplade.
 
+**Mobilappen berättar om nya versioner (4.0.2)**
+
+- **Telefonen säger till när det finns en ny version:** aviseringen anger versionen och säger på en rad vad som är nytt, på appens språk. Ett tryck öppnar ändringsloggen.
+- **Ingen ny flod:** den första versionen meddelas direkt, allt som följer inom sex timmar kommer tillsammans i en enda avisering. En gång om dagen eller var och en för sig går också, eller inte alls.
+- **Android och iPhone:** båda apparna kan det. Utan Apples push bestämmer iOS när en iPhone får titta, så där kan aviseringen komma flera timmar senare. Appen säger det intill reglaget.
+- **Din dator hittar versionen:** skrivbordsappen skickar den vidare så snart filerna är klara, även om den just har uppdaterat sig själv. För det måste sökningen efter uppdateringar vara på där.
+
 **Aviseringar: ett meddelande i stället för 29, och prydligare inställningar (2.9.6)**
 
 - **Ett meddelande i stället för 29:** nya gratispaket och klara spel samlas och kommer tillsammans, som ”29 nya gratispaket är här 💸”, med de första namnen under. Paket som programmet lägger till av sig självt så fort de dyker upp räknas nu också.

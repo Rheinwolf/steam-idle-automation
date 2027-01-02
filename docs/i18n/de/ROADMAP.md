@@ -409,3 +409,4 @@ Jede Version mit dem, was sie gebracht hat. Die Einzelheiten stehen im [Änderun
 | 3.9.9 | Nur noch eine Live-Aktivität je PC auf dem iPhone | ✅ |
 | 4.0.0 | Ein lebendiger Knoten auf der Übersicht und ein neues App-Symbol | ✅ |
 | 4.0.1 | Fehlende Karten kaufen: angefangene Sets fertig machen und sehen, was das fürs Steam-Level bringt | ✅ |
+| 4.0.2 | Die Handy-App meldet neue Versionen | ✅ |
