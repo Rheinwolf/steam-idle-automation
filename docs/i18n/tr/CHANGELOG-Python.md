@@ -4,6 +4,10 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.9] – 2027-01-02
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [3.9.8] – 2027-01-02
 
 ### Düzeltildi – Eksik kartları satın al: bilgisayar tüm setlerin fiyatlarını okuyor

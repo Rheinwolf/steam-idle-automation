@@ -4,6 +4,12 @@
 
 Aplicația de telefon împarte numărul versiunii cu programele pentru PC și este construită din nou la fiecare lansare. O versiune care lipsește aici nu conține schimbări în aplicație.
 
+## [3.9.9] – 2027-01-02
+
+Nicio schimbare proprie – vezi [jurnalul comun al modificărilor](CHANGELOG.md).
+
+- **Teste:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Reparat – Cumpără cartonașele lipsă: PC-ul citește prețurile tuturor seturilor

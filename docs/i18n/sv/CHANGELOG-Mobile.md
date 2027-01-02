@@ -4,6 +4,12 @@
 
 Telefonappen delar versionsnummer med datorprogrammen och byggs om för varje release. En version som saknas här innehåller inga ändringar i appen.
 
+## [3.9.9] – 2027-01-02
+
+Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
+
+- **Tester:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Rättat – Köp kort som saknas: datorn läser priserna för alla set

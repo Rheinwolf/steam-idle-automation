@@ -4,6 +4,10 @@
 
 Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.9] – 2027-01-02
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Corretto – Compra le carte mancanti: il PC legge i prezzi di tutti i set

@@ -4,6 +4,10 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.9.9] – 2027-01-02
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Behoben – Fehlende Karten kaufen: Der PC liest die Preise aller Sets ein

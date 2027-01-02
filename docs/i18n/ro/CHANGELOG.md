@@ -8,6 +8,13 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Reparat – O singură activitate live pentru fiecare PC pe iPhone
+- **Un card în loc de două:** iOS încheie o activitate live după opt ore, dar o lasă pe ecranul de blocare încă cel mult patru. Aplicația pornea una nouă fără s-o îndepărteze pe cea veche, așa că un card înghețat stătea lângă cel actual. Acum cea veche dispare imediat ce apare cea nouă, la fel și resturile versiunilor anterioare.
+- **Nimic nu mai pretinde că rulează după ce s-a oprit:** dacă PC-ul s-a oprit între timp, dispare și cardul înghețat. Android nu era afectat.
+- **Android, fără blocare imediat după asociere:** în cazuri rare, aplicația se închidea singură în acel moment, pentru că notificarea ei permanentă era pornită și oprită prea repede. Acum este oprită abia după ce a apărut cu adevărat.
+
 ## [3.9.7] – 2027-01-02
 
 ### Adăugat – Limbă nouă: norvegiană bokmål

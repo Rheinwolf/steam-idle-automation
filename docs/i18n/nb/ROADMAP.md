@@ -406,3 +406,4 @@ Hver versjon med det den brakte. Detaljene står i [endringsloggen](CHANGELOG.md
 | 3.9.6 | Nytt språk: finsk | ✅ |
 | 3.9.7 | Nytt språk: norsk bokmål | ✅ |
 | 3.9.8 | Kjøp kort som mangler: PC-en leser prisene på alle sett | ✅ |
+| 3.9.9 | Bare én liveaktivitet per PC på iPhone | ✅ |

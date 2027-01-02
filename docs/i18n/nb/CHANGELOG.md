@@ -8,6 +8,13 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Rettet – Bare én liveaktivitet per PC på iPhone
+- **Ett kort i stedet for to:** iOS avslutter en liveaktivitet etter åtte timer, men lar den stå på låseskjermen i opptil fire til. Appen startet en ny uten å rydde bort den gamle, så et frosset kort sto ved siden av det gjeldende. Nå forsvinner den gamle så snart den nye er der, og det samme gjør rester fra tidligere versjoner.
+- **Ingenting påstår å kjøre når det har stoppet:** har PC-en stoppet i mellomtiden, forsvinner det frosne kortet også. Android var ikke berørt.
+- **Android, ingen krasj rett etter paringen:** i sjeldne tilfeller lukket appen seg selv i det øyeblikket, fordi det faste varselet ble startet og stoppet for raskt. Nå stoppes det først når det virkelig er der.
+
 ## [3.9.7] – 2027-01-02
 
 ### Lagt til – Nytt språk: norsk bokmål

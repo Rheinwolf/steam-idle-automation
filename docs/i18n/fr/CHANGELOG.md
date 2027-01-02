@@ -8,6 +8,13 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Corrigé – Une seule activité en direct par PC sur l’iPhone
+- **Une carte au lieu de deux :** iOS met fin à une activité en direct après huit heures, mais la laisse jusqu’à quatre heures de plus sur l’écran verrouillé. L’app en démarrait une nouvelle sans retirer l’ancienne, et une carte figée restait à côté de l’actuelle. Désormais, l’ancienne part dès que la nouvelle est là, tout comme les restes de versions précédentes.
+- **Rien ne prétend tourner une fois arrêté :** si le PC s’est arrêté entre-temps, la carte figée disparaît aussi. Android n’était pas concerné.
+- **Android, plus de plantage juste après l’association :** dans de rares cas, l’app se fermait d’elle-même à cet instant, parce que sa notification permanente était lancée puis arrêtée trop vite. Désormais, elle n’est arrêtée qu’une fois vraiment affichée.
+
 ## [3.9.7] – 2027-01-02
 
 ### Nouveau – Nouvelle langue : norvégien bokmål

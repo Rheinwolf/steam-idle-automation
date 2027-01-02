@@ -39,6 +39,7 @@ Programul Python vorbește 17: engleză, germană, franceză, spaniolă, italian
 
 | Problemă | Soluție |
 |---|---|
+| Două activități live pe iPhone, una înghețată | Deschideți aplicația o dată, iar cea veche dispare. (3.9.9) |
 | Cumpără cartonașele lipsă: preț necunoscut | PC-ul citește acum treptat prețurile tuturor seturilor potrivite, fie că telefonul este deschis sau nu. Întreabă Steam destul de încet, așa că o listă lungă durează câteva ore. După o repornire continuă de unde a rămas. (3.9.8) |
 | Fereastra nu poate fi mutată după pornirea unui monitor | Revine singură după aproximativ trei secunde. Dacă nu: Esc, apoi Windows + săgeată stânga. (3.9.4) |
 | Fereastra acoperă tot ecranul | **Ieși din ecranul complet** – înapoi la fereastră: acest buton, F11, Esc, un dublu clic pe bara de titlu sau tragi de bara de titlu. (3.7.7) |

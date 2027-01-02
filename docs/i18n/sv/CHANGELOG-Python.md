@@ -4,6 +4,10 @@
 
 En version som saknas här innehåller inga ändringar i det här programmet.
 
+## [3.9.9] – 2027-01-02
+
+Inga enskilda ändringar – se den [gemensamma ändringsloggen](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Rättat – Köp kort som saknas: datorn läser priserna för alla set

@@ -406,3 +406,4 @@ Every version with what it brought. The details are in the [change log](../CHANG
 | 3.9.6 | New language: Finnish | ✅ |
 | 3.9.7 | New language: Norwegian Bokmål | ✅ |
 | 3.9.8 | Buy missing cards: the PC reads the prices of every set | ✅ |
+| 3.9.9 | Only one Live Activity per PC on the iPhone | ✅ |

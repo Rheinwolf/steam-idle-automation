@@ -8,6 +8,13 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Đã sửa – Chỉ một Hoạt động trực tiếp cho mỗi PC trên iPhone
+- **Một thẻ thay vì hai:** iOS kết thúc Hoạt động trực tiếp sau tám giờ nhưng vẫn để nó trên Màn hình khóa thêm tối đa bốn giờ. Ứng dụng bắt đầu cái mới mà không dọn cái cũ, nên một thẻ đứng yên nằm cạnh thẻ hiện tại. Giờ cái cũ biến mất ngay khi cái mới xuất hiện, kể cả những gì còn sót lại từ các phiên bản trước.
+- **Thứ đã dừng không còn tỏ ra đang chạy:** nếu PC đã dừng trong lúc đó, thẻ đứng yên cũng biến mất. Android không bị ảnh hưởng.
+- **Android, không còn bị văng ngay sau khi ghép đôi:** trong một số ít trường hợp, ứng dụng tự đóng đúng lúc đó vì thông báo thường trực của nó được bật rồi tắt quá nhanh. Giờ đây thông báo chỉ bị dừng khi đã thực sự xuất hiện.
+
 ## [3.9.7] – 2027-01-02
 
 ### Đã thêm – Ngôn ngữ mới: Tiếng Na Uy (Bokmål)

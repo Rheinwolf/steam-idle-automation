@@ -4,6 +4,12 @@
 
 Aplikace do telefonu má stejné číslo verze jako programy pro PC a pro každé vydání se sestavuje znovu. Verze, která tu chybí, neobsahuje žádné změny aplikace.
 
+## [3.9.9] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
+- **Testy:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Opraveno – Koupit chybějící karty: počítač načte ceny všech sad

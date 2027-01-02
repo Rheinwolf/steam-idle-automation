@@ -39,6 +39,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 | Problema | Solução |
 |---|---|
+| Duas Atividades em direto no iPhone, uma delas parada | Abra a app uma vez e a antiga desaparece. (3.9.9) |
 | Comprar cartas que faltam: preço desconhecido | O PC lê agora pouco a pouco os preços de todos os conjuntos adequados, com o telemóvel aberto ou não. Pergunta devagar o suficiente para a Steam, por isso uma lista longa demora algumas horas. Depois de reiniciar, continua onde parou. (3.9.8) |
 | Não é possível mover a janela depois de ligar um monitor | Ela volta sozinha após cerca de três segundos. Se não voltar: Esc e depois Windows + seta para a esquerda. (3.9.4) |
 | A janela cobre o ecrã inteiro | **Sair do ecrã inteiro** – Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título. (3.7.7) |

@@ -8,6 +8,13 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Behoben – Nur noch eine Live-Aktivität je PC auf dem iPhone
+- **Eine Karte statt zwei:** iOS beendet eine Live-Aktivität nach acht Stunden, lässt sie aber bis zu vier weitere auf dem Sperrbildschirm stehen. Die App startete eine neue, ohne die alte wegzuräumen, und so stand eine eingefrorene Karte neben der aktuellen. Jetzt geht die alte, sobald die neue da ist, auch Überbleibsel früherer Versionen.
+- **Nichts behauptet mehr zu laufen, was längst steht:** Hat der PC inzwischen angehalten, verschwindet die eingefrorene Karte ebenfalls. Android war nicht betroffen.
+- **Android, kein Absturz direkt nach dem Koppeln:** In seltenen Fällen schloss sich die App in diesem Moment von selbst, weil ihre laufende Benachrichtigung zu schnell gestartet und wieder gestoppt wurde. Jetzt wird sie erst gestoppt, wenn sie wirklich da ist.
+
 ## [3.9.7] – 2027-01-02
 
 ### Neu – Neue Sprache: Norwegisch (Bokmål)

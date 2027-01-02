@@ -406,3 +406,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 3.9.6 | Nuova lingua: finlandese | ✅ |
 | 3.9.7 | Nuova lingua: norvegese bokmål | ✅ |
 | 3.9.8 | Compra le carte mancanti: il PC legge i prezzi di tutti i set | ✅ |
+| 3.9.9 | Una sola attività in tempo reale per PC sull’iPhone | ✅ |

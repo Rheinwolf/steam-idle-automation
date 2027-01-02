@@ -406,3 +406,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registo de alteraçõe
 | 3.9.6 | Novo idioma: finlandês | ✅ |
 | 3.9.7 | Novo idioma: norueguês bokmål | ✅ |
 | 3.9.8 | Comprar cartas que faltam: o PC lê os preços de todos os conjuntos | ✅ |
+| 3.9.9 | Só uma Atividade em direto por PC no iPhone | ✅ |

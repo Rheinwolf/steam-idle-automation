@@ -4,6 +4,10 @@
 
 Versi yang tidak ada di sini tidak berisi perubahan pada program ini.
 
+## [3.9.9] – 2027-01-02
+
+Tidak ada perubahan tersendiri – lihat [catatan perubahan bersama](CHANGELOG.md).
+
 ## [3.9.8] – 2027-01-02
 
 ### Diperbaiki – Beli kartu yang kurang: PC membaca harga semua set

@@ -39,6 +39,7 @@ O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, portu
 
 | Problema | Solução |
 |---|---|
+| Duas Atividades ao Vivo no iPhone, uma delas congelada | Abra o app uma vez e a antiga desaparece. (3.9.9) |
 | Comprar cartas que faltam: preço desconhecido | O PC agora lê aos poucos os preços de todos os conjuntos que servem, com o celular aberto ou não. Ele pergunta devagar o bastante para a Steam, então uma lista longa leva algumas horas. Depois de reiniciar, continua de onde parou. (3.9.8) |
 | A janela não pode ser movida depois que um monitor foi ligado | Ela volta sozinha depois de cerca de três segundos. Se não voltar: Esc e depois Windows + seta para a esquerda. (3.9.4) |
 | A janela cobre a tela inteira | **Sair da tela cheia** – Voltar à janela: este botão, F11, Esc, clique duplo na barra de título ou arraste a barra de título. (3.7.7) |

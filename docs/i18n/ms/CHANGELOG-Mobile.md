@@ -4,6 +4,12 @@
 
 Aplikasi telefon menggunakan nombor versi yang sama dengan program PC dan dibina semula untuk setiap keluaran. Versi yang tiada di sini tidak mengandungi perubahan pada aplikasi.
 
+## [3.9.9] – 2027-01-02
+
+Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).
+
+- **Tests:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Dibaiki – Beli kad yang kurang: PC membaca harga semua set

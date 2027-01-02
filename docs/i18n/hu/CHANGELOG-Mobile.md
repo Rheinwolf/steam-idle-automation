@@ -4,6 +4,12 @@
 
 A telefonos alkalmazás verziószáma közös a PC-s programokéval, és minden kiadáshoz újra elkészül. Az itt hiányzó verziókban nem változott az alkalmazás.
 
+## [3.9.9] – 2027-01-02
+
+Nincs egyedi változás, lásd a [közös változásnaplót](CHANGELOG.md).
+
+- **Tesztek:** +1 (`mobile/android-native/app/src/test`), +2 (`mobile/ios-native/SIARemoteTests`)
+
 ## [3.9.8] – 2027-01-02
 
 ### Javítva – Hiányzó kártyák megvétele: a PC minden szett árát beolvassa

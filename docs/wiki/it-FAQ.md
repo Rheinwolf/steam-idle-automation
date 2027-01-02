@@ -39,6 +39,7 @@ Il programma Python ne parla 17: inglese, tedesco, francese, spagnolo, italiano,
 
 | Problema | Soluzione |
 |---|---|
+| Due attività in tempo reale sull’iPhone, una è bloccata | Apri l’app una volta e la vecchia sparisce. (3.9.9) |
 | Compra le carte mancanti: prezzo sconosciuto | Ora il PC legge poco a poco i prezzi di tutti i set adatti, che il telefono sia aperto o no. Interroga Steam abbastanza lentamente, quindi una lista lunga richiede alcune ore. Dopo un riavvio riprende da dove si era fermato. (3.9.8) |
 | La finestra non si può spostare dopo l’accensione di un monitor | Torna da sola dopo circa tre secondi. In caso contrario: Esc, poi Windows + freccia sinistra. (3.9.4) |
 | La finestra copre tutto lo schermo | **Esci da schermo intero** – Torna alla finestra: questo pulsante, F11, Esc, doppio clic sulla barra del titolo o trascina la barra del titolo. (3.7.7) |

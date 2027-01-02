@@ -8,6 +8,13 @@ To, co dotyczy jednocześnie aplikacji na komputer i aplikacji na telefon, jest 
 - 📱 [Aplikacja na telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program na komputer, zakończony na v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Naprawiono – Tylko jedna aktywność na żywo na komputer na iPhonie
+- **Jedna karta zamiast dwóch:** iOS kończy aktywność na żywo po ośmiu godzinach, ale zostawia ją na ekranie blokady do czterech kolejnych. Aplikacja uruchamiała nową bez usunięcia starej, więc zamrożona karta stała obok aktualnej. Teraz stara znika, gdy tylko pojawi się nowa, podobnie jak pozostałości po wcześniejszych wersjach.
+- **Nic nie udaje, że działa, gdy już stoi:** jeśli komputer w międzyczasie się zatrzymał, zamrożona karta także znika. Androida to nie dotyczyło.
+- **Android, koniec z awarią tuż po sparowaniu:** w rzadkich przypadkach aplikacja sama się wtedy zamykała, bo jej stałe powiadomienie było zbyt szybko uruchamiane i zatrzymywane. Teraz jest zatrzymywane dopiero wtedy, gdy naprawdę już jest.
+
 ## [3.9.7] – 2027-01-02
 
 ### Nowość – Nowy język: norweski (bokmål)

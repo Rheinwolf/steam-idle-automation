@@ -8,6 +8,13 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Rettet – Kun én Live Activity pr. pc på iPhone
+- **Ét kort i stedet for to:** iOS afslutter en Live Activity efter otte timer, men lader den blive på låseskærmen i op til fire mere. Appen startede en ny uden at rydde den gamle væk, så et frosset kort stod ved siden af det aktuelle. Nu forsvinder den gamle, så snart den nye er der, og det samme gør rester fra tidligere versioner.
+- **Intet påstår at køre, når det er stoppet:** er pc'en stoppet i mellemtiden, forsvinder det frosne kort også. Android var ikke berørt.
+- **Android, intet nedbrud lige efter parringen:** i sjældne tilfælde lukkede appen af sig selv i det øjeblik, fordi dens faste notifikation blev startet og stoppet for hurtigt. Nu stoppes den først, når den virkelig er der.
+
 ## [3.9.7] – 2027-01-02
 
 ### Tilføjet – Nyt sprog: bokmål

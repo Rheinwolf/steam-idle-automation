@@ -8,6 +8,13 @@ Wat de desktop-app en de telefoon-app samen betreft, staat hier **één keer**, 
 - 📱 [Telefoon-app](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – tweede desktopprogramma, gestopt met v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Opgelost – Nog maar één live-activiteit per pc op de iPhone
+- **Eén kaart in plaats van twee:** iOS beëindigt een live-activiteit na acht uur, maar laat haar nog tot vier uur op het toegangsscherm staan. De app startte een nieuwe zonder de oude op te ruimen, zodat er een bevroren kaart naast de actuele stond. Nu gaat de oude weg zodra de nieuwe er is, net als resten van eerdere versies.
+- **Niets beweert nog te lopen als het al gestopt is:** is de pc intussen gestopt, dan verdwijnt de bevroren kaart ook. Android had hier geen last van.
+- **Android, geen crash meer direct na het koppelen:** in zeldzame gevallen sloot de app zichzelf op dat moment, omdat de doorlopende melding te snel werd gestart en weer gestopt. Nu wordt die pas gestopt als ze er echt is.
+
 ## [3.9.7] – 2027-01-02
 
 ### Nieuw – Nieuwe taal: Noors - Bokmål

@@ -406,3 +406,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 3.9.6 | Nowy język: fiński | ✅ |
 | 3.9.7 | Nowy język: norweski (bokmål) | ✅ |
 | 3.9.8 | Kup brakujące karty: komputer odczytuje ceny wszystkich zestawów | ✅ |
+| 3.9.9 | Tylko jedna aktywność na żywo na komputer na iPhonie | ✅ |

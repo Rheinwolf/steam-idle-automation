@@ -39,6 +39,7 @@ Program v Pythonu mluví 17 jazyky: angličtina, němčina, francouzština, špa
 
 | Potíž | Řešení |
 |---|---|
+| Dvě živé aktivity na iPhonu, jedna je zamrzlá | Otevřete jednou aplikaci a stará zmizí. (3.9.9) |
 | Koupit chybějící karty: cena neznámá | Počítač teď postupně načítá ceny všech vyhovujících sad, ať je telefon otevřený, nebo ne. Ptá se Steamu dost pomalu, takže dlouhý seznam trvá několik hodin. Po restartu pokračuje tam, kde skončil. (3.9.8) |
 | Po zapnutí monitoru nejde oknem pohnout | Asi po třech sekundách se samo vrátí. Pokud ne: Esc a potom Windows + šipka vlevo. (3.9.4) |
 | Okno zakrývá celou obrazovku | **Opustit celou obrazovku** – zpátky do okna: toto tlačítko, F11, Esc, dvojklik na titulkový pruh nebo titulkový pruh odtáhněte. (3.7.7) |

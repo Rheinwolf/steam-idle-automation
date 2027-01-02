@@ -8,6 +8,13 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Fixed – Only one Live Activity per PC on the iPhone
+- **One card instead of two:** iOS ends a Live Activity after eight hours but leaves it on the Lock Screen for up to four more. The app started a new one without clearing the old one away, so a frozen card stood next to the current one. Now the old one goes as soon as the new one is there, and so do leftovers of earlier versions.
+- **Nothing claims to run that has stopped:** if the PC has stopped in the meantime, the frozen card disappears as well. Android was not affected.
+- **Android, no crash right after pairing:** in rare cases the app closed by itself at that moment, because its running notification was started and stopped again too quickly. Now it only stops once it is really there.
+
 ## [3.9.7] – 2027-01-02
 
 ### Added – New language: Norwegian Bokmål

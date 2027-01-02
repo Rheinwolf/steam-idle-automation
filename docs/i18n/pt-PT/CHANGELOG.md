@@ -8,6 +8,13 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [3.9.9] – 2027-01-02
+
+### Corrigido – Só uma Atividade em direto por PC no iPhone
+- **Um cartão em vez de dois:** o iOS termina uma Atividade em direto ao fim de oito horas, mas deixa-a no ecrã bloqueado até mais quatro. A app iniciava uma nova sem retirar a antiga, e um cartão parado ficava ao lado do atual. Agora a antiga sai assim que a nova chega, e também os restos de versões anteriores.
+- **Nada diz que está a correr depois de parar:** se o PC entretanto parou, o cartão parado também desaparece. O Android não foi afetado.
+- **Android, sem falhas logo após o emparelhamento:** em casos raros a app fechava-se sozinha nesse momento, porque a sua notificação permanente era iniciada e parada depressa demais. Agora só é parada quando já está mesmo lá.
+
 ## [3.9.7] – 2027-01-02
 
 ### Novo – Novo idioma: norueguês bokmål
