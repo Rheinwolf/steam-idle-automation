@@ -8,6 +8,12 @@ Co se týká aplikace pro PC i aplikace v telefonu společně, stojí tady **jed
 - 📱 [Aplikace v telefonu](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – druhý program pro PC, skončil verzí v2.2.8
 
+## [4.0.9] – 2027-01-02
+
+### Přidáno – Nový jazyk: slovenština
+- **Kompletní od prvního dne:** program pro počítač, oba instalátory, obě aplikace pro telefon i s hlasovými příkazy, rozšíření prohlížeče, zásuvné moduly, úvodní stránka, wiki a všechny starší seznamy změn. Jazyků je teď celkem 36.
+- **Steam tímto jazykem nemluví:** texty, které přicházejí přímo ze Steamu, zůstávají v angličtině.
+
 ## [4.0.8] – 2027-01-02
 
 ### Přidáno – Nový jazyk: chorvatština

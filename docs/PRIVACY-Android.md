@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -701,3 +701,23 @@ Spørsmål: <support@rheinwolf.net>
 - Brisanje: ukloni računalo u aplikaciji i njegovih podataka na ovom telefonu više nema. Deinstalacija aplikacije briše sve što je ovdje spremila.
 
 Pitanja: <support@rheinwolf.net>
+
+## Zásady ochrany súkromia aplikácie pre Android „SIA: Remote Control“
+
+- Nezbierame nič. Neexistuje žiadny náš server, žiadny účet, žiadna reklama ani sledovanie.
+- Aplikácia hovorí priamo s vaším vlastným PC, šifrovane, pokiaľ to na PC nevypnete. Údaje o párovaní, nastavenia a správy zostávajú v tomto telefóne, zašifrované kľúčom z Android Keystore, a do záloh sa nedostanú.
+- Fotoaparát: len na naskenovanie QR kódu vášho PC. Obrázky sa neukladajú. Miestna sieť: len na spojenie s vaším PC.
+- Hlasové príkazy: Počúva rozpoznávanie reči vášho telefónu. Táto aplikácia nemá prístup k mikrofónu: dostane len text a pošle ho vášmu PC. Podľa telefónu môže jeho rozpoznávanie reči posielať váš hlas výrobcovi, napríklad Googlu. Prepínač v aplikácii ho žiada, aby zostal v telefóne.
+- Obrázky hier prichádzajú z obrázkového servera Steamu, ktorý vidí vašu IP adresu a to, o ktorý obrázok ide. Obrázky môžete vypnúť v nastaveniach dizajnu.
+- Oznámenia sú voliteľné. Aplikácia si na ne drží vlastné spojenie s vaším PC, bez služby push od Googlu. Samostatná aplikácia ntfy je iná cesta s vlastnými pravidlami.
+- Widget na ploche sa sám pýta vášho vlastného PC na nové čísla a posledné drží v tomto telefóne zašifrované. Kto vidí vašu plochu, vidí aj ich; názov PC sa dá skryť.
+- Porovnanie s priateľmi na Steame ukazuje mená a hodiny, ktoré váš vlastný PC prečítal zo Steamu, kde ich vidí každý. Do tohto telefónu prídu len šifrovaným spojením a neukladajú sa tu. Na PC to môžete vypnúť.
+- Porovnanie achievementov ukazuje mená priateľov na Steame a to, ktoré achievementy a kedy odomkli, opäť len tak, ako to váš vlastný PC prečítal zo Steamu. Do tohto telefónu to príde len šifrovaným spojením a neukladá sa to tu. Na PC to má vlastný prepínač.
+- Váš vlastný PC dostane názov, model, verziu Androidu a dátum bezpečnostnej aktualizácie tohto telefónu a verziu aplikácie, aby ste svoje telefóny vedeli rozlíšiť.
+- Správy medzi vašimi zariadeniami sú šifrované od konca po koniec. Ak si nastavíte vlastnú schránku Cloudflare, prechádzajú ňou len zapečatené údaje; Cloudflare vidí internetové adresy, čas a veľkosť, nie obsah.
+- Zoznam zmien sa načíta z GitHubu, keď ho otvoríte. GitHub pritom vidí vašu IP adresu; o vás ani o vašom PC sa neposiela nič. Verzia z GitHubu sa tam pýta aj na najnovšiu verziu, čo sa dá vypnúť; verzia z Google Play nie. Od verzie 4.0.2 ho aplikácia načíta aj vtedy, keď vaše PC ohlási novú verziu, kvôli riadku o tom, čo je nové. Ak túto správu vypnete, nerobí to.
+- Prehľad IP adries sa Cloudflare opýta, pod akou adresou internet vidí tento telefón; nič iné sa neposiela. Váš vlastný PC dostane adresy tohto telefónu, aby ich mohol ukázať. Oboje sa tam dá vypnúť.
+- Demo používa vymyslené údaje a nič neposiela.
+- Mazanie: odstráňte PC v aplikácii a jeho údaje v tomto telefóne sú preč. Odinštalovanie aplikácie zmaže všetko, čo si tu uložila.
+
+Otázky: <support@rheinwolf.net>

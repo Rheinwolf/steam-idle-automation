@@ -54,6 +54,7 @@ MORE = {
     "fi": "Lue kaikki",
     "nb": "Les alt",
     "hr": "Pročitaj sve",
+    "sk": "Prečítajte si všetko",
 }
 MAIN = "📌 Start"
 
@@ -655,6 +656,24 @@ OTHERS = (
             "Steam Idle Automation je hobi-projekt i nema veze s tvrtkom Valve ni sa Steamom. Koristiš ga na vlastitu odgovornost.",
         ),
         "najave", "Samo velike novosti."),
+    Language(
+        "docs/i18n/sk/", "🇸🇰", "Slovenčina", "pravidlá", "pokec", "pomoc", "chyby", "nápady",
+        "Krátke a záväzné.",
+        "Každá verzia, pridaná sama a bez zvuku.",
+        "Čokoľvek okolo Steamu a aplikácie.",
+        "Jeden príspevok na otázku. Nikdy nezverejňujte kľúče API, tokeny ani heslá.",
+        "Jeden príspevok na chybu: verzia, systém, čo ste urobili, čo sa stalo.",
+        "Jeden príspevok na nápad, hlasuje sa cez 👍.",
+        "Hotovo", "Drobnosti pod kapotou.", (
+            "**1. Buďte milí.** Žiadne urážky, žiadna nenávisť, nič sexuálne.",
+            "**2. Žiadny spam, žiadna reklama,** žiadne nevyžiadané súkromné správy.",
+            "**3. Tajomstvá si nechajte pre seba.** Nikdy nezverejňujte svoj kľúč Steam API, tokeny, heslá ani QR kódy. Skôr než budete zdieľať protokol, prezrite si ho. Nikto z tímu si ich nikdy nevypýta.",
+            "**4. Žiadne cheaty, hacky, cracky ani kľúče.** Discord ich zdieľanie nedovoľuje a my tiež nie.",
+            "**5. Správne miesto:** otázky do {help}, chyby do {bugs}, želania do {ideas}, vždy jeden príspevok.",
+            "",
+            "Steam Idle Automation je koníček a nemá nič spoločné so spoločnosťou Valve ani so Steamom. Používate ho na vlastné riziko.",
+        ),
+        "oznámenia", "Len veľké novinky."),
 )
 
 

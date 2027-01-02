@@ -8,6 +8,12 @@ Det som rör datorappen och telefonappen tillsammans står här **en gång**, ny
 - 📱 [Telefonappen](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andra datorprogrammet, avslutat med v2.2.8
 
+## [4.0.9] – 2027-01-02
+
+### Tillagt – Nytt språk: slovakiska
+- **Komplett från första dagen:** datorappen, båda Setup-filerna, båda telefonapparna med sina röstkommandon, webbläsartillägget, insticksprogrammen, förstasidan, wikin och alla gamla ändringsloggar. Nu finns det 36 språk.
+- **Steam talar inte språket:** texter som kommer direkt från Steam förblir engelska med det här språket.
+
 ## [4.0.8] – 2027-01-02
 
 ### Tillagt – Nytt språk: kroatiska

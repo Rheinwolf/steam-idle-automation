@@ -18,6 +18,7 @@ Name: "pl"; MessagesFile: "compiler:Default.isl,compiler:Languages\Polish.isl"
 Name: "pt_BR"; MessagesFile: "compiler:Default.isl,compiler:Languages\BrazilianPortuguese.isl"
 Name: "pt_PT"; MessagesFile: "compiler:Default.isl,compiler:Languages\Portuguese.isl"
 Name: "ro"; MessagesFile: "compiler:Default.isl,setup_languages\ro.isl"
+Name: "sk"; MessagesFile: "compiler:Default.isl,compiler:Languages\Slovak.isl"
 Name: "fi"; MessagesFile: "compiler:Default.isl,compiler:Languages\Finnish.isl"
 Name: "sv"; MessagesFile: "compiler:Default.isl,compiler:Languages\Swedish.isl"
 Name: "vi"; MessagesFile: "compiler:Default.isl,setup_languages\vi.isl"
@@ -532,6 +533,35 @@ ro.UpdateLine=Actualizează %1 → %2
 ro.UpdateReady=Programul instalat va fi actualizat în folderul lui actual. Setările și progresul tău rămân așa cum sunt.
 ro.UpdateSame=Reinstalează %1
 ro.UpdateTasksLabel=Bifat: scurtătura de pe desktop rămâne (sau este creată). Nebifat: este eliminată.
+sk.SetupCode=sk
+sk.DesignCopied=skopírované súbory: %1
+sk.DesignCopiedOne=skopírovaný 1 súbor
+sk.Failed=%1 sa nepodarilo nainštalovať (kód %2).%n%nPodrobnosti: %3
+sk.Installing=Inštaluje sa %1 …
+sk.KeepDesktopIcon=Nechať odkaz na ploche
+sk.LanguagesHint=Ktoré jazyky má program poznať?
+sk.LanguagesMemo=Jazyky:
+sk.LanguagesText=Zaškrtnutý je jazyk vášho systému Windows. Angličtina je tu vždy. Ostatné môžete pridať neskôr v nastaveniach programu.
+sk.LanguagesTitle=Jazyky
+sk.LaunchPython=Spustiť Steam Idle Automation
+sk.MemoArch=Zostavenie pre toto PC: %1
+sk.MemoFolder=priečinok
+sk.MemoIconAdd=Odkaz na ploche: vytvorí sa
+sk.MemoIconKeep=Odkaz na ploche: zostane
+sk.MemoIconRemove=Odkaz na ploche: odstráni sa
+sk.MemoNew=nová inštalácia
+sk.MemoSame=preinštalovať %1
+sk.MemoTitle=Program:
+sk.MemoUpdate=aktualizácia %1 → %2
+sk.SiaRunningAsk=%1 práve beží.%n%nAby ho inštalátor mohol aktualizovať, musí ho najprv zatvoriť. Hry, ktoré práve idlujú, sa zastavia; vaše nastavenia a postup zostanú uložené.%n%nZatvoriť ho teraz a pokračovať?
+sk.SiaRunningCancelled=Inštalácia bola zrušená. Nič sa nezmenilo.
+sk.SiaRunningFailed=%1 sa nepodarilo zatvoriť.%n%nZatvorte ho, prosím, sami a spustite inštalátor znova.
+sk.UpdateCaption=Aktualizácia
+sk.UpdateFolder=Priečinok:
+sk.UpdateLine=Aktualizácia %1 → %2
+sk.UpdateReady=Nainštalovaný program sa aktualizuje vo svojom súčasnom priečinku. Vaše nastavenia a postup zostanú, ako sú.
+sk.UpdateSame=Preinštalovať %1
+sk.UpdateTasksLabel=Zaškrtnuté: odkaz na ploche zostane (alebo sa vytvorí). Nezaškrtnuté: odstráni sa.
 fi.SetupCode=fi
 fi.DesignCopied=%1 tiedostoa kopioitu
 fi.DesignCopiedOne=1 tiedosto kopioitu

@@ -9,7 +9,7 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 |---|---|---|
 | `api_key` | prázdné | Klíč Steam Web API (volitelný, 32 znaků) |
 | `steam_id` | automaticky | vaše 17místné SteamID64 |
-| `language` | automaticky | jazyk programu: prázdné = jazyk systému (jinak angličtina), nebo jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr`; začne platit po restartu (1.4.0) |
+| `language` | automaticky | jazyk programu: prázdné = jazyk systému (jinak angličtina), nebo jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk`; začne platit po restartu (1.4.0) |
 | `language_autofetch` | zapnuto | Chybějící jazyky načítat automaticky. Vybraný jazyk, jazyk, který je po aktualizaci zastaralý, a jazyk telefonu, který se ptá. Bez toho jen tehdy, když to řeknete. (3.6.0) |
 | `setup_show` | `first` | Zobrazit průvodce nastavením: `first` (Jen poprvé), `always` (Při každém spuštění), `never` (Nikdy). Projde krok za krokem nejdůležitější nastavení. Po startu s počítačem nebo po aktualizaci se sám nikdy neotevře. (2.9.1) |
 | `steam_path` | automaticky | Složka Steamu |

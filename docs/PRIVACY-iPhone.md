@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -526,3 +526,18 @@ Spørsmål: <support@rheinwolf.net>
 - Demo koristi izmišljene podatke i ne šalje ništa.
 
 Pitanja: <support@rheinwolf.net>
+
+## Zásady ochrany súkromia aplikácie pre iPhone „SIA: Remote Control“
+
+- Nezbierame nič. Neexistuje žiadny náš server, žiadny účet, žiadna reklama ani sledovanie.
+- Aplikácia hovorí priamo s vaším vlastným PC. Údaje o párovaní a nastavenia zostávajú v Kľúčenke vášho iPhonu a zmiznú, keď PC v aplikácii odstránite.
+- Fotoaparát: len na naskenovanie QR kódu vášho PC. Obrázky sa neukladajú. Miestna sieť: len na spojenie s vaším PC.
+- Hlasové príkazy: Rozpoznávanie reči od Apple mení váš hlas na text, v iPhone alebo u Apple. Táto aplikácia si neukladá žiadnu nahrávku a vášmu PC posiela len text.
+- Obrázky hier prichádzajú z obrázkového servera Steamu, ktorý vidí vašu IP adresu a to, o ktorý obrázok ide. Obrázky môžete vypnúť v nastaveniach dizajnu.
+- Widgety a živá aktivita držia posledný stav a malé obrázky hier len v tomto iPhone, kým aplikáciu nezmažete. Widget sa sám pýta vášho vlastného PC na nové čísla. Na to mu aplikácia odovzdá údaje o párovaní cez chránenú Kľúčenku tohto iPhonu.
+- Oznámenia sú voliteľné. Aplikácia sa na novinky pýta vášho PC sama. Len ak do vlastnej schránky Cloudflare vložíte kľúč Apple push, schránka si uchová adresu push tohto iPhonu a Apple doručí krátku všeobecnú správu; názvy hier v nej nie sú. Samostatná aplikácia ntfy je iná cesta s vlastnými pravidlami.
+- Zoznam zmien sa načíta z GitHubu, keď ho otvoríte. GitHub pritom vidí vašu IP adresu; o vás ani o vašom PC sa neposiela nič. Ak ste aplikáciu nainštalovali z počítača, pri otvorení nastavení sa GitHubu pýta aj na najnovšiu verziu; to sa dá vypnúť. Od verzie 4.0.2 ho aplikácia načíta aj vtedy, keď vaše PC ohlási novú verziu, kvôli riadku o tom, čo je nové. Ak túto správu vypnete, nerobí to.
+- Prehľad IP adries sa Cloudflare opýta, pod akou adresou internet vidí tento iPhone; nič iné sa neposiela. Váš vlastný PC dostane adresy tohto iPhonu, aby ich mohol ukázať. Oboje sa tam dá vypnúť.
+- Demo používa vymyslené údaje a nič neposiela.
+
+Otázky: <support@rheinwolf.net>
