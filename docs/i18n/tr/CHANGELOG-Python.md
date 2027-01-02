@@ -4,6 +4,13 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.0.5] – 2027-01-02
+
+### Düzeltildi – Program artık donmuyor
+- **Kilitlenme bitti:** v4.0.0’dan beri canlı düğüm ile oyun resimlerinin yüklenmesi sonsuza kadar birbirini bekleyebiliyordu. Pencere donuyor, işlemci %100’e yakın çalışıyor ve telefon uygulaması bilgisayarı çevrimdışı sanıyordu. Artık hiçbiri diğerini beklemiyor.
+- **Düğümü bu yüzden mi kapattınız?** Yeniden açabilirsiniz.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

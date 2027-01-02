@@ -4,6 +4,13 @@
 
 Phiên bản nào không có ở đây thì không chứa thay đổi nào cho chương trình này.
 
+## [4.0.5] – 2027-01-02
+
+### Đã sửa – Chương trình không còn bị treo
+- **Không còn đứng hình:** từ v4.0.0, nút thắt sống động và việc tải hình ảnh game có thể chờ nhau mãi mãi. Cửa sổ bị treo, bộ xử lý chạy gần 100 %, và ứng dụng điện thoại tưởng PC đang ngoại tuyến. Giờ không bên nào phải chờ bên nào.
+- **Đã tắt nút thắt vì chuyện này?** Bạn có thể bật lại.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).

@@ -15,7 +15,7 @@ from collections import OrderedDict, deque
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional, Union
 
-from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QObject, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QObject, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QImage, QImageReader, QPixmap
 
 from .. import config as cfg, pictures as gp, store_pictures as sp
@@ -25,19 +25,21 @@ RATIO = 460 / 215
 
 
 def read_picture(source: Union[Path, bytes], size: QSize) -> QImage:
-    """The picture filling ``size``; a null image when the file is damaged. Works in any thread."""
+    """The picture filling ``size``; a null image when the file is damaged. Works in any thread.
+
+    Never hand Qt a ``QBuffer`` or ``QFile`` made in Python here (v4.0.5). Qt asks its picture formats one thread at
+    a time, and for every byte of such a device it needs Python. If the window holds Python meanwhile and waits for
+    its own turn with a picture, both wait for ever.
+    """
     if isinstance(source, bytes):
-        room = QByteArray(source)                    # both live until the picture is read
-        device = QBuffer(room)
-        device.open(QIODevice.OpenModeFlag.ReadOnly)
-        reader = QImageReader(device)
+        image = QImage.fromData(source)
     else:
         reader = QImageReader(str(source))
-    reader.setDecideFormatFromContent(True)          # SteamGridDB also has PNG, the name always ends in .jpg
-    full = reader.size()
-    if full.isValid():                               # JPEG can leave out what is not needed: many times faster
-        reader.setScaledSize(full.scaled(size * 2, Qt.AspectRatioMode.KeepAspectRatioByExpanding).boundedTo(full))
-    image = reader.read()
+        reader.setDecideFormatFromContent(True)      # SteamGridDB also has PNG, the name always ends in .jpg
+        full = reader.size()
+        if full.isValid():                           # JPEG can leave out what is not needed: many times faster
+            reader.setScaledSize(full.scaled(size * 2, Qt.AspectRatioMode.KeepAspectRatioByExpanding).boundedTo(full))
+        image = reader.read()
     if image.isNull():
         return image
     image = image.scaled(size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)

@@ -412,3 +412,4 @@ Każda wersja i to, co przyniosła. Szczegóły są w [dzienniku zmian](CHANGELO
 | 4.0.2 | Aplikacja na telefon powiadamia o nowych wersjach | ✅ |
 | 4.0.3 | Obrót telefonu niczego już nie gubi | ✅ |
 | 4.0.4 | 404: nie znaleziono nowości | ✅ |
+| 4.0.5 | Program już się nie zawiesza | ✅ |

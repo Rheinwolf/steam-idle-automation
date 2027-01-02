@@ -42,8 +42,8 @@ class TurnTest {
     @After fun gone() { Store.pretend(null) }
 
     private fun stays(change: Configuration.() -> Unit) {
+        Texts.load(RuntimeEnvironment.getApplication(), Locale.GERMAN) // before the page: what is drawn once keeps its language
         val made = Robolectric.buildActivity(MainActivity::class.java).setup()
-        Texts.load(made.get(), Locale.GERMAN)
         rule.waitUntil(20_000) { rule.onAllNodes(hasText(t("add_pc"))).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText(t("add_pc")).performClick()
         rule.onNode(hasSetTextAction() and hasText(t("pair_host"))).performTextInput("192.168.178.20")

@@ -412,3 +412,4 @@ Minden verzió, és amit hozott. A részletek a [változásnaplóban](CHANGELOG.
 | 4.0.2 | A mobilalkalmazás jelzi az új verziókat | ✅ |
 | 4.0.3 | A telefon elforgatásakor többé semmi sem vész el | ✅ |
 | 4.0.4 | 404: az újdonságok nem találhatók | ✅ |
+| 4.0.5 | A program már nem fagy le | ✅ |

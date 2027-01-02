@@ -4,6 +4,13 @@
 
 A version that is missing here contains no changes to this program.
 
+## [4.0.5] – 2027-01-02
+
+### Fixed – The program no longer freezes
+- **No more standstill:** since v4.0.0 the living knot and the loading of game pictures could wait for each other for ever. The window froze, the processor ran close to 100 %, and the phone app called the PC offline. Now neither waits for the other.
+- **Knot switched off because of this?** You can switch it on again.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 No individual changes – see the [shared change log](../CHANGELOG.md).

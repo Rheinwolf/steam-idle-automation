@@ -4,6 +4,13 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.5] – 2027-01-02
+
+### Naprawiono – Program już się nie zawiesza
+- **Koniec zastoju:** od wersji 4.0.0 żywy węzeł i wczytywanie obrazków gier mogły czekać na siebie bez końca. Okno się zawieszało, procesor pracował prawie na 100 %, a aplikacja na telefon uznawała komputer za offline. Teraz żadne nie czeka na drugie.
+- **Węzeł wyłączony z tego powodu?** Możesz go znowu włączyć.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

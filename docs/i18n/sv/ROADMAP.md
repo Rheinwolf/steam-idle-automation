@@ -412,3 +412,4 @@ Varje version med det den förde med sig. Detaljerna står i [ändringsloggen](C
 | 4.0.2 | Mobilappen berättar om nya versioner | ✅ |
 | 4.0.3 | Inget försvinner längre när du vrider telefonen | ✅ |
 | 4.0.4 | 404: nyheterna hittades inte | ✅ |
+| 4.0.5 | Programmet hänger sig inte längre | ✅ |

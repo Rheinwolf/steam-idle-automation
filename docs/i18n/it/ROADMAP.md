@@ -412,3 +412,4 @@ Ogni versione con quello che ha portato. I dettagli sono nel [registro delle mod
 | 4.0.2 | L’app per il telefono segnala le nuove versioni | ✅ |
 | 4.0.3 | Girando il telefono non si perde più nulla | ✅ |
 | 4.0.4 | 404: novità non trovate | ✅ |
+| 4.0.5 | Il programma non si blocca più | ✅ |

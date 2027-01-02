@@ -412,3 +412,4 @@ Cada versão com o que ela trouxe. Os detalhes estão no [registo de alteraçõe
 | 4.0.2 | A app do telemóvel avisa sobre novas versões | ✅ |
 | 4.0.3 | Rodar o telemóvel já não apaga nada | ✅ |
 | 4.0.4 | 404: novidades não encontradas | ✅ |
+| 4.0.5 | O programa já não bloqueia | ✅ |

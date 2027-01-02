@@ -412,3 +412,4 @@ Jokainen versio ja mitä se toi. Yksityiskohdat ovat [muutoslokissa](CHANGELOG.m
 | 4.0.2 | Puhelinsovellus kertoo uusista versioista | ✅ |
 | 4.0.3 | Puhelimen kääntäminen ei enää hävitä mitään | ✅ |
 | 4.0.4 | 404: uutuuksia ei löytynyt | ✅ |
+| 4.0.5 | Ohjelma ei enää jäädy | ✅ |

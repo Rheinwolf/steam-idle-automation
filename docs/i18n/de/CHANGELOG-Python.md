@@ -4,6 +4,13 @@
 
 Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [4.0.5] – 2027-01-02
+
+### Behoben – Das Programm friert nicht mehr ein
+- **Kein Stillstand mehr:** Seit v4.0.0 konnten der lebendige Knoten und das Laden der Spielbilder ewig aufeinander warten, wie zwei Leute an der Tür: „Nach Ihnen.“ Das Fenster fror ein, der Prozessor lief auf fast 100 %, und die Handy-App hielt den PC für offline. Jetzt wartet keiner mehr auf den anderen.
+- **Knoten deswegen ausgeschaltet?** Du kannst ihn wieder einschalten.
+- **Tests:** +2 (`tests/test_picture_standstill.py`)
+
 ## [4.0.4] – 2027-01-02
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
