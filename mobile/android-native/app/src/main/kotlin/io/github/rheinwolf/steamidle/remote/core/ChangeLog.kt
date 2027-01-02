@@ -86,6 +86,16 @@ object ChangeLogs {
         }
     }
 
+    /** What a version brings, in one line: its headings without the "Added –" in front, else the first thing that stands there. */
+    fun gist(text: String): String {
+        fun plain(line: MdLine) = line.spans.joinToString("") { it.first }.trim()
+        val all = lines(tidy(text))
+        val heads = all.filter { it.kind == "h3" }.map { plain(it).substringAfter(" – ", "").trim() }.filter(String::isNotEmpty)
+        val one = if (heads.isNotEmpty()) heads.joinToString(" · ") else all.firstOrNull { it.kind == "li" || it.kind == "p" }?.let(::plain).orEmpty()
+        return if (one.length <= GIST) one else one.take(GIST - 1).trimEnd() + "…"
+    }
+    private const val GIST = 160
+
     fun lines(text: String): List<MdLine> = text.lines().map { raw -> raw.replace(link) { it.groupValues[1] }.trimEnd() }.filter { it.isNotBlank() }.map { line ->
         val h = heading.find(line); val li = item.find(line)
         val body = h?.groupValues?.get(2) ?: li?.groupValues?.get(1) ?: line.trim()

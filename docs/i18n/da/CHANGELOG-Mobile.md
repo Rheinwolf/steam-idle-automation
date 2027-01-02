@@ -4,6 +4,12 @@
 
 Telefonappen deler versionsnummer med pc-programmerne og bygges på ny til hver udgivelse. En version, der mangler her, indeholder ingen ændringer af appen.
 
+## [4.0.2] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
+- **Test:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Tilføjet – Køb manglende kort: gør påbegyndte sæt færdige, og se, hvad det giver til dit Steam-niveau

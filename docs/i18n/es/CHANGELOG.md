@@ -8,6 +8,14 @@ Lo que afecta a la vez a la aplicación de escritorio y a la aplicación móvil 
 - 📱 [Aplicación móvil](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa de escritorio, terminado con la v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Nuevo – La app del móvil avisa de versiones nuevas
+- **Tu móvil te avisa cuando sale una versión nueva:** el aviso nombra la versión y dice en una línea qué hay de nuevo, en el idioma de la app. Al tocarlo se abre la lista de novedades.
+- **Sin otra avalancha:** la primera versión se avisa al momento y todo lo que llega en las seis horas siguientes viene junto en un solo aviso. También puede ser una vez al día, cada una por separado o nada.
+- **Android y iPhone:** las dos apps saben hacerlo. Sin el push de Apple, iOS decide cuándo puede mirar un iPhone, así que allí el aviso puede llegar horas más tarde. La app lo dice junto al interruptor.
+- **Tu PC encuentra la versión:** la aplicación de escritorio la comunica en cuanto los archivos están listos, aunque acabe de actualizarse. Para eso su búsqueda de actualizaciones tiene que estar activada.
+
 ## [4.0.0] – 2027-01-02
 
 ### Nuevo – Icono nuevo

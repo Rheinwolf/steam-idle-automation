@@ -455,6 +455,13 @@ Roue dentée dans l'application : **Écran de démarrage** – automatique (dire
 - **Bouton de test :** Sur le PC et dans l'application mobile. L'application ntfy reste un autre moyen, mais n'est plus nécessaire.
 - **Si vous utilisez la boîte aux lettres :** Configurez-la une fois de plus sur le PC, et les messages arrivent tout de suite en déplacement aussi. Les téléphones restent associés.
 
+**L’app mobile signale les nouvelles versions (4.0.2)**
+
+- **Votre téléphone vous prévient quand une nouvelle version est là :** la notification nomme la version et dit en une ligne ce qui est nouveau, dans la langue de l’app. Touchez-la pour ouvrir la liste des nouveautés.
+- **Pas de nouvelle avalanche :** la première version est annoncée aussitôt, tout ce qui suit dans les six heures arrive en une seule notification. Une fois par jour ou chacune séparément, c’est possible aussi, ou pas du tout.
+- **Android et iPhone :** les deux apps savent le faire. Sans le push d’Apple, c’est iOS qui décide quand un iPhone peut regarder, et la notification peut y arriver des heures plus tard. L’app le dit à côté de l’interrupteur.
+- **C’est votre PC qui trouve la version :** l’application de bureau la transmet dès que les fichiers sont prêts, même si elle vient de se mettre à jour. Sa recherche de mises à jour doit être activée.
+
 **Notifications : un message au lieu de 29, et des réglages mieux rangés (2.9.6)**
 
 - **Un message au lieu de 29 :** les nouveaux packs gratuits et les jeux terminés sont regroupés et arrivent ensemble, par exemple « 29 nouveaux packs gratuits 💸 », avec les premiers noms en dessous. Les packs que le programme ajoute tout seul dès leur apparition sont désormais comptés aussi.

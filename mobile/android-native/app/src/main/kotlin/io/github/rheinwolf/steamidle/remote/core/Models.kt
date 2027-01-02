@@ -28,9 +28,9 @@ data class PushInfo(val enabled: Boolean, val topic: String, val server: String,
     )
 }
 
-/** One by one or combined: the PC (v2.9.6+) collects for all its phones. */
-data class WhenTo(val way: String, val quiet: Int, val most: Int, val every: Int, val hour: Int) {
-    constructor(j: JSONObject) : this(j.text("way"), j.optInt("quiet_minutes", 5), j.optInt("max_minutes", 60), j.optInt("every_minutes", 60), j.optInt("hour", 18))
+/** One by one or combined: the PC (v2.9.6+) collects for all its phones. [versions]: the same for new versions of the program, empty = an older PC (v4.0.2). */
+data class WhenTo(val way: String, val quiet: Int, val most: Int, val every: Int, val hour: Int, val versions: String = "", val versionHours: Int = 6, val versionHour: Int = 18) {
+    constructor(j: JSONObject) : this(j.text("way"), j.optInt("quiet_minutes", 5), j.optInt("max_minutes", 60), j.optInt("every_minutes", 60), j.optInt("hour", 18), j.text("ver_way"), j.optInt("ver_hours", 6), j.optInt("ver_hour", 18))
 }
 
 /** The Steam sign-in the PC hands to this phone. [url] is empty until Steam has answered; [screen] = the PC shows the code itself (v3.7.3). */
@@ -42,11 +42,11 @@ data class LoginInfo(val state: String = "idle", val url: String = "", val devic
     private companion object { val steam = Regex("^https://s\\.team/q/\\d{1,4}/\\d{1,20}$") } // only ever Steam's own sign-in
 }
 
-data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0, val names: List<String> = emptyList(), val test: Boolean = false) {
+data class RemoteEvent(val seq: Int, val kind: String, val appid: Int = 0, val name: String = "", val text: String = "", val count: Int = 0, val names: List<String> = emptyList(), val test: Boolean = false, val single: Boolean = false) {
     constructor(j: JSONObject) : this(
         j.optInt("seq"), j.text("kind"), j.optInt("appid"), j.text("name"), j.text("text"), j.optInt("count"),
         j.optJSONArray("names")?.let { a -> List(a.length()) { a.optString(it) }.filter(String::isNotEmpty) }.orEmpty(), // PC v2.9.6+
-        j.optBoolean("test"),
+        j.optBoolean("test"), j.optBoolean("single"),
     )
 }
 

@@ -1144,6 +1144,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Rien de nouveau depuis (minutes) / Mais attendre au plus (minutes) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Intervalle (minutes) / À quelle heure (0–23) |
 | `nb_names` | 5 | Nombre de paquets ou de jeux à nommer (0 = seulement le nombre) |
+| `nb_ver_way` (4.0.2) | `pace` | Nouvelles versions de ce programme: `pace` = La première tout de suite, les suivantes regroupées (recommandé), `daily` = Groupé, une fois par jour, `each` = Tout de suite, chacun séparément (beaucoup de messages) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Message suivant au plus tôt après (heures) / À quelle heure (0–23) |
 | `push_enabled` (1.8.8) | désactivé | Envoyer des messages au téléphone |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Ce qui est signalé: `game` = Un jeu a atteint son objectif, `finished` = Tout est terminé, `stopped` = Arrêté alors qu'il reste du travail, `standby` = En attente de nouveaux jeux, `free` = Nouveaux paquets gratuits ajoutés, `notice` = Événements Steam (soldes, autocollants, dates), `offline` = Alarme : le PC n'est plus joignable, `started` = Quelque chose a démarré |
 | `push_topic` | – | Canal privé (à garder secret comme un mot de passe) |

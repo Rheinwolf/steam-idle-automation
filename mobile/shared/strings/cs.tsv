@@ -113,6 +113,13 @@ nt_stopped	Zastaveno, i když ještě něco zbývá
 nt_standby	Čeká na nové hry
 nt_started	Něco se spustilo
 nt_news	Další novinky z PC: události Steamu, ceny, výpadky internetu …
+nt_version	Nové verze tohoto programu
+nt_version_hint	Váš počítač hledá nové verze a dá tady vědět, jakmile je některá hotová, s jednou větou o tom, co je nového. Klepnutí otevře změny. Když jich je za den hodně, dostanete i tak jen pár zpráv.
+nt_version_ios	Na iPhonu může přijít později, někdy až po hodinách: o tom, kdy se aplikace smí podívat, rozhoduje iOS.
+nt_ver_pace	První hned, další dohromady (doporučeno)
+nt_ver_hours	Další zpráva nejdříve za (hodiny)
+vn_many	Nové verze: %1$d, nejnovější je v%2$s
+vn_tap	Klepnutím zobrazíte, co je nového.
 nt_when_hint	Pro nové balíčky zdarma a dokončené hry. Souhrnně znamená jednu zprávu, například „Je tu 29 nových balíčků zdarma 💸“. Platí pro všechny telefony tohoto PC; všechny ostatní novinky přicházejí hned.
 nt_other_android	Na Androidu to nepotřebujete: tato aplikace vám všechno řekne sama. ntfy je jen pro ty, kdo chtějí zprávy bez této aplikace.
 nt_other_ios	Potřeba jen na iPhonu, pokud mají zprávy dorazit hned: iOS nechá tuto aplikaci podívat se jen občas.

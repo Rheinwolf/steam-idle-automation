@@ -4,6 +4,12 @@
 
 Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [4.0.2] – 2027-01-02
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Nieuw – Ontbrekende kaarten kopen: begonnen sets afmaken en zien wat dat voor je Steam-level doet

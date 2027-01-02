@@ -4,6 +4,12 @@
 
 En version, der mangler her, indeholder ingen ændringer i dette program.
 
+## [4.0.2] – 2027-01-02
+
+Ingen særskilte ændringer – se den [fælles ændringslog](CHANGELOG.md).
+
+- **Test:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Tilføjet – Køb manglende kort: gør påbegyndte sæt færdige, og se, hvad det giver til dit Steam-niveau

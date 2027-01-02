@@ -1144,6 +1144,8 @@ Na široké obrazovce ukazuje stránka Nastavení své skupiny až ve třech slo
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nic nového po dobu (minut) / Ale nečekat déle než (minut) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Interval (minuty) / V kolik hodin (0–23) |
 | `nb_names` | 5 | Jmenovat tolik balíčků nebo her (0 = jen počet) |
+| `nb_ver_way` (4.0.2) | `pace` | Nové verze tohoto programu: `pace` = První hned, další dohromady (doporučeno), `daily` = Souhrnně, jednou denně, `each` = Hned, každá zvlášť (hodně zpráv) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Další zpráva nejdříve za (hodiny) / V kolik hodin (0–23) |
 | `push_enabled` (1.8.8) | vypnuto | Posílat zprávy do telefonu |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Co hlásit: `game` = Hra dosáhla cíle, `finished` = Všechno hotové, `stopped` = Zastaveno, i když ještě něco zbývá, `standby` = Čeká na nové hry, `free` = Přidány nové balíčky zdarma, `notice` = Události Steamu (slevy, samolepky, termíny), `offline` = Alarm: PC už není dosažitelné, `started` = Něco se spustilo |
 | `push_topic` | – | Soukromý kanál (držte ho v tajnosti jako heslo) |

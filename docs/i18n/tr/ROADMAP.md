@@ -409,3 +409,4 @@ Her sürüm ve getirdikleri. Ayrıntılar [değişiklik günlüğünde](CHANGELO
 | 3.9.9 | iPhone’da bilgisayar başına yalnızca bir Canlı Etkinlik | ✅ |
 | 4.0.0 | Genel bakışta canlı bir düğüm ve yeni uygulama simgesi | ✅ |
 | 4.0.1 | Eksik kartları satın al: başlanmış setleri tamamlayın ve bunun Steam seviyenize ne kattığını görün | ✅ |
+| 4.0.2 | Telefon uygulaması yeni sürümleri bildiriyor | ✅ |

@@ -455,6 +455,13 @@ Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca bi
 - **Test düğmesi:** PC'de ve telefon uygulamasında. ntfy uygulaması başka bir yol olarak kalır, ama artık gerekli değildir.
 - **Posta kutusunu kullanıyorsanız:** PC'de bir kez daha kurun; bildirimler dışarıda da anında gelir. Telefonlar eşleşmiş kalır.
 
+**Telefon uygulaması yeni sürümleri bildiriyor (4.0.2)**
+
+- **Yeni bir sürüm çıktığında telefonunuz haber verir:** bildirim sürümü belirtir ve neyin yeni olduğunu uygulamanın dilinde tek satırda söyler. Dokununca değişiklik listesi açılır.
+- **Yeni bir bildirim seli yok:** ilk sürüm hemen bildirilir, sonraki altı saat içinde gelen her şey tek bir bildirimde toplanır. Günde bir kez, her biri ayrı ayrı ya da hiç de olabilir.
+- **Android ve iPhone:** iki uygulama da bunu yapar. Apple'ın push hizmeti olmadan bir iPhone'un ne zaman bakabileceğine iOS karar verir, bu yüzden bildirim orada saatler sonra gelebilir. Uygulama bunu anahtarın yanında söyler.
+- **Sürümü bilgisayarınız bulur:** masaüstü uygulaması, kendisi az önce güncellenmiş olsa bile, dosyalar hazır olur olmaz sürümü iletir. Bunun için orada güncelleme aramasının açık olması gerekir.
+
 **Bildirimler: 29 yerine tek ileti ve daha derli toplu ayarlar (2.9.6)**
 
 - **29 yerine tek ileti:** yeni ücretsiz paketler ve biten oyunlar toplanır ve birlikte gelir; örneğin “29 yeni ücretsiz paket 💸”, altında da ilk adlar. Programın ortaya çıkar çıkmaz kendiliğinden eklediği paketler artık sayılıyor.

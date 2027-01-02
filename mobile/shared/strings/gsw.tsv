@@ -113,6 +113,13 @@ nt_stopped	Gstoppt, obwohl no öppis übrig isch
 nt_standby	Wartet uf neui Spiel
 nt_started	Öppis isch gstartet worde
 nt_news	Susch no öppis vom PC: Steam-Events, Priis, Internet-Usfäll …
+nt_version	Neui Versione vo dem Programm
+nt_version_hint	Din PC luegt nach neue Versione und seit da Bscheid, sobald eini fertig isch, mit eme Satz, was neu isch. Eimal tippe macht d Neuerige uf. Git's amene Tag vill, chunsch trotzdem nur es paar Mäldige über.
+nt_version_ios	Uf em iPhone cha si spöter cho, mängisch erscht nach Stunde: iOS entscheidet, wänn die App dörf go luege.
+nt_ver_pace	Die erscht sofort, die nächschte gsammlet (empfohle)
+nt_ver_hours	Nächschti Mäldig früehschtens nach (Stunde)
+vn_many	%1$d neui Versione, die neuscht isch v%2$s
+vn_tap	Tippe, zum gseh, was neu isch.
 nt_when_hint	Für neui Gratis-Pakete und fertigi Spiel. Bündlet heisst: ei Mäldig, zum Biispil „29 neui Gratis-Pakete sind da 💸“. Gilt für alli Handys a dem PC; alles andere chunnt sofort.
 nt_other_android	Uf Android bruuchsch das nöd: Die App mäldet alles sälber. ntfy isch nume für alli, wo d Mäldige ohni die App wänd.
 nt_other_ios	Uf em iPhone nume nötig, wänn Mäldige sofort choo müend: iOS laat die App nume ab und zue naaluege.

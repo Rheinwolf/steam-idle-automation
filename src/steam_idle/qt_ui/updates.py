@@ -169,6 +169,7 @@ class Updates(VersionBack, QObject):
             if manual:
                 tell(self.win, self.t("update_failed", error=str(seen)), error=True, title=self.t("update_title"))
             return
+        self.win.live.engine.version_news.found(seen.releases)
         newest = seen.offer or seen.building
         changelog.keep_in_background(self.win.settings, newest.version if newest else __version__,
                                      self.t.language, cfg.CACHE_DIR)

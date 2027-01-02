@@ -8,6 +8,14 @@ Masaüstü uygulamasını ve telefon uygulamasını birlikte ilgilendiren şeyle
 - 📱 [Telefon uygulaması](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – ikinci masaüstü programı, v2.2.8 ile sona erdi
 
+## [4.0.2] – 2027-01-02
+
+### Yeni – Telefon uygulaması yeni sürümleri bildiriyor
+- **Yeni bir sürüm çıktığında telefonunuz haber verir:** bildirim sürümü belirtir ve neyin yeni olduğunu uygulamanın dilinde tek satırda söyler. Dokununca değişiklik listesi açılır.
+- **Yeni bir bildirim seli yok:** ilk sürüm hemen bildirilir, sonraki altı saat içinde gelen her şey tek bir bildirimde toplanır. Günde bir kez, her biri ayrı ayrı ya da hiç de olabilir.
+- **Android ve iPhone:** iki uygulama da bunu yapar. Apple'ın push hizmeti olmadan bir iPhone'un ne zaman bakabileceğine iOS karar verir, bu yüzden bildirim orada saatler sonra gelebilir. Uygulama bunu anahtarın yanında söyler.
+- **Sürümü bilgisayarınız bulur:** masaüstü uygulaması, kendisi az önce güncellenmiş olsa bile, dosyalar hazır olur olmaz sürümü iletir. Bunun için orada güncelleme aramasının açık olması gerekir.
+
 ## [4.0.0] – 2027-01-02
 
 ### Yeni – Yeni uygulama simgesi

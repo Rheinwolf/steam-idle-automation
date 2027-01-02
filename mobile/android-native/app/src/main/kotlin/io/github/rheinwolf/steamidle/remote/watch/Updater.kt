@@ -205,7 +205,7 @@ object Updater {
         val known = b.notes.update != null && System.currentTimeMillis() - b.notes.checked < TimeUnit.MINUTES.toMillis(30)
         if (!known && !look(b) && b.notes.update == null) return null
         val u = b.notes.update?.takeIf { it.version != p.updateSkip && it.version != b.notes.failed } ?: return null
-        if (p.updateMode == "tell") { tell(context, b, u, t("upd_new", u.version)); return null }
+        if (p.updateMode == "tell") { if (!Store.of(context).told(u.version)) tell(context, b, u, t("upd_new", u.version)); return null } // the PC was faster
         if (!b.ready) {
             if (p.updateWifi && context.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered) { tell(context, b, u, t("upd_new", u.version)); return Wait(wifi = true) }
             if (!load(context, b)) return null

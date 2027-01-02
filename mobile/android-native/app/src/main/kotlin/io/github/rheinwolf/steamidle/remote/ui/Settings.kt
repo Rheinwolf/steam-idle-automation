@@ -287,6 +287,7 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
         switch(t("nt_standby"), p.notifyStandby) { put(p.copy(notifyStandby = it)) }
         switch(t("nt_started"), p.notifyStarted) { put(p.copy(notifyStarted = it)) }
         switch(t("nt_news"), p.notifyNews) { put(p.copy(notifyNews = it)) }
+        switch(t("nt_version"), p.notifyVersion, t("nt_version_hint")) { put(p.copy(notifyVersion = it)) }
         switch(t("offline_alarm_text"), pc.offlineAlarm) { on -> m.edit { it.copy(offlineAlarm = on) } }
         if (pc.offlineAlarm) choice(t("offline_after"), pc.offlineMinutes, minutes(listOf(15, 30, 60, 120, 240))) { n -> m.edit { it.copy(offlineMinutes = n) } }
     }
@@ -301,6 +302,10 @@ private fun Notify(m: AppModel, pc: Pc) = Column(verticalArrangement = Arrangeme
         if (at.way == "every") choice(t("nt_every"), at.every, minutes(listOf(15, 30, 60, 120, 240, 480))) { say("every_minutes", it) }
         if (at.way == "daily") choice(t("nt_hour"), at.hour, (0..23).map { it to "%d:00".format(it) }) { say("hour", it) }
         note(t("nt_when_hint"))
+        if (at.versions.isEmpty() || !p.notifyVersion) return@Rows
+        choice(t("nt_version"), at.versions, listOf("pace" to t("nt_ver_pace"), "daily" to t("nt_way_daily"), "each" to t("nt_way_each"))) { say("ver_way", it) }
+        if (at.versions == "pace") choice(t("nt_ver_hours"), at.versionHours, listOf(1, 3, 6, 12, 24, 48).map { it to t("hours", it) }) { say("ver_hours", it) }
+        if (at.versions == "daily") choice(t("nt_hour"), at.versionHour, (0..23).map { it to "%d:00".format(it) }) { say("ver_hour", it) }
     }
     Rows {
         row(t("ios_advanced"), end = if (more) R.drawable.ic_expand_less else R.drawable.ic_expand_more) { more = !more }

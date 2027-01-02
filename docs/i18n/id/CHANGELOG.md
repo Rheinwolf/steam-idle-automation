@@ -8,6 +8,14 @@ Apa yang menyangkut aplikasi desktop dan aplikasi HP sekaligus ada di sini **sat
 - 📱 [Aplikasi HP](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – program desktop kedua, berakhir dengan v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Ditambahkan – Aplikasi ponsel memberi tahu versi baru
+- **Ponselmu memberi tahu saat ada versi baru:** notifikasi menyebut versinya dan dalam satu baris mengatakan apa yang baru, dalam bahasa aplikasi. Ketuk untuk membuka catatan perubahan.
+- **Tidak ada banjir baru:** versi pertama langsung diberitahukan, semua yang menyusul dalam enam jam datang bersama dalam satu notifikasi. Sekali sehari, satu per satu, atau tidak sama sekali juga bisa.
+- **Android dan iPhone:** kedua aplikasi bisa melakukannya. Tanpa push dari Apple, iOS yang menentukan kapan iPhone boleh memeriksa, jadi di sana notifikasi bisa terlambat berjam-jam. Aplikasi mengatakannya di samping sakelar.
+- **PC-mu yang menemukan versinya:** aplikasi desktop meneruskannya begitu berkasnya siap, walaupun baru saja memperbarui dirinya sendiri. Untuk itu pencarian pembaruan di sana harus aktif.
+
 ## [4.0.0] – 2027-01-02
 
 ### Ditambahkan – Ikon aplikasi baru

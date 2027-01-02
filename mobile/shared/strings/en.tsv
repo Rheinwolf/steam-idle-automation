@@ -113,6 +113,13 @@ nt_stopped	Stopped although something is left
 nt_standby	Waiting for new games
 nt_started	Something was started
 nt_news	Other news from the PC: Steam events, prices, internet outages …
+nt_version	New versions of this program
+nt_version_hint	Your PC looks for new versions and says so here as soon as one is finished, with a line about what is new. A tap opens the changes. If there are many on one day, you get few messages.
+nt_version_ios	On the iPhone it may come later, sometimes hours later: iOS decides when this app may look.
+nt_ver_pace	The first one at once, the next ones together (recommended)
+nt_ver_hours	Next message at the earliest after (hours)
+vn_many	%1$d new versions, the latest is v%2$s
+vn_tap	Tap to see what is new.
 nt_when_hint	For new free packages and finished games. Combined means one message, such as “29 new free packages are here 💸”. Counts for all phones of this PC; all other news comes at once.
 nt_other_android	You do not need this on Android: this app tells you everything itself. ntfy is only for those who want the messages without this app.
 nt_other_ios	Only needed on the iPhone if messages have to arrive at once: iOS lets this app look just now and then.

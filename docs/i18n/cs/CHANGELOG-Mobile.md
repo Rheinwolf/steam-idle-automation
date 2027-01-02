@@ -4,6 +4,12 @@
 
 Aplikace do telefonu má stejné číslo verze jako programy pro PC a pro každé vydání se sestavuje znovu. Verze, která tu chybí, neobsahuje žádné změny aplikace.
 
+## [4.0.2] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
+- **Testy:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Přidáno – Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu

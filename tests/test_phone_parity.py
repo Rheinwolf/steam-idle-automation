@@ -35,6 +35,7 @@ IPHONE_TEXTS = {
     "nt_other_ios": "nt_other_android is the same line for Android", "push_own_ios": "when iOS lets the app look", "ch_shut": "the Keychain is locked after a restart",
     "state_live": "Android's cards say it with their button", "state_idle": "", "progress_done": "example in the design settings",
     "notify_blocked_ios": "names iOS", "name_": "an iPhone needs a Shortcut for its name",
+    "nt_version_ios": "how late such a message can be on an iPhone without push",
     "load_more": "the button for a PC that did not answer; Android asks again by itself",
 }
 

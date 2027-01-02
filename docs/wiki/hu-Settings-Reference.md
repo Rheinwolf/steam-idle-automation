@@ -1144,6 +1144,8 @@ Széles képernyőn a Beállítások oldal legfeljebb három oszlopban mutatja a
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Nincs újabb ennyi ideje (perc) / De legfeljebb ennyit várjon (perc) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Gyakoriság (perc) / Ebben az órában (0–23) |
 | `nb_names` | 5 | Ennyi csomagot vagy játékot nevezzen meg (0 = csak a szám) |
+| `nb_ver_way` (4.0.2) | `pace` | A program új verziói: `pace` = Az első azonnal, a következők együtt (ajánlott), `daily` = Összevonva, naponta egyszer, `each` = Azonnal, minden egyes darabról (sok üzenet) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | A következő üzenet legkorábban ennyi óra múlva / Ebben az órában (0–23) |
 | `push_enabled` (1.8.8) | ki | Üzenetek küldése a telefonra |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Miről szóljon: `game` = Egy játék elérte a célját, `finished` = Minden befejeződött, `stopped` = Leállt, pedig maradt még teendő, `standby` = Új játékokra vár, `free` = Új ingyenes csomagok hozzáadva, `notice` = Steam-események (leárazások, matricák, dátumok), `offline` = Riasztás: a PC már nem érhető el, `started` = Valami elindult |
 | `push_topic` | – | Privát csatorna (tartsd titokban, mint egy jelszót) |

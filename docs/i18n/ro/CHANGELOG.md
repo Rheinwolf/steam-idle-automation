@@ -8,6 +8,14 @@ Ce privește împreună aplicația pentru PC și aplicația de telefon stă aici
 - 📱 [Aplicația de telefon](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – al doilea program pentru PC, încheiat cu v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Adăugat – Aplicația de telefon anunță versiunile noi
+- **Telefonul te anunță când apare o versiune nouă:** notificarea numește versiunea și spune pe un rând ce este nou, în limba aplicației. O atingere deschide jurnalul modificărilor.
+- **Fără un nou potop:** prima versiune este anunțată imediat, iar tot ce urmează în următoarele șase ore vine împreună, într-o singură notificare. Se poate și o dată pe zi, fiecare separat sau deloc.
+- **Android și iPhone:** ambele aplicații pot face asta. Fără serviciul push de la Apple, iOS decide când poate verifica un iPhone, așa că acolo notificarea poate ajunge cu ore întârziere. Aplicația spune asta lângă comutator.
+- **PC-ul tău găsește versiunea:** aplicația desktop o transmite imediat ce fișierele sunt gata, chiar dacă tocmai s-a actualizat singură. Pentru asta, căutarea actualizărilor trebuie să fie pornită acolo.
+
 ## [4.0.0] – 2027-01-02
 
 ### Adăugat – Pictogramă nouă

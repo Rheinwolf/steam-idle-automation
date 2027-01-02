@@ -8,6 +8,14 @@ What concerns the desktop app and the phone app together stands here **once**, n
 - 📱 [Phone app](docs/CHANGELOG-Mobile.md)
 - 🎯 [Flutter](docs/CHANGELOG-Flutter.md) – second desktop program, ended with v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Added – The phone app tells you about new versions
+- **Your phone speaks up when a new version is out:** the message names the version and says in one line what is new, in the language of the app. A tap opens the change log.
+- **No new flood:** the first version is reported at once, everything that follows within six hours comes together in one message. Once a day or each one on its own is possible too, or not at all.
+- **Android and iPhone:** both apps can do it. Without Apple's push, iOS decides when an iPhone may look, so the message can arrive hours late there. The app says so next to the switch.
+- **Your PC finds the version:** the desktop app passes it on once the files are ready, even if it has just updated itself. Its own search for updates has to be on for that.
+
 ## [4.0.0] – 2027-01-02
 
 ### Added – New app icon

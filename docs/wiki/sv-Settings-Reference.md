@@ -1144,6 +1144,8 @@ På en bred skärm visar inställningssidan sina grupper i upp till tre kolumner
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Inget nytt på (minuter) / Men vänta inte längre än (minuter) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Mellanrum (minuter) / Den här timmen (0–23) |
 | `nb_names` | 5 | Nämn så här många paket eller spel (0 = bara antalet) |
+| `nb_ver_way` (4.0.2) | `pace` | Nya versioner av det här programmet: `pace` = Den första direkt, nästa samlat (rekommenderas), `daily` = Samlat, en gång om dagen, `each` = Direkt, vart och ett (många meddelanden) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Nästa meddelande tidigast efter (timmar) / Den här timmen (0–23) |
 | `push_enabled` (1.8.8) | av | Skicka meddelanden till telefonen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Vad som meddelas: `game` = Ett spel har nått sitt mål, `finished` = Allt färdigt, `stopped` = Stoppat med arbete kvar, `standby` = Väntar på nya spel, `free` = Nya gratispaket tillagda, `notice` = Steam-evenemang (reor, klistermärken, datum), `offline` = Alarm: datorn kan inte längre nås, `started` = Något startades |
 | `push_topic` | – | Privat kanal (håll den hemlig som ett lösenord) |

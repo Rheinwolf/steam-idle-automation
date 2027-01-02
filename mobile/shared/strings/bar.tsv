@@ -113,6 +113,13 @@ nt_stopped	Gstoppt, obwoi no wos übrig is
 nt_standby	Wart auf neie Spui
 nt_started	Irgendwos is gstart worn
 nt_news	Sonstigs vom PC: Steam-Events, Preis, Internet-Ausfäi …
+nt_version	Neie Versiona vo dem Programm
+nt_version_hint	Dei PC schaugt noch neie Versiona und sogt do Bscheid, sobald oane fertig is, mit am Satz, wos nei is. Oamoi drauftippn macht de Neierunga auf. Gibt's an oam Dog vui, kriagst trotzdem bloß a boor Meldunga.
+nt_version_ios	Aufm iPhone ko's später kemma, manchmoi erst noch Stundn: iOS entscheidt, wann de App nochschaugn derf.
+nt_ver_pace	De erste glei, de nächstn gsammelt (empfohln)
+nt_ver_hours	Nächste Meldung frühestens noch (Stundn)
+vn_many	%1$d neie Versiona, de neieste is v%2$s
+vn_tap	Drauftippn, dann siehgst, wos nei is.
 nt_when_hint	Fia neie Gratis-Pakete und fertige Spui. Bündelt hoaßt: oa Meidung, zum Beispui „29 neie Gratis-Pakete san do 💸“. Gilt fia olle Handys an dem PC; ois andere kimmt sofort.
 nt_other_android	Auf Android brauchst des ned: De App meidt ois selba. ntfy is bloß fia olle, de de Meidunga ohne de App ham woin.
 nt_other_ios	Auf'm iPhone bloß nötig, wenn Meidunga sofort kemma miassn: iOS lasst de App bloß ob und zua nochschaugn.

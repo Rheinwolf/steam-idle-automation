@@ -113,6 +113,13 @@ nt_stopped	Đã dừng dù vẫn còn việc
 nt_standby	Đang chờ game mới
 nt_started	Có gì đó đã được chạy
 nt_news	Tin khác từ PC: sự kiện Steam, giá, mất internet …
+nt_version	Phiên bản mới của chương trình này
+nt_version_hint	PC của bạn tìm phiên bản mới và báo ở đây ngay khi có bản hoàn tất, kèm một câu về điểm mới. Chạm để mở danh sách thay đổi. Nếu trong một ngày có nhiều bản, bạn vẫn chỉ nhận ít thông báo.
+nt_version_ios	Trên iPhone, thông báo có thể đến muộn, đôi khi sau nhiều giờ: iOS quyết định khi nào ứng dụng này được kiểm tra.
+nt_ver_pace	Bản đầu tiên báo ngay, các bản sau gộp lại (khuyên dùng)
+nt_ver_hours	Thông báo tiếp theo sớm nhất sau (giờ)
+vn_many	%1$d phiên bản mới, mới nhất là v%2$s
+vn_tap	Chạm để xem có gì mới.
 nt_when_hint	Cho gói miễn phí mới và game đã xong. Gộp nghĩa là một thông báo duy nhất, như “29 gói miễn phí mới đã về 💸”. Áp dụng cho mọi điện thoại của PC này; mọi tin khác đến ngay.
 nt_other_android	Trên Android bạn không cần cái này: ứng dụng này tự báo cho bạn mọi thứ. ntfy chỉ dành cho ai muốn nhận thông báo mà không cần ứng dụng này.
 nt_other_ios	Chỉ cần trên iPhone nếu thông báo phải đến ngay: iOS chỉ thỉnh thoảng cho ứng dụng này nhìn qua.

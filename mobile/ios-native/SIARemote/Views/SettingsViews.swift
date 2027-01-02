@@ -64,6 +64,8 @@ struct PCSettingsView: View {
                         kind("nt_standby", \.notifyStandby)
                         kind("nt_started", \.notifyStarted)
                         kind("nt_news", \.notifyNews)
+                        kind("nt_version", \.notifyVersion)
+                        Text("\(t("nt_version_hint")) \(t("nt_version_ios"))").font(.callout).foregroundStyle(.secondary)
                         Toggle(t("offline_alarm_text"), isOn: Binding(get: { pc.offlineAlarm }, set: { model.setOfflineAlarm(pc.id, on: $0) }))
                         if pc.offlineAlarm {
                             Picker(t("offline_after"), selection: Binding(get: { [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30 },
@@ -73,7 +75,9 @@ struct PCSettingsView: View {
                         }
                     }
                     .listRowBackground(rowBackground)
-                    if let at = model.push?.whenTo, model.can("notify_when") { WhenSection(at: at).listRowBackground(rowBackground) }
+                    if let at = model.push?.whenTo, model.can("notify_when") { WhenSection(at: at).listRowBackground(rowBackground)
+                        if !at.versions.isEmpty, model.prefs.notifyVersion { VersionWhenSection(at: at).listRowBackground(rowBackground) }
+                    }
                 }
 
                 if let me = model.status?.me {
@@ -200,6 +204,35 @@ struct WhenSection: View {
         Picker(t(title), selection: say(key, now)) {
             ForEach(Array(Set(all + [now])).sorted(), id: \.self) { Text(t("minutes_n", $0)).tag($0) }
         }
+    }
+}
+
+/// New versions of the program: at once, in a while or once a day (v4.0.2). The PC collects here too.
+struct VersionWhenSection: View {
+    @Environment(AppModel.self) private var model
+    let at: WhenTo
+
+    var body: some View {
+        Section(t("nt_version")) {
+            Picker(t("nt_version"), selection: say("ver_way", at.versions)) {
+                Text(t("nt_ver_pace")).tag("pace")
+                Text(t("nt_way_daily")).tag("daily")
+                Text(t("nt_way_each")).tag("each")
+            }
+            .pickerStyle(.inline).labelsHidden()
+            if at.versions == "pace" {
+                Picker(t("nt_ver_hours"), selection: say("ver_hours", at.versionHours)) {
+                    ForEach(Array(Set([1, 3, 6, 12, 24, 48, at.versionHours])).sorted(), id: \.self) { Text(t("hours", $0)).tag($0) }
+                }
+            }
+            if at.versions == "daily" {
+                Picker(t("nt_hour"), selection: say("ver_hour", at.versionHour)) { ForEach(0..<24, id: \.self) { Text("\($0):00").tag($0) } }
+            }
+        }
+    }
+
+    private func say<V: Hashable>(_ key: String, _ now: V) -> Binding<V> {
+        Binding(get: { now }, set: { v in Task { await model.action("notify_when", [key: v]); await model.loadPush() } })
     }
 }
 

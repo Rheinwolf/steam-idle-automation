@@ -26,7 +26,7 @@ from typing import Any, Callable, Iterable, Optional
 from . import (__version__, account_switch, ach_extras, ai_server, autostart, beat_times, browser_link, cache_manager, cache_store, card_buy, card_farming, card_round, catalog_part,
                community_login, config as cfg,
                control, dlc_sets, family, language_store, friend_achievements, friend_hours, friend_status, game_night, hidden_games, kept, licence, limit_watch, list_start, market_lookup, morning_desk, morning_report, net_history, note_bundle, other_device, outlets, paid_prices, pc_power, phone_push, phones, ping_history, play_detect, plans, playlists, playtime_dice, price_lookup, price_target, problems, refund_guard, relay_setup, remote_addons, remote_cloud, remote_companions, remote_details, remote_diary, remote_downloads, remote_friend_ach, remote_friends, remote_gone, remote_jotter, remote_launch, remote_level, remote_mods, remote_night, remote_paid, remote_pile, remote_players, remote_relay, remote_room, remote_saves, remote_server, remote_settings, remote_shops, remote_shots, remote_steam_check, remote_tls, remote_trophies, remote_wishes, play_history,
-               safe_store, schedule, secret_box, slot_share, steam_state, wishlist)
+               safe_store, schedule, secret_box, slot_share, steam_state, version_news, wishlist)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, dlog_debug, dlog_info, dlog_warn, get_logger
 from .eta import (EtaEstimate, FreeInflow, estimate_achievements_eta, estimate_playtime_eta, load_eta_stats,
@@ -197,6 +197,7 @@ class Engine(BoomMixin, RankMixin):
         self.outlets = outlets.Outlets(lambda: self.settings, lambda: self.t, lambda: self.remote_status(), self.log)
         self.ping_history = ping_history.PingHistory(lambda: self.settings)
         self.note_bundle = note_bundle.Bundle(lambda: self.settings, lambda: cfg.DATA_DIR)
+        self.version_news = version_news.VersionNews(self.note_bundle.options, lambda: cfg.DATA_DIR)
         self.friends = friend_hours.Seat(lambda: self.settings, self.rank_games, lambda: cfg.CACHE_DIR / friend_hours.DOC_FILE)
         self.friend_ach = friend_achievements.Seat(lambda: self.settings, self.friends.get, lambda: cfg.CACHE_DIR / friend_achievements.DOC_FILE,
                                                    lambda sid, appid: ach_extras.read_local_times(find_steam_folder(self.settings.steam_path), sid, appid))
@@ -1831,7 +1832,7 @@ class Engine(BoomMixin, RankMixin):
                 self._store(remote_token=remote_server.generate_token())
                 self._sync_secrets()
             server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python", phones=self.phones,
-                                                tr=lambda key, **kw: self.t(key, **kw), feed=note_bundle.PhoneFeed(self.note_bundle))
+                                                tr=lambda key, **kw: self.t(key, **kw), feed=note_bundle.PhoneFeed(self.note_bundle, versions=self.version_news))
             tls = self._certificate(True)
             try:
                 try:

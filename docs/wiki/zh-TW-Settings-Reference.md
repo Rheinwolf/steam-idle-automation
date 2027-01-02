@@ -1144,6 +1144,8 @@
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | 無新內容持續（分鐘） / 但最多等待（分鐘） |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | 間隔（分鐘） / 幾點（0–23） |
 | `nb_names` | 5 | 列出多少個套件或遊戲的名稱（0 = 只顯示數量） |
+| `nb_ver_way` (4.0.2) | `pace` | 本程式的新版本: `pace` = 第一個立即通知，之後的合併通知（推薦）, `daily` = 合併，每天一次, `each` = 立即，逐則傳送（訊息很多） |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | 下一則通知至少間隔（小時） / 幾點（0–23） |
 | `push_enabled` (1.8.8) | 關 | 傳送訊息到手機 |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | 通知內容: `game` = 某個遊戲達成目標, `finished` = 全部完成, `stopped` = 尚未完成就停止, `standby` = 等待新遊戲, `free` = 已新增免費套件, `notice` = Steam 活動（特賣、貼紙、日期）, `offline` = 警報：電腦無法連線, `started` = 有工作啟動 |
 | `push_topic` | – | 私人頻道（像密碼一樣保密） |

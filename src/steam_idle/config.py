@@ -1721,6 +1721,10 @@ class Settings:
     nb_every_minutes: int = 60             # every: 5-1440
     nb_hour: int = 18                      # daily: at this hour, 0-23
     nb_names: int = 5                      # name so many packages or games, 0-30
+    # v4.0.2 a new version of this program, told on the phone (see version_news.py)
+    nb_ver_way: str = "pace"               # pace = the first at once, the next ones together after nb_ver_hours | daily = once a day | each = every version at once
+    nb_ver_hours: int = 6                  # pace: 1-72
+    nb_ver_hour: int = 18                  # daily: at this hour, 0-23
     # v1.8.8 push messages through the ntfy app, also while the phone app is closed (see phone_push.py)
     push_enabled: bool = False             # off: nothing goes to the ntfy server
     push_server: str = "https://ntfy.sh"   # or an ntfy server of your own

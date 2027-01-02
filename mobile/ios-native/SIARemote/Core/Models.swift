@@ -223,10 +223,13 @@ struct PushInfo: Equatable {
 /// One by one or combined: the PC (v2.9.6+) collects for all its phones.
 struct WhenTo: Equatable {
     var way: String, quiet: Int, most: Int, every: Int, hour: Int
+    /// The same for new versions of the program, "" = an older PC (v4.0.2).
+    var versions: String, versionHours: Int, versionHour: Int
 
     init(_ j: JSON) {
         way = J.s(j["way"], "calm"); quiet = J.i(j["quiet_minutes"]); most = J.i(j["max_minutes"])
         every = J.i(j["every_minutes"]); hour = J.i(j["hour"])
+        versions = J.s(j["ver_way"]); versionHours = J.i(j["ver_hours"]); versionHour = J.i(j["ver_hour"])
     }
 }
 
@@ -497,11 +500,12 @@ struct RemoteEvent {
     var text = ""  // a ready-made message of the PC program (kind "notice"), in its language
     var names: [String] = []  // several packages or games in one event (PC v2.9.6+)
     var test = false  // asked for by the user
+    var single = false  // wanted as a message of its own
     init(_ j: JSON) {
         text = J.s(j["text"])
         seq = J.i(j["seq"]); time = J.i(j["time"]); kind = J.s(j["kind"]); appid = J.i(j["appid"])
         name = J.s(j["name"]); mode = J.s(j["mode"]); count = J.i(j["count"])
-        test = J.b(j["test"])
+        test = J.b(j["test"]); single = J.b(j["single"])
         names = ((j["names"] as? [Any]) ?? []).map { J.s($0) }.filter { !$0.isEmpty }
     }
 }

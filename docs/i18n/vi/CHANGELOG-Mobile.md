@@ -4,6 +4,12 @@
 
 Ứng dụng điện thoại dùng chung số phiên bản với các chương trình trên PC và được dựng lại cho mỗi bản phát hành. Phiên bản nào không có ở đây thì không chứa thay đổi nào cho ứng dụng.
 
+## [4.0.2] – 2027-01-02
+
+Không có thay đổi riêng – xem [nhật ký thay đổi chung](CHANGELOG.md).
+
+- **Tests:** +3 (Android), +2 (iPhone)
+
 ## [4.0.1] – 2027-01-02
 
 ### Đã thêm – Mua thẻ còn thiếu: hoàn thành các bộ đã bắt đầu và xem điều đó mang lại gì cho cấp Steam của bạn

@@ -90,6 +90,20 @@ enum ChangeLog {
         return words.lowercased().split(whereSeparator: \.isWhitespace).allSatisfy { text.contains($0) }
     }
 
+    /// What a version brings, in one line: its headings without the "Added –" in front, else the first thing that stands there.
+    static func gist(_ text: String) -> String {
+        func plain(_ line: Line) -> String { line.spans.map(\.text).joined().trimmingCharacters(in: .whitespaces) }
+        let all = lines(tidy(text, tests: false))
+        let heads = all.filter { $0.kind == "h3" }.compactMap { line -> String? in
+            let head = plain(line)
+            guard let dash = head.range(of: " – ") else { return nil }
+            let rest = head[dash.upperBound...].trimmingCharacters(in: .whitespaces)
+            return rest.isEmpty ? nil : rest
+        }
+        let one = heads.isEmpty ? all.first { $0.kind == "li" || $0.kind == "p" }.map(plain) ?? "" : heads.joined(separator: " · ")
+        return one.count <= 160 ? one : one.prefix(159).trimmingCharacters(in: .whitespaces) + "…"
+    }
+
     // MARK: - show
 
     struct Span: Equatable { var text: String; var style: String }

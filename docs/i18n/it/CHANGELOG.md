@@ -8,6 +8,14 @@ Ciò che riguarda insieme l’app desktop e l’app per telefono compare qui **u
 - 📱 [App per telefono](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – secondo programma desktop, terminato con la v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Novità – L’app per il telefono segnala le nuove versioni
+- **Il telefono ti avvisa quando c’è una nuova versione:** la notifica indica la versione e dice in una riga che cosa c’è di nuovo, nella lingua dell’app. Un tocco apre l’elenco delle novità.
+- **Nessuna nuova valanga:** la prima versione viene segnalata subito, tutto ciò che segue entro sei ore arriva insieme in una sola notifica. È possibile anche una volta al giorno, ognuna da sola oppure mai.
+- **Android e iPhone:** lo sanno fare entrambe le app. Senza il push di Apple è iOS a decidere quando un iPhone può controllare, quindi lì la notifica può arrivare ore dopo. L’app lo dice accanto all’interruttore.
+- **È il tuo PC a trovare la versione:** l’app desktop la comunica appena i file sono pronti, anche se si è appena aggiornata. Per questo la sua ricerca di aggiornamenti deve essere attiva.
+
 ## [4.0.0] – 2027-01-02
 
 ### Novità – Nuova icona

@@ -114,6 +114,7 @@ struct AppPrefs: Codable, Equatable {
     var notifyFreeClaimed = true
     var notifyStarted = false
     var notifyNews = true  // ready-made messages of the PC: Steam events, prices, …
+    var notifyVersion = true  // a new version of the program is finished (v4.0.2)
 
     // ---- messenger (v2.5.8) ----
     /// On the lock screen: `off` · `some` (that there is something) · `name` (who writes) · `full` (the text too, never of a secret one)
@@ -199,6 +200,7 @@ struct AppPrefs: Codable, Equatable {
         notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
         notifyFreeClaimed = v(.notifyFreeClaimed, d.notifyFreeClaimed); notifyStarted = v(.notifyStarted, d.notifyStarted)
         notifyNews = v(.notifyNews, d.notifyNews)
+        notifyVersion = v(.notifyVersion, d.notifyVersion)
         chatNote = v(.chatNote, d.chatNote); if !Self.chatNotes.contains(chatNote) { chatNote = "name" }
         chatReceipts = v(.chatReceipts, d.chatReceipts); chatSecret = v(.chatSecret, d.chatSecret); chatShade = v(.chatShade, d.chatShade)
         chatBurn = v(.chatBurn, d.chatBurn); if !ChatClient.burns.contains(chatBurn) { chatBurn = 0 }
@@ -250,7 +252,7 @@ struct AppPrefs: Codable, Equatable {
         var all: [Common] = [.pick("note", \.chatNote, chatNotes), .flag("receipts", \.chatReceipts), .flag("secret", \.chatSecret), .flag("shade", \.chatShade)]
         all += [.pick("burn", \.chatBurn, ChatClient.burns), .pick("keep", \.chatKeepDays, chatKeeps), .pick("keys", \.chatKeyDays, ChatClient.keyChoices)]
         all += [.flag("note_game", \.notifyGameFinished), .flag("note_done", \.notifyModuleFinished), .flag("note_stop", \.notifyStopped)]
-        all += [.flag("note_standby", \.notifyStandby), .flag("note_free", \.notifyFreeClaimed), .flag("note_start", \.notifyStarted), .flag("note_news", \.notifyNews)]
+        all += [.flag("note_standby", \.notifyStandby), .flag("note_free", \.notifyFreeClaimed), .flag("note_start", \.notifyStarted), .flag("note_news", \.notifyNews), .flag("note_version", \.notifyVersion)]
         all += [.flag("island_on", \.liveActivity), .flag("island_play", \.livePlaytime), .flag("island_ach", \.liveAchievements)]
         all += [.flag("island_free", \.liveFree), .flag("island_stop", \.liveButton), .flag("island_clock", \.liveClock)]
         all += [.pick("road_way", \.road, ["auto", "home", "only"])]

@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo a app para computador e a app de telemóvel aparece a
 - 📱 [App de telemóvel](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Novo – A app do telemóvel avisa sobre novas versões
+- **O seu telemóvel avisa quando sai uma nova versão:** a notificação diz qual é a versão e, numa linha, o que há de novo, no idioma da app. Um toque abre a lista de novidades.
+- **Sem outra enxurrada:** a primeira versão é comunicada de imediato, e tudo o que vier nas seis horas seguintes chega junto numa só notificação. Também pode ser uma vez por dia, cada uma em separado ou nenhuma.
+- **Android e iPhone:** ambas as apps o fazem. Sem o push da Apple, é o iOS que decide quando um iPhone pode verificar, por isso a notificação pode chegar lá horas depois. A app di-lo ao lado do interruptor.
+- **É o seu PC que encontra a versão:** a aplicação de ambiente de trabalho transmite-a assim que os ficheiros estão prontos, mesmo que se tenha acabado de atualizar. Para isso, a procura de atualizações tem de estar ligada.
+
 ## [4.0.0] – 2027-01-02
 
 ### Adicionado – Novo ícone

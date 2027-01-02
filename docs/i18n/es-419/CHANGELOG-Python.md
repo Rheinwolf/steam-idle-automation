@@ -4,6 +4,12 @@
 
 Una versión que falta aquí no contiene cambios en este programa.
 
+## [4.0.2] – 2027-01-02
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
+- **Tests:** +12 (`tests/test_version_news.py`, `tests/test_remote_relay.py`)
+
 ## [4.0.1] – 2027-01-02
 
 ### Nuevo – Comprar las tarjetas que faltan: termina las colecciones empezadas y mira qué aporta a tu nivel de Steam

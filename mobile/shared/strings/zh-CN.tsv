@@ -113,6 +113,13 @@ nt_stopped	仍有剩余却已停止
 nt_standby	正在等待新游戏
 nt_started	有任务启动
 nt_news	电脑的其他消息：Steam 活动、价格、断网等
+nt_version	本程序的新版本
+nt_version_hint	你的电脑会查找新版本，一旦有版本完成就在这里通知你，并用一句话说明有什么新内容。点按即可打开更新内容。即使一天有很多版本，你也只会收到少量通知。
+nt_version_ios	在 iPhone 上可能会晚到，有时要几个小时后：由 iOS 决定本应用何时可以查看。
+nt_ver_pace	第一个立即通知，之后的合并通知（推荐）
+nt_ver_hours	下一条通知至少间隔（小时）
+vn_many	%1$d 个新版本，最新的是 v%2$s
+vn_tap	点按查看新内容。
 nt_when_hint	适用于新的免费包和已完成的游戏。合并即只发一条消息，例如“29 个新的免费包 💸”。对这台电脑的所有手机生效；其他消息立即送达。
 nt_other_android	在 Android 上不需要它：此应用会自行通知一切。ntfy 只适合不想通过此应用接收消息的人。
 nt_other_ios	在 iPhone 上仅当消息必须立即到达时才需要：iOS 只允许此应用偶尔检查。

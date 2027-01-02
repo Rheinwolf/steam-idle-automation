@@ -8,6 +8,14 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Novo – O app do celular avisa sobre novas versões
+- **Seu celular avisa quando sai uma nova versão:** a notificação diz qual é a versão e, em uma linha, o que há de novo, no idioma do app. Um toque abre a lista de novidades.
+- **Sem outra enxurrada:** a primeira versão é avisada na hora, e tudo o que vier nas seis horas seguintes chega junto em uma só notificação. Também pode ser uma vez por dia, cada uma separada ou nenhuma.
+- **Android e iPhone:** os dois apps fazem isso. Sem o push da Apple, é o iOS que decide quando um iPhone pode verificar, então lá a notificação pode chegar horas depois. O app diz isso ao lado do botão.
+- **É o seu PC que encontra a versão:** o aplicativo para desktop a repassa assim que os arquivos estão prontos, mesmo que ele tenha acabado de se atualizar. Para isso, a busca por atualizações dele precisa estar ligada.
+
 ## [4.0.0] – 2027-01-02
 
 ### Novo – Novo ícone

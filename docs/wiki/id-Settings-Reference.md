@@ -1144,6 +1144,8 @@ Di layar lebar, halaman Pengaturan menampilkan kelompoknya dalam sampai tiga kol
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Tidak ada yang baru selama (menit) / Tetapi tunggu paling lama (menit) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Jarak (menit) / Pada jam berapa (0–23) |
 | `nb_names` | 5 | Sebutkan sekian paket atau game (0 = hanya jumlahnya) |
+| `nb_ver_way` (4.0.2) | `pace` | Versi baru program ini: `pace` = Yang pertama langsung, berikutnya digabung (disarankan), `daily` = Digabung, sekali sehari, `each` = Langsung, satu per satu (banyak pesan) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Pesan berikutnya paling cepat setelah (jam) / Pada jam berapa (0–23) |
 | `push_enabled` (1.8.8) | mati | Kirim pesan ke HP |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Apa yang dilaporkan: `game` = Sebuah game mencapai targetnya, `finished` = Semuanya selesai, `stopped` = Berhenti padahal masih ada pekerjaan, `standby` = Menunggu game baru, `free` = Paket gratis baru ditambahkan, `notice` = Acara Steam (obral, stiker, tanggal), `offline` = Alarm: PC tidak bisa dijangkau lagi, `started` = Ada yang dimulai |
 | `push_topic` | – | Kanal pribadi (rahasiakan seperti kata sandi) |

@@ -18,11 +18,13 @@ import io.github.rheinwolf.steamidle.remote.MainActivity
 import io.github.rheinwolf.steamidle.remote.R
 import io.github.rheinwolf.steamidle.remote.core.Demo
 import io.github.rheinwolf.steamidle.remote.core.Game
+import io.github.rheinwolf.steamidle.remote.core.LogLoader
 import io.github.rheinwolf.steamidle.remote.core.Pc
 import io.github.rheinwolf.steamidle.remote.core.Prefs
 import io.github.rheinwolf.steamidle.remote.core.Reach
 import io.github.rheinwolf.steamidle.remote.core.Status
 import io.github.rheinwolf.steamidle.remote.core.Store
+import io.github.rheinwolf.steamidle.remote.core.Texts
 import io.github.rheinwolf.steamidle.remote.core.t
 
 fun Context.allowed(permission: String) = ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
@@ -33,7 +35,9 @@ val Context.mayUseHome get() = Build.VERSION.SDK_INT < 37 || allowed(Manifest.pe
 val Context.vpn: Boolean get() = getSystemService(ConnectivityManager::class.java).run { getNetworkCapabilities(activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
 val Context.mayNotify get() = NotificationManagerCompat.from(this).areNotificationsEnabled()
 
-fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }, changed = { Watching.sync(context); Updater.sync(context) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
+fun news(context: Context, store: Store = Store.of(context)) = News(store, connected = { pc -> context.canReach(pc) }, ring = { pc, letter -> Notes.letter(context, pc, letter) }, changed = { Watching.sync(context); Updater.sync(context) },
+    logs = { LogLoader(context.filesDir).load(Texts.language, others = true).first.texts(Texts.language).first },
+    release = { Notes.version(context, it); if (store.prefs().updateMode == "tell") Notes.updateGone(context) }) { pc, id, body, alarm -> Notes.show(context, pc, id, body, alarm) }
 
 /** Without a network, or without the permission for the home network, nothing can be said about the PC. */
 private fun Context.canReach(pc: Pc): Boolean =
@@ -47,6 +51,7 @@ object Notes {
     const val EXTRA_PC = "pc"
     const val EXTRA_CHAT = "chat"
     private const val UPDATE = "app_update"
+    private const val VERSION = "new_version"
     private const val UPDATE_NOTE = 4900
 
     /** Also gives the channels their names again after a change of the phone's language. */
@@ -54,6 +59,7 @@ object Notes {
         listOf(
             NotificationChannelCompat.Builder(ACTIVITY, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(t("n_channel")).build(),
             NotificationChannelCompat.Builder(OFFLINE, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("n_channel_offline")).build(),
+            NotificationChannelCompat.Builder(VERSION, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(t("nt_version")).build(),
             NotificationChannelCompat.Builder(CHAT, NotificationManagerCompat.IMPORTANCE_HIGH).setName(t("ch_title")).build(),
             // the lowest that a Live Update may have: no sound, nothing jumps up
             NotificationChannelCompat.Builder(LINE, NotificationManagerCompat.IMPORTANCE_LOW).setName(t("push_line")).setShowBadge(false).build(),
@@ -71,6 +77,15 @@ object Notes {
             .setAutoCancel(true).setContentIntent(open(context)).setSilent(id == News.OFFLINE && !alarm).build()
         try {
             NotificationManagerCompat.from(context).notify(pc.id, id, note)
+        } catch (_: SecurityException) { } // not allowed: the user's choice
+    }
+
+    /** New versions of the program; a tap opens "What's new". */
+    fun version(context: Context, note: VersionNote) {
+        channels(context)
+        try {
+            NotificationManagerCompat.from(context).notify(VERSION, note.versions.first().hashCode(), NotificationCompat.Builder(context, VERSION).setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(note.title).setContentText(note.text).setStyle(NotificationCompat.BigTextStyle().bigText(note.text)).setAutoCancel(true).setContentIntent(open(context, MainActivity.CHANGES)).build())
         } catch (_: SecurityException) { } // not allowed: the user's choice
     }
 

@@ -133,6 +133,7 @@ import io.github.rheinwolf.steamidle.remote.ui.readQr
 import io.github.rheinwolf.steamidle.remote.ui.saleLine
 import io.github.rheinwolf.steamidle.remote.ui.timer
 import io.github.rheinwolf.steamidle.remote.watch.News
+import io.github.rheinwolf.steamidle.remote.watch.VersionNote
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 import kotlinx.coroutines.delay
@@ -330,6 +331,68 @@ class CoreTest {
         assertTrue(EventPage(JSONObject("""{"seq": 1, "single": true}""")).single)
         val at = PushInfo(JSONObject("""{"when": {"way": "daily", "hour": 7}}""")).whenTo!!
         assertEquals("daily" to 7, at.way to at.hour); assertNull(PushInfo(JSONObject("{}")).whenTo)
+    }
+
+    /** v4.0.2: what a version brings in one line, the same on the iPhone. */
+    @Test fun gistOfAVersion() {
+        val cases = fixture("changelog").getJSONArray("gist")
+        for (i in 0 until cases.length()) cases.getJSONArray(i).let { assertEquals(it.getString(1), ChangeLogs.gist(it.getString(0))) }
+    }
+
+    @Test fun newVersions() {
+        val logs = mapOf("shared" to "# Log\n\n## [4.0.1] – 2027-01-02\n\n### Neu – Kartenmenü\n- a\n\n## [4.0.0] – 2027-01-02\n\n### Neu – Knoten\n- a\n", "mobile" to "## [3.9.4] – 2027-01-01\n\n### Behoben – Handy\n- a\n")
+        assertEquals(VersionNote(listOf("4.0.1"), "Version 4.0.1 ist da", "Kartenmenü"), VersionNote.of(listOf("4.0.1"), logs))
+        assertEquals(t("vn_tap"), VersionNote.of(listOf("4.0.9"), logs).text)
+        assertEquals("Handy", VersionNote.of(listOf("3.9.4"), logs).text)
+        val three = VersionNote.of(listOf("4.0.2", "4.0.1", "4.0.0"), logs)
+        assertEquals(t("vn_many", 3, "4.0.2") to "v4.0.1: Kartenmenü\nv4.0.0: Knoten", three.title to three.text)
+        assertEquals(t("vn_tap"), VersionNote.of(listOf("4.0.2", "4.0.1"), emptyMap()).text)
+        val s = store(folder.newFolder())
+        assertFalse(s.told("4.0.1"))
+        assertEquals(listOf("4.0.10", "4.0.2"), s.untold(listOf("4.0.2", "4.0.10", "4.0.2", "x", "4.0")))
+        assertEquals(emptyList<String>(), s.untold(listOf("4.0.10", "4.0.1")))
+        assertTrue(s.told("4.0.10")); assertFalse(s.told("4.0.11"))
+        assertTrue(Prefs().notifyVersion); assertFalse(Prefs.of(Prefs(notifyVersion = false).json()).notifyVersion)
+        assertNull(News.wording(RemoteEvent(1, "version", names = listOf("4.0.1"))))
+        val at = PushInfo(JSONObject("""{"when": {"way": "calm", "ver_way": "daily", "ver_hours": 3, "ver_hour": 7}}""")).whenTo!!
+        assertEquals(listOf<Any>("daily", 3, 7), listOf(at.versions, at.versionHours, at.versionHour))
+        assertEquals("", PushInfo(JSONObject("""{"when": {"way": "calm"}}""")).whenTo!!.versions) // an older PC
+    }
+
+    /** A PC that answers every question for news with the next of [lists]. */
+    private fun newsOf(lists: List<String>, prefs: Prefs = Prefs(), last: Int = 3): Pair<List<VersionNote>, List<String>> = java.net.ServerSocket(0, 5, java.net.InetAddress.getByName("127.0.0.1")).use { door ->
+        val asked = java.util.Collections.synchronizedList(ArrayList<String>())
+        val left = java.util.ArrayDeque(lists)
+        kotlin.concurrent.thread(isDaemon = true) {
+            runCatching {
+                while (true) door.accept().use { phone ->
+                    val head = phone.getInputStream().bufferedReader().let { r -> generateSequence { r.readLine()?.ifEmpty { null } }.toList() }
+                    asked += head.first().split(" ")[1].substringAfter("/api/v1/")
+                    val body = (left.poll() ?: "{}").toByteArray()
+                    phone.getOutputStream().run { write("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray()); write(body); flush() }
+                }
+            }
+        }
+        val pc = Pc("x", "127.0.0.1", door.localPort, "T")
+        val s = store(folder.newFolder()).apply { change { listOf(pc) }; save(prefs); save("x", Watch(last, 1)) }
+        val got = ArrayList<VersionNote>()
+        kotlinx.coroutines.runBlocking { News(s, release = { got += it }) { _, _, _, _ -> }.check(s.pcs().single(), s.prefs()) }
+        got to asked.filter { it.startsWith("events") }
+    }
+
+    @Test fun newVersionsFromThePc() {
+        fun e(seq: Int, names: String, more: String = "") = """{"seq": $seq, "kind": "version", "count": 1, "names": [$names]$more}"""
+        fun page(seq: Int, vararg e: String) = """{"seq": $seq, "events": [${e.joinToString()}]}"""
+        fun told(lists: List<String>, prefs: Prefs = Prefs(), last: Int = 3) = newsOf(lists, prefs, last).first.map { it.versions }
+        val two = listOf(page(5, e(4, "\"4.0.1\""), e(5, "\"4.0.3\", \"4.0.2\"")))
+        assertEquals(listOf(listOf("4.0.3", "4.0.2", "4.0.1")), told(two)) // asleep for long: still one message
+        assertEquals(emptyList<List<String>>(), told(two, Prefs(notifyVersion = false)))
+        assertEquals(emptyList<List<String>>(), told(two, last = -1)) // just paired: old news stay old
+        assertEquals(listOf(listOf("4.0.1"), listOf("4.0.2")), told(listOf(page(5, e(4, "\"4.0.1\"", ", \"single\": true"), e(5, "\"4.0.2\"", ", \"single\": true")))))
+        // the PC was restarted for the new version: the phone asks once more from the beginning
+        val (got, asked) = newsOf(listOf(page(1), page(1, e(1, "\"4.0.1\"", ", \"again\": true"))), last = 30)
+        assertEquals(listOf(listOf("4.0.1")), got.map { it.versions })
+        assertEquals(2, asked.size); assertTrue(asked[1], "since=0" in asked[1])
     }
 
     @Test fun safe() {

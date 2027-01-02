@@ -113,6 +113,13 @@ nt_stopped	Parado, embora ainda falte algo
 nt_standby	A aguardar novos jogos
 nt_started	Algo foi iniciado
 nt_news	Outras novidades do PC: eventos do Steam, preços, quedas da internet…
+nt_version	Novas versões deste programa
+nt_version_hint	O seu PC procura novas versões e avisa aqui assim que uma estiver pronta, com uma frase sobre o que há de novo. Um toque abre as novidades. Se houver muitas num dia, recebe só poucos avisos.
+nt_version_ios	No iPhone pode chegar mais tarde, às vezes horas depois: o iOS decide quando esta app pode verificar.
+nt_ver_pace	A primeira de imediato, as seguintes juntas (recomendado)
+nt_ver_hours	Próximo aviso só depois de (horas)
+vn_many	%1$d novas versões, a mais recente é a v%2$s
+vn_tap	Toque para ver as novidades.
 nt_when_hint	Para novos pacotes grátis e jogos concluídos. Agrupada significa uma só mensagem, por exemplo “29 novos pacotes grátis 💸”. Vale para todos os telemóveis deste PC; o resto chega de imediato.
 nt_other_android	No Android não precisa disso: esta app avisa tudo sozinho. O ntfy é só para quem quer as mensagens sem esta app.
 nt_other_ios	No iPhone só é preciso se as mensagens tiverem de chegar de imediato: o iOS deixa esta app verificar só de vez em quando.

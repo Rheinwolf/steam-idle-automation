@@ -371,5 +371,31 @@
    "building": null
   }
  ],
- "now": "2026-12-22T05:00:00Z"
+ "now": "2026-12-22T05:00:00Z",
+ "gist": [
+  [
+   "### Neu – Zwei\n- **Beide:** neu",
+   "Zwei"
+  ],
+  [
+   "### Behoben – Eins\n- a\n\n### Neu – Zwei `x` – mit [Seite](https://example.org)\n- b",
+   "Eins · Zwei x – mit Seite"
+  ],
+  [
+   "### Ohne Strich\n- **Handy:** neu, siehe [Seite](https://example.org/a)\n- zwei",
+   "Handy: neu, siehe Seite"
+  ],
+  [
+   "Nur ein Satz.",
+   "Nur ein Satz."
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "### Neu – Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort \n- a",
+   "Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort Wort…"
+  ]
+ ]
 }

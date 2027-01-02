@@ -455,6 +455,13 @@ Pictograma rotiță din aplicație: **Ecran de pornire** – automat (direct la 
 - **Buton de test:** Pe PC și în aplicația de telefon. Aplicația ntfy rămâne o altă cale, dar nu mai este necesară.
 - **Dacă folosești cutia poștală:** Configureaz-o încă o dată pe PC, apoi mesajele ajung pe loc și pe drum. Telefoanele rămân asociate.
 
+**Aplicația de telefon anunță versiunile noi (4.0.2)**
+
+- **Telefonul te anunță când apare o versiune nouă:** notificarea numește versiunea și spune pe un rând ce este nou, în limba aplicației. O atingere deschide jurnalul modificărilor.
+- **Fără un nou potop:** prima versiune este anunțată imediat, iar tot ce urmează în următoarele șase ore vine împreună, într-o singură notificare. Se poate și o dată pe zi, fiecare separat sau deloc.
+- **Android și iPhone:** ambele aplicații pot face asta. Fără serviciul push de la Apple, iOS decide când poate verifica un iPhone, așa că acolo notificarea poate ajunge cu ore întârziere. Aplicația spune asta lângă comutator.
+- **PC-ul tău găsește versiunea:** aplicația desktop o transmite imediat ce fișierele sunt gata, chiar dacă tocmai s-a actualizat singură. Pentru asta, căutarea actualizărilor trebuie să fie pornită acolo.
+
 **Notificări: un mesaj în loc de 29 și setări mai ordonate (2.9.6)**
 
 - **Un mesaj în loc de 29:** pachetele gratuite noi și jocurile terminate sunt strânse și sosesc împreună, de exemplu „Au sosit 29 pachete gratuite noi 💸”, cu primele nume dedesubt. Acum sunt numărate și pachetele pe care programul le adaugă singur imediat ce apar.

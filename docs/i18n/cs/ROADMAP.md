@@ -409,3 +409,4 @@ Každá verze a co přinesla. Podrobnosti jsou v [seznamu změn](CHANGELOG.md).
 | 3.9.9 | Na iPhonu už jen jedna živá aktivita na každé PC | ✅ |
 | 4.0.0 | Živý uzel na přehledu a nová ikona aplikace | ✅ |
 | 4.0.1 | Koupit chybějící karty: dokončit rozdělané sady a vidět, co to udělá s úrovní na Steamu | ✅ |
+| 4.0.2 | Mobilní aplikace hlásí nové verze | ✅ |

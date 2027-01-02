@@ -113,6 +113,13 @@ nt_stopped	Zatrzymano, choć coś jeszcze zostało
 nt_standby	Czeka na nowe gry
 nt_started	Coś uruchomiono
 nt_news	Inne wieści z komputera: wydarzenia Steam, ceny, awarie internetu…
+nt_version	Nowe wersje tego programu
+nt_version_hint	Twój komputer szuka nowych wersji i daje tu znać, gdy tylko któraś jest gotowa, z jednym zdaniem o tym, co nowego. Dotknięcie otwiera listę zmian. Gdy jednego dnia jest ich dużo, i tak dostajesz tylko kilka powiadomień.
+nt_version_ios	Na iPhonie może przyjść później, czasem dopiero po godzinach: to iOS decyduje, kiedy ta aplikacja może sprawdzić.
+nt_ver_pace	Pierwsza od razu, następne razem (zalecane)
+nt_ver_hours	Następne powiadomienie najwcześniej po (godziny)
+vn_many	Nowe wersje: %1$d, najnowsza to v%2$s
+vn_tap	Dotknij, aby zobaczyć, co nowego.
 nt_when_hint	Dla nowych darmowych pakietów i ukończonych gier. Zbiorczo oznacza jedno powiadomienie, na przykład „29 nowych darmowych pakietów 💸”. Dotyczy wszystkich telefonów tego komputera; reszta przychodzi od razu.
 nt_other_android	Na Androidzie nie jest to potrzebne: ta aplikacja sama o wszystkim powiadamia. ntfy jest tylko dla tych, którzy chcą wiadomości bez tej aplikacji.
 nt_other_ios	Na iPhonie potrzebne tylko wtedy, gdy wiadomości mają przychodzić od razu: iOS pozwala tej aplikacji sprawdzać tylko co jakiś czas.

@@ -54,10 +54,13 @@ enum Background {
             do {
                 let ev = try await api.events(since: pc.lastSeq)
                 var place = pushed == pc.id ? "news-\(pc.id)" : nil
+                var versions: [RemoteEvent] = []
                 let rang = pc.lastSeq < 0 || ev.seq < pc.lastSeq || ev.events.contains { $0.kind == "chat" && $0.seq > pc.lastSeq }
                 // first contact, or the PC program was restarted (lower seq): remember, don't report old news
                 if pc.lastSeq < 0 || ev.seq < pc.lastSeq {
                     store.update(pc.id) { $0.lastSeq = ev.seq }
+                    // the program often restarts for the very version this is about: its new list names that version once more
+                    if pc.lastSeq >= 0, prefs.notifyVersion { versions = (try? await api.events(since: 0))?.events ?? [] }
                 } else {
                     let new = ev.events.filter { $0.seq > pc.lastSeq }
                     for e in ev.single ? new : together(new) {
@@ -66,6 +69,13 @@ enum Background {
                         place = nil
                     }
                     store.update(pc.id) { $0.lastSeq = max($0.lastSeq, ev.seq) }
+                    versions = new
+                }
+                if prefs.notifyVersion {
+                    for note in await VersionNote.fresh(versions) {
+                        await notify(title: note.title, body: note.text, id: place ?? "version-\(note.versions[0])", route: Route.changelog.url.absoluteString)
+                        place = nil
+                    }
                 }
                 await offline(pc.id, reachable: true)
                 await letters(pc, api, prefs, rang: rang, place: place)
@@ -206,6 +216,60 @@ enum Background {
     }
 }
 
+/// The notification about new versions of the program (v4.0.2), `versions` newest first – the same as in the Android app.
+struct VersionNote: Equatable {
+    var versions: [String], title: String, text: String
+
+    private static let key = "toldVersion", lines = 5
+
+    /// `logs`: the change logs by kind. Without them it only says which version it is.
+    init(_ versions: [String], logs: [String: String]) {
+        let all = ["shared", "mobile", "python"].map { ChangeLog.parse(logs[$0] ?? "") }
+        func gist(_ v: String) -> String { all.lazy.compactMap { $0[v].map { ChangeLog.gist($0.text) } }.first { !$0.isEmpty } ?? "" }
+        self.versions = versions
+        let newest = versions.first ?? ""
+        if versions.count == 1 {
+            title = t("upd_new", newest)
+            let one = gist(newest)
+            text = one.isEmpty ? t("vn_tap") : one
+            return
+        }
+        title = t("vn_many", versions.count, newest)
+        let told = versions.prefix(Self.lines).compactMap { v -> String? in let g = gist(v); return g.isEmpty ? nil : "v\(v): \(g)" }
+        text = told.isEmpty ? t("vn_tap") : told.joined(separator: "\n") + (versions.count > Self.lines ? "\n…" : "")
+    }
+
+    /// Those this phone has not told about yet, newest first; from now on it has. Several PCs find the same ones.
+    static func untold(_ versions: [String], in box: UserDefaults = .standard) -> [String] {
+        let told = box.string(forKey: key) ?? ""
+        let new = Set(versions.filter { $0.wholeMatch(of: #/\d{1,9}\.\d{1,9}\.\d{1,9}/#) != nil && ChangeLog.isNewer($0, told) }).sorted(by: ChangeLog.isNewer)
+        if let first = new.first { box.set(first, forKey: key) }
+        return new
+    }
+
+    /// One message for all new versions, unless the user wants every one on its own.
+    static func fresh(_ events: [RemoteEvent]) async -> [VersionNote] {
+        let news = events.filter { $0.kind == "version" }
+        let groups = news.filter(\.single).map(\.names) + [news.filter { !$0.single }.flatMap(\.names)]
+        let all = groups.map { untold($0) }.filter { !$0.isEmpty }
+        if all.isEmpty { return [] }
+        let logs = await texts()
+        return all.map { VersionNote($0, logs: logs) }
+    }
+
+    /// iOS gives the app only half a minute: after 15 seconds it goes without the line about what is new.
+    private static func texts() async -> [String: String] {
+        let language = L10n.known
+        return await withTaskGroup(of: [String: String].self) { group in
+            group.addTask { await LogLoader().load(language, others: true).cache.texts(language).texts }
+            group.addTask { try? await Task.sleep(for: .seconds(15)); return [:] }
+            let first = await group.next() ?? [:]
+            group.cancelAll()
+            return first
+        }
+    }
+}
+
 /// Apple's push (v2.3.7): the letter box asks Apple to ring, the app then fetches the news sealed as always.
 /// Only a box whose owner has the key of the app's publisher can do that; everybody else's says "push": false,
 /// and nothing is sent there. An app from Sideloadly gets no token from Apple, so this ends before it begins.
@@ -241,6 +305,7 @@ enum ApplePush {
             guard let text = Background.text(RemoteEvent(["kind": kind, "text": "-", "name": "-", "count": 1]), prefs: prefs) else { continue }
             out[kind] = ["notice", "game_finished", "free_claimed"].contains(kind) ? t("n_channel") : text
         }
+        if prefs.notifyVersion { out["version"] = t("n_channel") }
         if prefs.chatNote != "off" { out["chat"] = t("ch_note_one") }
         return out
     }

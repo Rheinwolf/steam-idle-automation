@@ -8,6 +8,14 @@ Ami az asztali és a telefonos alkalmazást egyszerre érinti, az itt áll **egy
 - 📱 [Telefonos alkalmazás](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – a második asztali program, a v2.2.8 verzióval véget ért
 
+## [4.0.2] – 2027-01-02
+
+### Hozzáadva – A mobilalkalmazás jelzi az új verziókat
+- **A telefon szól, ha megjelent egy új verzió:** az értesítés megnevezi a verziót, és egy sorban elmondja, mi az újdonság, az alkalmazás nyelvén. Koppintásra megnyílik a változásnapló.
+- **Nincs újabb értesítésáradat:** az első verzióról azonnal szól, minden, ami a következő hat órában megjelenik, együtt, egyetlen értesítésben érkezik. Lehet naponta egyszer, mindegyikről külön vagy egyáltalán nem is.
+- **Android és iPhone:** mindkét alkalmazás tudja. Az Apple push szolgáltatása nélkül az iOS dönti el, mikor nézhet utána az iPhone, ezért ott az értesítés órákkal később is érkezhet. Az alkalmazás ezt a kapcsoló mellett meg is mondja.
+- **A verziót a számítógéped találja meg:** az asztali alkalmazás továbbítja, amint készen vannak a fájlok, akkor is, ha épp most frissítette magát. Ehhez ott be kell kapcsolni a frissítések keresését.
+
 ## [4.0.0] – 2027-01-02
 
 ### Hozzáadva – Új alkalmazásikon

@@ -8,6 +8,14 @@ Det som gjelder dataprogrammet og telefonappen sammen, står her **én gang**, d
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andre dataprogrammet, avsluttet med v2.2.8
 
+## [4.0.2] – 2027-01-02
+
+### Lagt til – Mobilappen forteller om nye versjoner
+- **Telefonen sier fra når det er en ny versjon:** varselet oppgir versjonen og forteller på én linje hva som er nytt, på appens språk. Et trykk åpner endringsloggen.
+- **Ingen ny flom:** den første versjonen meldes med en gang, og alt som følger i løpet av seks timer, kommer samlet i ett varsel. Én gang om dagen eller hver for seg går også, eller ikke i det hele tatt.
+- **Android og iPhone:** begge appene kan det. Uten Apples push bestemmer iOS når en iPhone får se etter, så der kan varselet komme flere timer senere. Appen sier det ved siden av bryteren.
+- **PC-en din finner versjonen:** skrivebordsappen gir den videre så snart filene er klare, også hvis den nettopp har oppdatert seg selv. Da må søket etter oppdateringer være slått på der.
+
 ## [4.0.0] – 2027-01-02
 
 ### Lagt til – Nytt appikon

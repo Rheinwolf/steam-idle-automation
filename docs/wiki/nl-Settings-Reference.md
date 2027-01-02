@@ -1144,6 +1144,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `nb_quiet_minutes` / `nb_max_minutes` | 5 / 60 | Niets nieuws sinds (minuten) / Maar hooguit wachten (minuten) |
 | `nb_every_minutes` / `nb_hour` | 60 / 18 | Tussentijd (minuten) / Om hoe laat (0–23) |
 | `nb_names` | 5 | Zoveel pakketten of spellen bij naam noemen (0 = alleen het aantal) |
+| `nb_ver_way` (4.0.2) | `pace` | Nieuwe versies van dit programma: `pace` = De eerste meteen, de volgende samen (aanbevolen), `daily` = Gebundeld, eén keer per dag, `each` = Meteen, elk apart (veel meldingen) |
+| `nb_ver_hours` / `nb_ver_hour` | 6 / 18 | Volgende melding op zijn vroegst na (uren) / Om hoe laat (0–23) |
 | `push_enabled` (1.8.8) | uit | Berichten naar de telefoon sturen |
 | `push_tell` | `game, finished, stopped, standby, free, notice, offline` | Wat er gemeld wordt: `game` = Een spel heeft zijn doel bereikt, `finished` = Alles klaar, `stopped` = Gestopt terwijl er nog werk is, `standby` = Wacht op nieuwe spellen, `free` = Nieuwe gratis pakketten toegevoegd, `notice` = Steam-evenementen (uitverkoop, stickers, data), `offline` = Alarm: de pc is niet meer bereikbaar, `started` = Er is iets gestart |
 | `push_topic` | – | Privékanaal (houd het geheim, net als een wachtwoord) |
