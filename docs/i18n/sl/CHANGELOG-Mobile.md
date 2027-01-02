@@ -4,6 +4,10 @@
 
 Aplikacija za telefon ima isto številko različice kot programa za računalnik in se za vsako izdajo zgradi na novo. Če različice tukaj ni, v njej ni sprememb aplikacije.
 
+## [4.1.2] – 2027-01-02
+
+Brez posameznih sprememb – glejte [skupni seznam sprememb](CHANGELOG.md).
+
 ## [4.1.1] – 2027-01-02
 
 Brez posameznih sprememb – glejte [skupni seznam sprememb](CHANGELOG.md).

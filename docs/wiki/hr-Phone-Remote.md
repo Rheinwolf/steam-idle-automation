@@ -112,7 +112,7 @@ Ikona zupčanika u aplikaciji: **Početni zaslon** – automatski (ravno na rač
 
 - **Reci ili upiši:** gumb mikrofona na pregledu otvara stranicu. Rade „Pokreni Portal 2”, „Zaustavi sve” i „12 igara istodobno”, a računalo pronalazi igru i ako je naziv razumljen samo napola.
 - **Najprije prikazano, zatim izvršeno:** vidiš što se čulo i što bi računalo učinilo, a izvršava to tek tvoj dodir. Po želji se izvršava nakon 3 sekunde ili pita samo kad nije sigurno. Otključavanje postignuća uvijek traži vlastiti dodir.
-- **Nema nove usluge, nema troškova:** sluša prepoznavanje govora telefona, a rečenicu razumije tvoje računalo, na 38 jezika. Aplikacija za Android nema pristup mikrofonu; iPhone pita jednom.
+- **Nema nove usluge, nema troškova:** sluša prepoznavanje govora telefona, a rečenicu razumije tvoje računalo, na 39 jezika. Aplikacija za Android nema pristup mikrofonu; iPhone pita jednom.
 - **iPhone: i sa Siri i Prečacima:** „Naredba za GAMING-PC” pita za rečenicu, ponavlja što je razumjela i zatim to učini.
 
 ## Android aplikacija: iznova izgrađena iz temelja u izgledu Pixela (2.5.0)

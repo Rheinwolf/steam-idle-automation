@@ -4,6 +4,10 @@
 
 Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [4.1.2] – 2027-01-02
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [4.1.1] – 2027-01-02
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

@@ -4086,6 +4086,105 @@ Kar dobite po provizijah
 Kar plača kupec
 Oznake šele od tega zneska naprej
 Narečja""",
+    "lv": """Steam lapās rāda, ko par spēli zina Steam Idle Automation jūsu datorā, un sāk vai aptur to.
+Darbojas
+Gaida
+Mērķis sasniegts
+Izslēgta
+Stundas
+Sasniegumi
+Sākt
+Apturēt
+Jūsu bezmaksas sarakstā, vēl nav pievienota
+Pievienota caur jūsu bezmaksas sarakstu
+Vēl nav savienots. Noklikšķiniet uz paplašinājuma ikonas pārlūka augšpusē.
+Programma neatbild. Vai tā ir atvērta un vai tās iestatījumos ir ieslēgts pārlūka paplašinājums?
+Atslēga ir nepareiza. Vēlreiz nokopējiet savienojuma kodu no programmas.
+Par daudz nepareizu atslēgu. Pagaidiet minūti.
+Programma paplašinājumam ļauj tikai skatīties. To var mainīt tās iestatījumos.
+Šo spēli programmā esat izslēdzis.
+Programmas bibliotēkā šīs spēles nav.
+Tas neizdevās. Vairāk teikts programmas žurnālā.
+Tas nav savienojuma kods. Tas izskatās šādi: 8767:siab_…
+Pārlūks savienojumu nav atļāvis. Vēlreiz nospiediet “Savienot” un piekrītiet.
+Savienojuma kods
+Programmā: Iestatījumi, “Pārlūka paplašinājums”, “Kopēt”.
+Savienot
+Atvienot
+Savienots ar versiju $1
+Spēles laiks
+Sākt visas
+Apturēt visas
+Pašlaik darbojas
+Nekas nedarbojas.
+Gatavs pēc
+Pārlādēt bibliotēku
+Iestatījumi
+Kur
+Spēļu lapās veikalā
+Kopienas un kolekcijas kāršu lapās
+Mazas zīmes uz attēliem sarakstos un meklēšanā
+Ko rādīt
+Progresa josla
+Poga sākšanai un apturēšanai
+Vai spēle ir bezmaksas sarakstā
+Papildu
+Lodziņa vieta
+Lapā
+Apakšējais labais stūris
+Apakšējais kreisais stūris
+Paslēpt lodziņu, kad mērķis ir sasniegts
+Pirms apturēšanas pajautāt
+Vaicāt programmai ik pēc … sekundēm
+Skaitlis uz ikonas
+Darbojošās spēles
+Vēl atvērtās spēles
+Nav
+Zīmes sarakstos
+Visām spēlēm
+Spēlēm, kas nav pabeigtas
+Tiešām apturēt?
+Pauzē
+Saglabāts
+Cena
+Zemākā cena
+Zemākā šeit redzētā kopš $1
+Tieši tagad par zemāko cenu
+$1 virs zemākās cenas
+Cena un zemākā cena veikalā
+Cenas arī spēlēm, kas jums pieder
+Izcelt līdz … % virs zemākās cenas
+Tirgū
+Pēc maksas atskaitīšanas saņemat
+Jums ir
+Pēdējās 30 dienas
+Pēdējais gads
+Diapazons pēdējā gadā
+Pārdoti 24 stundās
+Priekšmeti jūsu inventārā
+Vērtība pēc maksas atskaitīšanas
+Priekšmeti bez cenas
+Programma nolasa kārtis …
+Steam grib pauzi. Turpināsies pēc $1 min.
+Steam grib pauzi. Mēģiniet vēlreiz pēc dažām minūtēm.
+Programma nav pierakstījusies Steam tīmekļa vietnē.
+Steam šai spēlei nerāda nozīmīti ar kārtīm.
+Iegūt kāršu cenas
+Trūkst $1. līmenim
+nekas, jums ir visas kārtis
+Trūkst līdz $1. līmenim
+Kārtis, ko pašlaik neviens nepārdod
+Trūkstošās kārtis
+Atvērt Steam pirkuma lapu
+Priekšmeta, kura lapa ir atvērta, tirgus vērtība
+Mazas zīmes ar vērtību uz tirgus un inventāra priekšmetiem
+Jūsu inventāra vērtība inventāra lapā
+Cik maksā trūkstošās kārtis nozīmīšu lapās
+Summa uz zīmēm
+Ko saņemat pēc maksas atskaitīšanas
+Ko maksā pircējs
+Zīmes tikai no šīs summas
+Dialekti""",
 }
 
 

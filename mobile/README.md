@@ -17,7 +17,7 @@ Two native apps, one for each phone. Both talk to the PC program through the rem
 | `android-native/app/…/watch/` | messages: the open line to the PC, the check in the background, the quick settings tile |
 | `android-native/tour/` | walks through the finished app on an emulator |
 | `ios-native/` | Swift, SwiftUI with Liquid Glass |
-| `shared/strings/<lang>.tsv` | the texts of both apps in 38 languages |
+| `shared/strings/<lang>.tsv` | the texts of both apps in 39 languages |
 | `tool/fake_pc.py` | the real Python remote server with made-up games, for development and tests |
 
 What has to match the PC program (pairing code, certificate check, letters of the mailbox, column filter) is tested with the cases in `tests/fixtures/shared/`.

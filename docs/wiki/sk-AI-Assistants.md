@@ -41,7 +41,7 @@ Webové stránky v cloude (chatgpt.com, gemini.google.com) sa k vášmu PC priam
 
 ## Čo AI dokáže
 
-**Vždy (len čítanie):** stav všetkých troch režimov so zostávajúcim časom · hľadanie vo veľkých zoznamoch (tisíce hier) podľa názvu, stavu, postupu, hodín alebo otvorených achievementov · štatistika zoznamu · nájdenie jednej hry všade · protokol (tajomstvá odfiltrované) · udalosti (beh skončil, cieľ dosiahnutý, balíky pridané) · táto príručka v 38 jazykoch.
+**Vždy (len čítanie):** stav všetkých troch režimov so zostávajúcim časom · hľadanie vo veľkých zoznamoch (tisíce hier) podľa názvu, stavu, postupu, hodín alebo otvorených achievementov · štatistika zoznamu · nájdenie jednej hry všade · protokol (tajomstvá odfiltrované) · udalosti (beh skončil, cieľ dosiahnutý, balíky pridané) · táto príručka v 39 jazykoch.
 
 **Len s *Povoliť ovládanie*:** spustiť a zastaviť herný čas, achievementy a bezplatné balíky · načítať knižnicu znova · počet hier naraz · spustiť a zastaviť jednu hru. Achievementy navyše potrebujú vaše *áno* v čete: AI sa musí najprv opýtať.
 

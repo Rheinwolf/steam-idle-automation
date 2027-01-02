@@ -4,6 +4,10 @@
 
 Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.1.2] – 2027-01-02
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [4.1.1] – 2027-01-02
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

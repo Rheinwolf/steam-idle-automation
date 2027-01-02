@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Jūsu datori
+pcs_empty	Vēl nav savienots neviens dators. Datorā atveriet Iestatījumi → Tālvadība no tālruņa, ieslēdziet to un noskenējiet QR kodu.
+add_pc	Pievienot datoru
+pair_title	Savienot datoru
+pair_scan	Skenēt QR kodu
+pair_or_manual	…vai ievadīt ar roku
+pair_link	Saite no datora (http://…/?t=…)
+pair_host	Adrese (IP vai nosaukums)
+pair_port	Ports
+pair_code	Savienošanas kods
+pair_connect	Savienot
+pair_checking	Pārbauda…
+pair_tailscale	Vai šis tālrunis nav datora Wi-Fi tīklā, vai varbūt traucē VPN? Datorā atveriet Iestatījumi → Tālvadība no tālruņa → “Mājās un ceļā” un noskenējiet to QR kodu. Tam vajag pastkasti jūsu Cloudflare kontā. Ja abās ierīcēs ir Tailscale, der arī datora adrese 100.x.
+err_offline	Dators nav sasniedzams. Vai tas ir ieslēgts un tajā pašā tīklā? Ceļā vajag pastkasti vai Tailscale.
+err_vpn	Dators neatbild, un šajā tālrunī darbojas VPN. VPN bieži bloķē ceļu uz datoru jūsu paša Wi-Fi tīklā. Kas palīdz: datorā izvēlieties “Mājās un ceļā” un noskenējiet to QR kodu, vai VPN lietotnē atļaujiet lokālā tīkla (LAN) savienojumus, vai uz savienošanas laiku pauzējiet VPN. Vainīgs var būt arī VPN datorā.
+err_invite	Šis QR kods vairs nav derīgs. Izveidojiet datorā jaunu.
+err_auth	Nepareizs savienošanas kods. Savienojiet datoru vēlreiz.
+err_locked	Par daudz nepareizu kodu. Pagaidiet minūti un mēģiniet vēlreiz.
+err_api	Šim datoram ir jaunāka tālvadības versija. Lūdzu, atjauniniet šo lietotni.
+err_server	Dators atbildēja: %1$s
+err_link	Tas neizskatās pēc savienošanas saites vai adreses.
+err_scan	Skeneris nav pieejams. Ievadiet saiti vai kodu ar roku.
+tab_home	Pārskats
+tab_lists	Saraksti
+tab_log	Žurnāls
+tab_settings	Iestatījumi
+sec_playtime	Spēles laiks
+sec_achievements	Sasniegumi
+sec_free	Bezmaksas pakotnes
+sec_library	Bibliotēka
+state_live	darbojas
+state_standby	gaidstāve
+state_idle	apturēts
+k_active	Darbojas
+k_open	Atvērtās
+k_eta	Atlicis
+k_eta_now	Spēles, kas jums ir tagad
+k_eta_all	Ar visām bezmaksas pakotnēm
+k_eta_new	Bezmaksas pakotnes, kas vēl gaidāmas: apmēram %1$s.
+k_waiting	Gaida
+k_claimed	Aktivizētas
+k_session	Šī izpilde
+progress_done	%1$d %% · gatavi %2$d no %3$d
+ach_progress	atbloķēti %1$d / %2$d
+start	Sākt
+stop	Apturēt
+reload_library	Pārlādēt bibliotēku
+lib_titles	nosaukumi: %1$d
+lib_loading	ielādē…
+lib_source	Avots: %1$s
+free_no_session	Steam pierakstīšanās datorā vēl nav iestatīta.
+free_pause_until	līdz %1$s
+active_title	Pašlaik darbojas
+nothing_running	Pašlaik nekas nedarbojas.
+ach_confirm_title	Atbloķēt sasniegumus?
+ach_confirm_text	Tas jūsu Steam kontā atbloķē īstus sasniegumus. To nevar atsaukt.
+ach_confirm_ok	Atbloķēt
+cancel	Atcelt
+f_all	Visi
+f_running	Darbojas
+f_open	Atvērtās
+f_done	Pabeigtās
+f_checked	Pārbaudītās
+f_skipped	Izlaistas
+f_waiting	Gaida
+f_claimed	Aktivizētas
+f_cooldown	Atpūta
+search_hint	Nosaukums vai AppID
+load_more	Ielādēt vēl
+list_count	ieraksti: %1$d
+st_running	darbojas
+st_queued	rindā
+st_done	gatavs
+st_excluded	izslēgta
+st_waiting	gaida
+st_claiming	aktivizē
+st_cooldown	atpūta
+st_claimed	aktivizēta
+st_skipped	izlaista
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	sasniegumi: %1$d / %2$d
+slots	Spēles vienlaikus
+notifications	Paziņojumi
+notifications_text	Apmēram ik pēc 15 minūtēm pārbauda šo datoru un pasaka, kad kaut kas pabeigts vai apstājies.
+forget_pc	Noņemt šo datoru
+forget_confirm	Noņemt %1$s no šī tālruņa? To jebkurā laikā varat savienot vēlreiz.
+remove	Noņemt
+offline_banner	Savienojums zudis – mēģina vēlreiz…
+sent	Nosūtīta
+game_toggle	Sākt vai apturēt šo spēli
+about	Par
+app_version	Lietotnes versija %1$s · tālvadības API v1
+pc_program	Datora programma
+app_desktop	Datora programma
+app_phone	Tālruņa lietotne
+n_channel	Datora aktivitāte
+n_started	Sākts: %1$s
+n_finished	Pabeigts: %1$s – vairs nekas nav atlicis
+n_stopped	Apturēts: %1$s, vēl ir atlicis darbs
+n_standby	%1$s gaida jaunas spēles
+n_game_finished	%1$s: mērķis sasniegts
+n_free_claimed	Pievienotas jaunas bezmaksas pakotnes: %1$d
+n_free_many	Klāt jaunas bezmaksas pakotnes: %1$d 💸
+n_games_many	Mērķi sasniegušās spēles: %1$d 🎮
+nt_direct	Tieši no datora šajā lietotnē, cita lietotne nav vajadzīga.
+nt_what	Par ko man ziņot?
+nt_free	Jaunas bezmaksas pakotnes
+nt_game	Spēle ir sasniegusi mērķi
+nt_done	Viss pabeigts, vairs nekas nav atlicis
+nt_stopped	Apstājies, lai gan kaut kas ir atlicis
+nt_standby	Gaida jaunas spēles
+nt_started	Kaut kas tika sākts
+nt_news	Citi jaunumi no datora: Steam pasākumi, cenas, interneta pārtraukumi …
+nt_version	Šīs programmas jaunās versijas
+nt_version_hint	Jūsu dators meklē jaunas versijas un paziņo šeit, tiklīdz kāda ir gatava, ar rindiņu par to, kas jauns. Pieskaroties atveras izmaiņas. Ja vienā dienā to ir daudz, saņemat maz ziņojumu.
+nt_version_ios	iPhone tālrunī tas var pienākt vēlāk, dažreiz pat pēc vairākām stundām: iOS izlemj, kad šī lietotne drīkst paskatīties.
+nt_ver_pace	Pirmā uzreiz, nākamās kopā (ieteicams)
+nt_ver_hours	Nākamais ziņojums ne agrāk kā pēc (stundām)
+vn_many	Jaunas versijas: %1$d, jaunākā ir v%2$s
+vn_tap	Pieskarieties, lai redzētu, kas jauns.
+nt_when_hint	Jaunām bezmaksas pakotnēm un pabeigtām spēlēm. Apvienots nozīmē vienu ziņojumu, piemēram, “Klāt jaunas bezmaksas pakotnes: 29 💸”. Attiecas uz visiem šī datora tālruņiem; visi citi jaunumi pienāk uzreiz.
+nt_other_android	Android ierīcē tas nav vajadzīgs: šī lietotne visu pasaka pati. ntfy ir tikai tiem, kas ziņojumus grib bez šīs lietotnes.
+nt_other_ios	Vajadzīgs tikai iPhone tālrunī, ja ziņojumiem jāpienāk uzreiz: iOS šai lietotnei ļauj ieskatīties tikai šad tad.
+nt_when	Kad ziņojumam jāatnāk?
+nt_way_calm	Apvienoti, tiklīdz nekas jauns vairs nenāk (ieteicams)
+nt_way_every	Apvienoti, ar fiksētu intervālu
+nt_way_daily	Apvienoti, reizi dienā
+nt_way_each	Uzreiz, katrs atsevišķi (daudz ziņojumu)
+nt_quiet	Nekas jauns (minūtes)
+nt_max	Bet negaidīt ilgāk par (minūtes)
+nt_every	Intervāls (minūtes)
+nt_hour	Šajā stundā (0–23)
+err_cert	Datora sertifikāts neatbilst QR kodam. Vēlreiz noskenējiet datorā redzamo QR kodu.
+conn_cert	Dators rāda jaunu sertifikātu, ko šis tālrunis nevar pārbaudīt. Savienojiet datoru vēlreiz (Pievienot datoru).
+fp_title	Salīdziniet pirkstu nospiedumu
+fp_text	Dators savu pirkstu nospiedumu rāda sadaļā Iestatījumi → Tālvadība no tālruņa. Turpiniet tikai tad, ja tas sākas tāpat:
+fp_ok	Tāds pats – savienot
+enc_on	Šifrēts
+enc_off	Nav šifrēts (datorā ieslēdziet “Šifrēt”)
+offline_alarm_text	Trauksme, kad šis dators pazūd no tīkla: iepriekš tas atbildēja un tad paliek nesasniedzams (strāvas pārtraukums, avārija, restartēšana Windows atjauninājuma dēļ).
+offline_after	Trauksme pēc
+minutes_n	%1$d min
+n_offline	Nav sasniedzams jau %1$d minūtes – vai dators vēl ir ieslēgts?
+n_back	Atkal sasniedzams
+n_channel_offline	Datora bezsaistes trauksme
+settings_title	Lietotnes iestatījumi
+start_title	Sākuma ekrāns
+start_hint	Ar kuru ekrānu lietotne atveras.
+start_auto	Automātiski – uzreiz dators, ja redzams tikai viens
+start_overview	Vienmēr datoru pārskats
+start_last	Pēdējais lietotais dators
+start_pc	Uzreiz atvērt %1$s
+ov_show	Rādīt datoru pārskatu
+ov_hint	Ja izslēgts, lietotne vienmēr atveras ar jūsu galveno datoru, un bultiņas augšā pa kreisi vairs nav. Pārējie datori un “Pievienot datoru” tad ir cilnē Iestatījumi.
+main_pc	Galvenais dators
+via_home	Mājas tīkls
+via_direct	Tieši
+via_now	Savienots caur: %1$s
+shown_title	Datori pārskatā
+shown_hint	Paslēptie datori paliek savienoti un turpina sūtīt paziņojumus.
+hidden_show	Rādīt paslēptos datorus (%1$d)
+hidden_hide	Atkal paslēpt
+ios_recommended	(ieteicams)
+ios_stop_confirm	Tiešām apturēt: %1$s?
+ios_design	Dizains
+ios_design_hint	Kā lietotne izskatās. Nekas netiek uzspiests: ieteiktās vērtības ir tikai atzīmētas.
+ios_advanced	Papildu
+ios_look	Izskats
+ios_look_auto	Automātiski
+ios_look_glass	Liquid Glass
+ios_look_material	Matēts stikls
+ios_look_solid	Necaurspīdīgas kartītes
+ios_look_glass_note	Liquid Glass vajag iOS 26. Šajā iPhone ir iOS %1$s, tāpēc tiek izmantots matēts stikls.
+ios_glass_variant	Stikls
+ios_glass_regular	Parasts
+ios_glass_clear	Dzidrs
+ios_tint	Iekrāsot stiklu statusa krāsā
+ios_accent	Akcenta krāsa
+ios_acc_steam	Steam zils
+ios_acc_purple	Violets
+ios_acc_green	Zaļš
+ios_acc_orange	Oranžs
+ios_acc_pink	Rozā
+ios_acc_teal	Zilganzaļš
+ios_background	Fons
+ios_bg_aurora	Kustīga ziemeļblāzma
+ios_bg_gradient	Mierīga krāsu pāreja
+ios_bg_art	Darbojošās spēles vāks
+ios_bg_plain	Vienkrāsains
+ios_scheme	Motīvs
+ios_scheme_dark	Tumšs
+ios_scheme_light	Gaišs
+ios_scheme_system	Kā iPhone
+ios_haptics	Vibrēt, pieskaroties
+ios_interactive	Stikls reaģē uz pieskārienu
+ios_morph	Saplūstoša stikla animācijas
+ios_radius	Stūru noapaļojums
+ios_spacing	Atstarpe starp kartītēm
+ios_bg_speed	Fona animācijas ātrums
+ios_tab_minimize	Ritinot samazināt ciļņu joslu (iOS 26)
+ios_accessory	Statusa josla virs cilnēm (iOS 26)
+ios_covers	Rādīt spēļu vākus
+ios_progress	Progresa attēlojums
+ios_progress_ring	Gredzens
+ios_progress_bar	Josla
+now_title	Atjaunināšana reāllaikā
+now_on	Vienmēr
+now_home	Tikai pa tiešo ceļu
+now_off	Izslēgts
+now_hint	Dators katru izmaiņu nosūta uzreiz, ne biežāk kā reizi sekundē. Ja datora programma vai jūsu pastkaste vēl nav atjaunināta, lietotne jautā ar zemāk norādīto intervālu.
+ios_refresh	Atsvaidzināt ik pēc
+ios_seconds_n	%1$d s
+ios_log_lines	Žurnāla rindas
+ios_log_size	Žurnāla teksta lielums
+ios_confirm_stop	Pirms apturēšanas pajautāt
+ios_reset_design	Atiestatīt dizainu uz ieteikto
+ios_preview	Priekšskatījums
+ios_done	Gatavs
+d_store	Veikala lapa
+d_share	Kopīgot veikala saiti
+notify_blocked_ios	iOS bloķē šīs lietotnes paziņojumus. Lūdzu, atļaujiet tos iestatījumos.
+d_old_pc	Jūsu datorā vēl ir versija %1$s. Atjauniniet to, lai šeit redzētu visus datus.
+d_done_of	pabeigtas %1$d no %2$d
+d_of_n	no %1$s
+d_games	spēles
+d_games_n	spēles: %1$d
+d_hours	Stundas kopā
+d_tripwire	Signālstieple
+d_events	Steam pasākumi
+d_wait_own	Gaida: jūs pats spēlējat
+d_wait_device	Gaida: jūsu konts spēlē citā ierīcē
+d_wait_schedule	Gaida grafiku
+d_wait_steam	Gaida Steam
+d_tw_ok	Steam ieskaita pareizi (pārbaudītās spēles: %1$d)
+d_tw_bad	Steam ieskaita mazāk, nekā gaidīts
+d_tw_no_key	Datorā vajag Steam Web API atslēgu
+d_tw_error	Uz pēdējo pārbaudi Steam neatbildēja
+d_tw_wait	Vēl notiek pirmā pārbaude
+d_tw_off	Izslēgts
+d_tw_idle	Pārbaudīs, tiklīdz darbosies spēles
+d_tw_hint	Dators salīdzina savu pulksteni ar spēles laiku, ko ziņo Steam. Ja abi attālinās, to redzat šeit.
+d_ev_items	savākti %1$d no %2$d priekšmetiem
+d_ev_none	Pašlaik pasākuma nav
+d_ev_dates	Datumi
+d_rate	spēles laika stundas katru stundu: %1$d
+d_schedule	Grafiks
+d_sched_on	Atļauts līdz
+d_sched_off	Pauze līdz
+d_stats	Statistika
+d_perfect	Pabeigtās spēles
+d_started	Sāktās
+d_ach_avg	Vidēji
+d_played_sub	spēlētas %1$s, nekad nesāktas %2$s
+d_buckets	Spēles pēc spēles laika
+d_buckets_unit	Nospēlētās stundas
+d_nonstop	Spēlēts bez pārtraukuma
+d_days_n	dienas: %1$s
+d_two_weeks	Pēdējās divas nedēļas
+d_avg	Vidēji uz spēli
+d_value	Bibliotēkas vērtība
+d_regular	Parastā cena
+d_now	Cena šodien
+d_lowest	Zemākā cena jebkad
+d_shame	Nekad nespēlētas
+d_per_hour	Cena par stundu
+d_at_goal	Spēles, kas sasniegušas cenas mērķi
+d_top	Visvairāk spēlētās
+d_closest	Tuvu cenas mērķim
+d_worst	Dārgākās stundas
+d_more	Rādīt vairāk
+d_less	Rādīt mazāk
+d_per_day	apmēram %1$s stundas dienā
+d_goals	Nākamie mērķi
+d_rank_all	Viss
+d_rank_paid	Tikai maksas spēles
+d_rank_now	Pašlaik palīdz spēles: %1$d
+d_checked	Pēdējā pārbaude
+d_goal	Mērķis
+d_left	Atlicis
+d_price	Cena
+d_paid	Jūs samaksājāt
+d_zero_at	Cenas mērķis sasniegts pie
+d_length	Iziešanas laiks
+d_beat_main	Galvenais stāsts
+d_beat_extra	Stāsts un papildinājumi
+d_beat_full	Viss
+d_own	Jūsu pašu vērtība
+d_proton_native	Darbojas bez emulācijas
+d_proton_platinum	Platīns
+d_proton_gold	Zelts
+d_proton_silver	Sudrabs
+d_proton_bronze	Bronza
+d_proton_borked	Nedarbojas
+d_reports	spēlētāju ziņojumi: %1$d
+d_kind_free	Bezmaksas spēle
+d_kind_app	Programma
+d_kind_tool	Rīks
+d_kind_demo	Demoversija
+d_kind_family	No jūsu ģimenes
+d_protected	Steam aizsargāti un nav atbloķējami: %1$d
+d_ach_all	Visi
+d_ach_got	Atbloķētie
+d_ach_open	Atlikušie
+d_ach_hidden	Slēpts sasniegums
+d_ach_none	Šeit sasniegumu nav
+d_tap_reveal	Pieskarieties, lai atklātu
+ios_app_name	SIA: Remote Control
+ios_not_valve	Nav oficiāls Valve produkts. Steam ir Valve Corporation preču zīme.
+ios_what_title	Ko šī lietotne dara
+ios_what_text	Šī ir tālvadība bezmaksas programmai Steam Idle Automation jūsu paša datorā. Programma panāk, ka Steam jūsu spēlēm ieskaita spēles laiku, lai gan neviens tās nespēlē, prot atbloķēt sasniegumus un aktivizēt bezmaksas spēles. Šī lietotne rāda, ko tā dara, un to sāk vai aptur.
+ios_terms_text	Steam noteikumi šādu automatizāciju neatļauj. Steam var ierobežot jūsu kontu. To lietojat uz savu atbildību.
+ios_demo_start	Izmēģināt demo
+ios_demo_hint	Parāda katru lapu ar izdomātu datoru un izdomātām spēlēm. Steam vai īstam datoram nekas netiek sūtīts, un viena sekunde skaitās kā viena minūte.
+ios_demo_banner	Demo · izdomāti dati
+ios_demo_pc	Demo dators
+ios_demo_done	Izdarīts (tikai demo)
+ios_privacy	Privātuma politika
+ios_source	Pirmkods vietnē GitHub
+login_title	Steam pierakstīšanās ar tālruni
+login_plain	Pierakstīšanās ar tālruni darbojas tikai pa šifrēto savienojumu. Ieslēdziet datorā šifrēšanu tālvadībai no tālruņa.
+login_needed	“%1$s” ir izrakstīts no Steam, un bezmaksas pakotnes gaida.
+login_none	“%1$s” nav pierakstīts Steam.
+login_open	Pierakstīties Steam
+login_again	Atvērt Steam lietotni
+login_renew	Atjaunot Steam pierakstīšanos
+login_starting	Dators vaicā Steam …
+login_wait	Gaida skenēšanu …
+login_check	Steam rāda ierīci “%1$s”. Apstipriniet tikai tad, ja tikko pats šeit pieskārāties.
+login_scanned	Noskenēts. Tagad apstipriniet to Steam lietotnē.
+login_pc	Jūsu dators rāda QR kodu. Pieskarieties pogai, Steam lietotne atver savu skeneri. Pavērsiet to pret datora ekrānu un apstipriniet.
+login_here	Rādīt kodu šeit
+login_here_hint	Steam pieņem tikai kodu, kas noskenēts no cita ekrāna. Tas noder, ja Steam lietotne ir citā tālrunī vai planšetē.
+login_ends	“%1$s” vairs nevar pats atjaunot savu Steam pierakstīšanos. Tā derēs vēl apmēram %2$s h. Vislabāk pierakstieties vēlreiz tagad.
+login_finishing	Apstiprināts. Dators pierakstās …
+login_done	Gatavs, “%1$s” atkal ir pierakstīts Steam.
+login_offline	Dators pašlaik nevar sasniegt Steam un turpina mēģināt.
+login_noapp	Steam lietotne neatvērās. Instalējiet to, pierakstieties tajā un pieskarieties vēlreiz.
+lv_title	Bloķēšanas ekrāns un Dynamic Island
+lv_on	Rādīt Live Activity, kamēr dators strādā
+lv_button	Apturēšanas poga
+lv_clock	Nākamās spēles skrejošais pulkstenis
+lv_hint	Tā sākas, kad ieskatāties lietotnē, un paliek līdz astoņām stundām. Pulkstenis skaita pats; pārējie skaitļi seko, kad iOS lietotnei ļauj paskatīties, parasti dažas reizes stundā.
+lv_sentence	%1$s: %2$d procenti, pabeigtas %3$d no %4$d spēlēm.
+lv_left	Atlicis apmēram %1$s.
+lv_nothing	Pašlaik nekas nedarbojas.
+lv_stop	Apturēt visu
+lv_old	Stāvoklis %1$s
+ios_haptic_strength	Vibrācijas stiprums
+w_title	Progress
+w_text	Cik tālu ir jūsu dators un kuras spēles darbojas.
+w_choice	Ko rādīt
+w_covers	Rādīt vākus
+w_open_once	Vienreiz atveriet lietotni, lai logrīku piepildītu.
+w_no_group	Šī lietotnes kopija tika parakstīta bez atvilktnes, kas kopīga lietotnei un tās logrīkiem, tāpēc logrīks droši vien paliks tukšs. Ar Sideloadly un bezmaksas Apple ID tas ir parasti. Ar AltStore vai SideStore instalētai kopijai atvilktnei vajadzētu būt, no TestFlight tā ir vienmēr. Live Activity, Siri un vadības centrs darbojas tik un tā.
+w_group_ok	Logrīki ir gatavi: turiet piespiestu brīvu vietu sākuma ekrānā un sameklējiet šo lietotni.
+in_part	Joma
+in_on	Ieslēgts
+in_no_pc	Vēl nav savienots neviens dators. Atveriet lietotni un vispirms savienojiet kādu.
+in_stop_all	Apturēt visu
+in_stop_all_text	Aptur datorā spēles laiku, sasniegumus un bezmaksas pakotnes.
+in_switch_playtime	Ieslēgt vai izslēgt spēles laiku
+in_switch_free	Ieslēgt vai izslēgt bezmaksas pakotnes
+in_start	Sākt
+in_start_text	Sāk datorā spēles laiku, sasniegumus vai bezmaksas pakotnes.
+in_start_sum	Sākt: %1$s
+in_stop	Apturēt
+in_stop_text	Aptur datorā spēles laiku, sasniegumus vai bezmaksas pakotnes.
+in_stop_sum	Apturēt: %1$s
+in_status	Cik tālu ir mans dators?
+in_status_text	Pasaka, cik ir paveikts, kas darbojas un cik ilgi vēl.
+in_slots	Iestatīt vienlaicīgo spēļu skaitu
+in_slots_text	Maina, cik spēļu vienlaikus krāj spēles laiku.
+in_number	Skaits
+in_game	Spēle
+in_open_game	Atvērt spēli
+in_open_game_text	Lietotnē atver spēles lapu.
+in_start_playtime	Sākt spēles laiku
+in_stop_playtime	Apturēt spēles laiku
+say_status	Cik tālu ir %1$s
+say_status2	%1$s stāvoklis
+say_start	Sākt spēles laiku ar %1$s
+say_start2	Sākt %1$s
+say_stop	Apturēt spēles laiku ar %1$s
+say_stop_all	Apturēt visu ar %1$s
+say_stop_all2	Apturēt %1$s
+say_game	Atvērt spēli lietotnē %1$s
+# v2.2.6
+ping_title	Ping uz datoru
+ping_go	Ping!
+ping_hint	Nospiediet, pagaidiet un redziet, cik milisekundes datoram vajag, lai atbildētu.
+ping_wait	Ceļā …
+ping_none	Atbildes nav. Dators ir izslēgts, guļ vai izliekas par beigtu.
+ping_avg	Vidēji no %1$s
+ping_history	Pēdējie mērījumi
+ping_best	Ātrākais
+ping_mean	Vidējais
+ping_slowest	Lēnākais
+ping_what	Ko mēra?
+ping_what_text	Visu ceļu: tālrunis zvana datoram, abi vienojas par šifrēšanu, datora programma atbild, un atbilde atgriežas. To pašu ceļu noiet katrs pieskāriens šajā lietotnē. Ping spēlē ir mazāks, jo tās līnija jau ir atvērta.
+ping_far_text	Pašlaik tas iet caur jūsu Cloudflare pastkasti. Dators tur uz to atvērtu līniju, tāpēc vēstule tiek nodota tālāk uzreiz un nemētājas. Laiks aiziet apkārtceļam, un VPN tālrunī vai datorā pieliek vēl vienu.
+ping_options	Opcijas
+ping_count	Mērījumi vienā spiedienā
+ping_jokes	Jautri komentāri
+ping_j1	Ātrāk par acs mirkli. Vai jūs sēžat uz datora?
+ping_j2	Ļoti žigli. Datoram acīmredzot bija garlaicīgi.
+ping_j3	Labi. Apmēram tik ilgi cilvēkam vajag, lai satrūktos.
+ping_j4	Pieņemami. Signāls izvēlējās gleznaino ceļu.
+ping_j5	Lēni. Kaut kur pasta balodis atgūst elpu.
+ping_j6	Au. Balodis ir miris, sūtām mantiniekus.
+cl_title	Kas jauns
+cl_installed	šajā tālrunī
+cl_on_pc	datorā
+cl_offline	GitHub pašlaik nav sasniedzams. Jūs redzat to, kas šim tālrunim jau ir.
+cl_nothing	Šajā versijā mainījās tikai datora programma.
+cl_others	Rādīt arī datora programmu
+cl_tests	Rādīt arī testu rindas
+cl_search	Meklēt izmaiņu žurnālā
+cl_new	jauna
+cl_preview	Priekšskatījums
+cl_loading	Ielādē izmaiņu žurnālu…
+cl_english	Daļa pašlaik nav pieejama jūsu valodā un tiek rādīta angliski.
+cl_empty	Nekas nav atrasts.
+# v2.3.3
+ping_up	No tālruņa uz datoru
+ping_down	No datora uz tālruni
+ping_dir	Virziens
+ping_dir_both	Abi
+ping_period	Periods
+ping_day	24 stundas
+ping_week	7 dienas
+ping_everything	Viss
+ping_both	Mērīt arī no datora uz tālruni
+ping_both_text	Abi skaitļi ir ceļš turp un atpakaļ. Pirmo mēra tālrunis. Otro mēra dators: tas pamet tālrunim bumbu un gaida, līdz tā atgriežas. Laikam tikai vienā virzienā vajadzētu divus pulksteņus, kas sakrīt līdz milisekundei, un tādi tie nekad nav.
+ping_kept	Saglabāts datorā: %1$s
+ping_list	Atsevišķi mērījumi
+ping_empty	Šajā laikposmā vēl nekas nav izmērīts.
+ping_off	Dators pašlaik neko nepieraksta. Tas ir izslēgts tā iestatījumos.
+push_title	Cits ceļš: lietotne ntfy
+push_hint	Sasniedz tālruni arī tad, ja tālruņa lietotne ir aizvērta vai neesat mājās. Ziņojumus rāda bezmaksas lietotne ntfy. Tie iet caur tās serveri, kas tos var lasīt un redz šī datora interneta adresi.
+push_enable	Sūtīt ziņojumus uz tālruni
+push_topic	Privāts kanāls (turiet noslēpumā kā paroli)
+push_copy	Kopēt kanālu
+push_test	Nosūtīt testu
+push_step1	1. Iegūstiet bezmaksas lietotni ntfy.
+push_step2	2. Nokopējiet kanālu, lietotnē ntfy pieskarieties + un ielīmējiet to.
+push_step3	3. Nosūtiet testu.
+push_get	Iegūt ntfy
+push_open	Atvērt kanālu lietotnē ntfy
+push_copied	Kanāls nokopēts
+push_plain	Kanāls ir slepens un tiek rādīts tikai šifrētā savienojumā. Ieslēdziet datorā šifrēšanu vai izlasiet kanālu tur.
+push_twice	Šīs lietotnes pašas paziņojumi par šo datoru tika izslēgti, lai nekas nepienāktu divreiz.
+push_own_text	Ziņo, kad kaut kas pabeigts vai apstājies.
+push_own_ios	Ziņo, kad kaut kas pabeigts vai apstājies. iOS nosaka, kad šī lietotne drīkst paskatīties, tāpēc ziņojums var kavēties. Uzreiz tas ir tikai tad, ja lietotnei ir Apple push piekļuve.
+push_own_on	ntfy ir izslēgts. Šī lietotne atkal ziņo pati.
+push_double	Ir ieslēgts arī ntfy, tāpēc tie paši jaunumi pienāk divreiz.
+push_live	Ziņot uzreiz
+push_live_hint	Lietotne tur atvērtu līniju uz datoru. Android par to rāda mazu klusu ziņojumu, ko varat paslēpt šīs lietotnes sistēmas iestatījumos. Bez tā lietotne skatās tikai apmēram ik pēc 15 minūtēm.
+push_live_road	Arī ceļā, caur jūsu pastkasti
+push_live_every	Ceļā bez atvērtas līnijas skatīties ik pēc
+push_live_awake	Neļaut procesoram aizmigt (visdrošāk, tērē vairāk akumulatora)
+push_battery	Android var pārtraukt līniju, lai taupītu akumulatoru, īpaši naktī. Atļaujiet šai lietotnei izņēmumu, lai ziņojumi pienāktu uzreiz.
+push_battery_allow	Atļaut izņēmumu
+push_line	Atvērta līnija uz datoru
+push_line_on	Klausās: %1$s
+push_line_wait	Nav sasniedzams: %1$s
+term_way	Ceļš uz datoru: %1$s
+term_sealed	Šifrēšana: %1$s
+term_unsealed	nav
+term_answer	Dators atbildēja pēc %1$s ms
+term_found	Rindas datorā: %1$s, ielādē %2$s
+term_done	Ielādētās rindas: %1$s, laiks %2$s s
+term_failed	Nav ielādēts: %1$s
+term_gone	Pārtraukums ielādes laikā: %1$s
+term_back	Savienojums ir atpakaļ, turpina pēc rindas %1$s
+term_go_on	Turpināt ielādi
+term_live	tiešraide
+term_reload	Ielādēt vēlreiz
+term_pause	Vairs nesekot līdzi
+term_resume	Uz jaunāko rindu
+term_copy	Kopēt žurnālu
+term_title	Žurnāls kā terminālis
+term_replay	Ielādēt un izskriet cauri
+term_once	Reizi katrā datora apmeklējumā
+term_always	Katru reizi, kad atver žurnālu
+term_speed	Ātrums
+term_slow	Salasāmi
+term_normal	Skrejoši
+term_fast	Matrix
+term_instant	Uzreiz, bez izrādes
+term_color	Krāsas
+term_green	Hakeru zaļais
+term_amber	Dzintars kā 1983. gadā
+term_white	Balts
+term_app	Lietotnes krāsa
+term_wrap	Pārnest garās rindas
+term_all	Visas
+term_all_long	Viss, kas ir žurnāla failā
+term_source	Lasīt no
+term_src_file	Viss žurnāla fails
+term_src_app	Tikai rindas programmas logā
+term_new	Jaunas rindas
+term_now	Tiešraidē, reāllaikā
+term_every_s	Ik pēc %1$s sekundēm
+term_by_hand	Tikai tad, kad ielādēju vēlreiz
+term_file	Žurnāla fails: %1$s MB
+term_important	Dators tajā raksta tikai svarīgās rindas
+term_no_file	Dators neraksta žurnāla failu, šīs ir rindas tā logā
+term_copied	Nokopētās rindas: %1$s
+# v2.5.0
+back	Atpakaļ
+allow	Atļaut
+pair_again	Šī lietotne ir uzbūvēta pilnīgi no jauna. Lūdzu, vēl vienreiz savienojiet savu datoru: datorā atveriet Iestatījumi → Tālvadība no tālruņa un noskenējiet QR kodu. Datorā viss paliek, kā ir.
+upd_title	Lietotnes atjauninājumi
+upd_auto	Instalēt pašai (ieteicams)
+upd_load	Lejupielādēt, tad jautāt man
+upd_tell	Tikai pateikt man
+upd_off	Izslēgts
+upd_new	Klāt versija %1$s
+upd_current	Lietotne ir atjaunināta
+upd_checked	Pēdējoreiz skatīts: %1$s
+upd_look	Paskatīties tagad
+upd_looking	Meklē jaunu versiju…
+upd_get	Lejupielādēt un instalēt
+upd_loading	Lejupielādē… %1$s
+upd_ready	Lejupielādēts un pārbaudīts
+upd_install	Instalēt tagad
+upd_installing	Instalē… Lietotne uz brīdi aizveras.
+upd_skip	Izlaist šo versiju
+upd_allow	Lai lietotne varētu sevi atjaunināt, vienreiz atļaujiet tai instalēt lietotnes.
+upd_silent	Pēc tam Android vairs nejautā.
+upd_asks	Šī Android versija joprojām jautā pirms katra atjauninājuma.
+upd_tap	Versija %1$s ir lejupielādēta. Pieskarieties, lai to instalētu.
+upd_done	Lietotne sevi atjaunināja uz versiju %1$s.
+upd_every	Skatīties ik pēc
+upd_wifi	Lejupielādēt tikai Wi-Fi tīklā
+upd_when	Instalēt pašai
+upd_unused	Tiklīdz lietotni nelietojat
+upd_night	Naktī, no 2 līdz 5
+upd_charging	Instalēt tikai uzlādes laikā
+upd_tell_after	Pateikt man pēc atjauninājuma
+upd_err_net	GitHub pašlaik nav sasniedzams.
+upd_err_file	Lejupielādētais fails nav īsts vai ir bojāts. Tas tika izdzēsts.
+upd_err_space	Atjauninājumam nepietiek brīvas vietas.
+upd_err_install	Android atjauninājumu neinstalēja. %1$s
+upd_iphone	iPhone neļauj no datora ielādētai lietotnei sevi atjaunināt. Lejupielādējiet failu datorā un instalējiet to tāpat kā pirmajā reizē, piemēram, ar Sideloadly. Savienotie datori paliek.
+upd_file	Iegūt failu
+upd_tell_new	Pateikt man par jaunām lietotnes versijām
+back_btn	Pazemināt uz v%1$s …
+back_head	Tiešām atgriezties no v%1$s uz v%2$s?
+back_looking	Meklē v%1$s vietnē GitHub …
+back_next	Turpināt
+back_updates	Automātiskie atjauninājumi pēc pazemināšanas
+back_updates_stay	Izslēgt, bet par jaunām versijām ziņot
+back_updates_quiet	Izslēgt un nemeklēt jaunas versijas
+back_updates_keep	Atstāt, kā ir (lietotne var uzreiz atkal tikt pacelta)
+back_data	Šī vecā versija var nepazīt jaunākus iestatījumus. Tā dažus var neņemt vērā, rādīt nepareizas vērtības vai kārtīgi nepalaisties.
+back_swap	Lietotne lejupielādē v%1$s un aizstāj ar to sevi. Savienotie datori, iestatījumi un ziņojumi paliek. Pa to laiku lietotne aizveras.
+back_note	Pirms tam lietotne pieraksta jūsu iestatījumus. Kad atgriezīsieties pie v%1$s vai jaunākas, tā ieliks atpakaļ visu, ko vecā versija pazaudējusi.
+back_gone	Android neļauj v%1$s aizstāt šo lietotni: tas iespējams tikai no v%2$s. Lietotne vispirms jāatinstalē. Tas šajā tālrunī izdzēš VISUS tās datus: savienotos datorus, iestatījumus un ziņojumus.
+back_again	Pēc tam katru datoru vēlreiz savienojiet ar tā QR kodu. Pašā datorā nekas nemainās: spēles, spēles laiki un iestatījumi paliek.
+back_climb	v%1$s atkal sevi atjauninās, ja ļausiet tai instalēt lietotnes. Lai paliktu pie tās, tur iestatiet “Lietotnes atjauninājumi” uz “Izslēgts”.
+back_missing	Vietnē GitHub nav gatava v%1$s Android faila.
+back_ready	v%1$s: atlikuši trīs soļi
+back_step_file	Pārbaudītais fails %1$s ir šī tālruņa mapē “Lejupielādes”. Tas tur paliek arī tad, kad lietotnes vairs nav.
+back_step_web	Jūsu pārlūks lejupielādē failu %1$s. Pagaidiet, līdz tas ir pilnībā klāt.
+back_step_remove	Atinstalējiet lietotni ar pogu zemāk. Vispirms izlasiet 3. soli: šī lapa pazūd kopā ar lietotni.
+back_step_open	Atveriet tālruņa failu lietotni, ejiet uz “Lejupielādes”, pieskarieties failam un atļaujiet instalēšanu. Tad vēlreiz savienojiet savus datorus.
+back_remove	Atinstalēt lietotni
+back_retry	Mēģināt vēlreiz
+back_done	Lietotnei atkal ir versija %1$s.
+notify_blocked	Android bloķē šīs lietotnes paziņojumus. Lūdzu, atļaujiet tos tālruņa iestatījumos.
+live_update	Progress tiešraidē
+live_update_hint	Kamēr darbojas spēles, statusa joslā un bloķēšanas ekrānā rāda, cik tālu ir dators. Izslēgts: paliek tikai mazais klusais “Ziņot uzreiz” ziņojums.
+wallpaper	Krāsas no fona attēla
+scheme_system	Kā tālrunī
+d_rank_known	Steam ieskaita
+d_rank_learning	Izlaistās spēles, par kurām Steam vēl vāc datus: %1$d.
+name_title	Šīs ierīces nosaukums
+name_auto	Automātiski: nosaukums no iestatījumiem, citādi modelis
+name_model	Vienmēr modelis
+name_own	Savs nosaukums
+name_maker	Pirms modeļa rādīt ražotāju
+name_maker_off	Pašlaik neko nemaina, jo modelis netiek rādīts.
+name_hint	Tā dators sarakstā rāda šo ierīci. Datorā dotam nosaukumam ir priekšroka.
+name_sys	Nosaukums no iestatījumiem
+name_none	vēl nav zināms
+name_why	Apple lietotnēm īstā nosaukuma vietā saka tikai "iPhone". Lietotne Īsceļi to gan drīkst nolasīt un nodot tālāk. Lai tas atjauninātos pats, lietotnē Īsceļi izveidojiet automatizāciju: lietotne, šī lietotne, tiek atvērta, palaist uzreiz, tad šis īsceļš.
+name_step1	Izveidojiet jaunu īsceļu (poga zemāk).
+name_step2	Pievienojiet darbību "Get Device Details" un izvēlieties "Device Name".
+name_step3	Zem tās pievienojiet šīs lietotnes darbību "Iestatīt šīs ierīces nosaukumu" un tās laukā ielieciet ierīces nosaukumu.
+name_step4	Vienreiz pieskarieties atskaņošanai. Gatavs.
+name_open	Atvērt Īsceļus
+name_forget	Aizmirst šo nosaukumu
+in_name	Iestatīt šīs ierīces nosaukumu
+in_name_text	Paņem šīs ierīces nosaukumu no iepriekšējās darbības, lai dators nerādītu tikai "iPhone".
+in_name_is	Nosaukums
+in_name_sum	Nosaukt šo ierīci %1$s
+rv_button	Gada pārskats
+rv_title	Personāla lieta %s
+rv_year	Gads:
+rv_file	PERSONĀLA LIETA
+rv_name	Vārds
+rv_name_value	Jūsu dators
+rv_dept	Nodaļa
+rv_dept_value	Nakts maiņa
+rv_since	Lietā kopš
+rv_hours_big	%s stundas
+rv_hours_sub	noidlots spēles laiks, visas spēles kopā
+rv_clock_sub	%s stundās, kas tiešām pagāja
+rv_note_none	Par šo gadu nav pierakstītu izpilžu.
+rv_note_since	Stundas skaitās no %s. Pirms tam programma pierakstus neveica, tāpēc nekas netiek pielikts klāt.
+rv_note_log	Vecākās izpildes nāk no žurnāla.
+rv_tab_card	Laika karte
+rv_tab_shift	Maiņas
+rv_tab_duty	Pienākumi
+rv_tab_medal	Apbalvojumi
+rv_tab_letter	Atsauksme
+rv_card_less	maz stundu
+rv_card_more	daudz
+rv_card_none	nav pierakstu
+rv_best_day	Čaklākā diena
+rv_day_hours	%1$s stundas %2$s
+rv_days_worked	Dienas dežūrā
+rv_shift_hint	Sakrātās stundas pēc diennakts laika
+rv_most	Visvairāk spēļu vienlaikus
+rv_factor	Stundas īstā stundā
+rv_longest	Garākā maiņa bez pārtraukuma
+rv_games	Spēles dežūrā
+rv_game_n	Spēle %s
+rv_unlocked	atbloķēti sasniegumi
+rv_unlock_games	Spēlēs
+rv_unlock_day	Labākā diena
+rv_unlock_value	%1$s – %2$s
+rv_unlock_read	Datumi no Steam, nolasīti %1$s no %2$s spēlēm.
+rv_free	Pievienotas bezmaksas pakotnes
+rv_letter_title	Rekomendācijas vēstule
+rv_l_start	Jūsu dators strādāja mūsu nakts maiņas nodaļā no %1$s līdz %2$s.
+rv_l_hours	Šajā laikā tas nostrādāja %1$s stundas, lai gan pagāja tikai %2$s stundas. Mēs izvēlējāmies nejautāt, kā.
+rv_l_most	Tas vienlaikus pieskatīja līdz %s spēlēm un nevienu no tām nespēlēja.
+rv_l_long	Tā garākā maiņa bez pārtraukuma ilga %s stundas. Arodbiedrība ir informēta.
+rv_l_unlocked	Lietā ierakstīti sasniegumi: %s. Kas tos nopelnīja, nav mūsu nodaļas darīšana.
+rv_l_free	Pa ceļam tas mājās pārnesa bezmaksas pakotnes: %s. Tas nekad nemaksāja, un neviens nesūdzējās.
+rv_l_end	Tas vienmēr strādāja tā, ka bijām pilnīgi apmierināti, un bija ļoti kluss, ja neskaita ventilatoru.
+rv_sign	Vadība (tobrīd gulēja)
+rv_stamp	PAGARINĀTS
+rv_tab_replay	Steam Replay
+rv_rp_from	Skaitīts no
+rv_rp_hours	Visu spēļu stundas
+rv_rp_games	Spēles
+rv_rp_ach	Sasniegumi
+rv_rp_streak	Dienas pēc kārtas
+rv_rp_sessions	Palaišanas reizes
+rv_rp_new	Jaunas spēles
+rv_rp_months	Stundas mēnesī pēc Steam skaitījuma
+rv_rp_top	Visvairāk spēlētās spēles pēc Steam skaitījuma
+rv_rp_note	Steam skaita no 1. janvāra līdz 14. decembrim visās jūsu ierīcēs, bez spēlēšanas bezsaistē un privātām spēlēm. Programma skaita tikai to, ko tā palaida šajā datorā. Tāpēc skaitļi atšķiras.
+rv_rp_loading	Tiek vaicāts Steam …
+rv_rp_signin	Steam jūsu Replay rāda tikai jums. Pierakstieties Steam lapā “Bezmaksas pakotnes”, tad atveriet šo lietu vēlreiz. Poga zemāk atver Replay paša Steam lapā.
+rv_rp_none	Par šo gadu Steam nedod Replay. Vai nu tā nav, vai Steam to programmai nerāda. Poga zemāk atver paša Steam lapu.
+rv_rp_network	Steam pašlaik nav sasniedzams. Lūdzu, mēģiniet vēlāk.
+rv_rp_changed	Steam atbildēja tā, ka programma to nesaprot. Poga zemāk atver paša Steam lapu.
+rv_rp_open	Atvērt Steam Replay
+tw_missing	Steam uzskaitē trūkst %s
+tw_count_app	Programmā
+tw_count_steam	Platformā Steam
+tw_offset	Nobīde
+tw_since	Steam pārstāja ieskaitīt
+tw_why	Iespējamais cēlonis
+tw_why_outage	Interneta nebija no %1$s līdz %2$s. Spēle turpināja darboties, bet kopš tā laika droši vien vairs nesasniedz Steam.
+tw_why_one	Steam ieskaita citas spēles, bet šo ne. Tā droši vien ir zaudējusi savienojumu ar Steam.
+tw_why_all	Steam neieskaita nevienu no darbojošajām spēlēm. Vai nu Steam ļoti kavējas, vai arī Steam datorā nav savienojuma.
+tw_why_ahead	Steam ir vairāk, nekā rāda programma. Nekas nav zudis, bibliotēka tikai jāielādē vēlreiz.
+tw_what	Kas palīdz
+tw_help_auto	Programma beidz spēli, palaiž to vēlreiz un atgūst trūkstošo laiku. To tā dara pati.
+tw_help_you	Beidziet spēli un vienreiz palaidiet to vēlreiz. Poga to izdara un atgūst trūkstošo laiku.
+tw_help_ended	Spēle jau ir beigusies. Programma var ļaut tai vēlreiz darboties tieši tik, cik trūkst.
+tw_help_tried	Labots %1$s×. Tagad gaida nākamo ziņu no Steam, tas var ilgt līdz %2$s.
+tw_help_gave_up	Mēģinājumi (%s) nepalīdzēja. Pilnībā aizveriet Steam datorā, palaidiet to vēlreiz un tad šeit mēģiniet vēl vienu reizi.
+tw_fix	Restartēt spēli
+tw_fix_ended	Atgūt laiku
+tw_fix_all	Salabot visas
+tw_never	Šo spēli nekad nepārbaudīt
+tw_auto	Salabot pašai
+tw_fixed	Nesen salabots
+tw_fixed_restart	restartēta
+tw_fixed_time	atgūst %s
+tw_fixed_ok	Steam atkal ieskaita
+tw_fixed_wait	gaida Steam
+tw_unknown	Nevar pārbaudīt, Steam nedod skaitli: %s
+tw_wait_hint	Steam ziņo vēlu un lēcieniem. Tāpēc trauksme nāk tikai tad, ja %s nav nevienas jaunas minūtes.
+tw_check	Pārbaudīt tagad
+vo_title	Balss komanda
+vo_say	Pasakiet, kas datoram jādara
+vo_examples	Piemēram
+vo_ex_start	Sākt %1$s
+vo_ex_stop	Apturēt %1$s
+vo_ex_all	Apturēt visu
+vo_ex_part	Sākt spēles laiku
+vo_ex_slots	12 spēles vienlaikus
+vo_ex_open	Parādīt %1$s
+vo_ex_status	Cik vēl ilgi?
+vo_speak	Runāt
+vo_again	Runāt vēlreiz
+vo_type	Vai ierakstiet
+vo_heard	Dzirdēts
+vo_listening	Klausos …
+vo_slots	Spēles vienlaikus: %1$s
+vo_open	Parādīt %1$s
+vo_unknown	To es nesapratu.
+vo_else	Vai arī domājāt
+vo_running	Jau darbojas.
+vo_idle	Pašlaik nedarbojas.
+vo_excluded	Šī spēle ir izslēgta. Tā nesāksies, līdz datorā to atkal atļausiet.
+vo_go	Izpildīt
+vo_in	Izpildīs pēc %1$s s
+vo_none	Šajā tālrunī nav runas atpazīšanas. Komandu varat ierakstīt.
+vo_nothing	Neko nedzirdēju. Lūdzu, mēģiniet vēlreiz.
+vo_denied	Lietotne nedrīkst izmantot mikrofonu vai runas atpazīšanu. Abus varat atļaut iPhone iestatījumos vai komandu ierakstīt.
+vo_button	Mikrofona poga pārskatā
+vo_ask	Pirms komandas izpildes
+vo_ask_always	Vienmēr pajautāt
+vo_ask_soon	Pagaidīt 3 sekundes, tad izpildīt
+vo_ask_unsure	Jautāt tikai tad, ja nav skaidrs
+vo_ask_hint	Pirms sasniegumu atbloķēšanas vienmēr jautā, jo to nevar atsaukt.
+vo_auto	Klausīties uzreiz, kad lapa atveras
+vo_lang	Valoda, kurā runājat
+vo_lang_app	Kā lietotnē
+vo_local	Ja iespējams, atpazīt tālrunī
+vo_local_hint	Tad jūsu balss paliek tālrunī. Tas var saprast mazliet mazāk, un valoda tur jālejupielādē.
+vo_privacy	Klausās jūsu tālruņa runas atpazīšana. Šai lietotnei nav piekļuves mikrofonam: tā saņem tikai tekstu un nosūta to jūsu datoram.
+vo_privacy_ios	Apple runas atpazīšana pārvērš jūsu balsi tekstā – iPhone tālrunī vai pie Apple. Šī lietotne ierakstu neglabā un datoram sūta tikai tekstu.
+vo_mic	Lietotne klausās, kamēr sakāt komandu savam datoram. Ierakstu tā neglabā.
+vo_speech	Jūsu pateiktā komanda kļūst par tekstu, lai dators to saprastu.
+in_voice	Balss komanda
+in_voice_text	Pasakiet vai ierakstiet, kas datoram jādara, piemēram, “Sākt Portal 2”. Pirms izpildes tas pajautā.
+in_voice_say	Komanda
+in_voice_ask	Kas datoram jādara?
+in_voice_no	Es nesapratu “%1$s”.
+say_voice	Komanda datoram %1$s
+pcset_title	Visi datora iestatījumi
+pcset_sub	Mainiet datora programmas iestatījumus no šejienes
+pcset_search	Meklēt iestatījumos
+pcset_none	Iestatījums nav atrasts.
+pcset_only_pc	Maināms tikai datorā
+pcset_only_admin	To drīkst mainīt tikai administratora tālruņi
+pcset_look	Šis tālrunis šeit drīkst tikai skatīties. Tā tiesības nosaka datorā vai administratora tālrunī.
+pcset_hidden	Lapas tikai administratora tālruņiem: %1$s
+pcset_rest	Šīs lapas tabulas, pierakstīšanās un pogas joprojām ir tikai datorā.
+pcset_long	Tālrunim par garu, lūdzu, mainiet to datorā
+pcset_set	Saglabāts
+pcset_unset	Tukšs
+pcset_default	Ieteicams: %1$s
+pcset_back	Izmantot ieteikumu
+pcset_more	Papildu
+pcset_old	Šim nolūkam datoram vajag versiju 2.9.8 vai jaunāku.
+pcset_range	No %1$s līdz %2$s
+pcset_save	Saglabāt
+pcset_open	Vēl nav saglabāts: %1$s
+pcset_open_hint	Kamēr nesaglabājat, datorā nekas nemainās.
+pcset_drop	Atmest
+pcset_sure	Mainīt
+pcset_many	Ir vēl. Pievienojiet meklējumam kādu vārdu.
+play_plan	Ko spēlēt un cik ilgi
+play_plan_sub	Kuras spēles, cik stundu un kādā secībā
+buy_title	Pirkt trūkstošās kārtis
+buy_hint	Aprēķina, cik katras kārts jums vēl vajag līdz izvēlētajam nozīmītes līmenim, un atver Steam lapu ar jau ierakstītiem pareiziem skaitļiem. Pogu tur nospiežat pats; programma nekad neko nepērk.
+buy_load	Nolasīt manas nozīmītes
+buy_prices	Aprēķināt cenas
+buy_cart	Steam grozā
+buy_next	Atvērt nākamo lapu (%1$s no %2$s)
+buy_col_need	Jāpērk
+buy_col_cost	Apmēram
+buy_col_owned	Jums ir
+buy_sum	Atbilst komplekti: %1$s. Ieteikti: komplekti %2$s, kārtis %3$s, apmēram %4$s.
+buy_picked	Izvēlēti: komplekti %1$s, kārtis %2$s, apmēram %3$s.
+buy_never	Vēl nav nolasīts. Vispirms programma apskata jūsu nozīmītes. Pēc tam tā pamazām nolasa visu atbilstošo komplektu cenas.
+buy_reading	Tiek lasītas kārtis un cenas: %1$s no %2$s …
+buy_none	Šiem iestatījumiem neatbilst neviens komplekts.
+buy_nothing	Šo komplektu trūkstošās kārtis pašlaik neviens nepārdod.
+buy_confirm	Atvērt Steam lapu? Kārtis: %1$s, komplekti: %2$s, kopā apmēram %3$s.
+buy_yes	Atvērt platformā Steam
+buy_pages	Tas ir vairāk, nekā ietilpst vienā lapā. Lapu skaits: %s, viena pēc otras.
+buy_note	Platformā Steam pārbaudiet cenas un nospiediet tur pogu. Steam izvieto pirkšanas pieprasījumus, un tam jūsu Steam makā vajag pietiekami daudz naudas. Nopirktās kārtis nedēļu nevar ne pārdot, ne mainīt. Vēl atvērtie pirkšanas pieprasījumi šeit netiek ieskaitīti.
+buy_opened	Steam ir atvērts pārlūkā. Vai pirkt, izlemjat jūs.
+buy_state_new	cena nav zināma
+buy_state_ready	gatavs
+buy_state_short	netiek pārdotas: %s
+buy_state_opened	atvērts %s
+buy_gone	netiek pārdota
+buy_library	Lūdzu, vispirms ielādējiet bibliotēku: bez tās jūsu spēļu stundas nav zināmas.
+buy_all_done	Nolasītās komplektu cenas: %1$s no %2$s.
+buy_all_run	Pārējo dators lasa pamazām. Tas ilgst apmēram %s.
+buy_all_renew	Dators atsvaidzina vecākas cenas.
+buy_all_limit	Steam bremzē. Turpinās plkst. %s.
+buy_all_busy	Gaida, līdz dators būs pabeidzis citus jautājumus platformai Steam.
+buy_all_failed	Komplekti bez derīgas atbildes: %s. Nākamais mēģinājums būs pēc dienas.
+buy_all_trouble	Steam pašlaik neatbild, kā nākas. Dators vēlāk mēģinās vēlreiz.
+buy_all_off	Lasīšana fonā iestatījumos ir izslēgta.
+buy_all_rest	Apturēts. “%s” turpina.
+buy_state_soon	vēl jānolasa
+buy_state_failed	nav atbildes no Steam
+buy_state_from	%s cena
+buy_goal	Mērķis:
+buy_goal_hint	“Katru komplektu pabeigt vienreiz” rāda tikai to, kā vēl trūkst komplekta nākamajai nozīmītei, tāpēc saraksts paliek īss un lēts. “Līdz izvēlētajam nozīmītes līmenim” uzreiz skaita kārtis visiem līmeņiem.
+buy_goal_set	katru komplektu pabeigt vienreiz
+buy_goal_level	līdz izvēlētajam nozīmītes līmenim
+buy_order	Kuri komplekti ir pirmie:
+buy_order_fewest	ar vismazāk trūkstošām kārtīm
+buy_order_cheap	lētākie
+buy_order_name	pēc nosaukuma
+buy_gain_next	Nākamais Steam līmenis %1$s: vēl %2$s XP. Vajadzīgās nozīmītes: %3$s, kārtis par apmēram %4$s.
+buy_gain_next_open	Nākamais Steam līmenis %1$s: vēl %2$s XP. Vajadzīgās nozīmītes: %3$s. Pilnas cenas tam vēl nav.
+buy_gain_all	Komplekti kopā: %1$s. Visi kopā dod +%2$s XP par apmēram %3$s.
+buy_gain_reach	Tā sasniegsiet %s. līmeni.
+buy_gain_open	Vēl bez cenas: %s.
+buy_gain_short	Ar kārti, ko pašlaik neviens nepārdod: %s.
+buy_gain_made	Jau pilni: %1$s. Izgatavojot šīs nozīmītes, iegūstat +%2$s XP, neko nepērkot.
+buy_gain_drops	Kārtis, kas vēl var izkrist par velti: %1$s. Spēles, kurās tās krīt: %2$s.
+buy_gain_full	Ja paveicas, tās pabeidz tik komplektu: %1$s (+%2$s XP).
+buy_err_login	Steam Community neredz jūsu pierakstīšanos. Pierakstieties vēlreiz cilnē “Bezmaksas pakotnes”.
+buy_err_limit	Steam saka: par daudz pieprasījumu. Lūdzu, mēģiniet vēlāk.
+buy_err_offline	Nav savienojuma ar Steam.
+buy_err_refused	Steam atteica:
+buy_err_unknown	Steam nedeva izmantojamu atbildi.
+buy_err_changed	Steam: lapa tagad izskatās citādi, šī versija to nevar nolasīt
+buy_waiting	Steam saka: par daudz pieprasījumu. Gaida %s min, tad turpina.
+buy_loading	Tiek vaicāts Steam …
+buy_level	Līmenis
+buy_foil	Spīdīgā kārts
+buy_order_played	vispirms visvairāk spēlētās
+fc_title	Salīdzināt ar draugiem
+fc_view_friends	Draugi
+fc_view_games	Spēle pēc spēles
+fc_load	Nolasīt vēlreiz
+fc_col_total	Stundas kopā
+fc_col_recent	Pēdējās 2 nedēļas
+fc_col_games	Spēles
+fc_col_shared	Kopīgas
+fc_col_ahead	Salīdzinājumā ar jums
+fc_col_best	Visvairāk stundu
+fc_me	Jūs
+fc_state_private	privāts
+fc_state_no_hours	slēpj stundas
+fc_line_place	Jūs esat %1$s. vietā no %2$s.
+fc_line_above	%1$s ir %2$s priekšā jums.
+fc_line_below	%1$s ir %2$s aiz jums.
+fc_line_two	Kopīgas spēles: %1$s. Vairāk stundu jums ir %2$s, %3$s – %4$s spēlēs.
+fc_reading	Tiek lasīts %1$s no %2$s …
+fc_done	Draugi ar stundām: %1$s. Bez: %2$s.
+fc_never	Vēl nekas nav nolasīts. To sāk “Nolasīt vēlreiz”.
+fc_err_key	Tam vajag jūsu Steam Web API atslēgu (Iestatījumi → Konts).
+fc_err_closed	Steam neizsniedz jūsu draugu sarakstu. Vai tas ir publisks un Web API atslēga pareiza?
+fc_why_private	%1$s spēles un stundas nerāda visiem. To var mainīt tikai %1$s, Steam privātuma iestatījumos.
+fc_why_no_hours	%s spēles rāda, bet stundas slēpj.
+fc_by_total	visas stundas
+fc_by_recent	pēdējās divas nedēļas
+fc_played	Tikai spēles, ko spēlējuši abi
+fc_search	Meklēt pēc vārda
+fc_show_ahead	Jums ir vairāk
+fc_show_behind	Draugam ir vairāk
+fc_phone_note	Dators to nolasa no Steam, un Steam to rāda visiem. Šis tālrunis to tikai attēlo un neko no tā nesaglabā.
+fa_title	Salīdzināt sasniegumus
+fa_col_unlocked	Atbloķēts
+fa_col_perfect	100 %% spēles
+fa_col_average	Vidēji
+fa_col_started	Iesāktas
+fa_col_best	Labākais draugs šeit
+fa_col_rare	Visā pasaulē
+fa_by_unlocked	atbloķētie sasniegumi
+fa_by_perfect	spēles ar 100 %%
+fa_by_average	vidējais progress
+fa_started	Tikai spēles, ko iesākuši abi
+fa_line_above	Nākamais virs jums: %1$s (+%2$s).
+fa_line_below	Nākamais zem jums: %1$s (−%2$s).
+fa_line_two	Kopīgas spēles: %1$s. Vairāk sasniegumu jums ir %2$s, %3$s – %4$s spēlēs.
+fa_done	Draugi ar sasniegumiem: %1$s. Bez: %2$s.
+fa_why_private	%1$s sasniegumus nerāda visiem. To var mainīt tikai %1$s, Steam privātuma iestatījumos.
+fa_yes	jā
+fa_loading	Tiek lasīti sasniegumi …
+fa_no_achievements	Šai spēlei nav sasniegumu.
+fa_line_game	No %1$s sasniegumiem jums ir %2$s, bet %3$s ir %4$s. Abiem ir %5$s.
+fa_mine_closed	Steam nerāda jūsu pašu sasniegumus: vai jūsu profilā spēles ir publiskas?
+fa_has_all	visi sasniegumi
+fa_has_theirs	ir tikai draugam
+fa_has_mine	ir tikai jums
+fa_has_both	ir abiem
+fa_has_nobody	nav nevienam
+fc_state_new	vēl nav nolasīts
+fc_state_error	neizdevās nolasīt
+fc_err_limit	Steam saka: par daudz pieprasījumu. Lūdzu, mēģiniet vēlāk.
+fc_err_offline	Nav savienojuma ar Steam.
+fc_err_unknown	Steam nedeva izmantojamu atbildi.
+fc_loading	Ielādē draugu sarakstu …
+fc_checked	Pēdējoreiz skatīts: %s
+fc_profile	Atvērt Steam profilu
+fc_again	Nolasīt vēlreiz
+fa_secret	(slēpts sasniegums)
+fleet_role_read	Tikai skatīties
+fleet_role_control	Vadīt
+fleet_role_admin	Administrators
+fleet_roles	Tikai skatīties: redz visu, neko nemaina. Vadīt: sāk un aptur lietas šajā datorā. Administrators: drīkst pārvaldīt arī pārējos tālruņus.
+fleet_shared	Pārlūks vai vecāka lietotne (kopīgais kods)
+fleet_seen	Pēdējoreiz redzēts %1$s · %2$s
+fleet_never	Vēl nav redzēts
+fleet_rename	Pārdēvēt
+fleet_name	Šī tālruņa nosaukums
+fleet_remove	Izrakstīt
+fleet_remove_ask	Izrakstīt %1$s? Tas uzreiz ir ārā, arī ceļā. Pārējie tālruņi paliek. Savienošanas kods mainās, tāpēc pārlūkiem un vecākām lietotnēm vajag jauno.
+fleet_shared_ask	Atjaunot kopīgo kodu? Pārlūkiem un vecākām lietotnēm tad vajag jauno. Tālruņi ar savu atslēgu paliek.
+fleet_removed	%1$s ir izrakstīts.
+fleet_admin_ask	Padarīt %1$s par administratoru? Tad tas drīkst izrakstīt citus tālruņus un mainīt to tiesības.
+fleet_way_home	Wi-Fi (mājās)
+fleet_way_other	cits tīkls
+fleet_add_left	Derīgs līdz %1$s. Tālruņi, ko tas vēl ielaiž: %2$s.
+fleet_add_used	Tālrunis ir savienots. Šis QR kods nevienu citu vairs neielaiž.
+fleet_add_end	Padarīt šo QR kodu nederīgu
+fleet_out_title	Šis tālrunis tika izrakstīts
+fleet_out_text	%1$s šo tālruni vairs nelaiž iekšā. Nekas nav salūzis: savienojiet to vēlreiz, kad vien gribat, vai noņemiet datoru šeit.
+fleet_title	Pārvaldīt tālruņus
+fleet_mine	Šī tālruņa tiesības
+fleet_me	šis tālrunis
+fleet_add	Savienot vēl vienu tālruni
+fleet_add_hint	Šis tālrunis izveido QR kodu, kas ielaiž citu – no jebkurienes, caur jūsu Cloudflare pastkasti. Pie datora nevienam nav jābūt. Jauno tālruni pēc tam varat padarīt par administratoru sarakstā zemāk.
+fleet_add_scan	Otrā tālrunī: atveriet šo lietotni, pieskarieties “Pievienot datoru” un noskenējiet šo QR kodu. Ja tas nav jums blakus, nosūtiet saiti, ko tur ielīmēt. Dodiet to tikai cilvēkiem, kam uzticaties, jo tā ielaiž tālruni.
+fleet_add_role	Jaunā tālruņa tiesības
+fleet_add_minutes	Derīgs (minūtes)
+fleet_add_count	Cik tālruņu tas ielaiž
+fleet_add_go	Izveidot QR kodu
+fleet_add_send	Nosūtīt saiti
+boom_name	Pašiznīcināšanās režīms
+boom_warning	BRĪDINĀJUMS! Šis režīms sāk VISU JŪSU BIBLIOTĒKU VIENLAIKUS!! (Jums: %1$s programmas)
+boom_warning_real	BRĪDINĀJUMS! Šis režīms PA ĪSTAM SĀK VISAS INSTALĒTĀS SPĒLES, VISAS VIENLAIKUS!! (Jums: %1$s spēles)
+boom_warning_both	BRĪDINĀJUMS! Šis režīms sāk VISU JŪSU BIBLIOTĒKU VIENLAIKUS!! (Jums: %1$s programmas, no tām PA ĪSTAM: %2$s)
+boom_real_note	Īstās spēles atveras ar logiem, grafiku un skaņu. Apturēšana tās aizver, vajadzības gadījumā piespiedu kārtā: nesaglabātais progress ir zudis.
+boom_safe_title	Fū, paveicās!
+boom_safe_text	No attāluma šo režīmu sākt nevar. Jūsu dators dzīvo tālāk.
+boom_safe_how	Kas to tiešām grib, tam jāatļauj tas pie datora: Iestatījumi → Spēles laiks → Pašiznīcināšanās režīms.
+boom_safe_ok	Lai dzīvo
+boom_text	Šī nav simulācija. Jūsu spēles laiks, iespējams, tiks saglabāts, bet dators var sastingt vai avarēt ar zilo ekrānu. PIRMS sākat, saglabājiet visu un aizveriet visas pārējās programmas.
+boom_unproven	Zināms, ka Steam vienlaikus ieskaita 32 spēles. Vai tas ieskaita vairāk, nav pierādīts. Spēles, kuras esat izslēguši, aizņēmušies vai vēl varat atdot, paliek ārpusē.
+boom_ram	Vajadzīgā atmiņa: apmēram %1$s GB. Pašlaik brīvs: %2$s no %3$s GB.
+boom_wait	“Sākt” tiks atbloķēts pēc %1$s. Izmantojiet šo laiku, lai visu saglabātu.
+boom_open	“Sākt” ir atbloķēts. Vai viss ir saglabāts?
+boom_go	Sākt visu
+boom_stop	Beigt pašiznīcināšanos
+boom_live	Darbojas %1$s no %2$s, neizdevās: %3$s, brīva atmiņa: %4$s GB
+boom_clearing	Notiek gatavošanās: darbojošās spēles beidzas, tiek izveidota iestatījumu rezerves kopija …
+boom_stopping	Pašiznīcināšanās beidzas. Tiek aizvērtas visas spēles …
+boom_crash_pc	Pēdējoreiz dators to nepārdzīvoja.
+boom_crash_app	Pēdējoreiz programma to nepārdzīvoja.
+boom_crash_facts	Sākums %1$s, izturēja %2$s, darbojās līdz %3$s no %4$s spēlēm, brīvā atmiņa beigās: %5$s, pēdējā sāktā spēle: %6$s.
+boom_seen	Sapratu
+cards_open	Kolekcijas kārtis
+cards_start	Sākt vākšanu
+cards_stop	Apturēt vākšanu
+cards_title	Savākt visas atvērtās kolekcijas kārtis
+cards_loading	Tiek lasīta jūsu nozīmīšu lapa …
+cards_stopping	Kāršu vākšana tiek apturēta …
+cards_hint	Iziet cauri visām spēlēm, kurās vēl ir atvērtas kolekcijas kārtis, katru aizver ar pēdējo kārti un sāk nākamo. Steam gandrīz neizsniedz kārtis, kamēr darbojas vairākas spēles, tāpēc tās tiek spēlētas cita pēc citas.
+cards_hold_note	Kamēr tiek vāktas kārtis, Spēles laiks un Sasniegumi ietur pauzi un pēc tam turpinās paši.
+cards_state_warm	iesildās, vēl %1$s
+cards_state_next	nākamā kārts apmēram pēc %1$s
+cards_state_soon	nākamā kārts kuru katru brīdi
+cards_state_wait	gaida
+cards_sum	Spēles: %1$s · vēl gaidāmās kārtis: %2$s
+cards_sum_time	viss gatavs apmēram pēc %1$s
+cards_sum_now	šajā reizē saņemtas: %1$s
+cards_sum_paused	pauze
+cards_came	Saņemtās kārtis
+cards_came_none	Vēl nav saņemta neviena kārts.
+cards_none	Nav atvērtu kolekcijas kāršu.
+cards_paused	Pauze, kamēr tiek vāktas kolekcijas kārtis
+cards_login	Dators pārlūka daļā vēl nav pierakstījies platformā Steam. To var izdarīt sadaļā “Bezmaksas pakotnes”.
+cards_col_drops	Atlikušās kārtis
+pty_title	%1$s sasniegts!
+pty_joke_0	Darbu padarīja dators. Slava pienākas jums.
+pty_joke_1	Neviens nepajautāja elektrības rēķinam, kā tas par to jūtas.
+pty_joke_2	Kaut kur kāda videokarte lūdz brīvdienu.
+pty_line	%1$s sasniegts %2$s
+pty_line_old	%1$s sasniegts
+pty_show	Rādīt attēlu
+pty_window	Sasniegtie mērķi
+pty_hint	Katrs mērķis tiek svinēts vienreiz. Attēls paliek šajā ierīcē, līdz to saglabājat vai kopīgojat.
+pty_share	Kopīgot attēlu
+pty_none	Vēl nav sasniegts neviens mērķis. Pirmās svinības vēl priekšā.
+pty_pic_total	Kopējais spēles laiks platformā Steam
+pty_pic_days	%1$s bez pārtraukuma
+pty_pic_games	spēlētas spēles: %1$s
+pty_form_wide	plats
+pty_form_square	kvadrātveida
+pty_form_story	stāvs
+pty_day	1 diena
+pty_days	dienas: %1$s
+d_chase	Panākšanas kalkulators
+d_chase_pace	Manas stundas dienā
+d_chase_still	Ja pārstāj
+d_chase_same	Ja turpina kā līdz šim
+d_chase_nonstop	Ja tas darbina spēli 24/7
+d_chase_passed	jau apsteigts
+d_chase_keeps	nekad, atstarpe paliek
+d_chase_grows	nekad, atstarpe aug
+d_chase_unknown	temps nav zināms
+d_cost	Elektrības izmaksas
+d_cost_today	Šodien
+d_cost_week	Pēdējās 7 dienas
+d_cost_month	Šis mēnesis
+d_cost_year	Šis gads
+d_cost_all	Viss reģistrētais
+d_cost_estimate	Aplēsts ar %1$s W un %2$s par kWh.
+d_cost_typical	Tās ir tipiskas vērtības, nevis jūsu. Ievadiet savas iestatījumos.
+d_cost_since	Uzskaitīts kopš %1$s.
+d_cost_none	Darbības laiks vēl nav reģistrēts.
+d_cost_around	Dienu un nakti 30 dienās tas būtu apmēram %1$s.
+d_cost_thousand	1000 spēles stundas maksā apmēram %1$s.
+d_cost_extra	Kamēr dators tik un tā būtu ieslēgts, skaitās tikai %1$s W.
+wg_title	Sākuma ekrāna logrīks
+wg_hint	Sākuma ekrānā rāda, ko dara jūsu dators, neatverot lietotni. Varat arī turēt piespiestu brīvu vietu tur, pieskarties “Logrīki” un sameklēt SIA Remote.
+wg_add	Pievienot logrīku
+wg_one	%1$d. logrīks
+wg_pc	Dators
+wg_all	Viss vienā skatienā
+wg_main	Galvenais dators
+wg_button	Poga sākšanai un apturēšanai
+wg_button_ach	Logrīks sasniegumus tikai aptur. Sākt tos var lietotnē, jo tur vispirms tiek jautāts.
+wg_clear	Caurspīdīgums
+wg_size	Teksta lielums
+wg_games	Spēles, ne vairāk kā
+wg_order	Spēļu secība
+wg_order_soon	Vispirms gandrīz pabeigtās
+wg_order_far	Vispirms ar mazāko progresu
+wg_order_pc	Kā datorā
+wg_value	Skaitlis pie katras spēles
+wg_value_share	Procenti
+wg_value_hours	Stundas un mērķis
+wg_value_left	Atlikušās stundas
+wg_fill	Vāki piepildās līdz ar progresu
+wg_name	Datora nosaukums
+wg_time	Skaitļu laiks
+wg_refresh	Atsvaidzināšanas poga
+wg_now	Atsvaidzināt tagad
+wg_tap	Pieskāriens atver
+wg_tap_page	Atbilstošo lapu
+wg_tap_home	Sākumlapu
+wg_every	Iegūt jaunus skaitļus
+wg_every_hint	Android to var mazliet pārbīdīt, lai taupītu akumulatoru. Ja ir ieslēgti tūlītējie paziņojumi, arī tie uztur logrīku aktuālu.
+wg_never	Tikai pieskaroties
+wg_spare	Pauze, kad akumulators gandrīz tukšs
+wg_off	Dators nav sasniedzams
+wg_as_of	Stāvoklis: %1$s
+wg_loading	Ielādē …
+wi_closed	Nav piekļuves lietotnes datiem. Pieskarieties, lai redzētu, kāpēc.
+wi_like_app	Kā lietotnē
+wi_spare	Pauze mazjaudas režīmā
+wi_how	Turiet piespiestu brīvu vietu sākuma ekrānā, pieskarieties “Rediģēt”, tad “Pievienot logrīku” un sameklējiet SIA Remote. Vēlāk turiet piespiestu logrīku un izvēlieties “Rediģēt logrīku”: katram logrīkam ir savi iestatījumi.
+wi_buttons	Pogas darbojas, neatverot lietotni. Sasniegumus logrīks tikai aptur; sākt tos var lietotnē, jo tur vispirms tiek jautāts.
+wi_every_hint	Logrīks jūsu datoram vaicā pats – ik pēc 30 minūtēm, ja neizvēlaties citādi. Precīzo brīdi nosaka iOS. Kamēr lietotne ir atvērta, tā savus skaitļus nodod tālāk.
+wi_ready	Gatavs
+wi_unsure	Var palikt tukšs
+ch_title	Ziņapmaiņa
+ch_hint	Rakstiet no datora uz tālruņiem un atpakaļ, divatā vai grupā. Nevienam tas nav vajadzīgs. Tas šeit ir tik un tā.
+ch_empty	Vēl nav, kam rakstīt. Savienojiet tālruni pārī un vienreiz atveriet tur ziņapmaiņu.
+ch_no_msgs	Te vēl nav nekā. Pasakiet kaut ko vēsturisku.
+ch_input	Ziņa
+ch_send	Sūtīt
+ch_secret	Stingri slepeni
+ch_covered	Stingri slepeni. Pieskarieties, lai lasītu.
+ch_burn	Pašiznīcināšanās
+ch_burn_0	Nekad
+ch_burn_10	10 sekundes
+ch_burn_60	1 minūte
+ch_burn_3600	1 stunda
+ch_burn_86400	1 diena
+ch_day_7	7 dienas
+ch_day_14	14 dienas
+ch_day_30	30 dienas
+ch_day_90	90 dienas
+ch_day_365	1 gads
+ch_waiting	Gaida
+ch_sent	Nosūtīta
+ch_failed	Nav piegādāta
+ch_read	Izlasīta
+ch_group_new	Jauna grupa
+ch_group_name	Grupas nosaukums
+ch_group_edit	Rediģēt grupu
+ch_group_left	Jūs vairs neesat šajā grupā.
+ch_group_owner	Grupu var mainīt tikai ierīce, kas to izveidojusi, vai tāda, kurai ir tie paši iestatījumi.
+ch_delete_chat	Dzēst saraksti
+ch_delete_chat_ask	Dzēst šo saraksti šajā ierīcē? Pārējiem tā paliek. Grupu jūs ar to pametat.
+ch_delete_msg	Dzēst ziņu
+ch_delete_msg_ask	Dzēst šo ziņu? Jūsu pašu ziņa pazudīs arī citās ierīcēs.
+ch_copy	Kopēt
+ch_you	Jūs
+ch_gone	Šī ierīce vairs nav savienota pārī. Saraksti joprojām var lasīt.
+ch_no_rights	Dators šim tālrunim neļauj rakstīt.
+ch_number	Drošības numurs
+ch_number_hint	Salīdziniet šos ciparus abās ierīcēs. Ja tie ir vienādi, pa vidu neviena nav.
+ch_number_same	Numuri ir vienādi
+ch_unchecked	Šifrēts, numurs vēl nav salīdzināts
+ch_checked	Šifrēts un salīdzināts
+ch_key_new	%1$s rāda jaunu atslēgu. Pēc pārinstalēšanas tas ir normāli, citādi tas ir aizdomīgi. Kamēr nepiekrītat, nekas netiek sūtīts.
+ch_key_accept	Pieņemt jauno atslēgu
+ch_safe	Kas ir aizsargāts
+ch_safe_1	Katra ziņa tiek aizzīmogota sūtītāja ierīcē un atveras tikai saņēmēju ierīcēs (HPKE ar X25519 un AES-256, parakstīts ar Ed25519). To nevar izlasīt ne Cloudflare, ne – starp diviem tālruņiem – dators pa vidu.
+ch_safe_2	Dators redz, kas kam un kad raksta un apmēram cik daudz. Cloudflare redz tikai to, ka kaut kas iet garām.
+ch_safe_3	Vēstuļu atslēgas tiek regulāri mainītas un izmestas. To, ko kāds ieraksta šodien, pēc dažām nedēļām vairs nevar atvērt, pat ne ar nozagtu ierīci.
+ch_safe_4	Nav aizsargāts: atbloķēta vai inficēta ierīce, ekrānuzņēmumi, kāds, kas skatās pār plecu. Kamēr neesat salīdzinājis drošības numuru, pirmajai atslēgai tiek ticēts uz vārda. Nākotnes kvantu datori varētu atvērt ierakstītas vēstules.
+ch_safe_5	Neviens ārējs eksperts šo ziņapmaiņu nav pārbaudījis. Īstiem raķešu palaišanas kodiem, lūdzu, arī turpmāk lietojiet sarkano telefonu.
+ch_off_pc	Ziņapmaiņa datorā ir izslēgta.
+ch_missing	Dators nepiedāvā ziņapmaiņu. Tai vajag versiju 2.5.8 vai jaunāku, šifrētu savienojumu un iestatījumos ieslēgtu ziņapmaiņu.
+ch_note_one	Jauna ziņa
+ch_note_from	Jauna ziņa no: %1$s
+ch_note_many	Jaunas ziņas: %1$s
+ch_wipe	Iznīcināt visas ziņas
+ch_wipe_ask	Dzēst visas ziņas šajā ierīcē? Atpakaļceļa nav, pat ne spiegiem.
+ch_earlier	Agrākās ziņas
+chat_note	Paziņojums par jaunām ziņām
+chat_note_off	Nekādu
+chat_note_some	Tikai to, ka tāda ir
+chat_note_name	Kas rakstīja
+chat_note_full	Arī tekstu
+chat_receipts	Paziņot pārējiem, ko esmu izlasījis
+chat_secret	Apslēpt jaunās ziņas (stingri slepeni)
+chat_burn	Jaunas ziņas pēc izlasīšanas pašas iznīcinās
+chat_key_days	Jauna vēstuļu atslēga pēc
+chat_keep_days	Dzēst ziņas šajā ierīcē pēc
+ch_sync	Vienādi iestatījumi visās ierīcēs
+ch_sync_hint	Mainiet iestatījumu šeit, un tas mainās arī pārējās, ziņapmaiņā un visā, ko izvēlaties zemāk. Izskats, krāsas, pierakstīšanās dati un mapes vienmēr paliek katrai ierīcei savi. Starp datoru un tā tālruņiem tas ir ieslēgts no sākuma (ieteicams); katra cita ierīce jums vienreiz pajautā. Sākumā ir spēkā tās ierīces iestatījumi, kurā to ieslēdzat. Visur vajadzīga versija 2.9.7.
+ch_sync_ask	“%1$s” grib vienādus iestatījumus visās ierīcēs. Vai pievienoties ar šo ierīci? Iestatījumi šeit var mainīties, bet ne izskats.
+ch_sync_new	Šim tālrunim tagad ir tādi paši iestatījumi kā jūsu datoram. Izskats un krāsas šeit paliek, kā ir.
+ch_sync_ok	Labi, lai paliek
+ch_sync_undo	Atsaukt un nepiedalīties
+chat_sync_pick	Izvēlēties, kas tiek koplietots
+chat_sync_pick_sub	Un skatīt, kuras ierīces piedalās
+ch_sync_yes	Pievienoties
+ch_sync_no	Nē, paldies
+ch_sync_in	Piedalās
+ch_sync_wait	Gaida jūsu “jā” tajā ierīcē
+ch_sync_out	Nepiedalās
+ch_sync_invite	Jautāt
+chat_sync_what	Koplietots no ziņapmaiņas
+chat_sync_more	Koplietots no pārējiem iestatījumiem
+ch_sync_more	Ne tikai ziņapmaiņas, arī pārējie iestatījumi tagad var būt visur vienādi, piemēram, izmaiņu žurnāla un atjauninājumu iestatījumi. Ja cita ierīce tos jau koplieto, šeit būs spēkā tās iestatījumi.
+ch_sync_more_yes	Iekļaut pārējos iestatījumus
+ch_sync_need	Tas notiek caur ziņapmaiņu. Atveriet datoru, kurā ziņapmaiņa ir ieslēgta.
+ch_sync_groups	Mainīt grupas no jebkuras ierīces
+ch_sync_sent	Izmaiņa aiziet uz “%1$s”, kur grupa tika izveidota, un stājas spēkā, tiklīdz tā ir šajā ierīcē.
+ch_safe_6	Ja visās ierīcēs ir vienādi iestatījumi, tās, kas piedalās, paziņo cita citai savus iestatījumus, aizzīmogotus kā katru ziņu. Neviena nepiedalās bez “jā” pašā ierīcē. Kas piedalās, var mainīt iestatījumus arī pārējām, piemēram, kad tiek dzēstas vecās ziņas.
+ch_day_1	1 diena
+ch_shut	Atslēgu saišķis pašlaik neizsniedz jūsu sarakstes atslēgu. Atbloķējiet iPhone un vēlreiz atveriet lietotni. Nekas nav zudis.
+chat_shots	Bez sarakstes ekrānuzņēmumiem
+chat_shade	Lietotņu pārslēdzējā aizklāt sarakstes
+net_ask	Android pajautā, pirms lietotne drīkst sasniegt ierīces jūsu mājas tīklā. Bez šīs atļaujas lietotne mājās nevar atrast jūsu datoru.
+net_state_offline	Interneta nav %s. Spēles darbojas tālāk.
+net_good	Dators bija bezsaistē, bet viss ir kārtībā
+net_good_sub	Spēles pat nepamanīja.
+net_partly	Dators bija bezsaistē, un Steam kaut ko palaida garām
+net_partly_sub	Steam pamirkšķināja. Programma ne.
+net_unsure	Dators bija bezsaistē, un Steam par to klusē
+net_unsure_sub	Visu pārbaudīt neizdevās.
+net_off_for	Bezsaistē %s
+net_li_games	Spēles, kas darbojās tālāk: %s
+net_li_time_ok	Spēles laiks ir nonācis pie Steam
+net_li_time_wait	Spēles laiks, ko Steam vēl nav paziņojis, spēles: %s
+net_li_time_missing	Spēles laiks, kas nav nonācis, minūtes: %s
+net_li_time_unsure	Spēles laiks, ko nevar pārbaudīt, spēles: %s
+net_li_time_short	Par īsu, lai izmērītu spēles laiku
+net_li_time_nokey	Spēles laiks nav pārbaudīts: nav Steam Web API atslēgas
+net_li_ach_ok	Sasniegumi, kas ir nonākuši: %s
+net_li_ach_wait	Sasniegumi, kas vēl ir ceļā: %s
+net_li_ach_missing	Sasniegumi, kas nav nonākuši: %s
+net_li_ach_unsure	Sasniegumi, kurus nevar pārbaudīt: %s
+net_li_catch_up	Programma atgūst trūkstošo
+net_li_free	Bezmaksas pakotnes gaidīja un turpinās
+net_close	Skaidrs
+net_checking	Dators bija bezsaistē. Tiek salīdzināts ar Steam …
+net_title	Interneta pārtraukums
+net_group	Internets un IP adreses
+net_read	Atzīmēt kā izlasītu
+net_hist	Līdzšinējie pārtraukumi
+net_hist_none	Vēl nav pierakstīts neviens pārtraukums.
+net_hist_count	Pārtraukumi
+net_hist_total	Bezsaistē kopā
+net_hist_long	Garākais
+net_hist_off	Dators pašlaik neko nepieraksta. Slēdzis ir datora programmas iestatījumos sadaļā “Kešatmiņa”.
+net_hist_all	Rādīt visus
+net_res_good	viss ir nonācis
+net_res_partly	kaut kā trūka
+net_res_unsure	nevarēja pārbaudīt
+net_res_checking	vēl tiek salīdzināts
+net_ip_title	IP adreses
+net_ip_pc	Dators
+net_ip_phone	Šis tālrunis
+net_ip_wifi	Wi-Fi
+net_ip_lan	Tīkla kabelis
+net_ip_home	Mājas tīkls
+net_ip_mobile	Mobilie dati
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Cits adapteris
+net_ip_public	Internetā
+net_ip_hint	“Internetā” ir adrese, ko redz vietnes. Ar VPN tā pieder VPN serverim, nevis jūsu savienojumam. Pārējās adreses pastāv tikai jūsu tīklā. Pieskāriens adresi nokopē.
+net_ip_none	nav atrasta
+net_ip_copied	Adrese nokopēta
+net_ip_ask	Noskaidrot adresi internetā (vaicā Cloudflare)
+net_ip_share	Rādīt šī tālruņa adreses datorā
+net_old_pc	Datora programmai tam vajag v2.8.5 vai jaunāku.
+pf_title	Zaudētie 100 %%
+pf_hint	Izstrādātājs pievieno sasniegumus spēlei, ko sen esat pabeidzis, un spēle klusiņām noslīd zem 100 %%. Programma atceras jūsu perfektās spēles, salīdzina tās ar Steam un pasaka, kad tā notiek. Ar Web API atslēgu tiek vaicāts pats Steam; bez tās tiek lasīti tikai Steam klienta faili šajā datorā, tāpēc dažas izmaiņas parādās vēlu.
+pf_sum	Ar 100 %%: %1$s, zaudēti: %2$s
+pf_none	Neviena spēle nav zaudējusi savus 100 %%. Izstrādātāji uzvedas pieklājīgi.
+pf_never	Vēl nav skatīts. Pirmajā reizē tiek tikai pierakstīts, kam šodien ir 100 %%; par visu, kas notiek pēc tam, tiek ziņots.
+pf_look	Paskatīties tagad
+pf_looking	Steam tiek vaicāts par jūsu pilnīgajām spēlēm …
+pf_net	Steam neatbildēja. Mēģinās vēlāk.
+pf_hidden	Steam nerāda nevienu atbloķētu sasniegumu. Vai profils ir privāts? Nekas netika mainīts.
+pf_unlock	Atbloķēt atkal
+pf_ask	Nodot sasniegumu režīmam: %1$s. Tas trūkstošos sasniegumus platformā Steam tiešām atbloķē – uzreiz, ja darbojas, citādi nākamreiz, kad to sāksiet.
+pf_what_new	Jauni sasniegumi
+pf_what_gone	Atiestatīts
+pf_what_old	Atvērts jau pirms uzraudzības
+pf_state_back	Atkal 100 %% kopš %1$s
+pf_state_free	Ar sasniegumu režīmu
+pf_state_wait	Gaida līdz %1$s
+pf_state_hand	Gaida jūs
+pf_checked	Pēdējoreiz skatīts: %1$s
+pf_mute	Par šo spēli neziņot
+pf_unmute	Par šo spēli atkal ziņot
+pf_muted	apklusināta
+hide_title	Paslēptās spēles
+hide_btn	Paslēpt spēli
+hide_back	Rādīt atkal
+hide_back_all	Atkal rādīt visas
+hide_none	Neviena spēle nav paslēpta.
+hide_count	Paslēptas: %1$d
+hide_hint	Šo spēļu sarakstos nav. Tās joprojām tiek idlotas un skaitās, ja vien datora iestatījumi nesaka citādi.
+nw_title	Jūsu spēļu jaunumi
+nw_game	Šīs spēles jaunumi
+nw_look	Paskatīties tagad
+nw_read_all	Atzīmēt visu kā izlasītu
+nw_unread	Tikai neizlasītie
+nw_stars	Tikai spēles ar zvaigznīti
+nw_all	Viss
+nw_patch	Ielāpu piezīmes
+nw_news	Jaunumi
+nw_press	Prese
+nw_web	Atvērt platformā Steam
+nw_star	Pielikt šai spēlei zvaigznīti
+nw_unstar	Noņemt zvaigznīti
+nw_mark_read	Atzīmēt kā izlasītu
+nw_mark_unread	Atzīmēt kā neizlasītu
+nw_sum	Ieraksti: %1$s, neizlasīti: %2$s
+nw_progress	Līdz šim pajautāts par spēlēm: %1$s no %2$s
+nw_reading	Tiek jautāts Steam: %1$s no %2$s …
+nw_empty	Te vēl nav nekā. Lielai bibliotēkai vajag dienu vai divas, līdz par katru spēli ir vienreiz pajautāts. “Paskatīties tagad” sāk ar spēlēm, ko spēlējat.
+nw_none	Steam par šo spēli jaunumu nav.
+nw_loading	Tiek ielādēts teksts …
+nw_no_text	Šim ierakstam te nav teksta. To rāda Steam lapa.
+nw_cut	Ieraksts ir garāks. Pārējais ir platformā Steam.
+nw_err_net	Steam nav sasniedzams, tiks mēģināts vēlāk
+nw_err_busy	Steam pašlaik neatbild, programma kādu laiku nogaida
+nw_err_changed	Steam atbild citādi, nekā gaidīts
+sp_sale	Inventāra pārdošana
+sp_state	izlikti %1$s no %2$s
+sp_next	nākamais pēc %1$s
+sp_rest	pārtraukums, turpināsies pēc %1$s
+sp_full	gaida jūs: Steam lietotnē jāapstiprina piedāvājumi: %1$s, turpināsies zem %2$s
+sp_held	pauzē
+sp_left	atlicis apmēram %1$s
+sp_hold	Pauze
+sp_go_on	Turpināt
+sp_every	viens ik pēc %1$s s
+sp_title	Ātrums
+iv_title	Neredzams draugiem
+iv_show	Parādīt mani tagad
+iv_hide	Atkal mani paslēpt
+iv_unsure	(Steam to neapstiprina.)
+iv_st_idle	Gatavs: jūsu statuss mainīsies, tiklīdz kaut kas tiks idlots.
+iv_st_busy	Jūsu statuss tiek mainīts …
+iv_st_hidden	Paslēpts no draugiem. Steam statuss: %1$s.
+iv_st_back	Iepriekšējais atgriezīsies pēc %1$s s.
+iv_st_skip	Jūs esat redzams, līdz šī izpilde beidzas. Pēc tam programma jūs atkal paslēps.
+iv_why_unknown	Steam nepasaka jūsu pašreizējo statusu, tāpēc nekas netika slēpts: neviens to nevarētu atjaunot. Izvēlieties fiksētu statusu laikam pēc tam.
+iv_why_refused	Steam statusu nepieņēma. Draugi var redzēt spēles.
+iv_why_open	Steam nebija sasniedzams, lai mainītu jūsu statusu. Draugi var redzēt spēles.
+iv_why_stuck	Jūsu Steam statusu neizdevās atjaunot. Lūdzu, pats draugu sarakstā izvēlieties %1$s.
+iv_s_invisible	Neredzams
+iv_s_offline	Bezsaistē
+iv_s_online	Tiešsaistē
+iv_s_away	Prom
+iv_s_busy	Aizņemts
+pay_title	Samaksātās cenas
+pay_hint	Nolasa no Steam jūsu pirkumu vēsturi, lai cena par stundu rēķinātu ar to, ko tiešām samaksājāt. Tam vajag pierakstīšanos tīmeklī (sessionid un steamLoginSecure). Programma tikai lasa: tā nekad neko nepērk un neatdod, un saraksts paliek šajā datorā.
+pay_never	Pirkumu vēsture vēl nav nolasīta.
+pay_look	Nolasīt pirkumu vēsturi
+pay_looking	Tiek lasīta pirkumu vēsture …
+pay_sum	iztērēts %1$s · cena zināma spēlēm: %2$s
+pay_refunded	atmaksāts %1$s
+pay_per_hour	%1$s par spēlētu stundu
+pay_unknown	nosaukumi, kam nav atrasta spēle: %1$s
+pay_err_login	Steam neatpazīst pierakstīšanos tīmeklī. Lūdzu, iestatījumos pierakstieties vēlreiz (sessionid un steamLoginSecure).
+pay_err_page	Steam lapa izskatās citādi, nekā gaidīts. Līdz šim nolasītie pirkumi paliek.
+pay_err_net	Steam neatbildēja. Programma mēģinās vēlāk.
+pay_err_other	Pierakstīšanās tīmeklī pieder citam Steam kontam nekā šī bibliotēka.
+pay_refundable	Var atdot
+pay_state_until	Atdot var līdz %1$s
+pay_state_back	Atmaksāts
+pay_state_unknown	Spēle nav atrasta
+pay_state_none	Nav mana spēle
+pay_state_extra	Papildinājums spēlei %1$s
+pay_kind_gift	Dāvana kādam
+pay_kind_ingame	Nopirkts spēlē
+pay_checked	Pēdējoreiz skatīts: %1$s
+pay_phone	Tas, ko pirkāt un cik tas toreiz maksāja, no šī datora tad nonāk šajos tālruņos, tikai pa šifrēto līniju. Maksājumu dati netiek ne lasīti, ne sūtīti.
+cw_title	Kāršu sargs
+cw_next	Nākamā apskate: %1$s
+cw_soon	Pirmā apskate notiks pēc dažām minūtēm.
+cw_none_new	Kopš pēdējās apskates nav jaunu kolekcijas kāršu.
+cw_why_play	Sāksies, tiklīdz būs pabeigts spēles laiks un sasniegumi.
+cw_why_schedule	Gaida grafiku.
+cw_why_refund	Gaida: šīs spēles vēl var atdot.
+cw_why_few	Gaida, līdz atvērto kāršu skaits sasniegs %1$s.
+cw_why_stopped	Apturēts ar roku: šīs spēles atpūšas, līdz nāk jaunas kārtis vai sākat tās pats.
+cw_checked	Pēdējoreiz skatīts: %1$s
+cw_off	Izslēgts. To var ieslēgt datora iestatījumos, sadaļā “Kolekcijas kārtis”.
+wp_sum	spēles: %1$s, ar atlaidi: %2$s, der: %3$s
+wp_until	līdz %1$s
+wp_today	Šodien: %1$s
+wp_low_ever	Visu laiku zemākā cena: %1$s
+wp_low_seen	Zemākā redzētā cena kopš %1$s: %2$s
+wp_col_low	Zemākā
+wp_set	Vēlmes cena
+wp_most	Ne vairāk kā
+wp_cut	No šīs atlaides %%
+wp_at_low	Par zemāko cenu
+wp_mute	Par šo spēli man nekad neziņot
+wp_own_hint	Pietiek ar vienu no tiem, 0 nozīmē, ka tas neskaitās. Spēle ar savu vēlmi vairs neievēro noteikumus visām spēlēm.
+wp_clear	Noņemt vēlmi
+wp_silent	klusums
+wp_show_all	Visi
+wp_show_sale	Ar atlaidi
+wp_show_fits	Der
+wp_show_own	Ar manu vēlmi
+wp_title	Vēlmju saraksts un piedāvājumu signāls
+wp_look	Pārbaudīt tagad
+wp_looking	tiek ielādēts vēlmju saraksts un cenas …
+wp_err_net	Vēlmju sarakstu neizdevās ielādēt (tīkls?).
+wp_err_empty	Vēlmju saraksts ir tukšs vai privāts – padariet to publisku sadaļā Steam › Profils › Privātums vai ievadiet Web API atslēgu.
+wp_err_noid	SteamID64 nav atrasts – ievadiet to iestatījumos.
+wp_checked	Pēdējoreiz skatīts: %1$s
+wp_phone	Saraksts nāk no jūsu datora pa šifrēto savienojumu, un tālrunis no tā neko nepatur. Nekad nekas netiek pirkts.
+sv_title	Saglabājumi
+sv_off	Automātiskās rezerves kopijas ir izslēgtas. Tās var ieslēgt datora iestatījumos.
+sv_show_all	Visas
+sv_show_auto	Automātiski
+sv_show_hand	Ar roku
+sv_count	Rezerves kopijas: %1$s, automātiskās: %2$s
+sv_files	Faili: %1$s
+sv_none	Rezerves kopiju vēl nav.
+sv_one	Dublēt šo spēli tagad
+sv_now	Dublēt mainīto
+sv_running	Dublē saglabājumus …
+sv_waits	Gaida, kad kaut ko spēlēsiet.
+sv_cannot	Šajā sistēmā Steam nepasaka, kura spēle darbojas, tāpēc rezerves kopijas top tikai ar pogu.
+sv_result	Dublēts: %1$s (%2$s), nav mainīts: %3$s
+sv_problems	problēmas: %1$s
+sv_tag_auto	Automātiski
+sv_tag_manual	Rezerves kopija
+sv_tag_before	Pirms atjaunošanas
+sv_err_nosteam	Steam mape nav atrasta.
+sv_playing	Darbojas spēle. Tās saglabājumi tiek dublēti, kad beidzat spēlēt.
+sv_err_failed	Rezerves kopijas neizdevās nolasīt vai ierakstīt. Kāpēc, teikts datora žurnālā.
+sv_phone	No datora nāk tikai nosaukumi, datumi un lielumi, vienmēr pa šifrēto savienojumu, nekad fails. Rezerves kopiju atliekat atpakaļ pašā datorā.
+sl_title	Steam līmenis
+sl_goal	Mērķis
+sl_goal_next	Nākamais līmenis
+sl_goal_ten	Nākamais pilnais desmits (jauna vitrīna)
+sl_goal_own	Savs līmenis
+sl_own	Mans mērķis: līmenis
+sl_look	Vaicāt Steam tagad
+sl_prices	Meklēt lētākus komplektus
+sl_reading	Vaicā Steam jūsu līmeni …
+sl_now	%1$s. līmenis · %2$s XP
+sl_left	Līdz %2$s. līmenim vēl %1$s XP
+sl_pace	+%1$s XP, dienas: %2$s
+sl_when	šādā tempā %1$s. līmenis %2$s
+sl_gives	%1$s. līmenis nozīmē: papildu vietas draugu sarakstā, salīdzinot ar 0. līmeni: %2$s, vitrīnas: %3$s, kāršu pakas par %4$s %% biežāk.
+sl_from	nozīmītes: %1$s; %2$s XP no kārtīm, %3$s XP no spīdīgajām kārtīm, %4$s XP no visa pārējā
+sl_rare	Jūsu retākā nozīmīte: %1$s, cilvēki, kam tā ir: %2$s
+sl_need	Nozīmīšu līmeņi, kas trūkst līdz %1$s. līmenim: %2$s
+sl_reached	%1$s. līmenis ir sasniegts.
+sl_plan	Sarakstā: %1$s, no tiem bez pirkšanas: %2$s. Izmaksas: %3$s. Ar to sasniedzat %4$s. līmeni.
+sl_held	Šeit sarakstu beidz jūsu tēriņu ierobežojums.
+sl_opened	Komplekti, kuru lapa platformā Steam tika atvērta: %1$s. Pirms nākamā pirkuma tie tiek nolasīti vēlreiz, lai nekas netiktu pirkts divreiz.
+sl_unknown	Komplekti bez zināmas cenas: %1$s. Kāds no tiem var būt lētāks.
+sl_first	Jūsu kārtis vēl nav nolasītas. To izdara “Meklēt lētākus komplektus”.
+sl_login	Ceļam ar kārtīm vajag jūsu pierakstīšanos Steam tīmekļa vietnē datorā (cilne “Bezmaksas pakotnes”).
+sl_free	nekas nav jāpērk, izgatavojiet to platformā Steam
+sl_old	cena ir veca
+sl_ask	Cenas vēl nav zināmas. Tās ielādē “Meklēt lētākus komplektus”.
+sl_none	Pašlaik nav nozīmītes, kurai trūktu tikai kāršu. Pabeigtas nozīmītes (augstākais līmenis, parasti 5) tālāk netiek. Jaunu ceļu paver jauna spēle ar kolekcijas kārtīm.
+sl_out_dear	Dārgāki par jūsu ierobežojumu vienam nozīmītes līmenim: %1$s.
+sl_out_drops	Izlaisti, jo šajās spēlēs kārtis vēl krīt par velti: %1$s. Vispirms savāciet tās vai iestatījumos izslēdziet “Izlaist spēles, kurās kārtis vēl krīt par velti”.
+sl_out_foil	Spīdīgās nozīmītes, izslēgtas iestatījumos: %1$s.
+sl_out_level	Beidzas ar jūsu paša nozīmīšu līmeņa ierobežojumu iestatījumos: %1$s.
+sl_out_sale	Pašlaik pārdošanā nav pietiekami daudz to kāršu: %1$s. Paskatieties vēlāk.
+sl_out_skipped	Jūsu paša izlaisti: %1$s.
+sl_err_noid	Nav zināms, kura Steam konts tas ir. Ievadiet savu SteamID64 (Iestatījumi → Konts).
+sl_err_key	Steam nepieņem Web API atslēgu.
+sl_err_net	Steam neatbildēja. Programma vēlāk mēģinās vēlreiz.
+sl_err_private	Steam šim kontam nerāda nozīmītes. Profilam jābūt publiskam.
+sl_err_nokey	Tam vajag jūsu Steam Web API atslēgu (Iestatījumi → Konts).
+ck_title	Steam pārbaude
+ck_hint	Steam dažkārt pārbūvē savas lapas, neko nesakot, un tad kaut kas šajā programmā paliek tukšs. Pārbaude uzdod Steam katru jautājumu, ko programma jebkad uzdod, un pasaka, kura atbilde ir mainījusies. Tā tikai lasa: nekas netiek pirkts, pārdots vai aktivizēts.
+ck_look	Pārbaudīt tagad
+ck_copy	Kopēt atskaiti
+ck_running	Tiek vaicāts Steam …
+ck_step	%1$s. jautājums no %2$s: %3$s
+ck_sum_good	atbildes, kas ir kā gaidīts: %1$s no %2$s
+ck_sum_changed	citādi: %1$s
+ck_sum_trouble	bez derīgas atbildes: %1$s
+ck_sum_skipped	nav jautāts: %1$s
+ck_col_uses	Kam tas vajadzīgs
+ck_col_good	Pēdējoreiz kārtībā
+ck_slow_tag	lēni
+ck_s_new	Vēl nav jautāts
+ck_p_price	Cenas veikalā
+ck_p_search	Bezmaksas spēļu meklēšana
+ck_p_market	Cenas tirgū
+ck_p_library	Jūsu spēles un to stundas
+ck_p_level	Jūsu līmenis un nozīmītes
+ck_p_friends	Jūsu draugu saraksts
+ck_p_history	Jūsu pirkumu vēsture
+ck_p_badges	Jūsu nozīmīšu lapa ar kāršu krišanu
+ck_s_ok	Kā gaidīts
+ck_s_changed	Steam atbild citādi
+ck_s_down	Steam ir traucējums
+ck_w_changed	Steam droši vien kaut ko ir pārbūvējis. Tas, kam šī atbilde vajadzīga, var palikt tukšs līdz programmas atjauninājumam. Nokopētā atskaite palīdz to salabot.
+ck_w_down	Traucējums ir Steam pusē. Īpaši otrdienās Steam apkopj savus serverus.
+ck_g_public	Pieejams visiem
+ck_g_key	Ar jūsu Web API atslēgu
+ck_g_login	Ar jūsu pierakstīšanos Steam tīmekļa vietnē
+ck_at	Pēdējoreiz skatīts: %1$s
+ck_phone	Lapa rāda tikai to, kuras atbildes ir tādas, kā gaidīts, nekad to saturu.
+sh_title	Ekrānuzņēmumi
+sh_off	Automātiskā kopēšana ir izslēgta. To var ieslēgt datora iestatījumos.
+sh_show_all	Visas
+sh_show_open	Vēl nav nokopēti
+sh_show_saved	Nokopēti
+sh_count	Programmā Steam: %1$s, nokopēti: %2$s
+sh_kept	Programmā Steam izdzēsti, bet kopija vēl ir: %1$s
+sh_none	Ekrānuzņēmumu vēl nav. Spēlē Steam to uzņem ar F12.
+sh_now	Nokopēt jaunos attēlus tagad
+sh_running	Kopē ekrānuzņēmumus …
+sh_result	Nokopēti: %1$s (%2$s)
+sh_problems	problēmas: %1$s
+sh_sum	Ekrānuzņēmumi programmā Steam: %1$s, nokopēti: %2$s
+sh_err_nosteam	Steam mape nav atrasta.
+sh_err_account	Nav skaidrs, kuram Steam kontam attēli pieder. Lūdzu, ievadiet savu SteamID iestatījumos.
+sh_on	Jūsu dators jaunos ekrānuzņēmumus kopē pats.
+sh_err_full	Kopiju disks ir gandrīz pilns, tāpēc vairāk nekas netiek kopēts.
+sh_err_failed	Ekrānuzņēmumus neizdevās nokopēt. Kāpēc, teikts datora žurnālā.
+sh_phone	No datora nāk tikai nosaukumi, skaitļi, datumi un lielumi. Mazos attēlus var atļaut datorā, sadaļā “Tālvadība no tālruņa”.
+sh_phone_pics	No datora nāk tikai mazie attēli, pa šifrēto savienojumu, un šis tālrunis tos neglabā. Lielie paliek datorā.
+sh_no_pics	Jūsu dators attēlus patur sev. Mazos varat atļaut tur, sadaļā “Tālvadība no tālruņa”.
+rm_title	Atbrīvot vietu
+rm_look	Paskatīties tagad
+rm_reading	Tiek lasītas instalētās spēles …
+rm_all_drives	Visi diski
+rm_drive	%1$s: brīvi %2$s no %3$s
+rm_need	līdz %2$s trūkst %1$s
+rm_fine	nekas nav jānoņem, brīviem jābūt %1$s
+rm_left	pārpalikumi: %1$s
+rm_picks	atzīmētas spēles: %1$s (%2$s)
+rm_short	tas vēl ir par %1$s par maz
+rm_pick	Varētu noņemt
+rm_never	Nekad neieteikt
+rm_again	Atkal ieteikt
+rm_played	Tiešām spēlēta pēdējoreiz
+rm_hours	Jūsu stundas
+rm_backup	Saglabājuma rezerves kopija
+rm_backup_none	nav
+rm_date_lately	pēdējās 2 nedēļās
+rm_date_idled	nav zināms, kopš tā laika idlota
+rm_date_none	nekad, cik zināms
+rm_err_nosteam	Steam mape nav atrasta.
+rm_err_stopped	Vēl nav skatīts.
+rm_show_picks	Ieteikumi
+rm_show_could	Viss, ko varētu noņemt
+rm_show_all	Visas instalētās spēles
+rm_keep_tool	Paliek: to vajag Steam
+rm_keep_running	Paliek: darbojas
+rm_keep_updating	Paliek: tiek atjaunināta
+rm_keep_never	Paliek: jūs tā teicāt
+rm_keep_recent	Paliek: nesen spēlēta
+rm_keep_fresh	Paliek: jauna, vēl nav izmēģināta
+rm_keep_hours	Paliek: daudz jūsu stundu
+rm_keep_small	Paliek: par mazu, lai palīdzētu
+rm_on	Jūsu dators uzrauga savus diskus.
+rm_off	Jūsu dators savus diskus neuzrauga. To var ieslēgt tā iestatījumos.
+rm_err_failed	Diskus neizdevās nolasīt. Kāpēc, teikts datora žurnālā.
+rm_phone	Jūsu dators sūta savu disku nosaukumus, brīvo vietu un katras spēles nosaukumu, lielumu, jūsu stundas, pēdējo spēlēšanu un saglabājuma rezerves kopiju. Mapes ne, un šis tālrunis neko no tā neglabā. Spēles atinstalē tikai pie datora, un to dara Steam.
+dy_title	Spēļu dienasgrāmata
+dy_look	Aprēķināt īstās stundas no jauna
+dy_reading	Tiek aprēķinātas īstās stundas …
+dy_failed	Jūsu bibliotēkas stundu vēl nav. Datorā ielādējiet spēļu sarakstu un tad ieskatieties vēlreiz.
+dy_off	Dienasgrāmata ir izslēgta, nekas netiek pierakstīts.
+dy_watch	Šajā sistēmā Steam nepasaka, kura spēle darbojas, tāpēc sesijas nevar pierakstīt. Bibliotēkas īstās stundas darbojas tik un tā.
+dy_now	Pašlaik darbojas: %1$s, kopš %2$s (%3$s)
+dy_since	Dienasgrāmata sākās %1$s.
+dy_empty	Šajā laikā pats neko neesat spēlējis.
+dy_sum	Pats spēlēts: %1$s
+dy_days	dienas ar spēlēšanu: %1$s
+dy_most	garākā sesija: %1$s
+dy_before	tikpat ilgā laikā pirms tam: %1$s
+dy_library	Visa jūsu bibliotēka: Steam saka %1$s h, no tām idlotas %2$s h, kā īsti nospēlētas paliek %3$s h.
+dy_unknown	Idlošana pirms %1$s nav zināma un skaitās kā spēlēta.
+dy_sessions	Sesijas
+dy_longest	Garākā sesija
+dy_last	Pēdējoreiz spēlēts
+dy_own	Īstās stundas kopā
+dy_idled	No tā idlots
+dy_steam	Stundas platformā Steam
+dy_played	Spēlēts
+dy_period_today	Šodien
+dy_period_week	7 dienas
+dy_period_month	30 dienas
+dy_period_year	Viens gads
+dy_period_all	Viss
+dy_show_games	Spēles
+dy_show_days	Dienas
+dy_show_sessions	Sesijas
+dy_show_library	Bibliotēkas īstās stundas
+dy_phone	Jūsu dators sūta, kad un cik ilgi kuru spēli spēlējāt, un jūsu bibliotēkas stundas. Šis tālrunis neko no tā nesaglabā. Sesijas var dzēst tikai datorā.
+tr_title	Trofeju skapis
+tr_points	Visas jūsu bibliotēkas retākie sasniegumi. Steam pasaka, cik procentiem spēlētāju ir katrs no tiem. Jo retāks, jo vairāk punktu: 1 punkts, ja tas ir visiem, 100 punktu pie 1 %%, 1000 punktu no 0,1 %% un zemāk.
+tr_look	Vaicāt Steam tagad
+tr_reading	Tiek vaicāts Steam …
+tr_progress	Tiek vaicāts Steam: %1$s no %2$s spēlēm
+tr_at	Stāvoklis: %1$s.
+tr_never	Steam vēl nav vaicāts.
+tr_sum	Sasniegumi: %1$s · punkti: %2$s · spēles: %3$s · no tām ar 100 %%: %4$s
+tr_first	līdz %1$s
+tr_step	%1$s līdz %2$s
+tr_left_out	Opciju dēļ izlaistās spēles: %1$s
+tr_empty	Te vēl nekā nav.
+tr_own	Tikai spēles bez šīs programmas palīdzības
+tr_own_hint	Izlaiž katru spēli, kurā jebkad darbojies sasniegumu režīms vai ko tas ir pabeidzis, cik šī programma atceras.
+tr_rare	Rets (līdz 5 %%)
+tr_rarest	Retākais
+tr_col_points	Punkti
+tr_show_rarest	Retākie sasniegumi
+tr_show_games	Spēles
+tr_show_news	Pēdējie pievienotie
+tr_err_nokey	Tam vajag jūsu Steam Web API atslēgu (Iestatījumi → Konts).
+tr_err_noid	Nav zināms, kura Steam konts tas ir. Ievadiet savu SteamID64 (Iestatījumi → Konts).
+tr_err_nogames	Bibliotēka vēl nav ielādēta.
+tr_err_key	Steam nepieņem Web API atslēgu.
+tr_err_net	Steam neatbildēja. Programma vēlāk mēģinās vēlreiz.
+tr_err_limit	Steam pagaidām jautājumu ir gana. Turpināt varēs pēc 15 minūtēm.
+tr_err_changed	Steam atbild, bet vairs nesaka, cik reti ir sasniegumi.
+tr_err_private	Steam nerāda sasniegumus. Steam privātuma iestatījumos “Spēles informācija” iestatiet uz “Publiska”.
+tr_phone	Jūsu dators vaicā Steam un nosūta sarakstu. Šis tālrunis neko no tā nesaglabā.
+pl_title	Kauna kaudze
+pl_look	Aprēķināt no jauna
+pl_reading	Kaudze tiek skaitīta …
+pl_failed	Jūsu bibliotēkas stundu vēl nav. Datorā ielādējiet spēļu sarakstu un tad ieskatieties vēlreiz.
+pl_empty	Kaudze ir tukša. Vai nu esat ticis galā, vai skaitāt negodīgi.
+pl_sum	Spēles kaudzē: %1$s, atlikušais laiks: %2$s
+pl_unknown	bez zināma laika: %1$s
+pl_pace	pie %1$s h nedēļā tas ilgst %2$s
+pl_never	pašreizējā tempā: nekad
+pl_trend	kopš %1$s: spēles %2$s
+pl_share	Pabeigts: %1$s %%
+pl_no_times	Iziešanas laiki vēl nav zināmi. Ievadiet bezmaksas IGDB atslēgu bibliotēkas iestatījumos vai noklikšķiniet uz spēles ar labo pogu un ierakstiet tās laiku.
+pl_order	Secība: %1$s. To var mainīt iestatījumos.
+pl_own	Jūsu stundas
+pl_need	Iziešanas laiks
+pl_left	Atlikušais laiks
+pl_played	Tiešām spēlēta pēdējoreiz
+pl_mark	Iestatīt stāvokli …
+pl_date_lately	pēdējās 2 nedēļās
+pl_date_idled	nav zināms, kopš tā laika idlota
+pl_date_none	nekad, cik zināms
+pl_order_near	Vispirms vistālāk tikušās
+pl_order_short	Vispirms vismazāk atlikušā laika
+pl_order_old	Vispirms tās, kas gaida visilgāk
+pl_order_long	Vispirms visvairāk atlikušā laika
+pl_show_next	Ko pabeigt nākamo
+pl_show_all	Visas spēles
+pl_state_new	Nekad neaiztikta
+pl_state_going	Spēlēju
+pl_state_stalled	Pamesta
+pl_state_done	Pabeigta
+pl_state_full	Meistarībā apgūta
+pl_state_dropped	Atmesta
+pl_state_endless	Nekad nebeidzas
+pl_state_auto	Noteikt automātiski
+pl_phone	Jūsu dators sūta, kurām spēlēm nekad neesat pieskāries vai ko neesat pabeidzis un cik ilgi tās prasītu. Šis tālrunis neko no tā nesaglabā.
+dn_title	Steam lejupielādes
+dn_look	Paskatīties tagad
+dn_failed	Steam lejupielāžu failus neizdevās nolasīt.
+dn_none	Viss ir aktuāls, Steam nav ko lādēt.
+dn_open	Atvērtas: %1$s
+dn_of	%1$s no %2$s
+dn_left	vēl %1$s
+dn_off	Lejupielādes neviens neuzrauga; tas ir izslēgts iestatījumos.
+dn_wait	Atbrīvo vietu Steam lejupielādēm
+dn_way_on	Idlošana atbrīvo vietu.
+dn_way_until	Ne vēlāk kā līdz %1$s.
+dn_way_now	Atbrīvot vietu tagad
+dn_way_stop	Turpināt idlot
+dn_held_now	Steam gaida, jo kaut kas darbojas.
+dn_rule_yes	Steam drīkst lādēt, kamēr darbojas spēle.
+dn_rule_no	Kamēr darbojas spēle, Steam neko nelādē. To var atļaut programmā Steam: Settings, Downloads.
+dn_rule_hours	Atjauninājumi tikai no %1$s līdz %2$s.
+dn_rule_limit	Programmā Steam ierobežots līdz %1$s.
+dn_done_sum	Pabeigti: %1$s · kopā %2$s · lielākais: %3$s (%4$s)
+dn_done_none	Kopš šī saraksta sākuma vēl nekas nav pabeigts.
+dn_state_running	Tiek lādēta
+dn_state_unpacking	Tiek instalēta
+dn_state_held	Aizturēta: kaut kas darbojas
+dn_state_waiting	Gaida
+dn_state_paused	Apturēta programmā Steam
+dn_planned	Steam ieplānojis uz %1$s
+dn_install	Jauna
+dn_update	Atjauninājums
+dn_phone	Jūsu dators sūta nosaukumus un lielumus tam, ko Steam lejupielādē un ir lejupielādējis. Šis tālrunis neko no tā nesaglabā.
+go_title	Vairs nav nopērkams
+go_hint	Jūsu spēles, kas pazudušas no Steam veikala. Jums tās paliek, un varat tās spēlēt tālāk, bet neviens cits tur tās vairs nevar nopirkt. Steam nepasaka, kad tas notika, tāpēc datums ir diena, kurā to pamanīja šī programma.
+go_look	Vaicāt Steam tagad
+go_reading	Tiek vaicāts Steam …
+go_progress	Tiek vaicāts Steam: %1$s no %2$s spēlēm
+go_at	Stāvoklis: %1$s.
+go_never	Steam vēl nav vaicāts.
+go_empty	Te vēl nekā nav.
+go_sum	Vairs nepārdod: %1$s no %2$s spēlēm.
+go_waiting	Pašlaik trūkst, izšķirs otrais skatiens: %1$s.
+go_since	Kopš
+go_before	pirms %1$s
+go_wish	jūsu vēlmju sarakstā
+go_show_all	Visi
+go_show_news	Nesen pamanīts
+go_state_unsold	Vairs nepārdod
+go_state_page	Veikala lapa pazudusi
+go_state_region	Nav jūsu valstī
+go_state_back	Atkal pārdod
+go_err_nogames	Bibliotēka vēl nav ielādēta.
+go_err_net	Steam neatbildēja. Programma vēlāk mēģinās vēlreiz.
+go_err_limit	Steam pagaidām jautājumu ir gana. Turpināt varēs pēc 15 minūtēm.
+go_err_changed	Steam veikals pašlaik par jūsu spēlēm gandrīz neko nesaka vai apgalvo, ka lielākā daļa ir pazudusi. Visticamāk, tā ir īslaicīga kļūme, tāpēc nekas netika pierakstīts.
+go_phone	Jūsu dators vaicā Steam un nosūta sarakstu. Šis tālrunis neko no tā nesaglabā.
+ad_title	Jūsu spēļu DLC
+ad_hint	Rāda, kuru DLC trūkst jūsu spēlēm, cik tie šodien maksā un kuriem ir atlaide. Programma nekad neko nepērk; tā tikai atver veikala lapu.
+ad_progress	Tiek jautāts Steam: spēles un DLC %1$s no %2$s
+ad_sum	Trūkst DLC: %1$s, spēles: %2$s, ar atlaidi: %3$s.
+ad_sum_cost	Visi kopā: %1$s.
+ad_sum_save	Visi kopā: %1$s, nevis %2$s.
+ad_unsure	Šis dators nezina, kuri DLC jums pieder, jo trūkst Steam licenču saraksta. Tāpēc sarakstā ir arī daži, kas jums jau ir.
+ad_show_all	Visi trūkstošie
+ad_show_sale	Ar atlaidi
+ad_show_free	Bez maksas
+ad_show_news	Jauns
+ad_show_games	Spēles
+ad_state_free	bez maksas
+ad_state_soon	izziņots
+ad_state_off	nevar nopirkt
+ad_have	%1$s no %2$s
+ad_left	Trūkst
+ad_err_changed	Steam veikals pašlaik par DLC nesaka gandrīz neko. Visticamāk, tā ir īslaicīga kļūme, tāpēc paliek pēdējais zināmais saraksts.
+ln_title	Palaišanas opcijas
+ln_hint	Visu jūsu spēļu Steam palaišanas opcijas vienā sarakstā – lasīšanai, mainīšanai un atgūšanai. Tās ir tikai šajā datorā, tāpēc jauns dators sāk bez tām. Steam šo failu ieraksta pats, kad tiek aizvērts, tāpēc izmaiņa gaida, līdz Steam ir aizvērts.
+ln_phone	Tikai lasīšanai: palaišanas opcijas var palaist jebkuru programmu, tāpēc tās maina tikai datorā. Paroles un atslēgas tajās ir aizkrāsotas, paslēptās spēles netiek sūtītas.
+ln_look	Nolasīt vēlreiz
+ln_reading	Tiek lasīts Steam fails …
+ln_at	Stāvoklis: %1$s.
+ln_never	Steam fails vēl nav nolasīts.
+ln_empty	Šajā sarakstā nav nevienas spēles.
+ln_sum	ar palaišanas opcijām: %1$s no %2$s spēlēm
+ln_waits	Gaidošas izmaiņas: %1$s. Tās tiks ierakstītas, tiklīdz Steam būs aizvērts.
+ln_waits_hand	Gaidošas izmaiņas: %1$s. Aizveriet Steam un tad nospiediet “Ierakstīt tagad”.
+ln_will	kļūs: %1$s
+ln_will_none	tiks noņemtas
+ln_show_set	Ar palaišanas opcijām
+ln_show_planned	Gaida
+ln_show_odd	Izskatās dīvaini
+ln_hint_quote	pēdiņas nav aizvērtas
+ln_hint_twice	kāds vārds tur ir divreiz
+ln_hint_command	trūkst %%command%%
+ln_hint_linux	darbojas tikai sistēmā Linux
+ln_err_nosteam	Steam mape nav atrasta.
+ln_err_noaccount	Šajā datorā programmā Steam vēl neviens nav pierakstījies.
+ln_err_nofile	Steam faila ar palaišanas opcijām nav vai to nevar nolasīt.
+ln_err_changed	Steam fails izskatās citādi, nekā gaidīts. Tas netika aiztikts.
+ln_err_write	Steam failu neizdevās ierakstīt. Tas nav mainīts, izmaiņa turpina gaidīt.
+ln_err_running	Steam joprojām darbojas. Vispirms to aizveriet, citādi tas izmaiņu pārrakstītu.
+pn_title	Spēlētāju skaits
+pn_hint	Cik cilvēku visā pasaulē šobrīd spēlē jūsu spēles. Steam vienmēr pasaka tikai pašreizējo skaitli. Kas ir parasti un kāds bijis augstākais, nāk no šīs programmas pierakstiem, tāpēc ar katru dienu kļūst labāk.
+pn_look	Vaicāt Steam tagad
+pn_reading	Tiek vaicāts Steam …
+pn_progress	Tiek vaicāts Steam: %1$s no %2$s spēlēm
+pn_at	Stāvoklis: %1$s.
+pn_never	Steam vēl nav vaicāts.
+pn_empty	Te vēl nekā nav.
+pn_sum	Spēlētāji šobrīd: %1$s, jūsu spēlēs: %2$s.
+pn_sum_empty	Spēles bez nevienas dzīvas dvēseles: %1$s.
+pn_sum_alone	Spēles, kurās jūsu dators ir visa kopiena: %1$s.
+pn_waiting	Tālu no parastā, izšķirs otrais skatiens: %1$s.
+pn_usual	Parasti
+pn_peak	Augstākais redzētais
+pn_show_all	Visi
+pn_show_news	Nesen pamanīts
+pn_state_crowd	Pilna māja
+pn_state_alive	Dzīva
+pn_state_tiny	Gandrīz neviena
+pn_state_alone	Tikai jūs
+pn_state_empty	Neviena
+pn_state_unknown	Steam to neskaita
+pn_state_wake	Mostas
+pn_state_fall	Iemieg
+pn_err_nogames	Bibliotēka vēl nav ielādēta.
+pn_err_net	Steam neatbildēja. Programma vēlāk mēģinās vēlreiz.
+pn_err_limit	Steam pagaidām jautājumu ir gana. Turpināt varēs pēc 15 minūtēm.
+pn_err_changed	Steam atbildēja tā, ka šī programma to nesaprot. Vēlāk tā mēģinās vēlreiz.
+pn_phone	Jūsu dators vaicā Steam un nosūta sarakstu. Šis tālrunis neko no tā nesaglabā.
+cf_title	Saglabājumi Steam mākonī
+cf_hint	Daudzas spēles savus saglabājumus glabā Steam serveros. Šeit redzat, kuras, cik failu un cik lielus, arī neinstalētām spēlēm. Programma var nolikt to kopijas mapē šajā datorā. Tā tikai lasa: mākonī nekas netiek mainīts, dzēsts vai augšupielādēts.
+cf_sum	Mākonī: spēles %1$s, faili %2$s, %3$s. Ar aktuālu kopiju: %4$s.
+cf_progress	Tiek kopēts: spēles %1$s no %2$s. %3$s
+cf_now	Kopēt jaunos failus tagad
+cf_these	Kopēt šīs spēles failus
+cf_copy	Kopija
+cf_none	vēl nav
+cf_new	%1$s, kopš tā laika mainīts
+cf_show_all	Visas spēles
+cf_show_open	Bez aktuālas kopijas
+cf_show_absent	Nav instalētas
+cf_show_gone	Tikai manās kopijās
+cf_err_page	Steam lapa izskatās citādi, nekā gaidīts. Nekas nav mainīts.
+cf_err_failed	Kopējot no Steam mākoņa, kaut kas nogāja greizi. Sīkāk – datora žurnālā.
+cf_phone	Tālruņi redz spēles ar to failu skaitu un lielumu, bet nekad failu nosaukumus vai saturu. Kopijas vienmēr nonāk datorā. Slēptās spēles paliek ārpusē.
+jo_title	Spēļu piezīmes
+jo_hint	Pierakstiet, kur apstājāties, novērtējiet spēli un atzīmējiet, vai esat to pabeidzis. Piezīmes paliek šīs programmas mapē un nekad netiek sūtītas Steam.
+jo_empty	Piezīmju vēl nav. Izvēlieties “Visas”, paņemiet spēli un uzrakstiet pirmo.
+jo_sum	Spēles ar piezīmi: %1$s
+jo_sum_rated	novērtētas: %1$s, vidēji %2$s
+jo_show_noted	Ar piezīmi
+jo_show_pinned	Piespraustas
+jo_show_rated	Novērtētas
+jo_show_open	Pabeigtas, vēl nenovērtētas
+jo_text	Kur apstājāties? Ko gribat darīt tālāk?
+jo_no_rating	Nav vērtējuma
+jo_pin	Piespraust augšā
+jo_date	Ievietot datumu
+jo_clear	Dzēst piezīmi un vērtējumu
+jo_letters	rakstzīmes: %1$s no %2$s
+jo_show_all	Visi
+jo_note	Piezīme
+jo_rating	Vērtējums
+jo_at	Mainīta
+jo_state	Stāvoklis
+jo_auto	Noteikt automātiski
+jo_phone	Jūsu piezīmes ir jūsu datorā. Šis tālrunis tās rāda un nevienu nesaglabā.
+jo_failed	Dators to nesaglabāja. Jūsu teksts vēl ir šeit: nokopējiet to, pirms piezīmi atverat vēlreiz.
+jo_demo_1	Apstājos pie tilta ar diviem sargiem. Tālāk: pagrabā atrast atslēgu.
+jo_demo_2	Pirms bosa saglabāt. Es runāju nopietni.
+jo_demo_3	Pabeigta. Beigām nav jēgas, kazas bija lieliskas.
+os_title	Spēles no citiem veikaliem
+os_hint	Rāda, kas jums pieder veikalos Epic, GOG, Amazon un citos un ko no tā jums ir arī platformā Steam vai vēl gribat tur pirkt. Tas tikai lasa palaidēju failus šajā datorā: bez pierakstīšanās, bez interneta, un tur nekas netiek mainīts.
+os_look	Nolasīt vēlreiz tagad
+os_reading	Tiek lasīti palaidēju faili …
+os_at	Stāvoklis: %1$s.
+os_never	Vēl nekas nav nolasīts.
+os_failed	Nolasīt neizdevās. Paliek vecais saraksts.
+os_empty	Te vēl nekā nav.
+os_sum	Spēles no citiem veikaliem: %1$s, no tām arī platformā Steam: %2$s, jūsu Steam vēlmju sarakstā: %3$s.
+os_library	jūsu bibliotēkā
+os_wish	jūsu vēlmju sarakstā
+os_maybe	droši vien %1$s
+os_here	Instalēta
+os_show_all	Visi
+os_show_steam	Arī platformā Steam
+os_show_wish	Steam vēlmju sarakstā
+os_show_only	Tikai citos veikalos
+os_show_twice	Vairākos citos veikalos
+os_show_here	Instalētas
+os_state_ok	Spēles: %1$s
+os_state_missing	šajā datorā nav atrasts
+os_state_broken	pašlaik nevar nolasīt, no pēdējās reizes spēles: %1$s
+os_phone	Jūsu dators nolasa failus un nosūta sarakstu. Šis tālrunis neko no tā nesaglabā.
+cp_title	Programmas jūsu spēlēm
+cp_hint	Ierakstīšana, balss tērzēšana, modifikāciju pārvaldnieks: šīs programmas sākas, kad spēlējat pa īstam, un aizveras, kad esat beidzis. Spēles, kas tikai idlo, neskaitās. Aizvērts tiek tikai tas, kas sākts no šejienes.
+cp_no_watch	Šajā sistēmā Steam nepasaka, kura spēle darbojas, tāpēc nekas nesākas pats. Programmas joprojām var sākt ar roku.
+cp_paused	Izslēgts iestatījumos: nekas nesākas pats.
+cp_more	un vēl %1$s
+cp_games_but	Visas spēles, izņemot %1$s
+cp_games_none	Vēl nav izvēlēta neviena spēle
+cp_after	pēc %1$s s
+cp_state_running	darbojas
+cp_state_ready	gatava
+cp_state_off	izslēgta
+cp_when_start	Kopā ar spēli
+cp_when_stop	Pēc spēles
+cp_end_leave	Atstāt atvērtu
+cp_end_close	Aizvērt pieklājīgi
+cp_end_force	Aizvērt, vajadzības gadījumā piespiedu kārtā
+cp_what_started	sākta
+cp_what_there	jau darbojās
+cp_what_closed	aizvērta
+cp_what_forced	aizvērta piespiedu kārtā
+cp_what_stays	negribēja aizvērties
+cp_what_missing	fails vai mape nav atrasta
+cp_what_denied	sistēma to neļauj
+cp_what_admin	prasa administratora tiesības
+cp_what_args	palaišanas opcijās ir pēdiņa, kas netiek aizvērta
+cp_what_broken	nesākās
+cp_games_all	Visas spēles
+cp_past	Vēsture
+cp_state_waiting	gaida
+cp_state_failed	nesākās
+cp_empty	Programmu vēl nav. Tās pievieno datorā, sadaļā "Programmas jūsu spēlēm".
+cp_phone	Faili un mapes paliek jūsu datorā. Šis tālrunis programmu var ieslēgt vai izslēgt, bet nevar to palaist.
+mo_title	Darbnīcas modifikācijas
+mo_hint	Kurām no jūsu modifikācijām ir atjauninājums un kuras pazudušas no darbnīcas. Ja modifikācija tur pazūd, Steam to agri vai vēlu izdzēš arī no šī datora. Programma pirms tam var salikt jūsu modifikāciju kopijas mapē. Tā kopē tikai to, ko Steam jau ir lejupielādējis, un Steam mapēs neko nemaina.
+mo_sum	Šajā datorā: modifikācijas %1$s spēlēm %2$s, %3$s. Pazudušas no darbnīcas: %4$s. Ar aktuālu kopiju: %5$s.
+mo_progress	Kopē: modifikācijas %1$s no %2$s. %3$s
+mo_now	Kopēt jaunās modifikācijas tagad
+mo_this	Kopēt šo modifikāciju
+mo_web	Darbnīcas lapa
+mo_none	Šajā datorā nav darbnīcas modifikāciju. Dažas vecākas spēles savas glabā atsevišķā mapē, un tās programma neredz.
+mo_show_all	Visas modifikācijas
+mo_show_gone	Pazudušas
+mo_show_waits	Atjauninājums vēl nav te
+mo_show_fresh	Nesen atjauninātas
+mo_show_since	Mainītas, kopš pēdējoreiz spēlējāt
+mo_show_left	Tikai manās kopijās
+mo_state_gone	pazudusi
+mo_state_unsure	pašlaik nav atrodama
+mo_state_lost	pazudusi, arī no šī datora
+mo_state_waits	atjauninājums ir, šeit vēl nav
+mo_state_fresh	nesen atjaunināta
+mo_state_unknown	vēl nav vaicāts
+mo_state_ok	aktuāla
+mo_state_left	vairs nav abonēta
+mo_err_page	Steam atbilde izskatās citādi, nekā gaidīts. Nekas netika mainīts.
+mo_err_doubt	Steam saka, ka visas jūsu modifikācijas pazudušas uzreiz. Visticamāk, tā ir īslaicīga kļūme, tāpēc saraksts palika, kāds bija.
+mo_err_nosteam	Steam mape nav atrasta.
+mo_err_failed	Kopējot modifikācijas, kaut kas neizdevās. Sīkāk – žurnālā datorā.
+mo_phone	Tālruņi redz modifikācijas ar to stāvokli un lielumu, bet nekad šī datora mapi. Kopijas vienmēr nonāk datorā. Paslēptās spēles paliek paslēptas.
+road_title	Tālvadība no tālruņa ceļā (bez VPN)
+road_hint	Mājās lietotne runā ar datoru tieši. Ceļā tā izmanto pastkasti jūsu paša Cloudflare kontā; to, kas tai iet cauri, var izlasīt tikai šis tālrunis un dators.
+road_auto	Izvēlēties pašai (ieteicams)
+road_home	Tikai tieši (mājas tīkls vai VPN)
+road_only	Tikai caur pastkasti
+road_none	Datorā vēl nav iestatīts: Iestatījumi → "Mājās un ceļā".
+road_ready	Šis tālrunis zina ceļu un var iziet no mājas.
+road_direct	Savienots tieši.
+road_relay	Savienots caur jūsu pastkasti.
+road_offline	Pastkaste atbild, bet dators ne. Tas ir izslēgts vai bez interneta.
+road_key	Datoram ir jauns savienošanas kods. Vienreiz atveriet lietotni mājās vai savienojiet datoru vēlreiz.
+road_limit	Jūsu pastkastes bezmaksas dienas limits ir iztērēts. Tas sākas no jauna pusnaktī pēc UTC.
+road_gone	Pastkaste ir pazudusi vai iestatīta no jauna. Vienreiz atveriet lietotni mājās, tad tā zinās jauno. Vai datorā noskenējiet QR kodu “Mājās un ceļā”.
+ng_title	Spēļu vakars
+ng_hint	Atzīmējiet, kas šovakar spēlē, un saraksts rādīs, kas ir jums visiem. Programma redz tikai to, ko Steam rāda visiem, un veikalam jautā par spēlēm, nekad par cilvēkiem.
+ng_who	Kas spēlē?
+ng_groups	Saglabātās grupas
+ng_save	Saglabāt grupu
+ng_save_name	Grupas nosaukums
+ng_forget	Dzēst grupu
+ng_find	Atrast draugu
+ng_pick_one	Atzīmējiet vismaz vienu draugu.
+ng_full	Vairāk par %s draugiem reizē nav iespējams.
+ng_unknown	Steam nerāda šo cilvēku spēles: %s. Šeit tās netiek skaitītas, jo programma tikai minētu.
+ng_kind	Ko tā prot
+ng_show	Kam tā ir
+ng_played	Līdz šim spēlēts
+ng_sort	Secība
+ng_no_max	Steam nepasaka, cik cilvēku var spēlēt reizē. Ieskatieties veikala lapā, pirms visi to instalē.
+ng_state_all	Ir visiem
+ng_state_share	Pietiek ar vienu eksemplāru
+ng_lacks	Trūkst: %s
+ng_free_game	bez maksas
+ng_sum	Ir visiem: %1$s. Pietiek ar vienu eksemplāru: %2$s. Kādam trūkst: %3$s.
+ng_left	Izlaistas iestatījumos noteiktā ierobežojuma dēļ: spēles %s.
+ng_reading_store	Veikalam tiek jautāts par spēlēm: %1$s no %2$s …
+ng_reading_prices	Veikalam tiek jautātas cenas: %1$s no %2$s …
+ng_draw	Izlozēt spēli
+ng_drawn	Šovakar: %s.
+ng_copy	Kopēt kā tekstu
+ng_copied	Saraksts ir starpliktuvē. Ielīmējiet to savā sarakstē.
+ng_phone	Jūsu dators to nolasa no Steam, kas to rāda visiem. Šis tālrunis neko no tā nesaglabā; paliek tikai saglabātās grupas, un tās ir datorā.
+ng_col_hours	Stundas kopā
+ng_col_reviews	Atsauksmes
+ng_kind_any	Visas daudzspēlētāju spēles
+ng_kind_online	Tiešsaistē
+ng_kind_coop	Kopā (co-op)
+ng_kind_versus	Viens pret otru
+ng_kind_couch	Uz viena dīvāna
+ng_kind_lan	Lokālajā tīklā
+ng_show_any	Viss, kas der
+ng_show_all	Ir visiem
+ng_show_share	Pietiek ar vienu eksemplāru
+ng_show_buy	Kādam trūkst
+ng_played_any	Jaunas un zināmas
+ng_played_new	Visiem jauna
+ng_played_known	Visi to zina
+ng_sort_played	Visvairāk kopīgu stundu
+ng_sort_fresh	Vispirms maz spēlētās
+ng_sort_liked	Vispirms labākās atsauksmes
+ng_sort_name	Pēc nosaukuma
+ng_sort_price	Vispirms lētākās
+ng_me	es
+dialect	Dialekts
+dialects	Dialekti
+dialects_hint	Mazliet jautrības pa ceļam. Pati programma tos nekad neiesaka.
+d_places	Nākamās vietas
+d_place_up	▲ %1$s kopš %2$s
+d_place_down	▼ %1$s kopš %2$s
+d_place_same	nav mainījies kopš %1$s
+d_place_estimated	Aplēsts pēc jūsu vietas, jūsu stundām un spēlētājiem augšgalā. Tiklīdz būsiet kāpis vienu dienu, skaitīsies jūsu īstais kāpums.
+d_place_measured	Aprēķināts pēc jūsu īstā kāpuma kopš %1$s.
+d_area_country	Valsts
+d_area_region	Reģions
+d_area_world	Pasaule
+d_rank_ladder	Steam Ladder %1$s: tas zina %2$s no jūsu stundām.
+d_ladder_ask	Vaicāt Steam Ladder vēlreiz
+d_ladder_load	Ielādēt rangu no jauna
+d_ladder_all	Viss rangs
+d_ladder_state	Vārdi: %1$s, stāvoklis %2$s.
+d_ladder_missing	Līdz %1$s. vietai jums vēl trūkst %2$s.
+d_ladder_gap	Atstarpe
+d_ladder_speed	Viņa stundas dienā
+d_ladder_none	Te vēl nekā nav.
+d_ladder_fresh	Steam Ladder jūsu stundas vēlreiz nolasīs no %1$s.
+d_ladder_wait	Vēlreiz pajautāt varēs %1$s.
+d_ladder_asking	Tiek vaicāts Steam Ladder …
+d_ladder_limit	Ierobežojums: pēdējā stundā %1$s no %2$s pieprasījumiem.
+d_ladder_key	Steam Ladder nepieņem atslēgu. Ja to tur atjaunojāt, ierakstiet jauno iestatījumos.
+d_ladder_unknown	Steam Ladder nepazīst šo profilu. Vienreiz atveriet to vietnē steamladder.com.
+d_ladder_throttled	Steam Ladder lūdz pauzi. Programma vēlāk mēģinās vēlreiz.
+d_ladder_network	Steam Ladder pašlaik nav sasniedzams.

@@ -25,9 +25,9 @@ Der Worker gibt `STATUS starting|achievements|running|finished|stopped|error` au
 
 ## Regeln des Projekts
 
-- Alles auf **Englisch**, plus 37 Übersetzungen: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl`.
+- Alles auf **Englisch**, plus 38 Übersetzungen: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
 - Eine gemeinsame Versionsnummer in `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nie zweistellige Teile (kein 2.10.0); Kleinigkeiten = Patch-Schritt.
-- Jede Version: Einträge in `CHANGELOG.md`, `CHANGELOG-Python.md` (und `CHANGELOG-Mobile.md`, wenn sich die Handy-App geändert hat) plus ihre 37 Übersetzungen.
+- Jede Version: Einträge in `CHANGELOG.md`, `CHANGELOG-Python.md` (und `CHANGELOG-Mobile.md`, wenn sich die Handy-App geändert hat) plus ihre 38 Übersetzungen.
 - Das Repository nutzt **SHA-256-Objekt-IDs**: `actions/checkout` funktioniert nicht, die Workflows nutzen `git init --object-format=sha256`.
 - Datendateien nur über **safe_store** speichern (`src/steam_idle/safe_store.py`): eindeutige temporäre Datei, Prüfung, `.bak`, Sperre und Zusammenführen, wenn mehrere Programme speichern (Fenster, Server-Modus). Gemeinsame Testdaten: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Das Wiki liegt in **`docs/wiki/`** im Repository. Der Workflow `wiki.yml` kopier
 
 - Englische Seiten: `docs/wiki/<Seite>.md`
 - Übersetzungen: `docs/wiki/<lang>-<Seite>.md` (Wiki-Seitennamen müssen eindeutig sein)
-- Jede Änderung an einer Funktion oder Einstellung → englische Seite **und** die 37 Übersetzungen im selben Pull Request aktualisieren.
-- `tests/test_wiki.py` prüft, dass jede Seite in allen 38 Sprachen existiert und Wiki-Links auf vorhandene Seiten zeigen.
+- Jede Änderung an einer Funktion oder Einstellung → englische Seite **und** die 38 Übersetzungen im selben Pull Request aktualisieren.
+- `tests/test_wiki.py` prüft, dass jede Seite in allen 39 Sprachen existiert und Wiki-Links auf vorhandene Seiten zeigen.

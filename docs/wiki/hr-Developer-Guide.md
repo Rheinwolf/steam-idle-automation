@@ -25,9 +25,9 @@ Radni proces ispisuje `STATUS starting|achievements|running|finished|stopped|err
 
 ## Pravila projekta
 
-- Sve na **engleskom**, uz 37 prijevod: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl`.
+- Sve na **engleskom**, uz 38 prijevod: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv`.
 - Jedan zajednički broj verzije u `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nikad dvoznamenkasti dijelovi (nema 2.10.0); sitnice = zadnji broj.
-- Svaka verzija: unosi u `CHANGELOG.md`, `CHANGELOG-Python.md` (i `CHANGELOG-Mobile.md` ako se promijenila telefonska aplikacija) uz njihov 37 prijevod.
+- Svaka verzija: unosi u `CHANGELOG.md`, `CHANGELOG-Python.md` (i `CHANGELOG-Mobile.md` ako se promijenila telefonska aplikacija) uz njihov 38 prijevod.
 - Repozitorij koristi **SHA-256 oznake objekata**: `actions/checkout` ne radi, radni tijekovi koriste `git init --object-format=sha256`.
 - Datoteke s podacima spremaj samo putem **safe_store** (`src/steam_idle/safe_store.py`): privremena datoteka jedinstvenog naziva, provjera, `.bak`, zaključavanje i spajanje kad sprema više programa (prozor, način poslužitelja). Zajednički testni podaci: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki živi u **`docs/wiki/`** u repozitoriju. Radni tijek `wiki.yml` kopira ga n
 
 - Engleske stranice: `docs/wiki/<Page>.md`
 - Prijevodi: `docs/wiki/<lang>-<Page>.md` (nazivi wiki stranica moraju biti jedinstveni)
-- Svaka promjena funkcije ili postavke → ažuriraj englesku stranicu **i** 37 prijevod u istom pull requestu.
-- `tests/test_wiki.py` provjerava postoji li svaka stranica na sva 38 jezika i vode li wiki poveznice na postojeće stranice.
+- Svaka promjena funkcije ili postavke → ažuriraj englesku stranicu **i** 38 prijevod u istom pull requestu.
+- `tests/test_wiki.py` provjerava postoji li svaka stranica na sva 39 jezika i vode li wiki poveznice na postojeće stranice.

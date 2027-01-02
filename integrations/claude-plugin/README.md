@@ -15,7 +15,7 @@ Nothing to type in. The key stays on this PC, the plugin only talks to `127.0.0.
 
 SIA is short for Steam Idle Automation.
 
-- **Status line** (Claude Code and the Code tab of the Claude app): *● Steam Idle Automation loaded and running* and a small overview, in the program's language (38). `/sia-bar` lists the options: `on|off`, `compact|full`, `closed|playtime|achievements|free|eta on|off`, `interval 5–3600`, `language …`, `reset`. The normal chat window of Claude cannot show such a line.
+- **Status line** (Claude Code and the Code tab of the Claude app): *● Steam Idle Automation loaded and running* and a small overview, in the program's language (39). `/sia-bar` lists the options: `on|off`, `compact|full`, `closed|playtime|achievements|free|eta on|off`, `interval 5–3600`, `language …`, `reset`. The normal chat window of Claude cannot show such a line.
 - **`/sia-reload`** pings the program and Claude says live, in your language, what works and what does not. In the normal chat: *"Check the connection to Steam Idle Automation."*
 - **Updates:** plugin and extension keep running while the program is closed or updated and reconnect by themselves.
 

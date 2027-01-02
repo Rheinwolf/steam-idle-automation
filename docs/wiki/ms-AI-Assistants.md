@@ -41,7 +41,7 @@ Laman web di awan (chatgpt.com, gemini.google.com) tidak dapat mencapai PC anda 
 
 ## Yang boleh dilakukan AI
 
-**Selalu (baca sahaja):** status ketiga mod dengan baki masa · carian dalam senarai besar (ribuan permainan) menurut nama, status, kemajuan, jam, atau pencapaian yang berbaki · statistik sebuah senarai · mencari satu permainan di mana sahaja · log (rahsia ditapis) · peristiwa (pusingan selesai, sasaran tercapai, pakej ditambah) · buku panduan ini dalam 38 bahasa.
+**Selalu (baca sahaja):** status ketiga mod dengan baki masa · carian dalam senarai besar (ribuan permainan) menurut nama, status, kemajuan, jam, atau pencapaian yang berbaki · statistik sebuah senarai · mencari satu permainan di mana sahaja · log (rahsia ditapis) · peristiwa (pusingan selesai, sasaran tercapai, pakej ditambah) · buku panduan ini dalam 39 bahasa.
 
 **Hanya dengan *Benarkan kawalan*:** mula/hentikan Masa bermain, Pencapaian, dan Free Packages · muat semula pustaka · permainan sekali gus · mula/hentikan satu permainan. Untuk pencapaian, AI juga perlu *ya* daripada anda di sembang: AI perlu bertanya dahulu.
 
