@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## Правила на проекта
 
-- Всичко на **английски**, плюс 32 превода: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Всичко на **английски**, плюс 33 превода: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Един общ номер на версията във `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Никога двуцифрени части (без 2.10.0); малки неща = стъпка в последната част.
-- Всяка версия: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (и `CHANGELOG-Mobile.md`, ако приложението за телефон се е променило) плюс техните 32 превода.
+- Всяка версия: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (и `CHANGELOG-Mobile.md`, ако приложението за телефон се е променило) плюс техните 33 превода.
 - Хранилището ползва **SHA-256 идентификатори на обектите**: `actions/checkout` не работи, работните процеси ползват `git init --object-format=sha256`.
 - Записвайте файлове с данни само чрез **safe_store** (`src/steam_idle/safe_store.py`): временен файл с уникално име, проверка, `.bak`, заключване и сливане, когато записват няколко програми (прозорец, сървърен режим). Общи тестови данни: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - Английски страници: `docs/wiki/<Page>.md`
 - Преводи: `docs/wiki/<lang>-<Page>.md` (имената на страниците в уикито трябва да са уникални)
-- Всяка промяна на функция или настройка → обновете английската страница **и** 32-те превода в същата заявка за промяна.
-- `tests/test_wiki.py` проверява дали всяка страница съществува на всичките 33 езика и дали връзките в уикито водят към съществуващи страници.
+- Всяка промяна на функция или настройка → обновете английската страница **и** 33-те превода в същата заявка за промяна.
+- `tests/test_wiki.py` проверява дали всяка страница съществува на всичките 34 езика и дали връзките в уикито водят към съществуващи страници.

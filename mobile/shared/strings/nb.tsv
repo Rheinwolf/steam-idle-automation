@@ -1,0 +1,1896 @@
+app_name	SIA: Remote Control
+pcs_title	PC-ene dine
+pcs_empty	Ingen PC er koblet til ennå. Åpne Innstillinger → Telefonfjernkontroll på PC-en, slå den på og skann QR-koden.
+add_pc	Legg til PC
+pair_title	Koble til en PC
+pair_scan	Skann QR-kode
+pair_or_manual	…eller skriv den inn for hånd
+pair_link	Lenke fra PC-en (http://…/?t=…)
+pair_host	Adresse (IP eller navn)
+pair_port	Port
+pair_code	Tilkoblingskode
+pair_connect	Koble til
+pair_checking	Kontrollerer…
+pair_tailscale	Er ikke denne telefonen i PC-ens Wi-Fi, eller er en VPN i veien? Åpne Innstillinger → Telefonfjernkontroll → «Hjemme og på farten» på PC-en og skann den QR-koden. Det trenger postkassen i Cloudflare-kontoen din. Med Tailscale på begge enhetene virker også PC-ens 100.x-adresse.
+err_offline	PC-en kan ikke nås. Er den på og i samme nettverk? På farten trengs postkassen eller Tailscale.
+err_vpn	PC-en svarer ikke, og en VPN er aktiv på denne telefonen. VPN-er sperrer ofte veien til PC-en i ditt eget Wi-Fi. Dette hjelper: velg «Hjemme og på farten» på PC-en og skann den QR-koden, eller tillat forbindelser i det lokale nettverket (LAN) i VPN-appen, eller sett VPN-en på pause mens du kobler til. En VPN på PC-en kan også være årsaken.
+err_invite	Denne QR-koden er ikke lenger gyldig. Lag en ny på PC-en.
+err_auth	Feil tilkoblingskode. Koble til PC-en på nytt.
+err_locked	For mange feil koder. Vent et minutt og prøv igjen.
+err_api	Denne PC-en snakker en nyere versjon av fjernkontrollen. Oppdater denne appen.
+err_server	PC-en svarte: %1$s
+err_link	Det ser ikke ut som en tilkoblingslenke eller adresse.
+err_scan	Skanneren er ikke tilgjengelig. Skriv inn lenken eller koden for hånd.
+tab_home	Oversikt
+tab_lists	Lister
+tab_log	Logg
+tab_settings	Innstillinger
+sec_playtime	Spilletid
+sec_achievements	Prestasjoner
+sec_free	Gratispakker
+sec_library	Bibliotek
+state_live	kjører
+state_standby	beredskap
+state_idle	stoppet
+k_active	Kjører
+k_open	Åpne
+k_eta	Gjenstår
+k_eta_now	Spill du har nå
+k_eta_all	Med alle gratispakker
+k_eta_new	Gratispakker som fortsatt kommer: omtrent %1$s.
+k_waiting	Venter
+k_claimed	Innløst
+k_session	Denne kjøringen
+progress_done	%1$d %% · %2$d av %3$d ferdig
+ach_progress	%1$d / %2$d låst opp
+start	Start
+stop	Stopp
+reload_library	Last inn biblioteket på nytt
+lib_titles	%1$d titler
+lib_loading	laster inn…
+lib_source	Kilde: %1$s
+free_no_session	Steam-innloggingen er ikke satt opp på PC-en ennå.
+free_pause_until	til %1$s
+active_title	Kjører nå
+nothing_running	Ingenting kjører akkurat nå.
+ach_confirm_title	Låse opp prestasjoner?
+ach_confirm_text	Dette låser opp virkelige prestasjoner på Steam-kontoen din. Det kan ikke angres.
+ach_confirm_ok	Lås opp
+cancel	Avbryt
+f_all	Alle
+f_running	Kjører
+f_open	Åpne
+f_done	Ferdig
+f_checked	Kontrollert
+f_skipped	Hoppet over
+f_waiting	Venter
+f_claimed	Innløst
+f_cooldown	Ventetid
+search_hint	Navn eller app-ID
+load_more	Last inn mer
+list_count	%1$d oppføringer
+st_running	kjører
+st_queued	i kø
+st_done	ferdig
+st_excluded	utelukket
+st_waiting	venter
+st_claiming	løses inn
+st_cooldown	ventetid
+st_claimed	innløst
+st_skipped	hoppet over
+hours_of	%1$s / %2$s t
+hours	%1$s t
+ach_of	%1$d / %2$d prestasjoner
+slots	Spill samtidig
+notifications	Varsler
+notifications_text	Kontrollerer denne PC-en omtrent hvert 15. minutt og sier fra når noe blir ferdig eller stopper.
+forget_pc	Fjern denne PC-en
+forget_confirm	Fjerne %1$s fra denne telefonen? Du kan koble den til igjen når som helst.
+remove	Fjern
+offline_banner	Forbindelsen er brutt – prøver igjen…
+sent	Sendt
+game_toggle	Start eller stopp dette spillet
+about	Om
+app_version	Appversjon %1$s · fjernkontroll-API v1
+pc_program	PC-program
+app_desktop	Dataprogram
+app_phone	Telefonapp
+n_channel	PC-aktivitet
+n_started	%1$s startet
+n_finished	%1$s er ferdig – ingenting igjen å gjøre
+n_stopped	%1$s stoppet med arbeid igjen
+n_standby	%1$s venter på nye spill
+n_game_finished	%1$s nådde målet sitt
+n_free_claimed	%1$d nye gratispakker lagt til
+n_free_many	%1$d nye gratispakker er her 💸
+n_games_many	%1$d spill nådde målet sitt 🎮
+nt_direct	Rett fra PC-en din til denne appen, du trenger ingen annen app.
+nt_what	Hva vil du få beskjed om?
+nt_free	Nye gratispakker
+nt_game	Et spill har nådd målet sitt
+nt_done	Alt er ferdig, ingenting igjen å gjøre
+nt_stopped	Stoppet selv om noe er igjen
+nt_standby	Venter på nye spill
+nt_started	Noe ble startet
+nt_news	Andre nyheter fra PC-en: Steam-arrangementer, priser, internettbrudd …
+nt_when_hint	For nye gratispakker og ferdige spill. Samlet betyr én melding, for eksempel «29 nye gratispakker er her 💸». Gjelder for alle telefonene til denne PC-en; alle andre nyheter kommer med en gang.
+nt_other_android	Du trenger ikke dette på Android: denne appen sier selv fra om alt. ntfy er bare for dem som vil ha meldingene uten denne appen.
+nt_other_ios	Trengs bare på iPhone hvis meldingene må komme med en gang: iOS lar denne appen bare se etter av og til.
+nt_when	Når skal meldingen komme?
+nt_way_calm	Samlet, så snart det ikke kommer noe nytt (anbefales)
+nt_way_every	Samlet, med fast intervall
+nt_way_daily	Samlet, én gang om dagen
+nt_way_each	Med en gang, hver eneste (mange meldinger)
+nt_quiet	Ingenting nytt på (minutter)
+nt_max	Men vent ikke lenger enn (minutter)
+nt_every	Intervall (minutter)
+nt_hour	Hvilket klokkeslett (0–23)
+err_cert	PC-ens sertifikat passer ikke til QR-koden. Skann den nåværende QR-koden på PC-en på nytt.
+conn_cert	PC-en viser et nytt sertifikat som denne telefonen ikke kan bekrefte. Koble til PC-en på nytt (Legg til PC).
+fp_title	Sammenlign fingeravtrykket
+fp_text	PC-en viser fingeravtrykket sitt under Innstillinger → Telefonfjernkontroll. Fortsett bare hvis det begynner likt:
+fp_ok	Likt – koble til
+enc_on	Kryptert
+enc_off	Ikke kryptert (slå på «Krypter» på PC-en)
+offline_alarm_text	Alarm når denne PC-en blir frakoblet: den svarte før og kan så ikke nås lenger (strømbrudd, krasj, omstart etter Windows-oppdatering).
+offline_after	Alarm etter
+minutes_n	%1$d min
+n_offline	Har ikke kunnet nås på %1$d minutter – er PC-en fortsatt på?
+n_back	Kan nås igjen
+n_channel_offline	Alarm for frakoblet PC
+settings_title	Appinnstillinger
+start_title	Startskjerm
+start_hint	Hvilken skjerm appen åpnes med.
+start_auto	Automatisk – rett til PC-en når bare én vises
+start_overview	Alltid PC-oversikten
+start_last	PC-en som sist ble brukt
+start_pc	Åpne %1$s direkte
+ov_show	Vis PC-oversikten
+ov_hint	Er dette slått av, åpnes appen alltid med hoved-PC-en din, og pilen øverst til venstre er borte. De andre PC-ene og «Legg til PC» er da i fanen Innstillinger.
+main_pc	Hoved-PC
+via_home	Hjemmenettverk
+via_direct	Direkte
+via_now	Koblet til via: %1$s
+shown_title	PC-er i oversikten
+shown_hint	Skjulte PC-er forblir sammenkoblet og sender fortsatt varsler.
+hidden_show	Vis %1$d skjulte PC-er
+hidden_hide	Skjul dem igjen
+ios_recommended	(anbefales)
+ios_stop_confirm	Virkelig stoppe %1$s?
+ios_design	Design
+ios_design_hint	Hvordan appen ser ut. Ingenting er påtvunget: de anbefalte verdiene er bare merket.
+ios_advanced	Avansert
+ios_look	Utseende
+ios_look_auto	Automatisk
+ios_look_glass	Liquid Glass
+ios_look_material	Frostet glass
+ios_look_solid	Massive kort
+ios_look_glass_note	Liquid Glass trenger iOS 26. Denne iPhonen kjører iOS %1$s, så frostet glass brukes.
+ios_glass_variant	Glass
+ios_glass_regular	Vanlig
+ios_glass_clear	Klart
+ios_tint	Farg glasset med statusfargen
+ios_accent	Aksentfarge
+ios_acc_steam	Steam-blå
+ios_acc_purple	Lilla
+ios_acc_green	Grønn
+ios_acc_orange	Oransje
+ios_acc_pink	Rosa
+ios_acc_teal	Blågrønn
+ios_background	Bakgrunn
+ios_bg_aurora	Animert nordlys
+ios_bg_gradient	Rolig fargeovergang
+ios_bg_art	Omslaget til et spill som kjører
+ios_bg_plain	Ensfarget
+ios_scheme	Lyst eller mørkt
+ios_scheme_dark	Mørkt
+ios_scheme_light	Lyst
+ios_scheme_system	Som iPhonen
+ios_haptics	Vibrer ved trykk
+ios_interactive	Glasset reagerer på berøring
+ios_morph	Flytende glassanimasjoner
+ios_radius	Hjørneradius
+ios_spacing	Avstand mellom kort
+ios_bg_speed	Hastighet på bakgrunnsanimasjonen
+ios_tab_minimize	Krymp fanelinjen mens du ruller (iOS 26)
+ios_accessory	Statuslinje over fanene (iOS 26)
+ios_covers	Vis spillomslag
+ios_progress	Fremdriftsvisning
+ios_progress_ring	Ring
+ios_progress_bar	Linje
+now_title	Oppdater i sanntid
+now_on	Alltid
+now_home	Bare på den direkte veien
+now_off	Av
+now_hint	PC-en sender hver endring med en gang, høyst én gang i sekundet. Er ikke PC-programmet eller postkassen din oppdatert ennå, spør appen i stedet med intervallet nedenfor.
+ios_refresh	Oppdater hvert
+ios_seconds_n	%1$d s
+ios_log_lines	Logglinjer
+ios_log_size	Tekststørrelse i loggen
+ios_confirm_stop	Spør før stopp
+ios_reset_design	Tilbakestill designet til det anbefalte
+ios_preview	Forhåndsvisning
+ios_done	Ferdig
+d_store	Butikkside
+d_share	Del butikklenken
+notify_blocked_ios	iOS sperrer varslene fra denne appen. Tillat dem i Innstillinger.
+d_old_pc	PC-en din kjører fortsatt versjon %1$s. Oppdater den for å se alle detaljer her.
+d_done_of	%1$d av %2$d ferdig
+d_of_n	av %1$s
+d_games	spill
+d_games_n	%1$d spill
+d_hours	Timer til sammen
+d_tripwire	Snubletråd
+d_events	Steam-arrangementer
+d_wait_own	Venter: du spiller selv
+d_wait_device	Venter: kontoen din spiller på en annen enhet
+d_wait_schedule	Venter på tidsplanen
+d_wait_steam	Venter på Steam
+d_tw_ok	Steam teller riktig (%1$d spill kontrollert)
+d_tw_bad	Steam teller mindre enn ventet
+d_tw_no_key	Trenger en Steam Web API-nøkkel på PC-en
+d_tw_error	Steam svarte ikke på den siste kontrollen
+d_tw_wait	Den første kontrollen pågår fortsatt
+d_tw_off	Slått av
+d_tw_idle	Kontrollerer så snart spill kjører
+d_tw_hint	PC-en sammenligner sin egen klokke med spilletiden Steam melder. Glir de to fra hverandre, ser du det her.
+d_ev_items	%1$d av %2$d gjenstander samlet inn
+d_ev_none	Ikke noe arrangement akkurat nå
+d_ev_dates	Datoer
+d_rate	%1$d timer spilletid hver time
+d_schedule	Tidsplan
+d_sched_on	Tillatt til
+d_sched_off	På pause til
+d_stats	Statistikk
+d_perfect	Fullførte spill
+d_started	Påbegynt
+d_ach_avg	Gjennomsnitt
+d_played_sub	%1$s spilt, %2$s aldri startet
+d_buckets	Spill etter spilletid
+d_buckets_unit	Timer spilt
+d_nonstop	Spilt uten stans
+d_days_n	%1$s dager
+d_two_weeks	Siste to uker
+d_avg	Gjennomsnitt per spill
+d_value	Bibliotekets verdi
+d_regular	Vanlig pris
+d_now	Pris i dag
+d_lowest	Laveste pris noensinne
+d_shame	Aldri spilt
+d_per_hour	Pris per time
+d_at_goal	Spill ved prismålet ditt
+d_top	Mest spilt
+d_closest	Nær prismålet
+d_worst	Dyrest per time
+d_more	Vis mer
+d_less	Vis mindre
+d_per_day	omtrent %1$s timer om dagen
+d_goals	Neste mål
+d_rank_all	Alt
+d_rank_paid	Bare betalte spill
+d_rank_now	%1$d spill bidrar til det akkurat nå
+d_checked	Siste kontroll
+d_goal	Mål
+d_left	Igjen
+d_price	Pris
+d_paid	Du betalte
+d_zero_at	Prismålet nås ved
+d_length	Gjennomspillingstid
+d_beat_main	Hovedhistorien
+d_beat_extra	Historien og ekstra
+d_beat_full	Alt
+d_own	Din egen verdi
+d_proton_native	Kjører direkte
+d_proton_platinum	Platina
+d_proton_gold	Gull
+d_proton_silver	Sølv
+d_proton_bronze	Bronse
+d_proton_borked	Virker ikke
+d_reports	%1$d rapporter fra spillere
+d_kind_free	Gratisspill
+d_kind_app	Program
+d_kind_family	Fra familien din
+d_protected	%1$d er beskyttet av Steam og kan ikke låses opp
+d_ach_all	Alle
+d_ach_got	Låst opp
+d_ach_open	Åpne
+d_ach_hidden	Skjult prestasjon
+d_ach_none	Ingen prestasjoner her
+d_tap_reveal	Trykk for å avsløre
+ios_app_name	SIA: Remote Control
+ios_not_valve	Ikke et offisielt produkt fra Valve. Steam er et varemerke som tilhører Valve Corporation.
+ios_what_title	Hva denne appen gjør
+ios_what_text	Dette er fjernkontrollen til gratisprogrammet Steam Idle Automation på din egen PC. Programmet får Steam til å telle spilletid for spillene dine uten at noen spiller dem, kan låse opp prestasjoner og kan løse inn gratisspill. Denne appen viser hva det gjør, og starter eller stopper det.
+ios_terms_text	Steams regler tillater ikke denne typen automatisering. Steam kan begrense kontoen din. Du bruker den på egen risiko.
+ios_demo_start	Prøv demoen
+ios_demo_hint	Viser hver side med en oppdiktet PC og oppfunne spill. Ingenting sendes til Steam eller til en virkelig PC, og ett sekund teller som ett minutt.
+ios_demo_banner	Demo · oppdiktede data
+ios_demo_pc	Demo-PC
+ios_demo_done	Ferdig (bare i demoen)
+ios_privacy	Personvernerklæring
+ios_source	Kildekode på GitHub
+login_title	Steam-innlogging med telefonen
+login_plain	Innlogging med telefonen virker bare over den krypterte forbindelsen. Slå på kryptering for telefonfjernkontrollen på PC-en.
+login_needed	«%1$s» er logget ut av Steam, og Gratispakker venter.
+login_none	«%1$s» er ikke logget inn på Steam.
+login_open	Logg inn på Steam
+login_again	Åpne Steam-appen
+login_renew	Forny Steam-innloggingen
+login_starting	PC-en spør Steam …
+login_wait	Venter på skanningen …
+login_check	Steam viser enheten «%1$s». Godkjenn bare hvis du nettopp har trykket her selv.
+login_scanned	Skannet. Godkjenn det nå i Steam-appen.
+login_pc	PC-en din viser en QR-kode. Trykk på knappen, så åpner Steam-appen skanneren sin. Pek den mot PC-skjermen og godkjenn.
+login_here	Vis koden her
+login_here_hint	Steam godtar bare en kode som skannes fra en annen skjerm. Dette hjelper når Steam-appen er på en annen telefon eller et nettbrett.
+login_ends	«%1$s» kan ikke lenger fornye Steam-innloggingen sin av seg selv. Den varer i omtrent %2$s t til. Logg helst inn igjen nå.
+login_finishing	Godkjent. PC-en logger inn …
+login_done	Ferdig, «%1$s» er logget inn på Steam igjen.
+login_offline	PC-en får ikke tak i Steam akkurat nå og prøver videre.
+login_noapp	Steam-appen åpnet seg ikke. Installer den, logg inn der og trykk igjen.
+lv_title	Låseskjerm og Dynamic Island
+lv_on	Vis en liveaktivitet mens PC-en kjører
+lv_button	Stopp-knapp
+lv_clock	Løpende klokke for det neste spillet
+lv_hint	Den starter når du ser i appen, og blir i opptil åtte timer. Klokken teller av seg selv; de andre tallene følger når iOS lar appen se etter, vanligvis noen ganger i timen.
+lv_sentence	%1$s er på %2$d prosent, %3$d av %4$d spill er ferdige.
+lv_left	Omtrent %1$s igjen.
+lv_nothing	Ingenting kjører akkurat nå.
+lv_stop	Stopp alt
+lv_old	Per %1$s
+ios_haptic_strength	Styrke på vibrasjonen
+w_title	Fremdrift
+w_text	Hvor langt PC-en din er kommet, og hvilke spill som kjører.
+w_choice	Hva som vises
+w_covers	Vis omslag
+w_open_once	Åpne appen én gang for å fylle widgeten.
+w_no_group	Denne kopien av appen ble signert uten en skuff som appen og widgetene deler, så en widget forblir sannsynligvis tom. Det er vanlig med Sideloadly og en gratis Apple-ID. En kopi installert med AltStore eller SideStore skal ha skuffen, en fra TestFlight har den alltid. Liveaktivitet, Siri og Kontrollsenter virker uansett.
+w_group_ok	Widgetene er klare: hold på en ledig plass på Hjem-skjermen og se etter denne appen.
+in_part	Område
+in_on	På
+in_no_pc	Ingen PC er koblet til ennå. Åpne appen og koble til en først.
+in_stop_all	Stopp alt
+in_stop_all_text	Stopper spilletid, prestasjoner og gratispakker på PC-en.
+in_switch_playtime	Spilletid på eller av
+in_switch_free	Gratispakker på eller av
+in_start	Start
+in_start_text	Starter spilletid, prestasjoner eller gratispakker på PC-en.
+in_start_sum	Start %1$s
+in_stop	Stopp
+in_stop_text	Stopper spilletid, prestasjoner eller gratispakker på PC-en.
+in_stop_sum	Stopp %1$s
+in_status	Hvor langt er PC-en min kommet?
+in_status_text	Sier hvor mye som er ferdig, hva som kjører, og hvor lenge det fortsatt varer.
+in_slots	Sett antall spill samtidig
+in_slots_text	Endrer hvor mange spill som samler spilletid samtidig.
+in_number	Antall
+in_game	Spill
+in_open_game	Åpne spill
+in_open_game_text	Åpner siden til et spill i appen.
+in_start_playtime	Start spilletid
+in_stop_playtime	Stopp spilletid
+say_status	Hvor langt er %1$s
+say_status2	Status for %1$s
+say_start	Start spilletid med %1$s
+say_start2	Start %1$s
+say_stop	Stopp spilletid med %1$s
+say_stop_all	Stopp alt med %1$s
+say_stop_all2	Stopp %1$s
+say_game	Åpne et spill i %1$s
+# v2.2.6
+ping_title	Ping til PC-en
+ping_go	Ping!
+ping_hint	Trykk, vent og se hvor mange millisekunder PC-en din trenger for å svare.
+ping_wait	På vei …
+ping_none	Ikke noe svar. PC-en er av, sover eller spiller død.
+ping_avg	Gjennomsnitt av %1$s
+ping_history	Siste målinger
+ping_best	Raskest
+ping_mean	Gjennomsnitt
+ping_slowest	Tregest
+ping_what	Hva måles?
+ping_what_text	Hele turen: telefonen ringer PC-en, begge blir enige om krypteringen, PC-programmet svarer, og svaret kommer tilbake. Hvert trykk i denne appen tar den samme turen. En ping i et spill er mindre fordi linjen der allerede er åpen.
+ping_far_text	Akkurat nå går det gjennom postkassen din hos Cloudflare. PC-en holder en linje åpen til den, så brevet sendes videre med en gang og blir ikke liggende. Tiden går med til omveien, og en VPN på telefonen eller PC-en legger til enda en.
+ping_options	Valg
+ping_count	Målinger per trykk
+ping_jokes	Morsomme kommentarer
+ping_j1	Raskere enn et blunk. Sitter du oppå PC-en?
+ping_j2	Veldig raskt. PC-en kjedet seg tydeligvis.
+ping_j3	Bra. Omtrent så lang tid et menneske trenger på å skvette.
+ping_j4	Greit nok. Signalet tok den naturskjønne ruten.
+ping_j5	Tregt. Et sted står en brevdue og henter pusten.
+ping_j6	Au. Duen er død, vi sender arvingene.
+cl_title	Hva er nytt
+cl_installed	på denne telefonen
+cl_on_pc	på PC-en
+cl_offline	GitHub kan ikke nås akkurat nå. Du ser det denne telefonen allerede har.
+cl_nothing	Bare dataprogrammet er endret i denne versjonen.
+cl_others	Vis også dataprogrammet
+cl_tests	Vis også testlinjene
+cl_search	Søk i endringsloggen
+cl_new	ny
+cl_preview	Forhåndsvisning
+cl_loading	Laster inn endringsloggen…
+cl_english	En del av den finnes ikke på språket ditt akkurat nå og vises på engelsk.
+cl_empty	Ingenting funnet.
+# v2.3.3
+ping_up	Telefon til PC
+ping_down	PC til telefon
+ping_dir	Retning
+ping_dir_both	Begge
+ping_period	Periode
+ping_day	24 timer
+ping_week	7 dager
+ping_everything	Alt
+ping_both	Mål også fra PC-en til telefonen
+ping_both_text	Begge tallene er tur-retur. Det første måler telefonen. Det andre måler PC-en: den kaster en ball til telefonen og venter til den kommer tilbake. Tiden for bare én vei ville trengt to klokker som er enige på millisekundet, og det er de aldri.
+ping_kept	Lagret på PC-en: %1$s
+ping_list	Enkeltmålinger
+ping_empty	Ingenting er målt i denne perioden ennå.
+ping_off	PC-en skriver ikke ned noe for øyeblikket. Dette er slått av i innstillingene der.
+push_title	En annen måte: appen ntfy
+push_hint	Når telefonen også når telefonappen er lukket eller du er borte fra hjemmet. Gratisappen ntfy viser meldingene. De går gjennom serveren dens, som kan lese dem og ser internettadressen til denne PC-en.
+push_enable	Send meldinger til telefonen
+push_topic	Privat kanal (hold den hemmelig som et passord)
+push_copy	Kopier kanalen
+push_test	Send en test
+push_step1	1. Skaff gratisappen ntfy.
+push_step2	2. Kopier kanalen, trykk på + i ntfy og lim den inn.
+push_step3	3. Send en test.
+push_get	Skaff ntfy
+push_open	Åpne kanalen i ntfy
+push_copied	Kanalen er kopiert
+push_plain	Kanalen er hemmelig og vises bare over den krypterte forbindelsen. Slå på kryptering på PC-en eller les kanalen der.
+push_twice	Denne appens egne varsler for denne PC-en er slått av, så ingenting kommer to ganger.
+push_own_text	Melder når noe blir ferdig eller stopper.
+push_own_ios	Melder når noe blir ferdig eller stopper. iOS bestemmer når denne appen får se etter, så meldingen kan komme sent. Med en gang virker bare når appen har Apples push-tilgang.
+push_own_on	ntfy er av. Denne appen melder selv igjen.
+push_double	ntfy er også slått på, så den samme nyheten kommer to ganger.
+push_live	Meld med en gang
+push_live_hint	Appen holder en linje til PC-en åpen. Android viser en liten, stille melding for det, som du kan skjule i systeminnstillingene for denne appen. Uten dette ser appen bare etter omtrent hvert 15. minutt.
+push_live_road	Også på farten, gjennom postkassen din
+push_live_every	På farten uten åpen linje, se etter hvert
+push_live_awake	Hold prosessoren våken (sikrest, bruker mer batteri)
+push_battery	Android kan kutte linjen for å spare batteri, særlig om natten. Gi denne appen et unntak, så meldingene kommer med en gang.
+push_battery_allow	Tillat unntak
+push_line	Åpen linje til PC-en
+push_line_on	Lytter til %1$s
+push_line_wait	Kan ikke nås: %1$s
+term_way	Vei til PC-en: %1$s
+term_sealed	Kryptering: %1$s
+term_unsealed	ingen
+term_answer	PC-en svarte etter %1$s ms
+term_found	Linjer på PC-en: %1$s, laster inn %2$s
+term_done	Linjer lastet inn: %1$s på %2$s s
+term_failed	Ikke lastet inn: %1$s
+term_gone	Brudd under innlasting: %1$s
+term_back	Forbindelsen er tilbake, fortsetter etter linje %1$s
+term_go_on	Fortsett innlastingen
+term_live	direkte
+term_reload	Last inn på nytt
+term_pause	Slutt å følge med
+term_resume	Til den nyeste linjen
+term_copy	Kopier loggen
+term_title	Loggen som en terminal
+term_replay	Last inn og sus gjennom
+term_once	Én gang per besøk hos PC-en
+term_always	Hver gang loggen åpnes
+term_speed	Hastighet
+term_slow	Lesbart
+term_normal	Susende
+term_fast	Matrix
+term_instant	Med en gang, uten show
+term_color	Farger
+term_green	Hackergrønn
+term_amber	Rav som i 1983
+term_white	Hvit
+term_app	Appens farge
+term_wrap	Bryt lange linjer
+term_all	Alle
+term_all_long	Alt i loggfilen
+term_source	Les fra
+term_src_file	Hele loggfilen
+term_src_app	Bare linjene i programvinduet
+term_new	Nye linjer
+term_now	Direkte, i sanntid
+term_every_s	Hvert %1$s. sekund
+term_by_hand	Bare når jeg laster inn på nytt
+term_file	Loggfil: %1$s MB
+term_important	PC-en skriver bare viktige linjer i den
+term_no_file	PC-en skriver ingen loggfil, dette er linjene i vinduet dens
+term_copied	Linjer kopiert: %1$s
+# v2.5.0
+back	Tilbake
+allow	Tillat
+pair_again	Denne appen er bygd opp på nytt fra grunnen av. Koble til PC-en din én gang til: åpne Innstillinger → Telefonfjernkontroll på PC-en og skann QR-koden. Alt på PC-en blir som det er.
+upd_title	Appoppdateringer
+upd_auto	Installer av seg selv (anbefales)
+upd_load	Last ned, og spør meg så
+upd_tell	Bare si fra
+upd_off	Av
+upd_new	Versjon %1$s er her
+upd_current	Appen er oppdatert
+upd_checked	Sist sett etter: %1$s
+upd_look	Se etter nå
+upd_looking	Ser etter en ny versjon…
+upd_get	Last ned og installer
+upd_loading	Laster ned… %1$s
+upd_ready	Lastet ned og kontrollert
+upd_install	Installer nå
+upd_installing	Installerer… Appen lukkes et øyeblikk.
+upd_skip	Hopp over denne versjonen
+upd_allow	For at appen skal kunne oppdatere seg selv, må du én gang gi den lov til å installere apper.
+upd_silent	Etter det spør ikke Android lenger.
+upd_asks	Denne Android-versjonen spør fortsatt før hver oppdatering.
+upd_tap	Versjon %1$s er lastet ned. Trykk for å installere den.
+upd_done	Appen oppdaterte seg selv til versjon %1$s.
+upd_every	Se etter hver
+upd_wifi	Last bare ned på Wi-Fi
+upd_when	Installer av seg selv
+upd_unused	Så snart du ikke bruker appen
+upd_night	Om natten, fra kl. 2 til 5
+upd_charging	Installer bare under lading
+upd_tell_after	Si fra etter en oppdatering
+upd_err_net	GitHub kan ikke nås akkurat nå.
+upd_err_file	Den nedlastede filen er ikke ekte eller er skadet. Den ble slettet.
+upd_err_space	Det er ikke nok ledig lagringsplass til oppdateringen.
+upd_err_install	Android installerte ikke oppdateringen. %1$s
+upd_iphone	En iPhone lar ikke en app fra datamaskinen oppdatere seg selv. Last ned filen på datamaskinen og installer den slik du gjorde første gang, for eksempel med Sideloadly. De sammenkoblede PC-ene dine blir.
+upd_file	Hent filen
+upd_tell_new	Si fra om nye appversjoner
+back_btn	Nedgrader til v%1$s …
+back_head	Virkelig gå tilbake fra v%1$s til v%2$s?
+back_looking	Ser etter v%1$s på GitHub …
+back_next	Fortsett
+back_updates	Automatiske oppdateringer etter en nedgradering
+back_updates_stay	Av, men si fortsatt fra om nye versjoner
+back_updates_quiet	Av, og ikke se etter nye versjoner
+back_updates_keep	La dem være som de er (kan trekke appen opp igjen med en gang)
+back_data	Denne gamle versjonen kjenner kanskje ikke nyere innstillinger. Den kan se bort fra noen, vise feil verdier eller ikke starte som den skal.
+back_swap	Appen henter v%1$s og erstatter seg selv med den. De sammenkoblede PC-ene, innstillingene og meldingene dine blir. Appen lukkes mens den gjør det.
+back_note	Før det skriver appen ned innstillingene dine. Når du går tilbake til v%1$s eller nyere, fyller den inn det den gamle versjonen mistet.
+back_gone	Android lar ikke v%1$s erstatte denne appen: det virker først fra v%2$s. Appen må avinstalleres først. Det sletter ALLE dataene dens på denne telefonen: sammenkoblede PC-er, innstillinger og meldinger.
+back_again	Etterpå kobler du til hver PC igjen med QR-koden dens. Ingenting endres på selve PC-en: spill, spilletider og innstillinger blir.
+back_climb	v%1$s oppdaterer seg selv igjen hvis du lar den installere apper. For å bli på den setter du «Appoppdateringer» til «Av» der.
+back_missing	GitHub har ingen ferdig Android-fil av v%1$s.
+back_ready	v%1$s: tre trinn igjen
+back_step_file	Den kontrollerte filen %1$s ligger i mappen «Nedlastinger» på denne telefonen. Den blir der når appen forsvinner.
+back_step_web	Nettleseren din henter filen %1$s. Vent til den er helt fremme.
+back_step_remove	Avinstaller appen med knappen nedenfor. Les trinn 3 først: denne siden forsvinner sammen med appen.
+back_step_open	Åpne filappen på telefonen, gå til «Nedlastinger», trykk på filen og tillat installasjonen. Koble så til PC-ene dine igjen.
+back_remove	Avinstaller appen
+back_retry	Prøv igjen
+back_done	Appen er tilbake på versjon %1$s.
+notify_blocked	Android sperrer varslene fra denne appen. Tillat dem i innstillingene på telefonen.
+live_update	Direkte fremdrift
+live_update_hint	Viser i statuslinjen og på låseskjermen hvor langt PC-en er kommet mens spill kjører. Av: bare den lille, stille meldingen fra «Meld med en gang» er igjen.
+wallpaper	Farger fra bakgrunnsbildet
+scheme_system	Som telefonen
+d_rank_known	Steam teller
+d_rank_learning	%1$d spill som Steam fortsatt lærer om, er utelatt.
+name_title	Navn på denne enheten
+name_auto	Automatisk: navnet fra innstillingene, ellers modellen
+name_model	Alltid modellen
+name_own	Mitt eget navn
+name_maker	Vis produsenten foran modellen
+name_maker_off	Endrer ingenting for øyeblikket, fordi modellen ikke vises.
+name_hint	Slik står denne enheten i listen på PC-en. Et navn gitt på PC-en går foran.
+name_sys	Navnet fra innstillingene
+name_none	ikke kjent ennå
+name_why	Apple sier bare «iPhone» til apper i stedet for det virkelige navnet. Appen Snarveier får derimot lese det og kan gi det videre. For å holde det oppdatert av seg selv lager du en automatisering i Snarveier: App, denne appen, Åpnes, Kjør umiddelbart, og deretter denne snarveien.
+name_step1	Lag en ny snarvei (knappen nedenfor).
+name_step2	Legg til handlingen «Hent enhetsdetaljer» og velg «Enhetsnavn».
+name_step3	Under den legger du til «Sett navnet på denne enheten» fra denne appen og setter enhetsnavnet inn i feltet.
+name_step4	Trykk på Spill av én gang. Ferdig.
+name_open	Åpne Snarveier
+name_forget	Glem dette navnet
+in_name	Sett navnet på denne enheten
+in_name_text	Tar navnet på denne enheten fra handlingen foran, så PC-en ikke bare viser «iPhone».
+in_name_is	Navn
+in_name_sum	Kall denne enheten %1$s
+rv_button	Året i tilbakeblikk
+rv_title	Personalmappe %s
+rv_year	År:
+rv_file	PERSONALMAPPE
+rv_name	Navn
+rv_name_value	PC-en din
+rv_dept	Avdeling
+rv_dept_value	Nattskift
+rv_since	Registrert siden
+rv_hours_big	%s timer
+rv_hours_sub	med idlet spilletid, alle spill til sammen
+rv_clock_sub	på %s timer som virkelig gikk
+rv_note_none	Ingen kjøringer er notert for dette året.
+rv_note_since	Timene regnes fra %s. Programmet førte ingen oppføringer før det, så ingenting legges til.
+rv_note_log	De eldste kjøringene kommer fra loggen.
+rv_tab_card	Stemplingskort
+rv_tab_shift	Skift
+rv_tab_duty	Oppgaver
+rv_tab_medal	Utmerkelser
+rv_tab_letter	Attest
+rv_card_less	få timer
+rv_card_more	mange
+rv_card_none	ingen oppføringer
+rv_best_day	Travleste dag
+rv_day_hours	%1$s timer %2$s
+rv_days_worked	Dager i tjeneste
+rv_shift_hint	Timer samlet etter klokkeslett
+rv_most	Flest spill samtidig
+rv_factor	Timer per virkelig time
+rv_longest	Lengste skift uten pause
+rv_games	Spill i tjeneste
+rv_game_n	Spill %s
+rv_unlocked	prestasjoner låst opp
+rv_unlock_games	I spill
+rv_unlock_day	Beste dag
+rv_unlock_value	%1$s %2$s
+rv_unlock_read	Datoer fra Steam, lest for %1$s av %2$s spill.
+rv_free	Gratispakker lagt til
+rv_letter_title	Attest
+rv_l_start	PC-en din arbeidet i nattskiftavdelingen vår fra %1$s til %2$s.
+rv_l_hours	I denne tiden la den ned %1$s timer, selv om det bare gikk %2$s timer. Vi valgte å ikke spørre hvordan.
+rv_l_most	Den passet på opptil %s spill samtidig og spilte ingen av dem.
+rv_l_long	Det lengste skiftet uten pause varte i %s timer. Tillitsvalgte er informert.
+rv_l_unlocked	Mappen lister %s prestasjoner. Hvem som gjorde seg fortjent til dem, er ikke vår avdeling.
+rv_l_free	Underveis tok den med seg %s gratispakker hjem. Den betalte aldri, og ingen klaget.
+rv_l_end	Den arbeidet alltid til vår fulle tilfredshet og var svært stille, bortsett fra viften.
+rv_sign	Ledelsen (sov på det tidspunktet)
+rv_stamp	FORLENGET
+rv_tab_replay	Steam Replay
+rv_rp_from	Talt fra
+rv_rp_hours	Timer i alle spill
+rv_rp_games	Spill
+rv_rp_ach	Prestasjoner
+rv_rp_streak	Dager på rad
+rv_rp_sessions	Ganger startet
+rv_rp_new	Nye spill
+rv_rp_months	Timer per måned, talt av Steam
+rv_rp_top	Mest spilte spill, talt av Steam
+rv_rp_note	Steam teller fra 1. januar til 14. desember på alle enhetene dine, uten spilling frakoblet og private spill. Programmet teller bare det det startet på denne PC-en. Derfor er tallene forskjellige.
+rv_rp_loading	Spør Steam …
+rv_rp_signin	Steam viser Replay bare til deg. Logg inn på Steam på siden «Gratispakker», og åpne så denne mappen igjen. Knappen nedenfor åpner Replay på Steams egen side.
+rv_rp_none	Steam gir ingen Replay for dette året. Enten finnes det ingen, eller så viser ikke Steam den til programmet. Knappen nedenfor åpner Steams egen side.
+rv_rp_network	Steam kan ikke nås akkurat nå. Prøv igjen senere.
+rv_rp_changed	Steam svarte på en måte programmet ikke forstår. Knappen nedenfor åpner Steams egen side.
+rv_rp_open	Åpne Steam Replay
+tw_missing	Steam mangler %s
+tw_count_app	I programmet
+tw_count_steam	Hos Steam
+tw_offset	Avvik
+tw_since	Steam sluttet å telle
+tw_why	Sannsynlig årsak
+tw_why_outage	Internett var borte fra %1$s til %2$s. Spillet fortsatte å kjøre, men siden da når det sannsynligvis ikke lenger Steam.
+tw_why_one	Steam teller de andre spillene, men ikke dette. Det har sannsynligvis mistet forbindelsen til Steam.
+tw_why_all	Steam teller ingen av spillene som kjører. Enten er Steam svært sent ute, eller så har ikke Steam på PC-en noen forbindelse.
+tw_why_ahead	Steam har mer enn programmet viser. Ingenting er tapt, biblioteket må bare lastes inn på nytt.
+tw_what	Hva som hjelper
+tw_help_auto	Programmet avslutter spillet, starter det igjen og tar igjen tiden som mangler. Det gjør det av seg selv.
+tw_help_you	Avslutt spillet og start det igjen én gang. Knappen gjør det og tar igjen tiden som mangler.
+tw_help_ended	Spillet er allerede slutt. Programmet kan la det kjøre igjen i nøyaktig den tiden som mangler.
+tw_help_tried	Reparert %1$s×. Nå venter det på neste melding fra Steam, som kan ta opptil %2$s.
+tw_help_gave_up	%s forsøk hjalp ikke. Avslutt Steam helt på PC-en, start det igjen og prøv så én gang til her.
+tw_fix	Start spillet på nytt
+tw_fix_ended	Ta igjen tiden
+tw_fix_all	Reparer alle
+tw_never	Kontroller aldri dette spillet
+tw_auto	Reparer av seg selv
+tw_fixed	Nylig reparert
+tw_fixed_restart	startet på nytt
+tw_fixed_time	tar igjen %s
+tw_fixed_ok	Steam teller igjen
+tw_fixed_wait	venter på Steam
+tw_unknown	Kan ikke kontrolleres, Steam gir ikke noe tall: %s
+tw_wait_hint	Steam melder sent og i trinn. Derfor kommer en alarm først etter %s uten et nytt minutt.
+tw_check	Kontroller nå
+vo_title	Talekommando
+vo_say	Si hva PC-en skal gjøre
+vo_examples	For eksempel
+vo_ex_start	Start %1$s
+vo_ex_stop	Stopp %1$s
+vo_ex_all	Stopp alt
+vo_ex_part	Start spilletid
+vo_ex_slots	12 spill samtidig
+vo_ex_open	Vis %1$s
+vo_ex_status	Hvor lenge igjen?
+vo_speak	Snakk
+vo_again	Snakk igjen
+vo_type	Eller skriv det
+vo_heard	Hørt
+vo_listening	Jeg lytter …
+vo_slots	Spill samtidig: %1$s
+vo_open	Vis %1$s
+vo_unknown	Det forstod jeg ikke.
+vo_else	Eller mente du
+vo_running	Kjører allerede.
+vo_idle	Kjører ikke akkurat nå.
+vo_excluded	Dette spillet er utelukket. Det starter ikke før du tillater det igjen på PC-en.
+vo_go	Gjør det
+vo_in	Kjøres om %1$s s
+vo_none	Denne telefonen har ikke talegjenkjenning. Du kan skrive kommandoen i stedet.
+vo_nothing	Jeg hørte ingenting. Prøv igjen.
+vo_denied	Appen får ikke bruke mikrofonen eller talegjenkjenningen. Du kan tillate begge i innstillingene på iPhonen, eller skrive kommandoen.
+vo_button	Mikrofonknapp på oversikten
+vo_ask	Før en kommando kjøres
+vo_ask_always	Spør alltid
+vo_ask_soon	Vent 3 sekunder, kjør så
+vo_ask_unsure	Spør bare ved tvil
+vo_ask_hint	Opplåsing av prestasjoner spør alltid, fordi det ikke kan angres.
+vo_auto	Lytt med en gang når siden åpnes
+vo_lang	Språket du snakker
+vo_lang_app	Som appen
+vo_local	Gjenkjenn på telefonen hvis mulig
+vo_local_hint	Da blir stemmen din på telefonen. Den forstår kanskje litt mindre, og språket må lastes ned der.
+vo_privacy	Talegjenkjenningen på telefonen din er den som lytter. Denne appen har ikke tilgang til mikrofonen: den får bare teksten og sender den til PC-en din.
+vo_privacy_ios	Apples talegjenkjenning gjør stemmen din om til tekst, på iPhonen eller hos Apple. Denne appen tar ikke vare på noe opptak og sender bare teksten til PC-en din.
+vo_mic	Appen lytter mens du sier en kommando til PC-en din. Den tar ikke vare på noe opptak.
+vo_speech	Den talte kommandoen din blir til tekst, så PC-en din kan forstå den.
+in_voice	Talekommando
+in_voice_text	Si eller skriv hva PC-en skal gjøre, for eksempel «Start Portal 2». Den spør før kommandoen kjøres.
+in_voice_say	Kommando
+in_voice_ask	Hva skal PC-en gjøre?
+in_voice_no	Jeg forstod ikke «%1$s».
+say_voice	Kommando til %1$s
+pcset_title	Alle PC-innstillinger
+pcset_sub	Endre innstillingene i PC-programmet herfra
+pcset_search	Søk i innstillingene
+pcset_none	Ingen innstilling funnet.
+pcset_only_pc	Kan bare endres på PC-en
+pcset_only_admin	Bare administratortelefoner får endre dette
+pcset_look	Denne telefonen kan bare se her. Rettighetene settes på PC-en eller av en administratortelefon.
+pcset_hidden	Sider bare for administratortelefoner: %1$s
+pcset_rest	Tabellene, innloggingene og knappene på denne siden finnes fortsatt bare på PC-en.
+pcset_long	For langt for telefonen, endre det på PC-en
+pcset_set	Lagret
+pcset_unset	Tomt
+pcset_default	Anbefalt: %1$s
+pcset_back	Bruk anbefalingen
+pcset_more	Avansert
+pcset_old	PC-en trenger versjon 2.9.8 eller nyere til dette.
+pcset_range	Fra %1$s til %2$s
+pcset_save	Lagre
+pcset_open	Ikke lagret ennå: %1$s
+pcset_open_hint	Ingenting endres på PC-en før du lagrer.
+pcset_drop	Forkast
+pcset_sure	Endre det
+pcset_many	Det finnes mer. Legg til et ord i søket.
+play_plan	Hva som skal spilles, og hvor lenge
+play_plan_sub	Hvilke spill, i hvor mange timer og i hvilken rekkefølge
+buy_title	Kjøp kort som mangler
+buy_hint	Regner ut hvor mange av hvert kort du fortsatt trenger til merkenivået du har valgt, og åpner Steams side med de riktige tallene fylt ut. Du trykker selv på knappen der; programmet kjøper aldri noe.
+buy_load	Les merkene mine
+buy_prices	Regn ut priser
+buy_cart	I kurven hos Steam
+buy_next	Åpne neste side (%1$s av %2$s)
+buy_col_need	Å kjøpe
+buy_col_cost	Omtrent
+buy_col_owned	Du har
+buy_sum	Sett som passer: %1$s. Foreslått: %2$s sett, %3$s kort, omtrent %4$s.
+buy_picked	Valgt: %1$s sett, %2$s kort, omtrent %3$s.
+buy_never	Ikke lest ennå. Programmet ser først på merkene dine og spør bare om priser der du vil ha dem.
+buy_reading	Leser kort og priser: %1$s av %2$s …
+buy_none	Ingen sett passer til disse innstillingene.
+buy_nothing	Ingen selger kortene som mangler i disse settene akkurat nå.
+buy_confirm	Åpne Steams side med %1$s kort fra %2$s sett for omtrent %3$s?
+buy_yes	Åpne hos Steam
+buy_pages	Det er mer enn det er plass til på én side. Det er %s sider, den ene etter den andre.
+buy_note	Kontroller prisene hos Steam og trykk på knappen der. Steam legger inn kjøpsordrer og trenger nok penger i Steam-lommeboken din. Kort du kjøper, kan ikke selges eller byttes på en uke. Kjøpsordrer som fortsatt er åpne, telles ikke med her.
+buy_opened	Steam er åpent i nettleseren. Om du kjøper, er opp til deg.
+buy_state_new	ukjent pris
+buy_state_ready	klar
+buy_state_short	ikke til salgs: %s
+buy_state_opened	åpnet %s
+buy_gone	ikke til salgs
+buy_library	Last inn biblioteket ditt først: uten det er timene i spillene dine ukjent.
+buy_err_login	Steam-samfunnet ser ikke innloggingen din. Logg inn på nytt i fanen Gratispakker.
+buy_err_limit	Steam sier: for mange forespørsler. Prøv igjen senere.
+buy_err_offline	Ingen forbindelse til Steam.
+buy_err_refused	Steam avviste:
+buy_err_unknown	Steam ga ikke noe brukbart svar.
+buy_err_changed	Steam: siden ser annerledes ut nå, denne versjonen kan ikke lese den
+buy_waiting	Steam sier: for mange forespørsler. Venter %s min, så fortsetter det.
+buy_loading	Spør Steam …
+buy_level	Nivå
+buy_foil	Foliekort
+fc_title	Sammenlign med venner
+fc_view_friends	Venner
+fc_view_games	Spill for spill
+fc_load	Les på nytt
+fc_col_total	Timer i alt
+fc_col_recent	Siste 2 uker
+fc_col_games	Spill
+fc_col_shared	Felles
+fc_col_ahead	Sammenlignet med deg
+fc_col_best	Flest timer
+fc_me	Du
+fc_state_private	privat
+fc_state_no_hours	skjuler timene
+fc_line_place	Du er på plass %1$s av %2$s.
+fc_line_above	%1$s ligger %2$s foran deg.
+fc_line_below	%1$s ligger %2$s bak deg.
+fc_line_two	Felles spill: %1$s. Du har flere timer i %2$s, %3$s i %4$s.
+fc_reading	Leser %1$s av %2$s …
+fc_done	Venner med timer: %1$s. Uten: %2$s.
+fc_never	Ingenting er lest ennå. «Les på nytt» starter det.
+fc_err_key	Dette trenger Steam Web API-nøkkelen din (Innstillinger → Konto).
+fc_err_closed	Steam gir ikke ut vennelisten din. Er den offentlig, og er Web API-nøkkelen riktig?
+fc_why_private	%1$s viser ikke spill og timer til alle. Bare %1$s kan endre det, i personverninnstillingene hos Steam.
+fc_why_no_hours	%s viser spillene, men skjuler timene.
+fc_by_total	alle timer
+fc_by_recent	de siste to ukene
+fc_played	Bare spill begge har spilt
+fc_search	Søk etter navn
+fc_show_ahead	Du har flere
+fc_show_behind	Vennen har flere
+fc_phone_note	PC-en leser dette fra Steam, og Steam viser det til alle. Denne telefonen viser det bare og lagrer ingenting av det.
+fa_title	Sammenlign prestasjoner
+fa_col_unlocked	Låst opp
+fa_col_perfect	100 %%-spill
+fa_col_average	Gjennomsnitt
+fa_col_started	Påbegynt
+fa_col_best	Beste venn her
+fa_col_rare	Hele verden
+fa_by_unlocked	prestasjoner låst opp
+fa_by_perfect	spill på 100 %%
+fa_by_average	gjennomsnittlig fullføring
+fa_started	Bare spill begge har begynt på
+fa_line_above	Nærmest over deg: %1$s (+%2$s).
+fa_line_below	Nærmest under deg: %1$s (−%2$s).
+fa_line_two	Felles spill: %1$s. Du har flere prestasjoner i %2$s, %3$s i %4$s.
+fa_done	Venner med prestasjoner: %1$s. Uten: %2$s.
+fa_why_private	%1$s viser ikke prestasjoner til alle. Bare %1$s kan endre det, i personverninnstillingene hos Steam.
+fa_yes	ja
+fa_loading	Leser prestasjonene …
+fa_no_achievements	Dette spillet har ingen prestasjoner.
+fa_line_game	Av %1$s prestasjoner har du %2$s og %3$s %4$s. Begge har %5$s.
+fa_mine_closed	Steam viser ikke dine egne: er profilen din åpen for spill?
+fa_has_all	alle prestasjoner
+fa_has_theirs	bare vennen din har den
+fa_has_mine	bare du har den
+fa_has_both	begge har den
+fa_has_nobody	ingen av dere har den
+fc_state_new	ikke lest ennå
+fc_state_error	kunne ikke leses
+fc_err_limit	Steam sier: for mange forespørsler. Prøv igjen senere.
+fc_err_offline	Ingen forbindelse til Steam.
+fc_err_unknown	Steam ga ikke noe brukbart svar.
+fc_loading	Laster inn vennelisten …
+fc_checked	Sist sett etter: %s
+fc_profile	Åpne Steam-profilen
+fc_again	Les på nytt
+fa_secret	(skjult prestasjon)
+fleet_role_read	Bare se
+fleet_role_control	Styre
+fleet_role_admin	Administrator
+fleet_roles	Bare se: ser alt, endrer ingenting. Styre: starter og stopper ting på denne PC-en. Administrator: får også administrere de andre telefonene.
+fleet_shared	Nettleser eller eldre app (felles kode)
+fleet_seen	Sist sett %1$s · %2$s
+fleet_never	Ikke sett ennå
+fleet_rename	Gi nytt navn
+fleet_name	Navnet på denne telefonen
+fleet_remove	Logg av
+fleet_remove_ask	Logge av %1$s? Den er ute med en gang, også på farten. De andre telefonene blir. Tilkoblingskoden endres, så nettlesere og eldre apper trenger den nye.
+fleet_shared_ask	Fornye den felles koden? Nettlesere og eldre apper trenger da den nye. Telefoner med egen nøkkel blir.
+fleet_removed	%1$s er logget av.
+fleet_admin_ask	Gjøre %1$s til administrator? Den får da logge av andre telefoner og endre rettighetene deres.
+fleet_way_home	Wi-Fi (hjemme)
+fleet_way_other	et annet nettverk
+fleet_add_left	Gyldig til %1$s. Telefoner den fortsatt slipper inn: %2$s.
+fleet_add_used	Telefonen er sammenkoblet. Denne QR-koden slipper ikke inn noen andre.
+fleet_add_end	Gjør denne QR-koden ugyldig
+fleet_out_title	Denne telefonen ble logget av
+fleet_out_text	%1$s slipper ikke lenger inn denne telefonen. Ingenting er ødelagt: koble den til igjen når du vil, eller fjern PC-en her.
+fleet_title	Administrer telefoner
+fleet_mine	Rettighetene til denne telefonen
+fleet_me	denne telefonen
+fleet_add	Koble til en telefon til
+fleet_add_hint	Denne telefonen lager en QR-kode som slipper inn en annen, hvor som helst fra, gjennom Cloudflare-postkassen din. Ingen trenger å være ved PC-en. Du kan gjøre den nye telefonen til administrator etterpå, i listen nedenfor.
+fleet_add_scan	På den andre telefonen: åpne denne appen, trykk på «Legg til PC» og skann denne QR-koden. Er den ikke ved siden av deg, sender du den lenken, som limes inn der. Gi den bare til folk du stoler på, for den slipper inn en telefon.
+fleet_add_role	Rettighetene til den nye telefonen
+fleet_add_minutes	Gyldig i (minutter)
+fleet_add_count	Telefoner den slipper inn
+fleet_add_go	Lag QR-kode
+fleet_add_send	Send lenke
+d_places	Neste plasser
+d_place_up	▲ %1$s siden %2$s
+d_place_down	▼ %1$s siden %2$s
+d_place_same	uendret siden %1$s
+d_place_estimated	Anslått ut fra plassen din, timene dine og spillerne på toppen. Så snart du har klatret i en dag, gjelder den virkelige klatringen din.
+d_place_measured	Beregnet ut fra den virkelige stigningen din siden %1$s.
+d_area_country	Land
+d_area_region	Region
+d_area_world	Verden
+d_rank_ladder	Steam Ladder den %1$s: den kjenner %2$s av dine.
+d_ladder_ask	Spør Steam Ladder på nytt
+d_ladder_fresh	Steam Ladder leser timene dine igjen fra %1$s.
+d_ladder_wait	Du kan spørre igjen kl. %1$s.
+d_ladder_asking	Spør Steam Ladder …
+d_ladder_limit	Grense: %1$s av %2$s forespørsler den siste timen.
+d_ladder_key	Steam Ladder godtar ikke nøkkelen.
+d_ladder_unknown	Steam Ladder kjenner ikke denne profilen. Åpne den én gang på steamladder.com.
+d_ladder_throttled	Steam Ladder ber om en pause. Programmet prøver igjen senere.
+d_ladder_network	Steam Ladder kan ikke nås akkurat nå.
+boom_name	Selvdestruksjonsmodus
+boom_warning	ADVARSEL! Denne modusen starter HELE BIBLIOTEKET DITT SAMTIDIG!! (For deg: %1$s apper)
+boom_warning_real	ADVARSEL! Denne modusen STARTER VIRKELIG ALLE INSTALLERTE SPILL, ALLE SAMTIDIG!! (For deg: %1$s spill)
+boom_warning_both	ADVARSEL! Denne modusen starter HELE BIBLIOTEKET DITT SAMTIDIG!! (For deg: %1$s apper, %2$s av dem PÅ ORDENTLIG)
+boom_real_note	Ekte spill åpnes med vinduer, grafikk og lyd. Når du stopper, lukkes de, om nødvendig med makt: fremgang som ikke er lagret, er borte.
+boom_safe_title	Puh, flaks!
+boom_safe_text	Du kan ikke starte denne modusen på avstand. PC-en din lever videre.
+boom_safe_how	Den som virkelig vil ha det, må tillate det på PC-en: Innstillinger → Spilletid → Selvdestruksjonsmodus.
+boom_safe_ok	La den leve
+boom_text	Dette er ikke en simulering. Spilletiden din blir kanskje lagret, men PC-en kan fryse eller krasje med blåskjerm. Lagre alt og lukk alle andre programmer FØR du starter.
+boom_unproven	Det er kjent at Steam teller 32 spill samtidig. Om det teller flere, er ikke bevist. Spill du har utelukket, lånt eller fortsatt kan få refundert, holdes utenfor.
+boom_ram	Minne som trengs: omtrent %1$s GB. Ledig akkurat nå: %2$s av %3$s GB.
+boom_wait	«Start» låses opp om %1$s. Bruk tiden til å lagre alt.
+boom_open	«Start» er låst opp. Er alt lagret?
+boom_go	Start alt
+boom_stop	Avslutt selvdestruksjonen
+boom_live	%1$s av %2$s i gang, %3$s mislyktes, %4$s GB minne ledig
+boom_clearing	Gjør klart: spill som kjører, avsluttes, innstillinger sikkerhetskopieres …
+boom_stopping	Selvdestruksjonen avsluttes. Alle spill lukkes …
+boom_crash_pc	Forrige gang overlevde ikke PC-en.
+boom_crash_app	Forrige gang overlevde ikke programmet.
+boom_crash_facts	Start %1$s, overlevde %2$s, opptil %3$s av %4$s spill i gang, ledig minne på slutten: %5$s, sist startede spill: %6$s.
+boom_seen	Skjønner
+cards_open	Samlekort
+cards_start	Start innsamlingen
+cards_stop	Stopp innsamlingen
+cards_title	Saml alle åpne samlekort
+cards_loading	Leser merkesiden din …
+cards_stopping	Kortinnsamlingen stoppes …
+cards_hint	Går gjennom alle spill som fortsatt har åpne samlekort, lukker hvert av dem med det siste kortet og starter det neste. Steam gir nesten ingen kort når flere spill kjører, så runden spiller dem ett etter ett.
+cards_hold_note	Spilletid og Prestasjoner tar pause mens kortene samles, og fortsetter så av seg selv.
+cards_state_warm	varmer opp, %1$s igjen
+cards_state_next	neste kort om omtrent %1$s
+cards_state_soon	neste kort når som helst
+cards_state_wait	venter
+cards_sum	Spill: %1$s · kort som gjenstår: %2$s
+cards_sum_time	helt ferdig om omtrent %1$s
+cards_sum_now	kommet i denne runden: %1$s
+cards_sum_paused	på pause
+cards_came	Mottatte kort
+cards_came_none	Ingen kort er kommet ennå.
+cards_none	Ingen åpne samlekort.
+cards_paused	På pause mens samlekort samles
+cards_login	PC-en er ikke logget inn på Steam i nettleserdelen ennå. Det kan du gjøre under Gratispakker.
+cards_col_drops	Kort igjen
+pty_title	%1$s er nådd!
+pty_joke_0	PC-en gjorde jobben. Du får æren.
+pty_joke_1	Ingen spurte strømregningen hva den føler om dette.
+pty_joke_2	Et sted ber et skjermkort om en fridag.
+pty_line	%1$s nådd %2$s
+pty_line_old	%1$s nådd
+pty_show	Vis bildet
+pty_window	Nådde mål
+pty_hint	Hvert mål feires én gang. Bildet blir værende på denne enheten til du lagrer eller deler det.
+pty_share	Del bildet
+pty_none	Ingen mål er nådd ennå. Den første festen kommer.
+pty_pic_total	Total spilletid på Steam
+pty_pic_days	%1$s i strekk
+pty_pic_games	%1$s spill spilt
+pty_form_wide	bred
+pty_form_square	kvadratisk
+pty_form_story	stående
+pty_day	1 dag
+pty_days	%1$s dager
+d_chase	Innhentingskalkulator
+d_chase_pace	Mine timer per dag
+d_chase_still	Hvis de slutter
+d_chase_same	Hvis de fortsetter som før
+d_chase_nonstop	Hvis de kjører det døgnet rundt
+d_chase_passed	allerede forbi
+d_chase_keeps	aldri, avstanden er den samme
+d_chase_grows	aldri, avstanden vokser
+d_chase_unknown	ukjent fart
+d_cost	Strømkostnader
+d_cost_today	I dag
+d_cost_week	Siste 7 dager
+d_cost_month	Denne måneden
+d_cost_year	I år
+d_cost_all	Alt som er notert
+d_cost_estimate	Anslått med %1$s W og %2$s per kWh.
+d_cost_typical	Dette er typiske verdier, ikke dine. Skriv inn dine egne i innstillingene.
+d_cost_since	Registrert siden %1$s.
+d_cost_none	Ingen kjøretid er notert ennå.
+d_cost_around	Døgnet rundt ville det blitt omtrent %1$s på 30 dager.
+d_cost_thousand	1000 spilltimer koster omtrent %1$s.
+d_cost_extra	Når PC-en uansett ville vært på, teller bare %1$s W.
+wg_title	Widget på startskjermen
+wg_hint	Viser på startskjermen hva PC-en din gjør, uten å åpne appen. Du kan også holde på en ledig plass der, trykke på Widgeter og se etter SIA Remote.
+wg_add	Legg til en widget
+wg_one	Widget %1$d
+wg_pc	PC
+wg_all	Alt på et blikk
+wg_main	Hoved-PC
+wg_button	Knapp for å starte og stoppe
+wg_button_ach	Widgeten kan bare stoppe prestasjoner. Å starte dem blir i appen, fordi den spør først der.
+wg_clear	Gjennomsiktighet
+wg_size	Tekststørrelse
+wg_games	Antall spill, høyst
+wg_order	Rekkefølge på spillene
+wg_order_soon	Nesten ferdige først
+wg_order_far	Minst fremdrift først
+wg_order_pc	Som på PC-en
+wg_value	Tall ved siden av hvert spill
+wg_value_share	Prosent
+wg_value_hours	Timer og mål
+wg_value_left	Timer igjen
+wg_fill	Omslagene fylles med fremdriften
+wg_name	Navnet på PC-en
+wg_time	Klokkeslettet for tallene
+wg_refresh	Knapp for å oppdatere
+wg_now	Oppdater nå
+wg_tap	Et trykk åpner
+wg_tap_page	Siden som passer
+wg_tap_home	Startsiden
+wg_every	Hent nye tall
+wg_every_hint	Android kan flytte på dette litt for å spare batteri. Er varsler med en gang slått på, holder også de widgeten oppdatert.
+wg_never	Bare ved trykk
+wg_spare	Pause når batteriet er lavt
+wg_off	PC-en kan ikke nås
+wg_as_of	Per %1$s
+wg_loading	Laster inn …
+wi_closed	Ingen tilgang til appens data. Trykk for å se hvorfor.
+wi_like_app	Som appen
+wi_spare	Pause i strømsparingsmodus
+wi_how	Hold på en ledig plass på Hjem-skjermen, trykk på Rediger og så på Legg til widget, og se etter SIA Remote. Senere holder du på widgeten og velger Rediger widget: hver widget har sine egne innstillinger.
+wi_buttons	Knappene virker uten å åpne appen. Widgeten kan bare stoppe prestasjoner; å starte dem blir i appen, fordi den spør først der.
+wi_every_hint	Widgeten spør PC-en din av seg selv, hvert 30. minutt hvis du ikke velger noe annet. iOS bestemmer det nøyaktige tidspunktet. Mens appen er åpen, gir den tallene sine videre.
+wi_ready	Klar
+wi_unsure	Kan forbli tom
+ch_title	Meldingsapp
+ch_hint	Skriv fra PC-en til telefonene og tilbake, én til én eller som gruppe. Ingen trenger det. Det er her likevel.
+ch_empty	Ingen å skrive til ennå. Koble en telefon sammen og åpne meldingsappen der én gang.
+ch_no_msgs	Ingenting her ennå. Si noe historisk.
+ch_input	Melding
+ch_send	Send
+ch_secret	Topphemmelig
+ch_covered	Topphemmelig. Trykk for å lese.
+ch_burn	Selvdestruksjon
+ch_burn_0	Aldri
+ch_burn_10	10 sekunder
+ch_burn_60	1 minutt
+ch_burn_3600	1 time
+ch_burn_86400	1 dag
+ch_day_7	7 dager
+ch_day_14	14 dager
+ch_day_30	30 dager
+ch_day_90	90 dager
+ch_day_365	1 år
+ch_waiting	Venter
+ch_sent	Sendt
+ch_failed	Ikke levert
+ch_read	Lest
+ch_group_new	Ny gruppe
+ch_group_name	Gruppenavn
+ch_group_edit	Rediger gruppe
+ch_group_left	Du er ikke lenger med i denne gruppen.
+ch_group_owner	Bare enheten som laget gruppen, kan endre den, eller en som har de samme innstillingene som den enheten.
+ch_delete_chat	Slett chat
+ch_delete_chat_ask	Slette denne chatten på denne enheten? De andre beholder sin. Du forlater en gruppe ved dette.
+ch_delete_msg	Slett melding
+ch_delete_msg_ask	Slette denne meldingen? En av dine egne forsvinner også på de andre enhetene.
+ch_copy	Kopier
+ch_you	Du
+ch_gone	Denne enheten er ikke lenger sammenkoblet. Du kan fortsatt lese chatten.
+ch_no_rights	PC-en lar ikke denne telefonen skrive.
+ch_number	Sikkerhetsnummer
+ch_number_hint	Sammenlign disse sifrene på begge enhetene. Hvis de er like, sitter det ingen imellom.
+ch_number_same	Numrene er like
+ch_unchecked	Kryptert, nummeret er ikke sammenlignet ennå
+ch_checked	Kryptert og sammenlignet
+ch_key_new	%1$s viser en ny nøkkel. Etter en ny installasjon er det normalt, ellers er det mistenkelig. Ingenting sendes før du sier ja.
+ch_key_accept	Godta ny nøkkel
+ch_safe	Hva som er beskyttet
+ch_safe_1	Hver melding forsegles på enheten som sender, og kan bare åpnes på dem som mottar (HPKE med X25519 og AES-256, signert med Ed25519). Verken Cloudflare eller, mellom to telefoner, PC-en i midten kan lese den.
+ch_safe_2	PC-en ser hvem som skriver til hvem og når, og omtrent hvor mye. Cloudflare ser bare at noe passerer.
+ch_safe_3	Brevnøkler byttes ut jevnlig og kastes. Det noen tar opp i dag, kan ikke åpnes lenger noen uker senere, ikke engang med en stjålet enhet.
+ch_safe_4	Ikke beskyttet: en ulåst eller infisert enhet, skjermbilder, noen som titter deg over skulderen. Til du har sammenlignet sikkerhetsnummeret, godtas den første nøkkelen på tillit. Fremtidige kvantedatamaskiner kan kanskje åpne brev som er tatt opp.
+ch_safe_5	Ingen uavhengig ekspert har kontrollert denne meldingsappen. Til ekte avfyringskoder bør du fortsatt bruke den røde telefonen.
+ch_off_pc	Meldingsappen er slått av på PC-en.
+ch_missing	PC-en tilbyr ikke meldingsappen. Den trenger versjon 2.5.8 eller nyere, en kryptert forbindelse og at meldingsappen er slått på i innstillingene der.
+ch_note_one	Ny melding
+ch_note_from	Ny melding fra %1$s
+ch_note_many	Nye meldinger: %1$s
+ch_wipe	Ødelegg alle meldinger
+ch_wipe_ask	Slette alle meldinger på denne enheten? Det finnes ingen vei tilbake, ikke engang for spioner.
+ch_earlier	Tidligere meldinger
+chat_note	Varsel om nye meldinger
+chat_note_off	Ingen
+chat_note_some	Bare at det er kommet en
+chat_note_name	Hvem som skrev
+chat_note_full	Teksten også
+chat_receipts	Fortell de andre hva jeg har lest
+chat_secret	Dekk til nye meldinger (topphemmelig)
+chat_burn	Nye meldinger ødelegger seg selv etter lesing
+chat_key_days	Ny brevnøkkel etter
+chat_keep_days	Slett meldinger på denne enheten etter
+ch_sync	Samme innstillinger på alle enheter
+ch_sync_hint	Endre en innstilling her, og den endres på de andre også, i meldingsappen og i alt du velger nedenfor. Design, farger, innlogginger og mapper blir alltid på hver enhet. Mellom PC-en din og telefonene er dette på fra starten (anbefales); alle andre enheter spør deg én gang. Til å begynne med gjelder innstillingene på enheten der du slår dette på. Krever versjon 2.9.7 overalt.
+ch_sync_ask	«%1$s» vil ha samme innstillinger på alle enheter. Være med med denne enheten? Innstillingene her kan endre seg, men ikke designet.
+ch_sync_new	Denne telefonen har nå de samme innstillingene som PC-en din. Design og farger forblir som de er her.
+ch_sync_ok	Fint, behold det
+ch_sync_undo	Angre og gå ut
+chat_sync_pick	Velg hva som deles
+chat_sync_pick_sub	Og se hvilke enheter som er med
+ch_sync_yes	Bli med
+ch_sync_no	Nei takk
+ch_sync_in	Er med
+ch_sync_wait	Venter på ja fra deg på den enheten
+ch_sync_out	Er ikke med
+ch_sync_invite	Spør
+chat_sync_what	Delt fra meldingsappen
+chat_sync_more	Delt fra de andre innstillingene
+ch_sync_more	I tillegg til meldingsappen kan nå også de andre innstillingene være like overalt, for eksempel dem for endringsloggen og oppdateringene. Hvis en annen enhet allerede deler dem, gjelder innstillingene derfra her.
+ch_sync_more_yes	Ta med de andre innstillingene
+ch_sync_need	Dette går gjennom meldingsappen. Åpne en PC der meldingsappen er slått på.
+ch_sync_groups	Endre grupper fra alle enheter
+ch_sync_sent	Endringen går til «%1$s», der gruppen ble laget, og gjelder så snart den enheten har fått den.
+ch_safe_6	Med samme innstillinger på alle enheter forteller de som er med, hverandre om innstillingene sine, forseglet som alle meldinger. Ingen er med uten et ja på selve enheten. Den som er med, kan også endre innstillinger for de andre, for eksempel når gamle meldinger slettes.
+ch_day_1	1 dag
+ch_shut	Nøkkelringen gir ikke ut nøkkelen til chattene dine akkurat nå. Lås opp iPhonen og åpne appen igjen. Ingenting er tapt.
+chat_shots	Ingen skjermbilder av chatter
+chat_shade	Skjul chatter i appveksleren
+net_ask	Android spør før en app får nå enheter i hjemmenettverket ditt. Uten denne tillatelsen finner ikke appen PC-en din hjemme.
+net_state_offline	Ingen internettforbindelse i %s. Spillene fortsetter å kjøre.
+net_good	PC-en var frakoblet, men alt er bra
+net_good_sub	Spillene merket det ikke engang.
+net_partly	PC-en var frakoblet, og Steam gikk glipp av noe
+net_partly_sub	Steam blunket. Det gjorde ikke programmet.
+net_unsure	PC-en var frakoblet, og Steam tier om det
+net_unsure_sub	Ikke alt kunne kontrolleres.
+net_off_for	Frakoblet i %s
+net_li_games	Spill som fortsatte å kjøre: %s
+net_li_time_ok	Spilletiden kom frem til Steam
+net_li_time_wait	Spilletid Steam ikke har meldt ennå, spill: %s
+net_li_time_missing	Spilletid som ikke kom frem, minutter: %s
+net_li_time_unsure	Spilletid som ikke kan kontrolleres, spill: %s
+net_li_time_short	For kort til å måle spilletiden
+net_li_time_nokey	Spilletiden er ikke kontrollert: ingen Steam Web API-nøkkel
+net_li_ach_ok	Prestasjoner som kom frem: %s
+net_li_ach_wait	Prestasjoner som fortsatt er på vei: %s
+net_li_ach_missing	Prestasjoner som ikke kom frem: %s
+net_li_ach_unsure	Prestasjoner som ikke kan kontrolleres: %s
+net_li_catch_up	Programmet tar igjen det som mangler
+net_li_free	Gratispakker ventet og fortsetter
+net_close	Alt i orden
+net_checking	PC-en var frakoblet. Sammenligner med Steam …
+net_title	Internettbrudd
+net_group	Internett og IP-adresser
+net_read	Merk som lest
+net_hist	Brudd så langt
+net_hist_none	Ingen brudd er notert ennå.
+net_hist_count	Brudd
+net_hist_total	Frakoblet til sammen
+net_hist_long	Lengste
+net_hist_off	PC-en noterer ingenting for øyeblikket. Bryteren er i innstillingene til PC-programmet under Hurtigbuffer.
+net_hist_all	Vis alle
+net_res_good	alt kom frem
+net_res_partly	noe manglet
+net_res_unsure	kunne ikke kontrolleres
+net_res_checking	sammenlignes fortsatt
+net_ip_title	IP-adresser
+net_ip_pc	PC
+net_ip_phone	Denne telefonen
+net_ip_wifi	Wi-Fi
+net_ip_lan	Nettverkskabel
+net_ip_home	Hjemmenettverk
+net_ip_mobile	Mobildata
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Annet nettverkskort
+net_ip_public	På internett
+net_ip_hint	«På internett» er adressen nettsteder ser. Med en VPN hører den til VPN-serveren, ikke til din egen forbindelse. De andre adressene finnes bare i ditt eget nettverk. Et trykk kopierer en adresse.
+net_ip_none	ikke funnet
+net_ip_copied	Adressen er kopiert
+net_ip_ask	Slå opp adressen på internett (spør Cloudflare)
+net_ip_share	Vis adressene til denne telefonen på PC-en
+net_old_pc	PC-programmet trenger v2.8.5 eller nyere til dette.
+pf_title	Tapte 100 %%
+pf_hint	En utvikler legger til prestasjoner i et spill du ble ferdig med for lenge siden, og spillet faller stille under 100 %%. Programmet husker de perfekte spillene dine, sammenligner dem med Steam og sier fra når det skjer. Med en Web API-nøkkel spørres Steam selv; uten leses bare filene til Steam-klienten på denne PC-en, så noen endringer dukker opp sent.
+pf_sum	På 100 %%: %1$s, tapt: %2$s
+pf_none	Ingen spill har mistet sine 100 %%. Utviklerne oppfører seg.
+pf_never	Ikke sett etter ennå. Det første blikket noterer bare hva som er på 100 %% i dag; alt etter det blir meldt.
+pf_look	Se etter nå
+pf_looking	Spør Steam om de perfekte spillene dine …
+pf_net	Steam svarte ikke. Prøver igjen senere.
+pf_hidden	Steam viser ingen opplåste prestasjoner i det hele tatt. Er profilen privat? Ingenting ble endret.
+pf_unlock	Lås opp igjen
+pf_ask	Gi videre til prestasjonsmodusen: %1$s. Den låser virkelig opp prestasjonene som mangler på Steam, med en gang hvis den kjører, ellers neste gang du starter den.
+pf_what_new	Nye prestasjoner
+pf_what_gone	Nullstilt
+pf_what_old	Åpen fra før overvåkingen
+pf_state_back	100 %% igjen siden %1$s
+pf_state_free	Hos prestasjonsmodusen
+pf_state_wait	Venter til %1$s
+pf_state_hand	Venter på deg
+pf_checked	Sist sett etter: %1$s
+pf_mute	Ingen meldinger om dette spillet
+pf_unmute	Si fra om dette spillet igjen
+pf_muted	dempet
+hide_title	Skjulte spill
+hide_btn	Skjul spillet
+hide_back	Vis igjen
+hide_back_all	Vis alle igjen
+hide_none	Ingen spill er skjult.
+hide_count	Skjult: %1$d
+hide_hint	Disse spillene mangler i listene. De idler og teller fortsatt, hvis ikke innstillingene på PC-en sier noe annet.
+nw_title	Nytt om spillene dine
+nw_game	Nytt om dette spillet
+nw_look	Se etter nå
+nw_read_all	Merk alt som lest
+nw_unread	Bare ulest
+nw_stars	Bare spill med stjerne
+nw_all	Alt
+nw_patch	Oppdateringsnotater
+nw_news	Nyheter
+nw_press	Presse
+nw_web	Åpne hos Steam
+nw_star	Gi dette spillet en stjerne
+nw_unstar	Ta bort stjernen
+nw_mark_read	Merk som lest
+nw_mark_unread	Merk som ulest
+nw_sum	Innlegg: %1$s, uleste: %2$s
+nw_progress	Spill spurt om så langt: %1$s av %2$s
+nw_reading	Spør Steam: %1$s av %2$s …
+nw_empty	Ingenting her ennå. Et stort bibliotek trenger en dag eller to før alle spill er spurt om én gang. «Se etter nå» begynner med spillene du spiller.
+nw_none	Steam har ingen nyheter om dette spillet.
+nw_loading	Laster inn teksten …
+nw_no_text	Det er ingen tekst til dette innlegget her. Siden hos Steam viser den.
+nw_cut	Innlegget er lengre. Resten finnes hos Steam.
+nw_err_net	Steam kan ikke nås, prøver igjen senere
+nw_err_busy	Steam gir ikke noe svar akkurat nå, programmet venter en stund
+nw_err_changed	Steam svarer annerledes enn ventet
+sp_sale	Selger lageret
+sp_state	%1$s av %2$s lagt ut
+sp_next	neste om %1$s
+sp_rest	tar en pause, fortsetter om %1$s
+sp_full	venter på deg: %1$s salg å bekrefte i Steam-appen, fortsetter under %2$s
+sp_held	på pause
+sp_left	omtrent %1$s igjen
+sp_hold	Pause
+sp_go_on	Fortsett
+sp_every	ett hvert %1$s. s
+sp_title	Hastighet
+iv_title	Usynlig for venner
+iv_show	Vis meg nå
+iv_hide	Skjul meg igjen
+iv_unsure	(Steam bekrefter det ikke.)
+iv_st_idle	Klar: statusen din endres så snart noe idles.
+iv_st_busy	Statusen din endres …
+iv_st_hidden	Skjult for vennene dine. Steam-status: %1$s.
+iv_st_back	Den gamle kommer tilbake om %1$s s.
+iv_st_skip	Du vises til denne kjøringen er over. Deretter skjules du igjen.
+iv_why_unknown	Steam oppgir ikke den nåværende statusen din, så ingenting ble skjult: ingen kunne ha satt den tilbake. Velg en fast status for etterpå.
+iv_why_refused	Steam tok ikke imot statusen. Vennene dine ser kanskje spillene.
+iv_why_open	Steam kunne ikke nås for å endre statusen din. Vennene dine ser kanskje spillene.
+iv_why_stuck	Steam-statusen din kunne ikke settes tilbake. Velg %1$s i vennelisten selv.
+iv_s_invisible	Usynlig
+iv_s_offline	Frakoblet
+iv_s_online	Tilkoblet
+iv_s_away	Borte
+iv_s_busy	Opptatt
+pay_title	Betalte priser
+pay_hint	Leser din egen kjøpshistorikk fra Steam, så prisen per time regnes med det du virkelig betalte. Den trenger nettinnloggingen (sessionid og steamLoginSecure). Programmet leser bare: det kjøper eller returnerer aldri noe, og listen blir værende på denne PC-en.
+pay_never	Kjøpshistorikken er ikke lest ennå.
+pay_look	Les kjøpshistorikken
+pay_looking	Leser kjøpshistorikken …
+pay_sum	%1$s brukt · pris kjent for %2$s spill
+pay_refunded	%1$s refundert
+pay_per_hour	%1$s per time spilt
+pay_unknown	%1$s navn uten et spill som passer
+pay_err_login	Steam kjenner ikke igjen nettinnloggingen. Logg inn på nytt under Innstillinger (sessionid og steamLoginSecure).
+pay_err_page	Steams side ser annerledes ut enn ventet. Kjøpene som er lest så langt, blir værende.
+pay_err_net	Steam svarte ikke. Programmet prøver igjen senere.
+pay_err_other	Nettinnloggingen hører til en annen Steam-konto enn dette biblioteket.
+pay_refundable	Kan refunderes
+pay_state_until	Refusjon til %1$s
+pay_state_back	Refundert
+pay_state_unknown	Spillet ble ikke funnet
+pay_state_none	Ikke et spill av mine
+pay_state_extra	Ekstra til %1$s
+pay_kind_gift	Gave til noen
+pay_kind_ingame	Kjøpt inne i et spill
+pay_checked	Sist sett etter: %1$s
+pay_phone	Hva du kjøpte og hva det kostet, går da fra denne PC-en til de telefonene, bare over den krypterte linjen. Ingen betalingsdata leses eller sendes.
+cw_title	Kortvakt
+cw_next	Neste titt: %1$s
+cw_soon	Den første titten kommer om noen minutter.
+cw_none_new	Ingen nye samlekort siden forrige titt.
+cw_why_play	Starter så snart spilletid og prestasjoner er ferdige.
+cw_why_schedule	Venter på tidsplanen.
+cw_why_refund	Venter: disse spillene kan fortsatt refunderes.
+cw_why_few	Venter til %1$s kort er åpne.
+cw_why_stopped	Stoppet for hånd: disse spillene hviler til det kommer flere kort, eller til du starter dem selv.
+cw_checked	Sist sett etter: %1$s
+cw_off	Av. Du kan slå det på i innstillingene på PC-en, under samlekort.
+wp_sum	%1$s spill, %2$s på tilbud, %3$s passer
+wp_until	til %1$s
+wp_today	I dag: %1$s
+wp_low_ever	Laveste pris noensinne: %1$s
+wp_low_seen	Laveste pris sett siden %1$s: %2$s
+wp_col_low	Lavest
+wp_set	Ønskepris
+wp_most	Høyst
+wp_cut	Fra denne rabatten i %%
+wp_at_low	Til laveste pris
+wp_mute	Si aldri fra om dette spillet
+wp_own_hint	Ett av disse er nok, 0 betyr at det ikke teller. Et spill med eget ønske følger ikke lenger reglene for alle spill.
+wp_clear	Fjern ønsket
+wp_silent	stille
+wp_show_all	Alle
+wp_show_sale	På tilbud
+wp_show_fits	Passer
+wp_show_own	Med ønsket mitt
+wp_title	Ønskeliste og tilbudsalarm
+wp_look	Kontroller nå
+wp_looking	laster inn ønskelisten og prisene …
+wp_err_net	Ønskelisten kunne ikke lastes inn (nettverket?).
+wp_err_empty	Ønskelisten er tom eller privat – gjør den offentlig i Steam › Profil › Personvern, eller skriv inn en Web API-nøkkel.
+wp_err_noid	Fant ingen SteamID64 – skriv den inn i Innstillinger.
+wp_checked	Sist sett etter: %1$s
+wp_phone	Listen kommer fra PC-en din over den krypterte linjen, og telefonen tar ikke vare på noe av den. Det kjøpes aldri noe.
+sv_title	Spillagringer
+sv_off	Automatiske sikkerhetskopier er av. Du kan slå dem på i innstillingene på PC-en.
+sv_show_all	Alle
+sv_show_auto	Automatisk
+sv_show_hand	For hånd
+sv_count	Sikkerhetskopier: %1$s, automatiske: %2$s
+sv_files	Filer: %1$s
+sv_none	Det finnes ingen sikkerhetskopier ennå.
+sv_one	Sikkerhetskopier dette spillet nå
+sv_now	Sikkerhetskopier det som er endret
+sv_running	Sikkerhetskopierer spillagringer …
+sv_waits	Venter på at du skal spille et spill.
+sv_cannot	På dette systemet sier ikke Steam hvilket spill som kjører, så sikkerhetskopier lages bare med knappen.
+sv_result	Sikkerhetskopiert: %1$s (%2$s), uendret: %3$s
+sv_problems	problemer: %1$s
+sv_tag_auto	Automatisk
+sv_tag_manual	Sikkerhetskopi
+sv_tag_before	Før gjenoppretting
+sv_err_nosteam	Fant ikke Steam-mappen.
+sv_playing	Et spill kjører. Lagringene sikkerhetskopieres når du slutter å spille.
+sv_err_failed	Sikkerhetskopiene kunne ikke leses eller skrives. Loggen på PC-en sier hvorfor.
+sv_phone	Bare navn, datoer og størrelser kommer fra PC-en din, alltid over den krypterte linjen, aldri en fil. En sikkerhetskopi legger du tilbake på selve PC-en.
+sl_title	Steam-nivå
+sl_goal	Mål
+sl_goal_next	Det neste nivået
+sl_goal_ten	Den neste hele tieren (ny utstilling)
+sl_goal_own	Et eget nivå
+sl_own	Målet mitt: nivå
+sl_look	Spør Steam nå
+sl_prices	Se etter billigere sett
+sl_reading	Spør Steam om nivået ditt …
+sl_now	Nivå %1$s · %2$s XP
+sl_left	%1$s XP til nivå %2$s
+sl_pace	+%1$s XP på %2$s dager
+sl_when	i dette tempoet nivå %1$s den %2$s
+sl_gives	Nivå %1$s betyr: %2$s flere plasser på vennelisten enn på nivå 0, utstillinger: %3$s, booster-pakker %4$s %% oftere.
+sl_from	%1$s merker: %2$s XP fra kort, %3$s XP fra foliekort, %4$s XP fra alt annet
+sl_rare	Det sjeldneste merket ditt: %1$s, eid av %2$s personer
+sl_need	Merkenivåer som mangler for nivå %1$s: %2$s
+sl_reached	Nivå %1$s er nådd.
+sl_plan	I listen: %1$s, av disse %2$s uten å kjøpe noe. Kostnad: %3$s. Det gir nivå %4$s.
+sl_held	Forbruksgrensen din avslutter listen her.
+sl_opened	Sett der siden på Steam ble åpnet: %1$s. De leses på nytt før neste kjøp, så ingenting kjøpes to ganger.
+sl_unknown	Sett uten kjent pris: %1$s. Ett av dem kan være billigere.
+sl_first	Kortene dine er ikke lest ennå. «Se etter billigere sett» gjør det.
+sl_login	Veien med kort trenger innloggingen din på Steams nettsted på PC-en (fanen Gratispakker).
+sl_free	ingenting å kjøpe, lag det på Steam
+sl_old	prisen er gammel
+sl_ask	Ingen priser er kjent ennå. «Se etter billigere sett» henter dem.
+sl_none	Akkurat nå finnes det ikke noe merke som bare mangler kort. Ferdige merker (høyeste nivå, som regel 5) kommer ikke lenger. Et nytt spill med samlekort åpner en ny vei.
+sl_out_dear	Dyrere enn grensen din for ett merkenivå: %1$s.
+sl_out_drops	Utelatt fordi disse spillene fortsatt slipper gratis kort: %1$s. Samle inn dem først, eller slå av «Utelat spill som fortsatt slipper kort gratis» i innstillingene.
+sl_out_foil	Foliemerker, slått av i innstillingene: %1$s.
+sl_out_level	Stoppet av din egen grense for merkenivå i innstillingene: %1$s.
+sl_out_sale	For få av kortene deres er til salgs akkurat nå: %1$s. Se etter igjen senere.
+sl_out_skipped	Utelatt av deg: %1$s.
+sl_err_noid	Det er ikke kjent hvem sin Steam-konto dette er. Skriv inn SteamID64-en din (Innstillinger → Konto).
+sl_err_key	Steam godtar ikke Web API-nøkkelen.
+sl_err_net	Steam svarte ikke. Programmet prøver igjen senere.
+sl_err_private	Steam viser ingen merker for denne kontoen. Profilen må være offentlig.
+sl_err_nokey	Dette trenger Steam Web API-nøkkelen din (Innstillinger → Konto).
+ck_title	Steam-sjekk
+ck_hint	Steam bygger noen ganger om sidene sine uten et ord, og da forblir noe i dette programmet tomt. Sjekken stiller Steam hvert spørsmål programmet noen gang stiller, og sier hvilket svar som er endret. Den leser bare: ingenting kjøpes, selges eller løses inn.
+ck_look	Kontroller nå
+ck_copy	Kopier rapporten
+ck_running	Steam spørres …
+ck_step	Spørsmål %1$s av %2$s: %3$s
+ck_sum_good	%1$s av %2$s svar er som ventet
+ck_sum_changed	annerledes: %1$s
+ck_sum_trouble	uten et brukbart svar: %1$s
+ck_sum_skipped	ikke spurt: %1$s
+ck_col_uses	Hva som trenger det
+ck_col_good	Sist i orden
+ck_slow_tag	tregt
+ck_s_new	Ikke spurt ennå
+ck_p_price	Priser i butikken
+ck_p_search	Søk etter gratisspill
+ck_p_market	Priser på markedet
+ck_p_library	Spillene dine og timene deres
+ck_p_level	Nivået og merkene dine
+ck_p_friends	Vennelisten din
+ck_p_history	Kjøpshistorikken din
+ck_p_badges	Merkesiden din med kortdropp
+ck_s_ok	Som ventet
+ck_s_changed	Steam svarer annerledes
+ck_s_down	Steam har en feil
+ck_w_changed	Steam har sannsynligvis bygget om noe. Det som trenger dette svaret, kan forbli tomt til en oppdatering av programmet. Den kopierte rapporten hjelper med å reparere det.
+ck_w_down	Feilen er hos Steam. Særlig på tirsdager vedlikeholder Steam serverne sine.
+ck_g_public	Åpent for alle
+ck_g_key	Med Web API-nøkkelen din
+ck_g_login	Med innloggingen din på Steams nettsted
+ck_at	Sist sett etter: %1$s
+ck_phone	Siden viser bare hvilke svar som er som ventet, aldri hva som står i dem.
+sh_title	Skjermbilder
+sh_off	Automatisk kopiering er av. Du kan slå den på i innstillingene på PC-en.
+sh_show_all	Alle
+sh_show_open	Ikke kopiert ennå
+sh_show_saved	Kopiert
+sh_count	I Steam: %1$s, kopiert: %2$s
+sh_kept	Slettet i Steam, men finnes fortsatt som kopi: %1$s
+sh_none	Det er ingen skjermbilder ennå. I et spill tar Steam et med F12.
+sh_now	Kopier nye bilder nå
+sh_running	Kopierer skjermbilder …
+sh_result	Kopiert: %1$s (%2$s)
+sh_problems	problemer: %1$s
+sh_sum	Skjermbilder i Steam: %1$s, kopiert: %2$s
+sh_err_nosteam	Fant ikke Steam-mappen.
+sh_err_account	Det er ikke klart hvilken Steam-konto bildene hører til. Skriv inn SteamID-en din i innstillingene.
+sh_on	PC-en din kopierer nye skjermbilder av seg selv.
+sh_err_full	Disken for kopiene er nesten full, så ingenting mer kopieres.
+sh_err_failed	Skjermbildene kunne ikke kopieres. Loggen på PC-en sier hvorfor.
+sh_phone	Bare navn, tall, datoer og størrelser kommer fra PC-en din. Små bilder kan tillates på PC-en, under «Telefonfjernkontroll».
+sh_phone_pics	Bare små bilder kommer fra PC-en din, over den krypterte linjen, og denne telefonen lagrer dem ikke. De store blir på PC-en.
+sh_no_pics	PC-en din holder bildene for seg selv. Du kan tillate små der, under «Telefonfjernkontroll».
+rm_title	Frigjør plass
+rm_look	Se etter nå
+rm_reading	Leser de installerte spillene …
+rm_all_drives	Alle disker
+rm_drive	%1$s: %2$s ledig av %3$s
+rm_need	%1$s mangler til %2$s
+rm_fine	ingenting må bort, %1$s bør være ledig
+rm_left	rester: %1$s
+rm_picks	merkede spill: %1$s (%2$s)
+rm_short	det er fortsatt %1$s for lite
+rm_pick	Kunne fjernes
+rm_never	Foreslå aldri
+rm_again	Foreslå igjen
+rm_played	Sist virkelig spilt
+rm_hours	Egne timer
+rm_backup	Kopi av spillagringer
+rm_backup_none	ingen
+rm_date_lately	de siste 2 ukene
+rm_date_idled	ikke kjent, idlet siden
+rm_date_none	aldri, så vidt kjent
+rm_err_nosteam	Fant ikke Steam-mappen.
+rm_err_stopped	Har ikke sett etter ennå.
+rm_show_picks	Forslag
+rm_show_could	Alt som kunne fjernes
+rm_show_all	Alle installerte spill
+rm_keep_tool	Blir: Steam trenger det
+rm_keep_running	Blir: kjører
+rm_keep_updating	Blir: oppdateres
+rm_keep_never	Blir: du sa det
+rm_keep_recent	Blir: spilt for ikke lenge siden
+rm_keep_fresh	Blir: nytt, ikke prøvd ennå
+rm_keep_hours	Blir: mange egne timer
+rm_keep_small	Blir: for lite til å hjelpe
+rm_on	PC-en din følger med på diskene sine.
+rm_off	PC-en din følger ikke med på diskene sine. Du kan slå det på i innstillingene der.
+rm_err_failed	Diskene kunne ikke leses. Loggen på PC-en sier hvorfor.
+rm_phone	PC-en din sender navnene på diskene, den ledige plassen og navn, størrelse, egne timer, sist spilt og sikkerhetskopi av lagringen for hvert spill. Ingen mapper, og denne telefonen lagrer ingenting av det. Spill avinstalleres bare ved PC-en, av Steam.
+dy_title	Spilldagbok
+dy_look	Regn ut de ekte timene på nytt
+dy_reading	Regner ut de ekte timene …
+dy_failed	Timene i biblioteket ditt er ikke her ennå. Last inn spillelisten på PC-en, og se så igjen.
+dy_off	Dagboken er slått av, ingenting noteres.
+dy_watch	På dette systemet sier ikke Steam hvilket spill som kjører, så ingen økter kan noteres. De ekte timene i biblioteket virker likevel.
+dy_now	Kjører nå: %1$s, siden %2$s (%3$s)
+dy_since	Dagboken begynte den %1$s.
+dy_empty	Ingenting spilt selv i denne tiden.
+dy_sum	Spilt selv: %1$s
+dy_days	dager med spilling: %1$s
+dy_most	lengste økt: %1$s
+dy_before	samme tid før: %1$s
+dy_library	Hele biblioteket ditt: Steam sier %1$s t, %2$s t av det er idlet, %3$s t er igjen som virkelig spilt.
+dy_unknown	Idling før %1$s er ikke kjent og teller som spilt.
+dy_sessions	Økter
+dy_longest	Lengste økt
+dy_last	Sist spilt
+dy_own	Ekte timer i alt
+dy_idled	Av det idlet
+dy_steam	Timer hos Steam
+dy_played	Spilt
+dy_period_today	I dag
+dy_period_week	7 dager
+dy_period_month	30 dager
+dy_period_year	Ett år
+dy_period_all	Alt
+dy_show_games	Spill
+dy_show_days	Dager
+dy_show_sessions	Økter
+dy_show_library	Ekte timer i biblioteket
+dy_phone	PC-en din sender når du spilte hvilket spill og hvor lenge, og timene i biblioteket ditt. Denne telefonen lagrer ingenting av det. Økter kan bare slettes på PC-en.
+tr_title	Troféskap
+tr_points	De sjeldneste prestasjonene i hele biblioteket ditt. Steam sier hvor mange prosent av alle spillere som har hver av dem. Jo sjeldnere, desto flere poeng: 1 poeng hvis alle har den, 100 poeng ved 1 %%, 1000 poeng fra 0,1 %% og nedover.
+tr_look	Spør Steam nå
+tr_reading	Steam spørres …
+tr_progress	Steam spørres: %1$s av %2$s spill
+tr_at	Per %1$s.
+tr_never	Steam er ikke spurt ennå.
+tr_sum	Prestasjoner: %1$s · poeng: %2$s · spill: %3$s · av disse på 100 %%: %4$s
+tr_first	opptil %1$s
+tr_step	%1$s til %2$s
+tr_left_out	Spill utelatt av valgene: %1$s
+tr_empty	Ingenting her ennå.
+tr_own	Bare spill uten hjelp fra dette programmet
+tr_own_hint	Utelater hvert spill der prestasjonsmodusen noen gang har kjørt eller som den har fullført, så langt dette programmet husker.
+tr_rare	Sjelden (opptil 5 %%)
+tr_rarest	Den sjeldneste
+tr_col_points	Poeng
+tr_show_rarest	Sjeldneste prestasjoner
+tr_show_games	Spill
+tr_show_news	Lagt til i det siste
+tr_err_nokey	Dette trenger Steam Web API-nøkkelen din (Innstillinger → Konto).
+tr_err_noid	Det er ikke kjent hvem sin Steam-konto dette er. Skriv inn SteamID64-en din (Innstillinger → Konto).
+tr_err_nogames	Biblioteket er ikke lastet inn ennå.
+tr_err_key	Steam godtar ikke Web API-nøkkelen.
+tr_err_net	Steam svarte ikke. Programmet prøver igjen senere.
+tr_err_limit	Steam har fått nok spørsmål inntil videre. Det kan fortsette om 15 minutter.
+tr_err_changed	Steam svarer, men sier ikke lenger hvor sjeldne prestasjonene er.
+tr_err_private	Steam viser ingen prestasjoner. Sett «Spilldetaljer» til Offentlig i personverninnstillingene på Steam.
+tr_phone	PC-en din spør Steam og sender listen. Denne telefonen lagrer ingenting av den.
+pl_title	Skambunken
+pl_look	Regn ut på nytt
+pl_reading	Bunken telles …
+pl_failed	Timene i biblioteket ditt er ikke her ennå. Last inn spillelisten på PC-en, og se så igjen.
+pl_empty	Bunken er tom. Enten er du ferdig, eller så teller du ikke ærlig.
+pl_sum	Spill i bunken: %1$s, tid igjen: %2$s
+pl_unknown	uten kjent tid: %1$s
+pl_pace	med %1$s t i uken tar det %2$s
+pl_never	i det nåværende tempoet ditt: aldri
+pl_trend	siden %1$s: %2$s spill
+pl_share	Ferdig: %1$s %%
+pl_no_times	Ingen gjennomspillingstider er kjent ennå. Skriv inn en gratis IGDB-nøkkel i innstillingene for biblioteket, eller høyreklikk på et spill for å skrive inn tiden.
+pl_order	Rekkefølge: %1$s. Den kan endres i innstillingene.
+pl_own	Egne timer
+pl_need	Gjennomspillingstid
+pl_left	Tid igjen
+pl_played	Sist virkelig spilt
+pl_mark	Sett tilstand …
+pl_date_lately	de siste 2 ukene
+pl_date_idled	ikke kjent, idlet siden
+pl_date_none	aldri, så vidt kjent
+pl_order_near	Lengst kommet først
+pl_order_short	Minst tid igjen først
+pl_order_old	Ventet lengst først
+pl_order_long	Mest tid igjen først
+pl_show_next	Hva som bør fullføres nå
+pl_show_all	Alle spill
+pl_state_new	Aldri rørt
+pl_state_going	Spiller nå
+pl_state_stalled	Blitt liggende
+pl_state_done	Fullført
+pl_state_full	Mestret
+pl_state_dropped	Gitt opp
+pl_state_endless	Slutter aldri
+pl_state_auto	Bestem automatisk
+pl_phone	PC-en din sender hvilke spill du aldri har rørt eller aldri ble ferdig med, og hvor lang tid de ville tatt. Denne telefonen lagrer ingenting av det.
+dn_title	Steam-nedlastinger
+dn_look	Se etter nå
+dn_failed	Steams nedlastingsfiler kunne ikke leses.
+dn_none	Alt er oppdatert, Steam har ingenting å laste ned.
+dn_open	Åpne: %1$s
+dn_of	%1$s av %2$s
+dn_left	fortsatt %1$s
+dn_off	Ingen holder øye med nedlastingene; det er slått av i innstillingene.
+dn_wait	Gjør plass for Steams nedlastinger
+dn_way_on	Idlingen gjør plass.
+dn_way_until	Senest kl. %1$s.
+dn_way_now	Gjør plass nå
+dn_way_stop	Fortsett å idle
+dn_held_now	Steam venter fordi noe kjører.
+dn_rule_yes	Steam får laste ned mens et spill kjører.
+dn_rule_no	Steam laster ikke ned mens et spill kjører. Du kan tillate det i Steam under Innstillinger, Nedlastinger.
+dn_rule_hours	Oppdateringer bare mellom %1$s og %2$s.
+dn_rule_limit	Begrenset til %1$s i Steam.
+dn_done_sum	Ferdig: %1$s · %2$s til sammen · den største: %3$s (%4$s)
+dn_done_none	Ingenting er blitt ferdig siden denne listen begynte.
+dn_state_running	Laster ned
+dn_state_unpacking	Installeres
+dn_state_held	Holdt tilbake: noe kjører
+dn_state_waiting	Venter
+dn_state_paused	På pause i Steam
+dn_planned	Planlagt av Steam til %1$s
+dn_install	Nytt
+dn_update	Oppdatering
+dn_phone	PC-en din sender navn og størrelser på det Steam laster ned og har lastet ned. Denne telefonen lagrer ingenting av det.
+go_title	Ikke lenger til salgs
+go_hint	Spill du har, som er forsvunnet fra Steams butikk. Du beholder dem og kan spille videre, men ingen andre kan kjøpe dem der lenger. Steam sier ikke når det skjedde, så datoen er dagen dette programmet oppdaget det.
+go_look	Spør Steam nå
+go_reading	Steam spørres …
+go_progress	Steam spørres: %1$s av %2$s spill
+go_at	Per %1$s.
+go_never	Steam er ikke spurt ennå.
+go_empty	Ingenting her ennå.
+go_sum	Ikke lenger til salgs: %1$s av %2$s spill.
+go_waiting	Mangler akkurat nå, et nytt blikk avgjør: %1$s.
+go_since	Siden
+go_before	før %1$s
+go_wish	på ønskelisten din
+go_show_all	Alle
+go_show_news	Nylig oppdaget
+go_state_unsold	Selges ikke lenger
+go_state_page	Butikksiden er borte
+go_state_region	Ikke i landet ditt
+go_state_back	Til salgs igjen
+go_err_nogames	Biblioteket er ikke lastet inn ennå.
+go_err_net	Steam svarte ikke. Programmet prøver igjen senere.
+go_err_limit	Steam har fått nok spørsmål inntil videre. Det kan fortsette om 15 minutter.
+go_err_changed	Steams butikk sier nesten ingenting om spillene dine akkurat nå, eller at de fleste er borte. Det er høyst sannsynlig en forbigående feil, så ingenting ble notert.
+go_phone	PC-en din spør Steam og sender listen. Denne telefonen lagrer ingenting av den.
+ad_title	DLC-er til spillene dine
+ad_hint	Viser hvilke DLC-er spillene dine mangler, hva de koster i dag, og hvilke som er på tilbud. Programmet kjøper aldri noe; det åpner bare butikksiden.
+ad_progress	Steam spørres: %1$s av %2$s spill og DLC-er
+ad_sum	Manglende DLC-er: %1$s i %2$s spill, %3$s av dem på tilbud.
+ad_sum_cost	Alle til sammen: %1$s.
+ad_sum_save	Alle til sammen: %1$s i stedet for %2$s.
+ad_unsure	Denne PC-en vet ikke hvilke DLC-er du eier, fordi Steams liste over lisenser mangler. Derfor nevner listen også noen du har.
+ad_show_all	Alle som mangler
+ad_show_sale	På tilbud
+ad_show_free	Gratis
+ad_show_news	Nye
+ad_show_games	Spill
+ad_state_free	gratis
+ad_state_soon	annonsert
+ad_state_off	kan ikke kjøpes
+ad_have	%1$s av %2$s
+ad_left	Mangler
+ad_err_changed	Steams butikk sier nesten ingenting om DLC-ene akkurat nå. Det er høyst sannsynlig en hikke, så den siste kjente listen blir stående.
+ln_title	Startalternativer
+ln_hint	Steams startalternativer for alle spillene dine i én liste, til å lese, endre og hente tilbake. De ligger bare på denne PC-en, så en ny PC begynner uten dem. Steam skriver selv den filen når det avsluttes, så en endring venter til Steam er lukket.
+ln_phone	Bare til å lese: startalternativer kan starte hvilket som helst program, så de endres bare på PC-en. Passord og nøkler i dem er sladdet, skjulte spill holdes utenfor.
+ln_look	Les på nytt
+ln_reading	Leser Steams fil …
+ln_at	Per %1$s.
+ln_never	Steams fil er ikke lest ennå.
+ln_empty	Ingen spill i denne listen.
+ln_sum	%1$s av %2$s spill har startalternativer
+ln_waits	Endringer som venter: %1$s. De skrives så snart Steam er lukket.
+ln_waits_hand	Endringer som venter: %1$s. Lukk Steam og trykk så på «Skriv nå».
+ln_will	blir til: %1$s
+ln_will_none	blir fjernet
+ln_show_set	Med startalternativer
+ln_show_planned	Venter
+ln_show_odd	Ser rart ut
+ln_hint_quote	et anførselstegn er åpent
+ln_hint_twice	et ord står der to ganger
+ln_hint_command	%%command%% mangler
+ln_hint_linux	virker bare på Linux
+ln_err_nosteam	Fant ikke Steam-mappen.
+ln_err_noaccount	Ingen har logget inn på Steam på denne PC-en ennå.
+ln_err_nofile	Steams fil med startalternativene finnes ikke eller kan ikke leses.
+ln_err_changed	Steams fil ser annerledes ut enn ventet. Den ble latt urørt.
+ln_err_write	Steams fil kunne ikke skrives. Den er uendret, endringen venter fortsatt.
+ln_err_running	Steam kjører fortsatt. Lukk det først, ellers ville det overskrevet endringen.
+pn_title	Spillertall
+pn_hint	Hvor mange i hele verden som spiller spillene dine i dette øyeblikket. Steam sier bare det nåværende tallet. Hva som er vanlig, og det høyeste tallet, kommer fra programmets egne notater, så de blir bedre for hver dag.
+pn_look	Spør Steam nå
+pn_reading	Steam spørres …
+pn_progress	Steam spørres: %1$s av %2$s spill
+pn_at	Per %1$s.
+pn_never	Steam er ikke spurt ennå.
+pn_empty	Ingenting her ennå.
+pn_sum	Spillere akkurat nå: %1$s i %2$s av spillene dine.
+pn_sum_empty	Spill uten en eneste sjel: %1$s.
+pn_sum_alone	Spill der PC-en din er hele fellesskapet: %1$s.
+pn_waiting	Langt fra det vanlige, et nytt blikk avgjør: %1$s.
+pn_usual	Vanlig
+pn_peak	Høyeste sett
+pn_show_all	Alle
+pn_show_news	Nylig oppdaget
+pn_state_crowd	Fullt hus
+pn_state_alive	Levende
+pn_state_tiny	Knapt noen
+pn_state_alone	Bare du
+pn_state_empty	Ingen
+pn_state_unknown	Steam teller det ikke
+pn_state_wake	Våkner
+pn_state_fall	Sovner
+pn_err_nogames	Biblioteket er ikke lastet inn ennå.
+pn_err_net	Steam svarte ikke. Programmet prøver igjen senere.
+pn_err_limit	Steam har fått nok spørsmål inntil videre. Det kan fortsette om 15 minutter.
+pn_err_changed	Steam svarte på en måte dette programmet ikke forstår. Det prøver igjen senere.
+pn_phone	PC-en din spør Steam og sender listen. Denne telefonen lagrer ingenting av den.
+cf_title	Spillagringer i Steam Cloud
+cf_hint	Mange spill har lagringene sine på Steams servere. Her ser du hvilke, hvor mange filer og hvor store, også for spill som ikke er installert. Programmet kan legge kopier av dem i en mappe på denne PC-en. Det bare leser: ingenting i skyen endres, slettes eller lastes opp.
+cf_sum	I skyen: %1$s spill, %2$s filer, %3$s. Med en oppdatert kopi: %4$s.
+cf_progress	Kopierer: %1$s av %2$s spill. %3$s
+cf_now	Kopier nye filer nå
+cf_these	Kopier filene til dette spillet
+cf_copy	Kopi
+cf_none	ingen ennå
+cf_new	%1$s, endret siden da
+cf_show_all	Alle spill
+cf_show_open	Uten oppdatert kopi
+cf_show_absent	Ikke installert
+cf_show_gone	Bare i kopiene mine
+cf_err_page	Steams side ser annerledes ut enn ventet. Ingenting ble endret.
+cf_err_failed	Noe gikk galt under kopieringen fra Steam Cloud. Loggen på PC-en har detaljene.
+cf_phone	Telefoner ser spillene med antall og størrelse på filene, aldri filnavn eller innhold. Kopiene går alltid til PC-en. Skjulte spill holdes utenfor.
+jo_title	Spillnotater
+jo_hint	Skriv ned hvor du sluttet, vurder spillet og si om du er ferdig med det. Notatene blir liggende i programmets mappe og sendes aldri til Steam.
+jo_empty	Ingen notater ennå. Velg «Alle», finn et spill og skriv det første.
+jo_sum	Spill med notat: %1$s
+jo_sum_rated	vurdert: %1$s, i snitt %2$s
+jo_show_noted	Med notat
+jo_show_pinned	Festet
+jo_show_rated	Vurdert
+jo_show_open	Ferdig, ikke vurdert ennå
+jo_text	Hvor sluttet du? Hva vil du gjøre neste gang?
+jo_no_rating	Ingen vurdering
+jo_pin	Fest øverst
+jo_date	Sett inn dato
+jo_clear	Slett notat og vurdering
+jo_letters	%1$s av %2$s tegn
+jo_show_all	Alle
+jo_note	Notat
+jo_rating	Vurdering
+jo_at	Endret
+jo_state	Tilstand
+jo_auto	Bestem automatisk
+jo_phone	Notatene dine er på PC-en din. Denne telefonen viser dem og lagrer ingen av dem.
+jo_failed	PC-en lagret ikke dette. Teksten din er fortsatt her: kopier den før du åpner notatet igjen.
+jo_demo_1	Stoppet ved broen med de to vaktene. Neste: finn nøkkelen i kjelleren.
+jo_demo_2	Lagre før sjefen. Jeg mener det.
+jo_demo_3	Ferdig. Slutten gir ingen mening, geitene var fantastiske.
+os_title	Spill fra andre butikker
+os_hint	Viser hva du eier hos Epic, GOG, Amazon og andre, og hva av det du også har på Steam eller fortsatt vil kjøpe der. Det leser bare filene til launcherne på denne PC-en: ingen innlogging, ikke noe internett, og ingenting endres der.
+os_look	Les på nytt nå
+os_reading	Filene til launcherne leses …
+os_at	Per %1$s.
+os_never	Ingenting er lest ennå.
+os_failed	Lesingen mislyktes. Den gamle listen blir.
+os_empty	Ingenting her ennå.
+os_sum	%1$s spill fra andre butikker, %2$s av dem også på Steam, %3$s på Steam-ønskelisten din.
+os_library	i biblioteket ditt
+os_wish	på ønskelisten din
+os_maybe	sannsynligvis %1$s
+os_here	Installert
+os_show_all	Alle
+os_show_steam	Også på Steam
+os_show_wish	På Steam-ønskelisten
+os_show_only	Bare i andre butikker
+os_show_twice	I flere andre butikker
+os_show_here	Installert
+os_state_ok	%1$s spill
+os_state_missing	ikke funnet på denne PC-en
+os_state_broken	kan ikke leses akkurat nå, %1$s spill fra forrige gang
+os_phone	PC-en din leser filene og sender listen. Denne telefonen lagrer ingenting av den.
+cp_title	Programmer til spillene dine
+cp_hint	Opptak, talechat, en modbehandler: disse programmene starter når du virkelig spiller et spill, og lukkes igjen når du er ferdig. Spill som bare idles, teller ikke. Bare det som ble startet herfra, blir noen gang lukket.
+cp_no_watch	På dette systemet sier ikke Steam hvilket spill som kjører, så ingenting starter av seg selv. Du kan fortsatt starte programmene for hånd.
+cp_paused	Slått av i innstillingene: ingenting starter av seg selv.
+cp_more	og %1$s til
+cp_games_but	Alle spill unntatt %1$s
+cp_games_none	Ingen spill valgt ennå
+cp_after	%1$s s senere
+cp_state_running	kjører
+cp_state_ready	klar
+cp_state_off	av
+cp_when_start	Sammen med spillet
+cp_when_stop	Etter spillet
+cp_end_leave	La det være åpent
+cp_end_close	Lukk det høflig
+cp_end_force	Lukk det, med makt om nødvendig
+cp_what_started	startet
+cp_what_there	kjørte allerede
+cp_what_closed	lukket
+cp_what_forced	lukket med makt
+cp_what_stays	ville ikke lukke seg
+cp_what_missing	filen eller mappen ble ikke funnet
+cp_what_denied	systemet tillater det ikke
+cp_what_admin	krever administratorrettigheter
+cp_what_args	startalternativene har et anførselstegn som aldri lukkes
+cp_what_broken	startet ikke
+cp_games_all	Alle spill
+cp_past	Historikk
+cp_state_waiting	venter
+cp_state_failed	startet ikke
+cp_empty	Ingen programmer ennå. De legges til på PC-en, i «Programmer til spillene dine».
+cp_phone	Filer og mapper blir på PC-en din. Denne telefonen kan slå et program på eller av, men den kan ikke starte et.
+mo_title	Workshop-modder
+mo_hint	Hvilke av moddene dine som har en oppdatering, og hvilke som er forsvunnet fra Workshop. Når en modd forsvinner der, sletter Steam den før eller siden fra denne PC-en også. Programmet kan legge kopier av moddene dine i en mappe før det. Det kopierer bare det Steam allerede har lastet ned, og endrer ingenting i Steams mapper.
+mo_sum	På denne PC-en: %1$s modder til %2$s spill, %3$s. Forsvunnet fra Workshop: %4$s. Med en oppdatert kopi: %5$s.
+mo_progress	Kopierer: %1$s av %2$s modder. %3$s
+mo_now	Kopier nye modder nå
+mo_this	Kopier denne modden
+mo_web	Workshop-side
+mo_none	Ingen modder fra Workshop på denne PC-en. Noen eldre spill har sine i en egen mappe, og dem ser ikke programmet.
+mo_show_all	Alle modder
+mo_show_gone	Forsvunnet
+mo_show_waits	Oppdateringen er ikke her ennå
+mo_show_fresh	Nylig oppdatert
+mo_show_since	Endret siden du sist spilte
+mo_show_left	Bare i kopiene mine
+mo_state_gone	forsvunnet
+mo_state_unsure	finnes ikke akkurat nå
+mo_state_lost	forsvunnet, også fra denne PC-en
+mo_state_waits	oppdatering der, ikke her ennå
+mo_state_fresh	nylig oppdatert
+mo_state_unknown	ikke spurt ennå
+mo_state_ok	oppdatert
+mo_state_left	abonnerer ikke lenger
+mo_err_page	Svaret fra Steam ser annerledes ut enn ventet. Ingenting ble endret.
+mo_err_doubt	Steam sier at alle moddene dine er forsvunnet på én gang. Det er mest sannsynlig et hikk, så listen ble stående som den var.
+mo_err_nosteam	Fant ikke Steam-mappen.
+mo_err_failed	Noe gikk galt da moddene ble kopiert. Detaljene står i loggen på PC-en.
+mo_phone	Telefoner ser moddene med tilstand og størrelse, aldri en mappe på denne PC-en. Kopier havner alltid på PC-en. Skjulte spill forblir skjult.
+road_title	Telefonfjernkontroll på farten (uten VPN)
+road_hint	Hjemme snakker appen direkte med PC-en. På farten bruker den postkassen i din egen Cloudflare-konto; bare denne telefonen og PC-en kan lese det som går gjennom den.
+road_auto	Velg av seg selv (anbefales)
+road_home	Bare direkte (hjemmenettverk eller VPN)
+road_only	Bare gjennom postkassen
+road_none	Ikke satt opp på PC-en ennå: Innstillinger → «Hjemme og på farten».
+road_ready	Denne telefonen kjenner veien og kan forlate huset.
+road_direct	Koblet til direkte.
+road_relay	Koblet til gjennom postkassen din.
+road_offline	Postkassen svarer, men ikke PC-en. Den er slått av eller har ikke internett.
+road_key	PC-en har en ny tilkoblingskode. Åpne appen én gang hjemme, eller koble til PC-en på nytt.
+road_limit	Den gratis dagsgrensen for postkassen din er brukt opp. Den begynner på nytt ved midnatt UTC.
+road_gone	Postkassen er borte eller ble satt opp på nytt. Åpne appen én gang hjemme, så kjenner den den nye. Eller skann QR-koden «Hjemme og på farten» på PC-en.
+ng_title	Spillkveld
+ng_hint	Kryss av for hvem som spiller i kveld, så viser listen hva alle har. Appen ser bare det Steam viser til alle, og den spør butikken om spill, aldri om personer.
+ng_who	Hvem spiller?
+ng_groups	Lagrede grupper
+ng_save	Lagre gruppe
+ng_save_name	Navn på gruppen
+ng_forget	Slett gruppe
+ng_find	Finn en venn
+ng_pick_one	Kryss av for minst én venn.
+ng_full	Mer enn %s venner på én gang går ikke.
+ng_unknown	Steam viser ikke spillene til %s. De telles ikke med her, for appen ville bare ha gjettet.
+ng_kind	Hva det kan
+ng_show	Hvem som har det
+ng_played	Spilt så langt
+ng_sort	Rekkefølge
+ng_no_max	Steam sier ikke hvor mange det er plass til i et spill. En titt på butikksiden forteller det før dere alle har installert det.
+ng_state_all	Alle har det
+ng_state_share	Ett eksemplar er nok
+ng_lacks	Mangler: %s
+ng_free_game	gratis
+ng_sum	Alle har det: %1$s. Ett eksemplar er nok: %2$s. Noen mangler det: %3$s.
+ng_left	Utelatt på grunn av grensen i innstillingene: %s spill.
+ng_reading_store	Spør butikken om spill: %1$s av %2$s …
+ng_reading_prices	Spør butikken om priser: %1$s av %2$s …
+ng_draw	Trekk et spill
+ng_drawn	I kveld: %s.
+ng_copy	Kopier som tekst
+ng_copied	Listen ligger på utklippstavlen. Lim den inn i chatten din.
+ng_phone	PC-en din leser dette fra Steam, som viser det til alle. Denne telefonen lagrer ingenting av det, bare lagrede grupper blir værende, og de ligger på PC-en.
+ng_col_hours	Timer sammen
+ng_col_reviews	Anmeldelser
+ng_kind_any	Alle flerspillerspill
+ng_kind_online	På nettet
+ng_kind_coop	Sammen (samarbeid)
+ng_kind_versus	Mot hverandre
+ng_kind_couch	På én sofa
+ng_kind_lan	I et lokalt nettverk
+ng_show_any	Alt som virker
+ng_show_all	Alle har det
+ng_show_share	Ett eksemplar er nok
+ng_show_buy	Noen mangler det
+ng_played_any	Nye og kjente
+ng_played_new	Nytt for alle
+ng_played_known	Alle kjenner det
+ng_sort_played	Flest timer sammen
+ng_sort_fresh	Knapt spilte først
+ng_sort_liked	Beste anmeldelser først
+ng_sort_name	Etter navn
+ng_sort_price	Billigst først
+ng_me	meg
+dialect	Dialekt
+dialects	Dialekter
+dialects_hint	Litt moro ved siden av. Programmet foreslår dem aldri av seg selv.

@@ -8,6 +8,11 @@ Det, der angår pc-appen og telefonappen sammen, står her **én gang**, det nye
 - 📱 [Telefonapp](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – det andet pc-program, afsluttet med v2.2.8
 
+## [3.9.7] – 2027-01-02
+
+### Tilføjet – Nyt sprog: bokmål
+- **Komplet fra første dag:** pc-appen, begge installationsprogrammer, begge telefonapps med deres stemmekommandoer, browserudvidelsen, plugins, forsiden, wikien og alle gamle ændringslogge. Dermed er der 34 sprog.
+
 ## [3.9.6] – 2027-01-02
 
 ### Tilføjet – Nyt sprog: finsk

@@ -8,6 +8,11 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [3.9.7] – 2027-01-02
+
+### Neu – Neue Sprache: Norwegisch (Bokmål)
+- **Vom ersten Tag an komplett:** Desktop-App, beide Setups, beide Handy-Apps samt Sprachbefehlen, Browser-Erweiterung, Plugins, Startseite, Wiki und jedes alte Änderungsprotokoll. Damit sind es 34 Sprachen.
+
 ## [3.9.6] – 2027-01-02
 
 ### Neu – Neue Sprache: Finnisch

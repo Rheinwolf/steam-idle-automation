@@ -51,6 +51,7 @@
 		<string>bg</string>
 		<string>da</string>
 		<string>fi</string>
+		<string>nb</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

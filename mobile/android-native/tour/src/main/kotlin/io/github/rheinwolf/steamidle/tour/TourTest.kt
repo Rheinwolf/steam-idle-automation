@@ -222,8 +222,8 @@ class TourTest {
         see(By.text("Search the change log"), 30_000)
         // The field is there before the list: without waiting, the first swipe could push a short newest entry off the top (v2.7.8)
         see(By.text(Pattern.compile("v\\d+\\.\\d+\\.\\d+")), 30_000); Thread.sleep(1000)
-        // the newest entries are open, the others open with a tap on their head
-        for (i in 0..60) {
+        // the newest entries are open, the others open with a tap on their head; every version makes the list longer, so there is room for many swipes
+        for (i in 0..250) {
             if (phone.findObject(By.text("Downgrade to v$version …"))?.let { it.visibleCenter.y < phone.displayHeight * 8 / 10 } == true) break
             val head = phone.findObject(By.text("v$version"))
             if (head != null && head.visibleCenter.y < phone.displayHeight * 6 / 10 && phone.wait(Until.findObject(By.text("Downgrade to v$version …")), 500) == null && !opened) { opened = true; Thread.sleep(1000); press(By.text("v$version")); Thread.sleep(1000); continue }

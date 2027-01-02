@@ -1817,6 +1817,56 @@ Mitä tietokoneen pitäisi tehdä?
 En ymmärtänyt: ”{0}”.
 Komento sovellukselle {0}
 """,
+    "nb": """
+Talekommando
+Si hva PC-en skal gjøre
+For eksempel
+Start {0}
+Stopp {0}
+Stopp alt
+Start spilletid
+12 spill samtidig
+Vis {0}
+Hvor lenge igjen?
+Snakk
+Snakk igjen
+Eller skriv det
+Hørt
+Jeg lytter …
+Spill samtidig: {0}
+Vis {0}
+Det forstod jeg ikke.
+Eller mente du
+Kjører allerede.
+Kjører ikke akkurat nå.
+Dette spillet er utelukket. Det starter ikke før du tillater det igjen på PC-en.
+Gjør det
+Kjøres om {0} s
+Denne telefonen har ikke talegjenkjenning. Du kan skrive kommandoen i stedet.
+Jeg hørte ingenting. Prøv igjen.
+Appen får ikke bruke mikrofonen eller talegjenkjenningen. Du kan tillate begge i innstillingene på iPhonen, eller skrive kommandoen.
+Mikrofonknapp på oversikten
+Før en kommando kjøres
+Spør alltid
+Vent 3 sekunder, kjør så
+Spør bare ved tvil
+Opplåsing av prestasjoner spør alltid, fordi det ikke kan angres.
+Lytt med en gang når siden åpnes
+Språket du snakker
+Som appen
+Gjenkjenn på telefonen hvis mulig
+Da blir stemmen din på telefonen. Den forstår kanskje litt mindre, og språket må lastes ned der.
+Talegjenkjenningen på telefonen din er den som lytter. Denne appen har ikke tilgang til mikrofonen: den får bare teksten og sender den til PC-en din.
+Apples talegjenkjenning gjør stemmen din om til tekst, på iPhonen eller hos Apple. Denne appen tar ikke vare på noe opptak og sender bare teksten til PC-en din.
+Appen lytter mens du sier en kommando til PC-en din. Den tar ikke vare på noe opptak.
+Den talte kommandoen din blir til tekst, så PC-en din kan forstå den.
+Talekommando
+Si eller skriv hva PC-en skal gjøre, for eksempel «Start Portal 2». Den spør før kommandoen kjøres.
+Kommando
+Hva skal PC-en gjøre?
+Jeg forstod ikke «{0}».
+Kommando til {0}
+""",
 }
 
 

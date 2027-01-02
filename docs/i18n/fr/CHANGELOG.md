@@ -8,6 +8,11 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [3.9.7] – 2027-01-02
+
+### Nouveau – Nouvelle langue : norvégien bokmål
+- **Complète dès le premier jour :** l’application de bureau, les deux installateurs, les deux applis mobiles avec leurs commandes vocales, l’extension de navigateur, les plugins, la page d’accueil, le wiki et chaque ancien journal des modifications. Cela fait 34 langues.
+
 ## [3.9.6] – 2027-01-02
 
 ### Nouveau – Nouvelle langue : finnois

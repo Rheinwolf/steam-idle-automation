@@ -25,9 +25,9 @@ Worker in ra `STATUS starting|achievements|running|finished|stopped|error`; mã 
 
 ## Quy tắc của dự án
 
-- Mọi thứ bằng **tiếng Anh**, cộng thêm 32 bản dịch: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Mọi thứ bằng **tiếng Anh**, cộng thêm 33 bản dịch: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Một số phiên bản chung trong `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Không bao giờ có phần hai chữ số (không có 2.10.0); việc nhỏ = tăng số cuối.
-- Mỗi phiên bản: các mục trong `CHANGELOG.md`, `CHANGELOG-Python.md` (và `CHANGELOG-Mobile.md` nếu ứng dụng điện thoại thay đổi) cùng 32 bản dịch của chúng.
+- Mỗi phiên bản: các mục trong `CHANGELOG.md`, `CHANGELOG-Python.md` (và `CHANGELOG-Mobile.md` nếu ứng dụng điện thoại thay đổi) cùng 33 bản dịch của chúng.
 - Kho mã dùng **SHA-256 object ID**: `actions/checkout` không hoạt động, các workflow dùng `git init --object-format=sha256`.
 - Chỉ lưu tệp dữ liệu qua **safe_store** (`src/steam_idle/safe_store.py`): tệp tạm duy nhất, kiểm tra, `.bak`, khóa và hợp nhất khi nhiều chương trình cùng lưu (cửa sổ, chế độ máy chủ). Dữ liệu kiểm thử dùng chung: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki nằm trong **`docs/wiki/`** của kho mã. Workflow `wiki.yml` chép nó s
 
 - Các trang tiếng Anh: `docs/wiki/<Page>.md`
 - Bản dịch: `docs/wiki/<lang>-<Page>.md` (tên trang wiki phải là duy nhất)
-- Mỗi thay đổi về tính năng hay cài đặt → cập nhật trang tiếng Anh **và** 32 bản dịch trong cùng một pull request.
-- `tests/test_wiki.py` kiểm tra rằng mọi trang đều có bằng cả 33 ngôn ngữ và các liên kết wiki trỏ tới trang có thật.
+- Mỗi thay đổi về tính năng hay cài đặt → cập nhật trang tiếng Anh **và** 33 bản dịch trong cùng một pull request.
+- `tests/test_wiki.py` kiểm tra rằng mọi trang đều có bằng cả 34 ngôn ngữ và các liên kết wiki trỏ tới trang có thật.

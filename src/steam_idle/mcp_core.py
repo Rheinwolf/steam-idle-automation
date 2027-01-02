@@ -46,7 +46,7 @@ MAX_PAGE_LIMIT = 1000     # highest value the user may set
 MAX_DOC_CHARS = 40_000    # a help page longer than this is cut
 # Languages the help pages are translated into. A language that only has its texts in languages/ gets them in English.
 WIKI_LANGS = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi", "id",
-             "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el", "bg", "da", "fi")
+             "vi", "th", "bn", "ur", "es-419", "pt-PT", "ms", "cs", "hu", "ro", "sv", "el", "bg", "da", "fi", "nb")
 
 # For a Claude (or any other AI) that has never heard of the program: what it is, can do and must not do.
 ABOUT = """# Steam Idle Automation
@@ -59,7 +59,7 @@ Steam Idle Automation (short: SIA, as in the commands /sia-reload and /sia-bar) 
 - Free Packages: finds free Steam packages by filters and adds them to the account slowly, because Steam limits how many are allowed per hour.
 
 ## What else it has
-Time-left estimates, schedules, filters and rules for large libraries, savegame backups, a remote for the phone, an optional start with the PC, an interface in 33 languages.
+Time-left estimates, schedules, filters and rules for large libraries, savegame backups, a remote for the phone, an optional start with the PC, an interface in 34 languages.
 
 ## What an AI can do here
 - Always, read-only: see the status with time left, search the lists (thousands of games), statistics, find a game, read the log, read the manual (get_help).
@@ -76,7 +76,7 @@ INSTRUCTIONS = (
     "packages. SIA is its short name; use the full name when you talk about it. Use get_status first. "
     "search_games and library_stats read the big lists (thousands of games) with filters, so you never "
     "need to page through everything yourself. get_help explains how the program works (wiki pages, "
-    "33 languages). Commands (start_mode, stop_mode, reload_library, set_playtime_slots, toggle_game) only "
+    "34 languages). Commands (start_mode, stop_mode, reload_library, set_playtime_slots, toggle_game) only "
     "work when the user allowed control in the program (Settings -> AI assistants). Never start "
     "achievements without asking the user in this conversation first: unlocked achievements cannot be "
     "undone easily. Answer in the user's language."
@@ -245,7 +245,7 @@ TOOLS: list[dict] = [
         "inputSchema": {"type": "object",
                         "properties": {"topic": {"type": "string"},
                                        "language": {"type": "string", "description": "en (default), de, fr, es, it, "
-                                                    "pt-BR, nl, pl, ru, uk, tr, ja, zh-CN, zh-TW, ko, ar, hi, id, vi, th, bn, ur, es-419, pt-PT, ms, cs, hu, ro, sv, el, bg, da, fi"}},
+                                                    "pt-BR, nl, pl, ru, uk, tr, ja, zh-CN, zh-TW, ko, ar, hi, id, vi, th, bn, ur, es-419, pt-PT, ms, cs, hu, ro, sv, el, bg, da, fi, nb"}},
                         "additionalProperties": False},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },

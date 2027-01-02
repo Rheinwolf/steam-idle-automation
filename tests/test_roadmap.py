@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGLISH = ROOT / "docs" / "ROADMAP.md"
-LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi".split()
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb".split()
 LATER = sorted(p.parent.name for p in (ROOT / "docs" / "i18n").glob("*/ROADMAP.md") if p.parent.name not in LANGS)
 ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
 

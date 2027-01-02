@@ -4,6 +4,10 @@
 
 Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.7] – 2027-01-02
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [3.9.6] – 2027-01-02
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -25,9 +25,9 @@ Apuprosessi tulostaa `STATUS starting|achievements|running|finished|stopped|erro
 
 ## Projektin säännöt
 
-- Kaikki **englanniksi** ja lisäksi 32 käännöstä: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi`.
+- Kaikki **englanniksi** ja lisäksi 33 käännöstä: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb`.
 - Yksi yhteinen versionumero tiedostoissa `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Ei koskaan kaksinumeroisia osia (ei 2.10.0); pienet asiat = patch-askel.
-- Jokainen versio: merkinnät tiedostoihin `CHANGELOG.md`, `CHANGELOG-Python.md` (ja `CHANGELOG-Mobile.md`, jos puhelinsovellus muuttui) sekä niiden 32 käännökseen.
+- Jokainen versio: merkinnät tiedostoihin `CHANGELOG.md`, `CHANGELOG-Python.md` (ja `CHANGELOG-Mobile.md`, jos puhelinsovellus muuttui) sekä niiden 33 käännökseen.
 - Tietovarasto käyttää **SHA-256-objektitunnisteita**: `actions/checkout` ei toimi, työnkulut käyttävät komentoa `git init --object-format=sha256`.
 - Tallenna datatiedostot vain **safe_store**-moduulin kautta (`src/steam_idle/safe_store.py`): yksilöllinen väliaikaistiedosto, tarkistus, `.bak`, lukitus ja yhdistäminen, kun useampi ohjelma tallentaa (ikkuna, palvelintila). Yhteinen testidata: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki on tietovaraston kansiossa **`docs/wiki/`**. Työnkulku `wiki.yml` kopioi s
 
 - Englanninkieliset sivut: `docs/wiki/<Page>.md`
 - Käännökset: `docs/wiki/<lang>-<Page>.md` (wikisivujen nimien on oltava yksilöllisiä)
-- Jokainen muutos toimintoon tai asetukseen → päivitä englanninkielinen sivu **ja** 32 käännöstä samassa pull requestissa.
-- `tests/test_wiki.py` tarkistaa, että jokainen sivu on olemassa kaikilla 33 kielellä ja että wikilinkit osoittavat olemassa oleville sivuille.
+- Jokainen muutos toimintoon tai asetukseen → päivitä englanninkielinen sivu **ja** 33 käännöstä samassa pull requestissa.
+- `tests/test_wiki.py` tarkistaa, että jokainen sivu on olemassa kaikilla 34 kielellä ja että wikilinkit osoittavat olemassa oleville sivuille.
