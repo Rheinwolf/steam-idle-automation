@@ -8,6 +8,12 @@ Ce qui concerne à la fois l’application de bureau et l’application mobile f
 - 📱 [Application mobile](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – second programme de bureau, arrêté avec la v2.2.8
 
+## [4.0.8] – 2027-01-02
+
+### Nouveau – Nouvelle langue : croate
+- **Complète dès le premier jour :** l’application de bureau, les deux installateurs, les deux applis mobiles avec leurs commandes vocales, l’extension de navigateur, les plugins, la page d’accueil, le wiki et chaque ancien journal des modifications. Cela fait 35 langues.
+- **Steam ne la parle pas :** les textes qui viennent directement de Steam restent en anglais avec cette langue.
+
 ## [4.0.7] – 2027-01-02
 
 ### Nouveau – Steam Ladder : une option pour les mécènes, et le classement complet

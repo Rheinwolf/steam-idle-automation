@@ -8,6 +8,12 @@ Những gì liên quan đến cả ứng dụng máy tính lẫn ứng dụng đ
 - 📱 [Ứng dụng điện thoại](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – chương trình máy tính thứ hai, kết thúc với v2.2.8
 
+## [4.0.8] – 2027-01-02
+
+### Đã thêm – Ngôn ngữ mới: Tiếng Croatia
+- **Đầy đủ ngay từ ngày đầu:** ứng dụng máy tính, cả hai bộ cài đặt, cả hai ứng dụng điện thoại cùng lệnh thoại, tiện ích trình duyệt, các plugin, trang chủ, wiki và mọi nhật ký thay đổi cũ. Giờ đã có 35 ngôn ngữ.
+- **Steam không có ngôn ngữ này:** văn bản lấy trực tiếp từ Steam vẫn là tiếng Anh.
+
 ## [4.0.7] – 2027-01-02
 
 ### Đã thêm – Steam Ladder: công tắc cho người ủng hộ và toàn bộ bảng xếp hạng

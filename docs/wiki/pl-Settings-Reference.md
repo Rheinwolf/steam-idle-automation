@@ -9,7 +9,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 |---|---|---|
 | `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
 | `steam_id` | auto | twój 17-cyfrowy SteamID64 |
-| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb`; działa po ponownym uruchomieniu (1.4.0) |
+| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr`; działa po ponownym uruchomieniu (1.4.0) |
 | `language_autofetch` | wł. | Automatycznie pobieraj brakujące języki. Wybrany język, język nieaktualny po aktualizacji oraz język telefonu, który o niego prosi. Wyłączone: tylko gdy tak powiesz. (3.6.0) |
 | `setup_show` | `first` | Pokazuj asystenta konfiguracji: `first` (Tylko za pierwszym razem), `always` (Przy każdym uruchomieniu), `never` (Nigdy). Przechodzi krok po kroku przez najważniejsze ustawienia. Nigdy nie otwiera się sam po starcie z komputerem ani po aktualizacji. (2.9.1) |
 | `steam_path` | auto | folder Steam |

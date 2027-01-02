@@ -42,8 +42,8 @@ test('the line goes on through closing and updating the program', async ($, on) 
   expect(await text('desktop')).toContain('geladen und läuft')
 })
 
-test('all 34 languages and the dialects have every word', () => {
-  expect(Object.keys(WORDS).length).toBe(34 + Object.keys(DIALECT_OF).length)
+test('all 35 languages and the dialects have every word', () => {
+  expect(Object.keys(WORDS).length).toBe(35 + Object.keys(DIALECT_OF).length)
   for (const words of Object.values(WORDS)) {
     for (const word of Object.values(words)) expect(word.length > 0).toBe(true)
     expect(words.now).toContain('{n}')

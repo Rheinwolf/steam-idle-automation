@@ -41,7 +41,7 @@ Nettsteder i skyen (chatgpt.com, gemini.google.com) kan ikke nå PC-en din direk
 
 ## Hva KI-en kan gjøre
 
-**Alltid (bare lesing):** status for alle tre modusene med gjenværende tid · søk i de store listene (tusenvis av spill) etter navn, tilstand, fremdrift, timer eller åpne prestasjoner · statistikk for en liste · finn ett spill overalt · loggen (hemmeligheter filtrert bort) · hendelser (kjøring ferdig, mål nådd, pakker lagt til) · denne håndboken på 34 språk.
+**Alltid (bare lesing):** status for alle tre modusene med gjenværende tid · søk i de store listene (tusenvis av spill) etter navn, tilstand, fremdrift, timer eller åpne prestasjoner · statistikk for en liste · finn ett spill overalt · loggen (hemmeligheter filtrert bort) · hendelser (kjøring ferdig, mål nådd, pakker lagt til) · denne håndboken på 35 språk.
 
 **Bare med *Tillat styring*:** start/stopp Spilletid, Prestasjoner og Gratispakker · last inn biblioteket på nytt · spill samtidig · start/stopp ett spill. Prestasjoner trenger i tillegg et *ja* fra deg i chatten: KI-en må spørre først.
 

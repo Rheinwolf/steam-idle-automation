@@ -3690,6 +3690,105 @@ Det du får etter gebyrer
 Det kjøperen betaler
 Skilt først fra dette beløpet
 Dialekter""",
+    "hr": """Na Steamovim stranicama prikazuje što Steam Idle Automation na tvojem računalu zna o igri te je pokreće ili zaustavlja.
+Radi
+Čeka
+Cilj dosegnut
+Izuzeto
+Sati
+Postignuća
+Pokreni
+Zaustavi
+Na tvojem besplatnom popisu, još nije dodano
+Dodano preko tvojeg besplatnog popisa
+Još nije povezano. Klikni ikonu proširenja na vrhu preglednika.
+Program ne odgovara. Je li otvoren i je li proširenje preglednika uključeno u njegovim postavkama?
+Ključ je pogrešan. Ponovno kopiraj kod za povezivanje iz programa.
+Previše pogrešnih ključeva. Pričekaj minutu.
+Program proširenju dopušta samo gledanje. To možeš promijeniti u njegovim postavkama.
+Ova je igra u programu izuzeta.
+Program nema ovu igru u svojoj biblioteci.
+To nije uspjelo. Zapisnik programa kaže više.
+To nije kod za povezivanje. Izgleda kao 8767:siab_…
+Preglednik nije dopustio vezu. Ponovno pritisni „Poveži” i pristani.
+Kod za povezivanje
+U programu: Postavke, „Proširenje preglednika”, „Kopiraj”.
+Poveži
+Prekini vezu
+Povezano s verzijom $1
+Vrijeme igranja
+Pokreni sve
+Zaustavi sve
+Sada radi
+Ništa ne radi.
+Gotovo za
+Ponovno učitaj biblioteku
+Postavke
+Gdje
+Na stranicama igara u trgovini
+Na stranicama zajednice i kolekcionarskih kartica
+Mali znakovi na slikama u popisima i u pretrazi
+Što se prikazuje
+Traka napretka
+Gumb za pokretanje i zaustavljanje
+Je li igra na besplatnom popisu
+Napredno
+Mjesto okvira
+Na stranici
+Donji desni kut
+Donji lijevi kut
+Sakrij okvir kad je cilj dosegnut
+Pitaj prije zaustavljanja
+Pitaj program svakih … sekundi
+Broj na ikoni
+Igre koje rade
+Još otvorene igre
+Ništa
+Znakovi u popisima za
+Sve igre
+Igre koje nisu gotove
+Stvarno zaustaviti?
+Pauzirano
+Spremljeno
+Cijena
+Najniža cijena
+Najniža cijena viđena ovdje od $1
+Upravo sada po najnižoj cijeni
+$1 iznad najniže cijene
+Cijena i najniža cijena u trgovini
+Cijene i za igre koje već imaš
+Istakni do … % iznad najniže cijene
+Na tržištu
+Dobivaš nakon naknada
+Imaš
+Zadnjih 30 dana
+Zadnja godina
+Raspon u zadnjoj godini
+Prodano u 24 sata
+Predmeti u tvojem inventaru
+Vrijednost nakon naknada
+Predmeti bez cijene
+Program čita kartice …
+Steam želi stanku. Nastavlja se za $1 min.
+Steam želi stanku. Pokušaj ponovno za nekoliko minuta.
+Program nije prijavljen na Steamovu web-stranicu.
+Steam za ovu igru ne navodi značku s karticama.
+Dohvati cijene kartica
+Nedostaje do razine $1
+ništa, imaš svaku karticu
+Nedostaje sve do razine $1
+Kartice koje trenutačno nitko ne prodaje
+Kartice koje nedostaju
+Otvori Steamovu stranicu za kupnju
+Tržišna vrijednost predmeta čija je stranica otvorena
+Mali znakovi s vrijednošću na predmetima na tržištu i u inventaru
+Vrijednost tvojeg inventara na stranici inventara
+Cijena kartica koje nedostaju na stranicama znački
+Iznos na znakovima
+Što dobivaš nakon naknada
+Što plaća kupac
+Znakovi tek od ovog iznosa
+Dijalekti""",
 }
 
 

@@ -697,6 +697,7 @@
       "da": "🎮 Snydekoder og klartekst",
       "fi": "🎮 Huijaukset ja selkokieli",
       "nb": "🎮 Juks og klartekst",
+      "hr": "🎮 Varanja i običan tekst",
       "bar": "🎮 Cheats & Klartext",
       "nds": "🎮 Cheats & Klortext",
       "gsw": "🎮 Cheats & Klartext"
@@ -736,6 +737,7 @@
       "da": "Værdier i gemte spil og snydekoder",
       "fi": "Pelitallennusten arvot ja huijaukset",
       "nb": "Verdier i spillagringer og juks",
+      "hr": "Vrijednosti spremljene igre i varanja",
       "bar": "Spuistand-Werte und Cheats",
       "nds": "Speelstand-Weerten un Cheats",
       "gsw": "Spielstand-Wärt und Cheats"
@@ -775,6 +777,7 @@
       "da": "Ændr gemte spil med almindelige ord, og slå de snydekoder op, spillet selv har. Kun offline singleplayer-spil.",
       "fi": "Muuta pelitallennuksia selkokielellä ja katso pelin omat huijauskoodit. Vain offline-yksinpelit.",
       "nb": "Endre spillagringer i klartekst og slå opp juksene spillet selv har. Bare spill for én spiller uten nett.",
+      "hr": "Mijenjaj spremljene igre običnim riječima i potraži varanja koja igra sama ima. Samo za igre za jednog igrača bez mreže.",
       "bar": "Spuiständ in Klartext ändern und nochschaugn, wejche Cheats des Spui selba eibaut hod. Bloß fia Offline-Einzelspieler-Spui.",
       "nds": "Speelstänn in Klortext ännern un nakieken, wölk Cheats dat Speel sülvst inboot hett. Blots för Offline-Enkeltspeler-Spelen.",
       "gsw": "Spielständ i Klartext ändere und naaluege, welli Cheats s Spiel sälber iibaut hät. Nume für Offline-Einzelspiler-Spiel."
@@ -814,6 +817,7 @@
       "da": "Søg efter spil …",
       "fi": "Hae peliä …",
       "nb": "Søk etter spill …",
+      "hr": "Traži igru …",
       "bar": "Spui suacha …",
       "nds": "Speel söken …",
       "gsw": "Spiel sueche …"
@@ -853,6 +857,7 @@
       "da": "Kun mine spil",
       "fi": "Vain omat pelini",
       "nb": "Bare spillene mine",
+      "hr": "Samo moje igre",
       "bar": "Bloß meine Spui",
       "nds": "Blots mien Spelen",
       "gsw": "Nume mini Spiel"
@@ -892,6 +897,7 @@
       "da": "Gemt spil",
       "fi": "Pelitallennus",
       "nb": "Spillagring",
+      "hr": "Spremljena igra",
       "bar": "Spuistand",
       "nds": "Speelstand",
       "gsw": "Spielstand"
@@ -931,6 +937,7 @@
       "da": "Intet gemt spil fundet på denne pc. Start spillet én gang, og gem.",
       "fi": "Tältä tietokoneelta ei löytynyt pelitallennusta. Käynnistä peli kerran ja tallenna.",
       "nb": "Ingen spillagring funnet på denne PC-en. Start spillet én gang og lagre.",
+      "hr": "Na ovom računalu nema spremljene igre. Jednom pokreni igru i spremi.",
       "bar": "Koan Spuistand auf dem PC gfundn. Start des Spui oamoi und speicha.",
       "nds": "Keen Speelstand op dissen PC funnen. Start dat Speel eenmal un spieker.",
       "gsw": "Kein Spielstand uf dem PC gfunde. Start s Spiel eimal und speicher."
@@ -970,6 +977,7 @@
       "da": "Leder efter gemte spil …",
       "fi": "Etsitään pelitallennuksia …",
       "nb": "Ser etter spillagringer …",
+      "hr": "Traže se spremljene igre …",
       "bar": "Suach Spuiständ …",
       "nds": "Söök Speelstänn …",
       "gsw": "Sueche Spielständ …"
@@ -1009,6 +1017,7 @@
       "da": "Vælg et spil til venstre.",
       "fi": "Valitse peli vasemmalta.",
       "nb": "Velg et spill til venstre.",
+      "hr": "Odaberi igru lijevo.",
       "bar": "Suach links a Spui aus.",
       "nds": "Söök links en Speel ut.",
       "gsw": "Wähl links es Spiel us."
@@ -1048,6 +1057,7 @@
       "da": "Værdier",
       "fi": "Arvot",
       "nb": "Verdier",
+      "hr": "Vrijednosti",
       "bar": "Werte",
       "nds": "Weerten",
       "gsw": "Wärt"
@@ -1087,6 +1097,7 @@
       "da": "Færdige snydekoder",
       "fi": "Valmiit huijaukset",
       "nb": "Ferdige juks",
+      "hr": "Gotova varanja",
       "bar": "Fertige Cheats",
       "nds": "Fardige Cheats",
       "gsw": "Fertigi Cheats"
@@ -1126,6 +1137,7 @@
       "da": "Snydekoder indbygget i spillet",
       "fi": "Peliin sisäänrakennetut huijaukset",
       "nb": "Juks innebygd i spillet",
+      "hr": "Varanja ugrađena u igru",
       "bar": "Ins Spui eibaute Cheats",
       "nds": "Cheats, de in’t Speel inboot sünd",
       "gsw": "Is Spiel iibauti Cheats"
@@ -1165,6 +1177,7 @@
       "da": "Skriv dette",
       "fi": "Syötä tämä",
       "nb": "Skriv inn dette",
+      "hr": "Upiši ovo",
       "bar": "Des eigebn",
       "nds": "Dat ingeven",
       "gsw": "Das iigää"
@@ -1204,6 +1217,7 @@
       "da": "Hvad det gør",
       "fi": "Mitä se tekee",
       "nb": "Hva det gjør",
+      "hr": "Što radi",
       "bar": "Des passiert",
       "nds": "Dat passeert",
       "gsw": "Das passiert"
@@ -1243,6 +1257,7 @@
       "da": "Hvor",
       "fi": "Missä",
       "nb": "Hvor",
+      "hr": "Gdje",
       "bar": "Wo",
       "nds": "Woneem",
       "gsw": "Wo"
@@ -1282,6 +1297,7 @@
       "da": "Kopiér",
       "fi": "Kopioi",
       "nb": "Kopier",
+      "hr": "Kopiraj",
       "bar": "Kopiern",
       "nds": "Koperen",
       "gsw": "Kopiere"
@@ -1321,6 +1337,7 @@
       "da": "Kopieret: {code}",
       "fi": "Kopioitu: {code}",
       "nb": "Kopiert: {code}",
+      "hr": "Kopirano: {code}",
       "bar": "Kopiert: {code}",
       "nds": "Kopeert: {code}",
       "gsw": "Kopiert: {code}"
@@ -1360,6 +1377,7 @@
       "da": "Indsæt færdigt gemt spil …",
       "fi": "Ota valmis tallennus käyttöön …",
       "nb": "Sett inn en ferdig spillagring …",
+      "hr": "Umetni gotovu spremljenu igru …",
       "bar": "Fertign Spuistand eisetzn …",
       "nds": "Fardigen Speelstand insetten …",
       "gsw": "Fertige Spielstand iisetze …"
@@ -1399,6 +1417,7 @@
       "da": "Erstat »{file}« med den valgte fil? Dit nuværende gemte spil sikkerhedskopieres først.",
       "fi": "Korvataanko ”{file}” valitulla tiedostolla? Nykyinen pelitallennuksesi varmuuskopioidaan ensin.",
       "nb": "Erstatte «{file}» med den valgte filen? Den nåværende spillagringen din sikkerhetskopieres først.",
+      "hr": "Zamijeniti „{file}” odabranom datotekom? Od tvoje se trenutačne spremljene igre najprije radi kopija.",
       "bar": "„{file}“ durch de ausgsuachte Datei ersetzn? Dei aktuella Spuistand werd vorher gsichert.",
       "nds": "„{file}“ dörch de utsöchte Datei uttuschen? Dien aktuelle Speelstand warrt vörher sekert.",
       "gsw": "„{file}“ dur di gwählt Datei ersetze? Din aktuelle Spielstand wird vorher gsicheret."
@@ -1438,6 +1457,7 @@
       "da": "Gemt spil indsat. Dit gamle ligger i sikkerhedskopierne.",
       "fi": "Tallennus otettiin käyttöön. Vanha on varmuuskopioissa.",
       "nb": "Spillagringen er satt inn. Den gamle ligger i sikkerhetskopiene.",
+      "hr": "Spremljena igra je umetnuta. Tvoja stara je među kopijama.",
       "bar": "Spuistand eigsetzt. Dei oida liegt in de Sicherunga.",
       "nds": "Speelstand insett. Dien ole liggt in de Sekerungen.",
       "gsw": "Spielstand iigsetzt. Din alte liit i de Sicherige."
@@ -1477,6 +1497,7 @@
       "da": "Gem ændringer",
       "fi": "Tallenna muutokset",
       "nb": "Lagre endringene",
+      "hr": "Spremi promjene",
       "bar": "Änderunga speichan",
       "nds": "Ännern spiekern",
       "gsw": "Änderige speichere"
@@ -1516,6 +1537,7 @@
       "da": "Fortryd",
       "fi": "Kumoa",
       "nb": "Angre",
+      "hr": "Poništi",
       "bar": "Rückgängig",
       "nds": "Trüchnehmen",
       "gsw": "Rückgängig"
@@ -1555,6 +1577,7 @@
       "da": "Den seneste sikkerhedskopi blev gendannet.",
       "fi": "Viimeisin varmuuskopio palautettiin.",
       "nb": "Den siste sikkerhetskopien er hentet tilbake.",
+      "hr": "Zadnja je kopija vraćena.",
       "bar": "De letzte Sicherung is zruckghoit worn.",
       "nds": "De letzte Sekerung is trüchhaalt worrn.",
       "gsw": "Di letscht Sicherig isch zruggholt worde."
@@ -1594,6 +1617,7 @@
       "da": "Der er endnu ingen sikkerhedskopi af dette gemte spil.",
       "fi": "Tästä pelitallennuksesta ei vielä ole varmuuskopiota.",
       "nb": "Det finnes ingen sikkerhetskopi av denne spillagringen ennå.",
+      "hr": "Ova spremljena igra još nema kopiju.",
       "bar": "Vo dem Spuistand gibt's no koa Sicherung.",
       "nds": "Vun dissen Speelstand gifft dat noch keen Sekerung.",
       "gsw": "Vo dem Spielstand git s no kei Sicherig."
@@ -1633,6 +1657,7 @@
       "da": "Ekspertvisning",
       "fi": "Asiantuntijanäkymä",
       "nb": "Ekspertvisning",
+      "hr": "Prikaz za stručnjake",
       "bar": "Expertnosicht",
       "nds": "Expertenansicht",
       "gsw": "Experteaasicht"
@@ -1672,6 +1697,7 @@
       "da": "Genindlæs",
       "fi": "Lataa uudelleen",
       "nb": "Last inn på nytt",
+      "hr": "Ponovno učitaj",
       "bar": "Nei ladn",
       "nds": "Nieg laden",
       "gsw": "Neu lade"
@@ -1711,6 +1737,7 @@
       "da": "Ikke gemte ændringer: {n}",
       "fi": "Tallentamattomia muutoksia: {n}",
       "nb": "Endringer som ikke er lagret: {n}",
+      "hr": "Nespremljenih promjena: {n}",
       "bar": "Ned gspeicherte Änderunga: {n}",
       "nds": "Ännern noch nich spiekert: {n}",
       "gsw": "Ungspeichereti Änderige: {n}"
@@ -1750,6 +1777,7 @@
       "da": "Kassér de ikke gemte ændringer?",
       "fi": "Hylätäänkö tallentamattomat muutokset?",
       "nb": "Forkaste endringene som ikke er lagret?",
+      "hr": "Odbaciti nespremljene promjene?",
       "bar": "De ned gspeichertn Änderunga vawerfn?",
       "nds": "De Ännern, de noch nich spiekert sünd, wegsmieten?",
       "gsw": "Di ungspeicherete Änderige verwärfe?"
@@ -1789,6 +1817,7 @@
       "da": "Skriv disse ændringer til det gemte spil?",
       "fi": "Kirjoitetaanko nämä muutokset pelitallennukseen?",
       "nb": "Skrive disse endringene til spillagringen?",
+      "hr": "Zapisati ove promjene u spremljenu igru?",
       "bar": "De Änderunga in den Spuistand schreibn?",
       "nds": "Disse Ännern in den Speelstand schrieven?",
       "gsw": "Die Änderige i de Spielstand schriibe?"
@@ -1828,6 +1857,7 @@
       "da": "Gemt. Det gamle gemte spil blev sikkerhedskopieret.",
       "fi": "Tallennettu. Vanha pelitallennus varmuuskopioitiin.",
       "nb": "Lagret. Den gamle spillagringen ble sikkerhetskopiert.",
+      "hr": "Spremljeno. Od stare spremljene igre napravljena je kopija.",
       "bar": "Gspeichert. Der oide Spuistand is gsichert worn.",
       "nds": "Spiekert. De ole Speelstand is sekert worrn.",
       "gsw": "Gspeicheret. De alt Spielstand isch gsicheret worde."
@@ -1867,6 +1897,7 @@
       "da": "Låst: Dette spil spilles online. Ændrede gemte spil kunne få din konto udelukket.",
       "fi": "Lukittu: tätä peliä pelataan verkossa. Muutetut tallennukset voisivat johtaa tilisi porttikieltoon.",
       "nb": "Låst: dette spillet spilles på nett. Endrede spillagringer kan få kontoen din utestengt.",
+      "hr": "Zaključano: ova se igra igra na mreži. Zbog izmijenjenih spremljenih igara tvoj bi račun mogao biti blokiran.",
       "bar": "Gsperrt: Des Spui werd online gspuit. Gänderte Spuiständ kanntn dei Konto sperrn lassn.",
       "nds": "Sparrt: Dit Speel warrt online speelt. Mit ännerte Speelstänn kunn dien Konto sparrt warrn.",
       "gsw": "Gsperrt: Das isch es Online-Spiel. Gändereti Spielständ chönnted defür sorge, dass dis Konto gsperrt wird."
@@ -1906,6 +1937,7 @@
       "da": "Låst: Dette spil har anti-cheat-software.",
       "fi": "Lukittu: tämän pelin mukana tulee huijauksenesto-ohjelma.",
       "nb": "Låst: dette spillet kommer med antijuksprogramvare.",
+      "hr": "Zaključano: ova igra dolazi sa softverom protiv varanja.",
       "bar": "Gsperrt: Des Spui bringt a Anti-Cheat-Software mid.",
       "nds": "Sparrt: Dit Speel bringt en Anti-Cheat-Software mit.",
       "gsw": "Gsperrt: Das Spiel bringt en Anti-Cheat-Software mit."
@@ -1945,6 +1977,7 @@
       "da": "Spillet kører. Afslut det først.",
       "fi": "Peli on käynnissä. Lopeta se ensin.",
       "nb": "Spillet kjører. Avslutt det først.",
+      "hr": "Igra radi. Najprije je zatvori.",
       "bar": "Des Spui lafft grod. Bittschön zerst zuamacha.",
       "nds": "Dat Speel löppt jüst. Bitte toeerst beennen.",
       "gsw": "S Spiel lauft grad. Bitte zerscht beände."
@@ -1984,6 +2017,7 @@
       "da": "Angiv et tal fra {min} til {max}.",
       "fi": "Syötä luku väliltä {min}–{max}.",
       "nb": "Skriv inn et tall fra {min} til {max}.",
+      "hr": "Upiši broj od {min} do {max}.",
       "bar": "Bittschön a Zoi vo {min} bis {max} eigebn.",
       "nds": "Bitte en Tall vun {min} bet {max} ingeven.",
       "gsw": "Bitte e Zahl vo {min} bis {max} iigää."
@@ -2023,6 +2057,7 @@
       "da": "Dette gemte spil kan ikke vises med almindelige ord: {error}",
       "fi": "Tätä pelitallennusta ei voi näyttää selkokielellä: {error}",
       "nb": "Denne spillagringen kan ikke vises i klartekst: {error}",
+      "hr": "Ova se spremljena igra ne može prikazati običnim riječima: {error}",
       "bar": "Der Spuistand lasst si ned in Klartext ozoagn: {error}",
       "nds": "Disse Speelstand lett sik nich in Klortext wiesen: {error}",
       "gsw": "De Spielstand laat sich nöd i Klartext aazeige: {error}"
@@ -2062,6 +2097,7 @@
       "da": "Tjekket efter skrivningen mislykkedes. Dit gamle gemte spil blev lagt tilbage.",
       "fi": "Tarkistus kirjoittamisen jälkeen epäonnistui. Vanha pelitallennuksesi palautettiin.",
       "nb": "Kontrollen etter skrivingen mislyktes. Den gamle spillagringen din er lagt tilbake.",
+      "hr": "Provjera nakon zapisivanja nije uspjela. Tvoja je stara spremljena igra vraćena.",
       "bar": "De Kontrolle noch'm Schreibn is schiefganga. Dei oida Spuistand is zruckglegt worn.",
       "nds": "De Kontroll na dat Schrieven hett nich klappt. Dien ole Speelstand is trüchleggt worrn.",
       "gsw": "D Kontrolle nach em Schriibe isch fehlgschlage. Din alte Spielstand isch zruggleit worde."
@@ -2101,6 +2137,7 @@
       "da": "Spillet har ændret denne fil imens. Genindlæs.",
       "fi": "Peli on muuttanut tätä tiedostoa sillä välin. Lataa uudelleen.",
       "nb": "Spillet har endret denne filen i mellomtiden. Last inn på nytt.",
+      "hr": "Igra je u međuvremenu promijenila ovu datoteku. Ponovno učitaj.",
       "bar": "Des Spui hod de Datei inzwischn gändert. Bittschön nei ladn.",
       "nds": "Dat Speel hett disse Datei wieldes ännert. Bitte nieg laden.",
       "gsw": "S Spiel hät die Datei inzwüsche gänderet. Bitte neu lade."
@@ -2140,6 +2177,7 @@
       "da": "Hvis Steam Cloud spørger ved næste start, så vælg de lokale filer.",
       "fi": "Jos Steam Cloud kysyy seuraavassa käynnistyksessä, valitse paikalliset tiedostot.",
       "nb": "Hvis Steam Cloud spør ved neste start, velger du de lokale filene.",
+      "hr": "Ako Steam Cloud pri sljedećem pokretanju pita, odaberi lokalne datoteke.",
       "bar": "Fois de Steam Cloud beim nächstn Start frogt: de lokaln Dateien wähln.",
       "nds": "Wenn de Steam Cloud bi’n nächsten Start fraagt: de lokalen Dateien nehmen.",
       "gsw": "Falls d Steam Cloud bim nächschte Start fröget: di lokale Dateie wähle."
@@ -2179,6 +2217,7 @@
       "da": "Ikke prøvet af i det kørende spil endnu. Brug Fortryd, hvis noget ser forkert ud.",
       "fi": "Ei vielä kokeiltu käynnissä olevassa pelissä. Jos jokin näyttää väärältä, käytä Kumoa-painiketta.",
       "nb": "Ikke prøvd ut i spillet mens det kjører ennå. Ser noe galt ut, bruker du Angre.",
+      "hr": "Još nije isprobano u igri koja radi. Ako nešto izgleda krivo, upotrijebi Poništi.",
       "bar": "No ned im laffadn Spui ausprobiert. Wenn wos komisch ausschaugt: Rückgängig.",
       "nds": "Noch nich in’t lopen Speel utprobeert. Wenn wat snaaksch utsüht: Trüchdreihen.",
       "gsw": "No nöd im laufende Spiel usprobiert. Wänn öppis komisch usgseet: Rückgängig."
@@ -2218,6 +2257,7 @@
       "da": "Foreslå et spil",
       "fi": "Ehdota peliä",
       "nb": "Foreslå et spill",
+      "hr": "Predloži igru",
       "bar": "Spui vorschlogn",
       "nds": "Speel vörslahn",
       "gsw": "Spiel vorschlaa"
@@ -2257,6 +2297,7 @@
       "da": "Det virkede ikke: {error}",
       "fi": "Se ei onnistunut: {error}",
       "nb": "Det gikk ikke: {error}",
+      "hr": "To nije uspjelo: {error}",
       "bar": "Des hod ned highaut: {error}",
       "nds": "Dat hett nich klappt: {error}",
       "gsw": "Das hät nöd klappet: {error}"
@@ -2296,6 +2337,7 @@
       "da": "Maks.",
       "fi": "Maks.",
       "nb": "Maks",
+      "hr": "Maks.",
       "bar": "Max",
       "nds": "Max",
       "gsw": "Max"
@@ -2335,6 +2377,7 @@
       "da": "Avanceret",
       "fi": "Lisäasetukset",
       "nb": "Avansert",
+      "hr": "Napredno",
       "bar": "Erweitert",
       "nds": "Mehr",
       "gsw": "Erwiiteret"
@@ -2374,6 +2417,7 @@
       "da": "»Rediger gemt spil« åbner først denne visning, når spillet er understøttet",
       "fi": "”Muokkaa tallennusta” avaa ensin tämän näkymän, kun peliä tuetaan",
       "nb": "«Rediger spillagring» åpner denne visningen først når spillet støttes",
+      "hr": "„Uredi spremljenu igru” najprije otvara ovaj prikaz ako je igra podržana",
       "bar": "„Spuistand bearbeitn“ macht zerst de Osicht auf, wenn des Spui untastützt werd",
       "nds": "„Speelstand ännern“ maakt toeerst disse Ansicht op, wenn dat Speel ünnerstütt warrt",
       "gsw": "„Spielstand bearbeite“ macht zerscht die Aasicht uf, wänn s Spiel understützt wird"
@@ -2413,6 +2457,7 @@
       "da": "Opregn ændringerne, og spørg, før der skrives",
       "fi": "Luettele muutokset ja kysy ennen kirjoittamista",
       "nb": "List opp endringene og spør før skriving",
+      "hr": "Navedi promjene i pitaj prije zapisivanja",
       "bar": "Änderunga auflistn und vor'm Schreibn nochfrogn",
       "nds": "Ännern oplisten un vör dat Schrieven nafragen",
       "gsw": "Änderige uflischte und vor em Schriibe naafröge"
@@ -2452,6 +2497,7 @@
       "da": "Læs filen igen efter skrivningen, og sammenlign den",
       "fi": "Lue tiedosto kirjoittamisen jälkeen uudelleen ja vertaa",
       "nb": "Les filen igjen etter skriving og sammenlign den",
+      "hr": "Nakon zapisivanja ponovno pročitaj datoteku i usporedi je",
       "bar": "Datei noch'm Schreibn no amoi lesn und vagleicha",
       "nds": "Datei na dat Schrieven nochmal lesen un verglieken",
       "gsw": "Datei nach em Schriibe namal läse und vergliiche"
@@ -2491,6 +2537,7 @@
       "da": "Tillad kun værdier, spillet kan håndtere",
       "fi": "Salli vain arvot, jotka peli kestää",
       "nb": "Tillat bare verdier spillet kan håndtere",
+      "hr": "Dopusti samo vrijednosti koje igra podnosi",
       "bar": "Bloß Werte erlaubn, de des Spui vatrogt",
       "nds": "Blots Weerten verlöven, de dat Speel af kann",
       "gsw": "Nume Wärt erlaube, wo s Spiel vertreit"
@@ -2530,6 +2577,7 @@
       "da": "Skriv ikke, mens spillet kører",
       "fi": "Älä kirjoita pelin ollessa käynnissä",
       "nb": "Ikke skriv mens spillet kjører",
+      "hr": "Ne zapisuj dok igra radi",
       "bar": "Ned schreibn, solang des Spui lafft",
       "nds": "Nich schrieven, so lang as dat Speel löppt",
       "gsw": "Nöd schriibe, solang s Spiel lauft"
@@ -2569,6 +2617,7 @@
       "da": "Skriv store tal med skilletegn",
       "fi": "Kirjoita suuret luvut erottimin",
       "nb": "Skriv store tall med skilletegn",
+      "hr": "Piši velike brojeve s razdjelnicima",
       "bar": "Große Zoin mid Trennzeichn schreibn",
       "nds": "Grote Tallen mit Trennteken schrieven",
       "gsw": "Grossi Zaale mit Trännzeiche schriibe"
@@ -2608,6 +2657,7 @@
       "da": "Egne spilbeskrivelser (JSON-fil)",
       "fi": "Omat pelikuvaukset (JSON-tiedosto)",
       "nb": "Egne spillbeskrivelser (JSON-fil)",
+      "hr": "Vlastiti opisi igara (JSON datoteka)",
       "bar": "Eigne Spuibeschreibunga (JSON-Datei)",
       "nds": "Egen Speelbeschrieven (JSON-Datei)",
       "gsw": "Eigeni Spielbeschriibige (JSON-Datei)"
@@ -2647,6 +2697,7 @@
       "da": "Vælg …",
       "fi": "Valitse …",
       "nb": "Velg …",
+      "hr": "Odaberi …",
       "bar": "Aussuacha …",
       "nds": "Utsöken …",
       "gsw": "Uswähle …"
@@ -2686,6 +2737,7 @@
       "da": "Sprunget over fra din egen fil: {error}",
       "fi": "Ohitettu omasta tiedostostasi: {error}",
       "nb": "Hoppet over fra din egen fil: {error}",
+      "hr": "Preskočeno iz tvoje vlastite datoteke: {error}",
       "bar": "Aus deina eigna Datei übasprunga: {error}",
       "nds": "Ut dien egen Datei överspringt: {error}",
       "gsw": "Us dinere eigene Datei übersprunge: {error}"
@@ -2725,6 +2777,7 @@
       "da": "Penge",
       "fi": "Raha",
       "nb": "Penger",
+      "hr": "Novac",
       "bar": "Goid",
       "nds": "Geld",
       "gsw": "Gäld"
@@ -2764,6 +2817,7 @@
       "da": "Erfaringspoint",
       "fi": "Kokemuspisteet",
       "nb": "Erfaringspoeng",
+      "hr": "Bodovi iskustva",
       "bar": "Erfahrungspunkte",
       "nds": "Erfohrenspunkten",
       "gsw": "Erfaarigspünkt"
@@ -2803,6 +2857,7 @@
       "da": "Færdighed: farligt gods (ADR)",
       "fi": "Taito: vaaralliset aineet (ADR)",
       "nb": "Ferdighet: farlig gods (ADR)",
+      "hr": "Vještina: opasna roba (ADR)",
       "bar": "Fähigkeit: Gfahrguad (ADR)",
       "nds": "Künn: Gefohrgoot (ADR)",
       "gsw": "Fähigkeit: Gfaarguet (ADR)"
@@ -2842,6 +2897,7 @@
       "da": "Færdighed: langdistance",
       "fi": "Taito: pitkät matkat",
       "nb": "Ferdighet: langdistanse",
+      "hr": "Vještina: duge relacije",
       "bar": "Fähigkeit: Langstreckn",
       "nds": "Künn: Lange Streek",
       "gsw": "Fähigkeit: Langstrecki"
@@ -2881,6 +2937,7 @@
       "da": "Færdighed: værdifuld last",
       "fi": "Taito: arvokas rahti",
       "nb": "Ferdighet: verdifull last",
+      "hr": "Vještina: vrijedan teret",
       "bar": "Fähigkeit: Hochwertige Fracht",
       "nds": "Künn: Düer Fracht",
       "gsw": "Fähigkeit: Hochwärtigi Fracht"
@@ -2920,6 +2977,7 @@
       "da": "Færdighed: skrøbelig last",
       "fi": "Taito: särkyvä rahti",
       "nb": "Ferdighet: skjør last",
+      "hr": "Vještina: lomljiv teret",
       "bar": "Fähigkeit: Zabrechliche Fracht",
       "nds": "Künn: Bröklig Fracht",
       "gsw": "Fähigkeit: Zerbrächlichi Fracht"
@@ -2959,6 +3017,7 @@
       "da": "Færdighed: just-in-time-levering",
       "fi": "Taito: kiireelliset toimitukset",
       "nb": "Ferdighet: ekspresslevering",
+      "hr": "Vještina: hitna dostava",
       "bar": "Fähigkeit: Eilzustellung",
       "nds": "Künn: Ielbreng",
       "gsw": "Fähigkeit: Iilzuestellig"
@@ -2998,6 +3057,7 @@
       "da": "Færdighed: økonomisk kørsel",
       "fi": "Taito: taloudellinen ajo",
       "nb": "Ferdighet: økonomisk kjøring",
+      "hr": "Vještina: štedljiva vožnja",
       "bar": "Fähigkeit: Sparsams Fahrn",
       "nds": "Künn: Sporsam Fohren",
       "gsw": "Fähigkeit: Sparsams Faare"
@@ -3037,6 +3097,7 @@
       "da": "Småkager i banken",
       "fi": "Keksejä pankissa",
       "nb": "Kjeks i banken",
+      "hr": "Keksi u banci",
       "bar": "Kekse auf da Bank",
       "nds": "Kekse op de Bank",
       "gsw": "Guetzli uf de Bank"
@@ -3076,6 +3137,7 @@
       "da": "Himmelske chips",
       "fi": "Taivaallisia siruja",
       "nb": "Himmelske chips",
+      "hr": "Nebeski čipovi",
       "bar": "Himmlische Chips",
       "nds": "Himmlische Chips",
       "gsw": "Himmlischi Chips"
@@ -3115,6 +3177,7 @@
       "da": "Sukkerknalder",
       "fi": "Sokeripaloja",
       "nb": "Sukkerklumper",
+      "hr": "Kocke šećera",
       "bar": "Zuckaklumpn",
       "nds": "Zuckerklumpens",
       "gsw": "Zuckerchlümpe"
@@ -3154,6 +3217,7 @@
       "da": "Mana-orbs",
       "fi": "Manapalloja",
       "nb": "Mana-orber",
+      "hr": "Kugle mane",
       "bar": "Mana-Orbs",
       "nds": "Mana-Orbs",
       "gsw": "Mana-Orbs"
@@ -3193,6 +3257,7 @@
       "da": "Affyrede skud",
       "fi": "Ammuttuja laukauksia",
       "nb": "Skudd avfyrt",
+      "hr": "Ispaljeni hici",
       "bar": "Obgebne Schüss",
       "nds": "Afgeven Schööt",
       "gsw": "Abggääni Schüss"
@@ -3232,6 +3297,7 @@
       "da": "Udkastede hylstre",
       "fi": "Sinkoutuneita hylsyjä",
       "nb": "Patronhylser kastet ut",
+      "hr": "Izbačene čahure",
       "bar": "Ausgworfne Patronen",
       "nds": "Utsmeten Patronen",
       "gsw": "Usgworfeni Patrone"
@@ -3271,6 +3337,7 @@
       "da": "Indsparkede døre",
       "fi": "Sisään potkittuja ovia",
       "nb": "Dører sparket inn",
+      "hr": "Provaljena vrata",
       "bar": "Eigtretne Türn",
       "nds": "Inpedde Dören",
       "gsw": "Iitrappeti Türe"
@@ -3310,6 +3377,7 @@
       "da": "Røgede cigaretter",
       "fi": "Poltettuja savukkeita",
       "nb": "Sigaretter røykt",
+      "hr": "Popušene cigarete",
       "bar": "Grauchte Zigarettn",
       "nds": "Smöökte Zigaretten",
       "gsw": "Grauchti Zigarette"
@@ -3349,6 +3417,7 @@
       "da": "Vundne runder",
       "fi": "Voitettuja kierroksia",
       "nb": "Runder slått",
+      "hr": "Dobivene runde",
       "bar": "Gwunnane Rundn",
       "nds": "Wunnen Runnen",
       "gsw": "Gwunneni Runde"
@@ -3388,6 +3457,7 @@
       "da": "Drukket øl (ml)",
       "fi": "Juotua olutta (ml)",
       "nb": "Øl drukket (ml)",
+      "hr": "Popijeno pivo (ml)",
       "bar": "Trunkas Bier (ml)",
       "nds": "Drunken Beer (ml)",
       "gsw": "Trunkes Bier (ml)"
@@ -3427,6 +3497,7 @@
       "da": "Samlet gevinst",
       "fi": "Voitot yhteensä",
       "nb": "Gevinst til sammen",
+      "hr": "Ukupni dobitak",
       "bar": "Gsamtgwinn",
       "nds": "Winnst tosamen",
       "gsw": "Gsamtgwünn"
@@ -3466,6 +3537,7 @@
       "da": "{what}: +{x}",
       "fi": "{what}: +{x}",
       "nb": "{what}: +{x}",
+      "hr": "{what}: +{x}",
       "bar": "{what}: +{x}",
       "nds": "{what}: +{x}",
       "gsw": "{what}: +{x}"
@@ -3505,6 +3577,7 @@
       "da": "Alle kørefærdigheder på maksimum",
       "fi": "Kaikki ajotaidot maksimiin",
       "nb": "Alle kjøreferdigheter til maksimum",
+      "hr": "Sve vozačke vještine na maksimum",
       "bar": "Olle Fahrer-Fähigkeitn auf Maximum",
       "nds": "All Fohrer-Künn op Maximum",
       "gsw": "Alli Faarer-Fähigkeite uf Maximum"
@@ -3544,6 +3617,7 @@
       "da": "Reparér lastbil, trailer og last helt",
       "fi": "Korjaa rekka, perävaunu ja rahti kokonaan",
       "nb": "Reparer lastebil, tilhenger og last helt",
+      "hr": "Potpuno popravi kamion, prikolicu i teret",
       "bar": "Lkw, Ohänga und Fracht komplett richtn",
       "nds": "Lkw, Anhänger un Fracht kumplett heelmaken",
       "gsw": "Lastwage, Aahänger und Fracht komplett flicke"
@@ -3583,6 +3657,7 @@
       "da": "Fyld tanken",
       "fi": "Täytä tankki",
       "nb": "Fyll tanken",
+      "hr": "Napuni spremnik",
       "bar": "Voitankn",
       "nds": "Vulltanken",
       "gsw": "Volltanke"
@@ -3622,6 +3697,7 @@
       "da": "Bagerens jackpot: 1.000 gange så mange småkager og 100 sukkerknalder",
       "fi": "Leipurin jättipotti: 1 000 kertaa keksit ja 100 sokeripalaa",
       "nb": "Bakerens jackpot: 1000 ganger så mange kjeks og 100 sukkerklumper",
+      "hr": "Pekarov glavni zgoditak: 1000 puta više keksa i 100 kocki šećera",
       "bar": "Bäcka-Jackpot: tausndmoi so vui Kekse und 100 Zuckaklumpn",
       "nds": "Bäcker-Jackpot: dusendmal so veel Kekse un 100 Zuckerklumpens",
       "gsw": "Beck-Jackpot: tuusigmal so vil Guetzli und 100 Zuckerchlümpe"
@@ -3661,6 +3737,7 @@
       "da": "Fuldt helbred, rustning og ammunition",
       "fi": "Täysi terveys, panssari ja ammukset",
       "nb": "Full helse, rustning og ammunisjon",
+      "hr": "Puno zdravlje, oklop i streljivo",
       "bar": "Volle Gsundheit, Panzerung und Munition",
       "nds": "Vulle Gesundheit, Panzer un Munitschoon",
       "gsw": "Volli Gsundheit, Panzerig und Munition"
@@ -3700,6 +3777,7 @@
       "da": "Fuldt helbred og rustning",
       "fi": "Täysi terveys ja panssari",
       "nb": "Full helse og rustning",
+      "hr": "Puno zdravlje i oklop",
       "bar": "Volle Gsundheit und Panzerung",
       "nds": "Vulle Gesundheit un Panzer",
       "gsw": "Volli Gsundheit und Panzerig"
@@ -3739,6 +3817,7 @@
       "da": "Våbensæt 1 (simpelt)",
       "fi": "Asepaketti 1 (yksinkertainen)",
       "nb": "Våpensett 1 (enkelt)",
+      "hr": "Komplet oružja 1 (jednostavan)",
       "bar": "Waffnpaket 1 (oafach)",
       "nds": "Wapenpaket 1 (eenfach)",
       "gsw": "Waffepaket 1 (eifach)"
@@ -3778,6 +3857,7 @@
       "da": "Våbensæt 2 (bedre)",
       "fi": "Asepaketti 2 (parempi)",
       "nb": "Våpensett 2 (bedre)",
+      "hr": "Komplet oružja 2 (bolji)",
       "bar": "Waffnpaket 2 (bessa)",
       "nds": "Wapenpaket 2 (beter)",
       "gsw": "Waffepaket 2 (besser)"
@@ -3817,6 +3897,7 @@
       "da": "Fjerner efterlysningsniveauet",
       "fi": "Poistaa etsintätason",
       "nb": "Fjerner etterlysningsnivået",
+      "hr": "Uklanja razinu potjere",
       "bar": "Duat den Fahndungslevel weg",
       "nds": "Nimmt dat Söök-Level weg",
       "gsw": "Entfernt s Faandigslevel"
@@ -3856,6 +3937,7 @@
       "da": "Hæver efterlysningsniveauet",
       "fi": "Nostaa etsintätasoa",
       "nb": "Øker etterlysningsnivået",
+      "hr": "Povećava razinu potjere",
       "bar": "Macht den Fahndungslevel höha",
       "nds": "Maakt dat Söök-Level höger",
       "gsw": "Erhööcht s Faandigslevel"
@@ -3895,6 +3977,7 @@
       "da": "Skifter vejret",
       "fi": "Vaihtaa säätä",
       "nb": "Skifter været",
+      "hr": "Mijenja vrijeme",
       "bar": "Wechslt des Wetta",
       "nds": "Wesselt dat Weder",
       "gsw": "Wächslet s Wätter"
@@ -3934,6 +4017,7 @@
       "da": "Lader en helikopter dukke op",
       "fi": "Tuo helikopterin paikalle",
       "nb": "Lar et helikopter dukke opp",
+      "hr": "Stvara helikopter",
       "bar": "Lasst an Hubschrauba auftaucha",
       "nds": "Lett en Hubschrauber kamen",
       "gsw": "Laat en Helikopter erschiine"
@@ -3973,6 +4057,7 @@
       "da": "+{x} penge",
       "fi": "+{x} rahaa",
       "nb": "+{x} penger",
+      "hr": "+{x} novca",
       "bar": "+{x} Goid",
       "nds": "+{x} Geld",
       "gsw": "+{x} Gäld"
@@ -4012,6 +4097,7 @@
       "da": "Låser alle belønningsbygninger op",
       "fi": "Avaa kaikki palkintorakennukset",
       "nb": "Låser opp alle belønningsbygninger",
+      "hr": "Otključava sve nagradne građevine",
       "bar": "Schoit olle Belohnungsgebäude frei",
       "nds": "Schalt all Belohnenshüüs free",
       "gsw": "Schaltet alli Belohnigsgebäud frei"
@@ -4051,6 +4137,7 @@
       "da": "Bygninger behøver ingen strøm",
       "fi": "Rakennukset eivät tarvitse sähköä",
       "nb": "Bygninger trenger ikke strøm",
+      "hr": "Građevine ne trebaju struju",
       "bar": "Gebäude brauchan koan Strom",
       "nds": "Hüüs bruukt keen Stroom",
       "gsw": "Gebäud bruuched kein Strom"
@@ -4090,6 +4177,7 @@
       "da": "Bygninger behøver intet vand",
       "fi": "Rakennukset eivät tarvitse vettä",
       "nb": "Bygninger trenger ikke vann",
+      "hr": "Građevine ne trebaju vodu",
       "bar": "Gebäude brauchan koa Wassa",
       "nds": "Hüüs bruukt keen Water",
       "gsw": "Gebäud bruuched kei Wasser"
@@ -4129,6 +4217,7 @@
       "da": "Usårlig",
       "fi": "Haavoittumaton",
       "nb": "Uovervinnelig",
+      "hr": "Neranjivost",
       "bar": "Unvawundbar",
       "nds": "Nich dootomaken",
       "gsw": "Unverwundbar"
@@ -4168,6 +4257,7 @@
       "da": "Flyv gennem vægge (skriv det igen for at slå fra)",
       "fi": "Lennä seinien läpi (poista käytöstä syöttämällä uudelleen)",
       "nb": "Fly gjennom vegger (skriv inn igjen for å slå av)",
+      "hr": "Let kroz zidove (za isključivanje upiši ponovno)",
       "bar": "Durch Wänd fliagn (no amoi eigebn schoit's aus)",
       "nds": "Dörch Wannen flegen (nochmal ingeven maakt dat ut)",
       "gsw": "Dur Wänd flüüge (namal iigää schaltet s us)"
@@ -4207,6 +4297,7 @@
       "da": "Giver 1.000 guld; tallet til sidst er mængden",
       "fi": "Lisää 1 000 kultaa; lopussa oleva luku on määrä",
       "nb": "Legger til 1000 gull; tallet på slutten er mengden",
+      "hr": "Dodaje 1000 zlatnika; broj na kraju je iznos",
       "bar": "Gibt 1.000 Goid; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Gold; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Gold; d Zahl am Schluss isch d Mängi"
@@ -4246,6 +4337,7 @@
       "da": "Giver 1.000 flaskekapsler; tallet til sidst er mængden",
       "fi": "Lisää 1 000 pullonkorkkia; lopussa oleva luku on määrä",
       "nb": "Legger til 1000 flaskekorker; tallet på slutten er mengden",
+      "hr": "Dodaje 1000 čepova; broj na kraju je iznos",
       "bar": "Gibt 1.000 Kronkorkn; de Zoi am End is de Menge",
       "nds": "Gifft 1.000 Kronkorken; de Tall an’t Enn is, wo veel",
       "gsw": "Git 1.000 Chronechorke; d Zahl am Schluss isch d Mängi"
@@ -4285,6 +4377,7 @@
       "da": "Alle våben og al ammunition",
       "fi": "Kaikki aseet ja ammukset",
       "nb": "Alle våpen og all ammunisjon",
+      "hr": "Sva oružja i streljivo",
       "bar": "Olle Waffn und Munition",
       "nds": "All Wapen un Munitschoon",
       "gsw": "Alli Waffe und Munition"
@@ -4324,6 +4417,7 @@
       "da": "Låser flere snydekoder op: Hold Shift nede, og klik på en simmer eller et objekt",
       "fi": "Avaa lisää huijauksia: pidä Vaihto pohjassa ja napsauta simiä tai esinettä",
       "nb": "Låser opp flere juks: hold Shift og klikk på en sim eller en gjenstand",
+      "hr": "Otključava daljnja varanja: drži Shift i klikni Sima ili predmet",
       "bar": "Schoit weidane Cheats frei: Umschalt hoitn und Sim oda Objekt oklickn",
       "nds": "Schalt mehr Cheats free: Ümschalt hollen un Sim oder Saak anklicken",
       "gsw": "Schaltet wiiteri Cheats frei: Umschalt hebe und Sim oder Objekt aaklicke"
@@ -4363,6 +4457,7 @@
       "da": "Slår udviklerkonsollen til",
       "fi": "Ottaa kehittäjäkonsolin käyttöön",
       "nb": "Slår på utviklerkonsollen",
+      "hr": "Uključuje razvojnu konzolu",
       "bar": "Schoit de Entwicklakonsoln ei",
       "nds": "Maakt de Entwicklerkonsool an",
       "gsw": "Schaltet d Entwicklerkonsole ii"
@@ -4402,6 +4497,7 @@
       "da": "Tillader snydekoder; skriv dette først",
       "fi": "Sallii huijaukset; syötä tämä ensin",
       "nb": "Tillater juks; skriv inn dette først",
+      "hr": "Dopušta varanja; upiši ovo najprije",
       "bar": "Erlaubt Cheats; des do zerst eigebn",
       "nds": "Verlöövt Cheats; dat hier toeerst ingeven",
       "gsw": "Erlaubt Cheats; das da zerscht iigää"
@@ -4441,6 +4537,7 @@
       "da": "Flytter kameraet til byen; Ctrl+F9 bringer derefter lastbilen dertil",
       "fi": "Siirtää kameran kaupunkiin; Ctrl+F9 tuo sitten rekan sinne",
       "nb": "Flytter kameraet til byen; Ctrl+F9 henter så lastebilen dit",
+      "hr": "Pomiče kameru u grad; Ctrl+F9 zatim onamo dovodi kamion",
       "bar": "Bewegt de Kamera zua Stod; Strg+F9 hoit danoch den Lkw dohi",
       "nds": "Röögt de Kamera na de Stadt hen; Strg+F9 haalt dorna den Lkw dor hen",
       "gsw": "Beweget d Kamera zur Stadt; Strg+F9 holt nachher de Lastwage det ane"
@@ -4480,6 +4577,7 @@
       "da": "Indstiller tidspunktet på dagen, her klokken 12",
       "fi": "Asettaa kellonajan, tässä klo 12",
       "nb": "Setter klokkeslettet, her klokken 12",
+      "hr": "Postavlja doba dana, ovdje 12 sati",
       "bar": "Stellt de Uhrzeit ei, do 12 Uhr",
       "nds": "Stellt de Klock in, hier Klock 12",
       "gsw": "Stellt d Uhrziit ii, da 12 Uhr"
@@ -4519,6 +4617,7 @@
       "da": "Godt vejr",
       "fi": "Hyvä sää",
       "nb": "Fint vær",
+      "hr": "Lijepo vrijeme",
       "bar": "Scheens Wetta",
       "nds": "Schöön Weder",
       "gsw": "Schöns Wätter"
@@ -4558,6 +4657,7 @@
       "da": "Spillets hastighed, her dobbelt; 1 er normal",
       "fi": "Pelin nopeus, tässä kaksinkertainen; 1 on tavallinen",
       "nb": "Spillhastighet, her dobbel; 1 er vanlig",
+      "hr": "Brzina igre, ovdje dvostruka; 1 je obično",
       "bar": "Spuigschwindigkeit, do doppelt; 1 is normal",
       "nds": "Speeltempo, hier duppelt; 1 is normaal",
       "gsw": "Spielgschwindigkeit, da doppelt; 1 isch normal"
@@ -4597,6 +4697,7 @@
       "da": "Låser op: {x}",
       "fi": "Avaa: {x}",
       "nb": "Låser opp: {x}",
+      "hr": "Otključava: {x}",
       "bar": "Schoit frei: {x}",
       "nds": "Schalt free: {x}",
       "gsw": "Schaltet frei: {x}"
@@ -4636,6 +4737,7 @@
       "da": "Der kan ikke udvikles nogen kur",
       "fi": "Parannuskeinoa ei voi kehittää",
       "nb": "Ingen kur kan utvikles",
+      "hr": "Lijek se ne može razviti",
       "bar": "Es ko koa Heilmittl entwicklt wern",
       "nds": "Dor kann keen Heelmiddel entwickelt warrn",
       "gsw": "Es chan kei Heilmittel entwicklet werde"
@@ -4675,6 +4777,7 @@
       "da": "Regeringer opdager aldrig pesten",
       "fi": "Hallitukset eivät koskaan huomaa ruttoa",
       "nb": "Regjeringer merker aldri pesten",
+      "hr": "Vlade nikad ne primijete zarazu",
       "bar": "Regierunga merkan de Seich nia",
       "nds": "Regerungen markt de Süük nie",
       "gsw": "Regierige merked d Süüch nie"
@@ -4714,6 +4817,7 @@
       "da": "Ubegrænsede DNA-point",
       "fi": "Rajattomasti DNA-pisteitä",
       "nb": "Ubegrenset med DNA-poeng",
+      "hr": "Neograničeno DNK bodova",
       "bar": "Unbegrenzte DNA-Punkte",
       "nds": "DNA-Punkten ahn Grenz",
       "gsw": "Unbegränzti DNA-Pünkt"
@@ -4753,6 +4857,7 @@
       "da": "Forspring: Pesten udvikler sig hurtigere",
       "fi": "Etumatka: rutto kehittyy nopeammin",
       "nb": "Forsprang: pesten utvikler seg raskere",
+      "hr": "Prednost na početku: zaraza se brže razvija",
       "bar": "Vorsprung: De Seich entwicklt si schnella",
       "nds": "Vörsprung: De Süük entwickelt sik gauer",
       "gsw": "Vorsprung: D Süüch entwicklet sich schnäller"
@@ -4792,6 +4897,7 @@
       "da": "Bytter rundt på evnerne i evolutionstræet",
       "fi": "Sekoittaa kehityspuun kyvyt",
       "nb": "Bytter om på evnene i evolusjonstreet",
+      "hr": "Ispremiješa sposobnosti u stablu evolucije",
       "bar": "Vatauscht de Fähigkeitn im Entwicklungsbaam",
       "nds": "Vertuuscht de Künn in’n Entwickelnsboom",
       "gsw": "Vertuuscht d Fähigkeite im Entwickligsbaum"
@@ -4831,6 +4937,7 @@
       "da": "Starter med 5 tilfældige udviklinger",
       "fi": "Alkaa 5 satunnaisella kehitysaskeleella",
       "nb": "Starter med 5 tilfeldige utviklinger",
+      "hr": "Počinje s 5 nasumičnih evolucija",
       "bar": "Start mid 5 zuafällige Entwicklunga",
       "nds": "Start’t mit 5 tofällige Entwickeln",
       "gsw": "Startet mit 5 zuefällige Entwicklige"
@@ -4870,6 +4977,7 @@
       "da": "Starter i to lande på én gang",
       "fi": "Alkaa kahdessa maassa yhtä aikaa",
       "nb": "Starter i to land på én gang",
+      "hr": "Počinje u dvije zemlje odjednom",
       "bar": "Start in zwoa Lända gleichzeitig",
       "nds": "Start’t in twee Länner togliek",
       "gsw": "Startet i zwei Länder gliichziitig"
@@ -4909,6 +5017,7 @@
       "da": "Åbner fejlfindingsmenuen (kun webversionen)",
       "fi": "Avaa virheenkorjausvalikon (vain verkkoversio)",
       "nb": "Åpner feilsøkingsmenyen (bare nettversjonen)",
+      "hr": "Otvara izbornik za otklanjanje grešaka (samo web-verzija)",
       "bar": "Macht des Debug-Menü auf (bloß Web-Version)",
       "nds": "Maakt dat Debug-Menü op (blots Web-Version)",
       "gsw": "Macht s Debug-Menü uf (nume Web-Version)"
@@ -4948,6 +5057,7 @@
       "da": "Konsol",
       "fi": "Konsoli",
       "nb": "Konsoll",
+      "hr": "Konzola",
       "bar": "Konsoln",
       "nds": "Konsool",
       "gsw": "Konsole"
@@ -4987,6 +5097,7 @@
       "da": "Steam: Højreklik på spillet → Egenskaber → Startparametre",
       "fi": "Steam: napsauta peliä oikealla → Ominaisuudet → Käynnistysasetukset",
       "nb": "Steam: høyreklikk på spillet → Egenskaper → Startalternativer",
+      "hr": "Steam: desni klik na igru → Svojstva → Opcije pokretanja",
       "bar": "Steam: Rechtsklick auf's Spui → Eigenschaften → Startoptionen",
       "nds": "Steam: Rechtsklick op dat Speel → Eigenschaften → Startoptionen",
       "gsw": "Steam: Rächtsklick uf s Spiel → Eigenschaften → Startoptionen"
@@ -5026,6 +5137,7 @@
       "da": "I config.cfg i mappen »Euro Truck Simulator 2« eller »American Truck Simulator« i dine dokumenter",
       "fi": "Tiedostossa config.cfg, asiakirjojesi kansiossa ”Euro Truck Simulator 2” tai ”American Truck Simulator”",
       "nb": "I config.cfg i mappen «Euro Truck Simulator 2» eller «American Truck Simulator» i dokumentene dine",
+      "hr": "U datoteci config.cfg u mapi „Euro Truck Simulator 2” ili „American Truck Simulator” u tvojim dokumentima",
       "bar": "In da config.cfg im Ordna „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ in deine Dokumente",
       "nds": "In de config.cfg in den Orner „Euro Truck Simulator 2“ oder „American Truck Simulator“ in dien Dokumenten",
       "gsw": "I de config.cfg im Ordner „Euro Truck Simulator 2“ bzw. „American Truck Simulator“ i dine Dokumänt"
@@ -5065,6 +5177,7 @@
       "da": "Ring op på telefonen i spillet",
       "fi": "Valitse numero pelin puhelimella",
       "nb": "Slå nummeret på telefonen i spillet",
+      "hr": "Biraj na telefonu u igri",
       "bar": "Im Spui mid'm Handy wähln",
       "nds": "In’t Speel mit dat Handy wählen",
       "gsw": "Im Spiel mit em Handy wähle"
@@ -5104,6 +5217,7 @@
       "da": "Snydevindue: {keys}",
       "fi": "Huijausikkuna: {keys}",
       "nb": "Juksevindu: {keys}",
+      "hr": "Prozor za varanja: {keys}",
       "bar": "Cheat-Fensta: {keys}",
       "nds": "Cheat-Finster: {keys}",
       "gsw": "Cheat-Fänschter: {keys}"
@@ -5143,6 +5257,7 @@
       "da": "Konsol: {keys}",
       "fi": "Konsoli: {keys}",
       "nb": "Konsoll: {keys}",
+      "hr": "Konzola: {keys}",
       "bar": "Konsoln: {keys}",
       "nds": "Konsool: {keys}",
       "gsw": "Konsole: {keys}"
@@ -5182,6 +5297,7 @@
       "da": "The Vault (fra 10 user coins)",
       "fi": "The Vault (10 user coinista alkaen)",
       "nb": "The Vault (fra 10 user coins)",
+      "hr": "The Vault (od 10 korisničkih novčića)",
       "bar": "The Vault (ob 10 User Coins)",
       "nds": "The Vault (af 10 User Coins)",
       "gsw": "The Vault (vo 10 User Coins aa)"
@@ -5221,6 +5337,7 @@
       "da": "Vault of Secrets (fra 50 diamanter)",
       "fi": "Vault of Secrets (50 timantista alkaen)",
       "nb": "Vault of Secrets (fra 50 diamanter)",
+      "hr": "Vault of Secrets (od 50 dijamanata)",
       "bar": "Vault of Secrets (ob 50 Diamantn)",
       "nds": "Vault of Secrets (af 50 Diamanten)",
       "gsw": "Vault of Secrets (vo 50 Diamante aa)"
@@ -5260,6 +5377,7 @@
       "da": "Chamber of Time",
       "fi": "Chamber of Time",
       "nb": "Chamber of Time",
+      "hr": "Chamber of Time",
       "bar": "Chamber of Time",
       "nds": "Chamber of Time",
       "gsw": "Chamber of Time"
@@ -5299,6 +5417,7 @@
       "da": "Valg af snydekoder, når et nyt spil startes",
       "fi": "Huijausvalinta uutta peliä aloitettaessa",
       "nb": "Valg av juks når et nytt spill startes",
+      "hr": "Odabir varanja pri pokretanju nove igre",
       "bar": "Cheat-Auswahl beim Start vo am nein Spui",
       "nds": "Cheat-Utwahl bi’n Start vun en nieg Speel",
       "gsw": "Cheat-Uswahl bim Start vo eme neue Spiel"
@@ -5338,6 +5457,7 @@
       "da": "Føj det til slutningen af bageriets navn",
       "fi": "Lisää se leipomon nimen loppuun",
       "nb": "Legg det til på slutten av bakeriets navn",
+      "hr": "Dodaj na kraj naziva pekarnice",
       "bar": "Ans End vom Bäckerei-Nama hänga",
       "nds": "An dat Enn vun den Bäckerie-Naam hangen",
       "gsw": "As Änd vom Bäckerei-Name hänke"
@@ -5377,6 +5497,7 @@
       "da": "Snydekoder slår præstationer fra.",
       "fi": "Huijaukset poistavat saavutukset käytöstä.",
       "nb": "Juks slår av prestasjoner.",
+      "hr": "Varanja isključuju postignuća.",
       "bar": "Cheats schoitn Errungenschaftn aus.",
       "nds": "Cheats maakt Achievements ut.",
       "gsw": "Cheats schalted Errungeschafte us."
@@ -5416,6 +5537,7 @@
       "da": "Afslut spillet, før du ændrer et gemt spil, og indlæs så netop det gemte spil.",
       "fi": "Lopeta peli ennen pelitallennuksen muuttamista ja lataa sitten juuri tämä tallennus.",
       "nb": "Avslutt spillet før du endrer en spillagring, og last så inn akkurat denne spillagringen.",
+      "hr": "Zatvori igru prije izmjene spremljene igre, zatim učitaj upravo tu.",
       "bar": "Mach des Spui zua, bevor'st an Spuistand änderst, und lad danoch gnau den Spuistand.",
       "nds": "Beenn dat Speel, ehrdat du en Speelstand ännerst, un laad dorna nau dissen Speelstand.",
       "gsw": "Beänd s Spiel, bevor du en Spielstand änderisch, und lad nachher gnau de Spielstand."
@@ -5455,6 +5577,7 @@
       "da": "De første fire låses op ved at vinde med hver pesttype på Normal, de andre på Mega Brutal. Ingen point eller præstationer med snydekoder.",
       "fi": "Neljä ensimmäistä avautuvat voittamalla jokaisella ruttotyypillä vaikeustasolla Normal, muut tasolla Mega Brutal. Huijausten kanssa ei tule pisteitä eikä saavutuksia.",
       "nb": "De fire første låses opp ved å vinne med hver pesttype på Normal, de andre på Mega Brutal. Ingen poengsummer eller prestasjoner med juks.",
+      "hr": "Prva četiri otključavaju se pobjedom sa svakom vrstom zaraze na razini Normal, ostala na Mega Brutal. S varanjima nema rezultata ni postignuća.",
       "bar": "De erstn viere gibt's noch Siege mid olle Seichntypn auf Normal, de andern auf Mega-Brutal. Mid Cheats koane Punkte und koane Errungenschaftn.",
       "nds": "De eersten veer gifft dat, wenn du mit all Süükoorden op Normaal wunnen hest, de annern op Mega-Brutal. Mit Cheats keen Punkten un keen Achievements.",
       "gsw": "Di erschte vier git s nach Sieg mit allne Süüchetype uf Normal, di übrige uf Mega-Brutal. Mit Cheats kei Pünkt und au kei Errungeschafte."
@@ -5494,6 +5617,7 @@
       "da": "Kun orbs kan ændres. Stjerner, måner og dæmoner sammenlignes online, så de forbliver urørte.",
       "fi": "Vain manapalloja voi muuttaa. Tähtiä, kuita ja demoneita vertaillaan verkossa, joten niihin ei kosketa.",
       "nb": "Bare orber kan endres. Stjerner, måner og demoner sammenlignes på nett, så de forblir urørt.",
+      "hr": "Mogu se mijenjati samo kugle. Zvijezde, mjeseci i demoni uspoređuju se na mreži, pa ostaju netaknuti.",
       "bar": "Bloß Orbs lassn si ändern. Stern, Monde und Dämonen wern online vaglicha und bleibn drum, wia's san.",
       "nds": "Blots Orbs laat sik ännern. Steerns, Maanden un Dämonen warrt online vergleken un blievt dorüm, as se sünd.",
       "gsw": "Nume Orbs laand sich ändere. Stern, Mönd und Dämone werded online vergliche und bliibed drum unberüert."
@@ -5533,6 +5657,7 @@
       "da": "Værdierne i dette gemte spil er ikke afkodet endnu. Du kan i stedet indsætte et færdigt gemt spil fra internettet, for eksempel med alt udstyr.",
       "fi": "Tämän pelitallennuksen arvoja ei ole vielä selvitetty. Voit sen sijaan ottaa käyttöön valmiin tallennuksen internetistä, esimerkiksi sellaisen, jossa on kaikki varusteet.",
       "nb": "Verdiene i denne spillagringen er ikke tydet ennå. Du kan sette inn en ferdig spillagring fra internett i stedet, for eksempel med alt utstyr.",
+      "hr": "Vrijednosti u ovoj spremljenoj igri još nisu dekodirane. Umjesto toga možeš umetnuti gotovu spremljenu igru s interneta, na primjer sa svom opremom.",
       "bar": "De Werte in dem Spuistand san no ned entschlüsslt. Du kannst stattdessn an fertign Spuistand aus'm Internet eisetzn, zum Beispui mid kompletta Ausrüstung.",
       "nds": "De Weerten in dissen Speelstand sünd noch nich opslötelt. Du kannst dorför en fardigen Speelstand ut dat Internet insetten, to’n Bispeel mit kumplette Utrüsten.",
       "gsw": "D Wärt i dem Spielstand sind no nöd entschlüsslet. Du chasch stattdesse en fertige Spielstand us em Internet iisetze, zum Biispil mit kompletter Usrüschtig."
@@ -5572,6 +5697,7 @@
       "da": "Gem først dit eget spil én gang, og erstat det så med et færdigt gemt spil. Filen, der ender på 00, er den automatiske lagring.",
       "fi": "Tallenna ensin oma pelisi kerran ja korvaa se sitten valmiilla tallennuksella. Tiedosto, joka päättyy 00, on automaattitallennus.",
       "nb": "Lagre ditt eget spill én gang først, og bytt det så ut med en ferdig spillagring. Filen som slutter på 00, er autolagringen.",
+      "hr": "Najprije jednom spremi vlastitu igru, zatim je zamijeni gotovom. Datoteka koja završava s 00 je automatsko spremanje.",
       "bar": "Speicha zerst oamoi selba und ersetz des dann durch an fertign Spuistand. De Datei mid 00 am End is da Autosave.",
       "nds": "Spieker toeerst eenmal sülvst un tuusch dat denn dörch en fardigen Speelstand ut. De Datei mit 00 an’t Enn is de Autosave.",
       "gsw": "Speicher zerscht eimal sälber und ersetz das dänn dur en fertige Spielstand. D Datei mit 00 am Schluss isch de Autosave."
@@ -5611,6 +5737,7 @@
       "da": "Dette spil har ingen egne snydekoder. Der findes kun trainere fra tredjeparter, som denne app ikke tilbyder.",
       "fi": "Tässä pelissä ei ole omia huijauskoodeja. On vain ulkopuolisten trainereita, joita tämä sovellus ei tarjoa.",
       "nb": "Dette spillet har ingen egne juks. Det finnes bare trenere fra tredjeparter, og dem tilbyr ikke dette programmet.",
+      "hr": "Ova igra nema vlastitih varanja. Postoje samo treneri trećih strana, koje ova aplikacija ne nudi.",
       "bar": "Des Spui hod koane eigna Cheats. Es gibt bloß Trainer vo Fremde, und de biat de App ned o.",
       "nds": "Dit Speel hett keen egen Cheats. Dat gifft blots Trainers vun frömme Anbeders, un de gifft dat in disse App nich.",
       "gsw": "Das Spiel hät kei eigeni Cheats. Es git nume Trainer vo Frömdaabieter, und die büütet die App nöd aa."
@@ -5650,6 +5777,7 @@
       "da": "Nogle koder blokerer enkelte præstationer, til du indlæser et gemt spil igen.",
       "fi": "Jotkin koodit estävät yksittäisiä saavutuksia, kunnes lataat tallennuksen uudelleen.",
       "nb": "Noen koder sperrer enkelte prestasjoner til du laster inn en spillagring igjen.",
+      "hr": "Neki kodovi blokiraju pojedina postignuća dok ponovno ne učitaš spremljenu igru.",
       "bar": "A paar Codes blockiern oanzlne Errungenschaftn, bis'd wieda an Spuistand ladst.",
       "nds": "Welk Codes blockeert enkelte Achievements, bet du wedder en Speelstand laadst.",
       "gsw": "Mängi Codes blockiered einzelni Errungeschafte, bis du wider en Spielstand ladsch."
@@ -5689,6 +5817,7 @@
       "da": "At åbne fejlfindingsmenuen giver skyggepræstationen »Cheated cookies taste awful«.",
       "fi": "Virheenkorjausvalikon avaaminen tuo varjosaavutuksen ”Cheated cookies taste awful”.",
       "nb": "Å åpne feilsøkingsmenyen gir skyggeprestasjonen «Cheated cookies taste awful».",
+      "hr": "Otvaranje izbornika za otklanjanje grešaka donosi postignuće iz sjene „Cheated cookies taste awful”.",
       "bar": "Des Debug-Menü bringt dir de Schattn-Errungenschaft „Cheated cookies taste awful“ ei.",
       "nds": "Dat Debug-Menü bringt di dat Schatten-Achievement „Cheated cookies taste awful“ in.",
       "gsw": "S Debug-Menü bringt dir d Schatte-Errungeschaft „Cheated cookies taste awful“ ii."
@@ -5728,6 +5857,7 @@
       "da": "Mod",
       "fi": "Modi",
       "nb": "Modd",
+      "hr": "Mod",
       "bar": "Mod",
       "nds": "Mod",
       "gsw": "Mod"
@@ -5767,6 +5897,7 @@
       "da": "Installeret: version {v}",
       "fi": "Asennettu: versio {v}",
       "nb": "Installert: versjon {v}",
+      "hr": "Instalirano: verzija {v}",
       "bar": "Installiert: Version {v}",
       "nds": "Installeert: Version {v}",
       "gsw": "Installiert: Version {v}"
@@ -5806,6 +5937,7 @@
       "da": "Ikke installeret",
       "fi": "Ei asennettu",
       "nb": "Ikke installert",
+      "hr": "Nije instalirano",
       "bar": "Ned installiert",
       "nds": "Nich installeert",
       "gsw": "Nöd installiert"
@@ -5845,6 +5977,7 @@
       "da": "Nyeste version: {v}",
       "fi": "Uusin versio: {v}",
       "nb": "Nyeste versjon: {v}",
+      "hr": "Najnovija verzija: {v}",
       "bar": "Neieste Version: {v}",
       "nds": "Niegste Version: {v}",
       "gsw": "Neuschti Version: {v}"
@@ -5884,6 +6017,7 @@
       "da": "Installer mod",
       "fi": "Asenna modi",
       "nb": "Installer modden",
+      "hr": "Instaliraj mod",
       "bar": "Mod installiern",
       "nds": "Mod installeren",
       "gsw": "Mod installiere"
@@ -5923,6 +6057,7 @@
       "da": "Opdater mod",
       "fi": "Päivitä modi",
       "nb": "Oppdater modden",
+      "hr": "Ažuriraj mod",
       "bar": "Mod aktualisiern",
       "nds": "Mod opfrischen",
       "gsw": "Mod aktualisiere"
@@ -5962,6 +6097,7 @@
       "da": "Fjern mod",
       "fi": "Poista modi",
       "nb": "Fjern modden",
+      "hr": "Ukloni mod",
       "bar": "Mod wegdoa",
       "nds": "Mod rutnehmen",
       "gsw": "Mod entferne"
@@ -6001,6 +6137,7 @@
       "da": "Projektside",
       "fi": "Projektisivu",
       "nb": "Prosjektside",
+      "hr": "Stranica projekta",
       "bar": "Projektseitn",
       "nds": "Projektsiet",
       "gsw": "Projektsiite"
@@ -6040,6 +6177,7 @@
       "da": "Hent »{name}« {v} fra GitHub ({repo}), og installer det i spillet?",
       "fi": "Ladataanko ”{name}” {v} GitHubista ({repo}) ja asennetaanko se peliin?",
       "nb": "Laste ned «{name}» {v} fra GitHub ({repo}) og installere den i spillet?",
+      "hr": "Preuzeti „{name}” {v} s GitHuba ({repo}) i instalirati u igru?",
       "bar": "„{name}“ {v} vo GitHub ladn ({repo}) und ins Spui installiern?",
       "nds": "„{name}“ {v} vun GitHub laden ({repo}) un in’t Speel installeren?",
       "gsw": "„{name}“ {v} vo GitHub lade ({repo}) und is Spiel installiere?"
@@ -6079,6 +6217,7 @@
       "da": "Fjern »{name}« fra spillet?",
       "fi": "Poistetaanko ”{name}” pelistä?",
       "nb": "Fjerne «{name}» fra spillet?",
+      "hr": "Ukloniti „{name}” iz igre?",
       "bar": "„{name}“ aus'm Spui wegdoa?",
       "nds": "„{name}“ ut dat Speel rutnehmen?",
       "gsw": "„{name}“ us em Spiel entferne?"
@@ -6118,6 +6257,7 @@
       "da": "Installeret. Start spillet, og tryk på {key}.",
       "fi": "Asennettu. Käynnistä peli ja paina {key}.",
       "nb": "Installert. Start spillet og trykk på {key}.",
+      "hr": "Instalirano. Pokreni igru i pritisni {key}.",
       "bar": "Installiert. Start des Spui und druck {key}.",
       "nds": "Installeert. Start dat Speel un drück {key}.",
       "gsw": "Installiert. Start s Spiel und druck {key}."
@@ -6157,6 +6297,7 @@
       "da": "Modden blev fjernet.",
       "fi": "Modi poistettiin.",
       "nb": "Modden er fjernet.",
+      "hr": "Mod je uklonjen.",
       "bar": "Da Mod is weg.",
       "nds": "De Mod is rutnahmen worrn.",
       "gsw": "De Mod isch entfernt worde."
@@ -6196,6 +6337,7 @@
       "da": "Spilmappen blev ikke fundet. Er spillet installeret?",
       "fi": "Pelikansiota ei löytynyt. Onko peli asennettu?",
       "nb": "Spillmappen ble ikke funnet. Er spillet installert?",
+      "hr": "Mapa igre nije pronađena. Je li igra instalirana?",
       "bar": "Da Spuiordna is ned gfundn worn. Is des Spui installiert?",
       "nds": "De Speelorner is nich funnen worrn. Is dat Speel installeert?",
       "gsw": "De Spielordner isch nöd gfunde worde. Isch s Spiel installiert?"
@@ -6235,6 +6377,7 @@
       "da": "Denne mod kan kun installeres på Windows.",
       "fi": "Tämän modin voi asentaa vain Windowsissa.",
       "nb": "Denne modden kan bare installeres på Windows.",
+      "hr": "Ovaj se mod može instalirati samo na Windowsima.",
       "bar": "Der Mod lasst si bloß unta Windows installiern.",
       "nds": "Disse Mod lett sik blots ünner Windows installeren.",
       "gsw": "De Mod laat sich nume under Windows installiere."
@@ -6274,6 +6417,7 @@
       "da": "Vent venligst …",
       "fi": "Odota hetki …",
       "nb": "Vent litt …",
+      "hr": "Pričekaj …",
       "bar": "Bittschön wartn …",
       "nds": "Bitte töven …",
       "gsw": "Bitte warte …"
@@ -6313,6 +6457,7 @@
       "da": "Kig efter nye modversioner på GitHub, når et spil åbnes",
       "fi": "Etsi modien uusia versioita GitHubista, kun peli avataan",
       "nb": "Se etter nye modd-versjoner på GitHub når et spill åpnes",
+      "hr": "Potraži nove verzije moda na GitHubu kad se igra otvori",
       "bar": "Beim Aufmacha vo am Spui auf GitHub noch neie Mod-Versionen schaugn",
       "nds": "Bi’t Opmaken vun en Speel op GitHub na niege Mod-Versionen kieken",
       "gsw": "Bim Uftue vo eme Spiel uf GitHub nach neue Mod-Versione luege"
@@ -6352,6 +6497,7 @@
       "da": "Modmenu med huskehjælp, snydekoder, egne regler og grafik op til 8K. Kørsler med snydekoder tæller hverken for ranglisten eller for præstationer.",
       "fi": "Modivalikko, jossa on muistiapu, huijauksia, omia sääntöjä ja grafiikkaa 8K:hon asti. Huijausten kanssa pelattuja kierroksia ei lasketa tulostaulukkoon eikä saavutuksiin.",
       "nb": "Modd-meny med huskehjelp, juks, egne regler og grafikk opptil 8K. Runder med juks teller verken for ranglisten eller for prestasjoner.",
+      "hr": "Izbornik moda s podsjetnikom, varanjima, vlastitim pravilima i grafikom do 8K. Partije s varanjima ne broje se ni za ljestvicu ni za postignuća.",
       "bar": "Mod-Menü mid Merkhuif, Cheats, eigne Regln und Grafik bis 8K. Rundn mid Cheats zoin weda fia de Ranglistn no fia Errungenschaftn.",
       "nds": "Mod-Menü mit Marker, Cheats, egen Regeln un Grafik bet 8K. Runnen mit Cheats tellt nich för de Ranglist un ok nich för Achievements.",
       "gsw": "Mod-Menü mit Merkhilf, Cheats, eigene Regle und Grafik bis 8K. Runde mit Cheats zelled weder für d Ranglischte no für Errungeschafte."

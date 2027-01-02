@@ -672,6 +672,23 @@ fill: vær så snill, takk, nå, med en gang, straks, bare, i, med, for, meg, ti
 not: ikke, aldri, ei, ikke start, ikke stopp, ikke åpne, ikke lås opp
 numbers: en, to, tre, fire, fem, seks, sju, åtte, ni, ti, elleve, tolv
 """,
+    "hr": """
+start: pokreni, pokreni mi, pokrenuti, pokreće, pokretanje, startaj, startati, uključi, uključiti, započni, počni, počni s, igraj, igrati, nastavi, nastavi s, nastaviti, aktiviraj, idlaj, pusti, upali, start
+stop: zaustavi, zaustaviti, zaustavljanje, stani, stani s, stopiraj, prekini, prekinuti, završi, završiti, zatvori, zatvoriti, isključi, isključiti, ugasi, ugasiti, pauziraj, pauza, prestani, prestani s, deaktiviraj, stop
+open: prikaži, prikaži mi, pokaži, pokaži mi, otvori, otvori mi, dokle je, koliko je daleko, kako stoji, pojedinosti, pojedinosti o, detalji, detalji o, pogledaj
+all: sve, svi, sve igre, svaku igru, baš sve, sve zajedno
+playtime: vrijeme igranja, vremena igranja, sati, sate, skupljanje sati, skupljaj sate, idlanje, idlanja
+achievements: postignuća, postignuće, postignućima, trofeje, trofeji, trofej, način postignuća, otključavanje postignuća, achievement, achievements
+unlock: otključaj, otključati, otključava, otključavanje
+free: besplatni paketi, besplatne pakete, besplatnih paketa, besplatne igre, besplatnih igara, besplatne licence, besplatnih licenci, free packages, besplatno
+slots: istodobno, istovremeno, odjednom, u isto vrijeme, paralelno, usporedno, mjesta, mjesto
+around: igara, igre, igra, igru, postavi, postavi na, stavi, stavi na, promijeni, promijeni na, prebaci na, na, neka radi, neka rade, pokreni, igraj, broj
+status: stanje, status, što radi, što sada radi, što radi sada, što trenutačno radi, što je pokrenuto, što se događa, kako ide, kako stoji, koliko još, koliko još traje, koliko će još trajati, koliko je ostalo, koliko je još ostalo, što radiš, što radiš sada
+reload: ponovno učitaj biblioteku, učitaj biblioteku ponovno, osvježi biblioteku, ažuriraj biblioteku, ponovno učitavanje biblioteke, osvježi igre, ponovno učitaj igre
+fill: molim, molim te, molim vas, hvala, sada, sad, odmah, brzo, samo, u, na, s, sa, za, mi, meni, moje, moju, moj, igru, igra, igre, možeš li, možete li, bi li, hoćeš li, želim, htio bih, htjela bih, na računalu, računalo, hej, bok, ok, dobro, i, pa, već, da, skupljati, skupljaj
+not: ne, nemoj, nemojte, nikad, nikada, ne pokreći, ne zaustavljaj, ne otvaraj, ne otključavaj
+numbers: jedan|jedna|jednu, dva|dvije, tri, četiri, pet, šest, sedam, osam, devet, deset, jedanaest, dvanaest
+""",
 }
 
 

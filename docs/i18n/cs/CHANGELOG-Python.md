@@ -4,6 +4,10 @@
 
 Verze, která tu chybí, neobsahuje žádné změny tohoto programu.
 
+## [4.0.8] – 2027-01-02
+
+Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).
+
 ## [4.0.7] – 2027-01-02
 
 Žádné samostatné změny – viz [společný seznam změn](CHANGELOG.md).

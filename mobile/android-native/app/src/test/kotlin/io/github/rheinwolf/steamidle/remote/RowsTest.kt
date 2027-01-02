@@ -62,7 +62,7 @@ class RowsTest {
     @Test fun everySettingInEveryLanguage() {
         val m = AppModel(store(temp.root))
         val languages = rule.activity.assets.list("strings").orEmpty().filter { it.endsWith(".tsv") }.map { it.removeSuffix(".tsv") }
-        assertEquals(37, languages.size) // 34 and three dialects (v3.6.9), which are picked by hand
+        assertEquals(38, languages.size) // 35 and three dialects (v3.6.9), which are picked by hand
         var now by mutableStateOf("en" to Page.Settings as Page)
         Texts.load(rule.activity, Locale.ENGLISH)
         rule.setContent {

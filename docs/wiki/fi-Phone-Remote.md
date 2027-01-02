@@ -112,7 +112,7 @@ Rataskuvake sovelluksessa: **Aloitusnäyttö** – automaattinen (suoraan tietok
 
 - **Sano tai kirjoita se:** yleiskatsauksen mikrofonipainike avaa sivun. ”Käynnistä Portal 2”, ”Pysäytä kaikki” ja ”12 peliä yhtä aikaa” toimivat, ja tietokone löytää pelin, vaikka nimestä olisi ymmärretty vain puolet.
 - **Ensin näytetään, sitten suoritetaan:** näet, mitä kuultiin ja mitä tietokone tekisi, ja vasta napautuksesi suorittaa sen. Halutessasi se suoritetaan 3 sekunnin kuluttua tai kysytään vain epävarmoissa tapauksissa. Saavutusten avaaminen vaatii aina oman napautuksensa.
-- **Ei uutta palvelua, ei kuluja:** puhelimen puheentunnistus kuuntelee ja tietokoneesi ymmärtää lauseen, 34 kielellä. Android-sovellus ei saa pääsyä mikrofoniin; iPhone kysyy kerran.
+- **Ei uutta palvelua, ei kuluja:** puhelimen puheentunnistus kuuntelee ja tietokoneesi ymmärtää lauseen, 35 kielellä. Android-sovellus ei saa pääsyä mikrofoniin; iPhone kysyy kerran.
 - **iPhone: myös Sirillä ja Pikakomennoilla:** ”Komento sovellukselle GAMING-PC” kysyy lauseen, toistaa ymmärtämänsä ja tekee sen sitten.
 
 ## Android-sovellus: rakennettu alusta asti uudelleen Pixel-ulkoasuun (2.5.0)

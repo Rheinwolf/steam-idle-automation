@@ -8,6 +8,12 @@ O que afeta ao mesmo tempo o app para computador e o app de celular aparece aqui
 - 📱 [App de celular](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – segundo programa para computador, encerrado com a v2.2.8
 
+## [4.0.8] – 2027-01-02
+
+### Novo – Novo idioma: croata
+- **Completo desde o primeiro dia:** o aplicativo de desktop, os dois instaladores, os dois apps de celular com os comandos de voz, a extensão do navegador, os plugins, a página inicial, a wiki e todos os registros de mudanças antigos. Agora são 35 idiomas.
+- **O Steam não fala este idioma:** os textos que vêm direto do Steam continuam em inglês.
+
 ## [4.0.7] – 2027-01-02
 
 ### Novo – Steam Ladder: uma opção para apoiadores e o ranking completo
