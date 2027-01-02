@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti · Gaeilge
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -801,3 +801,23 @@ Jautājumi: <support@rheinwolf.net>
 - Kustutamine: eemaldage arvuti rakendusest ja selle andmeid selles telefonis enam pole. Rakenduse desinstallimine kustutab kõik, mida see siin hoidis.
 
 Küsimused: <support@rheinwolf.net>
+
+## Polasaí príobháideachais na haipe Android “SIA: Remote Control”
+
+- Ní bhailímid aon rud. Níl freastalaí dár gcuid, cuntas, fógraíocht ná rianú ann.
+- Labhraíonn an aip go díreach le do ríomhaire féin, criptithe mura múchann tú é sin ar an ríomhaire. Fanann sonraí péireála, socruithe agus teachtaireachtaí ar an bhfón seo, criptithe le heochair ó Keystore Android, agus fágtar as cúltacaí iad.
+- Ceamara: chun cód QR do ríomhaire a scanadh amháin. Ní stóráiltear pictiúir. Líonra logánta: chun teacht ar do ríomhaire amháin.
+- Orduithe gutha: Is í aithint cainte d’fhóin a dhéanann an éisteacht. Níl aon rochtain ag an aip seo ar an micreafón: ní fhaigheann sí ach an téacs agus seolann sí chuig do ríomhaire é. Ag brath ar an bhfón, d’fhéadfadh a aithint cainte do ghuth a sheoladh chuig a dhéantóir, mar shampla Google. Iarrann lasc san aip uirthi fanacht ar an bhfón.
+- Tagann pictiúir chluichí ó fhreastalaí pictiúr Steam, a fheiceann do sheoladh IP agus cén pictiúr a iarradh. Is féidir leat pictiúir a mhúchadh i socruithe an dearaidh.
+- Tá fógraí roghnach. Coinníonn an aip a líne féin chuig do ríomhaire dóibh, gan seirbhís bhrú Google. Is bealach eile í an aip ar leith ntfy, lena rialacha féin.
+- Fiafraíonn an ghiuirléid ar an scáileán baile de do ríomhaire féin faoi uimhreacha nua léi féin agus coinníonn sí na cinn dheireanacha criptithe ar an bhfón seo. An té a fheiceann do scáileán baile, feiceann sé iad sin freisin; is féidir ainm an ríomhaire a fholú.
+- Taispeánann an chomparáid le cairde Steam ainmneacha agus uaireanta a léigh do ríomhaire féin ó Steam, áit ar féidir le gach duine iad a fheiceáil. Ní shroicheann siad an fón seo ach thar an líne chriptithe agus ní stóráiltear anseo iad. Is féidir leat é seo a mhúchadh ar an ríomhaire.
+- Taispeánann comparáid na n-éachtaí ainmneacha cairde Steam agus cé na héachtaí a dhíghlasáil siad agus cathain, arís ach mar a léigh do ríomhaire féin ó Steam é. Ní shroicheann sé an fón seo ach thar an líne chriptithe agus ní stóráiltear anseo é. Tá a lasc féin aige ar an ríomhaire.
+- Faigheann do ríomhaire féin ainm, múnla, leagan Android agus dáta nuashonraithe slándála an fhóin seo agus leagan na haipe, ionas gur féidir leat d’fhóin a aithint óna chéile.
+- Tá teachtaireachtaí idir do ghléasanna criptithe ó cheann ceann. Má shocraíonn tú do bhosca poist Cloudflare féin, ní théann ach sonraí séalaithe tríd; feiceann Cloudflare seoltaí idirlín, am agus méid, ní an t-ábhar.
+- Lódáiltear an loga athruithe ó GitHub nuair a osclaíonn tú é. Feiceann GitHub do sheoladh IP ansin; ní sheoltar aon rud fút féin ná faoi do ríomhaire leis. Fiafraíonn an leagan ó GitHub ansin faoin leagan is nuaí freisin, rud is féidir a mhúchadh; ní dhéanann an leagan ó Google Play é sin. Ó 4.0.2 i leith lódálann an aip é freisin nuair a thuairiscíonn do ríomhaire leagan nua, don líne faoina bhfuil nua. Má mhúchann tú an teachtaireacht sin, ní dhéanann sí é.
+- Fiafraíonn forbhreathnú na seoltaí IP de Cloudflare cén seoladh ag a bhfeiceann an t-idirlíon an fón seo; ní sheoltar aon rud eile leis. Faigheann do ríomhaire féin seoltaí an fhóin seo ionas gur féidir leis iad a thaispeáint. Is féidir an dá rud a mhúchadh ansin.
+- Úsáideann an taispeántas sonraí cumtha agus ní sheolann sé aon rud.
+- Scriosadh: bain an ríomhaire san aip agus tá a shonraí ar an bhfón seo imithe. Má dhíshuiteálann tú an aip, scriostar gach rud a stóráil sí anseo.
+
+Ceisteanna: <support@rheinwolf.net>

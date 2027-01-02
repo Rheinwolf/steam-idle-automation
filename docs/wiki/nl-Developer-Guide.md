@@ -25,9 +25,9 @@ De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; e
 
 ## Regels van het project
 
-- Alles in het **Engels**, plus 39 vertalingen: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Alles in het **Engels**, plus 40 vertalingen: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Eén gedeeld versienummer in `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Nooit tweecijferige delen (geen 2.10.0); kleine dingen = patchstap.
-- Elke versie: items in `CHANGELOG.md`, `CHANGELOG-Python.md` (en `CHANGELOG-Mobile.md` als de telefoon-app verandert) plus hun 39 vertalingen.
+- Elke versie: items in `CHANGELOG.md`, `CHANGELOG-Python.md` (en `CHANGELOG-Mobile.md` als de telefoon-app verandert) plus hun 40 vertalingen.
 - De repository gebruikt **SHA-256-object-ID's**: `actions/checkout` werkt niet, de workflows gebruiken `git init --object-format=sha256`.
 - Sla gegevensbestanden alleen op via **safe_store** (`src/steam_idle/safe_store.py`): uniek tijdelijk bestand, controle, `.bak`, vergrendeling en samenvoegen als meerdere programma's opslaan (venster, servermodus). Gedeelde testgegevens: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ De wiki staat in **`docs/wiki/`** in de repository. De workflow `wiki.yml` kopie
 
 - Engelse pagina's: `docs/wiki/<Pagina>.md`
 - Vertalingen: `docs/wiki/<lang>-<Pagina>.md` (paginanamen moeten uniek zijn)
-- Elke wijziging aan een functie of instelling → werk de Engelse pagina **en** de 39 vertalingen bij in dezelfde pull request.
-- `tests/test_wiki.py` controleert dat elke pagina in alle 40 talen bestaat en dat wikilinks naar bestaande pagina's wijzen.
+- Elke wijziging aan een functie of instelling → werk de Engelse pagina **en** de 40 vertalingen bij in dezelfde pull request.
+- `tests/test_wiki.py` controleert dat elke pagina in alle 41 talen bestaat en dat wikilinks naar bestaande pagina's wijzen.

@@ -112,7 +112,7 @@ Fogaskerék az alkalmazásban: **Kezdőképernyő**: automatikus (egyenesen a PC
 
 - **Mondd ki, vagy írd be:** az áttekintésen egy mikrofongomb nyitja meg az oldalt. Működik például az „Indítsd el: Portal 2”, az „Állíts le mindent” és a „12 játék egyszerre”, és a PC akkor is megtalálja a játékot, ha a nevét csak félig értette.
 - **Előbb megmutatja, aztán végrehajtja:** látod, mit hallott, és mit tenne a PC, és csak a koppintásodra indul el. Ha szeretnéd, 3 másodperc múlva magától lefut, vagy csak akkor kérdez, ha bizonytalan. A teljesítmények feloldásához mindig külön koppintás kell.
-- **Nincs új szolgáltatás, nincs költség:** a telefon beszédfelismerése hallgat, a mondatot a PC-d érti meg, 40 nyelven. Az androidos alkalmazás nem kap hozzáférést a mikrofonhoz; az iPhone egyszer megkérdez.
+- **Nincs új szolgáltatás, nincs költség:** a telefon beszédfelismerése hallgat, a mondatot a PC-d érti meg, 41 nyelven. Az androidos alkalmazás nem kap hozzáférést a mikrofonhoz; az iPhone egyszer megkérdez.
 - **iPhone: Sirivel és Parancsokkal is:** a „Parancs ehhez: GAMING-PC” bekéri a mondatot, megismétli, amit megértett, aztán megteszi.
 
 ## Androidos alkalmazás: az alapoktól újraépítve, Pixel-kinézettel (2.5.0)

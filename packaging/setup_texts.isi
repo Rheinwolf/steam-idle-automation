@@ -10,6 +10,7 @@ Name: "et"; MessagesFile: "compiler:Default.isl,setup_languages\et.isl"
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
+Name: "ga"; MessagesFile: "compiler:Default.isl,setup_languages\ga.isl"
 Name: "hr"; MessagesFile: "compiler:Default.isl,setup_languages\hr.isl"
 Name: "it"; MessagesFile: "compiler:Default.isl,compiler:Languages\Italian.isl"
 Name: "lv"; MessagesFile: "compiler:Default.isl,setup_languages\lv.isl"
@@ -305,6 +306,35 @@ fr.UpdateLine=Mise à jour %1 → %2
 fr.UpdateReady=Le programme installé sera mis à jour dans son dossier actuel. Tes réglages et progrès restent tels quels.
 fr.UpdateSame=Réinstaller %1
 fr.UpdateTasksLabel=Coché : le raccourci du bureau reste (ou est créé). Décoché : il est supprimé.
+ga.SetupCode=ga
+ga.DesignCopied=%1 comhad cóipeáilte
+ga.DesignCopiedOne=Comhad amháin cóipeáilte
+ga.Failed=Níorbh fhéidir %1 a shuiteáil (cód %2).%n%nSonraí: %3
+ga.Installing=%1 á shuiteáil …
+ga.KeepDesktopIcon=Coinnigh an t-aicearra deisce
+ga.LanguagesHint=Cé na teangacha ba chóir a bheith ar eolas ag an gclár?
+ga.LanguagesMemo=Teangacha:
+ga.LanguagesText=Tá teanga do Windows ticeáilte. Tá Béarla ann i gcónaí. Is féidir leat na cinn eile a chur leis níos déanaí i socruithe an chláir.
+ga.LanguagesTitle=Teangacha
+ga.LaunchPython=Tosaigh Steam Idle Automation
+ga.MemoArch=Leagan don ríomhaire seo: %1
+ga.MemoFolder=fillteán
+ga.MemoIconAdd=Aicearra deisce: cruthófar é
+ga.MemoIconKeep=Aicearra deisce: fanann
+ga.MemoIconRemove=Aicearra deisce: bainfear é
+ga.MemoNew=suiteáil nua
+ga.MemoSame=athshuiteáil %1
+ga.MemoTitle=Clár:
+ga.MemoUpdate=nuashonrú %1 → %2
+ga.SiaRunningAsk=Tá %1 ag rith faoi láthair.%n%nChun é a nuashonrú, caithfidh an Setup é a dhúnadh ar dtús. Stoptar cluichí atá á n-idláil faoi láthair; fanann do shocruithe agus do dhul chun cinn sábháilte.%n%nÉ a dhúnadh anois agus leanúint ar aghaidh?
+ga.SiaRunningCancelled=Cealaíodh an Setup. Níor athraíodh aon rud.
+ga.SiaRunningFailed=Níorbh fhéidir %1 a dhúnadh.%n%nDún féin é agus tosaigh an Setup arís.
+ga.UpdateCaption=Nuashonrú
+ga.UpdateFolder=Fillteán:
+ga.UpdateLine=Nuashonraigh %1 → %2
+ga.UpdateReady=Nuashonrófar an clár suiteáilte ina fhillteán reatha. Fanann do shocruithe agus do dhul chun cinn mar atá siad.
+ga.UpdateSame=Athshuiteáil %1
+ga.UpdateTasksLabel=Ticeáilte: fanann an t-aicearra deisce (nó cruthaítear é). Gan ticeáil: baintear é.
 hr.SetupCode=hr
 hr.DesignCopied=Kopirano datoteka: %1
 hr.DesignCopiedOne=Kopirana 1 datoteka

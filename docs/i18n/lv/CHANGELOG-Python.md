@@ -4,6 +4,10 @@
 
 Versijā, kuras šeit trūkst, šai programmai izmaiņu nav.
 
+## [4.1.4] – 2027-01-02
+
+Atsevišķu izmaiņu nav – skatiet [kopīgo izmaiņu žurnālu](CHANGELOG.md).
+
 ## [4.1.3] – 2027-01-02
 
 Atsevišķu izmaiņu nav – skatiet [kopīgo izmaiņu žurnālu](CHANGELOG.md).

@@ -25,9 +25,9 @@ Procesas išveda `STATUS starting|achievements|running|finished|stopped|error`; 
 
 ## Projekto taisyklės
 
-- Viskas **angliškai** ir dar 39 vertimas: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Viskas **angliškai** ir dar 40 vertimas: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Vienas bendras versijos numeris failuose `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Niekada jokių dviženklių dalių (ne 2.10.0); smulkmenos = pataisos žingsnis.
-- Kiekviena versija: įrašai failuose `CHANGELOG.md`, `CHANGELOG-Python.md` (ir `CHANGELOG-Mobile.md`, jei pasikeitė telefono programėlė) bei jų 39 vertimas.
+- Kiekviena versija: įrašai failuose `CHANGELOG.md`, `CHANGELOG-Python.md` (ir `CHANGELOG-Mobile.md`, jei pasikeitė telefono programėlė) bei jų 40 vertimas.
 - Saugykla naudoja **SHA-256 objektų identifikatorius**: `actions/checkout` neveikia, darbo eigos naudoja `git init --object-format=sha256`.
 - Duomenų failus rašykite tik per **safe_store** (`src/steam_idle/safe_store.py`): unikalus laikinas failas, patikra, `.bak`, užraktas ir sujungimas, kai rašo kelios programos (langas, serverio režimas). Bendri testų duomenys: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Vikis gyvena saugyklos aplanke **`docs/wiki/`**. Darbo eiga `wiki.yml` jį nukop
 
 - Angliški puslapiai: `docs/wiki/<Page>.md`
 - Vertimai: `docs/wiki/<lang>-<Page>.md` (vikio puslapių pavadinimai turi nesikartoti)
-- Kiekvienas funkcijos ar nustatymo pakeitimas → tame pačiame pakeitimų prašyme atnaujinkite anglišką puslapį **ir** 39 vertimą.
-- `tests/test_wiki.py` tikrina, ar kiekvienas puslapis yra visomis 40 kalbomis ir ar vikio nuorodos veda į esamus puslapius.
+- Kiekvienas funkcijos ar nustatymo pakeitimas → tame pačiame pakeitimų prašyme atnaujinkite anglišką puslapį **ir** 40 vertimą.
+- `tests/test_wiki.py` tikrina, ar kiekvienas puslapis yra visomis 41 kalbomis ir ar vikio nuorodos veda į esamus puslapius.

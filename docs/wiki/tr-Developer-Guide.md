@@ -25,9 +25,9 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 
 ## Projenin kuralları
 
-- Her şey **İngilizce**, artı 39 çeviri: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Her şey **İngilizce**, artı 40 çeviri: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml` içinde tek ortak sürüm numarası. Asla iki haneli parçalar yok (2.10.0 yok); küçük şeyler = yama adımı.
-- Her sürüm: `CHANGELOG.md`, `CHANGELOG-Python.md` (ve telefon uygulaması değiştiyse `CHANGELOG-Mobile.md`) kayıtları artı 39 çevirisi.
+- Her sürüm: `CHANGELOG.md`, `CHANGELOG-Python.md` (ve telefon uygulaması değiştiyse `CHANGELOG-Mobile.md`) kayıtları artı 40 çevirisi.
 - Depo **SHA-256 nesne kimlikleri** kullanır: `actions/checkout` çalışmaz, iş akışları `git init --object-format=sha256` kullanır.
 - Veri dosyalarını yalnızca **safe_store** üzerinden kaydedin (`src/steam_idle/safe_store.py`): benzersiz geçici dosya, kontrol, `.bak`, kilit ve birden çok program (pencere, sunucu modu) kaydettiğinde birleştirme. Ortak test verileri: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Wiki depoda **`docs/wiki/`** içinde yaşar. `wiki.yml` iş akışı, `docs/wiki
 
 - İngilizce sayfalar: `docs/wiki/<Page>.md`
 - Çeviriler: `docs/wiki/<lang>-<Page>.md` (wiki sayfa adları benzersiz olmalı)
-- Bir özellik veya ayardaki her değişiklik → İngilizce sayfayı **ve** 39 çeviriyi aynı pull request'te güncelleyin.
-- `tests/test_wiki.py` her sayfanın 40 dilde de var olduğunu ve wiki bağlantılarının mevcut sayfalara gittiğini kontrol eder.
+- Bir özellik veya ayardaki her değişiklik → İngilizce sayfayı **ve** 40 çeviriyi aynı pull request'te güncelleyin.
+- `tests/test_wiki.py` her sayfanın 41 dilde de var olduğunu ve wiki bağlantılarının mevcut sayfalara gittiğini kontrol eder.

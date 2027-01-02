@@ -25,9 +25,9 @@ Tööprotsess väljastab `STATUS starting|achievements|running|finished|stopped|
 
 ## Projekti reeglid
 
-- Kõik **inglise keeles**, lisaks 39 tõlget: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Kõik **inglise keeles**, lisaks 40 tõlget: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Üks ühine versiooninumber failides `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Mitte kunagi kahekohalisi osi (2.10.0 pole); väikesed asjad = viimase numbri samm.
-- Iga versioon: kirjed failides `CHANGELOG.md`, `CHANGELOG-Python.md` (ja `CHANGELOG-Mobile.md`, kui telefonirakendus muutus), lisaks nende 39 tõlget.
+- Iga versioon: kirjed failides `CHANGELOG.md`, `CHANGELOG-Python.md` (ja `CHANGELOG-Mobile.md`, kui telefonirakendus muutus), lisaks nende 40 tõlget.
 - Hoidla kasutab **SHA-256 objekti-ID-sid**: `actions/checkout` ei tööta, töövood kasutavad käsku `git init --object-format=sha256`.
 - Salvestage andmefaile ainult mooduli **safe_store** kaudu (`src/steam_idle/safe_store.py`): ainulaadne ajutine fail, kontroll, `.bak`, lukk ja liitmine, kui salvestab mitu programmi (aken, serverirežiim). Ühised testiandmed: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ Viki elab hoidlas kaustas **`docs/wiki/`**. Töövoog `wiki.yml` kopeerib selle 
 
 - Ingliskeelsed lehed: `docs/wiki/<Page>.md`
 - Tõlked: `docs/wiki/<lang>-<Page>.md` (viki lehtede nimed peavad olema ainulaadsed)
-- Iga funktsiooni või sätte muudatus → uuendage samas pull requestis ingliskeelset lehte **ja** 39 tõlget.
-- `tests/test_wiki.py` kontrollib, et iga leht on olemas kõigis 40 keeles ja et viki lingid viivad olemasolevatele lehtedele.
+- Iga funktsiooni või sätte muudatus → uuendage samas pull requestis ingliskeelset lehte **ja** 40 tõlget.
+- `tests/test_wiki.py` kontrollib, et iga leht on olemas kõigis 41 keeles ja et viki lingid viivad olemasolevatele lehtedele.

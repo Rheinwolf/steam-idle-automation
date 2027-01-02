@@ -9,7 +9,7 @@ Trên màn hình rộng, trang Cài đặt xếp các nhóm thành tối đa ba 
 |---|---|---|
 | `api_key` | trống | khóa Steam Web API (tùy chọn, 32 ký tự) |
 | `steam_id` | tự động | SteamID64 17 chữ số của bạn |
-| `language` | tự động | ngôn ngữ chương trình: trống = ngôn ngữ hệ thống (nếu không thì tiếng Anh), hoặc một trong `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et`; áp dụng sau khi khởi động lại (1.4.0) |
+| `language` | tự động | ngôn ngữ chương trình: trống = ngôn ngữ hệ thống (nếu không thì tiếng Anh), hoặc một trong `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et` `ga`; áp dụng sau khi khởi động lại (1.4.0) |
 | `language_autofetch` | bật | Tự tải ngôn ngữ còn thiếu. Ngôn ngữ đã chọn, ngôn ngữ đã cũ sau khi cập nhật, và ngôn ngữ của điện thoại đang hỏi. Không bật thì chỉ khi bạn bảo. (3.6.0) |
 | `setup_show` | `first` | Hiện trợ lý thiết lập: `first` (Chỉ lần đầu tiên), `always` (Mỗi lần khởi động), `never` (Không bao giờ). Nó đi từng bước qua những cài đặt quan trọng nhất. Sau khi khởi động cùng máy tính hoặc sau khi cập nhật, nó không bao giờ tự mở. (2.9.1) |
 | `steam_path` | tự động | Thư mục Steam |

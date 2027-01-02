@@ -8,6 +8,12 @@ Mis puudutab arvutirakendust ja telefonirakendust koos, seisab siin **üks kord*
 - 📱 [Telefonirakendus](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – teine arvutiprogramm, lõppes versiooniga v2.2.8
 
+## [4.1.4] – 2027-01-02
+
+### Lisatud – Uus keel: iiri
+- **Täielik esimesest päevast:** arvutiprogramm, mõlemad Setupid, mõlemad telefonirakendused koos häälkäskudega, brauserilaiendus, pluginad, avaleht, viki ja kõik vanad muudatuste logid. Keeli on nüüd kokku 41.
+- **Steam seda keelt ei räägi:** otse Steamist tulevad tekstid jäävad selle keele puhul ingliskeelseks.
+
 ## [4.1.3] – 2027-01-02
 
 ### Lisatud – Uus keel: eesti

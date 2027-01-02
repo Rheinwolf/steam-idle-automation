@@ -59,6 +59,7 @@ MORE = {
     "sl": "Preberi vse",
     "lv": "Izlasīt visu",
     "et": "Loe kõike",
+    "ga": "Léigh gach rud",
 }
 MAIN = "📌 Start"
 
@@ -750,6 +751,24 @@ OTHERS = (
             "Steam Idle Automation on hobiprojekt ja sellel pole sidet Valve’i ega Steamiga. Kasutate seda omal vastutusel.",
         ),
         "teadaanded", "Ainult suured uudised."),
+    Language(
+        "docs/i18n/ga/", "🇮🇪", "Gaeilge", "rialacha", "comhrá", "cabhair", "fabhtanna", "smaointe",
+        "Gearr agus ceangailteach.",
+        "Gach leagan, postáilte leis féin agus gan fuaim.",
+        "Rud ar bith faoi Steam agus faoin aip.",
+        "Postáil amháin in aghaidh na ceiste. Ná postáil eochracha API, comharthaí ná pasfhocail riamh.",
+        "Postáil amháin in aghaidh an fhabhta: leagan, córas, cad a rinne tú, cad a tharla.",
+        "Postáil amháin in aghaidh an smaoinimh, vótáil le 👍.",
+        "Déanta", "Rudaí beaga faoin mboinéad.", (
+            "**1. Bí cineálta.** Gan maslaí, gan fuath, gan aon rud gnéasach.",
+            "**2. Gan turscar, gan fógraíocht,** gan teachtaireachtaí príobháideacha nár iarradh.",
+            "**3. Coinnigh do rúin rúnda.** Ná postáil d’eochair Steam API, comharthaí, pasfhocail ná cóid QR riamh. Féach tríd an loga sula roinneann tú é. Ní iarrfaidh duine ar bith ón bhfoireann iad riamh.",
+            "**4. Gan cleasa, haiceanna, craiceanna ná eochracha.** Ní cheadaíonn Discord iad a roinnt, ná muidne ach oiread.",
+            "**5. An áit cheart:** ceisteanna in {help}, lochtanna in {bugs}, mianta in {ideas}, postáil amháin an ceann.",
+            "",
+            "Tionscadal caithimh aimsire is ea Steam Idle Automation agus níl aon bhaint aige le Valve ná le Steam. Úsáid é ar do phriacal féin.",
+        ),
+        "fógraí", "An nuacht mhór amháin."),
 )
 
 

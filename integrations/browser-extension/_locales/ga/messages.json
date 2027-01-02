@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Taispeánann ar leathanaigh Steam a bhfuil ar eolas ag Steam Idle Automation faoi chluiche, agus tosaíonn nó stopann é."
+ },
+ "running": {
+  "message": "Ag rith"
+ },
+ "waiting": {
+  "message": "Ag fanacht"
+ },
+ "done": {
+  "message": "Sprioc sroichte"
+ },
+ "excluded": {
+  "message": "Fágtha ar lár"
+ },
+ "hours": {
+  "message": "Uaireanta"
+ },
+ "ach": {
+  "message": "Éachtaí"
+ },
+ "start": {
+  "message": "Tosaigh"
+ },
+ "stop": {
+  "message": "Stop"
+ },
+ "free_wait": {
+  "message": "Ar do liosta saor in aisce, gan cur leis fós"
+ },
+ "free_done": {
+  "message": "Curtha leis trí do liosta saor in aisce"
+ },
+ "not_linked": {
+  "message": "Gan cheangal fós. Cliceáil deilbhín na heisínteachta ag barr an bhrabhsálaí."
+ },
+ "offline": {
+  "message": "Ní fhreagraíonn an clár. An bhfuil sé oscailte, agus an bhfuil an eisínteacht brabhsálaí air ina shocruithe?"
+ },
+ "e_key": {
+  "message": "Tá an eochair mícheart. Cóipeáil an cód ceangail ón gclár arís."
+ },
+ "e_locked": {
+  "message": "An iomarca eochracha míchearta. Fan nóiméad."
+ },
+ "e_control": {
+  "message": "Ní ligeann an clár don eisínteacht ach féachaint. Is féidir leat é sin a athrú ina shocruithe."
+ },
+ "e_excluded": {
+  "message": "D’fhág tú an cluiche seo ar lár sa chlár."
+ },
+ "e_unknown": {
+  "message": "Níl an cluiche seo ag an gclár ina leabharlann."
+ },
+ "e_failed": {
+  "message": "Níor oibrigh sé sin. Insíonn loga an chláir níos mó."
+ },
+ "e_code": {
+  "message": "Ní cód ceangail é sin. Tá cuma 8767:siab_… air"
+ },
+ "e_allow": {
+  "message": "Níor cheadaigh an brabhsálaí an nasc. Brúigh “Ceangail” arís agus aontaigh."
+ },
+ "code": {
+  "message": "Cód ceangail"
+ },
+ "code_help": {
+  "message": "Sa chlár: Socruithe, “Eisínteacht brabhsálaí”, “Cóip”."
+ },
+ "connect": {
+  "message": "Ceangail"
+ },
+ "disconnect": {
+  "message": "Dícheangail"
+ },
+ "connected": {
+  "message": "Ceangailte le leagan $1"
+ },
+ "playtime": {
+  "message": "Am imeartha"
+ },
+ "start_all": {
+  "message": "Tosaigh gach ceann"
+ },
+ "stop_all": {
+  "message": "Stop gach ceann"
+ },
+ "active": {
+  "message": "Ag rith anois"
+ },
+ "none": {
+  "message": "Níl aon rud ag rith."
+ },
+ "eta": {
+  "message": "Déanta i gceann"
+ },
+ "reload": {
+  "message": "Athlódáil an leabharlann"
+ },
+ "settings": {
+  "message": "Socruithe"
+ },
+ "o_where": {
+  "message": "Cá háit"
+ },
+ "o_store": {
+  "message": "Ar leathanaigh chluichí sa siopa"
+ },
+ "o_community": {
+  "message": "Ar leathanaigh phobail agus chártaí trádála"
+ },
+ "o_lists": {
+  "message": "Comharthaí beaga ar phictiúir i liostaí agus sa chuardach"
+ },
+ "o_what": {
+  "message": "Cad atá ar taispeáint"
+ },
+ "o_progress": {
+  "message": "Barra dul chun cinn"
+ },
+ "o_button": {
+  "message": "Cnaipe chun tosú agus stopadh"
+ },
+ "o_free": {
+  "message": "An bhfuil an cluiche ar an liosta saor in aisce"
+ },
+ "o_adv": {
+  "message": "Casta"
+ },
+ "o_place": {
+  "message": "Áit an bhosca"
+ },
+ "p_page": {
+  "message": "Sa leathanach"
+ },
+ "p_right": {
+  "message": "An cúinne ag bun ar dheis"
+ },
+ "p_left": {
+  "message": "An cúinne ag bun ar chlé"
+ },
+ "o_hide_done": {
+  "message": "Folaigh an bosca nuair a shroichtear an sprioc"
+ },
+ "o_confirm": {
+  "message": "Fiafraigh roimh stopadh"
+ },
+ "o_refresh": {
+  "message": "Fiafraigh den chlár gach … soicind"
+ },
+ "o_badge": {
+  "message": "Uimhir ar an deilbhín"
+ },
+ "b_running": {
+  "message": "Cluichí ag rith"
+ },
+ "b_open": {
+  "message": "Cluichí fós oscailte"
+ },
+ "b_off": {
+  "message": "Dada"
+ },
+ "o_signs": {
+  "message": "Comharthaí i liostaí do"
+ },
+ "s_all": {
+  "message": "Gach cluiche"
+ },
+ "s_open": {
+  "message": "Cluichí nach bhfuil déanta"
+ },
+ "sure": {
+  "message": "Stopadh i ndáiríre?"
+ },
+ "paused": {
+  "message": "Ar sos"
+ },
+ "saved": {
+  "message": "Sábháilte"
+ },
+ "price": {
+  "message": "Praghas"
+ },
+ "low_ever": {
+  "message": "An praghas is ísle"
+ },
+ "low_seen": {
+  "message": "An ceann is ísle a facthas anseo ó $1"
+ },
+ "low_now": {
+  "message": "Ag a phraghas is ísle faoi láthair"
+ },
+ "above": {
+  "message": "$1 os cionn an phraghais is ísle"
+ },
+ "o_price": {
+  "message": "Praghas agus an praghas is ísle sa siopa"
+ },
+ "o_price_owned": {
+  "message": "Praghsanna do chluichí atá agat freisin"
+ },
+ "o_price_near": {
+  "message": "Aibhsigh suas go … % os cionn an phraghais is ísle"
+ },
+ "m_price": {
+  "message": "Ar an margadh"
+ },
+ "m_net": {
+  "message": "Faigheann tú tar éis táillí"
+ },
+ "m_owned": {
+  "message": "Tá agat"
+ },
+ "m_month": {
+  "message": "Na 30 lá seo caite"
+ },
+ "m_year": {
+  "message": "An bhliain seo caite"
+ },
+ "m_range": {
+  "message": "Raon thar an mbliain seo caite"
+ },
+ "m_sold": {
+  "message": "Díolta i 24 uair"
+ },
+ "m_pieces": {
+  "message": "Míreanna i d’fhardal"
+ },
+ "m_worth": {
+  "message": "Luach tar éis táillí"
+ },
+ "m_unpriced": {
+  "message": "Míreanna gan phraghas"
+ },
+ "c_reading": {
+  "message": "Tá an clár ag léamh na gcártaí …"
+ },
+ "c_wait": {
+  "message": "Teastaíonn sos ó Steam. Leantar ar aghaidh i gceann $1 nóim."
+ },
+ "c_limit": {
+  "message": "Teastaíonn sos ó Steam. Bain triail eile as i gceann cúpla nóiméad."
+ },
+ "c_login": {
+  "message": "Níl an clár logáilte isteach ar shuíomh gréasáin Steam."
+ },
+ "c_none": {
+  "message": "Ní liostaíonn Steam aon suaitheantas le cártaí don chluiche seo."
+ },
+ "c_read": {
+  "message": "Faigh praghsanna na gcártaí"
+ },
+ "c_next": {
+  "message": "Ar iarraidh do leibhéal $1"
+ },
+ "c_all": {
+  "message": "dada, tá gach cárta agat"
+ },
+ "c_full": {
+  "message": "Ar iarraidh suas go leibhéal $1"
+ },
+ "c_nowhere": {
+  "message": "Cártaí nach bhfuil duine ar bith ag díol faoi láthair"
+ },
+ "c_list": {
+  "message": "Cártaí ar iarraidh"
+ },
+ "c_open": {
+  "message": "Oscail leathanach ceannaigh Steam"
+ },
+ "o_market": {
+  "message": "Margadhluach na míre a bhfuil a leathanach oscailte"
+ },
+ "o_market_signs": {
+  "message": "Comharthaí beaga leis an luach ar mhíreanna margaidh agus fardail"
+ },
+ "o_inventory": {
+  "message": "Luach d’fhardail ar leathanach an fhardail"
+ },
+ "o_cards": {
+  "message": "Costas na gcártaí ar iarraidh ar leathanaigh suaitheantas"
+ },
+ "o_market_amount": {
+  "message": "Méid ar na comharthaí"
+ },
+ "a_net": {
+  "message": "A bhfaigheann tú tar éis táillí"
+ },
+ "a_price": {
+  "message": "A n-íocann an ceannaitheoir"
+ },
+ "o_market_from": {
+  "message": "Comharthaí ón méid seo ar aghaidh amháin"
+ },
+ "o_dialect": {
+  "message": "Canúintí"
+ }
+}

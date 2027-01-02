@@ -4,6 +4,10 @@
 
 Različica, ki tukaj manjka, ne prinaša sprememb tega programa.
 
+## [4.1.4] – 2027-01-02
+
+Brez posameznih sprememb – glejte [skupni seznam sprememb](CHANGELOG.md).
+
 ## [4.1.3] – 2027-01-02
 
 Brez posameznih sprememb – glejte [skupni seznam sprememb](CHANGELOG.md).

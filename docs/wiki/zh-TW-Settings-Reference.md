@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 金鑰（可選，32 個字元） |
 | `steam_id` | 自動 | 你的 17 位 SteamID64 |
-| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et` 之一；重新啟動後生效 (1.4.0) |
+| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et` `ga` 之一；重新啟動後生效 (1.4.0) |
 | `language_autofetch` | 開 | 自動取得缺少的語言. 包括所選語言、更新後過期的語言，以及手機要求的語言。關閉後只在你要求時取得。 (3.6.0) |
 | `setup_show` | `first` | 顯示設定助理: `first` (僅第一次), `always` (每次啟動), `never` (永不). 它會一步一步帶你設定最重要的選項。開機自動啟動和更新後絕不會自動開啟。 (2.9.1) |
 | `steam_path` | 自動 | Steam 資料夾 |

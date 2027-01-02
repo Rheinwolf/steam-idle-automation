@@ -25,9 +25,9 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 ## Правила проекта
 
-- Всё на **английском**, плюс 39 переводов: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et`.
+- Всё на **английском**, плюс 40 переводов: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi id vi th bn ur es-419 pt-PT ms cs hu ro sv el bg da fi nb hr sk lt sl lv et ga`.
 - Один общий номер версии в `VERSION`, `src/steam_idle/__init__.py`, `mobile/ios-native/project.yml`. Никогда двузначных частей (никакой 2.10.0); мелочи = шаг патча.
-- Каждая версия: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (и `CHANGELOG-Mobile.md`, если менялось приложение для телефона) плюс их 39 переводов.
+- Каждая версия: записи в `CHANGELOG.md`, `CHANGELOG-Python.md` (и `CHANGELOG-Mobile.md`, если менялось приложение для телефона) плюс их 40 переводов.
 - Репозиторий использует **идентификаторы объектов SHA-256**: `actions/checkout` не работает, workflows используют `git init --object-format=sha256`.
 - Сохраняйте файлы данных только через **safe_store** (`src/steam_idle/safe_store.py`): уникальный временный файл, проверка, `.bak`, блокировка и слияние, когда сохраняют несколько программ (окно, режим сервера). Общие тестовые данные: `tests/fixtures/shared/`.
 
@@ -64,5 +64,5 @@ cd mobile\android-native && gradlew :app:testDebugUnitTest   :: the Android app
 
 - Английские страницы: `docs/wiki/<Page>.md`
 - Переводы: `docs/wiki/<lang>-<Page>.md` (имена страниц вики должны быть уникальными)
-- Каждое изменение функции или настройки → обновить английскую страницу **и** 39 переводов в том же pull request.
-- `tests/test_wiki.py` проверяет, что каждая страница есть на всех 40 языках и что ссылки вики ведут на существующие страницы.
+- Каждое изменение функции или настройки → обновить английскую страницу **и** 40 переводов в том же pull request.
+- `tests/test_wiki.py` проверяет, что каждая страница есть на всех 41 языках и что ссылки вики ведут на существующие страницы.

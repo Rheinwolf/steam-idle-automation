@@ -41,7 +41,7 @@ Pilves olevad veebisaidid (chatgpt.com, gemini.google.com) ei pääse otse teie 
 
 ## Mida AI oskab
 
-**Alati (ainult lugemine):** kõigi kolme režiimi olek koos järelejäänud ajaga · otsing suurtes loendites (tuhanded mängud) nime, oleku, edenemise, tundide või avamata saavutuste järgi · loendi statistika · ühe mängu leidmine kõikjalt · logi (saladused välja filtreeritud) · sündmused (käitus lõppes, siht käes, paketid lisatud) · see juhend 40 keeles.
+**Alati (ainult lugemine):** kõigi kolme režiimi olek koos järelejäänud ajaga · otsing suurtes loendites (tuhanded mängud) nime, oleku, edenemise, tundide või avamata saavutuste järgi · loendi statistika · ühe mängu leidmine kõikjalt · logi (saladused välja filtreeritud) · sündmused (käitus lõppes, siht käes, paketid lisatud) · see juhend 41 keeles.
 
 **Ainult valikuga *Luba juhtimine*:** mänguaja, saavutuste ja tasuta pakettide käivitamine/peatamine · teegi uuesti laadimine · mänge korraga · ühe mängu käivitamine/peatamine. Saavutused vajavad lisaks teie *Jah*-sõna vestluses: AI peab enne küsima.
 

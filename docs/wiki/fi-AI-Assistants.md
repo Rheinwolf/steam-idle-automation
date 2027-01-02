@@ -41,7 +41,7 @@ Pilvessä toimivat verkkosivustot (chatgpt.com, gemini.google.com) eivät pääs
 
 ## Mitä tekoäly voi tehdä
 
-**Aina (vain luku):** kaikkien kolmen tilan tilanne jäljellä olevine aikoineen · suurten luetteloiden (tuhansia pelejä) haku nimen, tilan, edistymisen, tuntien tai avoimien saavutusten mukaan · luettelon tilastot · yhden pelin etsiminen kaikkialta · loki (salaisuudet suodatettu) · tapahtumat (ajo valmis, tavoite saavutettu, paketteja lisätty) · tämä käyttöohje 40 kielellä.
+**Aina (vain luku):** kaikkien kolmen tilan tilanne jäljellä olevine aikoineen · suurten luetteloiden (tuhansia pelejä) haku nimen, tilan, edistymisen, tuntien tai avoimien saavutusten mukaan · luettelon tilastot · yhden pelin etsiminen kaikkialta · loki (salaisuudet suodatettu) · tapahtumat (ajo valmis, tavoite saavutettu, paketteja lisätty) · tämä käyttöohje 41 kielellä.
 
 **Vain valinnalla *Salli ohjaus*:** Peliajan, Saavutusten ja Ilmaispakettien käynnistys/pysäytys · kirjaston uudelleenlataus · pelejä kerralla · yhden pelin käynnistys/pysäytys. Saavutukset vaativat lisäksi sinulta vastauksen *kyllä* keskustelussa: tekoälyn on kysyttävä ensin.
 

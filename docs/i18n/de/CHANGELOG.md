@@ -8,6 +8,12 @@ Was die Desktop-App und die Handy-App gemeinsam betrifft, steht hier **einmal**,
 - 📱 [Handy-App](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – zweites Desktop-Programm, eingestellt mit v2.2.8
 
+## [4.1.4] – 2027-01-02
+
+### Neu – Neue Sprache: Irisch
+- **Vom ersten Tag an komplett:** Desktop-App, beide Setups, beide Handy-Apps samt Sprachbefehlen, Browser-Erweiterung, Plugins, Startseite, Wiki und jedes alte Änderungsprotokoll. Damit sind es 41 Sprachen.
+- **Steam spricht sie nicht:** Texte, die direkt von Steam kommen, bleiben bei dieser Sprache englisch.
+
 ## [4.1.3] – 2027-01-02
 
 ### Neu – Neue Sprache: Estnisch

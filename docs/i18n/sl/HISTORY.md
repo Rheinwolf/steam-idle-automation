@@ -1,6 +1,6 @@
 # Vsa zgodba
 
-> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · **Slovenščina** · [Latviešu](../lv/HISTORY.md) · [Eesti](../et/HISTORY.md)
+> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · **Slovenščina** · [Latviešu](../lv/HISTORY.md) · [Eesti](../et/HISTORY.md) · [Gaeilge](../ga/HISTORY.md)
 
 [← Nazaj na prvo stran](README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT in drugi smejo vprašati, kako daleč je knjižnica, in jo po ž
 
 <sub>21. december 2026</sub>
 
-Okno govori jezik vašega sistema. Danes je na voljo 40 jezikov in tri narečja.
+Okno govori jezik vašega sistema. Danes je na voljo 41 jezikov in tri narečja.
 
 <img src="../../history/v1.4.0.webp" alt="17 jezikov" width="100%">
 

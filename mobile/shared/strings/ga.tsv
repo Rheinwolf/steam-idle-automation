@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Do ríomhairí
+pcs_empty	Gan ríomhaire péireáilte fós. Ar do ríomhaire oscail Socruithe → Cianrialtán fóin, cas air é agus scan an cód QR.
+add_pc	Cuir ríomhaire leis
+pair_title	Péireáil ríomhaire
+pair_scan	Scan an cód QR
+pair_or_manual	…nó cuir isteach de láimh é
+pair_link	Nasc ón ríomhaire (http://…/?t=…)
+pair_host	Seoladh (IP nó ainm)
+pair_port	Port
+pair_code	Cód péireála
+pair_connect	Ceangail
+pair_checking	Ag seiceáil…
+pair_tailscale	Nach bhfuil an fón seo i Wi-Fi an ríomhaire, nó an bhfuil VPN sa bhealach? Ar an ríomhaire oscail Socruithe → Cianrialtán fóin → “Sa bhaile agus ar an mbóthar” agus scan an cód QR sin. Teastaíonn an bosca poist i do chuntas Cloudflare chuige. Le Tailscale ar an dá ghléas, oibríonn seoladh 100.x an ríomhaire freisin.
+err_offline	Ní féidir teacht ar an ríomhaire. An bhfuil sé ar siúl agus sa líonra céanna? Ar an mbóthar teastaíonn an bosca poist nó Tailscale.
+err_vpn	Ní fhreagraíonn an ríomhaire, agus tá VPN gníomhach ar an bhfón seo. Is minic a chuireann VPNanna bac ar an mbealach go dtí an ríomhaire i do Wi-Fi féin. Cad a chabhraíonn: roghnaigh “Sa bhaile agus ar an mbóthar” ar an ríomhaire agus scan an cód QR sin, nó ceadaigh naisc líonra áitiúil (LAN) san aip VPN, nó cuir an VPN ar sos le linn péireála. D’fhéadfadh VPN ar an ríomhaire a bheith ina chúis freisin.
+err_invite	Níl an cód QR seo bailí a thuilleadh. Déan ceann nua ar an ríomhaire.
+err_auth	Cód péireála mícheart. Péireáil an ríomhaire arís.
+err_locked	An iomarca cód mícheart. Fan nóiméad agus bain triail eile as.
+err_api	Labhraíonn an ríomhaire seo leagan cianrialaithe níos nuaí. Nuashonraigh an aip seo.
+err_server	D’fhreagair an ríomhaire: %1$s
+err_link	Níl cuma nasc ná seoladh péireála air sin.
+err_scan	Níl an scanóir ar fáil. Cuir isteach an nasc nó an cód de láimh.
+tab_home	Forbhreathnú
+tab_lists	Liostaí
+tab_log	Loga
+tab_settings	Socruithe
+sec_playtime	Am imeartha
+sec_achievements	Éachtaí
+sec_free	Pacáistí saor in aisce
+sec_library	Leabharlann
+state_live	ag rith
+state_standby	fuireachas
+state_idle	stoptha
+k_active	Ag rith
+k_open	Oscailte
+k_eta	Am fágtha
+k_eta_now	Na cluichí atá agat anois
+k_eta_all	Leis na pacáistí saor in aisce go léir
+k_eta_new	Pacáistí saor in aisce fós le teacht: thart ar %1$s.
+k_waiting	Ag fanacht
+k_claimed	Éilithe
+k_session	An rith seo
+progress_done	%1$d %% · %2$d as %3$d déanta
+ach_progress	%1$d / %2$d díghlasáilte
+start	Tosaigh
+stop	Stop
+reload_library	Athlódáil an leabharlann
+lib_titles	%1$d teideal
+lib_loading	á lódáil…
+lib_source	Foinse: %1$s
+free_no_session	Níl an logáil isteach Steam socraithe ar an ríomhaire fós.
+free_pause_until	go dtí %1$s
+active_title	Ag rith anois
+nothing_running	Níl aon rud ag rith faoi láthair.
+ach_confirm_title	Éachtaí a dhíghlasáil?
+ach_confirm_text	Díghlasálann sé seo fíoréachtaí ar do chuntas Steam. Ní féidir é a chealú.
+ach_confirm_ok	Díghlasáil
+cancel	Cealaigh
+f_all	Iad uile
+f_running	Ag rith
+f_open	Oscailte
+f_done	Déanta
+f_checked	Seiceáilte
+f_skipped	Scipeáilte
+f_waiting	Ag fanacht
+f_claimed	Éilithe
+f_cooldown	Fuarú
+search_hint	Ainm nó AppID
+load_more	Lódáil tuilleadh
+list_count	%1$d iontráil
+st_running	ag rith
+st_queued	sa chiú
+st_done	déanta
+st_excluded	eisiata
+st_waiting	ag fanacht
+st_claiming	á éileamh
+st_cooldown	fuarú
+st_claimed	éilithe
+st_skipped	scipeáilte
+hours_of	%1$s / %2$s u
+hours	%1$s u
+ach_of	%1$d / %2$d éacht
+slots	Cluichí ag an am céanna
+notifications	Fógraí
+notifications_text	Seiceálann sé an ríomhaire seo thart ar gach 15 nóiméad agus insíonn sé duit nuair a chríochnaíonn nó a stopann rud éigin.
+forget_pc	Bain an ríomhaire seo
+forget_confirm	%1$s a bhaint den fhón seo? Is féidir leat é a phéireáil arís am ar bith.
+remove	Bain
+offline_banner	Nasc caillte – ag baint triail eile as…
+sent	Seolta
+game_toggle	Tosaigh nó stop an cluiche seo
+about	Maidir leis
+app_version	Leagan na haipe %1$s · API cianda v1
+pc_program	Clár an ríomhaire
+app_desktop	Aip deisce
+app_phone	Aip fóin
+n_channel	Gníomhaíocht an ríomhaire
+n_started	Tosaíodh %1$s
+n_finished	Críochnaíodh %1$s – dada fágtha le déanamh
+n_stopped	Stopadh %1$s agus obair fágtha
+n_standby	Tá %1$s ag fanacht le cluichí nua
+n_game_finished	Shroich %1$s a sprioc
+n_free_claimed	%1$d pacáiste nua saor in aisce curtha leis
+n_free_many	Tá %1$d pacáiste nua saor in aisce anseo 💸
+n_games_many	Shroich %1$d cluiche a sprioc 🎮
+nt_direct	Díreach ó do ríomhaire isteach san aip seo, ní theastaíonn aon aip eile uait.
+nt_what	Cad faoi ar cheart a insint dom?
+nt_free	Pacáistí nua saor in aisce
+nt_game	Shroich cluiche a sprioc
+nt_done	Gach rud críochnaithe, dada fágtha le déanamh
+nt_stopped	Stoptha cé go bhfuil rud éigin fágtha
+nt_standby	Ag fanacht le cluichí nua
+nt_started	Tosaíodh rud éigin
+nt_news	Nuacht eile ón ríomhaire: imeachtaí Steam, praghsanna, bristeacha idirlín …
+nt_version	Leaganacha nua den chlár seo
+nt_version_hint	Cuardaíonn do ríomhaire leaganacha nua agus deir sé anseo é chomh luath is atá ceann réidh, le líne faoina bhfuil nua. Osclaíonn tapáil na hathruithe. Má tá go leor acu ann in aon lá amháin, is beag teachtaireacht a fhaigheann tú.
+nt_version_ios	Ar an iPhone d’fhéadfadh sí teacht níos déanaí, uaireanta roinnt uaireanta an chloig níos déanaí: is é iOS a shocraíonn cathain is féidir leis an aip seo féachaint.
+nt_ver_pace	An chéad cheann láithreach, na cinn eile le chéile (molta)
+nt_ver_hours	An chéad teachtaireacht eile tar éis (uaireanta) ar a luaithe
+vn_many	Leaganacha nua: %1$d, is é v%2$s an ceann is déanaí
+vn_tap	Tapáil le feiceáil cad atá nua.
+nt_when_hint	Do phacáistí nua saor in aisce agus do chluichí críochnaithe. Ciallaíonn comhcheangailte teachtaireacht amháin, mar “Tá 29 pacáiste nua saor in aisce anseo 💸”. I bhfeidhm do gach fón den ríomhaire seo; tagann gach nuacht eile láithreach.
+nt_other_android	Ní theastaíonn sé seo uait ar Android: insíonn an aip seo gach rud duit í féin. Níl ntfy ann ach dóibh siúd ar mian leo na teachtaireachtaí gan an aip seo.
+nt_other_ios	Níl gá leis ach ar an iPhone má chaithfidh teachtaireachtaí teacht láithreach: ní ligeann iOS don aip seo féachaint ach anois is arís.
+nt_when	Cathain ba chóir don teachtaireacht teacht?
+nt_way_calm	Comhcheangailte, a luaithe nach dtagann aon rud nua isteach (molta)
+nt_way_every	Comhcheangailte, ag eatramh seasta
+nt_way_daily	Comhcheangailte, uair sa lá
+nt_way_each	Láithreach, gach ceann aonair (go leor teachtaireachtaí)
+nt_quiet	Dada nua le (nóiméid)
+nt_max	Ach ná fan níos faide ná (nóiméid)
+nt_every	Eatramh (nóiméid)
+nt_hour	Ag an uair seo (0–23)
+err_cert	Ní hionann teastas an ríomhaire agus an cód QR. Scan an cód QR reatha ar an ríomhaire arís.
+conn_cert	Taispeánann an ríomhaire teastas nua nach féidir leis an bhfón seo a fhíorú. Péireáil an ríomhaire arís (Cuir ríomhaire leis).
+fp_title	Cuir an méarlorg i gcomparáid
+fp_text	Taispeánann an ríomhaire a mhéarlorg faoi Socruithe → Cianrialtán fóin. Ná lean ar aghaidh ach má thosaíonn sé mar an gcéanna:
+fp_ok	Mar an gcéanna – ceangail
+enc_on	Criptithe
+enc_off	Gan chriptiú (cas “Criptigh” air ar an ríomhaire)
+offline_alarm_text	Aláram nuair a théann an ríomhaire seo as líne: d’fhreagair sé roimhe seo agus ansin fanann sé do-aimsithe (gearradh cumhachta, cliseadh, atosú nuashonraithe Windows).
+offline_after	Aláram tar éis
+minutes_n	%1$d nóim
+n_offline	Gan teacht air le %1$d nóiméad – an bhfuil an ríomhaire fós ar siúl?
+n_back	Teacht air arís
+n_channel_offline	Aláram ríomhaire as líne
+settings_title	Socruithe na haipe
+start_title	Scáileán tosaigh
+start_hint	Cén scáileán lena n-osclaíonn an aip.
+start_auto	Uathoibríoch – an ríomhaire go díreach nuair nach bhfuil ach ceann amháin ar taispeáint
+start_overview	Forbhreathnú na ríomhairí i gcónaí
+start_last	An ríomhaire deireanach a úsáideadh
+start_pc	Oscail %1$s go díreach
+ov_show	Taispeáin forbhreathnú na ríomhairí
+ov_hint	Nuair atá sé múchta, osclaíonn an aip le do phríomhríomhaire i gcónaí agus bíonn an saighead ag barr ar chlé imithe. Bíonn do ríomhairí eile agus “Cuir ríomhaire leis” ansin sa chluaisín Socruithe.
+main_pc	Príomhríomhaire
+via_home	Líonra baile
+via_direct	Díreach
+via_now	Ceangailte trí: %1$s
+shown_title	Ríomhairí san fhorbhreathnú
+shown_hint	Fanann ríomhairí folaithe péireáilte agus leanann siad ag seoladh fógraí.
+hidden_show	Taispeáin %1$d ríomhaire folaithe
+hidden_hide	Folaigh arís iad
+ios_recommended	(molta)
+ios_stop_confirm	%1$s a stopadh i ndáiríre?
+ios_design	Dearadh
+ios_design_hint	Cuma na haipe. Níl aon rud éigeantach: níl na luachanna molta ach marcáilte.
+ios_advanced	Casta
+ios_look	Cuma
+ios_look_auto	Uathoibríoch
+ios_look_glass	Liquid Glass
+ios_look_material	Gloine shioctha
+ios_look_solid	Cártaí daingne
+ios_look_glass_note	Teastaíonn iOS 26 ó Liquid Glass. Tá iOS %1$s ar an iPhone seo, mar sin úsáidtear gloine shioctha.
+ios_glass_variant	Gloine
+ios_glass_regular	Gnáth
+ios_glass_clear	Glé
+ios_tint	Tabhair dath an stádais don ghloine
+ios_accent	Dath béime
+ios_acc_steam	Gorm Steam
+ios_acc_purple	Corcra
+ios_acc_green	Glas
+ios_acc_orange	Oráiste
+ios_acc_pink	Bándearg
+ios_acc_teal	Glasghorm
+ios_background	Cúlra
+ios_bg_aurora	Saighneáin bheoite
+ios_bg_gradient	Grádán socair
+ios_bg_art	Clúdach cluiche atá ag rith
+ios_bg_plain	Aondathach
+ios_scheme	Dealramh
+ios_scheme_dark	Dorcha
+ios_scheme_light	Geal
+ios_scheme_system	Cosúil leis an iPhone
+ios_haptics	Crith ag tapáil
+ios_interactive	Freagraíonn gloine do theagmháil
+ios_morph	Beochan gloine a leánn le chéile
+ios_radius	Ga na gcúinní
+ios_spacing	Spás idir cártaí
+ios_bg_speed	Luas bheochan an chúlra
+ios_tab_minimize	Crap barra na gcluaisíní agus tú ag scrolláil (iOS 26)
+ios_accessory	Barra stádais os cionn na gcluaisíní (iOS 26)
+ios_covers	Taispeáin clúdaigh cluichí
+ios_progress	Taispeáint an dul chun cinn
+ios_progress_ring	Fáinne
+ios_progress_bar	Barra
+now_title	Nuashonruithe fíor-ama
+now_on	I gcónaí
+now_home	Ar an mbealach díreach amháin
+now_off	Múchta
+now_hint	Seolann an ríomhaire gach athrú láithreach, uair sa soicind ar a mhéad. Mura bhfuil clár an ríomhaire nó do bhosca poist cothrom le dáta fós, fiafraíonn an aip ag an eatramh thíos ina ionad sin.
+ios_refresh	Athnuaigh gach
+ios_seconds_n	%1$d s
+ios_log_lines	Línte loga
+ios_log_size	Méid téacs an loga
+ios_confirm_stop	Fiafraigh roimh stopadh
+ios_reset_design	Athshocraigh an dearadh mar atá molta
+ios_preview	Réamhamharc
+ios_done	Déanta
+d_store	Leathanach siopa
+d_share	Roinn nasc an tsiopa
+notify_blocked_ios	Cuireann iOS bac ar fhógraí na haipe seo. Ceadaigh iad sna Socruithe.
+d_old_pc	Tá leagan %1$s fós ar do ríomhaire. Nuashonraigh é chun gach sonra a fheiceáil anseo.
+d_done_of	%1$d as %2$d críochnaithe
+d_of_n	as %1$s
+d_games	cluichí
+d_games_n	%1$d cluiche
+d_hours	Uaireanta iomlána
+d_tripwire	Sreang rabhaidh
+d_events	Imeachtaí Steam
+d_wait_own	Ag fanacht: tá tú féin ag imirt
+d_wait_device	Ag fanacht: tá do chuntas ag imirt ar ghléas eile
+d_wait_schedule	Ag fanacht leis an sceideal
+d_wait_steam	Ag fanacht le Steam
+d_tw_ok	Comhaireann Steam i gceart (%1$d cluiche seiceáilte)
+d_tw_bad	Comhaireann Steam níos lú ná mar a bhíothas ag súil leis
+d_tw_no_key	Teastaíonn eochair Steam Web API ar an ríomhaire
+d_tw_error	Níor fhreagair Steam an tseiceáil dheireanach
+d_tw_wait	Tá an chéad seiceáil fós ag rith
+d_tw_off	Múchta
+d_tw_idle	Seiceálann sé a luaithe a bhíonn cluichí ag rith
+d_tw_hint	Cuireann an ríomhaire a chlog féin i gcomparáid leis an am imeartha a thuairiscíonn Steam. Má éiríonn siad difriúil, feiceann tú anseo é.
+d_ev_items	%1$d as %2$d mír bailithe
+d_ev_none	Gan imeacht faoi láthair
+d_ev_dates	Dátaí
+d_rate	%1$d uair d’am imeartha gach uair an chloig
+d_schedule	Sceideal
+d_sched_on	Ceadaithe go dtí
+d_sched_off	Ar sos go dtí
+d_stats	Staitisticí
+d_perfect	Cluichí críochnaithe go hiomlán
+d_started	Tosaithe
+d_ach_avg	Meán
+d_played_sub	%1$s imeartha, %2$s nár tosaíodh riamh
+d_buckets	Cluichí de réir am imeartha
+d_buckets_unit	Uaireanta imeartha
+d_nonstop	Imeartha gan stad
+d_days_n	%1$s lá
+d_two_weeks	An dá sheachtain seo caite
+d_avg	Meán in aghaidh an chluiche
+d_value	Luach na leabharlainne
+d_regular	Gnáthphraghas
+d_now	Praghas inniu
+d_lowest	An praghas is ísle riamh
+d_shame	Nár imríodh riamh
+d_per_hour	Praghas in aghaidh na huaire
+d_at_goal	Cluichí ag do sprioc praghais
+d_top	Is mó a imríodh
+d_closest	Gar don sprioc praghais
+d_worst	Is daoire in aghaidh na huaire
+d_more	Taispeáin tuilleadh
+d_less	Taispeáin níos lú
+d_per_day	thart ar %1$s uair sa lá
+d_goals	Na chéad spriocanna eile
+d_rank_all	Gach rud
+d_rank_paid	Cluichí íoctha amháin
+d_rank_now	Tá %1$d cluiche ag cur leis faoi láthair
+d_checked	An tseiceáil dheireanach
+d_goal	Sprioc
+d_left	Fágtha
+d_price	Praghas
+d_paid	D’íoc tú
+d_zero_at	Sroichtear an sprioc praghais ag
+d_length	Am críochnaithe
+d_beat_main	Príomhscéal
+d_beat_extra	Scéal agus breiseáin
+d_beat_full	Gach rud
+d_own	Do luach féin
+d_proton_native	Ritheann sé go dúchasach
+d_proton_platinum	Platanam
+d_proton_gold	Ór
+d_proton_silver	Airgead
+d_proton_bronze	Cré-umha
+d_proton_borked	Briste
+d_reports	%1$d tuairisc ó imreoirí
+d_kind_free	Cluiche saor in aisce
+d_kind_app	Clár
+d_kind_tool	Uirlis
+d_kind_demo	Taispeántas
+d_kind_family	Ó do theaghlach
+d_protected	Tá %1$d cosanta ag Steam agus ní féidir iad a dhíghlasáil
+d_ach_all	Iad uile
+d_ach_got	Díghlasáilte
+d_ach_open	Oscailte
+d_ach_hidden	Éacht folaithe
+d_ach_none	Gan éachtaí anseo
+d_tap_reveal	Tapáil chun é a nochtadh
+ios_app_name	SIA: Remote Control
+ios_not_valve	Ní táirge oifigiúil de chuid Valve é. Is trádmharc de chuid Valve Corporation é Steam.
+ios_what_title	Cad a dhéanann an aip seo
+ios_what_text	Seo an cianrialtán don chlár saor in aisce Steam Idle Automation ar do ríomhaire féin. Cuireann an clár Steam ag comhaireamh ama imeartha do do chluichí gan duine ar bith á n-imirt, is féidir leis éachtaí a dhíghlasáil agus cluichí saor in aisce a éileamh. Taispeánann an aip seo cad atá ar siúl aige agus tosaíonn nó stopann sí é.
+ios_terms_text	Ní cheadaíonn rialacha Steam uathoibriú den chineál seo. Is féidir le Steam srian a chur le do chuntas. Úsáideann tú é ar do phriacal féin.
+ios_demo_start	Bain triail as an taispeántas
+ios_demo_hint	Taispeánann sé gach leathanach le ríomhaire cumtha agus cluichí cumtha. Ní sheoltar aon rud chuig Steam ná chuig fíor-ríomhaire, agus comhairtear soicind amháin mar nóiméad amháin.
+ios_demo_banner	Taispeántas · sonraí cumtha
+ios_demo_pc	Ríomhaire taispeántais
+ios_demo_done	Déanta (sa taispeántas amháin)
+ios_privacy	Polasaí príobháideachais
+ios_source	Cód foinseach ar GitHub
+login_title	Logáil isteach Steam leis an bhfón
+login_plain	Ní oibríonn logáil isteach leis an bhfón ach thar an nasc criptithe. Cas an criptiú don chianrialtán fóin air ar an ríomhaire.
+login_needed	Tá “%1$s” logáilte amach as Steam agus tá Pacáistí saor in aisce ag fanacht.
+login_none	Níl “%1$s” logáilte isteach i Steam.
+login_open	Logáil isteach i Steam
+login_again	Oscail an aip Steam
+login_renew	Athnuaigh an logáil isteach Steam
+login_starting	Tá an ríomhaire ag fiafraí de Steam …
+login_wait	Ag fanacht leis an scanadh …
+login_check	Taispeánann Steam an gléas “%1$s”. Ná ceadaigh é ach má tá tú féin díreach tar éis tapáil anseo.
+login_scanned	Scanta. Anois ceadaigh san aip Steam é.
+login_pc	Tá do ríomhaire ag taispeáint cód QR. Tapáil an cnaipe, osclaíonn an aip Steam a scanóir. Dírigh ar scáileán an ríomhaire é agus ceadaigh.
+login_here	Taispeáin an cód anseo
+login_here_hint	Ní ghlacann Steam ach le cód a scanadh ó scáileán eile. Cabhraíonn sé seo nuair atá an aip Steam ar dhara fón nó ar tháibléad.
+login_ends	Ní féidir le “%1$s” a logáil isteach Steam a athnuachan leis féin a thuilleadh. Mairfidh sé thart ar %2$s u eile. Is fearr logáil isteach arís anois.
+login_finishing	Ceadaithe. Tá an ríomhaire ag logáil isteach …
+login_done	Déanta, tá “%1$s” logáilte isteach i Steam arís.
+login_offline	Ní féidir leis an ríomhaire teacht ar Steam faoi láthair agus leanann sé ag iarraidh.
+login_noapp	Níor oscail an aip Steam. Suiteáil í, logáil isteach ansin agus tapáil arís.
+lv_title	Scáileán glasála agus Dynamic Island
+lv_on	Taispeáin Live Activity fad atá an ríomhaire ag rith
+lv_button	Cnaipe stoptha
+lv_clock	Clog reatha an chéad chluiche eile
+lv_hint	Tosaíonn sé nuair a fhéachann tú isteach san aip agus fanann sé suas le hocht n-uaire an chloig. Comhaireann an clog leis féin; leanann na huimhreacha eile nuair a ligeann iOS don aip seiceáil, cúpla uair san uair de ghnáth.
+lv_sentence	Tá %1$s ag %2$d faoin gcéad, tá %3$d as %4$d cluiche críochnaithe.
+lv_left	Thart ar %1$s fágtha.
+lv_nothing	Níl aon rud ag rith faoi láthair.
+lv_stop	Stop gach rud
+lv_old	Mar a bhí %1$s
+ios_haptic_strength	Neart an chreatha
+w_title	Dul chun cinn
+w_text	Cé chomh fada is atá do ríomhaire agus cé na cluichí atá ag rith.
+w_choice	Cad atá le taispeáint
+w_covers	Taispeáin clúdaigh
+w_open_once	Oscail an aip uair amháin chun an ghiuirléid a líonadh.
+w_no_group	Síníodh an chóip seo den aip gan tarraiceán a roinneann an aip agus a giuirléidí, mar sin is dócha go bhfanfaidh giuirléid folamh. Is gnách é sin le Sideloadly agus Apple ID saor in aisce. Ba chóir go mbeadh an tarraiceán ag cóip a suiteáladh le AltStore nó SideStore, agus bíonn sé i gcónaí ag ceann ó TestFlight. Oibríonn Live Activity, Siri agus Control Center ar aon nós.
+w_group_ok	Tá giuirléidí réidh: coinnigh do mhéar ar spás saor ar do scáileán baile agus lorg an aip seo.
+in_part	Réimse
+in_on	Air
+in_no_pc	Níl aon ríomhaire péireáilte fós. Oscail an aip agus péireáil ceann ar dtús.
+in_stop_all	Stop gach rud
+in_stop_all_text	Stopann sé am imeartha, éachtaí agus pacáistí saor in aisce ar an ríomhaire.
+in_switch_playtime	Am imeartha air nó as
+in_switch_free	Pacáistí saor in aisce air nó as
+in_start	Tosaigh
+in_start_text	Tosaíonn sé am imeartha, éachtaí nó pacáistí saor in aisce ar an ríomhaire.
+in_start_sum	Tosaigh %1$s
+in_stop	Stop
+in_stop_text	Stopann sé am imeartha, éachtaí nó pacáistí saor in aisce ar an ríomhaire.
+in_stop_sum	Stop %1$s
+in_status	Cé chomh fada is atá mo ríomhaire?
+in_status_text	Insíonn sé cé mhéad atá déanta, cad atá ag rith agus cá fhad a thógfaidh sé fós.
+in_slots	Socraigh líon na gcluichí ag an am céanna
+in_slots_text	Athraíonn sé cé mhéad cluiche a bhailíonn am imeartha ag an am céanna.
+in_number	Líon
+in_game	Cluiche
+in_open_game	Oscail cluiche
+in_open_game_text	Osclaíonn sé leathanach cluiche san aip.
+in_start_playtime	Tosaigh am imeartha
+in_stop_playtime	Stop am imeartha
+say_status	Cé chomh fada is atá %1$s
+say_status2	Stádas %1$s
+say_start	Tosaigh am imeartha le %1$s
+say_start2	Tosaigh %1$s
+say_stop	Stop am imeartha le %1$s
+say_stop_all	Stop gach rud le %1$s
+say_stop_all2	Stop %1$s
+say_game	Oscail cluiche in %1$s
+# v2.2.6
+ping_title	Ping chuig an ríomhaire
+ping_go	Ping!
+ping_hint	Brúigh é, fan, agus féach cé mhéad milleasoicind a theastaíonn ó do ríomhaire chun freagairt.
+ping_wait	Ar a bhealach …
+ping_none	Gan freagra. Tá an ríomhaire múchta, ina chodladh nó ag ligean air go bhfuil sé marbh.
+ping_avg	Meán de %1$s
+ping_history	Tomhais dheireanacha
+ping_best	Is tapúla
+ping_mean	Meán
+ping_slowest	Is moille
+ping_what	Cad a thomhaistear?
+ping_what_text	An turas iomlán: glaonn an fón ar an ríomhaire, aontaíonn an bheirt ar an gcriptiú, freagraíonn clár an ríomhaire, agus tagann an freagra ar ais. Déanann gach tapáil san aip seo an turas céanna sin. Bíonn ping i gcluiche níos lú mar go bhfuil a líne oscailte cheana.
+ping_far_text	Faoi láthair téann sé trí do bhosca poist ag Cloudflare. Coinníonn an ríomhaire líne oscailte leis, mar sin cuirtear an litir ar aghaidh láithreach agus ní fhágtar ina luí í. Caitear an t-am ar an timpeall, agus cuireann VPN ar an bhfón nó ar an ríomhaire ceann eile leis.
+ping_options	Roghanna
+ping_count	Tomhais in aghaidh an bhrú
+ping_jokes	Nótaí grinn
+ping_j1	Níos tapúla ná caochadh súl. An bhfuil tú i do shuí ar an ríomhaire?
+ping_j2	An-tapa. Is léir go raibh leadrán ar an ríomhaire.
+ping_j3	Go maith. Thart ar an bhfad a theastaíonn ó dhuine chun geit a bhaint as.
+ping_j4	Ceart go leor. Thóg an comhartha an bealach álainn.
+ping_j5	Mall. Áit éigin tá colúr iompair ag breith ar a anáil.
+ping_j6	Áits. Fuair an colúr bás, tá na hoidhrí á seoladh againn.
+cl_title	Cad atá nua
+cl_installed	ar an bhfón seo
+cl_on_pc	ar an ríomhaire
+cl_offline	Ní féidir teacht ar GitHub faoi láthair. Feiceann tú a bhfuil ag an bhfón seo cheana.
+cl_nothing	Níor athraigh ach an aip deisce sa leagan seo.
+cl_others	Taispeáin an aip deisce freisin
+cl_tests	Taispeáin na línte tástála freisin
+cl_search	Cuardaigh an loga athruithe
+cl_new	nua
+cl_preview	Réamhamharc
+cl_loading	An loga athruithe á lódáil…
+cl_english	Níl cuid de ar fáil i do theanga faoi láthair agus taispeántar i mBéarla í.
+cl_empty	Níor aimsíodh aon rud.
+# v2.3.3
+ping_up	Fón go ríomhaire
+ping_down	Ríomhaire go fón
+ping_dir	Treo
+ping_dir_both	An dá cheann
+ping_period	Tréimhse
+ping_day	24 uair
+ping_week	7 lá
+ping_everything	Gach rud
+ping_both	Tomhais ón ríomhaire go dtí an fón freisin
+ping_both_text	Turais anonn is anall is ea an dá uimhir. Tomhaiseann an fón an chéad cheann. Tomhaiseann an ríomhaire an dara ceann: caitheann sé liathróid chuig an bhfón agus fanann sé go dtagann sí ar ais. Theastódh dhá chlog a aontaíonn go dtí an milleasoicind le haghaidh am bealaigh amháin, agus ní aontaíonn siad riamh.
+ping_kept	Stóráilte ar an ríomhaire: %1$s
+ping_list	Tomhais aonair
+ping_empty	Níor tomhaiseadh aon rud sa tréimhse seo fós.
+ping_off	Ní scríobhann an ríomhaire aon rud síos faoi láthair. Tá sé seo múchta ina shocruithe.
+push_title	Bealach eile: an aip ntfy
+push_hint	Sroicheann sé an fón fiú nuair atá an aip fóin dúnta nó nuair atá tú as baile. Taispeánann an aip ntfy, atá saor in aisce, na teachtaireachtaí. Téann siad trína freastalaí, ar féidir leis iad a léamh agus a fheiceann seoladh idirlín an ríomhaire seo.
+push_enable	Seol teachtaireachtaí chuig an bhfón
+push_topic	Cainéal príobháideach (coinnigh faoi rún é mar phasfhocal)
+push_copy	Cóipeáil an cainéal
+push_test	Seol tástáil
+push_step1	1. Faigh an aip saor in aisce ntfy.
+push_step2	2. Cóipeáil an cainéal, tapáil + in ntfy agus greamaigh é.
+push_step3	3. Seol tástáil.
+push_get	Faigh ntfy
+push_open	Oscail an cainéal in ntfy
+push_copied	Cainéal cóipeáilte
+push_plain	Tá an cainéal rúnda agus ní thaispeántar é ach thar an nasc criptithe. Cas criptiú air ar an ríomhaire nó léigh an cainéal ansin.
+push_twice	Múchadh fógraí na haipe seo féin don ríomhaire seo ionas nach dtiocfaidh aon rud faoi dhó.
+push_own_text	Tuairiscíonn sé nuair a chríochnaíonn nó a stopann rud éigin.
+push_own_ios	Tuairiscíonn sé nuair a chríochnaíonn nó a stopann rud éigin. Is é iOS a chinneann cathain is féidir leis an aip seo féachaint, mar sin d’fhéadfadh an teachtaireacht a bheith déanach. Ní oibríonn “láithreach” ach nuair atá rochtain brú Apple ag an aip.
+push_own_on	Tá ntfy múchta. Tuairiscíonn an aip seo í féin arís.
+push_double	Tá ntfy air freisin, mar sin tagann an nuacht chéanna faoi dhó.
+push_live	Tuairiscigh láithreach
+push_live_hint	Coinníonn an aip líne leis an ríomhaire oscailte. Taispeánann Android teachtaireacht bheag chiúin dó, ar féidir leat a fholú i socruithe córais na haipe seo. Gan é seo ní fhéachann an aip ach thart ar gach 15 nóiméad.
+push_live_road	Ar an mbóthar freisin, trí do bhosca poist
+push_live_every	Ar an mbóthar gan líne oscailte, féach gach
+push_live_awake	Coinnigh an próiseálaí ina dhúiseacht (is cinnte, teastaíonn níos mó ceallra)
+push_battery	D’fhéadfadh Android an líne a ghearradh chun ceallra a shábháil, san oíche thar aon am eile. Ceadaigh eisceacht don aip seo ionas go dtiocfaidh teachtaireachtaí láithreach.
+push_battery_allow	Ceadaigh eisceacht
+push_line	Líne oscailte leis an ríomhaire
+push_line_on	Ag éisteacht le %1$s
+push_line_wait	Gan teacht air: %1$s
+term_way	Bealach chuig an ríomhaire: %1$s
+term_sealed	Criptiú: %1$s
+term_unsealed	dada
+term_answer	D’fhreagair an ríomhaire tar éis %1$s ms
+term_found	Línte ar an ríomhaire: %1$s, á lódáil %2$s
+term_done	Línte lódáilte: %1$s i %2$s s
+term_failed	Gan lódáil: %1$s
+term_gone	Briseadh le linn lódála: %1$s
+term_back	Tá an nasc ar ais, ag leanúint ar aghaidh tar éis líne %1$s
+term_go_on	Lean den lódáil
+term_live	beo
+term_reload	Lódáil arís
+term_pause	Stop den leanúint
+term_resume	Go dtí an líne is nuaí
+term_copy	Cóipeáil an loga
+term_title	Loga mar theirminéal
+term_replay	Lódáil agus rith tríd
+term_once	Uair amháin in aghaidh gach cuairte ar an ríomhaire
+term_always	Gach uair a osclaítear an loga
+term_speed	Luas
+term_slow	Inléite
+term_normal	Ag rásaíocht
+term_fast	Matrix
+term_instant	Láithreach, gan seó
+term_color	Dathanna
+term_green	Glas haiceála
+term_amber	Ómra mar a bhí i 1983
+term_white	Bán
+term_app	Dath na haipe
+term_wrap	Timfhill línte fada
+term_all	Gach ceann
+term_all_long	Gach rud sa chomhad loga
+term_source	Léigh ó
+term_src_file	An comhad loga iomlán
+term_src_app	Na línte i bhfuinneog an chláir amháin
+term_new	Línte nua
+term_now	Beo, i bhfíor-am
+term_every_s	Gach %1$s soicind
+term_by_hand	Ach nuair a lódálaim arís
+term_file	Comhad loga: %1$s MB
+term_important	Ní scríobhann an ríomhaire ach línte tábhachtacha ann
+term_no_file	Ní scríobhann an ríomhaire aon chomhad loga, seo iad na línte ina fhuinneog
+term_copied	Línte cóipeáilte: %1$s
+# v2.5.0
+back	Siar
+allow	Ceadaigh
+pair_again	Atógadh an aip seo ón mbun aníos. Péireáil do ríomhaire uair amháin eile: ar an ríomhaire oscail Socruithe → Cianrialtán fóin agus scan an cód QR. Fanann gach rud ar an ríomhaire mar atá.
+upd_title	Nuashonruithe na haipe
+upd_auto	Suiteáil léi féin (molta)
+upd_load	Íoslódáil, ansin fiafraigh díom
+upd_tell	Ná déan ach insint dom
+upd_off	Múchta
+upd_new	Tá leagan %1$s anseo
+upd_current	Tá an aip cothrom le dáta
+upd_checked	Féachaint dheireanach: %1$s
+upd_look	Féach anois
+upd_looking	Leagan nua á lorg…
+upd_get	Íoslódáil agus suiteáil
+upd_loading	Á íoslódáil… %1$s
+upd_ready	Íoslódáilte agus seiceáilte
+upd_install	Suiteáil anois
+upd_installing	Á suiteáil… Dúnann an aip ar feadh nóiméid.
+upd_skip	Scipeáil an leagan seo
+upd_allow	Ionas gur féidir leis an aip í féin a nuashonrú, ceadaigh di uair amháin aipeanna a shuiteáil.
+upd_silent	Ina dhiaidh sin, ní fhiafraíonn Android a thuilleadh.
+upd_asks	Fiafraíonn an leagan Android seo roimh gach nuashonrú fós.
+upd_tap	Tá leagan %1$s íoslódáilte. Tapáil chun é a shuiteáil.
+upd_done	Nuashonraigh an aip í féin go leagan %1$s.
+upd_every	Féach gach
+upd_wifi	Ná híoslódáil ach ar Wi-Fi
+upd_when	Suiteáil léi féin
+upd_unused	A luaithe nach n-úsáideann tú an aip
+upd_night	San oíche, ó 2 go 5 a chlog
+upd_charging	Ná suiteáil ach le linn luchtaithe
+upd_tell_after	Inis dom tar éis nuashonraithe
+upd_err_net	Ní féidir teacht ar GitHub faoi láthair.
+upd_err_file	Níl an comhad íoslódáilte dílis nó tá sé damáistithe. Scriosadh é.
+upd_err_space	Níl dóthain stórais saor ann don nuashonrú.
+upd_err_install	Níor shuiteáil Android an nuashonrú. %1$s
+upd_iphone	Ní ligeann iPhone d’aip ón ríomhaire í féin a nuashonrú. Lódáil an comhad ar do ríomhaire agus suiteáil é mar a rinne tú an chéad uair, mar shampla le Sideloadly. Fanann do ríomhairí péireáilte.
+upd_file	Faigh an comhad
+upd_tell_new	Inis dom faoi leaganacha nua den aip
+back_btn	Íosghrádaigh go v%1$s …
+back_head	Dul siar ó v%1$s go v%2$s i ndáiríre?
+back_looking	v%1$s á lorg ar GitHub …
+back_next	Lean ar aghaidh
+back_updates	Nuashonruithe uathoibríocha tar éis íosghrádaithe
+back_updates_stay	Múchta, ach inis dom fós faoi leaganacha nua
+back_updates_quiet	Múchta, agus ná lorg leaganacha nua
+back_updates_keep	Fág mar atá siad (d’fhéadfadh siad an aip a tharraingt suas arís láithreach)
+back_data	B’fhéidir nach bhfuil socruithe níos nuaí ar eolas ag an seanleagan seo. D’fhéadfadh sé neamhaird a dhéanamh de chuid acu, luachanna míchearta a thaispeáint nó gan tosú i gceart.
+back_swap	Faigheann an aip v%1$s agus cuireann sí é ina háit féin. Fanann do ríomhairí péireáilte, do shocruithe agus do theachtaireachtaí. Dúnann an aip fad a dhéanann sí é sin.
+back_note	Roimhe sin, scríobhann an aip do shocruithe síos. Nuair a fhilleann tú ar v%1$s nó níos nuaí, líonann sí isteach aon rud a chaill an seanleagan.
+back_gone	Ní ligeann Android do v%1$s áit na haipe seo a ghlacadh: ní oibríonn sé sin ach ó v%2$s ar aghaidh. Caithfear an aip a dhíshuiteáil ar dtús. Scriosann sé seo a sonraí GO LÉIR ar an bhfón seo: ríomhairí péireáilte, socruithe agus teachtaireachtaí.
+back_again	Ina dhiaidh sin péireálann tú gach ríomhaire arís lena chód QR. Ní athraíonn aon rud ar an ríomhaire féin: fanann a chluichí, a amanna imeartha agus a shocruithe.
+back_climb	Nuashonraíonn v%1$s é féin arís má ligeann tú dó aipeanna a shuiteáil. Chun fanacht air, socraigh “Nuashonruithe na haipe” go “Múchta” ansin.
+back_missing	Níl aon chomhad Android críochnaithe de v%1$s ag GitHub.
+back_ready	v%1$s: trí chéim fágtha
+back_step_file	Tá an comhad seiceáilte %1$s san fhillteán “Downloads” ar an bhfón seo. Fanann sé ansin nuair a imíonn an aip.
+back_step_web	Tá do bhrabhsálaí ag fáil an chomhaid %1$s. Fan go dtí go mbíonn sé ann go hiomlán.
+back_step_remove	Díshuiteáil an aip leis an gcnaipe thíos. Léigh céim 3 ar dtús: imíonn an leathanach seo in éineacht leis an aip.
+back_step_open	Oscail aip na gcomhad ar d’fhón, téigh go “Downloads”, tapáil an comhad agus ceadaigh an tsuiteáil. Ansin péireáil do ríomhairí arís.
+back_remove	Díshuiteáil an aip
+back_retry	Bain triail eile as
+back_done	Tá an aip ar ais ar leagan %1$s.
+notify_blocked	Tá Android ag cur bac ar fhógraí na haipe seo. Ceadaigh iad i socruithe an fhóin.
+live_update	Dul chun cinn beo
+live_update_hint	Taispeánann sé sa bharra stádais agus ar an scáileán glasála cé chomh fada is atá an ríomhaire fad atá cluichí ag rith. Múchta: ní fhágtar ach teachtaireacht bheag chiúin “Tuairiscigh láithreach”.
+wallpaper	Dathanna ón gcúlbhrat
+scheme_system	Cosúil leis an bhfón
+d_rank_known	Comhaireann Steam
+d_rank_learning	Tá %1$d cluiche a bhfuil Steam fós ag foghlaim fúthu fágtha ar lár.
+name_title	Ainm an ghléis seo
+name_auto	Uathoibríoch: an t-ainm ó na Socruithe, nó an múnla mura bhfuil sé ann
+name_model	An múnla i gcónaí
+name_own	M’ainm féin
+name_maker	Taispeáin an déantóir roimh an múnla
+name_maker_off	Ní athraíonn sé aon rud faoi láthair, mar nach bhfuil an múnla ar taispeáint.
+name_hint	Seo mar a liostaíonn an ríomhaire an gléas seo. Tá tús áite ag ainm a tugadh ar an ríomhaire.
+name_sys	Ainm ó na Socruithe
+name_none	gan a bheith ar eolas fós
+name_why	Ní deir Apple le haipeanna ach “iPhone” in ionad an fhíorainm. Is féidir leis an aip Shortcuts é a léamh, áfach, agus é a thabhairt ar aghaidh. Chun é a choinneáil cothrom le dáta leis féin, cruthaigh uathoibriú in Shortcuts: App, an aip seo, Is Opened, Run Immediately, ansin an aicearra seo.
+name_step1	Cruthaigh aicearra nua (an cnaipe thíos).
+name_step2	Cuir an gníomh “Get Device Details” leis agus roghnaigh “Device Name”.
+name_step3	Faoi sin, cuir “Socraigh ainm an ghléis seo” ón aip seo leis agus cuir ainm an ghléis ina réimse.
+name_step4	Tapáil Play uair amháin. Déanta.
+name_open	Oscail Shortcuts
+name_forget	Déan dearmad ar an ainm seo
+in_name	Socraigh ainm an ghléis seo
+in_name_text	Glacann sé ainm an ghléis seo ón ngníomh roimhe, ionas nach dtaispeánfaidh an ríomhaire “iPhone” amháin.
+in_name_is	Ainm
+in_name_sum	Ainmnigh an gléas seo %1$s
+rv_button	Athbhreithniú na bliana
+rv_title	Comhad pearsanra %s
+rv_year	Bliain:
+rv_file	COMHAD PEARSANRA
+rv_name	Ainm
+rv_name_value	Do ríomhaire
+rv_dept	Roinn
+rv_dept_value	Seal oíche
+rv_since	Ar comhad ó
+rv_hours_big	%s uair
+rv_hours_sub	d’am imeartha idláilte, gach cluiche le chéile
+rv_clock_sub	i %s uair a chuaigh thart i ndáiríre
+rv_note_none	Níl aon rití taifeadta don bhliain seo.
+rv_note_since	Comhairtear uaireanta ó %s. Níor choinnigh an aip aon taifid roimhe sin, mar sin ní chuirtear aon rud leis.
+rv_note_log	Tagann na rití is sine ón loga.
+rv_tab_card	Cárta ama
+rv_tab_shift	Sealanna
+rv_tab_duty	Dualgais
+rv_tab_medal	Gradaim
+rv_tab_letter	Litir mholta
+rv_card_less	beagán uaireanta
+rv_card_more	go leor
+rv_card_none	gan taifid
+rv_best_day	An lá is gnóthaí
+rv_day_hours	%1$s uair ar %2$s
+rv_days_worked	Laethanta ar dualgas
+rv_shift_hint	Uaireanta bailithe de réir am den lá
+rv_most	An líon is mó cluichí in aon turas
+rv_factor	Uaireanta in aghaidh na fíoruaire
+rv_longest	An seal is faide gan sos
+rv_games	Cluichí ar dualgas
+rv_game_n	Cluiche %s
+rv_unlocked	éachtaí díghlasáilte
+rv_unlock_games	I gcluichí
+rv_unlock_day	An lá is fearr
+rv_unlock_value	%1$s ar %2$s
+rv_unlock_read	Dátaí ó Steam, léite do %1$s as %2$s cluiche.
+rv_free	Pacáistí saor in aisce curtha leis
+rv_letter_title	Litir mholta
+rv_l_start	D’oibrigh do ríomhaire inár roinn seal oíche ó %1$s go %2$s.
+rv_l_hours	San am sin chuir sé %1$s uair isteach, cé nár imigh ach %2$s uair thart. Shocraíomar gan fiafraí conas.
+rv_l_most	Thug sé aire do suas le %s cluiche in aon turas agus níor imir sé aon cheann acu.
+rv_l_long	Mhair a sheal is faide gan sos %s uair. Tá comhairle na n-oibrithe curtha ar an eolas.
+rv_l_unlocked	Tá %s éacht liostaithe sa chomhad. Ní bhaineann sé lenár roinn cé a thuill iad.
+rv_l_free	Ar an mbealach thug sé %s pacáiste saor in aisce abhaile. Níor íoc sé riamh, agus ní dhearna duine ar bith gearán.
+rv_l_end	D’oibrigh sé i gcónaí chun ár sástachta iomláine agus bhí sé an-chiúin, seachas an gaothrán.
+rv_sign	An bhainistíocht (ina codladh ag an am)
+rv_stamp	SÍNTE
+rv_tab_replay	Steam Replay
+rv_rp_from	Comhairthe ó
+rv_rp_hours	Uaireanta gach cluiche
+rv_rp_games	Cluichí
+rv_rp_ach	Éachtaí
+rv_rp_streak	Laethanta as a chéile
+rv_rp_sessions	Líon uaireanta tosaithe
+rv_rp_new	Cluichí nua
+rv_rp_months	Uaireanta sa mhí, comhairthe ag Steam
+rv_rp_top	Na cluichí is mó a imríodh, comhairthe ag Steam
+rv_rp_note	Comhaireann Steam ó 1 Eanáir go 14 Nollaig ar do ghléasanna go léir, gan imirt as líne ná cluichí príobháideacha. Ní chomhaireann an aip ach an méid a thosaigh sí ar an ríomhaire seo. Sin an fáth a bhfuil na huimhreacha éagsúil.
+rv_rp_loading	Á fhiafraí de Steam …
+rv_rp_signin	Ní thaispeánann Steam do Replay ach duitse. Logáil isteach i Steam ar an leathanach “Pacáistí saor in aisce”, ansin oscail an comhad seo arís. Osclaíonn an cnaipe thíos an Replay ar leathanach Steam féin.
+rv_rp_none	Ní thugann Steam aon Replay don bhliain seo. Níl ceann ann, nó ní thaispeánann Steam don aip é. Osclaíonn an cnaipe thíos leathanach Steam féin.
+rv_rp_network	Ní féidir teacht ar Steam faoi láthair. Bain triail eile as níos déanaí.
+rv_rp_changed	D’fhreagair Steam ar bhealach nach dtuigeann an aip. Osclaíonn an cnaipe thíos leathanach Steam féin.
+rv_rp_open	Oscail Steam Replay
+tw_missing	Tá %s ar iarraidh ag Steam
+tw_count_app	San aip
+tw_count_steam	Ag Steam
+tw_offset	Fritháireamh
+tw_since	Stop Steam ag comhaireamh
+tw_why	Cúis dhóchúil
+tw_why_outage	Bhí an t-idirlíon imithe ó %1$s go %2$s. Lean an cluiche ag rith, ach ó shin is dócha nach sroicheann sé Steam a thuilleadh.
+tw_why_one	Comhaireann Steam na cluichí eile, ach ní an ceann seo. Is dócha gur chaill sé a nasc le Steam.
+tw_why_all	Níl Steam ag comhaireamh aon cheann de na cluichí atá ag rith. Tá Steam an-déanach, nó níl aon nasc ag Steam ar an ríomhaire.
+tw_why_ahead	Tá níos mó ag Steam ná mar a thaispeánann an aip. Níl aon rud caillte, níl le déanamh ach an leabharlann a lódáil arís.
+tw_what	Cad a chabhraíonn
+tw_help_auto	Críochnaíonn an aip an cluiche, tosaíonn sí arís é agus déanann sí suas an t-am atá ar iarraidh. Déanann sí é sin léi féin.
+tw_help_you	Críochnaigh an cluiche agus tosaigh arís é uair amháin. Déanann an cnaipe é sin agus déanann sé suas an t-am atá ar iarraidh.
+tw_help_ended	Tá an cluiche críochnaithe cheana. Is féidir leis an aip ligean dó rith arís ar feadh an ama chruinn atá ar iarraidh.
+tw_help_tried	Deisithe %1$s×. Anois fanann sí leis an gcéad tuairisc eile ó Steam, rud a d’fhéadfadh suas le %2$s a thógáil.
+tw_help_gave_up	Níor chabhraigh %s iarracht. Scoir de Steam go hiomlán ar an ríomhaire, tosaigh arís é agus ansin bain triail eile as anseo.
+tw_fix	Atosaigh an cluiche
+tw_fix_ended	Déan suas an t-am
+tw_fix_all	Deisigh gach ceann
+tw_never	Ná seiceáil an cluiche seo riamh
+tw_auto	Deisigh leis féin
+tw_fixed	Deisithe le déanaí
+tw_fixed_restart	atosaithe
+tw_fixed_time	%s á dhéanamh suas
+tw_fixed_ok	Comhaireann Steam arís
+tw_fixed_wait	ag fanacht le Steam
+tw_unknown	Ní féidir iad a sheiceáil, ní thugann Steam aon uimhir: %s
+tw_wait_hint	Tuairiscíonn Steam go déanach agus i gcéimeanna. Sin an fáth nach dtagann aláram ach tar éis %s gan nóiméad nua.
+tw_check	Seiceáil anois
+vo_title	Ordú gutha
+vo_say	Abair cad ba cheart don ríomhaire a dhéanamh
+vo_examples	Mar shampla
+vo_ex_start	Tosaigh %1$s
+vo_ex_stop	Stop %1$s
+vo_ex_all	Stop gach rud
+vo_ex_part	Tosaigh am imeartha
+vo_ex_slots	12 cluiche ag an am céanna
+vo_ex_open	Taispeáin %1$s
+vo_ex_status	Cá fhad eile?
+vo_speak	Labhair
+vo_again	Labhair arís
+vo_type	Nó clóscríobh é
+vo_heard	Cloiste
+vo_listening	Tá mé ag éisteacht …
+vo_slots	Cluichí ag an am céanna: %1$s
+vo_open	Taispeáin %1$s
+vo_unknown	Níor thuig mé é sin.
+vo_else	Nó ar mhian leat a rá
+vo_running	Tá sé ag rith cheana.
+vo_idle	Níl sé ag rith faoi láthair.
+vo_excluded	Tá an cluiche seo eisiata. Ní thosóidh sé go dtí go gceadóidh tú arís é ar an ríomhaire.
+vo_go	Déan é
+vo_in	Ritheann sé i gceann %1$s s
+vo_none	Níl aon aithint cainte ag an bhfón seo. Is féidir leat an t-ordú a chlóscríobh ina ionad.
+vo_nothing	Níor chuala mé aon rud. Bain triail eile as.
+vo_denied	Níl cead ag an aip an micreafón ná an aithint cainte a úsáid. Is féidir leat an dá rud a cheadú i socruithe an iPhone, nó an t-ordú a chlóscríobh.
+vo_button	Cnaipe micreafóin ar an bhforbhreathnú
+vo_ask	Sula ritheann ordú
+vo_ask_always	Fiafraigh i gcónaí
+vo_ask_soon	Fan 3 soicind, ansin rith
+vo_ask_unsure	Ná fiafraigh ach nuair nach bhfuil sé cinnte
+vo_ask_hint	Fiafraítear i gcónaí roimh éachtaí a dhíghlasáil, mar ní féidir é a chealú.
+vo_auto	Éist láithreach nuair a osclaítear an leathanach
+vo_lang	An teanga a labhraíonn tú
+vo_lang_app	Cosúil leis an aip
+vo_local	Aithin ar an bhfón más féidir
+vo_local_hint	Ansin fanann do ghuth ar an bhfón. D’fhéadfadh sé beagán níos lú a thuiscint, agus caithfear an teanga a íoslódáil ansin.
+vo_privacy	Is í aithint cainte d’fhóin a dhéanann an éisteacht. Níl aon rochtain ag an aip seo ar an micreafón: ní fhaigheann sí ach an téacs agus seolann sí chuig do ríomhaire é.
+vo_privacy_ios	Déanann aithint cainte Apple téacs de do ghuth, ar an iPhone nó ag Apple. Ní choinníonn an aip seo aon taifeadadh agus ní sheolann sí ach an téacs chuig do ríomhaire.
+vo_mic	Éisteann an aip fad a deir tú ordú do do ríomhaire. Ní choinníonn sí aon taifeadadh.
+vo_speech	Déantar téacs d’ordú labhartha, ionas gur féidir le do ríomhaire é a thuiscint.
+in_voice	Ordú gutha
+in_voice_text	Abair nó clóscríobh cad ba cheart don ríomhaire a dhéanamh, mar shampla “Tosaigh Portal 2”. Fiafraíonn sé sula ritheann sé.
+in_voice_say	Ordú
+in_voice_ask	Cad ba cheart don ríomhaire a dhéanamh?
+in_voice_no	Níor thuig mé “%1$s”.
+say_voice	Ordú do %1$s
+pcset_title	Socruithe uile an ríomhaire
+pcset_sub	Athraigh socruithe chlár an ríomhaire as seo
+pcset_search	Cuardaigh na socruithe
+pcset_none	Níor aimsíodh aon socrú.
+pcset_only_pc	Ní féidir é a athrú ach ar an ríomhaire
+pcset_only_admin	Níl cead ach ag fóin riarthóra é seo a athrú
+pcset_look	Níl cead ag an bhfón seo ach féachaint anseo. Socraítear a chearta ar an ríomhaire nó ag fón riarthóra.
+pcset_hidden	Leathanaigh d’fhóin riarthóra amháin: %1$s
+pcset_rest	Níl táblaí, logálacha isteach agus cnaipí an leathanaigh seo ach ar an ríomhaire fós.
+pcset_long	Rófhada don fhón, athraigh ar an ríomhaire é
+pcset_set	Stóráilte
+pcset_unset	Folamh
+pcset_default	Molta: %1$s
+pcset_back	Úsáid an moladh
+pcset_more	Casta
+pcset_old	Teastaíonn leagan 2.9.8 nó níos nuaí ón ríomhaire chuige seo.
+pcset_range	Ó %1$s go %2$s
+pcset_save	Sábháil
+pcset_open	Gan sábháil fós: %1$s
+pcset_open_hint	Ní athraíonn aon rud ar an ríomhaire sula sábhálann tú.
+pcset_drop	Cuileáil
+pcset_sure	Athraigh é
+pcset_many	Tá tuilleadh ann. Cuir focal leis an gcuardach.
+play_plan	Cad atá le himirt, agus cá fhad
+play_plan_sub	Cé na cluichí, ar feadh cé mhéad uair agus cén t-ord
+buy_title	Ceannaigh cártaí atá ar iarraidh
+buy_hint	Oibríonn sé amach cé mhéad de gach cárta atá de dhíth ort fós suas go dtí an leibhéal suaitheantais a roghnaigh tú, agus osclaíonn sé leathanach Steam leis na huimhreacha cearta líonta isteach. Brúnn tú féin an cnaipe ansin; ní cheannaíonn an clár aon rud riamh.
+buy_load	Léigh mo shuaitheantais
+buy_prices	Oibrigh amach na praghsanna
+buy_cart	Isteach sa chiseán ag Steam
+buy_next	Oscail an chéad leathanach eile (%1$s as %2$s)
+buy_col_need	Le ceannach
+buy_col_cost	Thart ar
+buy_col_owned	Tá agat
+buy_sum	Tacair oiriúnacha: %1$s. Molta: %2$s tacar, %3$s cárta, thart ar %4$s.
+buy_picked	Roghnaithe: %1$s tacar, %2$s cárta, thart ar %3$s.
+buy_never	Gan léamh fós. Féachann an clár ar do shuaitheantais ar dtús. Ansin léann sé praghsanna gach tacair chomhoiriúnaigh beagán ar bheagán.
+buy_reading	Cártaí agus praghsanna á léamh: %1$s as %2$s …
+buy_none	Ní oireann aon tacar do na socruithe seo.
+buy_nothing	Níl aon duine ag díol na gcártaí atá ar iarraidh sna tacair seo faoi láthair.
+buy_confirm	Leathanach Steam a oscailt le %1$s cárta ó %2$s tacar ar thart ar %3$s?
+buy_yes	Oscail ag Steam
+buy_pages	Is mó é sin ná mar a oireann ar leathanach amháin. Tá %s leathanach ann, ceann i ndiaidh a chéile.
+buy_note	Ag Steam, seiceáil na praghsanna agus brúigh an cnaipe ansin. Cuireann Steam orduithe ceannaigh isteach agus teastaíonn dóthain airgid i do Sparán Steam. Ní féidir cártaí a cheannaíonn tú a dhíol ná a thrádáil ar feadh seachtaine. Ní chomhairtear orduithe ceannaigh atá fós oscailte anseo.
+buy_opened	Tá Steam oscailte sa bhrabhsálaí. Fútsa atá sé ceannach.
+buy_state_new	praghas anaithnid
+buy_state_ready	réidh
+buy_state_short	ní ar díol: %s
+buy_state_opened	oscailte %s
+buy_gone	ní ar díol
+buy_library	Lódáil do leabharlann ar dtús: gan í, níl uaireanta do chluichí ar eolas.
+buy_all_done	Praghsanna léite: %1$s as %2$s tacar.
+buy_all_run	Tá an ríomhaire ag léamh an chuid eile beagán ar bheagán. Tógann sé seo thart ar %s.
+buy_all_renew	Tá an ríomhaire ag athnuachan praghsanna níos sine.
+buy_all_limit	Tá Steam ag moilliú rudaí. Leanann sé ar aghaidh ag %s.
+buy_all_busy	Ag fanacht go dtí go mbíonn a cheisteanna eile ar Steam críochnaithe ag an ríomhaire.
+buy_all_failed	Líon tacar gan freagra inúsáidte: %s. Bainfear triail eile as i gceann lae.
+buy_all_trouble	Níl Steam ag freagairt i gceart faoi láthair. Bainfidh an ríomhaire triail eile as níos déanaí.
+buy_all_off	Tá léamh sa chúlra múchta sna socruithe.
+buy_all_rest	Stoptha. Leanann “%s” ar aghaidh.
+buy_state_soon	fós le léamh
+buy_state_failed	gan freagra ó Steam
+buy_state_from	praghas ó %s
+buy_goal	Sprioc:
+buy_goal_hint	Ní thaispeánann “Críochnaigh gach tacar uair amháin” ach a bhfuil fós ar iarraidh ón gcéad suaitheantas eile de thacar, mar sin fanann an liosta gearr agus saor. Comhaireann “Suas go dtí an leibhéal suaitheantais roghnaithe” na cártaí do gach leibhéal in éineacht.
+buy_goal_set	críochnaigh gach tacar uair amháin
+buy_goal_level	suas go dtí an leibhéal suaitheantais roghnaithe
+buy_order	Cé na tacair a thagann ar dtús:
+buy_order_fewest	is lú cártaí ar iarraidh
+buy_order_cheap	is saoire
+buy_order_name	de réir ainm
+buy_gain_next	An chéad leibhéal Steam eile %1$s: %2$s XP fágtha. Suaitheantais de dhíth: %3$s, cártaí ar thart ar %4$s.
+buy_gain_next_open	An chéad leibhéal Steam eile %1$s: %2$s XP fágtha. Suaitheantais de dhíth: %3$s. Níl praghas iomlán air sin fós.
+buy_gain_all	Tacair san iomlán: %1$s. Tugann siad go léir le chéile +%2$s XP ar thart ar %3$s.
+buy_gain_reach	Tugann sé sin go leibhéal %s thú.
+buy_gain_open	Fós gan phraghas: %s.
+buy_gain_short	Le cárta nach bhfuil aon duine ag díol faoi láthair: %s.
+buy_gain_made	Iomlán cheana: %1$s. Tugann déanamh na suaitheantas seo +%2$s XP gan aon rud a cheannach.
+buy_gain_drops	Cártaí is féidir titim saor in aisce fós: %1$s. Cluichí a dtiteann siad iontu: %2$s.
+buy_gain_full	Le beagán áidh críochnaíonn siad an oiread seo tacar: %1$s (+%2$s XP).
+buy_err_login	Ní fheiceann Steam Community do logáil isteach. Logáil isteach arís sa chluaisín Pacáistí saor in aisce.
+buy_err_limit	Deir Steam: an iomarca iarratas. Bain triail eile as níos déanaí.
+buy_err_offline	Gan nasc le Steam.
+buy_err_refused	Dhiúltaigh Steam:
+buy_err_unknown	Níor thug Steam freagra inúsáidte.
+buy_err_changed	Steam: tá cuma dhifriúil ar an leathanach anois, ní féidir leis an leagan seo é a léamh
+buy_waiting	Deir Steam: an iomarca iarratas. Ag fanacht %s nóim, ansin leanann sé.
+buy_loading	Á fhiafraí de Steam …
+buy_level	Leibhéal
+buy_foil	Cárta scragaill
+buy_order_played	is mó imeartha ar dtús
+fc_title	Cuir i gcomparáid le cairde
+fc_view_friends	Cairde
+fc_view_games	Cluiche ar chluiche
+fc_load	Léigh arís
+fc_col_total	Uaireanta san iomlán
+fc_col_recent	2 sheachtain anuas
+fc_col_games	Cluichí
+fc_col_shared	I gcoiteann
+fc_col_ahead	I gcomparáid leatsa
+fc_col_best	Is mó uaireanta
+fc_me	Tusa
+fc_state_private	príobháideach
+fc_state_no_hours	folaíonn na huaireanta
+fc_line_place	Tá tú san áit %1$s as %2$s.
+fc_line_above	Tá %1$s %2$s chun tosaigh ort.
+fc_line_below	Tá %1$s %2$s taobh thiar díot.
+fc_line_two	Cluichí i gcoiteann: %1$s. Tá níos mó uaireanta agatsa in %2$s, ag %3$s in %4$s.
+fc_reading	%1$s as %2$s á léamh …
+fc_done	Cairde le huaireanta: %1$s. Gan iad: %2$s.
+fc_never	Níor léadh aon rud fós. Tosaíonn “Léigh arís” é.
+fc_err_key	Teastaíonn d’eochair Steam Web API chuige seo (Socruithe → Cuntas).
+fc_err_closed	Ní thugann Steam do liosta cairde amach. An bhfuil sé poiblí, agus an bhfuil an eochair Web API ceart?
+fc_why_private	Ní thaispeánann %1$s cluichí agus uaireanta do chách. Ní féidir ach le %1$s é sin a athrú, i socruithe príobháideachais Steam.
+fc_why_no_hours	Taispeánann %s na cluichí ach folaíonn na huaireanta.
+fc_by_total	na n-uaireanta go léir
+fc_by_recent	na coicíse seo caite
+fc_played	Cluichí atá imeartha ag an mbeirt agaibh amháin
+fc_search	Cuardaigh de réir ainm
+fc_show_ahead	Tá níos mó agatsa
+fc_show_behind	Tá níos mó ag an gcara
+fc_phone_note	Léann an ríomhaire é seo ó Steam, agus taispeánann Steam do chách é. Ní dhéanann an fón seo ach é a thaispeáint agus ní stórálann sé aon chuid de.
+fa_title	Cuir éachtaí i gcomparáid
+fa_col_unlocked	Díghlasáilte
+fa_col_perfect	Cluichí 100%%
+fa_col_average	Meán
+fa_col_started	Tosaithe
+fa_col_best	An cara is fearr anseo
+fa_col_rare	Ar fud an domhain
+fa_by_unlocked	éachtaí díghlasáilte
+fa_by_perfect	cluichí ag 100%%
+fa_by_average	meánchríochnú
+fa_started	Cluichí atá tosaithe ag an mbeirt agaibh amháin
+fa_line_above	Díreach os do chionn: %1$s (+%2$s).
+fa_line_below	Díreach fút: %1$s (−%2$s).
+fa_line_two	Cluichí i gcoiteann: %1$s. Tá níos mó éachtaí agatsa in %2$s, ag %3$s in %4$s.
+fa_done	Cairde le héachtaí: %1$s. Gan iad: %2$s.
+fa_why_private	Ní thaispeánann %1$s éachtaí do chách. Ní féidir ach le %1$s é sin a athrú, i socruithe príobháideachais Steam.
+fa_yes	tá
+fa_loading	Na héachtaí á léamh …
+fa_no_achievements	Níl aon éachtaí ag an gcluiche seo.
+fa_line_game	As %1$s éacht tá %2$s agatsa agus %4$s ag %3$s. Tá %5$s ag an mbeirt agaibh.
+fa_mine_closed	Ní thaispeánann Steam do chinn féin: an bhfuil do phróifíl oscailte do chluichí?
+fa_has_all	gach éacht
+fa_has_theirs	ag do chara amháin atá sé
+fa_has_mine	agatsa amháin atá sé
+fa_has_both	tá sé ag an mbeirt agaibh
+fa_has_nobody	níl sé ag ceachtar agaibh
+fc_state_new	gan léamh fós
+fc_state_error	níorbh fhéidir é a léamh
+fc_err_limit	Deir Steam: an iomarca iarratas. Bain triail eile as níos déanaí.
+fc_err_offline	Gan nasc le Steam.
+fc_err_unknown	Níor thug Steam freagra inúsáidte.
+fc_loading	Liosta na gcairde á lódáil …
+fc_checked	Féachadh go deireanach: %s
+fc_profile	Oscail próifíl Steam
+fc_again	Léigh arís
+fa_secret	(éacht folaithe)
+fleet_role_read	Féachaint amháin
+fleet_role_control	Rialú
+fleet_role_admin	Riarthóir
+fleet_roles	Féachaint amháin: feiceann sé gach rud, ní athraíonn sé aon rud. Rialú: tosaíonn agus stopann sé rudaí ar an ríomhaire seo. Riarthóir: tá cead aige na fóin eile a bhainistiú freisin.
+fleet_shared	Brabhsálaí nó aip níos sine (cód comhroinnte)
+fleet_seen	Feicthe go deireanach %1$s · %2$s
+fleet_never	Gan feiceáil fós
+fleet_rename	Athainmnigh
+fleet_name	Ainm an fhóin seo
+fleet_remove	Logáil amach
+fleet_remove_ask	%1$s a logáil amach? Tá sé amuigh láithreach, ar an mbóthar freisin. Fanann na fóin eile. Athraíonn an cód péireála, mar sin teastaíonn an ceann nua ó bhrabhsálaithe agus ó aipeanna níos sine.
+fleet_shared_ask	An cód comhroinnte a athnuachan? Teastaíonn an ceann nua ansin ó bhrabhsálaithe agus ó aipeanna níos sine. Fanann fóin a bhfuil a n-eochair féin acu.
+fleet_removed	Tá %1$s logáilte amach.
+fleet_admin_ask	Riarthóir a dhéanamh de %1$s? Beidh cead aige ansin fóin eile a logáil amach agus a gcearta a athrú.
+fleet_way_home	Wi-Fi (sa bhaile)
+fleet_way_other	líonra eile
+fleet_add_left	Bailí go dtí %1$s. Fóin a ligeann sé isteach fós: %2$s.
+fleet_add_used	Tá an fón péireáilte. Ní ligeann an cód QR seo duine ar bith eile isteach.
+fleet_add_end	Cuir an cód QR seo ó bhailíocht
+fleet_out_title	Logáladh an fón seo amach
+fleet_out_text	Ní ligeann %1$s an fón seo isteach a thuilleadh. Níl aon rud briste: péireáil arís é aon uair is mian leat, nó bain an ríomhaire anseo.
+fleet_title	Bainistigh fóin
+fleet_mine	Cearta an fhóin seo
+fleet_me	an fón seo
+fleet_add	Péireáil fón eile
+fleet_add_hint	Déanann an fón seo cód QR a ligeann ceann eile isteach, ó áit ar bith trí do bhosca poist Cloudflare. Ní gá do dhuine ar bith a bheith ag an ríomhaire. Is féidir leat riarthóir a dhéanamh den fhón nua ina dhiaidh sin, sa liosta thíos.
+fleet_add_scan	Ar an bhfón eile: oscail an aip seo, tapáil “Cuir ríomhaire leis” agus scan an cód QR seo. Mura bhfuil sé in aice leat, seol an nasc chuige, agus greamaítear ansin é. Ná tabhair é ach do dhaoine a bhfuil muinín agat astu, mar ligeann sé fón isteach.
+fleet_add_role	Cearta an fhóin nua
+fleet_add_minutes	Bailí ar feadh (nóiméid)
+fleet_add_count	Fóin a ligeann sé isteach
+fleet_add_go	Déan cód QR
+fleet_add_send	Seol nasc
+boom_name	Mód féinscriosta
+boom_warning	RABHADH! Tosaíonn an mód seo do LEABHARLANN IOMLÁN AG AN AM CÉANNA!! (Duitse: %1$s aip)
+boom_warning_real	RABHADH! TOSAÍONN AN MÓD SEO GACH CLUICHE SUITEÁILTE I NDÁIRÍRE, IAD UILE AG AN AM CÉANNA!! (Duitse: %1$s cluiche)
+boom_warning_both	RABHADH! Tosaíonn an mód seo do LEABHARLANN IOMLÁN AG AN AM CÉANNA!! (Duitse: %1$s aip, %2$s díobh DÁIRÍRE)
+boom_real_note	Osclaíonn fíorchluichí le fuinneoga, grafaic agus fuaim. Dúnann stopadh iad, le fórsa más gá: bíonn dul chun cinn nár sábháladh imithe.
+boom_safe_title	Muise, bhí an t-ádh ort!
+boom_safe_text	Ní féidir leat an mód seo a thosú i gcéin. Maireann do ríomhaire.
+boom_safe_how	Má tá sé ag teastáil i ndáiríre ó dhuine, caithfidh siad é a cheadú ag an ríomhaire: Socruithe → Am imeartha → Mód féinscriosta.
+boom_safe_ok	Lig dó maireachtáil
+boom_text	Ní insamhladh é seo. D’fhéadfaí d’am imeartha a shábháil, ach d’fhéadfadh an ríomhaire reo nó tuairteáil le scáileán gorm. Sábháil gach rud agus dún gach clár eile SULA dtosaíonn tú.
+boom_unproven	Tá a fhios go gcomhaireann Steam 32 cluiche ag an am céanna. Níl sé cruthaithe an gcomhaireann sé níos mó. Fanann cluichí a d’eisiaigh tú, a fuair tú ar iasacht nó a d’fhéadfá aisíocaíocht a fháil orthu fós amuigh.
+boom_ram	Cuimhne ag teastáil: thart ar %1$s GB. Saor faoi láthair: %2$s as %3$s GB.
+boom_wait	Díghlasálfar “Tosaigh” i gceann %1$s. Úsáid an t-am chun gach rud a shábháil.
+boom_open	Tá “Tosaigh” díghlasáilte. An bhfuil gach rud sábháilte?
+boom_go	Tosaigh gach rud
+boom_stop	Cuir deireadh leis an bhféinscrios
+boom_live	%1$s as %2$s ag rith, %3$s teipthe, %4$s GB de chuimhne shaor
+boom_clearing	Ag ullmhú: cuirtear deireadh le cluichí atá ag rith, déantar cúltaca de na socruithe …
+boom_stopping	Tá an féinscrios ag críochnú. Tá gach cluiche á dhúnadh …
+boom_crash_pc	An uair dheireanach níor tháinig an ríomhaire slán.
+boom_crash_app	An uair dheireanach níor tháinig an clár slán.
+boom_crash_facts	Tús %1$s, mhair sé %2$s, suas le %3$s as %4$s cluiche ag rith, cuimhne shaor ag an deireadh: %5$s, an cluiche deireanach a tosaíodh: %6$s.
+boom_seen	Tuigim
+cards_open	Cártaí trádála
+cards_start	Tosaigh an bailiú
+cards_stop	Stop an bailiú
+cards_title	Bailigh gach cárta trádála oscailte
+cards_loading	Leathanach do shuaitheantas á léamh …
+cards_stopping	Tá bailiú na gcártaí á stopadh …
+cards_hint	Oibríonn sé tríd gach cluiche a bhfuil cártaí trádála oscailte aige fós, dúnann sé é lena chárta deireanach agus tosaíonn sé an chéad cheann eile. Is ar éigean a thugann Steam cártaí amach agus roinnt cluichí ag rith, mar sin imríonn an scuabadh iad ceann i ndiaidh a chéile.
+cards_hold_note	Cuirtear Am imeartha agus Éachtaí ar sos agus na cártaí á mbailiú, agus ansin leanann siad ar aghaidh leo féin.
+cards_state_warm	ag téamh suas, %1$s fágtha
+cards_state_next	an chéad chárta eile i gceann thart ar %1$s
+cards_state_soon	an chéad chárta eile am ar bith
+cards_state_wait	ag fanacht
+cards_sum	Cluichí: %1$s · cártaí fós le teacht: %2$s
+cards_sum_time	gach rud déanta i gceann thart ar %1$s
+cards_sum_now	tagtha sa rith seo: %1$s
+cards_sum_paused	ar sos
+cards_came	Cártaí tagtha
+cards_came_none	Níor tháinig aon chárta fós.
+cards_none	Gan cártaí trádála oscailte.
+cards_paused	Ar sos agus cártaí trádála á mbailiú
+cards_login	Níl an ríomhaire logáilte isteach in Steam i gcuid an bhrabhsálaí fós. Is féidir leat é sin a dhéanamh faoi Pacáistí saor in aisce.
+cards_col_drops	Cártaí fágtha
+pty_title	%1$s sroichte!
+pty_joke_0	An ríomhaire a rinne an obair. Tusa a fhaigheann an moladh.
+pty_joke_1	Níor fhiafraigh duine ar bith den bhille leictreachais conas a airíonn sé faoi seo.
+pty_joke_2	Áit éigin tá cárta grafaice ag iarraidh lá saoire.
+pty_line	%1$s sroichte ar %2$s
+pty_line_old	%1$s sroichte
+pty_show	Taispeáin an pictiúr
+pty_window	Spriocanna sroichte
+pty_hint	Ceiliúrtar gach sprioc uair amháin. Fanann an pictiúr ar an ngléas seo go dtí go sábhálann nó go roinneann tú é.
+pty_share	Roinn an pictiúr
+pty_none	Gan sprioc sroichte fós. Tá an chéad chóisir fós le teacht.
+pty_pic_total	Am imeartha iomlán ar Steam
+pty_pic_days	%1$s gan sos
+pty_pic_games	%1$s cluiche imeartha
+pty_form_wide	leathan
+pty_form_square	cearnach
+pty_form_story	ina sheasamh
+pty_day	1 lá
+pty_days	%1$s lá
+d_chase	Áireamhán breith suas
+d_chase_pace	M’uaireanta sa lá
+d_chase_still	Má stopann siad
+d_chase_same	Má leanann siad mar a bhí
+d_chase_nonstop	Má ritheann siad 24/7 é
+d_chase_passed	scoite cheana
+d_chase_keeps	riamh, fanann an bhearna
+d_chase_grows	riamh, tá an bhearna ag méadú
+d_chase_unknown	luas anaithnid
+d_cost	Costais leictreachais
+d_cost_today	Inniu
+d_cost_week	Na 7 lá deireanacha
+d_cost_month	An mhí seo
+d_cost_year	An bhliain seo
+d_cost_all	Gach a taifeadadh
+d_cost_estimate	Measta le %1$s W agus %2$s in aghaidh an kWh.
+d_cost_typical	Is gnáthluachanna iad seo, ní do chinn féin. Cuir do chinn féin isteach sna socruithe.
+d_cost_since	Taifeadta ó %1$s.
+d_cost_none	Níl aon am rite taifeadta fós.
+d_cost_around	Lá agus oíche, bheadh sé sin thart ar %1$s i 30 lá.
+d_cost_thousand	Cosnaíonn 1,000 uair cluiche thart ar %1$s.
+d_cost_extra	Nuair a bheadh an ríomhaire ar siúl ar aon nós, ní chomhairtear ach %1$s W.
+wg_title	Giuirléid don scáileán baile
+wg_hint	Taispeánann sí ar do scáileán baile cad atá ar siúl ag do ríomhaire, gan an aip a oscailt. Is féidir leat do mhéar a choinneáil ar spás saor ansin freisin, Giuirléidí a thapáil agus SIA Remote a lorg.
+wg_add	Cuir giuirléid leis
+wg_one	Giuirléid %1$d
+wg_pc	Ríomhaire
+wg_all	Gach rud in amharc amháin
+wg_main	Príomhríomhaire
+wg_button	Cnaipe chun tosú agus stopadh
+wg_button_ach	Ní dhéanann an ghiuirléid ach éachtaí a stopadh. Fanann a dtosú san aip, mar fiafraíonn sí ansin ar dtús.
+wg_clear	Trédhearcacht
+wg_size	Méid an téacs
+wg_games	Líon na gcluichí ar a mhéad
+wg_order	Ord na gcluichí
+wg_order_soon	Beagnach críochnaithe ar dtús
+wg_order_far	An dul chun cinn is lú ar dtús
+wg_order_pc	Mar atá ar an ríomhaire
+wg_value	Uimhir in aice le gach cluiche
+wg_value_share	Céatadán
+wg_value_hours	Uaireanta agus sprioc
+wg_value_left	Uaireanta fágtha
+wg_fill	Líontar clúdaigh leis an dul chun cinn
+wg_name	Ainm an ríomhaire
+wg_time	Am na n-uimhreacha
+wg_refresh	Cnaipe chun athnuachan
+wg_now	Athnuaigh anois
+wg_tap	Osclaíonn tapáil
+wg_tap_page	An leathanach oiriúnach
+wg_tap_home	An leathanach tosaigh
+wg_every	Faigh uimhreacha nua
+wg_every_hint	D’fhéadfadh Android é seo a bhogadh beagán chun ceallra a shábháil. Le fógraí láithreacha air, coinnítear an ghiuirléid cothrom le dáta acu sin freisin.
+wg_never	Trí thapáil amháin
+wg_spare	Cuir ar sos fad atá an ceallra íseal
+wg_off	Gan teacht ar an ríomhaire
+wg_as_of	Mar a bhí %1$s
+wg_loading	Á lódáil …
+wi_closed	Gan rochtain ar shonraí na haipe. Tapáil chun an chúis a fheiceáil.
+wi_like_app	Cosúil leis an aip
+wi_spare	Cuir ar sos i Low Power Mode
+wi_how	Coinnigh do mhéar ar spás saor ar an scáileán baile, tapáil Edit agus ansin Add Widget, agus lorg SIA Remote. Níos déanaí, coinnigh do mhéar ar an ngiuirléid agus roghnaigh Edit Widget: tá a socruithe féin ag gach giuirléid.
+wi_buttons	Oibríonn na cnaipí gan an aip a oscailt. Ní dhéanann an ghiuirléid ach éachtaí a stopadh; fanann a dtosú san aip, mar fiafraíonn sí ansin ar dtús.
+wi_every_hint	Fiafraíonn an ghiuirléid de do ríomhaire í féin, gach 30 nóiméad mura roghnaíonn tú a mhalairt. Is é iOS a chinneann an nóiméad cruinn. Fad atá an aip oscailte tugann sí a huimhreacha ar aghaidh.
+wi_ready	Réidh
+wi_unsure	D’fhéadfadh sé fanacht folamh
+ch_title	Teachtaire
+ch_hint	Scríobh ón ríomhaire chuig na fóin agus ar ais, duine le duine nó mar ghrúpa. Níl sé de dhíth ar aon duine. Tá sé anseo mar sin féin.
+ch_empty	Níl aon duine le scríobh chuige fós. Péireáil fón agus oscail an teachtaire ansin uair amháin.
+ch_no_msgs	Níl aon rud anseo fós. Abair rud éigin stairiúil.
+ch_input	Teachtaireacht
+ch_send	Seol
+ch_secret	An-rúnda
+ch_covered	An-rúnda. Tapáil le léamh.
+ch_burn	Féinscrios
+ch_burn_0	Riamh
+ch_burn_10	10 soicind
+ch_burn_60	1 nóiméad
+ch_burn_3600	1 uair an chloig
+ch_burn_86400	1 lá
+ch_day_7	7 lá
+ch_day_14	14 lá
+ch_day_30	30 lá
+ch_day_90	90 lá
+ch_day_365	1 bhliain
+ch_waiting	Ag fanacht
+ch_sent	Seolta
+ch_failed	Níor seachadadh
+ch_read	Léite
+ch_group_new	Grúpa nua
+ch_group_name	Ainm an ghrúpa
+ch_group_edit	Cuir an grúpa in eagar
+ch_group_left	Níl tú sa ghrúpa seo a thuilleadh.
+ch_group_owner	Ní féidir ach leis an ngléas a rinne an grúpa é a athrú, nó le ceann a bhfuil na socruithe céanna aige leis an ngléas sin.
+ch_delete_chat	Scrios an comhrá
+ch_delete_chat_ask	An comhrá seo a scriosadh ar an ngléas seo? Coinníonn na cinn eile a gcóip féin. Fágann tú grúpa leis seo.
+ch_delete_msg	Scrios an teachtaireacht
+ch_delete_msg_ask	An teachtaireacht seo a scriosadh? Má tá sí leatsa, imíonn sí ó na gléasanna eile freisin.
+ch_copy	Cóipeáil
+ch_you	Tusa
+ch_gone	Níl an gléas seo péireáilte a thuilleadh. Is féidir leat an comhrá a léamh fós.
+ch_no_rights	Ní ligeann an ríomhaire don fhón seo scríobh.
+ch_number	Uimhir shábháilteachta
+ch_number_hint	Cuir na digití seo i gcomparáid ar an dá ghléas. Má tá siad mar an gcéanna, níl aon duine ina shuí eatarthu.
+ch_number_same	Tá na huimhreacha mar an gcéanna
+ch_unchecked	Criptithe, uimhir gan chur i gcomparáid fós
+ch_checked	Criptithe agus curtha i gcomparáid
+ch_key_new	Taispeánann %1$s eochair nua. Tar éis athshuiteála is gnáthrud é sin, seachas sin tá sé amhrasach. Ní sheoltar aon rud go dtí go n-aontaíonn tú.
+ch_key_accept	Glac leis an eochair nua
+ch_safe	Cad atá cosanta
+ch_safe_1	Séalaítear gach teachtaireacht ar an ngléas a sheolann í agus ní osclaíonn sí ach ar na cinn a fhaigheann í (HPKE le X25519 agus AES-256, sínithe le Ed25519). Ní féidir le Cloudflare í a léamh ná, idir dhá fhón, leis an ríomhaire sa lár.
+ch_safe_2	Feiceann an ríomhaire cé a scríobhann chuig cé agus cathain, agus cé mhéad go garbh. Ní fheiceann Cloudflare ach go bhfuil rud éigin ag dul thar bráid.
+ch_safe_3	Athraítear eochracha litreach go rialta agus caitear amach iad. Cibé rud a thaifeadann duine éigin inniu, ní féidir é a oscailt a thuilleadh cúpla seachtain ina dhiaidh sin, fiú le gléas goidte.
+ch_safe_4	Gan cosaint: gléas díghlasáilte nó ionfhabhtaithe, seatanna scáileáin, duine ag féachaint thar do ghualainn. Go dtí go gcuireann tú an uimhir shábháilteachta i gcomparáid, glactar leis an gcéad eochair ar iontaoibh. D’fhéadfadh ríomhairí candamacha amach anseo litreacha taifeadta a oscailt.
+ch_safe_5	Níor sheiceáil aon saineolaí seachtrach an teachtaire seo. Le haghaidh fíorchóid lainseála, lean ort ag úsáid an teileafóin dheirg le do thoil.
+ch_off_pc	Tá an teachtaire múchta ar an ríomhaire.
+ch_missing	Ní thairgeann an ríomhaire an teachtaire. Teastaíonn leagan 2.5.8 nó níos nuaí, ceangal criptithe, agus an teachtaire casta air ina shocruithe.
+ch_note_one	Teachtaireacht nua
+ch_note_from	Teachtaireacht nua ó %1$s
+ch_note_many	Teachtaireachtaí nua: %1$s
+ch_wipe	Scrios na teachtaireachtaí go léir
+ch_wipe_ask	Gach teachtaireacht ar an ngléas seo a scriosadh? Níl aon bhealach ar ais, fiú do spiairí.
+ch_earlier	Teachtaireachtaí níos luaithe
+chat_note	Fógra do theachtaireachtaí nua
+chat_note_off	Dada
+chat_note_some	Go bhfuil ceann ann, sin uile
+chat_note_name	Cé a scríobh
+chat_note_full	An téacs freisin
+chat_receipts	Inis do na daoine eile cad atá léite agam
+chat_secret	Clúdaigh teachtaireachtaí nua (an-rúnda)
+chat_burn	Scriosann teachtaireachtaí nua iad féin tar éis a léite
+chat_key_days	Eochair litreach nua tar éis
+chat_keep_days	Scrios teachtaireachtaí ar an ngléas seo tar éis
+ch_sync	Na socruithe céanna ar gach gléas
+ch_sync_hint	Athraigh socrú anseo agus athraíonn sé ar na cinn eile freisin, sa teachtaire agus i ngach rud a roghnaíonn tú thíos. Fanann dearadh, dathanna, logálacha isteach agus fillteáin le gach gléas i gcónaí. Idir do ríomhaire agus a fhóin tá sé seo air ón tús (molta); fiafraíonn gach gléas eile díot uair amháin. Ar dtús, is iad socruithe an ghléis ar a gcasann tú é seo air atá i bhfeidhm. Teastaíonn leagan 2.9.7 i ngach áit.
+ch_sync_ask	Ba mhaith le “%1$s” na socruithe céanna ar gach gléas. Páirt a ghlacadh leis an ngléas seo? D’fhéadfadh na socruithe anseo athrú, ach ní an dearadh.
+ch_sync_new	Tá na socruithe céanna ag an bhfón seo agus ag do ríomhaire anois. Fanann dearadh agus dathanna mar atá siad anseo.
+ch_sync_ok	Go maith, coinnigh é
+ch_sync_undo	Cealaigh agus fág
+chat_sync_pick	Roghnaigh a roinntear
+chat_sync_pick_sub	Agus féach cé na gléasanna atá páirteach
+ch_sync_yes	Glac páirt
+ch_sync_no	Ní hea, go raibh maith agat
+ch_sync_in	Páirteach
+ch_sync_wait	Ag fanacht le do ‘tá’ ar an ngléas sin
+ch_sync_out	Gan a bheith páirteach
+ch_sync_invite	Fiafraigh
+chat_sync_what	Roinnte ón teachtaire
+chat_sync_more	Roinnte ó na socruithe eile
+ch_sync_more	Seachas an teachtaire, is féidir leis na socruithe eile a bheith mar an gcéanna i ngach áit anois freisin, mar shampla na cinn don loga athruithe agus do na nuashonruithe. Má tá gléas eile á roinnt cheana, is iad a shocruithe siúd atá i bhfeidhm anseo.
+ch_sync_more_yes	Cuir na socruithe eile san áireamh
+ch_sync_need	Ritheann sé seo tríd an teachtaire. Oscail ríomhaire a bhfuil a theachtaire air.
+ch_sync_groups	Athraigh grúpaí ó gach gléas
+ch_sync_sent	Téann an t-athrú chuig “%1$s”, áit a ndearnadh an grúpa, agus tá sé i bhfeidhm chomh luath is atá sé ag an ngléas sin.
+ch_safe_6	Leis na socruithe céanna ar gach gléas, insíonn na cinn atá páirteach a socruithe dá chéile, séalaithe mar gach teachtaireacht. Ní ghlacann aon ghléas páirt gan ‘tá’ ar an ngléas féin. Is féidir le cibé gléas atá páirteach socruithe a athrú do na cinn eile freisin, mar shampla cathain a scriostar seanteachtaireachtaí.
+ch_day_1	1 lá
+ch_shut	Ní thugann an Keychain eochair do chuid comhráite amach faoi láthair. Díghlasáil an iPhone agus oscail an aip arís. Níl aon rud caillte.
+chat_shots	Gan seatanna scáileáin de chomhráite
+chat_shade	Clúdaigh comhráite i malartóir na n-aipeanna
+net_ask	Fiafraíonn Android sula bhfuil cead ag aip gléasanna i do líonra baile a shroicheadh. Gan an cead seo ní féidir leis an aip do ríomhaire a aimsiú sa bhaile.
+net_state_offline	Gan idirlíon le %s. Leanann na cluichí ag rith.
+net_good	Bhí an ríomhaire as líne, ach tá gach rud go maith
+net_good_sub	Níor thug na cluichí faoi deara fiú.
+net_partly	Bhí an ríomhaire as líne, agus chaill Steam rud éigin
+net_partly_sub	Chaoch Steam. Níor chaoch an aip.
+net_unsure	Bhí an ríomhaire as líne, agus fanann Steam ina thost faoi
+net_unsure_sub	Níorbh fhéidir gach rud a sheiceáil.
+net_off_for	As líne ar feadh %s
+net_li_games	Cluichí a lean ag rith: %s
+net_li_time_ok	Tháinig an t-am imeartha go Steam
+net_li_time_wait	Am imeartha nár thuairiscigh Steam fós, cluichí: %s
+net_li_time_missing	Am imeartha nár tháinig, nóiméid: %s
+net_li_time_unsure	Am imeartha nach féidir a sheiceáil, cluichí: %s
+net_li_time_short	Róghearr chun an t-am imeartha a thomhas
+net_li_time_nokey	Am imeartha gan seiceáil: gan eochair Steam Web API
+net_li_ach_ok	Éachtaí a tháinig: %s
+net_li_ach_wait	Éachtaí fós ar a mbealach: %s
+net_li_ach_missing	Éachtaí nár tháinig: %s
+net_li_ach_unsure	Éachtaí nach féidir a sheiceáil: %s
+net_li_catch_up	Déanann an aip suas a bhfuil ar iarraidh
+net_li_free	D’fhan Pacáistí saor in aisce agus leanann sé ar aghaidh
+net_close	Ceart go leor
+net_checking	Bhí an ríomhaire as líne. Á chur i gcomparáid le Steam …
+net_title	Briseadh idirlín
+net_group	Idirlíon agus seoltaí IP
+net_read	Marcáil mar léite
+net_hist	Briseadh go dtí seo
+net_hist_none	Gan aon bhriseadh scríofa síos fós.
+net_hist_count	Líon briseadh
+net_hist_total	As líne san iomlán
+net_hist_long	Is faide
+net_hist_off	Ní scríobhann an ríomhaire aon rud síos faoi láthair. Tá an lasc i socruithe an chláir ríomhaire faoi Taisce.
+net_hist_all	Taispeáin iad uile
+net_res_good	tháinig gach rud
+net_res_partly	bhí rud éigin ar iarraidh
+net_res_unsure	níorbh fhéidir é a sheiceáil
+net_res_checking	fós á chur i gcomparáid
+net_ip_title	Seoltaí IP
+net_ip_pc	Ríomhaire
+net_ip_phone	An fón seo
+net_ip_wifi	Wi-Fi
+net_ip_lan	Cábla líonra
+net_ip_home	Líonra baile
+net_ip_mobile	Sonraí móibíleacha
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Cuibheoir eile
+net_ip_public	Ar an idirlíon
+net_ip_hint	Is é “Ar an idirlíon” an seoladh a fheiceann suíomhanna gréasáin. Le VPN baineann sé leis an bhfreastalaí VPN, ní le do nasc féin. Níl na seoltaí eile ann ach laistigh de do líonra féin. Cóipeálann tapáil seoladh.
+net_ip_none	gan aimsiú
+net_ip_copied	Seoladh cóipeáilte
+net_ip_ask	Cuardaigh an seoladh ar an idirlíon (fiafraíonn sé de Cloudflare)
+net_ip_share	Taispeáin seoltaí an fhóin seo ar an ríomhaire
+net_old_pc	Teastaíonn v2.8.5 nó níos nuaí ón gclár ríomhaire chuige seo.
+pf_title	100 %% caillte
+pf_hint	Cuireann forbróir éachtaí le cluiche a chríochnaigh tú i bhfad ó shin, agus titeann an cluiche go ciúin faoi bhun 100 %%. Is cuimhin leis an gclár do chluichí foirfe, cuireann sé i gcomparáid le Steam iad agus insíonn sé duit nuair a tharlaíonn sé sin. Le heochair Web API fiafraítear de Steam féin; gan ceann ní léitear ach comhaid an chliaint Steam ar an ríomhaire seo, mar sin feictear roinnt athruithe go déanach.
+pf_sum	Ag 100 %%: %1$s, caillte: %2$s
+pf_none	Níor chaill aon chluiche a 100 %%. Tá na forbróirí á n-iompar féin.
+pf_never	Gan féachaint fós. Ní dhéanann an chéad fhéachaint ach nóta de cad atá ag 100 %% inniu; tuairiscítear gach rud ina dhiaidh sin.
+pf_look	Féach anois
+pf_looking	Á fhiafraí de Steam faoi do chluichí foirfe …
+pf_net	Níor fhreagair Steam. Triail eile níos déanaí.
+pf_hidden	Ní thaispeánann Steam aon éachtaí díghlasáilte ar chor ar bith. An bhfuil an phróifíl príobháideach? Níor athraíodh aon rud.
+pf_unlock	Díghlasáil arís
+pf_ask	Tabhair ar aghaidh don mhód éachtaí: %1$s. Díghlasálann sé na héachtaí atá ar iarraidh ar Steam i ndáiríre, láithreach má tá sé ag rith, nó an chéad uair eile a thosaíonn tú é.
+pf_what_new	Éachtaí nua
+pf_what_gone	Athshocraithe
+pf_what_old	Oscailte ó sular tosaíodh ar an bhfaire
+pf_state_back	100 %% arís ó %1$s
+pf_state_free	Leis an mód éachtaí
+pf_state_wait	Fanann sé go dtí %1$s
+pf_state_hand	Fanann sé leat
+pf_checked	Féachaint dheireanach: %1$s
+pf_mute	Gan teachtaireachtaí faoin gcluiche seo
+pf_unmute	Inis dom faoin gcluiche seo arís
+pf_muted	balbhaithe
+hide_title	Cluichí folaithe
+hide_btn	Folaigh an cluiche
+hide_back	Taispeáin arís
+hide_back_all	Taispeáin iad uile arís
+hide_none	Níl aon chluiche folaithe.
+hide_count	Folaithe: %1$d
+hide_hint	Tá na cluichí seo ar iarraidh ó na liostaí. Idlálann siad agus comhairtear iad fós mura ndeir socruithe do ríomhaire a mhalairt.
+nw_title	Nuacht do chluichí
+nw_game	Nuacht an chluiche seo
+nw_look	Féach anois
+nw_read_all	Marcáil gach ceann mar léite
+nw_unread	Neamhléite amháin
+nw_stars	Cluichí a bhfuil réalta acu amháin
+nw_all	Gach rud
+nw_patch	Nótaí paiste
+nw_news	Nuacht
+nw_press	Preas
+nw_web	Oscail ar Steam
+nw_star	Tabhair réalta don chluiche seo
+nw_unstar	Bain an réalta de
+nw_mark_read	Marcáil mar léite
+nw_mark_unread	Marcáil mar neamhléite
+nw_sum	Postálacha: %1$s, neamhléite: %2$s
+nw_progress	Cluichí a fiafraíodh fúthu go dtí seo: %1$s as %2$s
+nw_reading	Steam á cheistiú: %1$s as %2$s …
+nw_empty	Níl aon rud anseo fós. Teastaíonn lá nó dhó ó leabharlann mhór go dtí go bhfiafraítear faoi gach cluiche uair amháin. Tosaíonn “Féach anois” leis na cluichí a imríonn tú.
+nw_none	Níl aon nuacht ag Steam don chluiche seo.
+nw_loading	An téacs á lódáil …
+nw_no_text	Níl aon téacs don phostáil seo anseo. Taispeánann an leathanach ar Steam é.
+nw_cut	Tá an phostáil níos faide. Tá an chuid eile ar Steam.
+nw_err_net	Ní féidir teacht ar Steam, bainfear triail eile as níos déanaí
+nw_err_busy	Ní thugann Steam aon fhreagra faoi láthair, fanann an clár tamall
+nw_err_changed	Freagraíonn Steam ar bhealach eile ná mar a bhíothas ag súil leis
+sp_sale	An fardal á dhíol
+sp_state	%1$s as %2$s liostaithe
+sp_next	an chéad cheann eile i gceann %1$s
+sp_rest	ag glacadh sosa, leanann sé i gceann %1$s
+sp_full	ag fanacht leat: %1$s liostú le deimhniú san aip Steam, leanann sé faoi bhun %2$s
+sp_held	ar sos
+sp_left	thart ar %1$s fágtha
+sp_hold	Cuir ar sos
+sp_go_on	Lean ar aghaidh
+sp_every	ceann gach %1$s s
+sp_title	Luas
+iv_title	Dofheicthe do chairde
+iv_show	Taispeáin mé anois
+iv_hide	Folaigh mé arís
+iv_unsure	(Ní dheimhníonn Steam é.)
+iv_st_idle	Réidh: athraíonn do stádas a luaithe a idláiltear rud éigin.
+iv_st_busy	Tá do stádas á athrú …
+iv_st_hidden	Folaithe ó do chairde. Stádas Steam: %1$s.
+iv_st_back	Tagann an seancheann ar ais i gceann %1$s s.
+iv_st_skip	Taispeántar thú go dtí deireadh an rithe seo. Ina dhiaidh sin folaíonn sé arís thú.
+iv_why_unknown	Ní insíonn Steam do stádas reatha, mar sin níor folaíodh aon rud: ní fhéadfadh duine ar bith é a chur ar ais. Roghnaigh stádas seasta le haghaidh ina dhiaidh sin.
+iv_why_refused	Níor ghlac Steam leis an stádas. D’fhéadfadh do chairde na cluichí a fheiceáil.
+iv_why_open	Níorbh fhéidir teacht ar Steam chun do stádas a athrú. D’fhéadfadh do chairde na cluichí a fheiceáil.
+iv_why_stuck	Níorbh fhéidir do stádas Steam a chur ar ais. Roghnaigh %1$s i liosta na gcairde tú féin.
+iv_s_invisible	Dofheicthe
+iv_s_offline	As líne
+iv_s_online	Ar líne
+iv_s_away	As láthair
+iv_s_busy	Gnóthach
+pay_title	Praghsanna íoctha
+pay_hint	Léann sé do stair cheannaigh féin ó Steam, ionas go n-úsáidfidh an praghas in aghaidh na huaire an méid a d’íoc tú i ndáiríre. Teastaíonn an logáil isteach gréasáin uaidh (sessionid agus steamLoginSecure). Ní dhéanann an clár ach léamh: ní cheannaíonn ná ní fhilleann sé aon rud riamh, agus fanann an liosta ar an ríomhaire seo.
+pay_never	Níor léadh an stair cheannaigh fós.
+pay_look	Léigh an stair cheannaigh
+pay_looking	An stair cheannaigh á léamh …
+pay_sum	%1$s caite · praghas ar eolas do %2$s cluiche
+pay_refunded	%1$s aisíoctha
+pay_per_hour	%1$s in aghaidh na huaire imeartha
+pay_unknown	%1$s ainm nár meaitseáladh le cluiche
+pay_err_login	Ní aithníonn Steam an logáil isteach gréasáin. Logáil isteach arís faoi Socruithe (sessionid agus steamLoginSecure).
+pay_err_page	Tá cuma dhifriúil ar leathanach Steam ná mar a bhíothas ag súil leis. Fanann na ceannacháin a léadh go dtí seo.
+pay_err_net	Níor fhreagair Steam. Baineann an clár triail eile as níos déanaí.
+pay_err_other	Baineann an logáil isteach gréasáin le cuntas Steam eile seachas an leabharlann seo.
+pay_refundable	In-aisíoctha
+pay_state_until	Aisíocaíocht go dtí %1$s
+pay_state_back	Aisíoctha
+pay_state_unknown	Cluiche gan aimsiú
+pay_state_none	Ní cluiche de mo chuid é
+pay_state_extra	Breiseán do %1$s
+pay_kind_gift	Bronntanas do dhuine éigin
+pay_kind_ingame	Ceannaithe laistigh de chluiche
+pay_checked	Féachaint dheireanach: %1$s
+pay_phone	Téann an méid a cheannaigh tú agus an méid a chosain sé ansin ón ríomhaire seo chuig na fóin sin, thar an líne chriptithe amháin. Ní léitear ná ní sheoltar aon sonraí íocaíochta.
+cw_title	Faire cártaí
+cw_next	An chéad fhéachaint eile: %1$s
+cw_soon	Tagann an chéad fhéachaint i gceann cúpla nóiméad.
+cw_none_new	Gan aon chárta trádála nua ón bhféachaint dheireanach.
+cw_why_play	Tosaíonn sé chomh luath is a bheidh am imeartha agus éachtaí críochnaithe.
+cw_why_schedule	Ag fanacht leis an sceideal.
+cw_why_refund	Ag fanacht: is féidir aisíocaíocht a fháil ar na cluichí seo fós.
+cw_why_few	Fanann sé go dtí go mbeidh %1$s cárta oscailte.
+cw_why_stopped	Stoptha de láimh: bíonn sos ag na cluichí seo go dtí go dtagann tuilleadh cártaí nó go dtosaíonn tú féin iad.
+cw_checked	Féachaint dheireanach: %1$s
+cw_off	Múchta. Is féidir leat é a chasadh air i socruithe an ríomhaire, faoi chártaí trádála.
+wp_sum	%1$s cluiche, %2$s ar lascaine, oireann %3$s
+wp_until	go dtí %1$s
+wp_today	Inniu: %1$s
+wp_low_ever	An praghas is ísle riamh: %1$s
+wp_low_seen	An praghas is ísle a facthas ó %1$s: %2$s
+wp_col_low	Is ísle
+wp_set	Praghas mianta
+wp_most	Ar a mhéad
+wp_cut	Ón lascaine seo i %%
+wp_at_low	Ag a phraghas is ísle
+wp_mute	Ná hinis dom faoin gcluiche seo riamh
+wp_own_hint	Is leor ceann amháin díobh seo, ciallaíonn 0 nach gcomhairtear é. Ní leanann cluiche a bhfuil mian dá chuid féin aige na rialacha do gach cluiche a thuilleadh.
+wp_clear	Bain an mhian
+wp_silent	ina thost
+wp_show_all	Iad uile
+wp_show_sale	Ar lascaine
+wp_show_fits	Oireann
+wp_show_own	Le mo mhian
+wp_title	Liosta mianta agus aláram margaí
+wp_look	Seiceáil anois
+wp_looking	liosta mianta agus praghsanna á lódáil …
+wp_err_net	Níorbh fhéidir an liosta mianta a lódáil (líonra?).
+wp_err_empty	Tá an liosta mianta folamh nó príobháideach – déan poiblí é i Steam › Profile › Privacy, nó cuir eochair Web API isteach.
+wp_err_noid	Níor aimsíodh SteamID64 – cuir isteach é i Socruithe.
+wp_checked	Féachaint dheireanach: %1$s
+wp_phone	Tagann an liosta ó do ríomhaire thar an líne chriptithe, agus ní choinníonn an fón aon rud de. Ní cheannaítear aon rud riamh.
+sv_title	Sábhálacha
+sv_off	Tá cúltacaí uathoibríocha múchta. Is féidir leat iad a chasadh air i socruithe an ríomhaire.
+sv_show_all	Gach ceann
+sv_show_auto	Uathoibríoch
+sv_show_hand	De láimh
+sv_count	Cúltacaí: %1$s, uathoibríoch: %2$s
+sv_files	Comhaid: %1$s
+sv_none	Níl aon chúltacaí ann fós.
+sv_one	Cúltacaigh an cluiche seo anois
+sv_now	Cúltacaigh a bhfuil athraithe
+sv_running	Sábhálacha á gcúltacú …
+sv_waits	Ag fanacht leat cluiche a imirt.
+sv_cannot	Ar an gcóras seo ní deir Steam cén cluiche atá ag rith, mar sin ní dhéantar cúltacaí ach leis an gcnaipe.
+sv_result	Cúltacaithe: %1$s (%2$s), gan athrú: %3$s
+sv_problems	fadhbanna: %1$s
+sv_tag_auto	Uathoibríoch
+sv_tag_manual	Cúltaca
+sv_tag_before	Roimh aischur
+sv_err_nosteam	Níor aimsíodh fillteán Steam.
+sv_playing	Tá cluiche ag rith. Cúltacaítear a shábhálacha nuair a stopann tú ag imirt.
+sv_err_failed	Níorbh fhéidir na cúltacaí a léamh ná a scríobh. Insíonn an loga ar an ríomhaire an chúis.
+sv_phone	Ní thagann ach ainmneacha, dátaí agus méideanna ó do ríomhaire, thar an líne chriptithe i gcónaí, riamh comhad. Cuireann tú cúltaca ar ais ar an ríomhaire féin.
+sl_title	Leibhéal Steam
+sl_goal	Sprioc
+sl_goal_next	An chéad leibhéal eile
+sl_goal_ten	An chéad deich iomlán eile (cás taispeána nua)
+sl_goal_own	Leibhéal de mo rogha féin
+sl_own	Mo sprioc: leibhéal
+sl_look	Fiafraigh de Steam anois
+sl_prices	Lorg tacair níos saoire
+sl_reading	Á fhiafraí de Steam faoi do leibhéal …
+sl_now	Leibhéal %1$s · %2$s XP
+sl_left	%1$s XP go leibhéal %2$s
+sl_pace	+%1$s XP i %2$s lá
+sl_when	ag an luas seo leibhéal %1$s ar %2$s
+sl_gives	Ciallaíonn leibhéal %1$s: %2$s áit eile ar liosta na gcairde ná ag leibhéal 0, cásanna taispeána: %3$s, pacaí treisithe %4$s %% níos minice.
+sl_from	%1$s suaitheantas: %2$s XP ó chártaí, %3$s XP ó chártaí scragaill, %4$s XP ó gach rud eile
+sl_rare	An suaitheantas is annaimhe agat: %1$s, ag %2$s duine
+sl_need	Leibhéil suaitheantais ar iarraidh do leibhéal %1$s: %2$s
+sl_reached	Tá leibhéal %1$s sroichte.
+sl_plan	Sa liosta: %1$s, %2$s díobh gan aon rud a cheannach. Costas: %3$s. Fágann sé sin leibhéal %4$s.
+sl_held	Críochnaíonn do theorainn chaiteachais an liosta anseo.
+sl_opened	Tacair ar osclaíodh a leathanach ag Steam: %1$s. Léitear arís iad roimh an gcéad cheannach eile, ionas nach gceannaítear aon rud faoi dhó.
+sl_unknown	Tacair gan phraghas ar eolas: %1$s. D’fhéadfadh ceann acu a bheith níos saoire.
+sl_first	Níor léadh do chártaí fós. Déanann “Lorg tacair níos saoire” é sin.
+sl_login	Teastaíonn do logáil isteach ar shuíomh gréasáin Steam ar an ríomhaire don bhealach le cártaí (cluaisín Pacáistí saor in aisce).
+sl_free	dada le ceannach, déan ag Steam é
+sl_old	tá an praghas sean
+sl_ask	Níl aon phraghsanna ar eolas fós. Faigheann “Lorg tacair níos saoire” iad.
+sl_none	Faoi láthair níl suaitheantas ar bith ann nach bhfuil uaidh ach cártaí. Ní féidir suaitheantais chríochnaithe (an leibhéal is airde, 5 den chuid is mó) a ardú a thuilleadh. Osclaíonn cluiche nua le cártaí trádála bealach nua.
+sl_out_dear	Níos daoire ná do theorainn do leibhéal suaitheantais amháin: %1$s.
+sl_out_drops	Fágtha ar lár mar go dtugann na cluichí seo cártaí saor in aisce fós: %1$s. Bailigh iad siúd ar dtús, nó múch “Fág cluichí a thugann cártaí saor in aisce fós ar lár” sna socruithe.
+sl_out_foil	Suaitheantais scragaill, múchta sna socruithe: %1$s.
+sl_out_level	Críochnaithe ag do theorainn féin do leibhéal suaitheantais sna socruithe: %1$s.
+sl_out_sale	Níl dóthain dá gcártaí ar díol faoi láthair: %1$s. Féach arís níos déanaí.
+sl_out_skipped	Fágtha ar lár agatsa: %1$s.
+sl_err_noid	Níl sé ar eolas cé leis an cuntas Steam seo. Cuir isteach do SteamID64 (Socruithe → Cuntas).
+sl_err_key	Ní ghlacann Steam leis an eochair Web API.
+sl_err_net	Níor fhreagair Steam. Baineann an clár triail eile as níos déanaí.
+sl_err_private	Ní thaispeánann Steam aon suaitheantais don chuntas seo. Caithfidh an phróifíl a bheith poiblí.
+sl_err_nokey	Teastaíonn d’eochair Steam Web API chuige seo (Socruithe → Cuntas).
+ck_title	Seiceáil Steam
+ck_hint	Atógann Steam a leathanaigh uaireanta gan focal a rá, agus ansin fanann rud éigin sa chlár seo folamh. Cuireann an tseiceáil gach ceist ar Steam a chuireann an clár riamh agus insíonn sí duit cén freagra a athraíodh. Ní dhéanann sí ach léamh: ní cheannaítear, ní dhíoltar ná ní éilítear aon rud.
+ck_look	Seiceáil anois
+ck_copy	Cóipeáil an tuairisc
+ck_running	Á fhiafraí de Steam …
+ck_step	Ceist %1$s as %2$s: %3$s
+ck_sum_good	Tá %1$s as %2$s freagra mar a bhíothas ag súil leo
+ck_sum_changed	difriúil: %1$s
+ck_sum_trouble	gan freagra inúsáidte: %1$s
+ck_sum_skipped	gan fiafraí: %1$s
+ck_col_uses	Cad dó a bhfuil gá leis
+ck_col_good	Ceart go leor go deireanach
+ck_slow_tag	mall
+ck_s_new	Gan fiafraí fós
+ck_p_price	Praghsanna sa siopa
+ck_p_search	Cuardach ar chluichí saor in aisce
+ck_p_market	Praghsanna ar an margadh
+ck_p_library	Do chluichí agus a n-uaireanta
+ck_p_level	Do leibhéal agus do shuaitheantais
+ck_p_friends	Liosta do chairde
+ck_p_history	Do stair cheannaigh
+ck_p_badges	Do leathanach suaitheantas le cártaí fágtha
+ck_s_ok	Mar a bhíothas ag súil leis
+ck_s_changed	Freagraíonn Steam ar bhealach eile
+ck_s_down	Tá fabht ag Steam
+ck_w_changed	Is dócha gur atóg Steam rud éigin. D’fhéadfadh a bhfuil an freagra seo de dhíth air fanacht folamh go dtí nuashonrú den chlár. Cabhraíonn an tuairisc chóipeáilte lena dheisiú.
+ck_w_down	Is ag Steam atá an fabht. Ar an Máirt go háirithe, déanann Steam cothabháil ar a fhreastalaithe.
+ck_g_public	Oscailte do chách
+ck_g_key	Le d’eochair Web API
+ck_g_login	Le do logáil isteach ar shuíomh gréasáin Steam
+ck_at	Féachaint dheireanach: %1$s
+ck_phone	Ní thaispeánann an leathanach ach cé na freagraí atá mar a bhíothas ag súil leo, riamh cad atá iontu.
+sh_title	Seatanna scáileáin
+sh_off	Tá cóipeáil uathoibríoch múchta. Is féidir leat í a chasadh air i socruithe an ríomhaire.
+sh_show_all	Gach ceann
+sh_show_open	Gan cóipeáil fós
+sh_show_saved	Cóipeáilte
+sh_count	In Steam: %1$s, cóipeáilte: %2$s
+sh_kept	Scriosta in Steam, ach fós ann mar chóip: %1$s
+sh_none	Níl aon seatanna scáileáin ann fós. I gcluiche, tógann Steam ceann le F12.
+sh_now	Cóipeáil pictiúir nua anois
+sh_running	Seatanna scáileáin á gcóipeáil …
+sh_result	Cóipeáilte: %1$s (%2$s)
+sh_problems	fadhbanna: %1$s
+sh_sum	Seatanna scáileáin in Steam: %1$s, cóipeáilte: %2$s
+sh_err_nosteam	Níor aimsíodh fillteán Steam.
+sh_err_account	Níl sé soiléir cén cuntas Steam lena mbaineann na pictiúir. Cuir do SteamID isteach sna socruithe.
+sh_on	Cóipeálann do ríomhaire seatanna scáileáin nua leis féin.
+sh_err_full	Tá an tiomántán do na cóipeanna beagnach lán, mar sin ní chóipeáiltear aon rud eile.
+sh_err_failed	Níorbh fhéidir na seatanna scáileáin a chóipeáil. Insíonn an loga ar an ríomhaire an chúis.
+sh_phone	Ní thagann ach ainmneacha, uimhreacha, dátaí agus méideanna ó do ríomhaire. Is féidir pictiúir bheaga a cheadú ar an ríomhaire, faoi “Cianrialtán fóin”.
+sh_phone_pics	Ní thagann ach pictiúir bheaga ó do ríomhaire, thar an líne chriptithe, agus ní stórálann an fón seo iad. Fanann na cinn mhóra ar an ríomhaire.
+sh_no_pics	Coinníonn do ríomhaire na pictiúir aige féin. Is féidir leat cinn bheaga a cheadú ansin, faoi “Cianrialtán fóin”.
+rm_title	Déan spás
+rm_look	Féach anois
+rm_reading	Na cluichí suiteáilte á léamh …
+rm_all_drives	Gach tiomántán
+rm_drive	%1$s: %2$s saor as %3$s
+rm_need	%1$s ar iarraidh go %2$s
+rm_fine	ní gá d’aon rud imeacht, ba cheart %1$s a bheith saor
+rm_left	iarsmaí: %1$s
+rm_picks	cluichí marcáilte: %1$s (%2$s)
+rm_short	tá sé sin fós %1$s róbheag
+rm_pick	D’fhéadfadh imeacht
+rm_never	Ná mol riamh
+rm_again	Mol arís
+rm_played	Imeartha i ndáiríre go deireanach
+rm_hours	Uaireanta féin
+rm_backup	Cúltaca sábhála
+rm_backup_none	dada
+rm_date_lately	le 2 sheachtain anuas
+rm_date_idled	anaithnid, idláilte ó
+rm_date_none	riamh, chomh fada agus is eol
+rm_err_nosteam	Níor aimsíodh fillteán Steam.
+rm_err_stopped	Gan féachaint fós.
+rm_show_picks	Moltaí
+rm_show_could	Gach rud a d’fhéadfadh imeacht
+rm_show_all	Gach cluiche suiteáilte
+rm_keep_tool	Fanann: teastaíonn sé ó Steam
+rm_keep_running	Fanann: ag rith
+rm_keep_updating	Fanann: á nuashonrú
+rm_keep_never	Fanann: dúirt tú é
+rm_keep_recent	Fanann: imeartha le gairid
+rm_keep_fresh	Fanann: nua, gan triail fós
+rm_keep_hours	Fanann: go leor uaireanta féin
+rm_keep_small	Fanann: róbheag le cabhrú
+rm_on	Coinníonn do ríomhaire súil ar a thiomántáin.
+rm_off	Ní choinníonn do ríomhaire súil ar a thiomántáin. Is féidir leat é sin a chasadh air ina shocruithe.
+rm_err_failed	Níorbh fhéidir na tiomántáin a léamh. Insíonn an loga ar an ríomhaire an chúis.
+rm_phone	Seolann do ríomhaire ainmneacha a thiomántán, an spás saor, agus ainm, méid, uaireanta féin, imirt dheireanach agus cúltaca sábhála gach cluiche. Gan fillteáin, agus ní stórálann an fón seo aon chuid de. Ní dhíshuiteáiltear cluichí ach ag an ríomhaire, ag Steam.
+dy_title	Dialann imeartha
+dy_look	Oibrigh amach na fíoruaireanta as an nua
+dy_reading	Na fíoruaireanta á n-oibriú amach …
+dy_failed	Níl uaireanta do leabharlainne ann fós. Lódáil an liosta cluichí ar an ríomhaire, ansin féach arís.
+dy_off	Tá an dialann múchta, níl aon rud á nótáil.
+dy_watch	Ar an gcóras seo ní deir Steam cén cluiche atá ag rith, mar sin ní féidir seisiúin a nótáil. Oibríonn fíoruaireanta na leabharlainne mar sin féin.
+dy_now	Ag rith anois: %1$s, ó %2$s (%3$s)
+dy_since	Thosaigh an dialann ar %1$s.
+dy_empty	Níor imir tú féin aon rud san am seo.
+dy_sum	Imeartha agat féin: %1$s
+dy_days	laethanta le himirt: %1$s
+dy_most	an seisiún is faide: %1$s
+dy_before	an tréimhse chéanna roimhe: %1$s
+dy_library	Do leabharlann iomlán: deir Steam %1$s u, idláladh %2$s u de sin, fágtar %3$s u mar fhíorimirt.
+dy_unknown	Níl idláil roimh %1$s ar eolas agus comhairtear mar imirt í.
+dy_sessions	Seisiúin
+dy_longest	Seisiún is faide
+dy_last	Imeartha go deireanach
+dy_own	Fíoruaireanta san iomlán
+dy_idled	De sin idláilte
+dy_steam	Uaireanta ag Steam
+dy_played	Imeartha
+dy_period_today	Inniu
+dy_period_week	7 lá
+dy_period_month	30 lá
+dy_period_year	Bliain amháin
+dy_period_all	Gach rud
+dy_show_games	Cluichí
+dy_show_days	Laethanta
+dy_show_sessions	Seisiúin
+dy_show_library	Fíoruaireanta na leabharlainne
+dy_phone	Seolann do ríomhaire cathain a d’imir tú cén cluiche agus cá fhad, agus uaireanta do leabharlainne. Ní shábhálann an fón seo aon chuid de. Ní féidir seisiúin a scriosadh ach ar an ríomhaire.
+tr_title	Caibinéad trófaithe
+tr_points	Na héachtaí is annaimhe i do leabharlann iomlán. Deir Steam cén céatadán de na himreoirí go léir a bhfuil gach ceann acu. Dá annaimhe é, is ea is mó pointí: 1 phointe má tá sé ag cách, 100 pointe ag 1 %%, 1000 pointe ó 0.1 %% síos.
+tr_look	Fiafraigh de Steam anois
+tr_reading	Á fhiafraí de Steam …
+tr_progress	Á fhiafraí de Steam: %1$s as %2$s cluiche
+tr_at	Mar a bhí %1$s.
+tr_never	Níor fiafraíodh de Steam fós.
+tr_sum	Éachtaí: %1$s · pointí: %2$s · cluichí: %3$s · díobh ag 100 %%: %4$s
+tr_first	suas go %1$s
+tr_step	%1$s go %2$s
+tr_left_out	Cluichí fágtha ar lár ag na roghanna: %1$s
+tr_empty	Dada istigh anseo fós.
+tr_own	Cluichí gan cabhair ón gclár seo amháin
+tr_own_hint	Fágann sé ar lár gach cluiche inar rith an mód éachtaí riamh nó ar chríochnaigh sé, chomh fada agus is cuimhin leis an gclár seo.
+tr_rare	Annamh (suas go 5 %%)
+tr_rarest	An ceann is annaimhe
+tr_col_points	Pointí
+tr_show_rarest	Na héachtaí is annaimhe
+tr_show_games	Cluichí
+tr_show_news	Curtha leis le déanaí
+tr_err_nokey	Teastaíonn d’eochair Steam Web API chuige seo (Socruithe → Cuntas).
+tr_err_noid	Níl sé ar eolas cé leis an cuntas Steam seo. Cuir isteach do SteamID64 (Socruithe → Cuntas).
+tr_err_nogames	Níor lódáladh an leabharlann fós.
+tr_err_key	Ní ghlacann Steam leis an eochair Web API.
+tr_err_net	Níor fhreagair Steam. Baineann an clár triail eile as níos déanaí.
+tr_err_limit	Fuair Steam dóthain ceisteanna faoi láthair. Is féidir leanúint ar aghaidh i gceann 15 nóiméad.
+tr_err_changed	Freagraíonn Steam, ach ní deir sé a thuilleadh cé chomh hannamh is atá na héachtaí.
+tr_err_private	Ní thaispeánann Steam aon éachtaí. Socraigh “Game details” go Public i do shocruithe príobháideachais Steam.
+tr_phone	Fiafraíonn do ríomhaire de Steam agus seolann sé an liosta. Ní shábhálann an fón seo aon chuid de.
+pl_title	Carn na náire
+pl_look	Ríomh as an nua é
+pl_reading	Tá an carn á chomhaireamh …
+pl_failed	Níl uaireanta do leabharlainne ann fós. Lódáil an liosta cluichí ar an ríomhaire, ansin féach arís.
+pl_empty	Tá an carn folamh. Tá tú críochnaithe, nó níl tú ag comhaireamh go macánta.
+pl_sum	Cluichí ar an gcarn: %1$s, am fágtha: %2$s
+pl_unknown	gan am ar eolas: %1$s
+pl_pace	ag %1$s u sa tseachtain tógann sé sin %2$s
+pl_never	ag do luas reatha: riamh
+pl_trend	ó %1$s: %2$s cluiche
+pl_share	Críochnaithe: %1$s %%
+pl_no_times	Níl aon amanna críochnaithe ar eolas fós. Cuir eochair IGDB saor in aisce isteach i socruithe na leabharlainne, nó deaschliceáil cluiche chun a am a chlóscríobh.
+pl_order	Ord: %1$s. Is féidir é a athrú sna socruithe.
+pl_own	Uaireanta féin
+pl_need	Am críochnaithe
+pl_left	Am fágtha
+pl_played	Imeartha i ndáiríre go deireanach
+pl_mark	Socraigh staid …
+pl_date_lately	le 2 sheachtain anuas
+pl_date_idled	anaithnid, idláilte ó
+pl_date_none	riamh, chomh fada agus is eol
+pl_order_near	An ceann is faide chun cinn ar dtús
+pl_order_short	An t-am is lú fágtha ar dtús
+pl_order_old	An ceann is faide ag fanacht ar dtús
+pl_order_long	An t-am is mó fágtha ar dtús
+pl_show_next	Cad is ceart a chríochnú ansin
+pl_show_all	Gach cluiche
+pl_state_new	Gan lámh leagtha air riamh
+pl_state_going	Á imirt
+pl_state_stalled	Fágtha i leataobh
+pl_state_done	Críochnaithe
+pl_state_full	Máistrithe
+pl_state_dropped	Tréigthe
+pl_state_endless	Gan deireadh
+pl_state_auto	Socraigh go huathoibríoch
+pl_phone	Seolann do ríomhaire cé na cluichí nár bhain tú leo riamh nó nár chríochnaigh tú riamh, agus cá fhad a thógfaidís. Ní shábhálann an fón seo aon chuid de.
+dn_title	Íoslódálacha Steam
+dn_look	Féach anois
+dn_failed	Níorbh fhéidir comhaid íoslódála Steam a léamh.
+dn_none	Tá gach rud cothrom le dáta, níl aon rud le lódáil ag Steam.
+dn_open	Oscailte: %1$s
+dn_of	%1$s as %2$s
+dn_left	%1$s fós
+dn_off	Níl aon duine ag coinneáil súil ar na híoslódálacha; tá sé sin múchta sna socruithe.
+dn_wait	Tugann slí d’íoslódálacha Steam
+dn_way_on	Tugann an idláil slí.
+dn_way_until	Faoi %1$s ar a dhéanaí.
+dn_way_now	Tabhair slí anois
+dn_way_stop	Lean ar aghaidh ag idláil
+dn_held_now	Fanann Steam toisc go bhfuil rud éigin ag rith.
+dn_rule_yes	Tá cead ag Steam lódáil agus cluiche ag rith.
+dn_rule_no	Ní lódálann Steam fad atá cluiche ag rith. Is féidir leat é a cheadú in Steam faoi Settings, Downloads.
+dn_rule_hours	Nuashonruithe idir %1$s agus %2$s amháin.
+dn_rule_limit	Teoranta do %1$s in Steam.
+dn_done_sum	Críochnaithe: %1$s · %2$s san iomlán · an ceann is mó: %3$s (%4$s)
+dn_done_none	Níor críochnaíodh aon rud fós ó thosaigh an liosta seo.
+dn_state_running	Á lódáil
+dn_state_unpacking	Á shuiteáil
+dn_state_held	Coinnithe siar: tá rud éigin ag rith
+dn_state_waiting	Ag fanacht
+dn_state_paused	Ar sos in Steam
+dn_planned	Pleanáilte ag Steam do %1$s
+dn_install	Nua
+dn_update	Nuashonrú
+dn_phone	Seolann do ríomhaire ainmneacha agus méideanna a bhfuil á lódáil ag Steam agus a lódáil sé. Ní shábhálann an fón seo aon chuid de.
+go_title	Gan a bheith ar díol a thuilleadh
+go_hint	Cluichí leat atá imithe as siopa Steam. Coinníonn tú iad agus is féidir leat leanúint ag imirt, ach ní féidir le duine ar bith eile iad a cheannach ansin a thuilleadh. Ní deir Steam cathain a tharla sé sin, mar sin is é an dáta an lá ar thug an clár seo faoi deara é.
+go_look	Fiafraigh de Steam anois
+go_reading	Á fhiafraí de Steam …
+go_progress	Á fhiafraí de Steam: %1$s as %2$s cluiche
+go_at	Mar a bhí %1$s.
+go_never	Níor fiafraíodh de Steam fós.
+go_empty	Dada istigh anseo fós.
+go_sum	Nach bhfuil ar díol a thuilleadh: %1$s as %2$s cluiche.
+go_waiting	Ar iarraidh faoi láthair, cinneann an dara féachaint: %1$s.
+go_since	Ó
+go_before	roimh %1$s
+go_wish	ar do liosta mianta
+go_show_all	Iad uile
+go_show_news	Tugtha faoi deara le déanaí
+go_state_unsold	Ní dhíoltar a thuilleadh
+go_state_page	Leathanach siopa imithe
+go_state_region	Níl ar fáil i do thír
+go_state_back	Ar díol arís
+go_err_nogames	Níor lódáladh an leabharlann fós.
+go_err_net	Níor fhreagair Steam. Baineann an clár triail eile as níos déanaí.
+go_err_limit	Fuair Steam dóthain ceisteanna faoi láthair. Is féidir leanúint ar aghaidh i gceann 15 nóiméad.
+go_err_changed	Is beag nach ndeir siopa Steam dada faoi do chluichí faoi láthair, nó deir sé go bhfuil a bhformhór imithe. Is dócha gur tuisle beag é sin, mar sin níor nótáladh aon rud.
+go_phone	Fiafraíonn do ríomhaire de Steam agus seolann sé an liosta. Ní shábhálann an fón seo aon chuid de.
+ad_title	DLCanna do chluichí
+ad_hint	Taispeánann sé cé na DLCanna atá ar iarraidh ó do chluichí, cé mhéad atá orthu inniu agus cé na cinn atá ar lascaine. Ní cheannaíonn an clár aon rud riamh; ní osclaíonn sé ach leathanach an tsiopa.
+ad_progress	Á fhiafraí de Steam: %1$s as %2$s cluiche agus DLC
+ad_sum	DLCanna ar iarraidh: %1$s i %2$s cluiche, %3$s díobh ar lascaine.
+ad_sum_cost	Iad go léir le chéile: %1$s.
+ad_sum_save	Iad go léir le chéile: %1$s in ionad %2$s.
+ad_unsure	Níl a fhios ag an ríomhaire seo cé na DLCanna atá agat, mar tá liosta ceadúnas Steam ar iarraidh. Mar sin ainmníonn an liosta roinnt cinn atá agat freisin.
+ad_show_all	Gach a bhfuil ar iarraidh
+ad_show_sale	Ar lascaine
+ad_show_free	Saor in aisce
+ad_show_news	Nua
+ad_show_games	Cluichí
+ad_state_free	saor in aisce
+ad_state_soon	fógartha
+ad_state_off	ní féidir é a cheannach
+ad_have	%1$s as %2$s
+ad_left	Ar iarraidh
+ad_err_changed	Is beag nach bhfuil aon rud á rá ag siopa Steam faoi na DLCanna faoi láthair. Is dócha gur fadhb shealadach í, mar sin fanann an liosta deireanach is eol.
+ln_title	Roghanna tosaithe
+ln_hint	Roghanna tosaithe Steam do do chluichí go léir in aon liosta amháin, le léamh, le hathrú agus le fáil ar ais. Níl siad ach ar an ríomhaire seo, mar sin tosaíonn ríomhaire nua gan iad. Scríobhann Steam féin an comhad sin nuair a scoireann sé, mar sin fanann athrú go dtí go ndúntar Steam.
+ln_phone	Le léamh amháin: is féidir le roghanna tosaithe clár ar bith a thosú, mar sin ní athraítear ach ar an ríomhaire iad. Dubhaítear pasfhocail agus eochracha iontu, fágtar cluichí folaithe ar lár.
+ln_look	Léigh arís
+ln_reading	Comhad Steam á léamh …
+ln_at	Mar a bhí %1$s.
+ln_never	Níor léadh comhad Steam fós.
+ln_empty	Níl aon chluiche sa liosta seo.
+ln_sum	Tá roghanna tosaithe ag %1$s as %2$s cluiche
+ln_waits	Athruithe ag fanacht: %1$s. Scríobhtar iad a luaithe atá Steam dúnta.
+ln_waits_hand	Athruithe ag fanacht: %1$s. Dún Steam, ansin brúigh “Scríobh anois”.
+ln_will	beidh sé ina: %1$s
+ln_will_none	bainfear é
+ln_show_set	Le roghanna tosaithe
+ln_show_planned	Ag fanacht
+ln_show_odd	Cuma aisteach
+ln_hint_quote	tá comhartha athfhriotail oscailte
+ln_hint_twice	tá focal ann faoi dhó
+ln_hint_command	tá %%command%% ar iarraidh
+ln_hint_linux	ní oibríonn sé ach ar Linux
+ln_err_nosteam	Níor aimsíodh fillteán Steam.
+ln_err_noaccount	Níor logáil duine ar bith isteach i Steam ar an ríomhaire seo fós.
+ln_err_nofile	Níl comhad Steam leis na roghanna tosaithe ann nó ní féidir é a léamh.
+ln_err_changed	Tá cuma dhifriúil ar chomhad Steam ná mar a bhíothas ag súil leis. Níor baineadh leis.
+ln_err_write	Níorbh fhéidir comhad Steam a scríobh. Níl athrú air, leanann an t-athrú ag fanacht.
+ln_err_running	Tá Steam fós ag rith. Dún ar dtús é, nó forscríobhfadh sé an t-athrú.
+pn_title	Líon imreoirí
+pn_hint	Cé mhéad duine ar fud an domhain atá ag imirt do chluichí ag an nóiméad seo. Ní deir Steam riamh ach an líon reatha. Tagann an gnáthlíon agus an líon is airde ó nótaí an chláir seo féin, mar sin feabhsaíonn siad le gach lá.
+pn_look	Fiafraigh de Steam anois
+pn_reading	Á fhiafraí de Steam …
+pn_progress	Á fhiafraí de Steam: %1$s as %2$s cluiche
+pn_at	Mar a bhí %1$s.
+pn_never	Níor fiafraíodh de Steam fós.
+pn_empty	Dada istigh anseo fós.
+pn_sum	Imreoirí faoi láthair: %1$s i %2$s de do chluichí.
+pn_sum_empty	Cluichí gan duine ná deoraí: %1$s.
+pn_sum_alone	Cluichí inarb é do ríomhaire an pobal iomlán: %1$s.
+pn_waiting	I bhfad ón ngnáth, cinneann an dara féachaint: %1$s.
+pn_usual	Gnách
+pn_peak	An líon is airde a facthas
+pn_show_all	Iad uile
+pn_show_news	Tugtha faoi deara le déanaí
+pn_state_crowd	Plódaithe
+pn_state_alive	Beo
+pn_state_tiny	Beagnach duine ar bith
+pn_state_alone	Tusa amháin
+pn_state_empty	Duine ar bith
+pn_state_unknown	Ní chomhaireann Steam é
+pn_state_wake	Ag dúiseacht
+pn_state_fall	Ag titim ina chodladh
+pn_err_nogames	Níor lódáladh an leabharlann fós.
+pn_err_net	Níor fhreagair Steam. Baineann an clár triail eile as níos déanaí.
+pn_err_limit	Fuair Steam dóthain ceisteanna faoi láthair. Is féidir leanúint ar aghaidh i gceann 15 nóiméad.
+pn_err_changed	D’fhreagair Steam ar bhealach nach dtuigeann an clár seo. Bainfidh sé triail eile as níos déanaí.
+pn_phone	Fiafraíonn do ríomhaire de Steam agus seolann sé an liosta. Ní shábhálann an fón seo aon chuid de.
+cf_title	Sábhálacha i Steam Cloud
+cf_hint	Coinníonn go leor cluichí a sábhálacha ar fhreastalaithe Steam. Feiceann tú anseo cé na cinn, cé mhéad comhad agus cé chomh mór, fiú do chluichí nach bhfuil suiteáilte. Is féidir leis an gclár cóipeanna díobh a chur i bhfillteán ar an ríomhaire seo. Ní dhéanann sé ach léamh: ní athraítear, ní scriostar agus ní uaslódáiltear aon rud sa scamall.
+cf_sum	Sa scamall: %1$s cluiche, %2$s comhad, %3$s. Le cóip reatha: %4$s.
+cf_progress	Á gcóipeáil: %1$s as %2$s cluiche. %3$s
+cf_now	Cóipeáil comhaid nua anois
+cf_these	Cóipeáil comhaid an chluiche seo
+cf_copy	Cóip
+cf_none	gan cheann fós
+cf_new	%1$s, athraithe ó shin
+cf_show_all	Gach cluiche
+cf_show_open	Gan chóip reatha
+cf_show_absent	Gan suiteáil
+cf_show_gone	I mo chóipeanna amháin
+cf_err_page	Tá cuma eile ar leathanach Steam ná mar a bhíothas ag súil leis. Níor athraíodh aon rud.
+cf_err_failed	Chuaigh rud éigin amú agus cóipeáil ó Steam Cloud ar siúl. Tá na sonraí sa loga ar an ríomhaire.
+cf_phone	Feiceann fóin na cluichí le líon agus méid a gcomhad, ní ainmneacha comhad ná ábhar riamh. Téann na cóipeanna chuig an ríomhaire i gcónaí. Fanann cluichí folaithe amuigh.
+jo_title	Nótaí cluiche
+jo_hint	Scríobh síos cár stop tú, tabhair rátáil don chluiche agus abair an bhfuil tú críochnaithe leis. Fanann na nótaí i bhfillteán an chláir seo agus ní sheoltar chuig Steam riamh iad.
+jo_empty	Gan nótaí fós. Roghnaigh “Iad uile”, pioc cluiche agus scríobh an chéad cheann.
+jo_sum	Cluichí le nóta: %1$s
+jo_sum_rated	rátáilte: %1$s, %2$s ar an meán
+jo_show_noted	Le nóta
+jo_show_pinned	Pionnáilte
+jo_show_rated	Rátáilte
+jo_show_open	Críochnaithe, gan rátáil fós
+jo_text	Cár stop tú? Cad ba mhaith leat a dhéanamh ina dhiaidh sin?
+jo_no_rating	Gan rátáil
+jo_pin	Pionnáil ag an mbarr
+jo_date	Cuir dáta isteach
+jo_clear	Scrios an nóta agus an rátáil
+jo_letters	%1$s as %2$s carachtar
+jo_show_all	Iad uile
+jo_note	Nóta
+jo_rating	Rátáil
+jo_at	Athraithe
+jo_state	Staid
+jo_auto	Socraigh go huathoibríoch
+jo_phone	Tá do nótaí ar do ríomhaire. Taispeánann an fón seo iad agus ní shábhálann sé aon cheann acu.
+jo_failed	Níor shábháil an ríomhaire é seo. Tá do théacs fós anseo: cóipeáil é sula n-osclaíonn tú an nóta arís.
+jo_demo_1	Stopadh ag an droichead leis an dá gharda. Ar aghaidh: aimsigh an eochair sa siléar.
+jo_demo_2	Sábháil roimh an mboss. Tá mé dáiríre.
+jo_demo_3	Críochnaithe. Níl ciall ar bith leis an deireadh, bhí na gabhair ar fheabhas.
+os_title	Cluichí ó shiopaí eile
+os_hint	Taispeánann sé cad atá agat ag Epic, GOG, Amazon agus cinn eile, agus cad díobh atá agat ar Steam freisin nó atá tú fós ag iarraidh a cheannach ansin. Ní léann sé ach comhaid na dtosaitheoirí ar an ríomhaire seo: gan logáil isteach, gan idirlíon, agus ní athraítear aon rud ansin.
+os_look	Léigh arís anois
+os_reading	Comhaid na dtosaitheoirí á léamh …
+os_at	Mar a bhí %1$s.
+os_never	Níor léadh aon rud fós.
+os_failed	Theip ar an léamh. Fanann an seanliosta.
+os_empty	Dada istigh anseo fós.
+os_sum	%1$s cluiche ó shiopaí eile, %2$s díobh ar Steam freisin, %3$s ar do liosta mianta Steam.
+os_library	i do leabharlann
+os_wish	ar do liosta mianta
+os_maybe	%1$s is dócha
+os_here	Suiteáilte
+os_show_all	Iad uile
+os_show_steam	Ar Steam freisin
+os_show_wish	Ar liosta mianta Steam
+os_show_only	I siopaí eile amháin
+os_show_twice	I roinnt siopaí eile
+os_show_here	Suiteáilte
+os_state_ok	%1$s cluiche
+os_state_missing	gan aimsiú ar an ríomhaire seo
+os_state_broken	ní féidir é a léamh faoi láthair, %1$s cluiche ón uair dheireanach
+os_phone	Léann do ríomhaire na comhaid agus seolann sé an liosta. Ní shábhálann an fón seo aon chuid de.
+cp_title	Cláir do do chluichí
+cp_hint	Taifeadadh, comhrá gutha, bainisteoir modanna: tosaíonn na cláir seo nuair a imríonn tú cluiche i ndáiríre, agus dúnann siad arís nuair a bhíonn tú críochnaithe. Ní chomhairtear cluichí nach bhfuil ach ag idláil. Ní dhúntar riamh ach an rud a tosaíodh ón áit seo.
+cp_no_watch	Ar an gcóras seo ní deir Steam cén cluiche atá ag rith, mar sin ní thosaíonn aon rud leis féin. Is féidir leat na cláir a thosú de láimh fós.
+cp_paused	Múchta sna socruithe: ní thosaíonn aon rud leis féin.
+cp_more	agus %1$s eile
+cp_games_but	Gach cluiche ach %1$s
+cp_games_none	Níor roghnaíodh aon chluiche fós
+cp_after	%1$s s níos déanaí
+cp_state_running	ag rith
+cp_state_ready	réidh
+cp_state_off	múchta
+cp_when_start	In éineacht leis an gcluiche
+cp_when_stop	Tar éis an chluiche
+cp_end_leave	Fág oscailte é
+cp_end_close	Dún go múinte é
+cp_end_force	Dún é, le fórsa más gá
+cp_what_started	tosaithe
+cp_what_there	bhí sé ag rith cheana
+cp_what_closed	dúnta
+cp_what_forced	dúnta le fórsa
+cp_what_stays	níor theastaigh uaidh dúnadh
+cp_what_missing	níor aimsíodh an comhad nó an fillteán
+cp_what_denied	ní cheadaíonn an córas é
+cp_what_admin	teastaíonn cearta riarthóra uaidh
+cp_what_args	tá comhartha athfhriotail nach ndúntar riamh sna roghanna tosaithe
+cp_what_broken	níor thosaigh sé
+cp_games_all	Gach cluiche
+cp_past	Stair
+cp_state_waiting	ag fanacht
+cp_state_failed	níor thosaigh sé
+cp_empty	Gan cláir fós. Cuirtear leis iad ar an ríomhaire, in “Cláir do do chluichí”.
+cp_phone	Fanann comhaid agus fillteáin ar do ríomhaire. Is féidir leis an bhfón seo clár a chasadh air nó a mhúchadh, ach ní féidir leis ceann a thosú.
+mo_title	Modanna Ceardlainne
+mo_hint	Cé acu de do mhodanna a bhfuil nuashonrú acu, agus cé acu atá imithe ón gCeardlann. Nuair a imíonn mod ansin, scriosann Steam den ríomhaire seo í luath nó mall freisin. Is féidir leis an gclár cóipeanna de do mhodanna a chur i bhfillteán ar dtús. Ní chóipeálann sé ach a bhfuil íoslódáilte ag Steam cheana agus ní athraíonn sé aon rud i bhfillteáin Steam.
+mo_sum	Ar an ríomhaire seo: %1$s mod do %2$s cluiche, %3$s. Imithe ón gCeardlann: %4$s. Le cóip cothrom le dáta: %5$s.
+mo_progress	Á gcóipeáil: %1$s as %2$s mod. %3$s
+mo_now	Cóipeáil modanna nua anois
+mo_this	Cóipeáil an mod seo
+mo_web	Leathanach Ceardlainne
+mo_none	Gan aon mhodanna ón gCeardlann ar an ríomhaire seo. Coinníonn roinnt cluichí níos sine a gcinn féin i bhfillteán dá gcuid, agus ní fheiceann an clár iad sin.
+mo_show_all	Gach mod
+mo_show_gone	Imithe
+mo_show_waits	Níl an nuashonrú anseo fós
+mo_show_fresh	Nuashonraithe le déanaí
+mo_show_since	Athraithe ó d’imir tú go deireanach
+mo_show_left	I mo chóipeanna amháin
+mo_state_gone	imithe
+mo_state_unsure	gan teacht air faoi láthair
+mo_state_lost	imithe, ón ríomhaire seo freisin
+mo_state_waits	nuashonrú ansin, ní anseo fós
+mo_state_fresh	nuashonraithe le déanaí
+mo_state_unknown	gan fiafraí fós
+mo_state_ok	cothrom le dáta
+mo_state_left	gan a bheith liostáilte a thuilleadh
+mo_err_page	Tá cuma dhifriúil ar fhreagra Steam ná mar a bhíothas ag súil leis. Níor athraíodh aon rud.
+mo_err_doubt	Deir Steam go bhfuil do mhodanna go léir imithe in aon turas. Is dócha gur tuisle beag é sin, mar sin fanann an liosta mar a bhí.
+mo_err_nosteam	Níor aimsíodh fillteán Steam.
+mo_err_failed	Chuaigh rud éigin amú agus na modanna á gcóipeáil. Tá na sonraí sa loga ar an ríomhaire.
+mo_phone	Feiceann fóin na modanna lena staid agus lena méid, riamh fillteán den ríomhaire seo. Críochnaíonn cóipeanna ar an ríomhaire i gcónaí. Fanann cluichí folaithe folaithe.
+road_title	Cianrialtán fóin ar an mbóthar (gan VPN)
+road_hint	Sa bhaile labhraíonn an aip leis an ríomhaire go díreach. Ar an mbóthar úsáideann sí an bosca poist i do chuntas Cloudflare féin; ní féidir ach leis an bhfón seo agus leis an ríomhaire a bhfuil ag dul tríd a léamh.
+road_auto	Roghnaigh leis féin (molta)
+road_home	Go díreach amháin (líonra baile nó VPN)
+road_only	Tríd an mbosca poist amháin
+road_none	Gan socrú ar an ríomhaire fós: Socruithe → “Sa bhaile agus ar an mbóthar”.
+road_ready	Tá an bealach ar eolas ag an bhfón seo agus is féidir leis an teach a fhágáil.
+road_direct	Ceangailte go díreach.
+road_relay	Ceangailte trí do bhosca poist.
+road_offline	Freagraíonn an bosca poist, ach ní fhreagraíonn an ríomhaire. Tá sé múchta nó gan idirlíon.
+road_key	Tá cód péireála nua ag an ríomhaire. Oscail an aip uair amháin sa bhaile nó péireáil an ríomhaire arís.
+road_limit	Tá teorainn laethúil saor in aisce do bhosca poist ídithe. Tosaíonn sí arís ag meán oíche UTC.
+road_gone	Tá an bosca poist imithe nó socraíodh arís é. Oscail an aip uair amháin sa bhaile, ansin beidh an ceann nua ar eolas aici. Nó scan an cód QR “Sa bhaile agus ar an mbóthar” ar an ríomhaire.
+ng_title	Oíche chluichí
+ng_hint	Cuir tic leis na daoine atá ag imirt anocht, agus taispeánann an liosta cad atá agaibh go léir. Ní fheiceann an aip ach an méid a thaispeánann Steam do chách, agus fiafraíonn sí den siopa faoi chluichí, ní faoi dhaoine riamh.
+ng_who	Cé atá ag imirt?
+ng_groups	Grúpaí sábháilte
+ng_save	Sábháil an grúpa
+ng_save_name	Ainm an ghrúpa
+ng_forget	Scrios an grúpa
+ng_find	Aimsigh cara
+ng_pick_one	Cuir tic le cara amháin ar a laghad.
+ng_full	Ní féidir níos mó ná %s cara ag an am céanna.
+ng_unknown	Ní thaispeánann Steam cluichí %s. Ní chomhairtear anseo iad, mar ní bheadh an aip ach ag tomhas.
+ng_kind	Cad is féidir leis a dhéanamh
+ng_show	Cé aige a bhfuil sé
+ng_played	Imeartha go dtí seo
+ng_sort	Ord
+ng_no_max	Ní deir Steam cé mhéad duine a oireann i gcluiche. Insíonn spléachadh ar an leathanach siopa duit é sula suiteálann sibh go léir é.
+ng_state_all	Tá sé ag cách
+ng_state_share	Is leor cóip amháin
+ng_lacks	Ar iarraidh: %s
+ng_free_game	saor in aisce
+ng_sum	Tá sé ag cách: %1$s. Is leor cóip amháin: %2$s. Tá sé ar iarraidh ag duine éigin: %3$s.
+ng_left	Fágtha ar lár mar gheall ar an teorainn sna socruithe: %s cluiche.
+ng_reading_store	Cluichí á bhfiafraí den siopa: %1$s as %2$s …
+ng_reading_prices	Praghsanna á bhfiafraí den siopa: %1$s as %2$s …
+ng_draw	Tarraing cluiche
+ng_drawn	Anocht: %s.
+ng_copy	Cóipeáil mar théacs
+ng_copied	Tá an liosta ar an ngearrthaisce. Greamaigh isteach i do chomhrá é.
+ng_phone	Léann do ríomhaire é seo ó Steam, a thaispeánann do chách é. Ní stórálann an fón seo aon chuid de, ní fhanann ach grúpaí sábháilte, agus tá siad sin ar an ríomhaire.
+ng_col_hours	Uaireanta le chéile
+ng_col_reviews	Léirmheasanna
+ng_kind_any	Gach cluiche il-imreoirí
+ng_kind_online	Ar líne
+ng_kind_coop	Le chéile (comhoibriú)
+ng_kind_versus	In aghaidh a chéile
+ng_kind_couch	Ar aon tolg amháin
+ng_kind_lan	I líonra logánta
+ng_show_any	Gach rud a oibríonn
+ng_show_all	Tá sé ag cách
+ng_show_share	Is leor cóip amháin
+ng_show_buy	Tá sé ar iarraidh ag duine éigin
+ng_played_any	Nua agus aitheanta
+ng_played_new	Nua do chách
+ng_played_known	Tá aithne ag cách air
+ng_sort_played	Is mó uaireanta le chéile
+ng_sort_fresh	Is ar éigean imeartha ar dtús
+ng_sort_liked	Léirmheasanna is fearr ar dtús
+ng_sort_name	De réir ainm
+ng_sort_price	Is saoire ar dtús
+ng_me	mise
+dialect	Canúint
+dialects	Canúintí
+dialects_hint	Beagán spraoi ar an taobh. Ní mholann an clár iad leis féin riamh.
+d_places	Na chéad áiteanna eile
+d_place_up	▲ %1$s ó %2$s
+d_place_down	▼ %1$s ó %2$s
+d_place_same	gan athrú ó %1$s
+d_place_estimated	Measta ó d’áit, d’uaireanta agus na himreoirí ag an mbarr. A luaithe a bhíonn tú ag dreapadh ar feadh lae, is é do dhreapadh fíor a chomhairtear.
+d_place_measured	Ríofa ó do fhíordhreapadh ó %1$s.
+d_area_country	Tír
+d_area_region	Réigiún
+d_area_world	Domhan
+d_rank_ladder	Steam Ladder ar %1$s: tá %2$s de do chuid ar eolas aige.
+d_ladder_ask	Fiafraigh de Steam Ladder arís
+d_ladder_load	Lódáil an rangú arís
+d_ladder_all	An rangú iomlán
+d_ladder_state	%1$s ainm, ó %2$s.
+d_ladder_missing	Tá %2$s eile uait chun áit %1$s a bhaint amach.
+d_ladder_gap	Bearna
+d_ladder_speed	A n-uaireanta sa lá
+d_ladder_none	Dada istigh anseo fós.
+d_ladder_fresh	Léann Steam Ladder d’uaireanta arís ó %1$s ar aghaidh.
+d_ladder_wait	Is féidir leat fiafraí arís ag %1$s.
+d_ladder_asking	Á fhiafraí de Steam Ladder …
+d_ladder_limit	Teorainn: %1$s as %2$s iarratas san uair an chloig seo caite.
+d_ladder_key	Ní ghlacann Steam Ladder leis an eochair. Má d’athnuaigh tú ansin í, cuir an ceann nua isteach sna socruithe.
+d_ladder_unknown	Níl an phróifíl seo ar eolas ag Steam Ladder. Oscail í uair amháin ar steamladder.com.
+d_ladder_throttled	Iarrann Steam Ladder sos. Baineann an aip triail eile as níos déanaí.
+d_ladder_network	Ní féidir teacht ar Steam Ladder faoi láthair.
