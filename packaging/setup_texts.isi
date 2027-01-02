@@ -6,6 +6,7 @@ Name: "id"; MessagesFile: "compiler:Default.isl,setup_languages\id.isl"
 Name: "ms"; MessagesFile: "compiler:Default.isl,setup_languages\ms.isl"
 Name: "da"; MessagesFile: "compiler:Default.isl,compiler:Languages\Danish.isl"
 Name: "german"; MessagesFile: "compiler:Default.isl,compiler:Languages\German.isl"
+Name: "et"; MessagesFile: "compiler:Default.isl,setup_languages\et.isl"
 Name: "es"; MessagesFile: "compiler:Default.isl,compiler:Languages\Spanish.isl"
 Name: "es_419"; MessagesFile: "compiler:Default.isl,setup_languages\es-419.isl"
 Name: "fr"; MessagesFile: "compiler:Default.isl,compiler:Languages\French.isl"
@@ -188,6 +189,35 @@ german.UpdateLine=Update %1 → %2
 german.UpdateReady=Das installierte Programm wird in seinem bisherigen Ordner aktualisiert. Einstellungen und Fortschritt bleiben erhalten.
 german.UpdateSame=%1 neu installieren
 german.UpdateTasksLabel=Haken gesetzt: Das Desktop-Symbol bleibt (oder wird angelegt). Haken weg: Es wird gelöscht.
+et.SetupCode=et
+et.DesignCopied=kopeeritud faile: %1
+et.DesignCopiedOne=kopeeritud 1 fail
+et.Failed=%1: installimine ebaõnnestus (kood %2).%n%nÜksikasjad: %3
+et.Installing=Installimine: %1 …
+et.KeepDesktopIcon=Jäta töölaua otsetee alles
+et.LanguagesHint=Milliseid keeli peaks programm oskama?
+et.LanguagesMemo=Keeled:
+et.LanguagesText=Teie Windowsi keel on märgitud. Inglise keel on alati olemas. Teisi saate hiljem programmi sätetes lisada.
+et.LanguagesTitle=Keeled
+et.LaunchPython=Käivita Steam Idle Automation
+et.MemoArch=Selle arvuti ehitus: %1
+et.MemoFolder=kaust
+et.MemoIconAdd=Töölaua otsetee: luuakse
+et.MemoIconKeep=Töölaua otsetee: jääb
+et.MemoIconRemove=Töölaua otsetee: eemaldatakse
+et.MemoNew=uus install
+et.MemoSame=installi %1 uuesti
+et.MemoTitle=Programm:
+et.MemoUpdate=värskendus %1 → %2
+et.SiaRunningAsk=%1 töötab praegu.%n%nVärskendamiseks peab installiprogramm selle enne sulgema. Praegu idlevad mängud peatatakse; teie sätted ja edenemine jäävad salvestatuks.%n%nKas sulgeda kohe ja jätkata?
+et.SiaRunningCancelled=Installimine katkestati. Midagi ei muudetud.
+et.SiaRunningFailed=%1: sulgemine ei õnnestunud.%n%nPalun sulgege see ise ja käivitage installiprogramm uuesti.
+et.UpdateCaption=Värskendus
+et.UpdateFolder=Kaust:
+et.UpdateLine=Värskenda %1 → %2
+et.UpdateReady=Installitud programm värskendatakse selle praeguses kaustas. Teie sätted ja edenemine jäävad endiseks.
+et.UpdateSame=Installi %1 uuesti
+et.UpdateTasksLabel=Märgitud: töölaua otsetee jääb (või luuakse). Märkimata: see eemaldatakse.
 es.SetupCode=es
 es.DesignCopied=%1 archivos copiados
 es.DesignCopiedOne=1 archivo copiado

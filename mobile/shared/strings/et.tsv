@@ -1,0 +1,1942 @@
+app_name	SIA: Remote Control
+pcs_title	Teie arvutid
+pcs_empty	Ühtegi arvutit pole veel seotud. Avage arvutis Sätted → Kaugjuhtimine telefonist, lülitage see sisse ja skannige QR-kood.
+add_pc	Lisa arvuti
+pair_title	Seo arvuti
+pair_scan	Skanni QR-kood
+pair_or_manual	…või sisestage käsitsi
+pair_link	Link arvutist (http://…/?t=…)
+pair_host	Aadress (IP või nimi)
+pair_port	Port
+pair_code	Sidumiskood
+pair_connect	Ühenda
+pair_checking	Kontrollimine…
+pair_tailscale	Kas see telefon pole arvuti Wi-Fi-võrgus või on VPN tee peal ees? Avage arvutis Sätted → Kaugjuhtimine telefonist → „Kodus ja teel olles“ ja skannige see QR-kood. Selleks on vaja postkasti teie Cloudflare’i kontol. Kui mõlemas seadmes on Tailscale, töötab ka arvuti aadress kujul 100.x.
+err_offline	Arvuti pole kättesaadav. Kas see on sees ja samas võrgus? Teel olles on vaja postkasti või Tailscale’i.
+err_vpn	Arvuti ei vasta ja selles telefonis on VPN sees. VPN-id sulgevad sageli tee teie enda Wi-Fi-võrgus oleva arvutini. Abi on sellest: valige arvutis „Kodus ja teel olles“ ja skannige see QR-kood, lubage VPN-i rakenduses kohaliku võrgu (LAN) ühendused või peatage VPN sidumise ajaks. Põhjus võib olla ka arvuti VPN.
+err_invite	See QR-kood enam ei kehti. Looge arvutis uus.
+err_auth	Vale sidumiskood. Siduge arvuti uuesti.
+err_locked	Liiga palju valesid koode. Oodake minut ja proovige uuesti.
+err_api	See arvuti kasutab uuemat kaugjuhtimise versiooni. Palun värskendage seda rakendust.
+err_server	Arvuti vastas: %1$s
+err_link	See ei näe välja nagu sidumislink või aadress.
+err_scan	Skanner pole saadaval. Sisestage link või kood käsitsi.
+tab_home	Ülevaade
+tab_lists	Loendid
+tab_log	Logi
+tab_settings	Sätted
+sec_playtime	Mänguaeg
+sec_achievements	Saavutused
+sec_free	Tasuta paketid
+sec_library	Teek
+state_live	käib
+state_standby	ooterežiim
+state_idle	peatatud
+k_active	Käimas
+k_open	Tegemata
+k_eta	Jäänud
+k_eta_now	Mänge praegu
+k_eta_all	Koos kõigi tasuta pakettidega
+k_eta_new	Tasuta pakette veel tulemas: umbes %1$s.
+k_waiting	Ootel
+k_claimed	Lunastatud
+k_session	See käitus
+progress_done	%1$d%% · valmis %2$d / %3$d
+ach_progress	avatud %1$d / %2$d
+start	Käivita
+stop	Peata
+reload_library	Laadi teek uuesti
+lib_titles	nimetusi: %1$d
+lib_loading	laadimine…
+lib_source	Allikas: %1$s
+free_no_session	Steami sisselogimine pole arvutis veel seadistatud.
+free_pause_until	kuni %1$s
+active_title	Mis käib
+nothing_running	Praegu ei käi midagi.
+ach_confirm_title	Kas avada saavutused?
+ach_confirm_text	See avab teie Steami kontol päris saavutusi. Seda ei saa tagasi võtta.
+ach_confirm_ok	Ava
+cancel	Loobu
+f_all	Kõik
+f_running	Käimas
+f_open	Tegemata
+f_done	Valmis
+f_checked	Kontrollitud
+f_skipped	Vahele jäetud
+f_waiting	Ootel
+f_claimed	Lunastatud
+f_cooldown	Puhkeaeg
+search_hint	Nimi või AppID
+load_more	Laadi rohkem
+list_count	kirjeid: %1$d
+st_running	käib
+st_queued	järjekorras
+st_done	valmis
+st_excluded	välistatud
+st_waiting	ootel
+st_claiming	lunastamine
+st_cooldown	puhkeaeg
+st_claimed	lunastatud
+st_skipped	vahele jäetud
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	saavutusi %1$d / %2$d
+slots	Mänge korraga
+notifications	Teavitused
+notifications_text	Kontrollib seda arvutit umbes iga 15 minuti järel ja ütleb teile, kui midagi lõpetab või peatub.
+forget_pc	Eemalda see arvuti
+forget_confirm	Kas eemaldada %1$s sellest telefonist? Saate selle igal ajal uuesti siduda.
+remove	Eemalda
+offline_banner	Ühendus katkes – uuesti proovimine…
+sent	Saadetud
+game_toggle	Käivita või peata see mäng
+about	Teave
+app_version	Rakenduse versioon %1$s · kaugjuhtimise API v1
+pc_program	Arvutiprogramm
+app_desktop	Arvutirakendus
+app_phone	Telefonirakendus
+n_channel	Arvuti tegevus
+n_started	%1$s: käivitatud
+n_finished	%1$s: valmis – midagi pole enam teha
+n_stopped	%1$s: peatatud, midagi jäi tegemata
+n_standby	%1$s: ootab uusi mänge
+n_game_finished	%1$s: eesmärk on käes
+n_free_claimed	Lisatud uusi tasuta pakette: %1$d
+n_free_many	Uusi tasuta pakette kohal: %1$d 💸
+n_games_many	Eesmärgi saavutanud mänge: %1$d 🎮
+nt_direct	Otse teie arvutist sellesse rakendusse, teist rakendust pole vaja.
+nt_what	Millest mulle teada anda?
+nt_free	Uued tasuta paketid
+nt_game	Mäng on eesmärgi saavutanud
+nt_done	Kõik on valmis, midagi pole enam teha
+nt_stopped	Peatunud, kuigi midagi on jäänud
+nt_standby	Ootab uusi mänge
+nt_started	Midagi käivitati
+nt_news	Muud uudised arvutist: Steami sündmused, hinnad, internetikatkestused …
+nt_version	Selle programmi uued versioonid
+nt_version_hint	Teie arvuti otsib uusi versioone ja annab siin teada, niipea kui mõni on valmis, koos reaga selle kohta, mis on uut. Puudutus avab muudatused. Kui neid on ühel päeval palju, saate vähe teateid.
+nt_version_ios	iPhone’is võib see tulla hiljem, mõnikord tunde hiljem: iOS otsustab, millal see rakendus tohib vaadata.
+nt_ver_pace	Esimene kohe, järgmised koos (soovitatav)
+nt_ver_hours	Järgmine teade kõige varem pärast (tundi)
+vn_many	Uusi versioone: %1$d, uusim on v%2$s
+vn_tap	Puudutage, et näha, mis on uut.
+nt_when_hint	Uute tasuta pakettide ja lõpetanud mängude jaoks. Koondatult tähendab üht teadet, näiteks „Uusi tasuta pakette kohal: 29 💸“. Kehtib selle arvuti kõigile telefonidele; kõik muud uudised tulevad kohe.
+nt_other_android	Androidis pole seda vaja: see rakendus ütleb teile kõik ise. ntfy on ainult neile, kes tahavad teateid ilma selle rakenduseta.
+nt_other_ios	Vajalik ainult iPhone’is, kui teated peavad kohe kohale jõudma: iOS laseb sellel rakendusel vaadata ainult aeg-ajalt.
+nt_when	Millal peaks teade tulema?
+nt_way_calm	Koondatult, kohe kui midagi uut enam ei tule (soovitatav)
+nt_way_every	Koondatult, kindla intervalliga
+nt_way_daily	Koondatult, üks kord päevas
+nt_way_each	Kohe, igaüks eraldi (palju teateid)
+nt_quiet	Midagi uut pole tulnud (minutites)
+nt_max	Aga ära oota kauem kui (minutites)
+nt_every	Intervall (minutites)
+nt_hour	Mis tunnil (0–23)
+err_cert	Arvuti sertifikaat ei vasta QR-koodile. Skannige arvutis olev praegune QR-kood uuesti.
+conn_cert	Arvuti näitab uut sertifikaati, mida see telefon ei saa kontrollida. Siduge arvuti uuesti (Lisa arvuti).
+fp_title	Võrrelge sõrmejälge
+fp_text	Arvuti näitab oma sõrmejälge jaotises Sätted → Kaugjuhtimine telefonist. Jätkake ainult siis, kui see algab samamoodi:
+fp_ok	Sama – ühenda
+enc_on	Krüptitud
+enc_off	Krüptimata (lülitage arvutis „Krüpti“ sisse)
+offline_alarm_text	Alarm, kui see arvuti kaob võrgust: see vastas enne ja on siis püsivalt kättesaamatu (voolukatkestus, krahh, taaskäivitus Windowsi värskenduse tõttu).
+offline_after	Alarm pärast
+minutes_n	%1$d min
+n_offline	Pole %1$d minutit kättesaadav – kas arvuti on veel sees?
+n_back	Jälle kättesaadav
+n_channel_offline	Arvuti võrguühenduseta alarm
+settings_title	Rakenduse sätted
+start_title	Avakuva
+start_hint	Millise kuvaga rakendus avaneb.
+start_auto	Automaatne – otse arvuti, kui kuvatakse ainult ühte
+start_overview	Alati arvutite ülevaade
+start_last	Viimati kasutatud arvuti
+start_pc	Ava %1$s otse
+ov_show	Näita arvutite ülevaadet
+ov_hint	Kui see on välja lülitatud, avaneb rakendus alati teie peaarvutiga ja nool vasakul üleval kaob. Teie teised arvutid ja „Lisa arvuti“ on siis vahekaardil Sätted.
+main_pc	Peaarvuti
+via_home	Koduvõrk
+via_direct	Otse
+via_now	Ühendatud selle kaudu: %1$s
+shown_title	Arvutid ülevaates
+shown_hint	Peidetud arvutid jäävad seotuks ja saadavad teavitusi edasi.
+hidden_show	Näita peidetud arvuteid (%1$d)
+hidden_hide	Peida need uuesti
+ios_recommended	(soovitatav)
+ios_stop_confirm	Kas tõesti peatada %1$s?
+ios_design	Kujundus
+ios_design_hint	Kuidas rakendus välja näeb. Midagi ei suruta peale: soovitatud väärtused on ainult märgitud.
+ios_advanced	Täpsemalt
+ios_look	Välimus
+ios_look_auto	Automaatne
+ios_look_glass	Liquid Glass
+ios_look_material	Mattklaas
+ios_look_solid	Ühtlased kaardid
+ios_look_glass_note	Liquid Glass vajab iOS 26. Selles iPhone’is on iOS %1$s, seega kasutatakse mattklaasi.
+ios_glass_variant	Klaas
+ios_glass_regular	Tavaline
+ios_glass_clear	Läbipaistev
+ios_tint	Tooni klaasi oleku värviga
+ios_accent	Rõhuvärv
+ios_acc_steam	Steami sinine
+ios_acc_purple	Lilla
+ios_acc_green	Roheline
+ios_acc_orange	Oranž
+ios_acc_pink	Roosa
+ios_acc_teal	Sinakasroheline
+ios_background	Taust
+ios_bg_aurora	Animeeritud virmalised
+ios_bg_gradient	Rahulik värviüleminek
+ios_bg_art	Käiva mängu kaanepilt
+ios_bg_plain	Ühevärviline
+ios_scheme	Ilme
+ios_scheme_dark	Tume
+ios_scheme_light	Hele
+ios_scheme_system	Nagu iPhone
+ios_haptics	Vibreeri puudutamisel
+ios_interactive	Klaas reageerib puudutusele
+ios_morph	Sulanduvad klaasianimatsioonid
+ios_radius	Nurkade raadius
+ios_spacing	Kaartide vahe
+ios_bg_speed	Tausta animatsiooni kiirus
+ios_tab_minimize	Kahanda kerimisel vahekaardiriba (iOS 26)
+ios_accessory	Olekuriba vahekaartide kohal (iOS 26)
+ios_covers	Näita mängude kaanepilte
+ios_progress	Edenemise näit
+ios_progress_ring	Rõngas
+ios_progress_bar	Riba
+now_title	Värskendused reaalajas
+now_on	Alati
+now_home	Ainult otsesel teel
+now_off	Väljas
+now_hint	Arvuti saadab iga muudatuse kohe, kõige rohkem kord sekundis. Kui arvutiprogramm või teie postkast pole veel ajakohane, küsib rakendus selle asemel allpool oleva vahega.
+ios_refresh	Värskenda iga
+ios_seconds_n	%1$d s
+ios_log_lines	Logi ridu
+ios_log_size	Logi teksti suurus
+ios_confirm_stop	Küsi enne peatamist
+ios_reset_design	Lähtesta kujundus soovitatule
+ios_preview	Eelvaade
+ios_done	Valmis
+d_store	Poeleht
+d_share	Jaga poe linki
+notify_blocked_ios	iOS blokeerib selle rakenduse teavitusi. Palun lubage need sätetes.
+d_old_pc	Teie arvutis töötab veel versioon %1$s. Kõigi üksikasjade nägemiseks värskendage seda.
+d_done_of	lõpetanud %1$d / %2$d
+d_of_n	/ %1$s
+d_games	mängu
+d_games_n	mänge: %1$d
+d_hours	Tunde kokku
+d_tripwire	Komistustraat
+d_events	Steami sündmused
+d_wait_own	Ootab: mängite ise
+d_wait_device	Ootab: teie konto mängib teises seadmes
+d_wait_schedule	Ootab ajakava
+d_wait_steam	Ootab Steami
+d_tw_ok	Steam arvestab õigesti (kontrollitud mänge: %1$d)
+d_tw_bad	Steam arvestab oodatust vähem
+d_tw_no_key	Vajab arvutis Steam Web API võtit
+d_tw_error	Steam ei vastanud viimasele kontrollile
+d_tw_wait	Esimene kontroll alles käib
+d_tw_off	Välja lülitatud
+d_tw_idle	Kontrollib kohe, kui mängud käivad
+d_tw_hint	Arvuti võrdleb oma kella mänguajaga, millest Steam teatab. Kui need lahku lähevad, näete seda siin.
+d_ev_items	kogutud esemeid %1$d / %2$d
+d_ev_none	Praegu pole sündmust
+d_ev_dates	Kuupäevad
+d_rate	igas tunnis %1$d tundi mänguaega
+d_schedule	Ajakava
+d_sched_on	Lubatud kuni
+d_sched_off	Pausil kuni
+d_stats	Statistika
+d_perfect	Täielikult tehtud mängud
+d_started	Alustatud
+d_ach_avg	Keskmine
+d_played_sub	mängitud %1$s, kunagi käivitamata %2$s
+d_buckets	Mängud mänguaja järgi
+d_buckets_unit	Mängitud tunde
+d_nonstop	Jutti mängituna
+d_days_n	%1$s päeva
+d_two_weeks	Viimased kaks nädalat
+d_avg	Keskmine mängu kohta
+d_value	Teegi väärtus
+d_regular	Tavahind
+d_now	Hind täna
+d_lowest	Kõigi aegade madalaim hind
+d_shame	Pole kunagi mängitud
+d_per_hour	Tunnihind
+d_at_goal	Hinnaeesmärgi saavutanud mängud
+d_top	Enim mängitud
+d_closest	Hinnaeesmärgi lähedal
+d_worst	Kalleim tunnihind
+d_more	Näita rohkem
+d_less	Näita vähem
+d_per_day	umbes %1$s tundi päevas
+d_goals	Järgmised eesmärgid
+d_rank_all	Kõik
+d_rank_paid	Ainult tasulised mängud
+d_rank_now	Praegu panustavaid mänge: %1$d
+d_checked	Viimane kontroll
+d_goal	Eesmärk
+d_left	Jäänud
+d_price	Hind
+d_paid	Teie maksite
+d_zero_at	Hinnaeesmärk käes, kui on
+d_length	Läbimisaeg
+d_beat_main	Põhilugu
+d_beat_extra	Lugu ja lisad
+d_beat_full	Kõik
+d_own	Teie enda väärtus
+d_proton_native	Töötab natiivselt
+d_proton_platinum	Plaatina
+d_proton_gold	Kuld
+d_proton_silver	Hõbe
+d_proton_bronze	Pronks
+d_proton_borked	Ei tööta
+d_reports	mängijate teateid: %1$d
+d_kind_free	Tasuta mäng
+d_kind_app	Programm
+d_kind_tool	Tööriist
+d_kind_demo	Demo
+d_kind_family	Teie perest
+d_protected	Steami kaitstud ja avada ei saa: %1$d
+d_ach_all	Kõik
+d_ach_got	Avatud
+d_ach_open	Avamata
+d_ach_hidden	Peidetud saavutus
+d_ach_none	Siin pole saavutusi
+d_tap_reveal	Paljastamiseks puudutage
+ios_app_name	SIA: Remote Control
+ios_not_valve	Pole Valve ametlik toode. Steam on Valve Corporationi kaubamärk.
+ios_what_title	Mida see rakendus teeb
+ios_what_text	See on tasuta programmi Steam Idle Automation kaugjuhtimine teie enda arvutis. Programm laseb Steamil teie mängudele mänguaega arvestada, ilma et keegi neid mängiks, oskab avada saavutusi ja lunastada tasuta mänge. See rakendus näitab, mida programm teeb, ning käivitab ja peatab selle.
+ios_terms_text	Steami reeglid ei luba sellist automatiseerimist. Steam võib teie kontot piirata. Kasutate seda omal vastutusel.
+ios_demo_start	Proovi demot
+ios_demo_hint	Näitab kõiki lehti väljamõeldud arvuti ja mängudega. Steamile ega päris arvutile ei saadeta midagi ja üks sekund loeb ühe minutina.
+ios_demo_banner	Demo · väljamõeldud andmed
+ios_demo_pc	Demoarvuti
+ios_demo_done	Tehtud (ainult demos)
+ios_privacy	Privaatsuspoliitika
+ios_source	Lähtekood GitHubis
+login_title	Steami sisselogimine telefoniga
+login_plain	Telefoniga sisselogimine töötab ainult krüptitud ühenduse kaudu. Lülitage arvutis kaugjuhtimise krüptimine sisse.
+login_needed	„%1$s“ on Steamist välja logitud ja tasuta paketid ootavad.
+login_none	„%1$s“ pole Steami sisse logitud.
+login_open	Logi Steami sisse
+login_again	Ava Steami rakendus
+login_renew	Uuenda Steami sisselogimist
+login_starting	Arvuti küsib Steamilt …
+login_wait	Skannimise ootamine …
+login_check	Steam näitab seadet „%1$s“. Kinnitage ainult siis, kui just ise siin puudutasite.
+login_scanned	Skannitud. Kinnitage see nüüd Steami rakenduses.
+login_pc	Teie arvuti näitab QR-koodi. Puudutage nuppu, Steami rakendus avab oma skanneri. Suunake see arvuti ekraanile ja kinnitage.
+login_here	Näita koodi siin
+login_here_hint	Steam võtab vastu ainult teiselt ekraanilt skannitud koodi. See aitab, kui Steami rakendus on teises telefonis või tahvelarvutis.
+login_ends	„%1$s“ ei saa oma Steami sisselogimist enam ise uuendada. See kestab veel umbes %2$s h. Parem logige kohe uuesti sisse.
+login_finishing	Kinnitatud. Arvuti logib sisse …
+login_done	Valmis, „%1$s“ on jälle Steami sisse logitud.
+login_offline	Arvuti ei saa praegu Steamiga ühendust ja proovib edasi.
+login_noapp	Steami rakendus ei avanenud. Installige see, logige seal sisse ja puudutage uuesti.
+lv_title	Lukustuskuva ja Dynamic Island
+lv_on	Näita reaalajas tegevust, kui arvuti töötab
+lv_button	Peatamisnupp
+lv_clock	Järgmise mängu jooksev kell
+lv_hint	See algab, kui rakendusse vaatate, ja püsib kuni kaheksa tundi. Kell loeb ise; teised arvud järgnevad, kui iOS laseb rakendusel kontrollida, tavaliselt mõni kord tunnis.
+lv_sentence	%1$s on %2$d protsendi peal, lõpetanud mänge %3$d / %4$d.
+lv_left	Jäänud umbes %1$s.
+lv_nothing	Praegu ei käi midagi.
+lv_stop	Peata kõik
+lv_old	Seisuga %1$s
+ios_haptic_strength	Vibratsiooni tugevus
+w_title	Edenemine
+w_text	Kui kaugel teie arvuti on ja mis mängud käivad.
+w_choice	Mida näidata
+w_covers	Näita kaanepilte
+w_open_once	Vidina täitmiseks avage rakendus üks kord.
+w_no_group	See rakenduse koopia allkirjastati ilma ühise sahtlita, mida rakendus ja selle vidinad jagavad, seega jääb vidin tõenäoliselt tühjaks. Sideloadly ja tasuta Apple ID-ga on see tavaline. AltStore’i või SideStore’iga installitud koopial peaks sahtel olemas olema, TestFlighti omal on see alati. Reaalajas tegevus, Siri ja juhtimiskeskus töötavad sellest hoolimata.
+w_group_ok	Vidinad on valmis: hoidke avakuval vaba kohta all ja otsige seda rakendust.
+in_part	Ala
+in_on	Sees
+in_no_pc	Ühtegi arvutit pole veel seotud. Avage rakendus ja siduge enne mõni.
+in_stop_all	Peata kõik
+in_stop_all_text	Peatab arvutis mänguaja, saavutused ja tasuta paketid.
+in_switch_playtime	Mänguaeg sisse või välja
+in_switch_free	Tasuta paketid sisse või välja
+in_start	Käivita
+in_start_text	Käivitab arvutis mänguaja, saavutused või tasuta paketid.
+in_start_sum	Käivita %1$s
+in_stop	Peata
+in_stop_text	Peatab arvutis mänguaja, saavutused või tasuta paketid.
+in_stop_sum	Peata %1$s
+in_status	Kui kaugel mu arvuti on?
+in_status_text	Ütleb, kui palju on tehtud, mis käib ja kui kaua see veel aega võtab.
+in_slots	Määra korraga käivate mängude arv
+in_slots_text	Muudab, mitu mängu korraga mänguaega koguvad.
+in_number	Arv
+in_game	Mäng
+in_open_game	Ava mäng
+in_open_game_text	Avab rakenduses mängu lehe.
+in_start_playtime	Käivita mänguaeg
+in_stop_playtime	Peata mänguaeg
+say_status	Kui kaugel on %1$s
+say_status2	%1$s olek
+say_start	Käivita mänguaeg rakendusega %1$s
+say_start2	Käivita %1$s
+say_stop	Peata mänguaeg rakendusega %1$s
+say_stop_all	Peata kõik rakendusega %1$s
+say_stop_all2	Peata %1$s
+say_game	Ava mäng rakenduses %1$s
+# v2.2.6
+ping_title	Ping arvutini
+ping_go	Ping!
+ping_hint	Vajutage, oodake ja vaadake, mitu millisekundit teie arvuti vastamiseks vajab.
+ping_wait	Teel …
+ping_none	Vastust pole. Arvuti on väljas, magab või teeskleb surnut.
+ping_avg	%1$s keskmine
+ping_history	Viimased mõõtmised
+ping_best	Kiireim
+ping_mean	Keskmine
+ping_slowest	Aeglaseim
+ping_what	Mida mõõdetakse?
+ping_what_text	Kogu teekonda: telefon kutsub arvutit, mõlemad lepivad krüptimises kokku, arvutiprogramm vastab ja vastus tuleb tagasi. Sama tee käib läbi iga puudutus selles rakenduses. Mängus on ping väiksem, sest selle liin on juba avatud.
+ping_far_text	Praegu käib see läbi teie postkasti Cloudflare’is. Arvuti hoiab sinna liini avatuna, seega antakse kiri kohe edasi ega jää vedelema. Aeg kulub ringile, ja VPN telefonis või arvutis lisab veel ühe.
+ping_options	Valikud
+ping_count	Mõõtmisi vajutuse kohta
+ping_jokes	Naljakad märkused
+ping_j1	Kiirem kui silmapilgutus. Kas istute arvuti otsas?
+ping_j2	Väga kiire. Arvutil oli ilmselgelt igav.
+ping_j3	Hea. Umbes nii kaua, kui inimesel kulub ehmumiseks.
+ping_j4	Käib küll. Signaal valis ilusa vaatega tee.
+ping_j5	Aeglane. Kusagil tõmbab postituvi hinge.
+ping_j6	Ai. Tuvi suri ära, saadame pärijad.
+cl_title	Mis on uut
+cl_installed	selles telefonis
+cl_on_pc	arvutis
+cl_offline	GitHub pole praegu kättesaadav. Näete seda, mis selles telefonis juba on.
+cl_nothing	Selles versioonis muutus ainult arvutirakendus.
+cl_others	Näita ka arvutirakendust
+cl_tests	Näita ka testide ridu
+cl_search	Otsi muudatuste logist
+cl_new	uus
+cl_preview	Eelvaade
+cl_loading	Muudatuste logi laadimine…
+cl_english	Osa sellest pole praegu teie keeles saadaval ja kuvatakse inglise keeles.
+cl_empty	Midagi ei leitud.
+# v2.3.3
+ping_up	Telefonist arvutisse
+ping_down	Arvutist telefoni
+ping_dir	Suund
+ping_dir_both	Mõlemad
+ping_period	Periood
+ping_day	24 tundi
+ping_week	7 päeva
+ping_everything	Kõik
+ping_both	Mõõda ka arvutist telefoni
+ping_both_text	Mõlemad arvud on edasi-tagasi teekonnad. Esimest mõõdab telefon. Teist mõõdab arvuti: see viskab telefonile palli ja ootab, kuni see tagasi tuleb. Ainult ühe suuna aja jaoks oleks vaja kaht kella, mis on millisekundi täpsusega ühel nõul, ja seda ei juhtu kunagi.
+ping_kept	Arvutisse salvestatud: %1$s
+ping_list	Üksikud mõõtmised
+ping_empty	Selles ajavahemikus pole veel midagi mõõdetud.
+ping_off	Arvuti ei kirjuta praegu midagi üles. See on selle sätetes välja lülitatud.
+push_title	Teine viis: rakendus ntfy
+push_hint	Jõuab telefoni ka siis, kui telefonirakendus on suletud või olete kodust eemal. Teateid näitab tasuta rakendus ntfy. Need käivad läbi selle serveri, mis saab neid lugeda ja näeb selle arvuti internetiaadressi.
+push_enable	Saada teated telefoni
+push_topic	Privaatne kanal (hoidke saladuses nagu parooli)
+push_copy	Kopeeri kanal
+push_test	Saada test
+push_step1	1. Hankige tasuta rakendus ntfy.
+push_step2	2. Kopeerige kanal, puudutage ntfy-s + ja kleepige see.
+push_step3	3. Saatke test.
+push_get	Hangi ntfy
+push_open	Ava kanal ntfy-s
+push_copied	Kanal kopeeritud
+push_plain	Kanal on salajane ja seda näidatakse ainult krüptitud ühenduse kaudu. Lülitage arvutis krüptimine sisse või vaadake kanalit seal.
+push_twice	Selle rakenduse enda teavitused selle arvuti kohta lülitati välja, et midagi kaks korda ei tuleks.
+push_own_text	Teatab, kui midagi lõpetab või peatub.
+push_own_ios	Teatab, kui midagi lõpetab või peatub. iOS otsustab, millal see rakendus vaadata tohib, seega võib teade hilineda. Kohe töötab see ainult siis, kui rakendusel on Apple’i tõuketeadete õigus.
+push_own_on	ntfy on väljas. See rakendus teatab jälle ise.
+push_double	Ka ntfy on sisse lülitatud, seega tuleb sama uudis kaks korda.
+push_live	Teata kohe
+push_live_hint	Rakendus hoiab liini arvutisse avatuna. Android näitab selle jaoks väikest vaikset teadet, mille saate selle rakenduse süsteemisätetes peita. Ilma selleta vaatab rakendus ainult umbes iga 15 minuti järel.
+push_live_road	Ka teel olles, teie postkasti kaudu
+push_live_every	Teel olles ilma avatud liinita vaata iga
+push_live_awake	Hoia protsessor ärkvel (kõige kindlam, kulutab rohkem akut)
+push_battery	Android võib aku säästmiseks liini katkestada, eriti öösel. Lubage sellele rakendusele erand, et teated kohe kohale jõuaksid.
+push_battery_allow	Luba erand
+push_line	Avatud liin arvutisse
+push_line_on	Kuulab: %1$s
+push_line_wait	Pole kättesaadav: %1$s
+term_way	Tee arvutini: %1$s
+term_sealed	Krüptimine: %1$s
+term_unsealed	pole
+term_answer	Arvuti vastas %1$s ms pärast
+term_found	Ridu arvutis: %1$s, laadimisel %2$s
+term_done	Laaditud ridu: %1$s, aeg %2$s s
+term_failed	Laadimata: %1$s
+term_gone	Katkestus laadimisel: %1$s
+term_back	Ühendus on tagasi, jätkub pärast rida %1$s
+term_go_on	Jätka laadimist
+term_live	reaalajas
+term_reload	Laadi uuesti
+term_pause	Lõpeta jälgimine
+term_resume	Uusima rea juurde
+term_copy	Kopeeri logi
+term_title	Logi terminalina
+term_replay	Laadi ja kihuta läbi
+term_once	Üks kord arvuti külastuse kohta
+term_always	Iga kord, kui logi avaneb
+term_speed	Kiirus
+term_slow	Loetavalt
+term_normal	Kihutades
+term_fast	Matrix
+term_instant	Kohe, ilma etenduseta
+term_color	Värvid
+term_green	Häkkeriroheline
+term_amber	Merevaik nagu aastal 1983
+term_white	Valge
+term_app	Rakenduse värv
+term_wrap	Murra pikad read
+term_all	Kõik
+term_all_long	Kõik logifailist
+term_source	Loetakse
+term_src_file	Kogu logifail
+term_src_app	Ainult programmi akna read
+term_new	Uued read
+term_now	Otse, reaalajas
+term_every_s	Iga %1$s sekundi järel
+term_by_hand	Ainult siis, kui uuesti laadin
+term_file	Logifail: %1$s MB
+term_important	Arvuti kirjutab sinna ainult olulised read
+term_no_file	Arvuti ei kirjuta logifaili, need on selle akna read
+term_copied	Kopeeritud ridu: %1$s
+# v2.5.0
+back	Tagasi
+allow	Luba
+pair_again	See rakendus ehitati täiesti uuesti üles. Palun siduge oma arvuti veel üks kord: avage arvutis Sätted → Kaugjuhtimine telefonist ja skannige QR-kood. Arvutis jääb kõik endiseks.
+upd_title	Rakenduse värskendused
+upd_auto	Installi ise (soovitatav)
+upd_load	Laadi alla, siis küsi minult
+upd_tell	Ainult anna teada
+upd_off	Väljas
+upd_new	Versioon %1$s on kohal
+upd_current	Rakendus on ajakohane
+upd_checked	Viimati vaadatud: %1$s
+upd_look	Vaata kohe
+upd_looking	Uue versiooni otsimine…
+upd_get	Laadi alla ja installi
+upd_loading	Allalaadimine… %1$s
+upd_ready	Alla laaditud ja kontrollitud
+upd_install	Installi kohe
+upd_installing	Installimine… Rakendus sulgub hetkeks.
+upd_skip	Jäta see versioon vahele
+upd_allow	Et rakendus saaks end ise värskendada, lubage sellel üks kord rakendusi installida.
+upd_silent	Pärast seda Android enam ei küsi.
+upd_asks	See Androidi versioon küsib ikka enne iga värskendust.
+upd_tap	Versioon %1$s on alla laaditud. Installimiseks puudutage.
+upd_done	Rakendus värskendas end versioonile %1$s.
+upd_every	Vaata iga
+upd_wifi	Laadi alla ainult Wi-Fi-ga
+upd_when	Installi ise
+upd_unused	Kohe, kui te rakendust ei kasuta
+upd_night	Öösel kella 2 kuni 5
+upd_charging	Installi ainult laadimise ajal
+upd_tell_after	Anna pärast värskendust teada
+upd_err_net	GitHub pole praegu kättesaadav.
+upd_err_file	Alla laaditud fail pole ehtne või on rikutud. See kustutati.
+upd_err_space	Värskenduse jaoks pole piisavalt vaba ruumi.
+upd_err_install	Android ei installinud värskendust. %1$s
+upd_iphone	iPhone ei luba arvutist installitud rakendusel end ise värskendada. Laadige fail arvutisse ja installige see samamoodi nagu esimesel korral, näiteks Sideloadlyga. Teie seotud arvutid jäävad alles.
+upd_file	Hangi fail
+upd_tell_new	Anna teada uutest rakenduse versioonidest
+back_btn	Mine vanemale versioonile v%1$s …
+back_head	Kas tõesti minna versioonilt v%1$s tagasi versioonile v%2$s?
+back_looking	Versiooni v%1$s otsimine GitHubist …
+back_next	Jätka
+back_updates	Automaatsed värskendused pärast vanemale versioonile minekut
+back_updates_stay	Väljas, aga uutest versioonidest teata ikka
+back_updates_quiet	Väljas, ja ära otsi uusi versioone
+back_updates_keep	Jäta nii, nagu on (võib rakenduse kohe jälle uuemale tõsta)
+back_data	See vana versioon ei pruugi uuemaid sätteid tunda. See võib mõnda eirata, näidata valesid väärtusi või mitte korralikult käivituda.
+back_swap	Rakendus toob versiooni v%1$s ja asendab end sellega. Teie seotud arvutid, sätted ja sõnumid jäävad alles. Rakendus sulgub selleks ajaks.
+back_note	Enne seda kirjutab rakendus teie sätted üles. Kui naasete versioonile v%1$s või uuemale, täidab see kõik, mille vana versioon ära jättis.
+back_gone	Android ei lase versioonil v%1$s seda rakendust asendada: see töötab alles alates versioonist v%2$s. Rakendus tuleb enne desinstallida. See kustutab KÕIK selle andmed selles telefonis: seotud arvutid, sätted ja sõnumid.
+back_again	Pärast seote iga arvuti selle QR-koodiga uuesti. Arvutis endas ei muutu midagi: selle mängud, mänguajad ja sätted jäävad alles.
+back_climb	v%1$s värskendab end jälle, kui lubate sellel rakendusi installida. Et sellele jääda, pange „Rakenduse värskendused“ seal olekusse „Väljas“.
+back_missing	GitHubis pole versiooni v%1$s valmis Androidi faili.
+back_ready	v%1$s: jäänud kolm sammu
+back_step_file	Kontrollitud fail %1$s on selle telefoni kaustas „Downloads“. See jääb sinna ka siis, kui rakendus kaob.
+back_step_web	Teie brauser toob faili %1$s. Oodake, kuni see on täielikult kohal.
+back_step_remove	Desinstallige rakendus alloleva nupuga. Lugege enne 3. sammu: see leht kaob koos rakendusega.
+back_step_open	Avage telefoni failirakendus, minge kausta „Downloads“, puudutage faili ja lubage installimine. Siis siduge oma arvutid uuesti.
+back_remove	Desinstalli rakendus
+back_retry	Proovi uuesti
+back_done	Rakendus on tagasi versioonil %1$s.
+notify_blocked	Android blokeerib selle rakenduse teavitusi. Palun lubage need telefoni sätetes.
+live_update	Edenemine reaalajas
+live_update_hint	Näitab mängude käimise ajal olekuribal ja lukustuskuval, kui kaugel arvuti on. Väljas: alles jääb ainult valiku „Teata kohe“ väike vaikne teade.
+wallpaper	Värvid taustapildilt
+scheme_system	Nagu telefon
+d_rank_known	Steam arvestab
+d_rank_learning	Välja on jäetud mängud, mida Steam alles tundma õpib: %1$d.
+name_title	Selle seadme nimi
+name_auto	Automaatne: nimi sätetest, muidu mudel
+name_model	Alati mudel
+name_own	Minu enda nimi
+name_maker	Näita tootjat mudeli ees
+name_maker_off	Praegu ei muuda see midagi, sest mudelit ei kuvata.
+name_hint	Nii loetleb arvuti seda seadet. Arvutis antud nimi on tähtsam.
+name_sys	Nimi sätetest
+name_none	veel teadmata
+name_why	Apple ütleb rakendustele päris nime asemel ainult „iPhone“. Rakendus Shortcuts tohib seda aga lugeda ja edasi anda. Et see ise ajakohane püsiks, looge rakenduses Shortcuts automaatika: App, see rakendus, Is Opened, Run Immediately, siis see otsetee.
+name_step1	Looge uus otsetee (nupp allpool).
+name_step2	Lisage toiming „Get Device Details“ ja valige „Device Name“.
+name_step3	Lisage selle alla sellest rakendusest „Määra selle seadme nimi“ ja pange selle väljale seadme nimi.
+name_step4	Puudutage üks kord esitusnuppu. Valmis.
+name_open	Ava Shortcuts
+name_forget	Unusta see nimi
+in_name	Määra selle seadme nimi
+in_name_text	Võtab selle seadme nime eelmisest toimingust, et arvuti ei näitaks ainult „iPhone“.
+in_name_is	Nimi
+in_name_sum	Nimeta see seade %1$s
+rv_button	Aasta ülevaade
+rv_title	Isikutoimik %s
+rv_year	Aasta:
+rv_file	ISIKUTOIMIK
+rv_name	Nimi
+rv_name_value	Teie arvuti
+rv_dept	Osakond
+rv_dept_value	Öine vahetus
+rv_since	Toimikus alates
+rv_hours_big	%s tundi
+rv_hours_sub	idletud mänguaega, kõik mängud kokku
+rv_clock_sub	%s tunniga, mis päriselt möödusid
+rv_note_none	Selle aasta kohta pole käitusi kirja pandud.
+rv_note_since	Tunnid loevad alates %s. Enne seda rakendus kirjeid ei pidanud, seega ei lisata midagi.
+rv_note_log	Vanimad käitused pärinevad logist.
+rv_tab_card	Tööajakaart
+rv_tab_shift	Vahetused
+rv_tab_duty	Tööülesanded
+rv_tab_medal	Autasud
+rv_tab_letter	Soovituskiri
+rv_card_less	vähe tunde
+rv_card_more	palju
+rv_card_none	kirjeid pole
+rv_best_day	Kõige usinam päev
+rv_day_hours	%1$s tundi, %2$s
+rv_days_worked	Päevi teenistuses
+rv_shift_hint	Kogutud tunnid kellaaja järgi
+rv_most	Enim mänge korraga
+rv_factor	Tunde päris tunni kohta
+rv_longest	Pikim vahetus ilma pausita
+rv_games	Mänge teenistuses
+rv_game_n	Mäng %s
+rv_unlocked	avatud saavutused
+rv_unlock_games	Mängudes
+rv_unlock_day	Parim päev
+rv_unlock_value	%1$s, %2$s
+rv_unlock_read	Kuupäevad Steamist, loetud mänge %1$s / %2$s.
+rv_free	Lisatud tasuta paketid
+rv_letter_title	Soovituskiri
+rv_l_start	Teie arvuti töötas meie öise vahetuse osakonnas alates %1$s kuni %2$s.
+rv_l_hours	Selle ajaga tegi see %1$s tundi, kuigi möödus ainult %2$s tundi. Otsustasime mitte küsida, kuidas.
+rv_l_most	See hoolitses korraga kuni %s mängu eest ega mänginud neist ühtegi.
+rv_l_long	Selle pikim vahetus ilma pausita kestis %s tundi. Töönõukogu on teavitatud.
+rv_l_unlocked	Toimikus on saavutusi %s. Kes need välja teenis, pole meie osakonna asi.
+rv_l_free	Muuseas võttis see koju kaasa %s tasuta paketti. See ei maksnud kunagi ja keegi ei kurtnud.
+rv_l_end	See töötas alati meie täielikuks rahuloluks ja oli väga vaikne, kui ventilaator välja arvata.
+rv_sign	Juhtkond (magas sel ajal)
+rv_stamp	PIKENDATUD
+rv_tab_replay	Steam Replay
+rv_rp_from	Loetud alates
+rv_rp_hours	Kõigi mängude tunnid
+rv_rp_games	Mängud
+rv_rp_ach	Saavutused
+rv_rp_streak	Päevi järjest
+rv_rp_sessions	Käivitamisi
+rv_rp_new	Uued mängud
+rv_rp_months	Tunnid kuude kaupa, Steami loendatud
+rv_rp_top	Enim mängitud mängud, Steami loendatud
+rv_rp_note	Steam loendab 1. jaanuarist 14. detsembrini kõigis teie seadmetes, ilma võrguühenduseta mängimise ja privaatsete mängudeta. Rakendus loendab ainult seda, mille see selles arvutis käivitas. Seepärast on arvud erinevad.
+rv_rp_loading	Steamilt küsimine …
+rv_rp_signin	Steam näitab teie Replayd ainult teile. Logige lehel „Tasuta paketid“ Steami sisse ja avage siis see toimik uuesti. Allolev nupp avab Replay Steami enda lehel.
+rv_rp_none	Steam ei anna selle aasta kohta Replayd. Kas seda pole või ei näita Steam seda rakendusele. Allolev nupp avab Steami enda lehe.
+rv_rp_network	Steamiga ei saa praegu ühendust. Palun proovige hiljem uuesti.
+rv_rp_changed	Steam vastas viisil, millest rakendus aru ei saa. Allolev nupp avab Steami enda lehe.
+rv_rp_open	Ava Steam Replay
+tw_missing	Steamis on puudu %s
+tw_count_app	Rakenduses
+tw_count_steam	Steamis
+tw_offset	Nihe
+tw_since	Steam lõpetas arvestamise
+tw_why	Tõenäoline põhjus
+tw_why_outage	Internetti polnud ajavahemikus %1$s kuni %2$s. Mäng käis edasi, aga sellest ajast alates ei jõua see tõenäoliselt enam Steamini.
+tw_why_one	Steam arvestab teisi mänge, aga mitte seda. Tõenäoliselt on see kaotanud ühenduse Steamiga.
+tw_why_all	Steam ei arvesta ühtegi käivat mängu. Kas Steam hilineb väga või pole arvuti Steamil ühendust.
+tw_why_ahead	Steamil on rohkem, kui rakendus näitab. Midagi pole kadunud, teek tuleb lihtsalt uuesti laadida.
+tw_what	Mis aitab
+tw_help_auto	Rakendus lõpetab mängu, käivitab selle uuesti ja teeb puuduva aja tasa. See käib iseenesest.
+tw_help_you	Lõpetage mäng ja käivitage see üks kord uuesti. Nupp teeb seda ja teeb puuduva aja tasa.
+tw_help_ended	Mäng on juba lõppenud. Rakendus saab sel uuesti käia lasta täpselt puuduva aja.
+tw_help_tried	Parandatud %1$s×. Nüüd ootab see Steami järgmist teadet, mis võib võtta kuni %2$s.
+tw_help_gave_up	Katseid %s, aga abi polnud. Väljuge arvutis Steamist täielikult, käivitage see uuesti ja proovige siis siin veel kord.
+tw_fix	Taaskäivita mäng
+tw_fix_ended	Tee aeg tasa
+tw_fix_all	Paranda kõik
+tw_never	Ära kontrolli kunagi seda mängu
+tw_auto	Paranda ise
+tw_fixed	Viimati parandatud
+tw_fixed_restart	taaskäivitatud
+tw_fixed_time	teeb tasa %s
+tw_fixed_ok	Steam arvestab jälle
+tw_fixed_wait	ootab Steami
+tw_unknown	Ei saa kontrollida, Steam ei anna arvu: %s
+tw_wait_hint	Steam teatab hilja ja hüppeliselt. Seepärast tuleb alarm alles siis, kui %s pole ühtegi uut minutit lisandunud.
+tw_check	Kontrolli kohe
+vo_title	Häälkäsk
+vo_say	Öelge, mida arvuti peaks tegema
+vo_examples	Näiteks
+vo_ex_start	Käivita %1$s
+vo_ex_stop	Peata %1$s
+vo_ex_all	Peata kõik
+vo_ex_part	Käivita mänguaeg
+vo_ex_slots	12 mängu korraga
+vo_ex_open	Näita %1$s
+vo_ex_status	Kui kaua veel?
+vo_speak	Räägi
+vo_again	Räägi uuesti
+vo_type	Või trükkige see
+vo_heard	Kuuldud
+vo_listening	Kuulan …
+vo_slots	Mänge korraga: %1$s
+vo_open	Näita %1$s
+vo_unknown	Ma ei saanud sellest aru.
+vo_else	Või mõtlesite
+vo_running	Juba käib.
+vo_idle	Praegu ei käi.
+vo_excluded	See mäng on välistatud. See ei käivitu enne, kui te selle arvutis uuesti lubate.
+vo_go	Tee ära
+vo_in	Käivitub %1$s s pärast
+vo_none	Selles telefonis pole kõnetuvastust. Võite käsu selle asemel trükkida.
+vo_nothing	Ma ei kuulnud midagi. Palun proovige uuesti.
+vo_denied	Rakendus ei tohi mikrofoni või kõnetuvastust kasutada. Saate mõlemad iPhone’i sätetes lubada või käsu trükkida.
+vo_button	Mikrofoninupp ülevaates
+vo_ask	Enne käsu täitmist
+vo_ask_always	Küsi alati
+vo_ask_soon	Oota 3 sekundit, siis täida
+vo_ask_unsure	Küsi ainult siis, kui pole kindel
+vo_ask_hint	Saavutuste avamine küsib alati, sest seda ei saa tagasi võtta.
+vo_auto	Kuula kohe, kui leht avaneb
+vo_lang	Keel, mida räägite
+vo_lang_app	Nagu rakendus
+vo_local	Tuvasta võimalusel telefonis
+vo_local_hint	Siis jääb teie hääl telefoni. See võib veidi vähem aru saada ja keel tuleb seal alla laadida.
+vo_privacy	Kuulab teie telefoni kõnetuvastus. Sellel rakendusel pole mikrofonile juurdepääsu: see saab ainult teksti ja saadab selle teie arvutisse.
+vo_privacy_ios	Apple’i kõnetuvastus muudab teie hääle tekstiks, iPhone’is või Apple’i juures. See rakendus ei hoia salvestist alles ja saadab teie arvutisse ainult teksti.
+vo_mic	Rakendus kuulab, kui ütlete arvutile käsu. See ei hoia salvestist alles.
+vo_speech	Teie öeldud käsust saab tekst, et arvuti sellest aru saaks.
+in_voice	Häälkäsk
+in_voice_text	Öelge või trükkige, mida arvuti peaks tegema, näiteks „Käivita Portal 2“. Enne täitmist küsitakse üle.
+in_voice_say	Käsk
+in_voice_ask	Mida arvuti peaks tegema?
+in_voice_no	Ma ei saanud käsust „%1$s“ aru.
+say_voice	Käsk rakendusele %1$s
+pcset_title	Kõik arvuti sätted
+pcset_sub	Muutke arvutiprogrammi sätteid siit
+pcset_search	Otsi sätetest
+pcset_none	Ühtegi sätet ei leitud.
+pcset_only_pc	Saab muuta ainult arvutis
+pcset_only_admin	Seda tohivad muuta ainult administraatori telefonid
+pcset_look	See telefon saab siin ainult vaadata. Selle õigused määratakse arvutis või administraatori telefonis.
+pcset_hidden	Ainult administraatori telefonide lehed: %1$s
+pcset_rest	Selle lehe tabelid, sisselogimised ja nupud on endiselt ainult arvutis.
+pcset_long	Liiga pikk
+pcset_set	Salvestatud
+pcset_unset	Tühi
+pcset_default	Soovitatav: %1$s
+pcset_back	Kasuta soovitust
+pcset_more	Täpsemalt
+pcset_old	Selleks vajab arvuti versiooni 2.9.8 või uuemat.
+pcset_range	%1$s kuni %2$s
+pcset_save	Salvesta
+pcset_open	Veel salvestamata: %1$s
+pcset_open_hint	Enne salvestamist ei muutu arvutis midagi.
+pcset_drop	Loobu muudatustest
+pcset_sure	Muuda seda
+pcset_many	Seda on rohkem. Lisage otsingusse veel mõni sõna.
+play_plan	Mida mängida ja kui kaua
+play_plan_sub	Millised mängud, mitu tundi ja mis järjekorras
+buy_title	Osta puuduvad kaardid
+buy_hint	Arvutab välja, mitu tükki igast kaardist teil valitud märgitasemeni veel vaja on, ja avab Steami lehe, kus õiged arvud on juba sees. Nuppu vajutate seal ise; programm ei osta kunagi midagi.
+buy_load	Loe minu märgid
+buy_prices	Arvuta hinnad välja
+buy_cart	Steamis ostukorvi
+buy_next	Ava järgmine leht (%1$s / %2$s)
+buy_col_need	Osta
+buy_col_cost	Umbes
+buy_col_owned	Teil on
+buy_sum	Sobivaid komplekte: %1$s. Pakutud: komplekte %2$s, kaarte %3$s, umbes %4$s.
+buy_picked	Valitud: komplekte %1$s, kaarte %2$s, umbes %3$s.
+buy_never	Veel lugemata. Programm vaatab enne teie märke. Seejärel loeb see vähehaaval kõigi sobivate komplektide hinnad.
+buy_reading	Kaartide ja hindade lugemine: %1$s / %2$s …
+buy_none	Nendele sätetele ei vasta ükski komplekt.
+buy_nothing	Nende komplektide puuduvaid kaarte ei müü praegu keegi.
+buy_confirm	Kas avada Steami leht, kus on %1$s kaarti %2$s komplektist umbes %3$s eest?
+buy_yes	Ava Steamis
+buy_pages	See on rohkem, kui ühele lehele mahub. Lehti on %s, üksteise järel.
+buy_note	Kontrollige Steamis hindu ja vajutage seal nuppu. Steam esitab ostutellimused ja vajab selleks piisavalt raha teie Steami rahakotis. Ostetud kaarte ei saa nädal aega müüa ega vahetada. Veel avatud ostutellimusi siin ei arvestata.
+buy_opened	Steam on brauseris avatud. Kas osta, otsustate teie.
+buy_state_new	hind teadmata
+buy_state_ready	valmis
+buy_state_short	pole müügil: %s
+buy_state_opened	avatud %s
+buy_gone	pole müügil
+buy_library	Laadige kõigepealt oma teek: ilma selleta pole teie mängude tunnid teada.
+buy_all_done	Komplektide hindu loetud: %1$s / %2$s.
+buy_all_run	Arvuti loeb ülejäänut vähehaaval. See võtab umbes %s.
+buy_all_renew	Arvuti värskendab vanemaid hindu.
+buy_all_limit	Steam pidurdab. Edasi läheb kell %s.
+buy_all_busy	Ootab, kuni arvuti on oma muud küsimused Steamile lõpetanud.
+buy_all_failed	Komplekte ilma kasutatava vastuseta: %s. Järgmine katse on päeva pärast.
+buy_all_trouble	Steam ei vasta praegu korralikult. Arvuti proovib hiljem uuesti.
+buy_all_off	Taustal lugemine on sätetes välja lülitatud.
+buy_all_rest	Peatatud. „%s“ jätkab.
+buy_state_soon	veel lugeda
+buy_state_failed	Steam ei vasta
+buy_state_from	hind seisuga %s
+buy_goal	Eesmärk:
+buy_goal_hint	„Täida iga komplekt üks kord“ näitab ainult seda, mis komplekti järgmisest märgist veel puudu on, nii et loend jääb lühikeseks ja odavaks. „Kuni valitud märgi tasemeni“ loeb kaardid kohe kõigi tasemete jaoks.
+buy_goal_set	täida iga komplekt üks kord
+buy_goal_level	kuni valitud märgi tasemeni
+buy_order	Millised komplektid tulevad enne:
+buy_order_fewest	kõige vähem puuduvaid kaarte
+buy_order_cheap	odavaimad
+buy_order_name	nime järgi
+buy_gain_next	Järgmine Steami tase %1$s: veel %2$s XP. Vaja märke: %3$s, kaardid umbes %4$s eest.
+buy_gain_next_open	Järgmine Steami tase %1$s: veel %2$s XP. Vaja märke: %3$s. Täielikku hinda selle kohta veel pole.
+buy_gain_all	Komplekte kokku: %1$s. Kõik koos annavad +%2$s XP umbes %3$s eest.
+buy_gain_reach	Nii jõuate tasemele %s.
+buy_gain_open	Veel hinnata: %s.
+buy_gain_short	Kaardiga, mida praegu keegi ei müü: %s.
+buy_gain_made	Juba täis: %1$s. Nende märkide meisterdamine annab +%2$s XP ilma midagi ostmata.
+buy_gain_drops	Kaardid, mis võivad veel tasuta langeda: %1$s. Mängud, kust need langevad: %2$s.
+buy_gain_full	Õnne korral täidavad need nii mitu komplekti: %1$s (+%2$s XP).
+buy_err_login	Steami kogukond ei näe teie sisselogimist. Logige vahekaardil Tasuta paketid uuesti sisse.
+buy_err_limit	Steam ütleb: liiga palju päringuid. Palun proovige hiljem uuesti.
+buy_err_offline	Steamiga pole ühendust.
+buy_err_refused	Steam keeldus:
+buy_err_unknown	Steam ei andnud kasutatavat vastust.
+buy_err_changed	Steam: leht näeb nüüd teistsugune välja, see versioon ei oska seda lugeda
+buy_waiting	Steam ütleb: liiga palju päringuid. Oodatakse %s min, siis jätkub.
+buy_loading	Steamilt küsimine …
+buy_level	Tase
+buy_foil	Läikiv kaart
+buy_order_played	enim mängitud enne
+fc_title	Võrdle sõpradega
+fc_view_friends	Sõbrad
+fc_view_games	Mängude kaupa
+fc_load	Loe uuesti
+fc_col_total	Tunde kokku
+fc_col_recent	Viimased 2 nädalat
+fc_col_games	Mängud
+fc_col_shared	Ühised
+fc_col_ahead	Teiega võrreldes
+fc_col_best	Enim tunde
+fc_me	Teie
+fc_state_private	privaatne
+fc_state_no_hours	peidab tunnid
+fc_line_place	Teie koht: %1$s / %2$s.
+fc_line_above	%1$s on teist %2$s ees.
+fc_line_below	%1$s on teist %2$s maas.
+fc_line_two	Ühiseid mänge: %1$s. Teil on rohkem tunde %2$s mängus, mängijal %3$s %4$s mängus.
+fc_reading	Lugemine: %1$s / %2$s …
+fc_done	Tundidega sõpru: %1$s. Ilma: %2$s.
+fc_never	Midagi pole veel loetud. Alustamiseks vajutage „Loe uuesti“.
+fc_err_key	Selleks on vaja teie Steami Web API võtit (Sätted → Konto).
+fc_err_closed	Steam ei anna teie sõprade loendit välja. Kas see on avalik ja kas Web API võti on õige?
+fc_why_private	%1$s ei näita mänge ega tunde kõigile. Seda saab muuta ainult %1$s ise Steami privaatsussätetes.
+fc_why_no_hours	%s näitab mänge, aga peidab tunnid.
+fc_by_total	kõik tunnid
+fc_by_recent	viimased kaks nädalat
+fc_played	Ainult mängud, mida mõlemad on mänginud
+fc_search	Otsi nime järgi
+fc_show_ahead	Teil on rohkem
+fc_show_behind	Sõbral on rohkem
+fc_phone_note	Arvuti loeb seda Steamist ja Steam näitab seda kõigile. See telefon ainult kuvab seda ega salvesta midagi.
+fa_title	Võrdle saavutusi
+fa_col_unlocked	Avatud
+fa_col_perfect	100%% mängud
+fa_col_average	Keskmine
+fa_col_started	Alustatud
+fa_col_best	Parim sõber siin
+fa_col_rare	Kogu maailmas
+fa_by_unlocked	avatud saavutused
+fa_by_perfect	mänge 100%% juures
+fa_by_average	keskmine edenemine
+fa_started	Ainult mängud, mida mõlemad on alustanud
+fa_line_above	Kohe teie kohal: %1$s (+%2$s).
+fa_line_below	Kohe teie all: %1$s (−%2$s).
+fa_line_two	Ühiseid mänge: %1$s. Teil on rohkem saavutusi %2$s mängus, mängijal %3$s %4$s mängus.
+fa_done	Saavutustega sõpru: %1$s. Ilma: %2$s.
+fa_why_private	%1$s ei näita saavutusi kõigile. Seda saab muuta ainult %1$s ise Steami privaatsussätetes.
+fa_yes	jah
+fa_loading	Saavutuste lugemine …
+fa_no_achievements	Sellel mängul pole saavutusi.
+fa_line_game	%1$s saavutusest on teil %2$s ja mängijal %3$s %4$s. Mõlemal on %5$s.
+fa_mine_closed	Steam ei näita teie enda omi: kas teie profiil on mängude osas avalik?
+fa_has_all	kõik saavutused
+fa_has_theirs	ainult teie sõbral on see olemas
+fa_has_mine	ainult teil on see olemas
+fa_has_both	mõlemal on see olemas
+fa_has_nobody	kummalgi pole seda
+fc_state_new	veel lugemata
+fc_state_error	ei saanud lugeda
+fc_err_limit	Steam ütleb: liiga palju päringuid. Palun proovige hiljem uuesti.
+fc_err_offline	Steamiga pole ühendust.
+fc_err_unknown	Steam ei andnud kasutatavat vastust.
+fc_loading	Sõprade loendi laadimine …
+fc_checked	Viimati vaadatud: %s
+fc_profile	Ava Steami profiil
+fc_again	Loe uuesti
+fa_secret	(peidetud saavutus)
+fleet_role_read	Ainult vaatamine
+fleet_role_control	Juhtimine
+fleet_role_admin	Administraator
+fleet_roles	Ainult vaatamine: näeb kõike, ei muuda midagi. Juhtimine: käivitab ja peatab asju selles arvutis. Administraator: tohib hallata ka teisi telefone.
+fleet_shared	Brauser või vanem rakendus (ühine kood)
+fleet_seen	Viimati nähtud %1$s · %2$s
+fleet_never	Veel pole nähtud
+fleet_rename	Nimeta ümber
+fleet_name	Selle telefoni nimi
+fleet_remove	Logi välja
+fleet_remove_ask	Kas logida %1$s välja? See on kohe väljas, ka teel olles. Teised telefonid jäävad. Sidumiskood muutub, seega vajavad brauserid ja vanemad rakendused uut.
+fleet_shared_ask	Kas uuendada ühist koodi? Brauserid ja vanemad rakendused vajavad siis uut. Oma võtmega telefonid jäävad.
+fleet_removed	%1$s on välja logitud.
+fleet_admin_ask	Kas teha %1$s administraatoriks? Siis tohib see teisi telefone välja logida ja nende õigusi muuta.
+fleet_way_home	Wi-Fi (kodus)
+fleet_way_other	muu võrk
+fleet_add_left	Kehtib kuni %1$s. Telefone, mida see veel sisse laseb: %2$s.
+fleet_add_used	Telefon on seotud. See QR-kood ei lase enam kedagi sisse.
+fleet_add_end	Muuda see QR-kood kehtetuks
+fleet_out_title	See telefon logiti välja
+fleet_out_text	%1$s ei lase seda telefoni enam sisse. Midagi pole katki: siduge see uuesti, millal soovite, või eemaldage arvuti siin.
+fleet_title	Halda telefone
+fleet_mine	Selle telefoni õigused
+fleet_me	see telefon
+fleet_add	Seo veel üks telefon
+fleet_add_hint	See telefon loob QR-koodi, mis laseb sisse järgmise, kust tahes teie Cloudflare’i postkasti kaudu. Arvuti juures ei pea keegi olema. Hiljem saate uue telefoni allolevas loendis administraatoriks teha.
+fleet_add_scan	Teises telefonis: avage see rakendus, puudutage „Lisa arvuti“ ja skannige see QR-kood. Kui telefon pole teie kõrval, saatke sellele link, mis seal kleebitakse. Andke seda ainult inimestele, keda usaldate, sest see laseb telefoni sisse.
+fleet_add_role	Uue telefoni õigused
+fleet_add_minutes	Kehtib (minutites)
+fleet_add_count	Mitu telefoni see sisse laseb
+fleet_add_go	Loo QR-kood
+fleet_add_send	Saada link
+boom_name	Enesehävitusrežiim
+boom_warning	HOIATUS! See režiim käivitab KOGU TEIE TEEGI KORRAGA!! (Teil: %1$s rakendust)
+boom_warning_real	HOIATUS! See režiim KÄIVITAB PÄRISELT KÕIK INSTALLITUD MÄNGUD, KÕIK KORRAGA!! (Teil: %1$s mängu)
+boom_warning_both	HOIATUS! See režiim käivitab KOGU TEIE TEEGI KORRAGA!! (Teil: %1$s rakendust, neist PÄRISELT %2$s)
+boom_real_note	Päris mängud avanevad akende, graafika ja heliga. Peatamine sulgeb need, vajadusel jõuga: salvestamata edenemine läheb kaotsi.
+boom_safe_title	Huh, teil vedas!
+boom_safe_text	Seda režiimi ei saa kaugelt käivitada. Teie arvuti elab edasi.
+boom_safe_how	Kes seda tõesti tahab, peab selle arvutis lubama: Sätted → Mänguaeg → Enesehävitusrežiim.
+boom_safe_ok	Las elab
+boom_text	See ei ole simulatsioon. Teie mänguaeg võib salvestuda, kuid arvuti võib hanguda või sinise ekraaniga kokku joosta. Salvestage kõik ja sulgege kõik muud programmid ENNE käivitamist.
+boom_unproven	On teada, et Steam arvestab korraga 32 mängu. Kas ka rohkem, pole tõestatud. Mängud, mille olete välistanud, laenanud või mida saaksite veel tagastada, jäävad välja.
+boom_ram	Vajalik mälu: umbes %1$s GB. Praegu vaba: %2$s / %3$s GB.
+boom_wait	„Käivita“ avaneb %1$s pärast. Kasutage seda aega, et kõik salvestada.
+boom_open	„Käivita“ on avatud. Kas kõik on salvestatud?
+boom_go	Käivita kõik
+boom_stop	Lõpeta enesehävitus
+boom_live	Käib %1$s / %2$s, ebaõnnestus %3$s, vaba mälu %4$s GB
+boom_clearing	Valmistun: käivad mängud lõpetatakse, sätted varundatakse …
+boom_stopping	Enesehävitus lõpeb. Kõik mängud suletakse …
+boom_crash_pc	Eelmisel korral arvuti ellu ei jäänud.
+boom_crash_app	Eelmisel korral programm ellu ei jäänud.
+boom_crash_facts	Algus %1$s, pidas vastu %2$s, korraga käis kõige rohkem %3$s / %4$s mängu, lõpus vaba mälu: %5$s, viimati käivitatud mäng: %6$s.
+boom_seen	Sain aru
+cards_open	Kogumiskaardid
+cards_start	Alusta kogumist
+cards_stop	Peata kogumine
+cards_title	Kogu kõik avatud kogumiskaardid
+cards_loading	Teie märkide lehe lugemine …
+cards_stopping	Kaartide kogumine peatub …
+cards_hint	Käib läbi kõik mängud, kus kogumiskaarte on veel avatud, sulgeb mängu viimase kaardiga ja käivitab järgmise. Mitme mängu korraga käimisel jagab Steam kaarte väga kitsilt, seepärast mängitakse neid ühe hooga üksteise järel.
+cards_hold_note	Mänguaeg ja Saavutused teevad kaartide kogumise ajal pausi ja jätkavad siis ise.
+cards_state_warm	soojeneb, jäänud %1$s
+cards_state_next	järgmine kaart umbes %1$s pärast
+cards_state_soon	järgmine kaart iga hetk
+cards_state_wait	ootab
+cards_sum	Mänge: %1$s · veel tulemata kaarte: %2$s
+cards_sum_time	kõik valmis umbes %1$s pärast
+cards_sum_now	selles käituses saabunud: %1$s
+cards_sum_paused	pausil
+cards_came	Saabunud kaardid
+cards_came_none	Ükski kaart pole veel saabunud.
+cards_none	Avatud kogumiskaarte pole.
+cards_paused	Pausil, kuni kogutakse kogumiskaarte
+cards_login	Arvuti pole Steami brauseriosas veel sisse logitud. Seda saab teha lehel Tasuta paketid.
+cards_col_drops	Kaarte jäänud
+pty_title	%1$s täis!
+pty_joke_0	Töö tegi arvuti. Au saate teie.
+pty_joke_1	Keegi ei küsinud elektriarvelt, mida see asjast arvab.
+pty_joke_2	Kusagil palub üks graafikakaart vaba päeva.
+pty_line	%1$s täis %2$s
+pty_line_old	%1$s täis
+pty_show	Näita pilti
+pty_window	Täidetud eesmärgid
+pty_hint	Iga eesmärki tähistatakse üks kord. Pilt jääb sellesse seadmesse, kuni selle salvestate või jagate.
+pty_share	Jaga pilti
+pty_none	Ühtegi eesmärki pole veel täis. Esimene pidu on alles ees.
+pty_pic_total	Kogu mänguaeg Steamis
+pty_pic_days	%1$s katkestuseta
+pty_pic_games	mängitud mänge: %1$s
+pty_form_wide	lai
+pty_form_square	ruudukujuline
+pty_form_story	püstine
+pty_day	1 päev
+pty_days	Päevi: %1$s
+d_chase	Järelejõudmise kalkulaator
+d_chase_pace	Minu tunde päevas
+d_chase_still	Kui teine mängija lõpetab
+d_chase_same	Kui jätkub nagu seni
+d_chase_nonstop	Kui see käib 24/7
+d_chase_passed	juba möödutud
+d_chase_keeps	mitte kunagi, vahe jääb samaks
+d_chase_grows	mitte kunagi, vahe kasvab
+d_chase_unknown	tempo teadmata
+d_cost	Elektrikulud
+d_cost_today	Täna
+d_cost_week	Viimased 7 päeva
+d_cost_month	See kuu
+d_cost_year	See aasta
+d_cost_all	Kõik kirjas olev
+d_cost_estimate	Hinnang: %1$s W ja %2$s kWh kohta.
+d_cost_typical	Need on tüüpilised väärtused, mitte teie omad. Sisestage oma sätetes.
+d_cost_since	Kirjas alates %1$s.
+d_cost_none	Tööaega pole veel kirja pandud.
+d_cost_around	Päeval ja öösel oleks see 30 päevaga umbes %1$s.
+d_cost_thousand	1000 mängutundi maksavad umbes %1$s.
+d_cost_extra	Kuni arvuti oleks niikuinii sees, loevad ainult %1$s W.
+wg_title	Avakuva vidin
+wg_hint	Näitab teie avakuval, mida arvuti teeb, ilma rakendust avamata. Võite ka seal vaba kohta all hoida, puudutada „Vidinad“ ja otsida SIA Remote’i.
+wg_add	Lisa vidin
+wg_one	Vidin %1$d
+wg_pc	Arvuti
+wg_all	Kõik ühe pilguga
+wg_main	Peaarvuti
+wg_button	Nupp käivitamiseks ja peatamiseks
+wg_button_ach	Vidin saab saavutusi ainult peatada. Nende käivitamine jääb rakendusse, sest seal küsitakse enne üle.
+wg_clear	Läbipaistvus
+wg_size	Teksti suurus
+wg_games	Mänge kõige rohkem
+wg_order	Mängude järjekord
+wg_order_soon	Peaaegu lõpetanud enne
+wg_order_far	Vähima edenemisega enne
+wg_order_pc	Nagu arvutis
+wg_value	Arv iga mängu kõrval
+wg_value_share	Protsent
+wg_value_hours	Tunnid ja eesmärk
+wg_value_left	Jäänud tunnid
+wg_fill	Kaanepildid täituvad edenemisega
+wg_name	Arvuti nimi
+wg_time	Arvude kellaaeg
+wg_refresh	Värskendamisnupp
+wg_now	Värskenda kohe
+wg_tap	Puudutus avab
+wg_tap_page	Sobiva lehe
+wg_tap_home	Avalehe
+wg_every	Hangi uued arvud
+wg_every_hint	Android võib seda aku säästmiseks veidi nihutada. Kui kohesed teavitused on sees, hoiavad ka need vidina ajakohasena.
+wg_never	Ainult puudutamisel
+wg_spare	Paus, kui aku on tühjenemas
+wg_off	Arvuti pole kättesaadav
+wg_as_of	Seis: %1$s
+wg_loading	Laadimine …
+wi_closed	Rakenduse andmetele pole juurdepääsu. Põhjuse nägemiseks puudutage.
+wi_like_app	Nagu rakendus
+wi_spare	Paus energiasäästurežiimis
+wi_how	Hoidke avakuval vaba kohta all, puudutage „Muuda“ ja siis „Lisa vidin“ ning otsige SIA Remote’i. Hiljem hoidke vidinat all ja valige „Muuda vidinat“: igal vidinal on oma sätted.
+wi_buttons	Nupud töötavad rakendust avamata. Vidin saab saavutusi ainult peatada; nende käivitamine jääb rakendusse, sest seal küsitakse enne üle.
+wi_every_hint	Vidin küsib teie arvutilt ise, iga 30 minuti järel, kui te teisiti ei vali. Täpse hetke otsustab iOS. Kui rakendus on avatud, annab see oma arvud edasi.
+wi_ready	Valmis alustama
+wi_unsure	Võib tühjaks jääda
+ch_title	Sõnumside
+ch_hint	Kirjutage arvutist telefonidesse ja tagasi, kahekesi või rühmas. Keegi ei vaja seda. See on ikkagi siin.
+ch_empty	Veel pole kellelegi kirjutada. Siduge telefon ja avage seal üks kord sõnumside.
+ch_no_msgs	Siin pole veel midagi. Öelge midagi ajaloolist.
+ch_input	Sõnum
+ch_send	Saada
+ch_secret	Täiesti salajane
+ch_covered	Täiesti salajane. Lugemiseks puudutage.
+ch_burn	Enesehävitus
+ch_burn_0	Mitte kunagi
+ch_burn_10	10 sekundit
+ch_burn_60	1 minut
+ch_burn_3600	1 tund
+ch_burn_86400	1 päev
+ch_day_7	7 päeva
+ch_day_14	14 päeva
+ch_day_30	30 päeva
+ch_day_90	90 päeva
+ch_day_365	1 aasta
+ch_waiting	Ootab
+ch_sent	Saadetud
+ch_failed	Kohale toimetamata
+ch_read	Loetud
+ch_group_new	Uus rühm
+ch_group_name	Rühma nimi
+ch_group_edit	Muuda rühma
+ch_group_left	Te pole enam selles rühmas.
+ch_group_owner	Rühma saab muuta ainult seade, mis selle lõi, või seade, millel on temaga samad sätted.
+ch_delete_chat	Kustuta vestlus
+ch_delete_chat_ask	Kas kustutada see vestlus sellest seadmest? Teistel jääb see alles. Rühmast lahkute sellega.
+ch_delete_msg	Kustuta sõnum
+ch_delete_msg_ask	Kas kustutada see sõnum? Teie enda oma kaob ka teistest seadmetest.
+ch_copy	Kopeeri
+ch_you	Teie
+ch_gone	See seade pole enam seotud. Vestlust saab endiselt lugeda.
+ch_no_rights	Arvuti ei luba sellel telefonil kirjutada.
+ch_number	Turvanumber
+ch_number_hint	Võrrelge neid numbreid mõlemas seadmes. Kui need on samad, ei istu keegi vahepeal.
+ch_number_same	Numbrid on samad
+ch_unchecked	Krüptitud, number veel võrdlemata
+ch_checked	Krüptitud ja võrreldud
+ch_key_new	%1$s näitab uut võtit. Pärast uuesti installimist on see tavaline, muidu kahtlane. Midagi ei saadeta enne, kui nõustute.
+ch_key_accept	Võta uus võti vastu
+ch_safe	Mis on kaitstud
+ch_safe_1	Iga sõnum pitseeritakse saatvas seadmes ja avaneb ainult vastuvõtvates (HPKE koos X25519 ja AES-256-ga, allkirjastatud Ed25519-ga). Seda ei saa lugeda ei Cloudflare ega kahe telefoni vahel ka vahepealne arvuti.
+ch_safe_2	Arvuti näeb, kes kellele ja millal kirjutab ning umbes kui palju. Cloudflare näeb ainult, et midagi läheb mööda.
+ch_safe_3	Kirjavõtmeid vahetatakse korrapäraselt ja visatakse ära. Mida keegi täna salvestab, seda ei saa mõne nädala pärast enam avada, isegi mitte varastatud seadmega.
+ch_safe_4	Kaitsmata: lukustamata või nakatunud seade, ekraanipildid, keegi, kes vaatab üle õla. Kuni te pole turvanumbrit võrrelnud, võetakse esimest võtit usalduse peale. Tuleviku kvantarvutid võiksid salvestatud kirju avada.
+ch_safe_5	Ükski välisekspert pole seda sõnumsidet kontrollinud. Päris stardikoodide jaoks kasutage palun endiselt punast telefoni.
+ch_off_pc	Sõnumside on arvutis välja lülitatud.
+ch_missing	Arvuti ei paku sõnumsidet. Vaja on versiooni 2.5.8 või uuemat, krüptitud ühendust ja seda, et sõnumside oleks arvuti sätetes sisse lülitatud.
+ch_note_one	Uus sõnum
+ch_note_from	Uus sõnum saatjalt %1$s
+ch_note_many	Uusi sõnumeid: %1$s
+ch_wipe	Hävita kõik sõnumid
+ch_wipe_ask	Kas kustutada sellest seadmest kõik sõnumid? Tagasiteed pole, isegi mitte spioonidel.
+ch_earlier	Varasemad sõnumid
+chat_note	Teavitus uute sõnumite kohta
+chat_note_off	Puudub
+chat_note_some	Ainult et sõnum on
+chat_note_name	Kes kirjutas
+chat_note_full	Ka tekst
+chat_receipts	Anna teistele teada, mida olen lugenud
+chat_secret	Kata uued sõnumid (täiesti salajane)
+chat_burn	Uued sõnumid hävitavad end pärast lugemist
+chat_key_days	Uus kirjavõti pärast
+chat_keep_days	Kustuta sõnumid sellest seadmest pärast
+ch_sync	Samad sätted kõigis seadmetes
+ch_sync_hint	Muudate sätet siin ja see muutub ka teistes, sõnumsides ja kõiges, mille allpool valite. Kujundus, värvid, sisselogimised ja kaustad jäävad alati iga seadme enda asjaks. Teie arvuti ja selle telefonide vahel on see algusest peale sees (soovitatav); iga muu seade küsib teilt ühe korra. Alguses kehtivad selle seadme sätted, kus te selle sisse lülitate. Kõikjal on vaja versiooni 2.9.7.
+ch_sync_ask	„%1$s“ soovib kõigis seadmetes samu sätteid. Kas selle seadmega liituda? Siinsed sätted võivad muutuda, kujundus mitte.
+ch_sync_new	Sellel telefonil on nüüd samad sätted nagu teie arvutil. Kujundus ja värvid jäävad siin samaks.
+ch_sync_ok	Hästi, jäta nii
+ch_sync_undo	Võta tagasi ja lahku
+chat_sync_pick	Vali, mida jagatakse
+chat_sync_pick_sub	Ja vaadake, millised seadmed osalevad
+ch_sync_yes	Liitu
+ch_sync_no	Ei, tänan
+ch_sync_in	Osaleb
+ch_sync_wait	Ootab teie jah-sõna selles seadmes
+ch_sync_out	Ei osale
+ch_sync_invite	Küsi
+chat_sync_what	Jagatakse sõnumsidest
+chat_sync_more	Jagatakse muudest sätetest
+ch_sync_more	Peale sõnumside saavad nüüd ka muud sätted olla kõikjal samad, näiteks muudatuste logi ja värskenduste omad. Kui mõni teine seade juba jagab neid, kehtivad siin tema sätted.
+ch_sync_more_yes	Kaasa ka muud sätted
+ch_sync_need	See käib sõnumside kaudu. Avage arvuti, mille sõnumside on sisse lülitatud.
+ch_sync_groups	Muuda rühmi igast seadmest
+ch_sync_sent	Muudatus läheb seadmesse „%1$s“, kus rühm loodi, ja kehtib kohe, kui see on kohale jõudnud.
+ch_safe_6	Kui kõigis seadmetes on samad sätted, jagavad osalejad üksteisega oma sätteid, pitseeritult nagu iga sõnum. Keegi ei osale ilma jah-sõnata selles seadmes endas. Kes osaleb, saab muuta sätteid ka teiste jaoks, näiteks millal vanad sõnumid kustutatakse.
+ch_day_1	1 päev
+ch_shut	Võtmehoidla ei anna praegu teie vestluste võtit välja. Avage iPhone’i lukk ja rakendus uuesti. Midagi pole kadunud.
+chat_shots	Vestlustest ei saa ekraanipilte teha
+chat_shade	Kata vestlused rakenduste vahetajas
+net_ask	Android küsib, enne kui rakendus tohib koduvõrgu seadmeteni jõuda. Ilma selle loata ei leia rakendus kodus teie arvutit.
+net_state_offline	Internetti pole olnud %s. Mängud käivad edasi.
+net_good	Arvuti oli võrgust väljas, aga kõik on korras
+net_good_sub	Mängud ei märganudki.
+net_partly	Arvuti oli võrgust väljas ja Steamil jäi midagi saamata
+net_partly_sub	Steam pilgutas silma. Rakendus mitte.
+net_unsure	Arvuti oli võrgust väljas ja Steam vaikib sellest
+net_unsure_sub	Kõike ei saanud kontrollida.
+net_off_for	Võrgust väljas %s
+net_li_games	Edasi käinud mänge: %s
+net_li_time_ok	Mänguaeg jõudis Steami
+net_li_time_wait	Mänguaeg, millest Steam pole veel teatanud, mänge: %s
+net_li_time_missing	Kohale jõudmata mänguaega, minuteid: %s
+net_li_time_unsure	Mänguaeg, mida ei saa kontrollida, mänge: %s
+net_li_time_short	Mänguaja mõõtmiseks liiga lühike
+net_li_time_nokey	Mänguaega ei kontrollitud: Steam Web API võtit pole
+net_li_ach_ok	Kohale jõudnud saavutusi: %s
+net_li_ach_wait	Saavutusi veel teel: %s
+net_li_ach_missing	Kohale jõudmata saavutusi: %s
+net_li_ach_unsure	Saavutusi, mida ei saa kontrollida: %s
+net_li_catch_up	Rakendus teeb puuduva tasa
+net_li_free	Tasuta paketid ootasid ja jätkavad
+net_close	Selge
+net_checking	Arvuti oli võrgust väljas. Võrdlemine Steamiga …
+net_title	Internetikatkestus
+net_group	Internet ja IP-aadressid
+net_read	Märgi loetuks
+net_hist	Senised katkestused
+net_hist_none	Ühtegi katkestust pole veel kirja pandud.
+net_hist_count	Katkestusi
+net_hist_total	Kokku võrgust väljas
+net_hist_long	Pikim
+net_hist_off	Arvuti ei pane praegu midagi kirja. Lüliti on arvutiprogrammi sätetes jaotises Vahemälu.
+net_hist_all	Näita kõiki
+net_res_good	kõik jõudis kohale
+net_res_partly	midagi jäi puudu
+net_res_unsure	ei saanud kontrollida
+net_res_checking	veel võrreldakse
+net_ip_title	IP-aadressid
+net_ip_pc	Arvuti
+net_ip_phone	See telefon
+net_ip_wifi	Wi-Fi
+net_ip_lan	Võrgukaabel
+net_ip_home	Koduvõrk
+net_ip_mobile	Mobiilne andmeside
+net_ip_vpn	VPN
+net_ip_tailscale	Tailscale
+net_ip_other	Muu adapter
+net_ip_public	Internetis
+net_ip_hint	„Internetis“ on aadress, mida veebisaidid näevad. VPN-iga kuulub see VPN-i serverile, mitte teie enda ühendusele. Teised aadressid on olemas ainult teie enda võrgus. Puudutus kopeerib aadressi.
+net_ip_none	ei leitud
+net_ip_copied	Aadress kopeeritud
+net_ip_ask	Küsi internetis nähtavat aadressi (Cloudflare'ilt)
+net_ip_share	Näita selle telefoni aadresse arvutis
+net_old_pc	Arvutiprogramm vajab selleks versiooni v2.8.5 või uuemat.
+pf_title	Kaotatud 100%%
+pf_hint	Arendaja lisab saavutusi mängule, mille te ammu lõpetasite, ja mäng vajub vaikselt alla 100%%. Programm jätab teie täiuslikud mängud meelde, võrdleb neid Steamiga ja ütleb teile, kui see juhtub. Web API võtmega küsitakse Steamilt endalt; ilma selleta loetakse ainult selle arvuti Steami kliendi faile, seega ilmuvad mõned muudatused hilja.
+pf_sum	100%%: %1$s, kaotatud: %2$s
+pf_none	Ükski mäng pole oma 100%% kaotanud. Arendajad käituvad viisakalt.
+pf_never	Veel vaatamata. Esimene vaatamine jätab ainult meelde, mis on täna 100%% peal; kõigest hilisemast antakse teada.
+pf_look	Vaata kohe
+pf_looking	Steamilt teie täiuslike mängude kohta küsimine …
+pf_net	Steam ei vastanud. Hiljem proovitakse uuesti.
+pf_hidden	Steam ei näita ühtegi avatud saavutust. Kas profiil on privaatne? Midagi ei muudetud.
+pf_unlock	Ava uuesti
+pf_ask	Anda saavutuste režiimile üle: %1$s. See avab puuduvad saavutused Steamis päriselt: kohe, kui režiim käib, muidu järgmisel käivitamisel.
+pf_what_new	Uued saavutused
+pf_what_gone	Lähtestatud
+pf_what_old	Avamata juba enne jälgimist
+pf_state_back	Jälle 100%% alates %1$s
+pf_state_free	Saavutuste režiimil
+pf_state_wait	Ootab kuni %1$s
+pf_state_hand	Ootab teid
+pf_checked	Viimati vaadatud: %1$s
+pf_mute	Selle mängu kohta teateid pole
+pf_unmute	Teata sellest mängust jälle
+pf_muted	vaigistatud
+hide_title	Peidetud mängud
+hide_btn	Peida mäng
+hide_back	Näita jälle
+hide_back_all	Näita kõiki jälle
+hide_none	Ükski mäng pole peidetud.
+hide_count	Peidetud: %1$d
+hide_hint	Need mängud puuduvad loenditest. Need idlevad ja loevad edasi, kui arvuti sätted teisiti ei ütle.
+nw_title	Teie mängude uudised
+nw_game	Selle mängu uudised
+nw_look	Vaata kohe
+nw_read_all	Märgi kõik loetuks
+nw_unread	Ainult lugemata
+nw_stars	Ainult tärniga mängud
+nw_all	Kõik
+nw_patch	Paigamärkmed
+nw_news	Uudised
+nw_press	Ajakirjandus
+nw_web	Ava Steamis
+nw_star	Anna sellele mängule tärn
+nw_unstar	Võta tärn ära
+nw_mark_read	Märgi loetuks
+nw_mark_unread	Märgi lugemata
+nw_sum	Postitusi: %1$s, lugemata: %2$s
+nw_progress	Seni küsitud mänge: %1$s / %2$s
+nw_reading	Küsin Steamilt: %1$s / %2$s …
+nw_empty	Siin pole veel midagi. Suurel teegil kulub päev või kaks, kuni iga mängu kohta on üks kord küsitud. „Vaata kohe“ alustab mängudest, mida te mängite.
+nw_none	Steamis pole selle mängu kohta uudiseid.
+nw_loading	Teksti laadimine …
+nw_no_text	Selle postituse teksti siin pole. Seda näitab Steami leht.
+nw_cut	Postitus on pikem. Ülejäänu on Steamis.
+nw_err_net	Steamiga pole ühendust, hiljem proovitakse uuesti
+nw_err_busy	Steam praegu ei vasta, programm ootab veidi aega
+nw_err_changed	Steam vastab teisiti kui oodatud
+sp_sale	Inventari müümine
+sp_state	müüki pandud %1$s / %2$s
+sp_next	järgmine %1$s pärast
+sp_rest	teeb pausi, jätkub %1$s pärast
+sp_full	ootab teid: Steami rakenduses kinnitada pakkumisi %1$s, jätkub alla %2$s
+sp_held	pausil
+sp_left	jäänud umbes %1$s
+sp_hold	Paus
+sp_go_on	Jätka
+sp_every	üks iga %1$s s järel
+sp_title	Kiirus
+iv_title	Sõpradele nähtamatu
+iv_show	Näita mind kohe
+iv_hide	Peida mind jälle
+iv_unsure	(Steam seda ei kinnita.)
+iv_st_idle	Valmis: teie olek muutub kohe, kui midagi idleb.
+iv_st_busy	Teie olekut muudetakse …
+iv_st_hidden	Sõprade eest peidetud. Steami olek: %1$s.
+iv_st_back	Vana tuleb tagasi %1$s s pärast.
+iv_st_skip	Olete nähtav kuni selle käituse lõpuni. Pärast seda peidetakse teid jälle.
+iv_why_unknown	Steam ei ütle teie praegust olekut, seega ei peidetud midagi: keegi ei saaks seda taastada. Valige pärastiseks kindel olek.
+iv_why_refused	Steam ei võtnud olekut vastu. Sõbrad võivad mänge näha.
+iv_why_open	Teie oleku muutmiseks ei saadud Steamiga ühendust. Sõbrad võivad mänge näha.
+iv_why_stuck	Teie Steami olekut ei õnnestunud taastada. Palun valige sõprade loendis ise %1$s.
+iv_s_invisible	Nähtamatu
+iv_s_offline	Võrgust väljas
+iv_s_online	Võrgus
+iv_s_away	Eemal
+iv_s_busy	Hõivatud
+pay_title	Makstud hinnad
+pay_hint	Loeb Steamist teie enda ostuajalugu, et tunnihind arvestaks seda, mida tegelikult maksite. Vaja on veebisisselogimist (sessionid ja steamLoginSecure). Programm ainult loeb: see ei osta ega tagasta kunagi midagi ja loend jääb sellesse arvutisse.
+pay_never	Ostuajalugu pole veel loetud.
+pay_look	Loe ostuajalugu
+pay_looking	Ostuajaloo lugemine …
+pay_sum	kulutatud %1$s · teadaoleva hinnaga mänge %2$s
+pay_refunded	tagasi makstud %1$s
+pay_per_hour	%1$s mängitud tunni kohta
+pay_unknown	mänguga sidumata nimesid: %1$s
+pay_err_login	Steam ei tunne veebisisselogimist ära. Palun logige sätetes uuesti sisse (sessionid ja steamLoginSecure).
+pay_err_page	Steami leht näeb oodatust teistsugune välja. Seni loetud ostud jäävad alles.
+pay_err_net	Steam ei vastanud. Programm proovib hiljem uuesti.
+pay_err_other	Veebisisselogimine kuulub teisele Steami kontole kui see teek.
+pay_refundable	Tagastatav
+pay_state_until	Tagasimakse kuni %1$s
+pay_state_back	Tagasi makstud
+pay_state_unknown	Mängu ei leitud
+pay_state_none	Pole minu mäng
+pay_state_extra	Lisa mängule %1$s
+pay_kind_gift	Kingitus kellelegi
+pay_kind_ingame	Ostetud mängu sees
+pay_checked	Viimati vaadatud: %1$s
+pay_phone	Mida ostsite ja mis see siis maksis, läheb sellest arvutist neisse telefonidesse, ainult krüptitud ühenduse kaudu. Makseandmeid ei loeta ega saadeta.
+cw_title	Kaardivalvur
+cw_next	Järgmine vaatamine: %1$s
+cw_soon	Esimene vaatamine tuleb mõne minuti pärast.
+cw_none_new	Pärast viimast vaatamist uusi kogumiskaarte pole.
+cw_why_play	Algab kohe, kui mänguaeg ja saavutused on lõpetanud.
+cw_why_schedule	Ootab ajakava.
+cw_why_refund	Ootab: neid mänge saab veel tagastada.
+cw_why_few	Ootab, kuni avatud kaarte on %1$s.
+cw_why_stopped	Käsitsi peatatud: need mängud puhkavad, kuni tuleb rohkem kaarte või käivitate need ise.
+cw_checked	Viimati vaadatud: %1$s
+cw_off	Väljas. Selle saab sisse lülitada arvuti sätetes, kogumiskaartide all.
+wp_sum	mänge %1$s, soodusmüügis %2$s, sobib %3$s
+wp_until	kuni %1$s
+wp_today	Täna: %1$s
+wp_low_ever	Kõigi aegade madalaim hind: %1$s
+wp_low_seen	Madalaim nähtud hind alates %1$s: %2$s
+wp_col_low	Madalaim
+wp_set	Soovihind
+wp_most	Kõige rohkem
+wp_cut	Alates sellest allahindlusest (%%)
+wp_at_low	Madalaima hinnaga
+wp_mute	Ära ütle selle mängu kohta kunagi midagi
+wp_own_hint	Piisab ühest neist, 0 tähendab, et see ei loe. Oma sooviga mäng ei järgi enam kõigi mängude reegleid.
+wp_clear	Eemalda soov
+wp_silent	vaigistatud
+wp_show_all	Kõik
+wp_show_sale	Soodusmüügis
+wp_show_fits	Sobib
+wp_show_own	Minu sooviga
+wp_title	Soovinimekiri ja pakkumiste alarm
+wp_look	Kontrolli kohe
+wp_looking	soovinimekirja ja hindade laadimine …
+wp_err_net	Soovinimekirja ei saanud laadida (võrk?).
+wp_err_empty	Soovinimekiri on tühi või privaatne – tehke see avalikuks: Steam › Profiil › Privaatsus, või sisestage Web API võti.
+wp_err_noid	SteamID64 ei leitud – sisestage see sätetes.
+wp_checked	Viimati vaadatud: %1$s
+wp_phone	Loend tuleb teie arvutist krüptitud ühenduse kaudu ja telefon ei jäta sellest midagi alles. Midagi ei osteta kunagi.
+sv_title	Salvestused
+sv_off	Automaatsed varukoopiad on väljas. Saate need sisse lülitada arvuti sätetes.
+sv_show_all	Kõik
+sv_show_auto	Automaatne
+sv_show_hand	Käsitsi
+sv_count	Varukoopiaid: %1$s, neist automaatseid: %2$s
+sv_files	Faile: %1$s
+sv_none	Varukoopiaid veel pole.
+sv_one	Varunda see mäng kohe
+sv_now	Varunda muutunu kohe
+sv_running	Salvestuste varundamine …
+sv_waits	Ootab, et te midagi mängiksite.
+sv_cannot	Selles süsteemis ei ütle Steam, milline mäng käib, seega tehakse varukoopiaid ainult nupuga.
+sv_result	Varundatud: %1$s (%2$s), muutumatuid: %3$s
+sv_problems	probleeme: %1$s
+sv_tag_auto	Automaatne
+sv_tag_manual	Varukoopia
+sv_tag_before	Enne taastamist
+sv_err_nosteam	Steami kausta ei leitud.
+sv_playing	Mäng käib. Selle salvestused varundatakse, kui lõpetate mängimise.
+sv_err_failed	Varukoopiaid ei saanud lugeda või kirjutada. Põhjus on arvuti logis.
+sv_phone	Teie arvutist tulevad ainult nimed, kuupäevad ja suurused, alati krüptitud ühenduse kaudu, mitte kunagi fail. Varukoopia panete tagasi arvutis endas.
+sl_title	Steami tase
+sl_goal	Eesmärk
+sl_goal_next	Järgmine tase
+sl_goal_ten	Järgmine täiskümme (uus vitriin)
+sl_goal_own	Minu enda valitud tase
+sl_own	Minu eesmärk: tase
+sl_look	Küsi kohe Steamilt
+sl_prices	Otsi odavamaid komplekte
+sl_reading	Steamilt teie taseme küsimine …
+sl_now	Tase %1$s · %2$s XP
+sl_left	tasemeni %2$s veel %1$s XP
+sl_pace	+%1$s XP %2$s päevaga
+sl_when	selle tempoga tase %1$s %2$s
+sl_gives	Tase %1$s tähendab: sõprade loendis %2$s kohta rohkem kui tasemel 0, vitriine: %3$s, kaardipakke %4$s%% sagedamini.
+sl_from	märke %1$s: kaartidest %2$s XP, läikivatest kaartidest %3$s XP, kõigest muust %4$s XP
+sl_rare	Teie haruldaseim märk: %1$s, omanikke %2$s
+sl_need	Taseme %1$s jaoks puuduvaid märgitasemeid: %2$s
+sl_reached	Tase %1$s on käes.
+sl_plan	Loendis: %1$s, neist ilma midagi ostmata %2$s. Maksumus: %3$s. Nii saab taseme %4$s.
+sl_held	Teie kulupiirang lõpetab loendi siin.
+sl_opened	Komplekte, mille Steami leht avati: %1$s. Neid loetakse enne järgmist ostu uuesti, et midagi kaks korda ei ostetaks.
+sl_unknown	Teadmata hinnaga komplekte: %1$s. Mõni neist võib olla odavam.
+sl_first	Teie kaarte pole veel loetud. Seda teeb „Otsi odavamaid komplekte“.
+sl_login	Kaartidega tee vajab arvutis teie sisselogimist Steami veebilehele (vahekaart Tasuta paketid).
+sl_free	midagi pole osta, valmistage see Steamis
+sl_old	hind on vana
+sl_ask	Hindu pole veel teada. „Otsi odavamaid komplekte“ toob need.
+sl_none	Praegu pole ühtegi märki, millel oleks puudu ainult kaarte. Valmis märgid (kõrgeim tase, enamasti 5) ei saa edasi minna. Uue tee avab uus kogumiskaartidega mäng.
+sl_out_dear	Kallimad kui teie piirang ühe märgitaseme kohta: %1$s.
+sl_out_drops	Välja jäetud, sest neist mängudest tuleb veel tasuta kaarte: %1$s. Koguge need enne kokku või lülitage sätetes välja „Jäta välja mängud, kust kaarte veel tasuta tuleb“.
+sl_out_foil	Läikivad märgid, sätetes välja lülitatud: %1$s.
+sl_out_level	Teie enda märgitaseme piirangu tõttu sätetes lõpetatud: %1$s.
+sl_out_sale	Nende kaarte on praegu liiga vähe müügil: %1$s. Vaadake hiljem uuesti.
+sl_out_skipped	Teie enda välja jäetud: %1$s.
+sl_err_noid	Pole teada, kelle Steami kontoga on tegu. Sisestage oma SteamID64 (Sätted → Konto).
+sl_err_key	Steam ei võta Web API võtit vastu.
+sl_err_net	Steam ei vastanud. Programm proovib hiljem uuesti.
+sl_err_private	Steam ei näita selle konto märke. Profiil peab olema avalik.
+sl_err_nokey	Selleks on vaja teie Steami Web API võtit (Sätted → Konto).
+ck_title	Steami kontroll
+ck_hint	Steam ehitab oma lehti vahel sõnagi lausumata ümber ja siis jääb selles programmis midagi tühjaks. Kontroll esitab Steamile iga küsimuse, mida programm üldse küsib, ja ütleb, milline vastus on muutunud. See ainult loeb: midagi ei osteta, müüda ega lunastata.
+ck_look	Kontrolli kohe
+ck_copy	Kopeeri aruanne
+ck_running	Steamilt küsimine …
+ck_step	Küsimus %1$s / %2$s: %3$s
+ck_sum_good	ootuspäraseid vastuseid %1$s / %2$s
+ck_sum_changed	muutunud: %1$s
+ck_sum_trouble	ilma kasutatava vastuseta: %1$s
+ck_sum_skipped	küsimata: %1$s
+ck_col_uses	Mis seda vajab
+ck_col_good	Viimati korras
+ck_slow_tag	aeglane
+ck_s_new	Veel küsimata
+ck_p_price	Hinnad poes
+ck_p_search	Tasuta mängude otsing
+ck_p_market	Hinnad turul
+ck_p_library	Teie mängud ja nende tunnid
+ck_p_level	Teie tase ja märgid
+ck_p_friends	Teie sõprade loend
+ck_p_history	Teie ostuajalugu
+ck_p_badges	Teie märkide leht kaardilangustega
+ck_s_ok	Ootuspärane
+ck_s_changed	Steam vastab teisiti
+ck_s_down	Steamil on rike
+ck_w_changed	Steam on tõenäoliselt midagi ümber ehitanud. Mis seda vastust vajab, võib jääda tühjaks kuni programmi värskenduseni. Kopeeritud aruanne aitab seda parandada.
+ck_w_down	Rike on Steamis. Eriti teisipäeviti hooldab Steam oma servereid.
+ck_g_public	Kõigile avatud
+ck_g_key	Teie Web API võtmega
+ck_g_login	Teie sisselogimisega Steami veebilehel
+ck_at	Viimati vaadatud: %1$s
+ck_phone	Leht näitab ainult, millised vastused on ootuspärased, mitte kunagi seda, mis neis kirjas on.
+sh_title	Ekraanipildid
+sh_off	Automaatne kopeerimine on väljas. Saate selle sisse lülitada arvuti sätetes.
+sh_show_all	Kõik
+sh_show_open	Veel kopeerimata
+sh_show_saved	Kopeeritud
+sh_count	Steamis: %1$s, kopeeritud: %2$s
+sh_kept	Steamis kustutatud, aga koopiana alles: %1$s
+sh_none	Ekraanipilte veel pole. Mängus teeb Steam ühe klahviga F12.
+sh_now	Kopeeri uued pildid kohe
+sh_running	Ekraanipiltide kopeerimine …
+sh_result	Kopeeritud: %1$s (%2$s)
+sh_problems	probleeme: %1$s
+sh_sum	Ekraanipilte Steamis: %1$s, kopeeritud: %2$s
+sh_err_nosteam	Steami kausta ei leitud.
+sh_err_account	Pole selge, millise Steami konto juurde pildid kuuluvad. Palun sisestage sätetes oma SteamID.
+sh_on	Teie arvuti kopeerib uued ekraanipildid ise.
+sh_err_full	Koopiate ketas on peaaegu täis, seega enam midagi ei kopeerita.
+sh_err_failed	Ekraanipilte ei saanud kopeerida. Põhjus on arvuti logis.
+sh_phone	Teie arvutist tulevad ainult nimed, arvud, kuupäevad ja suurused. Väikesi pilte saab lubada arvutis, jaotises „Kaugjuhtimine telefonist“.
+sh_phone_pics	Teie arvutist tulevad ainult väikesed pildid, krüptitud ühenduse kaudu, ja see telefon neid ei salvesta. Suured jäävad arvutisse.
+sh_no_pics	Teie arvuti hoiab pildid endale. Väikesed saate seal lubada, jaotises „Kaugjuhtimine telefonist“.
+rm_title	Tee ruumi
+rm_look	Vaata kohe
+rm_reading	Installitud mängude lugemine …
+rm_all_drives	Kõik kettad
+rm_drive	%1$s: vaba %2$s / %3$s
+rm_need	%1$s puudu, et vaba oleks %2$s
+rm_fine	midagi ei pea minema, vaba peaks olema %1$s
+rm_left	jääke: %1$s
+rm_picks	märgitud mänge: %1$s (%2$s)
+rm_short	sellest on ikka veel puudu %1$s
+rm_pick	Võiks minna
+rm_never	Ära paku kunagi
+rm_again	Paku jälle
+rm_played	Viimati päriselt mängitud
+rm_hours	Oma tunnid
+rm_backup	Salvestuste varukoopia
+rm_backup_none	pole
+rm_date_lately	viimase 2 nädala jooksul
+rm_date_idled	pole teada, idletud alates
+rm_date_none	teadaolevalt mitte kunagi
+rm_err_nosteam	Steami kausta ei leitud.
+rm_err_stopped	Veel pole vaadatud.
+rm_show_picks	Pakkumised
+rm_show_could	Kõik, mis võiks minna
+rm_show_all	Kõik installitud mängud
+rm_keep_tool	Jääb: Steam vajab seda
+rm_keep_running	Jääb: käib praegu
+rm_keep_updating	Jääb: värskendatakse
+rm_keep_never	Jääb: teie ütlesite nii
+rm_keep_recent	Jääb: hiljuti mängitud
+rm_keep_fresh	Jääb: uus, veel proovimata
+rm_keep_hours	Jääb: palju oma tunde
+rm_keep_small	Jääb: liiga väike, et aidata
+rm_on	Teie arvuti jälgib oma kettaid.
+rm_off	Teie arvuti ei jälgi oma kettaid. Saate selle sisse lülitada arvuti sätetes.
+rm_err_failed	Kettaid ei saanud lugeda. Põhjus on arvuti logis.
+rm_phone	Teie arvuti saadab oma ketaste nimed, vaba ruumi ning iga mängu nime, suuruse, enda tunnid, viimase mängukorra ja salvestuste varukoopia. Kaustu ei saadeta ja see telefon ei salvesta sellest midagi. Mänge desinstallitakse ainult arvutis, seda teeb Steam.
+dy_title	Mängupäevik
+dy_look	Arvuta tegelikud tunnid uuesti
+dy_reading	Tegelike tundide arvutamine …
+dy_failed	Teie teegi tunde veel pole. Laadige mängude loend arvutis ja vaadake siis uuesti.
+dy_off	Päevik on välja lülitatud, midagi ei panda kirja.
+dy_watch	Selles süsteemis ei ütle Steam, milline mäng käib, seega ei saa seansse kirja panna. Teegi tegelikud tunnid töötavad sellegipoolest.
+dy_now	Praegu käib: %1$s, alates %2$s (%3$s)
+dy_since	Päevik algas %1$s.
+dy_empty	Selle aja jooksul pole ise midagi mängitud.
+dy_sum	Ise mängitud: %1$s
+dy_days	mänguga päevi: %1$s
+dy_most	pikim seanss: %1$s
+dy_before	sama aeg enne seda: %1$s
+dy_library	Kogu teie teek: Steam ütleb %1$s h, sellest idleti %2$s h, tegelikult mängituks jääb %3$s h.
+dy_unknown	Idlemine enne %1$s pole teada ja loeb mängituks.
+dy_sessions	Seansse
+dy_longest	Pikim seanss
+dy_last	Viimati mängitud
+dy_own	Tegelikke tunde kokku
+dy_idled	Sellest idletud
+dy_steam	Tunde Steamis
+dy_played	Mängitud
+dy_period_today	Täna
+dy_period_week	7 päeva
+dy_period_month	30 päeva
+dy_period_year	Üks aasta
+dy_period_all	Kõik
+dy_show_games	Mängud
+dy_show_days	Päevad
+dy_show_sessions	Seansid
+dy_show_library	Teegi tegelikud tunnid
+dy_phone	Teie arvuti saadab, millal te mida ja kui kaua mängisite, ning teie teegi tunnid. See telefon ei salvesta sellest midagi. Seansse saab kustutada ainult arvutis.
+tr_title	Trofeekapp
+tr_points	Kogu teie teegi haruldaseimad saavutused. Steam ütleb, mitmel protsendil kõigist mängijatest igaüks on. Mida haruldasem, seda rohkem punkte: 1 punkt, kui see on kõigil, 100 punkti 1%% juures, 1000 punkti alates 0,1%% ja vähem.
+tr_look	Küsi kohe Steamilt
+tr_reading	Steamilt küsimine …
+tr_progress	Steamilt küsimine: mänge %1$s / %2$s
+tr_at	Seisuga %1$s.
+tr_never	Steamilt pole veel küsitud.
+tr_sum	Saavutusi: %1$s · punkte: %2$s · mänge: %3$s · neist 100%% peal: %4$s
+tr_first	kuni %1$s
+tr_step	%1$s kuni %2$s
+tr_left_out	Valikute tõttu välja jäetud mänge: %1$s
+tr_empty	Siin pole veel midagi.
+tr_own	Ainult mängud ilma selle programmi abita
+tr_own_hint	Jätab välja iga mängu, milles saavutuste režiim on kunagi käinud või mille see on lõpetanud, niipalju kui programm mäletab.
+tr_rare	Haruldane (kuni 5%%)
+tr_rarest	Kõige haruldasem
+tr_col_points	Punktid
+tr_show_rarest	Haruldaseimad saavutused
+tr_show_games	Mängud
+tr_show_news	Viimati lisandunud
+tr_err_nokey	Selleks on vaja teie Steami Web API võtit (Sätted → Konto).
+tr_err_noid	Pole teada, kelle Steami kontoga on tegu. Sisestage oma SteamID64 (Sätted → Konto).
+tr_err_nogames	Teeki pole veel laaditud.
+tr_err_key	Steam ei võta Web API võtit vastu.
+tr_err_net	Steam ei vastanud. Programm proovib hiljem uuesti.
+tr_err_limit	Steam on praeguseks küllalt küsimusi saanud. Jätkata saab 15 minuti pärast.
+tr_err_changed	Steam vastab, aga ei ütle enam, kui haruldased saavutused on.
+tr_err_private	Steam ei näita saavutusi. Määrake Steami privaatsussätetes „Mängu üksikasjad“ avalikuks.
+tr_phone	Teie arvuti küsib Steamilt ja saadab loendi. See telefon ei salvesta sellest midagi.
+pl_title	Häbihunnik
+pl_look	Arvuta uuesti
+pl_reading	Hunniku lugemine …
+pl_failed	Teie teegi tunde veel pole. Laadige mängude loend arvutis ja vaadake siis uuesti.
+pl_empty	Hunnik on tühi. Kas olete valmis või ei loe ausalt.
+pl_sum	Mänge hunnikus: %1$s, jäänud aeg: %2$s
+pl_unknown	teadmata ajaga: %1$s
+pl_pace	%1$s h nädalas mängides võtab see %2$s
+pl_never	praeguse tempoga: mitte kunagi
+pl_trend	alates %1$s: mänge %2$s
+pl_share	Lõpetatud: %1$s%%
+pl_no_times	Läbimisaegu pole veel teada. Sisestage teegi sätetes tasuta IGDB võti või paremklõpsake mängul, et selle aeg ise kirjutada.
+pl_order	Järjestus: %1$s. Seda saab muuta sätetes.
+pl_own	Oma tunnid
+pl_need	Läbimisaeg
+pl_left	Jäänud aeg
+pl_played	Viimati päriselt mängitud
+pl_mark	Määra seis …
+pl_date_lately	viimase 2 nädala jooksul
+pl_date_idled	pole teada, idletud alates
+pl_date_none	teadaolevalt mitte kunagi
+pl_order_near	Kõige kaugemale jõudnud enne
+pl_order_short	Vähim aega jäänud enne
+pl_order_old	Kõige kauem oodanud enne
+pl_order_long	Enim aega jäänud enne
+pl_show_next	Mida järgmisena lõpetada
+pl_show_all	Kõik mängud
+pl_state_new	Kunagi puudutamata
+pl_state_going	Mängin praegu
+pl_state_stalled	Vedelema jäetud
+pl_state_done	Lõpetatud
+pl_state_full	Meisterdatud
+pl_state_dropped	Alla antud
+pl_state_endless	Ei lõpe kunagi
+pl_state_auto	Otsusta automaatselt
+pl_phone	Teie arvuti saadab, milliseid mänge te pole kunagi puudutanud või lõpetanud ja kui kaua need aega võtaksid. See telefon ei salvesta sellest midagi.
+dn_title	Steami allalaadimised
+dn_look	Vaata kohe
+dn_failed	Steami allalaadimisfaile ei saanud lugeda.
+dn_none	Kõik on ajakohane, Steamil pole midagi laadida.
+dn_open	Pooleli: %1$s
+dn_of	%1$s / %2$s
+dn_left	jäänud %1$s
+dn_off	Keegi ei hoia allalaadimistel silma peal; see on sätetes välja lülitatud.
+dn_wait	Teeb Steami allalaadimistele ruumi
+dn_way_on	Idlemine teeb ruumi.
+dn_way_until	Hiljemalt kuni %1$s.
+dn_way_now	Tee kohe ruumi
+dn_way_stop	Idle edasi
+dn_held_now	Steam ootab, sest midagi käib.
+dn_rule_yes	Steam tohib mängu ajal laadida.
+dn_rule_no	Steam ei laadi mängu ajal. Selle saab Steamis lubada sätetes, jaotises Allalaadimised.
+dn_rule_hours	Värskendused ainult ajavahemikus %1$s kuni %2$s.
+dn_rule_limit	Steamis piiratud kiirusele %1$s.
+dn_done_sum	Valmis: %1$s · kokku %2$s · suurim: %3$s (%4$s)
+dn_done_none	Selle loendi algusest saadik pole veel midagi valmis saanud.
+dn_state_running	Laadib
+dn_state_unpacking	Installimisel
+dn_state_held	Kinni hoitud: midagi käib
+dn_state_waiting	Ootab
+dn_state_paused	Steamis peatatud
+dn_planned	Steami kavandatud aeg: %1$s
+dn_install	Uus
+dn_update	Värskendus
+dn_phone	Teie arvuti saadab selle nimed ja suurused, mida Steam laadib ja on laadinud. See telefon ei salvesta sellest midagi.
+go_title	Enam mitte müügil
+go_hint	Teie mängud, mis on Steami poest kadunud. Need jäävad teile ja neid saab edasi mängida, aga keegi teine neid sealt enam osta ei saa. Steam ei ütle, millal see juhtus, seega on kuupäev see päev, mil programm seda märkas.
+go_look	Küsi kohe Steamilt
+go_reading	Steamilt küsimine …
+go_progress	Steamilt küsimine: mänge %1$s / %2$s
+go_at	Seisuga %1$s.
+go_never	Steamilt pole veel küsitud.
+go_empty	Siin pole veel midagi.
+go_sum	Enam mitte müügil: %1$s / %2$s mängu.
+go_waiting	Praegu puudu, otsustab teine vaatamine: %1$s.
+go_since	Alates
+go_before	enne %1$s
+go_wish	teie soovinimekirjas
+go_show_all	Kõik
+go_show_news	Viimati märgatud
+go_state_unsold	Enam ei müüda
+go_state_page	Poeleht kadunud
+go_state_region	Pole teie riigis
+go_state_back	Jälle müügil
+go_err_nogames	Teeki pole veel laaditud.
+go_err_net	Steam ei vastanud. Programm proovib hiljem uuesti.
+go_err_limit	Steam on praeguseks küllalt küsimusi saanud. Jätkata saab 15 minuti pärast.
+go_err_changed	Steami pood ei ütle praegu teie mängude kohta peaaegu midagi või väidab, et enamik neist on kadunud. See on väga tõenäoliselt tõrge, seega ei pandud midagi kirja.
+go_phone	Teie arvuti küsib Steamilt ja saadab loendi. See telefon ei salvesta sellest midagi.
+ad_title	Teie mängude DLC-d
+ad_hint	Näitab, millised DLC-d teie mängudel puuduvad, mis need täna maksavad ja millised on soodusmüügis. Programm ei osta kunagi midagi, see ainult avab poelehe.
+ad_progress	Küsin Steamilt: mänge ja DLC-sid %1$s / %2$s
+ad_sum	Puuduvaid DLC-sid: %1$s, mänge: %2$s, neist soodusmüügis: %3$s.
+ad_sum_cost	Kõik kokku: %1$s.
+ad_sum_save	Kõik kokku: %1$s, tavahind %2$s.
+ad_unsure	See arvuti ei tea, millised DLC-d teil on, sest Steami litsentside loend puudub. Seetõttu on loendis ka mõni, mis teil juba on.
+ad_show_all	Kõik puuduvad
+ad_show_sale	Soodusmüügis
+ad_show_free	Tasuta
+ad_show_news	Uued
+ad_show_games	Mängud
+ad_state_free	tasuta
+ad_state_soon	välja kuulutatud
+ad_state_off	ei saa osta
+ad_have	%1$s / %2$s
+ad_left	Puudub
+ad_err_changed	Steami pood ei ütle praegu DLC-de kohta peaaegu midagi. Tõenäoliselt on see ajutine tõrge, seega jääb alles viimane teadaolev loend.
+ln_title	Käivitussuvandid
+ln_hint	Kõigi teie mängude Steami käivitussuvandid ühes loendis, et neid lugeda, muuta ja tagasi saada. Need on ainult selles arvutis, seega alustab uus arvuti ilma nendeta. Steam kirjutab selle faili väljudes ise, seega ootab muudatus, kuni Steam on suletud.
+ln_phone	Ainult lugemiseks: käivitussuvandid võivad käivitada mis tahes programmi, seega saab neid muuta ainult arvutis. Neis olevad paroolid ja võtmed mustatakse, peidetud mängud jäävad välja.
+ln_look	Loe uuesti
+ln_reading	Steami faili lugemine …
+ln_at	Seisuga %1$s.
+ln_never	Steami faili pole veel loetud.
+ln_empty	Selles loendis pole ühtegi mängu.
+ln_sum	Käivitussuvanditega mänge: %1$s / %2$s
+ln_waits	Ootel muudatusi: %1$s. Need kirjutatakse kohe, kui Steam on suletud.
+ln_waits_hand	Ootel muudatusi: %1$s. Sulgege Steam ja vajutage siis „Kirjuta kohe“.
+ln_will	tuleb: %1$s
+ln_will_none	eemaldatakse
+ln_show_set	Käivitussuvanditega
+ln_show_planned	Ootel
+ln_show_odd	Kahtlane
+ln_hint_quote	jutumärk on sulgemata
+ln_hint_twice	üks sõna on kaks korda
+ln_hint_command	%%command%% puudub
+ln_hint_linux	töötab ainult Linuxis
+ln_err_nosteam	Steami kausta ei leitud.
+ln_err_noaccount	Selles arvutis pole keegi veel Steami sisse loginud.
+ln_err_nofile	Steami faili käivitussuvanditega pole või seda ei saa lugeda.
+ln_err_changed	Steami fail näeb oodatust teistsugune välja. Seda ei puudutatud.
+ln_err_write	Steami faili ei saanud kirjutada. See on muutmata, muudatus ootab edasi.
+ln_err_running	Steam töötab veel. Sulgege see enne, muidu kirjutaks see muudatuse üle.
+pn_title	Mängijate arvud
+pn_hint	Kui palju inimesi kogu maailmas teie mänge praegu mängib. Steam ütleb alati ainult hetkearvu. Mis on tavaline ja suurim arv, tuleb selle programmi enda märkmetest, seega lähevad need iga päevaga paremaks.
+pn_look	Küsi kohe Steamilt
+pn_reading	Steamilt küsimine …
+pn_progress	Steamilt küsimine: mänge %1$s / %2$s
+pn_at	Seisuga %1$s.
+pn_never	Steamilt pole veel küsitud.
+pn_empty	Siin pole veel midagi.
+pn_sum	Praegu mängijaid: %1$s, teie mänge: %2$s.
+pn_sum_empty	Mänge, kus pole ühtegi hingelist: %1$s.
+pn_sum_alone	Mänge, milles teie arvuti ongi kogu kogukond: %1$s.
+pn_waiting	Tavalisest kaugel, otsustab teine vaatamine: %1$s.
+pn_usual	Tavaline
+pn_peak	Suurim nähtud
+pn_show_all	Kõik
+pn_show_news	Viimati märgatud
+pn_state_crowd	Rahvarohke
+pn_state_alive	Elav
+pn_state_tiny	Peaaegu mitte keegi
+pn_state_alone	Ainult teie
+pn_state_empty	Mitte keegi
+pn_state_unknown	Steam ei loenda seda
+pn_state_wake	Ärkab
+pn_state_fall	Jääb magama
+pn_err_nogames	Teeki pole veel laaditud.
+pn_err_net	Steam ei vastanud. Programm proovib hiljem uuesti.
+pn_err_limit	Steam on praeguseks küllalt küsimusi saanud. Jätkata saab 15 minuti pärast.
+pn_err_changed	Steam vastas viisil, millest see programm aru ei saa. Hiljem proovitakse uuesti.
+pn_phone	Teie arvuti küsib Steamilt ja saadab loendi. See telefon ei salvesta sellest midagi.
+cf_title	Salvestused Steami pilves
+cf_hint	Paljud mängud hoiavad oma salvestusi Steami serverites. Siin näete, millised, mitu faili ja kui suured, ka installimata mängude puhul. Programm saab neist koopiad selle arvuti kausta panna. See ainult loeb: pilves ei muudeta, kustutata ega laadita midagi üles.
+cf_sum	Pilves: mänge %1$s, faile %2$s, %3$s. Ajakohase koopiaga: %4$s.
+cf_progress	Kopeerimine: mänge %1$s / %2$s. %3$s
+cf_now	Kopeeri uued failid kohe
+cf_these	Kopeeri selle mängu failid
+cf_copy	Koopia
+cf_none	veel pole
+cf_new	%1$s, hiljem muutunud
+cf_show_all	Kõik mängud
+cf_show_open	Ilma ajakohase koopiata
+cf_show_absent	Pole installitud
+cf_show_gone	Ainult minu koopiates
+cf_err_page	Steami leht näeb välja teistmoodi kui oodatud. Midagi ei muudetud.
+cf_err_failed	Steami pilvest kopeerimisel läks midagi valesti. Üksikasjad on arvuti logis.
+cf_phone	Telefonid näevad mänge ning nende failide arvu ja suurust, mitte kunagi failinimesid ega sisu. Koopiad lähevad alati arvutisse. Peidetud mängud jäävad välja.
+jo_title	Mängumärkmed
+jo_hint	Pange kirja, kus pooleli jäite, hinnake mängu ja öelge, kas olete sellega lõpetanud. Märkmed jäävad selle programmi kausta ja neid ei saadeta kunagi Steamile.
+jo_empty	Märkmeid veel pole. Valige „Kõik“, seejärel mäng, ja kirjutage esimene.
+jo_sum	Märkmega mänge: %1$s
+jo_sum_rated	hinnatud: %1$s, keskmiselt %2$s
+jo_show_noted	Märkmega
+jo_show_pinned	Kinnitatud
+jo_show_rated	Hinnatud
+jo_show_open	Lõpetatud, veel hindamata
+jo_text	Kus pooleli jäite? Mida tahate järgmisena teha?
+jo_no_rating	Hinnet pole
+jo_pin	Kinnita üles
+jo_date	Lisa kuupäev
+jo_clear	Kustuta märge ja hinne
+jo_letters	%1$s / %2$s märki
+jo_show_all	Kõik
+jo_note	Märge
+jo_rating	Hinne
+jo_at	Muudetud
+jo_state	Seis
+jo_auto	Otsusta automaatselt
+jo_phone	Teie märkmed on arvutis. See telefon näitab neid ega salvesta neist ühtegi.
+jo_failed	Arvuti ei salvestanud seda. Teie tekst on veel siin: kopeerige see, enne kui märkme uuesti avate.
+jo_demo_1	Jäin pooleli silla juures, kus on kaks valvurit. Järgmiseks: leia keldrist võti.
+jo_demo_2	Salvesta enne bossi. Ma mõtlen seda tõsiselt.
+jo_demo_3	Läbi. Lõpul pole mingit mõtet, aga kitsed olid suurepärased.
+os_title	Teiste poodide mängud
+os_hint	Näitab, mis teil on Epicus, GOG-is, Amazonis ja mujal ning mis sellest on teil ka Steamis olemas või mida tahate sealt alles osta. Loetakse ainult selle arvuti käivitusprogrammide faile: sisselogimiseta, internetita, ja seal ei muudeta midagi.
+os_look	Loe kohe uuesti
+os_reading	Käivitusprogrammide failide lugemine …
+os_at	Seisuga %1$s.
+os_never	Midagi pole veel loetud.
+os_failed	Lugemine ebaõnnestus. Vana loend jääb alles.
+os_empty	Siin pole veel midagi.
+os_sum	Teiste poodide mänge %1$s, neist ka Steamis %2$s, teie Steami soovinimekirjas %3$s.
+os_library	teie teegis
+os_wish	teie soovinimekirjas
+os_maybe	tõenäoliselt %1$s
+os_here	Installitud
+os_show_all	Kõik
+os_show_steam	Ka Steamis
+os_show_wish	Steami soovinimekirjas
+os_show_only	Ainult teistes poodides
+os_show_twice	Mitmes teises poes
+os_show_here	Installitud
+os_state_ok	mänge: %1$s
+os_state_missing	sellest arvutist ei leitud
+os_state_broken	praegu ei saa lugeda, eelmisest korrast mänge %1$s
+os_phone	Teie arvuti loeb failid ja saadab loendi. See telefon ei salvesta sellest midagi.
+cp_title	Programmid teie mängude juurde
+cp_hint	Salvestamine, häälvestlus, modihaldur: need programmid käivituvad, kui te päriselt mängu mängite, ja sulguvad, kui olete lõpetanud. Mängud, mida ainult idletakse, ei loe. Suletakse alati ainult see, mis siit käivitati.
+cp_no_watch	Selles süsteemis ei ütle Steam, milline mäng käib, seega ei käivitu miski ise. Programme saab endiselt käsitsi käivitada.
+cp_paused	Sätetes välja lülitatud: miski ei käivitu ise.
+cp_more	ja veel %1$s
+cp_games_but	Kõik mängud peale: %1$s
+cp_games_none	Ühtegi mängu pole veel valitud
+cp_after	%1$s s hiljem
+cp_state_running	käib
+cp_state_ready	valmis
+cp_state_off	väljas
+cp_when_start	Koos mänguga
+cp_when_stop	Pärast mängu
+cp_end_leave	Jäta avatuks
+cp_end_close	Sulge viisakalt
+cp_end_force	Sulge, vajadusel jõuga
+cp_what_started	käivitatud
+cp_what_there	juba käis
+cp_what_closed	suletud
+cp_what_forced	jõuga suletud
+cp_what_stays	ei tahtnud sulguda
+cp_what_missing	faili või kausta ei leitud
+cp_what_denied	süsteem ei luba seda
+cp_what_admin	nõuab administraatori õigusi
+cp_what_args	käivitussuvandites on jutumärk, mida ei suleta
+cp_what_broken	ei käivitunud
+cp_games_all	Kõik mängud
+cp_past	Ajalugu
+cp_state_waiting	ootab
+cp_state_failed	ei käivitunud
+cp_empty	Programme veel pole. Neid lisatakse arvutis, jaotises „Programmid teie mängude juurde“.
+cp_phone	Failid ja kaustad jäävad teie arvutisse. See telefon saab programmi sisse või välja lülitada, aga mitte käivitada.
+mo_title	Töökoja modid
+mo_hint	Millistel teie modidel on värskendus ja millised on Töökojast kadunud. Kui mod sealt kaob, kustutab Steam selle varem või hiljem ka sellest arvutist. Programm saab enne teie modidest koopiad kausta panna. Kopeeritakse ainult seda, mille Steam on juba alla laadinud, ja Steami kaustades ei muudeta midagi.
+mo_sum	Selles arvutis: mode %1$s, mänge %2$s, %3$s. Töökojast kadunud: %4$s. Ajakohase koopiaga: %5$s.
+mo_progress	Kopeerimine: mode %1$s / %2$s. %3$s
+mo_now	Kopeeri uued modid kohe
+mo_this	Kopeeri see mod
+mo_web	Töökoja leht
+mo_none	Selles arvutis pole Töökoja mode. Mõni vanem mäng hoiab oma mode eraldi kaustas ja neid programm ei näe.
+mo_show_all	Kõik modid
+mo_show_gone	Kadunud
+mo_show_waits	Värskendus pole veel siin
+mo_show_fresh	Äsja värskendatud
+mo_show_since	Muutunud pärast viimast mängimist
+mo_show_left	Ainult minu koopiates
+mo_state_gone	kadunud
+mo_state_unsure	praegu ei leia
+mo_state_lost	kadunud, ka sellest arvutist
+mo_state_waits	värskendus on olemas, siin veel mitte
+mo_state_fresh	äsja värskendatud
+mo_state_unknown	veel küsimata
+mo_state_ok	ajakohane
+mo_state_left	enam mitte tellitud
+mo_err_page	Steami vastus näeb oodatust teistsugune välja. Midagi ei muudetud.
+mo_err_doubt	Steam ütleb, et kõik teie modid on korraga kadunud. See on väga tõenäoliselt tõrge, seega jäi loend endiseks.
+mo_err_nosteam	Steami kausta ei leitud.
+mo_err_failed	Modide kopeerimisel läks midagi valesti. Üksikasjad on arvuti logis.
+mo_phone	Telefonid näevad mode koos seisu ja suurusega, mitte kunagi selle arvuti kausta. Koopiad tulevad alati arvutisse. Peidetud mängud jäävad peitu.
+road_title	Kaugjuhtimine telefonist teel olles (ilma VPN-ita)
+road_hint	Kodus räägib rakendus arvutiga otse. Teel olles kasutab see postkasti teie enda Cloudflare’i kontol; seda, mis sealt läbi käib, saavad lugeda ainult see telefon ja arvuti.
+road_auto	Vali ise (soovitatav)
+road_home	Ainult otse (koduvõrk või VPN)
+road_only	Ainult postkasti kaudu
+road_none	Arvutis veel seadistamata: Sätted → „Kodus ja teel olles“.
+road_ready	See telefon teab teed ja võib kodust välja minna.
+road_direct	Otse ühendatud.
+road_relay	Ühendatud teie postkasti kaudu.
+road_offline	Postkast vastab, aga arvuti mitte. See on välja lülitatud või pole sellel internetti.
+road_key	Arvutil on uus sidumiskood. Avage rakendus üks kord kodus või siduge arvuti uuesti.
+road_limit	Teie postkasti tasuta päevapiirang on ära kasutatud. See algab uuesti südaööl UTC järgi.
+road_gone	Postkast on kadunud või seadistati uuesti. Avage rakendus üks kord kodus, siis teab see uut. Või skannige arvutis QR-kood „Kodus ja teel olles“.
+ng_title	Mänguõhtu
+ng_hint	Märkige, kes täna õhtul mängib, ja loend näitab, mis teil kõigil on. Rakendus näeb ainult seda, mida Steam näitab kõigile, ning küsib poelt mängude, mitte kunagi inimeste kohta.
+ng_who	Kes mängib?
+ng_groups	Salvestatud rühmad
+ng_save	Salvesta rühm
+ng_save_name	Rühma nimi
+ng_forget	Kustuta rühm
+ng_find	Otsi sõpra
+ng_pick_one	Märkige vähemalt üks sõber.
+ng_full	Rohkem kui %s sõpra korraga pole võimalik.
+ng_unknown	Steam ei näita nende mänge: %s. Neid siin ei arvestata, sest rakendus saaks ainult oletada.
+ng_kind	Mida see oskab
+ng_show	Kellel see on
+ng_played	Seni mängitud
+ng_sort	Järjekord
+ng_no_max	Steam ei ütle, mitu inimest mängu mahub. Pilk poelehele ütleb seda enne, kui te kõik selle installite.
+ng_state_all	Kõigil on see
+ng_state_share	Piisab ühest eksemplarist
+ng_lacks	Ilma mänguta: %s
+ng_free_game	tasuta
+ng_sum	Kõigil on olemas: %1$s. Piisab ühest eksemplarist: %2$s. Kellelgi puudub: %3$s.
+ng_left	Sätete piirangu tõttu välja jäetud mänge: %s.
+ng_reading_store	Küsin poelt mängude kohta: %1$s / %2$s …
+ng_reading_prices	Küsin poelt hindu: %1$s / %2$s …
+ng_draw	Loosi mäng
+ng_drawn	Täna õhtul: %s.
+ng_copy	Kopeeri tekstina
+ng_copied	Loend on lõikelaual. Kleepige see oma vestlusse.
+ng_phone	Teie arvuti loeb seda Steamist, mis näitab seda kõigile. See telefon ei salvesta sellest midagi, alles jäävad ainult salvestatud rühmad ja needki arvutis.
+ng_col_hours	Tunde koos
+ng_col_reviews	Arvustused
+ng_kind_any	Kõik mitmikmängud
+ng_kind_online	Veebis
+ng_kind_coop	Koos (koostöömäng)
+ng_kind_versus	Üksteise vastu
+ng_kind_couch	Ühel diivanil
+ng_kind_lan	Kohalikus võrgus
+ng_show_any	Kõik, mis töötab
+ng_show_all	Kõigil on see
+ng_show_share	Piisab ühest eksemplarist
+ng_show_buy	Kellelgi pole seda
+ng_played_any	Uued ja tuttavad
+ng_played_new	Kõigile uus
+ng_played_known	Kõik tunnevad seda
+ng_sort_played	Enim ühiseid tunde
+ng_sort_fresh	Vähe mängitud enne
+ng_sort_liked	Parimad arvustused enne
+ng_sort_name	Nime järgi
+ng_sort_price	Odavaimad enne
+ng_me	mina
+dialect	Murre
+dialects	Murded
+dialects_hint	Väike nali kõrvale. Programm ei paku neid kunagi ise.
+d_places	Järgmised kohad
+d_place_up	▲ %1$s alates %2$s
+d_place_down	▼ %1$s alates %2$s
+d_place_same	muutumatu alates %1$s
+d_place_estimated	Hinnatud teie koha, tundide ja tipus olevate mängijate järgi. Kohe kui olete päeva jagu tõusnud, loeb teie tegelik tõus.
+d_place_measured	Arvutatud teie tegeliku tõusu järgi alates %1$s.
+d_area_country	Riik
+d_area_region	Piirkond
+d_area_world	Maailm
+d_rank_ladder	Steam Ladder %1$s: teab teie tunde %2$s.
+d_ladder_ask	Küsi Steam Ladderilt uuesti
+d_ladder_load	Laadi edetabel uuesti
+d_ladder_all	Kogu edetabel
+d_ladder_state	Nimesid: %1$s, seis %2$s.
+d_ladder_missing	%1$s. kohast jääb teil veel puudu %2$s.
+d_ladder_gap	Vahe
+d_ladder_speed	Mängija tunde päevas
+d_ladder_none	Siin pole veel midagi.
+d_ladder_fresh	Steam Ladder loeb teie tunnid uuesti alates %1$s.
+d_ladder_wait	Uuesti saate küsida %1$s.
+d_ladder_asking	Steam Ladderilt küsimine …
+d_ladder_limit	Piirang: viimase tunni jooksul %1$s / %2$s päringut.
+d_ladder_key	Steam Ladder ei võta võtit vastu. Kui te seda seal uuendasite, sisestage uus seadetes.
+d_ladder_unknown	Steam Ladder ei tunne seda profiili. Avage see korra saidil steamladder.com.
+d_ladder_throttled	Steam Ladder palub pausi. Rakendus proovib hiljem uuesti.
+d_ladder_network	Steam Ladderiga ei saa praegu ühendust.

@@ -1,0 +1,302 @@
+{
+ "dir": {
+  "message": "ltr"
+ },
+ "desc": {
+  "message": "Näitab Steami lehtedel, mida Steam Idle Automation teie arvutis mängust teab, ning käivitab või peatab selle."
+ },
+ "running": {
+  "message": "Käib"
+ },
+ "waiting": {
+  "message": "Ootab"
+ },
+ "done": {
+  "message": "Siht käes"
+ },
+ "excluded": {
+  "message": "Välja jäetud"
+ },
+ "hours": {
+  "message": "Tunnid"
+ },
+ "ach": {
+  "message": "Saavutused"
+ },
+ "start": {
+  "message": "Käivita"
+ },
+ "stop": {
+  "message": "Peata"
+ },
+ "free_wait": {
+  "message": "Teie tasuta loendis, veel lisamata"
+ },
+ "free_done": {
+  "message": "Lisatud teie tasuta loendi kaudu"
+ },
+ "not_linked": {
+  "message": "Veel ühendamata. Klõpsake brauseri ülaosas laienduse ikoonil."
+ },
+ "offline": {
+  "message": "Programm ei vasta. Kas see on avatud ja kas brauserilaiendus on selle sätetes sisse lülitatud?"
+ },
+ "e_key": {
+  "message": "Võti on vale. Kopeerige ühenduskood programmist uuesti."
+ },
+ "e_locked": {
+  "message": "Liiga palju valesid võtmeid. Oodake minut."
+ },
+ "e_control": {
+  "message": "Programm lubab laiendusel ainult vaadata. Saate seda selle sätetes muuta."
+ },
+ "e_excluded": {
+  "message": "Jätsite selle mängu programmis välja."
+ },
+ "e_unknown": {
+  "message": "Programmi teegis seda mängu pole."
+ },
+ "e_failed": {
+  "message": "See ei õnnestunud. Programmi logi ütleb rohkem."
+ },
+ "e_code": {
+  "message": "See pole ühenduskood. See näeb välja selline: 8767:siab_…"
+ },
+ "e_allow": {
+  "message": "Brauser pole ühendust lubanud. Vajutage uuesti „Ühenda“ ja nõustuge."
+ },
+ "code": {
+  "message": "Ühenduskood"
+ },
+ "code_help": {
+  "message": "Programmis: Sätted, „Brauserilaiendus“, „Kopeeri“."
+ },
+ "connect": {
+  "message": "Ühenda"
+ },
+ "disconnect": {
+  "message": "Katkesta ühendus"
+ },
+ "connected": {
+  "message": "Ühendatud versiooniga $1"
+ },
+ "playtime": {
+  "message": "Mänguaeg"
+ },
+ "start_all": {
+  "message": "Käivita kõik"
+ },
+ "stop_all": {
+  "message": "Peata kõik"
+ },
+ "active": {
+  "message": "Mis käib"
+ },
+ "none": {
+  "message": "Midagi ei käi."
+ },
+ "eta": {
+  "message": "Valmis"
+ },
+ "reload": {
+  "message": "Laadi teek uuesti"
+ },
+ "settings": {
+  "message": "Sätted"
+ },
+ "o_where": {
+  "message": "Kus"
+ },
+ "o_store": {
+  "message": "Poe mängulehtedel"
+ },
+ "o_community": {
+  "message": "Kogukonna ja kogumiskaartide lehtedel"
+ },
+ "o_lists": {
+  "message": "Väikesed märgised piltidel loendites ja otsingus"
+ },
+ "o_what": {
+  "message": "Mida näidatakse"
+ },
+ "o_progress": {
+  "message": "Edenemisriba"
+ },
+ "o_button": {
+  "message": "Nupp käivitamiseks ja peatamiseks"
+ },
+ "o_free": {
+  "message": "Kas mäng on tasuta loendis"
+ },
+ "o_adv": {
+  "message": "Täpsemalt"
+ },
+ "o_place": {
+  "message": "Kasti koht"
+ },
+ "p_page": {
+  "message": "Lehe sees"
+ },
+ "p_right": {
+  "message": "Alumine parem nurk"
+ },
+ "p_left": {
+  "message": "Alumine vasak nurk"
+ },
+ "o_hide_done": {
+  "message": "Peida kast, kui siht on käes"
+ },
+ "o_confirm": {
+  "message": "Küsi enne peatamist"
+ },
+ "o_refresh": {
+  "message": "Küsi programmilt iga … sekundi järel"
+ },
+ "o_badge": {
+  "message": "Arv ikoonil"
+ },
+ "b_running": {
+  "message": "Käivad mängud"
+ },
+ "b_open": {
+  "message": "Veel lõpetamata mängud"
+ },
+ "b_off": {
+  "message": "Mitte midagi"
+ },
+ "o_signs": {
+  "message": "Märgised loendites"
+ },
+ "s_all": {
+  "message": "Kõik mängud"
+ },
+ "s_open": {
+  "message": "Mängud, mis pole valmis"
+ },
+ "sure": {
+  "message": "Kas tõesti peatada?"
+ },
+ "paused": {
+  "message": "Pausil"
+ },
+ "saved": {
+  "message": "Salvestatud"
+ },
+ "price": {
+  "message": "Hind"
+ },
+ "low_ever": {
+  "message": "Madalaim hind"
+ },
+ "low_seen": {
+  "message": "Madalaim siin nähtud hind alates $1"
+ },
+ "low_now": {
+  "message": "Praegu madalaima hinnaga"
+ },
+ "above": {
+  "message": "$1 üle madalaima hinna"
+ },
+ "o_price": {
+  "message": "Hind ja madalaim hind poes"
+ },
+ "o_price_owned": {
+  "message": "Hinnad ka mängudel, mis teil olemas on"
+ },
+ "o_price_near": {
+  "message": "Tõsta esile kuni … % üle madalaima hinna"
+ },
+ "m_price": {
+  "message": "Turul"
+ },
+ "m_net": {
+  "message": "Pärast tasusid saate"
+ },
+ "m_owned": {
+  "message": "Teil on"
+ },
+ "m_month": {
+  "message": "Viimased 30 päeva"
+ },
+ "m_year": {
+  "message": "Viimane aasta"
+ },
+ "m_range": {
+  "message": "Vahemik viimase aasta jooksul"
+ },
+ "m_sold": {
+  "message": "Müüdud 24 tunniga"
+ },
+ "m_pieces": {
+  "message": "Esemeid teie inventaris"
+ },
+ "m_worth": {
+  "message": "Väärtus pärast tasusid"
+ },
+ "m_unpriced": {
+  "message": "Hinnata esemeid"
+ },
+ "c_reading": {
+  "message": "Programm loeb kaarte …"
+ },
+ "c_wait": {
+  "message": "Steam tahab pausi. Jätkub $1 min pärast."
+ },
+ "c_limit": {
+  "message": "Steam tahab pausi. Proovige mõne minuti pärast uuesti."
+ },
+ "c_login": {
+  "message": "Programm pole Steami veebilehele sisse logitud."
+ },
+ "c_none": {
+  "message": "Steam ei loetle sellel mängul kaartidega märki."
+ },
+ "c_read": {
+  "message": "Hangi kaartide hinnad"
+ },
+ "c_next": {
+  "message": "Tasemeks $1 on puudu"
+ },
+ "c_all": {
+  "message": "mitte midagi, teil on kõik kaardid"
+ },
+ "c_full": {
+  "message": "Puudu kuni tasemeni $1"
+ },
+ "c_nowhere": {
+  "message": "Kaardid, mida praegu keegi ei müü"
+ },
+ "c_list": {
+  "message": "Puuduvad kaardid"
+ },
+ "c_open": {
+  "message": "Ava Steami ostuleht"
+ },
+ "o_market": {
+  "message": "Selle eseme turuväärtus, mille leht on avatud"
+ },
+ "o_market_signs": {
+  "message": "Väikesed väärtusega märgised turu ja inventari esemetel"
+ },
+ "o_inventory": {
+  "message": "Inventari väärtus inventari lehel"
+ },
+ "o_cards": {
+  "message": "Mida puuduvad kaardid maksavad, märkide lehtedel"
+ },
+ "o_market_amount": {
+  "message": "Summa märgistel"
+ },
+ "a_net": {
+  "message": "Mis te pärast tasusid saate"
+ },
+ "a_price": {
+  "message": "Mis ostja maksab"
+ },
+ "o_market_from": {
+  "message": "Märgised alles alates sellest summast"
+ },
+ "o_dialect": {
+  "message": "Murded"
+ }
+}

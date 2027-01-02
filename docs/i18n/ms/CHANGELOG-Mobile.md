@@ -4,6 +4,10 @@
 
 Aplikasi telefon menggunakan nombor versi yang sama dengan program PC dan dibina semula untuk setiap keluaran. Versi yang tiada di sini tidak mengandungi perubahan pada aplikasi.
 
+## [4.1.3] – 2027-01-02
+
+Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).
+
 ## [4.1.2] – 2027-01-02
 
 Tiada perubahan tersendiri – lihat [log perubahan bersama](CHANGELOG.md).

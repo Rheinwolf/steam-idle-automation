@@ -9,7 +9,7 @@ Plačiame ekrane nustatymų puslapis savo grupes rodo ne daugiau kaip trimis stu
 |---|---|---|
 | `api_key` | tuščia | Steam Web API raktas (nebūtinas, 32 ženklai) |
 | `steam_id` | savaime | jūsų 17 skaitmenų SteamID64 |
-| `language` | savaime | programos kalba: tuščia = sistemos kalba (kitaip anglų) arba viena iš `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv`; įsigalioja paleidus iš naujo (1.4.0) |
+| `language` | savaime | programos kalba: tuščia = sistemos kalba (kitaip anglų) arba viena iš `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` `id` `vi` `th` `bn` `ur` `es-419` `pt-PT` `ms` `cs` `hu` `ro` `sv` `el` `bg` `da` `fi` `nb` `hr` `sk` `lt` `sl` `lv` `et`; įsigalioja paleidus iš naujo (1.4.0) |
 | `language_autofetch` | įjungta | Savaime parsiųsti trūkstamas kalbas. Pasirinktą kalbą, kalbą, kuri po naujinimo paseno, ir kalbą, kurios prašo telefonas. Be šito – tik kai pasakote. (3.6.0) |
 | `setup_show` | `first` | Rodyti sąrankos asistentą: `first` (Tik pirmą kartą), `always` (Kaskart paleidus), `never` (Niekada). Jis žingsnis po žingsnio pereina svarbiausius nustatymus. Paleidus kartu su kompiuteriu ar po naujinimo jis pats niekada neatsidaro. (2.9.1) |
 | `steam_path` | savaime | Steam aplankas |

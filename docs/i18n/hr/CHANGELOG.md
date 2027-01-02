@@ -8,6 +8,12 @@ Ono što se tiče i aplikacije za računalo i telefonske aplikacije stoji ovdje 
 - 📱 [Telefonska aplikacija](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – drugi program za računalo, završio s v2.2.8
 
+## [4.1.3] – 2027-01-02
+
+### Dodano – Novi jezik: estonski
+- **Potpun od prvog dana:** program za računalo, oba Setupa, obje telefonske aplikacije s glasovnim naredbama, proširenje preglednika, dodaci, početna stranica, wiki i svi stari popisi promjena. Jezika je sada ukupno 40.
+- **Steam ga ne govori:** tekstovi koji dolaze izravno sa Steama na ovom jeziku ostaju na engleskom.
+
 ## [4.1.2] – 2027-01-02
 
 ### Dodano – Novi jezik: latvijski

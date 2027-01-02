@@ -2117,6 +2117,56 @@ Kas datoram jādara?
 Es nesapratu “{0}”.
 Komanda datoram {0}
 """,
+    "et": """
+Häälkäsk
+Öelge, mida arvuti peaks tegema
+Näiteks
+Käivita {0}
+Peata {0}
+Peata kõik
+Käivita mänguaeg
+12 mängu korraga
+Näita {0}
+Kui kaua veel?
+Räägi
+Räägi uuesti
+Või trükkige see
+Kuuldud
+Kuulan …
+Mänge korraga: {0}
+Näita {0}
+Ma ei saanud sellest aru.
+Või mõtlesite
+Juba käib.
+Praegu ei käi.
+See mäng on välistatud. See ei käivitu enne, kui te selle arvutis uuesti lubate.
+Tee ära
+Käivitub {0} s pärast
+Selles telefonis pole kõnetuvastust. Võite käsu selle asemel trükkida.
+Ma ei kuulnud midagi. Palun proovige uuesti.
+Rakendus ei tohi mikrofoni või kõnetuvastust kasutada. Saate mõlemad iPhone’i sätetes lubada või käsu trükkida.
+Mikrofoninupp ülevaates
+Enne käsu täitmist
+Küsi alati
+Oota 3 sekundit, siis täida
+Küsi ainult siis, kui pole kindel
+Saavutuste avamine küsib alati, sest seda ei saa tagasi võtta.
+Kuula kohe, kui leht avaneb
+Keel, mida räägite
+Nagu rakendus
+Tuvasta võimalusel telefonis
+Siis jääb teie hääl telefoni. See võib veidi vähem aru saada ja keel tuleb seal alla laadida.
+Kuulab teie telefoni kõnetuvastus. Sellel rakendusel pole mikrofonile juurdepääsu: see saab ainult teksti ja saadab selle teie arvutisse.
+Apple’i kõnetuvastus muudab teie hääle tekstiks, iPhone’is või Apple’i juures. See rakendus ei hoia salvestist alles ja saadab teie arvutisse ainult teksti.
+Rakendus kuulab, kui ütlete arvutile käsu. See ei hoia salvestist alles.
+Teie öeldud käsust saab tekst, et arvuti sellest aru saaks.
+Häälkäsk
+Öelge või trükkige, mida arvuti peaks tegema, näiteks „Käivita Portal 2“. Enne täitmist küsitakse üle.
+Käsk
+Mida arvuti peaks tegema?
+Ma ei saanud käsust „{0}“ aru.
+Käsk rakendusele {0}
+""",
 }
 
 

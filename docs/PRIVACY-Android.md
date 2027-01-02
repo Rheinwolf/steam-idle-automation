@@ -2,7 +2,7 @@
 
 # Privacy policy of the Android app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC, encrypted unless you switch that off on the PC. Pairing data, settings and messages stay on this phone, encrypted with a key from the Android Keystore, and are left out of backups.
@@ -781,3 +781,23 @@ Vprašanja: <support@rheinwolf.net>
 - Dzēšana: noņemiet datoru lietotnē, un tā datu šajā tālrunī vairs nav. Lietotnes atinstalēšana izdzēš visu, ko tā šeit glabāja.
 
 Jautājumi: <support@rheinwolf.net>
+
+## Androidi rakenduse „SIA: Remote Control“ privaatsuspoliitika
+
+- Me ei kogu midagi. Pole meie serverit, kontot, reklaami ega jälgimist.
+- Rakendus räägib otse teie enda arvutiga, krüptitult, kui te seda arvutis välja ei lülita. Sidumisandmed, sätted ja sõnumid jäävad sellesse telefoni, krüptituna Androidi Keystore’i võtmega, ja jäetakse varukoopiatest välja.
+- Kaamera: ainult teie arvuti QR-koodi skannimiseks. Pilte ei salvestata. Kohalik võrk: ainult teie arvutiga ühenduse saamiseks.
+- Häälkäsud: Kuulab teie telefoni kõnetuvastus. Sellel rakendusel pole mikrofonile juurdepääsu: see saab ainult teksti ja saadab selle teie arvutisse. Olenevalt telefonist võib selle kõnetuvastus saata teie hääle telefoni tootjale, näiteks Google’ile. Lüliti rakenduses palub sellel telefoni jääda.
+- Mängupildid tulevad Steami pildiserverist, mis näeb teie IP-aadressi ja seda, millist pilti küsiti. Pildid saate kujunduse sätetes välja lülitada.
+- Teavitused on valikulised. Rakendus hoiab nende jaoks oma liini teie arvutiga, ilma Google’i tõuketeenuseta. Eraldi rakendus ntfy on teine võimalus, oma reeglitega.
+- Avakuva vidin küsib teie enda arvutilt uusi numbreid ise ja hoiab viimased krüptitult selles telefonis. Kes näeb teie avakuva, näeb ka neid; arvuti nime saab peita.
+- Võrdlus Steami sõpradega näitab nimesid ja tunde, mida teie enda arvuti luges Steamist, kus kõik neid näha saavad. Sellesse telefoni jõuavad need ainult krüptitud ühenduse kaudu ja siin neid ei salvestata. Selle saate arvutis välja lülitada.
+- Saavutuste võrdlus näitab Steami sõprade nimesid ning seda, milliseid saavutusi nad avasid ja millal, samuti ainult nii, nagu teie enda arvuti selle Steamist luges. Sellesse telefoni jõuab see ainult krüptitud ühenduse kaudu ja siin seda ei salvestata. Arvutis on sellel oma lüliti.
+- Teie enda arvuti saab selle telefoni nime, mudeli, Androidi versiooni ja turvavärskenduse kuupäeva ning rakenduse versiooni, et saaksite oma telefone eristada.
+- Sõnumid teie seadmete vahel on otspunktkrüptitud. Kui seadistate oma Cloudflare’i postkasti, läbivad seda ainult pitseeritud andmed; Cloudflare näeb internetiaadresse, aega ja suurust, mitte sisu.
+- Muudatuste logi laaditakse GitHubist, kui te selle avate. GitHub näeb siis teie IP-aadressi; teie ega teie arvuti kohta ei saadeta midagi kaasa. GitHubi versioon küsib sealt ka uusimat versiooni, mille saab välja lülitada; Google Play versioon seda ei tee. Alates versioonist 4.0.2 laadib rakendus selle ka siis, kui teie arvuti teatab uuest versioonist, et näidata rida selle kohta, mis on uut. Kui lülitate selle teate välja, siis mitte.
+- IP-aadresside ülevaade küsib Cloudflare’ilt, millisel aadressil internet seda telefoni näeb; muud kaasa ei saadeta. Teie enda arvuti saab selle telefoni aadressid, et neid näidata. Mõlema saab seal välja lülitada.
+- Demo kasutab väljamõeldud andmeid ega saada midagi.
+- Kustutamine: eemaldage arvuti rakendusest ja selle andmeid selles telefonis enam pole. Rakenduse desinstallimine kustutab kõik, mida see siin hoidis.
+
+Küsimused: <support@rheinwolf.net>

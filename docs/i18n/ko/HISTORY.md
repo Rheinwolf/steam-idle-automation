@@ -1,6 +1,6 @@
 # 전체 이야기
 
-> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · **한국어** · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · [Slovenščina](../sl/HISTORY.md) · [Latviešu](../lv/HISTORY.md)
+> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · [Français](../fr/HISTORY.md) · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · **한국어** · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · [Slovenščina](../sl/HISTORY.md) · [Latviešu](../lv/HISTORY.md) · [Eesti](../et/HISTORY.md)
 
 [← 첫 페이지로 돌아가기](README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT 등이 라이브러리의 진행 상황을 묻고, 원하면 조
 
 <sub>2026년 12월 21일</sub>
 
-창이 시스템의 언어로 말합니다. 지금은 39개 언어와 세 가지 방언이 있습니다.
+창이 시스템의 언어로 말합니다. 지금은 40개 언어와 세 가지 방언이 있습니다.
 
 <img src="../../../docs/history/v1.4.0.webp" alt="17개 언어" width="100%">
 

@@ -1,6 +1,6 @@
 name: Sync wiki
 
-# The wiki pages live in docs/wiki/ (English + 38 translations), so they are
+# The wiki pages live in docs/wiki/ (English + 39 translations), so they are
 # reviewed in pull requests like any other file. Every push to main that
 # changes docs/wiki/ copies them into the GitHub wiki.
 on:

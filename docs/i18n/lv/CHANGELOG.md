@@ -8,6 +8,12 @@ Tas, kas attiecas uz datora programmu un tālruņa lietotni kopā, šeit ir **vi
 - 📱 [Tālruņa lietotne](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – otrā datora programma, beigusies ar v2.2.8
 
+## [4.1.3] – 2027-01-02
+
+### Pievienots – Jauna valoda: igauņu
+- **Pilnīga no pirmās dienas:** programma datoram, abi instalētāji, abas tālruņa lietotnes ar balss komandām, pārlūka paplašinājums, spraudņi, sākumlapa, viki un visi vecie izmaiņu žurnāli. Valodu kopā tagad ir 40.
+- **Steam šajā valodā nerunā:** teksti, kas nāk tieši no Steam, šajā valodā paliek angliski.
+
 ## [4.1.2] – 2027-01-02
 
 ### Pievienots – Jauna valoda: latviešu

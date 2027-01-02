@@ -57,6 +57,7 @@
 		<string>lt</string>
 		<string>sl</string>
 		<string>lv</string>
+		<string>et</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>SIA Remote</string>

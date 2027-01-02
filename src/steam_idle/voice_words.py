@@ -757,6 +757,23 @@ fill: lūdzu, paldies, tagad, tūlīt, uzreiz, ātri, tikai, datorā, dators, da
 not: ne, nevajag, nekad, nepalaid, nesāc, neapturi, neapstādini, neizslēdz, neatver, neatbloķē
 numbers: viens|viena|vienu, divi|divas|divus, trīs, četri|četras|četrus, pieci|piecas|piecus, seši|sešas|sešus, septiņi|septiņas|septiņus, astoņi|astoņas|astoņus, deviņi|deviņas|deviņus, desmit, vienpadsmit, divpadsmit
 """,
+    "et": """
+start: käivita, käivitage, käivitada, käivitus, pane käima, pange käima, panna käima, pane tööle, pange tööle, lülita sisse, lülitage sisse, lülitada sisse, alusta, alustage, alustada, start, startida, mängi, mängige, mängida, jätka, jätkake, jätkata, idle, idlege, idleda
+stop: peata, peatage, peatada, seiska, seisake, seisata, lõpeta, lõpetage, lõpetada, katkesta, katkestage, katkestada, lülita välja, lülitage välja, lülitada välja, pane kinni, pange kinni, sulge, sulgege, sulgeda, paus, stopp, stop
+open: näita, näita mulle, näidake, näidata, ava, avage, avada, kui kaugel on, üksikasjad, täpsemalt, info, teave, vaata, vaadake
+all: kõik, kõiki, kõike, kõik mängud, kõiki mänge, kõigile mängudele, iga mäng, täiesti kõik, kõik korraga
+playtime: mänguaeg, mänguaega, mänguaja, mänguajad, tunnid, tunde, tundide, tundide kogumine, tundide kogumist, kogu tunde, idlemine, idlemist, idlemise
+achievements: saavutused, saavutusi, saavutuste, saavutus, trofeed, trofeesid, trofee, saavutuste režiim, saavutuste režiimi, saavutuste avamine, saavutuste avamist, achievements
+unlock: ava lukust, avage lukust, avada lukust, tee lahti, tehke lahti, teha lahti, lukust lahti, avamine, avamist
+free: tasuta paketid, tasuta pakette, tasuta pakettide, tasuta pakett, tasuta mängud, tasuta mänge, tasuta mängude, tasuta litsentsid, tasuta litsentse, free packages, tasuta, ilma rahata
+slots: korraga, samal ajal, üheaegselt, koos, kõrvuti, paralleelselt, kohta, kohad
+around: mängu, mängud, mänge, mäng, mängule, määra, määrake, määrata, sea, seadke, seada, muuda, muutke, muuta, vaheta, peale, kuni, las käib, las käia, käima, arv, arvu, arvuks
+status: olek, olekut, seis, seisu, mis käib, mis praegu käib, mis käib praegu, mis töötab, mis praegu töötab, mis toimub, mis praegu toimub, kuidas läheb, kui palju on jäänud, palju veel jäänud, palju jäänud, kui kaua veel, kui kaua läheb veel, kas läheb veel kaua, mida sa teed, mida sa praegu teed, mis teoksil
+reload: laadi teek uuesti, laadige teek uuesti, laadida teek uuesti, teek uuesti laadida, lae teek uuesti, värskenda teeki, värskendage teeki, värskendada teeki, uuenda teeki, teegi uuesti laadimine, laadi mängud uuesti, värskenda mänge
+fill: palun, aitäh, nüüd, praegu, kohe, kiiresti, ainult, arvutis, arvuti, arvutit, pc, mulle, minu, mu, meie, mängu, mäng, mängud, kas sa saad, kas sa saaksid, kas saaksid, saaksid, saad, tahan, tahaksin, sooviksin, ma, ja, aga, veel, juba, tere, hei, tsau, hästi, ok, noh
+not: ei, ära, ärge, mitte, mitte kunagi, ära käivita, ära alusta, ära peata, ära ava, ära lülita
+numbers: üks|ühe|üht, kaks|kahe|kaht, kolm|kolme, neli|nelja, viis|viie|viit, kuus|kuue|kuut, seitse|seitsme|seitset, kaheksa|kaheksat, üheksa|üheksat, kümme|kümne|kümmet, üksteist|üheteist, kaksteist|kaheteist
+""",
 }
 
 

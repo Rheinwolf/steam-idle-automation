@@ -112,7 +112,7 @@ Tandhjulet i appen: **Startskærm** – automatisk (direkte til pc'en, når kun 
 
 - **Sig det, eller skriv det:** En mikrofonknap på oversigten åbner siden. »Start Portal 2«, »Stop alt« og »12 spil på samme tid« virker, og pc'en finder spillet, selvom navnet kun blev halvt forstået.
 - **Først vist, så kørt:** Du ser, hvad der blev hørt, og hvad pc'en ville gøre, og først dit tryk kører det. Hvis du vil, kører det efter 3 sekunder eller spørger kun ved tvivl. Oplåsning af præstationer kræver altid sit eget tryk.
-- **Ingen ny tjeneste, ingen omkostninger:** Telefonens talegenkendelse lytter, din pc forstår sætningen, på 39 sprog. Android-appen får ingen adgang til mikrofonen; iPhonen spørger én gang.
+- **Ingen ny tjeneste, ingen omkostninger:** Telefonens talegenkendelse lytter, din pc forstår sætningen, på 40 sprog. Android-appen får ingen adgang til mikrofonen; iPhonen spørger én gang.
 - **iPhone: også med Siri og Genveje:** »Kommando til GAMING-PC« spørger efter sætningen, gentager, hvad den forstod, og gør det så.
 
 ## Android-app: genopbygget fra bunden i Pixel-look (2.5.0)

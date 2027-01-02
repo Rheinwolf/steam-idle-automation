@@ -1,6 +1,6 @@
 # The whole story
 
-> 🌍 **English** · [Deutsch](i18n/de/HISTORY.md) · [Français](i18n/fr/HISTORY.md) · [Español](i18n/es/HISTORY.md) · [Italiano](i18n/it/HISTORY.md) · [Português (BR)](i18n/pt-BR/HISTORY.md) · [Nederlands](i18n/nl/HISTORY.md) · [Polski](i18n/pl/HISTORY.md) · [Русский](i18n/ru/HISTORY.md) · [Українська](i18n/uk/HISTORY.md) · [Türkçe](i18n/tr/HISTORY.md) · [日本語](i18n/ja/HISTORY.md) · [简体中文](i18n/zh-CN/HISTORY.md) · [繁體中文](i18n/zh-TW/HISTORY.md) · [한국어](i18n/ko/HISTORY.md) · [العربية](i18n/ar/HISTORY.md) · [हिन्दी](i18n/hi/HISTORY.md) · [Bahasa Indonesia](i18n/id/HISTORY.md) · [Tiếng Việt](i18n/vi/HISTORY.md) · [ไทย](i18n/th/HISTORY.md) · [বাংলা](i18n/bn/HISTORY.md) · [اردو](i18n/ur/HISTORY.md) · [Español (Latinoamérica)](i18n/es-419/HISTORY.md) · [Português (Portugal)](i18n/pt-PT/HISTORY.md) · [Bahasa Melayu](i18n/ms/HISTORY.md) · [Čeština](i18n/cs/HISTORY.md) · [Magyar](i18n/hu/HISTORY.md) · [Română](i18n/ro/HISTORY.md) · [Svenska](i18n/sv/HISTORY.md) · [Ελληνικά](i18n/el/HISTORY.md) · [Български](i18n/bg/HISTORY.md) · [Dansk](i18n/da/HISTORY.md) · [Suomi](i18n/fi/HISTORY.md) · [Norsk bokmål](i18n/nb/HISTORY.md) · [Hrvatski](i18n/hr/HISTORY.md) · [Slovenčina](i18n/sk/HISTORY.md) · [Lietuvių](i18n/lt/HISTORY.md) · [Slovenščina](i18n/sl/HISTORY.md) · [Latviešu](i18n/lv/HISTORY.md)
+> 🌍 **English** · [Deutsch](i18n/de/HISTORY.md) · [Français](i18n/fr/HISTORY.md) · [Español](i18n/es/HISTORY.md) · [Italiano](i18n/it/HISTORY.md) · [Português (BR)](i18n/pt-BR/HISTORY.md) · [Nederlands](i18n/nl/HISTORY.md) · [Polski](i18n/pl/HISTORY.md) · [Русский](i18n/ru/HISTORY.md) · [Українська](i18n/uk/HISTORY.md) · [Türkçe](i18n/tr/HISTORY.md) · [日本語](i18n/ja/HISTORY.md) · [简体中文](i18n/zh-CN/HISTORY.md) · [繁體中文](i18n/zh-TW/HISTORY.md) · [한국어](i18n/ko/HISTORY.md) · [العربية](i18n/ar/HISTORY.md) · [हिन्दी](i18n/hi/HISTORY.md) · [Bahasa Indonesia](i18n/id/HISTORY.md) · [Tiếng Việt](i18n/vi/HISTORY.md) · [ไทย](i18n/th/HISTORY.md) · [বাংলা](i18n/bn/HISTORY.md) · [اردو](i18n/ur/HISTORY.md) · [Español (Latinoamérica)](i18n/es-419/HISTORY.md) · [Português (Portugal)](i18n/pt-PT/HISTORY.md) · [Bahasa Melayu](i18n/ms/HISTORY.md) · [Čeština](i18n/cs/HISTORY.md) · [Magyar](i18n/hu/HISTORY.md) · [Română](i18n/ro/HISTORY.md) · [Svenska](i18n/sv/HISTORY.md) · [Ελληνικά](i18n/el/HISTORY.md) · [Български](i18n/bg/HISTORY.md) · [Dansk](i18n/da/HISTORY.md) · [Suomi](i18n/fi/HISTORY.md) · [Norsk bokmål](i18n/nb/HISTORY.md) · [Hrvatski](i18n/hr/HISTORY.md) · [Slovenčina](i18n/sk/HISTORY.md) · [Lietuvių](i18n/lt/HISTORY.md) · [Slovenščina](i18n/sl/HISTORY.md) · [Latviešu](i18n/lv/HISTORY.md) · [Eesti](i18n/et/HISTORY.md)
 
 [← Back to the front page](../README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT and others may ask how far the library is, and control it if you
 
 <sub>December 21, 2026</sub>
 
-The window speaks the language of your system. Today there are 39 languages and three dialects.
+The window speaks the language of your system. Today there are 40 languages and three dialects.
 
 <img src="../docs/history/v1.4.0.webp" alt="17 languages" width="100%">
 

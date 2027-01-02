@@ -8,6 +8,12 @@ Kas liečia ir kompiuterio programą, ir telefono programėlę, čia surašyta *
 - 📱 [Telefono programėlė](CHANGELOG-Mobile.md)
 - 🎯 [Flutter](CHANGELOG-Flutter.md) – antroji kompiuterio programa, baigta su v2.2.8
 
+## [4.1.3] – 2027-01-02
+
+### Pridėta – Nauja kalba: estų
+- **Išsami nuo pirmos dienos:** programa kompiuteriui, abu Setup, abi telefono programėlės su balso komandomis, naršyklės plėtinys, įskiepiai, pagrindinis puslapis, vikis ir visi ankstesni pakeitimų sąrašai. Dabar kalbų iš viso: 40.
+- **Steam šia kalba nekalba:** tekstai, ateinantys tiesiai iš Steam, šia kalba lieka angliški.
+
 ## [4.1.2] – 2027-01-02
 
 ### Pridėta – Nauja kalba: latvių

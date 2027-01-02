@@ -4,6 +4,10 @@
 
 Telefono programėlės versijos numeris toks pat kaip kompiuterio programų, ir ji surenkama iš naujo kiekvienam leidimui. Jei kurios versijos čia nėra, joje programėlė nepasikeitė.
 
+## [4.1.3] – 2027-01-02
+
+Atskirų pakeitimų nėra – žr. [bendrą pakeitimų sąrašą](CHANGELOG.md).
+
 ## [4.1.2] – 2027-01-02
 
 Atskirų pakeitimų nėra – žr. [bendrą pakeitimų sąrašą](CHANGELOG.md).

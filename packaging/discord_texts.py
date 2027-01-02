@@ -58,6 +58,7 @@ MORE = {
     "lt": "Perskaitykite viską",
     "sl": "Preberi vse",
     "lv": "Izlasīt visu",
+    "et": "Loe kõike",
 }
 MAIN = "📌 Start"
 
@@ -731,6 +732,24 @@ OTHERS = (
             "Steam Idle Automation ir hobija projekts, un tam nav nekāda sakara ar Valve vai Steam. Lietojiet uz savu atbildību.",
         ),
         "paziņojumi", "Tikai lielie jaunumi."),
+    Language(
+        "docs/i18n/et/", "🇪🇪", "Eesti", "reeglid", "vestlus", "abi", "vead", "ideed",
+        "Lühidalt ja siduvalt.",
+        "Iga versioon, postitatud iseenesest ja ilma helita.",
+        "Kõik Steami ja rakenduse ümber.",
+        "Iga küsimuse kohta üks postitus. Ärge postitage kunagi API võtmeid, tokeneid ega paroole.",
+        "Iga vea kohta üks postitus: versioon, süsteem, mida tegite, mis juhtus.",
+        "Iga idee kohta üks postitus, hääletage 👍 abil.",
+        "Valmis", "Väikesed asjad kapoti all.", (
+            "**1. Olge sõbralikud.** Ei mingeid solvanguid, vihkamist ega seksuaalset sisu.",
+            "**2. Ei mingit spämmi ega reklaami,** ega privaatsõnumeid, mida keegi pole palunud.",
+            "**3. Hoidke oma saladused saladuses.** Ärge postitage kunagi oma Steam API võtit, tokeneid, paroole ega QR-koode. Vaadake logi enne jagamist läbi. Keegi meeskonnast ei küsi neid teilt kunagi.",
+            "**4. Ei mingeid petuprogramme, häkke, kräkke ega tootekoode.** Discord ei luba neid jagada ja meie ka mitte.",
+            "**5. Õige koht:** küsimused kanalisse {help}, vead kanalisse {bugs}, soovid kanalisse {ideas}, iga asja kohta üks postitus.",
+            "",
+            "Steam Idle Automation on hobiprojekt ja sellel pole sidet Valve’i ega Steamiga. Kasutate seda omal vastutusel.",
+        ),
+        "teadaanded", "Ainult suured uudised."),
 )
 
 

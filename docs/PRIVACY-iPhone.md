@@ -2,7 +2,7 @@
 
 # Privacy policy of the iPhone app “SIA: Remote Control”
 
-🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu
+🌍 English · Deutsch · Français · Español · Italiano · Português (BR) · Nederlands · Polski · Русский · Українська · Türkçe · 日本語 · 简体中文 · 繁體中文 · 한국어 · العربية · हिन्दी · Bahasa Indonesia · Tiếng Việt · ไทย · বাংলা · اردو · Español (Latinoamérica) · Português (Portugal) · Bahasa Melayu · Čeština · Magyar · Română · Svenska · Ελληνικά · Български · Dansk · Suomi · Norsk bokmål · Hrvatski · Slovenčina · Lietuvių · Slovenščina · Latviešu · Eesti
 
 - We collect nothing. There is no server of ours, no account, no advertising and no tracking.
 - The app talks directly to your own PC. Pairing data and settings stay in the Keychain of your iPhone and disappear when you remove the PC in the app.
@@ -586,3 +586,18 @@ Vprašanja: <support@rheinwolf.net>
 - Demo lieto izdomātus datus un neko nesūta.
 
 Jautājumi: <support@rheinwolf.net>
+
+## iPhone’i rakenduse „SIA: Remote Control“ privaatsuspoliitika
+
+- Me ei kogu midagi. Pole meie serverit, kontot, reklaami ega jälgimist.
+- Rakendus räägib otse teie enda arvutiga. Sidumisandmed ja sätted jäävad teie iPhone’i võtmehoidjasse (Keychain) ja kaovad, kui eemaldate arvuti rakendusest.
+- Kaamera: ainult teie arvuti QR-koodi skannimiseks. Pilte ei salvestata. Kohalik võrk: ainult teie arvutiga ühenduse saamiseks.
+- Häälkäsud: Apple’i kõnetuvastus muudab teie hääle tekstiks, iPhone’is või Apple’i juures. See rakendus ei hoia salvestist alles ja saadab teie arvutisse ainult teksti.
+- Mängupildid tulevad Steami pildiserverist, mis näeb teie IP-aadressi ja seda, millist pilti küsiti. Pildid saate kujunduse sätetes välja lülitada.
+- Vidinad ja reaalajas tegevus hoiavad viimast olekut ja väikseid mängupilte ainult selles iPhone’is, kuni rakenduse kustutate. Vidin küsib teie enda arvutilt uusi numbreid ise. Selleks annab rakendus sellele sidumisandmed selle iPhone’i kaitstud võtmehoidja (Keychain) kaudu.
+- Teavitused on valikulised. Rakendus küsib teie arvutilt uudiseid ise. Ainult siis, kui panete oma Cloudflare’i postkasti Apple’i tõuketeadete võtme, hoiab see postkast selle iPhone’i tõukeaadressi ja Apple toimetab kohale lühikese üldise teate; mängude nimesid selles pole. Eraldi rakendus ntfy on teine võimalus, oma reeglitega.
+- Muudatuste logi laaditakse GitHubist, kui te selle avate. GitHub näeb siis teie IP-aadressi; teie ega teie arvuti kohta ei saadeta midagi kaasa. Kui installisite rakenduse arvutist, küsib see oma sätete avamisel GitHubist ka uusimat versiooni; selle saab välja lülitada. Alates versioonist 4.0.2 laadib rakendus selle ka siis, kui teie arvuti teatab uuest versioonist, et näidata rida selle kohta, mis on uut. Kui lülitate selle teate välja, siis mitte.
+- IP-aadresside ülevaade küsib Cloudflare’ilt, millisel aadressil internet seda iPhone’i näeb; muud kaasa ei saadeta. Teie enda arvuti saab selle iPhone’i aadressid, et neid näidata. Mõlema saab seal välja lülitada.
+- Demo kasutab väljamõeldud andmeid ega saada midagi.
+
+Küsimused: <support@rheinwolf.net>

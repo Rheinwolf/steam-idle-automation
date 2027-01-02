@@ -1,6 +1,6 @@
 # Toute l'histoire
 
-> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · **Français** · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · [Slovenščina](../sl/HISTORY.md) · [Latviešu](../lv/HISTORY.md)
+> 🌍 [English](../../HISTORY.md) · [Deutsch](../de/HISTORY.md) · **Français** · [Español](../es/HISTORY.md) · [Italiano](../it/HISTORY.md) · [Português (BR)](../pt-BR/HISTORY.md) · [Nederlands](../nl/HISTORY.md) · [Polski](../pl/HISTORY.md) · [Русский](../ru/HISTORY.md) · [Українська](../uk/HISTORY.md) · [Türkçe](../tr/HISTORY.md) · [日本語](../ja/HISTORY.md) · [简体中文](../zh-CN/HISTORY.md) · [繁體中文](../zh-TW/HISTORY.md) · [한국어](../ko/HISTORY.md) · [العربية](../ar/HISTORY.md) · [हिन्दी](../hi/HISTORY.md) · [Bahasa Indonesia](../id/HISTORY.md) · [Tiếng Việt](../vi/HISTORY.md) · [ไทย](../th/HISTORY.md) · [বাংলা](../bn/HISTORY.md) · [اردو](../ur/HISTORY.md) · [Español (Latinoamérica)](../es-419/HISTORY.md) · [Português (Portugal)](../pt-PT/HISTORY.md) · [Bahasa Melayu](../ms/HISTORY.md) · [Čeština](../cs/HISTORY.md) · [Magyar](../hu/HISTORY.md) · [Română](../ro/HISTORY.md) · [Svenska](../sv/HISTORY.md) · [Ελληνικά](../el/HISTORY.md) · [Български](../bg/HISTORY.md) · [Dansk](../da/HISTORY.md) · [Suomi](../fi/HISTORY.md) · [Norsk bokmål](../nb/HISTORY.md) · [Hrvatski](../hr/HISTORY.md) · [Slovenčina](../sk/HISTORY.md) · [Lietuvių](../lt/HISTORY.md) · [Slovenščina](../sl/HISTORY.md) · [Latviešu](../lv/HISTORY.md) · [Eesti](../et/HISTORY.md)
 
 [← Retour à la page d'accueil](README.md)
 
@@ -58,7 +58,7 @@ Claude, ChatGPT et d'autres peuvent demander où en est la bibliothèque, et la 
 
 <sub>21 décembre 2026</sub>
 
-La fenêtre parle la langue de votre système. Aujourd'hui, il y a 39 langues et trois dialectes.
+La fenêtre parle la langue de votre système. Aujourd'hui, il y a 40 langues et trois dialectes.
 
 <img src="../../../docs/history/v1.4.0.webp" alt="17 langues" width="100%">
 
